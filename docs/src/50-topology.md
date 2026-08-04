@@ -18,7 +18,9 @@ its numerical scale.
 ## Initial graph
 
 [`build_initial_topology`](@ref) creates the smallest complete architectural
-state, including one realized internode and the main apical bud.
+seed, including the initial truncated internode and the main apical bud. The
+seed growth-unit hierarchy acts as the initial collar/truncation container;
+simulated growth units are appended beside it by apical events.
 
 ```@example topology
 using AMAPSim
@@ -34,9 +36,18 @@ topology = build_initial_topology(
 topology_signature(topology.scene)
 ```
 
+Passing [`AMAPSimParameters`](@ref) uses its initial physiological age and
+truncated internode dimensions directly:
+
+```julia
+parameters = read_parameters("my_species.fpa")
+topology = build_initial_topology(parameters; position=(0.0, 0.0, 0.0))
+```
+
 Use [`add_initial_plant!`](@ref) to append another plant to the same scene. It
 rejects duplicate plant indices and preserves monotonic graph IDs across the
-shared topology.
+shared topology. Its parameter-aware overload applies the same initialization
+defaults to each plant while still allowing explicit per-plant overrides.
 
 The returned [`AMAPSimTopology`](@ref) contains direct handles to each seed
 node, while `scene` is the MTG root. The realized internode is created through

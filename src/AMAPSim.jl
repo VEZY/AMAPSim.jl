@@ -1,6 +1,7 @@
 module AMAPSim
 
 import MultiScaleTreeGraph
+import PlantGeom
 import PlantSimEngine
 
 using DataStructures: PriorityQueue
@@ -15,7 +16,7 @@ using MultiScaleTreeGraph: Node,
     symbol,
     traverse
 using PlantGeom: emit_internode!
-using Random: AbstractRNG, rand
+using Random: AbstractRNG, Xoshiro, rand
 using SHA
 
 include("parameters/types.jl")
@@ -33,6 +34,7 @@ export AbstractSamplingPolicy,
     AMAPSIM_MTG_SYMBOLS,
     AMAPSimParameters,
     AMAPSimTopology,
+    ApicalBudState,
     ArchitectureCoordinator,
     ArchitectureDevelopment,
     AxisParameters,

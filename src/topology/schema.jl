@@ -104,6 +104,33 @@ function build_initial_topology(;
 end
 
 """
+    build_initial_topology(parameters; kwargs...) -> AMAPSimTopology
+
+Build the topology seed using the initial physiological age, truncated
+internode length, and truncated internode diameter from `parameters`. Explicit
+keywords may override those defaults.
+"""
+function build_initial_topology(
+    parameters::AMAPSimParameters;
+    plant_index::Integer=1,
+    stage::Integer=0,
+    physiological_age::Integer=parameters.initialization.initial_physiological_age,
+    position=(0.0, 0.0, 0.0),
+    internode_length::Real=parameters.initialization.initial_truncated_internode_length,
+    internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
+)
+    return build_initial_topology(
+        ;
+        plant_index,
+        stage,
+        physiological_age,
+        position,
+        internode_length,
+        internode_width,
+    )
+end
+
+"""
     add_initial_plant!(scene; kwargs...) -> AMAPSimTopology
 
 Add one minimally initialized plant below an existing AMAPSim scene. Plant
@@ -233,6 +260,34 @@ function add_initial_plant!(
         test_site,
         internode,
         bud,
+    )
+end
+
+
+"""
+    add_initial_plant!(scene, parameters; kwargs...) -> AMAPSimTopology
+
+Add a topology seed to `scene`, taking its initial age and truncated internode
+dimensions from `parameters`. Explicit keywords may override those defaults.
+"""
+function add_initial_plant!(
+    scene::Node,
+    parameters::AMAPSimParameters;
+    plant_index::Integer=1,
+    stage::Integer=0,
+    physiological_age::Integer=parameters.initialization.initial_physiological_age,
+    position=(0.0, 0.0, 0.0),
+    internode_length::Real=parameters.initialization.initial_truncated_internode_length,
+    internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
+)
+    return add_initial_plant!(
+        scene;
+        plant_index,
+        stage,
+        physiological_age,
+        position,
+        internode_length,
+        internode_width,
     )
 end
 

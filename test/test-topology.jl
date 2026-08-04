@@ -85,3 +85,36 @@ end
     @test_throws DomainError build_initial_topology(internode_length=-0.1)
     @test_throws ArgumentError build_initial_topology(internode_width=NaN)
 end
+
+
+@testitem "Parameter-aware topology construction uses initialization values" begin
+    initialization = PlantInitialization(10, 3, 0.2, 0.25, 0, 0.04)
+    source = ParameterSource("", "", :programmatic, 2, "Synthetic")
+    axis = AxisParameters(
+        ParameterGroup((;)),
+        ParameterGroup((;)),
+        ParameterGroup((;)),
+        ParameterGroup((;)),
+    )
+    parameters = AMAPSimParameters(
+        source,
+        initialization,
+        axis,
+        LateralProductionParameters[],
+        LegacyParameterIndex(Dict{Int,AMAPSim.AbstractAMAPParameter}()),
+    )
+
+    topology = build_initial_topology(parameters)
+    @test topology.axis[:PhysiologicalAge] == 3
+    @test topology.internode[:Length] == 0.25
+    @test topology.internode[:Width] == 0.04
+
+    second = add_initial_plant!(
+        topology.scene,
+        parameters;
+        plant_index=2,
+        physiological_age=4,
+    )
+    @test second.axis[:PhysiologicalAge] == 4
+    @test second.internode[:Length] == 0.25
+end

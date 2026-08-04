@@ -9,6 +9,10 @@ mutable simulation state. Each plant status instead contains:
 - the current internal `development_time`;
 - processed-event counters.
 
+When a parameter set is supplied, the status also owns an independent random
+stream, a registry of [`ApicalBudState`](@ref) values, and an event trace. No
+mutable botanical state is stored in the model object itself.
+
 The increment is required because its physical meaning and its future mapping
 to calendar or thermal time remain unresolved. [`build_model`](@ref) therefore
 does not silently select a duration:
@@ -21,6 +25,39 @@ model = build_model(topology; development_increment=0.25)
 
 (model_type=typeof(model), nodes=length(topology_signature(topology.scene)))
 ```
+
+## Botanical initialization and apical events
+
+Supply parsed parameters and a seed to opt into botanical initialization:
+
+```julia
+parameters = read_parameters("my_species.fpa")
+topology = build_initial_topology(parameters)
+model = build_model(
+    topology;
+    development_increment=0.25,
+    parameters=parameters,
+    seed=42,
+)
+```
+
+This path initializes the main bud's legacy vigor residence state, derives its
+growth-unit timing, and schedules the first `:apical_growth` event. Each due
+event creates hierarchy nodes through PlantSimEngine, creates realized
+internodes through PlantGeom, and reparents the same stable bud node to the new
+test site. The initial seed hierarchy remains the collar/truncation container;
+the first event creates the first simulated growth unit.
+
+The current vertical slice supports deterministic and stochastic preformed
+cycles. It advances tests and pure-preformed cycles, closes growth units,
+updates vigor, schedules continuation, and records one normalized trace row per
+processed event. Neoformed cycles and negative realized preformation counts are
+rejected before graph mutation until their dedicated event logic is complete.
+
+A scalar seed creates independent plant streams by adding `plant_index - 1`.
+A function or dictionary supplies explicit per-plant seeds instead. The seed,
+RNG state, queues, and bud states remain private to each plant even when a
+scene-level coordinator is used.
 
 Several plants can share the same scene while retaining independent queues and
 increments:
@@ -60,9 +97,9 @@ producer before architecture development. In coordinated mode, pass that
 application's name as `development_increment_source` so the scene-level `Many`
 binding and its ordering dependency are explicit.
 
-The current model advances scheduling state and deliberately rejects botanical
-event kinds that have not yet been implemented. The next vertical slice adds
-unbranched apical-growth event handlers. Dynamic lifecycle regression tests
-already verify that an MTG organ created through PlantGeom joins later
-PlantSimEngine applications in the same outer step, and that registry removal
-is mirrored in the MTG.
+Unknown event kinds are rejected transactionally. Dynamic lifecycle regression
+tests verify that organs created through PlantGeom join later PlantSimEngine
+applications in the same outer step and that registry removal is mirrored in
+the MTG. The apical regression additionally verifies hierarchy creation, bud
+reparenting, continuation scheduling, trace output, and pre-mutation rejection
+of unsupported neoformation.

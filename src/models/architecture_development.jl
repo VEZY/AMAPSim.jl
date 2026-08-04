@@ -22,6 +22,31 @@ can observe or modify more than one plant during an outer step.
 """
 struct ArchitectureCoordinator{T<:Real} <: AbstractArchitectureDevelopmentModel end
 
+"""
+Mutable, per-bud state for the first unbranched apical-growth slice.
+
+Node identifiers are stable MTG identifiers. A zero identifier means that the
+next event must create that hierarchy level. The scheduling type `T` remains
+internal while the public developmental-time representation is deferred.
+"""
+mutable struct ApicalBudState{T<:Real}
+    bud_id::UInt64
+    vigor::VigorState
+    rhythm::Float64
+    previous_polycyclic::Union{Nothing,Bool}
+    growth_unit_index::Int
+    growth_unit_test_count::Int
+    time_per_test::T
+    planned_cycle_count::Int
+    cycle_index::Int
+    test_index_within_growth_unit::Int
+    test_index_within_cycle::Int
+    growth_unit_node_id::UInt64
+    cycle_node_id::UInt64
+    zone_node_id::UInt64
+    cycle::Union{Nothing,CycleInitialization}
+end
+
 PlantSimEngine.inputs_(::ArchitectureDevelopment{T}) where {T<:Real} = (
     development_increment=PlantSimEngine.Required(T),
     event_queue=PlantSimEngine.Required(BudEventQueue{T}),
@@ -50,15 +75,402 @@ function _validate_development_increment(increment::Real)
 end
 
 function _process_architecture_event!(
-    ::AbstractArchitectureDevelopmentModel,
+    model::AbstractArchitectureDevelopmentModel,
     event::BudEvent,
     status,
     context,
 )
     event.process == :noop && return nothing
+    event.process == :apical_growth &&
+        return _process_apical_growth_event!(model, event, status, context)
     throw(ArgumentError(
         "event process :$(event.process) is not implemented by ArchitectureDevelopment",
     ))
+end
+
+function _checked_node_id(id::UInt64)
+    id <= typemax(Int) || throw(ArgumentError("MTG node ID does not fit in Int"))
+    return Int(id)
+end
+
+function _event_node(status, event::BudEvent)
+    root = MultiScaleTreeGraph.get_root(status.node)
+    node = MultiScaleTreeGraph.get_node(root, _checked_node_id(event.bud_id))
+    isnothing(node) && throw(ArgumentError("event bud $(event.bud_id) is absent from the MTG"))
+    symbol(node) == AMAPSIM_MTG_SYMBOLS.bud || throw(ArgumentError(
+        "event target $(event.bud_id) is :$(symbol(node)), not :Bud",
+    ))
+    return node
+end
+
+function _ancestor_with_symbol(node, target::Symbol)
+    current = node
+    while !isnothing(current)
+        symbol(current) == target && return current
+        current = parent(current)
+    end
+    throw(ArgumentError("node $(node_id(node)) has no :$target ancestor"))
+end
+
+function _next_child_index(node, target::Symbol)
+    indices = Int[
+        index(child) for child in MultiScaleTreeGraph.children(node)
+        if symbol(child) == target
+    ]
+    return isempty(indices) ? 1 : Base.Checked.checked_add(maximum(indices), 1)
+end
+
+function _convert_positive_interval(::Type{T}, interval::Real) where {T<:Real}
+    isfinite(interval) || throw(ArgumentError("event interval must be finite"))
+    interval > 0 || throw(DomainError(interval, "event interval must be positive"))
+    converted = try
+        convert(T, interval)
+    catch error
+        detail = sprint(showerror, error)
+        throw(ArgumentError("event interval cannot be represented as $T: $detail"))
+    end
+    converted > zero(T) || throw(DomainError(
+        converted,
+        "event interval must remain positive after conversion to $T",
+    ))
+    return converted
+end
+
+function _legacy_initial_vigor(rng, parameters)
+    vigor = initial_vigor_state(rng, parameters)
+    vigor = advance_vigor(rng, parameters, vigor)
+    remaining = Base.Checked.checked_sub(vigor.remaining_growth_units, 1)
+    return VigorState(
+        vigor.reference_age,
+        vigor.next_reference_age,
+        remaining,
+    )
+end
+
+function _initialize_apical_bud_state(
+    rng,
+    parameters::AMAPSimParameters,
+    bud_id::UInt64,
+    ::Type{T},
+) where {T<:Real}
+    vigor = _legacy_initial_vigor(rng, parameters)
+    rhythm = 1.0
+    timing = growth_unit_timing(
+        parameters,
+        vigor.reference_age;
+        rhythm=rhythm,
+    )
+    return ApicalBudState{T}(
+        bud_id,
+        vigor,
+        rhythm,
+        nothing,
+        0,
+        timing.test_count,
+        _convert_positive_interval(T, timing.time_per_test),
+        0,
+        0,
+        0,
+        0,
+        UInt64(0),
+        UInt64(0),
+        UInt64(0),
+        nothing,
+    )
+end
+
+function _prepare_cycle!(state, rng, parameters)
+    starts_growth_unit = iszero(state.growth_unit_node_id)
+    if starts_growth_unit
+        polycyclism = sample_polycyclism(
+            rng,
+            parameters,
+            state.vigor.reference_age,
+            state.previous_polycyclic,
+        )
+        state.previous_polycyclic = polycyclism.polycyclic
+        state.planned_cycle_count = polycyclism.cycle_count
+        state.growth_unit_index = Base.Checked.checked_add(state.growth_unit_index, 1)
+        state.cycle_index = 1
+        state.test_index_within_growth_unit = 0
+    else
+        state.cycle_index = Base.Checked.checked_add(state.cycle_index, 1)
+    end
+    state.test_index_within_cycle = 0
+    cycle = initialize_cycle(
+        rng,
+        parameters,
+        state.vigor.reference_age,
+        state.cycle_index,
+        state.growth_unit_test_count;
+        completed_test_count=state.test_index_within_growth_unit,
+    )
+    cycle.has_neoformed_zone && throw(ArgumentError(
+        "neoformed apical cycles are not implemented yet",
+    ))
+    cycle.preformed_internode_count >= 0 || throw(DomainError(
+        cycle.preformed_internode_count,
+        "negative preformed internode counts are not supported by the first apical slice",
+    ))
+    state.cycle = cycle
+    return starts_growth_unit
+end
+
+function _plan_apical_test!(state, rng, parameters, event_time)
+    reference_age = state.vigor.reference_age
+    starts_cycle = isnothing(state.cycle)
+    starts_growth_unit = starts_cycle ?
+                         _prepare_cycle!(state, rng, parameters) : false
+    state.test_index_within_growth_unit = Base.Checked.checked_add(
+        state.test_index_within_growth_unit,
+        1,
+    )
+    state.test_index_within_cycle = Base.Checked.checked_add(
+        state.test_index_within_cycle,
+        1,
+    )
+    cycle = state.cycle::CycleInitialization
+    realized = state.test_index_within_cycle <= cycle.preformed_internode_count
+    cycle_ended = iszero(cycle.preformed_internode_count) ||
+                  state.test_index_within_cycle >= cycle.preformed_internode_count
+    growth_unit_ended = state.test_index_within_growth_unit >=
+                        state.growth_unit_test_count ||
+                        (cycle_ended && state.cycle_index >= state.planned_cycle_count)
+
+    next_interval = state.time_per_test
+    if growth_unit_ended
+        state.vigor = advance_vigor(rng, parameters, state.vigor)
+        timing = growth_unit_timing(
+            parameters,
+            state.vigor.reference_age;
+            rhythm=state.rhythm,
+        )
+        state.growth_unit_test_count = timing.test_count
+        state.time_per_test = _convert_positive_interval(
+            typeof(state.time_per_test),
+            timing.time_per_test,
+        )
+        next_interval = state.time_per_test
+    elseif cycle_ended
+        state.cycle = nothing
+    end
+
+    next_time = event_time + next_interval
+    isfinite(next_time) || throw(ArgumentError("next apical event time must be finite"))
+    next_time > event_time || throw(ArgumentError("next apical event time must increase"))
+    return (;
+        reference_age,
+        starts_growth_unit,
+        starts_cycle,
+        realized,
+        cycle_ended,
+        growth_unit_ended,
+        next_time,
+    )
+end
+
+function _add_hierarchy_node!(parent_node, context, node_symbol, node_scale; index, attributes)
+    return PlantSimEngine.add_organ!(
+        parent_node,
+        context,
+        :/,
+        node_symbol,
+        node_scale;
+        index=index,
+        attributes=attributes,
+    ).node
+end
+
+function _materialize_apical_test!(status, bud_node, state, plan, event, context)
+    symbols = AMAPSIM_MTG_SYMBOLS
+    scales = AMAPSIM_MTG_SCALES
+    growth_unit_node = if plan.starts_growth_unit
+        annual_shoot = _ancestor_with_symbol(bud_node, symbols.annual_shoot)
+        _add_hierarchy_node!(
+            annual_shoot,
+            context,
+            symbols.growth_unit,
+            scales.growth_unit;
+            index=_next_child_index(annual_shoot, symbols.growth_unit),
+            attributes=(
+                GrowthUnitIndex=state.growth_unit_index,
+                PhysiologicalAge=plan.reference_age + 1,
+                BirthTime=event.time,
+            ),
+        )
+    else
+        root = MultiScaleTreeGraph.get_root(status.node)
+        node = MultiScaleTreeGraph.get_node(
+            root,
+            _checked_node_id(state.growth_unit_node_id),
+        )
+        isnothing(node) && throw(ArgumentError("active growth unit is absent from the MTG"))
+        node
+    end
+
+    cycle_node, zone_node = if plan.starts_cycle
+        new_cycle = _add_hierarchy_node!(
+            growth_unit_node,
+            context,
+            symbols.growth_cycle,
+            scales.growth_cycle;
+            index=state.cycle_index,
+            attributes=(CycleIndex=state.cycle_index, BirthTime=event.time),
+        )
+        new_zone = _add_hierarchy_node!(
+            new_cycle,
+            context,
+            symbols.zone,
+            scales.zone;
+            index=1,
+            attributes=(ZoneIndex=1, ZoneKind="preformed"),
+        )
+        (new_cycle, new_zone)
+    else
+        root = MultiScaleTreeGraph.get_root(status.node)
+        cycle = MultiScaleTreeGraph.get_node(root, _checked_node_id(state.cycle_node_id))
+        zone = MultiScaleTreeGraph.get_node(root, _checked_node_id(state.zone_node_id))
+        (isnothing(cycle) || isnothing(zone)) && throw(ArgumentError(
+            "active growth cycle or zone is absent from the MTG",
+        ))
+        (cycle, zone)
+    end
+
+    test_site = _add_hierarchy_node!(
+        zone_node,
+        context,
+        symbols.test_site,
+        scales.test_site;
+        index=state.test_index_within_cycle,
+        attributes=(
+            TestSiteIndex=state.test_index_within_cycle,
+            GrowthUnitTestIndex=state.test_index_within_growth_unit,
+            RealizedInternode=plan.realized,
+            BranchingState="undifferentiated",
+            BirthTime=event.time,
+        ),
+    )
+    internode = if plan.realized
+        reference_age = plan.reference_age
+        length = valueat(status.amapsim_parameters.axis.geometry.initial_organ_length, reference_age)
+        width = valueat(status.amapsim_parameters.axis.geometry.initial_organ_diameter, reference_age)
+        emit_internode!(
+            test_site,
+            context;
+            index=state.test_index_within_growth_unit,
+            scale=scales.organ,
+            link=:/,
+            length=length,
+            width=width,
+            thickness=width,
+            attributes=(OrganIndex=state.test_index_within_growth_unit,),
+            bump_scene=false,
+        ).node
+    else
+        nothing
+    end
+
+    PlantSimEngine.reparent_object!(
+        PlantSimEngine.runtime_model(context),
+        _checked_node_id(event.bud_id),
+        node_id(test_site),
+    )
+    MultiScaleTreeGraph.reparent!(bud_node, test_site)
+    bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
+    PlantGeom.bump_scene_version!(test_site)
+    return (; growth_unit_node, cycle_node, zone_node, test_site, internode)
+end
+
+function _process_apical_growth_event!(
+    ::AbstractArchitectureDevelopmentModel,
+    event::BudEvent,
+    status,
+    context,
+)
+    isnothing(context) && throw(ArgumentError(
+        "apical growth requires a PlantSimEngine runtime context",
+    ))
+    hasproperty(status, :amapsim_parameters) &&
+        status.amapsim_parameters isa AMAPSimParameters || throw(ArgumentError(
+        "plant status has no AMAPSim parameter set",
+    ))
+    hasproperty(status, :rng) && status.rng isa AbstractRNG || throw(ArgumentError(
+        "plant status has no AMAPSim random stream",
+    ))
+    hasproperty(status, :bud_states) || throw(ArgumentError(
+        "plant status has no AMAPSim bud-state registry",
+    ))
+    haskey(status.bud_states, event.bud_id) || throw(ArgumentError(
+        "event bud $(event.bud_id) has no developmental state",
+    ))
+
+    bud_node = _event_node(status, event)
+    candidate_state = deepcopy(status.bud_states[event.bud_id])
+    candidate_rng = copy(status.rng)
+    plan = _plan_apical_test!(
+        candidate_state,
+        candidate_rng,
+        status.amapsim_parameters,
+        event.time,
+    )
+    nodes = _materialize_apical_test!(
+        status,
+        bud_node,
+        candidate_state,
+        plan,
+        event,
+        context,
+    )
+
+    active_growth_unit_id = UInt64(node_id(nodes.growth_unit_node))
+    active_cycle_id = UInt64(node_id(nodes.cycle_node))
+    active_zone_id = UInt64(node_id(nodes.zone_node))
+    if plan.growth_unit_ended
+        candidate_state.growth_unit_node_id = UInt64(0)
+        candidate_state.cycle_node_id = UInt64(0)
+        candidate_state.zone_node_id = UInt64(0)
+        candidate_state.planned_cycle_count = 0
+        candidate_state.cycle_index = 0
+        candidate_state.test_index_within_growth_unit = 0
+        candidate_state.test_index_within_cycle = 0
+        candidate_state.cycle = nothing
+    elseif plan.cycle_ended
+        candidate_state.growth_unit_node_id = active_growth_unit_id
+        candidate_state.cycle_node_id = UInt64(0)
+        candidate_state.zone_node_id = UInt64(0)
+        candidate_state.test_index_within_cycle = 0
+        candidate_state.cycle = nothing
+    else
+        candidate_state.growth_unit_node_id = active_growth_unit_id
+        candidate_state.cycle_node_id = active_cycle_id
+        candidate_state.zone_node_id = active_zone_id
+    end
+
+    schedule_event!(
+        status.event_queue,
+        event.bud_id,
+        plan.next_time,
+        :apical_growth;
+        legacy_priority=event.legacy_priority,
+    )
+    status.bud_states[event.bud_id] = candidate_state
+    status.rng = candidate_rng
+    push!(
+        status.event_trace,
+        (
+            time=event.time,
+            bud_id=event.bud_id,
+            growth_unit_index=candidate_state.growth_unit_index,
+            cycle_index=Int(nodes.cycle_node[:CycleIndex]),
+            test_site_id=node_id(nodes.test_site),
+            growth_unit_test_index=nodes.test_site[:GrowthUnitTestIndex],
+            realized=plan.realized,
+            growth_unit_ended=plan.growth_unit_ended,
+            cycle_ended=plan.cycle_ended,
+            internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
+        ),
+    )
+    return nothing
 end
 
 function _coordinated_event_key(event::BudEvent, plant_id::Int)
@@ -207,7 +619,69 @@ function _increment_for_plant(specification, node)
     ))
 end
 
-function _initial_model_status(node, ::Type{T}, increment_specification) where {T<:Real}
+function _parameters_for_plant(specification, node)
+    parameters = if specification isa AMAPSimParameters
+        specification
+    elseif specification isa Function
+        specification(node)
+    elseif specification isa AbstractDict
+        plant_index = index(node)
+        haskey(specification, plant_index) || throw(ArgumentError(
+            "no AMAPSim parameters were supplied for plant index $plant_index",
+        ))
+        specification[plant_index]
+    else
+        throw(ArgumentError(
+            "parameters must be an AMAPSimParameters value, function, or dictionary keyed by plant index",
+        ))
+    end
+    parameters isa AMAPSimParameters || throw(ArgumentError(
+        "parameters for plant index $(index(node)) must be AMAPSimParameters",
+    ))
+    return parameters
+end
+
+function _validate_seed(seed, label)
+    seed isa Integer || throw(ArgumentError("$label must be an integer"))
+    0 <= seed <= typemax(UInt64) || throw(DomainError(
+        seed,
+        "$label must be between zero and typemax(UInt64)",
+    ))
+    return UInt64(seed)
+end
+
+function _seed_for_plant(specification, node)
+    if specification isa Integer
+        base = _validate_seed(specification, "random seed")
+        offset = UInt64(index(node) - 1)
+        return Base.Checked.checked_add(base, offset)
+    elseif specification isa Function
+        return _validate_seed(
+            specification(node),
+            "random seed for plant index $(index(node))",
+        )
+    elseif specification isa AbstractDict
+        plant_index = index(node)
+        haskey(specification, plant_index) || throw(ArgumentError(
+            "no random seed was supplied for plant index $plant_index",
+        ))
+        return _validate_seed(
+            specification[plant_index],
+            "random seed for plant index $plant_index",
+        )
+    end
+    throw(ArgumentError(
+        "seed must be an integer, function, or dictionary keyed by plant index",
+    ))
+end
+
+function _initial_model_status(
+    node,
+    ::Type{T},
+    increment_specification,
+    parameter_specification,
+    seed_specification,
+) where {T<:Real}
     data = Dict{Symbol,Any}()
     for (key, value) in pairs(MultiScaleTreeGraph.node_attributes(node))
         Symbol(key) == :plantsimengine_status && continue
@@ -226,6 +700,42 @@ function _initial_model_status(node, ::Type{T}, increment_specification) where {
         data[:development_time] = zero(T)
         data[:processed_events] = 0
         data[:last_event_id] = UInt64(0)
+        data[:amapsim_parameters] = nothing
+        data[:random_seed] = nothing
+        data[:rng] = nothing
+        data[:bud_states] = Dict{UInt64,ApicalBudState{T}}()
+        data[:event_trace] = NamedTuple[]
+
+        if !isnothing(parameter_specification)
+            parameters = _parameters_for_plant(parameter_specification, node)
+            random_seed = _seed_for_plant(seed_specification, node)
+            rng = Xoshiro(random_seed)
+            buds = filter(
+                candidate -> symbol(candidate) == AMAPSIM_MTG_SYMBOLS.bud,
+                traverse(node, identity),
+            )
+            length(buds) == 1 || throw(ArgumentError(
+                "botanical initialization requires exactly one bud per initial plant",
+            ))
+            bud_id = UInt64(node_id(only(buds)))
+            bud_state = _initialize_apical_bud_state(
+                rng,
+                parameters,
+                bud_id,
+                T,
+            )
+            data[:amapsim_parameters] = parameters
+            data[:random_seed] = random_seed
+            data[:rng] = rng
+            data[:bud_states] = Dict(bud_id => bud_state)
+            schedule_event!(
+                data[:event_queue],
+                bud_id,
+                bud_state.time_per_test,
+                :apical_growth;
+                legacy_priority=10,
+            )
+        end
     end
 
     status = PlantSimEngine.Status((; data...))
@@ -267,7 +777,8 @@ function _coordinator_increment_selector(source)
 end
 
 """
-    build_model(source; development_increment, time_type=Float64,
+    build_model(source; development_increment, parameters=nothing, seed=0,
+                time_type=Float64,
                 applications=(), environment=nothing,
                 coordinate_plants=false, development_increment_source=nothing)
 
@@ -276,6 +787,13 @@ scene root, or several `AMAPSimTopology` handles belonging to the same scene.
 The development increment is deliberately required because its physical
 meaning has not yet been chosen. Supply one real value, a function of each
 plant node, or a dictionary keyed by plant index.
+
+Supplying `parameters` initializes the main bud's botanical state and schedules
+its first `:apical_growth` event. Use one `AMAPSimParameters` value, a function,
+or a dictionary keyed by plant index. A scalar `seed` derives independent
+per-plant streams by adding `plant_index - 1`; functions and dictionaries
+supply explicit per-plant seeds. Omitting `parameters` retains the scheduler-only
+model used for composition and custom event setup.
 
 Additional PlantSimEngine applications may be supplied through `applications`;
 they use the same object registry and may produce `development_increment` in
@@ -287,6 +805,8 @@ additional application produces the increments in that mode, name it with
 function build_model(
     scene::Node;
     development_increment,
+    parameters=nothing,
+    seed=0,
     time_type::Type{T}=Float64,
     applications=(),
     environment=nothing,
@@ -317,7 +837,13 @@ function build_model(
             on=PlantSimEngine.Many(scale=AMAPSIM_MTG_SYMBOLS.plant),
         )
     end
-    status = node -> _initial_model_status(node, T, development_increment)
+    status = node -> _initial_model_status(
+        node,
+        T,
+        development_increment,
+        parameters,
+        seed,
+    )
     return PlantSimEngine.CompositeModel(
         scene;
         status=status,

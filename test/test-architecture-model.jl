@@ -79,6 +79,75 @@
     end
 end
 
+@testmodule BotanicalArchitectureFixtures begin
+    using AMAPSim
+
+    parameter_value(spec, overrides) = get(overrides, spec.name, 0.5)
+
+    function parameter_line(spec, overrides)
+        value = parameter_value(spec, overrides)
+        return spec.kind == :curve ?
+               "0 1 1 $value" :
+               "0 1 1 0 0 1 1 $value"
+    end
+
+    function parameters(; two_zone=0.0)
+        overrides = Dict{Symbol,Float64}(
+            :maximum_test_count => 2.0,
+            :local_growth_rhythm => 1.0,
+            :initial_polycyclism_probability => 1.0,
+            :remaining_monocyclic_probability => 1.0,
+            :remaining_polycyclic_probability => 1.0,
+            :two_cycle_probability => 1.0,
+            :three_cycle_probability => 0.0,
+            :four_cycle_probability => 0.0,
+            :first_cycle_two_zone_probability => two_zone,
+            :first_cycle_preformed_test_count => 2.0,
+            :first_cycle_preformed_elongation_probability => 1.0,
+            :first_cycle_preformed_distribution_shift => 0.0,
+            :nondifferentiation_trial_count => 0.0,
+            :nondifferentiation_probability => 0.5,
+            :nondifferentiation_shift => 3.0,
+            :differentiation_state_count => 1.0,
+            :differentiation_state_1_frequency => 1.0,
+            :differentiation_state_1_physiological_age => 0.0,
+            :initial_organ_length => 0.1,
+            :initial_organ_diameter => 0.01,
+        )
+        lines = String[
+            "#AMAPSIM parameter file Version 2",
+            "Deterministic botanical model",
+            "10",
+            "1",
+            "0",
+            "0.25",
+            "1",
+            "0.1",
+        ]
+        append!(
+            lines,
+            parameter_line(spec, overrides) for spec in AMAPSim.LEGACY_AXIS_SPECS
+        )
+        push!(lines, "Synthetic lateral production")
+        append!(
+            lines,
+            parameter_line(spec, overrides) for
+            spec in AMAPSim.LEGACY_LATERAL_GLOBAL_SPECS
+        )
+        push!(lines, "0 0 0 0")
+        for _ in 1:AMAPSim.LEGACY_ZONE_COUNT
+            append!(
+                lines,
+                parameter_line(spec, overrides) for spec in AMAPSim.LEGACY_ZONE_SPECS
+            )
+        end
+        return read_parameters(
+            IOBuffer(join(lines, '\n') * '\n');
+            source="botanical-test.fpa",
+        )
+    end
+end
+
 @testitem "ArchitectureDevelopment has an explicit direct model contract" begin
     using PlantSimEngine
 
@@ -329,4 +398,82 @@ end
     @test status.development_time == 0.0
     @test status.processed_events == 0
     @test peek_event(queue).id == id
+end
+
+@testitem "Apical events grow a deterministic unbranched MTG" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=42,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    @test plant.status.random_seed == UInt64(42)
+    @test length(plant.status.bud_states) == 1
+    @test peek_event(plant.status.event_queue).process == :apical_growth
+    @test peek_event(plant.status.event_queue).time == 0.5
+
+    run!(model; outputs=:none)
+
+    @test plant.status.development_time == 1.0
+    @test plant.status.processed_events == 2
+    @test length(plant.status.event_trace) == 2
+    @test getfield.(plant.status.event_trace, :time) == [0.5, 1.0]
+    @test getfield.(plant.status.event_trace, :realized) == [true, true]
+    @test getfield.(plant.status.event_trace, :growth_unit_ended) == [false, true]
+    @test peek_event(plant.status.event_queue).time == 1.5
+
+    nodes = traverse(topology.scene, identity)
+    @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
+    @test count(node -> symbol(node) == :GrowthCycle, nodes) == 2
+    @test count(node -> symbol(node) == :Zone, nodes) == 2
+    @test count(node -> symbol(node) == :TestSite, nodes) == 3
+    @test count(node -> symbol(node) == :Internode, nodes) == 3
+    @test length(model_objects(model; scale=:Internode)) == 3
+
+    bud = only(node for node in nodes if symbol(node) == :Bud)
+    @test parent(bud)[:GrowthUnitTestIndex] == 2
+    new_internodes = filter(
+        node -> symbol(node) == :Internode && node !== topology.internode,
+        nodes,
+    )
+    @test getindex.(new_internodes, :Length) == [0.1, 0.1]
+    @test all(node -> node[:Width] == 0.01, new_internodes)
+
+    state = only(values(plant.status.bud_states))
+    @test state isa ApicalBudState{Float64}
+    @test state.growth_unit_index == 1
+    @test state.growth_unit_node_id == 0
+end
+
+@testitem "Unsupported neoformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin
+    using Random: rand
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(two_zone=1.0)
+    topology = build_initial_topology()
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=7,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+    before_signature = topology_signature(topology.scene)
+    before_event = peek_event(plant.status.event_queue)
+    next_random = rand(copy(plant.status.rng))
+
+    @test_throws ArgumentError run!(model; outputs=:none)
+    @test topology_signature(topology.scene) == before_signature
+    @test peek_event(plant.status.event_queue).id == before_event.id
+    @test isempty(plant.status.event_trace)
+    @test plant.status.processed_events == 0
+    @test plant.status.development_time == 0.0
+    @test rand(copy(plant.status.rng)) == next_random
 end

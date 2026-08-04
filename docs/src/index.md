@@ -9,9 +9,10 @@ individual growing buds. It is being implemented on PlantSimEngine,
 MultiScaleTreeGraph, and PlantGeom while retaining a tested compatibility
 boundary with the historical AMAPSim simulator.
 
-The current implementation provides the parameter layer: explicit legacy
-interpolation semantics, a complete version-2 `.fpa` parser, named parameter
-groups, source-aware validation errors, and a lossless legacy-index view.
+The current implementation provides the parameter layer and the first
+development-kernel infrastructure: explicit legacy interpolation semantics, a
+complete version-2 `.fpa` parser, standard stochastic laws with explicit random
+streams, and a stable bud-event queue.
 
 ```@example overview
 using AMAPSim
@@ -25,5 +26,6 @@ curve = ParameterCurve(
 valueat(curve, 7)
 ```
 
-See [Parameters and legacy files](@ref parameters) for the file API and the exact
-normalization rules.
+See [Parameters and legacy files](@ref parameters) for the file API and exact
+normalization rules, and [Sampling and bud events](@ref stochastic-events) for
+the stochastic and scheduling contracts.

@@ -118,3 +118,101 @@ function snapshot_table(
     end
     return Tables.rowtable(rows)
 end
+
+function _summary_plants(topology::AMAPSimTopology)
+    return [topology.plant]
+end
+
+function _summary_plants(scope::Node)
+    plants = filter(traverse(scope, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.plant
+    end
+    if isempty(plants)
+        containing_plant = _snapshot_plant(scope)
+        isnothing(containing_plant) || push!(plants, containing_plant)
+    end
+    sort!(plants; by=node_id)
+    return plants
+end
+
+function _summary_total_length(nodes)
+    total = 0.0
+    for node in nodes
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        length_value = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :Length,
+            nothing,
+        )
+        isnothing(length_value) && continue
+        length_value isa Real && isfinite(length_value) || throw(ArgumentError(
+            "internode Length must be a finite real number for plant summaries",
+        ))
+        length_value >= 0 || throw(DomainError(
+            length_value,
+            "internode Length cannot be negative for plant summaries",
+        ))
+        total += Float64(length_value)
+    end
+    return total
+end
+
+"""
+    summary_table(source)
+
+Return one deterministic Tables.jl-compatible summary row per plant in
+`source`. Rows report the plant and stage identifiers, total node count,
+botanical hierarchy counts, axis-state counts, and the sum of realized
+internode `Length` attributes. The summary is structural and deliberately does
+not assign a public meaning to AMAPSim development time.
+"""
+function summary_table(source::Union{AMAPSimTopology,Node})
+    rows = map(_summary_plants(source)) do plant
+        nodes = collect(traverse(plant, identity))
+        axes = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.axis, nodes)
+        axis_states = map(axes) do axis
+            get(MultiScaleTreeGraph.node_attributes(axis), :State, nothing)
+        end
+        state_count(state) = count(==(state), axis_states)
+        known_state_count = sum(state_count, ("active", "ended", "dead", "pruned"))
+        plant_attributes = MultiScaleTreeGraph.node_attributes(plant)
+        (
+            plant_id=node_id(plant),
+            plant_index=index(plant),
+            stage=get(plant_attributes, :Stage, nothing),
+            node_count=length(nodes),
+            axis_count=length(axes),
+            active_axis_count=state_count("active"),
+            ended_axis_count=state_count("ended"),
+            dead_axis_count=state_count("dead"),
+            pruned_axis_count=state_count("pruned"),
+            other_axis_state_count=length(axes) - known_state_count,
+            annual_shoot_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.annual_shoot,
+                nodes,
+            ),
+            growth_unit_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit,
+                nodes,
+            ),
+            growth_cycle_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_cycle,
+                nodes,
+            ),
+            test_site_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site,
+                nodes,
+            ),
+            internode_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.internode,
+                nodes,
+            ),
+            bud_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.bud,
+                nodes,
+            ),
+            total_internode_length=_summary_total_length(nodes),
+        )
+    end
+    return Tables.rowtable(rows)
+end

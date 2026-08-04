@@ -55,6 +55,45 @@
     @test second_internode_row.attr_CustomMeasurement === nothing
 end
 
+@testitem "Plant summaries report fixed structural and state metrics" begin
+    using MultiScaleTreeGraph: node_id
+    using Tables
+
+    first_topology = build_initial_topology(
+        plant_index=1,
+        stage=4,
+        internode_length=1.25,
+        internode_width=0.2,
+    )
+    second_topology = add_initial_plant!(
+        first_topology.scene;
+        plant_index=2,
+        stage=7,
+        internode_length=0.75,
+        internode_width=0.1,
+    )
+    first_topology.axis[:State] = "dead"
+
+    rows = summary_table(first_topology.scene)
+    @test Tables.istable(rows)
+    @test getfield.(rows, :plant_index) == [1, 2]
+    @test getfield.(rows, :stage) == [4, 7]
+    @test getfield.(rows, :axis_count) == [1, 1]
+    @test getfield.(rows, :internode_count) == [1, 1]
+    @test getfield.(rows, :bud_count) == [1, 1]
+    @test getfield.(rows, :dead_axis_count) == [1, 0]
+    @test getfield.(rows, :active_axis_count) == [0, 1]
+    @test getfield.(rows, :other_axis_state_count) == [0, 0]
+    @test getfield.(rows, :total_internode_length) == [1.25, 0.75]
+
+    containing = summary_table(second_topology.internode)
+    @test length(containing) == 1
+    @test only(containing).plant_id == node_id(second_topology.plant)
+
+    second_topology.internode[:Length] = NaN
+    @test_throws ArgumentError summary_table(second_topology)
+end
+
 @testitem "Snapshot geometry inclusion is explicit" begin
     using MultiScaleTreeGraph: node_id
     using PlantGeom

@@ -53,3 +53,18 @@ selected MTG scope. In-memory geometry objects are excluded by default because
 they are large and unsuitable for most tabular serializers; opt in with
 `include_geometry=true`. The result remains an ordinary Tables.jl row table,
 so AMAPSim does not impose DataFrames, CSV, Arrow, or database dependencies.
+
+## Plant summaries
+
+[`summary_table`](@ref) emits one fixed-schema row per plant. It reports stage,
+node and hierarchy counts, axis counts by state, and total realized internode
+length:
+
+```julia
+summaries = summary_table(topology)
+```
+
+Rows are ordered by stable plant node ID and remain self-identifying through
+`plant_id` and `plant_index`. The summary is intentionally structural: it does
+not expose a public development-time unit while the time and stage mapping is
+still deferred.

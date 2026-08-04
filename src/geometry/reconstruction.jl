@@ -130,7 +130,42 @@ function _internode_extrusion_prototype(
     )
 end
 
-function _build_geometry_view(scope, internode_sides::Int, cap_ends::Bool)
+function _sympodial_direction_sign!(attributes, rng, policy)
+    get(attributes, :SympodialTransition, false) === true || return nothing
+    get(attributes, :SympodialPlanar, false) === true || return nothing
+
+    angle = get(attributes, :SympodialAngle, nothing)
+    angle isa Real && isfinite(angle) || throw(ArgumentError(
+        "a planar sympodial boundary must have a finite real SympodialAngle",
+    ))
+    direction_sign = get(attributes, :SympodialDirectionSign, nothing)
+    if direction_sign === nothing
+        direction_sign = sample_sympodial_direction_sign(rng; policy)
+    end
+    direction_sign isa Real && isfinite(direction_sign) || throw(ArgumentError(
+        "SympodialDirectionSign must be either -1 or 1",
+    ))
+    direction_sign in (-1, 1) || throw(DomainError(
+        direction_sign,
+        "SympodialDirectionSign must be either -1 or 1",
+    ))
+
+    existing_z = get(attributes, :ZEuler, 0.0)
+    existing_z isa Real && isfinite(existing_z) || throw(ArgumentError(
+        "internode ZEuler must be a finite real number",
+    ))
+    attributes[:SympodialDirectionSign] = Int(direction_sign)
+    attributes[:ZEuler] = Float64(existing_z) + Int(direction_sign) * Float64(angle)
+    return nothing
+end
+
+function _build_geometry_view(
+    scope,
+    internode_sides::Int,
+    cap_ends::Bool,
+    rng::AbstractRNG,
+    policy::AbstractSamplingPolicy,
+)
     view = Node(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
         (Schema="AMAPSim.jl geometry view",),
@@ -157,6 +192,11 @@ function _build_geometry_view(scope, internode_sides::Int, cap_ends::Bool)
             previous_width = nothing
             for (position, source_internode) in enumerate(source_internodes)
                 attributes = _geometry_attribute_copy(source_internode)
+                _sympodial_direction_sign!(
+                    attributes,
+                    rng,
+                    policy,
+                )
                 current_width = _geometry_width(source_internode)
                 base_width = isnothing(previous_width) ? current_width : previous_width
                 base_ratio = iszero(current_width) ? 1.0 : base_width / current_width
@@ -250,7 +290,8 @@ function _build_geometry_view(scope, internode_sides::Int, cap_ends::Bool)
 end
 
 """
-    build_geometry!(plant; internode_sides=8, cap_ends=false)
+    build_geometry!(plant; internode_sides=8, cap_ends=false,
+                    rng=Xoshiro(0), policy=StandardSampling())
 
 Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
 The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
@@ -258,15 +299,19 @@ creates a temporary organ-only MTG view, delegates placement and procedural
 tube construction to PlantGeom, then copies the resulting geometry objects
 back to the corresponding source internodes.
 
-The current validated slice uses straight axes between insertion boundaries.
-It applies length, top and basal diameter, branch insertion angle, and
-phyllotaxy in radians. Sympodial direction, bending, and the remaining legacy
-insertion modes are retained as attributes but are not yet applied.
+The current validated slice applies length, top and basal diameter, branch
+insertion angle, phyllotaxy, and planar sympodial deviation in radians. Pass a
+dedicated `rng` to control the equiprobable sympodial direction signs; sampled
+signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
+Spatial sympody, bending, and the remaining legacy insertion modes are retained
+as attributes but are not yet applied.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
     internode_sides::Integer=8,
     cap_ends::Bool=false,
+    rng::AbstractRNG=Xoshiro(0),
+    policy::AbstractSamplingPolicy=StandardSampling(),
 )
     internode_sides >= 3 || throw(DomainError(
         internode_sides,
@@ -280,6 +325,8 @@ function build_geometry!(
         scope,
         Int(internode_sides),
         cap_ends,
+        rng,
+        policy,
     )
     for (view_internode, source_internode) in source_by_view
         geometry = get(
@@ -292,6 +339,14 @@ function build_geometry!(
         ))
         source_internode[:geometry] = geometry
         source_internode[:BaseDiameterRatio] = view_internode[:BaseDiameterRatio]
+        direction_sign = get(
+            MultiScaleTreeGraph.node_attributes(view_internode),
+            :SympodialDirectionSign,
+            nothing,
+        )
+        if !isnothing(direction_sign)
+            source_internode[:SympodialDirectionSign] = direction_sign
+        end
     end
     !isempty(source_by_view) && PlantGeom.bump_scene_version!(scope)
     return plant

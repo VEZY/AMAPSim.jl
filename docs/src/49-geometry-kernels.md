@@ -65,10 +65,12 @@ its flag otherwise. An applicable boundary stores `SympodialBoundary`,
 
 [`sympodial_angle`](@ref) matures the signed deviation from its initial to its
 final value using the internode's `IndexFromTheoreticalEnd`. The resulting
-`SympodialAngle` is updated with the other whole-axis geometry attributes. This
-checkpoint records every input required by the later orientation transform;
-choosing and persisting the actual deviation direction remains part of the
-remaining orientation work.
+`SympodialAngle` is updated with the other whole-axis geometry attributes.
+During reconstruction, [`sample_sympodial_direction_sign`](@ref) uses the
+separate geometry RNG for the historical equiprobable direction choice.
+Planar transitions persist that choice as `SympodialDirectionSign` and rotate
+around the inherited transverse axis, so successive segments keep the same
+deviation plane without consuming the bud-development RNG.
 
 ## PlantGeom reconstruction
 
@@ -98,8 +100,8 @@ internode. Phyllotaxy and insertion are applied only to the first internode of
 the lateral axis, so later successor segments inherit the frame without
 compounding the angle.
 
-This first reconstruction checkpoint deliberately keeps axes straight between
-insertion boundaries. Sympodial direction, bending, geometric randomness, and
-the remaining historical insertion modes are still pending. The generated
-geometry is already consumable by PlantGeom's optional Makie extension; neither
-AMAPSim nor this reconstruction function loads Makie.
+This reconstruction currently supports straight segments, branch insertion,
+and planar sympodial direction. Spatial sympodial direction, bending, other
+geometric randomness, and the remaining historical insertion modes are still
+pending. The generated geometry is already consumable by PlantGeom's optional
+Makie extension; neither AMAPSim nor this reconstruction function loads Makie.

@@ -154,6 +154,21 @@ function sample_sympodial_transition(
 end
 
 """
+    sample_sympodial_direction_sign(rng; policy=StandardSampling())
+
+Sample the source's equiprobable direction sign for one realized sympodial
+deviation. The geometry stream is intentionally supplied separately from the
+bud-development stream. The result is either `-1` or `1` and consumes exactly
+one Bernoulli trial.
+"""
+function sample_sympodial_direction_sign(
+    rng::AbstractRNG;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    return sample_bernoulli(rng, 0.5; policy) ? -1 : 1
+end
+
+"""
     sympodial_angle(geometry, reference_age, index_from_theoretical_end)
 
 Compute the signed sympodial deviation angle at a unit boundary. The angle

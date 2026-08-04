@@ -145,6 +145,9 @@ end
     @test sample_sympodial_transition(StableRNG(93), -0.5).planar === true
     @test_throws DomainError sample_sympodial_transition(StableRNG(94), 1.01)
     @test_throws ArgumentError sample_sympodial_transition(StableRNG(95), NaN)
+    @test sample_sympodial_direction_sign(StableRNG(96)) in (-1, 1)
+    @test sample_sympodial_direction_sign(StableRNG(96)) ==
+          sample_sympodial_direction_sign(StableRNG(96))
 
     curve(value) = ParameterCurve([0.0], [value])
     geometry = ParameterGroup((;

@@ -328,6 +328,95 @@ end
     )
 end
 
+@testitem "Delayed semi-Markov branching tracks three-state residence" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    function branching(;
+        initial_0=0.0,
+        initial_1=1.0,
+        type_1_to_0=1.0,
+        type_1_minimum=1.0,
+    )
+        return ParameterGroup((;
+            delayed_initial_state_0_probability=surface(initial_0),
+            delayed_initial_state_1_probability=surface(initial_1),
+            delayed_state_0_to_1_probability=surface(1.0),
+            delayed_state_1_to_0_probability=surface(type_1_to_0),
+            delayed_state_2_to_0_probability=surface(1.0),
+            delayed_state_0_residence_trial_count=surface(0.0),
+            delayed_state_0_stay_probability=surface(1.0),
+            delayed_state_0_minimum_residence=surface(0.0),
+            delayed_state_1_residence_trial_count=surface(0.0),
+            delayed_state_1_stay_probability=surface(1.0),
+            delayed_state_1_minimum_residence=surface(type_1_minimum),
+            delayed_state_2_residence_trial_count=surface(0.0),
+            delayed_state_2_stay_probability=surface(1.0),
+            delayed_state_2_minimum_residence=surface(0.0),
+        ))
+    end
+
+    rng = StableRNG(81)
+    first_state = advance_delayed_semimarkov_state(
+        rng,
+        branching(),
+        0.0,
+        0,
+    )
+    @test first_state.state_probabilities == (0.0, 1.0, 0.0)
+    @test first_state.current_state == DelayedType1
+    @test first_state.emitted_branch === true
+    @test first_state.next_state == DelayedSemiMarkovState(DelayedType1, 1)
+    @test rand(rng) == rand(StableRNG(81))
+
+    second_state = advance_delayed_semimarkov_state(
+        StableRNG(1),
+        branching(),
+        0.0,
+        1,
+        first_state.next_state,
+    )
+    @test second_state.current_state == DelayedType1
+    @test second_state.emitted_branch === true
+    @test second_state.next_state.remaining_positions == 0
+
+    third_state = advance_delayed_semimarkov_state(
+        StableRNG(1),
+        branching(),
+        0.0,
+        2,
+        second_state.next_state,
+    )
+    @test third_state.state_probabilities == (1.0, 0.0, 0.0)
+    @test third_state.current_state == DelayedUnbranched
+    @test third_state.emitted_branch === false
+
+    capped_curve = ParameterCurve([0.0, 2.0], [1.0, 1.0])
+    capped_branching = ParameterGroup(merge(
+        branching(type_1_minimum=10.0).values,
+        (delayed_state_1_stay_probability=ParameterSurface(
+            [0.0],
+            AMAPSim.AbstractParameterCurve{Float64}[capped_curve],
+        ),),
+    ))
+    capped = advance_delayed_semimarkov_state(
+        StableRNG(1),
+        capped_branching,
+        0.0,
+        0,
+    )
+    @test capped.current_state == DelayedType1
+    @test capped.next_state.remaining_positions == 1
+
+    @test_throws ArgumentError DelayedSemiMarkovState(nothing, 1)
+    @test_throws DomainError DelayedSemiMarkovState(DelayedType1, -1)
+end
+
 @testitem "Immediate production windows retain legacy position offsets" begin
     curve(value) = ParameterCurve([0.0], [value])
     global_parameters(direction) = ParameterGroup((;

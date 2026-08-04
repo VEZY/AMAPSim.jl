@@ -59,6 +59,12 @@ type-2 jump, variation, and rhythm surfaces. It preserves absolute negative
 jumps, the zero-jump reference-axis-progression rule, fallback to the bearer's
 post-growth-unit vigor, and the source's `99999` inhibited-age sentinel.
 
+[`advance_delayed_semimarkov_state`](@ref) implements the alternative
+three-state process with explicit residence stock. On expiry it samples the
+source transition row, selects the new state's shifted residence law, caps the
+stock at the next positional stay-probability control point, and reports
+whether the current position actually emits a type-1 or type-2 branch.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

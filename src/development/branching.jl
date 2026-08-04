@@ -30,6 +30,35 @@ struct DelayedBranchInitialization
     absolute_jump::Bool
 end
 
+"""Current state and remaining stock for delayed semi-Markov branching."""
+struct DelayedSemiMarkovState
+    state::Union{Nothing,DelayedBranchState}
+    remaining_positions::Int
+
+    function DelayedSemiMarkovState(
+        state::Union{Nothing,DelayedBranchState}=nothing,
+        remaining_positions::Integer=0,
+    )
+        0 <= remaining_positions <= typemax(Int) || throw(DomainError(
+            remaining_positions,
+            "delayed semi-Markov residence stock must be non-negative and fit in Int",
+        ))
+        isnothing(state) && !iszero(remaining_positions) && throw(ArgumentError(
+            "an uninitialized delayed semi-Markov state cannot have residence stock",
+        ))
+        return new(state, Int(remaining_positions))
+    end
+end
+
+"""One emitted state and updated residence stock from the delayed process."""
+struct DelayedSemiMarkovTransition
+    previous_state::DelayedSemiMarkovState
+    state_probabilities::NTuple{3,Float64}
+    current_state::DelayedBranchState
+    emitted_branch::Bool
+    next_state::DelayedSemiMarkovState
+end
+
 """Current state and remaining stock for immediate semi-Markov branching."""
 struct ImmediateSemiMarkovState
     branched::Union{Nothing,Bool}
@@ -372,6 +401,166 @@ sample_delayed_markov_state(
     reference_age,
     position,
     previous_state;
+    kwargs...,
+)
+
+function _delayed_semimarkov_transition_probabilities(
+    branching,
+    reference_age,
+    position,
+    previous_state,
+)
+    if isnothing(previous_state)
+        return _delayed_probability_triplet(
+            valueat(
+                branching.delayed_initial_state_0_probability,
+                reference_age,
+                position,
+            ),
+            valueat(
+                branching.delayed_initial_state_1_probability,
+                reference_age,
+                position,
+            ),
+        )
+    elseif previous_state == DelayedUnbranched
+        to_type_1 = _validate_probability(valueat(
+            branching.delayed_state_0_to_1_probability,
+            reference_age,
+            position,
+        ))
+        return (0.0, Float64(to_type_1), Float64(1 - to_type_1))
+    elseif previous_state == DelayedType1
+        to_zero = _validate_probability(valueat(
+            branching.delayed_state_1_to_0_probability,
+            reference_age,
+            position,
+        ))
+        return (Float64(to_zero), 0.0, Float64(1 - to_zero))
+    else
+        to_zero = _validate_probability(valueat(
+            branching.delayed_state_2_to_0_probability,
+            reference_age,
+            position,
+        ))
+        return (Float64(to_zero), Float64(1 - to_zero), 0.0)
+    end
+end
+
+function _delayed_residence_parameters(branching, state)
+    state == DelayedUnbranched && return (
+        branching.delayed_state_0_residence_trial_count,
+        branching.delayed_state_0_stay_probability,
+        branching.delayed_state_0_minimum_residence,
+    )
+    state == DelayedType1 && return (
+        branching.delayed_state_1_residence_trial_count,
+        branching.delayed_state_1_stay_probability,
+        branching.delayed_state_1_minimum_residence,
+    )
+    return (
+        branching.delayed_state_2_residence_trial_count,
+        branching.delayed_state_2_stay_probability,
+        branching.delayed_state_2_minimum_residence,
+    )
+end
+
+"""
+    advance_delayed_semimarkov_state(
+        rng, branching, reference_age, position,
+        state=DelayedSemiMarkovState(); policy=StandardSampling(),
+    )
+
+Advance the delayed three-state semi-Markov process by one bearer position.
+When residence expires, the next state is sampled from the source transition
+row, its shifted residence law is sampled and capped at the next stay-
+probability control point, and the current position consumes one stock unit.
+"""
+function advance_delayed_semimarkov_state(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    reference_age::Real,
+    position::Real,
+    state::DelayedSemiMarkovState=DelayedSemiMarkovState();
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(reference_age) || throw(ArgumentError("reference age must be finite"))
+    isfinite(position) || throw(ArgumentError("branching position must be finite"))
+    current_state = state.state
+    stock = state.remaining_positions
+    probabilities = if stock <= 0
+        transition_probabilities = _delayed_semimarkov_transition_probabilities(
+            branching,
+            reference_age,
+            position,
+            current_state,
+        )
+        sampled_index = sample_categorical(
+            rng,
+            collect(transition_probabilities);
+            policy,
+        )
+        current_state = DelayedBranchState(sampled_index - 1)
+        trial_parameter, stay_parameter, minimum_parameter =
+            _delayed_residence_parameters(branching, current_state)
+        stay_probability = _validate_probability(valueat(
+            stay_parameter,
+            reference_age,
+            position,
+        ))
+        stock = sample_shifted_count(
+            rng,
+            valueat(trial_parameter, reference_age, position),
+            1 - stay_probability,
+            valueat(minimum_parameter, reference_age, position);
+            policy,
+        )
+        stock == -1 && (stock = 999_999)
+        stock = Base.Checked.checked_add(stock, 1)
+        next_control = _next_surface_control_position(
+            stay_parameter,
+            reference_age,
+            position,
+        )
+        gap = _truncate_parameter_integer(
+            next_control - position,
+            "delayed semi-Markov control-point gap",
+        )
+        gap >= 0 || throw(DomainError(
+            gap,
+            "delayed semi-Markov control-point gap cannot be negative",
+        ))
+        stock = min(stock, gap)
+        transition_probabilities
+    else
+        current_state_index = Int(current_state::DelayedBranchState) + 1
+        ntuple(index -> index == current_state_index ? 1.0 : 0.0, 3)
+    end
+    emitted_branch = current_state != DelayedUnbranched && stock > 0
+    next_stock = max(Base.Checked.checked_sub(stock, 1), 0)
+    next_state = DelayedSemiMarkovState(current_state, next_stock)
+    return DelayedSemiMarkovTransition(
+        state,
+        probabilities,
+        current_state,
+        emitted_branch,
+        next_state,
+    )
+end
+
+advance_delayed_semimarkov_state(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    reference_age::Real,
+    position::Real,
+    state::DelayedSemiMarkovState=DelayedSemiMarkovState();
+    kwargs...,
+) = advance_delayed_semimarkov_state(
+    rng,
+    zone.branching,
+    reference_age,
+    position,
+    state;
     kwargs...,
 )
 

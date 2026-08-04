@@ -355,6 +355,81 @@ end
     @test reset.branched === true
 end
 
+@testitem "Traumatic semi-Markov branching preserves the source stock behavior" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(positions, values) = ParameterCurve(positions, values)
+    surface(positions, values) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(positions, values)],
+    )
+    constant(value) = surface([0.0], [value])
+    branching(; unbranched_stay=0.5, branched_stay=0.5, unbranched_minimum=8.0,
+        branched_minimum=2.0) = ParameterGroup((;
+        traumatic_unbranched_state_probability=constant(unbranched_stay),
+        traumatic_branched_state_probability=constant(branched_stay),
+        traumatic_unbranched_residence_trial_count=constant(5.0),
+        traumatic_unbranched_minimum_residence=constant(unbranched_minimum),
+        traumatic_branched_residence_trial_count=constant(0.0),
+        traumatic_branched_minimum_residence=constant(branched_minimum),
+    ))
+
+    rng = StableRNG(107)
+    initial = advance_traumatic_semimarkov_state(
+        rng,
+        branching(),
+        0.0,
+        0,
+    )
+    @test initial.previous_state == TraumaticSemiMarkovState()
+    @test initial.current_branched === true
+    @test initial.emitted_branch === true
+    @test initial.next_state == TraumaticSemiMarkovState(true, 0)
+    @test rand(rng) == rand(StableRNG(107))
+
+    unbranched = advance_traumatic_semimarkov_state(
+        StableRNG(1),
+        branching(branched_minimum=2.0),
+        0.0,
+        0,
+        initial.next_state,
+    )
+    @test unbranched.current_branched === false
+    @test unbranched.emitted_branch === false
+    @test unbranched.next_state == TraumaticSemiMarkovState(false, 2)
+
+    continuing = advance_traumatic_semimarkov_state(
+        StableRNG(2),
+        branching(),
+        0.0,
+        0,
+        unbranched.next_state,
+    )
+    @test continuing.current_branched === false
+    @test continuing.next_state == TraumaticSemiMarkovState(false, 1)
+
+    capped_branching = ParameterGroup((;
+        traumatic_unbranched_state_probability=surface([0.0, 1.0], [0.5, 0.5]),
+        traumatic_branched_state_probability=constant(0.5),
+        traumatic_unbranched_residence_trial_count=constant(5.0),
+        traumatic_unbranched_minimum_residence=constant(8.0),
+        traumatic_branched_residence_trial_count=constant(0.0),
+        traumatic_branched_minimum_residence=constant(2.0),
+    ))
+    capped = advance_traumatic_semimarkov_state(
+        StableRNG(3),
+        capped_branching,
+        0.0,
+        0,
+    )
+    @test capped.current_branched === true
+    @test capped.next_state.remaining_positions == 0
+
+    @test_throws ArgumentError TraumaticSemiMarkovState(nothing, 1)
+    @test_throws DomainError TraumaticSemiMarkovState(true, -1)
+end
+
 @testitem "Cycle-delayed branch initialization uses its dedicated vigor law" begin
     using StableRNGs: StableRNG
 

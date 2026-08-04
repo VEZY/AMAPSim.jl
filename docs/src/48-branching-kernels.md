@@ -100,6 +100,13 @@ positional initial-probability reset as the other two-state Markov processes.
 Scanning the current growth unit and placing children at the source event time
 remain orchestration steps.
 
+[`advance_traumatic_semimarkov_state`](@ref) implements the alternative
+two-state residence process. The pinned source stores a newly sampled branched
+residence in a different member array, leaving the local traumatic stock equal
+to one position. AMAPSim.jl preserves this observable behavior explicitly,
+while unbranched residence and both control-point caps follow their configured
+surfaces normally.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

@@ -113,6 +113,34 @@ struct ImmediateSemiMarkovState
     end
 end
 
+"""Current state and remaining stock for traumatic semi-Markov branching."""
+struct TraumaticSemiMarkovState
+    branched::Union{Nothing,Bool}
+    remaining_positions::Int
+
+    function TraumaticSemiMarkovState(
+        branched::Union{Nothing,Bool}=nothing,
+        remaining_positions::Integer=0,
+    )
+        0 <= remaining_positions <= typemax(Int) || throw(DomainError(
+            remaining_positions,
+            "traumatic semi-Markov residence stock must be non-negative and fit in Int",
+        ))
+        isnothing(branched) && !iszero(remaining_positions) && throw(ArgumentError(
+            "an uninitialized traumatic semi-Markov state cannot have residence stock",
+        ))
+        return new(branched, Int(remaining_positions))
+    end
+end
+
+"""One emitted state and updated stock from traumatic semi-Markov branching."""
+struct TraumaticSemiMarkovTransition
+    previous_state::TraumaticSemiMarkovState
+    current_branched::Bool
+    emitted_branch::Bool
+    next_state::TraumaticSemiMarkovState
+end
+
 function _surface_control_curves(surface::ParameterSurface, reference_age::Real)
     ages = surface.physiological_ages
     reference_age <= first(ages) && return (first(surface.curves),)
@@ -231,6 +259,96 @@ advance_immediate_semimarkov_state(
     state::ImmediateSemiMarkovState=ImmediateSemiMarkovState();
     kwargs...,
 ) = advance_immediate_semimarkov_state(
+    rng,
+    zone.branching,
+    reference_age,
+    position,
+    state;
+    kwargs...,
+)
+
+"""
+    advance_traumatic_semimarkov_state(
+        rng, branching, reference_age, position,
+        state=TraumaticSemiMarkovState(); policy=StandardSampling(),
+    )
+
+Advance the source traumatic semi-Markov state by one bearer position. Expired
+states alternate. The unbranched residence uses the source's sampled shifted
+law. The source assigns the sampled branched residence to a different member
+array, leaving the local scan stock equal to one; this observable one-position
+branched residence is deliberately preserved. Both states remain capped at the
+next control point of their corresponding stay-probability surface.
+"""
+function advance_traumatic_semimarkov_state(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    reference_age::Real,
+    position::Real,
+    state::TraumaticSemiMarkovState=TraumaticSemiMarkovState();
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(reference_age) || throw(ArgumentError("reference age must be finite"))
+    isfinite(position) || throw(ArgumentError("branching position must be finite"))
+    branched = state.branched
+    stock = state.remaining_positions
+    if stock <= 0
+        branched = isnothing(branched) || !branched
+        if branched
+            stay_parameter = branching.traumatic_unbranched_state_probability
+            stock = 1
+        else
+            trial_parameter = branching.traumatic_branched_residence_trial_count
+            stay_parameter = branching.traumatic_branched_state_probability
+            minimum_parameter = branching.traumatic_branched_minimum_residence
+            stay_probability = valueat(
+                stay_parameter,
+                reference_age,
+                position,
+            )
+            stock = sample_shifted_count(
+                rng,
+                valueat(trial_parameter, reference_age, position),
+                1 - stay_probability,
+                valueat(minimum_parameter, reference_age, position);
+                policy=policy,
+            )
+            stock == -1 && (stock = 999_999)
+            stock = Base.Checked.checked_add(stock, 1)
+        end
+        next_control = _next_surface_control_position(
+            stay_parameter,
+            reference_age,
+            position,
+        )
+        gap = _truncate_parameter_integer(
+            next_control - position,
+            "traumatic semi-Markov control-point gap",
+        )
+        gap >= 0 || throw(DomainError(
+            gap,
+            "traumatic semi-Markov control-point gap cannot be negative",
+        ))
+        stock = min(stock, gap)
+    end
+    emitted_branch = branched && stock > 0
+    next_stock = max(Base.Checked.checked_sub(stock, 1), 0)
+    return TraumaticSemiMarkovTransition(
+        state,
+        branched,
+        emitted_branch,
+        TraumaticSemiMarkovState(branched, next_stock),
+    )
+end
+
+advance_traumatic_semimarkov_state(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    reference_age::Real,
+    position::Real,
+    state::TraumaticSemiMarkovState=TraumaticSemiMarkovState();
+    kwargs...,
+) = advance_traumatic_semimarkov_state(
     rng,
     zone.branching,
     reference_age,

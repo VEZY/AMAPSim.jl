@@ -96,7 +96,10 @@ ends. It scans realized bearer sites in the configured basal or apical order,
 does not overwrite sites that already produced an immediate branch, applies
 the delayed type-specific vigor and rhythm laws, and creates and schedules the
 resulting child whorls through the same PlantSimEngine lifecycle. Delayed
-semi-Markov, cycle-delayed, traumatic, and reiterative modes remain.
+semi-Markov uses the same scan and carries its state-specific residence stock
+between positions within that scan. Only its final categorical state persists
+to a later growth unit, matching the local stock used by the reference.
+Cycle-delayed, traumatic, and reiterative modes remain.
 
 Several plants can share the same scene while retaining independent queues and
 increments:

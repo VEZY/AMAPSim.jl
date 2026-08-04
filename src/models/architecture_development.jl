@@ -1026,7 +1026,7 @@ function _delayed_branching_state_label(state::DelayedBranchState)
     return "delayed_type_2"
 end
 
-function _plan_delayed_markov_branches!(
+function _plan_delayed_branches!(
     state::ApicalBudState{T},
     rng,
     parameters,
@@ -1056,9 +1056,6 @@ function _plan_delayed_markov_branches!(
             plan.reference_age,
         ))
         iszero(occurrence_probability) && continue
-        lateral.branching_models[1] == MarkovModel || throw(ArgumentError(
-            "delayed semi-Markov branching is not implemented yet for lateral production $lateral_index",
-        ))
         nature = _truncate_parameter_integer(
             valueat(global_parameters.nature, plan.reference_age),
             "lateral axis nature",
@@ -1097,6 +1094,7 @@ function _plan_delayed_markov_branches!(
         else
             state.delayed_markov_states[lateral_index]
         end
+        semi_markov_state = DelayedSemiMarkovState(previous_state, 0)
         start_position = valueat(
             global_parameters.production_start,
             plan.reference_age,
@@ -1116,9 +1114,11 @@ function _plan_delayed_markov_branches!(
             )
             if basal_position < start_position
                 previous_state = nothing
+                semi_markov_state = DelayedSemiMarkovState()
                 continue
             elseif basal_position > end_position
                 previous_state = DelayedUnbranched
+                semi_markov_state = DelayedSemiMarkovState(previous_state, 0)
                 test_site[:BranchingState] =
                     _delayed_branching_state_label(previous_state)
                 continue
@@ -1135,17 +1135,31 @@ function _plan_delayed_markov_branches!(
                 "lateral production zone index",
             )
             zone = lateral.zones[zone_index]
-            transition = sample_delayed_markov_state(
-                rng,
-                zone,
-                plan.reference_age,
-                position,
-                previous_state,
-            )
-            previous_state = transition.state
+            emitted_branch = if lateral.branching_models[1] == MarkovModel
+                transition = sample_delayed_markov_state(
+                    rng,
+                    zone,
+                    plan.reference_age,
+                    position,
+                    previous_state,
+                )
+                previous_state = transition.state
+                previous_state != DelayedUnbranched
+            else
+                transition = advance_delayed_semimarkov_state(
+                    rng,
+                    zone,
+                    plan.reference_age,
+                    position,
+                    semi_markov_state,
+                )
+                semi_markov_state = transition.next_state
+                previous_state = transition.current_state
+                transition.emitted_branch
+            end
             test_site[:BranchingState] =
                 _delayed_branching_state_label(previous_state)
-            previous_state == DelayedUnbranched && continue
+            emitted_branch || continue
 
             strength_direction = _truncate_parameter_integer(
                 valueat(
@@ -1411,7 +1425,7 @@ function _process_apical_growth_event!(
     delayed_branch_plans = if plan.bud_died
         NamedTuple[]
     else
-        _plan_delayed_markov_branches!(
+        _plan_delayed_branches!(
             candidate_state,
             candidate_rng,
             status.amapsim_parameters,

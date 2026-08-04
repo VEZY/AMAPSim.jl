@@ -115,6 +115,7 @@ end
         immediate_minimum_jump=-2.0,
         immediate_initial_rhythm=1.0,
         immediate_branching_model=0,
+        delayed_branching_model=0,
         delayed_initial_state_0_probability=1.0,
         delayed_initial_state_1_probability=0.0,
         delayed_state_0_stay_probability=1.0,
@@ -123,6 +124,9 @@ end
         delayed_state_1_to_0_probability=0.0,
         delayed_state_2_stay_probability=1.0,
         delayed_state_2_to_0_probability=0.0,
+        delayed_state_0_minimum_residence=0.0,
+        delayed_state_1_minimum_residence=1.0,
+        delayed_state_2_minimum_residence=0.0,
         maximum_branching_order=10.0,
     )
         overrides = Dict{Symbol,Any}(
@@ -204,6 +208,15 @@ end
                 delayed_state_2_stay_probability,
             :delayed_state_2_to_0_probability =>
                 delayed_state_2_to_0_probability,
+            :delayed_state_0_residence_trial_count => 0.0,
+            :delayed_state_0_minimum_residence =>
+                delayed_state_0_minimum_residence,
+            :delayed_state_1_residence_trial_count => 0.0,
+            :delayed_state_1_minimum_residence =>
+                delayed_state_1_minimum_residence,
+            :delayed_state_2_residence_trial_count => 0.0,
+            :delayed_state_2_minimum_residence =>
+                delayed_state_2_minimum_residence,
         )
         lines = String[
             "#AMAPSIM parameter file Version 2",
@@ -225,7 +238,10 @@ end
             parameter_line(spec, overrides) for
             spec in AMAPSim.LEGACY_LATERAL_GLOBAL_SPECS
         )
-        push!(lines, "0 $immediate_branching_model 0 0")
+        push!(
+            lines,
+            "$delayed_branching_model $immediate_branching_model 0 0",
+        )
         for _ in 1:AMAPSim.LEGACY_ZONE_COUNT
             append!(
                 lines,
@@ -899,6 +915,56 @@ end
     events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
     @test getfield.(events, :time) == [1.5, 1.5]
     @test getfield.(events, :legacy_priority) == [21, 21]
+end
+
+@testitem "Delayed semi-Markov residence spans a completed growth-unit scan" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=0.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        delayed_state_1_to_0_probability=1.0,
+        delayed_state_1_minimum_residence=1.0,
+        delayed_branching_model=1,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=83,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :delayed_branch_count) == [0, 2]
+    parent_state = plant.status.bud_states[parent_bud_id]
+    @test only(parent_state.delayed_markov_states) == DelayedType1
+    @test length(plant.status.bud_states) == 3
+    @test length(plant.status.event_queue) == 2
+
+    nodes = traverse(topology.scene, identity)
+    delayed_axes = filter(nodes) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "delayed_type_1"
+    end
+    @test length(delayed_axes) == 2
+    @test sort(getindex.(delayed_axes, :BearerAxisInternodeIndex)) == [1, 2]
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

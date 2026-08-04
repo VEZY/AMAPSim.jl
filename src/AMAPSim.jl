@@ -29,6 +29,7 @@ include("development/kernels.jl")
 include("development/branching.jl")
 include("topology/schema.jl")
 include("models/architecture_development.jl")
+include("outputs/mtg.jl")
 
 export AbstractSamplingPolicy,
     AMAPSIM_MTG_SCALES,
@@ -91,6 +92,7 @@ export AbstractSamplingPolicy,
     peek_event,
     pop_event!,
     read_parameters,
+    read_plant,
     reschedule_event!,
     sample_bernoulli,
     sample_binomial,
@@ -109,6 +111,7 @@ export AbstractSamplingPolicy,
     schedule_event!,
     topology_signature,
     valueat,
+    write_plant,
     write_parameters
 
 end

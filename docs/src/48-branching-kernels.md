@@ -107,6 +107,14 @@ to one position. AMAPSim.jl preserves this observable behavior explicitly,
 while unbranched residence and both control-point caps follow their configured
 surfaces normally.
 
+When a terminal bud dies and a lateral production enables bearing-axis death
+influence, the live model scans the current growth unit before ordinary delayed
+branching. The Markov path creates traumatic children only on unoccupied sites,
+dates them at the parent bud's previous event time, and schedules their first
+events at parent priority plus 11. Ordinary delayed branching can then process
+the remaining unoccupied sites at the death event time, matching the inspected
+source ordering.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

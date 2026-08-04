@@ -110,6 +110,7 @@ end
         axillary_probability=0.0,
         production_end=99.0,
         branching_direction=0.0,
+        bearing_axis_death_influence=0.0,
         immediate_initial_probability=1.0,
         immediate_unbranched_state_probability=1.0,
         immediate_branched_state_probability=1.0,
@@ -125,6 +126,13 @@ end
         cycle_delayed_branched_state_probability=1.0,
         cycle_delayed_minimum_jump=-3.0,
         cycle_delayed_initial_rhythm=1.0,
+        traumatic_initial_probability=0.5,
+        traumatic_unbranched_state_probability=1.0,
+        traumatic_branched_state_probability=1.0,
+        traumatic_minimum_jump=-3.0,
+        traumatic_initial_rhythm=1.0,
+        traumatic_unbranched_minimum_residence=1.0,
+        traumatic_branched_minimum_residence=1.0,
         delayed_initial_state_0_probability=1.0,
         delayed_initial_state_1_probability=0.0,
         delayed_state_0_stay_probability=1.0,
@@ -179,6 +187,7 @@ end
             :production_start => 1.0,
             :production_end => production_end,
             :delayed_branch_counting_direction => branching_direction,
+            :bearing_axis_death_influence => bearing_axis_death_influence,
             :immediate_initial_probability => immediate_initial_probability,
             :immediate_unbranched_state_probability =>
                 immediate_unbranched_state_probability,
@@ -204,6 +213,21 @@ end
                 cycle_delayed_unbranched_state_probability,
             :cycle_delayed_branched_state_probability =>
                 cycle_delayed_branched_state_probability,
+            :traumatic_initial_probability => traumatic_initial_probability,
+            :traumatic_unbranched_state_probability =>
+                traumatic_unbranched_state_probability,
+            :traumatic_branched_state_probability =>
+                traumatic_branched_state_probability,
+            :traumatic_minimum_jump => traumatic_minimum_jump,
+            :traumatic_jump_variation_count => 0.0,
+            :traumatic_jump_variation_probability => 0.0,
+            :traumatic_initial_rhythm => traumatic_initial_rhythm,
+            :traumatic_unbranched_residence_trial_count => 0.0,
+            :traumatic_unbranched_minimum_residence =>
+                traumatic_unbranched_minimum_residence,
+            :traumatic_branched_residence_trial_count => 0.0,
+            :traumatic_branched_minimum_residence =>
+                traumatic_branched_minimum_residence,
             :delayed_type_1_minimum_jump => -3.0,
             :delayed_type_1_jump_variation_count => 0.0,
             :delayed_type_1_jump_variation_probability => 0.0,
@@ -1087,6 +1111,64 @@ end
         symbol(node) == :Axis || return false
         get(node_attributes(node), :BranchingType, nothing) == "cycle_delayed"
     end
+end
+
+@testitem "Traumatic Markov branches use the previous event time" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        survival_probability=0.0,
+        lateral_nature=0.0,
+        axillary_probability=1.0,
+        bearing_axis_death_influence=1.0,
+        traumatic_initial_probability=1.0,
+        traumatic_minimum_jump=-4.0,
+        traumatic_initial_rhythm=0.5,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=109,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    trace = only(filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    ))
+    @test trace.bud_died === true
+    @test trace.traumatic_branch_count == 1
+    @test length(trace.traumatic_branch_axis_ids) == 1
+    @test length(trace.traumatic_branch_bud_ids) == 1
+    @test trace.delayed_branch_count == 0
+    @test plant.status.processed_events == 1
+    @test length(plant.status.bud_states) == 2
+    @test length(plant.status.event_queue) == 1
+    @test plant.status.bud_states[parent_bud_id].ended === true
+
+    nodes = traverse(topology.scene, identity)
+    branch_axis = only(filter(nodes) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "traumatic"
+    end)
+    @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:BirthTime] == 0.0
+    @test branch_axis[:BearerAxisInternodeIndex] == 1
+    @test parent(branch_axis)[:BranchingState] == "traumatic"
+    child_bud = only(node for node in nodes if
+        symbol(node) == :Bud && node_id(node) != Int(parent_bud_id))
+    @test child_bud[:BirthTime] == 0.0
+    child_event = only(values(plant.status.event_queue.events))
+    @test child_event.bud_id == UInt64(node_id(child_bud))
+    @test child_event.time == 1.0
+    @test child_event.legacy_priority == 21
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

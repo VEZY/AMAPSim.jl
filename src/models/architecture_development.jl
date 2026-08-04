@@ -252,6 +252,7 @@ function _initialize_lateral_bud_state(
         CycleDelayedBranchInitialization,
         ImmediateBranchInitialization,
         DelayedBranchInitialization,
+        TraumaticBranchInitialization,
     },
 ) where {T<:Real}
     vigor = _legacy_initial_vigor(
@@ -1389,6 +1390,183 @@ function _plan_cycle_delayed_branches!(
     return branch_plans
 end
 
+function _plan_traumatic_branches!(
+    state::ApicalBudState{T},
+    rng,
+    parameters,
+    growth_unit_node,
+    parent_axis,
+    plan,
+    parent_order,
+    birth_time,
+) where {T<:Real}
+    plan.bud_died || return NamedTuple[]
+    test_sites = filter(traverse(growth_unit_node, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :RealizedInternode,
+            false,
+        ) === true || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis
+    end
+    sort!(test_sites; by=node -> node[:GrowthUnitTestIndex])
+    isempty(test_sites) && return NamedTuple[]
+
+    branch_plans = NamedTuple[]
+    for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
+        lateral.branching_models[1] == MarkovModel || continue
+        global_parameters = lateral.global_parameters
+        death_influence = _truncate_parameter_integer(
+            valueat(
+                global_parameters.bearing_axis_death_influence,
+                plan.reference_age,
+            ),
+            "bearing-axis death influence",
+        )
+        death_influence == 1 || continue
+        occurrence_probability = _validate_probability(valueat(
+            global_parameters.axillary_probability,
+            plan.reference_age,
+        ))
+        iszero(occurrence_probability) && continue
+        nature = _truncate_parameter_integer(
+            valueat(global_parameters.nature, plan.reference_age),
+            "lateral axis nature",
+        )
+        nature >= 10 && continue
+        child_order = nature == 0 ? Base.Checked.checked_add(parent_order, 1) : parent_order
+        if nature == 0
+            maximum_order = _truncate_parameter_integer(
+                valueat(
+                    parameters.axis.topology.maximum_branching_order_nature_zero,
+                    plan.reference_age,
+                ),
+                "maximum branching order for nature-zero axes",
+            )
+            child_order <= maximum_order || continue
+        end
+        direction = _truncate_parameter_integer(
+            valueat(
+                global_parameters.delayed_branch_counting_direction,
+                plan.reference_age,
+            ),
+            "traumatic branch counting direction",
+        )
+        ordered_sites = iszero(direction) ? test_sites : reverse(test_sites)
+        previous_branched = nothing
+        previous_initial_probability = nothing
+        start_position = valueat(
+            global_parameters.production_start,
+            plan.reference_age,
+        ) - 1
+        end_position = valueat(
+            global_parameters.production_end,
+            plan.reference_age,
+        ) - 1
+        for test_site in ordered_sites
+            _test_site_has_lateral_axis(test_site) && continue
+            basal_position = _branching_position_for_test_site(
+                test_site,
+                state,
+                parameters,
+                plan.reference_age,
+                0,
+            )
+            if basal_position < start_position
+                previous_branched = nothing
+                previous_initial_probability = nothing
+                continue
+            end
+            position = _branching_position_for_test_site(
+                test_site,
+                state,
+                parameters,
+                plan.reference_age,
+                direction,
+            )
+            zone_index = _truncate_parameter_integer(
+                _ancestor_with_symbol(test_site, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
+                "lateral production zone index",
+            )
+            zone = lateral.zones[zone_index]
+            if basal_position > end_position
+                previous_branched = false
+                previous_initial_probability = _validate_probability(valueat(
+                    zone.branching.traumatic_initial_probability,
+                    plan.reference_age,
+                    position,
+                ))
+                test_site[:BranchingState] = "traumatic_unbranched"
+                continue
+            end
+            transition = sample_traumatic_markov_state(
+                rng,
+                zone,
+                plan.reference_age,
+                position,
+                previous_branched;
+                previous_initial_probability,
+            )
+            previous_branched = transition.branched
+            previous_initial_probability = transition.initial_probability
+            test_site[:BranchingState] = transition.branched ?
+                                           "traumatic" :
+                                           "traumatic_unbranched"
+            transition.branched || continue
+
+            strength_direction = _truncate_parameter_integer(
+                valueat(
+                    global_parameters.delayed_branch_strength_direction,
+                    plan.reference_age,
+                ),
+                "traumatic branch strength direction",
+            )
+            strength_position = _branching_position_for_test_site(
+                test_site,
+                state,
+                parameters,
+                plan.reference_age,
+                strength_direction,
+            )
+            initialization = sample_traumatic_branch_initialization(
+                rng,
+                zone,
+                parameters.axis.growth,
+                plan.reference_age,
+                strength_position;
+                current_reference_age=state.vigor.reference_age,
+            )
+            whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
+            bearer_internode = only(
+                child for child in MultiScaleTreeGraph.children(test_site)
+                if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
+            )
+            for slot in whorl.emitted_slots
+                push!(branch_plans, (;
+                    test_site,
+                    bearer_internode,
+                    lateral_index,
+                    nature,
+                    child_order,
+                    slot,
+                    slot_count=whorl.requested_slot_count,
+                    branching_label="traumatic",
+                    birth_time,
+                    initialization,
+                    child_state=_initialize_lateral_bud_state(
+                        rng,
+                        parameters,
+                        T,
+                        initialization,
+                    ),
+                ))
+            end
+        end
+    end
+    return branch_plans
+end
+
 function _materialize_delayed_branches!(branch_plans, event, context)
     isempty(branch_plans) && return NamedTuple[]
     symbols = AMAPSIM_MTG_SYMBOLS
@@ -1397,6 +1575,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
     for branch in branch_plans
         bearer_axis = _ancestor_with_symbol(branch.test_site, symbols.axis)
         branch_type = branch.branching_label
+        birth_time = get(branch, :birth_time, event.time)
         axis = _add_hierarchy_node!(
             branch.test_site,
             context,
@@ -1409,7 +1588,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
                 Nature=branch.nature,
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
-                BirthTime=event.time,
+            BirthTime=birth_time,
                 BranchingType=branch_type,
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
@@ -1425,7 +1604,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
             symbols.annual_shoot,
             scales.annual_shoot;
             index=1,
-            attributes=(AnnualShootIndex=1, BirthTime=event.time),
+        attributes=(AnnualShootIndex=1, BirthTime=birth_time),
         )
         bud = _add_hierarchy_node!(
             annual_shoot,
@@ -1436,16 +1615,16 @@ function _materialize_delayed_branches!(branch_plans, event, context)
             attributes=(
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
-                BirthTime=event.time,
+            BirthTime=birth_time,
                 BranchingType=branch_type,
             ),
         )
         branch.child_state.bud_id = UInt64(node_id(bud))
-        next_time = event.time + branch.child_state.time_per_test
+        next_time = birth_time + branch.child_state.time_per_test
         isfinite(next_time) || throw(ArgumentError(
             "first delayed child apical event time must be finite",
         ))
-        next_time > event.time || throw(ArgumentError(
+        next_time > birth_time || throw(ArgumentError(
             "first delayed child apical event time must increase",
         ))
         push!(materialized, (;
@@ -1568,6 +1747,7 @@ function _process_apical_growth_event!(
     parent_axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
     parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
     candidate_state = deepcopy(status.bud_states[event.bud_id])
+    previous_event_time = event.time - candidate_state.time_per_test
     candidate_rng = copy(status.rng)
     plan = _plan_apical_test!(
         candidate_state,
@@ -1597,19 +1777,30 @@ function _process_apical_growth_event!(
         event,
         context,
     )
-    delayed_branch_plans = if plan.bud_died
-        NamedTuple[]
-    else
-        _plan_delayed_branches!(
-            candidate_state,
-            candidate_rng,
-            status.amapsim_parameters,
-            nodes.growth_unit_node,
-            parent_axis,
-            plan,
-            parent_order,
-        )
-    end
+    traumatic_branch_plans = _plan_traumatic_branches!(
+        candidate_state,
+        candidate_rng,
+        status.amapsim_parameters,
+        nodes.growth_unit_node,
+        parent_axis,
+        plan,
+        parent_order,
+        previous_event_time,
+    )
+    traumatic_branches = _materialize_delayed_branches!(
+        traumatic_branch_plans,
+        event,
+        context,
+    )
+    delayed_branch_plans = _plan_delayed_branches!(
+        candidate_state,
+        candidate_rng,
+        status.amapsim_parameters,
+        nodes.growth_unit_node,
+        parent_axis,
+        plan,
+        parent_order,
+    )
     delayed_branches = _materialize_delayed_branches!(
         delayed_branch_plans,
         event,
@@ -1679,6 +1870,17 @@ function _process_apical_growth_event!(
         )
         status.bud_states[child_bud_id] = branch.state
     end
+    for branch in traumatic_branches
+        child_bud_id = UInt64(node_id(branch.bud))
+        schedule_event!(
+            status.event_queue,
+            child_bud_id,
+            branch.next_time,
+            :apical_growth;
+            legacy_priority=child_priority,
+        )
+        status.bud_states[child_bud_id] = branch.state
+    end
     for branch in delayed_branches
         child_bud_id = UInt64(node_id(branch.bud))
         schedule_event!(
@@ -1734,6 +1936,13 @@ function _process_apical_growth_event!(
             ],
             immediate_branch_bud_ids=Int[
                 node_id(branch.bud) for branch in immediate_branches
+            ],
+            traumatic_branch_count=length(traumatic_branches),
+            traumatic_branch_axis_ids=Int[
+                node_id(branch.axis) for branch in traumatic_branches
+            ],
+            traumatic_branch_bud_ids=Int[
+                node_id(branch.bud) for branch in traumatic_branches
             ],
             delayed_branch_count=length(delayed_branches),
             delayed_branch_axis_ids=Int[

@@ -86,6 +86,15 @@ functional child buds for emitted whorls, and schedules them at the source's
 parent priority plus 11. A semi-Markov third flag leaves this path inactive,
 matching the commented reference call.
 
+## Traumatic Markov state
+
+[`sample_traumatic_markov_state`](@ref) implements the two-state traumatic
+transition used when a terminal bud death activates a lateral production. It
+uses the traumatic initial and stay-probability surfaces and applies the same
+positional initial-probability reset as the other two-state Markov processes.
+Scanning the current growth unit and placing children at the source event time
+remain orchestration steps.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

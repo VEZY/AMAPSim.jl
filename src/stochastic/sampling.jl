@@ -79,7 +79,7 @@ number of successes would never be reached.
 """
 function sample_negative_binomial(
     rng::AbstractRNG,
-    successes::Integer,
+    successes::Real,
     probability::Real;
     policy::AbstractSamplingPolicy=StandardSampling(),
 )
@@ -89,19 +89,18 @@ end
 function sample_negative_binomial(
     rng::AbstractRNG,
     ::StandardSampling,
-    successes::Integer,
+    successes::Real,
     probability::Real,
 )
+    isfinite(successes) || throw(ArgumentError("the number of successes must be finite"))
     successes >= 0 ||
         throw(DomainError(successes, "the number of successes cannot be negative"))
-    successes <= typemax(Int) ||
-        throw(ArgumentError("the number of successes is too large"))
     probability = _validate_probability(probability)
     iszero(probability) && throw(
         DomainError(probability, "success probability must be positive"),
     )
     (iszero(successes) || probability == one(probability)) && return 0
-    return rand(rng, NegativeBinomial(Int(successes), probability))
+    return rand(rng, NegativeBinomial(successes, probability))
 end
 
 """

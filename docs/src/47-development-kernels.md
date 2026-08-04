@@ -1,0 +1,74 @@
+# [Apical development kernels](@id development-kernels)
+
+The first botanical kernels expose the legacy growth-unit timing,
+polycyclism, shifted-count, and vigor-transition equations as small functions.
+They are independent from PlantSimEngine orchestration, so their botanical
+semantics can be tested before they mutate a plant graph.
+
+All curve positions in this layer use the normalized, zero-based reference age
+defined by [`ParameterCurve`](@ref). Public inputs such as
+`initial_vigor_state` accept a one-based physiological age and perform that
+conversion explicitly.
+
+## Growth-unit timing
+
+[`growth_unit_timing`](@ref) reproduces the reference duration
+`1 / rhythm / local_growth_rhythm`. It truncates the parameterized maximum
+number of tests to an integer and divides the duration evenly between them.
+
+```@example development-kernels
+using AMAPSim
+
+constant_curve(value) = ParameterCurve([0.0], [value])
+
+growth = ParameterGroup((;
+    local_growth_rhythm=constant_curve(2.0),
+    maximum_test_count=constant_curve(4.9),
+))
+
+growth_unit_timing(growth, 0.0; rhythm=0.5)
+```
+
+## Polycyclism
+
+[`sample_polycyclism`](@ref) advances the two-state legacy automaton. The
+previous state is `nothing` for the first growth unit, `false` for a
+monocyclic growth unit, and `true` for a polycyclic one. A polycyclic result
+then draws a cycle count from two through five.
+
+```@example development-kernels
+using Random
+
+polycyclism = ParameterGroup((;
+    initial_polycyclism_probability=constant_curve(0.0),
+    remaining_monocyclic_probability=constant_curve(1.0),
+    remaining_polycyclic_probability=constant_curve(1.0),
+    two_cycle_probability=constant_curve(0.0),
+    three_cycle_probability=constant_curve(1.0),
+    four_cycle_probability=constant_curve(0.0),
+))
+
+sample_polycyclism(Xoshiro(42), polycyclism, 0.0)
+```
+
+The fifth-cycle probability is the remaining mass after the two-, three-, and
+four-cycle probabilities. Invalid probability mass is rejected rather than
+silently normalized.
+
+## Shifted counts and vigor
+
+[`sample_shifted_count`](@ref) is the standard-sampling equivalent of the
+legacy `binodec` helper. A non-negative trial count selects the binomial law;
+a negative count selects the negative-binomial law. The truncated shift is
+added after sampling.
+
+[`VigorState`](@ref) stores the current reference age, the reference age for
+the next growth unit, and the remaining residence stock. [`advance_vigor`](@ref)
+decrements that stock. At expiry, it samples a signed transition: positive
+values are relative jumps, while negative values encode an absolute target as
+`-jump - 1`. The target is clamped so vigor cannot rejuvenate.
+
+These functions take an explicit random-number generator and use the same
+[`AbstractSamplingPolicy`](@ref) boundary as the lower-level stochastic laws.
+Deterministic branches do not advance the random stream. An exact legacy
+random policy remains a later validation decision.

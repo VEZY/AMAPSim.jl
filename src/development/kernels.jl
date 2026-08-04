@@ -1,0 +1,285 @@
+"""Timing of one growth unit and each developmental test within it."""
+struct GrowthUnitTiming{T<:Real}
+    duration::T
+    time_per_test::T
+    test_count::Int
+end
+
+"""
+    growth_unit_timing(growth, reference_age; rhythm=1)
+
+Compute the legacy growth-unit duration
+`1 / rhythm / local_growth_rhythm(reference_age)` and divide it by the
+truncated maximum test count. `reference_age` is the zero-based age used by the
+legacy axis-reference curves.
+"""
+function growth_unit_timing(
+    growth::ParameterGroup,
+    reference_age::Real;
+    rhythm::Real=1.0,
+)
+    isfinite(reference_age) || throw(ArgumentError("reference age must be finite"))
+    isfinite(rhythm) || throw(ArgumentError("growth rhythm must be finite"))
+    rhythm > 0 || throw(DomainError(rhythm, "growth rhythm must be positive"))
+
+    local_rhythm = valueat(growth.local_growth_rhythm, reference_age)
+    isfinite(local_rhythm) ||
+        throw(ArgumentError("local growth rhythm must be finite"))
+    local_rhythm > 0 || throw(DomainError(
+        local_rhythm,
+        "local growth rhythm must be positive",
+    ))
+    raw_test_count = valueat(growth.maximum_test_count, reference_age)
+    isfinite(raw_test_count) ||
+        throw(ArgumentError("growth-unit test count must be finite"))
+    raw_test_count >= 0 || throw(DomainError(
+        raw_test_count,
+        "growth-unit test count cannot be negative",
+    ))
+    raw_test_count <= typemax(Int) ||
+        throw(ArgumentError("growth-unit test count is too large"))
+    test_count = trunc(Int, raw_test_count)
+    test_count > 0 || throw(DomainError(
+        raw_test_count,
+        "growth-unit test count must truncate to a positive integer",
+    ))
+
+    duration = inv(rhythm) / local_rhythm
+    isfinite(duration) || throw(ArgumentError("growth-unit duration must be finite"))
+    return GrowthUnitTiming(duration, duration / test_count, test_count)
+end
+
+growth_unit_timing(
+    parameters::AMAPSimParameters,
+    reference_age::Real;
+    kwargs...,
+) = growth_unit_timing(parameters.axis.growth, reference_age; kwargs...)
+
+"""Result of the two-state polycyclism transition and cycle-count draw."""
+struct PolycyclismResult
+    polycyclic::Bool
+    cycle_count::Int
+end
+
+function _polycyclism_threshold(growth, reference_age, previous_state)
+    if isnothing(previous_state)
+        return valueat(growth.initial_polycyclism_probability, reference_age)
+    elseif previous_state
+        return 1 - valueat(growth.remaining_polycyclic_probability, reference_age)
+    end
+    return valueat(growth.remaining_monocyclic_probability, reference_age)
+end
+
+"""
+    sample_polycyclism(rng, growth, reference_age, previous_state=nothing;
+                       policy=StandardSampling())
+
+Advance the legacy two-state polycyclism automaton. `previous_state` is
+`nothing` for the first growth unit, `false` for monocyclic, and `true` for
+polycyclic. A polycyclic result then samples two, three, four, or five cycles.
+"""
+function sample_polycyclism(
+    rng::AbstractRNG,
+    growth::ParameterGroup,
+    reference_age::Real,
+    previous_state::Union{Nothing,Bool}=nothing;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    threshold = _validate_probability(
+        _polycyclism_threshold(growth, reference_age, previous_state),
+    )
+    remains_state_zero = sample_bernoulli(rng, threshold; policy=policy)
+    polycyclic = !remains_state_zero
+    polycyclic || return PolycyclismResult(false, 1)
+
+    probabilities = [
+        valueat(growth.two_cycle_probability, reference_age),
+        valueat(growth.three_cycle_probability, reference_age),
+        valueat(growth.four_cycle_probability, reference_age),
+    ]
+    fifth_probability = 1 - sum(probabilities)
+    fifth_probability >= -8eps(Float64) || throw(DomainError(
+        probabilities,
+        "two-, three-, and four-cycle probabilities cannot sum above one",
+    ))
+    push!(probabilities, max(0.0, fifth_probability))
+    cycle_count = sample_categorical(rng, probabilities; policy=policy) + 1
+    return PolycyclismResult(true, cycle_count)
+end
+
+sample_polycyclism(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    reference_age::Real,
+    previous_state::Union{Nothing,Bool}=nothing;
+    kwargs...,
+) = sample_polycyclism(
+    rng,
+    parameters.axis.growth,
+    reference_age,
+    previous_state;
+    kwargs...,
+)
+
+"""
+    sample_shifted_count(rng, trial_count, probability, shift;
+                         policy=StandardSampling())
+
+Standard-sampling counterpart of the legacy `binodec` helper. A non-negative
+trial count is rounded half upward and sampled as a binomial count. A negative
+count requests a negative-binomial number of failures before `-trial_count`
+successes. The integer-truncated shift is added in both cases.
+"""
+function sample_shifted_count(
+    rng::AbstractRNG,
+    trial_count::Real,
+    probability::Real,
+    shift::Real;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(trial_count) || throw(ArgumentError("trial count must be finite"))
+    isfinite(shift) || throw(ArgumentError("count shift must be finite"))
+    _validate_probability(probability)
+    typemin(Int) <= shift <= typemax(Int) ||
+        throw(ArgumentError("count shift does not fit in Int"))
+    integer_shift = trunc(Int, shift)
+
+    count = if trial_count >= 0
+        trial_count <= typemax(Int) - 0.5 ||
+            throw(ArgumentError("trial count is too large"))
+        trials = floor(Int, trial_count + 0.5)
+        sample_binomial(rng, trials, probability; policy=policy)
+    else
+        sample_negative_binomial(rng, -trial_count, probability; policy=policy)
+    end
+    return Base.Checked.checked_add(count, integer_shift)
+end
+
+"""
+    VigorState
+
+Zero-based physiological-age state used by the legacy differentiation kernel.
+`remaining_growth_units` is the residence stock before the next transition.
+"""
+struct VigorState
+    reference_age::Float64
+    next_reference_age::Float64
+    remaining_growth_units::Int
+end
+
+function _vigor_residence(
+    rng,
+    differentiation,
+    reference_age;
+    policy,
+)
+    residence = sample_shifted_count(
+        rng,
+        valueat(differentiation.nondifferentiation_trial_count, reference_age),
+        valueat(differentiation.nondifferentiation_probability, reference_age),
+        valueat(differentiation.nondifferentiation_shift, reference_age);
+        policy=policy,
+    )
+    return residence == -1 ? 999_999 : residence
+end
+
+"""
+    initial_vigor_state(rng, differentiation, physiological_age;
+                        policy=StandardSampling())
+
+Create the pre-differentiation vigor state for a one-based physiological age.
+This mirrors the constructor's special handling of residence values `-1` and
+zero, but does not yet perform the constructor's first differentiation call.
+"""
+function initial_vigor_state(
+    rng::AbstractRNG,
+    differentiation::ParameterGroup,
+    physiological_age::Real;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(physiological_age) ||
+        throw(ArgumentError("physiological age must be finite"))
+    physiological_age >= 1 ||
+        throw(DomainError(physiological_age, "physiological age must be at least one"))
+    reference_age = Float64(physiological_age - 1)
+    residence = _vigor_residence(
+        rng,
+        differentiation,
+        reference_age;
+        policy=policy,
+    )
+    residence == 0 && (residence = 1)
+    return VigorState(reference_age, reference_age, residence)
+end
+
+initial_vigor_state(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    physiological_age::Real=parameters.initialization.initial_physiological_age;
+    kwargs...,
+) = initial_vigor_state(
+    rng,
+    parameters.axis.differentiation,
+    physiological_age;
+    kwargs...,
+)
+
+"""
+    advance_vigor(rng, differentiation, state; policy=StandardSampling())
+
+Advance the vigor residence stock by one growth unit. When it expires, sample
+one of up to five signed legacy jumps, prevent physiological rejuvenation, and
+sample the next residence stock.
+"""
+function advance_vigor(
+    rng::AbstractRNG,
+    differentiation::ParameterGroup,
+    state::VigorState;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    reference_age = state.next_reference_age
+    remaining = Base.Checked.checked_sub(state.remaining_growth_units, 1)
+    remaining > 0 && return VigorState(reference_age, reference_age, remaining)
+
+    raw_state_count = valueat(
+        differentiation.differentiation_state_count,
+        reference_age,
+    )
+    isfinite(raw_state_count) ||
+        throw(ArgumentError("differentiation state count must be finite"))
+    state_count = trunc(Int, raw_state_count)
+    1 <= state_count <= 5 || throw(DomainError(
+        raw_state_count,
+        "differentiation state count must truncate to an integer from one to five",
+    ))
+    frequencies = [
+        valueat(
+            getproperty(differentiation, Symbol(:differentiation_state_, index, :_frequency)),
+            reference_age,
+        ) for index in 1:state_count
+    ]
+    selected = sample_categorical(rng, frequencies; policy=policy)
+    jump = valueat(
+        getproperty(
+            differentiation,
+            Symbol(:differentiation_state_, selected, :_physiological_age),
+        ),
+        reference_age,
+    )
+    next_reference_age = jump < 0 ? -jump - 1 : reference_age + jump
+    next_reference_age = max(reference_age, next_reference_age)
+    residence = _vigor_residence(
+        rng,
+        differentiation,
+        next_reference_age;
+        policy=policy,
+    )
+    return VigorState(reference_age, next_reference_age, residence)
+end
+
+advance_vigor(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    state::VigorState;
+    kwargs...,
+) = advance_vigor(rng, parameters.axis.differentiation, state; kwargs...)

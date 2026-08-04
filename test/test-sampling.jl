@@ -22,6 +22,7 @@
     @test sample_bernoulli(StableRNG(1), 1) === true
     @test sample_binomial(StableRNG(1), 8, 1) == 8
     @test sample_negative_binomial(StableRNG(1), 8, 1) == 0
+    @test sample_negative_binomial(StableRNG(1), 2.5, 1) == 0
     @test sample_categorical(StableRNG(1), [0, 2, 0]) == 2
 
     @test_throws DomainError sample_bernoulli(StableRNG(1), -0.1)
@@ -29,6 +30,7 @@
     @test_throws ArgumentError sample_bernoulli(StableRNG(1), Inf)
     @test_throws DomainError sample_binomial(StableRNG(1), -1, 0.5)
     @test_throws DomainError sample_negative_binomial(StableRNG(1), 2, 0.0)
+    @test_throws ArgumentError sample_negative_binomial(StableRNG(1), NaN, 0.5)
     @test_throws ArgumentError sample_categorical(StableRNG(1), Float64[])
     @test_throws DomainError sample_categorical(StableRNG(1), [1.0, -1.0])
     @test_throws DomainError sample_categorical(StableRNG(1), [0.0, 0.0])

@@ -159,6 +159,10 @@ end
         initial_diameter_ratio=1.0,
         axillary_phase_angle=0.0,
         phyllotaxy_angle=0.0,
+        initial_organ_insertion_angle=0.0,
+        insertion_angle_variation_ratio=1.0,
+        insertion_angle_variation_zone=1.0,
+        insertion_angle_variation_lag=0.0,
     )
         overrides = Dict{Symbol,Any}(
             :maximum_test_count => maximum_test_count,
@@ -207,6 +211,10 @@ end
             :initial_diameter_ratio_along_growth_unit => initial_diameter_ratio,
             :axillary_phase_angle => axillary_phase_angle,
             :phyllotaxy_angle => phyllotaxy_angle,
+            :initial_organ_insertion_angle => initial_organ_insertion_angle,
+            :insertion_angle_variation_ratio => insertion_angle_variation_ratio,
+            :insertion_angle_variation_zone => insertion_angle_variation_zone,
+            :insertion_angle_variation_lag => insertion_angle_variation_lag,
             :nature => lateral_nature,
             :axillary_count => axillary_count,
             :axillary_probability => axillary_probability,
@@ -964,6 +972,53 @@ end
     @test semi_markov_state.branched === true
     @test semi_markov_state.remaining_positions == 5
     @test plant.status.processed_events == 2
+end
+
+@testitem "Live insertion angle matures as the bearer extends" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        topology_counting_unit=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        initial_organ_insertion_angle=60.0,
+        insertion_angle_variation_ratio=0.5,
+        insertion_angle_variation_zone=1.0,
+        insertion_angle_variation_lag=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters,
+        seed=74,
+    )
+
+    run!(model; outputs=:none)
+
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "immediate"
+    end)
+    initial_angle = valueat(
+        parameters.axis.geometry.initial_organ_insertion_angle,
+        0.0,
+    )
+    @test branch_axis[:InsertionPositionFromTip] == 1
+    @test branch_axis[:YInsertionAngle] == 0.5 * initial_angle
+    first_internode = only(
+        node for node in traverse(branch_axis, identity)
+        if symbol(node) == :Internode
+    )
+    @test first_internode[:InsertionPositionFromTip] == 1
+    @test first_internode[:YInsertionAngle] == branch_axis[:YInsertionAngle]
 end
 
 @testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin

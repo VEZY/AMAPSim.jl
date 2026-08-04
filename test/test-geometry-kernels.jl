@@ -110,3 +110,21 @@ end
     @test_throws DomainError branch_azimuth(0.0, lateral, 0.0, 2, 1)
     @test_throws DomainError branch_azimuth(0.0, lateral, 0.0, 1, 0)
 end
+
+@testitem "Branch insertion angle matures with legacy clamping" begin
+    curve(value) = ParameterCurve([0.0], [value])
+    geometry = ParameterGroup((;
+        initial_organ_insertion_angle=curve(1.0),
+        insertion_angle_variation_ratio=curve(0.5),
+        insertion_angle_variation_zone=curve(3.0),
+        insertion_angle_variation_lag=curve(1.0),
+    ))
+
+    @test branch_insertion_angle(geometry, 0.0, -1) == 1.0
+    @test branch_insertion_angle(geometry, 0.0, 1) == 1.0
+    @test branch_insertion_angle(geometry, 0.0, 2) == 0.75
+    @test branch_insertion_angle(geometry, 0.0, 3) == 0.5
+    @test branch_insertion_angle(geometry, 0.0, 8) == 0.5
+    @test_throws DomainError branch_insertion_angle(geometry, -1.0, 0)
+    @test_throws ArgumentError branch_insertion_angle(geometry, 0.0, Inf)
+end

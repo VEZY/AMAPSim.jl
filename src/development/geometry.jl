@@ -184,3 +184,90 @@ function branch_azimuth(
     within_whorl = 2π * (slot - 1) / slot_count
     return mod(initial_angle + current_phyllotaxy + phase + within_whorl, 2π)
 end
+
+function _legacy_truncated_linear(
+    first_position,
+    first_value,
+    last_position,
+    last_value,
+    position,
+)
+    first_position == last_position && return max(last_value, first_value)
+    if last_position < first_position
+        first_position, last_position = last_position, first_position
+        first_value, last_value = last_value, first_value
+    end
+    position < first_position && return last_value
+    position > last_position && return first_value
+    weight = (position - first_position) / (last_position - first_position)
+    return (one(weight) - weight) * last_value + weight * first_value
+end
+
+"""
+    branch_insertion_angle(geometry, child_initial_reference_age, position_from_tip)
+
+Compute the source insertion-angle maturation for a child axis. The unaged
+angle is `initial_organ_insertion_angle`; after the configured lag it changes
+linearly to that angle multiplied by `insertion_angle_variation_ratio`, then
+stays at the mature value. `position_from_tip` is the caller's legacy
+growth-unit position and may be negative for a newly delayed branch.
+"""
+function branch_insertion_angle(
+    geometry::ParameterGroup,
+    child_initial_reference_age::Real,
+    position_from_tip::Real,
+)
+    _geometry_input(child_initial_reference_age, "child initial reference age")
+    isfinite(position_from_tip) || throw(ArgumentError(
+        "insertion-angle position from tip must be finite",
+    ))
+    initial_angle = valueat(
+        geometry.initial_organ_insertion_angle,
+        child_initial_reference_age,
+    )
+    variation_ratio = valueat(
+        geometry.insertion_angle_variation_ratio,
+        child_initial_reference_age,
+    )
+    lag = valueat(
+        geometry.insertion_angle_variation_lag,
+        child_initial_reference_age,
+    )
+    all(isfinite, (initial_angle, variation_ratio, lag)) || throw(ArgumentError(
+        "insertion-angle parameters must be finite",
+    ))
+    mature_angle = initial_angle * variation_ratio
+    position_from_tip > lag || return initial_angle
+    interpolation_lag = _truncate_parameter_integer(
+        lag,
+        "insertion-angle variation lag",
+    )
+    interpolation_end = _truncate_parameter_integer(
+        valueat(
+            geometry.insertion_angle_variation_zone,
+            child_initial_reference_age,
+        ),
+        "insertion-angle variation zone",
+    )
+    position = _truncate_parameter_integer(
+        position_from_tip,
+        "insertion-angle position from tip",
+    )
+    return _legacy_truncated_linear(
+        interpolation_lag,
+        mature_angle,
+        interpolation_end,
+        initial_angle,
+        position,
+    )
+end
+
+branch_insertion_angle(
+    parameters::AMAPSimParameters,
+    child_initial_reference_age::Real,
+    position_from_tip::Real,
+) = branch_insertion_angle(
+    parameters.axis.geometry,
+    child_initial_reference_age,
+    position_from_tip,
+)

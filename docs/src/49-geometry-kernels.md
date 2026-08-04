@@ -39,3 +39,12 @@ the result to `[0, 2π)` before storing it as the PlantGeom-compatible
 `Phyllotaxy` attribute on the child axis. The child's first realized internode
 inherits that attribute so PlantGeom reconstruction can apply the orientation
 without depending on AMAPSim-specific state.
+
+## Insertion angle
+
+[`branch_insertion_angle`](@ref) reproduces the source's growth-unit-based
+maturation from the initial branch insertion angle to its configured final
+ratio. It retains the historical clamped interpolation, including its behavior
+when the lag and maturation endpoint coincide or appear in reverse order. The
+live architecture recomputes this value as the bearer grows and stores
+`YInsertionAngle` on both the child axis and its first realized internode.

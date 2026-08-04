@@ -808,6 +808,24 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             :Phyllotaxy,
             nothing,
         )
+        y_insertion_angle = get(
+            MultiScaleTreeGraph.node_attributes(parent_axis),
+            :YInsertionAngle,
+            nothing,
+        )
+        insertion_position_from_tip = get(
+            MultiScaleTreeGraph.node_attributes(parent_axis),
+            :InsertionPositionFromTip,
+            nothing,
+        )
+        internode_attributes = if isnothing(insertion_position_from_tip)
+            (OrganIndex=state.test_index_within_growth_unit,)
+        else
+            (
+                OrganIndex=state.test_index_within_growth_unit,
+                InsertionPositionFromTip=insertion_position_from_tip,
+            )
+        end
         emit_internode!(
             test_site,
             context;
@@ -818,7 +836,8 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             width=width,
             thickness=width,
             phyllotaxy,
-            attributes=(OrganIndex=state.test_index_within_growth_unit,),
+            y_insertion_angle,
+            attributes=internode_attributes,
             bump_scene=false,
         ).node
     else
@@ -1040,7 +1059,9 @@ function _update_axis_dimensions!(parent_axis, state, parameters)
             bump_scene=false,
         )
     end
-    !isempty(test_sites) && PlantGeom.bump_scene_version!(parent_axis)
+    updated_child_count = _update_lateral_insertion_angles!(parent_axis, parameters)
+    (!isempty(test_sites) || updated_child_count > 0) &&
+        PlantGeom.bump_scene_version!(parent_axis)
     return nothing
 end
 
@@ -1104,6 +1125,85 @@ function _branch_phyllotaxy(
         slot_count;
         initial_angle,
     )
+end
+
+function _update_lateral_insertion_angles!(bearer_axis, parameters)
+    growth_units = filter(traverse(bearer_axis, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === bearer_axis ||
+            return false
+        physiological_age = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :PhysiologicalAge,
+            nothing,
+        )
+        return physiological_age isa Real
+    end
+    total_growth_units = length(growth_units)
+    child_axes = filter(traverse(bearer_axis, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.axis || return false
+        node === bearer_axis && return false
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        get(attributes, :BearerAxisID, nothing) == node_id(bearer_axis)
+    end
+    sort!(child_axes; by=node_id)
+    for child_axis in child_axes
+        bearer_test_site = parent(child_axis)
+        bearer_growth_unit = _ancestor_with_symbol(
+            bearer_test_site,
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        )
+        growth_unit_index = _validate_development_count(
+            bearer_growth_unit[:GrowthUnitIndex],
+            "bearer growth-unit index for insertion angle",
+        )
+        growth_unit_index > 0 || throw(DomainError(
+            growth_unit_index,
+            "bearer growth-unit index must be one-based",
+        ))
+        position_from_tip = total_growth_units - (growth_unit_index - 1) - 2
+        get(
+            MultiScaleTreeGraph.node_attributes(child_axis),
+            :BranchingType,
+            nothing,
+        ) == "immediate" && (position_from_tip += 1)
+        angle = branch_insertion_angle(
+            parameters,
+            _axis_initial_reference_age(child_axis),
+            position_from_tip,
+        )
+        PlantGeom.set_growth_attributes!(
+            child_axis,
+            (YInsertionAngle=angle, InsertionPositionFromTip=position_from_tip);
+            bump_scene=false,
+        )
+        child_internodes = filter(traverse(child_axis, identity)) do node
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
+            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === child_axis ||
+                return false
+            axis_internode_index = get(
+                MultiScaleTreeGraph.node_attributes(parent(node)),
+                :AxisInternodeIndex,
+                nothing,
+            )
+            axis_internode_index isa Integer
+        end
+        if !isempty(child_internodes)
+            first_internode = argmin(
+                node -> parent(node)[:AxisInternodeIndex],
+                child_internodes,
+            )
+            PlantGeom.set_growth_attributes!(
+                first_internode,
+                (
+                    YInsertionAngle=angle,
+                    InsertionPositionFromTip=position_from_tip,
+                );
+                bump_scene=false,
+            )
+        end
+    end
+    return length(child_axes)
 end
 
 function _topology_scope_internode_count(state, parameters, reference_age)

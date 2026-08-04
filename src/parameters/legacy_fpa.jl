@@ -57,6 +57,13 @@ function _validate_domain(reader, line, spec::LegacyParameterSpec, values)
     domain = spec.domain
     if domain == :probability && !all(value -> 0.0 <= value <= 1.0, values)
         throw(_parameter_error(reader, line, spec.name, "probabilities must lie in [0, 1]"))
+    elseif domain == :signed_probability && !all(value -> -1.0 <= value <= 1.0, values)
+        throw(_parameter_error(
+            reader,
+            line,
+            spec.name,
+            "signed probabilities must lie in [-1, 1]",
+        ))
     elseif domain == :nonnegative && !all(value -> value >= 0.0, values)
         throw(_parameter_error(reader, line, spec.name, "values must be non-negative"))
     elseif domain == :integer_nonnegative &&

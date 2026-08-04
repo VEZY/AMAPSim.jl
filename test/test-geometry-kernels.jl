@@ -128,3 +128,33 @@ end
     @test_throws DomainError branch_insertion_angle(geometry, -1.0, 0)
     @test_throws ArgumentError branch_insertion_angle(geometry, 0.0, Inf)
 end
+
+@testitem "Sympodial transitions retain sign mode and angle maturation" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    rng = StableRNG(91)
+    @test sample_sympodial_transition(rng, 0.0) ==
+          SympodialTransition(false, false)
+    @test rand(rng) == rand(StableRNG(91))
+
+    rng = StableRNG(92)
+    @test sample_sympodial_transition(rng, -1.0) ==
+          SympodialTransition(true, true)
+    @test rand(rng) == rand(StableRNG(92))
+    @test sample_sympodial_transition(StableRNG(93), -0.5).planar === true
+    @test_throws DomainError sample_sympodial_transition(StableRNG(94), 1.01)
+    @test_throws ArgumentError sample_sympodial_transition(StableRNG(95), NaN)
+
+    curve(value) = ParameterCurve([0.0], [value])
+    geometry = ParameterGroup((;
+        initial_sympodial_angle=curve(1.0),
+        final_sympodial_angle=curve(0.2),
+        sympodial_angle_variation_zone=curve(4.0),
+    ))
+    @test sympodial_angle(geometry, 0.0, 0) == 1.0
+    @test sympodial_angle(geometry, 0.0, 2) == 0.6
+    @test sympodial_angle(geometry, 0.0, 4) == 0.2
+    @test sympodial_angle(geometry, 0.0, 20) == 0.2
+    @test_throws DomainError sympodial_angle(geometry, 0.0, -1)
+end

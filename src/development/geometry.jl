@@ -4,6 +4,18 @@ struct InternodeDimensions{T<:Real}
     diameter::T
 end
 
+"""
+    SympodialTransition(deviates, planar)
+
+Result of one legacy sympody trial. `planar` records the mode encoded by a
+negative source probability and remains meaningful even when the Bernoulli
+trial does not produce a deviation.
+"""
+struct SympodialTransition
+    deviates::Bool
+    planar::Bool
+end
+
 function _geometry_input(value::Real, label::AbstractString)
     isfinite(value) || throw(ArgumentError("$label must be finite"))
     value >= 0 || throw(DomainError(value, "$label cannot be negative"))
@@ -113,6 +125,80 @@ internode_dimensions(
     axis_initial_reference_age,
     current_reference_age,
     topology_position,
+    index_from_theoretical_end,
+)
+
+"""
+    sample_sympodial_transition(rng, signed_probability; policy=StandardSampling())
+
+Sample the source sympody law. The absolute value is the Bernoulli probability;
+a negative sign requests a deviation constrained to one persistent plane.
+"""
+function sample_sympodial_transition(
+    rng::AbstractRNG,
+    signed_probability::Real;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(signed_probability) || throw(ArgumentError(
+        "signed sympodial probability must be finite",
+    ))
+    -1 <= signed_probability <= 1 || throw(DomainError(
+        signed_probability,
+        "signed sympodial probability must lie between minus one and one",
+    ))
+    probability = abs(signed_probability)
+    return SympodialTransition(
+        sample_bernoulli(rng, probability; policy),
+        signed_probability < 0,
+    )
+end
+
+"""
+    sympodial_angle(geometry, reference_age, index_from_theoretical_end)
+
+Compute the signed sympodial deviation angle at a unit boundary. The angle
+changes linearly from `initial_sympodial_angle` at the theoretical tip to
+`final_sympodial_angle` across `sympodial_angle_variation_zone`, then remains
+at the final value. All angles are in radians and parameter coordinates are
+zero based.
+"""
+function sympodial_angle(
+    geometry::ParameterGroup,
+    reference_age::Real,
+    index_from_theoretical_end::Real,
+)
+    _geometry_input(reference_age, "sympodial reference age")
+    _geometry_input(
+        index_from_theoretical_end,
+        "sympodial index from theoretical end",
+    )
+    initial_angle = valueat(geometry.initial_sympodial_angle, reference_age)
+    final_angle = valueat(geometry.final_sympodial_angle, reference_age)
+    variation_zone = valueat(
+        geometry.sympodial_angle_variation_zone,
+        reference_age,
+    )
+    all(isfinite, (initial_angle, final_angle, variation_zone)) || throw(
+        ArgumentError("sympodial angle parameters must be finite"),
+    )
+    variation_zone >= 0 || throw(DomainError(
+        variation_zone,
+        "sympodial angle variation zone cannot be negative",
+    ))
+    if index_from_theoretical_end < variation_zone
+        progress = index_from_theoretical_end / variation_zone
+        return initial_angle * (one(progress) - progress) + final_angle * progress
+    end
+    return variation_zone > 0 ? final_angle : initial_angle
+end
+
+sympodial_angle(
+    parameters::AMAPSimParameters,
+    reference_age::Real,
+    index_from_theoretical_end::Real,
+) = sympodial_angle(
+    parameters.axis.geometry,
+    reference_age,
     index_from_theoretical_end,
 )
 

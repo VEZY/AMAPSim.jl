@@ -271,6 +271,7 @@ end
 
 function _prepare_cycle!(state, rng, parameters)
     starts_growth_unit = iszero(state.growth_unit_node_id)
+    growth_unit_sympody = nothing
     if starts_growth_unit
         polycyclism = sample_polycyclism(
             rng,
@@ -284,6 +285,13 @@ function _prepare_cycle!(state, rng, parameters)
         state.cycle_index = 1
         state.test_index_within_growth_unit = 0
         state.internode_count_within_growth_unit = 0
+        growth_unit_sympody = sample_sympodial_transition(
+            rng,
+            valueat(
+                parameters.axis.topology.sympodial_probability_between_growth_units,
+                state.vigor.reference_age,
+            ),
+        )
     else
         state.cycle_index = Base.Checked.checked_add(state.cycle_index, 1)
     end
@@ -299,12 +307,19 @@ function _prepare_cycle!(state, rng, parameters)
         state.growth_unit_test_count;
         completed_test_count=state.test_index_within_growth_unit,
     )
+    cycle_sympody = sample_sympodial_transition(
+        rng,
+        valueat(
+            parameters.axis.topology.sympodial_probability_between_growth_cycles,
+            state.vigor.reference_age,
+        ),
+    )
     cycle.preformed_internode_count >= 0 || throw(DomainError(
         cycle.preformed_internode_count,
         "negative preformed internode counts are not supported by the first apical slice",
     ))
     state.cycle = cycle
-    return starts_growth_unit
+    return (; starts_growth_unit, growth_unit_sympody, cycle_sympody)
 end
 
 function _theoretical_cycle_test_count(cycle::CycleInitialization)
@@ -482,8 +497,16 @@ function _plan_apical_test!(
 )
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
-    starts_growth_unit = starts_cycle ?
-                         _prepare_cycle!(state, rng, parameters) : false
+    cycle_start = if starts_cycle
+        _prepare_cycle!(state, rng, parameters)
+    else
+        (;
+            starts_growth_unit=false,
+            growth_unit_sympody=nothing,
+            cycle_sympody=nothing,
+        )
+    end
+    starts_growth_unit = cycle_start.starts_growth_unit
     cycle = state.cycle::CycleInitialization
     in_neoformed_zone = cycle.has_neoformed_zone && (
         state.neoformed_zone_started ||
@@ -664,6 +687,8 @@ function _plan_apical_test!(
         reference_age,
         starts_growth_unit,
         starts_cycle,
+        growth_unit_sympody=cycle_start.growth_unit_sympody,
+        cycle_sympody=cycle_start.cycle_sympody,
         starts_neoformed_zone,
         creates_test_site,
         zone_kind,
@@ -722,6 +747,8 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
                 GrowthUnitIndex=state.growth_unit_index,
                 PhysiologicalAge=plan.reference_age + 1,
                 BirthTime=event.time,
+                SympodialTransition=plan.growth_unit_sympody.deviates,
+                SympodialPlanar=plan.growth_unit_sympody.planar,
             ),
         )
     else
@@ -741,7 +768,12 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             symbols.growth_cycle,
             scales.growth_cycle;
             index=state.cycle_index,
-            attributes=(CycleIndex=state.cycle_index, BirthTime=event.time),
+            attributes=(
+                CycleIndex=state.cycle_index,
+                BirthTime=event.time,
+                SympodialTransition=plan.cycle_sympody.deviates,
+                SympodialPlanar=plan.cycle_sympody.planar,
+            ),
         )
         new_zone = _add_hierarchy_node!(
             new_cycle,
@@ -824,6 +856,28 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             (
                 OrganIndex=state.test_index_within_growth_unit,
                 InsertionPositionFromTip=insertion_position_from_tip,
+            )
+        end
+        sympodial_boundary = if state.internode_count_within_growth_unit == 1 &&
+                                state.growth_unit_index > 1
+            (node=growth_unit_node, kind="growth_unit")
+        elseif state.test_index_within_cycle == 1 && state.cycle_index > 1
+            (node=cycle_node, kind="growth_cycle")
+        else
+            nothing
+        end
+        if !isnothing(sympodial_boundary)
+            boundary_attributes = MultiScaleTreeGraph.node_attributes(
+                sympodial_boundary.node,
+            )
+            internode_attributes = merge(
+                internode_attributes,
+                (
+                    SympodialBoundary=sympodial_boundary.kind,
+                    SympodialTransition=boundary_attributes[:SympodialTransition],
+                    SympodialPlanar=boundary_attributes[:SympodialPlanar],
+                    SympodialAngle=0.0,
+                ),
             )
         end
         emit_internode!(
@@ -1058,6 +1112,26 @@ function _update_axis_dimensions!(parent_axis, state, parameters)
             );
             bump_scene=false,
         )
+        sympodial_boundary = get(
+            MultiScaleTreeGraph.node_attributes(internode),
+            :SympodialBoundary,
+            nothing,
+        )
+        if sympodial_boundary isa AbstractString
+            transition = get(
+                MultiScaleTreeGraph.node_attributes(internode),
+                :SympodialTransition,
+                false,
+            ) === true
+            angle = transition ?
+                    sympodial_angle(parameters, reference_age, index_from_end) :
+                    0.0
+            PlantGeom.set_growth_attributes!(
+                internode,
+                (SympodialAngle=angle,);
+                bump_scene=false,
+            )
+        end
     end
     updated_child_count = _update_lateral_insertion_angles!(parent_axis, parameters)
     (!isempty(test_sites) || updated_child_count > 0) &&

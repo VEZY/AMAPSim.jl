@@ -26,8 +26,9 @@ apical event, AMAPSim recomputes dimensions for the affected axis, applies them
 through `PlantGeom.set_growth_attributes!`, and invalidates the scene once.
 The MTG retains `GeometryPosition` and `IndexFromTheoreticalEnd` beside
 `Length`, `Width`, and `Thickness`, so supported MTG output carries the inputs
-needed to audit the calculation. Bending and insertion transforms remain
-deferred until the basic dimensions are validated.
+needed to audit the calculation. Bending and full orientation transforms
+remain deferred until the basic dimensions and orientation attributes are
+validated.
 
 ## Phyllotaxy and whorls
 
@@ -48,3 +49,23 @@ ratio. It retains the historical clamped interpolation, including its behavior
 when the lag and maturation endpoint coincide or appear in reverse order. The
 live architecture recomputes this value as the bearer grows and stores
 `YInsertionAngle` on both the child axis and its first realized internode.
+
+## Sympody
+
+[`sample_sympodial_transition`](@ref) preserves the historical signed
+probability convention: the magnitude drives the Bernoulli trial and a
+negative sign marks planar deviation. Growth-unit and growth-cycle trials are
+sampled at their source lifecycle boundaries and retained on the corresponding
+MTG nodes. At a non-initial boundary, the live model applies growth-unit
+sympody to the unit's first realized internode. Cycle sympody follows the
+stricter source lifetime: it applies only when the cycle's first test realizes
+an internode, because the reference deletes that test's temporary internode and
+its flag otherwise. An applicable boundary stores `SympodialBoundary`,
+`SympodialTransition`, and `SympodialPlanar`.
+
+[`sympodial_angle`](@ref) matures the signed deviation from its initial to its
+final value using the internode's `IndexFromTheoreticalEnd`. The resulting
+`SympodialAngle` is updated with the other whole-axis geometry attributes. This
+checkpoint records every input required by the later orientation transform;
+choosing and persisting the actual deviation direction remains part of the
+PlantGeom reconstruction slice.

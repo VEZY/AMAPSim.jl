@@ -41,6 +41,11 @@ failure. Unsupported versions, missing records, invalid counts, non-finite
 values, invalid interpolation modes, unsorted grids, probability values outside
 `[0, 1]`, and trailing records are rejected.
 
+The two sympodial probability curves are a documented source exception: their
+magnitude must lie in `[0, 1]`, while a negative sign selects a planar
+deviation mode. AMAPSim therefore validates and round-trips them in `[-1, 1]`
+without treating the sign as negative probability mass.
+
 ## Coordinates and interpolation
 
 Legacy `.fpa` coordinates are one-based and are converted with the same

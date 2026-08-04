@@ -168,6 +168,48 @@ end
     @test schema_row.domain == :finite
 end
 
+@testitem "Version-2 sympody probabilities retain their signed planar mode" setup=[ParameterFixtures] begin
+    text = ParameterFixtures.synthetic_fpa(
+        overrides=Dict{Symbol,Float64}(
+            :sympodial_probability_between_growth_units => -0.75,
+            :sympodial_probability_between_growth_cycles => -1.0,
+        ),
+    )
+    parameters = read_parameters(IOBuffer(text); source="signed-sympody.fpa")
+    topology = parameters.axis.topology
+    @test valueat(topology.sympodial_probability_between_growth_units, 0.0) == -0.75
+    @test valueat(topology.sympodial_probability_between_growth_cycles, 0.0) == -1.0
+    schema_rows = filter(legacy_parameter_schema()) do row
+        row.name in (
+            :sympodial_probability_between_growth_units,
+            :sympodial_probability_between_growth_cycles,
+        )
+    end
+    @test length(schema_rows) == 2
+    @test all(row -> row.domain == :signed_probability, schema_rows)
+
+    output = IOBuffer()
+    write_parameters(output, parameters)
+    round_tripped = read_parameters(
+        IOBuffer(String(take!(output)));
+        source="signed-sympody-roundtrip.fpa",
+    )
+    @test valueat(
+        round_tripped.axis.topology.sympodial_probability_between_growth_units,
+        0.0,
+    ) == -0.75
+
+    invalid = ParameterFixtures.synthetic_fpa(
+        overrides=Dict{Symbol,Float64}(
+            :sympodial_probability_between_growth_units => -1.01,
+        ),
+    )
+    @test_throws LegacyParameterError read_parameters(
+        IOBuffer(invalid);
+        source="invalid-signed-sympody.fpa",
+    )
+end
+
 @testitem "Version-2 parser reports source-aware validation errors" setup=[ParameterFixtures] begin
     invalid_mode = ParameterFixtures.synthetic_fpa(
         modes=Dict{Symbol,Any}(:maximum_branching_order_nature_zero => 2),

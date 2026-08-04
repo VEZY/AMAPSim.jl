@@ -94,10 +94,12 @@ end
 
     function parameters(;
         two_zone=0.0,
+        second_cycle_two_zone=0.5,
         maximum_test_count=2.0,
         preformed_count=2.0,
         second_cycle_preformed_count=0.5,
         preformed_elongation_probability=1.0,
+        second_cycle_preformed_elongation_probability=0.5,
         preformed_shift=0.0,
         initial_polycyclism_probability=1.0,
         neoformed_lag=2.0,
@@ -163,6 +165,11 @@ end
         insertion_angle_variation_ratio=1.0,
         insertion_angle_variation_zone=1.0,
         insertion_angle_variation_lag=0.0,
+        sympodial_probability_between_growth_units=0.0,
+        sympodial_probability_between_growth_cycles=0.0,
+        initial_sympodial_angle=0.0,
+        final_sympodial_angle=0.0,
+        sympodial_angle_variation_zone=0.0,
     )
         overrides = Dict{Symbol,Any}(
             :maximum_test_count => maximum_test_count,
@@ -180,6 +187,7 @@ end
             :three_cycle_probability => 0.0,
             :four_cycle_probability => 0.0,
             :first_cycle_two_zone_probability => two_zone,
+            :second_cycle_two_zone_probability => second_cycle_two_zone,
             :first_cycle_preformed_test_count => preformed_count,
             :first_cycle_preformed_elongation_probability =>
                 preformed_elongation_probability,
@@ -187,6 +195,8 @@ end
             :first_cycle_secondary_preformed_test_count => 0.0,
             :first_cycle_secondary_preformed_elongation_probability => 1.0,
             :second_cycle_preformed_test_count => second_cycle_preformed_count,
+            :second_cycle_preformed_elongation_probability =>
+                second_cycle_preformed_elongation_probability,
             :first_cycle_neoformed_distribution_shift => 0.0,
             :first_cycle_neoformed_test_lag => neoformed_lag,
             :first_cycle_neoformed_maximum_test_count => 0.0,
@@ -215,6 +225,13 @@ end
             :insertion_angle_variation_ratio => insertion_angle_variation_ratio,
             :insertion_angle_variation_zone => insertion_angle_variation_zone,
             :insertion_angle_variation_lag => insertion_angle_variation_lag,
+            :sympodial_probability_between_growth_units =>
+                sympodial_probability_between_growth_units,
+            :sympodial_probability_between_growth_cycles =>
+                sympodial_probability_between_growth_cycles,
+            :initial_sympodial_angle => initial_sympodial_angle,
+            :final_sympodial_angle => final_sympodial_angle,
+            :sympodial_angle_variation_zone => sympodial_angle_variation_zone,
             :nature => lateral_nature,
             :axillary_count => axillary_count,
             :axillary_probability => axillary_probability,
@@ -1019,6 +1036,96 @@ end
     )
     @test first_internode[:InsertionPositionFromTip] == 1
     @test first_internode[:YInsertionAngle] == branch_axis[:YInsertionAngle]
+end
+
+@testitem "Live sympodial boundaries retain topology mode and maturing angle" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    growth_unit_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=3.0,
+        sympodial_probability_between_growth_units=-1.0,
+        initial_sympodial_angle=60.0,
+        final_sympodial_angle=20.0,
+        sympodial_angle_variation_zone=2.0,
+    )
+    growth_unit_topology = build_initial_topology(growth_unit_parameters)
+    growth_unit_model = build_model(
+        growth_unit_topology;
+        development_increment=3.0,
+        parameters=growth_unit_parameters,
+        seed=75,
+    )
+
+    run!(growth_unit_model; outputs=:none)
+
+    second_growth_unit = only(filter(
+        traverse(growth_unit_topology.axis, identity),
+    ) do node
+        symbol(node) == :GrowthUnit && node[:GrowthUnitIndex] == 2
+    end)
+    @test second_growth_unit[:SympodialTransition] === true
+    @test second_growth_unit[:SympodialPlanar] === true
+    second_growth_unit_internode = only(filter(
+        traverse(second_growth_unit, identity),
+    ) do node
+        symbol(node) == :Internode
+    end)
+    initial_angle = valueat(
+        growth_unit_parameters.axis.geometry.initial_sympodial_angle,
+        0.0,
+    )
+    final_angle = valueat(
+        growth_unit_parameters.axis.geometry.final_sympodial_angle,
+        0.0,
+    )
+    @test second_growth_unit_internode[:SympodialBoundary] == "growth_unit"
+    @test second_growth_unit_internode[:SympodialTransition] === true
+    @test second_growth_unit_internode[:SympodialPlanar] === true
+    @test second_growth_unit_internode[:IndexFromTheoreticalEnd] == 1
+    @test second_growth_unit_internode[:SympodialAngle] ==
+          (initial_angle + final_angle) / 2
+
+    cycle_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=1.0,
+        second_cycle_preformed_count=1.0,
+        second_cycle_preformed_elongation_probability=1.0,
+        second_cycle_two_zone=0.0,
+        initial_polycyclism_probability=0.0,
+        maximum_growth_units=1.0,
+        sympodial_probability_between_growth_cycles=-1.0,
+        initial_sympodial_angle=45.0,
+        final_sympodial_angle=15.0,
+        sympodial_angle_variation_zone=2.0,
+    )
+    cycle_topology = build_initial_topology(cycle_parameters)
+    cycle_model = build_model(
+        cycle_topology;
+        development_increment=1.0,
+        parameters=cycle_parameters,
+        seed=76,
+    )
+
+    run!(cycle_model; outputs=:none)
+
+    second_cycle = only(filter(traverse(cycle_topology.axis, identity)) do node
+        symbol(node) == :GrowthCycle && node[:CycleIndex] == 2
+    end)
+    @test second_cycle[:SympodialTransition] === true
+    @test second_cycle[:SympodialPlanar] === true
+    second_cycle_internode = only(filter(traverse(second_cycle, identity)) do node
+        symbol(node) == :Internode
+    end)
+    @test second_cycle_internode[:SympodialBoundary] == "growth_cycle"
+    @test second_cycle_internode[:SympodialTransition] === true
+    @test second_cycle_internode[:SympodialPlanar] === true
+    @test second_cycle_internode[:SympodialAngle] == valueat(
+        cycle_parameters.axis.geometry.initial_sympodial_angle,
+        0.0,
+    )
 end
 
 @testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin

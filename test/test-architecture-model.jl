@@ -94,9 +94,12 @@ end
 
     function parameters(;
         two_zone=0.0,
+        maximum_test_count=2.0,
         preformed_count=2.0,
+        second_cycle_preformed_count=0.5,
         preformed_elongation_probability=1.0,
         preformed_shift=0.0,
+        initial_polycyclism_probability=1.0,
         neoformed_lag=2.0,
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
@@ -116,6 +119,12 @@ end
         immediate_initial_rhythm=1.0,
         immediate_branching_model=0,
         delayed_branching_model=0,
+        cycle_delayed_branching_model=0,
+        cycle_delayed_initial_probability=0.5,
+        cycle_delayed_unbranched_state_probability=1.0,
+        cycle_delayed_branched_state_probability=1.0,
+        cycle_delayed_minimum_jump=-3.0,
+        cycle_delayed_initial_rhythm=1.0,
         delayed_initial_state_0_probability=1.0,
         delayed_initial_state_1_probability=0.0,
         delayed_state_0_stay_probability=1.0,
@@ -130,14 +139,14 @@ end
         maximum_branching_order=10.0,
     )
         overrides = Dict{Symbol,Any}(
-            :maximum_test_count => 2.0,
+            :maximum_test_count => maximum_test_count,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
             :maximum_branching_order_nature_zero => maximum_branching_order,
             :survival_probability => survival_probability,
             :topology_counting_unit => topology_counting_unit,
             :local_growth_rhythm => 1.0,
-            :initial_polycyclism_probability => 1.0,
+            :initial_polycyclism_probability => initial_polycyclism_probability,
             :remaining_monocyclic_probability => 1.0,
             :remaining_polycyclic_probability => 1.0,
             :two_cycle_probability => 1.0,
@@ -150,6 +159,7 @@ end
             :first_cycle_preformed_distribution_shift => preformed_shift,
             :first_cycle_secondary_preformed_test_count => 0.0,
             :first_cycle_secondary_preformed_elongation_probability => 1.0,
+            :second_cycle_preformed_test_count => second_cycle_preformed_count,
             :first_cycle_neoformed_distribution_shift => 0.0,
             :first_cycle_neoformed_test_lag => neoformed_lag,
             :first_cycle_neoformed_maximum_test_count => 0.0,
@@ -184,6 +194,16 @@ end
             :immediate_jump_variation_count => 0.0,
             :immediate_jump_variation_probability => 0.0,
             :immediate_initial_rhythm => immediate_initial_rhythm,
+            :cycle_delayed_minimum_jump => cycle_delayed_minimum_jump,
+            :cycle_delayed_jump_variation_count => 0.0,
+            :cycle_delayed_jump_variation_probability => 0.0,
+            :cycle_delayed_initial_rhythm => cycle_delayed_initial_rhythm,
+            :cycle_delayed_initial_probability =>
+                cycle_delayed_initial_probability,
+            :cycle_delayed_unbranched_state_probability =>
+                cycle_delayed_unbranched_state_probability,
+            :cycle_delayed_branched_state_probability =>
+                cycle_delayed_branched_state_probability,
             :delayed_type_1_minimum_jump => -3.0,
             :delayed_type_1_jump_variation_count => 0.0,
             :delayed_type_1_jump_variation_probability => 0.0,
@@ -240,7 +260,8 @@ end
         )
         push!(
             lines,
-            "$delayed_branching_model $immediate_branching_model 0 0",
+            "$delayed_branching_model $immediate_branching_model " *
+            "$cycle_delayed_branching_model 0",
         )
         for _ in 1:AMAPSim.LEGACY_ZONE_COUNT
             append!(
@@ -965,6 +986,107 @@ end
     end
     @test length(delayed_axes) == 2
     @test sort(getindex.(delayed_axes, :BearerAxisInternodeIndex)) == [1, 2]
+end
+
+@testitem "Cycle-delayed branches materialize at an internal cycle boundary" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        initial_polycyclism_probability=0.0,
+        maximum_test_count=4.0,
+        second_cycle_preformed_count=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        branching_direction=1.0,
+        immediate_initial_probability=0.0,
+        immediate_unbranched_state_probability=1.0,
+        cycle_delayed_initial_probability=1.0,
+        cycle_delayed_branched_state_probability=0.0,
+        cycle_delayed_minimum_jump=-4.0,
+        cycle_delayed_initial_rhythm=0.5,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=89,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :cycle_ended) == [false, true]
+    @test getfield.(parent_trace, :growth_unit_ended) == [false, false]
+    @test getfield.(parent_trace, :cycle_delayed_branch_count) == [0, 1]
+    @test isempty(parent_trace[1].cycle_delayed_branch_axis_ids)
+    @test length(parent_trace[2].cycle_delayed_branch_bud_ids) == 1
+    @test plant.status.processed_events == 2
+    @test length(plant.status.bud_states) == 2
+    @test length(plant.status.event_queue) == 2
+
+    nodes = traverse(topology.scene, identity)
+    branch_axis = only(filter(nodes) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "cycle_delayed"
+    end)
+    @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:BearerAxisInternodeIndex] == 2
+    @test branch_axis[:WhorlSlot] == 1
+    @test branch_axis[:WhorlSize] == 1
+    bearer_site = parent(branch_axis)
+    @test bearer_site[:BranchingState] == "cycle_delayed"
+    events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
+    @test getfield.(events, :time) == [0.75, 1.0]
+    @test getfield.(events, :legacy_priority) == [10, 21]
+end
+
+@testitem "Cycle-delayed semi-Markov flag preserves the inactive source path" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        initial_polycyclism_probability=0.0,
+        maximum_test_count=4.0,
+        second_cycle_preformed_count=2.0,
+        lateral_nature=0.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=0.0,
+        immediate_unbranched_state_probability=1.0,
+        cycle_delayed_branching_model=1,
+        cycle_delayed_initial_probability=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=97,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :cycle_delayed_branch_count) == [0, 0]
+    @test length(plant.status.bud_states) == 1
+    @test length(plant.status.event_queue) == 1
+    @test !any(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "cycle_delayed"
+    end
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

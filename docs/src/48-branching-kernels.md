@@ -79,6 +79,13 @@ including the positional initial-probability reset. The legacy semi-Markov flag
 for this mode is parsed but its call is commented out in the reference and is
 therefore not invented in Julia.
 
+At an internal cycle boundary, the architecture model scans the realized sites
+of that cycle in the configured basal or apical direction. It resets the
+cycle-delayed state for that scan, preserves occupied immediate sites, creates
+functional child buds for emitted whorls, and schedules them at the source's
+parent priority plus 11. A semi-Markov third flag leaves this path inactive,
+matching the commented reference call.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

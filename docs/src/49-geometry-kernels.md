@@ -21,8 +21,10 @@ age; a negative value selects controls at the current growth-unit age and uses
 its absolute magnitude as the final ratio. This source-specific switch remains
 explicit rather than being delegated to PlantGeom.
 
-PlantGeom owns internode primitives and scene invalidation. A later integration
-slice will apply these dimensions to the MTG and PlantGeom representation once
-the whole-axis theoretical test count and geometry-position traversal are
-available together. Bending and insertion transforms remain deferred until the
-basic dimensions are validated.
+PlantGeom owns internode primitives and scene invalidation. After every live
+apical event, AMAPSim recomputes dimensions for the affected axis, applies them
+through `PlantGeom.set_growth_attributes!`, and invalidates the scene once.
+The MTG retains `GeometryPosition` and `IndexFromTheoreticalEnd` beside
+`Length`, `Width`, and `Thickness`, so supported MTG output carries the inputs
+needed to audit the calculation. Bending and insertion transforms remain
+deferred until the basic dimensions are validated.

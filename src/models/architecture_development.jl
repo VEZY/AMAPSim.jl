@@ -823,10 +823,26 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         state.test_index_within_growth_unit,
         plan.cycle_tail_test_count,
     )
+    first_tail_cycle_index = Base.Checked.checked_sub(
+        state.test_index_within_cycle,
+        plan.cycle_tail_test_count,
+    )
+    first_tail_axis_index = Base.Checked.checked_sub(
+        state.test_count_on_axis,
+        plan.cycle_tail_test_count,
+    )
     for tail_index in 1:plan.cycle_tail_test_count
         test_site_index = _next_child_index(zone_node, symbols.test_site)
         growth_unit_test_index = Base.Checked.checked_add(
             first_tail_growth_unit_index,
+            tail_index,
+        )
+        cycle_test_index = Base.Checked.checked_add(
+            first_tail_cycle_index,
+            tail_index,
+        )
+        axis_test_index = Base.Checked.checked_add(
+            first_tail_axis_index,
             tail_index,
         )
         push!(
@@ -840,6 +856,11 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
                 attributes=(
                     TestSiteIndex=test_site_index,
                     GrowthUnitTestIndex=growth_unit_test_index,
+                    CycleTestIndex=cycle_test_index,
+                    AxisTestIndex=axis_test_index,
+                    GrowthUnitInternodeIndex=state.internode_count_within_growth_unit,
+                    CycleInternodeIndex=state.internode_count_within_cycle,
+                    AxisInternodeIndex=state.internode_count_on_axis,
                     RealizedInternode=false,
                     BranchingState="undifferentiated",
                     BirthTime=event.time,
@@ -882,6 +903,138 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         internode,
         cycle_tail_test_sites,
     )
+end
+
+function _geometry_position_for_test_site(
+    test_site,
+    parent_axis,
+    parameters,
+    reference_age,
+)
+    counting_base = _truncate_parameter_integer(
+        valueat(parameters.axis.topology.topology_counting_base, reference_age),
+        "geometry counting base",
+    )
+    counting_unit = _truncate_parameter_integer(
+        valueat(parameters.axis.topology.topology_counting_unit, reference_age),
+        "geometry counting unit",
+    )
+    direction = _truncate_parameter_integer(
+        valueat(
+            parameters.axis.geometry.geometry_counting_direction,
+            reference_age,
+        ),
+        "geometry counting direction",
+    )
+    scope_symbol, index_attribute = if iszero(counting_base)
+        iszero(counting_unit) ?
+        (AMAPSIM_MTG_SYMBOLS.growth_unit, :GrowthUnitTestIndex) :
+        counting_unit == 1 ?
+        (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleTestIndex) :
+        (AMAPSIM_MTG_SYMBOLS.axis, :AxisTestIndex)
+    else
+        iszero(counting_unit) ?
+        (AMAPSIM_MTG_SYMBOLS.growth_unit, :GrowthUnitInternodeIndex) :
+        counting_unit == 1 ?
+        (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleInternodeIndex) :
+        (AMAPSIM_MTG_SYMBOLS.axis, :AxisInternodeIndex)
+    end
+    current_index = _validate_development_count(
+        test_site[index_attribute],
+        "internode geometry position index",
+    )
+    current_index > 0 || throw(DomainError(
+        current_index,
+        "internode geometry position index must be one-based",
+    ))
+    scope = _ancestor_with_symbol(test_site, scope_symbol)
+    total = count(traverse(scope, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
+            return false
+        index_value = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            index_attribute,
+            nothing,
+        )
+        index_value isa Integer || return false
+        iszero(counting_base) && return true
+        return get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :RealizedInternode,
+            false,
+        ) === true
+    end
+    current_index <= total || throw(DomainError(
+        current_index,
+        "internode geometry position index cannot exceed its scope count",
+    ))
+    return iszero(direction) ? current_index - 1 : total - current_index
+end
+
+function _update_axis_dimensions!(parent_axis, state, parameters)
+    initial_reference_age = _axis_initial_reference_age(parent_axis)
+    test_sites = filter(traverse(parent_axis, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
+            return false
+        axis_test_index = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :AxisTestIndex,
+            nothing,
+        )
+        axis_test_index isa Integer || return false
+        get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :RealizedInternode,
+            false,
+        ) === true
+    end
+    sort!(test_sites; by=node -> node[:AxisTestIndex])
+    for test_site in test_sites
+        internode = only(
+            child for child in MultiScaleTreeGraph.children(test_site)
+            if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
+        )
+        growth_unit = _ancestor_with_symbol(
+            test_site,
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        )
+        reference_age = Float64(growth_unit[:PhysiologicalAge]) - 1
+        topology_position = _geometry_position_for_test_site(
+            test_site,
+            parent_axis,
+            parameters,
+            reference_age,
+        )
+        index_from_end = Base.Checked.checked_sub(
+            state.test_count_on_axis,
+            _validate_development_count(
+                test_site[:AxisTestIndex],
+                "axis test index for internode geometry",
+            ),
+        )
+        dimensions = internode_dimensions(
+            parameters,
+            initial_reference_age,
+            reference_age,
+            topology_position,
+            index_from_end,
+        )
+        PlantGeom.set_growth_attributes!(
+            internode,
+            (
+                Length=dimensions.length,
+                Width=dimensions.diameter,
+                Thickness=dimensions.diameter,
+                GeometryPosition=topology_position,
+                IndexFromTheoreticalEnd=index_from_end,
+            );
+            bump_scene=false,
+        )
+    end
+    !isempty(test_sites) && PlantGeom.bump_scene_version!(parent_axis)
+    return nothing
 end
 
 function _topology_scope_internode_count(state, parameters, reference_age)
@@ -1056,17 +1209,21 @@ function _test_site_has_lateral_axis(test_site)
     )
 end
 
+function _axis_initial_reference_age(parent_axis)
+    initial_physiological_age = Float64(parent_axis[:PhysiologicalAge])
+    isfinite(initial_physiological_age) || throw(ArgumentError(
+        "axis initial physiological age must be finite",
+    ))
+    return max(initial_physiological_age - 1, 0.0)
+end
+
 function _axis_reiteration_context(parent_axis)
     attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
     parent_order = _validate_development_count(
         get(attributes, :ReiterationOrder, 0),
         "parent reiteration order",
     )
-    initial_physiological_age = Float64(parent_axis[:PhysiologicalAge])
-    isfinite(initial_physiological_age) || throw(ArgumentError(
-        "axis initial physiological age must be finite",
-    ))
-    initial_reference_age = max(initial_physiological_age - 1, 0.0)
+    initial_reference_age = _axis_initial_reference_age(parent_axis)
     return (; parent_order, initial_reference_age)
 end
 
@@ -1948,6 +2105,11 @@ function _process_apical_growth_event!(
         candidate_state.cycle_node_id = active_cycle_id
         candidate_state.zone_node_id = active_zone_id
     end
+    _update_axis_dimensions!(
+        parent_axis,
+        candidate_state,
+        status.amapsim_parameters,
+    )
 
     if !candidate_state.ended
         schedule_event!(

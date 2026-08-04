@@ -146,6 +146,17 @@ end
         delayed_state_2_minimum_residence=0.0,
         maximum_branching_order=10.0,
         maximum_reiteration_order=10.0,
+        geometry_counting_direction=0.0,
+        initial_organ_length=0.1,
+        length_variation_ratio=1.0,
+        length_variation_zone=1.0,
+        length_variation_lag=0.0,
+        initial_organ_diameter=0.01,
+        diameter_variation_ratio=1.0,
+        diameter_variation_zone=1.0,
+        diameter_variation_lag=0.0,
+        initial_length_ratio=1.0,
+        initial_diameter_ratio=1.0,
     )
         overrides = Dict{Symbol,Any}(
             :maximum_test_count => maximum_test_count,
@@ -181,8 +192,17 @@ end
             :differentiation_state_count => 1.0,
             :differentiation_state_1_frequency => 1.0,
             :differentiation_state_1_physiological_age => 0.0,
-            :initial_organ_length => 0.1,
-            :initial_organ_diameter => 0.01,
+            :geometry_counting_direction => geometry_counting_direction,
+            :initial_organ_length => initial_organ_length,
+            :length_variation_ratio => length_variation_ratio,
+            :length_variation_zone => length_variation_zone,
+            :length_variation_lag => length_variation_lag,
+            :initial_organ_diameter => initial_organ_diameter,
+            :diameter_variation_ratio => diameter_variation_ratio,
+            :diameter_variation_zone => diameter_variation_zone,
+            :diameter_variation_lag => diameter_variation_lag,
+            :initial_length_ratio_along_growth_unit => initial_length_ratio,
+            :initial_diameter_ratio_along_growth_unit => initial_diameter_ratio,
             :nature => lateral_nature,
             :axillary_count => axillary_count,
             :axillary_probability => axillary_probability,
@@ -681,6 +701,45 @@ end
         node -> symbol(node) == :GrowthUnit,
         traverse(topology.scene, identity),
     ) == 4
+end
+
+@testitem "Live internode dimensions mature through PlantGeom attributes" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        initial_organ_length=10.0,
+        length_variation_ratio=2.0,
+        length_variation_zone=1.0,
+        length_variation_lag=0.0,
+        initial_organ_diameter=2.0,
+        diameter_variation_ratio=1.0,
+        diameter_variation_zone=1.0,
+        diameter_variation_lag=0.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=63,
+    )
+
+    run!(model; outputs=:none)
+
+    simulated_internodes = filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        parent_site = parent(node)
+        get(node_attributes(parent_site), :AxisInternodeIndex, nothing) isa Integer
+    end
+    sort!(simulated_internodes; by=node -> parent(node)[:AxisInternodeIndex])
+    @test getindex.(simulated_internodes, :Length) == [20.0, 10.0]
+    @test getindex.(simulated_internodes, :Width) == [2.0, 2.0]
+    @test getindex.(simulated_internodes, :Thickness) == [2.0, 2.0]
+    @test getindex.(simulated_internodes, :GeometryPosition) == [0, 1]
+    @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [1, 0]
 end
 
 @testitem "Maximum reiteration order inhibits a qualifying immediate whorl" setup=[BotanicalArchitectureFixtures] begin

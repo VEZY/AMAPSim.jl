@@ -87,7 +87,10 @@ each child as
 `Axis → AnnualShoot → Bud` through PlantSimEngine. Child buds join the same
 plant-private registry and queue, with their first apical event scheduled at
 the sampled rhythm and legacy priority `parent + 11`. Floating apical-window
-cleanup and delayed modes remain later Phase 6 slices.
+cleanup removes immediate branches that have moved beyond the configured tip
+distance, recursively unregisters their PlantSimEngine objects, cancels pending
+bud events, and removes their bud states. Delayed modes remain later Phase 6
+slices.
 
 Several plants can share the same scene while retaining independent queues and
 increments:

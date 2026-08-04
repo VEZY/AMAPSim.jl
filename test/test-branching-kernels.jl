@@ -222,6 +222,17 @@ end
     )
 end
 
+@testitem "Floating apical windows expire only current-scope branches" begin
+    @test !is_outside_apical_production_window(3, 3, 2, 1)
+    @test is_outside_apical_production_window(3, 3, 1, 1)
+    @test !is_outside_apical_production_window(6, 2, 3, 1)
+    @test is_outside_apical_production_window(6, 3, 3, 1)
+    @test is_outside_apical_production_window(2, 2, 2, -1)
+    @test_throws DomainError is_outside_apical_production_window(2, 2, 0, 1)
+    @test_throws DomainError is_outside_apical_production_window(2, 2, 3, 1)
+    @test_throws ArgumentError is_outside_apical_production_window(2, 2, 1, Inf)
+end
+
 @testitem "Axillary whorls retain independently sampled slot identities" begin
     using Random: rand
     using StableRNGs: StableRNG

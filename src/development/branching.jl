@@ -326,6 +326,53 @@ is_immediate_production_position(
     position,
 )
 
+"""
+    is_outside_apical_production_window(
+        current_axis_internode_count,
+        current_scope_internode_count,
+        bearer_axis_internode_index,
+        production_end,
+    )
+
+Return whether an existing immediate branch has fallen behind the floating
+apical production window. `production_end` is the legacy maximum distance from
+the current tip. `current_scope_internode_count` limits removal to the current
+growth unit, growth cycle, or axis, according to the topology-counting unit.
+"""
+function is_outside_apical_production_window(
+    current_axis_internode_count::Integer,
+    current_scope_internode_count::Integer,
+    bearer_axis_internode_index::Integer,
+    production_end::Real,
+)
+    axis_count = _validate_development_count(
+        current_axis_internode_count,
+        "current axis internode count",
+    )
+    scope_count = _validate_development_count(
+        current_scope_internode_count,
+        "current topology-scope internode count",
+    )
+    bearer_index = _validate_development_count(
+        bearer_axis_internode_index,
+        "bearer axis internode index",
+    )
+    bearer_index > 0 || throw(DomainError(
+        bearer_axis_internode_index,
+        "bearer axis internode index must be one-based",
+    ))
+    bearer_index <= axis_count || throw(DomainError(
+        bearer_axis_internode_index,
+        "bearer axis internode index cannot exceed the current axis count",
+    ))
+    window_end = _truncate_parameter_integer(
+        production_end,
+        "apical production-window end",
+    )
+    tip_distance = Base.Checked.checked_sub(axis_count, bearer_index)
+    return tip_distance <= scope_count && tip_distance > window_end
+end
+
 """Sampled axillary slots for one immediate-branching whorl."""
 struct AxillaryWhorlResult
     requested_slot_count::Int

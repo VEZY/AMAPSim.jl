@@ -105,6 +105,8 @@ end
         lateral_nature=10.0,
         axillary_count=1.0,
         axillary_probability=0.0,
+        production_end=99.0,
+        branching_direction=0.0,
         immediate_initial_probability=1.0,
         immediate_unbranched_state_probability=1.0,
         immediate_branched_state_probability=1.0,
@@ -153,8 +155,8 @@ end
             :axillary_count => axillary_count,
             :axillary_probability => axillary_probability,
             :production_start => 1.0,
-            :production_end => 99.0,
-            :delayed_branch_counting_direction => 0.0,
+            :production_end => production_end,
+            :delayed_branch_counting_direction => branching_direction,
             :immediate_initial_probability => immediate_initial_probability,
             :immediate_unbranched_state_probability =>
                 immediate_unbranched_state_probability,
@@ -742,6 +744,67 @@ end
     @test semi_markov_state.branched === true
     @test semi_markov_state.remaining_positions == 5
     @test plant.status.processed_events == 2
+end
+
+@testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        production_end=0.0,
+        branching_direction=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=75,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test length(parent_trace) == 2
+    @test getfield.(parent_trace, :immediate_branch_count) == [1, 1]
+    @test getfield.(parent_trace, :floating_cancelled_event_count) == [0, 1]
+    @test length(parent_trace[2].floating_branch_axis_ids) == 1
+    @test length(parent_trace[2].floating_branch_bud_ids) == 1
+    @test plant.status.processed_events == 2
+    @test length(plant.status.bud_states) == 2
+    @test length(plant.status.event_queue) == 1
+
+    parent_axis_id = node_id(topology.axis)
+    nodes = traverse(topology.scene, identity)
+    surviving_branches = filter(nodes) do node
+        symbol(node) == :Axis || return false
+        attributes = node_attributes(node)
+        get(attributes, :BearerAxisID, nothing) == parent_axis_id
+    end
+    @test length(surviving_branches) == 1
+    @test only(surviving_branches)[:BearerAxisInternodeIndex] == 2
+    removed_bearer = only(filter(nodes) do node
+        symbol(node) == :TestSite || return false
+        attributes = node_attributes(node)
+        get(attributes, :GrowthUnitTestIndex, nothing) == 1
+    end)
+    @test removed_bearer[:BranchingState] == "undifferentiated"
+    @test !any(
+        event -> event.bud_id in parent_trace[2].floating_branch_bud_ids,
+        values(plant.status.event_queue.events),
+    )
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

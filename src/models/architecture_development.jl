@@ -334,6 +334,7 @@ function _plan_immediate_branches!(
     parent_order,
 ) where {T<:Real}
     plans = NamedTuple[]
+    floating_cleanup_lateral_indices = Int[]
     for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
         global_parameters = lateral.global_parameters
         nature = _truncate_parameter_integer(
@@ -361,6 +362,17 @@ function _plan_immediate_branches!(
             bearer_reference_age,
             position,
         ) || continue
+        direction = _truncate_parameter_integer(
+            valueat(
+                global_parameters.delayed_branch_counting_direction,
+                bearer_reference_age,
+            ),
+            "branch production counting direction",
+        )
+        !iszero(direction) && push!(
+            floating_cleanup_lateral_indices,
+            lateral_index,
+        )
         if is_immediate_state_reset_position(
             parameters,
             bearer_reference_age;
@@ -433,7 +445,10 @@ function _plan_immediate_branches!(
             ))
         end
     end
-    return plans
+    return (;
+        branches=plans,
+        floating_cleanup_lateral_indices,
+    )
 end
 
 function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
@@ -587,7 +602,7 @@ function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
 
     branch_position = _current_basal_position(state, parameters, reference_age)
     zone_index = zone_kind == :neoformed ? 2 : 1
-    immediate_branches = if realized && !bud_died
+    immediate_plan = if realized && !bud_died
         _plan_immediate_branches!(
             state,
             rng,
@@ -599,7 +614,10 @@ function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
             parent_order,
         )
     else
-        NamedTuple[]
+        (;
+            branches=NamedTuple[],
+            floating_cleanup_lateral_indices=Int[],
+        )
     end
 
     next_time = if state.ended
@@ -631,7 +649,10 @@ function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
         cycle_tail_test_count,
         cycle_tail_survival_test_count,
         branch_position,
-        immediate_branches,
+        bearer_axis_internode_index=state.internode_count_on_axis,
+        immediate_branches=immediate_plan.branches,
+        floating_cleanup_lateral_indices=
+            immediate_plan.floating_cleanup_lateral_indices,
         next_time,
     )
 end
@@ -828,6 +849,118 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
     )
 end
 
+function _topology_scope_internode_count(state, parameters, reference_age)
+    counting_unit = _truncate_parameter_integer(
+        valueat(parameters.axis.topology.topology_counting_unit, reference_age),
+        "topology counting unit",
+    )
+    return iszero(counting_unit) ? state.internode_count_within_growth_unit :
+           counting_unit == 1 ? state.internode_count_within_cycle :
+           state.internode_count_on_axis
+end
+
+function _prune_immediate_branch!(status, axis, context)
+    subtree = traverse(axis, identity)
+    bud_ids = sort!(UInt64[
+        UInt64(node_id(node)) for node in subtree
+        if symbol(node) == AMAPSIM_MTG_SYMBOLS.bud
+    ])
+    bud_id_set = Set(bud_ids)
+    event_ids = sort!(
+        EventID[
+            id for (id, event) in status.event_queue.events
+            if event.bud_id in bud_id_set
+        ];
+        by=id -> id.value,
+    )
+    axis_id = node_id(axis)
+    bearer = parent(axis)
+    PlantSimEngine.remove_object!(
+        PlantSimEngine.runtime_model(context),
+        axis_id,
+    )
+    for event_id in event_ids
+        cancel_event!(status.event_queue, event_id)
+    end
+    for bud_id in bud_ids
+        delete!(status.bud_states, bud_id)
+    end
+    MultiScaleTreeGraph.prune!(axis)
+    if symbol(bearer) == AMAPSIM_MTG_SYMBOLS.test_site
+        has_branch = any(
+            child -> symbol(child) == AMAPSIM_MTG_SYMBOLS.axis,
+            MultiScaleTreeGraph.children(bearer),
+        )
+        bearer[:BranchingState] = has_branch ? "immediate" : "undifferentiated"
+    end
+    return (;
+        axis_id,
+        bud_ids,
+        cancelled_event_count=length(event_ids),
+    )
+end
+
+function _cleanup_floating_immediate_branches!(
+    status,
+    parent_axis,
+    state,
+    plan,
+    context,
+)
+    isempty(plan.floating_cleanup_lateral_indices) && return (;
+        axis_ids=Int[],
+        bud_ids=UInt64[],
+        cancelled_event_count=0,
+    )
+    parameters = status.amapsim_parameters
+    scope_count = _topology_scope_internode_count(
+        state,
+        parameters,
+        plan.reference_age,
+    )
+    parent_axis_id = node_id(parent_axis)
+    candidates = Any[]
+    for axis in traverse(parent_axis, identity)
+        symbol(axis) == AMAPSIM_MTG_SYMBOLS.axis || continue
+        axis === parent_axis && continue
+        attributes = MultiScaleTreeGraph.node_attributes(axis)
+        get(attributes, :BranchingType, nothing) == "immediate" || continue
+        get(attributes, :BearerAxisID, nothing) == parent_axis_id || continue
+        lateral_index = get(attributes, :LateralProductionIndex, nothing)
+        lateral_index in plan.floating_cleanup_lateral_indices || continue
+        bearer_index = get(attributes, :BearerAxisInternodeIndex, nothing)
+        isnothing(bearer_index) && throw(ArgumentError(
+            "immediate branch $(node_id(axis)) has no bearer internode index",
+        ))
+        production_end = valueat(
+            parameters.lateral_productions[lateral_index].global_parameters.production_end,
+            plan.reference_age,
+        )
+        is_outside_apical_production_window(
+            state.internode_count_on_axis,
+            scope_count,
+            bearer_index,
+            production_end,
+        ) && push!(candidates, axis)
+    end
+    sort!(candidates; by=node_id)
+    removed_axis_ids = Int[]
+    removed_bud_ids = UInt64[]
+    cancelled_event_count = 0
+    for axis in candidates
+        removed = _prune_immediate_branch!(status, axis, context)
+        push!(removed_axis_ids, removed.axis_id)
+        append!(removed_bud_ids, removed.bud_ids)
+        cancelled_event_count += removed.cancelled_event_count
+    end
+    !isempty(candidates) && PlantGeom.bump_scene_version!(parent_axis)
+    return (;
+        axis_ids=removed_axis_ids,
+        bud_ids=removed_bud_ids,
+        cancelled_event_count,
+    )
+end
+
 function _materialize_immediate_branches!(nodes, plan, event, context)
     isempty(plan.immediate_branches) && return NamedTuple[]
     isnothing(nodes.test_site) && throw(ArgumentError(
@@ -838,6 +971,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context)
     ))
     symbols = AMAPSIM_MTG_SYMBOLS
     scales = AMAPSIM_MTG_SCALES
+    bearer_axis = _ancestor_with_symbol(nodes.internode, symbols.axis)
     materialized = NamedTuple[]
     for branch in plan.immediate_branches
         axis_index = _next_child_index(nodes.test_site, symbols.axis)
@@ -858,6 +992,8 @@ function _materialize_immediate_branches!(nodes, plan, event, context)
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
                 WhorlSize=branch.slot_count,
+                BearerAxisID=node_id(bearer_axis),
+                BearerAxisInternodeIndex=plan.bearer_axis_internode_index,
                 BearerInternodeID=node_id(nodes.internode),
             ),
         )
@@ -949,6 +1085,13 @@ function _process_apical_growth_event!(
         event,
         context,
     )
+    floating_cleanup = _cleanup_floating_immediate_branches!(
+        status,
+        parent_axis,
+        candidate_state,
+        plan,
+        context,
+    )
     immediate_branches = _materialize_immediate_branches!(
         nodes,
         plan,
@@ -1024,6 +1167,10 @@ function _process_apical_growth_event!(
             cycle_tail_test_count=plan.cycle_tail_test_count,
             cycle_tail_survival_test_count=plan.cycle_tail_survival_test_count,
             branch_position=plan.branch_position,
+            floating_branch_axis_ids=floating_cleanup.axis_ids,
+            floating_branch_bud_ids=floating_cleanup.bud_ids,
+            floating_cancelled_event_count=
+                floating_cleanup.cancelled_event_count,
             immediate_branch_count=length(immediate_branches),
             immediate_branch_axis_ids=Int[
                 node_id(branch.axis) for branch in immediate_branches

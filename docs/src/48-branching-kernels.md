@@ -20,8 +20,9 @@ whether a change from the preceding position reset the state before sampling.
 [`is_immediate_production_position`](@ref) applies the inclusive legacy basal
 window after converting its one-based bounds to zero-based positions. An
 apically counted production zone evaluates the current tip at every step;
-removing branches that fall outside that floating window remains a later
-topology operation.
+[`is_outside_apical_production_window`](@ref) identifies earlier branches that
+have moved beyond that floating window while limiting removal to the current
+topology-counting scope.
 
 [`advance_immediate_semimarkov_state`](@ref) carries the alternative model's
 explicit state and remaining positional stock. At stock expiry the two states

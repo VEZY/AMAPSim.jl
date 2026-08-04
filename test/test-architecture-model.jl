@@ -181,6 +181,93 @@ end
     @test by_index[1].status.event_queue !== by_index[2].status.event_queue
 end
 
+@testitem "ArchitectureCoordinator merges private queues chronologically" begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    first_plant = build_initial_topology(plant_index=1)
+    second_plant = add_initial_plant!(first_plant.scene; plant_index=2)
+    model = build_model(
+        [first_plant, second_plant];
+        development_increment=1.0,
+        coordinate_plants=true,
+    )
+    plants = model_objects(model; scale=:Plant)
+    by_index = Dict(index(object.status.node) => object for object in plants)
+
+    first_late = schedule_event!(
+        by_index[1].status.event_queue,
+        node_id(first_plant.bud),
+        0.8,
+        :noop;
+        legacy_priority=0,
+    )
+    first_tie = schedule_event!(
+        by_index[1].status.event_queue,
+        node_id(first_plant.bud),
+        0.8,
+        :noop;
+        legacy_priority=1,
+    )
+    second_early = schedule_event!(
+        by_index[2].status.event_queue,
+        node_id(second_plant.bud),
+        0.2,
+        :noop;
+        legacy_priority=0,
+    )
+    second_tie = schedule_event!(
+        by_index[2].status.event_queue,
+        node_id(second_plant.bud),
+        0.8,
+        :noop;
+        legacy_priority=1,
+    )
+
+    run!(model; outputs=:none)
+    scene_status = only(model_objects(model; scale=:Scene)).status
+    @test scene_status.coordinated_events == 4
+    @test getfield.(scene_status.coordination_trace, :time) == [0.2, 0.8, 0.8, 0.8]
+    @test getfield.(scene_status.coordination_trace, :plant_id) == [
+        node_id(second_plant.plant),
+        node_id(first_plant.plant),
+        node_id(first_plant.plant),
+        node_id(second_plant.plant),
+    ]
+    @test getfield.(scene_status.coordination_trace, :event_id) == [
+        second_early.value,
+        first_late.value,
+        first_tie.value,
+        second_tie.value,
+    ]
+    @test all(object.status.development_time == 1.0 for object in plants)
+end
+
+@testitem "ArchitectureCoordinator can follow a same-step increment producer" setup=[ArchitectureModelFixtures] begin
+    using PlantSimEngine
+
+    topology = build_initial_topology()
+    driver = ModelSpec(
+        ArchitectureModelFixtures.IncrementDriver(0.4);
+        name=:increment_driver,
+        on=Many(scale=:Plant),
+    )
+    model = build_model(
+        topology;
+        development_increment=0.0,
+        applications=driver,
+        coordinate_plants=true,
+        development_increment_source=:increment_driver,
+    )
+
+    compiled = Advanced.refresh_bindings!(model)
+    @test getproperty.(Diagnostics.explain_schedule(compiled), :application_id) ==
+          [:increment_driver, :architecture_development]
+    run!(model; outputs=:none)
+    plant = only(model_objects(model; scale=:Plant))
+    @test plant.status.development_time == 0.4
+end
+
 @testitem "MTG lifecycle additions join later applications" setup=[ArchitectureModelFixtures] begin
     using MultiScaleTreeGraph
     using PlantSimEngine

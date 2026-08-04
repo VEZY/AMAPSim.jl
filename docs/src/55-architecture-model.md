@@ -1,8 +1,8 @@
 # [PlantSimEngine architecture model](@id architecture-model)
 
 [`ArchitectureDevelopment`](@ref) is the first PlantSimEngine model contract for
-AMAPSim. It runs once per `Plant` object and owns no mutable simulation state.
-Each plant status instead contains:
+AMAPSim. The ordinary uncoupled path runs once per `Plant` object and owns no
+mutable simulation state. Each plant status instead contains:
 
 - a required `development_increment`;
 - its own typed [`BudEventQueue`](@ref);
@@ -35,10 +35,30 @@ multi_model = build_model(
 typeof(multi_model)
 ```
 
+For coupled plants, request the scene-level [`ArchitectureCoordinator`](@ref):
+
+```@example architecture-model
+coupled_model = build_model(
+    [topology, second];
+    development_increment=Dict(1 => 0.25, 2 => 0.5),
+    coordinate_plants=true,
+)
+
+typeof(coupled_model)
+```
+
+The coordinator does not merge the queues. It repeatedly selects the next due
+event using `(time, legacy priority, plant node ID, local sequence)` and records
+a normalized coordination trace on the scene status. Thus each plant retains
+its own RNG and event identities while cross-plant observers see one globally
+chronological order.
+
 The increment may also be a function of the plant node. Additional
 PlantSimEngine applications passed to `build_model` can produce the same
 `development_increment` variable; the normal binding graph then schedules that
-producer before architecture development.
+producer before architecture development. In coordinated mode, pass that
+application's name as `development_increment_source` so the scene-level `Many`
+binding and its ordering dependency are explicit.
 
 The current model advances scheduling state and deliberately rejects botanical
 event kinds that have not yet been implemented. The next vertical slice adds

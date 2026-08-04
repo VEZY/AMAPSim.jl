@@ -1,0 +1,23 @@
+name = "AMAPSimExtensionTests"
+uuid = "79214a42-10d1-429f-9168-36f92a626aac"
+version = "0.1.0"
+
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+MultiScaleTreeGraph = "dd4a991b-8a45-4075-bede-262ee62d5583"
+PlantGeom = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
+PlantMeteo = "4630fe09-e0fb-4da5-a846-781cb73437b6"
+PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+AMAPSim = {path = "../.."}
+MultiScaleTreeGraph = {path = "../../../../MultiScaleTreeGraph"}
+PlantGeom = {path = "../../../../PlantGeom"}
+PlantMeteo = {path = "../../../../PlantMeteo"}
+PlantSimEngine = {path = "../../../../PlantSimEngine"}
+
+[compat]
+CairoMakie = "0.15"
+julia = "1.10"

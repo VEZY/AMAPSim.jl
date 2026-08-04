@@ -5,6 +5,15 @@ import PlantGeom
 import PlantSimEngine
 import Tables
 
+"""
+    visualize(plant; kwargs...)
+
+Visualize an AMAPSim topology through PlantGeom. This optional function gains
+methods only after Makie or a Makie backend is loaded; Makie is not a core
+AMAPSim dependency.
+"""
+function visualize end
+
 using DataStructures: PriorityQueue
 using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
@@ -153,6 +162,7 @@ export AbstractSamplingPolicy,
     sympodial_angle,
     topology_signature,
     valueat,
+    visualize,
     write_plant,
     write_parameters
 

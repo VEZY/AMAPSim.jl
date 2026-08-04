@@ -105,3 +105,24 @@ and planar sympodial direction. Spatial sympodial direction, bending, other
 geometric randomness, and the remaining historical insertion modes are still
 pending. The generated geometry is already consumable by PlantGeom's optional
 Makie extension; neither AMAPSim nor this reconstruction function loads Makie.
+
+## Optional visualization
+
+Load a Makie backend to activate AMAPSim's thin visualization extension:
+
+```julia
+using CairoMakie
+
+figure, axis, plot = visualize(
+    topology;
+    geometry_options=(internode_sides=8,),
+    color=:forestgreen,
+)
+```
+
+[`visualize`](@ref) rebuilds the AMAPSim geometry by default, then delegates
+the actual rendering to `PlantGeom.plantviz`. Pass
+`reconstruct_geometry=false` when the MTG already contains the geometry that
+should be rendered. Makie and concrete backends remain outside AMAPSim's core
+dependencies; CairoMakie is used only by the separate extension test
+environment.

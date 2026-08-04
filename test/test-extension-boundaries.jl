@@ -1,0 +1,5 @@
+@testitem "Makie remains outside the AMAPSim core load path" begin
+    @test Base.get_extension(AMAPSim, :AMAPSimMakieExt) === nothing
+    @test isempty(methods(visualize))
+    @test !any(package_id -> package_id.name == "Makie", keys(Base.loaded_modules))
+end

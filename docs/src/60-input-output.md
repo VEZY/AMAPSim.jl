@@ -33,3 +33,23 @@ plant MTG node ID and processing order, and prepend `plant_id`, `plant_index`,
 and `event_index` to every event. This keeps multi-plant exports
 self-identifying while allowing downstream packages to choose their own CSV,
 Arrow, database, or data-frame representation.
+
+## Structural snapshots
+
+[`snapshot_table`](@ref) provides the matching topology-side table. It emits
+one row per MTG node in stable node-ID order, with explicit plant, parent,
+link, symbol, index, and scale columns. MTG attributes are flattened with an
+`attr_` prefix so they cannot be confused with structural columns:
+
+```julia
+rows = snapshot_table(
+    topology;
+    attributes=(:State, :PhysiologicalAge, :Length, :Width),
+)
+```
+
+The default `attributes=:all` discovers the union of attributes in the
+selected MTG scope. In-memory geometry objects are excluded by default because
+they are large and unsuitable for most tabular serializers; opt in with
+`include_geometry=true`. The result remains an ordinary Tables.jl row table,
+so AMAPSim does not impose DataFrames, CSV, Arrow, or database dependencies.

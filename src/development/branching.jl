@@ -7,6 +7,20 @@ struct ImmediateMarkovTransition
     branched::Bool
 end
 
+"""Three states of the delayed branching automaton."""
+@enum DelayedBranchState::UInt8 begin
+    DelayedUnbranched = 0
+    DelayedType1 = 1
+    DelayedType2 = 2
+end
+
+"""One transition of the delayed three-state Markov process."""
+struct DelayedMarkovTransition
+    previous_state::Union{Nothing,DelayedBranchState}
+    state_probabilities::NTuple{3,Float64}
+    state::DelayedBranchState
+end
+
 """Current state and remaining stock for immediate semi-Markov branching."""
 struct ImmediateSemiMarkovState
     branched::Union{Nothing,Bool}
@@ -227,6 +241,128 @@ sample_immediate_markov_state(
     reference_age,
     position,
     previous_branched;
+    kwargs...,
+)
+
+function _delayed_probability_triplet(first_probability, second_probability)
+    first_probability = _validate_probability(first_probability)
+    second_probability = _validate_probability(second_probability)
+    remaining_probability = 1 - first_probability - second_probability
+    remaining_probability >= 0 || throw(DomainError(
+        (first_probability, second_probability),
+        "delayed branching probabilities cannot sum above one",
+    ))
+    return (
+        Float64(first_probability),
+        Float64(second_probability),
+        Float64(remaining_probability),
+    )
+end
+
+"""
+    sample_delayed_markov_state(
+        rng, branching, reference_age, position, previous_state=nothing;
+        policy=StandardSampling(),
+    )
+
+Advance the legacy delayed three-state Markov process. The returned probability
+tuple is always ordered as `(unbranched, delayed type 1, delayed type 2)`, even
+though the C++ transition table expresses some rows as stay, return-to-zero,
+and residual probabilities.
+"""
+function sample_delayed_markov_state(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    reference_age::Real,
+    position::Real,
+    previous_state::Union{Nothing,DelayedBranchState}=nothing;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    probabilities = if isnothing(previous_state)
+        _delayed_probability_triplet(
+            valueat(
+                branching.delayed_initial_state_0_probability,
+                reference_age,
+                position,
+            ),
+            valueat(
+                branching.delayed_initial_state_1_probability,
+                reference_age,
+                position,
+            ),
+        )
+    elseif previous_state == DelayedUnbranched
+        _delayed_probability_triplet(
+            valueat(
+                branching.delayed_state_0_stay_probability,
+                reference_age,
+                position,
+            ),
+            valueat(
+                branching.delayed_state_0_to_1_probability,
+                reference_age,
+                position,
+            ),
+        )
+    elseif previous_state == DelayedType1
+        return_to_zero = valueat(
+            branching.delayed_state_1_to_0_probability,
+            reference_age,
+            position,
+        )
+        stay = valueat(
+            branching.delayed_state_1_stay_probability,
+            reference_age,
+            position,
+        )
+        _delayed_probability_triplet(return_to_zero, stay)
+    else
+        return_to_zero = _validate_probability(valueat(
+            branching.delayed_state_2_to_0_probability,
+            reference_age,
+            position,
+        ))
+        stay = _validate_probability(valueat(
+            branching.delayed_state_2_stay_probability,
+            reference_age,
+            position,
+        ))
+        type_1_probability = 1 - return_to_zero - stay
+        type_1_probability >= 0 || throw(DomainError(
+            (return_to_zero, stay),
+            "delayed branching probabilities cannot sum above one",
+        ))
+        (
+            Float64(return_to_zero),
+            Float64(type_1_probability),
+            Float64(stay),
+        )
+    end
+    sampled_index = sample_categorical(
+        rng,
+        collect(probabilities);
+        policy,
+    )
+    return DelayedMarkovTransition(
+        previous_state,
+        probabilities,
+        DelayedBranchState(sampled_index - 1),
+    )
+end
+
+sample_delayed_markov_state(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    reference_age::Real,
+    position::Real,
+    previous_state::Union{Nothing,DelayedBranchState}=nothing;
+    kwargs...,
+) = sample_delayed_markov_state(
+    rng,
+    zone.branching,
+    reference_age,
+    position,
+    previous_state;
     kwargs...,
 )
 

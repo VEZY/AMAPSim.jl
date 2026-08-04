@@ -45,6 +45,15 @@ independently and returns its one-based slot index. Retaining slot identity is
 necessary for stable branch indices and later whorl geometry; replacing this
 step with only a binomial count would lose that information.
 
+## Delayed Markov state
+
+[`sample_delayed_markov_state`](@ref) implements the reference three-state
+automaton directly. Its result always reports semantic probabilities in the
+order unbranched, delayed type 1, delayed type 2, making the source transition
+rows and residual probability explicit. Deterministic rows do not consume the
+RNG. Scanning bearer positions and creating delayed child axes at a completed
+growth unit remain orchestration steps.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

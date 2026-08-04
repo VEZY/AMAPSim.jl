@@ -157,6 +157,82 @@ end
     @test_throws DomainError ImmediateSemiMarkovState(false, -1)
 end
 
+@testitem "Delayed Markov branching preserves three-state transition rows" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    function branching(;
+        initial_0=1.0,
+        initial_1=0.0,
+        stay_0=1.0,
+        zero_to_1=0.0,
+        stay_1=1.0,
+        one_to_0=0.0,
+        stay_2=1.0,
+        two_to_0=0.0,
+    )
+        return ParameterGroup((;
+            delayed_initial_state_0_probability=surface(initial_0),
+            delayed_initial_state_1_probability=surface(initial_1),
+            delayed_state_0_stay_probability=surface(stay_0),
+            delayed_state_0_to_1_probability=surface(zero_to_1),
+            delayed_state_1_stay_probability=surface(stay_1),
+            delayed_state_1_to_0_probability=surface(one_to_0),
+            delayed_state_2_stay_probability=surface(stay_2),
+            delayed_state_2_to_0_probability=surface(two_to_0),
+        ))
+    end
+
+    rng = StableRNG(77)
+    initial = sample_delayed_markov_state(rng, branching(), 0.0, 0)
+    @test initial.previous_state === nothing
+    @test initial.state_probabilities == (1.0, 0.0, 0.0)
+    @test initial.state == DelayedUnbranched
+    @test rand(rng) == rand(StableRNG(77))
+
+    to_type_1 = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(stay_0=0.0, zero_to_1=1.0),
+        0.0,
+        0,
+        DelayedUnbranched,
+    )
+    @test to_type_1.state_probabilities == (0.0, 1.0, 0.0)
+    @test to_type_1.state == DelayedType1
+
+    to_zero = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(stay_1=0.0, one_to_0=1.0),
+        0.0,
+        0,
+        DelayedType1,
+    )
+    @test to_zero.state_probabilities == (1.0, 0.0, 0.0)
+    @test to_zero.state == DelayedUnbranched
+
+    type_2_to_type_1 = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(stay_2=0.0, two_to_0=0.0),
+        0.0,
+        0,
+        DelayedType2,
+    )
+    @test type_2_to_type_1.state_probabilities == (0.0, 1.0, 0.0)
+    @test type_2_to_type_1.state == DelayedType1
+
+    @test_throws DomainError sample_delayed_markov_state(
+        StableRNG(1),
+        branching(initial_0=0.8, initial_1=0.3),
+        0.0,
+        0,
+    )
+end
+
 @testitem "Immediate production windows retain legacy position offsets" begin
     curve(value) = ParameterCurve([0.0], [value])
     global_parameters(direction) = ParameterGroup((;

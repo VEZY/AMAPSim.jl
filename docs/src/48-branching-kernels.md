@@ -21,6 +21,14 @@ apically counted production zone evaluates the current tip at every step;
 removing branches that fall outside that floating window remains a later
 topology operation.
 
+[`advance_immediate_semimarkov_state`](@ref) carries the alternative model's
+explicit state and remaining positional stock. At stock expiry the two states
+alternate, sample the shifted residence law used by the source, add its
+one-position offset, and cap residence at the next positional probability
+control point. This makes residence and random consumption inspectable without
+introducing a generic state-machine package. Boundary-reset decisions remain
+the orchestration layer's responsibility.
+
 ## Axillary whorls
 
 [`sample_axillary_whorl`](@ref) samples each requested axillary slot

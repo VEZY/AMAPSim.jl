@@ -46,6 +46,92 @@
     @test branched.branched === true
 end
 
+@testitem "Immediate semi-Markov branching tracks and caps residence" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    function branching(; initial, branched_minimum=1.0, unbranched_minimum=0.0)
+        return ParameterGroup((;
+            immediate_initial_probability=surface(initial),
+            immediate_unbranched_residence_trial_count=surface(0.0),
+            immediate_unbranched_state_probability=surface(1.0),
+            immediate_unbranched_minimum_residence=surface(branched_minimum),
+            immediate_branched_residence_trial_count=surface(0.0),
+            immediate_branched_state_probability=surface(1.0),
+            immediate_branched_minimum_residence=surface(unbranched_minimum),
+        ))
+    end
+
+    rng = StableRNG(63)
+    first_state = advance_immediate_semimarkov_state(
+        rng,
+        branching(initial=1.0),
+        0.0,
+        0,
+    )
+    @test first_state.branched === true
+    @test first_state.remaining_positions == 1
+    @test rand(rng) == rand(StableRNG(63))
+
+    second_state = advance_immediate_semimarkov_state(
+        StableRNG(1),
+        branching(initial=1.0),
+        0.0,
+        1,
+        first_state,
+    )
+    @test second_state.branched === true
+    @test second_state.remaining_positions == 0
+
+    third_state = advance_immediate_semimarkov_state(
+        StableRNG(1),
+        branching(initial=1.0),
+        0.0,
+        2,
+        second_state,
+    )
+    @test third_state.branched === false
+    @test third_state.remaining_positions == 0
+
+    initially_unbranched = advance_immediate_semimarkov_state(
+        StableRNG(1),
+        branching(initial=0.0),
+        0.0,
+        0,
+    )
+    @test initially_unbranched.branched === false
+
+    control_curve = ParameterCurve([0.0, 2.0], [1.0, 1.0])
+    capped_branching = ParameterGroup((;
+        immediate_initial_probability=surface(1.0),
+        immediate_unbranched_residence_trial_count=surface(0.0),
+        immediate_unbranched_state_probability=ParameterSurface(
+            [0.0],
+            AMAPSim.AbstractParameterCurve{Float64}[control_curve],
+        ),
+        immediate_unbranched_minimum_residence=surface(10.0),
+        immediate_branched_residence_trial_count=surface(0.0),
+        immediate_branched_state_probability=surface(1.0),
+        immediate_branched_minimum_residence=surface(0.0),
+    ))
+    capped = advance_immediate_semimarkov_state(
+        StableRNG(1),
+        capped_branching,
+        0.0,
+        0,
+    )
+    @test capped.branched === true
+    @test capped.remaining_positions == 1
+
+    @test_throws ArgumentError ImmediateSemiMarkovState(nothing, 1)
+    @test_throws DomainError ImmediateSemiMarkovState(false, -1)
+end
+
 @testitem "Immediate production windows retain legacy position offsets" begin
     curve(value) = ParameterCurve([0.0], [value])
     global_parameters(direction) = ParameterGroup((;

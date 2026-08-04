@@ -5,6 +5,152 @@ struct ImmediateMarkovTransition
     branched::Bool
 end
 
+"""Current state and remaining stock for immediate semi-Markov branching."""
+struct ImmediateSemiMarkovState
+    branched::Union{Nothing,Bool}
+    remaining_positions::Int
+
+    function ImmediateSemiMarkovState(
+        branched::Union{Nothing,Bool}=nothing,
+        remaining_positions::Integer=0,
+    )
+        0 <= remaining_positions <= typemax(Int) || throw(DomainError(
+            remaining_positions,
+            "semi-Markov residence stock must be non-negative and fit in Int",
+        ))
+        isnothing(branched) && !iszero(remaining_positions) && throw(ArgumentError(
+            "an uninitialized semi-Markov state cannot have residence stock",
+        ))
+        return new(branched, Int(remaining_positions))
+    end
+end
+
+function _surface_control_curves(surface::ParameterSurface, reference_age::Real)
+    ages = surface.physiological_ages
+    reference_age <= first(ages) && return (first(surface.curves),)
+    reference_age >= last(ages) && return (last(surface.curves),)
+    upper = searchsortedfirst(ages, reference_age)
+    ages[upper] == reference_age && return (surface.curves[upper],)
+    lower = upper - 1
+    surface.interpolation == PreviousStep && return (surface.curves[lower],)
+    return (surface.curves[lower], surface.curves[upper])
+end
+
+function _next_surface_control_position(
+    surface::ParameterSurface,
+    reference_age::Real,
+    position::Real,
+)
+    candidates = Float64[]
+    for curve in _surface_control_curves(surface, reference_age)
+        next_index = searchsortedlast(curve.positions, Float64(position)) + 1
+        next_index <= length(curve.positions) && push!(
+            candidates,
+            curve.positions[next_index],
+        )
+    end
+    return isempty(candidates) ? 9_999.0 : minimum(candidates)
+end
+
+"""
+    advance_immediate_semimarkov_state(
+        rng, branching, reference_age, position,
+        state=ImmediateSemiMarkovState(); policy=StandardSampling(),
+    )
+
+Advance the immediate semi-Markov branching state by one position. When its
+residence stock expires, the two states alternate. The initial probability
+selects the first emitted state, the corresponding shifted residence law is
+sampled, one is added as in the reference, and the stock is capped at the next
+positional probability control point. The returned state's `branched` field is
+the decision for the current position.
+"""
+function advance_immediate_semimarkov_state(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    reference_age::Real,
+    position::Real,
+    state::ImmediateSemiMarkovState=ImmediateSemiMarkovState();
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(reference_age) || throw(ArgumentError("reference age must be finite"))
+    isfinite(position) || throw(ArgumentError("branching position must be finite"))
+    branched = state.branched
+    stock = state.remaining_positions
+    if stock <= 0
+        source_state = if isnothing(branched)
+            initially_branched = sample_bernoulli(
+                rng,
+                valueat(
+                    branching.immediate_initial_probability,
+                    reference_age,
+                    position,
+                );
+                policy=policy,
+            )
+            !initially_branched
+        else
+            branched
+        end
+        branched = !source_state
+        if branched
+            trial_parameter = branching.immediate_unbranched_residence_trial_count
+            stay_parameter = branching.immediate_unbranched_state_probability
+            minimum_parameter = branching.immediate_unbranched_minimum_residence
+        else
+            trial_parameter = branching.immediate_branched_residence_trial_count
+            stay_parameter = branching.immediate_branched_state_probability
+            minimum_parameter = branching.immediate_branched_minimum_residence
+        end
+        stay_probability = valueat(
+            stay_parameter,
+            reference_age,
+            position,
+        )
+        stock = sample_shifted_count(
+            rng,
+            valueat(trial_parameter, reference_age, position),
+            1 - stay_probability,
+            valueat(minimum_parameter, reference_age, position);
+            policy=policy,
+        )
+        stock == -1 && (stock = 999_999)
+        stock = Base.Checked.checked_add(stock, 1)
+        next_control = _next_surface_control_position(
+            stay_parameter,
+            reference_age,
+            position,
+        )
+        gap = _truncate_parameter_integer(
+            next_control - position,
+            "semi-Markov control-point gap",
+        )
+        gap >= 0 || throw(DomainError(
+            gap,
+            "semi-Markov control-point gap cannot be negative",
+        ))
+        stock = min(stock, gap)
+    end
+    stock = max(Base.Checked.checked_sub(stock, 1), 0)
+    return ImmediateSemiMarkovState(branched, stock)
+end
+
+advance_immediate_semimarkov_state(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    reference_age::Real,
+    position::Real,
+    state::ImmediateSemiMarkovState=ImmediateSemiMarkovState();
+    kwargs...,
+) = advance_immediate_semimarkov_state(
+    rng,
+    zone.branching,
+    reference_age,
+    position,
+    state;
+    kwargs...,
+)
+
 """
     sample_immediate_markov_state(rng, branching, reference_age, position,
                                   previous_branched=nothing;

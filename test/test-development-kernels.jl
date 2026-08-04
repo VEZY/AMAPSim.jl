@@ -375,3 +375,110 @@ end
         completed_test_count=1,
     )
 end
+
+
+@testitem "Initial dormancy preserves the active legacy law branches" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    topology(maximum=5.0) = ParameterGroup((;
+        maximum_growth_unit_count=curve(maximum),
+    ))
+    function growth(;
+        growth_duration=2.0,
+        growth_probability=1.0,
+        trials=2.5,
+        test_probability=1.0,
+        lag=3.0,
+        aging_mode=1.0,
+    )
+        return ParameterGroup((;
+            growth_unit_dormancy_duration=curve(growth_duration),
+            growth_unit_dormancy_probability=curve(growth_probability),
+            test_dormancy_trial_count=curve(trials),
+            test_dormancy_probability=curve(test_probability),
+            test_dormancy_lag=curve(lag),
+            dormancy_aging_mode=curve(aging_mode),
+        ))
+    end
+
+    positive = sample_initial_dormancy(
+        StableRNG(1),
+        growth(),
+        topology(),
+        0.0,
+    )
+    @test positive == InitialDormancy(5, 6, false, true)
+
+    fatal_geometric = sample_initial_dormancy(
+        StableRNG(1),
+        growth(
+            growth_duration=0.0,
+            growth_probability=0.0,
+            trials=0.0,
+            test_probability=1.0,
+        ),
+        topology(),
+        0.0,
+    )
+    @test fatal_geometric == InitialDormancy(0, 0, true, true)
+
+    lag_only = sample_initial_dormancy(
+        StableRNG(1),
+        growth(
+            growth_duration=0.0,
+            growth_probability=0.0,
+            trials=0.0,
+            test_probability=0.0,
+            aging_mode=0.0,
+        ),
+        topology(),
+        0.0,
+    )
+    @test lag_only == InitialDormancy(0, 3, false, false)
+
+    geometric = sample_initial_dormancy(
+        StableRNG(12),
+        growth(
+            growth_duration=0.0,
+            growth_probability=0.0,
+            trials=0.0,
+            test_probability=0.5,
+        ),
+        topology(),
+        0.0,
+    )
+    @test geometric.test_delay >= 3
+    @test geometric.dead === false
+
+    negative = sample_initial_dormancy(
+        StableRNG(1),
+        growth(
+            growth_duration=0.0,
+            growth_probability=0.0,
+            trials=-2.5,
+            test_probability=1.0,
+        ),
+        topology(),
+        0.0,
+    )
+    @test negative.test_delay == 6
+    @test negative.dead === false
+
+    rng = StableRNG(31)
+    sample_initial_dormancy(
+        rng,
+        growth(),
+        topology(),
+        0.0,
+    )
+    @test rand(rng) == rand(StableRNG(31))
+
+    @test_throws DomainError sample_initial_dormancy(
+        StableRNG(1),
+        growth(trials=-2.0, test_probability=0.0),
+        topology(),
+        0.0,
+    )
+end

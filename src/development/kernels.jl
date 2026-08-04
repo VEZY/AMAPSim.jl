@@ -426,6 +426,146 @@ function sample_neoformed_test(
     )
 end
 
+"""Initial proleptic growth-unit and test delays sampled for one bud."""
+struct InitialDormancy
+    growth_unit_delay::Int
+    test_delay::Int
+    dead::Bool
+    ages_during_growth_unit_delay::Bool
+end
+
+_sample_geometric_successes(rng, ::StandardSampling, probability) =
+    rand(rng, Geometric(1 - probability))
+
+function _sample_test_dormancy(
+    rng,
+    trial_count,
+    probability,
+    lag;
+    policy,
+)
+    probability = _validate_probability(probability)
+    integer_lag = _truncate_parameter_integer(lag, "test dormancy lag")
+    integer_lag >= 0 ||
+        throw(DomainError(integer_lag, "test dormancy lag cannot be negative"))
+
+    if trial_count > 0
+        trial_count <= typemax(Int) ||
+            throw(ArgumentError("test dormancy trial count is too large"))
+        trials = ceil(Int, trial_count)
+        successes = sample_binomial(rng, trials, probability; policy=policy)
+        return Base.Checked.checked_add(integer_lag, successes), false
+    elseif iszero(trial_count) && !iszero(probability)
+        probability == one(probability) && return 0, true
+        consecutive_successes = _sample_geometric_successes(
+            rng,
+            policy,
+            probability,
+        )
+        return Base.Checked.checked_add(integer_lag, consecutive_successes), false
+    elseif trial_count < 0
+        sampled = sample_shifted_count(
+            rng,
+            trial_count,
+            probability,
+            integer_lag;
+            policy=policy,
+        )
+        dead = sampled == 0xffff
+        return Base.Checked.checked_add(sampled, integer_lag), dead
+    end
+    return integer_lag, false
+end
+
+"""
+    sample_initial_dormancy(rng, growth, topology, reference_age;
+                            policy=StandardSampling())
+
+Sample the initial proleptic delay used by the inspected C++ revision. The
+growth-unit delay starts at the truncated configured duration and extends by
+Bernoulli successes up to the axis maximum growth-unit count. Test delay uses:
+
+- a binomial law with `ceil(trial_count)` trials when the count is positive;
+- a geometric run of successes when the count is zero and probability is
+  strictly between zero and one;
+- immediate bud death when that zero-count probability is one;
+- the legacy negative-binomial branch when the count is negative;
+- the configured lag alone when both count and probability are zero.
+
+The negative branch deliberately adds the configured lag twice, matching
+`initProlepticSleep()` calling shifted `binodec` and then adding the lag again.
+"""
+function sample_initial_dormancy(
+    rng::AbstractRNG,
+    growth::ParameterGroup,
+    topology::ParameterGroup,
+    reference_age::Real;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(reference_age) || throw(ArgumentError("reference age must be finite"))
+    maximum_growth_units = _truncate_parameter_integer(
+        valueat(topology.maximum_growth_unit_count, reference_age),
+        "maximum growth-unit count",
+    )
+    maximum_growth_units >= 0 || throw(DomainError(
+        maximum_growth_units,
+        "maximum growth-unit count cannot be negative",
+    ))
+    growth_unit_delay = _truncate_parameter_integer(
+        valueat(growth.growth_unit_dormancy_duration, reference_age),
+        "growth-unit dormancy duration",
+    )
+    growth_unit_delay >= 0 || throw(DomainError(
+        growth_unit_delay,
+        "growth-unit dormancy duration cannot be negative",
+    ))
+    growth_probability = _validate_probability(valueat(
+        growth.growth_unit_dormancy_probability,
+        reference_age,
+    ))
+    while growth_unit_delay < maximum_growth_units && sample_bernoulli(
+        rng,
+        growth_probability;
+        policy=policy,
+    )
+        growth_unit_delay = Base.Checked.checked_add(growth_unit_delay, 1)
+    end
+
+    trial_count = valueat(growth.test_dormancy_trial_count, reference_age)
+    test_probability = valueat(growth.test_dormancy_probability, reference_age)
+    lag = valueat(growth.test_dormancy_lag, reference_age)
+    test_delay, dead = _sample_test_dormancy(
+        rng,
+        trial_count,
+        test_probability,
+        lag;
+        policy=policy,
+    )
+    ages_during_delay = valueat(
+        growth.dormancy_aging_mode,
+        reference_age,
+    ) == 1
+    return InitialDormancy(
+        growth_unit_delay,
+        test_delay,
+        dead,
+        ages_during_delay,
+    )
+end
+
+sample_initial_dormancy(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    reference_age::Real=parameters.initialization.initial_physiological_age - 1;
+    kwargs...,
+) = sample_initial_dormancy(
+    rng,
+    parameters.axis.growth,
+    parameters.axis.topology,
+    reference_age;
+    kwargs...,
+)
+
 """
     sample_shifted_count(rng, trial_count, probability, shift;
                          policy=StandardSampling())

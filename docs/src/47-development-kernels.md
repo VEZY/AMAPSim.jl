@@ -97,3 +97,20 @@ These functions take an explicit random-number generator and use the same
 [`AbstractSamplingPolicy`](@ref) boundary as the lower-level stochastic laws.
 Deterministic branches do not advance the random stream. An exact legacy
 random policy remains a later validation decision.
+
+## Initial dormancy
+
+[`sample_initial_dormancy`](@ref) implements the initial proleptic-delay code
+that is active in the inspected C++ revision. It samples a bounded run of
+growth-unit delays and then selects among positive binomial, zero-count
+geometric, fatal unit-probability, signed negative-binomial, or lag-only test
+delay branches. [`InitialDormancy`](@ref) reports both delays, the immediate
+death flag, and whether physiological age progresses during the growth-unit
+delay.
+
+The signed `test_dormancy_trial_count` is intentionally retained by the
+version-2 parser because its sign selects the stochastic law. The C++ negative
+branch adds its lag once inside `binodec` and once again afterward; the
+compatibility kernel preserves that behavior. In contrast, ordinary dormancy
+inside later growth units is hard-coded active in this source revision, so no
+inactive-growth-unit sampler is introduced for code that is not executed.

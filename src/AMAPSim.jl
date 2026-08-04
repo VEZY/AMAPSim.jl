@@ -5,7 +5,7 @@ import PlantGeom
 import PlantSimEngine
 
 using DataStructures: PriorityQueue
-using Distributions: Bernoulli, Binomial, Categorical, NegativeBinomial
+using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
 using MultiScaleTreeGraph: Node,
     NodeMTG,
@@ -44,6 +44,7 @@ export AbstractSamplingPolicy,
     CycleInitialization,
     EventID,
     GrowthUnitTiming,
+    InitialDormancy,
     InterpolationMode,
     LegacyParameterError,
     LegacyParameterIndex,
@@ -85,6 +86,7 @@ export AbstractSamplingPolicy,
     sample_categorical,
     sample_negative_binomial,
     sample_neoformed_test,
+    sample_initial_dormancy,
     sample_polycyclism,
     sample_shifted_count,
     schedule_event!,

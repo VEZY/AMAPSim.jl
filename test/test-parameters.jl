@@ -155,6 +155,19 @@ end
     ) == 0.5
 end
 
+@testitem "Version-2 dormancy trials retain their signed law selector" setup=[ParameterFixtures] begin
+    text = ParameterFixtures.synthetic_fpa(
+        overrides=Dict{Symbol,Float64}(:test_dormancy_trial_count => -2.5),
+    )
+    parameters = read_parameters(IOBuffer(text); source="signed-dormancy.fpa")
+    @test valueat(parameters.axis.growth.test_dormancy_trial_count, 0.0) == -2.5
+    schema_row = only(
+        row for row in legacy_parameter_schema()
+        if row.name == :test_dormancy_trial_count
+    )
+    @test schema_row.domain == :finite
+end
+
 @testitem "Version-2 parser reports source-aware validation errors" setup=[ParameterFixtures] begin
     invalid_mode = ParameterFixtures.synthetic_fpa(
         modes=Dict{Symbol,Any}(:maximum_branching_order_nature_zero => 2),

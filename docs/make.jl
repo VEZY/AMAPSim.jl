@@ -63,7 +63,10 @@ makedocs(;
     authors = "Rémi Vezy <VEZY@users.noreply.github.com>",
     repo = "https://github.com/VEZY/AMAPSim.jl/blob/{commit}{path}#{line}",
     sitename = "AMAPSim.jl",
-    format = Documenter.HTML(; canonical = "https://VEZY.github.io/AMAPSim.jl"),
+    format = Documenter.HTML(;
+        canonical = "https://VEZY.github.io/AMAPSim.jl",
+        edit_link = "main",
+    ),
     pages = list_pages(),
 )
 

@@ -1,0 +1,186 @@
+@testmodule ParameterFixtures begin
+    using AMAPSim
+
+    function parameter_value(spec, overrides)
+        return get(overrides, spec.name, 0.5)
+    end
+
+    function curve_line(spec, overrides, modes)
+        mode = get(modes, spec.name, 0)
+        value = parameter_value(spec, overrides)
+        return "$mode 1 1 $value"
+    end
+
+    function surface_line(spec, overrides, modes)
+        outer_mode, inner_mode = get(modes, spec.name, (0, 0))
+        value = parameter_value(spec, overrides)
+        return "$outer_mode 1 1 0 $inner_mode 1 1 $value"
+    end
+
+    parameter_line(spec, overrides, modes) =
+        spec.kind == :curve ? curve_line(spec, overrides, modes) :
+        surface_line(spec, overrides, modes)
+
+    function synthetic_fpa(;
+        lateral_count=1,
+        overrides=Dict{Symbol,Float64}(),
+        modes=Dict{Symbol,Any}(),
+        trailing="",
+    )
+        lines = String[
+            "#AMAPSIM parameter file Version 2",
+            "Synthetic parameter set",
+            "10",
+            "1",
+            "0",
+            "0.25",
+            string(lateral_count),
+            "0.1",
+        ]
+        append!(
+            lines,
+            parameter_line(spec, overrides, modes) for spec in AMAPSim.LEGACY_AXIS_SPECS
+        )
+        for lateral in 1:lateral_count
+            push!(lines, "Lateral production $lateral")
+            append!(
+                lines,
+                parameter_line(spec, overrides, modes) for
+                spec in AMAPSim.LEGACY_LATERAL_GLOBAL_SPECS
+            )
+            push!(lines, "0 1 0 1")
+            for _ in 1:AMAPSim.LEGACY_ZONE_COUNT
+                append!(
+                    lines,
+                    parameter_line(spec, overrides, modes) for
+                    spec in AMAPSim.LEGACY_ZONE_SPECS
+                )
+            end
+        end
+        isempty(trailing) || push!(lines, trailing)
+        return join(lines, '\n') * '\n'
+    end
+end
+
+@testitem "Parameter interpolation preserves legacy boundaries" begin
+    step = ParameterCurve([0, 2, 5], [1, 3, 9]; interpolation=PreviousStep)
+    linear = ParameterCurve([0, 2, 5], [1, 3, 9]; interpolation=LinearInterpolation)
+
+    @test valueat(step, -10) == 1
+    @test valueat(step, 0) == 1
+    @test valueat(step, 2) == 3
+    @test valueat(step, 3) == 3
+    @test valueat(step, 10) == 9
+    @test valueat(linear, 3) == 5
+    @test valueat(linear, -1) == 1
+    @test valueat(linear, 7) == 9
+
+    curves = AMAPSim.AbstractParameterCurve{Float64}[step, linear]
+    surface_step = ParameterSurface([0, 4], curves; interpolation=PreviousStep)
+    surface_linear = ParameterSurface([0, 4], curves; interpolation=LinearInterpolation)
+    @test valueat(surface_step, 2, 3) == 3
+    @test valueat(surface_step, 4, 3) == 5
+    @test valueat(surface_linear, 2, 3) == 4
+    @test valueat(surface_linear, -1, 3) == 3
+    @test valueat(surface_linear, 9, 3) == 5
+end
+
+@testitem "Parameter constructors reject invalid grids and modes" begin
+    @test_throws ArgumentError ParameterCurve(Int[], Float64[])
+    @test_throws ArgumentError ParameterCurve([0, 0], [1, 2])
+    @test_throws ArgumentError ParameterCurve([0, 1], [1, Inf])
+    @test_throws ArgumentError ParameterCurve([0, 1], [1, 2]; interpolation=2)
+end
+
+@testitem "Version-2 schema covers every lateral-zone offset" begin
+    schema = legacy_parameter_schema()
+    scalar_rows = filter(row -> row.scope == :initialization, schema)
+    axis_rows = filter(row -> row.scope == :axis, schema)
+    lateral_rows = filter(row -> row.scope == :lateral_global, schema)
+    zone_rows = filter(row -> row.scope == :lateral_zone, schema)
+
+    @test length(scalar_rows) == 6
+    @test length(axis_rows) == 107
+    @test length(unique(row.index for row in axis_rows)) == length(axis_rows)
+    @test sort([row.index for row in lateral_rows]) == collect(1:10)
+    @test sort([row.index for row in zone_rows]) == collect(1:55)
+    @test all(row -> row.unit isa Symbol && row.domain isa Symbol, schema)
+end
+
+@testitem "Full synthetic version-2 file parses and round-trips" setup=[ParameterFixtures] begin
+    text = ParameterFixtures.synthetic_fpa()
+    parameters = read_parameters(IOBuffer(text); source="synthetic.fpa")
+
+    @test parameters.source.version == 2
+    @test parameters.source.plant_name == "Synthetic parameter set"
+    @test length(parameters.source.sha256) == 64
+    @test parameters.initialization.maximum_age == 10
+    @test parameters.initialization.initial_physiological_age == 1
+    @test parameters.initialization.initial_insertion_angle ≈
+          1.0e-8 * AMAPSim.LEGACY_DEGREE_TO_RADIAN
+    @test parameters.initialization.lateral_production_count == 1
+    @test length(parameters.legacy) == 6 + 107 + 120
+    @test length(parameters.lateral_productions) == 1
+    @test parameters.lateral_productions[1].branching_models == (
+        AMAPSim.MarkovModel,
+        AMAPSim.SemiMarkovModel,
+        AMAPSim.MarkovModel,
+        AMAPSim.SemiMarkovModel,
+    )
+
+    @test valueat(parameters.axis.topology.maximum_branching_order_nature_zero, 20) == 0.5
+    @test valueat(parameters.axis.topology.survival_probability, 0, 0) == 0.5
+    @test valueat(
+        parameters.lateral_productions[1].zones[2].branching.immediate_initial_probability,
+        0,
+        0,
+    ) == 0.5
+    @test parameter_by_legacy_index(parameters, 11) ===
+          parameters.axis.topology.maximum_branching_order_nature_zero
+    @test parameter_by_legacy_index(parameters, 130) ===
+          parameters.lateral_productions[1].global_parameters.axillary_probability
+
+    output = IOBuffer()
+    write_parameters(output, parameters)
+    round_tripped = read_parameters(IOBuffer(String(take!(output))); source="roundtrip.fpa")
+    @test round_tripped.initialization == parameters.initialization
+    @test round_tripped.lateral_productions[1].name ==
+          parameters.lateral_productions[1].name
+    @test valueat(round_tripped.axis.growth.local_growth_rhythm, 0) ==
+          valueat(parameters.axis.growth.local_growth_rhythm, 0)
+    @test valueat(
+        round_tripped.lateral_productions[1].zones[1].branching.traumatic_initial_probability,
+        0,
+        0,
+    ) == 0.5
+end
+
+@testitem "Version-2 parser reports source-aware validation errors" setup=[ParameterFixtures] begin
+    invalid_mode = ParameterFixtures.synthetic_fpa(
+        modes=Dict{Symbol,Any}(:maximum_branching_order_nature_zero => 2),
+    )
+    error = try
+        read_parameters(IOBuffer(invalid_mode); source="invalid-mode.fpa")
+        nothing
+    catch caught
+        caught
+    end
+    @test error isa LegacyParameterError
+    @test error.source == "invalid-mode.fpa"
+    @test error.field == :maximum_branching_order_nature_zero
+    @test occursin("interpolation mode", sprint(showerror, error))
+
+    invalid_probability = ParameterFixtures.synthetic_fpa(
+        overrides=Dict(:survival_probability => 1.1),
+    )
+    @test_throws LegacyParameterError read_parameters(
+        IOBuffer(invalid_probability);
+        source="invalid-probability.fpa",
+    )
+
+    trailing = ParameterFixtures.synthetic_fpa(trailing="unexpected")
+    @test_throws LegacyParameterError read_parameters(
+        IOBuffer(trailing);
+        source="trailing.fpa",
+    )
+end

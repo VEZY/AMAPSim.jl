@@ -1,0 +1,200 @@
+"""Interpolation modes represented by version-2 AMAPSim parameter files."""
+@enum InterpolationMode::UInt8 begin
+    PreviousStep = 0
+    LinearInterpolation = 1
+end
+
+"""Branching-state models represented by the four flags of a lateral production."""
+@enum BranchingModelKind::UInt8 begin
+    MarkovModel = 0
+    SemiMarkovModel = 1
+end
+
+"""
+    ParameterProvenance
+
+Location and legacy-schema metadata retained for one parsed parameter. `legacy_index`
+uses the zero-based C++ vector index published in `corresp.h`.
+"""
+struct ParameterProvenance
+    source::String
+    line::Int
+    legacy_index::Int
+    legacy_name::Symbol
+    unit::Symbol
+    conversion::Float64
+    raw_line::String
+end
+
+function ParameterProvenance(;
+    source::AbstractString="<programmatic>",
+    line::Integer=0,
+    legacy_index::Integer=-1,
+    legacy_name::Symbol=:programmatic,
+    unit::Symbol=:unresolved,
+    conversion::Real=1.0,
+    raw_line::AbstractString="",
+)
+    return ParameterProvenance(
+        String(source),
+        Int(line),
+        Int(legacy_index),
+        legacy_name,
+        unit,
+        Float64(conversion),
+        String(raw_line),
+    )
+end
+
+abstract type AbstractAMAPParameter end
+abstract type AbstractParameterCurve{T<:Real} <: AbstractAMAPParameter end
+
+"""
+    ParameterCurve(positions, values; interpolation=PreviousStep, ...)
+
+One-dimensional AMAPSim parameter with clamped endpoints. Positions are stored
+on the normalized, zero-based AMAPSim axis. Legacy source coordinates and values
+are retained separately when the curve comes from an `.fpa` file.
+"""
+struct ParameterCurve{T<:Real,I} <: AbstractParameterCurve{T}
+    positions::Vector{Float64}
+    values::Vector{T}
+    interpolation::InterpolationMode
+    interpolant::I
+    source_positions::Vector{Float64}
+    source_values::Vector{Float64}
+    provenance::ParameterProvenance
+end
+
+"""
+    ParameterSurface
+
+A ragged physiological-age surface. Each physiological-age level owns an
+independent positional curve, matching the reference implementation.
+"""
+struct ParameterSurface{T<:Real} <: AbstractAMAPParameter
+    physiological_ages::Vector{Float64}
+    curves::Vector{AbstractParameterCurve{T}}
+    interpolation::InterpolationMode
+    source_physiological_ages::Vector{Float64}
+    source_dummy_values::Vector{Float64}
+    provenance::ParameterProvenance
+end
+
+"""A scalar value retained in the lossless legacy-index view."""
+struct ScalarParameter{T<:Real} <: AbstractAMAPParameter
+    value::T
+    source_value::Float64
+    provenance::ParameterProvenance
+end
+
+"""
+    ParameterGroup
+
+Named, botanically grouped parameters. The contained `NamedTuple` keeps the
+field names in the type, while this wrapper provides a uniform API across
+topology, growth, differentiation, and geometry groups.
+"""
+struct ParameterGroup{T<:NamedTuple}
+    values::T
+end
+
+function Base.getproperty(group::ParameterGroup, name::Symbol)
+    name === :values && return getfield(group, :values)
+    return getproperty(getfield(group, :values), name)
+end
+
+function Base.propertynames(group::ParameterGroup, private::Bool=false)
+    names = propertynames(getfield(group, :values), private)
+    return private ? (:values, names...) : names
+end
+
+Base.length(group::ParameterGroup) = length(getfield(group, :values))
+Base.keys(group::ParameterGroup) = keys(getfield(group, :values))
+Base.haskey(group::ParameterGroup, name::Symbol) = haskey(getfield(group, :values), name)
+Base.getindex(group::ParameterGroup, name::Symbol) = getproperty(group, name)
+
+"""Normalized plant-level initialization values from the six scalar records."""
+struct PlantInitialization
+    maximum_age::Int
+    initial_physiological_age::Int
+    initial_insertion_angle::Float64
+    initial_truncated_internode_length::Float64
+    lateral_production_count::Int
+    initial_truncated_internode_diameter::Float64
+end
+
+"""Named parameter groups applying to the reference axis."""
+struct AxisParameters{T,D,G,M}
+    topology::T
+    differentiation::D
+    growth::G
+    geometry::M
+end
+
+"""Parameters for one of the two production zones of a lateral production."""
+struct LateralProductionZone{T<:ParameterGroup}
+    index::Int
+    branching::T
+end
+
+"""One named lateral-production definition and its two production zones."""
+struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
+    name::String
+    global_parameters::G
+    branching_models::NTuple{4,BranchingModelKind}
+    zones::Z
+end
+
+"""Source identity and content digest for a parameter set."""
+struct ParameterSource
+    path::String
+    sha256::String
+    format::Symbol
+    version::Int
+    plant_name::String
+end
+
+"""
+    LegacyParameterIndex
+
+Lossless lookup from published C++ parameter indices to parsed scalar, curve,
+or surface records. Unused holes in `corresp.h` are intentionally absent.
+"""
+struct LegacyParameterIndex
+    entries::Dict{Int,AbstractAMAPParameter}
+end
+
+Base.haskey(index::LegacyParameterIndex, key::Integer) = haskey(index.entries, Int(key))
+Base.getindex(index::LegacyParameterIndex, key::Integer) = index.entries[Int(key)]
+Base.keys(index::LegacyParameterIndex) = keys(index.entries)
+Base.length(index::LegacyParameterIndex) = length(index.entries)
+
+"""Complete normalized parameters plus their lossless legacy-index view."""
+struct AMAPSimParameters{A<:AxisParameters,L<:AbstractVector{<:LateralProductionParameters}}
+    source::ParameterSource
+    initialization::PlantInitialization
+    axis::A
+    lateral_productions::L
+    legacy::LegacyParameterIndex
+end
+
+"""Return a parameter by its published C++ index."""
+parameter_by_legacy_index(parameters::AMAPSimParameters, index::Integer) =
+    parameters.legacy[index]
+
+"""Return the normalized value of a scalar parameter record."""
+parameter_value(parameter::ScalarParameter) = parameter.value
+
+"""Source-aware error raised while parsing or validating a legacy parameter file."""
+struct LegacyParameterError <: Exception
+    source::String
+    line::Int
+    field::Symbol
+    message::String
+end
+
+function Base.showerror(io::IO, error::LegacyParameterError)
+    location = error.line > 0 ? "$(error.source):$(error.line)" : error.source
+    print(io, location, ": ", error.field, ": ", error.message)
+end

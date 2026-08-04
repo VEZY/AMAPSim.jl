@@ -54,6 +54,11 @@ rows and residual probability explicit. Deterministic rows do not consume the
 RNG. Scanning bearer positions and creating delayed child axes at a completed
 growth unit remain orchestration steps.
 
+[`sample_delayed_branch_initialization`](@ref) applies the separate type-1 and
+type-2 jump, variation, and rhythm surfaces. It preserves absolute negative
+jumps, the zero-jump reference-axis-progression rule, fallback to the bearer's
+post-growth-unit vigor, and the source's `99999` inhibited-age sentinel.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

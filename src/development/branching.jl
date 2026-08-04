@@ -21,6 +21,15 @@ struct DelayedMarkovTransition
     state::DelayedBranchState
 end
 
+"""Initial vigor and rhythm sampled for a delayed child branch."""
+struct DelayedBranchInitialization
+    branch_type::DelayedBranchState
+    reference_age::Float64
+    physiological_age::Float64
+    rhythm::Float64
+    absolute_jump::Bool
+end
+
 """Current state and remaining stock for immediate semi-Markov branching."""
 struct ImmediateSemiMarkovState
     branched::Union{Nothing,Bool}
@@ -363,6 +372,119 @@ sample_delayed_markov_state(
     reference_age,
     position,
     previous_state;
+    kwargs...,
+)
+
+"""
+    sample_delayed_branch_initialization(
+        rng, branching, growth, bearer_reference_age, position, branch_type;
+        current_reference_age=bearer_reference_age,
+        policy=StandardSampling(),
+    )
+
+Sample the initial vigor and rhythm for delayed branch type 1 or 2. Negative
+jumps are absolute. A zero jump follows the legacy reference-axis progression
+fallback, and results at physiological age one or below use the source's
+`99999` inhibition sentinel.
+"""
+function sample_delayed_branch_initialization(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    growth::ParameterGroup,
+    bearer_reference_age::Real,
+    position::Real,
+    branch_type::DelayedBranchState;
+    current_reference_age::Real=bearer_reference_age,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    branch_type == DelayedUnbranched && throw(ArgumentError(
+        "an unbranched delayed state has no child initialization",
+    ))
+    isfinite(bearer_reference_age) || throw(ArgumentError(
+        "bearer reference age must be finite",
+    ))
+    isfinite(current_reference_age) || throw(ArgumentError(
+        "current bearer reference age must be finite",
+    ))
+    jump_parameter, variation_count_parameter, variation_probability_parameter,
+    rhythm_parameter = if branch_type == DelayedType1
+        (
+            branching.delayed_type_1_minimum_jump,
+            branching.delayed_type_1_jump_variation_count,
+            branching.delayed_type_1_jump_variation_probability,
+            branching.delayed_type_1_initial_rhythm,
+        )
+    else
+        (
+            branching.delayed_type_2_minimum_jump,
+            branching.delayed_type_2_jump_variation_count,
+            branching.delayed_type_2_jump_variation_probability,
+            branching.delayed_type_2_initial_rhythm,
+        )
+    end
+    raw_jump = valueat(jump_parameter, bearer_reference_age, position)
+    jump = _truncate_parameter_integer(raw_jump, "delayed branch minimum jump")
+    absolute_jump = jump < 0
+    jump == typemin(Int) && throw(ArgumentError(
+        "absolute delayed branch jump does not fit in Int",
+    ))
+    jump = abs(jump)
+    minimum_age = if iszero(jump)
+        progression = _validate_probability(valueat(
+            growth.reference_axis_progression_probability,
+            bearer_reference_age,
+        ))
+        Float64(bearer_reference_age + 1 + (progression == 1))
+    else
+        Float64(jump)
+    end
+    variation = sample_shifted_count(
+        rng,
+        valueat(variation_count_parameter, bearer_reference_age, position),
+        valueat(variation_probability_parameter, bearer_reference_age, position),
+        0;
+        policy,
+    )
+    physiological_age = minimum_age + variation
+    if iszero(physiological_age) ||
+       (!absolute_jump && physiological_age <= bearer_reference_age + 1)
+        physiological_age = Float64(current_reference_age + 1)
+    end
+    physiological_age <= 1 && (physiological_age = 99_999.0)
+    rhythm = Float64(valueat(
+        rhythm_parameter,
+        bearer_reference_age,
+        position,
+    ))
+    isfinite(rhythm) || throw(ArgumentError("delayed branch rhythm must be finite"))
+    rhythm >= 0 || throw(DomainError(
+        rhythm,
+        "delayed branch rhythm cannot be negative",
+    ))
+    return DelayedBranchInitialization(
+        branch_type,
+        physiological_age - 1,
+        physiological_age,
+        rhythm,
+        absolute_jump,
+    )
+end
+
+sample_delayed_branch_initialization(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    growth::ParameterGroup,
+    bearer_reference_age::Real,
+    position::Real,
+    branch_type::DelayedBranchState;
+    kwargs...,
+) = sample_delayed_branch_initialization(
+    rng,
+    zone.branching,
+    growth,
+    bearer_reference_age,
+    position,
+    branch_type;
     kwargs...,
 )
 

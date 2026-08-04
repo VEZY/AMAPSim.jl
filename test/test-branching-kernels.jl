@@ -233,6 +233,101 @@ end
     )
 end
 
+@testitem "Delayed branch initialization preserves type-specific vigor laws" begin
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    function branching(; type_1_jump=-3.0, type_2_jump=-4.0)
+        return ParameterGroup((;
+            delayed_type_1_minimum_jump=surface(type_1_jump),
+            delayed_type_1_jump_variation_count=surface(0.0),
+            delayed_type_1_jump_variation_probability=surface(0.0),
+            delayed_type_1_initial_rhythm=surface(0.75),
+            delayed_type_2_minimum_jump=surface(type_2_jump),
+            delayed_type_2_jump_variation_count=surface(0.0),
+            delayed_type_2_jump_variation_probability=surface(0.0),
+            delayed_type_2_initial_rhythm=surface(1.25),
+        ))
+    end
+    growth(progression) = ParameterGroup((;
+        reference_axis_progression_probability=curve(progression),
+    ))
+
+    absolute_type_1 = sample_delayed_branch_initialization(
+        StableRNG(1),
+        branching(),
+        growth(0.0),
+        5.0,
+        0,
+        DelayedType1;
+        current_reference_age=7.0,
+    )
+    @test absolute_type_1.branch_type == DelayedType1
+    @test absolute_type_1.physiological_age == 3.0
+    @test absolute_type_1.reference_age == 2.0
+    @test absolute_type_1.rhythm == 0.75
+    @test absolute_type_1.absolute_jump === true
+
+    absolute_type_2 = sample_delayed_branch_initialization(
+        StableRNG(1),
+        branching(),
+        growth(0.0),
+        5.0,
+        0,
+        DelayedType2,
+    )
+    @test absolute_type_2.physiological_age == 4.0
+    @test absolute_type_2.rhythm == 1.25
+
+    relative_fallback = sample_delayed_branch_initialization(
+        StableRNG(1),
+        branching(type_1_jump=1.0),
+        growth(0.0),
+        4.0,
+        0,
+        DelayedType1;
+        current_reference_age=6.0,
+    )
+    @test relative_fallback.physiological_age == 7.0
+    @test relative_fallback.reference_age == 6.0
+    @test relative_fallback.absolute_jump === false
+
+    progressed_zero_jump = sample_delayed_branch_initialization(
+        StableRNG(1),
+        branching(type_1_jump=0.0),
+        growth(1.0),
+        2.0,
+        0,
+        DelayedType1;
+        current_reference_age=5.0,
+    )
+    @test progressed_zero_jump.physiological_age == 4.0
+
+    inhibited = sample_delayed_branch_initialization(
+        StableRNG(1),
+        branching(type_1_jump=-1.0),
+        growth(0.0),
+        2.0,
+        0,
+        DelayedType1,
+    )
+    @test inhibited.physiological_age == 99_999.0
+    @test inhibited.reference_age == 99_998.0
+
+    @test_throws ArgumentError sample_delayed_branch_initialization(
+        StableRNG(1),
+        branching(),
+        growth(0.0),
+        2.0,
+        0,
+        DelayedUnbranched,
+    )
+end
+
 @testitem "Immediate production windows retain legacy position offsets" begin
     curve(value) = ParameterCurve([0.0], [value])
     global_parameters(direction) = ParameterGroup((;

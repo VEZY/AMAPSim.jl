@@ -538,6 +538,44 @@ end
     )
 end
 
+@testitem "Progressive pruning uses the coefficient fractional part" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    rng = StableRNG(43)
+    deterministic = sample_progressive_pruning_step(rng, 2.0)
+    @test deterministic.action == RemoveTerminalGrowthUnit
+    @test deterministic.total_pruning_probability == 0.0
+    @test rand(rng) == rand(StableRNG(43))
+
+    rng = StableRNG(44)
+    empty_axis = sample_progressive_pruning_step(
+        rng,
+        2.25;
+        has_growth_units=false,
+    )
+    @test empty_axis.action == TotalAxisPruning
+    @test empty_axis.total_pruning_probability == 0.25
+    @test rand(rng) == rand(StableRNG(44))
+
+    topology = ParameterGroup((;
+        progressive_pruning_coefficient=ParameterCurve([0.0], [3.25]),
+    ))
+    draws = [
+        sample_progressive_pruning_step(StableRNG(seed), topology, 0.0).action ==
+        TotalAxisPruning for seed in 1:2_000
+    ]
+    @test sum(draws) / length(draws) ≈ 0.25 atol = 0.03
+    @test_throws ArgumentError sample_progressive_pruning_step(
+        StableRNG(1),
+        Inf,
+    )
+    @test_throws DomainError sample_progressive_pruning_step(
+        StableRNG(1),
+        -0.1,
+    )
+end
+
 
 @testitem "Mortality position and survival preserve topology counting modes" begin
     using Random: rand

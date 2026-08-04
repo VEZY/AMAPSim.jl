@@ -134,3 +134,14 @@ fills every remaining theoretical test position, samples successive survival
 probabilities only until the first death, and reports both the filled and
 actually sampled counts. Keeping this as a pure kernel lets the live topology
 integration create the corresponding unrealized test sites transactionally.
+
+## Progressive-pruning action
+
+[`sample_progressive_pruning_step`](@ref) pins the time-independent action
+selection used by `Bud::pruning`. Once a progressive-pruning event has been
+scheduled, only the fractional part of the configured coefficient is used: it
+is the probability of switching to total axis pruning; otherwise the terminal
+growth unit is removed. An axis with no remaining growth unit switches to
+total pruning without consuming randomness. Event timing and the initial
+progressive-versus-total scheduling gate remain deferred with the public time
+representation.

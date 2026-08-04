@@ -770,6 +770,75 @@ sample_cycle_tail_mortality(
     kwargs...,
 )
 
+@enum PruningAction begin
+    RemoveTerminalGrowthUnit
+    TotalAxisPruning
+end
+
+"""Outcome of one legacy progressive-pruning event."""
+struct ProgressivePruningResult
+    action::PruningAction
+    total_pruning_probability::Float64
+end
+
+"""
+    sample_progressive_pruning_step(rng, coefficient;
+                                    has_growth_units=true,
+                                    policy=StandardSampling())
+
+Choose the action for one already-scheduled legacy progressive-pruning event.
+The fractional part of `coefficient` is the probability of switching directly
+to total axis pruning. Otherwise one terminal growth unit is removed. An empty
+axis switches to total pruning without consuming randomness.
+
+The coefficient's positive integer part only participates in the separate
+legacy scheduling gate; it does not change this per-event selection law.
+"""
+function sample_progressive_pruning_step(
+    rng::AbstractRNG,
+    coefficient::Real;
+    has_growth_units::Bool=true,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(coefficient) || throw(ArgumentError(
+        "progressive pruning coefficient must be finite",
+    ))
+    coefficient >= 0 || throw(DomainError(
+        coefficient,
+        "progressive pruning coefficient cannot be negative",
+    ))
+    probability = Float64(coefficient - floor(coefficient))
+    has_growth_units || return ProgressivePruningResult(
+        TotalAxisPruning,
+        probability,
+    )
+    total_pruning = sample_bernoulli(rng, probability; policy=policy)
+    action = total_pruning ? TotalAxisPruning : RemoveTerminalGrowthUnit
+    return ProgressivePruningResult(action, probability)
+end
+
+function sample_progressive_pruning_step(
+    rng::AbstractRNG,
+    topology::ParameterGroup,
+    reference_age::Real;
+    kwargs...,
+)
+    coefficient = valueat(topology.progressive_pruning_coefficient, reference_age)
+    return sample_progressive_pruning_step(rng, coefficient; kwargs...)
+end
+
+sample_progressive_pruning_step(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    reference_age::Real;
+    kwargs...,
+) = sample_progressive_pruning_step(
+    rng,
+    parameters.axis.topology,
+    reference_age;
+    kwargs...,
+)
+
 """
     sample_shifted_count(rng, trial_count, probability, shift;
                          policy=StandardSampling())

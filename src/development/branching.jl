@@ -7,6 +7,15 @@ struct ImmediateMarkovTransition
     branched::Bool
 end
 
+"""One transition of the two-state cycle-delayed Markov process."""
+struct CycleDelayedMarkovTransition
+    previous_branched::Union{Nothing,Bool}
+    initial_probability::Float64
+    state_reset::Bool
+    branch_probability::Float64
+    branched::Bool
+end
+
 """Three states of the delayed branching automaton."""
 @enum DelayedBranchState::UInt8 begin
     DelayedUnbranched = 0
@@ -274,6 +283,81 @@ sample_immediate_markov_state(
     previous_branched::Union{Nothing,Bool}=nothing;
     kwargs...,
 ) = sample_immediate_markov_state(
+    rng,
+    zone.branching,
+    reference_age,
+    position,
+    previous_branched;
+    kwargs...,
+)
+
+"""
+    sample_cycle_delayed_markov_state(
+        rng, branching, reference_age, position, previous_branched=nothing;
+        previous_initial_probability=nothing, policy=StandardSampling(),
+    )
+
+Advance the source's active cycle-delayed Markov process. It has the same
+two-state transition shape as immediate branching but uses the cycle-delayed
+probability surfaces. A change in its positional initial probability resets
+the old state before sampling.
+"""
+function sample_cycle_delayed_markov_state(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    reference_age::Real,
+    position::Real,
+    previous_branched::Union{Nothing,Bool}=nothing;
+    previous_initial_probability::Union{Nothing,Real}=nothing,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    initial_probability = _validate_probability(valueat(
+        branching.cycle_delayed_initial_probability,
+        reference_age,
+        position,
+    ))
+    validated_previous_initial_probability = if isnothing(previous_initial_probability)
+        nothing
+    else
+        _validate_probability(previous_initial_probability)
+    end
+    state_reset = !isnothing(previous_branched) &&
+                  !isnothing(validated_previous_initial_probability) &&
+                  initial_probability != validated_previous_initial_probability
+    effective_previous_branched = state_reset ? nothing : previous_branched
+    probability = if isnothing(effective_previous_branched)
+        initial_probability
+    elseif effective_previous_branched
+        valueat(
+            branching.cycle_delayed_branched_state_probability,
+            reference_age,
+            position,
+        )
+    else
+        1 - valueat(
+            branching.cycle_delayed_unbranched_state_probability,
+            reference_age,
+            position,
+        )
+    end
+    branched = sample_bernoulli(rng, probability; policy=policy)
+    return CycleDelayedMarkovTransition(
+        effective_previous_branched,
+        initial_probability,
+        state_reset,
+        Float64(probability),
+        branched,
+    )
+end
+
+sample_cycle_delayed_markov_state(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    reference_age::Real,
+    position::Real,
+    previous_branched::Union{Nothing,Bool}=nothing;
+    kwargs...,
+) = sample_cycle_delayed_markov_state(
     rng,
     zone.branching,
     reference_age,

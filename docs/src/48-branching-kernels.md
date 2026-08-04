@@ -65,6 +65,15 @@ source transition row, selects the new state's shifted residence law, caps the
 stock at the next positional stay-probability control point, and reports
 whether the current position actually emits a type-1 or type-2 branch.
 
+## Cycle-delayed Markov state
+
+[`sample_cycle_delayed_markov_state`](@ref) implements the only cycle-delayed
+path activated by the inspected source. Its two-state transition mirrors the
+immediate process while using dedicated initial and stay-probability surfaces,
+including the positional initial-probability reset. The legacy semi-Markov flag
+for this mode is parsed but its call is commented out in the reference and is
+therefore not invented in Julia.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

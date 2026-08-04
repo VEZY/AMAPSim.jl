@@ -233,6 +233,67 @@ end
     )
 end
 
+@testitem "Cycle-delayed Markov branching uses its dedicated surfaces" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    branching(; initial, unbranched_stay, branched_stay) = ParameterGroup((;
+        cycle_delayed_initial_probability=surface(initial),
+        cycle_delayed_unbranched_state_probability=surface(unbranched_stay),
+        cycle_delayed_branched_state_probability=surface(branched_stay),
+    ))
+
+    rng = StableRNG(85)
+    initial = sample_cycle_delayed_markov_state(
+        rng,
+        branching(initial=1.0, unbranched_stay=0.5, branched_stay=0.5),
+        0.0,
+        0,
+    )
+    @test initial.previous_branched === nothing
+    @test initial.initial_probability == 1.0
+    @test initial.state_reset === false
+    @test initial.branched === true
+    @test rand(rng) == rand(StableRNG(85))
+
+    stays_unbranched = sample_cycle_delayed_markov_state(
+        StableRNG(1),
+        branching(initial=0.5, unbranched_stay=1.0, branched_stay=0.5),
+        0.0,
+        0,
+        false,
+    )
+    @test stays_unbranched.branch_probability == 0.0
+    @test stays_unbranched.branched === false
+
+    remains_branched = sample_cycle_delayed_markov_state(
+        StableRNG(1),
+        branching(initial=0.5, unbranched_stay=0.5, branched_stay=1.0),
+        0.0,
+        0,
+        true,
+    )
+    @test remains_branched.branch_probability == 1.0
+    @test remains_branched.branched === true
+
+    reset = sample_cycle_delayed_markov_state(
+        StableRNG(1),
+        branching(initial=1.0, unbranched_stay=1.0, branched_stay=0.0),
+        0.0,
+        0,
+        false;
+        previous_initial_probability=0.0,
+    )
+    @test reset.state_reset === true
+    @test reset.previous_branched === nothing
+    @test reset.branched === true
+end
+
 @testitem "Delayed branch initialization preserves type-specific vigor laws" begin
     using StableRNGs: StableRNG
 

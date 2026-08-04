@@ -89,8 +89,14 @@ plant-private registry and queue, with their first apical event scheduled at
 the sampled rhythm and legacy priority `parent + 11`. Floating apical-window
 cleanup removes immediate branches that have moved beyond the configured tip
 distance, recursively unregisters their PlantSimEngine objects, cancels pending
-bud events, and removes their bud states. Delayed modes remain later Phase 6
-slices.
+bud events, and removes their bud states.
+
+The first delayed slice runs the three-state Markov process when a growth unit
+ends. It scans realized bearer sites in the configured basal or apical order,
+does not overwrite sites that already produced an immediate branch, applies
+the delayed type-specific vigor and rhythm laws, and creates and schedules the
+resulting child whorls through the same PlantSimEngine lifecycle. Delayed
+semi-Markov, cycle-delayed, traumatic, and reiterative modes remain.
 
 Several plants can share the same scene while retaining independent queues and
 increments:

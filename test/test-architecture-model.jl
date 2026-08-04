@@ -115,6 +115,14 @@ end
         immediate_minimum_jump=-2.0,
         immediate_initial_rhythm=1.0,
         immediate_branching_model=0,
+        delayed_initial_state_0_probability=1.0,
+        delayed_initial_state_1_probability=0.0,
+        delayed_state_0_stay_probability=1.0,
+        delayed_state_0_to_1_probability=0.0,
+        delayed_state_1_stay_probability=1.0,
+        delayed_state_1_to_0_probability=0.0,
+        delayed_state_2_stay_probability=1.0,
+        delayed_state_2_to_0_probability=0.0,
         maximum_branching_order=10.0,
     )
         overrides = Dict{Symbol,Any}(
@@ -172,6 +180,30 @@ end
             :immediate_jump_variation_count => 0.0,
             :immediate_jump_variation_probability => 0.0,
             :immediate_initial_rhythm => immediate_initial_rhythm,
+            :delayed_type_1_minimum_jump => -3.0,
+            :delayed_type_1_jump_variation_count => 0.0,
+            :delayed_type_1_jump_variation_probability => 0.0,
+            :delayed_type_1_initial_rhythm => 1.0,
+            :delayed_type_2_minimum_jump => -4.0,
+            :delayed_type_2_jump_variation_count => 0.0,
+            :delayed_type_2_jump_variation_probability => 0.0,
+            :delayed_type_2_initial_rhythm => 1.0,
+            :delayed_initial_state_0_probability =>
+                delayed_initial_state_0_probability,
+            :delayed_initial_state_1_probability =>
+                delayed_initial_state_1_probability,
+            :delayed_state_0_stay_probability =>
+                delayed_state_0_stay_probability,
+            :delayed_state_0_to_1_probability =>
+                delayed_state_0_to_1_probability,
+            :delayed_state_1_stay_probability =>
+                delayed_state_1_stay_probability,
+            :delayed_state_1_to_0_probability =>
+                delayed_state_1_to_0_probability,
+            :delayed_state_2_stay_probability =>
+                delayed_state_2_stay_probability,
+            :delayed_state_2_to_0_probability =>
+                delayed_state_2_to_0_probability,
         )
         lines = String[
             "#AMAPSIM parameter file Version 2",
@@ -800,11 +832,73 @@ end
         attributes = node_attributes(node)
         get(attributes, :GrowthUnitTestIndex, nothing) == 1
     end)
-    @test removed_bearer[:BranchingState] == "undifferentiated"
+    @test removed_bearer[:BranchingState] == "delayed_unbranched"
     @test !any(
         event -> event.bud_id in parent_trace[2].floating_branch_bud_ids,
         values(plant.status.event_queue.events),
     )
+end
+
+@testitem "Delayed Markov branching scans a completed growth unit" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=0.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        delayed_state_1_stay_probability=1.0,
+        delayed_state_1_to_0_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=79,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :immediate_branch_count) == [0, 0]
+    @test getfield.(parent_trace, :delayed_branch_count) == [0, 2]
+    @test length(parent_trace[2].delayed_branch_axis_ids) == 2
+    @test length(parent_trace[2].delayed_branch_bud_ids) == 2
+    @test plant.status.processed_events == 2
+    @test length(plant.status.bud_states) == 3
+    @test length(plant.status.event_queue) == 2
+
+    parent_state = plant.status.bud_states[parent_bud_id]
+    @test only(parent_state.delayed_markov_states) == DelayedType1
+    nodes = traverse(topology.scene, identity)
+    branch_axes = filter(nodes) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "delayed_type_1"
+    end
+    @test length(branch_axes) == 2
+    @test getindex.(branch_axes, :PhysiologicalAge) == [3.0, 3.0]
+    @test sort(getindex.(branch_axes, :BearerAxisInternodeIndex)) == [1, 2]
+    delayed_sites = filter(nodes) do node
+        symbol(node) == :TestSite || return false
+        get(node_attributes(node), :BranchingState, nothing) == "delayed_type_1"
+    end
+    @test length(delayed_sites) == 2
+    events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
+    @test getfield.(events, :time) == [1.5, 1.5]
+    @test getfield.(events, :legacy_priority) == [21, 21]
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

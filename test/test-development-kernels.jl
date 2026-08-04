@@ -324,3 +324,54 @@ end
         VigorState(0.0, 0.0, 1),
     )
 end
+
+
+@testitem "Neoformed tests preserve entry and resampled stopping laws" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    deterministic = CycleInitialization(true, 0, 0, 2, 0.0, 0.5, 0.5)
+    first = sample_neoformed_test(StableRNG(1), deterministic)
+    @test first == NeoformedTestResult(true, true, true, false, 1)
+    second = sample_neoformed_test(
+        StableRNG(1),
+        deterministic;
+        zone_started=true,
+        completed_test_count=1,
+    )
+    @test second == NeoformedTestResult(false, true, true, true, 2)
+
+    empty = CycleInitialization(true, 0, 0, 0, 0.0, 0.5, 0.5)
+    @test sample_neoformed_test(StableRNG(1), empty) ==
+          NeoformedTestResult(false, false, false, true, 0)
+
+    unrealized = CycleInitialization(true, 0, 0, 1, 2.0, 1.0, 0.0)
+    after_lag = sample_neoformed_test(
+        StableRNG(1),
+        unrealized;
+        zone_started=true,
+        completed_test_count=1,
+    )
+    @test after_lag.created_test_site === true
+    @test after_lag.realized_internode === false
+    @test after_lag.ended_cycle === true
+
+    rng = StableRNG(31)
+    sample_neoformed_test(rng, deterministic)
+    @test rand(rng) == rand(StableRNG(31))
+
+    @test_throws ArgumentError sample_neoformed_test(
+        StableRNG(1),
+        CycleInitialization(false, 1, 1, 0, 0.0, 0.0, 0.0),
+    )
+    @test_throws DomainError sample_neoformed_test(
+        StableRNG(1),
+        deterministic;
+        completed_test_count=-1,
+    )
+    @test_throws ArgumentError sample_neoformed_test(
+        StableRNG(1),
+        deterministic;
+        completed_test_count=1,
+    )
+end

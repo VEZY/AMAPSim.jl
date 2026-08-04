@@ -73,6 +73,13 @@ cases, it replaces the distribution shift with the entire available count. The
 Julia compatibility kernel preserves and tests this behavior. It is recorded
 as legacy semantics rather than silently changed during the port.
 
+[`sample_neoformed_test`](@ref) preserves the separate neoformed-zone draw
+order. On entry, a nested shifted count may end the cycle without creating a
+test site. A successful entry then realizes the current test and independently
+resamples the stopping count. Every later test resamples that stopping count
+again. [`NeoformedTestResult`](@ref) makes the no-site, unrealized-site, and
+realized-internode outcomes explicit for the graph-mutating event layer.
+
 ## Shifted counts and vigor
 
 [`sample_shifted_count`](@ref) is the standard-sampling equivalent of the

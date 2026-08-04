@@ -334,6 +334,98 @@ initialize_cycle(
     kwargs...,
 )
 
+"""Result of one neoformed-zone event in the legacy growth-cycle kernel."""
+struct NeoformedTestResult
+    started_zone::Bool
+    created_test_site::Bool
+    realized_internode::Bool
+    ended_cycle::Bool
+    test_index::Int
+end
+
+function _sample_neoformed_stop(
+    rng,
+    cycle::CycleInitialization;
+    policy,
+)
+    eligible_tests = sample_shifted_count(
+        rng,
+        cycle.neoformed_maximum_test_count,
+        cycle.neoformed_test_probability,
+        0;
+        policy=policy,
+    )
+    return sample_shifted_count(
+        rng,
+        eligible_tests,
+        cycle.neoformed_elongation_probability,
+        cycle.neoformed_test_lag;
+        policy=policy,
+    )
+end
+
+"""
+    sample_neoformed_test(rng, cycle; zone_started=false,
+                          completed_test_count=0,
+                          policy=StandardSampling())
+
+Sample one event in a neoformed zone. At zone entry the legacy implementation
+first samples a nested shifted stopping count. A zero result ends the cycle
+without creating a zone test. Otherwise it creates the zone and samples the
+current test realization, then independently resamples the stopping count.
+Subsequent tests repeat the realization and stopping draws.
+
+`completed_test_count` counts only tests already created in the neoformed zone.
+The result reports whether this event starts the zone, creates a test site,
+realizes an internode, and ends the cycle.
+"""
+function sample_neoformed_test(
+    rng::AbstractRNG,
+    cycle::CycleInitialization;
+    zone_started::Bool=false,
+    completed_test_count::Integer=0,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    cycle.has_neoformed_zone || throw(ArgumentError(
+        "cycle has no neoformed zone",
+    ))
+    0 <= completed_test_count <= typemax(Int) || throw(DomainError(
+        completed_test_count,
+        "completed neoformed test count must be non-negative and fit in Int",
+    ))
+    !zone_started && !iszero(completed_test_count) && throw(ArgumentError(
+        "an unstarted neoformed zone cannot already contain tests",
+    ))
+
+    started_zone = false
+    if !zone_started
+        entry_stop = _sample_neoformed_stop(rng, cycle; policy=policy)
+        iszero(entry_stop) && return NeoformedTestResult(
+            false,
+            false,
+            false,
+            true,
+            0,
+        )
+        started_zone = true
+    end
+
+    test_index = Base.Checked.checked_add(Int(completed_test_count), 1)
+    realized = test_index <= cycle.neoformed_test_lag || sample_bernoulli(
+        rng,
+        cycle.neoformed_elongation_probability;
+        policy=policy,
+    )
+    stop = _sample_neoformed_stop(rng, cycle; policy=policy)
+    return NeoformedTestResult(
+        started_zone,
+        true,
+        realized,
+        test_index >= stop,
+        test_index,
+    )
+end
+
 """
     sample_shifted_count(rng, trial_count, probability, shift;
                          policy=StandardSampling())

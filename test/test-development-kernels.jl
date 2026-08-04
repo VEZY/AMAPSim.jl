@@ -482,3 +482,61 @@ end
         0.0,
     )
 end
+
+
+@testitem "Mortality position and survival preserve topology counting modes" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    function topology(base, unit; survival=1.0)
+        return ParameterGroup((;
+            topology_counting_base=curve(base),
+            topology_counting_unit=curve(unit),
+            survival_probability=surface(survival),
+        ))
+    end
+    counts = (;
+        test_count_within_growth_unit=2,
+        test_count_within_cycle=3,
+        test_count_on_axis=4,
+        internode_count_within_growth_unit=5,
+        internode_count_within_cycle=6,
+        internode_count_on_axis=7,
+    )
+
+    @test mortality_position(topology(0, 0), 0.0; counts...) == 1
+    @test mortality_position(topology(0, 1), 0.0; counts...) == 2
+    @test mortality_position(topology(0, 2), 0.0; counts...) == 3
+    @test mortality_position(topology(1, 0), 0.0; counts...) == 4
+    @test mortality_position(topology(1, 1), 0.0; counts...) == 5
+    @test mortality_position(topology(1, 2), 0.0; counts...) == 6
+
+    empty_counts = map(_ -> 0, counts)
+    @test mortality_position(topology(1, 2), 0.0; empty_counts...) == -1
+    rng = StableRNG(31)
+    @test sample_bud_survival(rng, topology(1, 2; survival=0.0), 0.0, -1)
+    @test rand(rng) == rand(StableRNG(31))
+    @test sample_bud_survival(
+        StableRNG(1),
+        topology(1, 2; survival=1.0),
+        0.0,
+        3,
+    )
+    @test !sample_bud_survival(
+        StableRNG(1),
+        topology(1, 2; survival=0.0),
+        0.0,
+        3,
+    )
+    @test_throws DomainError sample_bud_survival(
+        StableRNG(1),
+        topology(1, 2),
+        0.0,
+        -2,
+    )
+end

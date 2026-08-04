@@ -566,6 +566,121 @@ sample_initial_dormancy(
     kwargs...,
 )
 
+function _validate_development_count(value::Integer, name::AbstractString)
+    0 <= value <= typemax(Int) || throw(DomainError(
+        value,
+        "$name must be non-negative and fit in Int",
+    ))
+    return Int(value)
+end
+
+"""
+    mortality_position(topology, reference_age; counts...)
+
+Return the zero-based basal position used by the legacy survival surface.
+`topology_counting_base == 0` selects test sites and any other value selects
+realized internodes. `topology_counting_unit == 0` selects the growth unit,
+one selects the growth cycle, and any other value selects the whole axis.
+
+All keyword values are completed counts after the current event. A selected
+count of zero therefore returns `-1`, which the reference treats as an
+unconditionally surviving position.
+"""
+function mortality_position(
+    topology::ParameterGroup,
+    reference_age::Real;
+    test_count_within_growth_unit::Integer,
+    test_count_within_cycle::Integer,
+    test_count_on_axis::Integer,
+    internode_count_within_growth_unit::Integer,
+    internode_count_within_cycle::Integer,
+    internode_count_on_axis::Integer,
+)
+    counts = (
+        test_growth_unit=_validate_development_count(
+            test_count_within_growth_unit,
+            "growth-unit test count",
+        ),
+        test_cycle=_validate_development_count(
+            test_count_within_cycle,
+            "growth-cycle test count",
+        ),
+        test_axis=_validate_development_count(test_count_on_axis, "axis test count"),
+        internode_growth_unit=_validate_development_count(
+            internode_count_within_growth_unit,
+            "growth-unit internode count",
+        ),
+        internode_cycle=_validate_development_count(
+            internode_count_within_cycle,
+            "growth-cycle internode count",
+        ),
+        internode_axis=_validate_development_count(
+            internode_count_on_axis,
+            "axis internode count",
+        ),
+    )
+    counting_base = _truncate_parameter_integer(
+        valueat(topology.topology_counting_base, reference_age),
+        "topology counting base",
+    )
+    counting_unit = _truncate_parameter_integer(
+        valueat(topology.topology_counting_unit, reference_age),
+        "topology counting unit",
+    )
+    count = if iszero(counting_base)
+        iszero(counting_unit) ? counts.test_growth_unit :
+        counting_unit == 1 ? counts.test_cycle : counts.test_axis
+    else
+        iszero(counting_unit) ? counts.internode_growth_unit :
+        counting_unit == 1 ? counts.internode_cycle : counts.internode_axis
+    end
+    return count - 1
+end
+
+mortality_position(
+    parameters::AMAPSimParameters,
+    reference_age::Real;
+    kwargs...,
+) = mortality_position(parameters.axis.topology, reference_age; kwargs...)
+
+"""
+    sample_bud_survival(rng, topology, reference_age, position;
+                        policy=StandardSampling())
+
+Sample survival at `position` from the legacy two-dimensional probability
+surface. Position `-1` survives without advancing the random stream, matching
+`testBudDeath`. Other negative positions are rejected.
+"""
+function sample_bud_survival(
+    rng::AbstractRNG,
+    topology::ParameterGroup,
+    reference_age::Real,
+    position::Integer;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    position == -1 && return true
+    position >= 0 || throw(DomainError(
+        position,
+        "mortality position must be -1 or non-negative",
+    ))
+    probability = valueat(topology.survival_probability, reference_age, position)
+    return sample_bernoulli(rng, probability; policy=policy)
+end
+
+sample_bud_survival(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    reference_age::Real,
+    position::Integer;
+    kwargs...,
+) = sample_bud_survival(
+    rng,
+    parameters.axis.topology,
+    reference_age,
+    position;
+    kwargs...,
+)
+
 """
     sample_shifted_count(rng, trial_count, probability, shift;
                          policy=StandardSampling())

@@ -114,3 +114,16 @@ branch adds its lag once inside `binodec` and once again afterward; the
 compatibility kernel preserves that behavior. In contrast, ordinary dormancy
 inside later growth units is hard-coded active in this source revision, so no
 inactive-growth-unit sampler is introduced for code that is not executed.
+
+## Mortality position and survival
+
+[`mortality_position`](@ref) converts the configured topology counting base
+and unit into the zero-based basal position used by the survival surface. It
+supports test-site or realized-internode counts within the current growth unit,
+growth cycle, or whole axis. A selected completed count of zero yields position
+`-1`.
+
+[`sample_bud_survival`](@ref) evaluates the two-dimensional survival
+probability at the current reference age and position. Position `-1` survives
+without consuming randomness, exactly as in `testBudDeath`; ordinary positions
+use the explicit RNG and sampling-policy boundary.

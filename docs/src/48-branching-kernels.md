@@ -59,6 +59,11 @@ type-2 jump, variation, and rhythm surfaces. It preserves absolute negative
 jumps, the zero-jump reference-axis-progression rule, fallback to the bearer's
 post-growth-unit vigor, and the source's `99999` inhibited-age sentinel.
 
+[`sample_cycle_delayed_branch_initialization`](@ref) applies the distinct
+cycle-delayed jump, variation, and rhythm surfaces. Its zero-jump fallback uses
+the bearer reference age plus one without the ordinary delayed progression
+test, matching the separate source branch.
+
 [`advance_delayed_semimarkov_state`](@ref) implements the alternative
 three-state process with explicit residence stock. On expiry it samples the
 source transition row, selects the new state's shifted residence law, caps the

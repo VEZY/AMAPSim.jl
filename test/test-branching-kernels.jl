@@ -294,6 +294,70 @@ end
     @test reset.branched === true
 end
 
+@testitem "Cycle-delayed branch initialization uses its dedicated vigor law" begin
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    branching(; jump, rhythm=0.75) = ParameterGroup((;
+        cycle_delayed_minimum_jump=surface(jump),
+        cycle_delayed_jump_variation_count=surface(0.0),
+        cycle_delayed_jump_variation_probability=surface(0.0),
+        cycle_delayed_initial_rhythm=surface(rhythm),
+    ))
+
+    absolute = sample_cycle_delayed_branch_initialization(
+        StableRNG(1),
+        branching(jump=-3.0),
+        5.0,
+        0;
+        current_reference_age=7.0,
+    )
+    @test absolute.physiological_age == 3.0
+    @test absolute.reference_age == 2.0
+    @test absolute.rhythm == 0.75
+    @test absolute.absolute_jump === true
+
+    relative_fallback = sample_cycle_delayed_branch_initialization(
+        StableRNG(1),
+        branching(jump=2.0),
+        4.0,
+        0;
+        current_reference_age=6.0,
+    )
+    @test relative_fallback.physiological_age == 7.0
+    @test relative_fallback.reference_age == 6.0
+    @test relative_fallback.absolute_jump === false
+
+    zero_jump = sample_cycle_delayed_branch_initialization(
+        StableRNG(1),
+        branching(jump=0.0),
+        5.0,
+        0;
+        current_reference_age=3.0,
+    )
+    @test zero_jump.physiological_age == 6.0
+
+    source_boundary = sample_cycle_delayed_branch_initialization(
+        StableRNG(1),
+        branching(jump=-1.0),
+        5.0,
+        0,
+    )
+    @test source_boundary.physiological_age == 1.0
+    @test source_boundary.reference_age == 0.0
+
+    @test_throws DomainError sample_cycle_delayed_branch_initialization(
+        StableRNG(1),
+        branching(jump=-3.0, rhythm=-1.0),
+        5.0,
+        0,
+    )
+end
+
 @testitem "Delayed branch initialization preserves type-specific vigor laws" begin
     using StableRNGs: StableRNG
 

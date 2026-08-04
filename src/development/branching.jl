@@ -16,6 +16,14 @@ struct CycleDelayedMarkovTransition
     branched::Bool
 end
 
+"""Initial vigor and rhythm sampled for a cycle-delayed child branch."""
+struct CycleDelayedBranchInitialization
+    reference_age::Float64
+    physiological_age::Float64
+    rhythm::Float64
+    absolute_jump::Bool
+end
+
 """Three states of the delayed branching automaton."""
 @enum DelayedBranchState::UInt8 begin
     DelayedUnbranched = 0
@@ -363,6 +371,100 @@ sample_cycle_delayed_markov_state(
     reference_age,
     position,
     previous_branched;
+    kwargs...,
+)
+
+"""
+    sample_cycle_delayed_branch_initialization(
+        rng, branching, bearer_reference_age, position;
+        current_reference_age=bearer_reference_age,
+        policy=StandardSampling(),
+    )
+
+Sample the initial vigor and rhythm for a cycle-delayed child. Negative jumps
+are absolute. A zero jump uses the bearer reference age plus one, while a
+relative result that does not advance beyond the current bearer vigor falls
+back to that current vigor plus one. Ages below one use the source's `99999`
+inhibition sentinel.
+"""
+function sample_cycle_delayed_branch_initialization(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    bearer_reference_age::Real,
+    position::Real;
+    current_reference_age::Real=bearer_reference_age,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(bearer_reference_age) || throw(ArgumentError(
+        "bearer reference age must be finite",
+    ))
+    isfinite(current_reference_age) || throw(ArgumentError(
+        "current bearer reference age must be finite",
+    ))
+    raw_jump = valueat(
+        branching.cycle_delayed_minimum_jump,
+        bearer_reference_age,
+        position,
+    )
+    jump = _truncate_parameter_integer(raw_jump, "cycle-delayed branch minimum jump")
+    absolute_jump = jump < 0
+    jump == typemin(Int) && throw(ArgumentError(
+        "absolute cycle-delayed branch jump does not fit in Int",
+    ))
+    jump = abs(jump)
+    minimum_age = iszero(jump) ? Float64(bearer_reference_age + 1) : Float64(jump)
+    variation = sample_shifted_count(
+        rng,
+        valueat(
+            branching.cycle_delayed_jump_variation_count,
+            bearer_reference_age,
+            position,
+        ),
+        valueat(
+            branching.cycle_delayed_jump_variation_probability,
+            bearer_reference_age,
+            position,
+        ),
+        0;
+        policy=policy,
+    )
+    physiological_age = minimum_age + variation
+    if iszero(physiological_age) ||
+       (!absolute_jump && physiological_age <= current_reference_age + 1)
+        physiological_age = Float64(current_reference_age + 1)
+    end
+    physiological_age < 1 && (physiological_age = 99_999.0)
+    rhythm = Float64(valueat(
+        branching.cycle_delayed_initial_rhythm,
+        bearer_reference_age,
+        position,
+    ))
+    isfinite(rhythm) || throw(ArgumentError(
+        "cycle-delayed branch rhythm must be finite",
+    ))
+    rhythm >= 0 || throw(DomainError(
+        rhythm,
+        "cycle-delayed branch rhythm cannot be negative",
+    ))
+    return CycleDelayedBranchInitialization(
+        physiological_age - 1,
+        physiological_age,
+        rhythm,
+        absolute_jump,
+    )
+end
+
+sample_cycle_delayed_branch_initialization(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    bearer_reference_age::Real,
+    position::Real;
+    kwargs...,
+) = sample_cycle_delayed_branch_initialization(
+    rng,
+    zone.branching,
+    bearer_reference_age,
+    position;
     kwargs...,
 )
 

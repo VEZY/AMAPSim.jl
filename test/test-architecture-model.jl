@@ -1128,6 +1128,89 @@ end
     )
 end
 
+@testitem "PlantGeom bridge reconstructs branched axes without compounding insertion" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: dot, norm
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        initial_organ_insertion_angle=60.0,
+        phyllotaxy_angle=90.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters,
+        seed=77,
+    )
+
+    run!(model; outputs=:none)
+    signature = topology_signature(topology.scene)
+    build_geometry!(topology; internode_sides=7)
+    @test topology_signature(topology.scene) == signature
+
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "immediate"
+    end)
+    branch_internodes = sort!(filter(traverse(branch_axis, identity)) do node
+        symbol(node) == :Internode
+    end; by=node -> parent(node)[:AxisInternodeIndex])
+    @test length(branch_internodes) == 2
+    @test all(node -> node[:geometry] isa PlantGeom.ExtrudedTubeGeometry, branch_internodes)
+    @test get(node_attributes(branch_internodes[1]), :Phyllotaxy, nothing) isa Real
+    @test get(node_attributes(branch_internodes[1]), :YInsertionAngle, nothing) isa Real
+    @test get(node_attributes(branch_internodes[2]), :Phyllotaxy, nothing) === nothing
+    @test get(node_attributes(branch_internodes[2]), :YInsertionAngle, nothing) === nothing
+
+    bearer_index = branch_axis[:BearerAxisInternodeIndex]
+    function owning_axis(node)
+        current = parent(node)
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
+    end
+    bearer_internode = only(filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === topology.axis || return false
+        get(
+            node_attributes(parent(node)),
+            :AxisInternodeIndex,
+            nothing,
+        ) == bearer_index
+    end)
+    bearer_geometry = bearer_internode[:geometry]
+    bearer_base = bearer_geometry.transformation(first(bearer_geometry.path))
+    bearer_tip = bearer_geometry.transformation(last(bearer_geometry.path))
+    first_geometry = branch_internodes[1][:geometry]
+    first_base = first_geometry.transformation(first(first_geometry.path))
+    first_tip = first_geometry.transformation(last(first_geometry.path))
+    second_geometry = branch_internodes[2][:geometry]
+    second_base = second_geometry.transformation(first(second_geometry.path))
+    second_tip = second_geometry.transformation(last(second_geometry.path))
+
+    @test collect(first_base) ≈ collect(bearer_tip) atol=1.0e-12
+    @test collect(second_base) ≈ collect(first_tip) atol=1.0e-12
+    bearer_direction = (bearer_tip - bearer_base) / norm(bearer_tip - bearer_base)
+    first_direction = (first_tip - first_base) / norm(first_tip - first_base)
+    second_direction = (second_tip - second_base) / norm(second_tip - second_base)
+    @test acos(clamp(dot(bearer_direction, first_direction), -1.0, 1.0)) ≈
+          branch_axis[:YInsertionAngle] atol=1.0e-12
+    @test collect(second_direction) ≈ collect(first_direction) atol=1.0e-12
+    @test first_geometry.n_sides == 7
+end
+
 @testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin
     using MultiScaleTreeGraph
     using PlantSimEngine

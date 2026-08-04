@@ -31,6 +31,7 @@ include("development/branching.jl")
 include("development/geometry.jl")
 include("topology/schema.jl")
 include("models/architecture_development.jl")
+include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
 include("outputs/tables.jl")
 
@@ -104,6 +105,7 @@ export AbstractSamplingPolicy,
     build_initial_topology,
     branch_azimuth,
     branch_insertion_angle,
+    build_geometry!,
     cancel_event!,
     event_priority,
     event_table,

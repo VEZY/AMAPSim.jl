@@ -835,21 +835,22 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         length = valueat(status.amapsim_parameters.axis.geometry.initial_organ_length, reference_age)
         width = valueat(status.amapsim_parameters.axis.geometry.initial_organ_diameter, reference_age)
         parent_axis = _ancestor_with_symbol(bud_node, symbols.axis)
-        phyllotaxy = get(
+        first_axis_internode = state.internode_count_on_axis == 1
+        phyllotaxy = first_axis_internode ? get(
             MultiScaleTreeGraph.node_attributes(parent_axis),
             :Phyllotaxy,
             nothing,
-        )
-        y_insertion_angle = get(
+        ) : nothing
+        y_insertion_angle = first_axis_internode ? get(
             MultiScaleTreeGraph.node_attributes(parent_axis),
             :YInsertionAngle,
             nothing,
-        )
-        insertion_position_from_tip = get(
+        ) : nothing
+        insertion_position_from_tip = first_axis_internode ? get(
             MultiScaleTreeGraph.node_attributes(parent_axis),
             :InsertionPositionFromTip,
             nothing,
-        )
+        ) : nothing
         internode_attributes = if isnothing(insertion_position_from_tip)
             (OrganIndex=state.test_index_within_growth_unit,)
         else

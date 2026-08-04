@@ -68,4 +68,38 @@ final value using the internode's `IndexFromTheoreticalEnd`. The resulting
 `SympodialAngle` is updated with the other whole-axis geometry attributes. This
 checkpoint records every input required by the later orientation transform;
 choosing and persisting the actual deviation direction remains part of the
-PlantGeom reconstruction slice.
+remaining orientation work.
+
+## PlantGeom reconstruction
+
+[`build_geometry!`](@ref) turns the validated AMAPSim attributes into concrete
+PlantGeom geometry without changing the botanical MTG hierarchy. Internodes in
+that hierarchy are components of test sites, growth cycles, and axes rather
+than one flat organ chain. The bridge therefore creates a temporary organ-only
+MTG view: successor internodes use `:<`, and the first internode of a lateral
+axis uses `:+` from its bearer internode. PlantGeom performs the placement in
+radians and returns procedural `ExtrudedTubeGeometry` objects, which are copied
+back onto the original internodes.
+
+```julia
+topology = build_initial_topology(
+    internode_length=0.25,
+    internode_width=0.02,
+)
+build_geometry!(topology; internode_sides=8)
+
+topology.internode[:geometry]
+```
+
+Each tube uses the AMAPSim `Length`, top `Width`, and the preceding internode's
+width as its basal diameter. Root axes start at their plant's `X`, `Y`, `Z`
+position; lateral axes start exactly at the top of their recorded bearer
+internode. Phyllotaxy and insertion are applied only to the first internode of
+the lateral axis, so later successor segments inherit the frame without
+compounding the angle.
+
+This first reconstruction checkpoint deliberately keeps axes straight between
+insertion boundaries. Sympodial direction, bending, geometric randomness, and
+the remaining historical insertion modes are still pending. The generated
+geometry is already consumable by PlantGeom's optional Makie extension; neither
+AMAPSim nor this reconstruction function loads Makie.

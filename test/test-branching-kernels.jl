@@ -419,6 +419,78 @@ end
     )
 end
 
+@testitem "Traumatic branch initialization uses its dedicated vigor law" begin
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    branching(; jump, rhythm=0.75) = ParameterGroup((;
+        traumatic_minimum_jump=surface(jump),
+        traumatic_jump_variation_count=surface(0.0),
+        traumatic_jump_variation_probability=surface(0.0),
+        traumatic_initial_rhythm=surface(rhythm),
+    ))
+    growth(progression) = ParameterGroup((;
+        reference_axis_progression_probability=curve(progression),
+    ))
+
+    absolute = sample_traumatic_branch_initialization(
+        StableRNG(1),
+        branching(jump=-3.0),
+        growth(0.0),
+        5.0,
+        0;
+        current_reference_age=7.0,
+    )
+    @test absolute.physiological_age == 3.0
+    @test absolute.reference_age == 2.0
+    @test absolute.rhythm == 0.75
+    @test absolute.absolute_jump === true
+
+    relative_fallback = sample_traumatic_branch_initialization(
+        StableRNG(1),
+        branching(jump=2.0),
+        growth(0.0),
+        4.0,
+        0;
+        current_reference_age=6.0,
+    )
+    @test relative_fallback.physiological_age == 7.0
+    @test relative_fallback.reference_age == 6.0
+    @test relative_fallback.absolute_jump === false
+
+    progressed_zero_jump = sample_traumatic_branch_initialization(
+        StableRNG(1),
+        branching(jump=0.0),
+        growth(1.0),
+        2.0,
+        0;
+        current_reference_age=5.0,
+    )
+    @test progressed_zero_jump.physiological_age == 4.0
+
+    inhibited = sample_traumatic_branch_initialization(
+        StableRNG(1),
+        branching(jump=-1.0),
+        growth(0.0),
+        5.0,
+        0,
+    )
+    @test inhibited.physiological_age == 99_999.0
+    @test inhibited.reference_age == 99_998.0
+
+    @test_throws DomainError sample_traumatic_branch_initialization(
+        StableRNG(1),
+        branching(jump=-3.0, rhythm=-1.0),
+        growth(0.0),
+        5.0,
+        0,
+    )
+end
+
 @testitem "Delayed branch initialization preserves type-specific vigor laws" begin
     using StableRNGs: StableRNG
 

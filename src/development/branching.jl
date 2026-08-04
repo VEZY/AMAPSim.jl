@@ -33,6 +33,14 @@ struct CycleDelayedBranchInitialization
     absolute_jump::Bool
 end
 
+"""Initial vigor and rhythm sampled for a traumatic child branch."""
+struct TraumaticBranchInitialization
+    reference_age::Float64
+    physiological_age::Float64
+    rhythm::Float64
+    absolute_jump::Bool
+end
+
 """Three states of the delayed branching automaton."""
 @enum DelayedBranchState::UInt8 begin
     DelayedUnbranched = 0
@@ -547,6 +555,111 @@ sample_cycle_delayed_branch_initialization(
 ) = sample_cycle_delayed_branch_initialization(
     rng,
     zone.branching,
+    bearer_reference_age,
+    position;
+    kwargs...,
+)
+
+"""
+    sample_traumatic_branch_initialization(
+        rng, branching, growth, bearer_reference_age, position;
+        current_reference_age=bearer_reference_age,
+        policy=StandardSampling(),
+    )
+
+Sample the initial vigor and rhythm for a traumatic child. Negative jumps are
+absolute. A zero jump follows the reference-axis progression rule, and a
+relative result that does not advance past the bearer falls back to its current
+vigor plus one. Physiological ages at one or below use the source's `99999`
+inhibition sentinel.
+"""
+function sample_traumatic_branch_initialization(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    growth::ParameterGroup,
+    bearer_reference_age::Real,
+    position::Real;
+    current_reference_age::Real=bearer_reference_age,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(bearer_reference_age) || throw(ArgumentError(
+        "bearer reference age must be finite",
+    ))
+    isfinite(current_reference_age) || throw(ArgumentError(
+        "current bearer reference age must be finite",
+    ))
+    raw_jump = valueat(
+        branching.traumatic_minimum_jump,
+        bearer_reference_age,
+        position,
+    )
+    jump = _truncate_parameter_integer(raw_jump, "traumatic branch minimum jump")
+    absolute_jump = jump < 0
+    jump == typemin(Int) && throw(ArgumentError(
+        "absolute traumatic branch jump does not fit in Int",
+    ))
+    jump = abs(jump)
+    minimum_age = if iszero(jump)
+        progression = _validate_probability(valueat(
+            growth.reference_axis_progression_probability,
+            bearer_reference_age,
+        ))
+        Float64(bearer_reference_age + 1 + (progression == 1))
+    else
+        Float64(jump)
+    end
+    variation = sample_shifted_count(
+        rng,
+        valueat(
+            branching.traumatic_jump_variation_count,
+            bearer_reference_age,
+            position,
+        ),
+        valueat(
+            branching.traumatic_jump_variation_probability,
+            bearer_reference_age,
+            position,
+        ),
+        0;
+        policy=policy,
+    )
+    physiological_age = minimum_age + variation
+    if iszero(physiological_age) ||
+       (!absolute_jump && physiological_age <= bearer_reference_age + 1)
+        physiological_age = Float64(current_reference_age + 1)
+    end
+    physiological_age <= 1 && (physiological_age = 99_999.0)
+    rhythm = Float64(valueat(
+        branching.traumatic_initial_rhythm,
+        bearer_reference_age,
+        position,
+    ))
+    isfinite(rhythm) || throw(ArgumentError(
+        "traumatic branch rhythm must be finite",
+    ))
+    rhythm >= 0 || throw(DomainError(
+        rhythm,
+        "traumatic branch rhythm cannot be negative",
+    ))
+    return TraumaticBranchInitialization(
+        physiological_age - 1,
+        physiological_age,
+        rhythm,
+        absolute_jump,
+    )
+end
+
+sample_traumatic_branch_initialization(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    growth::ParameterGroup,
+    bearer_reference_age::Real,
+    position::Real;
+    kwargs...,
+) = sample_traumatic_branch_initialization(
+    rng,
+    zone.branching,
+    growth,
     bearer_reference_age,
     position;
     kwargs...,

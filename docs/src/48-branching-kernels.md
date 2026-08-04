@@ -64,6 +64,11 @@ cycle-delayed jump, variation, and rhythm surfaces. Its zero-jump fallback uses
 the bearer reference age plus one without the ordinary delayed progression
 test, matching the separate source branch.
 
+[`sample_traumatic_branch_initialization`](@ref) uses the traumatic jump,
+variation, and rhythm surfaces. It retains the reference-axis progression rule
+for a zero jump and the ordinary delayed `99999` inhibition boundary at
+physiological age one.
+
 [`advance_delayed_semimarkov_state`](@ref) implements the alternative
 three-state process with explicit residence stock. On expiry it samples the
 source transition row, selects the new state's shifted residence law, caps the

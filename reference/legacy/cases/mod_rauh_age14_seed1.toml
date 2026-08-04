@@ -1,0 +1,18 @@
+case_name = "mod_rauh_age14_seed1"
+source_bundle = "jeeb/trunk/samples/amapsim"
+fpa = "mod_Rauh.fpa"
+age = 14
+seed = 1
+output_modes = ["linetree", "opf", "mtg"]
+output_prefix = "mod_rauh_reference"
+
+# mod_Rauh is a group of files in the shared amapsim sample directory rather
+# than its own directory. Stage only this explicitly closed resource set.
+bundle_files = [
+  "mod_Rauh.fpa",
+  "mod_Rauh.dta",
+  "mod_Rauh.headeropf",
+  "entn105.smb",
+  "fleu101.smb",
+  "feulit2.smb",
+]

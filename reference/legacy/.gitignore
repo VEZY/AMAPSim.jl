@@ -1,0 +1,14 @@
+# Proprietary AMAPStudio inputs and generated legacy outputs must stay external.
+outputs/
+run-*/
+*.fpa
+*.cfg
+*.dta
+*.fca
+*.headeropf
+*.smb
+*.opf
+*.mtg
+*.lig
+*.brc
+*.inf

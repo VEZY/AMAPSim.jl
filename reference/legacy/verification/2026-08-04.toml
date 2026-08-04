@@ -1,0 +1,39 @@
+schema_version = 1
+verified_at = "2026-08-04"
+requested_platform = "linux/amd64"
+image_id = "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+gaspp_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+amapstudio_tree_sha256 = "137491799153d2b3558255b7706155a2485b06d7310d5335f7a412ab78884395"
+amapstudio_source_tree_sha256 = "53b6bfbe637693d4e73cc363079741c4963e2d2e6d3f1c7a5e05bddeb6c83013"
+
+[cases.mod_rauh_age14_seed1]
+run_1_manifest_sha256 = "4c4953a2b5ad1484d283ae35366faf62384bc4f7d1b793615a6aee362b95753e"
+run_2_manifest_sha256 = "0fac5a920e3b9b94384e29faa12e02c4918bf44d9098b2a731aa667be8ec839f"
+comparison_sha256 = "c2a5f8769a9d34ba21ab713577be84d7631bad4356ecb5d6a754dee9c8fff9b8"
+classification = ["success_with_validated_status_1", "success_with_validated_status_1"]
+raw_exit_status = [1, 1]
+compared_file_count = 6
+different_file_count = 1
+raw_outputs_identical = false
+content_after_identified_volatile_fields_identical = true
+volatile_field = "MTG generation timestamp on line 1"
+canonical_mtg_content_sha256 = "d92fc676cf1c6ded5160e38cce562a6548d1764a2ab1c8175cfe11da0f37cd52"
+
+[cases.merisier_age20_seed1]
+run_1_manifest_sha256 = "fa43ce026a7d59740adea1f66c06595f5a2803f8c4c56a4c3297ec0b382788ae"
+run_2_manifest_sha256 = "0da60fe283463fb3cd6c3eb5d6f31bec8b90b52f1e75b7ca06ec04a6e36b9f59"
+comparison_sha256 = "188b260afe2e2dcf6cd444f2b3e2235bd256fe96f85fbee4e74ccb4ae858951c"
+classification = ["success_with_validated_status_1", "success_with_validated_status_1"]
+raw_exit_status = [1, 1]
+compared_file_count = 6
+different_file_count = 1
+raw_outputs_identical = false
+content_after_identified_volatile_fields_identical = true
+volatile_field = "MTG generation timestamp on line 1"
+canonical_mtg_content_sha256 = "b4c771001fc4e3677fb62c54e5f859c1299ad48c89c4972e8a425cab4ed4aac5"
+
+[scope]
+committed_assets = "Hashes and classifications only"
+external_assets = "AMAPStudio inputs, binaries, libraries, raw outputs, and complete manifests"
+source_revision = "unknown"
+redistribution_cleared = false

@@ -1179,6 +1179,63 @@ sample_delayed_branch_initialization(
 )
 
 """
+    reiteration_order(
+        topology, axis_initial_reference_age, bearer_reference_age,
+        child_physiological_age, parent_reiteration_order,
+    )
+
+Classify a new branch using the source reiteration rule. A child whose one-based
+physiological age is at most the bearer's zero-based reference age plus two is
+reiterative. Return `0` for a non-reiterative child, the incremented reiteration
+order for an allowed reiteration, or `nothing` when the configured maximum
+reiteration order inhibits it. The maximum is indexed by the parent axis's
+initial reference age, as in the source.
+"""
+function reiteration_order(
+    topology::ParameterGroup,
+    axis_initial_reference_age::Real,
+    bearer_reference_age::Real,
+    child_physiological_age::Real,
+    parent_reiteration_order::Integer,
+)
+    isfinite(axis_initial_reference_age) || throw(ArgumentError(
+        "axis initial reference age must be finite",
+    ))
+    isfinite(bearer_reference_age) || throw(ArgumentError(
+        "bearer reference age must be finite",
+    ))
+    isfinite(child_physiological_age) || throw(ArgumentError(
+        "child physiological age must be finite",
+    ))
+    axis_initial_reference_age >= 0 || throw(DomainError(
+        axis_initial_reference_age,
+        "axis initial reference age cannot be negative",
+    ))
+    parent_reiteration_order >= 0 || throw(DomainError(
+        parent_reiteration_order,
+        "parent reiteration order cannot be negative",
+    ))
+    parent_reiteration_order <= typemax(Int) || throw(ArgumentError(
+        "parent reiteration order does not fit in Int",
+    ))
+    child_physiological_age <= bearer_reference_age + 2 || return 0
+    maximum_order = _truncate_parameter_integer(
+        valueat(
+            topology.maximum_reiteration_order,
+            axis_initial_reference_age,
+        ),
+        "maximum reiteration order",
+    )
+    maximum_order >= 0 || throw(DomainError(
+        maximum_order,
+        "maximum reiteration order cannot be negative",
+    ))
+    parent_order = Int(parent_reiteration_order)
+    parent_order >= maximum_order && return nothing
+    return Base.Checked.checked_add(parent_order, 1)
+end
+
+"""
     is_immediate_state_reset_position(
         topology, reference_age;
         test_index_within_growth_unit,

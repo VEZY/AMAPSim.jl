@@ -566,6 +566,20 @@ end
     )
 end
 
+@testitem "Reiteration classification uses child vigor and parent order" begin
+    curve(value) = ParameterCurve([0.0], [value])
+    topology(maximum) = ParameterGroup((;
+        maximum_reiteration_order=curve(maximum),
+    ))
+
+    @test reiteration_order(ParameterGroup((;)), 0.0, 0.0, 3.0, 0) == 0
+    @test reiteration_order(topology(2.0), 0.0, 0.0, 2.0, 0) == 1
+    @test reiteration_order(topology(2.0), 0.0, 0.0, 2.0, 1) == 2
+    @test reiteration_order(topology(2.0), 0.0, 0.0, 2.0, 2) === nothing
+    @test_throws DomainError reiteration_order(topology(2.0), -1.0, 0.0, 2.0, 0)
+    @test_throws DomainError reiteration_order(topology(2.0), 0.0, 0.0, 2.0, -1)
+end
+
 @testitem "Delayed branch initialization preserves type-specific vigor laws" begin
     using StableRNGs: StableRNG
 

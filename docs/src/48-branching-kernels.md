@@ -69,6 +69,15 @@ variation, and rhythm surfaces. It retains the reference-axis progression rule
 for a zero jump and the ordinary delayed `99999` inhibition boundary at
 physiological age one.
 
+## Reiteration classification
+
+[`reiteration_order`](@ref) applies the source classification after any branch
+initializer has selected child vigor. A child at no more than the bearer
+reference age plus two is reiterative. Its order increments the parent axis's
+reiteration order and is rejected when that parent already reached the maximum
+indexed by the axis's initial reference age. Non-reiterative children receive
+order zero.
+
 [`advance_delayed_semimarkov_state`](@ref) implements the alternative
 three-state process with explicit residence stock. On expiry it samples the
 source transition row, selects the new state's shifted residence law, caps the

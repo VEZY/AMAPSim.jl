@@ -24,3 +24,12 @@ a selected historical dialect, reviewed reference files, a defined treatment
 of organ prototypes and meshes, and exact round-trip or compatibility tests.
 Requests for `.opf` currently fail explicitly instead of silently writing an
 MTG under the wrong extension.
+
+## Event tables
+
+[`event_table`](@ref) collects the normalized per-plant traces from a
+PlantSimEngine model into an ordinary Tables.jl row table. Rows are ordered by
+plant MTG node ID and processing order, and prepend `plant_id`, `plant_index`,
+and `event_index` to every event. This keeps multi-plant exports
+self-identifying while allowing downstream packages to choose their own CSV,
+Arrow, database, or data-frame representation.

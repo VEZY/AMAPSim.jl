@@ -3,6 +3,7 @@ module AMAPSim
 import MultiScaleTreeGraph
 import PlantGeom
 import PlantSimEngine
+import Tables
 
 using DataStructures: PriorityQueue
 using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
@@ -30,6 +31,7 @@ include("development/branching.jl")
 include("topology/schema.jl")
 include("models/architecture_development.jl")
 include("outputs/mtg.jl")
+include("outputs/tables.jl")
 
 export AbstractSamplingPolicy,
     AMAPSIM_MTG_SCALES,
@@ -80,6 +82,7 @@ export AbstractSamplingPolicy,
     build_initial_topology,
     cancel_event!,
     event_priority,
+    event_table,
     growth_unit_timing,
     initial_vigor_state,
     initialize_cycle,

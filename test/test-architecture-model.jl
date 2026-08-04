@@ -790,6 +790,35 @@ end
     @test count(node -> symbol(node) == :Internode, traverse(first.scene, identity)) == 4
 end
 
+@testitem "Event tables retain deterministic multi-plant identity" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using Tables
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    first = build_initial_topology(parameters; plant_index=1)
+    second = add_initial_plant!(first.scene, parameters; plant_index=2)
+    model = build_model(
+        [first, second];
+        development_increment=0.5,
+        parameters=parameters,
+        seed=70,
+        coordinate_plants=true,
+    )
+
+    run!(model; outputs=:none)
+    rows = event_table(model)
+
+    @test Tables.istable(rows)
+    @test length(rows) == 2
+    @test getfield.(rows, :plant_id) == [node_id(first.plant), node_id(second.plant)]
+    @test getfield.(rows, :plant_index) == [1, 2]
+    @test getfield.(rows, :event_index) == [1, 1]
+    @test getfield.(rows, :time) == [0.5, 0.5]
+    @test all(row -> row.immediate_branch_count == 0, rows)
+    @test :mortality_position in propertynames(Base.first(rows))
+end
+
 @testitem "Apical growth ends at the configured growth-unit limit" setup=[BotanicalArchitectureFixtures] begin
     using MultiScaleTreeGraph
     using PlantSimEngine

@@ -115,6 +115,11 @@ events at parent priority plus 11. Ordinary delayed branching can then process
 the remaining unoccupied sites at the death event time, matching the inspected
 source ordering.
 
+The live semi-Markov flag uses the same death-time scan and scheduling path. In
+accordance with the source, its first expired state becomes branched without
+consulting the traumatic initial-probability surface, and its scan can add a
+traumatic whorl to a site already occupied by an earlier branching mode.
+
 ## Child vigor and rhythm
 
 [`sample_immediate_branch_initialization`](@ref) converts the immediate

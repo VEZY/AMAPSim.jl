@@ -1415,7 +1415,7 @@ function _plan_traumatic_branches!(
 
     branch_plans = NamedTuple[]
     for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
-        lateral.branching_models[1] == MarkovModel || continue
+        is_markov = lateral.branching_models[1] == MarkovModel
         global_parameters = lateral.global_parameters
         death_influence = _truncate_parameter_integer(
             valueat(
@@ -1456,6 +1456,7 @@ function _plan_traumatic_branches!(
         ordered_sites = iszero(direction) ? test_sites : reverse(test_sites)
         previous_branched = nothing
         previous_initial_probability = nothing
+        semi_markov_state = TraumaticSemiMarkovState()
         start_position = valueat(
             global_parameters.production_start,
             plan.reference_age,
@@ -1465,7 +1466,8 @@ function _plan_traumatic_branches!(
             plan.reference_age,
         ) - 1
         for test_site in ordered_sites
-            _test_site_has_lateral_axis(test_site) && continue
+            occupied = _test_site_has_lateral_axis(test_site)
+            is_markov && occupied && continue
             basal_position = _branching_position_for_test_site(
                 test_site,
                 state,
@@ -1473,11 +1475,6 @@ function _plan_traumatic_branches!(
                 plan.reference_age,
                 0,
             )
-            if basal_position < start_position
-                previous_branched = nothing
-                previous_initial_probability = nothing
-                continue
-            end
             position = _branching_position_for_test_site(
                 test_site,
                 state,
@@ -1490,30 +1487,53 @@ function _plan_traumatic_branches!(
                 "lateral production zone index",
             )
             zone = lateral.zones[zone_index]
-            if basal_position > end_position
-                previous_branched = false
-                previous_initial_probability = _validate_probability(valueat(
-                    zone.branching.traumatic_initial_probability,
+            emitted_branch = if is_markov
+                if basal_position < start_position
+                    previous_branched = nothing
+                    previous_initial_probability = nothing
+                    continue
+                elseif basal_position > end_position
+                    previous_branched = false
+                    previous_initial_probability = _validate_probability(valueat(
+                        zone.branching.traumatic_initial_probability,
+                        plan.reference_age,
+                        position,
+                    ))
+                    test_site[:BranchingState] = "traumatic_unbranched"
+                    continue
+                end
+                transition = sample_traumatic_markov_state(
+                    rng,
+                    zone,
                     plan.reference_age,
                     position,
-                ))
-                test_site[:BranchingState] = "traumatic_unbranched"
-                continue
+                    previous_branched;
+                    previous_initial_probability,
+                )
+                previous_branched = transition.branched
+                previous_initial_probability = transition.initial_probability
+                test_site[:BranchingState] = transition.branched ?
+                                               "traumatic" :
+                                               "traumatic_unbranched"
+                transition.branched
+            else
+                transition = advance_traumatic_semimarkov_state(
+                    rng,
+                    zone,
+                    plan.reference_age,
+                    position,
+                    semi_markov_state,
+                )
+                semi_markov_state = transition.next_state
+                if !occupied
+                    test_site[:BranchingState] = transition.current_branched ?
+                                                   "traumatic" :
+                                                   "traumatic_unbranched"
+                end
+                transition.emitted_branch &&
+                start_position <= basal_position <= end_position
             end
-            transition = sample_traumatic_markov_state(
-                rng,
-                zone,
-                plan.reference_age,
-                position,
-                previous_branched;
-                previous_initial_probability,
-            )
-            previous_branched = transition.branched
-            previous_initial_probability = transition.initial_probability
-            test_site[:BranchingState] = transition.branched ?
-                                           "traumatic" :
-                                           "traumatic_unbranched"
-            transition.branched || continue
+            emitted_branch || continue
 
             strength_direction = _truncate_parameter_integer(
                 valueat(
@@ -1588,7 +1608,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
                 Nature=branch.nature,
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
-            BirthTime=birth_time,
+                BirthTime=birth_time,
                 BranchingType=branch_type,
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
@@ -1604,7 +1624,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
             symbols.annual_shoot,
             scales.annual_shoot;
             index=1,
-        attributes=(AnnualShootIndex=1, BirthTime=birth_time),
+            attributes=(AnnualShootIndex=1, BirthTime=birth_time),
         )
         bud = _add_hierarchy_node!(
             annual_shoot,
@@ -1615,7 +1635,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
             attributes=(
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
-            BirthTime=birth_time,
+                BirthTime=birth_time,
                 BranchingType=branch_type,
             ),
         )

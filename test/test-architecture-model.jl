@@ -1171,6 +1171,56 @@ end
     @test child_event.legacy_priority == 21
 end
 
+@testitem "Traumatic semi-Markov branches preserve the source death scan" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        survival_probability=0.0,
+        lateral_nature=0.0,
+        axillary_probability=1.0,
+        bearing_axis_death_influence=1.0,
+        delayed_branching_model=1,
+        traumatic_initial_probability=0.0,
+        traumatic_minimum_jump=-4.0,
+        traumatic_initial_rhythm=0.5,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=113,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    trace = only(filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    ))
+    @test trace.bud_died === true
+    @test trace.traumatic_branch_count == 1
+    @test trace.delayed_branch_count == 0
+    @test length(plant.status.bud_states) == 2
+    @test length(plant.status.event_queue) == 1
+
+    nodes = traverse(topology.scene, identity)
+    branch_axis = only(filter(nodes) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "traumatic"
+    end)
+    @test branch_axis[:BirthTime] == 0.0
+    @test branch_axis[:PhysiologicalAge] == 4.0
+    @test parent(branch_axis)[:BranchingState] == "traumatic"
+    child_event = only(values(plant.status.event_queue.events))
+    @test child_event.time == 1.0
+    @test child_event.legacy_priority == 21
+end
+
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin
     using MultiScaleTreeGraph
     using PlantSimEngine

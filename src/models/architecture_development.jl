@@ -802,6 +802,12 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         reference_age = plan.reference_age
         length = valueat(status.amapsim_parameters.axis.geometry.initial_organ_length, reference_age)
         width = valueat(status.amapsim_parameters.axis.geometry.initial_organ_diameter, reference_age)
+        parent_axis = _ancestor_with_symbol(bud_node, symbols.axis)
+        phyllotaxy = get(
+            MultiScaleTreeGraph.node_attributes(parent_axis),
+            :Phyllotaxy,
+            nothing,
+        )
         emit_internode!(
             test_site,
             context;
@@ -811,6 +817,7 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             length=length,
             width=width,
             thickness=width,
+            phyllotaxy,
             attributes=(OrganIndex=state.test_index_within_growth_unit,),
             bump_scene=false,
         ).node
@@ -1035,6 +1042,68 @@ function _update_axis_dimensions!(parent_axis, state, parameters)
     end
     !isempty(test_sites) && PlantGeom.bump_scene_version!(parent_axis)
     return nothing
+end
+
+function _branch_phyllotaxy(
+    parameters,
+    bearer_axis,
+    bearer_test_site,
+    lateral_index,
+    slot,
+    slot_count,
+)
+    lateral = parameters.lateral_productions[lateral_index]
+    bearer_index = _validate_development_count(
+        bearer_test_site[:AxisInternodeIndex],
+        "bearer axis internode index for phyllotaxy",
+    )
+    previous_sites = filter(traverse(bearer_axis, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === bearer_axis ||
+            return false
+        axis_internode_index = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :AxisInternodeIndex,
+            nothing,
+        )
+        axis_internode_index isa Integer || return false
+        return axis_internode_index < bearer_index && get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :RealizedInternode,
+            false,
+        ) === true
+    end
+    sort!(previous_sites; by=node -> node[:AxisInternodeIndex])
+    current_phyllotaxy = 0.0
+    for test_site in previous_sites
+        growth_unit = _ancestor_with_symbol(
+            test_site,
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        )
+        current_phyllotaxy = advance_phyllotaxy(
+            current_phyllotaxy,
+            lateral,
+            growth_unit[:PhysiologicalAge],
+        )
+    end
+    bearer_growth_unit = _ancestor_with_symbol(
+        bearer_test_site,
+        AMAPSIM_MTG_SYMBOLS.growth_unit,
+    )
+    bearer_reference_age = Float64(bearer_growth_unit[:PhysiologicalAge]) - 1
+    initial_angle = get(
+        MultiScaleTreeGraph.node_attributes(bearer_axis),
+        :InitialPhyllotaxyAngle,
+        0.0,
+    )
+    return branch_azimuth(
+        current_phyllotaxy,
+        lateral,
+        bearer_reference_age,
+        slot,
+        slot_count;
+        initial_angle,
+    )
 end
 
 function _topology_scope_internode_count(state, parameters, reference_age)
@@ -1819,7 +1888,7 @@ function _plan_traumatic_branches!(
     return branch_plans
 end
 
-function _materialize_delayed_branches!(branch_plans, event, context)
+function _materialize_delayed_branches!(branch_plans, event, context, parameters)
     isempty(branch_plans) && return NamedTuple[]
     symbols = AMAPSIM_MTG_SYMBOLS
     scales = AMAPSIM_MTG_SCALES
@@ -1828,6 +1897,14 @@ function _materialize_delayed_branches!(branch_plans, event, context)
         bearer_axis = _ancestor_with_symbol(branch.test_site, symbols.axis)
         branch_type = branch.branching_label
         birth_time = get(branch, :birth_time, event.time)
+        phyllotaxy = _branch_phyllotaxy(
+            parameters,
+            bearer_axis,
+            branch.test_site,
+            branch.lateral_index,
+            branch.slot,
+            branch.slot_count,
+        )
         axis = _add_hierarchy_node!(
             branch.test_site,
             context,
@@ -1838,6 +1915,8 @@ function _materialize_delayed_branches!(branch_plans, event, context)
             attributes=(
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
+                InitialPhyllotaxyAngle=0.0,
+                Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
@@ -1892,7 +1971,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
     return materialized
 end
 
-function _materialize_immediate_branches!(nodes, plan, event, context)
+function _materialize_immediate_branches!(nodes, plan, event, context, parameters)
     isempty(plan.immediate_branches) && return NamedTuple[]
     isnothing(nodes.test_site) && throw(ArgumentError(
         "immediate branches require a realized test site",
@@ -1906,6 +1985,14 @@ function _materialize_immediate_branches!(nodes, plan, event, context)
     materialized = NamedTuple[]
     for branch in plan.immediate_branches
         axis_index = _next_child_index(nodes.test_site, symbols.axis)
+        phyllotaxy = _branch_phyllotaxy(
+            parameters,
+            bearer_axis,
+            nodes.test_site,
+            branch.lateral_index,
+            branch.slot,
+            branch.slot_count,
+        )
         axis = _add_hierarchy_node!(
             nodes.test_site,
             context,
@@ -1916,6 +2003,8 @@ function _materialize_immediate_branches!(nodes, plan, event, context)
             attributes=(
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
+                InitialPhyllotaxyAngle=0.0,
+                Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
@@ -2033,6 +2122,7 @@ function _process_apical_growth_event!(
         plan,
         event,
         context,
+        status.amapsim_parameters,
     )
     traumatic_branch_plans = _plan_traumatic_branches!(
         candidate_state,
@@ -2048,6 +2138,7 @@ function _process_apical_growth_event!(
         traumatic_branch_plans,
         event,
         context,
+        status.amapsim_parameters,
     )
     delayed_branch_plans = _plan_delayed_branches!(
         candidate_state,
@@ -2062,6 +2153,7 @@ function _process_apical_growth_event!(
         delayed_branch_plans,
         event,
         context,
+        status.amapsim_parameters,
     )
     cycle_delayed_branch_plans = if plan.bud_died
         NamedTuple[]
@@ -2080,6 +2172,7 @@ function _process_apical_growth_event!(
         cycle_delayed_branch_plans,
         event,
         context,
+        status.amapsim_parameters,
     )
 
     active_growth_unit_id = UInt64(node_id(nodes.growth_unit_node))

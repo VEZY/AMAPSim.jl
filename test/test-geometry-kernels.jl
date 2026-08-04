@@ -85,3 +85,28 @@ end
     @test_throws DomainError internode_dimensions(geometry, 0.0, 0.0, -1.0, 0.0)
     @test_throws DomainError internode_dimensions(geometry, 0.0, 0.0, 0.0, -1.0)
 end
+
+@testitem "Phyllotaxy accumulates before phase and whorl rotation" begin
+    curve(value) = ParameterCurve([0.0], [value])
+    lateral = LateralProductionParameters(
+        "synthetic",
+        ParameterGroup((;
+            phyllotaxy_angle=curve(π / 3),
+            axillary_phase_angle=curve(π / 6),
+        )),
+        (MarkovModel, MarkovModel, MarkovModel, MarkovModel),
+        (),
+    )
+
+    current = advance_phyllotaxy(0.0, lateral, 1.0)
+    current = advance_phyllotaxy(current, lateral, 2.0)
+    @test current ≈ 2π / 3
+    @test branch_azimuth(current, lateral, 1.0, 1, 2) ≈ 5π / 6
+    @test branch_azimuth(current, lateral, 1.0, 2, 2) ≈ 11π / 6
+    @test branch_azimuth(3π, lateral, 1.0, 1, 1; initial_angle=π) ≈ π / 6
+
+    @test_throws ArgumentError advance_phyllotaxy(Inf, lateral, 1.0)
+    @test_throws DomainError branch_azimuth(0.0, lateral, 0.0, 0, 1)
+    @test_throws DomainError branch_azimuth(0.0, lateral, 0.0, 2, 1)
+    @test_throws DomainError branch_azimuth(0.0, lateral, 0.0, 1, 0)
+end

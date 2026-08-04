@@ -28,3 +28,14 @@ The MTG retains `GeometryPosition` and `IndexFromTheoreticalEnd` beside
 `Length`, `Width`, and `Thickness`, so supported MTG output carries the inputs
 needed to audit the calculation. Bending and insertion transforms remain
 deferred until the basic dimensions are validated.
+
+## Phyllotaxy and whorls
+
+[`advance_phyllotaxy`](@ref) accumulates each lateral production's phyllotaxy
+after successive bearer internodes. [`branch_azimuth`](@ref) then combines the
+angle accumulated before the current bearer internode, the production's phase,
+and the evenly spaced position of a branch inside its whorl. AMAPSim normalizes
+the result to `[0, 2π)` before storing it as the PlantGeom-compatible
+`Phyllotaxy` attribute on the child axis. The child's first realized internode
+inherits that attribute so PlantGeom reconstruction can apply the orientation
+without depending on AMAPSim-specific state.

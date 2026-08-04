@@ -157,6 +157,8 @@ end
         diameter_variation_lag=0.0,
         initial_length_ratio=1.0,
         initial_diameter_ratio=1.0,
+        axillary_phase_angle=0.0,
+        phyllotaxy_angle=0.0,
     )
         overrides = Dict{Symbol,Any}(
             :maximum_test_count => maximum_test_count,
@@ -203,6 +205,8 @@ end
             :diameter_variation_lag => diameter_variation_lag,
             :initial_length_ratio_along_growth_unit => initial_length_ratio,
             :initial_diameter_ratio_along_growth_unit => initial_diameter_ratio,
+            :axillary_phase_angle => axillary_phase_angle,
+            :phyllotaxy_angle => phyllotaxy_angle,
             :nature => lateral_nature,
             :axillary_count => axillary_count,
             :axillary_probability => axillary_probability,
@@ -675,6 +679,7 @@ end
     @test topology.axis[:ReiterationOrder] == 0
     @test getindex.(branch_axes, :WhorlSlot) == [1, 2]
     @test getindex.(branch_axes, :WhorlSize) == [2, 2]
+    @test getindex.(branch_axes, :Phyllotaxy) ≈ [0.0, π]
     @test getindex.(branch_axes, :PhysiologicalAge) == [2.0, 2.0]
     @test length(model_objects(model; scale=:Axis)) == 3
     @test length(model_objects(model; scale=:Bud)) == 3
@@ -701,6 +706,13 @@ end
         node -> symbol(node) == :GrowthUnit,
         traverse(topology.scene, identity),
     ) == 4
+    for branch_axis in branch_axes
+        child_internode = only(
+            node for node in traverse(branch_axis, identity)
+            if symbol(node) == :Internode
+        )
+        @test child_internode[:Phyllotaxy] == branch_axis[:Phyllotaxy]
+    end
 end
 
 @testitem "Live internode dimensions mature through PlantGeom attributes" setup=[BotanicalArchitectureFixtures] begin
@@ -878,6 +890,8 @@ end
         axillary_probability=1.0,
         immediate_initial_probability=initial_probability_surface,
         immediate_unbranched_state_probability=1.0,
+        axillary_phase_angle=0.1,
+        phyllotaxy_angle=0.2,
         maximum_branching_order=1.0,
     )
     topology = build_initial_topology(parameters)
@@ -904,6 +918,19 @@ end
         node -> symbol(node) == :Axis,
         traverse(topology.scene, identity),
     ) == 2
+    branch_axis = only(
+        node for node in traverse(topology.scene, identity)
+        if symbol(node) == :Axis && node !== topology.axis
+    )
+    lateral = only(parameters.lateral_productions)
+    expected_phyllotaxy = valueat(
+        lateral.global_parameters.phyllotaxy_angle,
+        1.0,
+    ) + valueat(
+        lateral.global_parameters.axillary_phase_angle,
+        0.0,
+    )
+    @test branch_axis[:Phyllotaxy] == expected_phyllotaxy
 end
 
 @testitem "Immediate semi-Markov residence resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin

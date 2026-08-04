@@ -186,6 +186,7 @@ function add_initial_plant!(
         attributes=(
             Order=0,
             ReiterationOrder=0,
+            InitialPhyllotaxyAngle=0.0,
             Nature=0,
             PhysiologicalAge=physiological_age,
             State="active",

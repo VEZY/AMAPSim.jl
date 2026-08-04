@@ -68,3 +68,25 @@ Rows are ordered by stable plant node ID and remain self-identifying through
 `plant_id` and `plant_index`. The summary is intentionally structural: it does
 not expose a public development-time unit while the time and stage mapping is
 still deferred.
+
+## Run manifests
+
+[`run_manifest`](@ref) captures reproducibility metadata already owned by a
+PlantSimEngine model: Julia and package versions, plant IDs, seeds, RNG types,
+parameter source hashes, internal development values, event counts, and the
+fixed structural summary. Hash any architectural files after writing them:
+
+```julia
+plant_path = write_plant("plant.mtg", topology)
+write_run_manifest(
+    "run.toml",
+    model;
+    outputs=(plant_path,),
+)
+```
+
+[`write_run_manifest`](@ref) publishes atomically and protects existing files
+by default. Manifests contain no wall-clock timestamp, so identical model state
+and outputs produce identical TOML data. The recorded internal
+`development_time` is provenance only and does not decide the future public
+stage or calendar-time API.

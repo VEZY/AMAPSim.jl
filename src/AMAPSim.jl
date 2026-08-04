@@ -4,6 +4,7 @@ import MultiScaleTreeGraph
 import PlantGeom
 import PlantSimEngine
 import Tables
+import TOML
 
 """
     visualize(plant; kwargs...)
@@ -43,6 +44,7 @@ include("models/architecture_development.jl")
 include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
 include("outputs/tables.jl")
+include("outputs/manifest.jl")
 
 export AbstractSamplingPolicy,
     AMAPSIM_MTG_SCALES,
@@ -135,6 +137,7 @@ export AbstractSamplingPolicy,
     read_parameters,
     read_plant,
     reiteration_order,
+    run_manifest,
     reschedule_event!,
     sample_bernoulli,
     sample_binomial,
@@ -166,6 +169,7 @@ export AbstractSamplingPolicy,
     valueat,
     visualize,
     write_plant,
+    write_run_manifest,
     write_parameters
 
 end

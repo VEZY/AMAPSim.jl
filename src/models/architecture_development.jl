@@ -48,6 +48,7 @@ mutable struct ApicalBudState{T<:Real}
     internode_count_within_growth_unit::Int
     internode_count_within_cycle::Int
     internode_count_on_axis::Int
+    immediate_branching_states::Vector{Union{Nothing,Bool}}
     neoformed_zone_started::Bool
     neoformed_test_count::Int
     growth_unit_node_id::UInt64
@@ -145,8 +146,12 @@ function _convert_positive_interval(::Type{T}, interval::Real) where {T<:Real}
     return converted
 end
 
-function _legacy_initial_vigor(rng, parameters)
-    vigor = initial_vigor_state(rng, parameters)
+function _legacy_initial_vigor(
+    rng,
+    parameters,
+    physiological_age=parameters.initialization.initial_physiological_age,
+)
+    vigor = initial_vigor_state(rng, parameters, physiological_age)
     vigor = advance_vigor(rng, parameters, vigor)
     remaining = Base.Checked.checked_sub(vigor.remaining_growth_units, 1)
     return VigorState(
@@ -156,14 +161,16 @@ function _legacy_initial_vigor(rng, parameters)
     )
 end
 
-function _initialize_apical_bud_state(
-    rng,
+function _build_apical_bud_state(
     parameters::AMAPSimParameters,
     bud_id::UInt64,
     ::Type{T},
+    vigor::VigorState,
+    rhythm::Real,
 ) where {T<:Real}
-    vigor = _legacy_initial_vigor(rng, parameters)
-    rhythm = 1.0
+    isfinite(rhythm) || throw(ArgumentError("bud rhythm must be finite"))
+    rhythm > 0 || throw(DomainError(rhythm, "bud rhythm must be positive"))
+    rhythm = Float64(rhythm)
     maximum_growth_unit_count = _truncate_parameter_integer(
         valueat(
             parameters.axis.topology.maximum_growth_unit_count,
@@ -207,12 +214,43 @@ function _initialize_apical_bud_state(
         0,
         0,
         0,
+        Union{Nothing,Bool}[nothing for _ in parameters.lateral_productions],
         false,
         0,
         UInt64(0),
         UInt64(0),
         UInt64(0),
         nothing,
+    )
+end
+
+function _initialize_apical_bud_state(
+    rng,
+    parameters::AMAPSimParameters,
+    bud_id::UInt64,
+    ::Type{T},
+) where {T<:Real}
+    vigor = _legacy_initial_vigor(rng, parameters)
+    return _build_apical_bud_state(parameters, bud_id, T, vigor, 1.0)
+end
+
+function _initialize_lateral_bud_state(
+    rng,
+    parameters::AMAPSimParameters,
+    ::Type{T},
+    initialization::ImmediateBranchInitialization,
+) where {T<:Real}
+    vigor = _legacy_initial_vigor(
+        rng,
+        parameters,
+        initialization.physiological_age,
+    )
+    return _build_apical_bud_state(
+        parameters,
+        UInt64(0),
+        T,
+        vigor,
+        initialization.rhythm,
     )
 end
 
@@ -266,7 +304,107 @@ function _theoretical_cycle_test_count(cycle::CycleInitialization)
     return count
 end
 
-function _plan_apical_test!(state, rng, parameters, event_time)
+function _current_basal_position(state, parameters, reference_age)
+    return mortality_position(
+        parameters,
+        reference_age;
+        test_count_within_growth_unit=state.test_index_within_growth_unit,
+        test_count_within_cycle=state.test_index_within_cycle,
+        test_count_on_axis=state.test_count_on_axis,
+        internode_count_within_growth_unit=state.internode_count_within_growth_unit,
+        internode_count_within_cycle=state.internode_count_within_cycle,
+        internode_count_on_axis=state.internode_count_on_axis,
+    )
+end
+
+function _plan_immediate_branches!(
+    state::ApicalBudState{T},
+    rng,
+    parameters,
+    bearer_reference_age,
+    position,
+    zone_index,
+    growth_unit_ended,
+    parent_order,
+) where {T<:Real}
+    plans = NamedTuple[]
+    for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
+        global_parameters = lateral.global_parameters
+        nature = _truncate_parameter_integer(
+            valueat(global_parameters.nature, bearer_reference_age),
+            "lateral axis nature",
+        )
+        nature >= 10 && continue
+        child_order = nature == 0 ? Base.Checked.checked_add(parent_order, 1) : parent_order
+        if nature == 0
+            maximum_order = _truncate_parameter_integer(
+                valueat(
+                    parameters.axis.topology.maximum_branching_order_nature_zero,
+                    bearer_reference_age,
+                ),
+                "maximum branching order for nature-zero axes",
+            )
+            maximum_order >= 0 || throw(DomainError(
+                maximum_order,
+                "maximum branching order cannot be negative",
+            ))
+            child_order <= maximum_order || continue
+        end
+        is_immediate_production_position(
+            lateral,
+            bearer_reference_age,
+            position,
+        ) || continue
+        lateral.branching_models[2] == MarkovModel || throw(ArgumentError(
+            "immediate semi-Markov branching is not implemented yet for lateral production $lateral_index",
+        ))
+        zone = lateral.zones[zone_index]
+        transition = sample_immediate_markov_state(
+            rng,
+            zone,
+            bearer_reference_age,
+            position,
+            state.immediate_branching_states[lateral_index],
+        )
+        state.immediate_branching_states[lateral_index] = transition.branched
+        transition.branched || continue
+
+        occurrence_probability = _validate_probability(valueat(
+            global_parameters.axillary_probability,
+            bearer_reference_age,
+        ))
+        iszero(occurrence_probability) && continue
+        initialization = sample_immediate_branch_initialization(
+            rng,
+            zone,
+            bearer_reference_age,
+            position;
+            current_reference_age=state.vigor.reference_age,
+            growth_unit_ended,
+        )
+        whorl = sample_axillary_whorl(rng, lateral, bearer_reference_age)
+        for slot in whorl.emitted_slots
+            child_state = _initialize_lateral_bud_state(
+                rng,
+                parameters,
+                T,
+                initialization,
+            )
+            push!(plans, (;
+                lateral_index,
+                nature,
+                child_order,
+                slot,
+                slot_count=whorl.requested_slot_count,
+                initialization,
+                child_state,
+            ))
+        end
+    end
+    return plans
+end
+
+function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
     starts_growth_unit = starts_cycle ?
@@ -344,16 +482,7 @@ function _plan_apical_test!(state, rng, parameters, event_time)
             1,
         )
     end
-    position = mortality_position(
-        parameters,
-        reference_age;
-        test_count_within_growth_unit=state.test_index_within_growth_unit,
-        test_count_within_cycle=state.test_index_within_cycle,
-        test_count_on_axis=state.test_count_on_axis,
-        internode_count_within_growth_unit=state.internode_count_within_growth_unit,
-        internode_count_within_cycle=state.internode_count_within_cycle,
-        internode_count_on_axis=state.internode_count_on_axis,
-    )
+    position = _current_basal_position(state, parameters, reference_age)
     survived = sample_bud_survival(rng, parameters, reference_age, position)
     mortality_death_position = survived ? nothing : position
     cycle_tail_test_count = 0
@@ -424,6 +553,23 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         state.cycle = nothing
     end
 
+    branch_position = _current_basal_position(state, parameters, reference_age)
+    zone_index = zone_kind == :neoformed ? 2 : 1
+    immediate_branches = if realized && !bud_died
+        _plan_immediate_branches!(
+            state,
+            rng,
+            parameters,
+            reference_age,
+            branch_position,
+            zone_index,
+            growth_unit_ended,
+            parent_order,
+        )
+    else
+        NamedTuple[]
+    end
+
     next_time = if state.ended
         nothing
     else
@@ -452,15 +598,25 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         bud_died,
         cycle_tail_test_count,
         cycle_tail_survival_test_count,
+        branch_position,
+        immediate_branches,
         next_time,
     )
 end
 
-function _add_hierarchy_node!(parent_node, context, node_symbol, node_scale; index, attributes)
+function _add_hierarchy_node!(
+    parent_node,
+    context,
+    node_symbol,
+    node_scale;
+    link=:/,
+    index,
+    attributes,
+)
     return PlantSimEngine.add_organ!(
         parent_node,
         context,
-        :/,
+        link,
         node_symbol,
         node_scale;
         index=index,
@@ -640,6 +796,84 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
     )
 end
 
+function _materialize_immediate_branches!(nodes, plan, event, context)
+    isempty(plan.immediate_branches) && return NamedTuple[]
+    isnothing(nodes.test_site) && throw(ArgumentError(
+        "immediate branches require a realized test site",
+    ))
+    isnothing(nodes.internode) && throw(ArgumentError(
+        "immediate branches require a realized bearer internode",
+    ))
+    symbols = AMAPSIM_MTG_SYMBOLS
+    scales = AMAPSIM_MTG_SCALES
+    materialized = NamedTuple[]
+    for branch in plan.immediate_branches
+        axis_index = _next_child_index(nodes.test_site, symbols.axis)
+        axis = _add_hierarchy_node!(
+            nodes.test_site,
+            context,
+            symbols.axis,
+            scales.axis;
+            link=:+,
+            index=axis_index,
+            attributes=(
+                Order=branch.child_order,
+                Nature=branch.nature,
+                PhysiologicalAge=branch.initialization.physiological_age,
+                State="active",
+                BirthTime=event.time,
+                BranchingType="immediate",
+                LateralProductionIndex=branch.lateral_index,
+                WhorlSlot=branch.slot,
+                WhorlSize=branch.slot_count,
+                BearerInternodeID=node_id(nodes.internode),
+            ),
+        )
+        annual_shoot = _add_hierarchy_node!(
+            axis,
+            context,
+            symbols.annual_shoot,
+            scales.annual_shoot;
+            index=1,
+            attributes=(AnnualShootIndex=1, BirthTime=event.time),
+        )
+        bud = _add_hierarchy_node!(
+            annual_shoot,
+            context,
+            symbols.bud,
+            scales.organ;
+            index=1,
+            attributes=(
+                PhysiologicalAge=branch.initialization.physiological_age,
+                State="active",
+                BirthTime=event.time,
+                BranchingType="immediate",
+            ),
+        )
+        child_state = branch.child_state
+        child_state.bud_id = UInt64(node_id(bud))
+        next_time = event.time + child_state.time_per_test
+        isfinite(next_time) || throw(ArgumentError(
+            "first child apical event time must be finite",
+        ))
+        next_time > event.time || throw(ArgumentError(
+            "first child apical event time must increase",
+        ))
+        push!(materialized, (;
+            axis,
+            annual_shoot,
+            bud,
+            state=child_state,
+            next_time,
+            lateral_index=branch.lateral_index,
+            slot=branch.slot,
+        ))
+    end
+    nodes.test_site[:BranchingState] = "immediate"
+    PlantGeom.bump_scene_version!(last(materialized).bud)
+    return materialized
+end
+
 function _process_apical_growth_event!(
     ::AbstractArchitectureDevelopmentModel,
     event::BudEvent,
@@ -664,6 +898,8 @@ function _process_apical_growth_event!(
     ))
 
     bud_node = _event_node(status, event)
+    parent_axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
+    parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
     candidate_state = deepcopy(status.bud_states[event.bud_id])
     candidate_rng = copy(status.rng)
     plan = _plan_apical_test!(
@@ -671,11 +907,18 @@ function _process_apical_growth_event!(
         candidate_rng,
         status.amapsim_parameters,
         event.time,
+        parent_order,
     )
     nodes = _materialize_apical_test!(
         status,
         bud_node,
         candidate_state,
+        plan,
+        event,
+        context,
+    )
+    immediate_branches = _materialize_immediate_branches!(
+        nodes,
         plan,
         event,
         context,
@@ -714,6 +957,18 @@ function _process_apical_growth_event!(
             legacy_priority=event.legacy_priority,
         )
     end
+    child_priority = Base.Checked.checked_add(event.legacy_priority, 11)
+    for branch in immediate_branches
+        child_bud_id = UInt64(node_id(branch.bud))
+        schedule_event!(
+            status.event_queue,
+            child_bud_id,
+            branch.next_time,
+            :apical_growth;
+            legacy_priority=child_priority,
+        )
+        status.bud_states[child_bud_id] = branch.state
+    end
     status.bud_states[event.bud_id] = candidate_state
     status.rng = candidate_rng
     push!(
@@ -736,6 +991,14 @@ function _process_apical_growth_event!(
             bud_died=plan.bud_died,
             cycle_tail_test_count=plan.cycle_tail_test_count,
             cycle_tail_survival_test_count=plan.cycle_tail_survival_test_count,
+            branch_position=plan.branch_position,
+            immediate_branch_count=length(immediate_branches),
+            immediate_branch_axis_ids=Int[
+                node_id(branch.axis) for branch in immediate_branches
+            ],
+            immediate_branch_bud_ids=Int[
+                node_id(branch.bud) for branch in immediate_branches
+            ],
             cycle_ended=plan.cycle_ended,
             internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
         ),

@@ -101,11 +101,21 @@ end
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
         survival_probability=1.0,
+        lateral_nature=10.0,
+        axillary_count=1.0,
+        axillary_probability=0.0,
+        immediate_initial_probability=1.0,
+        immediate_unbranched_state_probability=1.0,
+        immediate_branched_state_probability=1.0,
+        immediate_minimum_jump=-2.0,
+        immediate_initial_rhythm=1.0,
+        maximum_branching_order=10.0,
     )
         overrides = Dict{Symbol,Any}(
             :maximum_test_count => 2.0,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
+            :maximum_branching_order_nature_zero => maximum_branching_order,
             :survival_probability => survival_probability,
             :local_growth_rhythm => 1.0,
             :initial_polycyclism_probability => 1.0,
@@ -134,6 +144,21 @@ end
             :differentiation_state_1_physiological_age => 0.0,
             :initial_organ_length => 0.1,
             :initial_organ_diameter => 0.01,
+            :nature => lateral_nature,
+            :axillary_count => axillary_count,
+            :axillary_probability => axillary_probability,
+            :production_start => 1.0,
+            :production_end => 99.0,
+            :delayed_branch_counting_direction => 0.0,
+            :immediate_initial_probability => immediate_initial_probability,
+            :immediate_unbranched_state_probability =>
+                immediate_unbranched_state_probability,
+            :immediate_branched_state_probability =>
+                immediate_branched_state_probability,
+            :immediate_minimum_jump => immediate_minimum_jump,
+            :immediate_jump_variation_count => 0.0,
+            :immediate_jump_variation_probability => 0.0,
+            :immediate_initial_rhythm => immediate_initial_rhythm,
         )
         lines = String[
             "#AMAPSIM parameter file Version 2",
@@ -474,6 +499,78 @@ end
     @test state isa ApicalBudState{Float64}
     @test state.growth_unit_index == 1
     @test state.growth_unit_node_id == 0
+end
+
+@testitem "Immediate Markov branching creates and schedules a whorl" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0,
+        axillary_count=2.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters=parameters,
+        seed=61,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test length(plant.status.bud_states) == 3
+    @test length(plant.status.event_queue) == 3
+    trace = only(plant.status.event_trace)
+    @test trace.immediate_branch_count == 2
+    @test length(trace.immediate_branch_axis_ids) == 2
+    @test length(trace.immediate_branch_bud_ids) == 2
+    @test topology.test_site[:BranchingState] == "undifferentiated"
+    @test parent(topology.bud)[:BranchingState] == "immediate"
+
+    nodes = traverse(topology.scene, identity)
+    branch_axes = filter(
+        node -> symbol(node) == :Axis && node !== topology.axis,
+        nodes,
+    )
+    @test length(branch_axes) == 2
+    @test all(node -> link(node) == :+, branch_axes)
+    @test all(node -> symbol(parent(node)) == :TestSite, branch_axes)
+    @test getindex.(branch_axes, :Nature) == [0, 0]
+    @test getindex.(branch_axes, :Order) == [1, 1]
+    @test getindex.(branch_axes, :WhorlSlot) == [1, 2]
+    @test getindex.(branch_axes, :WhorlSize) == [2, 2]
+    @test getindex.(branch_axes, :PhysiologicalAge) == [2.0, 2.0]
+    @test length(model_objects(model; scale=:Axis)) == 3
+    @test length(model_objects(model; scale=:Bud)) == 3
+
+    events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
+    @test getfield.(events, :time) == [1.0, 1.0, 1.0]
+    @test getfield.(events, :legacy_priority) == [10, 21, 21]
+    @test events[2].legacy_priority == events[1].legacy_priority + 11
+    @test getfield.(events, :bud_id)[2:3] == UInt64.(trace.immediate_branch_bud_ids)
+    child_states = [
+        plant.status.bud_states[bud_id] for bud_id in UInt64.(trace.immediate_branch_bud_ids)
+    ]
+    @test all(state -> state.rhythm == 1.0, child_states)
+    @test all(state -> state.bud_id != 0, child_states)
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 4
+    @test length(plant.status.event_trace) == 4
+    @test getfield.(plant.status.event_trace, :immediate_branch_count) == [2, 0, 0, 0]
+    @test length(plant.status.bud_states) == 3
+    @test length(plant.status.event_queue) == 3
+    @test count(
+        node -> symbol(node) == :GrowthUnit,
+        traverse(topology.scene, identity),
+    ) == 4
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

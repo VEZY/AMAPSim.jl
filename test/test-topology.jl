@@ -39,6 +39,22 @@
     @test parent(topology.bud) === topology.test_site
 end
 
+@testitem "Several initial plants share one scene and monotonic IDs" begin
+    first_plant = build_initial_topology(plant_index=1)
+    second_plant = add_initial_plant!(
+        first_plant.scene;
+        plant_index=2,
+        position=(1.0, 0.0, 0.0),
+    )
+
+    signature = topology_signature(first_plant.scene)
+    @test length(signature) == 19
+    @test getfield.(signature, :id) == collect(1:19)
+    @test second_plant.scene === first_plant.scene
+    @test second_plant.plant[:X] == 1.0
+    @test_throws ArgumentError add_initial_plant!(first_plant.scene; plant_index=2)
+end
+
 @testitem "Initial AMAPSim topology round-trips through MTG" begin
     using MultiScaleTreeGraph
 

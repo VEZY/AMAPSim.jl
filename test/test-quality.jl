@@ -5,7 +5,6 @@
         AMAPSim;
         stale_deps=(;
             ignore=[
-                :PlantSimEngine,
                 :TOML,
                 :Tables,
             ],

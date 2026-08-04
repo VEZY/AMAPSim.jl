@@ -77,6 +77,15 @@ function _amapsim_node(parent, link, symbol, index, scale; attributes=NamedTuple
     return Node(parent, NodeMTG(link, symbol, index, scale), attributes)
 end
 
+function _new_amapsim_scene()
+    scales = AMAPSIM_MTG_SCALES
+    symbols = AMAPSIM_MTG_SYMBOLS
+    return Node(
+        NodeMTG(:/, symbols.scene, 1, scales.scene),
+        (Schema="AMAPSim.jl", SchemaVersion="0.1"),
+    )
+end
+
 """
     build_initial_topology(; kwargs...) -> AMAPSimTopology
 
@@ -89,6 +98,20 @@ No simulation clock or public time unit is chosen here. `stage` is retained as
 an integer architecture attribute only.
 """
 function build_initial_topology(;
+    kwargs...,
+)
+    return add_initial_plant!(_new_amapsim_scene(); kwargs...)
+end
+
+"""
+    add_initial_plant!(scene; kwargs...) -> AMAPSimTopology
+
+Add one minimally initialized plant below an existing AMAPSim scene. Plant
+indices must be unique within the scene; graph node IDs remain monotonic across
+all plants.
+"""
+function add_initial_plant!(
+    scene::Node;
     plant_index::Integer=1,
     stage::Integer=0,
     physiological_age::Integer=1,
@@ -96,7 +119,17 @@ function build_initial_topology(;
     internode_length::Real=0.0,
     internode_width::Real=0.0,
 )
+    parent(scene) === nothing || throw(ArgumentError("scene must be an MTG root"))
+    symbol(scene) == AMAPSIM_MTG_SYMBOLS.scene ||
+        throw(ArgumentError("scene root must have symbol :Scene"))
+    scale(scene) == AMAPSIM_MTG_SCALES.scene ||
+        throw(ArgumentError("scene root must be at MTG scale zero"))
     plant_index = _validate_topology_count(plant_index, "plant index")
+    duplicate_index = any(
+        node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant && index(node) == plant_index,
+        traverse(scene, identity),
+    )
+    duplicate_index && throw(ArgumentError("plant index $plant_index already exists"))
     stage = _validate_topology_count(stage, "stage"; allow_zero=true)
     physiological_age = _validate_topology_count(
         physiological_age,
@@ -109,10 +142,6 @@ function build_initial_topology(;
     scales = AMAPSIM_MTG_SCALES
     symbols = AMAPSIM_MTG_SYMBOLS
 
-    scene = Node(
-        NodeMTG(:/, symbols.scene, 1, scales.scene),
-        (Schema="AMAPSim.jl", SchemaVersion="0.1"),
-    )
     plant = _amapsim_node(
         scene,
         :+,

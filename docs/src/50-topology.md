@@ -34,6 +34,10 @@ topology = build_initial_topology(
 topology_signature(topology.scene)
 ```
 
+Use [`add_initial_plant!`](@ref) to append another plant to the same scene. It
+rejects duplicate plant indices and preserves monotonic graph IDs across the
+shared topology.
+
 The returned [`AMAPSimTopology`](@ref) contains direct handles to each seed
 node, while `scene` is the MTG root. The realized internode is created through
 PlantGeom and stores `Length`, `Width`, and `Thickness` attributes, but no mesh

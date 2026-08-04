@@ -29,4 +29,6 @@ valueat(curve, 7)
 See [Parameters and legacy files](@ref parameters) for the file API and exact
 normalization rules, [Sampling and bud events](@ref stochastic-events) for the
 stochastic and scheduling contracts, and [Architecture topology](@ref topology)
-for the initial MTG schema.
+for the initial MTG schema. The
+[PlantSimEngine architecture model](@ref architecture-model) describes
+per-plant state and composition.

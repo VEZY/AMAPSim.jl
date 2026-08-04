@@ -1,5 +1,8 @@
 module AMAPSim
 
+import MultiScaleTreeGraph
+import PlantSimEngine
+
 using DataStructures: PriorityQueue
 using Distributions: Bernoulli, Binomial, Categorical, NegativeBinomial
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
@@ -22,12 +25,14 @@ include("parameters/legacy_fpa.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
 include("topology/schema.jl")
+include("models/architecture_development.jl")
 
 export AbstractSamplingPolicy,
     AMAPSIM_MTG_SCALES,
     AMAPSIM_MTG_SYMBOLS,
     AMAPSimParameters,
     AMAPSimTopology,
+    ArchitectureDevelopment,
     AxisParameters,
     BranchingModelKind,
     BudEvent,
@@ -49,6 +54,8 @@ export AbstractSamplingPolicy,
     PreviousStep,
     SemiMarkovModel,
     StandardSampling,
+    add_initial_plant!,
+    build_model,
     build_initial_topology,
     cancel_event!,
     event_priority,

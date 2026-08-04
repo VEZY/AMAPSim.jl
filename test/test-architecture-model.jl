@@ -1,0 +1,245 @@
+@testmodule ArchitectureModelFixtures begin
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+
+    PlantSimEngine.@process "amapsim_increment_driver" verbose = false
+
+    struct IncrementDriver{T} <: AbstractAmapsim_Increment_DriverModel
+        value::T
+    end
+
+    PlantSimEngine.inputs_(::IncrementDriver) = NamedTuple()
+    PlantSimEngine.outputs_(model::IncrementDriver) = (development_increment=zero(model.value),)
+
+    function PlantSimEngine.run!(
+        model::IncrementDriver,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.development_increment = model.value
+        return nothing
+    end
+
+    PlantSimEngine.@process "amapsim_lifecycle_probe" verbose = false
+    PlantSimEngine.@process "amapsim_lifecycle_observer" verbose = false
+
+    struct LifecycleProbe <: AbstractAmapsim_Lifecycle_ProbeModel end
+    struct LifecycleObserver <: AbstractAmapsim_Lifecycle_ObserverModel end
+
+    PlantSimEngine.inputs_(::LifecycleProbe) = NamedTuple()
+    PlantSimEngine.outputs_(::LifecycleProbe) = (lifecycle_epoch=0,)
+
+    function PlantSimEngine.run!(
+        ::LifecycleProbe,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.lifecycle_epoch == 0 || return nothing
+        nodes = traverse(status.node, identity)
+        test_site = only(node for node in nodes if symbol(node) == :TestSite)
+        bud = only(node for node in nodes if symbol(node) == :Bud)
+
+        emit_internode!(
+            test_site,
+            context;
+            index=2,
+            scale=8,
+            link=:/,
+            length=0.15,
+            width=0.01,
+            thickness=0.01,
+            initial_status=(OrganIndex=2,),
+            bump_scene=false,
+        )
+        PlantSimEngine.remove_object!(PlantSimEngine.runtime_model(context), node_id(bud))
+        delete_node!(bud)
+        status.lifecycle_epoch = 1
+        return nothing
+    end
+
+    PlantSimEngine.inputs_(::LifecycleObserver) = (
+        lifecycle_epoch=Required(Int),
+    )
+    PlantSimEngine.outputs_(::LifecycleObserver) = (observation_count=0,)
+
+    function PlantSimEngine.run!(
+        ::LifecycleObserver,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.observation_count += status.lifecycle_epoch
+        return nothing
+    end
+end
+
+@testitem "ArchitectureDevelopment has an explicit direct model contract" begin
+    using PlantSimEngine
+
+    model = ArchitectureDevelopment{Float32}()
+    queue = BudEventQueue{Float32}()
+    first_event = schedule_event!(queue, 10, 0.5f0, :noop)
+    schedule_event!(queue, 10, 1.0f0, :noop)
+    status = Status(
+        development_increment=0.75f0,
+        event_queue=queue,
+        development_time=0.0f0,
+        processed_events=0,
+        last_event_id=UInt64(0),
+    )
+
+    @test PlantSimEngine.inputs_(model).development_increment == Required(Float32)
+    @test PlantSimEngine.inputs_(model).event_queue == Required(BudEventQueue{Float32})
+    @test PlantSimEngine.outputs_(model).development_time === 0.0f0
+    @test PlantSimEngine.process(model) == :architecture_development
+
+    PlantSimEngine.run!(model, status, nothing)
+    @test status.development_time === 0.75f0
+    @test status.processed_events == 1
+    @test status.last_event_id == first_event.value
+    @test length(status.event_queue) == 1
+
+    status.development_increment = -1.0f0
+    @test_throws DomainError PlantSimEngine.run!(model, status, nothing)
+    @test status.development_time === 0.75f0
+end
+
+@testitem "build_model composes required increments and diagnostics" setup=[ArchitectureModelFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    topology = build_initial_topology()
+    driver = ModelSpec(
+        ArchitectureModelFixtures.IncrementDriver(0.25);
+        name=:increment_driver,
+        on=Many(scale=:Plant),
+    )
+    model = build_model(
+        topology;
+        development_increment=0.0,
+        applications=driver,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+    schedule_event!(plant.status.event_queue, node_id(topology.bud), 0.4, :noop)
+
+    compiled = Advanced.refresh_bindings!(model)
+    @test getproperty.(Diagnostics.explain_schedule(compiled), :application_id) ==
+          [:increment_driver, :architecture_development]
+    binding = only(
+        row for row in Diagnostics.explain_bindings(compiled)
+        if row.application_id == :architecture_development &&
+           row.input == :development_increment
+    )
+    @test binding.source_application_ids == [:increment_driver]
+    @test any(
+        row -> row.variable == :event_queue && row.disposition == :supplied,
+        Diagnostics.explain_initialization(model),
+    )
+
+    run!(model; steps=2, outputs=:none)
+    @test plant.status.development_time == 0.5
+    @test plant.status.development_increment == 0.25
+    @test plant.status.processed_events == 1
+end
+
+@testitem "build_model keeps several plant queues and increments independent" begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    first_plant = build_initial_topology(plant_index=1)
+    second_plant = add_initial_plant!(first_plant.scene; plant_index=2)
+    model = build_model(
+        [first_plant, second_plant];
+        development_increment=Dict(1 => 0.25, 2 => 0.75),
+    )
+    plants = model_objects(model; scale=:Plant)
+    by_index = Dict(index(object.status.node) => object for object in plants)
+    schedule_event!(
+        by_index[1].status.event_queue,
+        node_id(first_plant.bud),
+        0.4,
+        :noop,
+    )
+    schedule_event!(
+        by_index[2].status.event_queue,
+        node_id(second_plant.bud),
+        0.7,
+        :noop,
+    )
+
+    run!(model; steps=2, outputs=:none)
+    @test by_index[1].status.development_time == 0.5
+    @test by_index[2].status.development_time == 1.5
+    @test by_index[1].status.processed_events == 1
+    @test by_index[2].status.processed_events == 1
+    @test by_index[1].status.event_queue !== by_index[2].status.event_queue
+end
+
+@testitem "MTG lifecycle additions join later applications" setup=[ArchitectureModelFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    topology = build_initial_topology()
+    applications = (
+        ModelSpec(
+            ArchitectureModelFixtures.LifecycleProbe();
+            name=:lifecycle_probe,
+            on=Many(scale=:Plant),
+        ),
+        ModelSpec(
+            ArchitectureModelFixtures.LifecycleObserver();
+            name=:lifecycle_observer,
+            on=Many(scale=:Internode),
+            inputs=(
+                :lifecycle_epoch => One(
+                    scale=:Plant,
+                    within=Ancestor(scale=:Plant),
+                    application=:lifecycle_probe,
+                    var=:lifecycle_epoch,
+                ),
+            ),
+        ),
+    )
+    model = build_model(
+        topology;
+        development_increment=0.0,
+        applications=applications,
+    )
+
+    run!(model; outputs=:none)
+    internodes = model_objects(model; scale=:Internode)
+    @test length(internodes) == 2
+    @test all(object.status.observation_count == 1 for object in internodes)
+    @test isempty(model_objects(model; scale=:Bud))
+    @test count(row -> row.symbol == :Internode, topology_signature(topology.scene)) == 2
+    @test count(row -> row.symbol == :Bud, topology_signature(topology.scene)) == 0
+end
+
+@testitem "ArchitectureDevelopment rejects unsupported events transactionally" begin
+    using PlantSimEngine
+
+    queue = BudEventQueue{Float64}()
+    id = schedule_event!(queue, 1, 0.0, :not_implemented)
+    status = Status(
+        development_increment=1.0,
+        event_queue=queue,
+        development_time=0.0,
+        processed_events=0,
+        last_event_id=UInt64(0),
+    )
+
+    @test_throws ArgumentError PlantSimEngine.run!(
+        ArchitectureDevelopment{Float64}(),
+        status,
+        nothing,
+    )
+    @test status.development_time == 0.0
+    @test status.processed_events == 0
+    @test peek_event(queue).id == id
+end

@@ -145,12 +145,14 @@ end
         delayed_state_1_minimum_residence=1.0,
         delayed_state_2_minimum_residence=0.0,
         maximum_branching_order=10.0,
+        maximum_reiteration_order=10.0,
     )
         overrides = Dict{Symbol,Any}(
             :maximum_test_count => maximum_test_count,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
             :maximum_branching_order_nature_zero => maximum_branching_order,
+            :maximum_reiteration_order => maximum_reiteration_order,
             :survival_probability => survival_probability,
             :topology_counting_unit => topology_counting_unit,
             :local_growth_rhythm => 1.0,
@@ -649,6 +651,8 @@ end
     @test all(node -> symbol(parent(node)) == :TestSite, branch_axes)
     @test getindex.(branch_axes, :Nature) == [0, 0]
     @test getindex.(branch_axes, :Order) == [1, 1]
+    @test getindex.(branch_axes, :ReiterationOrder) == [1, 1]
+    @test topology.axis[:ReiterationOrder] == 0
     @test getindex.(branch_axes, :WhorlSlot) == [1, 2]
     @test getindex.(branch_axes, :WhorlSize) == [2, 2]
     @test getindex.(branch_axes, :PhysiologicalAge) == [2.0, 2.0]
@@ -677,6 +681,43 @@ end
         node -> symbol(node) == :GrowthUnit,
         traverse(topology.scene, identity),
     ) == 4
+end
+
+@testitem "Maximum reiteration order inhibits a qualifying immediate whorl" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0,
+        axillary_count=2.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        maximum_reiteration_order=0.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=65,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    trace = only(plant.status.event_trace)
+    @test trace.immediate_branch_count == 0
+    @test isempty(trace.immediate_branch_axis_ids)
+    @test isempty(trace.immediate_branch_bud_ids)
+    @test plant.status.processed_events == 1
+    @test length(plant.status.bud_states) == 1
+    @test length(plant.status.event_queue) == 1
+    @test topology.axis[:ReiterationOrder] == 0
+    @test count(
+        node -> symbol(node) == :Axis,
+        traverse(topology.scene, identity),
+    ) == 1
 end
 
 @testitem "Immediate semi-Markov branching retains positional residence" setup=[BotanicalArchitectureFixtures] begin
@@ -951,6 +992,7 @@ end
     end
     @test length(branch_axes) == 2
     @test getindex.(branch_axes, :PhysiologicalAge) == [3.0, 3.0]
+    @test getindex.(branch_axes, :ReiterationOrder) == [0, 0]
     @test sort(getindex.(branch_axes, :BearerAxisInternodeIndex)) == [1, 2]
     delayed_sites = filter(nodes) do node
         symbol(node) == :TestSite || return false
@@ -1063,6 +1105,7 @@ end
         get(node_attributes(node), :BranchingType, nothing) == "cycle_delayed"
     end)
     @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:ReiterationOrder] == 0
     @test branch_axis[:BearerAxisInternodeIndex] == 2
     @test branch_axis[:WhorlSlot] == 1
     @test branch_axis[:WhorlSize] == 1
@@ -1159,6 +1202,7 @@ end
         get(node_attributes(node), :BranchingType, nothing) == "traumatic"
     end)
     @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:ReiterationOrder] == 0
     @test branch_axis[:BirthTime] == 0.0
     @test branch_axis[:BearerAxisInternodeIndex] == 1
     @test parent(branch_axis)[:BranchingState] == "traumatic"
@@ -1215,6 +1259,7 @@ end
     end)
     @test branch_axis[:BirthTime] == 0.0
     @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:ReiterationOrder] == 0
     @test parent(branch_axis)[:BranchingState] == "traumatic"
     child_event = only(values(plant.status.event_queue.events))
     @test child_event.time == 1.0

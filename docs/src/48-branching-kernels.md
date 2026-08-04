@@ -76,7 +76,10 @@ initializer has selected child vigor. A child at no more than the bearer
 reference age plus two is reiterative. Its order increments the parent axis's
 reiteration order and is rejected when that parent already reached the maximum
 indexed by the axis's initial reference age. Non-reiterative children receive
-order zero.
+order zero. The live immediate, ordinary delayed, cycle-delayed, and traumatic
+paths perform this classification before sampling axillary slots, so an
+inhibited whorl consumes no axillary RNG draws. Every realized axis stores its
+result in the `ReiterationOrder` MTG attribute; the initial axis starts at zero.
 
 [`advance_delayed_semimarkov_state`](@ref) implements the alternative
 three-state process with explicit residence stock. On expiry it samples the

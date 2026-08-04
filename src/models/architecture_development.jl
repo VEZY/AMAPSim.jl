@@ -341,6 +341,8 @@ function _plan_immediate_branches!(
     zone_index,
     growth_unit_ended,
     parent_order,
+    parent_reiteration_order,
+    axis_initial_reference_age,
 ) where {T<:Real}
     plans = NamedTuple[]
     floating_cleanup_lateral_indices = Int[]
@@ -435,6 +437,14 @@ function _plan_immediate_branches!(
             current_reference_age=state.vigor.reference_age,
             growth_unit_ended,
         )
+        child_reiteration_order = reiteration_order(
+            parameters.axis.topology,
+            axis_initial_reference_age,
+            bearer_reference_age,
+            initialization.physiological_age,
+            parent_reiteration_order,
+        )
+        isnothing(child_reiteration_order) && continue
         whorl = sample_axillary_whorl(rng, lateral, bearer_reference_age)
         for slot in whorl.emitted_slots
             child_state = _initialize_lateral_bud_state(
@@ -447,6 +457,7 @@ function _plan_immediate_branches!(
                 lateral_index,
                 nature,
                 child_order,
+                reiteration_order=child_reiteration_order,
                 slot,
                 slot_count=whorl.requested_slot_count,
                 initialization,
@@ -460,7 +471,15 @@ function _plan_immediate_branches!(
     )
 end
 
-function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
+function _plan_apical_test!(
+    state,
+    rng,
+    parameters,
+    event_time,
+    parent_order,
+    parent_reiteration_order,
+    axis_initial_reference_age,
+)
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
     starts_growth_unit = starts_cycle ?
@@ -621,6 +640,8 @@ function _plan_apical_test!(state, rng, parameters, event_time, parent_order)
             zone_index,
             growth_unit_ended,
             parent_order,
+            parent_reiteration_order,
+            axis_initial_reference_age,
         )
     else
         (;
@@ -1035,6 +1056,36 @@ function _test_site_has_lateral_axis(test_site)
     )
 end
 
+function _axis_reiteration_context(parent_axis)
+    attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
+    parent_order = _validate_development_count(
+        get(attributes, :ReiterationOrder, 0),
+        "parent reiteration order",
+    )
+    initial_physiological_age = Float64(parent_axis[:PhysiologicalAge])
+    isfinite(initial_physiological_age) || throw(ArgumentError(
+        "axis initial physiological age must be finite",
+    ))
+    initial_reference_age = max(initial_physiological_age - 1, 0.0)
+    return (; parent_order, initial_reference_age)
+end
+
+function _child_reiteration_order(
+    parameters,
+    parent_axis,
+    bearer_reference_age,
+    child_physiological_age,
+)
+    context = _axis_reiteration_context(parent_axis)
+    return reiteration_order(
+        parameters.axis.topology,
+        context.initial_reference_age,
+        bearer_reference_age,
+        child_physiological_age,
+        context.parent_order,
+    )
+end
+
 function _plan_delayed_branches!(
     state::ApicalBudState{T},
     rng,
@@ -1113,7 +1164,7 @@ function _plan_delayed_branches!(
             plan.reference_age,
         ) - 1
         for test_site in ordered_sites
-        _test_site_has_lateral_axis(test_site) && continue
+            _test_site_has_lateral_axis(test_site) && continue
             basal_position = _branching_position_for_test_site(
                 test_site,
                 state,
@@ -1193,6 +1244,13 @@ function _plan_delayed_branches!(
                 previous_state;
                 current_reference_age=state.vigor.reference_age,
             )
+            child_reiteration_order = _child_reiteration_order(
+                parameters,
+                parent_axis,
+                plan.reference_age,
+                initialization.physiological_age,
+            )
+            isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
             bearer_internode = only(
                 child for child in MultiScaleTreeGraph.children(test_site)
@@ -1205,11 +1263,12 @@ function _plan_delayed_branches!(
                     lateral_index,
                     nature,
                     child_order,
+                    reiteration_order=child_reiteration_order,
                     slot,
                     slot_count=whorl.requested_slot_count,
-            branch_type=previous_state,
-            branching_label=_delayed_branching_state_label(previous_state),
-            initialization,
+                    branch_type=previous_state,
+                    branching_label=_delayed_branching_state_label(previous_state),
+                    initialization,
                     child_state=_initialize_lateral_bud_state(
                         rng,
                         parameters,
@@ -1361,6 +1420,13 @@ function _plan_cycle_delayed_branches!(
                 strength_position;
                 current_reference_age=state.vigor.reference_age,
             )
+            child_reiteration_order = _child_reiteration_order(
+                parameters,
+                parent_axis,
+                plan.reference_age,
+                initialization.physiological_age,
+            )
+            isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
             bearer_internode = only(
                 child for child in MultiScaleTreeGraph.children(test_site)
@@ -1373,6 +1439,7 @@ function _plan_cycle_delayed_branches!(
                     lateral_index,
                     nature,
                     child_order,
+                    reiteration_order=child_reiteration_order,
                     slot,
                     slot_count=whorl.requested_slot_count,
                     branching_label="cycle_delayed",
@@ -1557,6 +1624,13 @@ function _plan_traumatic_branches!(
                 strength_position;
                 current_reference_age=state.vigor.reference_age,
             )
+            child_reiteration_order = _child_reiteration_order(
+                parameters,
+                parent_axis,
+                plan.reference_age,
+                initialization.physiological_age,
+            )
+            isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
             bearer_internode = only(
                 child for child in MultiScaleTreeGraph.children(test_site)
@@ -1569,6 +1643,7 @@ function _plan_traumatic_branches!(
                     lateral_index,
                     nature,
                     child_order,
+                    reiteration_order=child_reiteration_order,
                     slot,
                     slot_count=whorl.requested_slot_count,
                     branching_label="traumatic",
@@ -1605,6 +1680,7 @@ function _materialize_delayed_branches!(branch_plans, event, context)
             index=_next_child_index(branch.test_site, symbols.axis),
             attributes=(
                 Order=branch.child_order,
+                ReiterationOrder=branch.reiteration_order,
                 Nature=branch.nature,
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
@@ -1682,6 +1758,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context)
             index=axis_index,
             attributes=(
                 Order=branch.child_order,
+                ReiterationOrder=branch.reiteration_order,
                 Nature=branch.nature,
                 PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
@@ -1766,6 +1843,7 @@ function _process_apical_growth_event!(
     bud_node = _event_node(status, event)
     parent_axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
     parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
+    reiteration_context = _axis_reiteration_context(parent_axis)
     candidate_state = deepcopy(status.bud_states[event.bud_id])
     previous_event_time = event.time - candidate_state.time_per_test
     candidate_rng = copy(status.rng)
@@ -1775,6 +1853,8 @@ function _process_apical_growth_event!(
         status.amapsim_parameters,
         event.time,
         parent_order,
+        reiteration_context.parent_order,
+        reiteration_context.initial_reference_age,
     )
     nodes = _materialize_apical_test!(
         status,

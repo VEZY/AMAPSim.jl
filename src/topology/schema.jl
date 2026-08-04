@@ -183,7 +183,13 @@ function add_initial_plant!(
         symbols.axis,
         1,
         scales.axis;
-        attributes=(Order=0, Nature=0, PhysiologicalAge=physiological_age, State="active"),
+        attributes=(
+            Order=0,
+            ReiterationOrder=0,
+            Nature=0,
+            PhysiologicalAge=physiological_age,
+            State="active",
+        ),
     )
     annual_shoot = _amapsim_node(
         axis,

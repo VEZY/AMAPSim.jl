@@ -156,6 +156,47 @@ end
     )
 end
 
+@testitem "Immediate branching state resets on the configured topology unit" begin
+    curve(value) = ParameterCurve([0.0], [value])
+    topology(unit) = ParameterGroup((; topology_counting_unit=curve(unit)))
+
+    indices = (;
+        test_index_within_growth_unit=1,
+        test_index_within_cycle=2,
+        test_index_on_axis=3,
+    )
+    @test is_immediate_state_reset_position(topology(0), 0.0; indices...)
+    @test !is_immediate_state_reset_position(
+        topology(0),
+        0.0;
+        test_index_within_growth_unit=2,
+        test_index_within_cycle=2,
+        test_index_on_axis=3,
+    )
+    @test is_immediate_state_reset_position(
+        topology(1),
+        0.0;
+        test_index_within_growth_unit=3,
+        test_index_within_cycle=1,
+        test_index_on_axis=4,
+    )
+    @test is_immediate_state_reset_position(
+        topology(2),
+        0.0;
+        test_index_within_growth_unit=1,
+        test_index_within_cycle=1,
+        test_index_on_axis=1,
+    )
+    @test !is_immediate_state_reset_position(topology(2), 0.0; indices...)
+    @test_throws DomainError is_immediate_state_reset_position(
+        topology(0),
+        0.0;
+        test_index_within_growth_unit=0,
+        test_index_within_cycle=1,
+        test_index_on_axis=1,
+    )
+end
+
 @testitem "Axillary whorls retain independently sampled slot identities" begin
     using Random: rand
     using StableRNGs: StableRNG

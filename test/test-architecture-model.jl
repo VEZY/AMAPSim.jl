@@ -101,6 +101,7 @@ end
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
         survival_probability=1.0,
+        topology_counting_unit=0.0,
         lateral_nature=10.0,
         axillary_count=1.0,
         axillary_probability=0.0,
@@ -120,6 +121,7 @@ end
             :maximum_axis_physiological_age => maximum_reference_age,
             :maximum_branching_order_nature_zero => maximum_branching_order,
             :survival_probability => survival_probability,
+            :topology_counting_unit => topology_counting_unit,
             :local_growth_rhythm => 1.0,
             :initial_polycyclism_probability => 1.0,
             :remaining_monocyclic_probability => 1.0,
@@ -625,6 +627,79 @@ end
     @test branch_axis[:WhorlSlot] == 1
     events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
     @test getfield.(events, :legacy_priority) == [10, 21]
+end
+
+@testitem "Immediate Markov state resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=71,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test length(parent_trace) == 2
+    @test getfield.(parent_trace, :immediate_branch_count) == [1, 1]
+    parent_state = plant.status.bud_states[parent_bud_id]
+    @test only(parent_state.immediate_markov_states) === true
+    @test count(
+        node -> symbol(node) == :Axis,
+        traverse(topology.scene, identity),
+    ) == 3
+end
+
+@testitem "Immediate semi-Markov residence resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=0.0,
+        axillary_probability=1.0,
+        immediate_unbranched_minimum_residence=5.0,
+        immediate_branching_model=1,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=73,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_state = plant.status.bud_states[UInt64(node_id(topology.bud))]
+    semi_markov_state = only(parent_state.immediate_semimarkov_states)
+    @test semi_markov_state.branched === true
+    @test semi_markov_state.remaining_positions == 5
+    @test plant.status.processed_events == 2
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

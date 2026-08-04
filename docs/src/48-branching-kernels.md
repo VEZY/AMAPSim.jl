@@ -26,8 +26,14 @@ explicit state and remaining positional stock. At stock expiry the two states
 alternate, sample the shifted residence law used by the source, add its
 one-position offset, and cap residence at the next positional probability
 control point. This makes residence and random consumption inspectable without
-introducing a generic state-machine package. Boundary-reset decisions remain
-the orchestration layer's responsibility.
+introducing a generic state-machine package.
+
+[`is_immediate_state_reset_position`](@ref) reproduces the legacy reset scope.
+The automaton restarts at the first test of each growth unit when topology is
+growth-unit-counted, at the first test of each growth cycle when it is
+cycle-counted, and only at the first test of the axis otherwise. The live model
+applies the same reset to Markov state and semi-Markov residence stock before
+evaluating the current position.
 
 ## Axillary whorls
 

@@ -209,6 +209,64 @@ sample_immediate_markov_state(
 )
 
 """
+    is_immediate_state_reset_position(
+        topology, reference_age;
+        test_index_within_growth_unit,
+        test_index_within_cycle,
+        test_index_on_axis,
+    )
+
+Return whether the legacy immediate-branching automaton starts a new state at
+the current realized test position. Topology unit zero resets on the first
+position of each growth unit, unit one on the first position of each growth
+cycle, and every other value only on the first position of the axis.
+
+The indices are the one-based indices of the current test position, matching
+AMAPSim.jl's bud state rather than the zero-based C++ cursor.
+"""
+function is_immediate_state_reset_position(
+    topology::ParameterGroup,
+    reference_age::Real;
+    test_index_within_growth_unit::Integer,
+    test_index_within_cycle::Integer,
+    test_index_on_axis::Integer,
+)
+    function current_index(value, name)
+        validated = _validate_development_count(value, name)
+        validated > 0 || throw(DomainError(
+            value,
+            "$name must identify a current one-based test position",
+        ))
+        return validated
+    end
+    growth_unit_index = current_index(
+        test_index_within_growth_unit,
+        "growth-unit test index",
+    )
+    cycle_index = current_index(
+        test_index_within_cycle,
+        "growth-cycle test index",
+    )
+    axis_index = current_index(test_index_on_axis, "axis test index")
+    counting_unit = _truncate_parameter_integer(
+        valueat(topology.topology_counting_unit, reference_age),
+        "topology counting unit",
+    )
+    return iszero(counting_unit) ? growth_unit_index == 1 :
+           counting_unit == 1 ? cycle_index == 1 : axis_index == 1
+end
+
+is_immediate_state_reset_position(
+    parameters::AMAPSimParameters,
+    reference_age::Real;
+    kwargs...,
+) = is_immediate_state_reset_position(
+    parameters.axis.topology,
+    reference_age;
+    kwargs...,
+)
+
+"""
     is_immediate_production_position(global_parameters, reference_age, position)
 
 Return whether immediate branching may be evaluated at `position`. A basal

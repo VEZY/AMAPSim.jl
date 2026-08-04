@@ -359,6 +359,17 @@ function _plan_immediate_branches!(
             bearer_reference_age,
             position,
         ) || continue
+        if is_immediate_state_reset_position(
+            parameters,
+            bearer_reference_age;
+            test_index_within_growth_unit=state.test_index_within_growth_unit,
+            test_index_within_cycle=state.test_index_within_cycle,
+            test_index_on_axis=state.test_count_on_axis,
+        )
+            state.immediate_markov_states[lateral_index] = nothing
+            state.immediate_semimarkov_states[lateral_index] =
+                ImmediateSemiMarkovState()
+        end
         zone = lateral.zones[zone_index]
         branched = if lateral.branching_models[2] == MarkovModel
             transition = sample_immediate_markov_state(

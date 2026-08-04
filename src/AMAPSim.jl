@@ -3,6 +3,15 @@ module AMAPSim
 using DataStructures: PriorityQueue
 using Distributions: Bernoulli, Binomial, Categorical, NegativeBinomial
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
+using MultiScaleTreeGraph: Node,
+    NodeMTG,
+    index,
+    link,
+    node_id,
+    scale,
+    symbol,
+    traverse
+using PlantGeom: emit_internode!
 using Random: AbstractRNG, rand
 using SHA
 
@@ -12,9 +21,13 @@ include("parameters/legacy_schema.jl")
 include("parameters/legacy_fpa.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
+include("topology/schema.jl")
 
 export AbstractSamplingPolicy,
+    AMAPSIM_MTG_SCALES,
+    AMAPSIM_MTG_SYMBOLS,
     AMAPSimParameters,
+    AMAPSimTopology,
     AxisParameters,
     BranchingModelKind,
     BudEvent,
@@ -36,6 +49,7 @@ export AbstractSamplingPolicy,
     PreviousStep,
     SemiMarkovModel,
     StandardSampling,
+    build_initial_topology,
     cancel_event!,
     event_priority,
     interpolation_mode,
@@ -51,6 +65,7 @@ export AbstractSamplingPolicy,
     sample_categorical,
     sample_negative_binomial,
     schedule_event!,
+    topology_signature,
     valueat,
     write_parameters
 

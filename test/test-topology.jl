@@ -1,0 +1,71 @@
+@testitem "Initial AMAPSim topology fixes symbols, scales, links, and IDs" begin
+    using MultiScaleTreeGraph
+
+    topology = build_initial_topology(
+        plant_index=2,
+        stage=4,
+        physiological_age=3,
+        position=(1, 2.5, -3),
+        internode_length=0.12,
+        internode_width=0.01,
+    )
+
+    signature = topology_signature(topology.scene)
+    @test getfield.(signature, :id) == collect(1:10)
+    @test getfield.(signature, :symbol) == [
+        :Scene,
+        :Plant,
+        :Axis,
+        :AnnualShoot,
+        :GrowthUnit,
+        :GrowthCycle,
+        :Zone,
+        :TestSite,
+        :Internode,
+        :Bud,
+    ]
+    @test getfield.(signature, :scale) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 8]
+    @test getfield.(signature, :link) == [:/, :+, :/, :/, :/, :/, :/, :/, :/, :/]
+
+    @test topology.plant[:Stage] == 4
+    @test topology.plant[:X] == 1.0
+    @test topology.axis[:PhysiologicalAge] == 3
+    @test topology.test_site[:RealizedInternode] === true
+    @test topology.internode[:Length] == 0.12
+    @test topology.internode[:Width] == 0.01
+    @test topology.bud[:State] == "active"
+    @test parent(topology.axis) === topology.plant
+    @test parent(topology.internode) === topology.test_site
+    @test parent(topology.bud) === topology.test_site
+end
+
+@testitem "Initial AMAPSim topology round-trips through MTG" begin
+    using MultiScaleTreeGraph
+
+    topology = build_initial_topology(internode_length=0.2, internode_width=0.02)
+    mktemp() do path, io
+        close(io)
+        write_mtg(path, topology.scene)
+        round_tripped = read_mtg(path)
+
+        @test topology_signature(round_tripped) == topology_signature(topology.scene)
+        round_trip_nodes = Dict(
+            symbol(node) => node for node in traverse(round_tripped, identity)
+        )
+        @test round_trip_nodes[:Plant][:Stage] == 0
+        @test round_trip_nodes[:Axis][:PhysiologicalAge] == 1
+        @test round_trip_nodes[:TestSite][:RealizedInternode] === true
+        @test round_trip_nodes[:Internode][:Length] == 0.2
+        @test round_trip_nodes[:Bud][:State] == "active"
+    end
+end
+
+@testitem "Initial AMAPSim topology rejects invalid construction inputs" begin
+    @test_throws DomainError build_initial_topology(plant_index=0)
+    @test_throws DomainError build_initial_topology(stage=-1)
+    @test_throws DomainError build_initial_topology(physiological_age=0)
+    @test_throws ArgumentError build_initial_topology(position=(0, 1))
+    @test_throws ArgumentError build_initial_topology(position=(0, 1, Inf))
+    @test_throws DomainError build_initial_topology(internode_length=-0.1)
+    @test_throws ArgumentError build_initial_topology(internode_width=NaN)
+end

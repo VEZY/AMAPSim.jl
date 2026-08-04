@@ -5,8 +5,6 @@
         AMAPSim;
         stale_deps=(;
             ignore=[
-                :MultiScaleTreeGraph,
-                :PlantGeom,
                 :PlantSimEngine,
                 :TOML,
                 :Tables,

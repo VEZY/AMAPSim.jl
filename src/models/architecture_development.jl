@@ -254,6 +254,18 @@ function _prepare_cycle!(state, rng, parameters)
     return starts_growth_unit
 end
 
+function _theoretical_cycle_test_count(cycle::CycleInitialization)
+    raw_count = cycle.preformed_test_count +
+                cycle.neoformed_test_lag +
+                cycle.neoformed_maximum_test_count
+    count = _truncate_parameter_integer(raw_count, "theoretical cycle test count")
+    count >= 0 || throw(DomainError(
+        count,
+        "theoretical cycle test count cannot be negative",
+    ))
+    return count
+end
+
 function _plan_apical_test!(state, rng, parameters, event_time)
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
@@ -343,6 +355,43 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         internode_count_on_axis=state.internode_count_on_axis,
     )
     survived = sample_bud_survival(rng, parameters, reference_age, position)
+    mortality_death_position = survived ? nothing : position
+    cycle_tail_test_count = 0
+    cycle_tail_survival_test_count = 0
+    counting_base = _truncate_parameter_integer(
+        valueat(parameters.axis.topology.topology_counting_base, reference_age),
+        "topology counting base",
+    )
+    if cycle_ended && survived && iszero(counting_base)
+        theoretical_test_count = _theoretical_cycle_test_count(cycle)
+        remaining_test_count = max(
+            theoretical_test_count - state.test_index_within_cycle,
+            0,
+        )
+        tail = sample_cycle_tail_mortality(
+            rng,
+            parameters,
+            reference_age,
+            position,
+            remaining_test_count,
+        )
+        cycle_tail_test_count = tail.filled_test_count
+        cycle_tail_survival_test_count = tail.sampled_survival_count
+        state.test_index_within_growth_unit = Base.Checked.checked_add(
+            state.test_index_within_growth_unit,
+            tail.filled_test_count,
+        )
+        state.test_index_within_cycle = Base.Checked.checked_add(
+            state.test_index_within_cycle,
+            tail.filled_test_count,
+        )
+        state.test_count_on_axis = Base.Checked.checked_add(
+            state.test_count_on_axis,
+            tail.filled_test_count,
+        )
+        survived = tail.survived
+        mortality_death_position = tail.death_position
+    end
     bud_died = !survived
 
     growth_unit_ended = bud_died || (
@@ -398,8 +447,11 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         growth_unit_ended,
         axis_ended,
         mortality_position=position,
+        mortality_death_position,
         survived,
         bud_died,
+        cycle_tail_test_count,
+        cycle_tail_survival_test_count,
         next_time,
     )
 end
@@ -522,13 +574,45 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         nothing
     end
 
-    if !isnothing(test_site)
+    cycle_tail_test_sites = Any[]
+    first_tail_growth_unit_index = Base.Checked.checked_sub(
+        state.test_index_within_growth_unit,
+        plan.cycle_tail_test_count,
+    )
+    for tail_index in 1:plan.cycle_tail_test_count
+        test_site_index = _next_child_index(zone_node, symbols.test_site)
+        growth_unit_test_index = Base.Checked.checked_add(
+            first_tail_growth_unit_index,
+            tail_index,
+        )
+        push!(
+            cycle_tail_test_sites,
+            _add_hierarchy_node!(
+                zone_node,
+                context,
+                symbols.test_site,
+                scales.test_site;
+                index=test_site_index,
+                attributes=(
+                    TestSiteIndex=test_site_index,
+                    GrowthUnitTestIndex=growth_unit_test_index,
+                    RealizedInternode=false,
+                    BranchingState="undifferentiated",
+                    BirthTime=event.time,
+                    CycleTail=true,
+                ),
+            ),
+        )
+    end
+
+    bud_parent = isempty(cycle_tail_test_sites) ? test_site : last(cycle_tail_test_sites)
+    if !isnothing(bud_parent)
         PlantSimEngine.reparent_object!(
             PlantSimEngine.runtime_model(context),
             _checked_node_id(event.bud_id),
-            node_id(test_site),
+            node_id(bud_parent),
         )
-        MultiScaleTreeGraph.reparent!(bud_node, test_site)
+        MultiScaleTreeGraph.reparent!(bud_node, bud_parent)
     end
     bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
     if plan.bud_died
@@ -538,8 +622,22 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         bud_node[:State] = "ended"
         _ancestor_with_symbol(bud_node, symbols.axis)[:State] = "ended"
     end
-    PlantGeom.bump_scene_version!(isnothing(test_site) ? cycle_node : test_site)
-    return (; growth_unit_node, cycle_node, zone_node, test_site, internode)
+    scene_version_node = if !isempty(cycle_tail_test_sites)
+        last(cycle_tail_test_sites)
+    elseif !isnothing(test_site)
+        test_site
+    else
+        cycle_node
+    end
+    PlantGeom.bump_scene_version!(scene_version_node)
+    return (;
+        growth_unit_node,
+        cycle_node,
+        zone_node,
+        test_site,
+        internode,
+        cycle_tail_test_sites,
+    )
 end
 
 function _process_apical_growth_event!(
@@ -633,8 +731,11 @@ function _process_apical_growth_event!(
             growth_unit_ended=plan.growth_unit_ended,
             axis_ended=plan.axis_ended,
             mortality_position=plan.mortality_position,
+            mortality_death_position=plan.mortality_death_position,
             survived=plan.survived,
             bud_died=plan.bud_died,
+            cycle_tail_test_count=plan.cycle_tail_test_count,
+            cycle_tail_survival_test_count=plan.cycle_tail_survival_test_count,
             cycle_ended=plan.cycle_ended,
             internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
         ),

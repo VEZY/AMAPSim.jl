@@ -86,6 +86,7 @@ end
 
     function parameter_line(spec, overrides)
         value = parameter_value(spec, overrides)
+        value isa AbstractString && return value
         return spec.kind == :curve ?
                "0 1 1 $value" :
                "0 1 1 0 0 1 1 $value"
@@ -94,13 +95,14 @@ end
     function parameters(;
         two_zone=0.0,
         preformed_count=2.0,
+        preformed_elongation_probability=1.0,
         preformed_shift=0.0,
         neoformed_lag=2.0,
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
         survival_probability=1.0,
     )
-        overrides = Dict{Symbol,Float64}(
+        overrides = Dict{Symbol,Any}(
             :maximum_test_count => 2.0,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
@@ -114,7 +116,8 @@ end
             :four_cycle_probability => 0.0,
             :first_cycle_two_zone_probability => two_zone,
             :first_cycle_preformed_test_count => preformed_count,
-            :first_cycle_preformed_elongation_probability => 1.0,
+            :first_cycle_preformed_elongation_probability =>
+                preformed_elongation_probability,
             :first_cycle_preformed_distribution_shift => preformed_shift,
             :first_cycle_secondary_preformed_test_count => 0.0,
             :first_cycle_secondary_preformed_elongation_probability => 1.0,
@@ -507,6 +510,82 @@ end
     @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
     @test count(node -> symbol(node) == :TestSite, nodes) == 2
     @test count(node -> symbol(node) == :Internode, nodes) == 2
+end
+
+@testitem "Cycle-end mortality fills unrealized test sites" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_elongation_probability=0.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters=parameters,
+        seed=29,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    trace = only(plant.status.event_trace)
+    @test trace.cycle_ended === true
+    @test trace.growth_unit_ended === true
+    @test trace.cycle_tail_test_count == 1
+    @test trace.cycle_tail_survival_test_count == 1
+    @test trace.survived === true
+    @test trace.mortality_death_position === nothing
+    nodes = traverse(topology.scene, identity)
+    test_sites = filter(node -> symbol(node) == :TestSite, nodes)
+    @test length(test_sites) == 3
+    @test count(
+        node -> get(node_attributes(node), :CycleTail, false) === true,
+        test_sites,
+    ) == 1
+    @test count(node -> symbol(node) == :Internode, nodes) == 1
+    @test parent(topology.bud)[:CycleTail] === true
+    @test parent(topology.bud)[:GrowthUnitTestIndex] == 2
+    state = only(values(plant.status.bud_states))
+    @test state.test_count_on_axis == 2
+    @test state.internode_count_on_axis == 0
+end
+
+@testitem "A bud may die in the cycle-end mortality tail" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    survival_surface = "0 1 1 0 0 2 1 1 2 0"
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_elongation_probability=0.0,
+        survival_probability=survival_surface,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters=parameters,
+        seed=31,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test isempty(plant.status.event_queue)
+    trace = only(plant.status.event_trace)
+    @test trace.mortality_position == 0
+    @test trace.mortality_death_position == 1
+    @test trace.cycle_tail_test_count == 1
+    @test trace.cycle_tail_survival_test_count == 1
+    @test trace.bud_died === true
+    @test topology.axis[:State] == "dead"
+    @test topology.bud[:State] == "dead"
+    @test parent(topology.bud)[:CycleTail] === true
+    nodes = traverse(topology.scene, identity)
+    @test count(node -> symbol(node) == :TestSite, nodes) == 3
+    @test count(node -> symbol(node) == :Internode, nodes) == 1
 end
 
 @testitem "Neoformed apical events create the second cycle zone" setup=[BotanicalArchitectureFixtures] begin

@@ -65,9 +65,11 @@ counts within the growth unit, cycle, and axis. The configured counting base
 and unit select the zero-based position passed to the survival surface. A
 failed survival draw ends the current growth unit, stops scheduling that bud,
 and marks the axis and bud states `"dead"`; the trace distinguishes this path
-with `mortality_position`, `survived`, and `bud_died`. Filling and testing the
-remaining theoretical test stack when a cycle closes is a separate legacy
-compatibility step and is not yet part of this vertical slice.
+with `mortality_position`, `mortality_death_position`, `survived`, and
+`bud_died`. When a cycle closes and mortality uses test-site positions, the
+handler also creates every remaining theoretical test site as unrealized,
+samples survival only through the first death, reparents the bud to the end of
+the completed stack, and records the filled and sampled tail counts.
 
 A scalar seed creates independent plant streams by adding `plant_index - 1`.
 A function or dictionary supplies explicit per-plant seeds instead. The seed,

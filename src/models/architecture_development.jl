@@ -35,6 +35,9 @@ mutable struct ApicalBudState{T<:Real}
     rhythm::Float64
     previous_polycyclic::Union{Nothing,Bool}
     growth_unit_index::Int
+    maximum_growth_unit_count::Int
+    maximum_reference_age::Float64
+    ended::Bool
     growth_unit_test_count::Int
     time_per_test::T
     planned_cycle_count::Int
@@ -157,6 +160,25 @@ function _initialize_apical_bud_state(
 ) where {T<:Real}
     vigor = _legacy_initial_vigor(rng, parameters)
     rhythm = 1.0
+    maximum_growth_unit_count = _truncate_parameter_integer(
+        valueat(
+            parameters.axis.topology.maximum_growth_unit_count,
+            vigor.reference_age,
+        ),
+        "maximum growth-unit count",
+    )
+    maximum_growth_unit_count >= 0 || throw(DomainError(
+        maximum_growth_unit_count,
+        "maximum growth-unit count cannot be negative",
+    ))
+    maximum_reference_age = Float64(valueat(
+        parameters.axis.topology.maximum_axis_physiological_age,
+        vigor.reference_age,
+    ))
+    maximum_reference_age >= 0 || throw(DomainError(
+        maximum_reference_age,
+        "maximum axis physiological age cannot be negative",
+    ))
     timing = growth_unit_timing(
         parameters,
         vigor.reference_age;
@@ -168,6 +190,9 @@ function _initialize_apical_bud_state(
         rhythm,
         nothing,
         0,
+        maximum_growth_unit_count,
+        maximum_reference_age,
+        false,
         timing.test_count,
         _convert_positive_interval(T, timing.time_per_test),
         0,
@@ -284,26 +309,39 @@ function _plan_apical_test!(state, rng, parameters, event_time)
                         (cycle_ended && state.cycle_index >= state.planned_cycle_count)
 
     next_interval = state.time_per_test
+    axis_ended = false
     if growth_unit_ended
         state.vigor = advance_vigor(rng, parameters, state.vigor)
-        timing = growth_unit_timing(
-            parameters,
-            state.vigor.reference_age;
-            rhythm=state.rhythm,
-        )
-        state.growth_unit_test_count = timing.test_count
-        state.time_per_test = _convert_positive_interval(
-            typeof(state.time_per_test),
-            timing.time_per_test,
-        )
-        next_interval = state.time_per_test
+        axis_ended = state.growth_unit_index >= state.maximum_growth_unit_count ||
+                     state.vigor.reference_age >= state.maximum_reference_age
+        state.ended = axis_ended
+        if !axis_ended
+            timing = growth_unit_timing(
+                parameters,
+                state.vigor.reference_age;
+                rhythm=state.rhythm,
+            )
+            state.growth_unit_test_count = timing.test_count
+            state.time_per_test = _convert_positive_interval(
+                typeof(state.time_per_test),
+                timing.time_per_test,
+            )
+            next_interval = state.time_per_test
+        end
     elseif cycle_ended
         state.cycle = nothing
     end
 
-    next_time = event_time + next_interval
-    isfinite(next_time) || throw(ArgumentError("next apical event time must be finite"))
-    next_time > event_time || throw(ArgumentError("next apical event time must increase"))
+    next_time = if axis_ended
+        nothing
+    else
+        candidate = event_time + next_interval
+        isfinite(candidate) ||
+            throw(ArgumentError("next apical event time must be finite"))
+        candidate > event_time ||
+            throw(ArgumentError("next apical event time must increase"))
+        candidate
+    end
     return (;
         reference_age,
         starts_growth_unit,
@@ -315,6 +353,7 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         realized,
         cycle_ended,
         growth_unit_ended,
+        axis_ended,
         next_time,
     )
 end
@@ -446,6 +485,10 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         MultiScaleTreeGraph.reparent!(bud_node, test_site)
     end
     bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
+    if plan.axis_ended
+        bud_node[:State] = "ended"
+        _ancestor_with_symbol(bud_node, symbols.axis)[:State] = "ended"
+    end
     PlantGeom.bump_scene_version!(isnothing(test_site) ? cycle_node : test_site)
     return (; growth_unit_node, cycle_node, zone_node, test_site, internode)
 end
@@ -515,13 +558,15 @@ function _process_apical_growth_event!(
         candidate_state.zone_node_id = active_zone_id
     end
 
-    schedule_event!(
-        status.event_queue,
-        event.bud_id,
-        plan.next_time,
-        :apical_growth;
-        legacy_priority=event.legacy_priority,
-    )
+    if !plan.axis_ended
+        schedule_event!(
+            status.event_queue,
+            event.bud_id,
+            plan.next_time,
+            :apical_growth;
+            legacy_priority=event.legacy_priority,
+        )
+    end
     status.bud_states[event.bud_id] = candidate_state
     status.rng = candidate_rng
     push!(
@@ -537,6 +582,7 @@ function _process_apical_growth_event!(
                                    nothing : nodes.test_site[:GrowthUnitTestIndex],
             realized=plan.realized,
             growth_unit_ended=plan.growth_unit_ended,
+            axis_ended=plan.axis_ended,
             cycle_ended=plan.cycle_ended,
             internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
         ),

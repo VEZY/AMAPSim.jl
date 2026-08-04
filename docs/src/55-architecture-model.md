@@ -55,7 +55,10 @@ cycles and growth units, updates vigor, schedules continuation, and records one
 normalized trace row per processed event. The reference entry case that ends a
 neoformed cycle without creating a test site is represented explicitly and
 leaves the bud on its preceding site. Invalid negative realized preformation
-counts are rejected before graph mutation.
+counts are rejected before graph mutation. At a growth-unit boundary, the
+handler advances vigor and ends the axis without rescheduling when either its
+initially parameterized maximum growth-unit count or maximum physiological age
+has been reached. The axis and bud MTG states then become `"ended"`.
 
 A scalar seed creates independent plant streams by adding `plant_index - 1`.
 A function or dictionary supplies explicit per-plant seeds instead. The seed,

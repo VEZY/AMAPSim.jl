@@ -96,9 +96,13 @@ end
         preformed_count=2.0,
         preformed_shift=0.0,
         neoformed_lag=2.0,
+        maximum_growth_units=10.0,
+        maximum_reference_age=10.0,
     )
         overrides = Dict{Symbol,Float64}(
             :maximum_test_count => 2.0,
+            :maximum_growth_unit_count => maximum_growth_units,
+            :maximum_axis_physiological_age => maximum_reference_age,
             :local_growth_rhythm => 1.0,
             :initial_polycyclism_probability => 1.0,
             :remaining_monocyclic_probability => 1.0,
@@ -567,6 +571,32 @@ end
     @test length(by_index[2].status.event_trace) == 1
     @test all(plant.status.development_time == 0.5 for plant in plants)
     @test count(node -> symbol(node) == :Internode, traverse(first.scene, identity)) == 4
+end
+
+@testitem "Apical growth ends at the configured growth-unit limit" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(maximum_growth_units=1.0)
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters=parameters,
+        seed=3,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 2
+    @test isempty(plant.status.event_queue)
+    state = only(values(plant.status.bud_states))
+    @test state.ended === true
+    @test state.growth_unit_index == 1
+    @test last(plant.status.event_trace).axis_ended === true
+    @test topology.axis[:State] == "ended"
+    @test topology.bud[:State] == "ended"
 end
 
 @testitem "Invalid preformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin

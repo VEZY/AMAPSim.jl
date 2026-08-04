@@ -107,8 +107,11 @@ end
         immediate_initial_probability=1.0,
         immediate_unbranched_state_probability=1.0,
         immediate_branched_state_probability=1.0,
+        immediate_unbranched_minimum_residence=1.0,
+        immediate_branched_minimum_residence=0.0,
         immediate_minimum_jump=-2.0,
         immediate_initial_rhythm=1.0,
+        immediate_branching_model=0,
         maximum_branching_order=10.0,
     )
         overrides = Dict{Symbol,Any}(
@@ -155,6 +158,12 @@ end
                 immediate_unbranched_state_probability,
             :immediate_branched_state_probability =>
                 immediate_branched_state_probability,
+            :immediate_unbranched_residence_trial_count => 0.0,
+            :immediate_unbranched_minimum_residence =>
+                immediate_unbranched_minimum_residence,
+            :immediate_branched_residence_trial_count => 0.0,
+            :immediate_branched_minimum_residence =>
+                immediate_branched_minimum_residence,
             :immediate_minimum_jump => immediate_minimum_jump,
             :immediate_jump_variation_count => 0.0,
             :immediate_jump_variation_probability => 0.0,
@@ -180,7 +189,7 @@ end
             parameter_line(spec, overrides) for
             spec in AMAPSim.LEGACY_LATERAL_GLOBAL_SPECS
         )
-        push!(lines, "0 0 0 0")
+        push!(lines, "0 $immediate_branching_model 0 0")
         for _ in 1:AMAPSim.LEGACY_ZONE_COUNT
             append!(
                 lines,
@@ -571,6 +580,51 @@ end
         node -> symbol(node) == :GrowthUnit,
         traverse(topology.scene, identity),
     ) == 4
+end
+
+@testitem "Immediate semi-Markov branching retains positional residence" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branching_model=1,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters=parameters,
+        seed=67,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test length(plant.status.bud_states) == 2
+    @test length(plant.status.event_queue) == 2
+    trace = only(plant.status.event_trace)
+    @test trace.immediate_branch_count == 1
+    @test length(trace.immediate_branch_axis_ids) == 1
+    @test length(trace.immediate_branch_bud_ids) == 1
+
+    parent_state = plant.status.bud_states[UInt64(node_id(topology.bud))]
+    semi_markov_state = only(parent_state.immediate_semimarkov_states)
+    @test semi_markov_state.branched === true
+    @test semi_markov_state.remaining_positions == 1
+
+    nodes = traverse(topology.scene, identity)
+    branch_axis = only(
+        node for node in nodes if symbol(node) == :Axis && node !== topology.axis
+    )
+    @test branch_axis[:Order] == 1
+    @test branch_axis[:WhorlSlot] == 1
+    events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
+    @test getfield.(events, :legacy_priority) == [10, 21]
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin

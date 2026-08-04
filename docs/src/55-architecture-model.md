@@ -76,15 +76,16 @@ A function or dictionary supplies explicit per-plant seeds instead. The seed,
 RNG state, queues, and bud states remain private to each plant even when a
 scene-level coordinator is used.
 
-The first lateral-production slice supports immediate Markov branching on
-realized internodes. It applies the configured production window, advances one
-state per lateral-production type, computes the child vigor and rhythm once per
-whorl, samples ordered axillary slots, and creates each child as
+The first lateral-production slice supports immediate Markov and semi-Markov
+branching on realized internodes. It applies the configured production window,
+advances one state per lateral-production type, and retains the semi-Markov
+residence stock between positions. It computes the child vigor and rhythm once
+per whorl, samples ordered axillary slots, and creates each child as
 `Axis → AnnualShoot → Bud` through PlantSimEngine. Child buds join the same
 plant-private registry and queue, with their first apical event scheduled at
-the sampled rhythm and legacy priority `parent + 11`. Semi-Markov immediate
-branching, floating apical-window cleanup, delayed modes, and branching-state
-resets at cycle or growth-unit boundaries remain later Phase 6 slices.
+the sampled rhythm and legacy priority `parent + 11`. Floating apical-window
+cleanup, delayed modes, and branching-state resets at cycle or growth-unit
+boundaries remain later Phase 6 slices.
 
 Several plants can share the same scene while retaining independent queues and
 increments:

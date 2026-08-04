@@ -48,7 +48,8 @@ mutable struct ApicalBudState{T<:Real}
     internode_count_within_growth_unit::Int
     internode_count_within_cycle::Int
     internode_count_on_axis::Int
-    immediate_branching_states::Vector{Union{Nothing,Bool}}
+    immediate_markov_states::Vector{Union{Nothing,Bool}}
+    immediate_semimarkov_states::Vector{ImmediateSemiMarkovState}
     neoformed_zone_started::Bool
     neoformed_test_count::Int
     growth_unit_node_id::UInt64
@@ -215,6 +216,9 @@ function _build_apical_bud_state(
         0,
         0,
         Union{Nothing,Bool}[nothing for _ in parameters.lateral_productions],
+        ImmediateSemiMarkovState[
+            ImmediateSemiMarkovState() for _ in parameters.lateral_productions
+        ],
         false,
         0,
         UInt64(0),
@@ -355,19 +359,29 @@ function _plan_immediate_branches!(
             bearer_reference_age,
             position,
         ) || continue
-        lateral.branching_models[2] == MarkovModel || throw(ArgumentError(
-            "immediate semi-Markov branching is not implemented yet for lateral production $lateral_index",
-        ))
         zone = lateral.zones[zone_index]
-        transition = sample_immediate_markov_state(
-            rng,
-            zone,
-            bearer_reference_age,
-            position,
-            state.immediate_branching_states[lateral_index],
-        )
-        state.immediate_branching_states[lateral_index] = transition.branched
-        transition.branched || continue
+        branched = if lateral.branching_models[2] == MarkovModel
+            transition = sample_immediate_markov_state(
+                rng,
+                zone,
+                bearer_reference_age,
+                position,
+                state.immediate_markov_states[lateral_index],
+            )
+            state.immediate_markov_states[lateral_index] = transition.branched
+            transition.branched
+        else
+            next_state = advance_immediate_semimarkov_state(
+                rng,
+                zone,
+                bearer_reference_age,
+                position,
+                state.immediate_semimarkov_states[lateral_index],
+            )
+            state.immediate_semimarkov_states[lateral_index] = next_state
+            next_state.branched::Bool
+        end
+        branched || continue
 
         occurrence_probability = _validate_probability(valueat(
             global_parameters.axillary_probability,

@@ -121,6 +121,219 @@ sample_polycyclism(
     kwargs...,
 )
 
+"""Parameters sampled when a new legacy growth cycle is initialized."""
+struct CycleInitialization
+    has_neoformed_zone::Bool
+    preformed_test_count::Int
+    preformed_internode_count::Int
+    neoformed_test_lag::Int
+    neoformed_maximum_test_count::Float64
+    neoformed_test_probability::Float64
+    neoformed_elongation_probability::Float64
+end
+
+function _cycle_parameter(growth, cycle_index, suffix)
+    prefix = if cycle_index == 1
+        :first_cycle
+    elseif cycle_index == 2
+        :second_cycle
+    else
+        :later_cycle
+    end
+    return getproperty(growth, Symbol(prefix, suffix))
+end
+
+function _truncate_parameter_integer(value::Real, name::AbstractString)
+    isfinite(value) || throw(ArgumentError("$name must be finite"))
+    typemin(Int) <= value <= typemax(Int) ||
+        throw(ArgumentError("$name does not fit in Int"))
+    return trunc(Int, value)
+end
+
+function _legacy_limit_preformation(prefn, prefd, maximum_test_count)
+    if prefn + prefd > maximum_test_count
+        if prefn > maximum_test_count
+            prefn = Float64(maximum_test_count)
+        else
+            if prefd > maximum_test_count - prefn
+                # Preserve CycleAMAP.cpp exactly. This replaces the shift with
+                # the full count instead of merely filling the remainder.
+                prefd = maximum_test_count
+            else
+                prefd = 0
+            end
+            prefn = 0.0
+        end
+    end
+    return prefn, prefd
+end
+
+"""
+    initialize_cycle(rng, growth, reference_age, cycle_index,
+                     maximum_test_count; completed_test_count=0,
+                     policy=StandardSampling())
+
+Sample the preformed and neoformed settings of one growth cycle. `cycle_index`
+is one-based: one and two select their dedicated legacy parameter families,
+while later indices share the third family. For cycles after the first,
+`completed_test_count` is removed from the available growth-unit tests.
+
+The preformation cap deliberately preserves the exact `CycleAMAP.cpp`
+behavior, including its counterintuitive handling of a shift that makes the
+nominal test count exceed the available count.
+"""
+function initialize_cycle(
+    rng::AbstractRNG,
+    growth::ParameterGroup,
+    reference_age::Real,
+    cycle_index::Integer,
+    maximum_test_count::Integer;
+    completed_test_count::Integer=0,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(reference_age) || throw(ArgumentError("reference age must be finite"))
+    1 <= cycle_index <= typemax(Int) ||
+        throw(DomainError(cycle_index, "cycle index must be positive and fit in Int"))
+    1 <= maximum_test_count <= typemax(Int) || throw(DomainError(
+        maximum_test_count,
+        "maximum test count must be positive and fit in Int",
+    ))
+    0 <= completed_test_count <= typemax(Int) || throw(DomainError(
+        completed_test_count,
+        "completed test count must be non-negative and fit in Int",
+    ))
+
+    available_test_count = Int(maximum_test_count)
+    if cycle_index > 1
+        completed_test_count <= available_test_count || throw(DomainError(
+            completed_test_count,
+            "completed test count cannot exceed maximum test count",
+        ))
+        available_test_count -= Int(completed_test_count)
+    end
+
+    has_neoformed_zone = sample_bernoulli(
+        rng,
+        valueat(
+            _cycle_parameter(growth, cycle_index, :_two_zone_probability),
+            reference_age,
+        );
+        policy=policy,
+    )
+
+    neoformed_test_lag = 0
+    neoformed_maximum_test_count = 0.0
+    neoformed_test_probability = 0.0
+    neoformed_elongation_probability = 0.0
+    prefn = if has_neoformed_zone
+        neoformed_test_lag = _truncate_parameter_integer(
+            valueat(
+                _cycle_parameter(growth, cycle_index, :_neoformed_test_lag),
+                reference_age,
+            ),
+            "neoformed test lag",
+        )
+        neoformed_test_lag >= 0 || throw(DomainError(
+            neoformed_test_lag,
+            "neoformed test lag cannot be negative",
+        ))
+        neoformed_maximum_test_count = Float64(valueat(
+            _cycle_parameter(growth, cycle_index, :_neoformed_maximum_test_count),
+            reference_age,
+        ))
+        neoformed_maximum_test_count >= 0 || throw(DomainError(
+            neoformed_maximum_test_count,
+            "neoformed maximum test count cannot be negative",
+        ))
+        neoformed_test_probability = Float64(_validate_probability(valueat(
+            _cycle_parameter(growth, cycle_index, :_neoformed_test_probability),
+            reference_age,
+        )))
+        neoformed_elongation_probability = Float64(_validate_probability(valueat(
+            _cycle_parameter(growth, cycle_index, :_neoformed_elongation_probability),
+            reference_age,
+        )))
+        valueat(
+            _cycle_parameter(growth, cycle_index, :_secondary_preformed_test_count),
+            reference_age,
+        )
+    else
+        valueat(
+            _cycle_parameter(growth, cycle_index, :_preformed_test_count),
+            reference_age,
+        )
+    end
+    prefp = valueat(
+        _cycle_parameter(
+            growth,
+            cycle_index,
+            has_neoformed_zone ?
+                :_secondary_preformed_elongation_probability :
+                :_preformed_elongation_probability,
+        ),
+        reference_age,
+    )
+    prefd = _truncate_parameter_integer(
+        valueat(
+            _cycle_parameter(
+                growth,
+                cycle_index,
+                has_neoformed_zone ?
+                    :_neoformed_distribution_shift :
+                    :_preformed_distribution_shift,
+            ),
+            reference_age,
+        ),
+        "preformed distribution shift",
+    )
+    isfinite(prefn) || throw(ArgumentError("preformed test count must be finite"))
+    prefn >= 0 ||
+        throw(DomainError(prefn, "preformed test count cannot be negative"))
+    prefn, prefd = _legacy_limit_preformation(
+        Float64(prefn),
+        prefd,
+        available_test_count,
+    )
+    raw_preformed_test_count = prefn + prefd
+    preformed_test_count = _truncate_parameter_integer(
+        raw_preformed_test_count,
+        "preformed test count",
+    )
+    preformed_internode_count = sample_shifted_count(
+        rng,
+        prefn,
+        prefp,
+        prefd;
+        policy=policy,
+    )
+
+    return CycleInitialization(
+        has_neoformed_zone,
+        preformed_test_count,
+        preformed_internode_count,
+        neoformed_test_lag,
+        neoformed_maximum_test_count,
+        neoformed_test_probability,
+        neoformed_elongation_probability,
+    )
+end
+
+initialize_cycle(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    reference_age::Real,
+    cycle_index::Integer,
+    maximum_test_count::Integer;
+    kwargs...,
+) = initialize_cycle(
+    rng,
+    parameters.axis.growth,
+    reference_age,
+    cycle_index,
+    maximum_test_count;
+    kwargs...,
+)
+
 """
     sample_shifted_count(rng, trial_count, probability, shift;
                          policy=StandardSampling())

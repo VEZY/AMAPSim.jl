@@ -55,6 +55,24 @@ The fifth-cycle probability is the remaining mass after the two-, three-, and
 four-cycle probabilities. Invalid probability mass is rejected rather than
 silently normalized.
 
+## Cycle initialization
+
+[`initialize_cycle`](@ref) selects the dedicated first-cycle, second-cycle, or
+later-cycle parameter family. It samples whether the cycle has a neoformed
+zone, then samples its preformed test and internode counts. For cycles after
+the first, tests already completed in the growth unit reduce the available
+count.
+
+The returned [`CycleInitialization`](@ref) is a pure description. A later
+event handler uses it to create zones and test sites in the MTG. Keeping the
+sampling step independent makes its random draw order and parameter routing
+directly testable.
+
+The C++ reference has a counterintuitive preformation cap: in some over-limit
+cases, it replaces the distribution shift with the entire available count. The
+Julia compatibility kernel preserves and tests this behavior. It is recorded
+as legacy semantics rather than silently changed during the port.
+
 ## Shifted counts and vigor
 
 [`sample_shifted_count`](@ref) is the standard-sampling equivalent of the

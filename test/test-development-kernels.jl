@@ -109,6 +109,139 @@ end
     )
 end
 
+@testitem "Cycle initialization preserves legacy preformation and neoformation" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    function cycle_family(
+        prefix;
+        two_zone=0.0,
+        preformed_count=3.0,
+        preformed_probability=1.0,
+        neoformed_lag=2.0,
+        neoformed_maximum=4.0,
+        neoformed_probability=0.5,
+        neoformed_elongation=0.5,
+        secondary_count=2.0,
+        secondary_probability=1.0,
+        preformed_shift=2.0,
+        neoformed_shift=1.0,
+    )
+        pairs = [
+            Symbol(prefix, :_two_zone_probability) => curve(two_zone),
+            Symbol(prefix, :_preformed_test_count) => curve(preformed_count),
+            Symbol(prefix, :_preformed_elongation_probability) =>
+                curve(preformed_probability),
+            Symbol(prefix, :_neoformed_test_lag) => curve(neoformed_lag),
+            Symbol(prefix, :_neoformed_maximum_test_count) => curve(neoformed_maximum),
+            Symbol(prefix, :_neoformed_test_probability) => curve(neoformed_probability),
+            Symbol(prefix, :_neoformed_elongation_probability) =>
+                curve(neoformed_elongation),
+            Symbol(prefix, :_secondary_preformed_test_count) => curve(secondary_count),
+            Symbol(prefix, :_secondary_preformed_elongation_probability) =>
+                curve(secondary_probability),
+            Symbol(prefix, :_preformed_distribution_shift) => curve(preformed_shift),
+            Symbol(prefix, :_neoformed_distribution_shift) => curve(neoformed_shift),
+        ]
+        return (; pairs...)
+    end
+    function growth_group(; first=(;), second=(;), later=(;))
+        return ParameterGroup(merge(
+            cycle_family(:first_cycle; first...),
+            cycle_family(:second_cycle; second...),
+            cycle_family(:later_cycle; later...),
+        ))
+    end
+
+    preformed = initialize_cycle(StableRNG(1), growth_group(), 0.0, 1, 10)
+    @test preformed == CycleInitialization(false, 5, 5, 0, 0.0, 0.0, 0.0)
+
+    neoformed = initialize_cycle(
+        StableRNG(1),
+        growth_group(first=(;
+            two_zone=1.0,
+            neoformed_lag=2.9,
+            neoformed_maximum=4.5,
+            neoformed_probability=0.25,
+            neoformed_elongation=0.75,
+        )),
+        0.0,
+        1,
+        10,
+    )
+    @test neoformed == CycleInitialization(true, 3, 3, 2, 4.5, 0.25, 0.75)
+
+    second = initialize_cycle(
+        StableRNG(1),
+        growth_group(second=(; preformed_count=4.0, preformed_shift=1.0)),
+        0.0,
+        2,
+        10,
+    )
+    @test second.preformed_test_count == 5
+    later = initialize_cycle(
+        StableRNG(1),
+        growth_group(later=(; preformed_count=5.0, preformed_shift=1.0)),
+        0.0,
+        7,
+        10,
+    )
+    @test later.preformed_test_count == 6
+
+    capped_count = initialize_cycle(
+        StableRNG(1),
+        growth_group(first=(; preformed_count=12.0, preformed_shift=2.0)),
+        0.0,
+        1,
+        10,
+    )
+    @test capped_count.preformed_test_count == 12
+    @test capped_count.preformed_internode_count == 12
+
+    capped_shift = initialize_cycle(
+        StableRNG(1),
+        growth_group(first=(; preformed_count=8.0, preformed_shift=3.0)),
+        0.0,
+        1,
+        10,
+    )
+    @test capped_shift.preformed_test_count == 10
+    @test capped_shift.preformed_internode_count == 10
+
+    remaining = initialize_cycle(
+        StableRNG(1),
+        growth_group(second=(; preformed_count=8.0, preformed_shift=0.0)),
+        0.0,
+        2,
+        10;
+        completed_test_count=4,
+    )
+    @test remaining.preformed_test_count == 6
+
+    rng = StableRNG(31)
+    initialize_cycle(rng, growth_group(), 0.0, 1, 10)
+    @test rand(rng) == rand(StableRNG(31))
+
+    @test_throws DomainError initialize_cycle(StableRNG(1), growth_group(), 0.0, 0, 10)
+    @test_throws DomainError initialize_cycle(StableRNG(1), growth_group(), 0.0, 1, 0)
+    @test_throws DomainError initialize_cycle(
+        StableRNG(1),
+        growth_group(),
+        0.0,
+        2,
+        10;
+        completed_test_count=11,
+    )
+    @test_throws DomainError initialize_cycle(
+        StableRNG(1),
+        growth_group(first=(; two_zone=1.0, neoformed_lag=-1.0)),
+        0.0,
+        1,
+        10,
+    )
+end
+
 @testitem "Vigor differentiation advances residence and signed jumps" begin
     using Random: rand
     using StableRNGs: StableRNG

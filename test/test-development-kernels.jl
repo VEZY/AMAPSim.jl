@@ -483,6 +483,61 @@ end
     )
 end
 
+@testitem "Cycle-tail mortality fills tests after the first death" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    topology(probability) = ParameterGroup((;
+        survival_probability=surface(probability),
+    ))
+
+    surviving = sample_cycle_tail_mortality(
+        StableRNG(1),
+        topology(1.0),
+        0.0,
+        1,
+        3,
+    )
+    @test surviving == CycleTailMortalityResult(3, 3, 4, true, nothing)
+
+    dying = sample_cycle_tail_mortality(
+        StableRNG(1),
+        topology(0.0),
+        0.0,
+        -1,
+        3,
+    )
+    @test dying.filled_test_count == 3
+    @test dying.sampled_survival_count == 1
+    @test dying.final_position == 2
+    @test dying.survived === false
+    @test dying.death_position == 0
+
+    rng = StableRNG(17)
+    empty_tail = sample_cycle_tail_mortality(rng, topology(0.0), 0.0, 2, 0)
+    @test empty_tail == CycleTailMortalityResult(0, 0, 2, true, nothing)
+    @test rand(rng) == rand(StableRNG(17))
+    @test_throws DomainError sample_cycle_tail_mortality(
+        StableRNG(1),
+        topology(1.0),
+        0.0,
+        -2,
+        1,
+    )
+    @test_throws DomainError sample_cycle_tail_mortality(
+        StableRNG(1),
+        topology(1.0),
+        0.0,
+        0,
+        -1,
+    )
+end
+
 
 @testitem "Mortality position and survival preserve topology counting modes" begin
     using Random: rand

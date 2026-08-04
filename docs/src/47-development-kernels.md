@@ -127,3 +127,10 @@ growth cycle, or whole axis. A selected completed count of zero yields position
 probability at the current reference age and position. Position `-1` survives
 without consuming randomness, exactly as in `testBudDeath`; ordinary positions
 use the explicit RNG and sampling-policy boundary.
+
+When a cycle has ended and mortality uses test-site positions,
+[`sample_cycle_tail_mortality`](@ref) reproduces the reference tail loop. It
+fills every remaining theoretical test position, samples successive survival
+probabilities only until the first death, and reports both the filled and
+actually sampled counts. Keeping this as a pure kernel lets the live topology
+integration create the corresponding unrealized test sites transactionally.

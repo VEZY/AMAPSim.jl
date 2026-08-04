@@ -681,6 +681,95 @@ sample_bud_survival(
     kwargs...,
 )
 
+"""Outcome of the legacy cycle-end mortality tail."""
+struct CycleTailMortalityResult
+    filled_test_count::Int
+    sampled_survival_count::Int
+    final_position::Int
+    survived::Bool
+    death_position::Union{Nothing,Int}
+end
+
+"""
+    sample_cycle_tail_mortality(rng, topology, reference_age, position,
+                                remaining_test_count;
+                                policy=StandardSampling())
+
+Fill the remaining theoretical tests after a cycle ends and sample survival at
+each successive basal position until the first death. The reference continues
+filling the test stack after death but performs no further survival draws.
+"""
+function sample_cycle_tail_mortality(
+    rng::AbstractRNG,
+    topology::ParameterGroup,
+    reference_age::Real,
+    position::Integer,
+    remaining_test_count::Integer;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    position == -1 || position >= 0 || throw(DomainError(
+        position,
+        "mortality position must be -1 or non-negative",
+    ))
+    position <= typemax(Int) || throw(ArgumentError(
+        "mortality position does not fit in Int",
+    ))
+    filled_test_count = _validate_development_count(
+        remaining_test_count,
+        "remaining cycle test count",
+    )
+    final_position = try
+        Base.Checked.checked_add(Int(position), filled_test_count)
+    catch error
+        error isa OverflowError || rethrow()
+        throw(ArgumentError("final mortality position does not fit in Int"))
+    end
+    survived = true
+    sampled_survival_count = 0
+    death_position = nothing
+    current_position = Int(position)
+    for _ in 1:filled_test_count
+        current_position = Base.Checked.checked_add(current_position, 1)
+        if survived
+            survived = sample_bud_survival(
+                rng,
+                topology,
+                reference_age,
+                current_position;
+                policy=policy,
+            )
+            sampled_survival_count = Base.Checked.checked_add(
+                sampled_survival_count,
+                1,
+            )
+            survived || (death_position = current_position)
+        end
+    end
+    return CycleTailMortalityResult(
+        filled_test_count,
+        sampled_survival_count,
+        final_position,
+        survived,
+        death_position,
+    )
+end
+
+sample_cycle_tail_mortality(
+    rng::AbstractRNG,
+    parameters::AMAPSimParameters,
+    reference_age::Real,
+    position::Integer,
+    remaining_test_count::Integer;
+    kwargs...,
+) = sample_cycle_tail_mortality(
+    rng,
+    parameters.axis.topology,
+    reference_age,
+    position,
+    remaining_test_count;
+    kwargs...,
+)
+
 """
     sample_shifted_count(rng, trial_count, probability, shift;
                          policy=StandardSampling())

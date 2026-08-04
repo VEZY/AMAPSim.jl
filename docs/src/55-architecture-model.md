@@ -60,6 +60,15 @@ handler advances vigor and ends the axis without rescheduling when either its
 initially parameterized maximum growth-unit count or maximum physiological age
 has been reached. The axis and bud MTG states then become `"ended"`.
 
+Each apical event also maintains completed test-site and realized-internode
+counts within the growth unit, cycle, and axis. The configured counting base
+and unit select the zero-based position passed to the survival surface. A
+failed survival draw ends the current growth unit, stops scheduling that bud,
+and marks the axis and bud states `"dead"`; the trace distinguishes this path
+with `mortality_position`, `survived`, and `bud_died`. Filling and testing the
+remaining theoretical test stack when a cycle closes is a separate legacy
+compatibility step and is not yet part of this vertical slice.
+
 A scalar seed creates independent plant streams by adding `plant_index - 1`.
 A function or dictionary supplies explicit per-plant seeds instead. The seed,
 RNG state, queues, and bud states remain private to each plant even when a

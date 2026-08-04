@@ -98,11 +98,13 @@ end
         neoformed_lag=2.0,
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
+        survival_probability=1.0,
     )
         overrides = Dict{Symbol,Float64}(
             :maximum_test_count => 2.0,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
+            :survival_probability => survival_probability,
             :local_growth_rhythm => 1.0,
             :initial_polycyclism_probability => 1.0,
             :remaining_monocyclic_probability => 1.0,
@@ -443,6 +445,9 @@ end
     @test getfield.(plant.status.event_trace, :time) == [0.5, 1.0]
     @test getfield.(plant.status.event_trace, :realized) == [true, true]
     @test getfield.(plant.status.event_trace, :growth_unit_ended) == [false, true]
+    @test getfield.(plant.status.event_trace, :mortality_position) == [0, 1]
+    @test all(getfield.(plant.status.event_trace, :survived))
+    @test !any(getfield.(plant.status.event_trace, :bud_died))
     @test peek_event(plant.status.event_queue).time == 1.5
 
     nodes = traverse(topology.scene, identity)
@@ -466,6 +471,42 @@ end
     @test state isa ApicalBudState{Float64}
     @test state.growth_unit_index == 1
     @test state.growth_unit_node_id == 0
+end
+
+@testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(survival_probability=0.0)
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters=parameters,
+        seed=23,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test isempty(plant.status.event_queue)
+    trace = only(plant.status.event_trace)
+    @test trace.mortality_position == 0
+    @test trace.survived === false
+    @test trace.bud_died === true
+    @test trace.growth_unit_ended === true
+    @test trace.axis_ended === false
+    state = only(values(plant.status.bud_states))
+    @test state.ended === true
+    @test state.test_count_on_axis == 1
+    @test state.internode_count_on_axis == 1
+    @test topology.axis[:State] == "dead"
+    @test topology.bud[:State] == "dead"
+    nodes = traverse(topology.scene, identity)
+    @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
+    @test count(node -> symbol(node) == :TestSite, nodes) == 2
+    @test count(node -> symbol(node) == :Internode, nodes) == 2
 end
 
 @testitem "Neoformed apical events create the second cycle zone" setup=[BotanicalArchitectureFixtures] begin

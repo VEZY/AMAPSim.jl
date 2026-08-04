@@ -44,6 +44,10 @@ mutable struct ApicalBudState{T<:Real}
     cycle_index::Int
     test_index_within_growth_unit::Int
     test_index_within_cycle::Int
+    test_count_on_axis::Int
+    internode_count_within_growth_unit::Int
+    internode_count_within_cycle::Int
+    internode_count_on_axis::Int
     neoformed_zone_started::Bool
     neoformed_test_count::Int
     growth_unit_node_id::UInt64
@@ -199,6 +203,10 @@ function _initialize_apical_bud_state(
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
         false,
         0,
         UInt64(0),
@@ -222,10 +230,12 @@ function _prepare_cycle!(state, rng, parameters)
         state.growth_unit_index = Base.Checked.checked_add(state.growth_unit_index, 1)
         state.cycle_index = 1
         state.test_index_within_growth_unit = 0
+        state.internode_count_within_growth_unit = 0
     else
         state.cycle_index = Base.Checked.checked_add(state.cycle_index, 1)
     end
     state.test_index_within_cycle = 0
+    state.internode_count_within_cycle = 0
     state.neoformed_zone_started = false
     state.neoformed_test_count = 0
     cycle = initialize_cycle(
@@ -302,7 +312,40 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         )
     end
 
-    growth_unit_ended = (
+    if creates_test_site
+        state.test_count_on_axis = Base.Checked.checked_add(
+            state.test_count_on_axis,
+            1,
+        )
+    end
+    if realized
+        state.internode_count_within_growth_unit = Base.Checked.checked_add(
+            state.internode_count_within_growth_unit,
+            1,
+        )
+        state.internode_count_within_cycle = Base.Checked.checked_add(
+            state.internode_count_within_cycle,
+            1,
+        )
+        state.internode_count_on_axis = Base.Checked.checked_add(
+            state.internode_count_on_axis,
+            1,
+        )
+    end
+    position = mortality_position(
+        parameters,
+        reference_age;
+        test_count_within_growth_unit=state.test_index_within_growth_unit,
+        test_count_within_cycle=state.test_index_within_cycle,
+        test_count_on_axis=state.test_count_on_axis,
+        internode_count_within_growth_unit=state.internode_count_within_growth_unit,
+        internode_count_within_cycle=state.internode_count_within_cycle,
+        internode_count_on_axis=state.internode_count_on_axis,
+    )
+    survived = sample_bud_survival(rng, parameters, reference_age, position)
+    bud_died = !survived
+
+    growth_unit_ended = bud_died || (
         creates_test_site &&
         state.test_index_within_growth_unit >= state.growth_unit_test_count
     ) ||
@@ -314,8 +357,8 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         state.vigor = advance_vigor(rng, parameters, state.vigor)
         axis_ended = state.growth_unit_index >= state.maximum_growth_unit_count ||
                      state.vigor.reference_age >= state.maximum_reference_age
-        state.ended = axis_ended
-        if !axis_ended
+        state.ended = bud_died || axis_ended
+        if !state.ended
             timing = growth_unit_timing(
                 parameters,
                 state.vigor.reference_age;
@@ -332,7 +375,7 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         state.cycle = nothing
     end
 
-    next_time = if axis_ended
+    next_time = if state.ended
         nothing
     else
         candidate = event_time + next_interval
@@ -354,6 +397,9 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         cycle_ended,
         growth_unit_ended,
         axis_ended,
+        mortality_position=position,
+        survived,
+        bud_died,
         next_time,
     )
 end
@@ -485,7 +531,10 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         MultiScaleTreeGraph.reparent!(bud_node, test_site)
     end
     bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
-    if plan.axis_ended
+    if plan.bud_died
+        bud_node[:State] = "dead"
+        _ancestor_with_symbol(bud_node, symbols.axis)[:State] = "dead"
+    elseif plan.axis_ended
         bud_node[:State] = "ended"
         _ancestor_with_symbol(bud_node, symbols.axis)[:State] = "ended"
     end
@@ -558,7 +607,7 @@ function _process_apical_growth_event!(
         candidate_state.zone_node_id = active_zone_id
     end
 
-    if !plan.axis_ended
+    if !candidate_state.ended
         schedule_event!(
             status.event_queue,
             event.bud_id,
@@ -583,6 +632,9 @@ function _process_apical_growth_event!(
             realized=plan.realized,
             growth_unit_ended=plan.growth_unit_ended,
             axis_ended=plan.axis_ended,
+            mortality_position=plan.mortality_position,
+            survived=plan.survived,
+            bud_died=plan.bud_died,
             cycle_ended=plan.cycle_ended,
             internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
         ),

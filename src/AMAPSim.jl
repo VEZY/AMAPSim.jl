@@ -28,6 +28,7 @@ include("stochastic/sampling.jl")
 include("development/event_queue.jl")
 include("development/kernels.jl")
 include("development/branching.jl")
+include("development/geometry.jl")
 include("topology/schema.jl")
 include("models/architecture_development.jl")
 include("outputs/mtg.jl")
@@ -64,6 +65,7 @@ export AbstractSamplingPolicy,
     ImmediateBranchInitialization,
     ImmediateMarkovTransition,
     ImmediateSemiMarkovState,
+    InternodeDimensions,
     InterpolationMode,
     LegacyParameterError,
     LegacyParameterIndex,
@@ -105,6 +107,7 @@ export AbstractSamplingPolicy,
     initial_vigor_state,
     initialize_cycle,
     interpolation_mode,
+    internode_dimensions,
     is_immediate_production_position,
     is_immediate_state_reset_position,
     is_outside_apical_production_window,

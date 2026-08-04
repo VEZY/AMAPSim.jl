@@ -31,7 +31,7 @@ See [Parameters and legacy files](@ref parameters) for the file API and exact
 normalization rules, [Sampling and bud events](@ref stochastic-events) for the
 stochastic and scheduling contracts,
 [Apical development kernels](@ref development-kernels) for the first botanical
-equations, and [Architecture topology](@ref topology) for the initial MTG
-schema. The
+equations, [Geometry kernels](@ref geometry-kernels) for organ dimensions, and
+[Architecture topology](@ref topology) for the initial MTG schema. The
 [PlantSimEngine architecture model](@ref architecture-model) describes
 per-plant state and composition.

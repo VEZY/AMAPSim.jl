@@ -99,3 +99,71 @@ end
         0.0,
     )
 end
+
+@testitem "Immediate child initialization preserves signed vigor jumps" begin
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    curve(value) = ParameterCurve([0.0], [value])
+    surface(value) = ParameterSurface(
+        [0.0],
+        AMAPSim.AbstractParameterCurve{Float64}[curve(value)],
+    )
+    branching(; jump, variation_count=0.0, variation_probability=0.0, rhythm=1.0) =
+        ParameterGroup((;
+            immediate_minimum_jump=surface(jump),
+            immediate_jump_variation_count=surface(variation_count),
+            immediate_jump_variation_probability=surface(variation_probability),
+            immediate_initial_rhythm=surface(rhythm),
+        ))
+
+    rng = StableRNG(57)
+    absolute = sample_immediate_branch_initialization(
+        rng,
+        branching(jump=-3.0, rhythm=0.75),
+        4.0,
+        0,
+    )
+    @test absolute.absolute_jump === true
+    @test absolute.physiological_age == 3.0
+    @test absolute.reference_age == 2.0
+    @test absolute.rhythm == 0.75
+    @test rand(rng) == rand(StableRNG(57))
+
+    relative = sample_immediate_branch_initialization(
+        StableRNG(1),
+        branching(jump=2.0),
+        4.0,
+        0,
+    )
+    @test relative.absolute_jump === false
+    @test relative.physiological_age == 5.0
+    @test relative.reference_age == 4.0
+
+    boundary = sample_immediate_branch_initialization(
+        StableRNG(1),
+        branching(jump=0.0),
+        4.0,
+        0;
+        current_reference_age=6.0,
+        growth_unit_ended=true,
+    )
+    @test boundary.physiological_age == 7.0
+    @test boundary.reference_age == 6.0
+
+    varied = sample_immediate_branch_initialization(
+        StableRNG(1),
+        branching(jump=-3.0, variation_count=2.0, variation_probability=1.0),
+        4.0,
+        0,
+    )
+    @test varied.physiological_age == 5.0
+    @test varied.reference_age == 4.0
+
+    @test_throws DomainError sample_immediate_branch_initialization(
+        StableRNG(1),
+        branching(jump=1.0, rhythm=-1.0),
+        0.0,
+        0,
+    )
+end

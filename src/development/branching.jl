@@ -157,3 +157,114 @@ sample_axillary_whorl(
     reference_age;
     kwargs...,
 )
+
+"""Initial physiological age and rhythm sampled for an immediate child axis."""
+struct ImmediateBranchInitialization
+    reference_age::Float64
+    physiological_age::Float64
+    rhythm::Float64
+    absolute_jump::Bool
+end
+
+"""
+    sample_immediate_branch_initialization(
+        rng, branching, bearer_reference_age, position;
+        current_reference_age=bearer_reference_age,
+        growth_unit_ended=false,
+        policy=StandardSampling(),
+    )
+
+Sample the initial vigor and rhythm of an immediate child branch. The returned
+`reference_age` is AMAPSim's zero-based parameter age; `physiological_age` is
+the corresponding one-based legacy and MTG value.
+
+A negative minimum jump requests an absolute target. A zero jump falls back to
+the bearer age, using its post-growth-unit reference age when the event ended a
+growth unit. Non-absolute results cannot start below the bearer's current
+reference age.
+"""
+function sample_immediate_branch_initialization(
+    rng::AbstractRNG,
+    branching::ParameterGroup,
+    bearer_reference_age::Real,
+    position::Real;
+    current_reference_age::Real=bearer_reference_age,
+    growth_unit_ended::Bool=false,
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    isfinite(bearer_reference_age) || throw(ArgumentError(
+        "bearer reference age must be finite",
+    ))
+    isfinite(current_reference_age) || throw(ArgumentError(
+        "current bearer reference age must be finite",
+    ))
+    raw_jump = valueat(
+        branching.immediate_minimum_jump,
+        bearer_reference_age,
+        position,
+    )
+    jump = _truncate_parameter_integer(raw_jump, "immediate branch minimum jump")
+    absolute_jump = jump < 0
+    jump == typemin(Int) && throw(ArgumentError(
+        "absolute immediate branch jump does not fit in Int",
+    ))
+    jump = abs(jump)
+    minimum_age = if iszero(jump)
+        base_age = growth_unit_ended ? current_reference_age : bearer_reference_age
+        Float64(base_age + 1)
+    else
+        Float64(jump)
+    end
+    variation = sample_shifted_count(
+        rng,
+        valueat(
+            branching.immediate_jump_variation_count,
+            bearer_reference_age,
+            position,
+        ),
+        valueat(
+            branching.immediate_jump_variation_probability,
+            bearer_reference_age,
+            position,
+        ),
+        0;
+        policy=policy,
+    )
+    physiological_age = minimum_age + variation
+    current_physiological_age = Float64(current_reference_age + 1)
+    if iszero(physiological_age) ||
+       (!absolute_jump && physiological_age <= current_physiological_age)
+        physiological_age = current_physiological_age
+    end
+    physiological_age < 1 && (physiological_age = 99_999.0)
+    rhythm = Float64(valueat(
+        branching.immediate_initial_rhythm,
+        bearer_reference_age,
+        position,
+    ))
+    isfinite(rhythm) || throw(ArgumentError("immediate branch rhythm must be finite"))
+    rhythm >= 0 || throw(DomainError(
+        rhythm,
+        "immediate branch rhythm cannot be negative",
+    ))
+    return ImmediateBranchInitialization(
+        physiological_age - 1,
+        physiological_age,
+        rhythm,
+        absolute_jump,
+    )
+end
+
+sample_immediate_branch_initialization(
+    rng::AbstractRNG,
+    zone::LateralProductionZone,
+    bearer_reference_age::Real,
+    position::Real;
+    kwargs...,
+) = sample_immediate_branch_initialization(
+    rng,
+    zone.branching,
+    bearer_reference_age,
+    position;
+    kwargs...,
+)

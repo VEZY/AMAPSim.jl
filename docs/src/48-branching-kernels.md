@@ -27,3 +27,14 @@ topology operation.
 independently and returns its one-based slot index. Retaining slot identity is
 necessary for stable branch indices and later whorl geometry; replacing this
 step with only a binomial count would lose that information.
+
+## Child vigor and rhythm
+
+[`sample_immediate_branch_initialization`](@ref) converts the immediate
+branch's signed vigor-jump surface into both zero-based reference age and the
+one-based physiological age stored on the MTG. Negative jumps are absolute;
+non-negative jumps are constrained not to start below the bearer's current
+vigor. A zero jump follows the reference fallback, including use of the
+post-transition bearer vigor at a growth-unit boundary. The same kernel samples
+the jump variation and reads the child rhythm without exposing either age
+convention ambiguously to the topology layer.

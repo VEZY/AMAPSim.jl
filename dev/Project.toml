@@ -1,0 +1,11 @@
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+PlantMeteo = "4630fe09-e0fb-4da5-a846-781cb73437b6"
+
+[sources]
+AMAPSim = {path = "."}
+PlantMeteo = {path = "../../PlantMeteo"}
+
+[compat]
+PlantMeteo = "0.8.4"
+julia = "1.10"

@@ -1,0 +1,34 @@
+schema_version = 1
+recorded_at = "2026-08-04"
+
+[packages.PlantSimEngine]
+uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
+url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git"
+branch = "multi-plants"
+commit = "98309935f6c9f9bd74207fc49b1dd521fb5aac7e"
+relative_path = "PlantSimEngine"
+environment = "core"
+
+[packages.PlantGeom]
+uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
+url = "https://github.com/VEZY/PlantGeom.jl.git"
+branch = "plantsimengine-multi-plant"
+commit = "f53e5633da1a56d546c4a4433e6d1cd3a898ecf9"
+relative_path = "PlantGeom"
+environment = "core"
+
+[packages.MultiScaleTreeGraph]
+uuid = "dd4a991b-8a45-4075-bede-262ee62d5583"
+url = "https://github.com/VEZY/MultiScaleTreeGraph.jl.git"
+branch = "master"
+commit = "fe0c875c3d503c35219283188ad5eb60d2d0e4f5"
+relative_path = "MultiScaleTreeGraph"
+environment = "core"
+
+[packages.PlantMeteo]
+uuid = "4630fe09-e0fb-4da5-a846-781cb73437b6"
+url = "https://github.com/PalmStudio/PlantMeteo.jl.git"
+branch = "main"
+commit = "7b39f67e96e0b215c332c1d54eb4669f8ce7f669"
+relative_path = "PlantMeteo"
+environment = "integration"

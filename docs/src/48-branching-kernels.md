@@ -1,0 +1,29 @@
+# Branching kernels
+
+AMAPSim implements its short branching processes directly rather than adding a
+general Markov-chain dependency. The transition probabilities depend on the
+bearer physiological age, topology position, lateral-production type, and
+zone, while branch emission changes the MTG and event queue. Keeping these
+small decisions explicit makes random-draw order and legacy differences
+testable.
+
+## Immediate Markov state
+
+[`sample_immediate_markov_state`](@ref) advances the two-state immediate
+branching process. With no previous state it uses the configured initial branch
+probability. An unbranched position branches with one minus its stay
+probability, while a branched position remains branched with its stay
+probability. Deterministic zero and one probabilities do not consume the RNG.
+
+[`is_immediate_production_position`](@ref) applies the inclusive legacy basal
+window after converting its one-based bounds to zero-based positions. An
+apically counted production zone evaluates the current tip at every step;
+removing branches that fall outside that floating window remains a later
+topology operation.
+
+## Axillary whorls
+
+[`sample_axillary_whorl`](@ref) samples each requested axillary slot
+independently and returns its one-based slot index. Retaining slot identity is
+necessary for stable branch indices and later whorl geometry; replacing this
+step with only a binomial count would lose that information.

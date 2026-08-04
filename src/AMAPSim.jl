@@ -26,6 +26,7 @@ include("parameters/legacy_fpa.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
 include("development/kernels.jl")
+include("development/branching.jl")
 include("topology/schema.jl")
 include("models/architecture_development.jl")
 
@@ -38,6 +39,7 @@ export AbstractSamplingPolicy,
     ArchitectureCoordinator,
     ArchitectureDevelopment,
     AxisParameters,
+    AxillaryWhorlResult,
     BranchingModelKind,
     BudEvent,
     BudEventQueue,
@@ -46,6 +48,7 @@ export AbstractSamplingPolicy,
     EventID,
     GrowthUnitTiming,
     InitialDormancy,
+    ImmediateMarkovTransition,
     InterpolationMode,
     LegacyParameterError,
     LegacyParameterIndex,
@@ -79,6 +82,7 @@ export AbstractSamplingPolicy,
     initial_vigor_state,
     initialize_cycle,
     interpolation_mode,
+    is_immediate_production_position,
     legacy_parameter_schema,
     mortality_position,
     parameter_by_legacy_index,
@@ -93,8 +97,10 @@ export AbstractSamplingPolicy,
     sample_negative_binomial,
     sample_neoformed_test,
     sample_initial_dormancy,
+    sample_immediate_markov_state,
     sample_polycyclism,
     sample_progressive_pruning_step,
+    sample_axillary_whorl,
     sample_bud_survival,
     sample_cycle_tail_mortality,
     sample_shifted_count,

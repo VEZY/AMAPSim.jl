@@ -1,0 +1,10 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+LiveServer = "16fef848-5104-11e9-1b77-fb7a48bbb589"
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+
+[compat]
+Documenter = "1"
+
+[sources]
+AMAPSim = {path = ".."}

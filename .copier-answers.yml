@@ -1,0 +1,40 @@
+# Changes here will be overwritten by Copier
+AddAllcontributors: false
+AddChangelog: true
+AddCitationCFF: true
+AddCodeOfConduct: false
+AddContributionDocs: false
+AddCopierCI: false
+AddDocs: true
+AddDocsCI: true
+AddFormatterAndLinterConfigFiles: true
+AddGitHubPRTemplate: false
+AddGitHubTemplates: false
+AddLintCI: false
+AddLychee: false
+AddMacToCI: false
+AddPrecommit: false
+AddTagBotCI: true
+AddTestCI: true
+AddWinToCI: false
+Authors: Rémi Vezy <VEZY@users.noreply.github.com>
+CheckExplicitImports: false
+ConfigIndentation: 2
+GitHubActionVersionAutoUpdate: dependabot
+JuliaCompatAutoUpdate: dependabot
+JuliaIndentation: 4
+JuliaMinCIVersion: '1.10'
+JuliaMinVersion: '1.10'
+License: MIT
+LicenseCopyrightHolders: Rémi Vezy
+MarkdownIndentation: 2
+PackageName: AMAPSim
+PackageOwner: VEZY
+PackageUUID: 976a412c-0a3f-5fcc-b76f-370f5516f661
+RunJuliaNightlyOnCI: false
+StrategyConfirmIncluded: true
+StrategyLevel: 1
+StrategyReviewExcluded: true
+TestingStrategy: testitem_basic
+UseCirrusCI: false
+_src_path: /Users/rvezy/.julia/packages/BestieTemplate/6QVd6

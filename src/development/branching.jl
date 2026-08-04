@@ -1,6 +1,8 @@
 """One transition of the immediate two-state branching process."""
 struct ImmediateMarkovTransition
     previous_branched::Union{Nothing,Bool}
+    initial_probability::Float64
+    state_reset::Bool
     branch_probability::Float64
     branched::Bool
 end
@@ -152,14 +154,17 @@ advance_immediate_semimarkov_state(
 )
 
 """
-    sample_immediate_markov_state(rng, branching, reference_age, position,
-                                  previous_branched=nothing;
-                                  policy=StandardSampling())
+    sample_immediate_markov_state(
+        rng, branching, reference_age, position, previous_branched=nothing;
+        previous_initial_probability=nothing, policy=StandardSampling(),
+    )
 
 Advance the legacy immediate Markov process at one test position. The initial
 branch probability is used when no previous state is available. Otherwise an
 unbranched state uses one minus its stay probability, and a branched state uses
-its stay probability.
+its stay probability. When the initial-probability surface changed since the
+previous evaluated position, the old state is discarded before sampling, as in
+the reference implementation.
 """
 function sample_immediate_markov_state(
     rng::AbstractRNG,
@@ -167,11 +172,26 @@ function sample_immediate_markov_state(
     reference_age::Real,
     position::Real,
     previous_branched::Union{Nothing,Bool}=nothing;
+    previous_initial_probability::Union{Nothing,Real}=nothing,
     policy::AbstractSamplingPolicy=StandardSampling(),
 )
-    probability = if isnothing(previous_branched)
-        valueat(branching.immediate_initial_probability, reference_age, position)
-    elseif previous_branched
+    initial_probability = _validate_probability(valueat(
+        branching.immediate_initial_probability,
+        reference_age,
+        position,
+    ))
+    validated_previous_initial_probability = if isnothing(previous_initial_probability)
+        nothing
+    else
+        _validate_probability(previous_initial_probability)
+    end
+    state_reset = !isnothing(previous_branched) &&
+                  !isnothing(validated_previous_initial_probability) &&
+                  initial_probability != validated_previous_initial_probability
+    effective_previous_branched = state_reset ? nothing : previous_branched
+    probability = if isnothing(effective_previous_branched)
+        initial_probability
+    elseif effective_previous_branched
         valueat(
             branching.immediate_branched_state_probability,
             reference_age,
@@ -186,7 +206,9 @@ function sample_immediate_markov_state(
     end
     branched = sample_bernoulli(rng, probability; policy=policy)
     return ImmediateMarkovTransition(
-        previous_branched,
+        effective_previous_branched,
+        initial_probability,
+        state_reset,
         Float64(probability),
         branched,
     )

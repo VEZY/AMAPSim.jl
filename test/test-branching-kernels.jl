@@ -21,6 +21,8 @@
         0,
     )
     @test initial.previous_branched === nothing
+    @test initial.initial_probability == 1.0
+    @test initial.state_reset === false
     @test initial.branch_probability == 1.0
     @test initial.branched === true
     @test rand(rng) == rand(StableRNG(51))
@@ -44,6 +46,29 @@
     )
     @test branched.branch_probability == 1.0
     @test branched.branched === true
+
+    position_curve = ParameterCurve([0.0, 1.0], [0.0, 1.0])
+    reset_branching = ParameterGroup((;
+        immediate_initial_probability=ParameterSurface(
+            [0.0],
+            AMAPSim.AbstractParameterCurve{Float64}[position_curve],
+        ),
+        immediate_unbranched_state_probability=surface(1.0),
+        immediate_branched_state_probability=surface(0.0),
+    ))
+    reset = sample_immediate_markov_state(
+        StableRNG(1),
+        reset_branching,
+        0.0,
+        1,
+        false;
+        previous_initial_probability=0.0,
+    )
+    @test reset.state_reset === true
+    @test reset.previous_branched === nothing
+    @test reset.initial_probability == 1.0
+    @test reset.branch_probability == 1.0
+    @test reset.branched === true
 end
 
 @testitem "Immediate semi-Markov branching tracks and caps residence" begin

@@ -14,6 +14,8 @@ branching process. With no previous state it uses the configured initial branch
 probability. An unbranched position branches with one minus its stay
 probability, while a branched position remains branched with its stay
 probability. Deterministic zero and one probabilities do not consume the RNG.
+The returned transition also records the current initial probability and
+whether a change from the preceding position reset the state before sampling.
 
 [`is_immediate_production_position`](@ref) applies the inclusive legacy basal
 window after converting its one-based bounds to zero-based positions. An

@@ -669,6 +669,48 @@ end
     ) == 3
 end
 
+@testitem "Immediate Markov state resets when initial probability changes" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    initial_probability_surface = "0 1 1 0 0 2 1 0 2 1"
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=initial_probability_surface,
+        immediate_unbranched_state_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=72,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :immediate_branch_count) == [0, 1]
+    parent_state = plant.status.bud_states[parent_bud_id]
+    @test only(parent_state.immediate_markov_states) === true
+    @test only(parent_state.immediate_markov_initial_probabilities) == 1.0
+    @test count(
+        node -> symbol(node) == :Axis,
+        traverse(topology.scene, identity),
+    ) == 2
+end
+
 @testitem "Immediate semi-Markov residence resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
     using MultiScaleTreeGraph
     using PlantSimEngine

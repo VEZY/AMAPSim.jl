@@ -49,6 +49,7 @@ mutable struct ApicalBudState{T<:Real}
     internode_count_within_cycle::Int
     internode_count_on_axis::Int
     immediate_markov_states::Vector{Union{Nothing,Bool}}
+    immediate_markov_initial_probabilities::Vector{Union{Nothing,Float64}}
     immediate_semimarkov_states::Vector{ImmediateSemiMarkovState}
     neoformed_zone_started::Bool
     neoformed_test_count::Int
@@ -216,6 +217,7 @@ function _build_apical_bud_state(
         0,
         0,
         Union{Nothing,Bool}[nothing for _ in parameters.lateral_productions],
+        Union{Nothing,Float64}[nothing for _ in parameters.lateral_productions],
         ImmediateSemiMarkovState[
             ImmediateSemiMarkovState() for _ in parameters.lateral_productions
         ],
@@ -367,6 +369,7 @@ function _plan_immediate_branches!(
             test_index_on_axis=state.test_count_on_axis,
         )
             state.immediate_markov_states[lateral_index] = nothing
+            state.immediate_markov_initial_probabilities[lateral_index] = nothing
             state.immediate_semimarkov_states[lateral_index] =
                 ImmediateSemiMarkovState()
         end
@@ -378,8 +381,12 @@ function _plan_immediate_branches!(
                 bearer_reference_age,
                 position,
                 state.immediate_markov_states[lateral_index],
+                previous_initial_probability=
+                    state.immediate_markov_initial_probabilities[lateral_index],
             )
             state.immediate_markov_states[lateral_index] = transition.branched
+            state.immediate_markov_initial_probabilities[lateral_index] =
+                transition.initial_probability
             transition.branched
         else
             next_state = advance_immediate_semimarkov_state(

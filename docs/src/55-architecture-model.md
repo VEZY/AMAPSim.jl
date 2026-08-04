@@ -80,8 +80,10 @@ The first lateral-production slice supports immediate Markov and semi-Markov
 branching on realized internodes. It applies the configured production window,
 advances one state per lateral-production type, and retains the semi-Markov
 residence stock between positions. Both state forms restart at the first test
-of the configured topology-counting unit. It computes the child vigor and
-rhythm once per whorl, samples ordered axillary slots, and creates each child as
+of the configured topology-counting unit; the Markov form also restarts when
+its positional initial-probability surface changes. It computes the child
+vigor and rhythm once per whorl, samples ordered axillary slots, and creates
+each child as
 `Axis → AnnualShoot → Bud` through PlantSimEngine. Child buds join the same
 plant-private registry and queue, with their first apical event scheduled at
 the sampled rhythm and legacy priority `parent + 11`. Floating apical-window

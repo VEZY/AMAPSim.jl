@@ -91,7 +91,12 @@ end
                "0 1 1 0 0 1 1 $value"
     end
 
-    function parameters(; two_zone=0.0)
+    function parameters(;
+        two_zone=0.0,
+        preformed_count=2.0,
+        preformed_shift=0.0,
+        neoformed_lag=2.0,
+    )
         overrides = Dict{Symbol,Float64}(
             :maximum_test_count => 2.0,
             :local_growth_rhythm => 1.0,
@@ -102,9 +107,16 @@ end
             :three_cycle_probability => 0.0,
             :four_cycle_probability => 0.0,
             :first_cycle_two_zone_probability => two_zone,
-            :first_cycle_preformed_test_count => 2.0,
+            :first_cycle_preformed_test_count => preformed_count,
             :first_cycle_preformed_elongation_probability => 1.0,
-            :first_cycle_preformed_distribution_shift => 0.0,
+            :first_cycle_preformed_distribution_shift => preformed_shift,
+            :first_cycle_secondary_preformed_test_count => 0.0,
+            :first_cycle_secondary_preformed_elongation_probability => 1.0,
+            :first_cycle_neoformed_distribution_shift => 0.0,
+            :first_cycle_neoformed_test_lag => neoformed_lag,
+            :first_cycle_neoformed_maximum_test_count => 0.0,
+            :first_cycle_neoformed_test_probability => 0.5,
+            :first_cycle_neoformed_elongation_probability => 0.5,
             :nondifferentiation_trial_count => 0.0,
             :nondifferentiation_probability => 0.5,
             :nondifferentiation_shift => 3.0,
@@ -452,11 +464,119 @@ end
     @test state.growth_unit_node_id == 0
 end
 
-@testitem "Unsupported neoformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin
-    using Random: rand
+@testitem "Neoformed apical events create the second cycle zone" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
     using PlantSimEngine
 
     parameters = BotanicalArchitectureFixtures.parameters(two_zone=1.0)
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters=parameters,
+        seed=7,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 2
+    @test getfield.(plant.status.event_trace, :zone_kind) ==
+          [:neoformed, :neoformed]
+    @test getfield.(plant.status.event_trace, :realized) == [true, true]
+    @test getfield.(plant.status.event_trace, :cycle_ended) == [false, true]
+    nodes = traverse(topology.scene, identity)
+    zones = filter(node -> symbol(node) == :Zone, nodes)
+    @test count(node -> node[:ZoneKind] == "neoformed", zones) == 1
+    @test count(node -> symbol(node) == :TestSite, nodes) == 3
+    @test count(node -> symbol(node) == :Internode, nodes) == 3
+    bud = only(node for node in nodes if symbol(node) == :Bud)
+    @test parent(parent(bud))[:ZoneKind] == "neoformed"
+end
+
+@testitem "Neoformed entry may end without a test site" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        two_zone=1.0,
+        neoformed_lag=0.0,
+    )
+    topology = build_initial_topology(parameters)
+    original_bud_parent = parent(topology.bud)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters=parameters,
+        seed=7,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test length(plant.status.event_trace) == 1
+    trace = only(plant.status.event_trace)
+    @test trace.zone_kind == :neoformed
+    @test trace.test_site_id === nothing
+    @test trace.internode_id === nothing
+    @test trace.cycle_ended === true
+    @test trace.growth_unit_ended === true
+    @test parent(topology.bud) === original_bud_parent
+    nodes = traverse(topology.scene, identity)
+    @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
+    @test count(node -> symbol(node) == :Zone, nodes) == 2
+    @test count(node -> symbol(node) == :TestSite, nodes) == 1
+    @test peek_event(plant.status.event_queue).time == 1.0
+end
+
+@testitem "Coordinated botanical growth keeps plant state private" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    first = build_initial_topology(parameters; plant_index=1)
+    second = add_initial_plant!(
+        first.scene,
+        parameters;
+        plant_index=2,
+        position=(1.0, 0.0, 0.0),
+    )
+    model = build_model(
+        [first, second];
+        development_increment=0.5,
+        parameters=parameters,
+        seed=100,
+        coordinate_plants=true,
+    )
+    plants = model_objects(model; scale=:Plant)
+    by_index = Dict(index(plant.status.node) => plant for plant in plants)
+
+    run!(model; outputs=:none)
+
+    scene_status = only(model_objects(model; scale=:Scene)).status
+    @test scene_status.coordinated_events == 2
+    @test getfield.(scene_status.coordination_trace, :plant_id) ==
+          [node_id(first.plant), node_id(second.plant)]
+    @test by_index[1].status.random_seed == UInt64(100)
+    @test by_index[2].status.random_seed == UInt64(101)
+    @test by_index[1].status.rng !== by_index[2].status.rng
+    @test by_index[1].status.event_queue !== by_index[2].status.event_queue
+    @test by_index[1].status.bud_states !== by_index[2].status.bud_states
+    @test length(by_index[1].status.event_trace) == 1
+    @test length(by_index[2].status.event_trace) == 1
+    @test all(plant.status.development_time == 0.5 for plant in plants)
+    @test count(node -> symbol(node) == :Internode, traverse(first.scene, identity)) == 4
+end
+
+@testitem "Invalid preformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin
+    using Random: rand
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=0.0,
+        preformed_shift=-1.0,
+    )
     topology = build_initial_topology()
     model = build_model(
         topology;
@@ -469,7 +589,7 @@ end
     before_event = peek_event(plant.status.event_queue)
     next_random = rand(copy(plant.status.rng))
 
-    @test_throws ArgumentError run!(model; outputs=:none)
+    @test_throws DomainError run!(model; outputs=:none)
     @test topology_signature(topology.scene) == before_signature
     @test peek_event(plant.status.event_queue).id == before_event.id
     @test isempty(plant.status.event_trace)

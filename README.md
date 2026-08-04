@@ -36,6 +36,7 @@ model = build_model(
 interpretation has not yet been selected. Multi-plant simulations can use
 `coordinate_plants=true` to process private plant queues in one global
 chronological order. The current apical slice grows pure-preformed cycles and
-rejects neoformation before mutation. Complete apical behavior, high-level
-plant generation, output writing, and Makie visualization remain subsequent
-implementation milestones.
+neoformed second zones, including unrealized and no-site entry outcomes.
+Complete apical mortality and dormancy behavior, high-level plant generation,
+output writing, and Makie visualization remain subsequent implementation
+milestones.

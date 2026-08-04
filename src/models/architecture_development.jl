@@ -41,6 +41,8 @@ mutable struct ApicalBudState{T<:Real}
     cycle_index::Int
     test_index_within_growth_unit::Int
     test_index_within_cycle::Int
+    neoformed_zone_started::Bool
+    neoformed_test_count::Int
     growth_unit_node_id::UInt64
     cycle_node_id::UInt64
     zone_node_id::UInt64
@@ -172,6 +174,8 @@ function _initialize_apical_bud_state(
         0,
         0,
         0,
+        false,
+        0,
         UInt64(0),
         UInt64(0),
         UInt64(0),
@@ -197,6 +201,8 @@ function _prepare_cycle!(state, rng, parameters)
         state.cycle_index = Base.Checked.checked_add(state.cycle_index, 1)
     end
     state.test_index_within_cycle = 0
+    state.neoformed_zone_started = false
+    state.neoformed_test_count = 0
     cycle = initialize_cycle(
         rng,
         parameters,
@@ -205,9 +211,6 @@ function _prepare_cycle!(state, rng, parameters)
         state.growth_unit_test_count;
         completed_test_count=state.test_index_within_growth_unit,
     )
-    cycle.has_neoformed_zone && throw(ArgumentError(
-        "neoformed apical cycles are not implemented yet",
-    ))
     cycle.preformed_internode_count >= 0 || throw(DomainError(
         cycle.preformed_internode_count,
         "negative preformed internode counts are not supported by the first apical slice",
@@ -221,20 +224,63 @@ function _plan_apical_test!(state, rng, parameters, event_time)
     starts_cycle = isnothing(state.cycle)
     starts_growth_unit = starts_cycle ?
                          _prepare_cycle!(state, rng, parameters) : false
-    state.test_index_within_growth_unit = Base.Checked.checked_add(
-        state.test_index_within_growth_unit,
-        1,
-    )
-    state.test_index_within_cycle = Base.Checked.checked_add(
-        state.test_index_within_cycle,
-        1,
-    )
     cycle = state.cycle::CycleInitialization
-    realized = state.test_index_within_cycle <= cycle.preformed_internode_count
-    cycle_ended = iszero(cycle.preformed_internode_count) ||
-                  state.test_index_within_cycle >= cycle.preformed_internode_count
-    growth_unit_ended = state.test_index_within_growth_unit >=
-                        state.growth_unit_test_count ||
+    in_neoformed_zone = cycle.has_neoformed_zone && (
+        state.neoformed_zone_started ||
+        state.test_index_within_cycle >= cycle.preformed_internode_count
+    )
+    starts_neoformed_zone = false
+    creates_test_site = true
+    zone_kind = in_neoformed_zone ? :neoformed : :preformed
+    zone_test_index = 0
+    realized = false
+    cycle_ended = false
+
+    if in_neoformed_zone
+        neoformed = sample_neoformed_test(
+            rng,
+            cycle;
+            zone_started=state.neoformed_zone_started,
+            completed_test_count=state.neoformed_test_count,
+        )
+        starts_neoformed_zone = neoformed.started_zone
+        creates_test_site = neoformed.created_test_site
+        realized = neoformed.realized_internode
+        cycle_ended = neoformed.ended_cycle
+        state.neoformed_zone_started |= neoformed.started_zone
+        if creates_test_site
+            state.test_index_within_growth_unit = Base.Checked.checked_add(
+                state.test_index_within_growth_unit,
+                1,
+            )
+            state.test_index_within_cycle = Base.Checked.checked_add(
+                state.test_index_within_cycle,
+                1,
+            )
+            state.neoformed_test_count = neoformed.test_index
+            zone_test_index = neoformed.test_index
+        end
+    else
+        state.test_index_within_growth_unit = Base.Checked.checked_add(
+            state.test_index_within_growth_unit,
+            1,
+        )
+        state.test_index_within_cycle = Base.Checked.checked_add(
+            state.test_index_within_cycle,
+            1,
+        )
+        zone_test_index = state.test_index_within_cycle
+        realized = state.test_index_within_cycle <= cycle.preformed_internode_count
+        cycle_ended = !cycle.has_neoformed_zone && (
+            iszero(cycle.preformed_internode_count) ||
+            state.test_index_within_cycle >= cycle.preformed_internode_count
+        )
+    end
+
+    growth_unit_ended = (
+        creates_test_site &&
+        state.test_index_within_growth_unit >= state.growth_unit_test_count
+    ) ||
                         (cycle_ended && state.cycle_index >= state.planned_cycle_count)
 
     next_interval = state.time_per_test
@@ -262,6 +308,10 @@ function _plan_apical_test!(state, rng, parameters, event_time)
         reference_age,
         starts_growth_unit,
         starts_cycle,
+        starts_neoformed_zone,
+        creates_test_site,
+        zone_kind,
+        zone_test_index,
         realized,
         cycle_ended,
         growth_unit_ended,
@@ -308,7 +358,7 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         node
     end
 
-    cycle_node, zone_node = if plan.starts_cycle
+    cycle_node, preformed_or_active_zone = if plan.starts_cycle
         new_cycle = _add_hierarchy_node!(
             growth_unit_node,
             context,
@@ -336,21 +386,38 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         (cycle, zone)
     end
 
-    test_site = _add_hierarchy_node!(
-        zone_node,
-        context,
-        symbols.test_site,
-        scales.test_site;
-        index=state.test_index_within_cycle,
-        attributes=(
-            TestSiteIndex=state.test_index_within_cycle,
-            GrowthUnitTestIndex=state.test_index_within_growth_unit,
-            RealizedInternode=plan.realized,
-            BranchingState="undifferentiated",
-            BirthTime=event.time,
-        ),
-    )
-    internode = if plan.realized
+    zone_node = if plan.starts_neoformed_zone
+        _add_hierarchy_node!(
+            cycle_node,
+            context,
+            symbols.zone,
+            scales.zone;
+            index=2,
+            attributes=(ZoneIndex=2, ZoneKind="neoformed"),
+        )
+    else
+        preformed_or_active_zone
+    end
+
+    test_site = if plan.creates_test_site
+        _add_hierarchy_node!(
+            zone_node,
+            context,
+            symbols.test_site,
+            scales.test_site;
+            index=plan.zone_test_index,
+            attributes=(
+                TestSiteIndex=plan.zone_test_index,
+                GrowthUnitTestIndex=state.test_index_within_growth_unit,
+                RealizedInternode=plan.realized,
+                BranchingState="undifferentiated",
+                BirthTime=event.time,
+            ),
+        )
+    else
+        nothing
+    end
+    internode = if plan.realized && !isnothing(test_site)
         reference_age = plan.reference_age
         length = valueat(status.amapsim_parameters.axis.geometry.initial_organ_length, reference_age)
         width = valueat(status.amapsim_parameters.axis.geometry.initial_organ_diameter, reference_age)
@@ -370,14 +437,16 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         nothing
     end
 
-    PlantSimEngine.reparent_object!(
-        PlantSimEngine.runtime_model(context),
-        _checked_node_id(event.bud_id),
-        node_id(test_site),
-    )
-    MultiScaleTreeGraph.reparent!(bud_node, test_site)
+    if !isnothing(test_site)
+        PlantSimEngine.reparent_object!(
+            PlantSimEngine.runtime_model(context),
+            _checked_node_id(event.bud_id),
+            node_id(test_site),
+        )
+        MultiScaleTreeGraph.reparent!(bud_node, test_site)
+    end
     bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
-    PlantGeom.bump_scene_version!(test_site)
+    PlantGeom.bump_scene_version!(isnothing(test_site) ? cycle_node : test_site)
     return (; growth_unit_node, cycle_node, zone_node, test_site, internode)
 end
 
@@ -462,8 +531,10 @@ function _process_apical_growth_event!(
             bud_id=event.bud_id,
             growth_unit_index=candidate_state.growth_unit_index,
             cycle_index=Int(nodes.cycle_node[:CycleIndex]),
-            test_site_id=node_id(nodes.test_site),
-            growth_unit_test_index=nodes.test_site[:GrowthUnitTestIndex],
+            zone_kind=plan.zone_kind,
+            test_site_id=isnothing(nodes.test_site) ? nothing : node_id(nodes.test_site),
+            growth_unit_test_index=isnothing(nodes.test_site) ?
+                                   nothing : nodes.test_site[:GrowthUnitTestIndex],
             realized=plan.realized,
             growth_unit_ended=plan.growth_unit_ended,
             cycle_ended=plan.cycle_ended,

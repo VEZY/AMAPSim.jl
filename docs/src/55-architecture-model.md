@@ -48,11 +48,14 @@ internodes through PlantGeom, and reparents the same stable bud node to the new
 test site. The initial seed hierarchy remains the collar/truncation container;
 the first event creates the first simulated growth unit.
 
-The current vertical slice supports deterministic and stochastic preformed
-cycles. It advances tests and pure-preformed cycles, closes growth units,
-updates vigor, schedules continuation, and records one normalized trace row per
-processed event. Neoformed cycles and negative realized preformation counts are
-rejected before graph mutation until their dedicated event logic is complete.
+The current vertical slice supports deterministic and stochastic preformed and
+neoformed cycles. It advances tests, creates the second zone on successful
+neoformation entry, represents unrealized tests without an internode, closes
+cycles and growth units, updates vigor, schedules continuation, and records one
+normalized trace row per processed event. The reference entry case that ends a
+neoformed cycle without creating a test site is represented explicitly and
+leaves the bud on its preceding site. Invalid negative realized preformation
+counts are rejected before graph mutation.
 
 A scalar seed creates independent plant streams by adding `plant_index - 1`.
 A function or dictionary supplies explicit per-plant seeds instead. The seed,
@@ -101,5 +104,5 @@ Unknown event kinds are rejected transactionally. Dynamic lifecycle regression
 tests verify that organs created through PlantGeom join later PlantSimEngine
 applications in the same outer step and that registry removal is mirrored in
 the MTG. The apical regression additionally verifies hierarchy creation, bud
-reparenting, continuation scheduling, trace output, and pre-mutation rejection
-of unsupported neoformation.
+reparenting, continuation scheduling, trace output, the neoformed no-site
+entry path, and private botanical state under coordinated multi-plant growth.

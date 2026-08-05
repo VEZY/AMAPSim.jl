@@ -3,9 +3,9 @@
 AMAPSim.jl is a Julia implementation of the AMAPSim plant architecture model,
 built around PlantSimEngine, MultiScaleTreeGraph, and PlantGeom.
 
-The package is under active implementation. The current API reads and validates
+The package is under active implementation. Its current API reads and validates
 version-2 AMAPSim parameter files while preserving their legacy positional
-indices and source values:
+indices, source values, and file hash:
 
 ```julia
 using AMAPSim
@@ -19,10 +19,14 @@ Parameter curves use explicit previous-step or linear interpolation with flat
 endpoint behavior. The complete positional mapping is available through
 `legacy_parameter_schema()`.
 
-The initial multiscale topology and first unbranched PlantSimEngine growth path
-are also available for integration work:
+The implemented simulation path covers preformed and neoformed apical growth,
+apical mortality and axis limits, and immediate, delayed, cycle-delayed,
+traumatic, and reiterative branching for the corresponding legacy modes. A
+simulation is composed and run through PlantSimEngine:
 
 ```julia
+using PlantSimEngine: run!
+
 topology = build_initial_topology(parameters)
 model = build_model(
     topology;
@@ -30,13 +34,27 @@ model = build_model(
     parameters=parameters,
     seed=42,
 )
+run!(model; steps=10, outputs=:none)
 ```
 
 `development_increment` is deliberately required. Its physical time or unit
 interpretation has not yet been selected. Multi-plant simulations can use
 `coordinate_plants=true` to process private plant queues in one global
-chronological order. The current apical slice grows pure-preformed cycles and
-neoformed second zones, including unrealized and no-site entry outcomes.
-Complete apical mortality and dormancy behavior, high-level plant generation,
-output writing, and Makie visualization remain subsequent implementation
-milestones.
+chronological order. A PlantGeom reconstruction bridge builds tapered internode
+geometry, and the supported MTG output preserves structural, state,
+provenance, and geometry attributes:
+
+```julia
+build_geometry!(topology)
+plant_path = write_plant("plant.mtg", topology)
+write_run_manifest("run.toml", model; outputs=(plant_path,))
+```
+
+Load a Makie backend such as CairoMakie to activate the optional
+`visualize(topology)` extension. Makie is not a core dependency.
+
+The high-level `generate_plant(...; stage=...)` workflow and CLI are deferred
+until the public meaning of time and stage is selected. Live dormancy and
+pruning, spatial sympody, bending, and OPF or OPS+OPF output also remain under
+implementation. See the documentation for the current workflow and the exact
+unsupported-feature boundary.

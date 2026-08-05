@@ -9,11 +9,12 @@ individual growing buds. It is being implemented on PlantSimEngine,
 MultiScaleTreeGraph, and PlantGeom while retaining a tested compatibility
 boundary with the historical AMAPSim simulator.
 
-The current implementation provides the parameter layer, explicit legacy
-interpolation semantics, a complete version-2 `.fpa` parser, standard
-stochastic laws with explicit random streams, a stable bud-event queue, the
-multiscale topology and PlantSimEngine lifecycle contract, and the first pure
-apical-development kernels.
+The current implementation provides the complete version-2 `.fpa` parameter
+layer, explicit legacy interpolation and stochastic laws, stable per-plant
+event queues, a multiscale topology and PlantSimEngine lifecycle contract,
+live apical growth and source-activated branching modes, PlantGeom geometry
+reconstruction, deterministic table and manifest outputs, MTG round trips, and
+optional Makie visualization.
 
 ```@example overview
 using AMAPSim
@@ -27,11 +28,15 @@ curve = ParameterCurve(
 valueat(curve, 7)
 ```
 
-See [Parameters and legacy files](@ref parameters) for the file API and exact
-normalization rules, [Sampling and bud events](@ref stochastic-events) for the
-stochastic and scheduling contracts,
+Start with [Getting started](@ref getting-started) for the shortest current
+library workflow. See [Parameters and legacy files](@ref parameters) for the
+file API and exact normalization rules, [Sampling and bud events](@ref
+stochastic-events) for the stochastic and scheduling contracts,
 [Apical development kernels](@ref development-kernels) for the first botanical
 equations, [Geometry kernels](@ref geometry-kernels) for organ dimensions, and
 [Architecture topology](@ref topology) for the initial MTG schema. The
 [PlantSimEngine architecture model](@ref architecture-model) describes
-per-plant state and composition.
+per-plant state and composition. [Plant input and output](@ref
+plant-input-output) documents supported exports, while [Supported and deferred
+features](@ref supported-and-deferred) defines the current compatibility
+boundary.

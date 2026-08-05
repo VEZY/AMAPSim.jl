@@ -1,4 +1,4 @@
-# Plant input and output
+# [Plant input and output](@id plant-input-output)
 
 AMAPSim uses MTG with explicit structural, state, provenance, and geometry
 attributes as its first supported architectural output. MultiScaleTreeGraph

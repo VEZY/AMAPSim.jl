@@ -1,0 +1,51 @@
+# [Supported and deferred features](@id supported-and-deferred)
+
+AMAPSim is being implemented in independently testable slices. The table below
+is the public compatibility boundary for the current development version. A
+pure helper being available does not mean that its complete live architecture
+effect is supported.
+
+| Area | Current support | Boundary still to validate or implement |
+| --- | --- | --- |
+| Parameters | Complete version-2 `.fpa` positional parser, validation, canonical writer, provenance, and legacy index lookup | Other historical parameter versions and lossless preservation of comments or formatting |
+| Scheduling | Stable per-plant event queues, legacy priority ordering, cancellation, rescheduling, and coordinated multi-plant ordering | Public calendar, thermal-time, or stage semantics |
+| Apical development | Preformed and neoformed cycles, unrealized tests, growth-unit and axis limits, vigor changes, and complete apical mortality test stacks | Live whole-growth-unit and per-test dormancy timing |
+| Branching | Immediate, ordinary delayed, cycle-delayed, traumatic, and reiterative paths for source-activated Markov and semi-Markov modes | Promoted reference-fixture parity for every combination |
+| Pruning | Pure progressive-pruning action sampler | Event scheduling, topology removal, lifecycle cleanup, and output parity |
+| Geometry | Live dimensions and maturing insertion attributes, phyllotaxy, planar sympody, tapered PlantGeom reconstruction, and bearer-tip placement | Spatial sympody, bending, remaining insertion modes, and reference-geometry comparisons |
+| Visualization | Optional Makie extension delegating to PlantGeom | Interactive documentation example and validated presentation defaults |
+| Architecture files | Atomic MTG read/write with structural, state, provenance, and reconstruction attributes | A selected and tested OPF or OPS+OPF dialect |
+| Tables and provenance | Deterministic event, node snapshot, plant summary, and TOML run-manifest APIs | Concrete CSV, Arrow, or database serializers, which intentionally remain downstream choices |
+| Convenience API | Explicit parameter, topology, model, geometry, and output functions | `generate_plant(...; stage=...)` after the time decision |
+| Application | Library components only | Optional CLI that delegates to the future high-level generation API |
+| Reference validation | Hermetic unit and integration tests plus an opt-in legacy-capture testbed | Reviewed fixture promotion, exact event comparisons where possible, ensemble equivalence, and holdout cases |
+
+## Time and stage are deliberately unresolved
+
+The initial topology stores an integer `stage` request attribute, and the live
+model records an internal `development_time` driven by an explicit
+`development_increment`. Neither is currently advertised as a calendar or
+thermal duration, nor as the argument of a public stage-driven generator. Run
+manifests label the internal values as provenance for this reason.
+
+The future high-level Julia API and CLI must share one explicit advancement
+contract. Until that decision is made, counting PlantSimEngine steps or
+comparing the internal scheduler clock to a requested stage would create an
+unsupported semantic shortcut.
+
+## Output formats
+
+MTG is the supported architectural interchange format. It retains AMAPSim's
+botanical hierarchy and the attributes needed to reconstruct the currently
+validated PlantGeom representation. OPF and OPS+OPF remain gated on a precise
+dialect, organ-prototype policy, and reference cases. AMAPSim rejects those
+extensions instead of producing a misleading file.
+
+## Documentation renderer
+
+The maintained documentation uses Documenter HTML. Bonito is a candidate
+documentation-only renderer for future interactive plant examples, but it is
+not in AMAPSim's main project or weak dependencies. It will only be added to
+`docs/Project.toml` after its dependency requirements are compatible with the
+tested documentation environment and both static export and non-WebGL
+fallbacks are covered in CI.

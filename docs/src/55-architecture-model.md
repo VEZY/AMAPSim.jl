@@ -1,6 +1,6 @@
 # [PlantSimEngine architecture model](@id architecture-model)
 
-[`ArchitectureDevelopment`](@ref) is the first PlantSimEngine model contract for
+[`ArchitectureDevelopment`](@ref) is the PlantSimEngine model contract for
 AMAPSim. The ordinary uncoupled path runs once per `Plant` object and owns no
 mutable simulation state. Each plant status instead contains:
 
@@ -76,7 +76,7 @@ A function or dictionary supplies explicit per-plant seeds instead. The seed,
 RNG state, queues, and bud states remain private to each plant even when a
 scene-level coordinator is used.
 
-The first lateral-production slice supports immediate Markov and semi-Markov
+Immediate lateral production supports Markov and semi-Markov
 branching on realized internodes. It applies the configured production window,
 advances one state per lateral-production type, and retains the semi-Markov
 residence stock between positions. Both state forms restart at the first test
@@ -91,7 +91,7 @@ cleanup removes immediate branches that have moved beyond the configured tip
 distance, recursively unregisters their PlantSimEngine objects, cancels pending
 bud events, and removes their bud states.
 
-The first delayed slice runs the three-state Markov process when a growth unit
+Ordinary delayed production runs the three-state Markov process when a growth unit
 ends. It scans realized bearer sites in the configured basal or apical order,
 does not overwrite sites that already produced an immediate branch, applies
 the delayed type-specific vigor and rhythm laws, and creates and schedules the
@@ -99,7 +99,15 @@ resulting child whorls through the same PlantSimEngine lifecycle. Delayed
 semi-Markov uses the same scan and carries its state-specific residence stock
 between positions within that scan. Only its final categorical state persists
 to a later growth unit, matching the local stock used by the reference.
-Cycle-delayed, traumatic, and reiterative modes remain.
+
+The corresponding source-activated paths also cover cycle-delayed, traumatic,
+and reiterative production. Every created child uses the same lifecycle,
+private queue, and event-priority contract. Reiteration additionally persists
+the source order needed by later geometry and pruning work. These modes are
+tested as architecture behavior, but reference-fixture parity remains a
+separate validation milestone. Live dormancy and progressive pruning are not
+yet scheduled by this model; their pure sampling laws do not imply the missing
+topology behavior.
 
 Several plants can share the same scene while retaining independent queues and
 increments:

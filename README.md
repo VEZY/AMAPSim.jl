@@ -19,10 +19,11 @@ Parameter curves use explicit previous-step or linear interpolation with flat
 endpoint behavior. The complete positional mapping is available through
 `legacy_parameter_schema()`.
 
-The implemented simulation path covers preformed and neoformed apical growth,
-apical mortality and axis limits, and immediate, delayed, cycle-delayed,
-traumatic, and reiterative branching for the corresponding legacy modes. A
-simulation is composed and run through PlantSimEngine:
+The implemented simulation path covers initial proleptic dormancy, preformed
+and neoformed apical growth, apical mortality and axis limits, and immediate,
+delayed, cycle-delayed, traumatic, and reiterative branching for the
+corresponding legacy modes. A simulation is composed and run through
+PlantSimEngine:
 
 ```julia
 using PlantSimEngine: run!
@@ -54,7 +55,7 @@ Load a Makie backend such as CairoMakie to activate the optional
 `visualize(topology)` extension. Makie is not a core dependency.
 
 The high-level `generate_plant(...; stage=...)` workflow and CLI are deferred
-until the public meaning of time and stage is selected. Live dormancy and
-spatial sympody, bending, and OPF or OPS+OPF output also remain under
-implementation. See the documentation for the current workflow and the exact
-unsupported-feature boundary.
+until the public meaning of time and stage is selected. Spatial sympody,
+bending, and OPF or OPS+OPF output also remain under implementation. See the
+documentation for the current workflow and the exact unsupported-feature
+boundary.

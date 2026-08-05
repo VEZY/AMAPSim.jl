@@ -9,7 +9,7 @@ effect is supported.
 | --- | --- | --- |
 | Parameters | Complete version-2 `.fpa` positional parser, validation, canonical writer, provenance, and legacy index lookup | Other historical parameter versions and lossless preservation of comments or formatting |
 | Scheduling | Stable per-plant event queues, legacy priority ordering, cancellation, rescheduling, and coordinated multi-plant ordering | Public calendar, thermal-time, or stage semantics |
-| Apical development | Preformed and neoformed cycles, unrealized tests, growth-unit and axis limits, vigor changes, and complete apical mortality test stacks | Live whole-growth-unit and per-test dormancy timing |
+| Apical development | Source-timed initial proleptic dormancy, including whole-growth-unit and aggregate or incremental per-test delays, dormancy aging, fatal dormancy, preformed and neoformed cycles, unrealized tests, growth-unit and axis limits, vigor changes, and complete apical mortality test stacks | Promoted reference-fixture parity for dormancy and apical event sequences |
 | Branching | Immediate, ordinary delayed, cycle-delayed, traumatic, and reiterative paths for source-activated Markov and semi-Markov modes | Promoted reference-fixture parity for every combination |
 | Pruning | Source-timed total and progressive events, terminal growth-unit and borne-branch removal, whole-axis removal, lifecycle cleanup, and trace output | Promoted reference-output parity and optional external pruning plugins |
 | Geometry | Live dimensions and maturing insertion attributes, phyllotaxy, planar sympody, tapered PlantGeom reconstruction, and bearer-tip placement | Spatial sympody, bending, remaining insertion modes, and reference-geometry comparisons |

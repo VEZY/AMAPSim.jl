@@ -12,8 +12,9 @@ and this project adheres to [Semantic Versioning].
 - Complete reader, validator, provenance model, and canonical writer for
   version-2 AMAPSim `.fpa` parameter files.
 - Explicit stochastic kernels and stable per-plant bud event queues.
-- PlantSimEngine-backed apical development, mortality, all source-activated
-  lateral-production modes, reiteration order, and natural pruning.
+- PlantSimEngine-backed initial proleptic dormancy, apical development,
+  mortality, all source-activated lateral-production modes, reiteration order,
+  and natural pruning.
 - Dynamic MultiScaleTreeGraph topology with PlantSimEngine lifecycle
   synchronization and coordinated multi-plant event ordering.
 - PlantGeom reconstruction for implemented internode dimensions, phyllotaxy,
@@ -27,9 +28,9 @@ and this project adheres to [Semantic Versioning].
 
 ### Development status
 
-- This is an unreleased implementation. Live dormancy scheduling, reference
-  geometry comparisons, spatial sympody, bending, and validation against
-  promoted legacy fixtures remain incomplete.
+- This is an unreleased implementation. Reference geometry comparisons,
+  spatial sympody, bending, and validation against promoted legacy fixtures
+  remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
 - MTG is the supported architectural interchange format. OPF or OPS+OPF output

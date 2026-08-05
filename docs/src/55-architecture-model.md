@@ -85,8 +85,9 @@ its positional initial-probability surface changes. It computes the child
 vigor and rhythm once per whorl, samples ordered axillary slots, and creates
 each child as
 `Axis → AnnualShoot → Bud` through PlantSimEngine. Child buds join the same
-plant-private registry and queue, with their first apical event scheduled at
-the sampled rhythm and legacy priority `parent + 11`. Floating apical-window
+plant-private registry and queue, with their first development event scheduled
+at the sampled rhythm and legacy priority `parent + 11`. That event evaluates
+initial dormancy before any apical topology is created. Floating apical-window
 cleanup removes immediate branches that have moved beyond the configured tip
 distance, recursively unregisters their PlantSimEngine objects, cancels pending
 bud events, and removes their bud states.
@@ -105,8 +106,13 @@ and reiterative production. Every created child uses the same lifecycle,
 private queue, and event-priority contract. Reiteration additionally persists
 the source order needed by later geometry and pruning work. These modes are
 tested as architecture behavior, but reference-fixture parity remains a
-separate validation milestone. Live dormancy is not yet scheduled by this
-model; its pure sampling law does not imply the missing timing behavior.
+separate validation milestone. Each root or lateral bud first enters the
+source's initial proleptic-dormancy process. Whole-growth-unit sleeps use the
+legacy absolute delay, non-aging test sleeps are aggregated when the source
+does so, and all other test sleeps remain separate queue events so vigor can
+change at growth-unit timing boundaries. A sleeping bud is marked `"dormant"`
+without creating apical topology; it returns to `"active"` when growth starts,
+or ends its unsprouted axis if the fatal law is selected.
 
 When an axis dies or reaches its configured limit, the model now schedules the
 source-defined total or progressive pruning process on the same private queue.

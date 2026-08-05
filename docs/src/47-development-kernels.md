@@ -108,6 +108,15 @@ delay branches. [`InitialDormancy`](@ref) reports both delays, the immediate
 death flag, and whether physiological age progresses during the growth-unit
 delay.
 
+The architecture model evaluates this law at each root or lateral bud's first
+scheduled event. A positive growth-unit delay schedules one later wake event;
+when aging is enabled, the vigor automaton advances once per sleeping growth
+unit as in the source. Test delays are aggregated only for the non-aging,
+no-growth-unit-sleep path used by `initProlepticSleep()`. Otherwise they remain
+one queue event per test, preserving chronological interleaving and allowing
+vigor and test timing to change at growth-unit boundaries. Fatal dormancy marks
+the bud and its unsprouted axis dead and leaves no continuation event.
+
 The signed `test_dormancy_trial_count` is intentionally retained by the
 version-2 parser because its sign selects the stochastic law. The C++ negative
 branch adds its lag once inside `binodec` and once again afterward; the

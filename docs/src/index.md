@@ -38,8 +38,9 @@ equations, [Geometry kernels](@ref geometry-kernels) for organ dimensions, and
 [Architecture topology](@ref topology) for the initial MTG schema. The
 [PlantSimEngine architecture model](@ref architecture-model) describes
 per-plant state and composition. [Plant input and output](@ref
-plant-input-output) documents supported exports, while [Supported and deferred
-features](@ref supported-and-deferred) defines the current compatibility
-boundary. [Developer architecture](@ref developer-architecture) and
-[Contributing](@ref contributing) document the implementation and development
-workflow.
+plant-input-output) documents supported exports, while [Validation and
+reference evidence](@ref validation) explains the exact test and fixture
+boundaries. [Supported and deferred features](@ref supported-and-deferred)
+defines the current compatibility boundary. [Developer architecture](@ref
+developer-architecture) and [Contributing](@ref contributing) document the
+implementation and development workflow.

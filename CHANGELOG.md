@@ -7,7 +7,35 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
-- Initial release
+### Added
+
+- Complete reader, validator, provenance model, and canonical writer for
+  version-2 AMAPSim `.fpa` parameter files.
+- Explicit stochastic kernels and stable per-plant bud event queues.
+- PlantSimEngine-backed apical development, mortality, all source-activated
+  lateral-production modes, reiteration order, and natural pruning.
+- Dynamic MultiScaleTreeGraph topology with PlantSimEngine lifecycle
+  synchronization and coordinated multi-plant event ordering.
+- PlantGeom reconstruction for implemented internode dimensions, phyllotaxy,
+  branch insertion, and planar sympodial orientation.
+- MTG input and output, Tables-compatible event and structural results, and
+  deterministic TOML run manifests.
+- Optional Makie visualization through a package extension, with an isolated
+  headless CairoMakie test environment.
+- Hermetic package tests and an opt-in, provenance-preserving legacy reference
+  capture testbed.
+
+### Development status
+
+- This is an unreleased implementation. Live dormancy scheduling, reference
+  geometry comparisons, spatial sympody, bending, and validation against
+  promoted legacy fixtures remain incomplete.
+- The high-level stage-based generation API and separate CLI are deferred until
+  the public Time and stage semantics are selected.
+- MTG is the supported architectural interchange format. OPF or OPS+OPF output
+  remains deferred until a precise dialect and reference fixtures are selected.
+- Documentation currently uses Documenter HTML. Bonito remains isolated from
+  the package and deferred until its HTTP dependency gate is resolved.
 
 <!-- Links -->
 
@@ -16,4 +44,4 @@ and this project adheres to [Semantic Versioning].
 
 <!-- Versions -->
 
-[unreleased]: https://github.com/VEZY/AMAPSim.jl/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/VEZY/AMAPSim.jl/commits/main

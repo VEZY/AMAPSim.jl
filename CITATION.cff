@@ -1,10 +1,52 @@
-# Go to https://citation-file-format.github.io/cff-initializer-javascript/#/ to finish this
 cff-version: 1.2.0
 title: AMAPSim.jl
 message: >-
-  If you use this software, please cite it using the
-  metadata from this file.
+  If you use AMAPSim.jl, please cite the software using this metadata and the
+  original AMAPSim model article listed in the references.
 type: software
 authors:
-  - given-names: Rémi Vezy
+  - family-names: Vezy
+    given-names: Rémi
     email: VEZY@users.noreply.github.com
+abstract: >-
+  AMAPSim.jl is a Julia implementation of the AMAPSim stochastic plant
+  architecture model. It uses PlantSimEngine for model execution,
+  MultiScaleTreeGraph for multiscale topology, PlantGeom for procedural plant
+  geometry, and an optional Makie extension for visualization.
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/VEZY/AMAPSim.jl
+url: https://github.com/VEZY/AMAPSim.jl
+keywords:
+  - functional-structural plant model
+  - plant architecture
+  - stochastic simulation
+  - cellular automaton
+  - Julia
+references:
+  - type: article
+    authors:
+      - family-names: Barczi
+        given-names: Jean-François
+      - family-names: Rey
+        given-names: Hervé
+      - family-names: Caraglio
+        given-names: Yves
+      - family-names: de Reffye
+        given-names: Philippe
+      - family-names: Barthélémy
+        given-names: Daniel
+      - family-names: Dong
+        given-names: Qiao Xue
+      - family-names: Fourcaud
+        given-names: Thierry
+    title: >-
+      AmapSim: A Structural Whole-plant Simulator Based on Botanical Knowledge
+      and Designed to Host External Functional Models
+    journal: Annals of Botany
+    year: 2008
+    volume: 101
+    issue: 8
+    start: 1125
+    end: 1138
+    doi: 10.1093/aob/mcm194

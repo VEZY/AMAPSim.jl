@@ -85,8 +85,8 @@ write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
 
 Passing `parameters` enables the currently supported mechanical bending and
-insertion-mode-1 randomness. It stores each realized radian rotation as
-`GravityBendingAngle`, the shared axis draw as `GeometryRandomDraw`, and the
+insertion modes 1 and 3. It stores each realized radian rotation as
+`GravityBendingAngle`, any shared axis draw as `GeometryRandomDraw`, and the
 realized insertion values on the first lateral internode. A later
 `build_geometry!(topology)` call reconstructs the same frames from MTG
 attributes alone.

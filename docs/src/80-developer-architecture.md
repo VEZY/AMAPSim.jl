@@ -71,8 +71,8 @@ auditable output without inventing additional MTG scales.
 Botanical development and reconstruction use separate random streams. The
 plant RNG owns vigor, cycle, mortality, branching, and pruning draws. Geometry
 reconstruction accepts its own RNG for sympodial direction choices and the
-lateral-axis Young-modulus draw, and persists sampled attributes so rebuilding
-is idempotent.
+shared insertion-mode-1 axis draw, and persists sampled attributes so
+rebuilding is idempotent.
 
 Deterministic probability branches must not consume a draw. The standard mode
 targets law and ensemble equivalence; exact same-seed compatibility would
@@ -90,10 +90,11 @@ Only source behavior supported by tests belongs in this bridge. The planar,
 current-local-frame, and fixed-world-axis sympodial branches are pinned, as are
 sequential mechanical bending, terminal straightening, the one-internode
 shortcut, and ended-axis theoretical geometry projection. The realized bending
-angles are copied through preallocated reconstruction slots so concurrent
-PlantGeom work cannot lose results. Remaining insertion modes and geometric
-randomization stay gated on reference geometry because their legacy frame and
-random-direction conventions are not yet sufficiently pinned.
+angles and mode-one randomized insertion values are copied through dedicated
+per-internode result cells and ordered source references so concurrent
+PlantGeom work cannot lose results. Insertion modes 2 through 8 stay gated on
+reference geometry because their legacy frame and random-direction conventions
+are not yet sufficiently pinned.
 
 ## Output boundary
 

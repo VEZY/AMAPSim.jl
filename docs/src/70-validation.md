@@ -8,7 +8,7 @@ to compatibility claims.
 
 | Layer | Current local result | What it establishes |
 | --- | --- | --- |
-| Core package | 1,110 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; two unfiltered runs exceeded the fixed reporting window and are not counted as results |
+| Core package | 1,128 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; two unfiltered runs exceeded the fixed reporting window and are not counted as results |
 | CairoMakie extension | 5 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, and geometry keyword forwarding |
 | Legacy harness support code | 17 Python 3.11 tests pass | Case validation, output validation, raw comparison, MTG summary, and structural-comparison behavior without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |

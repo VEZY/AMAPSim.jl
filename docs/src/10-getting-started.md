@@ -84,10 +84,12 @@ plant_path = write_plant("plant.mtg", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
 
-Passing `parameters` enables the currently supported mechanical bending laws
-and stores each realized radian rotation as `GravityBendingAngle`. A later
-`build_geometry!(topology)` call can reconstruct the same bent frames from the
-MTG attributes alone.
+Passing `parameters` enables the currently supported mechanical bending and
+insertion-mode-1 randomness. It stores each realized radian rotation as
+`GravityBendingAngle`, the shared axis draw as `GeometryRandomDraw`, and the
+realized insertion values on the first lateral internode. A later
+`build_geometry!(topology)` call reconstructs the same frames from MTG
+attributes alone.
 
 `write_plant` publishes atomically and refuses accidental overwrite. The run
 manifest records parameter, RNG, plant-state, and output provenance without a

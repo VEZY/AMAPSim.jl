@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning].
 - Parameter-aware sequential mechanical bending during PlantGeom
   reconstruction, with persisted internode rotations and repeatable lateral
   Young-modulus draws for parameter-free MTG reconstruction.
+- Source insertion-mode-1 geometric randomization, with one persisted axis draw
+  shared by insertion angle, phyllotaxy, and the lateral Young-modulus
+  multiplier, plus deterministic parameter-free reconstruction.
 - Source-ordered ended-axis geometry projection against the internal output
   clock, refreshing dimension and terminal-straightening attributes without
   adding botanical events or choosing public Time and stage semantics.
@@ -40,8 +43,8 @@ and this project adheres to [Semantic Versioning].
 ### Development status
 
 - This is an unreleased implementation. Reference geometry comparisons,
-  remaining insertion modes and geometric randomness, and validation against
-  promoted legacy fixtures remain incomplete.
+  insertion modes 2 through 8, and validation against promoted legacy fixtures
+  remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
 - MTG is the supported architectural interchange format. OPF or OPS+OPF output

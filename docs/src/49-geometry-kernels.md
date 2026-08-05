@@ -67,11 +67,12 @@ nature-2 axis with one internode instead uses the signed `rgflexion` shortcut.
 
 The realized radian rotation is stored as `GravityBendingAngle` on the source
 internode. A later parameter-free reconstruction consumes that attribute and
-therefore reproduces the bent frames without needing the `.fpa` file. Lateral
-axes also persist `BendingRandomDraw`, which makes the source Young-modulus
-multiplier repeatable without consuming the bud-development RNG. Tests cover
-the pure laws, their sequential live composition, source-angle persistence,
-and parameter-free reconstruction.
+therefore reproduces the bent frames without needing the `.fpa` file. In
+insertion mode 1, lateral axes also persist the shared `GeometryRandomDraw`.
+The same draw controls insertion angle, phyllotaxy, and the source
+Young-modulus multiplier without consuming the bud-development RNG. Tests
+cover the pure laws, their sequential live composition, source-angle
+persistence, and parameter-free reconstruction.
 
 [`projected_axis_test_count`](@ref) reproduces the source's ended-axis geometry
 horizon without defining a public time type. When an axis ends, AMAPSim retains
@@ -102,6 +103,17 @@ ratio. It retains the historical clamped interpolation, including its behavior
 when the lag and maturation endpoint coincide or appear in reverse order. The
 live architecture recomputes this value as the bearer grows and stores
 `YInsertionAngle` on both the child axis and its first realized internode.
+
+[`randomized_insertion_angles`](@ref) ports insertion mode 1's geometric
+randomization. The source advances its geometry generator four times and uses
+the fourth draw for all three axis effects. Its centered value `0.5 - draw`
+scales `YInsertionAngle` and adds a `π * geometric_randomness_ratio`
+perturbation to phyllotaxy; the raw draw also scales the lateral Young modulus.
+Parameter-aware reconstruction stores the draw as `GeometryRandomDraw` on the
+axis and the realized `GeometryInsertionAngle` and `GeometryPhyllotaxy` on its
+first internode. Parameter-free and later parameter-aware reconstructions then
+reuse those values exactly. Modes 2 through 8 remain explicit unsupported
+boundaries and are rejected when encountered on a live lateral axis.
 
 ## Sympody
 
@@ -165,11 +177,11 @@ planar sympodial direction, and positive-probability sympody in the current
 local frame or around the reference's fixed near-vertical world axis. Passing
 `parameters` additionally enables sequential multi-internode mechanical
 bending, terminal straightening, the nature-2 one-internode shortcut, and the
-source lateral-axis Young-modulus draw. Other geometric randomness, the
-remaining historical insertion modes, and direct coordinate-level reference
-comparisons are still pending. The generated geometry is already consumable by PlantGeom's
-optional Makie extension; neither AMAPSim nor this reconstruction function
-loads Makie.
+source insertion-mode-1 geometric draw shared by insertion, phyllotaxy, and
+the lateral-axis Young modulus. Historical insertion modes 2 through 8 and
+direct coordinate-level reference comparisons are still pending. The
+generated geometry is already consumable by PlantGeom's optional Makie
+extension; neither AMAPSim nor this reconstruction function loads Makie.
 
 ## Optional visualization
 

@@ -46,15 +46,23 @@ geometry, and the supported MTG output preserves structural, state,
 provenance, and geometry attributes:
 
 ```julia
-build_geometry!(topology)
+build_geometry!(topology; parameters)
 plant_path = write_plant("plant.mtg", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
+
+This parameter-aware reconstruction applies the supported insertion and
+mechanical-bending laws and persists their realized attributes for a later
+`build_geometry!(topology)` call. Source insertion mode 8 additionally requires
+an explicit plant-level light vector, for example
+`light_direction=(0.0, 0.0, 100.0)` to select the untouched legacy default.
+PlantMeteo can later supply that input without becoming a core dependency.
 
 Load a Makie backend such as CairoMakie to activate the optional
 `visualize(topology)` extension. Makie is not a core dependency.
 
 The high-level `generate_plant(...; stage=...)` workflow and CLI are deferred
-until the public meaning of time and stage is selected. Bending and OPF or
-OPS+OPF output also remain under implementation. See the documentation for
-the current workflow and the exact unsupported-feature boundary.
+until the public meaning of time and stage is selected. Live insertion modes 2
+and 5, direct legacy-geometry comparison, and OPF or OPS+OPF output also remain
+under implementation. See the documentation for the current workflow and the
+exact unsupported-feature boundary.

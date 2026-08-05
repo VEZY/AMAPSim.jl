@@ -5,28 +5,42 @@ end
 function interpolation_mode(mode::Integer)
     mode == 0 && return PreviousStep
     mode == 1 && return LinearInterpolation
-    throw(ArgumentError("interpolation mode must be 0 (previous step) or 1 (linear), got $mode"))
+    mode == 2 && return LegacyLinearInterpolation
+    throw(ArgumentError(
+        "interpolation mode must be 0 (previous step), 1 (linear), or 2 (legacy linear), got $mode",
+    ))
 end
 
 function interpolation_mode(mode::Symbol)
     mode in (:step, :previous, :previous_step) && return PreviousStep
     mode in (:linear, :line) && return LinearInterpolation
+    mode in (:legacy_linear, :legacy_nonzero) && return LegacyLinearInterpolation
     throw(ArgumentError("unknown interpolation mode: $mode"))
 end
 
-function _validate_grid(positions::Vector{Float64}, values::AbstractVector)
+function _validate_grid(
+    positions::Vector{Float64},
+    values::AbstractVector;
+    allow_duplicate_positions::Bool=false,
+)
     isempty(positions) && throw(ArgumentError("a parameter curve needs at least one point"))
     length(positions) == length(values) ||
         throw(ArgumentError("positions and values must have the same length"))
     all(isfinite, positions) || throw(ArgumentError("curve positions must be finite"))
     all(isfinite, values) || throw(ArgumentError("curve values must be finite"))
-    all(diff(positions) .> 0) ||
-        throw(ArgumentError("curve positions must be strictly increasing"))
+    differences = diff(positions)
+    if allow_duplicate_positions
+        all(differences .>= 0) ||
+            throw(ArgumentError("curve positions must be nondecreasing"))
+    else
+        all(differences .> 0) ||
+            throw(ArgumentError("curve positions must be strictly increasing"))
+    end
     return nothing
 end
 
 function _curve_interpolant(positions, values, mode::InterpolationMode)
-    length(positions) == 1 && return nothing
+    (length(positions) == 1 || any(iszero, diff(positions))) && return nothing
     scheme = mode == PreviousStep ? Gridded(Constant{Previous}()) : Gridded(Linear())
     return extrapolate(interpolate((positions,), values, scheme), Flat())
 end
@@ -38,12 +52,17 @@ function ParameterCurve(
     source_positions::AbstractVector{<:Real}=positions,
     source_values::AbstractVector{<:Real}=values,
     provenance::ParameterProvenance=ParameterProvenance(),
+    _allow_duplicate_positions::Bool=false,
 )
     normalized_positions = Float64.(positions)
     normalized_values = Float64.(values)
     raw_positions = Float64.(source_positions)
     raw_values = Float64.(source_values)
-    _validate_grid(normalized_positions, normalized_values)
+    _validate_grid(
+        normalized_positions,
+        normalized_values;
+        allow_duplicate_positions=_allow_duplicate_positions,
+    )
     length(raw_positions) == length(normalized_positions) ||
         throw(ArgumentError("source positions must match normalized positions"))
     length(raw_values) == length(normalized_values) ||
@@ -72,7 +91,14 @@ function valueat(curve::ParameterCurve, position::Real)
     if exact <= length(curve.positions) && curve.positions[exact] == query
         return curve.values[exact]
     end
-    return curve.interpolant(query)
+    upper = searchsortedfirst(curve.positions, query)
+    lower = upper - 1
+    curve.interpolation == PreviousStep && return curve.values[lower]
+    curve.interpolant === nothing || return curve.interpolant(query)
+
+    weight = (query - curve.positions[lower]) /
+             (curve.positions[upper] - curve.positions[lower])
+    return curve.values[lower] + (curve.values[upper] - curve.values[lower]) * weight
 end
 
 (curve::ParameterCurve)(position::Real) = valueat(curve, position)

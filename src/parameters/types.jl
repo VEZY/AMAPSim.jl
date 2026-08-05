@@ -2,6 +2,7 @@
 @enum InterpolationMode::UInt8 begin
     PreviousStep = 0
     LinearInterpolation = 1
+    LegacyLinearInterpolation = 2
 end
 
 """Branching-state models represented by the four flags of a lateral production."""

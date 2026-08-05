@@ -25,6 +25,7 @@
         lateral_count=1,
         overrides=Dict{Symbol,Float64}(),
         modes=Dict{Symbol,Any}(),
+        line_overrides=Dict{Symbol,String}(),
         trailing="",
     )
         lines = String[
@@ -39,20 +40,21 @@
         ]
         append!(
             lines,
-            parameter_line(spec, overrides, modes) for spec in AMAPSim.LEGACY_AXIS_SPECS
+            get(line_overrides, spec.name, parameter_line(spec, overrides, modes)) for
+            spec in AMAPSim.LEGACY_AXIS_SPECS
         )
         for lateral in 1:lateral_count
             push!(lines, "Lateral production $lateral")
             append!(
                 lines,
-                parameter_line(spec, overrides, modes) for
+                get(line_overrides, spec.name, parameter_line(spec, overrides, modes)) for
                 spec in AMAPSim.LEGACY_LATERAL_GLOBAL_SPECS
             )
             push!(lines, "0 1 0 1")
             for _ in 1:AMAPSim.LEGACY_ZONE_COUNT
                 append!(
                     lines,
-                    parameter_line(spec, overrides, modes) for
+                    get(line_overrides, spec.name, parameter_line(spec, overrides, modes)) for
                     spec in AMAPSim.LEGACY_ZONE_SPECS
                 )
             end
@@ -89,7 +91,22 @@ end
     @test_throws ArgumentError ParameterCurve(Int[], Float64[])
     @test_throws ArgumentError ParameterCurve([0, 0], [1, 2])
     @test_throws ArgumentError ParameterCurve([0, 1], [1, Inf])
-    @test_throws ArgumentError ParameterCurve([0, 1], [1, 2]; interpolation=2)
+    @test_throws ArgumentError ParameterCurve([0, 1], [1, 2]; interpolation=3)
+end
+
+@testitem "Legacy mode 2 preserves its source code and evaluates linearly" begin
+    curve = ParameterCurve([0, 2], [1, 5]; interpolation=2)
+    @test curve.interpolation == LegacyLinearInterpolation
+    @test Int(curve.interpolation) == 2
+    @test valueat(curve, 1) == 3
+
+    curves = AMAPSim.AbstractParameterCurve{Float64}[
+        ParameterCurve([0], [2]),
+        ParameterCurve([0], [6]),
+    ]
+    surface = ParameterSurface([0, 4], curves; interpolation=2)
+    @test surface.interpolation == LegacyLinearInterpolation
+    @test valueat(surface, 2, 0) == 4
 end
 
 @testitem "Version-2 schema covers every lateral-zone offset" begin
@@ -155,6 +172,44 @@ end
     ) == 0.5
 end
 
+@testitem "Version-2 curves and surfaces may span physical lines" setup=[ParameterFixtures] begin
+    text = ParameterFixtures.synthetic_fpa(
+        line_overrides=Dict{Symbol,String}(
+            :local_growth_rhythm => "0 2 1\n0.25 61 0.5",
+            :initial_length_ratio_along_growth_unit =>
+                "0 3 1 0 0 1 1 5\n61 0 0 1 1 4\n71 0 0 1 1 3",
+        ),
+    )
+    parameters = read_parameters(IOBuffer(text); source="wrapped-records.fpa")
+
+    @test valueat(parameters.axis.growth.local_growth_rhythm, 0.0) == 0.25
+    @test valueat(parameters.axis.growth.local_growth_rhythm, 60.0) == 0.5
+    ratio = parameters.axis.geometry.initial_length_ratio_along_growth_unit
+    @test valueat(ratio, 0.0, 0.0) == 5.0
+    @test valueat(ratio, 60.0, 0.0) == 4.0
+    @test valueat(ratio, 70.0, 0.0) == 3.0
+    @test ratio.provenance.raw_line ==
+          "0 3 1 0 0 1 1 5\n61 0 0 1 1 4\n71 0 0 1 1 3"
+end
+
+@testitem "Legacy parser preserves duplicate curve positions" setup=[ParameterFixtures] begin
+    text = ParameterFixtures.synthetic_fpa(
+        line_overrides=Dict{Symbol,String}(
+            :axillary_probability => "0 4 1 1 1 0 76 1 78 0",
+        ),
+    )
+    parameters = read_parameters(IOBuffer(text); source="duplicate-position.fpa")
+    probability = only(parameters.lateral_productions).global_parameters.axillary_probability
+
+    @test probability.positions == [0.0, 0.0, 75.0, 77.0]
+    @test probability.source_positions == [1.0, 1.0, 76.0, 78.0]
+    @test valueat(probability, 0) == 1
+    @test valueat(probability, 1) == 0
+    @test valueat(probability, 75) == 1
+    @test valueat(probability, 76) == 1
+    @test valueat(probability, 77) == 0
+end
+
 @testitem "Version-2 dormancy trials retain their signed law selector" setup=[ParameterFixtures] begin
     text = ParameterFixtures.synthetic_fpa(
         overrides=Dict{Symbol,Float64}(:test_dormancy_trial_count => -2.5),
@@ -212,7 +267,7 @@ end
 
 @testitem "Version-2 parser reports source-aware validation errors" setup=[ParameterFixtures] begin
     invalid_mode = ParameterFixtures.synthetic_fpa(
-        modes=Dict{Symbol,Any}(:maximum_branching_order_nature_zero => 2),
+        modes=Dict{Symbol,Any}(:maximum_branching_order_nature_zero => 3),
     )
     error = try
         read_parameters(IOBuffer(invalid_mode); source="invalid-mode.fpa")

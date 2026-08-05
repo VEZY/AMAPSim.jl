@@ -92,6 +92,31 @@ function _normalized_scalar(spec::LegacyParameterSpec, raw_value::Float64)
     return raw_value * spec.conversion
 end
 
+function _parameter_tokens!(reader::LegacyLineReader, spec::LegacyParameterSpec)
+    line, raw_line = _next_line!(reader, spec.name; skip_blank=true)
+    tokens = String.(split(strip(raw_line)))
+    token_lines = fill(line, length(tokens))
+    return line, String[raw_line], tokens, token_lines
+end
+
+function _ensure_parameter_tokens!(
+    reader::LegacyLineReader,
+    spec::LegacyParameterSpec,
+    raw_lines::Vector{String},
+    tokens::Vector{String},
+    token_lines::Vector{Int},
+    required::Int,
+)
+    while length(tokens) < required
+        line, raw_line = _next_line!(reader, spec.name; skip_blank=true)
+        continuation = String.(split(strip(raw_line)))
+        push!(raw_lines, raw_line)
+        append!(tokens, continuation)
+        append!(token_lines, fill(line, length(continuation)))
+    end
+    return nothing
+end
+
 function _read_scalar!(reader, spec::LegacyParameterSpec)
     line, raw_line = _next_line!(reader, spec.name; skip_blank=true)
     tokens = split(strip(raw_line))
@@ -104,15 +129,20 @@ function _read_scalar!(reader, spec::LegacyParameterSpec)
 end
 
 function _read_curve!(reader, spec::LegacyParameterSpec, legacy_index::Int=spec.index)
-    line, raw_line = _next_line!(reader, spec.name; skip_blank=true)
-    tokens = split(strip(raw_line))
+    line, raw_lines, tokens, token_lines = _parameter_tokens!(reader, spec)
     length(tokens) >= 2 ||
-        throw(_parameter_error(reader, line, spec.name, "curve header needs a mode and point count"))
-    mode = _parse_mode(reader, tokens[1], line, spec.name)
-    count = _parse_int(reader, tokens[2], line, spec.name)
+    throw(_parameter_error(reader, line, spec.name, "curve header needs a mode and point count"))
+    mode = _parse_mode(reader, tokens[1], token_lines[1], spec.name)
+    count = _parse_int(reader, tokens[2], token_lines[2], spec.name)
     count >= 1 ||
-        throw(_parameter_error(reader, line, spec.name, "curve point count must be positive"))
+    throw(_parameter_error(
+        reader,
+        token_lines[2],
+        spec.name,
+        "curve point count must be positive",
+    ))
     expected = 2 + 2 * count
+    _ensure_parameter_tokens!(reader, spec, raw_lines, tokens, token_lines, expected)
     length(tokens) == expected || throw(_parameter_error(
         reader,
         line,
@@ -125,15 +155,25 @@ function _read_curve!(reader, spec::LegacyParameterSpec, legacy_index::Int=spec.
     source_values = Float64[]
     for point in 1:count
         offset = 2 + 2 * (point - 1)
-        source_position = _parse_float(reader, tokens[offset + 1], line, spec.name)
-        source_value = _parse_float(reader, tokens[offset + 2], line, spec.name)
+        source_position = _parse_float(
+            reader,
+            tokens[offset + 1],
+            token_lines[offset + 1],
+            spec.name,
+        )
+        source_value = _parse_float(
+            reader,
+            tokens[offset + 2],
+            token_lines[offset + 2],
+            spec.name,
+        )
         push!(source_positions, source_position)
         push!(positions, _legacy_position(source_position))
         push!(source_values, source_value)
     end
     normalized_values = source_values .* spec.conversion
-    _validate_domain(reader, line, spec, normalized_values)
-    provenance = _provenance(reader, line, raw_line, spec, legacy_index)
+    _validate_domain(reader, token_lines[expected], spec, normalized_values)
+    provenance = _provenance(reader, line, join(raw_lines, '\n'), spec, legacy_index)
     try
         return ParameterCurve(
             positions,
@@ -142,6 +182,7 @@ function _read_curve!(reader, spec::LegacyParameterSpec, legacy_index::Int=spec.
             source_positions=source_positions,
             source_values=source_values,
             provenance=provenance,
+            _allow_duplicate_positions=true,
         )
     catch error
         throw(_parameter_error(reader, line, spec.name, sprint(showerror, error)))
@@ -149,19 +190,18 @@ function _read_curve!(reader, spec::LegacyParameterSpec, legacy_index::Int=spec.
 end
 
 function _read_surface!(reader, spec::LegacyParameterSpec, legacy_index::Int=spec.index)
-    line, raw_line = _next_line!(reader, spec.name; skip_blank=true)
-    tokens = split(strip(raw_line))
+    line, raw_lines, tokens, token_lines = _parameter_tokens!(reader, spec)
     length(tokens) >= 2 || throw(_parameter_error(
         reader,
         line,
         spec.name,
         "surface header needs a mode and physiological-age count",
     ))
-    outer_mode = _parse_mode(reader, tokens[1], line, spec.name)
-    age_count = _parse_int(reader, tokens[2], line, spec.name)
+    outer_mode = _parse_mode(reader, tokens[1], token_lines[1], spec.name)
+    age_count = _parse_int(reader, tokens[2], token_lines[2], spec.name)
     age_count >= 1 || throw(_parameter_error(
         reader,
-        line,
+        token_lines[2],
         spec.name,
         "physiological-age count must be positive",
     ))
@@ -171,46 +211,76 @@ function _read_surface!(reader, spec::LegacyParameterSpec, legacy_index::Int=spe
     ages = Float64[]
     dummy_values = Float64[]
     curves = AbstractParameterCurve{Float64}[]
-    provenance = _provenance(reader, line, raw_line, spec, legacy_index)
+    provenance = _provenance(reader, line, join(raw_lines, '\n'), spec, legacy_index)
 
     for age_level in 1:age_count
-        cursor + 3 <= length(tokens) || throw(_parameter_error(
+        _ensure_parameter_tokens!(
             reader,
-            line,
+            spec,
+            raw_lines,
+            tokens,
+            token_lines,
+            cursor + 3,
+        )
+        source_age = _parse_float(reader, tokens[cursor], token_lines[cursor], spec.name)
+        dummy = _parse_float(
+            reader,
+            tokens[cursor + 1],
+            token_lines[cursor + 1],
             spec.name,
-            "surface ended before age level $age_level",
-        ))
-        source_age = _parse_float(reader, tokens[cursor], line, spec.name)
-        dummy = _parse_float(reader, tokens[cursor + 1], line, spec.name)
-        inner_mode = _parse_mode(reader, tokens[cursor + 2], line, spec.name)
-        point_count = _parse_int(reader, tokens[cursor + 3], line, spec.name)
+        )
+        inner_mode = _parse_mode(
+            reader,
+            tokens[cursor + 2],
+            token_lines[cursor + 2],
+            spec.name,
+        )
+        point_count = _parse_int(
+            reader,
+            tokens[cursor + 3],
+            token_lines[cursor + 3],
+            spec.name,
+        )
         point_count >= 1 || throw(_parameter_error(
             reader,
-            line,
+            token_lines[cursor + 3],
             spec.name,
             "point count at age level $age_level must be positive",
         ))
         cursor += 4
-        cursor + 2 * point_count - 1 <= length(tokens) || throw(_parameter_error(
+        _ensure_parameter_tokens!(
             reader,
-            line,
-            spec.name,
-            "surface ended inside age level $age_level",
-        ))
+            spec,
+            raw_lines,
+            tokens,
+            token_lines,
+            cursor + 2 * point_count - 1,
+        )
 
         source_positions = Float64[]
         positions = Float64[]
         source_values = Float64[]
         for _ in 1:point_count
-            source_position = _parse_float(reader, tokens[cursor], line, spec.name)
-            source_value = _parse_float(reader, tokens[cursor + 1], line, spec.name)
+            source_position = _parse_float(
+                reader,
+                tokens[cursor],
+                token_lines[cursor],
+                spec.name,
+            )
+            source_value = _parse_float(
+                reader,
+                tokens[cursor + 1],
+                token_lines[cursor + 1],
+                spec.name,
+            )
             cursor += 2
             push!(source_positions, source_position)
             push!(positions, _legacy_position(source_position))
             push!(source_values, source_value)
         end
         normalized_values = source_values .* spec.conversion
-        _validate_domain(reader, line, spec, normalized_values)
+        value_line = token_lines[cursor - 1]
+        _validate_domain(reader, value_line, spec, normalized_values)
         curve = try
             ParameterCurve(
                 positions,
@@ -219,6 +289,7 @@ function _read_surface!(reader, spec::LegacyParameterSpec, legacy_index::Int=spe
                 source_positions=source_positions,
                 source_values=source_values,
                 provenance=provenance,
+                _allow_duplicate_positions=true,
             )
         catch error
             throw(_parameter_error(reader, line, spec.name, sprint(showerror, error)))
@@ -228,6 +299,18 @@ function _read_surface!(reader, spec::LegacyParameterSpec, legacy_index::Int=spe
         push!(dummy_values, dummy)
         push!(curves, curve)
     end
+    provenance = _provenance(reader, line, join(raw_lines, '\n'), spec, legacy_index)
+    curves = AbstractParameterCurve{Float64}[
+        ParameterCurve(
+            curve.positions,
+            curve.values;
+            interpolation=curve.interpolation,
+            source_positions=curve.source_positions,
+            source_values=curve.source_values,
+            provenance=provenance,
+            _allow_duplicate_positions=true,
+        ) for curve in curves
+    ]
     cursor == length(tokens) + 1 || throw(_parameter_error(
         reader,
         line,

@@ -31,7 +31,9 @@ valueat(curve, 7)
 Start with [Getting started](@ref getting-started) for the shortest current
 library workflow and [Botanical concepts](@ref botanical-concepts) for the
 model vocabulary. See [Parameters and legacy files](@ref parameters) for the
-file API and exact normalization rules, [Sampling and bud events](@ref
+file API and exact normalization rules, [Parameterization workflow for
+modelers](@ref parameterization-workflow) for the scientific review process,
+[Sampling and bud events](@ref
 stochastic-events) for the stochastic and scheduling contracts,
 [Apical development kernels](@ref development-kernels) for the first botanical
 equations, [Geometry kernels](@ref geometry-kernels) for organ dimensions, and

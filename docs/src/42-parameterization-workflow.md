@@ -1,0 +1,140 @@
+# [Parameterization workflow for modelers](@id parameterization-workflow)
+
+This guide is for biologist-modelers who derive, review, or revise an AMAPSim
+species parameterization. It complements [Botanical concepts](@ref
+botanical-concepts), which defines the modeled entities, and [Parameters and
+legacy files](@ref parameters), which documents the parser and file contract.
+
+## Keep the source file as evidence
+
+Treat the version-2 `.fpa` file as a scientific input. Keep it under version
+control with a short record of the species, population, measurement campaign,
+fitting method, author, and intended AMAPSim version. AMAPSim records the file
+path, SHA-256 hash, format, version, and plant name when it parses the file:
+
+```julia
+parameters = read_parameters("my_species.fpa")
+
+parameters.source.path
+parameters.source.sha256
+parameters.source.plant_name
+```
+
+The normalized Julia objects are immutable. The current supported editing
+workflow is therefore to revise a copy of the `.fpa` file, parse it again, and
+review the resulting validation or scientific differences. This keeps the
+positional legacy representation and the biological decision in the same
+reviewable artifact. A future parameter editor should build on this contract
+rather than mutating a running simulation invisibly.
+
+## Work from botanical groups, not record numbers
+
+Use named groups during analysis:
+
+| Question | Normalized path |
+| --- | --- |
+| How is the initial plant seeded? | `parameters.initialization` |
+| How long can an axis live and where can it branch? | `parameters.axis.topology` |
+| How does physiological age change? | `parameters.axis.differentiation` |
+| How are growth units, cycles, and tests produced? | `parameters.axis.growth` |
+| How are dimensions and directions computed? | `parameters.axis.geometry` |
+| Which lateral-production systems exist? | `parameters.lateral_productions` |
+
+Each lateral production retains its `name`, global parameters, branching-model
+selection, and two production `zones`. Use
+[`parameter_by_legacy_index`](@ref) only when tracing a result back to the C++
+reader, an old parameter document, or a precise source record.
+
+Every retained curve and surface includes [`ParameterProvenance`](@ref): source
+file, line, legacy index and name, scientific unit when known, conversion, and
+raw line. Preserve that information in diagnostics instead of reporting only a
+floating-point value.
+
+## Inspect curves before running a plant
+
+Evaluate important laws on the complete biological domain before simulation.
+The same public curve API can be used for a small reproducible diagnostic:
+
+```@example parameterization-workflow
+using AMAPSim
+
+rhythm = ParameterCurve(
+    [0, 2, 4],
+    [1.0, 0.75, 0.5];
+    interpolation=LinearInterpolation,
+)
+
+[(age=age, value=valueat(rhythm, age)) for age in 0:4]
+```
+
+For an actual parameter set, inspect at least:
+
+- initial and maximum physiological ages;
+- maximum growth-unit and test counts;
+- local growth rhythm and vigor residence laws;
+- preformation, neoformation, mortality, and dormancy probabilities;
+- immediate, delayed, traumatic, and reiterative branching controls;
+- organ length, diameter, insertion, bending, and sympodial laws;
+- every discontinuity introduced by previous-step interpolation;
+- every coordinate conversion between one-based legacy positions and
+  zero-based normalized positions.
+
+Plotting these curves belongs in a downstream analysis or documentation
+environment. AMAPSim deliberately does not depend on a plotting or table-frame
+package for parameter inspection.
+
+## Validate probabilities as processes
+
+A valid value range is necessary but not sufficient. Check the biological
+process implied by a sequence of probability curves and state transitions.
+AMAPSim implements its small Markov and semi-Markov laws directly because their
+state, residence stock, reset positions, draw order, and event priority are
+part of the legacy compatibility contract. A generic Markov-chain dependency
+would not remove that model-specific logic.
+
+Use the exported pure sampling and transition functions to test boundary cases
+before a whole-plant run. Pass an explicit RNG or seed, and keep the seed with
+the parameter-file hash. Do not calibrate against one lucky realization. Use
+replicated ensembles for stochastic criteria and reserve independent plants or
+conditions for validation.
+
+## Round-trip and review a revision
+
+After a source file parses, write its canonical representation and parse it
+again:
+
+```julia
+original = read_parameters("my_species.fpa")
+write_parameters("my_species.canonical.fpa", original)
+canonical = read_parameters("my_species.canonical.fpa")
+```
+
+Compare normalized named parameters and provenance-aware diagnostics. The
+canonical writer is not a formatting-preserving editor, so whitespace and
+comments are not scientific equality criteria. Keep the hand-edited source and
+the canonical diagnostic separate when comments carry useful provenance.
+
+For every revision, record:
+
+1. the input data and fitting method;
+2. the old and new `.fpa` hashes;
+3. the named parameters and biological hypotheses that changed;
+4. deterministic curve or surface diagnostics;
+5. seeds and replicate counts for stochastic tests;
+6. structural and event metrics from [`summary_table`](@ref) and
+   [`event_table`](@ref);
+7. the known unsupported or unresolved features that affect interpretation.
+
+## Current whole-plant boundary
+
+The parser, pure laws, architecture model, MTG output, and geometry bridge can
+already be exercised through the explicit workflow in [Getting started](@ref
+getting-started). The future `generate_plant(...; stage=...)` convenience and
+matched-stage legacy comparison remain deferred until the public Time and stage
+contract is selected. Until then, report PlantSimEngine step counts and the
+internal `development_increment` exactly as execution settings, not as a
+calendar age or botanical stage.
+
+Likewise, MTG is the supported architectural output. OPF or OPS+OPF should not
+be used as a calibration deliverable until one precise dialect, prototype
+policy, and round-trip test set has been selected.

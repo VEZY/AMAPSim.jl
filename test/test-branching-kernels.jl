@@ -195,6 +195,55 @@ end
     @test initial.state == DelayedUnbranched
     @test rand(rng) == rand(StableRNG(77))
 
+    overlap_rng = StableRNG(78)
+    initial_overlap = sample_delayed_markov_state(
+        overlap_rng,
+        branching(initial_0=1.0, initial_1=1.0),
+        0.0,
+        0,
+    )
+    @test initial_overlap.state_probabilities == (1.0, 0.0, 0.0)
+    @test initial_overlap.state == DelayedUnbranched
+    @test rand(overlap_rng) == rand(StableRNG(78))
+
+    unbranched_overlap = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(stay_0=1.0, zero_to_1=1.0),
+        0.0,
+        0,
+        DelayedUnbranched,
+    )
+    @test unbranched_overlap.state_probabilities == (1.0, 0.0, 0.0)
+    @test unbranched_overlap.state == DelayedUnbranched
+
+    type_1_overlap = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(stay_1=1.0, one_to_0=1.0),
+        0.0,
+        0,
+        DelayedType1,
+    )
+    @test type_1_overlap.state_probabilities == (0.0, 1.0, 0.0)
+    @test type_1_overlap.state == DelayedType1
+
+    type_2_overlap = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(stay_2=1.0, two_to_0=1.0),
+        0.0,
+        0,
+        DelayedType2,
+    )
+    @test type_2_overlap.state_probabilities == (0.0, 0.0, 1.0)
+    @test type_2_overlap.state == DelayedType2
+
+    partial_overlap = sample_delayed_markov_state(
+        StableRNG(1),
+        branching(initial_0=0.2, initial_1=1.0),
+        0.0,
+        0,
+    )
+    @test all(isapprox.(partial_overlap.state_probabilities, (0.2, 0.8, 0.0)))
+
     to_type_1 = sample_delayed_markov_state(
         StableRNG(1),
         branching(stay_0=0.0, zero_to_1=1.0),
@@ -225,12 +274,13 @@ end
     @test type_2_to_type_1.state_probabilities == (0.0, 1.0, 0.0)
     @test type_2_to_type_1.state == DelayedType1
 
-    @test_throws DomainError sample_delayed_markov_state(
+    truncated = sample_delayed_markov_state(
         StableRNG(1),
         branching(initial_0=0.8, initial_1=0.3),
         0.0,
         0,
     )
+    @test all(isapprox.(truncated.state_probabilities, (0.8, 0.2, 0.0)))
 end
 
 @testitem "Cycle-delayed Markov branching uses its dedicated surfaces" begin

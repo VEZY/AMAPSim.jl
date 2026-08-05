@@ -786,11 +786,14 @@ sample_traumatic_branch_initialization(
 function _delayed_probability_triplet(first_probability, second_probability)
     first_probability = _validate_probability(first_probability)
     second_probability = _validate_probability(second_probability)
-    remaining_probability = 1 - first_probability - second_probability
-    remaining_probability >= 0 || throw(DomainError(
-        (first_probability, second_probability),
-        "delayed branching probabilities cannot sum above one",
-    ))
+    # VitisCore's cumulativeLaw applies the values as ordered cumulative
+    # thresholds. Authentic files may therefore let a later value exceed the
+    # remaining mass; all subsequent states are then unreachable.
+    first_probability == 1 && return (1.0, 0.0, 0.0)
+    first_probability == 0 && second_probability == 1 && return (0.0, 1.0, 0.0)
+    remaining_after_first = 1 - first_probability
+    second_probability = min(second_probability, remaining_after_first)
+    remaining_probability = remaining_after_first - second_probability
     return (
         Float64(first_probability),
         Float64(second_probability),
@@ -844,37 +847,40 @@ function sample_delayed_markov_state(
             ),
         )
     elseif previous_state == DelayedType1
-        return_to_zero = valueat(
-            branching.delayed_state_1_to_0_probability,
-            reference_age,
-            position,
+        source_probabilities = _delayed_probability_triplet(
+            valueat(
+                branching.delayed_state_1_stay_probability,
+                reference_age,
+                position,
+            ),
+            valueat(
+                branching.delayed_state_1_to_0_probability,
+                reference_age,
+                position,
+            ),
         )
-        stay = valueat(
-            branching.delayed_state_1_stay_probability,
-            reference_age,
-            position,
-        )
-        _delayed_probability_triplet(return_to_zero, stay)
-    else
-        return_to_zero = _validate_probability(valueat(
-            branching.delayed_state_2_to_0_probability,
-            reference_age,
-            position,
-        ))
-        stay = _validate_probability(valueat(
-            branching.delayed_state_2_stay_probability,
-            reference_age,
-            position,
-        ))
-        type_1_probability = 1 - return_to_zero - stay
-        type_1_probability >= 0 || throw(DomainError(
-            (return_to_zero, stay),
-            "delayed branching probabilities cannot sum above one",
-        ))
         (
-            Float64(return_to_zero),
-            Float64(type_1_probability),
-            Float64(stay),
+            source_probabilities[2],
+            source_probabilities[1],
+            source_probabilities[3],
+        )
+    else
+        source_probabilities = _delayed_probability_triplet(
+            valueat(
+                branching.delayed_state_2_stay_probability,
+                reference_age,
+                position,
+            ),
+            valueat(
+                branching.delayed_state_2_to_0_probability,
+                reference_age,
+                position,
+            ),
+        )
+        (
+            source_probabilities[2],
+            source_probabilities[3],
+            source_probabilities[1],
         )
     end
     sampled_index = sample_categorical(

@@ -53,6 +53,45 @@ end
     @test_throws ArgumentError randomized_insertion_angles(Inf, 2.0, 0.4, 0.5)
 end
 
+@testitem "Remaining insertion scalar laws preserve source angle formulas" begin
+    @test random_absolute_insertion_angles(0.0) == (
+        insertion_angle=π / 2,
+        phyllotaxy=Float64(π),
+    )
+    @test random_absolute_insertion_angles(0.5) == (
+        insertion_angle=0.0,
+        phyllotaxy=0.0,
+    )
+    @test random_absolute_insertion_angles(1.0) == (
+        insertion_angle=-π / 2,
+        phyllotaxy=-Float64(π),
+    )
+    @test_throws DomainError random_absolute_insertion_angles(-eps())
+    @test_throws DomainError random_absolute_insertion_angles(1.0 + eps())
+    @test_throws ArgumentError random_absolute_insertion_angles(NaN)
+
+    @test plagiotropic_phyllotaxy(0.7, 1, 9, 0.4, 0.25) ≈
+          0.7 + π * 0.4 * 0.25
+    @test plagiotropic_phyllotaxy(0.7, 2, 3, 0.4, 0.25) ≈
+          π * (3 + 0.4 * 0.25)
+    @test plagiotropic_phyllotaxy(0.7, 3, 3, 0.0, 0.25) ≈ 3π
+    @test_throws DomainError plagiotropic_phyllotaxy(0.7, -1, 3, 0.4, 0.25)
+    @test_throws DomainError plagiotropic_phyllotaxy(0.7, 2, -1, 0.4, 0.25)
+    @test_throws DomainError plagiotropic_phyllotaxy(0.7, 2, 3, 0.4, 1.1)
+    @test_throws ArgumentError plagiotropic_phyllotaxy(Inf, 2, 3, 0.4, 0.25)
+
+    @test pseudo_plagiotropic_phyllotaxy(3π / 4, 1.0) ≈ 3π / 4
+    @test pseudo_plagiotropic_phyllotaxy(π / 4, 0.0) == 0.0
+    @test pseudo_plagiotropic_phyllotaxy(3π / 4, 0.0) ≈ π
+    @test iszero(pseudo_plagiotropic_phyllotaxy(7π / 4, 0.0))
+    @test pseudo_plagiotropic_phyllotaxy(π / 4, 0.1) ≈ π / 40
+    @test pseudo_plagiotropic_phyllotaxy(5π / 4, -0.1) ≈ π + π / 40
+    @test pseudo_plagiotropic_phyllotaxy(π / 4, 0.01) ≈ π / 40000
+    @test pseudo_plagiotropic_phyllotaxy(-π / 4, 0.5) ≈ -π / 8
+    @test_throws DomainError pseudo_plagiotropic_phyllotaxy(0.0, 1.01)
+    @test_throws ArgumentError pseudo_plagiotropic_phyllotaxy(NaN, 0.0)
+end
+
 @testitem "Negative diameter evolution uses current growth-unit controls" begin
     curve(ages, values) = ParameterCurve(ages, values; interpolation=:linear)
     constant_surface(value) = ParameterSurface(

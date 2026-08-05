@@ -725,3 +725,106 @@ function randomized_insertion_angles(
                     π * Float64(randomness_ratio) * centered_draw,
     )
 end
+
+"""
+    random_absolute_insertion_angles(draw)
+
+Return the source insertion-mode-7 angles from its shared fourth geometry draw.
+The same centered value supplies an insertion angle in `[-π/2, π/2]` and a
+phyllotaxy angle in `[-π, π]`, independently of the configured geometric
+randomness ratio.
+"""
+function random_absolute_insertion_angles(draw::Real)
+    isfinite(draw) || throw(ArgumentError("geometry random draw must be finite"))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "geometry random draw must lie between zero and one",
+    ))
+    centered_draw = 0.5 - Float64(draw)
+    return (
+        insertion_angle=π * centered_draw,
+        phyllotaxy=2π * centered_draw,
+    )
+end
+
+"""
+    plagiotropic_phyllotaxy(phyllotaxy, branching_order,
+                            bearer_internode_index, randomness_ratio, draw)
+
+Return the source insertion-mode-2 phyllotaxy. Orders zero and one retain the
+ordinary randomized phyllotaxy. Higher orders replace it with the zero-based
+bearer internode index plus the shared centered random perturbation, scaled by
+`π`.
+"""
+function plagiotropic_phyllotaxy(
+    phyllotaxy::Real,
+    branching_order::Integer,
+    bearer_internode_index::Integer,
+    randomness_ratio::Real,
+    draw::Real,
+)
+    for (name, value) in (
+        ("phyllotaxy", phyllotaxy),
+        ("geometric randomness ratio", randomness_ratio),
+        ("geometry random draw", draw),
+    )
+        isfinite(value) || throw(ArgumentError("$name must be finite"))
+    end
+    branching_order >= 0 || throw(DomainError(
+        branching_order,
+        "branching order cannot be negative",
+    ))
+    bearer_internode_index >= 0 || throw(DomainError(
+        bearer_internode_index,
+        "source bearer internode index cannot be negative",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "geometry random draw must lie between zero and one",
+    ))
+    centered_draw = 0.5 - Float64(draw)
+    if branching_order < 2
+        return Float64(phyllotaxy) +
+               π * Float64(randomness_ratio) * centered_draw
+    end
+    return π * (
+        Float64(bearer_internode_index) +
+        Float64(randomness_ratio) * centered_draw
+    )
+end
+
+"""
+    pseudo_plagiotropic_phyllotaxy(phyllotaxy, bearer_vertical_direction)
+
+Apply insertion-mode-5's nonlinear compression of phyllotaxy toward the
+vertical planes at angles zero and `π`. `bearer_vertical_direction` is the
+normalized bearer's dot product with world up and must lie in `[-1, 1]`.
+"""
+function pseudo_plagiotropic_phyllotaxy(
+    phyllotaxy::Real,
+    bearer_vertical_direction::Real,
+)
+    isfinite(phyllotaxy) || throw(ArgumentError("phyllotaxy must be finite"))
+    isfinite(bearer_vertical_direction) || throw(ArgumentError(
+        "bearer vertical direction must be finite",
+    ))
+    -1 <= bearer_vertical_direction <= 1 || throw(DomainError(
+        bearer_vertical_direction,
+        "bearer vertical direction must lie between -1 and 1",
+    ))
+
+    vertical = Float64(bearer_vertical_direction)
+    compression = if abs(vertical) < 1e-4
+        0.0
+    else
+        exponent = Int(ceil(abs(log10(abs(vertical)))))
+        abs(vertical^exponent)
+    end
+    angle = mod(Float64(phyllotaxy), 2π)
+    if angle < π / 2
+        return angle * compression
+    elseif angle < 3π / 2
+        return π + (angle - π) * compression
+    end
+    return (angle - 2π) * compression
+end

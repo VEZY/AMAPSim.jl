@@ -787,11 +787,7 @@ function _build_geometry_view(
                                 draw === nothing && throw(ArgumentError(
                                     "insertion mode 7 requires a geometry random draw",
                                 ))
-                                centered_draw = 0.5 - draw
-                                (
-                                    insertion_angle=π * centered_draw,
-                                    phyllotaxy=2π * centered_draw,
-                                )
+                                random_absolute_insertion_angles(draw)
                             elseif spec.geometry_random_draw === nothing
                                 (
                                     insertion_angle=Float64(insertion_angle),

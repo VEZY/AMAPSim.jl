@@ -105,6 +105,14 @@ end
         neoformed_lag=2.0,
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
+        dormancy_aging_mode=0.0,
+        growth_unit_dormancy_probability=0.0,
+        growth_unit_dormancy_duration=0.0,
+        test_dormancy_trial_count=0.0,
+        test_dormancy_probability=0.0,
+        test_dormancy_lag=0.0,
+        nondifferentiation_shift=3.0,
+        differentiation_state_1_physiological_age=0.0,
         pruning_lag_after_axis_end=9999.0,
         pruning_lag_after_axis_death=9999.0,
         progressive_pruning_coefficient=0.0,
@@ -178,6 +186,13 @@ end
             :maximum_test_count => maximum_test_count,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
+            :dormancy_aging_mode => dormancy_aging_mode,
+            :growth_unit_dormancy_probability =>
+                growth_unit_dormancy_probability,
+            :growth_unit_dormancy_duration => growth_unit_dormancy_duration,
+            :test_dormancy_trial_count => test_dormancy_trial_count,
+            :test_dormancy_probability => test_dormancy_probability,
+            :test_dormancy_lag => test_dormancy_lag,
             :pruning_lag_after_axis_end => pruning_lag_after_axis_end,
             :pruning_lag_after_axis_death => pruning_lag_after_axis_death,
             :progressive_pruning_coefficient => progressive_pruning_coefficient,
@@ -210,10 +225,11 @@ end
             :first_cycle_neoformed_elongation_probability => 0.5,
             :nondifferentiation_trial_count => 0.0,
             :nondifferentiation_probability => 0.5,
-            :nondifferentiation_shift => 3.0,
+            :nondifferentiation_shift => nondifferentiation_shift,
             :differentiation_state_count => 1.0,
             :differentiation_state_1_frequency => 1.0,
-            :differentiation_state_1_physiological_age => 0.0,
+            :differentiation_state_1_physiological_age =>
+                differentiation_state_1_physiological_age,
             :geometry_counting_direction => geometry_counting_direction,
             :initial_organ_length => initial_organ_length,
             :length_variation_ratio => length_variation_ratio,
@@ -625,7 +641,7 @@ end
 
     @test plant.status.random_seed == UInt64(42)
     @test length(plant.status.bud_states) == 1
-    @test peek_event(plant.status.event_queue).process == :apical_growth
+    @test peek_event(plant.status.event_queue).process == :initial_dormancy
     @test peek_event(plant.status.event_queue).time == 0.5
 
     run!(model; outputs=:none)
@@ -662,6 +678,167 @@ end
     @test state isa ApicalBudState{Float64}
     @test state.growth_unit_index == 1
     @test state.growth_unit_node_id == 0
+end
+
+@testitem "Initial growth-unit dormancy delays live apical growth" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        growth_unit_dormancy_duration=2.0,
+    )
+    topology = build_initial_topology(parameters)
+    initial_test_sites = count(
+        node -> symbol(node) == :TestSite,
+        traverse(topology.scene, identity),
+    )
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=14,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test length(plant.status.event_trace) == 1
+    trace = only(plant.status.event_trace)
+    @test trace.dormancy_phase == :growth_unit_delay
+    @test trace.next_dormancy_time == 2.5
+    @test trace.next_dormancy_process == :initial_dormancy
+    @test count(
+        node -> symbol(node) == :TestSite,
+        traverse(topology.scene, identity),
+    ) == initial_test_sites
+    @test topology.bud[:State] == "dormant"
+    state = only(values(plant.status.bud_states))
+    @test state.initial_dormancy == InitialDormancy(2, 0, false, false)
+    @test !state.dormancy_complete
+
+    run!(model; steps=4, outputs=:none)
+
+    @test plant.status.development_time == 2.5
+    @test plant.status.processed_events == 2
+    @test length(plant.status.event_trace) == 2
+    @test plant.status.event_trace[2].time == 2.5
+    @test plant.status.event_trace[2].realized
+    @test topology.bud[:State] == "active"
+    @test peek_event(plant.status.event_queue).process == :apical_growth
+    @test peek_event(plant.status.event_queue).time == 3.0
+
+    aging_parameters = BotanicalArchitectureFixtures.parameters(
+        dormancy_aging_mode=1.0,
+        growth_unit_dormancy_duration=2.0,
+        nondifferentiation_shift=1.0,
+        differentiation_state_1_physiological_age=1.0,
+    )
+    aging_topology = build_initial_topology(aging_parameters)
+    aging_model = build_model(
+        aging_topology;
+        development_increment=0.5,
+        parameters=aging_parameters,
+        seed=18,
+    )
+    aging_plant = only(model_objects(aging_model; scale=:Plant))
+    run!(aging_model; outputs=:none)
+    aging_trace = only(aging_plant.status.event_trace)
+    @test aging_trace.reference_age_before == 0.0
+    @test aging_trace.reference_age_after == 2.0
+    @test aging_topology.bud[:PhysiologicalAge] == 3.0
+end
+
+@testitem "Initial test dormancy uses aggregate and aging schedules" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    aggregate_parameters = BotanicalArchitectureFixtures.parameters(
+        test_dormancy_lag=2.0,
+    )
+    aggregate_topology = build_initial_topology(aggregate_parameters)
+    aggregate_model = build_model(
+        aggregate_topology;
+        development_increment=0.5,
+        parameters=aggregate_parameters,
+        seed=15,
+    )
+    aggregate_plant = only(model_objects(aggregate_model; scale=:Plant))
+
+    run!(aggregate_model; outputs=:none)
+
+    aggregate_trace = only(aggregate_plant.status.event_trace)
+    @test aggregate_trace.dormancy_phase == :test_delay
+    @test aggregate_trace.next_dormancy_time == 1.5
+    @test aggregate_trace.next_dormancy_process == :apical_growth
+    @test only(values(aggregate_plant.status.bud_states)).dormancy_complete
+
+    run!(aggregate_model; steps=2, outputs=:none)
+    @test aggregate_plant.status.event_trace[2].time == 1.5
+    @test aggregate_plant.status.event_trace[2].realized
+
+    aging_parameters = BotanicalArchitectureFixtures.parameters(
+        dormancy_aging_mode=1.0,
+        test_dormancy_lag=2.0,
+        nondifferentiation_shift=1.0,
+        differentiation_state_1_physiological_age=1.0,
+    )
+    aging_topology = build_initial_topology(aging_parameters)
+    aging_model = build_model(
+        aging_topology;
+        development_increment=0.5,
+        parameters=aging_parameters,
+        seed=16,
+    )
+    aging_plant = only(model_objects(aging_model; scale=:Plant))
+
+    run!(aging_model; outputs=:none)
+    first_trace = only(aging_plant.status.event_trace)
+    @test first_trace.next_dormancy_time == 1.0
+    @test first_trace.next_dormancy_process == :initial_dormancy
+    @test first_trace.dormancy_test_delay_remaining == 1
+
+    run!(aging_model; outputs=:none)
+    second_trace = aging_plant.status.event_trace[2]
+    @test second_trace.next_dormancy_time == 1.5
+    @test second_trace.next_dormancy_process == :apical_growth
+    @test second_trace.reference_age_after == 1.0
+    @test only(values(aging_plant.status.bud_states)).dormancy_complete
+end
+
+@testitem "Fatal initial dormancy ends an unsprouted axis" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        test_dormancy_probability=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    initial_test_sites = count(
+        node -> symbol(node) == :TestSite,
+        traverse(topology.scene, identity),
+    )
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=17,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 1
+    @test length(plant.status.event_queue) == 0
+    @test topology.bud[:State] == "dead"
+    @test topology.axis[:State] == "dead"
+    @test only(values(plant.status.bud_states)).ended
+    @test only(plant.status.event_trace).dormancy_phase == :death
+    @test only(plant.status.event_trace).bud_died
+    @test count(
+        node -> symbol(node) == :TestSite,
+        traverse(topology.scene, identity),
+    ) == initial_test_sites
 end
 
 @testitem "Immediate Markov branching creates and schedules a whorl" setup=[BotanicalArchitectureFixtures] begin
@@ -1257,7 +1434,7 @@ end
     @test length(plant.status.bud_states) == 2
     @test length(plant.status.event_queue) == 2
     @test count(
-        event -> event.process == :apical_growth,
+        event -> event.process == :initial_dormancy,
         values(plant.status.event_queue.events),
     ) == 1
     @test count(
@@ -1345,7 +1522,7 @@ end
     end
     @test length(delayed_sites) == 2
     events = sort!(filter(
-        event -> event.process == :apical_growth,
+        event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
     ); by=event_priority)
     @test getfield.(events, :time) == [1.5, 1.5]
@@ -1399,7 +1576,7 @@ end
     @test length(plant.status.bud_states) == 3
     @test length(plant.status.event_queue) == 3
     @test count(
-        event -> event.process == :apical_growth,
+        event -> event.process == :initial_dormancy,
         values(plant.status.event_queue.events),
     ) == 2
     @test count(
@@ -1572,7 +1749,7 @@ end
         symbol(node) == :Bud && node_id(node) != Int(parent_bud_id))
     @test child_bud[:BirthTime] == 0.0
     child_event = only(filter(
-        event -> event.process == :apical_growth,
+        event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
     ))
     @test child_event.bud_id == UInt64(node_id(child_bud))
@@ -1627,7 +1804,7 @@ end
     @test branch_axis[:ReiterationOrder] == 0
     @test parent(branch_axis)[:BranchingState] == "traumatic"
     child_event = only(filter(
-        event -> event.process == :apical_growth,
+        event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
     ))
     @test child_event.time == 1.0

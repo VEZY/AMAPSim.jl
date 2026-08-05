@@ -38,6 +38,12 @@ mutable struct ApicalBudState{T<:Real}
     maximum_growth_unit_count::Int
     maximum_reference_age::Float64
     ended::Bool
+    initial_dormancy::Union{Nothing,InitialDormancy}
+    dormancy_growth_unit_delay_remaining::Int
+    dormancy_test_delay_remaining::Int
+    dormancy_test_index_within_growth_unit::Int
+    dormancy_incremental_test_delay::Bool
+    dormancy_complete::Bool
     pruning_reference_age::Union{Nothing,Float64}
     growth_unit_test_count::Int
     time_per_test::T
@@ -95,7 +101,7 @@ function _process_architecture_event!(
     context,
 )
     event.process == :noop && return nothing
-    event.process == :apical_growth &&
+    event.process in (:initial_dormancy, :apical_growth) &&
         return _process_apical_growth_event!(model, event, status, context)
     event.process in (:progressive_pruning, :total_pruning) &&
         return _process_pruning_event!(model, event, status, context)
@@ -150,6 +156,138 @@ function _convert_positive_interval(::Type{T}, interval::Real) where {T<:Real}
         "event interval must remain positive after conversion to $T",
     ))
     return converted
+end
+
+function _dormancy_future_time(current::T, interval::Real, label) where {T<:Real}
+    converted = _convert_positive_interval(T, interval)
+    candidate = current + converted
+    isfinite(candidate) || throw(ArgumentError("$label event time must be finite"))
+    candidate > current || throw(ArgumentError("$label event time must increase"))
+    return candidate
+end
+
+function _refresh_dormancy_timing!(state, parameters)
+    timing = growth_unit_timing(
+        parameters,
+        state.vigor.reference_age;
+        rhythm=state.rhythm,
+    )
+    state.growth_unit_test_count = timing.test_count
+    state.time_per_test = _convert_positive_interval(
+        typeof(state.time_per_test),
+        timing.time_per_test,
+    )
+    return state
+end
+
+# The reference aggregates test dormancy only when aging is disabled and no
+# growth-unit sleep returned early from `initProlepticSleep()`. Every other
+# test delay is scheduled one test at a time so vigor can change at a growth-
+# unit timing boundary and other buds retain their chronological event order.
+function _advance_initial_dormancy!(state, rng, parameters, event_time)
+    state.dormancy_complete && return (;
+        action=:continue,
+        phase=:complete,
+        next_time=nothing,
+        reference_age_before=state.vigor.reference_age,
+        reference_age_after=state.vigor.reference_age,
+    )
+
+    reference_age_before = state.vigor.reference_age
+    if isnothing(state.initial_dormancy)
+        dormancy = sample_initial_dormancy(rng, parameters, reference_age_before)
+        state.initial_dormancy = dormancy
+        state.dormancy_growth_unit_delay_remaining = dormancy.growth_unit_delay
+        state.dormancy_test_delay_remaining = dormancy.test_delay
+        state.dormancy_incremental_test_delay =
+            dormancy.ages_during_growth_unit_delay ||
+            !iszero(dormancy.growth_unit_delay)
+        if dormancy.dead
+            state.ended = true
+            state.dormancy_complete = true
+            return (;
+                action=:dead,
+                phase=:death,
+                next_time=nothing,
+                reference_age_before,
+                reference_age_after=state.vigor.reference_age,
+            )
+        end
+    end
+
+    dormancy = state.initial_dormancy::InitialDormancy
+    if !iszero(state.dormancy_growth_unit_delay_remaining)
+        delay = state.dormancy_growth_unit_delay_remaining
+        state.dormancy_growth_unit_delay_remaining = 0
+        if dormancy.ages_during_growth_unit_delay
+            for _ in 1:delay
+                state.vigor = advance_vigor(rng, parameters, state.vigor)
+            end
+        end
+        return (;
+            action=:wait,
+            phase=:growth_unit_delay,
+            next_time=_dormancy_future_time(
+                event_time,
+                delay,
+                "growth-unit dormancy",
+            ),
+            reference_age_before,
+            reference_age_after=state.vigor.reference_age,
+        )
+    end
+
+    if !iszero(state.dormancy_test_delay_remaining)
+        if state.dormancy_incremental_test_delay
+            state.dormancy_test_delay_remaining = Base.Checked.checked_sub(
+                state.dormancy_test_delay_remaining,
+                1,
+            )
+            state.dormancy_test_index_within_growth_unit =
+                Base.Checked.checked_add(
+                    state.dormancy_test_index_within_growth_unit,
+                    1,
+                )
+            if state.dormancy_test_index_within_growth_unit >=
+               state.growth_unit_test_count
+                state.vigor = advance_vigor(rng, parameters, state.vigor)
+                state.dormancy_test_index_within_growth_unit = 0
+                _refresh_dormancy_timing!(state, parameters)
+            end
+            state.dormancy_complete = iszero(state.dormancy_test_delay_remaining)
+            return (;
+                action=:wait,
+                phase=:test_delay,
+                next_time=_dormancy_future_time(
+                    event_time,
+                    state.time_per_test,
+                    "test dormancy",
+                ),
+                reference_age_before,
+                reference_age_after=state.vigor.reference_age,
+            )
+        end
+
+        delay = state.dormancy_test_delay_remaining * state.time_per_test
+        state.dormancy_test_delay_remaining = 0
+        state.dormancy_complete = true
+        return (;
+            action=:wait,
+            phase=:test_delay,
+            next_time=_dormancy_future_time(event_time, delay, "test dormancy"),
+            reference_age_before,
+            reference_age_after=state.vigor.reference_age,
+        )
+    end
+
+    state.dormancy_complete = true
+    return (;
+        action=:continue,
+        phase=:complete,
+        next_time=nothing,
+        reference_age_before,
+        reference_age_after=state.vigor.reference_age,
+    )
 end
 
 function _legacy_initial_vigor(
@@ -209,6 +347,12 @@ function _build_apical_bud_state(
         0,
         maximum_growth_unit_count,
         maximum_reference_age,
+        false,
+        nothing,
+        0,
+        0,
+        0,
+        false,
         false,
         nothing,
         timing.test_count,
@@ -2546,8 +2690,59 @@ function _process_apical_growth_event!(
     parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
     reiteration_context = _axis_reiteration_context(parent_axis)
     candidate_state = deepcopy(status.bud_states[event.bud_id])
-    previous_event_time = event.time - candidate_state.time_per_test
     candidate_rng = copy(status.rng)
+    dormancy = _advance_initial_dormancy!(
+        candidate_state,
+        candidate_rng,
+        status.amapsim_parameters,
+        event.time,
+    )
+    if dormancy.action != :continue
+        initial_dormancy = candidate_state.initial_dormancy::InitialDormancy
+        bud_node[:PhysiologicalAge] = candidate_state.vigor.reference_age + 1
+        next_process = nothing
+        if dormancy.action == :dead
+            bud_node[:State] = "dead"
+            parent_axis[:State] = "dead"
+        else
+            bud_node[:State] = "dormant"
+            next_process = candidate_state.dormancy_complete ?
+                           :apical_growth :
+                           :initial_dormancy
+            schedule_event!(
+                status.event_queue,
+                event.bud_id,
+                dormancy.next_time,
+                next_process;
+                legacy_priority=event.legacy_priority,
+            )
+        end
+        status.bud_states[event.bud_id] = candidate_state
+        status.rng = candidate_rng
+        push!(
+            status.event_trace,
+            (
+                time=event.time,
+                bud_id=event.bud_id,
+                dormancy_event=:initial,
+                dormancy_phase=dormancy.phase,
+                dormancy_growth_unit_delay=initial_dormancy.growth_unit_delay,
+                dormancy_test_delay=initial_dormancy.test_delay,
+                dormancy_test_delay_remaining=
+                    candidate_state.dormancy_test_delay_remaining,
+                dormancy_ages=initial_dormancy.ages_during_growth_unit_delay,
+                reference_age_before=dormancy.reference_age_before,
+                reference_age_after=dormancy.reference_age_after,
+                bud_died=dormancy.action == :dead,
+                next_dormancy_time=dormancy.next_time,
+                next_dormancy_process=next_process,
+            ),
+        )
+        PlantGeom.bump_scene_version!(bud_node)
+        return nothing
+    end
+    bud_node[:State] == "dormant" && (bud_node[:State] = "active")
+    previous_event_time = event.time - candidate_state.time_per_test
     plan = _plan_apical_test!(
         candidate_state,
         candidate_rng,
@@ -2692,7 +2887,7 @@ function _process_apical_growth_event!(
             status.event_queue,
             child_bud_id,
             branch.next_time,
-            :apical_growth;
+            :initial_dormancy;
             legacy_priority=child_priority,
         )
         status.bud_states[child_bud_id] = branch.state
@@ -2703,7 +2898,7 @@ function _process_apical_growth_event!(
             status.event_queue,
             child_bud_id,
             branch.next_time,
-            :apical_growth;
+            :initial_dormancy;
             legacy_priority=child_priority,
         )
         status.bud_states[child_bud_id] = branch.state
@@ -2714,7 +2909,7 @@ function _process_apical_growth_event!(
             status.event_queue,
             child_bud_id,
             branch.next_time,
-            :apical_growth;
+            :initial_dormancy;
             legacy_priority=child_priority,
         )
         status.bud_states[child_bud_id] = branch.state
@@ -2725,7 +2920,7 @@ function _process_apical_growth_event!(
             status.event_queue,
             child_bud_id,
             branch.next_time,
-            :apical_growth;
+            :initial_dormancy;
             legacy_priority=child_priority,
         )
         status.bud_states[child_bud_id] = branch.state
@@ -3053,7 +3248,7 @@ function _initial_model_status(
                 data[:event_queue],
                 bud_id,
                 bud_state.time_per_test,
-                :apical_growth;
+                :initial_dormancy;
                 legacy_priority=10,
             )
         end

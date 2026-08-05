@@ -138,6 +138,18 @@ as direction, secondary, and normal MTG attributes. Modes 2, 5, and 8 remain
 explicit unsupported boundaries; mode 8 also requires the deferred light
 environment contract.
 
+The remaining bearer-dependent scalar laws are already available as pure
+kernels without implying live frame support. [`plagiotropic_phyllotaxy`](@ref)
+uses ordinary randomized phyllotaxy for branching orders zero and one. At
+higher orders it replaces that angle with `π` times the zero-based source
+bearer-internode index plus the shared centered perturbation.
+[`pseudo_plagiotropic_phyllotaxy`](@ref) reproduces mode 5's nonlinear
+compression toward the vertical planes at zero and `π`, including its
+logarithmic power selection and near-horizontal threshold.
+[`random_absolute_insertion_angles`](@ref) exposes the mode-7 formula already
+used by live reconstruction. Live modes 2 and 5 remain gated on a
+reference-geometry check of the legacy transverse-axis convention.
+
 ## Sympody
 
 [`sample_sympodial_transition`](@ref) preserves the historical signed

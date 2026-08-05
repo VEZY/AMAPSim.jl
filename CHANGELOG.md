@@ -34,6 +34,9 @@ and this project adheres to [Semantic Versioning].
 - Absolute-gravity insertion mode 4 and random-absolute insertion mode 7,
   using PlantGeom's validated generic frame hook and persisted complete frame
   vectors for deterministic parameter-free reconstruction.
+- Pure source formulas for mode-2 higher-order phyllotaxy, mode-5 nonlinear
+  pseudo-plagiotropy compression, and mode-7 absolute random angles, separated
+  from the still-deferred live frame conventions of modes 2 and 5.
 - Source-ordered ended-axis geometry projection against the internal output
   clock, refreshing dimension and terminal-straightening attributes without
   adding botanical events or choosing public Time and stage semantics.

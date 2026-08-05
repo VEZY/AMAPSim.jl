@@ -98,7 +98,9 @@ PlantGeom's generic plagiotropy projection. Modes 4 and 7 use PlantGeom's
 validated generic frame-orientation hook, while AMAPSim owns the absolute-frame
 equations, source draw order, and persisted direction, secondary, and normal
 vectors. Modes 2, 5, and 8 stay gated on reference geometry because their
-legacy frame or environment conventions are not yet sufficiently pinned.
+legacy frame or environment conventions are not yet sufficiently pinned. The
+unambiguous scalar phyllotaxy laws for modes 2 and 5 are nevertheless pure,
+exported, and tested separately from that live-frame boundary.
 
 ## Output boundary
 

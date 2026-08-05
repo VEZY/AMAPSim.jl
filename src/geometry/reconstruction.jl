@@ -130,13 +130,12 @@ function _internode_extrusion_prototype(
     )
 end
 
-function _sympodial_direction_sign!(attributes, rng, policy)
+function _sympodial_orientation!(attributes, rng, policy)
     get(attributes, :SympodialTransition, false) === true || return nothing
-    get(attributes, :SympodialPlanar, false) === true || return nothing
 
     angle = get(attributes, :SympodialAngle, nothing)
     angle isa Real && isfinite(angle) || throw(ArgumentError(
-        "a planar sympodial boundary must have a finite real SympodialAngle",
+        "a sympodial boundary must have a finite real SympodialAngle",
     ))
     direction_sign = get(attributes, :SympodialDirectionSign, nothing)
     if direction_sign === nothing
@@ -192,7 +191,7 @@ function _build_geometry_view(
             previous_width = nothing
             for (position, source_internode) in enumerate(source_internodes)
                 attributes = _geometry_attribute_copy(source_internode)
-                _sympodial_direction_sign!(
+                _sympodial_orientation!(
                     attributes,
                     rng,
                     policy,
@@ -300,11 +299,15 @@ tube construction to PlantGeom, then copies the resulting geometry objects
 back to the corresponding source internodes.
 
 The current validated slice applies length, top and basal diameter, branch
-insertion angle, phyllotaxy, and planar sympodial deviation in radians. Pass a
+insertion angle, phyllotaxy, and sympodial deviation in radians. Negative
+transition probabilities keep successive deviations in the inherited plane;
+positive probabilities use the current local transverse frame and therefore
+compose spatially with insertion and later orientation transforms. Pass a
 dedicated `rng` to control the equiprobable sympodial direction signs; sampled
 signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
-Spatial sympody, bending, and the remaining legacy insertion modes are retained
-as attributes but are not yet applied.
+The source's special fixed near-vertical axis for negative sympodial angles,
+bending, and the remaining legacy insertion modes are retained as attributes
+but are not yet applied.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};

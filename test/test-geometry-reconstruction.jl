@@ -43,33 +43,11 @@
     ) === nothing
 end
 
-@testitem "Planar sympodial reconstruction persists a separate direction draw" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Planar and spatial sympodial reconstruction persist direction draws" setup=[BotanicalArchitectureFixtures] begin
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
     using StableRNGs: StableRNG
-
-    parameters = BotanicalArchitectureFixtures.parameters(
-        maximum_test_count=1.0,
-        preformed_count=1.0,
-        maximum_growth_units=3.0,
-        sympodial_probability_between_growth_units=-1.0,
-        initial_sympodial_angle=30.0,
-        final_sympodial_angle=30.0,
-        sympodial_angle_variation_zone=0.0,
-    )
-    topology = build_initial_topology(parameters)
-    model = build_model(
-        topology;
-        development_increment=3.0,
-        parameters,
-        seed=87,
-    )
-    run!(model; outputs=:none)
-    signature = topology_signature(topology.scene)
-
-    build_geometry!(topology; rng=StableRNG(701))
-    @test topology_signature(topology.scene) == signature
 
     function owning_axis(node)
         current = parent(node)
@@ -78,38 +56,65 @@ end
         end
         return current
     end
-    internodes = sort!(filter(traverse(topology.axis, identity)) do node
-        symbol(node) == :Internode && owning_axis(node) === topology.axis
-    end; by=node -> begin
-        axis_index = get(node_attributes(parent(node)), :AxisInternodeIndex, nothing)
-        axis_index isa Integer ? Int(axis_index) : 0
-    end)
-    boundary_index = findfirst(internodes) do node
-        get(node_attributes(node), :SympodialBoundary, nothing) == "growth_unit"
-    end
-    @test boundary_index isa Int
-    @test boundary_index > 1
-    predecessor = internodes[boundary_index - 1]
-    boundary = internodes[boundary_index]
 
     direction(node) = let geometry = node[:geometry]
         base = geometry.transformation(first(geometry.path))
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
     end
-    predecessor_direction = direction(predecessor)
-    boundary_direction = direction(boundary)
-    measured_deviation = acos(clamp(
-        dot(predecessor_direction, boundary_direction),
-        -1.0,
-        1.0,
-    ))
-    @test measured_deviation ≈ abs(boundary[:SympodialAngle]) atol=1.0e-12
-    @test boundary[:SympodialDirectionSign] in (-1, 1)
 
-    persisted_sign = boundary[:SympodialDirectionSign]
-    persisted_direction = collect(boundary_direction)
-    build_geometry!(topology; rng=StableRNG(999))
-    @test boundary[:SympodialDirectionSign] == persisted_sign
-    @test collect(direction(boundary)) ≈ persisted_direction atol=1.0e-12
+    for (case_index, (probability, planar)) in enumerate(((-1.0, true), (1.0, false)))
+        parameters = BotanicalArchitectureFixtures.parameters(
+            maximum_test_count=1.0,
+            preformed_count=1.0,
+            maximum_growth_units=3.0,
+            sympodial_probability_between_growth_units=probability,
+            initial_sympodial_angle=30.0,
+            final_sympodial_angle=30.0,
+            sympodial_angle_variation_zone=0.0,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=3.0,
+            parameters,
+            seed=86 + case_index,
+        )
+        run!(model; outputs=:none)
+        signature = topology_signature(topology.scene)
+
+        build_geometry!(topology; rng=StableRNG(700 + case_index))
+        @test topology_signature(topology.scene) == signature
+
+        internodes = sort!(filter(traverse(topology.axis, identity)) do node
+            symbol(node) == :Internode && owning_axis(node) === topology.axis
+        end; by=node -> begin
+            axis_index = get(node_attributes(parent(node)), :AxisInternodeIndex, nothing)
+            axis_index isa Integer ? Int(axis_index) : 0
+        end)
+        boundary_index = findfirst(internodes) do node
+            get(node_attributes(node), :SympodialBoundary, nothing) == "growth_unit"
+        end
+        @test boundary_index isa Int
+        @test boundary_index > 1
+        predecessor = internodes[boundary_index - 1]
+        boundary = internodes[boundary_index]
+        @test boundary[:SympodialPlanar] === planar
+
+        predecessor_direction = direction(predecessor)
+        boundary_direction = direction(boundary)
+        measured_deviation = acos(clamp(
+            dot(predecessor_direction, boundary_direction),
+            -1.0,
+            1.0,
+        ))
+        @test measured_deviation ≈ abs(boundary[:SympodialAngle]) atol=1.0e-12
+        @test boundary[:SympodialDirectionSign] in (-1, 1)
+
+        persisted_sign = boundary[:SympodialDirectionSign]
+        persisted_direction = collect(boundary_direction)
+        build_geometry!(topology; rng=StableRNG(999))
+        @test boundary[:SympodialDirectionSign] == persisted_sign
+        @test collect(direction(boundary)) ≈ persisted_direction atol=1.0e-12
+    end
 end

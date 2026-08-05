@@ -73,11 +73,15 @@ multiplier repeatable without consuming the bud-development RNG. Tests cover
 the pure laws, their sequential live composition, source-angle persistence,
 and parameter-free reconstruction.
 
-The terminal-zone initializer uses `IndexFromTheoreticalEnd` when the first
-internode carries it. Imported or hand-built MTGs without that attribute fall
-back to the realized test remainder on the current axis. This is a documented
-approximation until legacy top-clock extrapolation is available and compared
-against reference geometry.
+[`projected_axis_test_count`](@ref) reproduces the source's ended-axis geometry
+horizon without defining a public time type. When an axis ends, AMAPSim retains
+its realized current-unit test count, planned unit end, and next unit duration.
+At each later PlantSimEngine output clock, complete hypothetical unit intervals
+extend `ProjectedTheoreticalTestCount`; dimensions, sympodial maturation, and
+terminal-straightening initialization then consume the resulting
+`IndexFromTheoreticalEnd`. The botanical topology and event queue remain
+unchanged. Imported or hand-built MTGs without these live projection attributes
+still fall back to their realized current-axis remainder.
 
 ## Phyllotaxy and whorls
 
@@ -162,8 +166,8 @@ local frame or around the reference's fixed near-vertical world axis. Passing
 `parameters` additionally enables sequential multi-internode mechanical
 bending, terminal straightening, the nature-2 one-internode shortcut, and the
 source lateral-axis Young-modulus draw. Other geometric randomness, the
-remaining historical insertion modes, and exact theoretical-end extrapolation
-are still pending. The generated geometry is already consumable by PlantGeom's
+remaining historical insertion modes, and direct coordinate-level reference
+comparisons are still pending. The generated geometry is already consumable by PlantGeom's
 optional Makie extension; neither AMAPSim nor this reconstruction function
 loads Makie.
 

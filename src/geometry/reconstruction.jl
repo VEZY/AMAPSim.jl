@@ -47,6 +47,318 @@ function _axis_geometry_internodes(axis)
     return internodes
 end
 
+function _bending_axis_initial_reference_age(axis)
+    value = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :PhysiologicalAge,
+        nothing,
+    )
+    value isa Real && isfinite(value) || throw(ArgumentError(
+        "an axis must have a finite real PhysiologicalAge for bending",
+    ))
+    value >= 1 || throw(DomainError(
+        value,
+        "axis PhysiologicalAge must be at least one for bending",
+    ))
+    return Float64(value) - 1.0
+end
+
+function _internode_reference_age(internode, fallback::Float64)
+    growth_unit = _ancestor_with_symbol(
+        internode,
+        AMAPSIM_MTG_SYMBOLS.growth_unit,
+    )
+    growth_unit === nothing && return fallback
+    value = get(
+        MultiScaleTreeGraph.node_attributes(growth_unit),
+        :PhysiologicalAge,
+        nothing,
+    )
+    value === nothing && return fallback
+    value isa Real && isfinite(value) || throw(ArgumentError(
+        "growth-unit PhysiologicalAge must be a finite real number for bending",
+    ))
+    value >= 1 || throw(DomainError(
+        value,
+        "growth-unit PhysiologicalAge must be at least one for bending",
+    ))
+    return Float64(value) - 1.0
+end
+
+function _axis_test_position(internode, fallback::Int)
+    test_site = parent(internode)
+    test_site === nothing && return fallback
+    value = get(
+        MultiScaleTreeGraph.node_attributes(test_site),
+        :AxisTestIndex,
+        nothing,
+    )
+    value === nothing && return fallback
+    value isa Integer || throw(ArgumentError(
+        "AxisTestIndex must be an integer for bending",
+    ))
+    value >= 0 || throw(DomainError(
+        value,
+        "AxisTestIndex cannot be negative for bending",
+    ))
+    return Int(value)
+end
+
+function _axis_actual_last_test_index(axis, internodes)
+    positions = Int[_axis_test_position(node, position - 1) for
+                    (position, node) in enumerate(internodes)]
+    for node in traverse(axis, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || continue
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
+        value = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :AxisTestIndex,
+            nothing,
+        )
+        value === nothing && continue
+        value isa Integer || throw(ArgumentError(
+            "AxisTestIndex must be an integer for bending",
+        ))
+        value >= 0 || throw(DomainError(
+            value,
+            "AxisTestIndex cannot be negative for bending",
+        ))
+        push!(positions, Int(value))
+    end
+    return isempty(positions) ? 0 : maximum(positions)
+end
+
+function _growth_unit_internode_counts(internodes)
+    counts = IdDict{Any,Int}()
+    owners = IdDict{Any,Any}()
+    for internode in internodes
+        growth_unit = _ancestor_with_symbol(
+            internode,
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        )
+        growth_unit === nothing && throw(ArgumentError(
+            "every bent internode must belong to a growth unit",
+        ))
+        owners[internode] = growth_unit
+        counts[growth_unit] = get(counts, growth_unit, 0) + 1
+    end
+    return owners, counts
+end
+
+function _axis_bending_random_multiplier(
+    axis,
+    randomness_ratio::Real,
+    lateral::Bool,
+    rng::AbstractRNG,
+)
+    (!lateral || iszero(randomness_ratio)) && return 1.0
+    attributes = MultiScaleTreeGraph.node_attributes(axis)
+    draw = get(attributes, :BendingRandomDraw, nothing)
+    if draw === nothing
+        draw = rand(rng)
+        axis[:BendingRandomDraw] = draw
+    end
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "BendingRandomDraw must be a finite real number",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "BendingRandomDraw must lie between zero and one",
+    ))
+    multiplier = 1.0 + Float64(randomness_ratio) / 10.0 * Float64(draw)
+    multiplier > 0 || throw(DomainError(
+        multiplier,
+        "the randomized axis Young-modulus multiplier must be positive",
+    ))
+    return multiplier
+end
+
+function _axis_bending_spec(
+    axis,
+    internodes,
+    parameters::AMAPSimParameters,
+    bearer_id,
+    rng::AbstractRNG,
+)
+    geometry = parameters.axis.geometry
+    initial_reference_age = _bending_axis_initial_reference_age(axis)
+    first_reference_age = _internode_reference_age(
+        first(internodes),
+        initial_reference_age,
+    )
+    final_reference_age = _internode_reference_age(
+        last(internodes),
+        initial_reference_age,
+    )
+    randomness_ratio = valueat(
+        geometry.geometric_randomness_ratio,
+        first_reference_age,
+    )
+    isfinite(randomness_ratio) || throw(ArgumentError(
+        "geometric randomness ratio must be finite for bending",
+    ))
+    young_multiplier = _axis_bending_random_multiplier(
+        axis,
+        randomness_ratio,
+        bearer_id !== nothing,
+        rng,
+    )
+    nature = get(MultiScaleTreeGraph.node_attributes(axis), :Nature, 0)
+    nature isa Real && isfinite(nature) || throw(ArgumentError(
+        "axis Nature must be a finite real number for bending",
+    ))
+    nature == trunc(nature) || throw(DomainError(
+        nature,
+        "axis Nature must be integer-valued for bending",
+    ))
+
+    return (
+        single_internode=Int(nature) == 2 && length(internodes) == 1,
+        internode_count=length(internodes),
+        young_modulus=Float64(valueat(
+            geometry.young_modulus,
+            initial_reference_age,
+        )),
+        young_multiplier,
+        conicity_ratio=Float64(valueat(
+            geometry.conicity,
+            first_reference_age,
+        )),
+        inflexion_ratio=Float64(valueat(
+            geometry.bending_force_location_ratio,
+            initial_reference_age + 1.0,
+        )),
+        straightening_angle=Float64(valueat(
+            geometry.straightening_angle,
+            final_reference_age,
+        )),
+        straightening_zone=Float64(valueat(
+            geometry.straightening_zone,
+            final_reference_age,
+        )),
+        organ_bending_angle=Float64(valueat(
+            geometry.organ_bending_angle,
+            first_reference_age,
+        )),
+    )
+end
+
+function _stored_gravity_bending_hook(node, _direction_z)
+    angle = get(
+        MultiScaleTreeGraph.node_attributes(node),
+        :GravityBendingAngle,
+        nothing,
+    )
+    angle === nothing && return nothing
+    angle isa Real && isfinite(angle) || throw(ArgumentError(
+        "GravityBendingAngle must be a finite real angle in radians",
+    ))
+    return Float64(angle)
+end
+
+function _dynamic_gravity_bending_hook(specs, realized_angles)
+    initialization = Dict{Int,AxisBendingInitialization{Float64}}()
+    straightening = Dict{Int,TerminalStraighteningState{Float64}}()
+    return function (node, direction_z)
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        axis_id = get(attributes, :BendingAxisID, nothing)
+        axis_id === nothing && return nothing
+        axis_id isa Integer || throw(ArgumentError(
+            "BendingAxisID must be an integer",
+        ))
+        id = Int(axis_id)
+        haskey(specs, id) || throw(ArgumentError(
+            "bending parameters are absent for axis $id",
+        ))
+        spec = specs[id]
+        position = get(attributes, :BendingInternodePosition, nothing)
+        position isa Integer || throw(ArgumentError(
+            "BendingInternodePosition must be an integer",
+        ))
+
+        if spec.single_internode
+            position == 0 || throw(ArgumentError(
+                "a single-internode bending axis has an invalid position",
+            ))
+            angle = single_internode_bending_angle(
+                spec.organ_bending_angle,
+                direction_z,
+            )
+            node[:GravityBendingAngle] = angle
+            realized_angles[node] = angle
+            return angle
+        end
+
+        if position == 0
+            profile = initialize_axis_bending(
+                spec.young_modulus,
+                direction_z,
+                spec.internode_count,
+                spec.conicity_ratio;
+                young_multiplier=spec.young_multiplier,
+            )
+            remaining = get(
+                attributes,
+                :BendingTheoreticalTestsRemaining,
+                nothing,
+            )
+            remaining isa Integer || throw(ArgumentError(
+                "BendingTheoreticalTestsRemaining must be an integer",
+            ))
+            initialization[id] = profile
+            straightening[id] = initialize_terminal_straightening(
+                direction_z,
+                remaining,
+                spec.straightening_angle,
+                spec.straightening_zone,
+            )
+            return nothing
+        end
+
+        haskey(initialization, id) || throw(ArgumentError(
+            "axis $id bending was not initialized at its first internode",
+        ))
+        growth_unit_count = get(
+            attributes,
+            :BendingGrowthUnitInternodeCount,
+            nothing,
+        )
+        growth_unit_count isa Integer || throw(ArgumentError(
+            "BendingGrowthUnitInternodeCount must be an integer",
+        ))
+        actual_from_end = get(
+            attributes,
+            :BendingActualTestsFromEnd,
+            nothing,
+        )
+        actual_from_end isa Integer || throw(ArgumentError(
+            "BendingActualTestsFromEnd must be an integer",
+        ))
+        ordinary = axis_bending_increment(
+            initialization[id],
+            direction_z,
+            spec.young_modulus,
+            position,
+            growth_unit_count,
+            spec.internode_count,
+            spec.inflexion_ratio,
+        )
+        step = apply_terminal_straightening(
+            straightening[id],
+            ordinary,
+            direction_z,
+            actual_from_end,
+            spec.straightening_angle,
+            spec.straightening_zone,
+        )
+        straightening[id] = step.state
+        angle = -step.bending_increment
+        node[:GravityBendingAngle] = angle
+        realized_angles[node] = angle
+        return angle
+    end
+end
+
 function _axis_bearer_id(axis)
     bearer_id = get(
         MultiScaleTreeGraph.node_attributes(axis),
@@ -184,6 +496,7 @@ function _build_geometry_view(
     cap_ends::Bool,
     rng::AbstractRNG,
     policy::AbstractSamplingPolicy,
+    parameters::Union{Nothing,AMAPSimParameters},
 )
     view = Node(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
@@ -198,6 +511,8 @@ function _build_geometry_view(
     processed_axes = Set{Int}()
     view_by_bearer_position = Dict{Tuple{Int,Int},Node}()
     source_by_view = IdDict{Node,Node}()
+    bending_specs = Dict{Int,Any}()
+    realized_bending_angles = IdDict{Node,Float64}()
 
     while !isempty(pending)
         progressed = false
@@ -207,10 +522,36 @@ function _build_geometry_view(
             bearer_id === nothing || bearer_id in processed_axes || continue
 
             source_internodes = _axis_geometry_internodes(axis)
+            if isempty(source_internodes)
+                push!(processed_axes, axis_id)
+                filter!(candidate -> candidate !== axis, pending)
+                progressed = true
+                continue
+            end
+            actual_last_test_index = _axis_actual_last_test_index(
+                axis,
+                source_internodes,
+            )
+            growth_unit_owner, growth_unit_counts =
+                _growth_unit_internode_counts(source_internodes)
+            if parameters !== nothing
+                bending_specs[axis_id] = _axis_bending_spec(
+                    axis,
+                    source_internodes,
+                    parameters,
+                    bearer_id,
+                    rng,
+                )
+            end
             previous_view = nothing
             previous_width = nothing
             for (position, source_internode) in enumerate(source_internodes)
                 attributes = _geometry_attribute_copy(source_internode)
+                parameters === nothing || pop!(
+                    attributes,
+                    :GravityBendingAngle,
+                    nothing,
+                )
                 _sympodial_orientation!(
                     attributes,
                     rng,
@@ -225,6 +566,37 @@ function _build_geometry_view(
                 attributes[:BaseDiameterRatio] = base_ratio
                 attributes[:GeometryPrototype] = :Internode
                 attributes[:SourceNodeID] = node_id(source_internode)
+                test_position = _axis_test_position(
+                    source_internode,
+                    position - 1,
+                )
+                actual_from_end = actual_last_test_index - test_position
+                actual_from_end >= 0 || throw(DomainError(
+                    actual_from_end,
+                    "computed bending test distance cannot be negative",
+                ))
+                growth_unit = growth_unit_owner[source_internode]
+                attributes[:BendingAxisID] = axis_id
+                attributes[:BendingInternodePosition] = position - 1
+                attributes[:BendingGrowthUnitInternodeCount] =
+                    growth_unit_counts[growth_unit]
+                attributes[:BendingActualTestsFromEnd] = actual_from_end
+                if position == 1
+                    theoretical_remaining = get(
+                        attributes,
+                        :IndexFromTheoreticalEnd,
+                        actual_from_end,
+                    )
+                    theoretical_remaining isa Integer || throw(ArgumentError(
+                        "IndexFromTheoreticalEnd must be an integer for bending",
+                    ))
+                    theoretical_remaining >= 0 || throw(DomainError(
+                        theoretical_remaining,
+                        "IndexFromTheoreticalEnd cannot be negative for bending",
+                    ))
+                    attributes[:BendingTheoreticalTestsRemaining] =
+                        Int(theoretical_remaining)
+                end
 
                 first_on_axis = isnothing(previous_view)
                 view_parent, view_link = if !first_on_axis
@@ -291,6 +663,12 @@ function _build_geometry_view(
     end
 
     prototype = _internode_extrusion_prototype(internode_sides, cap_ends)
+    bending_hook = parameters === nothing ?
+                   _stored_gravity_bending_hook :
+                   _dynamic_gravity_bending_hook(
+                       bending_specs,
+                       realized_bending_angles,
+                   )
     PlantGeom.rebuild_geometry!(
         view,
         Dict(:Internode => prototype);
@@ -299,6 +677,7 @@ function _build_geometry_view(
         amap_options=PlantGeom.AmapReconstructionOptions(
             verticil_mode=:none,
             world_axis_angle_unit=:rad,
+            gravity_bending_hook=bending_hook,
             allometry_enabled=false,
             auto_compute_branching_order=false,
         ),
@@ -306,12 +685,12 @@ function _build_geometry_view(
         root_align=true,
         bump_scene=false,
     )
-    return view, source_by_view
+    return view, source_by_view, realized_bending_angles
 end
 
 """
     build_geometry!(plant; internode_sides=8, cap_ends=false,
-                    rng=Xoshiro(0), policy=StandardSampling())
+                    rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing)
 
 Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
 The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
@@ -329,8 +708,17 @@ signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
 PlantGeom's generic world-axis-angle reconstruction stage. Bending and the
-remaining legacy insertion modes are retained as attributes but are not yet
-applied.
+remaining legacy insertion modes are retained as attributes when available;
+only bending has an optional live computation path in this slice.
+
+Pass the parsed `parameters` to compute source mechanical bending sequentially
+from each inherited frame. The multi-internode target, local flexion and
+reversal, terminal straightening, and the nature-2 one-internode shortcut are
+applied before sympodial orientation. The realized radian angle is persisted as
+`GravityBendingAngle`, so a later call without `parameters` reconstructs the
+same bent frames from MTG attributes alone. When enabled on a lateral axis, the
+source Young-modulus random draw is persisted as `BendingRandomDraw` on that
+axis and reused on later parameter-aware reconstructions.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
@@ -338,6 +726,7 @@ function build_geometry!(
     cap_ends::Bool=false,
     rng::AbstractRNG=Xoshiro(0),
     policy::AbstractSamplingPolicy=StandardSampling(),
+    parameters::Union{Nothing,AMAPSimParameters}=nothing,
 )
     internode_sides >= 3 || throw(DomainError(
         internode_sides,
@@ -347,12 +736,13 @@ function build_geometry!(
         "internode_sides does not fit in Int",
     ))
     scope = _geometry_scope(plant)
-    _, source_by_view = _build_geometry_view(
+    _, source_by_view, realized_bending_angles = _build_geometry_view(
         scope,
         Int(internode_sides),
         cap_ends,
         rng,
         policy,
+        parameters,
     )
     for (view_internode, source_internode) in source_by_view
         geometry = get(
@@ -372,6 +762,15 @@ function build_geometry!(
         )
         if !isnothing(direction_sign)
             source_internode[:SympodialDirectionSign] = direction_sign
+        end
+        if parameters !== nothing
+            source_attributes = MultiScaleTreeGraph.node_attributes(source_internode)
+            if haskey(realized_bending_angles, view_internode)
+                source_internode[:GravityBendingAngle] =
+                    realized_bending_angles[view_internode]
+            else
+                pop!(source_attributes, :GravityBendingAngle, nothing)
+            end
         end
     end
     !isempty(source_by_view) && PlantGeom.bump_scene_version!(scope)

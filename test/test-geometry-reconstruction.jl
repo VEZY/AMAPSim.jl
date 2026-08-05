@@ -43,6 +43,161 @@
     ) === nothing
 end
 
+@testitem "Mechanical bending is applied sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: cross, dot, norm
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function owning_axis(node)
+        current = parent(node)
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
+    end
+
+    direction(node) = let geometry = node[:geometry]
+        base = geometry.transformation(first(geometry.path))
+        tip = geometry.transformation(last(geometry.path))
+        (tip - base) / norm(tip - base)
+    end
+
+    function gravity_rotate(vector, angle)
+        up = [0.0, 0.0, 1.0]
+        axis = cross(vector, up)
+        axis /= norm(axis)
+        return cos(angle) * vector +
+               sin(angle) * cross(axis, vector) +
+               (1 - cos(angle)) * dot(axis, vector) * axis
+    end
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=3.0,
+        preformed_count=3.0,
+        maximum_growth_units=1.0,
+        young_modulus=4.0,
+        bending_force_location_ratio=1.0,
+        conicity=0.0,
+        straightening_angle=20.0,
+        straightening_zone=2.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=3.0,
+        parameters,
+        seed=730,
+    )
+    run!(model; outputs=:none)
+    topology.internode[:YInsertionAngle] = pi / 2
+    signature = topology_signature(topology.scene)
+
+    build_geometry!(topology; parameters)
+    @test topology_signature(topology.scene) == signature
+    internodes = sort!(filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Internode && owning_axis(node) === topology.axis
+    end; by=node -> begin
+        axis_index = get(node_attributes(parent(node)), :AxisInternodeIndex, nothing)
+        axis_index isa Integer ? Int(axis_index) : 0
+    end)
+    @test length(internodes) == 4
+    @test get(node_attributes(first(internodes)), :GravityBendingAngle, nothing) ===
+          nothing
+
+    geometry = parameters.axis.geometry
+    expected_directions = [collect(direction(first(internodes)))]
+    profile = initialize_axis_bending(
+        valueat(geometry.young_modulus, 0.0),
+        expected_directions[1][3],
+        length(internodes),
+        valueat(geometry.conicity, 0.0),
+    )
+    straightening = Ref(initialize_terminal_straightening(
+        expected_directions[1][3],
+        3,
+        valueat(geometry.straightening_angle, 0.0),
+        valueat(geometry.straightening_zone, 0.0),
+    ))
+    expected_angles = Float64[]
+    for position in 1:3
+        previous_direction = last(expected_directions)
+        ordinary = axis_bending_increment(
+            profile,
+            previous_direction[3],
+            valueat(geometry.young_modulus, 0.0),
+            position,
+            3,
+            length(internodes),
+            valueat(geometry.bending_force_location_ratio, 1.0),
+        )
+        step = apply_terminal_straightening(
+            straightening[],
+            ordinary,
+            previous_direction[3],
+            3 - position,
+            valueat(geometry.straightening_angle, 0.0),
+            valueat(geometry.straightening_zone, 0.0),
+        )
+        straightening[] = step.state
+        angle = -step.bending_increment
+        push!(expected_angles, angle)
+        push!(expected_directions, gravity_rotate(previous_direction, angle))
+    end
+
+    for (position, internode) in enumerate(internodes)
+        @test collect(direction(internode)) ≈ expected_directions[position] atol=1.0e-12
+        if position > 1
+            @test internode[:GravityBendingAngle] ≈ expected_angles[position - 1]
+        end
+    end
+
+    persisted_directions = collect.(direction.(internodes))
+    build_geometry!(topology)
+    @test topology_signature(topology.scene) == signature
+    @test collect.(direction.(internodes)) ≈ persisted_directions atol=1.0e-12
+end
+
+@testitem "Nature-two one-internode bending uses the signed shortcut" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: cross, dot, norm
+
+    direction(node) = let geometry = node[:geometry]
+        base = geometry.transformation(first(geometry.path))
+        tip = geometry.transformation(last(geometry.path))
+        (tip - base) / norm(tip - base)
+    end
+
+    function gravity_rotate(vector, angle)
+        up = [0.0, 0.0, 1.0]
+        axis = cross(vector, up)
+        axis /= norm(axis)
+        return cos(angle) * vector +
+               sin(angle) * cross(axis, vector) +
+               (1 - cos(angle)) * dot(axis, vector) * axis
+    end
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        organ_bending_angle=30.0,
+    )
+    topology = build_initial_topology(parameters)
+    topology.axis[:Nature] = 2
+    topology.internode[:YInsertionAngle] = pi / 2
+    build_geometry!(topology)
+    unbent_direction = collect(direction(topology.internode))
+
+    build_geometry!(topology; parameters)
+    angle = single_internode_bending_angle(
+        valueat(parameters.axis.geometry.organ_bending_angle, 0.0),
+        unbent_direction[3],
+    )
+    @test topology.internode[:GravityBendingAngle] ≈ angle
+    @test collect(direction(topology.internode)) ≈
+          gravity_rotate(unbent_direction, angle) atol=1.0e-12
+
+    persisted_direction = collect(direction(topology.internode))
+    build_geometry!(topology)
+    @test collect(direction(topology.internode)) ≈ persisted_direction atol=1.0e-12
+end
+
 @testitem "Planar and spatial sympodial reconstruction persist direction draws" setup=[BotanicalArchitectureFixtures] begin
     using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph

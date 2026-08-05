@@ -292,3 +292,95 @@ end
         @test collect(direction(boundary)) ≈ persisted_direction atol=1.0e-12
     end
 end
+
+@testitem "Mode-one branch insertion randomness persists one shared axis draw" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: norm
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using StableRNGs: StableRNG
+
+    direction(node) = let geometry = node[:geometry]
+        base = geometry.transformation(first(geometry.path))
+        tip = geometry.transformation(last(geometry.path))
+        (tip - base) / norm(tip - base)
+    end
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=1.0,
+        geometric_randomness_ratio=0.4,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=761,
+    )
+    run!(model; outputs=:none)
+    run!(model; outputs=:none)
+
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end)
+    branch_internode = only(filter(traverse(branch_axis, identity)) do node
+        symbol(node) == :Internode
+    end)
+    base_insertion = branch_internode[:YInsertionAngle]
+    base_phyllotaxy = branch_internode[:Phyllotaxy]
+    signature = topology_signature(topology.scene)
+
+    seed = 811
+    expected_rng = StableRNG(seed)
+    expected_draw = last(rand(expected_rng, 4))
+    expected = randomized_insertion_angles(
+        base_insertion,
+        base_phyllotaxy,
+        0.4,
+        expected_draw,
+    )
+    build_geometry!(topology; parameters, rng=StableRNG(seed))
+
+    @test topology_signature(topology.scene) == signature
+    @test branch_axis[:GeometryRandomDraw] ≈ expected_draw
+    @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
+    @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
+    randomized_direction = collect(direction(branch_internode))
+
+    build_geometry!(topology)
+    @test collect(direction(branch_internode)) ≈ randomized_direction atol=1.0e-12
+    @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
+    @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
+    build_geometry!(topology; parameters, rng=StableRNG(seed + 1))
+    @test branch_axis[:GeometryRandomDraw] ≈ expected_draw
+    @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
+    @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
+    @test collect(direction(branch_internode)) ≈ randomized_direction atol=1.0e-12
+
+    unsupported_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        insertion_type=2.0,
+        geometric_randomness_ratio=0.4,
+    )
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters=unsupported_parameters,
+        rng=StableRNG(900),
+    )
+end

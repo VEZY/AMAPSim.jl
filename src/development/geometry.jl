@@ -690,3 +690,38 @@ branch_insertion_angle(
     child_initial_reference_age,
     position_from_tip,
 )
+
+"""
+    randomized_insertion_angles(insertion_angle, phyllotaxy,
+                                randomness_ratio, draw)
+
+Apply the source insertion-mode-1 randomization using its shared per-axis draw.
+The centered value `0.5 - draw` scales the insertion angle and adds a
+`π * randomness_ratio` perturbation to phyllotaxy.
+"""
+function randomized_insertion_angles(
+    insertion_angle::Real,
+    phyllotaxy::Real,
+    randomness_ratio::Real,
+    draw::Real,
+)
+    for (name, value) in (
+        ("insertion angle", insertion_angle),
+        ("phyllotaxy", phyllotaxy),
+        ("geometric randomness ratio", randomness_ratio),
+        ("geometry random draw", draw),
+    )
+        isfinite(value) || throw(ArgumentError("$name must be finite"))
+    end
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "geometry random draw must lie between zero and one",
+    ))
+    centered_draw = 0.5 - draw
+    return (
+        insertion_angle=Float64(insertion_angle) *
+                        (1.0 + Float64(randomness_ratio) * centered_draw),
+        phyllotaxy=Float64(phyllotaxy) +
+                    π * Float64(randomness_ratio) * centered_draw,
+    )
+end

@@ -40,6 +40,19 @@
     @test mature.diameter == 5.0
 end
 
+@testitem "Insertion-mode-one randomness shares one centered axis draw" begin
+    randomized = randomized_insertion_angles(pi / 3, pi / 4, 0.4, 0.25)
+    @test randomized.insertion_angle ≈ 1.1 * pi / 3
+    @test randomized.phyllotaxy ≈ pi / 4 + 0.1pi
+    @test randomized_insertion_angles(1.0, 2.0, 0.0, 0.75) == (
+        insertion_angle=1.0,
+        phyllotaxy=2.0,
+    )
+    @test_throws DomainError randomized_insertion_angles(1.0, 2.0, 0.4, -0.1)
+    @test_throws DomainError randomized_insertion_angles(1.0, 2.0, 0.4, 1.1)
+    @test_throws ArgumentError randomized_insertion_angles(Inf, 2.0, 0.4, 0.5)
+end
+
 @testitem "Negative diameter evolution uses current growth-unit controls" begin
     curve(ages, values) = ParameterCurve(ages, values; interpolation=:linear)
     constant_surface(value) = ParameterSurface(

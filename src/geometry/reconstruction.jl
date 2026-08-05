@@ -145,27 +145,35 @@ function _growth_unit_internode_counts(internodes)
     return owners, counts
 end
 
-function _axis_bending_random_multiplier(
+function _axis_geometry_random_draw(
     axis,
     randomness_ratio::Real,
     lateral::Bool,
     rng::AbstractRNG,
 )
-    (!lateral || iszero(randomness_ratio)) && return 1.0
+    (!lateral || iszero(randomness_ratio)) && return nothing
     attributes = MultiScaleTreeGraph.node_attributes(axis)
-    draw = get(attributes, :BendingRandomDraw, nothing)
+    draw = get(attributes, :GeometryRandomDraw, nothing)
     if draw === nothing
-        draw = rand(rng)
-        axis[:BendingRandomDraw] = draw
+        for _ in 1:4
+            draw = rand(rng)
+        end
+        axis[:GeometryRandomDraw] = draw
     end
     draw isa Real && isfinite(draw) || throw(ArgumentError(
-        "BendingRandomDraw must be a finite real number",
+        "GeometryRandomDraw must be a finite real number",
     ))
     0 <= draw <= 1 || throw(DomainError(
         draw,
-        "BendingRandomDraw must lie between zero and one",
+        "GeometryRandomDraw must lie between zero and one",
     ))
-    multiplier = 1.0 + Float64(randomness_ratio) / 10.0 * Float64(draw)
+    axis[:GeometryRandomDraw] = Float64(draw)
+    return Float64(draw)
+end
+
+function _axis_bending_random_multiplier(randomness_ratio, lateral, draw)
+    (!lateral || draw === nothing) && return 1.0
+    multiplier = 1.0 + Float64(randomness_ratio) / 10.0 * draw
     multiplier > 0 || throw(DomainError(
         multiplier,
         "the randomized axis Young-modulus multiplier must be positive",
@@ -197,11 +205,28 @@ function _axis_bending_spec(
     isfinite(randomness_ratio) || throw(ArgumentError(
         "geometric randomness ratio must be finite for bending",
     ))
-    young_multiplier = _axis_bending_random_multiplier(
+    insertion_type = valueat(geometry.insertion_type, first_reference_age)
+    isfinite(insertion_type) || throw(ArgumentError(
+        "insertion type must be finite for geometry reconstruction",
+    ))
+    insertion_type == trunc(insertion_type) || throw(DomainError(
+        insertion_type,
+        "insertion type must be integer-valued for geometry reconstruction",
+    ))
+    lateral = bearer_id !== nothing
+    lateral && Int(insertion_type) != 1 && throw(ArgumentError(
+        "only legacy insertion type 1 is currently supported",
+    ))
+    geometry_random_draw = _axis_geometry_random_draw(
         axis,
         randomness_ratio,
-        bearer_id !== nothing,
+        lateral,
         rng,
+    )
+    young_multiplier = _axis_bending_random_multiplier(
+        randomness_ratio,
+        lateral,
+        geometry_random_draw,
     )
     nature = get(MultiScaleTreeGraph.node_attributes(axis), :Nature, 0)
     nature isa Real && isfinite(nature) || throw(ArgumentError(
@@ -215,6 +240,9 @@ function _axis_bending_spec(
     return (
         single_internode=Int(nature) == 2 && length(internodes) == 1,
         internode_count=length(internodes),
+        insertion_type=Int(insertion_type),
+        randomness_ratio=Float64(randomness_ratio),
+        geometry_random_draw,
         young_modulus=Float64(valueat(
             geometry.young_modulus,
             initial_reference_age,
@@ -256,7 +284,22 @@ function _stored_gravity_bending_hook(node, _direction_z)
     return Float64(angle)
 end
 
-function _dynamic_gravity_bending_hook(specs, realized_angles)
+mutable struct _BendingResultCell
+    angle::Union{Nothing,Float64}
+end
+
+function _record_bending_angle!(attributes, angle::Real)
+    cell = get(attributes, :BendingResultCell, nothing)
+    cell isa _BendingResultCell || throw(ArgumentError(
+        "BendingResultCell is absent while recording bending",
+    ))
+    realized = Float64(angle)
+    cell.angle = realized
+    attributes[:GravityBendingAngle] = realized
+    return realized
+end
+
+function _dynamic_gravity_bending_hook(specs)
     initialization = Dict{Int,AxisBendingInitialization{Float64}}()
     straightening = Dict{Int,TerminalStraighteningState{Float64}}()
     return function (node, direction_z)
@@ -284,14 +327,7 @@ function _dynamic_gravity_bending_hook(specs, realized_angles)
                 spec.organ_bending_angle,
                 direction_z,
             )
-            node[:GravityBendingAngle] = angle
-            result_slot = get(attributes, :BendingResultSlot, nothing)
-            result_slot isa Integer || throw(ArgumentError(
-                "BendingResultSlot must be an integer while recording bending",
-            ))
-            checkbounds(realized_angles, Int(result_slot))
-            realized_angles[Int(result_slot)] = angle
-            return angle
+            return _record_bending_angle!(attributes, angle)
         end
 
         if position == 0
@@ -358,14 +394,7 @@ function _dynamic_gravity_bending_hook(specs, realized_angles)
         )
         straightening[id] = step.state
         angle = -step.bending_increment
-        node[:GravityBendingAngle] = angle
-        result_slot = get(attributes, :BendingResultSlot, nothing)
-        result_slot isa Integer || throw(ArgumentError(
-            "BendingResultSlot must be an integer while recording bending",
-        ))
-        checkbounds(realized_angles, Int(result_slot))
-        realized_angles[Int(result_slot)] = angle
-        return angle
+        return _record_bending_angle!(attributes, angle)
     end
 end
 
@@ -521,9 +550,9 @@ function _build_geometry_view(
     processed_axes = Set{Int}()
     view_by_bearer_position = Dict{Tuple{Int,Int},Node}()
     source_by_view = IdDict{Node,Node}()
-    bending_slot_by_source = IdDict{Node,Int}()
+    bending_results = Tuple{Node,_BendingResultCell}[]
+    randomized_insertion_results = Tuple{Node,Float64,Float64}[]
     bending_specs = Dict{Int,Any}()
-    realized_bending_angles = Union{Nothing,Float64}[]
 
     while !isempty(pending)
         progressed = false
@@ -563,6 +592,63 @@ function _build_geometry_view(
                     :GravityBendingAngle,
                     nothing,
                 )
+                if parameters !== nothing
+                    pop!(attributes, :GeometryInsertionAngle, nothing)
+                    pop!(attributes, :GeometryPhyllotaxy, nothing)
+                end
+                if position == 1 && bearer_id !== nothing
+                    if parameters === nothing
+                        stored_insertion = get(
+                            attributes,
+                            :GeometryInsertionAngle,
+                            nothing,
+                        )
+                        stored_phyllotaxy = get(
+                            attributes,
+                            :GeometryPhyllotaxy,
+                            nothing,
+                        )
+                        stored_insertion === nothing ||
+                            (attributes[:YInsertionAngle] = stored_insertion)
+                        stored_phyllotaxy === nothing ||
+                            (attributes[:Phyllotaxy] = stored_phyllotaxy)
+                    else
+                        spec = bending_specs[axis_id]
+                        if spec.geometry_random_draw !== nothing
+                            insertion_angle = get(
+                                attributes,
+                                :YInsertionAngle,
+                                nothing,
+                            )
+                            phyllotaxy = get(attributes, :Phyllotaxy, nothing)
+                            insertion_angle isa Real || throw(ArgumentError(
+                                "YInsertionAngle must be real for insertion randomness",
+                            ))
+                            phyllotaxy isa Real || throw(ArgumentError(
+                                "Phyllotaxy must be real for insertion randomness",
+                            ))
+                            randomized = randomized_insertion_angles(
+                                insertion_angle,
+                                phyllotaxy,
+                                spec.randomness_ratio,
+                                spec.geometry_random_draw,
+                            )
+                            attributes[:YInsertionAngle] = randomized.insertion_angle
+                            attributes[:Phyllotaxy] = randomized.phyllotaxy
+                            attributes[:GeometryInsertionAngle] =
+                                randomized.insertion_angle
+                            attributes[:GeometryPhyllotaxy] = randomized.phyllotaxy
+                            push!(
+                                randomized_insertion_results,
+                                (
+                                    source_internode,
+                                    randomized.insertion_angle,
+                                    randomized.phyllotaxy,
+                                ),
+                            )
+                        end
+                    end
+                end
                 _sympodial_orientation!(
                     attributes,
                     rng,
@@ -589,10 +675,9 @@ function _build_geometry_view(
                 growth_unit = growth_unit_owner[source_internode]
                 attributes[:BendingAxisID] = axis_id
                 attributes[:BendingInternodePosition] = position - 1
-                push!(realized_bending_angles, nothing)
-                result_slot = length(realized_bending_angles)
-                attributes[:BendingResultSlot] = result_slot
-                bending_slot_by_source[source_internode] = result_slot
+                bending_result = _BendingResultCell(nothing)
+                attributes[:BendingResultCell] = bending_result
+                push!(bending_results, (source_internode, bending_result))
                 attributes[:BendingGrowthUnitInternodeCount] =
                     growth_unit_counts[growth_unit]
                 attributes[:BendingActualTestsFromEnd] = actual_from_end
@@ -694,12 +779,11 @@ function _build_geometry_view(
     end
 
     prototype = _internode_extrusion_prototype(internode_sides, cap_ends)
-    bending_hook = parameters === nothing ?
-                   _stored_gravity_bending_hook :
-                   _dynamic_gravity_bending_hook(
-                       bending_specs,
-                       realized_bending_angles,
-                   )
+    bending_hook = if parameters === nothing
+        _stored_gravity_bending_hook
+    else
+        _dynamic_gravity_bending_hook(bending_specs)
+    end
     PlantGeom.rebuild_geometry!(
         view,
         Dict(:Internode => prototype);
@@ -716,7 +800,12 @@ function _build_geometry_view(
         root_align=true,
         bump_scene=false,
     )
-    return view, source_by_view, bending_slot_by_source, realized_bending_angles
+    return (
+        view,
+        source_by_view,
+        bending_results,
+        randomized_insertion_results,
+    )
 end
 
 """
@@ -739,17 +828,19 @@ signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
 PlantGeom's generic world-axis-angle reconstruction stage. Bending and the
-remaining legacy insertion modes are retained as attributes when available;
-only bending has an optional live computation path in this slice.
+legacy insertion modes 2 through 8 are retained as attributes when available;
+mode 1 and bending have live computation paths in this slice.
 
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The realized radian angle is persisted as
 `GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. When enabled on a lateral axis, the
-source Young-modulus random draw is persisted as `BendingRandomDraw` on that
-axis and reused on later parameter-aware reconstructions.
+same bent frames from MTG attributes alone. For insertion mode 1, the source's
+shared insertion-and-bending draw is persisted as `GeometryRandomDraw` on each
+lateral axis. The realized `GeometryInsertionAngle` and `GeometryPhyllotaxy`
+are stored on its first internode, so both parameter-free and later
+parameter-aware reconstructions reproduce the same frame.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
@@ -767,8 +858,12 @@ function build_geometry!(
         "internode_sides does not fit in Int",
     ))
     scope = _geometry_scope(plant)
-    _, source_by_view, bending_slot_by_source, realized_bending_angles =
-        _build_geometry_view(
+    (
+        _,
+        source_by_view,
+        bending_results,
+        randomized_insertion_results,
+    ) = _build_geometry_view(
         scope,
         Int(internode_sides),
         cap_ends,
@@ -797,14 +892,20 @@ function build_geometry!(
         end
         if parameters !== nothing
             source_attributes = MultiScaleTreeGraph.node_attributes(source_internode)
-            result_slot = bending_slot_by_source[source_internode]
-            realized_angle = realized_bending_angles[result_slot]
-            if realized_angle !== nothing
-                source_internode[:GravityBendingAngle] =
-                    realized_angle
-            else
-                pop!(source_attributes, :GravityBendingAngle, nothing)
-            end
+            pop!(source_attributes, :GeometryInsertionAngle, nothing)
+            pop!(source_attributes, :GeometryPhyllotaxy, nothing)
+            pop!(source_attributes, :GravityBendingAngle, nothing)
+        end
+    end
+    if parameters !== nothing
+        for (source_internode, result) in bending_results
+            result.angle === nothing && continue
+            source_internode[:GravityBendingAngle] = result.angle
+        end
+        for (source_internode, insertion_angle, phyllotaxy) in
+            randomized_insertion_results
+            source_internode[:GeometryInsertionAngle] = insertion_angle
+            source_internode[:GeometryPhyllotaxy] = phyllotaxy
         end
     end
     !isempty(source_by_view) && PlantGeom.bump_scene_version!(scope)

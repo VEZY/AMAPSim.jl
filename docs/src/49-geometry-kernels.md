@@ -68,12 +68,13 @@ nature-2 axis with one internode instead uses the signed `rgflexion` shortcut.
 The realized radian rotation is stored as `GravityBendingAngle` on the source
 internode. A later parameter-free reconstruction consumes that attribute and
 therefore reproduces the bent frames without needing the `.fpa` file. In
-insertion modes 1 and 3, randomized lateral axes also persist the shared
+insertion modes 1, 3, and 6, randomized lateral axes also persist the shared
 `GeometryRandomDraw`. Mode 1 uses the draw for insertion angle, phyllotaxy, and
 the source Young-modulus multiplier. Straight mode 3 ignores the first two but
-still shares the draw with the Young-modulus law. Neither consumes the
-bud-development RNG. Tests cover the pure laws, their sequential live
-composition, source-angle persistence, and parameter-free reconstruction.
+still shares the draw with the Young-modulus law. Mode 6 uses mode 1's realized
+angles and then directs the branch's secondary axis toward world `+Z`. None
+consumes the bud-development RNG. Tests cover the pure laws, their sequential
+live composition, source-frame persistence, and parameter-free reconstruction.
 
 [`projected_axis_test_count`](@ref) reproduces the source's ended-axis geometry
 horizon without defining a public time type. When an axis ends, AMAPSim retains
@@ -119,8 +120,14 @@ Insertion mode 3 is the source's straight mode. It ignores the configured
 insertion angle and phyllotaxy, preserves the bearer direction, and stores zero
 realized angles so parameter-free reconstruction retains that frame. A
 nonzero geometric-randomness ratio still produces the shared fourth draw for
-the lateral Young-modulus multiplier. Modes 2 and 4 through 8 remain explicit
-unsupported boundaries and are rejected on a live lateral axis.
+the lateral Young-modulus multiplier.
+
+Insertion mode 6 first applies the same randomized insertion and phyllotaxy as
+mode 1, then uses PlantGeom's generic plagiotropy projection to direct the local
+secondary axis toward world `+Z` without changing the branch direction. The
+realized mode and projection flag are persisted with the angles. Modes 2, 4,
+5, 7, and 8 remain explicit unsupported boundaries and are rejected on a live
+lateral axis.
 
 ## Sympody
 
@@ -185,7 +192,8 @@ local frame or around the reference's fixed near-vertical world axis. Passing
 `parameters` additionally enables sequential multi-internode mechanical
 bending, terminal straightening, the nature-2 one-internode shortcut, and the
 source geometry draw used by insertion mode 1 and by the lateral-axis Young
-modulus in modes 1 and 3. Historical insertion modes 2 and 4 through 8 and
+modulus in modes 1, 3, and 6, plus mode 6's world-up secondary frame.
+Historical insertion modes 2, 4, 5, 7, and 8 and
 direct coordinate-level reference comparisons are still pending. The
 generated geometry is already consumable by PlantGeom's optional Makie
 extension; neither AMAPSim nor this reconstruction function loads Makie.

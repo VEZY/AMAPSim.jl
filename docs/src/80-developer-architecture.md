@@ -92,7 +92,9 @@ sequential mechanical bending, terminal straightening, the one-internode
 shortcut, and ended-axis theoretical geometry projection. The realized bending
 angles and realized insertion-mode values are copied through dedicated
 per-internode result cells and ordered source references so concurrent
-PlantGeom work cannot lose results. Insertion modes 2 and 4 through 8 stay
+PlantGeom work cannot lose results. Modes 1 and 3 use local insertion frames;
+mode 6 additionally delegates its world-up secondary-axis correction to
+PlantGeom's generic plagiotropy projection. Modes 2, 4, 5, 7, and 8 stay
 gated on reference geometry because their legacy frame and random-direction
 conventions are not yet sufficiently pinned.
 

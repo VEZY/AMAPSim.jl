@@ -6,11 +6,13 @@ on:
       - main
     paths:
       - ".github/workflows/ReusableExtensionTest.yml"
+      - ".github/workflows/ReusableReferenceHarnessTest.yml"
       - ".github/workflows/ReusableTest.yml"
       - ".github/workflows/Test.yml"
       - ".github/workflows/TestOnPRs.yml"
       - "dev/**"
       - "ext/**"
+      - "reference/legacy/**"
       - "src/**"
       - "test/**"
       - "*.toml"
@@ -40,3 +42,6 @@ jobs:
       version: "1"
       os: ubuntu-latest
       arch: x64
+
+  reference-harness:
+    uses: ./.github/workflows/ReusableReferenceHarnessTest.yml

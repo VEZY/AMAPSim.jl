@@ -1,0 +1,17 @@
+name: Reusable legacy harness test
+
+on:
+  workflow_call:
+
+jobs:
+  reference-harness:
+    name: Legacy harness unit tests - Python 3.11
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Test harness support code without Docker or AMAPStudio
+        run: python -m unittest discover -s reference/legacy/tests -v

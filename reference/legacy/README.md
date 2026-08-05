@@ -9,6 +9,16 @@ Only the Docker recipe, runner support code, case metadata, and this
 documentation belong in the repository. AMAPStudio executables, libraries,
 parameter files, symbol files, and raw/generated outputs remain external.
 
+The runner and comparison support code has a hermetic unit suite that requires
+Python 3.11 or newer but does not use Docker, AMAPStudio, or the network:
+
+```sh
+python3 -m unittest discover -s reference/legacy/tests -v
+```
+
+CI runs only this support-code suite. Building the image and executing `gaspp`
+remain explicit local reference-capture operations.
+
 ## Prerequisites
 
 - Docker with amd64 emulation when the host is not x86-64 (Docker Desktop on

@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning].
 - Pure source-faithful multi-internode mechanical-bending initialization,
   per-internode flexion/reversal, terminal straightening, and signed
   one-internode flexion kernels.
+- Parameter-aware sequential mechanical bending during PlantGeom
+  reconstruction, with persisted internode rotations and repeatable lateral
+  Young-modulus draws for parameter-free MTG reconstruction.
 - MTG input and output, Tables-compatible event and structural results, and
   deterministic TOML run manifests.
 - Optional Makie visualization through a package extension, with an isolated
@@ -33,9 +36,9 @@ and this project adheres to [Semantic Versioning].
 
 ### Development status
 
-- This is an unreleased implementation. Reference geometry comparisons, live
-  bending reconstruction, and validation against promoted legacy fixtures
-  remain incomplete.
+- This is an unreleased implementation. Reference geometry comparisons, exact
+  legacy theoretical-end extrapolation, and validation against promoted legacy
+  fixtures remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
 - MTG is the supported architectural interchange format. OPF or OPS+OPF output

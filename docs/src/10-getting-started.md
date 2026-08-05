@@ -79,10 +79,15 @@ events = event_table(model)
 nodes = snapshot_table(topology)
 plants = summary_table(topology)
 
-build_geometry!(topology)
+build_geometry!(topology; parameters)
 plant_path = write_plant("plant.mtg", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
+
+Passing `parameters` enables the currently supported mechanical bending laws
+and stores each realized radian rotation as `GravityBendingAngle`. A later
+`build_geometry!(topology)` call can reconstruct the same bent frames from the
+MTG attributes alone.
 
 `write_plant` publishes atomically and refuses accidental overwrite. The run
 manifest records parameter, RNG, plant-state, and output provenance without a

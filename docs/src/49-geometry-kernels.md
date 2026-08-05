@@ -27,13 +27,13 @@ through `PlantGeom.set_growth_attributes!`, and invalidates the scene once.
 The MTG retains `GeometryPosition` and `IndexFromTheoreticalEnd` beside
 `Length`, `Width`, and `Thickness`, so supported MTG output carries the inputs
 needed to audit the calculation. Live bending and orientation transforms
-outside the supported sympodial modes remain deferred until their attributes
-and reference behavior are validated.
+outside the supported bending and sympodial modes remain deferred until their
+attributes and reference behavior are validated.
 
 ## Mechanical bending kernels
 
 [`initialize_axis_bending`](@ref) ports the multi-internode mechanical branch
-of the source before coupling it to reconstruction. It converts Young's
+of the source. It converts Young's
 modulus, the initial direction's world-Z component, realized internode count,
 and total conicity ratio into an [`AxisBendingInitialization`](@ref). The target
 remains a vertical direction component because that is the state retained by
@@ -55,13 +55,29 @@ subsequent positions nearer the tip use the stored override. This delayed
 application is intentional and matches the inspected source ordering.
 
 [`single_internode_bending_angle`](@ref) ports the separate signed `rgflexion`
-shortcut used by one-internode axes. It computes the deterministic angle only;
-the source's reconstruction-time geometric randomness is still deferred.
+shortcut used by one-internode axes.
 
-These are pure kernels, and `build_geometry!` does not yet consume them. Tests
-cover the weak closed form, strong numerical solution, reversal position,
-terminal state transitions, and single-internode sign cases independently of
-PlantGeom reconstruction.
+The kernels remain independently testable, and parameter-aware
+[`build_geometry!`](@ref) now composes them during PlantGeom reconstruction.
+Each axis is initialized from its inherited frame, then every non-initial
+internode uses the direction produced by its predecessor. Ordinary flexion and
+reversal are evaluated before the source-ordered terminal correction, and the
+resulting gravity-plane rotation is applied before sympodial orientation. A
+nature-2 axis with one internode instead uses the signed `rgflexion` shortcut.
+
+The realized radian rotation is stored as `GravityBendingAngle` on the source
+internode. A later parameter-free reconstruction consumes that attribute and
+therefore reproduces the bent frames without needing the `.fpa` file. Lateral
+axes also persist `BendingRandomDraw`, which makes the source Young-modulus
+multiplier repeatable without consuming the bud-development RNG. Tests cover
+the pure laws, their sequential live composition, source-angle persistence,
+and parameter-free reconstruction.
+
+The terminal-zone initializer uses `IndexFromTheoreticalEnd` when the first
+internode carries it. Imported or hand-built MTGs without that attribute fall
+back to the realized test remainder on the current axis. This is a documented
+approximation until legacy top-clock extrapolation is available and compared
+against reference geometry.
 
 ## Phyllotaxy and whorls
 
@@ -142,9 +158,12 @@ compounding the angle.
 
 This reconstruction currently supports straight segments, branch insertion,
 planar sympodial direction, and positive-probability sympody in the current
-local frame or around the reference's fixed near-vertical world axis. Bending,
-other geometric randomness, and the remaining historical insertion modes are
-still pending. The generated geometry is already consumable by PlantGeom's
+local frame or around the reference's fixed near-vertical world axis. Passing
+`parameters` additionally enables sequential multi-internode mechanical
+bending, terminal straightening, the nature-2 one-internode shortcut, and the
+source lateral-axis Young-modulus draw. Other geometric randomness, the
+remaining historical insertion modes, and exact theoretical-end extrapolation
+are still pending. The generated geometry is already consumable by PlantGeom's
 optional Makie extension; neither AMAPSim nor this reconstruction function
 loads Makie.
 

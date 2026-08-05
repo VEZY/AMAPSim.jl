@@ -68,7 +68,7 @@ nature-2 axis with one internode instead uses the signed `rgflexion` shortcut.
 The realized radian rotation is stored as `GravityBendingAngle` on the source
 internode. A later parameter-free reconstruction consumes that attribute and
 therefore reproduces the bent frames without needing the `.fpa` file. In
-insertion modes 1, 3, 4, 6, and 7, randomized lateral axes also persist the
+insertion modes 1, 3, 4, 6, 7, and 8, randomized lateral axes also persist the
 shared `GeometryRandomDraw`. Mode 1 uses the draw for insertion angle, phyllotaxy, and
 the source Young-modulus multiplier. Straight mode 3 ignores the first two but
 still shares the draw with the Young-modulus law. Mode 6 uses mode 1's realized
@@ -134,9 +134,20 @@ absolute angles from the source's shared centered fourth draw: `π * (0.5 - u)`
 for insertion and `2π * (0.5 - u)` for phyllotaxy. This draw is required even
 when the geometric-randomness ratio is zero. Both modes use PlantGeom's generic
 validated frame-orientation hook and persist their complete pre-bending frame
-as direction, secondary, and normal MTG attributes. Modes 2, 5, and 8 remain
-explicit unsupported boundaries; mode 8 also requires the deferred light
-environment contract.
+as direction, secondary, and normal MTG attributes.
+
+Insertion mode 8 uses [`light_directed_insertion_frame`](@ref). It projects an
+explicit plant-level light vector into the plane normal to the inherited branch
+direction, rotates that direction by the configured insertion angle, and then
+projects the secondary axis toward world `+Z`. The pure kernel preserves the
+source's `1e-4` squared-projection threshold and deterministic world-`+X`
+fallback. Parameter-aware reconstruction requires `light_direction` rather
+than silently selecting an environment, and stores its three components plus
+the complete realized frame. Parameter-free reconstruction therefore needs
+neither the `.fpa` file nor a live environment. The untouched legacy
+`VitisConfig` default is `(0, 0, 100)`; PlantMeteo remains an optional future
+producer of the same explicit input. Modes 2 and 5 remain unsupported live
+frame boundaries.
 
 The remaining bearer-dependent scalar laws are already available as pure
 kernels without implying live frame support. [`plagiotropic_phyllotaxy`](@ref)
@@ -213,8 +224,9 @@ local frame or around the reference's fixed near-vertical world axis. Passing
 `parameters` additionally enables sequential multi-internode mechanical
 bending, terminal straightening, the nature-2 one-internode shortcut, and the
 source geometry draw used by insertion mode 1 and by the lateral-axis Young
-modulus in modes 1, 3, 4, 6, and 7, plus mode 6's world-up secondary frame and
-the absolute frames of modes 4 and 7. Historical insertion modes 2, 5, and 8 and
+modulus in modes 1, 3, 4, 6, 7, and 8, plus mode 6's world-up secondary frame,
+the absolute frames of modes 4 and 7, and the explicit light-directed frame of
+mode 8. Historical insertion modes 2 and 5 and
 direct coordinate-level reference comparisons are still pending. The
 generated geometry is already consumable by PlantGeom's optional Makie
 extension; neither AMAPSim nor this reconstruction function loads Makie.

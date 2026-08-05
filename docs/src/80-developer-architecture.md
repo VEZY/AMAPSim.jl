@@ -97,8 +97,13 @@ mode 6 additionally delegates its world-up secondary-axis correction to
 PlantGeom's generic plagiotropy projection. Modes 4 and 7 use PlantGeom's
 validated generic frame-orientation hook, while AMAPSim owns the absolute-frame
 equations, source draw order, and persisted direction, secondary, and normal
-vectors. Modes 2, 5, and 8 stay gated on reference geometry because their
-legacy frame or environment conventions are not yet sufficiently pinned. The
+vectors. Mode 8 uses the same validated hook, but AMAPSim constructs its frame
+from the inherited direction, configured insertion angle, explicit light
+vector, and world up. The complete frame and light vector cross the temporary
+view transaction only after successful reconstruction. A future PlantMeteo
+application can produce that vector without adding a PlantMeteo dependency to
+the geometry kernel. Modes 2 and 5 stay gated on reference geometry because
+their legacy transverse-frame conventions are not yet sufficiently pinned. The
 unambiguous scalar phyllotaxy laws for modes 2 and 5 are nevertheless pure,
 exported, and tested separately from that live-frame boundary.
 

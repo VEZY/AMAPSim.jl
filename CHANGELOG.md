@@ -37,6 +37,9 @@ and this project adheres to [Semantic Versioning].
 - Pure source formulas for mode-2 higher-order phyllotaxy, mode-5 nonlinear
   pseudo-plagiotropy compression, and mode-7 absolute random angles, separated
   from the still-deferred live frame conventions of modes 2 and 5.
+- Light-directed insertion mode 8 with an explicit reconstruction-time light
+  vector, source-threshold projection behavior, and persisted light and frame
+  attributes for parameter-free reconstruction.
 - Source-ordered ended-axis geometry projection against the internal output
   clock, refreshing dimension and terminal-straightening attributes without
   adding botanical events or choosing public Time and stage semantics.
@@ -50,7 +53,7 @@ and this project adheres to [Semantic Versioning].
 ### Development status
 
 - This is an unreleased implementation. Reference geometry comparisons,
-  insertion modes 2, 5, and 8, and validation against promoted legacy
+  insertion modes 2 and 5, and validation against promoted legacy
   fixtures remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.

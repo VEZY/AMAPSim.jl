@@ -85,11 +85,26 @@ write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
 
 Passing `parameters` enables the currently supported mechanical bending and
-insertion modes 1, 3, 4, 6, and 7. It stores each realized radian rotation as
-`GravityBendingAngle`, any shared axis draw as `GeometryRandomDraw`, and the
-realized insertion values and frame mode on the first lateral internode.
-Absolute modes also store their complete pre-bending frame as direction,
-secondary, and normal vectors. A later `build_geometry!(topology)` call
+insertion modes 1, 3, 4, 6, 7, and 8. Mode 8 additionally requires the
+plant-level light vector to be explicit:
+
+```julia
+build_geometry!(
+    topology;
+    parameters,
+    light_direction=(0.0, 0.0, 100.0),
+)
+```
+
+`(0, 0, 100)` is the untouched legacy runtime default, not an AMAPSim or
+PlantMeteo assumption. A later PlantMeteo coupling can supply the same keyword
+without changing the geometry law. Reconstruction stores each realized radian
+rotation as `GravityBendingAngle`, any shared axis draw as
+`GeometryRandomDraw`, and the realized insertion values and frame mode on the
+first lateral internode.
+Absolute and light-directed modes also store their complete pre-bending frame
+as direction, secondary, and normal vectors. Mode 8 records the three supplied
+light-direction components as well. A later `build_geometry!(topology)` call
 reconstructs the same frames from MTG attributes alone.
 
 `write_plant` publishes atomically and refuses accidental overwrite. The run

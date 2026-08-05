@@ -35,6 +35,22 @@ and coordinate/diameter ranges. It deliberately does not convert the legacy
 generated summary still requires the same provenance and redistribution review
 as every other derived reference artifact.
 
+Once AMAPSim.jl has generated a run manifest for the scientifically matched
+case, compare only the hierarchy shared by both formats:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run.toml \
+  /external/comparison/structure-comparison.json
+```
+
+For a multi-plant Julia manifest, add `--plant-index N`. The command returns
+zero only when the common plant, axis, growth-unit, zone, internode, and axis
+state counts match. Its report explicitly excludes stage/clock interpretation,
+random-draw parity, Julia-only hierarchy scales, and geometry comparison. It
+does not make those unresolved equivalence claims implicitly.
+
 ## Prerequisites
 
 - Docker with amd64 emulation when the host is not x86-64 (Docker Desktop on

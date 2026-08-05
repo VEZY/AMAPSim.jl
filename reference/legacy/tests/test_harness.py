@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +22,10 @@ def load_module(name: str, filename: str):
 run_case = load_module("amapsim_reference_run_case", "run_case.py")
 compare_runs = load_module("amapsim_reference_compare_runs", "compare_runs.py")
 summarize_mtg = load_module("amapsim_reference_summarize_mtg", "summarize_mtg.py")
+compare_structures = load_module(
+    "amapsim_reference_compare_structures",
+    "compare_structures.py",
+)
 
 
 VALID_CASE = """
@@ -190,6 +195,149 @@ class LegacyMtgSummaryTests(unittest.TestCase):
             with self.assertRaisesRegex(summarize_mtg.SummaryError, "must not replace"):
                 summarize_mtg.write_summary(summary, path, True, path)
             after = path.read_bytes()
+
+        self.assertEqual(before, after)
+
+
+class StructureComparisonTests(unittest.TestCase):
+    def legacy_summary(self) -> dict:
+        return {
+            "schema_version": 1,
+            "source": {"sha256": "legacy-raw"},
+            "legacy_run": {"parameter_file": "example.fpa", "age": 12, "seed": 7},
+            "structural_sha256": "legacy-structure",
+            "structure": {
+                "symbol_counts": {"P": 1, "B": 3, "U": 5, "Z": 8, "E": 13},
+                "axis_death_counts": {"0": 1, "1": 1, "2": 1},
+            },
+        }
+
+    def julia_manifest(self, *, internodes: int = 13) -> dict:
+        return {
+            "schema_version": 1,
+            "generator": "AMAPSim.jl",
+            "plants": [
+                {
+                    "plant_id": 10,
+                    "plant_index": 1,
+                    "random_seed": "7",
+                    "summary": {
+                        "axis_count": 3,
+                        "active_axis_count": 1,
+                        "ended_axis_count": 1,
+                        "dead_axis_count": 1,
+                        "pruned_axis_count": 0,
+                        "other_axis_state_count": 0,
+                        "growth_unit_count": 5,
+                        "zone_count": 8,
+                        "internode_count": internodes,
+                    },
+                }
+            ],
+        }
+
+    def test_equal_common_structure_passes_without_time_comparison(self):
+        result = compare_structures.compare_structures(
+            self.legacy_summary(),
+            self.julia_manifest(),
+        )
+
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["julia"]["plant_index"], 1)
+        self.assertTrue(any("development time" in item for item in result["excluded"]))
+
+    def test_mismatch_is_reported_per_metric(self):
+        result = compare_structures.compare_structures(
+            self.legacy_summary(),
+            self.julia_manifest(internodes=12),
+        )
+
+        self.assertFalse(result["all_equal"])
+        internodes = next(
+            item for item in result["metrics"] if item["metric"] == "internode_count"
+        )
+        self.assertEqual(internodes["difference"], -1)
+        self.assertFalse(internodes["equal"])
+
+    def test_multiple_plants_require_an_explicit_index(self):
+        manifest = self.julia_manifest()
+        second = dict(manifest["plants"][0])
+        second["plant_index"] = 2
+        manifest["plants"].append(second)
+
+        with self.assertRaisesRegex(compare_structures.ComparisonError, "multiple plants"):
+            compare_structures.compare_structures(self.legacy_summary(), manifest)
+        selected = compare_structures.compare_structures(
+            self.legacy_summary(),
+            manifest,
+            plant_index=2,
+        )
+        self.assertEqual(selected["julia"]["plant_index"], 2)
+
+    def test_unknown_legacy_axis_state_is_not_silently_ignored(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["axis_death_counts"]["missing"] = 1
+        result = compare_structures.compare_structures(legacy, self.julia_manifest())
+        unclassified = next(
+            item
+            for item in result["metrics"]
+            if item["metric"] == "unclassified_axis_state_count"
+        )
+        self.assertEqual(unclassified["legacy"], 1)
+        self.assertFalse(result["all_equal"])
+
+    def test_file_loaders_and_writer_preserve_both_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            legacy_path = root / "legacy-summary.json"
+            julia_path = root / "run.toml"
+            output_path = root / "comparison.json"
+            legacy_path.write_text(
+                json.dumps(self.legacy_summary()),
+                encoding="utf-8",
+            )
+            julia_path.write_text(
+                """
+schema_version = 1
+generator = "AMAPSim.jl"
+
+[[plants]]
+plant_id = 10
+plant_index = 1
+random_seed = "7"
+
+[plants.summary]
+axis_count = 3
+active_axis_count = 1
+ended_axis_count = 1
+dead_axis_count = 1
+pruned_axis_count = 0
+other_axis_state_count = 0
+growth_unit_count = 5
+zone_count = 8
+internode_count = 13
+""".lstrip(),
+                encoding="utf-8",
+            )
+            before = (legacy_path.read_bytes(), julia_path.read_bytes())
+            result = compare_structures.compare_structures(
+                compare_structures.load_legacy_summary(legacy_path),
+                compare_structures.load_julia_manifest(julia_path),
+            )
+            compare_structures.write_comparison(
+                result,
+                output_path,
+                (legacy_path, julia_path),
+            )
+            after = (legacy_path.read_bytes(), julia_path.read_bytes())
+
+            self.assertTrue(json.loads(output_path.read_text(encoding="utf-8"))["all_equal"])
+            with self.assertRaisesRegex(compare_structures.ComparisonError, "already exists"):
+                compare_structures.write_comparison(
+                    result,
+                    output_path,
+                    (legacy_path, julia_path),
+                )
 
         self.assertEqual(before, after)
 

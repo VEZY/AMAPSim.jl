@@ -61,5 +61,32 @@
             model;
             outputs=(plant_path, plant_path),
         )
+
+        @test_throws ArgumentError run_manifest(model; include_geometry=true)
+        build_geometry!(topology; parameters)
+        geometry_manifest = run_manifest(model; include_geometry=true)
+        geometry = only(geometry_manifest["plants"])["geometry"]
+        @test geometry["complete_internode_rows"] == 2
+        @test geometry["incomplete_internode_rows"] == 0
+        @test geometry["ranges"]["XX"]["minimum"] ≈ 0.0 atol = 1.0e-12
+        @test geometry["ranges"]["XX"]["maximum"] ≈ 0.0 atol = 1.0e-12
+        @test geometry["ranges"]["YY"]["minimum"] ≈ 0.0 atol = 1.0e-12
+        @test geometry["ranges"]["YY"]["maximum"] ≈ 0.0 atol = 1.0e-12
+        @test geometry["ranges"]["ZZ"]["minimum"] > 0.0
+        @test geometry["ranges"]["ZZ"]["maximum"] ≥
+              geometry["ranges"]["ZZ"]["minimum"]
+        @test geometry["ranges"]["Dia"]["minimum"] > 0.0
+        @test geometry["ranges"]["Dia"]["maximum"] ≥
+              geometry["ranges"]["Dia"]["minimum"]
+        @test !haskey(only(manifest["plants"]), "geometry")
+
+        geometry_manifest_path = joinpath(directory, "geometry-run.toml")
+        write_run_manifest(
+            geometry_manifest_path,
+            model;
+            include_geometry=true,
+        )
+        parsed_geometry = TOML.parsefile(geometry_manifest_path)
+        @test parsed_geometry["plants"][1]["geometry"] == geometry
     end
 end

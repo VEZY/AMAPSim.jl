@@ -209,11 +209,21 @@ class StructureComparisonTests(unittest.TestCase):
             "structure": {
                 "symbol_counts": {"P": 1, "B": 3, "U": 5, "Z": 8, "E": 13},
                 "axis_death_counts": {"0": 1, "1": 1, "2": 1},
+                "geometry": {
+                    "complete_internode_rows": 13,
+                    "incomplete_internode_rows": 0,
+                    "ranges": {
+                        "XX": {"minimum": -1.0, "maximum": 2.0},
+                        "YY": {"minimum": -3.0, "maximum": 4.0},
+                        "ZZ": {"minimum": 0.5, "maximum": 12.0},
+                        "Dia": {"minimum": 0.1, "maximum": 1.5},
+                    },
+                },
             },
         }
 
-    def julia_manifest(self, *, internodes: int = 13) -> dict:
-        return {
+    def julia_manifest(self, *, internodes: int = 13, geometry: bool = False) -> dict:
+        manifest = {
             "schema_version": 1,
             "generator": "AMAPSim.jl",
             "plants": [
@@ -235,6 +245,18 @@ class StructureComparisonTests(unittest.TestCase):
                 }
             ],
         }
+        if geometry:
+            manifest["plants"][0]["geometry"] = {
+                "complete_internode_rows": internodes,
+                "incomplete_internode_rows": 0,
+                "ranges": {
+                    "XX": {"minimum": -1.02, "maximum": 2.01},
+                    "YY": {"minimum": -3.0, "maximum": 4.0},
+                    "ZZ": {"minimum": 0.5, "maximum": 12.0},
+                    "Dia": {"minimum": 0.1, "maximum": 1.5},
+                },
+            }
+        return manifest
 
     def test_equal_common_structure_passes_without_time_comparison(self):
         result = compare_structures.compare_structures(
@@ -285,6 +307,64 @@ class StructureComparisonTests(unittest.TestCase):
         )
         self.assertEqual(unclassified["legacy"], 1)
         self.assertFalse(result["all_equal"])
+
+    def test_geometry_envelopes_pass_with_explicit_tolerance(self):
+        result = compare_structures.compare_structures(
+            self.legacy_summary(),
+            self.julia_manifest(geometry=True),
+            geometry_absolute_tolerance=0.021,
+        )
+
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["geometry_absolute_tolerance"], 0.021)
+        x_minimum = next(
+            item
+            for item in result["metrics"]
+            if item["metric"] == "geometry.XX.minimum"
+        )
+        self.assertAlmostEqual(x_minimum["absolute_difference"], 0.02)
+        self.assertTrue(
+            any("per-internode coordinate pairing" in item for item in result["excluded"])
+        )
+
+    def test_geometry_envelope_mismatch_is_reported(self):
+        result = compare_structures.compare_structures(
+            self.legacy_summary(),
+            self.julia_manifest(geometry=True),
+            geometry_absolute_tolerance=0.01,
+        )
+
+        self.assertFalse(result["all_equal"])
+        x_minimum = next(
+            item
+            for item in result["metrics"]
+            if item["metric"] == "geometry.XX.minimum"
+        )
+        self.assertFalse(x_minimum["equal"])
+
+    def test_geometry_comparison_requires_opt_in_manifest_data(self):
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "include_geometry=true",
+        ):
+            compare_structures.compare_structures(
+                self.legacy_summary(),
+                self.julia_manifest(),
+                geometry_absolute_tolerance=0.1,
+            )
+
+    def test_geometry_tolerance_must_be_finite_and_non_negative(self):
+        for tolerance in (-0.1, float("inf"), float("nan")):
+            with self.subTest(tolerance=tolerance):
+                with self.assertRaisesRegex(
+                    compare_structures.ComparisonError,
+                    "finite and non-negative",
+                ):
+                    compare_structures.compare_structures(
+                        self.legacy_summary(),
+                        self.julia_manifest(geometry=True),
+                        geometry_absolute_tolerance=tolerance,
+                    )
 
     def test_file_loaders_and_writer_preserve_both_inputs(self):
         with tempfile.TemporaryDirectory() as directory:

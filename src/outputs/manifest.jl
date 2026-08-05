@@ -24,7 +24,43 @@ function _manifest_summary(plant_node)
     return summary
 end
 
-function _manifest_plant(plant)
+const _MANIFEST_GEOMETRY_FIELDS = (
+    "XX" => :tip_x,
+    "YY" => :tip_y,
+    "ZZ" => :tip_z,
+    "Dia" => :top_width,
+)
+
+function _manifest_geometry_range(rows, field::Symbol)
+    values = map(rows) do row
+        value = getproperty(row, field)
+        value isa Real && isfinite(value) || throw(ArgumentError(
+            "geometry manifest field $field must contain finite real values",
+        ))
+        Float64(value)
+    end
+    return Dict{String,Any}(
+        "minimum" => minimum(values),
+        "maximum" => maximum(values),
+    )
+end
+
+function _manifest_geometry(plant_node)
+    rows = geometry_table(plant_node)
+    ranges = Dict{String,Any}()
+    if !isempty(rows)
+        for (legacy_name, field) in _MANIFEST_GEOMETRY_FIELDS
+            ranges[legacy_name] = _manifest_geometry_range(rows, field)
+        end
+    end
+    return Dict{String,Any}(
+        "complete_internode_rows" => length(rows),
+        "incomplete_internode_rows" => 0,
+        "ranges" => ranges,
+    )
+end
+
+function _manifest_plant(plant; include_geometry::Bool=false)
     status = plant.status
     data = Dict{String,Any}(
         "plant_id" => node_id(status.node),
@@ -44,6 +80,9 @@ function _manifest_plant(plant)
     end
     if status.amapsim_parameters isa AMAPSimParameters
         data["parameters"] = _manifest_parameter_source(status.amapsim_parameters)
+    end
+    if include_geometry
+        data["geometry"] = _manifest_geometry(status.node)
     end
     return data
 end
@@ -69,19 +108,22 @@ function _manifest_output(path)
 end
 
 """
-    run_manifest(model; outputs=())
+    run_manifest(model; outputs=(), include_geometry=false)
 
 Build a deterministic, TOML-compatible provenance dictionary for an AMAPSim
 PlantSimEngine model. It records Julia and package versions, per-plant seeds,
 RNG and parameter identity, the current internal development values, event
 counts, structural summaries, and optional hashes of already-written outputs.
+Set `include_geometry=true` to additionally summarize the legacy-compatible
+internode tip-coordinate and top-diameter ranges. Geometry must already have
+been reconstructed for every internode in that case.
 
 No wall-clock timestamp is included, so identical model state and output files
 produce identical manifest data. The internal `development_time` value is
 recorded as implementation provenance, not presented as a public stage or
 calendar unit.
 """
-function run_manifest(model; outputs=())
+function run_manifest(model; outputs=(), include_geometry::Bool=false)
     plants = collect(PlantSimEngine.model_objects(
         model;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
@@ -98,13 +140,22 @@ function run_manifest(model; outputs=())
             "PlantGeom" => _manifest_version(PlantGeom),
             "PlantSimEngine" => _manifest_version(PlantSimEngine),
         ),
-        "plants" => [_manifest_plant(plant) for plant in plants],
+        "plants" => [
+            _manifest_plant(plant; include_geometry)
+            for plant in plants
+        ],
         "outputs" => [_manifest_output(path) for path in output_paths],
     )
 end
 
 """
-    write_run_manifest(path, model; outputs=(), overwrite=false)
+    write_run_manifest(
+        path,
+        model;
+        outputs=(),
+        include_geometry=false,
+        overwrite=false,
+    )
 
 Write [`run_manifest`](@ref) as TOML using atomic publication in the existing
 destination directory. Existing files are preserved unless `overwrite=true`.
@@ -113,6 +164,7 @@ function write_run_manifest(
     path::AbstractString,
     model;
     outputs=(),
+    include_geometry::Bool=false,
     overwrite::Bool=false,
 )
     destination = abspath(path)
@@ -123,7 +175,7 @@ function write_run_manifest(
     ispath(destination) && !overwrite && throw(ArgumentError(
         "run manifest already exists: $destination",
     ))
-    manifest = run_manifest(model; outputs)
+    manifest = run_manifest(model; outputs, include_geometry)
     temporary_path, temporary_io = mktemp(parent_directory)
     published = false
     try

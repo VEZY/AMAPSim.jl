@@ -8,9 +8,9 @@ to compatibility claims.
 
 | Layer | Current local result | What it establishes |
 | --- | --- | --- |
-| Core package | 1,230 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; two unfiltered runs exceeded the fixed reporting window and are not counted as results |
+| Core package | 1,243 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; two unfiltered runs exceeded the fixed reporting window and are not counted as results |
 | CairoMakie extension | 5 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, and geometry keyword forwarding |
-| Legacy harness support code | 17 Python 3.11 tests pass | Case validation, output validation, raw comparison, MTG summary, and structural-comparison behavior without Docker or AMAPStudio |
+| Legacy harness support code | 21 Python 3.11 tests pass | Case validation, output validation, raw comparison, MTG summary, structural comparison, and opt-in geometry-envelope tolerance behavior without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
 | Julia-to-legacy reference comparison | Not yet claimed | Requires a scientifically matched Julia stage, promoted summaries, and approved tolerances |
 
@@ -88,11 +88,28 @@ For a multi-plant Julia manifest, select one plant explicitly with
 `--plant-index`. The report gives each signed difference and returns success
 only when all common metrics match.
 
-This first comparator deliberately excludes public stage, development time,
-legacy `STEP` interpretation, exact random draws, Julia-only annual-shoot,
-growth-cycle, test-site and bud levels, and coordinate- or mesh-level geometry.
-Those omissions are named in every report rather than hidden behind a single
-pass/fail flag.
+By default the comparator deliberately excludes public stage, development
+time, legacy `STEP` interpretation, exact random draws, Julia-only annual-
+shoot, growth-cycle, test-site and bud levels, and geometry. Those omissions
+are named in every report rather than hidden behind a single pass/fail flag.
+
+After calling [`build_geometry!`](@ref), write the Julia manifest with
+`include_geometry=true` and pass an explicitly reviewed tolerance:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run-with-geometry.toml \
+  /external/comparison/structure-and-geometry.json \
+  --geometry-absolute-tolerance 0.01
+```
+
+This opt-in layer compares complete and incomplete internode-row counts and
+the extrema of the legacy `E`-row fields. Inspection of the historical writer
+establishes the exact mapping: `XX`, `YY`, and `ZZ` are internode tip
+coordinates, while `Dia` is the top diameter. The tolerance uses the model's
+coordinate and diameter units; the tool intentionally provides no default.
+The report still excludes per-internode correspondence and mesh comparison.
 
 ## Fixture promotion
 
@@ -124,8 +141,9 @@ the legacy `-x` age to a Julia simulation horizon. That decision is intentionall
 separate from the structural comparison tooling described here.
 
 [`geometry_table`](@ref) supplies the deterministic internode base, tip,
-direction, and length rows needed for a future coordinate-level comparator.
-The current test suite validates its schema, stable ordering, multi-plant
-identity, missing-geometry policy, zero-length behavior, and invalid-measure
-errors. No legacy-geometry parity claim is made until a reviewed matched input,
-coordinate convention, organ correspondence, and tolerance policy exist.
+direction, and length rows underlying the manifest summary. The current test
+suite validates its schema, stable ordering, multi-plant identity, missing-
+geometry policy, zero-length behavior, and invalid-measure errors. The envelope
+comparator is diagnostic infrastructure, not a legacy-geometry parity claim;
+that claim still requires a reviewed matched input, stage, tolerance policy,
+and, for stronger comparisons, explicit organ correspondence.

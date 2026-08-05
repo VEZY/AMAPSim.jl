@@ -15,10 +15,10 @@ effect is supported.
 | Geometry | Live dimensions and maturing insertion attributes, phyllotaxy, insertion-mode-1 shared randomness, straight insertion mode 3, absolute-gravity mode 4, world-up secondary-axis mode 6, random-absolute mode 7, explicit light-directed mode 8, pure mode-2 and mode-5 phyllotaxy laws, all three inspected sympodial modes, tapered PlantGeom reconstruction, bearer-tip placement, sequential multi-internode mechanical bending, terminal straightening, the one-internode flexion shortcut, ended-axis theoretical geometry projection, persisted bending, light inputs, complete realized insertion frames, and repeatable lateral Young-modulus draws | Optional projection-metadata synthesis for imported MTGs, live insertion modes 2 and 5, PlantMeteo production of mode-8 light direction, and reference-geometry comparisons |
 | Visualization | Optional Makie extension delegating to PlantGeom | Interactive documentation example and validated presentation defaults |
 | Architecture files | Atomic MTG read/write with structural, state, provenance, and reconstruction attributes | A selected and tested OPF or OPS+OPF dialect |
-| Tables and provenance | Deterministic event, node snapshot, reconstructed geometry-coordinate, plant summary, and TOML run-manifest APIs | Concrete CSV, Arrow, or database serializers, which intentionally remain downstream choices |
+| Tables and provenance | Deterministic event, node snapshot, reconstructed geometry-coordinate, plant summary, and TOML run-manifest APIs, including opt-in legacy-compatible geometry envelopes | Concrete CSV, Arrow, or database serializers, which intentionally remain downstream choices |
 | Convenience API | Explicit parameter, topology, model, geometry, and output functions | `generate_plant(...; stage=...)` after the time decision |
 | Application | Library components only | Optional CLI that delegates to the future high-level generation API |
-| Reference validation | Hermetic unit and integration tests plus an opt-in legacy-capture testbed | Reviewed fixture promotion, exact event comparisons where possible, ensemble equivalence, and holdout cases |
+| Reference validation | Hermetic unit and integration tests, an opt-in legacy-capture testbed, structural comparison, and tolerance-based tip-coordinate and top-diameter envelope comparison | Reviewed fixture promotion, matched-stage comparisons, exact event comparisons where possible, per-internode geometry correspondence, ensemble equivalence, and holdout cases |
 
 ## Time and stage are deliberately unresolved
 

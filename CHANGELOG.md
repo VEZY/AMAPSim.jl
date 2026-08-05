@@ -44,17 +44,20 @@ and this project adheres to [Semantic Versioning].
   clock, refreshing dimension and terminal-straightening attributes without
   adding botanical events or choosing public Time and stage semantics.
 - MTG input and output, Tables-compatible event, structural, and reconstructed
-  geometry-coordinate results, and deterministic TOML run manifests.
+  geometry-coordinate results, and deterministic TOML run manifests with
+  opt-in legacy-compatible geometry envelopes.
 - Optional Makie visualization through a package extension, with an isolated
   headless CairoMakie test environment.
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference
-  capture testbed.
+  capture testbed with structural and tolerance-based geometry-envelope
+  comparison.
 
 ### Development status
 
-- This is an unreleased implementation. Reference geometry comparisons,
-  insertion modes 2 and 5, and validation against promoted legacy
-  fixtures remain incomplete.
+- This is an unreleased implementation. The reference harness can compare
+  opt-in tip-coordinate and top-diameter envelopes, while per-internode and
+  mesh comparisons, insertion modes 2 and 5, and validation against promoted
+  legacy fixtures remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
 - MTG is the supported architectural interchange format. OPF or OPS+OPF output

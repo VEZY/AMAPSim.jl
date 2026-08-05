@@ -119,3 +119,21 @@ by default. Manifests contain no wall-clock timestamp, so identical model state
 and outputs produce identical TOML data. The recorded internal
 `development_time` is provenance only and does not decide the future public
 stage or calendar-time API.
+
+Geometry summaries are opt-in because they require a completed reconstruction:
+
+```julia
+build_geometry!(topology; parameters)
+write_run_manifest(
+    "run-with-geometry.toml",
+    model;
+    outputs=(plant_path,),
+    include_geometry=true,
+)
+```
+
+Each plant then records the complete and incomplete internode-row counts plus
+the minima and maxima of legacy-compatible `XX`, `YY`, `ZZ`, and `Dia` fields.
+Those fields are respectively the reconstructed internode tip coordinates and
+top width, matching the inspected legacy MTG writer. No tolerance or parity
+claim is embedded in the manifest itself.

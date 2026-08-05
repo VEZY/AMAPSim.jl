@@ -49,7 +49,12 @@ provenance, and geometry attributes:
 build_geometry!(topology; parameters)
 coordinates = geometry_table(topology)
 plant_path = write_plant("plant.mtg", topology)
-write_run_manifest("run.toml", model; outputs=(plant_path,))
+write_run_manifest(
+    "run.toml",
+    model;
+    outputs=(plant_path,),
+    include_geometry=true,
+)
 ```
 
 This parameter-aware reconstruction applies the supported insertion and
@@ -64,6 +69,8 @@ Load a Makie backend such as CairoMakie to activate the optional
 
 The high-level `generate_plant(...; stage=...)` workflow and CLI are deferred
 until the public meaning of time and stage is selected. Live insertion modes 2
-and 5, direct legacy-geometry comparison, and OPF or OPS+OPF output also remain
-under implementation. See the documentation for the current workflow and the
-exact unsupported-feature boundary.
+and 5, per-internode legacy-coordinate and mesh comparison, and OPF or OPS+OPF
+output also remain under implementation. A tolerance-based legacy geometry-
+envelope comparator is available through the opt-in reference harness. See the
+documentation for the current workflow and the exact unsupported-feature
+boundary.

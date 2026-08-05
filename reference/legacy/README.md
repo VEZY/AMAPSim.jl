@@ -48,8 +48,33 @@ python3 reference/legacy/docker/compare_structures.py \
 For a multi-plant Julia manifest, add `--plant-index N`. The command returns
 zero only when the common plant, axis, growth-unit, zone, internode, and axis
 state counts match. Its report explicitly excludes stage/clock interpretation,
-random-draw parity, Julia-only hierarchy scales, and geometry comparison. It
-does not make those unresolved equivalence claims implicitly.
+random-draw parity, Julia-only hierarchy scales, and geometry comparison by
+default. It does not make those unresolved equivalence claims implicitly.
+
+After reconstructing every Julia internode, opt into the legacy-compatible
+geometry summary when writing the run manifest:
+
+```julia
+build_geometry!(topology; parameters)
+write_run_manifest("run.toml", model; include_geometry=true)
+```
+
+Then add an explicitly reviewed absolute tolerance to compare the legacy `E`
+row tip-coordinate and top-diameter envelopes:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run.toml \
+  /external/comparison/structure-and-geometry-comparison.json \
+  --geometry-absolute-tolerance 0.01
+```
+
+The tolerance is expressed in the model's coordinate and diameter units and
+must be selected for the declared case; the tool supplies no scientific
+default. This optional check compares complete/incomplete internode counts and
+the minima and maxima of `XX`, `YY`, `ZZ`, and `Dia`. It still excludes
+per-internode correspondence and meshes.
 
 ## Prerequisites
 

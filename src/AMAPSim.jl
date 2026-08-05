@@ -5,6 +5,7 @@ import PlantGeom
 import PlantSimEngine
 import Tables
 import TOML
+import LinearAlgebra
 
 """
     visualize(plant; kwargs...)

@@ -150,8 +150,9 @@ function _axis_geometry_random_draw(
     randomness_ratio::Real,
     lateral::Bool,
     rng::AbstractRNG,
+    required::Bool=false,
 )
-    (!lateral || iszero(randomness_ratio)) && return nothing
+    (!lateral || (!required && iszero(randomness_ratio))) && return nothing
     attributes = MultiScaleTreeGraph.node_attributes(axis)
     draw = get(attributes, :GeometryRandomDraw, nothing)
     if draw === nothing
@@ -214,14 +215,16 @@ function _axis_bending_spec(
         "insertion type must be integer-valued for geometry reconstruction",
     ))
     lateral = bearer_id !== nothing
-    lateral && !(Int(insertion_type) in (1, 3, 6)) && throw(ArgumentError(
-        "only legacy insertion types 1, 3, and 6 are currently supported",
+    insertion_mode = Int(insertion_type)
+    lateral && !(insertion_mode in (1, 3, 4, 6, 7)) && throw(ArgumentError(
+        "only legacy insertion types 1, 3, 4, 6, and 7 are currently supported",
     ))
     geometry_random_draw = _axis_geometry_random_draw(
         axis,
         randomness_ratio,
         lateral,
         rng,
+        insertion_mode == 7,
     )
     young_multiplier = _axis_bending_random_multiplier(
         randomness_ratio,
@@ -240,7 +243,7 @@ function _axis_bending_spec(
     return (
         single_internode=Int(nature) == 2 && length(internodes) == 1,
         internode_count=length(internodes),
-        insertion_type=Int(insertion_type),
+        insertion_type=insertion_mode,
         randomness_ratio=Float64(randomness_ratio),
         geometry_random_draw,
         young_modulus=Float64(valueat(
@@ -286,6 +289,129 @@ end
 
 mutable struct _BendingResultCell
     angle::Union{Nothing,Float64}
+end
+
+const _GEOMETRY_FRAME_ATTRIBUTE_COLUMNS = (
+    (:GeometryDirectionX, :GeometryDirectionY, :GeometryDirectionZ),
+    (:GeometrySecondaryX, :GeometrySecondaryY, :GeometrySecondaryZ),
+    (:GeometryNormalX, :GeometryNormalY, :GeometryNormalZ),
+)
+
+mutable struct _FrameResultCell
+    frame::Union{Nothing,Matrix{Float64}}
+end
+
+function _clear_geometry_frame_attributes!(attributes)
+    for column in _GEOMETRY_FRAME_ATTRIBUTE_COLUMNS
+        for name in column
+            pop!(attributes, name, nothing)
+        end
+    end
+    return attributes
+end
+
+function _geometry_frame_from_attributes(attributes)
+    names = Iterators.flatten(_GEOMETRY_FRAME_ATTRIBUTE_COLUMNS)
+    present = [get(attributes, name, nothing) !== nothing for name in names]
+    any(present) || return nothing
+    all(present) || throw(ArgumentError(
+        "stored geometry frame attributes must provide all three frame axes",
+    ))
+
+    frame = Matrix{Float64}(undef, 3, 3)
+    for (column_index, column) in enumerate(_GEOMETRY_FRAME_ATTRIBUTE_COLUMNS)
+        for (row_index, name) in enumerate(column)
+            value = attributes[name]
+            value isa Real && isfinite(value) || throw(ArgumentError(
+                "$name must be a finite real geometry-frame component",
+            ))
+            frame[row_index, column_index] = Float64(value)
+        end
+    end
+    return frame
+end
+
+function _store_geometry_frame!(node, frame::AbstractMatrix)
+    size(frame) == (3, 3) || throw(ArgumentError(
+        "a realized geometry frame must be a 3 × 3 matrix",
+    ))
+    for (column_index, column) in enumerate(_GEOMETRY_FRAME_ATTRIBUTE_COLUMNS)
+        for (row_index, name) in enumerate(column)
+            node[name] = Float64(frame[row_index, column_index])
+        end
+    end
+    return node
+end
+
+function _absolute_insertion_frame(insertion_angle::Real, phyllotaxy::Real)
+    for (name, value) in (
+        ("insertion angle", insertion_angle),
+        ("phyllotaxy", phyllotaxy),
+    )
+        value isa Real && isfinite(value) || throw(ArgumentError(
+            "$name must be finite and real for absolute insertion",
+        ))
+    end
+    insertion = Float64(insertion_angle)
+    azimuth = Float64(phyllotaxy)
+    ci, si = cos(insertion), sin(insertion)
+    ca, sa = cos(azimuth), sin(azimuth)
+    gravity_frame = [
+        0.0 0.0 -1.0
+        0.0 1.0 0.0
+        1.0 0.0 0.0
+    ]
+    around_length = [
+        1.0 0.0 0.0
+        0.0 ca -sa
+        0.0 sa ca
+    ]
+    around_secondary = [
+        ci 0.0 si
+        0.0 1.0 0.0
+        -si 0.0 ci
+    ]
+    return gravity_frame * around_length * around_secondary
+end
+
+function _stored_frame_orientation_hook(node, _rotation, length_axis)
+    frame = _geometry_frame_from_attributes(
+        MultiScaleTreeGraph.node_attributes(node),
+    )
+    frame === nothing && return nothing
+    length_axis == :x || throw(ArgumentError(
+        "AMAPSim persisted geometry frames require PlantGeom's local +X length axis",
+    ))
+    return frame
+end
+
+function _record_absolute_frame!(attributes, frame::AbstractMatrix)
+    cell = get(attributes, :FrameResultCell, nothing)
+    cell isa _FrameResultCell || throw(ArgumentError(
+        "FrameResultCell is absent while recording an absolute insertion frame",
+    ))
+    cell.frame = Matrix{Float64}(frame)
+    return frame
+end
+
+function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    cell = get(attributes, :FrameResultCell, nothing)
+    cell === nothing && return nothing
+    cell isa _FrameResultCell || throw(ArgumentError(
+        "FrameResultCell must be an AMAPSim frame result cell",
+    ))
+    length_axis == :x || throw(ArgumentError(
+        "AMAPSim absolute insertion modes require PlantGeom's local +X length axis",
+    ))
+    mode = get(attributes, :GeometryInsertionMode, nothing)
+    mode isa Integer && mode in (4, 7) || throw(ArgumentError(
+        "an absolute insertion frame requires legacy mode 4 or 7",
+    ))
+    insertion = get(attributes, :GeometryInsertionAngle, nothing)
+    phyllotaxy = get(attributes, :GeometryPhyllotaxy, nothing)
+    frame = _absolute_insertion_frame(insertion, phyllotaxy)
+    return _record_absolute_frame!(attributes, frame)
 end
 
 function _record_bending_angle!(attributes, angle::Real)
@@ -551,6 +677,7 @@ function _build_geometry_view(
     view_by_bearer_position = Dict{Tuple{Int,Int},Node}()
     source_by_view = IdDict{Node,Node}()
     bending_results = Tuple{Node,_BendingResultCell}[]
+    frame_results = Tuple{Node,_FrameResultCell}[]
     realized_insertion_results =
         Tuple{Node,Float64,Float64,Int,Bool}[]
     bending_specs = Dict{Int,Any}()
@@ -598,6 +725,7 @@ function _build_geometry_view(
                     pop!(attributes, :GeometryPhyllotaxy, nothing)
                     pop!(attributes, :GeometryInsertionMode, nothing)
                     pop!(attributes, :GeometryPlagiotropy, nothing)
+                    _clear_geometry_frame_attributes!(attributes)
                 end
                 if position == 1 && bearer_id !== nothing
                     if parameters === nothing
@@ -633,6 +761,8 @@ function _build_geometry_view(
                             attributes[:Phyllotaxy] = 0.0
                             attributes[:GeometryInsertionAngle] = 0.0
                             attributes[:GeometryPhyllotaxy] = 0.0
+                            attributes[:GeometryInsertionMode] = 3
+                            attributes[:GeometryPlagiotropy] = false
                             push!(
                                 realized_insertion_results,
                                 (source_internode, 0.0, 0.0, 3, false),
@@ -652,7 +782,17 @@ function _build_geometry_view(
                                 isfinite(phyllotaxy) || throw(ArgumentError(
                                     "Phyllotaxy must be finite and real for insertion reconstruction",
                                 ))
-                            realized = if spec.geometry_random_draw === nothing
+                            realized = if spec.insertion_type == 7
+                                draw = spec.geometry_random_draw
+                                draw === nothing && throw(ArgumentError(
+                                    "insertion mode 7 requires a geometry random draw",
+                                ))
+                                centered_draw = 0.5 - draw
+                                (
+                                    insertion_angle=π * centered_draw,
+                                    phyllotaxy=2π * centered_draw,
+                                )
+                            elseif spec.geometry_random_draw === nothing
                                 (
                                     insertion_angle=Float64(insertion_angle),
                                     phyllotaxy=Float64(phyllotaxy),
@@ -674,6 +814,14 @@ function _build_geometry_view(
                             attributes[:GeometryInsertionMode] = spec.insertion_type
                             attributes[:GeometryPlagiotropy] = plagiotropy
                             attributes[:Plagiotropy] = plagiotropy
+                            if spec.insertion_type in (4, 7)
+                                frame_result = _FrameResultCell(nothing)
+                                attributes[:FrameResultCell] = frame_result
+                                push!(
+                                    frame_results,
+                                    (source_internode, frame_result),
+                                )
+                            end
                             push!(
                                 realized_insertion_results,
                                 (
@@ -822,6 +970,11 @@ function _build_geometry_view(
     else
         _dynamic_gravity_bending_hook(bending_specs)
     end
+    frame_hook = if parameters === nothing
+        _stored_frame_orientation_hook
+    else
+        _dynamic_frame_orientation_hook
+    end
     PlantGeom.rebuild_geometry!(
         view,
         Dict(:Internode => prototype);
@@ -830,6 +983,7 @@ function _build_geometry_view(
         amap_options=PlantGeom.AmapReconstructionOptions(
             verticil_mode=:none,
             world_axis_angle_unit=:rad,
+            frame_orientation_hook=frame_hook,
             gravity_bending_hook=bending_hook,
             allometry_enabled=false,
             auto_compute_branching_order=false,
@@ -842,6 +996,7 @@ function _build_geometry_view(
         view,
         source_by_view,
         bending_results,
+        frame_results,
         realized_insertion_results,
     )
 end
@@ -865,24 +1020,28 @@ dedicated `rng` to control the equiprobable sympodial direction signs; sampled
 signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
-PlantGeom's generic world-axis-angle reconstruction stage. Bending and the
-legacy insertion modes 2, 4, 5, 7, and 8 are retained as attributes when
-available; modes 1, 3, and 6 and bending have live computation paths in this
-slice.
+PlantGeom's generic world-axis-angle reconstruction stage. Bending and legacy
+insertion modes 1, 3, 4, 6, and 7 have live computation paths in this slice;
+modes 2, 5, and 8 remain explicit unsupported boundaries.
 
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The realized radian angle is persisted as
 `GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion modes 1, 3, and 6, the
-source's shared geometry-and-bending draw is persisted as `GeometryRandomDraw`
+same bent frames from MTG attributes alone. For insertion modes 1, 3, 4, 6,
+and 7, the source's shared geometry-and-bending draw is persisted as
+`GeometryRandomDraw`
 on each randomized lateral axis. The realized `GeometryInsertionAngle` and
 `GeometryPhyllotaxy`, the mode, and the post-insertion plagiotropy flag are
 stored on its first internode, so both parameter-free and later parameter-aware
 reconstructions reproduce the same frame. Mode 3 stores zero angles because the
 source preserves the bearer direction. Mode 6 applies ordinary randomized
 insertion and then directs the branch's secondary axis toward world `+Z`.
+Mode 4 applies randomized insertion relative to the absolute gravity frame.
+Mode 7 replaces configured insertion and phyllotaxy with the source's random
+absolute angles even when the geometric-randomness ratio is zero. Both absolute
+modes persist their complete pre-bending frame for parameter-free rebuilding.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
@@ -904,6 +1063,7 @@ function build_geometry!(
         _,
         source_by_view,
         bending_results,
+        frame_results,
         realized_insertion_results,
     ) = _build_geometry_view(
         scope,
@@ -938,6 +1098,7 @@ function build_geometry!(
             pop!(source_attributes, :GeometryPhyllotaxy, nothing)
             pop!(source_attributes, :GeometryInsertionMode, nothing)
             pop!(source_attributes, :GeometryPlagiotropy, nothing)
+            _clear_geometry_frame_attributes!(source_attributes)
             pop!(source_attributes, :GravityBendingAngle, nothing)
         end
     end
@@ -945,6 +1106,12 @@ function build_geometry!(
         for (source_internode, result) in bending_results
             result.angle === nothing && continue
             source_internode[:GravityBendingAngle] = result.angle
+        end
+        for (source_internode, result) in frame_results
+            result.frame === nothing && throw(ArgumentError(
+                "PlantGeom did not realize the requested absolute insertion frame",
+            ))
+            _store_geometry_frame!(source_internode, result.frame)
         end
         for (source_internode, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
             realized_insertion_results

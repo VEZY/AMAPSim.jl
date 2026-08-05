@@ -293,7 +293,7 @@ end
     end
 end
 
-@testitem "Insertion modes one, three, and six persist reconstructable axis frames" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Insertion modes one, three, four, six, and seven persist reconstructable frames" setup=[BotanicalArchitectureFixtures] begin
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -314,6 +314,30 @@ end
         base = geometry.transformation(local_base)
         secondary = geometry.transformation(local_secondary) - base
         secondary / norm(secondary)
+    end
+    normal_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_normal = typeof(local_base)(
+            local_base[1],
+            local_base[2],
+            local_base[3] + 1,
+        )
+        base = geometry.transformation(local_base)
+        normal = geometry.transformation(local_normal) - base
+        normal / norm(normal)
+    end
+    frame(node) = hcat(
+        collect(direction(node)),
+        collect(secondary_direction(node)),
+        collect(normal_direction(node)),
+    )
+    function absolute_frame(insertion_angle, phyllotaxy)
+        ci, si = cos(insertion_angle), sin(insertion_angle)
+        ca, sa = cos(phyllotaxy), sin(phyllotaxy)
+        gravity = [0.0 0.0 -1.0; 0.0 1.0 0.0; 1.0 0.0 0.0]
+        around_length = [1.0 0.0 0.0; 0.0 ca -sa; 0.0 sa ca]
+        around_secondary = [ci 0.0 si; 0.0 1.0 0.0; -si 0.0 ci]
+        gravity * around_length * around_secondary
     end
     function owning_axis(node)
         current = parent(node)
@@ -493,6 +517,114 @@ end
     @test collect(direction(plagiotropic_internode)) ≈ plagiotropic_direction atol=1.0e-12
     @test collect(secondary_direction(plagiotropic_internode)) ≈
           plagiotropic_secondary atol=1.0e-12
+
+    absolute_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=4.0,
+        geometric_randomness_ratio=0.4,
+    )
+    absolute_topology = build_initial_topology(absolute_parameters)
+    absolute_model = build_model(
+        absolute_topology;
+        development_increment=0.5,
+        parameters=absolute_parameters,
+        seed=763,
+    )
+    run!(absolute_model; outputs=:none)
+    run!(absolute_model; outputs=:none)
+    absolute_axis = only(filter(traverse(absolute_topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== absolute_topology.axis
+    end)
+    absolute_internode = only(filter(traverse(absolute_axis, identity)) do node
+        symbol(node) == :Internode
+    end)
+    absolute_base_insertion = absolute_internode[:YInsertionAngle]
+    absolute_base_phyllotaxy = absolute_internode[:Phyllotaxy]
+    absolute_seed = 813
+    absolute_rng = StableRNG(absolute_seed)
+    absolute_draw = last(rand(absolute_rng, 4))
+    absolute_angles = randomized_insertion_angles(
+        absolute_base_insertion,
+        absolute_base_phyllotaxy,
+        0.4,
+        absolute_draw,
+    )
+    build_geometry!(
+        absolute_topology;
+        parameters=absolute_parameters,
+        rng=StableRNG(absolute_seed),
+    )
+    absolute_realized_frame = frame(absolute_internode)
+    @test absolute_axis[:GeometryRandomDraw] ≈ absolute_draw
+    @test absolute_internode[:GeometryInsertionAngle] ≈
+          absolute_angles.insertion_angle
+    @test absolute_internode[:GeometryPhyllotaxy] ≈ absolute_angles.phyllotaxy
+    @test absolute_internode[:GeometryInsertionMode] == 4
+    @test absolute_realized_frame ≈ absolute_frame(
+        absolute_angles.insertion_angle,
+        absolute_angles.phyllotaxy,
+    ) atol=1.0e-12
+    build_geometry!(absolute_topology)
+    @test frame(absolute_internode) ≈ absolute_realized_frame atol=1.0e-12
+
+    random_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=7.0,
+        geometric_randomness_ratio=0.0,
+    )
+    random_topology = build_initial_topology(random_parameters)
+    random_model = build_model(
+        random_topology;
+        development_increment=0.5,
+        parameters=random_parameters,
+        seed=764,
+    )
+    run!(random_model; outputs=:none)
+    run!(random_model; outputs=:none)
+    random_axis = only(filter(traverse(random_topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== random_topology.axis
+    end)
+    random_internode = only(filter(traverse(random_axis, identity)) do node
+        symbol(node) == :Internode
+    end)
+    random_seed = 814
+    random_rng = StableRNG(random_seed)
+    random_draw = last(rand(random_rng, 4))
+    random_centered = 0.5 - random_draw
+    random_insertion = π * random_centered
+    random_phyllotaxy = 2π * random_centered
+    build_geometry!(
+        random_topology;
+        parameters=random_parameters,
+        rng=StableRNG(random_seed),
+    )
+    random_realized_frame = frame(random_internode)
+    @test random_axis[:GeometryRandomDraw] ≈ random_draw
+    @test random_internode[:GeometryInsertionAngle] ≈ random_insertion
+    @test random_internode[:GeometryPhyllotaxy] ≈ random_phyllotaxy
+    @test random_internode[:GeometryInsertionMode] == 7
+    @test random_realized_frame ≈
+          absolute_frame(random_insertion, random_phyllotaxy) atol=1.0e-12
+    build_geometry!(random_topology)
+    @test frame(random_internode) ≈ random_realized_frame atol=1.0e-12
 
     unsupported_parameters = BotanicalArchitectureFixtures.parameters(
         maximum_test_count=2.0,

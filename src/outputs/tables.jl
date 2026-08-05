@@ -141,6 +141,146 @@ function snapshot_table(
     return Tables.rowtable(rows)
 end
 
+function _geometry_endpoint(point, name::AbstractString, internode_id::Int)
+    length(point) == 3 || throw(ArgumentError(
+        "$name for internode $internode_id must have three coordinates",
+    ))
+    return ntuple(3) do coordinate
+        value = point[coordinate]
+        value isa Real && isfinite(value) || throw(ArgumentError(
+            "$name for internode $internode_id must contain finite real coordinates",
+        ))
+        Float64(value)
+    end
+end
+
+function _geometry_measure(attributes, name::Symbol, internode_id::Int)
+    value = get(attributes, name, nothing)
+    value === nothing && return nothing
+    value isa Real && isfinite(value) || throw(ArgumentError(
+        "$name for internode $internode_id must be a finite real number",
+    ))
+    value >= 0 || throw(DomainError(
+        value,
+        "$name for internode $internode_id cannot be negative",
+    ))
+    return Float64(value)
+end
+
+function _geometry_coordinates(node, require_geometry::Bool)
+    internode_id = node_id(node)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    geometry = get(attributes, :geometry, nothing)
+    if geometry === nothing
+        require_geometry && throw(ArgumentError(
+            "internode $internode_id has no reconstructed geometry",
+        ))
+        return (
+            base=(missing, missing, missing),
+            tip=(missing, missing, missing),
+            direction=(missing, missing, missing),
+            geometric_length=missing,
+        )
+    end
+    hasproperty(geometry, :path) || throw(ArgumentError(
+        "geometry for internode $internode_id has no path",
+    ))
+    hasproperty(geometry, :transformation) || throw(ArgumentError(
+        "geometry for internode $internode_id has no transformation",
+    ))
+    isempty(geometry.path) && throw(ArgumentError(
+        "geometry path for internode $internode_id cannot be empty",
+    ))
+    base = _geometry_endpoint(
+        geometry.transformation(first(geometry.path)),
+        "geometry base",
+        internode_id,
+    )
+    tip = _geometry_endpoint(
+        geometry.transformation(last(geometry.path)),
+        "geometry tip",
+        internode_id,
+    )
+    delta = collect(tip) - collect(base)
+    geometric_length = LinearAlgebra.norm(delta)
+    direction = if iszero(geometric_length)
+        (missing, missing, missing)
+    else
+        Tuple(delta / geometric_length)
+    end
+    return (; base, tip, direction, geometric_length)
+end
+
+"""
+    geometry_table(source; require_geometry=true)
+
+Return one deterministic Tables.jl-compatible row per AMAPSim internode with
+plant, axis, and internode identity; model length and diameters; and the
+reconstructed base, tip, direction, and geometric length. Rows are ordered by
+stable MTG node ID and never contain the in-memory geometry object itself.
+
+By default, every selected internode must already have geometry, for example
+after [`build_geometry!`](@ref). Set `require_geometry=false` to retain
+internodes without geometry and fill their derived coordinate fields with
+`missing`. A zero-length geometry has finite coincident endpoints and a missing
+direction because no unit direction is defined.
+"""
+function geometry_table(
+    source::Union{AMAPSimTopology,Node};
+    require_geometry::Bool=true,
+)
+    nodes = filter(traverse(_snapshot_scope(source), identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode
+    end
+    sort!(nodes; by=node_id)
+    rows = map(nodes) do node
+        plant = _snapshot_plant(node)
+        plant === nothing && throw(ArgumentError(
+            "internode $(node_id(node)) does not belong to a plant",
+        ))
+        axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
+        axis === nothing && throw(ArgumentError(
+            "internode $(node_id(node)) does not belong to an axis",
+        ))
+        coordinates = _geometry_coordinates(node, require_geometry)
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        model_length = _geometry_measure(attributes, :Length, node_id(node))
+        top_width = _geometry_measure(attributes, :Width, node_id(node))
+        base_ratio = _geometry_measure(
+            attributes,
+            :BaseDiameterRatio,
+            node_id(node),
+        )
+        base_width = if top_width === nothing || base_ratio === nothing
+            nothing
+        else
+            top_width * base_ratio
+        end
+        (
+            plant_id=node_id(plant),
+            plant_index=index(plant),
+            axis_id=node_id(axis),
+            axis_index=index(axis),
+            internode_id=node_id(node),
+            axis_internode_index=_internode_axis_index_value(node),
+            model_length,
+            top_width,
+            base_width,
+            base_x=coordinates.base[1],
+            base_y=coordinates.base[2],
+            base_z=coordinates.base[3],
+            tip_x=coordinates.tip[1],
+            tip_y=coordinates.tip[2],
+            tip_z=coordinates.tip[3],
+            direction_x=coordinates.direction[1],
+            direction_y=coordinates.direction[2],
+            direction_z=coordinates.direction[3],
+            geometric_length=coordinates.geometric_length,
+        )
+    end
+    return Tables.rowtable(rows)
+end
+
 function _summary_plants(topology::AMAPSimTopology)
     return [topology.plant]
 end

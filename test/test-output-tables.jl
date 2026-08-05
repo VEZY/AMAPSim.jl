@@ -118,3 +118,88 @@ end
     selected = snapshot_table(topology; attributes=:Length)
     @test propertynames(first(selected))[end] == :attr_Length
 end
+
+@testitem "Geometry tables expose deterministic coordinates without objects" begin
+    using MultiScaleTreeGraph: node_id
+    using Tables
+
+    first_topology = build_initial_topology(
+        plant_index=1,
+        position=(1.0, 2.0, 3.0),
+        internode_length=1.0,
+        internode_width=0.2,
+    )
+    second_topology = add_initial_plant!(
+        first_topology.scene;
+        plant_index=2,
+        position=(2.0, 0.0, 0.0),
+        internode_length=0.5,
+        internode_width=0.1,
+    )
+
+    @test_throws ArgumentError geometry_table(first_topology.scene)
+    missing_rows = geometry_table(
+        first_topology.scene;
+        require_geometry=false,
+    )
+    @test length(missing_rows) == 2
+    @test all(ismissing, getfield.(missing_rows, :base_x))
+    @test all(ismissing, getfield.(missing_rows, :geometric_length))
+
+    build_geometry!(first_topology)
+    rows = geometry_table(first_topology.scene)
+    @test Tables.istable(rows)
+    @test getfield.(rows, :internode_id) ==
+          sort([node_id(first_topology.internode), node_id(second_topology.internode)])
+    @test propertynames(first(rows)) == (
+        :plant_id,
+        :plant_index,
+        :axis_id,
+        :axis_index,
+        :internode_id,
+        :axis_internode_index,
+        :model_length,
+        :top_width,
+        :base_width,
+        :base_x,
+        :base_y,
+        :base_z,
+        :tip_x,
+        :tip_y,
+        :tip_z,
+        :direction_x,
+        :direction_y,
+        :direction_z,
+        :geometric_length,
+    )
+
+    first_row = only(filter(row -> row.plant_index == 1, rows))
+    @test first_row.plant_id == node_id(first_topology.plant)
+    @test first_row.axis_id == node_id(first_topology.axis)
+    @test first_row.axis_internode_index === nothing
+    @test first_row.model_length == 1.0
+    @test first_row.top_width == 0.2
+    @test first_row.base_width == 0.2
+    @test [first_row.base_x, first_row.base_y, first_row.base_z] ≈
+          [1.0, 2.0, 3.0]
+    @test [first_row.tip_x, first_row.tip_y, first_row.tip_z] ≈
+          [1.0, 2.0, 4.0]
+    @test [first_row.direction_x, first_row.direction_y, first_row.direction_z] ≈
+          [0.0, 0.0, 1.0]
+    @test first_row.geometric_length ≈ 1.0
+
+    containing = geometry_table(second_topology.internode)
+    @test length(containing) == 1
+    @test only(containing).plant_index == 2
+
+    zero = build_initial_topology(internode_length=0.0, internode_width=0.1)
+    build_geometry!(zero)
+    zero_row = only(geometry_table(zero))
+    @test zero_row.geometric_length == 0.0
+    @test ismissing(zero_row.direction_x)
+    @test ismissing(zero_row.direction_y)
+    @test ismissing(zero_row.direction_z)
+
+    first_topology.internode[:Width] = -0.1
+    @test_throws DomainError geometry_table(first_topology)
+end

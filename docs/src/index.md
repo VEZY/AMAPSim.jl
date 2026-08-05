@@ -42,5 +42,6 @@ plant-input-output) documents supported exports, while [Validation and
 reference evidence](@ref validation) explains the exact test and fixture
 boundaries. [Supported and deferred features](@ref supported-and-deferred)
 defines the current compatibility boundary. [Developer architecture](@ref
-developer-architecture) and [Contributing](@ref contributing) document the
-implementation and development workflow.
+developer-architecture), [Performance validation](@ref performance-validation),
+and [Contributing](@ref contributing) document the implementation, measurement,
+and development workflows.

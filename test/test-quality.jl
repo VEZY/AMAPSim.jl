@@ -26,4 +26,12 @@
         citation,
     )
     @test !occursin("cff-initializer", lowercase(citation))
+
+    benchmark_project = TOML.parsefile(
+        joinpath(pkgdir(AMAPSim), "benchmark", "Project.toml"),
+    )
+    @test "benchmark" in project["workspace"]["projects"]
+    @test benchmark_project["deps"]["AMAPSim"] == project["uuid"]
+    @test haskey(benchmark_project["deps"], "BenchmarkTools")
+    @test benchmark_project["sources"]["AMAPSim"]["path"] == ".."
 end

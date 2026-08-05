@@ -70,8 +70,8 @@ auditable output without inventing additional MTG scales.
 
 Botanical development and reconstruction use separate random streams. The
 plant RNG owns vigor, cycle, mortality, branching, and pruning draws. Geometry
-reconstruction accepts its own RNG for choices such as planar sympodial
-direction and persists sampled attributes so rebuilding is idempotent.
+reconstruction accepts its own RNG for sympodial direction choices and
+persists sampled attributes so rebuilding is idempotent.
 
 Deterministic probability branches must not consume a draw. The standard mode
 targets law and ensemble equivalence; exact same-seed compatibility would

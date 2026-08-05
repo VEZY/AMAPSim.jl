@@ -68,9 +68,12 @@ final value using the internode's `IndexFromTheoreticalEnd`. The resulting
 `SympodialAngle` is updated with the other whole-axis geometry attributes.
 During reconstruction, [`sample_sympodial_direction_sign`](@ref) uses the
 separate geometry RNG for the historical equiprobable direction choice.
-Planar transitions persist that choice as `SympodialDirectionSign` and rotate
-around the inherited transverse axis, so successive segments keep the same
-deviation plane without consuming the bud-development RNG.
+Every realized transition persists that choice as `SympodialDirectionSign`.
+A negative transition probability selects the planar mode: successive
+segments rotate around the inherited transverse axis and keep the same
+deviation plane. A positive probability selects spatial composition in the
+current local frame, so the inherited frame determines the new deviation
+plane. Neither mode consumes the bud-development RNG.
 
 ## PlantGeom reconstruction
 
@@ -101,10 +104,13 @@ the lateral axis, so later successor segments inherit the frame without
 compounding the angle.
 
 This reconstruction currently supports straight segments, branch insertion,
-and planar sympodial direction. Spatial sympodial direction, bending, other
-geometric randomness, and the remaining historical insertion modes are still
-pending. The generated geometry is already consumable by PlantGeom's optional
-Makie extension; neither AMAPSim nor this reconstruction function loads Makie.
+planar sympodial direction, and positive-probability sympody in the current
+local frame. The separate reference branch that uses a fixed near-vertical
+world axis when the initial sympodial angle is negative is still pending, as
+are bending, other geometric randomness, and the remaining historical
+insertion modes. The generated geometry is already consumable by PlantGeom's
+optional Makie extension; neither AMAPSim nor this reconstruction function
+loads Makie.
 
 ## Optional visualization
 

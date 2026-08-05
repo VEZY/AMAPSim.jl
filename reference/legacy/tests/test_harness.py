@@ -20,6 +20,7 @@ def load_module(name: str, filename: str):
 
 run_case = load_module("amapsim_reference_run_case", "run_case.py")
 compare_runs = load_module("amapsim_reference_compare_runs", "compare_runs.py")
+summarize_mtg = load_module("amapsim_reference_summarize_mtg", "summarize_mtg.py")
 
 
 VALID_CASE = """
@@ -119,6 +120,78 @@ class ComparisonTests(unittest.TestCase):
             ]
         }
         self.assertEqual(sorted(compare_runs.output_map(manifest)), ["raw/a.mtg", "raw/a.opf"])
+
+
+class LegacyMtgSummaryTests(unittest.TestCase):
+    def legacy_mtg(self, timestamp: str) -> bytes:
+        return (
+            f"#{timestamp}\n\n"
+            "#file /work/case/example.fpa\n"
+            "#age 12\n"
+            "#seed 7\n\n"
+            "CODE:\tFORM-A\n\n"
+            "MTG:\n\n"
+            "ENTITY-CODE\t\tXX\tYY\tZZ\tDia\tSTEP\tDEATH\n"
+            "/P1\n"
+            "\t^/B1\t0\t0\t0\t2\t\t0\n"
+            "\t^/U1\t\t\t\t\t4\t\n"
+            "\t^/Z1\n"
+            "\t^/E1\t0\t0\t1.5\t2\t\t\n"
+            "\t^<E2\t1\t-2\t3.5\t1.5\t\t\n"
+        ).encode("latin-1")
+
+    def test_summary_captures_common_botanical_and_geometry_metrics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "legacy.mtg"
+            path.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026"))
+            before = path.read_bytes()
+            summary = summarize_mtg.summarize_mtg(path)
+            after = path.read_bytes()
+
+        self.assertEqual(summary["legacy_run"], {"parameter_file": "example.fpa", "age": 12, "seed": 7})
+        self.assertEqual(
+            summary["structure"]["symbol_counts"],
+            {"B": 1, "E": 2, "P": 1, "U": 1, "Z": 1},
+        )
+        self.assertEqual(summary["structure"]["axis_death_counts"], {"0": 1})
+        self.assertEqual(summary["structure"]["growth_unit_step"]["minimum"], 4)
+        self.assertEqual(
+            summary["structure"]["geometry"]["ranges"]["ZZ"],
+            {"minimum": 1.5, "maximum": 3.5},
+        )
+        self.assertEqual(before, after)
+
+    def test_structural_hash_ignores_timestamp_and_source_filename(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            left = root / "left.mtg"
+            right = root / "right.mtg"
+            left.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026"))
+            right.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:50 2026"))
+            left_summary = summarize_mtg.summarize_mtg(left)
+            right_summary = summarize_mtg.summarize_mtg(right)
+
+        self.assertNotEqual(left_summary["source"]["sha256"], right_summary["source"]["sha256"])
+        self.assertEqual(left_summary["structural_sha256"], right_summary["structural_sha256"])
+
+    def test_missing_expected_hierarchy_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invalid.mtg"
+            path.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026").replace(b"\t^/Z1\n", b""))
+            with self.assertRaisesRegex(summarize_mtg.SummaryError, "contains no nodes"):
+                summarize_mtg.summarize_mtg(path)
+
+    def test_summary_writer_never_replaces_raw_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "legacy.mtg"
+            path.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026"))
+            before = path.read_bytes()
+            summary = summarize_mtg.summarize_mtg(path)
+            with self.assertRaisesRegex(summarize_mtg.SummaryError, "must not replace"):
+                summarize_mtg.write_summary(summary, path, True, path)
+            after = path.read_bytes()
+
+        self.assertEqual(before, after)
 
 
 if __name__ == "__main__":

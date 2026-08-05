@@ -19,6 +19,22 @@ python3 -m unittest discover -s reference/legacy/tests -v
 CI runs only this support-code suite. Building the image and executing `gaspp`
 remain explicit local reference-capture operations.
 
+After a capture, create a compact deterministic summary without changing the
+raw MTG:
+
+```sh
+python3 reference/legacy/docker/summarize_mtg.py \
+  /external/capture/run-1/raw/plant.mtg \
+  /external/capture/plant-summary.json
+```
+
+The JSON keeps the raw file hash and run headers separately from a structural
+hash over common legacy botanical counts, axis states, growth-unit step bounds,
+and coordinate/diameter ranges. It deliberately does not convert the legacy
+`P/B/U/Z/E` hierarchy into the richer Julia MTG schema. Promotion of any
+generated summary still requires the same provenance and redistribution review
+as every other derived reference artifact.
+
 ## Prerequisites
 
 - Docker with amd64 emulation when the host is not x86-64 (Docker Desktop on

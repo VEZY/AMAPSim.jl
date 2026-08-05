@@ -161,3 +161,63 @@ end
     @test sympodial_angle(geometry, 0.0, 20) == 0.2
     @test_throws DomainError sympodial_angle(geometry, 0.0, -1)
 end
+
+@testitem "Mechanical bending preserves the legacy target and reversal laws" begin
+    using PlantGeom: final_angle
+
+    weak_young = 1.0e8
+    weak_direction_z = 0.5
+    weak_count = 4
+    weak_conicity_ratio = 0.2
+    weak = initialize_axis_bending(
+        weak_young,
+        weak_direction_z,
+        weak_count,
+        weak_conicity_ratio,
+    )
+    weak_compliance = inv(sqrt(weak_young))
+    weak_theta = acos(weak_direction_z)
+    weak_length = weak_count / (1 - weak_conicity_ratio)
+    weak_coefficient = weak_compliance * weak_length * sqrt(weak_direction_z)
+    weak_deflection = sin(weak_theta) * (1 - cos(weak_coefficient)) /
+                      cos(weak_coefficient) / weak_direction_z
+    @test weak.target_direction_z ≈ cos(weak_theta + weak_deflection) atol=1e-15
+    @test weak.conicity_per_internode == 0.05
+
+    strong_young = 0.01
+    strong_direction_z = 0.5
+    strong_count = 10
+    strong_conicity_ratio = 0.2
+    strong = initialize_axis_bending(
+        strong_young,
+        strong_direction_z,
+        strong_count,
+        strong_conicity_ratio,
+    )
+    reference_angle = final_angle(
+        strong_young,
+        acos(strong_direction_z),
+        strong_count,
+        1 - strong_conicity_ratio;
+        length_scale=1.0,
+        threshold=0.5 * 0.0174533,
+    )
+    @test strong.target_direction_z ≈ cos(reference_angle) atol=1e-15
+
+    profile = AxisBendingInitialization(0.2, 0.1)
+    before_reversal = axis_bending_increment(profile, 0.8, 4.0, 1, 2, 4, 0.75)
+    after_reversal = axis_bending_increment(profile, 0.8, 4.0, 3, 2, 4, 0.75)
+    expected_before = sqrt(1.2) / (sqrt(4.0) * 0.9^2) / 2
+    expected_after = -sqrt(1.2) / (sqrt(4.0) * 0.7^2) / 2
+    @test before_reversal ≈ expected_before
+    @test after_reversal ≈ expected_after
+    @test axis_bending_increment(profile, 0.8, 4.0, 0, 2, 4, 0.75) == 0.0
+    @test axis_bending_increment(profile, 0.1, 4.0, 1, 2, 4, 0.75) == 0.0
+
+    @test_throws DomainError initialize_axis_bending(0.0, 0.5, 4, 0.2)
+    @test_throws DomainError initialize_axis_bending(1.0, 1.1, 4, 0.2)
+    @test_throws DomainError initialize_axis_bending(1.0, 0.5, 0, 0.2)
+    @test_throws DomainError initialize_axis_bending(1.0, 0.5, 4, 1.0)
+    @test_throws DomainError axis_bending_increment(profile, 0.8, 4.0, -1, 2, 4, 0.75)
+    @test_throws DomainError axis_bending_increment(profile, 0.8, 4.0, 1, 0, 4, 0.75)
+end

@@ -16,6 +16,12 @@ struct SympodialTransition
     planar::Bool
 end
 
+"""Target vertical direction and per-internode conicity for one bent axis."""
+struct AxisBendingInitialization{T<:Real}
+    target_direction_z::T
+    conicity_per_internode::T
+end
+
 function _geometry_input(value::Real, label::AbstractString)
     isfinite(value) || throw(ArgumentError("$label must be finite"))
     value >= 0 || throw(DomainError(value, "$label cannot be negative"))
@@ -216,6 +222,179 @@ sympodial_angle(
     reference_age,
     index_from_theoretical_end,
 )
+
+const _LEGACY_HALF_DEGREE = 0.5 * 0.0174533
+
+function _legacy_bending_target_z(
+    compliance::Float64,
+    direction_z::Float64,
+    internode_count::Int,
+    conicity_per_internode::Float64,
+)
+    direction_z = clamp(direction_z, -1.0, 1.0)
+    theta = acos(direction_z)
+    precision = 1.0
+    angle_min = 0.0
+    angle_max = π - theta
+    denominator = 1.0 - conicity_per_internode * internode_count
+    iszero(denominator) && throw(DomainError(
+        denominator,
+        "axis bending is singular when total conicity equals one",
+    ))
+    effective_length = abs(internode_count / denominator)
+    coefficient = compliance * effective_length * sqrt(abs(direction_z))
+    weak_case_score = coefficient * 200.0 / π
+    deflection = if 1.553 < theta < 1.588
+        compliance^2 * effective_length^2 / 2.0
+    else
+        sin(theta) * (1.0 - cos(coefficient)) /
+        cos(coefficient) / abs(direction_z)
+    end
+
+    if weak_case_score <= 40.0 && deflection <= 0.2
+        return cos(deflection + theta)
+    end
+
+    while angle_max - angle_min > _LEGACY_HALF_DEGREE
+        deflection = (angle_max + angle_min) / 2.0
+        omega = 0.0
+        integrated_length = 0.0
+        increment = 1.0
+        iteration = 0
+        while omega < deflection && increment != 0.0 && iteration < 500
+            increment = precision * sqrt(2.0) * compliance * sqrt(abs(
+                cos(theta + omega) - cos(theta + deflection),
+            ))
+            omega += increment
+            integrated_length += precision
+            iteration += 1
+        end
+        if integrated_length <= effective_length - precision
+            angle_min = deflection
+        else
+            angle_max = deflection
+        end
+    end
+    return cos((angle_min + angle_max) / 2.0 + theta)
+end
+
+"""
+    initialize_axis_bending(
+        young_modulus, direction_z, internode_count, conicity_ratio;
+        young_multiplier=1,
+    )
+
+Initialize the inspected legacy mechanical-bending law for a multi-internode
+axis. `direction_z` is the initial unit direction's world-Z component,
+`internode_count` is the realized axis length in internodes, and
+`conicity_ratio` is the source `rgconicite` value. `young_multiplier` exposes
+the source's optional per-axis random Young-modulus adjustment without drawing
+randomness in this pure kernel.
+
+The returned target is a world-Z direction component, not an angle. This
+unusual representation reproduces the C++ `bending` helper and is consumed by
+[`axis_bending_increment`](@ref).
+"""
+function initialize_axis_bending(
+    young_modulus::Real,
+    direction_z::Real,
+    internode_count::Integer,
+    conicity_ratio::Real;
+    young_multiplier::Real=1,
+)
+    all(isfinite, (young_modulus, direction_z, conicity_ratio, young_multiplier)) ||
+        throw(ArgumentError("axis bending inputs must be finite"))
+    young_modulus > 0 || throw(DomainError(
+        young_modulus,
+        "axis Young modulus must be positive",
+    ))
+    young_multiplier > 0 || throw(DomainError(
+        young_multiplier,
+        "axis Young-modulus multiplier must be positive",
+    ))
+    -1 <= direction_z <= 1 || throw(DomainError(
+        direction_z,
+        "axis initial direction_z must lie between minus one and one",
+    ))
+    internode_count > 0 || throw(DomainError(
+        internode_count,
+        "axis internode count must be positive",
+    ))
+    count = Int(internode_count)
+    conicity = Float64(conicity_ratio) / count
+    compliance = inv(sqrt(Float64(young_modulus) * Float64(young_multiplier)))
+    target = _legacy_bending_target_z(
+        compliance,
+        Float64(direction_z),
+        count,
+        conicity,
+    )
+    return AxisBendingInitialization(target, conicity)
+end
+
+"""
+    axis_bending_increment(
+        initialization, current_direction_z, young_modulus,
+        internode_index, internodes_in_growth_unit, axis_internode_count,
+        inflexion_ratio,
+    )
+
+Compute the source flexion angle for one non-initial internode of a
+multi-internode axis. Indices are zero based. The magnitude follows the target
+vertical direction and conicity initialized by [`initialize_axis_bending`](@ref),
+is divided across the current growth unit, and changes sign at the truncated
+`inflexion_ratio * axis_internode_count` position. Terminal straightening is a
+separate stateful override and is not applied by this kernel.
+"""
+function axis_bending_increment(
+    initialization::AxisBendingInitialization,
+    current_direction_z::Real,
+    young_modulus::Real,
+    internode_index::Integer,
+    internodes_in_growth_unit::Integer,
+    axis_internode_count::Integer,
+    inflexion_ratio::Real,
+)
+    all(isfinite, (current_direction_z, young_modulus, inflexion_ratio)) ||
+        throw(ArgumentError("axis bending increment inputs must be finite"))
+    -1 <= current_direction_z <= 1 || throw(DomainError(
+        current_direction_z,
+        "current direction_z must lie between minus one and one",
+    ))
+    young_modulus > 0 || throw(DomainError(
+        young_modulus,
+        "axis Young modulus must be positive",
+    ))
+    internode_index >= 0 || throw(DomainError(
+        internode_index,
+        "axis internode index cannot be negative",
+    ))
+    internodes_in_growth_unit > 0 || throw(DomainError(
+        internodes_in_growth_unit,
+        "growth-unit internode count must be positive",
+    ))
+    axis_internode_count > 0 || throw(DomainError(
+        axis_internode_count,
+        "axis internode count must be positive",
+    ))
+    iszero(internode_index) && return 0.0
+
+    direction_gap = max(
+        2.0 * (Float64(current_direction_z) - initialization.target_direction_z),
+        0.0,
+    )
+    taper = 1.0 - initialization.conicity_per_internode * internode_index
+    iszero(taper) && throw(DomainError(
+        taper,
+        "axis bending is singular at this conicity and internode index",
+    ))
+    increment = sqrt(direction_gap) /
+                (sqrt(Float64(young_modulus)) * taper^2) /
+                Int(internodes_in_growth_unit)
+    reversal_position = trunc(Int, abs(Float64(inflexion_ratio)) * axis_internode_count)
+    internode_index > reversal_position - 1 && (increment = -increment)
+    return increment
+end
 
 """
     advance_phyllotaxy(current_angle, lateral, bearer_growth_unit_physiological_age)

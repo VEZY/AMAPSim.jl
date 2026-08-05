@@ -214,8 +214,8 @@ function _axis_bending_spec(
         "insertion type must be integer-valued for geometry reconstruction",
     ))
     lateral = bearer_id !== nothing
-    lateral && Int(insertion_type) != 1 && throw(ArgumentError(
-        "only legacy insertion type 1 is currently supported",
+    lateral && !(Int(insertion_type) in (1, 3)) && throw(ArgumentError(
+        "only legacy insertion types 1 and 3 are currently supported",
     ))
     geometry_random_draw = _axis_geometry_random_draw(
         axis,
@@ -614,7 +614,16 @@ function _build_geometry_view(
                             (attributes[:Phyllotaxy] = stored_phyllotaxy)
                     else
                         spec = bending_specs[axis_id]
-                        if spec.geometry_random_draw !== nothing
+                        if spec.insertion_type == 3
+                            attributes[:YInsertionAngle] = 0.0
+                            attributes[:Phyllotaxy] = 0.0
+                            attributes[:GeometryInsertionAngle] = 0.0
+                            attributes[:GeometryPhyllotaxy] = 0.0
+                            push!(
+                                randomized_insertion_results,
+                                (source_internode, 0.0, 0.0),
+                            )
+                        elseif spec.geometry_random_draw !== nothing
                             insertion_angle = get(
                                 attributes,
                                 :YInsertionAngle,
@@ -828,19 +837,20 @@ signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
 PlantGeom's generic world-axis-angle reconstruction stage. Bending and the
-legacy insertion modes 2 through 8 are retained as attributes when available;
-mode 1 and bending have live computation paths in this slice.
+legacy insertion modes 2 and 4 through 8 are retained as attributes when
+available; modes 1 and 3 and bending have live computation paths in this slice.
 
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The realized radian angle is persisted as
 `GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion mode 1, the source's
-shared insertion-and-bending draw is persisted as `GeometryRandomDraw` on each
-lateral axis. The realized `GeometryInsertionAngle` and `GeometryPhyllotaxy`
-are stored on its first internode, so both parameter-free and later
-parameter-aware reconstructions reproduce the same frame.
+same bent frames from MTG attributes alone. For insertion modes 1 and 3, the
+source's shared geometry-and-bending draw is persisted as `GeometryRandomDraw`
+on each randomized lateral axis. The realized `GeometryInsertionAngle` and
+`GeometryPhyllotaxy` are stored on its first internode, so both parameter-free
+and later parameter-aware reconstructions reproduce the same frame. Mode 3
+stores zero angles because the source preserves the bearer direction.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};

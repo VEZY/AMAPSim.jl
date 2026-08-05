@@ -293,7 +293,7 @@ end
     end
 end
 
-@testitem "Mode-one branch insertion randomness persists one shared axis draw" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Insertion modes one and three persist reconstructable axis frames" setup=[BotanicalArchitectureFixtures] begin
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -303,6 +303,13 @@ end
         base = geometry.transformation(first(geometry.path))
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
+    end
+    function owning_axis(node)
+        current = parent(node)
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
     end
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -365,6 +372,59 @@ end
     @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
     @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     @test collect(direction(branch_internode)) ≈ randomized_direction atol=1.0e-12
+
+    straight_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=3.0,
+        geometric_randomness_ratio=0.4,
+    )
+    straight_topology = build_initial_topology(straight_parameters)
+    straight_model = build_model(
+        straight_topology;
+        development_increment=0.5,
+        parameters=straight_parameters,
+        seed=762,
+    )
+    run!(straight_model; outputs=:none)
+    run!(straight_model; outputs=:none)
+    straight_axis = only(filter(traverse(straight_topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== straight_topology.axis
+    end)
+    straight_internode = only(filter(traverse(straight_axis, identity)) do node
+        symbol(node) == :Internode
+    end)
+    bearer_index = straight_axis[:BearerAxisInternodeIndex]
+    bearer_internode = only(filter(traverse(straight_topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === straight_topology.axis || return false
+        get(node_attributes(parent(node)), :AxisInternodeIndex, nothing) == bearer_index
+    end)
+    straight_seed = 812
+    straight_expected_rng = StableRNG(straight_seed)
+    straight_expected_draw = last(rand(straight_expected_rng, 4))
+    build_geometry!(
+        straight_topology;
+        parameters=straight_parameters,
+        rng=StableRNG(straight_seed),
+    )
+    @test straight_axis[:GeometryRandomDraw] ≈ straight_expected_draw
+    @test straight_internode[:GeometryInsertionAngle] == 0.0
+    @test straight_internode[:GeometryPhyllotaxy] == 0.0
+    straight_direction = collect(direction(straight_internode))
+    @test straight_direction ≈ collect(direction(bearer_internode)) atol=1.0e-12
+    build_geometry!(straight_topology)
+    @test collect(direction(straight_internode)) ≈ straight_direction atol=1.0e-12
+    @test straight_internode[:GeometryInsertionAngle] == 0.0
+    @test straight_internode[:GeometryPhyllotaxy] == 0.0
 
     unsupported_parameters = BotanicalArchitectureFixtures.parameters(
         maximum_test_count=2.0,

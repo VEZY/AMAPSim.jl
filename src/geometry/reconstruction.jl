@@ -285,7 +285,12 @@ function _dynamic_gravity_bending_hook(specs, realized_angles)
                 direction_z,
             )
             node[:GravityBendingAngle] = angle
-            realized_angles[node] = angle
+            result_slot = get(attributes, :BendingResultSlot, nothing)
+            result_slot isa Integer || throw(ArgumentError(
+                "BendingResultSlot must be an integer while recording bending",
+            ))
+            checkbounds(realized_angles, Int(result_slot))
+            realized_angles[Int(result_slot)] = angle
             return angle
         end
 
@@ -354,7 +359,12 @@ function _dynamic_gravity_bending_hook(specs, realized_angles)
         straightening[id] = step.state
         angle = -step.bending_increment
         node[:GravityBendingAngle] = angle
-        realized_angles[node] = angle
+        result_slot = get(attributes, :BendingResultSlot, nothing)
+        result_slot isa Integer || throw(ArgumentError(
+            "BendingResultSlot must be an integer while recording bending",
+        ))
+        checkbounds(realized_angles, Int(result_slot))
+        realized_angles[Int(result_slot)] = angle
         return angle
     end
 end
@@ -511,8 +521,9 @@ function _build_geometry_view(
     processed_axes = Set{Int}()
     view_by_bearer_position = Dict{Tuple{Int,Int},Node}()
     source_by_view = IdDict{Node,Node}()
+    bending_slot_by_source = IdDict{Node,Int}()
     bending_specs = Dict{Int,Any}()
-    realized_bending_angles = IdDict{Node,Float64}()
+    realized_bending_angles = Union{Nothing,Float64}[]
 
     while !isempty(pending)
         progressed = false
@@ -578,14 +589,34 @@ function _build_geometry_view(
                 growth_unit = growth_unit_owner[source_internode]
                 attributes[:BendingAxisID] = axis_id
                 attributes[:BendingInternodePosition] = position - 1
+                push!(realized_bending_angles, nothing)
+                result_slot = length(realized_bending_angles)
+                attributes[:BendingResultSlot] = result_slot
+                bending_slot_by_source[source_internode] = result_slot
                 attributes[:BendingGrowthUnitInternodeCount] =
                     growth_unit_counts[growth_unit]
                 attributes[:BendingActualTestsFromEnd] = actual_from_end
                 if position == 1
+                    projected_test_count = get(
+                        MultiScaleTreeGraph.node_attributes(axis),
+                        :ProjectedTheoreticalTestCount,
+                        actual_last_test_index,
+                    )
+                    projected_test_count isa Integer || throw(ArgumentError(
+                        "ProjectedTheoreticalTestCount must be an integer for bending",
+                    ))
+                    projected_test_count >= 0 || throw(DomainError(
+                        projected_test_count,
+                        "ProjectedTheoreticalTestCount cannot be negative for bending",
+                    ))
+                    initial_test_remainder = max(
+                        Int(projected_test_count) - 1,
+                        0,
+                    )
                     theoretical_remaining = get(
                         attributes,
                         :IndexFromTheoreticalEnd,
-                        actual_from_end,
+                        initial_test_remainder,
                     )
                     theoretical_remaining isa Integer || throw(ArgumentError(
                         "IndexFromTheoreticalEnd must be an integer for bending",
@@ -685,7 +716,7 @@ function _build_geometry_view(
         root_align=true,
         bump_scene=false,
     )
-    return view, source_by_view, realized_bending_angles
+    return view, source_by_view, bending_slot_by_source, realized_bending_angles
 end
 
 """
@@ -736,7 +767,8 @@ function build_geometry!(
         "internode_sides does not fit in Int",
     ))
     scope = _geometry_scope(plant)
-    _, source_by_view, realized_bending_angles = _build_geometry_view(
+    _, source_by_view, bending_slot_by_source, realized_bending_angles =
+        _build_geometry_view(
         scope,
         Int(internode_sides),
         cap_ends,
@@ -765,9 +797,11 @@ function build_geometry!(
         end
         if parameters !== nothing
             source_attributes = MultiScaleTreeGraph.node_attributes(source_internode)
-            if haskey(realized_bending_angles, view_internode)
+            result_slot = bending_slot_by_source[source_internode]
+            realized_angle = realized_bending_angles[result_slot]
+            if realized_angle !== nothing
                 source_internode[:GravityBendingAngle] =
-                    realized_bending_angles[view_internode]
+                    realized_angle
             else
                 pop!(source_attributes, :GravityBendingAngle, nothing)
             end

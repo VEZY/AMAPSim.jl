@@ -114,7 +114,7 @@ end
     )
     straightening = Ref(initialize_terminal_straightening(
         expected_directions[1][3],
-        3,
+        topology.axis[:ProjectedTheoreticalTestCount] - 1,
         valueat(geometry.straightening_angle, 0.0),
         valueat(geometry.straightening_zone, 0.0),
     ))

@@ -769,6 +769,17 @@ function _plan_apical_test!(
     end
     bud_died = !survived
 
+    theoretical_growth_unit_test_count = state.test_index_within_growth_unit
+    remaining_growth_unit_tests = max(
+        state.growth_unit_test_count - theoretical_growth_unit_test_count,
+        0,
+    )
+    theoretical_growth_unit_end_time =
+        event_time + remaining_growth_unit_tests * state.time_per_test
+    isfinite(theoretical_growth_unit_end_time) || throw(ArgumentError(
+        "theoretical growth-unit end time must be finite",
+    ))
+
     growth_unit_ended = bud_died || (
         creates_test_site &&
         state.test_index_within_growth_unit >= state.growth_unit_test_count
@@ -798,6 +809,11 @@ function _plan_apical_test!(
     elseif cycle_ended
         state.cycle = nothing
     end
+    theoretical_growth_unit_duration = state.ended ? growth_unit_timing(
+        parameters,
+        state.vigor.reference_age;
+        rhythm=state.rhythm,
+    ).duration : nothing
 
     branch_position = _current_basal_position(state, parameters, reference_age)
     zone_index = zone_kind == :neoformed ? 2 : 1
@@ -851,6 +867,9 @@ function _plan_apical_test!(
         bud_died,
         cycle_tail_test_count,
         cycle_tail_survival_test_count,
+        theoretical_growth_unit_test_count,
+        theoretical_growth_unit_end_time,
+        theoretical_growth_unit_duration,
         branch_position,
         bearer_axis_internode_index=state.internode_count_on_axis,
         immediate_branches=immediate_plan.branches,
@@ -1113,12 +1132,22 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         MultiScaleTreeGraph.reparent!(bud_node, bud_parent)
     end
     bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
+    axis_node = _ancestor_with_symbol(bud_node, symbols.axis)
     if plan.bud_died
         bud_node[:State] = "dead"
-        _ancestor_with_symbol(bud_node, symbols.axis)[:State] = "dead"
+        axis_node[:State] = "dead"
     elseif plan.axis_ended
         bud_node[:State] = "ended"
-        _ancestor_with_symbol(bud_node, symbols.axis)[:State] = "ended"
+        axis_node[:State] = "ended"
+    end
+    if state.ended
+        axis_node[:TheoreticalGrowthUnitTestCount] =
+            plan.theoretical_growth_unit_test_count
+        axis_node[:TheoreticalGrowthUnitEndTime] =
+            plan.theoretical_growth_unit_end_time
+        axis_node[:TheoreticalGrowthUnitDuration] =
+            plan.theoretical_growth_unit_duration
+        axis_node[:ProjectedTheoreticalTestCount] = state.test_count_on_axis
     end
     scene_version_node = if !isempty(cycle_tail_test_sites)
         last(cycle_tail_test_sites)
@@ -1205,7 +1234,20 @@ function _geometry_position_for_test_site(
     return iszero(direction) ? current_index - 1 : total - current_index
 end
 
-function _update_axis_dimensions!(parent_axis, state, parameters)
+function _update_axis_dimensions!(
+    parent_axis,
+    state,
+    parameters;
+    theoretical_test_count=state.test_count_on_axis,
+)
+    theoretical_test_count = _validate_development_count(
+        theoretical_test_count,
+        "theoretical axis test count for geometry",
+    )
+    theoretical_test_count >= state.test_count_on_axis || throw(DomainError(
+        theoretical_test_count,
+        "theoretical geometry test count cannot be smaller than the realized count",
+    ))
     initial_reference_age = _axis_initial_reference_age(parent_axis)
     test_sites = filter(traverse(parent_axis, identity)) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
@@ -1241,7 +1283,7 @@ function _update_axis_dimensions!(parent_axis, state, parameters)
             reference_age,
         )
         index_from_end = Base.Checked.checked_sub(
-            state.test_count_on_axis,
+            theoretical_test_count,
             _validate_development_count(
                 test_site[:AxisTestIndex],
                 "axis test index for internode geometry",
@@ -1290,6 +1332,75 @@ function _update_axis_dimensions!(parent_axis, state, parameters)
     (!isempty(test_sites) || updated_child_count > 0) &&
         PlantGeom.bump_scene_version!(parent_axis)
     return nothing
+end
+
+function _refresh_ended_axis_geometry!(status, output_time)
+    hasproperty(status, :amapsim_parameters) || return false
+    hasproperty(status, :node) || return false
+    hasproperty(status, :bud_states) || return false
+    parameters = status.amapsim_parameters
+    parameters isa AMAPSimParameters || return false
+    root = MultiScaleTreeGraph.get_root(status.node)
+    changed = false
+    for (bud_id, state) in status.bud_states
+        state.ended || continue
+        bud_node = MultiScaleTreeGraph.get_node(root, _checked_node_id(bud_id))
+        bud_node === nothing && continue
+        axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
+        attributes = MultiScaleTreeGraph.node_attributes(axis)
+        growth_unit_test_count = get(
+            attributes,
+            :TheoreticalGrowthUnitTestCount,
+            nothing,
+        )
+        growth_unit_end_time = get(
+            attributes,
+            :TheoreticalGrowthUnitEndTime,
+            nothing,
+        )
+        growth_unit_duration = get(
+            attributes,
+            :TheoreticalGrowthUnitDuration,
+            nothing,
+        )
+        growth_unit_test_count === nothing && continue
+        growth_unit_end_time === nothing && continue
+        growth_unit_duration === nothing && continue
+        growth_unit_test_count isa Integer || throw(ArgumentError(
+            "TheoreticalGrowthUnitTestCount must be an integer",
+        ))
+        growth_unit_end_time isa Real || throw(ArgumentError(
+            "TheoreticalGrowthUnitEndTime must be real",
+        ))
+        growth_unit_duration isa Real || throw(ArgumentError(
+            "TheoreticalGrowthUnitDuration must be real",
+        ))
+        projected_test_count = projected_axis_test_count(
+            state.test_count_on_axis,
+            growth_unit_test_count,
+            growth_unit_end_time,
+            output_time,
+            growth_unit_duration,
+        )
+        previous_test_count = get(
+            attributes,
+            :ProjectedTheoreticalTestCount,
+            state.test_count_on_axis,
+        )
+        previous_test_count isa Integer || throw(ArgumentError(
+            "ProjectedTheoreticalTestCount must be an integer",
+        ))
+        projected_test_count == previous_test_count && continue
+        _update_axis_dimensions!(
+            axis,
+            state,
+            parameters;
+            theoretical_test_count=projected_test_count,
+        )
+        axis[:ProjectedTheoreticalTestCount] = projected_test_count
+        changed = true
+    end
+    return changed
 end
 
 function _branch_phyllotaxy(
@@ -3079,7 +3190,9 @@ function PlantSimEngine.run!(
     end
 
     for plant in plants
-        plant.status.development_time = targets[node_id(plant.status.node)]
+        target_time = targets[node_id(plant.status.node)]
+        plant.status.development_time = target_time
+        _refresh_ended_axis_geometry!(plant.status, target_time)
     end
     return nothing
 end
@@ -3119,6 +3232,7 @@ function PlantSimEngine.run!(
     status.processed_events += processed
     status.last_event_id = last_event_id
     status.development_time = convert(T, target_time)
+    _refresh_ended_axis_geometry!(status, target_time)
     return nothing
 end
 

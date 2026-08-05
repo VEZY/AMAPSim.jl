@@ -55,6 +55,67 @@ growth_unit_timing(
     kwargs...,
 ) = growth_unit_timing(parameters.axis.growth, reference_age; kwargs...)
 
+"""
+    projected_axis_test_count(actual_test_count, growth_unit_test_count,
+                              growth_unit_end_time, output_time,
+                              growth_unit_duration; epsilon=1.0e-6)
+
+Reproduce the legacy geometry horizon for an ended axis. Starting from the
+realized axis test count, add the realized current-growth-unit test count once
+for every complete hypothetical growth-unit interval between its recorded end
+and the internal output clock. This law uses simulation-internal scheduling
+values and does not define AMAPSim's future public time or stage semantics.
+"""
+function projected_axis_test_count(
+    actual_test_count::Integer,
+    growth_unit_test_count::Integer,
+    growth_unit_end_time::Real,
+    output_time::Real,
+    growth_unit_duration::Real;
+    epsilon::Real=1.0e-6,
+)
+    actual_test_count >= 0 || throw(DomainError(
+        actual_test_count,
+        "actual axis test count cannot be negative",
+    ))
+    growth_unit_test_count >= 0 || throw(DomainError(
+        growth_unit_test_count,
+        "growth-unit test count cannot be negative",
+    ))
+    for (name, value) in (
+        ("growth-unit end time", growth_unit_end_time),
+        ("output time", output_time),
+        ("growth-unit duration", growth_unit_duration),
+        ("projection epsilon", epsilon),
+    )
+        isfinite(value) || throw(ArgumentError("$name must be finite"))
+    end
+    growth_unit_duration > 0 || throw(DomainError(
+        growth_unit_duration,
+        "growth-unit duration must be positive",
+    ))
+    epsilon >= 0 || throw(DomainError(
+        epsilon,
+        "projection epsilon cannot be negative",
+    ))
+
+    projected = Int(actual_test_count)
+    tests_per_interval = Int(growth_unit_test_count)
+    instant, target, duration = promote(
+        growth_unit_end_time,
+        output_time,
+        growth_unit_duration,
+    )
+    while instant < target - epsilon
+        projected = Base.Checked.checked_add(projected, tests_per_interval)
+        instant += duration
+        isfinite(instant) || throw(ArgumentError(
+            "projected growth-unit end time must remain finite",
+        ))
+    end
+    return projected
+end
+
 """Result of the two-state polycyclism transition and cycle-count draw."""
 struct PolycyclismResult
     polycyclic::Bool

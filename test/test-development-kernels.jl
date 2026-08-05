@@ -29,6 +29,27 @@
     )
 end
 
+@testitem "Ended-axis geometry horizon follows the legacy output clock" begin
+    @test projected_axis_test_count(7, 3, 4.0, 4.0, 1.0) == 7
+    @test projected_axis_test_count(7, 3, 4.0, 4.5, 1.0) == 10
+    @test projected_axis_test_count(7, 3, 4.0, 6.0, 1.0) == 13
+    @test projected_axis_test_count(7, 0, 4.0, 6.0, 1.0) == 7
+    @test projected_axis_test_count(7, 3, 4.0, 5.0 + 1.0e-7, 1.0) == 10
+
+    @test_throws DomainError projected_axis_test_count(-1, 3, 4.0, 5.0, 1.0)
+    @test_throws DomainError projected_axis_test_count(1, -3, 4.0, 5.0, 1.0)
+    @test_throws DomainError projected_axis_test_count(1, 3, 4.0, 5.0, 0.0)
+    @test_throws DomainError projected_axis_test_count(
+        1,
+        3,
+        4.0,
+        5.0,
+        1.0;
+        epsilon=-1.0,
+    )
+    @test_throws ArgumentError projected_axis_test_count(1, 3, Inf, 5.0, 1.0)
+end
+
 @testitem "Polycyclism follows the two-state legacy automaton" begin
     using Random: rand
     using StableRNGs: StableRNG

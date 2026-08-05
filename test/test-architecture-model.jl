@@ -974,6 +974,16 @@ end
     @test getindex.(simulated_internodes, :Thickness) == [2.0, 2.0]
     @test getindex.(simulated_internodes, :GeometryPosition) == [0, 1]
     @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [1, 0]
+    @test topology.axis[:TheoreticalGrowthUnitTestCount] == 2
+    @test topology.axis[:TheoreticalGrowthUnitEndTime] == 1.0
+    @test topology.axis[:TheoreticalGrowthUnitDuration] == 1.0
+    @test topology.axis[:ProjectedTheoreticalTestCount] == 2
+
+    run!(model; outputs=:none)
+
+    @test topology.axis[:ProjectedTheoreticalTestCount] == 4
+    @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [3, 2]
+    @test getindex.(simulated_internodes, :Length) == [20.0, 20.0]
 end
 
 @testitem "Maximum reiteration order inhibits a qualifying immediate whorl" setup=[BotanicalArchitectureFixtures] begin

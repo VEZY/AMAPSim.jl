@@ -22,6 +22,17 @@ struct AxisBendingInitialization{T<:Real}
     conicity_per_internode::T
 end
 
+"""Per-axis flexion increment used inside the terminal straightening zone."""
+struct TerminalStraighteningState{T<:Real}
+    increment::T
+end
+
+"""Result of one terminal-straightening state transition."""
+struct TerminalStraighteningStep{T<:Real}
+    bending_increment::T
+    state::TerminalStraighteningState{T}
+end
+
 function _geometry_input(value::Real, label::AbstractString)
     isfinite(value) || throw(ArgumentError("$label must be finite"))
     value >= 0 || throw(DomainError(value, "$label cannot be negative"))
@@ -394,6 +405,134 @@ function axis_bending_increment(
     reversal_position = trunc(Int, abs(Float64(inflexion_ratio)) * axis_internode_count)
     internode_index > reversal_position - 1 && (increment = -increment)
     return increment
+end
+
+"""
+    single_internode_bending_angle(organ_bending_angle, direction_z)
+
+Compute the source `rgflexion` shortcut used for an axis containing a single
+internode. Both arguments and the result are in the source convention:
+`organ_bending_angle` is a signed angle in radians, while `direction_z` is the
+initial unit direction's world-Z component. Applying geometric randomness and
+rotating the local frame remain reconstruction concerns.
+"""
+function single_internode_bending_angle(
+    organ_bending_angle::Real,
+    direction_z::Real,
+)
+    all(isfinite, (organ_bending_angle, direction_z)) || throw(ArgumentError(
+        "single-internode bending inputs must be finite",
+    ))
+    -1 <= direction_z <= 1 || throw(DomainError(
+        direction_z,
+        "single-internode direction_z must lie between minus one and one",
+    ))
+    angle = Float64(organ_bending_angle)
+    vertical = Float64(direction_z)
+    return angle < 0 ? angle * (vertical - 1.0) : -angle * (vertical + 1.0)
+end
+
+"""
+    initialize_terminal_straightening(
+        direction_z, theoretical_tests_remaining,
+        straightening_angle, straightening_zone,
+    )
+
+Initialize the stateful terminal-straightening law at the first internode of
+an axis. `theoretical_tests_remaining` is the legacy `ntf` count after that
+internode, `straightening_angle` is in radians, and `straightening_zone` is a
+count. The source uses the smaller of the theoretical remainder and the zone,
+with a denominator of one when that minimum is zero.
+"""
+function initialize_terminal_straightening(
+    direction_z::Real,
+    theoretical_tests_remaining::Integer,
+    straightening_angle::Real,
+    straightening_zone::Real,
+)
+    all(isfinite, (direction_z, straightening_angle, straightening_zone)) ||
+        throw(ArgumentError("terminal straightening inputs must be finite"))
+    -1 <= direction_z <= 1 || throw(DomainError(
+        direction_z,
+        "terminal-straightening direction_z must lie between minus one and one",
+    ))
+    theoretical_tests_remaining >= 0 || throw(DomainError(
+        theoretical_tests_remaining,
+        "theoretical tests remaining cannot be negative",
+    ))
+    straightening_zone >= 0 || throw(DomainError(
+        straightening_zone,
+        "terminal straightening zone cannot be negative",
+    ))
+
+    denominator = min(
+        Float64(theoretical_tests_remaining),
+        Float64(straightening_zone),
+    )
+    iszero(denominator) && (denominator = 1.0)
+    increment = (
+        asin(Float64(direction_z)) - Float64(straightening_angle)
+    ) / denominator
+    return TerminalStraighteningState(increment)
+end
+
+"""
+    apply_terminal_straightening(
+        state, bending_increment, current_direction_z, actual_tests_from_end,
+        straightening_angle, straightening_zone,
+    )
+
+Apply one non-initial internode transition of the legacy terminal-straightening
+law. Outside the terminal zone, the ordinary `bending_increment` is unchanged.
+At the zone boundary, a new state is computed from the current direction but
+the ordinary increment is still returned. Closer to the tip, the stored state
+overrides the ordinary increment. `actual_tests_from_end` is zero at the final
+test position.
+"""
+function apply_terminal_straightening(
+    state::TerminalStraighteningState,
+    bending_increment::Real,
+    current_direction_z::Real,
+    actual_tests_from_end::Integer,
+    straightening_angle::Real,
+    straightening_zone::Real,
+)
+    all(isfinite, (
+        state.increment,
+        bending_increment,
+        current_direction_z,
+        straightening_angle,
+        straightening_zone,
+    )) || throw(ArgumentError("terminal straightening inputs must be finite"))
+    -1 <= current_direction_z <= 1 || throw(DomainError(
+        current_direction_z,
+        "terminal-straightening direction_z must lie between minus one and one",
+    ))
+    actual_tests_from_end >= 0 || throw(DomainError(
+        actual_tests_from_end,
+        "actual tests from end cannot be negative",
+    ))
+    straightening_zone >= 0 || throw(DomainError(
+        straightening_zone,
+        "terminal straightening zone cannot be negative",
+    ))
+
+    increment = Float64(bending_increment)
+    next_state = TerminalStraighteningState(Float64(state.increment))
+    zone = Float64(straightening_zone)
+    distance = Float64(actual_tests_from_end)
+    if zone > 0 && distance <= zone
+        if distance == zone
+            next_increment = (
+                asin(Float64(current_direction_z)) -
+                Float64(straightening_angle)
+            ) / zone
+            next_state = TerminalStraighteningState(next_increment)
+        else
+            increment = next_state.increment
+        end
+    end
+    return TerminalStraighteningStep(increment, next_state)
 end
 
 """

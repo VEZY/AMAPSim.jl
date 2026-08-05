@@ -221,3 +221,118 @@ end
     @test_throws DomainError axis_bending_increment(profile, 0.8, 4.0, -1, 2, 4, 0.75)
     @test_throws DomainError axis_bending_increment(profile, 0.8, 4.0, 1, 0, 4, 0.75)
 end
+
+@testitem "Single-internode bending preserves the signed legacy shortcut" begin
+    @test single_internode_bending_angle(-0.4, 0.25) ≈ 0.3
+    @test single_internode_bending_angle(0.4, 0.25) == -0.5
+    @test single_internode_bending_angle(-0.4, 1.0) == 0.0
+    @test single_internode_bending_angle(0.4, -1.0) == 0.0
+    @test iszero(single_internode_bending_angle(0.0, 0.25))
+
+    @test_throws DomainError single_internode_bending_angle(0.4, 1.1)
+    @test_throws ArgumentError single_internode_bending_angle(NaN, 0.5)
+end
+
+@testitem "Terminal straightening preserves initialization and boundary state" begin
+    direction_z = 0.5
+    straightening_angle = 0.1
+    expected_full = (asin(direction_z) - straightening_angle) / 4
+    full = initialize_terminal_straightening(
+        direction_z,
+        10,
+        straightening_angle,
+        4,
+    )
+    @test full.increment == expected_full
+
+    shortened = initialize_terminal_straightening(
+        direction_z,
+        2,
+        straightening_angle,
+        4,
+    )
+    @test shortened.increment == (asin(direction_z) - straightening_angle) / 2
+    zero_zone = initialize_terminal_straightening(
+        direction_z,
+        10,
+        straightening_angle,
+        0,
+    )
+    @test zero_zone.increment == asin(direction_z) - straightening_angle
+
+    ordinary_increment = -0.25
+    outside = apply_terminal_straightening(
+        full,
+        ordinary_increment,
+        0.4,
+        5,
+        straightening_angle,
+        3,
+    )
+    @test outside.bending_increment == ordinary_increment
+    @test outside.state.increment == full.increment
+
+    boundary_direction_z = 0.2
+    boundary = apply_terminal_straightening(
+        outside.state,
+        ordinary_increment,
+        boundary_direction_z,
+        3,
+        straightening_angle,
+        3,
+    )
+    expected_boundary = (asin(boundary_direction_z) - straightening_angle) / 3
+    @test boundary.bending_increment == ordinary_increment
+    @test boundary.state.increment == expected_boundary
+
+    inside = apply_terminal_straightening(
+        boundary.state,
+        ordinary_increment,
+        -0.8,
+        2,
+        straightening_angle,
+        3,
+    )
+    @test inside.bending_increment == expected_boundary
+    @test inside.state.increment == expected_boundary
+
+    disabled = apply_terminal_straightening(
+        full,
+        ordinary_increment,
+        direction_z,
+        0,
+        straightening_angle,
+        0,
+    )
+    @test disabled.bending_increment == ordinary_increment
+    @test disabled.state.increment == full.increment
+
+    @test_throws DomainError initialize_terminal_straightening(
+        direction_z,
+        -1,
+        straightening_angle,
+        4,
+    )
+    @test_throws DomainError initialize_terminal_straightening(
+        direction_z,
+        3,
+        straightening_angle,
+        -1,
+    )
+    @test_throws DomainError apply_terminal_straightening(
+        full,
+        ordinary_increment,
+        direction_z,
+        -1,
+        straightening_angle,
+        4,
+    )
+    @test_throws ArgumentError apply_terminal_straightening(
+        TerminalStraighteningState(NaN),
+        ordinary_increment,
+        direction_z,
+        1,
+        straightening_angle,
+        4,
+    )
+end

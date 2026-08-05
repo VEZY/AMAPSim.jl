@@ -4,7 +4,9 @@
 Return all normalized AMAPSim event-trace rows as a Tables.jl-compatible row
 table. Rows are ordered by plant MTG node ID and then by processing order
 within each plant. `plant_id`, `plant_index`, and `event_index` are prepended so
-multi-plant outputs remain self-identifying.
+multi-plant outputs remain self-identifying. The deterministic union of event
+fields is present on every row; fields that do not apply to an event kind are
+`missing`.
 """
 function event_table(model)
     plants = collect(PlantSimEngine.model_objects(
@@ -21,7 +23,27 @@ function event_table(model)
             push!(rows, merge((; plant_id, plant_index, event_index), event))
         end
     end
-    return Tables.rowtable(rows)
+    isempty(rows) && return Tables.rowtable(rows)
+
+    columns = Symbol[]
+    seen = Set{Symbol}()
+    for row in rows
+        for name in propertynames(row)
+            name in seen && continue
+            push!(columns, name)
+            push!(seen, name)
+        end
+    end
+    column_names = Tuple(columns)
+    normalized = NamedTuple[]
+    for row in rows
+        values = Tuple(
+            hasproperty(row, name) ? getproperty(row, name) : missing
+            for name in column_names
+        )
+        push!(normalized, NamedTuple{column_names}(values))
+    end
+    return Tables.rowtable(normalized)
 end
 
 const _SNAPSHOT_STRUCTURAL_COLUMNS = (

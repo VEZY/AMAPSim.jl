@@ -38,6 +38,7 @@ mutable struct ApicalBudState{T<:Real}
     maximum_growth_unit_count::Int
     maximum_reference_age::Float64
     ended::Bool
+    pruning_reference_age::Union{Nothing,Float64}
     growth_unit_test_count::Int
     time_per_test::T
     planned_cycle_count::Int
@@ -96,6 +97,8 @@ function _process_architecture_event!(
     event.process == :noop && return nothing
     event.process == :apical_growth &&
         return _process_apical_growth_event!(model, event, status, context)
+    event.process in (:progressive_pruning, :total_pruning) &&
+        return _process_pruning_event!(model, event, status, context)
     throw(ArgumentError(
         "event process :$(event.process) is not implemented by ArchitectureDevelopment",
     ))
@@ -207,6 +210,7 @@ function _build_apical_bud_state(
         maximum_growth_unit_count,
         maximum_reference_age,
         false,
+        nothing,
         timing.test_count,
         _convert_positive_interval(T, timing.time_per_test),
         0,
@@ -1291,8 +1295,17 @@ function _topology_scope_internode_count(state, parameters, reference_age)
            state.internode_count_on_axis
 end
 
-function _prune_immediate_branch!(status, axis, context)
+function _remove_axis_subtree!(
+    status,
+    axis,
+    context;
+    current_event_id::Union{Nothing,EventID}=nothing,
+)
     subtree = traverse(axis, identity)
+    removed_axis_ids = sort!(Int[
+        node_id(node) for node in subtree
+        if symbol(node) == AMAPSIM_MTG_SYMBOLS.axis
+    ])
     bud_ids = sort!(UInt64[
         UInt64(node_id(node)) for node in subtree
         if symbol(node) == AMAPSIM_MTG_SYMBOLS.bud
@@ -1301,7 +1314,7 @@ function _prune_immediate_branch!(status, axis, context)
     event_ids = sort!(
         EventID[
             id for (id, event) in status.event_queue.events
-            if event.bud_id in bud_id_set
+            if event.bud_id in bud_id_set && id != current_event_id
         ];
         by=id -> id.value,
     )
@@ -1327,7 +1340,155 @@ function _prune_immediate_branch!(status, axis, context)
     end
     return (;
         axis_id,
+        removed_axis_ids,
         bud_ids,
+        cancelled_event_count=length(event_ids),
+    )
+end
+
+function _prune_immediate_branch!(status, axis, context)
+    return _remove_axis_subtree!(status, axis, context)
+end
+
+function _axis_growth_units(axis)
+    growth_units = filter(traverse(axis, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || return false
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        get(attributes, :PhysiologicalAge, nothing) isa Real || return false
+        return get(attributes, :GrowthUnitIndex, nothing) isa Integer
+    end
+    sort!(growth_units; by=node -> (node[:GrowthUnitIndex], node_id(node)))
+    return growth_units
+end
+
+function _pruning_reference_age(axis)
+    growth_units = _axis_growth_units(axis)
+    isempty(growth_units) && return nothing
+    physiological_age = Float64(first(growth_units)[:PhysiologicalAge])
+    isfinite(physiological_age) || throw(ArgumentError(
+        "first growth-unit physiological age must be finite for pruning",
+    ))
+    return max(physiological_age - 1, 0.0)
+end
+
+const LEGACY_AXIS_END_PRUNING_EPSILON = 2.0e-6
+
+function _plan_initial_pruning(
+    parameters,
+    axis,
+    event::BudEvent{T},
+    plan,
+) where {T<:Real}
+    reference_age = _pruning_reference_age(axis)
+    isnothing(reference_age) && return nothing
+
+    delays = Float64[]
+    plan.bud_died && push!(
+        delays,
+        Float64(valueat(
+            parameters.axis.topology.pruning_lag_after_axis_death,
+            reference_age,
+        )),
+    )
+    plan.axis_ended && push!(
+        delays,
+        Float64(valueat(
+            parameters.axis.topology.pruning_lag_after_axis_end,
+            reference_age,
+        )) + LEGACY_AXIS_END_PRUNING_EPSILON,
+    )
+    isempty(delays) && return nothing
+    all(isfinite, delays) || throw(ArgumentError("pruning lag must be finite"))
+    all(delay -> delay >= 0, delays) || throw(DomainError(
+        minimum(delays),
+        "pruning lag cannot be negative",
+    ))
+
+    coefficient = Float64(valueat(
+        parameters.axis.topology.progressive_pruning_coefficient,
+        reference_age,
+    ))
+    isfinite(coefficient) || throw(ArgumentError(
+        "progressive pruning coefficient must be finite",
+    ))
+    coefficient >= 0 || throw(DomainError(
+        coefficient,
+        "progressive pruning coefficient cannot be negative",
+    ))
+
+    total_time = event.time + convert(T, minimum(delays))
+    isfinite(total_time) || throw(ArgumentError("total pruning time must be finite"))
+    total_time >= event.time || throw(ArgumentError(
+        "total pruning time cannot precede axis termination",
+    ))
+    progressive_time = event.time + one(T)
+    isfinite(progressive_time) || throw(ArgumentError(
+        "progressive pruning time must be finite",
+    ))
+    process = coefficient > 0 && progressive_time < total_time ?
+              :progressive_pruning : :total_pruning
+    time = process == :progressive_pruning ? progressive_time : total_time
+    return (; process, time, reference_age, coefficient)
+end
+
+function _last_axis_test_site_outside(axis, excluded_subtree)
+    excluded_ids = Set(node_id(node) for node in traverse(excluded_subtree, identity))
+    test_sites = filter(traverse(axis, identity)) do node
+        node_id(node) in excluded_ids && return false
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
+    end
+    isempty(test_sites) && throw(ArgumentError(
+        "axis $(node_id(axis)) has no test site outside its terminal growth unit",
+    ))
+    return argmax(node_id, test_sites)
+end
+
+function _remove_terminal_growth_unit!(status, axis, bud_node, context)
+    growth_units = _axis_growth_units(axis)
+    isempty(growth_units) && throw(ArgumentError(
+        "progressive pruning requires a terminal growth unit",
+    ))
+    terminal = last(growth_units)
+    subtree = traverse(terminal, identity)
+    removed_axis_ids = sort!(Int[
+        node_id(node) for node in subtree
+        if symbol(node) == AMAPSIM_MTG_SYMBOLS.axis
+    ])
+    removed_bud_ids = sort!(UInt64[
+        UInt64(node_id(node)) for node in subtree
+        if symbol(node) == AMAPSIM_MTG_SYMBOLS.bud && node !== bud_node
+    ])
+    removed_bud_id_set = Set(removed_bud_ids)
+    event_ids = sort!(EventID[
+        id for (id, queued) in status.event_queue.events
+        if queued.bud_id in removed_bud_id_set
+    ]; by=id -> id.value)
+    new_parent = _last_axis_test_site_outside(axis, terminal)
+
+    PlantSimEngine.reparent_object!(
+        PlantSimEngine.runtime_model(context),
+        node_id(bud_node),
+        node_id(new_parent),
+    )
+    MultiScaleTreeGraph.reparent!(bud_node, new_parent)
+    PlantSimEngine.remove_object!(
+        PlantSimEngine.runtime_model(context),
+        node_id(terminal),
+    )
+    for event_id in event_ids
+        cancel_event!(status.event_queue, event_id)
+    end
+    for bud_id in removed_bud_ids
+        delete!(status.bud_states, bud_id)
+    end
+    MultiScaleTreeGraph.prune!(terminal)
+    PlantGeom.bump_scene_version!(axis)
+    return (;
+        growth_unit_id=node_id(terminal),
+        removed_axis_ids,
+        removed_bud_ids,
         cancelled_event_count=length(event_ids),
     )
 end
@@ -2238,6 +2399,125 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
     return materialized
 end
 
+function _process_pruning_event!(
+    ::AbstractArchitectureDevelopmentModel,
+    event::BudEvent,
+    status,
+    context,
+)
+    isnothing(context) && throw(ArgumentError(
+        "pruning requires a PlantSimEngine runtime context",
+    ))
+    hasproperty(status, :amapsim_parameters) &&
+        status.amapsim_parameters isa AMAPSimParameters || throw(ArgumentError(
+        "plant status has no AMAPSim parameter set",
+    ))
+    hasproperty(status, :rng) && status.rng isa AbstractRNG || throw(ArgumentError(
+        "plant status has no AMAPSim random stream",
+    ))
+    haskey(status.bud_states, event.bud_id) || throw(ArgumentError(
+        "pruning bud $(event.bud_id) has no developmental state",
+    ))
+
+    bud_node = _event_node(status, event)
+    axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
+    state = status.bud_states[event.bud_id]
+    reference_age = state.pruning_reference_age
+    isnothing(reference_age) && throw(ArgumentError(
+        "pruning bud $(event.bud_id) has no retained reference age",
+    ))
+    coefficient = Float64(valueat(
+        status.amapsim_parameters.axis.topology.progressive_pruning_coefficient,
+        reference_age,
+    ))
+    isfinite(coefficient) || throw(ArgumentError(
+        "progressive pruning coefficient must be finite",
+    ))
+    coefficient >= 0 || throw(DomainError(
+        coefficient,
+        "progressive pruning coefficient cannot be negative",
+    ))
+    candidate_rng = copy(status.rng)
+    result = if event.process == :progressive_pruning
+        sample_progressive_pruning_step(
+            candidate_rng,
+            coefficient;
+            has_growth_units=!isempty(_axis_growth_units(axis)),
+        )
+    else
+        probability = coefficient - floor(coefficient)
+        ProgressivePruningResult(TotalAxisPruning, probability)
+    end
+
+    growth_unit_id = nothing
+    pruned_axis_id = nothing
+    removed_axis_ids = Int[]
+    removed_bud_ids = UInt64[]
+    cancelled_event_count = 0
+    next_time = nothing
+    if result.action == RemoveTerminalGrowthUnit
+        candidate_time = event.time + one(event.time)
+        isfinite(candidate_time) || throw(ArgumentError(
+            "next progressive-pruning time must be finite",
+        ))
+        candidate_time > event.time || throw(ArgumentError(
+            "next progressive-pruning time must increase",
+        ))
+        removed = _remove_terminal_growth_unit!(
+            status,
+            axis,
+            bud_node,
+            context,
+        )
+        growth_unit_id = removed.growth_unit_id
+        removed_axis_ids = removed.removed_axis_ids
+        removed_bud_ids = removed.removed_bud_ids
+        cancelled_event_count = removed.cancelled_event_count
+        schedule_event!(
+            status.event_queue,
+            event.bud_id,
+            candidate_time,
+            :progressive_pruning;
+            legacy_priority=event.legacy_priority,
+        )
+        next_time = candidate_time
+    else
+        removed = _remove_axis_subtree!(
+            status,
+            axis,
+            context;
+            current_event_id=event.id,
+        )
+        pruned_axis_id = removed.axis_id
+        removed_axis_ids = removed.removed_axis_ids
+        removed_bud_ids = removed.bud_ids
+        cancelled_event_count = removed.cancelled_event_count
+        PlantGeom.bump_scene_version!(status.node)
+    end
+
+    status.rng = candidate_rng
+    push!(
+        status.event_trace,
+        (
+            time=event.time,
+            bud_id=event.bud_id,
+            pruning_event=event.process,
+            pruning_action=result.action == RemoveTerminalGrowthUnit ?
+                           :remove_terminal_growth_unit : :total_axis_pruning,
+            pruning_reference_age=reference_age,
+            pruning_coefficient=coefficient,
+            total_pruning_probability=result.total_pruning_probability,
+            pruned_growth_unit_id=growth_unit_id,
+            pruned_axis_id,
+            removed_axis_ids,
+            removed_bud_ids,
+            pruning_cancelled_event_count=cancelled_event_count,
+            next_pruning_time=next_time,
+        ),
+    )
+    return nothing
+end
+
 function _process_apical_growth_event!(
     ::AbstractArchitectureDevelopmentModel,
     event::BudEvent,
@@ -2285,6 +2565,15 @@ function _process_apical_growth_event!(
         event,
         context,
     )
+    pruning_plan = candidate_state.ended ? _plan_initial_pruning(
+        status.amapsim_parameters,
+        parent_axis,
+        event,
+        plan,
+    ) : nothing
+    candidate_state.pruning_reference_age = isnothing(pruning_plan) ?
+                                            nothing :
+                                            pruning_plan.reference_age
     floating_cleanup = _cleanup_floating_immediate_branches!(
         status,
         parent_axis,
@@ -2387,6 +2676,14 @@ function _process_apical_growth_event!(
             :apical_growth;
             legacy_priority=event.legacy_priority,
         )
+    elseif !isnothing(pruning_plan)
+        schedule_event!(
+            status.event_queue,
+            event.bud_id,
+            pruning_plan.time,
+            pruning_plan.process;
+            legacy_priority=event.legacy_priority,
+        )
     end
     child_priority = Base.Checked.checked_add(event.legacy_priority, 11)
     for branch in immediate_branches
@@ -2453,6 +2750,8 @@ function _process_apical_growth_event!(
             mortality_death_position=plan.mortality_death_position,
             survived=plan.survived,
             bud_died=plan.bud_died,
+            pruning_process=isnothing(pruning_plan) ? nothing : pruning_plan.process,
+            pruning_time=isnothing(pruning_plan) ? nothing : pruning_plan.time,
             cycle_tail_test_count=plan.cycle_tail_test_count,
             cycle_tail_survival_test_count=plan.cycle_tail_survival_test_count,
             branch_position=plan.branch_position,

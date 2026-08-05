@@ -55,6 +55,6 @@ Load a Makie backend such as CairoMakie to activate the optional
 
 The high-level `generate_plant(...; stage=...)` workflow and CLI are deferred
 until the public meaning of time and stage is selected. Live dormancy and
-pruning, spatial sympody, bending, and OPF or OPS+OPF output also remain under
+spatial sympody, bending, and OPF or OPS+OPF output also remain under
 implementation. See the documentation for the current workflow and the exact
 unsupported-feature boundary.

@@ -105,9 +105,14 @@ and reiterative production. Every created child uses the same lifecycle,
 private queue, and event-priority contract. Reiteration additionally persists
 the source order needed by later geometry and pruning work. These modes are
 tested as architecture behavior, but reference-fixture parity remains a
-separate validation milestone. Live dormancy and progressive pruning are not
-yet scheduled by this model; their pure sampling laws do not imply the missing
-topology behavior.
+separate validation milestone. Live dormancy is not yet scheduled by this
+model; its pure sampling law does not imply the missing timing behavior.
+
+When an axis dies or reaches its configured limit, the model now schedules the
+source-defined total or progressive pruning process on the same private queue.
+Progressive events remove terminal growth units and their borne branches one at
+a time; total pruning removes the complete axis. Both paths cancel descendant
+events and mirror every removal through the PlantSimEngine lifecycle and MTG.
 
 Several plants can share the same scene while retaining independent queues and
 increments:

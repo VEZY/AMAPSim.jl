@@ -142,6 +142,18 @@ selection used by `Bud::pruning`. Once a progressive-pruning event has been
 scheduled, only the fractional part of the configured coefficient is used: it
 is the probability of switching to total axis pruning; otherwise the terminal
 growth unit is removed. An axis with no remaining growth unit switches to
-total pruning without consuming randomness. Event timing and the initial
-progressive-versus-total scheduling gate remain deferred with the public time
-representation.
+total pruning without consuming randomness.
+
+The live architecture applies the source scheduling gate after apical death or
+normal axis completion. Total pruning is scheduled at the minimum applicable
+lag; normal completion retains the historical `2e-6` offset. A positive
+coefficient selects progressive pruning only when the next unit clock tick is
+strictly earlier than total pruning. Each progressive event either removes the
+terminal growth unit and every branch borne within it, then schedules the next
+tick, or removes the complete axis. Whole-axis removal cancels every descendant
+event and removes the corresponding PlantSimEngine objects, bud states, and MTG
+subtree.
+
+These values still use AMAPSim's internal scheduler type. Implementing the
+source clock faithfully does not define a public calendar, thermal-time, or
+stage API.

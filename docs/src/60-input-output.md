@@ -34,6 +34,10 @@ and `event_index` to every event. This keeps multi-plant exports
 self-identifying while allowing downstream packages to choose their own CSV,
 Arrow, database, or data-frame representation.
 
+Different event kinds expose different trace fields. `event_table` constructs
+their deterministic union and fills non-applicable cells with `missing`, so a
+mixed apical-growth and pruning trace retains one concrete table schema.
+
 ## Structural snapshots
 
 [`snapshot_table`](@ref) provides the matching topology-side table. It emits

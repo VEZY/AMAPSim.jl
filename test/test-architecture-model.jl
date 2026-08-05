@@ -105,6 +105,9 @@ end
         neoformed_lag=2.0,
         maximum_growth_units=10.0,
         maximum_reference_age=10.0,
+        pruning_lag_after_axis_end=9999.0,
+        pruning_lag_after_axis_death=9999.0,
+        progressive_pruning_coefficient=0.0,
         survival_probability=1.0,
         topology_counting_unit=0.0,
         lateral_nature=10.0,
@@ -175,6 +178,9 @@ end
             :maximum_test_count => maximum_test_count,
             :maximum_growth_unit_count => maximum_growth_units,
             :maximum_axis_physiological_age => maximum_reference_age,
+            :pruning_lag_after_axis_end => pruning_lag_after_axis_end,
+            :pruning_lag_after_axis_death => pruning_lag_after_axis_death,
+            :progressive_pruning_coefficient => progressive_pruning_coefficient,
             :maximum_branching_order_nature_zero => maximum_branching_order,
             :maximum_reiteration_order => maximum_reiteration_order,
             :survival_probability => survival_probability,
@@ -1249,7 +1255,15 @@ end
     @test length(parent_trace[2].floating_branch_bud_ids) == 1
     @test plant.status.processed_events == 2
     @test length(plant.status.bud_states) == 2
-    @test length(plant.status.event_queue) == 1
+    @test length(plant.status.event_queue) == 2
+    @test count(
+        event -> event.process == :apical_growth,
+        values(plant.status.event_queue.events),
+    ) == 1
+    @test count(
+        event -> event.process == :total_pruning,
+        values(plant.status.event_queue.events),
+    ) == 1
 
     parent_axis_id = node_id(topology.axis)
     nodes = traverse(topology.scene, identity)
@@ -1312,7 +1326,7 @@ end
     @test length(parent_trace[2].delayed_branch_bud_ids) == 2
     @test plant.status.processed_events == 2
     @test length(plant.status.bud_states) == 3
-    @test length(plant.status.event_queue) == 2
+    @test length(plant.status.event_queue) == 3
 
     parent_state = plant.status.bud_states[parent_bud_id]
     @test only(parent_state.delayed_markov_states) == DelayedType1
@@ -1330,9 +1344,18 @@ end
         get(node_attributes(node), :BranchingState, nothing) == "delayed_type_1"
     end
     @test length(delayed_sites) == 2
-    events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
+    events = sort!(filter(
+        event -> event.process == :apical_growth,
+        collect(values(plant.status.event_queue.events)),
+    ); by=event_priority)
     @test getfield.(events, :time) == [1.5, 1.5]
     @test getfield.(events, :legacy_priority) == [21, 21]
+    pruning_event = only(filter(
+        event -> event.process == :total_pruning,
+        collect(values(plant.status.event_queue.events)),
+    ))
+    @test pruning_event.bud_id == parent_bud_id
+    @test pruning_event.time ≈ 10000.000002
 end
 
 @testitem "Delayed semi-Markov residence spans a completed growth-unit scan" setup=[BotanicalArchitectureFixtures] begin
@@ -1374,7 +1397,15 @@ end
     parent_state = plant.status.bud_states[parent_bud_id]
     @test only(parent_state.delayed_markov_states) == DelayedType1
     @test length(plant.status.bud_states) == 3
-    @test length(plant.status.event_queue) == 2
+    @test length(plant.status.event_queue) == 3
+    @test count(
+        event -> event.process == :apical_growth,
+        values(plant.status.event_queue.events),
+    ) == 2
+    @test count(
+        event -> event.process == :total_pruning,
+        values(plant.status.event_queue.events),
+    ) == 1
 
     nodes = traverse(topology.scene, identity)
     delayed_axes = filter(nodes) do node
@@ -1524,7 +1555,7 @@ end
     @test trace.delayed_branch_count == 0
     @test plant.status.processed_events == 1
     @test length(plant.status.bud_states) == 2
-    @test length(plant.status.event_queue) == 1
+    @test length(plant.status.event_queue) == 2
     @test plant.status.bud_states[parent_bud_id].ended === true
 
     nodes = traverse(topology.scene, identity)
@@ -1540,7 +1571,10 @@ end
     child_bud = only(node for node in nodes if
         symbol(node) == :Bud && node_id(node) != Int(parent_bud_id))
     @test child_bud[:BirthTime] == 0.0
-    child_event = only(values(plant.status.event_queue.events))
+    child_event = only(filter(
+        event -> event.process == :apical_growth,
+        collect(values(plant.status.event_queue.events)),
+    ))
     @test child_event.bud_id == UInt64(node_id(child_bud))
     @test child_event.time == 1.0
     @test child_event.legacy_priority == 21
@@ -1581,7 +1615,7 @@ end
     @test trace.traumatic_branch_count == 1
     @test trace.delayed_branch_count == 0
     @test length(plant.status.bud_states) == 2
-    @test length(plant.status.event_queue) == 1
+    @test length(plant.status.event_queue) == 2
 
     nodes = traverse(topology.scene, identity)
     branch_axis = only(filter(nodes) do node
@@ -1592,7 +1626,10 @@ end
     @test branch_axis[:PhysiologicalAge] == 4.0
     @test branch_axis[:ReiterationOrder] == 0
     @test parent(branch_axis)[:BranchingState] == "traumatic"
-    child_event = only(values(plant.status.event_queue.events))
+    child_event = only(filter(
+        event -> event.process == :apical_growth,
+        collect(values(plant.status.event_queue.events)),
+    ))
     @test child_event.time == 1.0
     @test child_event.legacy_priority == 21
 end
@@ -1614,7 +1651,9 @@ end
     run!(model; outputs=:none)
 
     @test plant.status.processed_events == 1
-    @test isempty(plant.status.event_queue)
+    @test length(plant.status.event_queue) == 1
+    @test peek_event(plant.status.event_queue).process == :total_pruning
+    @test peek_event(plant.status.event_queue).time == 9999.5
     trace = only(plant.status.event_trace)
     @test trace.mortality_position == 0
     @test trace.survived === false
@@ -1623,6 +1662,7 @@ end
     @test trace.axis_ended === false
     state = only(values(plant.status.bud_states))
     @test state.ended === true
+    @test state.pruning_reference_age == 0.0
     @test state.test_count_on_axis == 1
     @test state.internode_count_on_axis == 1
     @test topology.axis[:State] == "dead"
@@ -1694,7 +1734,9 @@ end
     run!(model; outputs=:none)
 
     @test plant.status.processed_events == 1
-    @test isempty(plant.status.event_queue)
+    @test length(plant.status.event_queue) == 1
+    @test peek_event(plant.status.event_queue).process == :total_pruning
+    @test peek_event(plant.status.event_queue).time == 9999.5
     trace = only(plant.status.event_trace)
     @test trace.mortality_position == 0
     @test trace.mortality_death_position == 1
@@ -1860,13 +1902,114 @@ end
     run!(model; outputs=:none)
 
     @test plant.status.processed_events == 2
-    @test isempty(plant.status.event_queue)
+    @test length(plant.status.event_queue) == 1
+    @test peek_event(plant.status.event_queue).process == :total_pruning
+    @test peek_event(plant.status.event_queue).time ≈ 10000.000002
     state = only(values(plant.status.bud_states))
     @test state.ended === true
     @test state.growth_unit_index == 1
     @test last(plant.status.event_trace).axis_ended === true
     @test topology.axis[:State] == "ended"
     @test topology.bud[:State] == "ended"
+end
+
+@testitem "Total pruning removes an ended axis and cancels descendant events" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        pruning_lag_after_axis_end=0.0,
+        progressive_pruning_coefficient=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters,
+        seed=703,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 2
+    @test isempty(plant.status.event_queue)
+    @test isempty(plant.status.bud_states)
+    @test isempty(model_objects(model; scale=:Axis))
+    nodes = traverse(topology.scene, identity)
+    @test count(node -> symbol(node) == :Axis, nodes) == 0
+    @test count(node -> symbol(node) == :Bud, nodes) == 0
+
+    apical, pruning = plant.status.event_trace
+    @test apical.axis_ended === true
+    @test apical.immediate_branch_count == 1
+    @test apical.pruning_process == :total_pruning
+    @test apical.pruning_time ≈ 1.000002
+    @test pruning.pruning_event == :total_pruning
+    @test pruning.pruning_action == :total_axis_pruning
+    @test pruning.pruned_axis_id == node_id(topology.axis)
+    @test pruning.pruning_cancelled_event_count == 1
+    @test length(pruning.removed_axis_ids) == 2
+    @test length(pruning.removed_bud_ids) == 2
+    @test pruning.next_pruning_time === nothing
+    rows = event_table(model)
+    @test length(rows) == 2
+    @test ismissing(rows[1].pruning_action)
+    @test rows[2].pruning_action == :total_axis_pruning
+end
+
+@testitem "Progressive pruning removes terminal growth units before the axis" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        pruning_lag_after_axis_end=10.0,
+        progressive_pruning_coefficient=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=5.0,
+        parameters,
+        seed=709,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 5
+    @test isempty(plant.status.event_queue)
+    @test isempty(plant.status.bud_states)
+    @test isempty(model_objects(model; scale=:Axis))
+    pruning_trace = filter(
+        row -> hasproperty(row, :pruning_action),
+        plant.status.event_trace,
+    )
+    @test getfield.(pruning_trace, :time) == [3.0, 4.0, 5.0]
+    @test getfield.(pruning_trace, :pruning_action) == [
+        :remove_terminal_growth_unit,
+        :remove_terminal_growth_unit,
+        :total_axis_pruning,
+    ]
+    @test all(
+        !isnothing(row.pruned_growth_unit_id) for row in pruning_trace[1:2]
+    )
+    @test pruning_trace[1].pruned_growth_unit_id !=
+          pruning_trace[2].pruned_growth_unit_id
+    @test pruning_trace[1].next_pruning_time == 4.0
+    @test pruning_trace[2].next_pruning_time == 5.0
+    @test pruning_trace[3].pruned_axis_id == node_id(topology.axis)
 end
 
 @testitem "Invalid preformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin

@@ -11,7 +11,7 @@ effect is supported.
 | Scheduling | Stable per-plant event queues, legacy priority ordering, cancellation, rescheduling, and coordinated multi-plant ordering | Public calendar, thermal-time, or stage semantics |
 | Apical development | Preformed and neoformed cycles, unrealized tests, growth-unit and axis limits, vigor changes, and complete apical mortality test stacks | Live whole-growth-unit and per-test dormancy timing |
 | Branching | Immediate, ordinary delayed, cycle-delayed, traumatic, and reiterative paths for source-activated Markov and semi-Markov modes | Promoted reference-fixture parity for every combination |
-| Pruning | Pure progressive-pruning action sampler | Event scheduling, topology removal, lifecycle cleanup, and output parity |
+| Pruning | Source-timed total and progressive events, terminal growth-unit and borne-branch removal, whole-axis removal, lifecycle cleanup, and trace output | Promoted reference-output parity and optional external pruning plugins |
 | Geometry | Live dimensions and maturing insertion attributes, phyllotaxy, planar sympody, tapered PlantGeom reconstruction, and bearer-tip placement | Spatial sympody, bending, remaining insertion modes, and reference-geometry comparisons |
 | Visualization | Optional Makie extension delegating to PlantGeom | Interactive documentation example and validated presentation defaults |
 | Architecture files | Atomic MTG read/write with structural, state, provenance, and reconstruction attributes | A selected and tested OPF or OPS+OPF dialect |

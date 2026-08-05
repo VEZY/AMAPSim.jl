@@ -293,8 +293,8 @@ end
     end
 end
 
-@testitem "Insertion modes one and three persist reconstructable axis frames" setup=[BotanicalArchitectureFixtures] begin
-    using LinearAlgebra: norm
+@testitem "Insertion modes one, three, and six persist reconstructable axis frames" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
     using StableRNGs: StableRNG
@@ -303,6 +303,17 @@ end
         base = geometry.transformation(first(geometry.path))
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
+    end
+    secondary_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_secondary = typeof(local_base)(
+            local_base[1],
+            local_base[2] + 1,
+            local_base[3],
+        )
+        base = geometry.transformation(local_base)
+        secondary = geometry.transformation(local_secondary) - base
+        secondary / norm(secondary)
     end
     function owning_axis(node)
         current = parent(node)
@@ -361,6 +372,8 @@ end
     @test branch_axis[:GeometryRandomDraw] ≈ expected_draw
     @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
     @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
+    @test branch_internode[:GeometryInsertionMode] == 1
+    @test branch_internode[:GeometryPlagiotropy] === false
     randomized_direction = collect(direction(branch_internode))
 
     build_geometry!(topology)
@@ -419,12 +432,67 @@ end
     @test straight_axis[:GeometryRandomDraw] ≈ straight_expected_draw
     @test straight_internode[:GeometryInsertionAngle] == 0.0
     @test straight_internode[:GeometryPhyllotaxy] == 0.0
+    @test straight_internode[:GeometryInsertionMode] == 3
+    @test straight_internode[:GeometryPlagiotropy] === false
     straight_direction = collect(direction(straight_internode))
     @test straight_direction ≈ collect(direction(bearer_internode)) atol=1.0e-12
     build_geometry!(straight_topology)
     @test collect(direction(straight_internode)) ≈ straight_direction atol=1.0e-12
     @test straight_internode[:GeometryInsertionAngle] == 0.0
     @test straight_internode[:GeometryPhyllotaxy] == 0.0
+
+    plagiotropic_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=6.0,
+        geometric_randomness_ratio=0.4,
+    )
+    plagiotropic_topology = build_initial_topology(plagiotropic_parameters)
+    plagiotropic_model = build_model(
+        plagiotropic_topology;
+        development_increment=0.5,
+        parameters=plagiotropic_parameters,
+        seed=761,
+    )
+    run!(plagiotropic_model; outputs=:none)
+    run!(plagiotropic_model; outputs=:none)
+    plagiotropic_axis = only(filter(traverse(plagiotropic_topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== plagiotropic_topology.axis
+    end)
+    plagiotropic_internode = only(filter(traverse(plagiotropic_axis, identity)) do node
+        symbol(node) == :Internode
+    end)
+    build_geometry!(
+        plagiotropic_topology;
+        parameters=plagiotropic_parameters,
+        rng=StableRNG(seed),
+    )
+    plagiotropic_direction = collect(direction(plagiotropic_internode))
+    plagiotropic_secondary = collect(secondary_direction(plagiotropic_internode))
+    up = [0.0, 0.0, 1.0]
+    expected_secondary = up - dot(up, plagiotropic_direction) * plagiotropic_direction
+    expected_secondary /= norm(expected_secondary)
+
+    @test plagiotropic_axis[:GeometryRandomDraw] ≈ expected_draw
+    @test plagiotropic_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
+    @test plagiotropic_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
+    @test plagiotropic_internode[:GeometryInsertionMode] == 6
+    @test plagiotropic_internode[:GeometryPlagiotropy] === true
+    @test plagiotropic_direction ≈ randomized_direction atol=1.0e-12
+    @test plagiotropic_secondary ≈ expected_secondary atol=1.0e-12
+
+    build_geometry!(plagiotropic_topology)
+    @test collect(direction(plagiotropic_internode)) ≈ plagiotropic_direction atol=1.0e-12
+    @test collect(secondary_direction(plagiotropic_internode)) ≈
+          plagiotropic_secondary atol=1.0e-12
 
     unsupported_parameters = BotanicalArchitectureFixtures.parameters(
         maximum_test_count=2.0,

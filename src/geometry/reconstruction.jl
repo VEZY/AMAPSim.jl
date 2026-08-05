@@ -214,8 +214,8 @@ function _axis_bending_spec(
         "insertion type must be integer-valued for geometry reconstruction",
     ))
     lateral = bearer_id !== nothing
-    lateral && !(Int(insertion_type) in (1, 3)) && throw(ArgumentError(
-        "only legacy insertion types 1 and 3 are currently supported",
+    lateral && !(Int(insertion_type) in (1, 3, 6)) && throw(ArgumentError(
+        "only legacy insertion types 1, 3, and 6 are currently supported",
     ))
     geometry_random_draw = _axis_geometry_random_draw(
         axis,
@@ -551,7 +551,8 @@ function _build_geometry_view(
     view_by_bearer_position = Dict{Tuple{Int,Int},Node}()
     source_by_view = IdDict{Node,Node}()
     bending_results = Tuple{Node,_BendingResultCell}[]
-    randomized_insertion_results = Tuple{Node,Float64,Float64}[]
+    realized_insertion_results =
+        Tuple{Node,Float64,Float64,Int,Bool}[]
     bending_specs = Dict{Int,Any}()
 
     while !isempty(pending)
@@ -595,6 +596,8 @@ function _build_geometry_view(
                 if parameters !== nothing
                     pop!(attributes, :GeometryInsertionAngle, nothing)
                     pop!(attributes, :GeometryPhyllotaxy, nothing)
+                    pop!(attributes, :GeometryInsertionMode, nothing)
+                    pop!(attributes, :GeometryPlagiotropy, nothing)
                 end
                 if position == 1 && bearer_id !== nothing
                     if parameters === nothing
@@ -608,10 +611,21 @@ function _build_geometry_view(
                             :GeometryPhyllotaxy,
                             nothing,
                         )
+                        stored_plagiotropy = get(
+                            attributes,
+                            :GeometryPlagiotropy,
+                            nothing,
+                        )
                         stored_insertion === nothing ||
                             (attributes[:YInsertionAngle] = stored_insertion)
                         stored_phyllotaxy === nothing ||
                             (attributes[:Phyllotaxy] = stored_phyllotaxy)
+                        if stored_plagiotropy !== nothing
+                            stored_plagiotropy isa Bool || throw(ArgumentError(
+                                "GeometryPlagiotropy must be a boolean",
+                            ))
+                            attributes[:Plagiotropy] = stored_plagiotropy
+                        end
                     else
                         spec = bending_specs[axis_id]
                         if spec.insertion_type == 3
@@ -620,39 +634,54 @@ function _build_geometry_view(
                             attributes[:GeometryInsertionAngle] = 0.0
                             attributes[:GeometryPhyllotaxy] = 0.0
                             push!(
-                                randomized_insertion_results,
-                                (source_internode, 0.0, 0.0),
+                                realized_insertion_results,
+                                (source_internode, 0.0, 0.0, 3, false),
                             )
-                        elseif spec.geometry_random_draw !== nothing
+                        else
                             insertion_angle = get(
                                 attributes,
                                 :YInsertionAngle,
                                 nothing,
                             )
                             phyllotaxy = get(attributes, :Phyllotaxy, nothing)
-                            insertion_angle isa Real || throw(ArgumentError(
-                                "YInsertionAngle must be real for insertion randomness",
-                            ))
-                            phyllotaxy isa Real || throw(ArgumentError(
-                                "Phyllotaxy must be real for insertion randomness",
-                            ))
-                            randomized = randomized_insertion_angles(
-                                insertion_angle,
-                                phyllotaxy,
-                                spec.randomness_ratio,
-                                spec.geometry_random_draw,
-                            )
-                            attributes[:YInsertionAngle] = randomized.insertion_angle
-                            attributes[:Phyllotaxy] = randomized.phyllotaxy
+                            insertion_angle isa Real &&
+                                isfinite(insertion_angle) || throw(ArgumentError(
+                                    "YInsertionAngle must be finite and real for insertion reconstruction",
+                                ))
+                            phyllotaxy isa Real &&
+                                isfinite(phyllotaxy) || throw(ArgumentError(
+                                    "Phyllotaxy must be finite and real for insertion reconstruction",
+                                ))
+                            realized = if spec.geometry_random_draw === nothing
+                                (
+                                    insertion_angle=Float64(insertion_angle),
+                                    phyllotaxy=Float64(phyllotaxy),
+                                )
+                            else
+                                randomized_insertion_angles(
+                                    insertion_angle,
+                                    phyllotaxy,
+                                    spec.randomness_ratio,
+                                    spec.geometry_random_draw,
+                                )
+                            end
+                            plagiotropy = spec.insertion_type == 6
+                            attributes[:YInsertionAngle] = realized.insertion_angle
+                            attributes[:Phyllotaxy] = realized.phyllotaxy
                             attributes[:GeometryInsertionAngle] =
-                                randomized.insertion_angle
-                            attributes[:GeometryPhyllotaxy] = randomized.phyllotaxy
+                                realized.insertion_angle
+                            attributes[:GeometryPhyllotaxy] = realized.phyllotaxy
+                            attributes[:GeometryInsertionMode] = spec.insertion_type
+                            attributes[:GeometryPlagiotropy] = plagiotropy
+                            attributes[:Plagiotropy] = plagiotropy
                             push!(
-                                randomized_insertion_results,
+                                realized_insertion_results,
                                 (
                                     source_internode,
-                                    randomized.insertion_angle,
-                                    randomized.phyllotaxy,
+                                    realized.insertion_angle,
+                                    realized.phyllotaxy,
+                                    spec.insertion_type,
+                                    plagiotropy,
                                 ),
                             )
                         end
@@ -813,7 +842,7 @@ function _build_geometry_view(
         view,
         source_by_view,
         bending_results,
-        randomized_insertion_results,
+        realized_insertion_results,
     )
 end
 
@@ -837,20 +866,23 @@ signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
 PlantGeom's generic world-axis-angle reconstruction stage. Bending and the
-legacy insertion modes 2 and 4 through 8 are retained as attributes when
-available; modes 1 and 3 and bending have live computation paths in this slice.
+legacy insertion modes 2, 4, 5, 7, and 8 are retained as attributes when
+available; modes 1, 3, and 6 and bending have live computation paths in this
+slice.
 
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The realized radian angle is persisted as
 `GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion modes 1 and 3, the
+same bent frames from MTG attributes alone. For insertion modes 1, 3, and 6, the
 source's shared geometry-and-bending draw is persisted as `GeometryRandomDraw`
 on each randomized lateral axis. The realized `GeometryInsertionAngle` and
-`GeometryPhyllotaxy` are stored on its first internode, so both parameter-free
-and later parameter-aware reconstructions reproduce the same frame. Mode 3
-stores zero angles because the source preserves the bearer direction.
+`GeometryPhyllotaxy`, the mode, and the post-insertion plagiotropy flag are
+stored on its first internode, so both parameter-free and later parameter-aware
+reconstructions reproduce the same frame. Mode 3 stores zero angles because the
+source preserves the bearer direction. Mode 6 applies ordinary randomized
+insertion and then directs the branch's secondary axis toward world `+Z`.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
@@ -872,7 +904,7 @@ function build_geometry!(
         _,
         source_by_view,
         bending_results,
-        randomized_insertion_results,
+        realized_insertion_results,
     ) = _build_geometry_view(
         scope,
         Int(internode_sides),
@@ -904,6 +936,8 @@ function build_geometry!(
             source_attributes = MultiScaleTreeGraph.node_attributes(source_internode)
             pop!(source_attributes, :GeometryInsertionAngle, nothing)
             pop!(source_attributes, :GeometryPhyllotaxy, nothing)
+            pop!(source_attributes, :GeometryInsertionMode, nothing)
+            pop!(source_attributes, :GeometryPlagiotropy, nothing)
             pop!(source_attributes, :GravityBendingAngle, nothing)
         end
     end
@@ -912,10 +946,12 @@ function build_geometry!(
             result.angle === nothing && continue
             source_internode[:GravityBendingAngle] = result.angle
         end
-        for (source_internode, insertion_angle, phyllotaxy) in
-            randomized_insertion_results
+        for (source_internode, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
+            realized_insertion_results
             source_internode[:GeometryInsertionAngle] = insertion_angle
             source_internode[:GeometryPhyllotaxy] = phyllotaxy
+            source_internode[:GeometryInsertionMode] = insertion_mode
+            source_internode[:GeometryPlagiotropy] = plagiotropy
         end
     end
     !isempty(source_by_view) && PlantGeom.bump_scene_version!(scope)

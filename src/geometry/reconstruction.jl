@@ -130,6 +130,8 @@ function _internode_extrusion_prototype(
     )
 end
 
+const _HORIZONTAL_SYMPODIAL_WORLD_AXIS = (0.05, 0.05, 0.9)
+
 function _sympodial_orientation!(attributes, rng, policy)
     get(attributes, :SympodialTransition, false) === true || return nothing
 
@@ -154,7 +156,25 @@ function _sympodial_orientation!(attributes, rng, policy)
         "internode ZEuler must be a finite real number",
     ))
     attributes[:SympodialDirectionSign] = Int(direction_sign)
-    attributes[:ZEuler] = Float64(existing_z) + Int(direction_sign) * Float64(angle)
+    planar = get(attributes, :SympodialPlanar, false)
+    planar isa Bool || throw(ArgumentError("SympodialPlanar must be a boolean"))
+    initial_angle = get(attributes, :SympodialInitialAngle, nothing)
+    if initial_angle !== nothing
+        initial_angle isa Real && isfinite(initial_angle) || throw(ArgumentError(
+            "SympodialInitialAngle must be a finite real number",
+        ))
+    end
+    horizontal_world_rotation = planar === false &&
+                                initial_angle isa Real &&
+                                initial_angle < 0
+    if horizontal_world_rotation
+        attributes[:WorldAxisAngle] = Int(direction_sign) * Float64(angle)
+        attributes[:WorldAxisX] = _HORIZONTAL_SYMPODIAL_WORLD_AXIS[1]
+        attributes[:WorldAxisY] = _HORIZONTAL_SYMPODIAL_WORLD_AXIS[2]
+        attributes[:WorldAxisZ] = _HORIZONTAL_SYMPODIAL_WORLD_AXIS[3]
+    else
+        attributes[:ZEuler] = Float64(existing_z) + Int(direction_sign) * Float64(angle)
+    end
     return nothing
 end
 
@@ -278,6 +298,7 @@ function _build_geometry_view(
         verticil_mode=:none,
         amap_options=PlantGeom.AmapReconstructionOptions(
             verticil_mode=:none,
+            world_axis_angle_unit=:rad,
             allometry_enabled=false,
             auto_compute_branching_order=false,
         ),
@@ -305,9 +326,11 @@ positive probabilities use the current local transverse frame and therefore
 compose spatially with insertion and later orientation transforms. Pass a
 dedicated `rng` to control the equiprobable sympodial direction signs; sampled
 signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
-The source's special fixed near-vertical axis for negative sympodial angles,
-bending, and the remaining legacy insertion modes are retained as attributes
-but are not yet applied.
+For nonplanar transitions whose initial sympodial angle is negative, the
+source's fixed near-vertical world-axis rotation is applied through
+PlantGeom's generic world-axis-angle reconstruction stage. Bending and the
+remaining legacy insertion modes are retained as attributes but are not yet
+applied.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};

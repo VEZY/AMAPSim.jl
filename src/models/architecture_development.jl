@@ -1025,6 +1025,10 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
                     SympodialBoundary=sympodial_boundary.kind,
                     SympodialTransition=boundary_attributes[:SympodialTransition],
                     SympodialPlanar=boundary_attributes[:SympodialPlanar],
+                    SympodialInitialAngle=valueat(
+                        status.amapsim_parameters.axis.geometry.initial_sympodial_angle,
+                        reference_age,
+                    ),
                     SympodialAngle=0.0,
                 ),
             )

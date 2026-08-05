@@ -44,7 +44,7 @@
 end
 
 @testitem "Planar and spatial sympodial reconstruction persist direction draws" setup=[BotanicalArchitectureFixtures] begin
-    using LinearAlgebra: dot, norm
+    using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
     using StableRNGs: StableRNG
@@ -63,14 +63,19 @@ end
         (tip - base) / norm(tip - base)
     end
 
-    for (case_index, (probability, planar)) in enumerate(((-1.0, true), (1.0, false)))
+    cases = (
+        (probability=-1.0, planar=true, initial_angle=30.0, world_axis=false),
+        (probability=1.0, planar=false, initial_angle=30.0, world_axis=false),
+        (probability=1.0, planar=false, initial_angle=-30.0, world_axis=true),
+    )
+    for (case_index, case) in enumerate(cases)
         parameters = BotanicalArchitectureFixtures.parameters(
             maximum_test_count=1.0,
             preformed_count=1.0,
             maximum_growth_units=3.0,
-            sympodial_probability_between_growth_units=probability,
-            initial_sympodial_angle=30.0,
-            final_sympodial_angle=30.0,
+            sympodial_probability_between_growth_units=case.probability,
+            initial_sympodial_angle=case.initial_angle,
+            final_sympodial_angle=case.initial_angle,
             sympodial_angle_variation_zone=0.0,
         )
         topology = build_initial_topology(parameters)
@@ -99,7 +104,8 @@ end
         @test boundary_index > 1
         predecessor = internodes[boundary_index - 1]
         boundary = internodes[boundary_index]
-        @test boundary[:SympodialPlanar] === planar
+        @test boundary[:SympodialPlanar] === case.planar
+        @test sign(boundary[:SympodialInitialAngle]) == sign(case.initial_angle)
 
         predecessor_direction = direction(predecessor)
         boundary_direction = direction(boundary)
@@ -108,8 +114,21 @@ end
             -1.0,
             1.0,
         ))
-        @test measured_deviation ≈ abs(boundary[:SympodialAngle]) atol=1.0e-12
         @test boundary[:SympodialDirectionSign] in (-1, 1)
+        if case.world_axis
+            axis = [0.05, 0.05, 0.9]
+            axis /= norm(axis)
+            rotation_angle = boundary[:SympodialDirectionSign] *
+                             boundary[:SympodialAngle]
+            expected_direction = cos(rotation_angle) * predecessor_direction +
+                                 sin(rotation_angle) * cross(axis, predecessor_direction) +
+                                 (1 - cos(rotation_angle)) *
+                                 dot(axis, predecessor_direction) * axis
+            @test boundary_direction ≈ expected_direction atol=1.0e-12
+            @test measured_deviation < abs(boundary[:SympodialAngle])
+        else
+            @test measured_deviation ≈ abs(boundary[:SympodialAngle]) atol=1.0e-12
+        end
 
         persisted_sign = boundary[:SympodialDirectionSign]
         persisted_direction = collect(boundary_direction)

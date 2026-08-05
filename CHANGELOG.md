@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning].
   synchronization and coordinated multi-plant event ordering.
 - PlantGeom reconstruction for implemented internode dimensions, phyllotaxy,
   branch insertion, planar sympodial orientation, and positive-probability
-  sympody in the current local frame.
+  sympody in either the current local frame or the reference's fixed
+  near-vertical world-axis mode.
 - MTG input and output, Tables-compatible event and structural results, and
   deterministic TOML run manifests.
 - Optional Makie visualization through a package extension, with an isolated
@@ -29,10 +30,8 @@ and this project adheres to [Semantic Versioning].
 
 ### Development status
 
-- This is an unreleased implementation. Reference geometry comparisons, the
-  special fixed-world-axis sympodial mode associated with a negative initial
-  sympodial angle, bending, and validation against promoted legacy fixtures
-  remain incomplete.
+- This is an unreleased implementation. Reference geometry comparisons,
+  bending, and validation against promoted legacy fixtures remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
 - MTG is the supported architectural interchange format. OPF or OPS+OPF output

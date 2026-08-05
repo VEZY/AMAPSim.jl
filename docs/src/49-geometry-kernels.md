@@ -27,8 +27,8 @@ through `PlantGeom.set_growth_attributes!`, and invalidates the scene once.
 The MTG retains `GeometryPosition` and `IndexFromTheoreticalEnd` beside
 `Length`, `Width`, and `Thickness`, so supported MTG output carries the inputs
 needed to audit the calculation. Bending and full orientation transforms
-remain deferred until the basic dimensions and orientation attributes are
-validated.
+outside the supported sympodial modes remain deferred until their attributes
+and reference behavior are validated.
 
 ## Phyllotaxy and whorls
 
@@ -73,7 +73,11 @@ A negative transition probability selects the planar mode: successive
 segments rotate around the inherited transverse axis and keep the same
 deviation plane. A positive probability selects spatial composition in the
 current local frame, so the inherited frame determines the new deviation
-plane. Neither mode consumes the bud-development RNG.
+plane. When that nonplanar transition also has a negative initial sympodial
+angle, the reference instead rotates around the fixed near-vertical world axis
+`(0.05, 0.05, 0.9)`. AMAPSim retains the initial angle on the internode to
+select that branch, and passes the axis and signed angle to PlantGeom's generic
+world-axis-angle stage. None of these modes consumes the bud-development RNG.
 
 ## PlantGeom reconstruction
 
@@ -105,10 +109,9 @@ compounding the angle.
 
 This reconstruction currently supports straight segments, branch insertion,
 planar sympodial direction, and positive-probability sympody in the current
-local frame. The separate reference branch that uses a fixed near-vertical
-world axis when the initial sympodial angle is negative is still pending, as
-are bending, other geometric randomness, and the remaining historical
-insertion modes. The generated geometry is already consumable by PlantGeom's
+local frame or around the reference's fixed near-vertical world axis. Bending,
+other geometric randomness, and the remaining historical insertion modes are
+still pending. The generated geometry is already consumable by PlantGeom's
 optional Makie extension; neither AMAPSim nor this reconstruction function
 loads Makie.
 

@@ -85,10 +85,11 @@ successor and branch links match PlantGeom's reconstruction contract. Generated
 geometry is copied back to the source internodes; the temporary graph is not a
 second source of botanical truth.
 
-Only source behavior supported by tests belongs in this bridge. Spatial
-sympody, bending, and remaining insertion modes stay gated on reference
-geometry because their legacy frame and random-direction conventions are not
-yet sufficiently pinned.
+Only source behavior supported by tests belongs in this bridge. The planar,
+current-local-frame, and fixed-world-axis sympodial branches are pinned.
+Bending and remaining insertion modes stay gated on reference geometry because
+their legacy frame and random-direction conventions are not yet sufficiently
+pinned.
 
 ## Output boundary
 

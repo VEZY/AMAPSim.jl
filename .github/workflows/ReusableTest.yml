@@ -41,6 +41,8 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v2
+      - name: Provision pinned development dependencies
+        run: julia --project=. dev/setup.jl --clone-missing --core-only
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
       - uses: julia-actions/julia-processcoverage@v1

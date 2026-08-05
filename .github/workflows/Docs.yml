@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/Docs.yml"
+      - "dev/**"
       - "docs/**"
       - "src/**"
       - "*.toml"
@@ -35,6 +37,8 @@ jobs:
           version: "1"
       - name: Use Julia cache
         uses: julia-actions/cache@v2
+      - name: Provision pinned development dependencies
+        run: julia --project=. dev/setup.jl --clone-missing --core-only
       - name: Instantiate environment with development version of the package
         run: |
           julia --project=docs -e '

@@ -1,0 +1,39 @@
+name: Reusable extension test
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: false
+        type: string
+        default: "1"
+      os:
+        required: false
+        type: string
+        default: ubuntu-latest
+      arch:
+        required: false
+        type: string
+        default: x64
+
+jobs:
+  extension:
+    name: Makie extension - Julia ${{ inputs.version }} - ${{ inputs.os }}
+    runs-on: ${{ inputs.os }}
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ inputs.version }}
+          arch: ${{ inputs.arch }}
+      - name: Use Julia cache
+        uses: julia-actions/cache@v2
+      - name: Provision pinned development dependencies
+        run: julia --project=. dev/setup.jl --clone-missing --core-only
+      - name: Instantiate extension test environment
+        run: julia --project=test/extensions -e 'using Pkg; Pkg.instantiate()'
+      - name: Run headless Makie extension tests
+        run: julia --project=test/extensions test/extensions/runtests.jl
+        env:
+          GKSwstype: "100"

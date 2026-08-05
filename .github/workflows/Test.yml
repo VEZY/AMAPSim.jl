@@ -31,3 +31,10 @@ jobs:
         arch:
           - x64
         allow_failure: [false]
+
+  extension:
+    uses: ./.github/workflows/ReusableExtensionTest.yml
+    with:
+      version: "1"
+      os: ubuntu-latest
+      arch: x64

@@ -5,6 +5,12 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/ReusableExtensionTest.yml"
+      - ".github/workflows/ReusableTest.yml"
+      - ".github/workflows/Test.yml"
+      - ".github/workflows/TestOnPRs.yml"
+      - "dev/**"
+      - "ext/**"
       - "src/**"
       - "test/**"
       - "*.toml"
@@ -27,3 +33,10 @@ jobs:
       run_codecov: true
     secrets:
       codecov_token: ${{ secrets.CODECOV_TOKEN }}
+
+  extension:
+    uses: ./.github/workflows/ReusableExtensionTest.yml
+    with:
+      version: "1"
+      os: ubuntu-latest
+      arch: x64

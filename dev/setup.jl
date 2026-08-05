@@ -4,10 +4,28 @@ using TOML
 const PACKAGE_ROOT = normpath(joinpath(@__DIR__, ".."))
 const SNAPSHOT_PATH = joinpath(@__DIR__, "dependencies.toml")
 const DEFAULT_DEV_ROOT = normpath(joinpath(@__DIR__, "..", "..", ".."))
+const SETUP_FLAGS = Set(("--clone-missing", "--core-only"))
 
 function package_path(name::String, metadata::Dict{String,Any}, dev_root::String)
     variable = "AMAPSIM_" * uppercase(name) * "_PATH"
     return normpath(get(ENV, variable, joinpath(dev_root, metadata["relative_path"])))
+end
+
+function clone_checkout(name::String, metadata::Dict{String,Any}, path::String)
+    ispath(path) && error("Cannot clone $name: target already exists at $path")
+    mkpath(dirname(path))
+
+    try
+        run(
+            `git clone --no-checkout --single-branch --branch $(metadata["branch"]) $(metadata["url"]) $path`,
+        )
+        run(`git -C $path checkout --detach $(metadata["commit"])`)
+    catch
+        ispath(path) && rm(path; recursive=true, force=true)
+        rethrow()
+    end
+
+    return path
 end
 
 function validate_checkout(name::String, metadata::Dict{String,Any}, path::String)
@@ -32,6 +50,19 @@ function validate_checkout(name::String, metadata::Dict{String,Any}, path::Strin
     return path
 end
 
+function provision_checkout(
+    name::String,
+    metadata::Dict{String,Any},
+    path::String;
+    clone_missing::Bool=false,
+)
+    project_path = joinpath(path, "Project.toml")
+    if !isfile(project_path) && clone_missing
+        clone_checkout(name, metadata, path)
+    end
+    return validate_checkout(name, metadata, path)
+end
+
 function develop_environment(project::String, packages::Vector{Pair{String,String}})
     Pkg.activate(project)
     cd(project) do
@@ -45,21 +76,27 @@ function develop_environment(project::String, packages::Vector{Pair{String,Strin
     return nothing
 end
 
-function main()
+function main(args=ARGS)
+    unknown_flags = setdiff(Set(args), SETUP_FLAGS)
+    isempty(unknown_flags) || error(
+        "Unknown setup flag(s): $(join(sort!(collect(unknown_flags)), ", "))",
+    )
+
     snapshot = TOML.parsefile(SNAPSHOT_PATH)
     dev_root = normpath(get(ENV, "AMAPSIM_DEV_ROOT", DEFAULT_DEV_ROOT))
+    clone_missing = "--clone-missing" in args
     selected = Pair{String,String}[]
 
     for (name, metadata) in sort!(collect(snapshot["packages"]); by=first)
         path = package_path(name, metadata, dev_root)
-        validate_checkout(name, metadata, path)
+        provision_checkout(name, metadata, path; clone_missing)
         push!(selected, name => path)
     end
 
     core = filter(pair -> snapshot["packages"][first(pair)]["environment"] == "core", selected)
     develop_environment(PACKAGE_ROOT, core)
 
-    if "--core-only" ∉ ARGS
+    if "--core-only" ∉ args
         integration = filter(
             pair -> snapshot["packages"][first(pair)]["environment"] == "integration",
             selected,
@@ -70,4 +107,4 @@ function main()
     return nothing
 end
 
-main()
+abspath(PROGRAM_FILE) == abspath(@__FILE__) && main()

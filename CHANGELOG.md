@@ -51,6 +51,9 @@ and this project adheres to [Semantic Versioning].
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference
   capture testbed with structural and tolerance-based geometry-envelope
   comparison.
+- Maintained parameter-unit documentation covering centimetres, source-degree
+  to normalized-radian conversion, physiological age, unresolved development
+  time and mechanical units, and the current no-Unitful core boundary.
 
 ### Development status
 

@@ -48,7 +48,9 @@ reader, an old parameter document, or a precise source record.
 Every retained curve and surface includes [`ParameterProvenance`](@ref): source
 file, line, legacy index and name, scientific unit when known, conversion, and
 raw line. Preserve that information in diagnostics instead of reporting only a
-floating-point value.
+floating-point value. Review [Units and numerical conventions](@ref
+parameter-units) before combining AMAPSim parameters with field measurements
+or another model.
 
 ## Inspect curves before running a plant
 

@@ -61,6 +61,8 @@ curves, then applies the outer physiological-age interpolation.
 The historical angular conversion is retained as `0.0174533`, rather than
 silently replacing it with a more precise degree conversion. Units that are
 not established by the source code remain marked `:unresolved` in the schema.
+See [Units and numerical conventions](@ref parameter-units) for the complete
+centimetre, radian, physiological-age, development-time, and Unitful policy.
 
 ## Provenance and positional lookup
 

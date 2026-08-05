@@ -43,11 +43,25 @@ integration threshold.
 [`axis_bending_increment`](@ref) then computes the non-initial internode's
 flexion angle from the current vertical direction, target direction, local
 conicity, current growth-unit size, and the source's truncated inflexion
-position. Its sign reverses after that position. The kernel intentionally does
-not apply terminal straightening or the separate single-internode `rgflexion`
-law, and `build_geometry!` does not yet consume it. Tests compare the weak
-closed form, the strong numerical solution, and the reversal law independently
-of PlantGeom reconstruction.
+position. Its sign reverses after that position.
+
+[`initialize_terminal_straightening`](@ref) and
+[`apply_terminal_straightening`](@ref) expose the source's per-axis terminal
+correction as an explicit state transition. The initial state uses the smaller
+of the theoretical remainder and configured terminal-zone length. At the
+actual zone boundary, the current vertical direction recalibrates the stored
+increment while the ordinary mechanical increment still applies; only the
+subsequent positions nearer the tip use the stored override. This delayed
+application is intentional and matches the inspected source ordering.
+
+[`single_internode_bending_angle`](@ref) ports the separate signed `rgflexion`
+shortcut used by one-internode axes. It computes the deterministic angle only;
+the source's reconstruction-time geometric randomness is still deferred.
+
+These are pure kernels, and `build_geometry!` does not yet consume them. Tests
+cover the weak closed form, strong numerical solution, reversal position,
+terminal state transitions, and single-internode sign cases independently of
+PlantGeom reconstruction.
 
 ## Phyllotaxy and whorls
 

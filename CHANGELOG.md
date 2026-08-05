@@ -43,8 +43,8 @@ and this project adheres to [Semantic Versioning].
 - Source-ordered ended-axis geometry projection against the internal output
   clock, refreshing dimension and terminal-straightening attributes without
   adding botanical events or choosing public Time and stage semantics.
-- MTG input and output, Tables-compatible event and structural results, and
-  deterministic TOML run manifests.
+- MTG input and output, Tables-compatible event, structural, and reconstructed
+  geometry-coordinate results, and deterministic TOML run manifests.
 - Optional Makie visualization through a package extension, with an isolated
   headless CairoMakie test environment.
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference

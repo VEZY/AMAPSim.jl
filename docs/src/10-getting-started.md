@@ -80,6 +80,7 @@ nodes = snapshot_table(topology)
 plants = summary_table(topology)
 
 build_geometry!(topology; parameters)
+coordinates = geometry_table(topology)
 plant_path = write_plant("plant.mtg", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
@@ -106,6 +107,12 @@ Absolute and light-directed modes also store their complete pre-bending frame
 as direction, secondary, and normal vectors. Mode 8 records the three supplied
 light-direction components as well. A later `build_geometry!(topology)` call
 reconstructs the same frames from MTG attributes alone.
+
+[`geometry_table`](@ref) converts the in-memory PlantGeom result into ordinary
+Tables.jl rows with internode identity, model dimensions, and base, tip, unit
+direction, and geometric-length columns. It does not serialize geometry
+objects, so it is suitable for diagnostics and future reference-coordinate
+comparisons.
 
 `write_plant` publishes atomically and refuses accidental overwrite. The run
 manifest records parameter, RNG, plant-state, and output provenance without a

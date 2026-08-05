@@ -58,6 +58,31 @@ they are large and unsuitable for most tabular serializers; opt in with
 `include_geometry=true`. The result remains an ordinary Tables.jl row table,
 so AMAPSim does not impose DataFrames, CSV, Arrow, or database dependencies.
 
+## Geometry coordinate tables
+
+[`geometry_table`](@ref) provides a compact numeric view after
+[`build_geometry!`](@ref). It emits one stable node-ID-ordered row per
+internode with plant, axis, and internode identity; model length and top and
+base widths; and reconstructed base, tip, unit direction, and geometric length:
+
+```julia
+build_geometry!(topology; parameters)
+coordinates = geometry_table(topology)
+```
+
+The table deliberately excludes the in-memory PlantGeom object. This makes it
+suitable for CSV, Arrow, database, statistical, or legacy-coordinate
+comparison workflows chosen downstream. By default every selected internode
+must have reconstructed geometry. Use `require_geometry=false` to retain
+unbuilt internodes with `missing` coordinate fields. Coincident endpoints for
+a zero-length internode remain finite and have a missing direction because no
+unit direction exists.
+
+This table does not change the architectural interchange boundary: MTG remains
+the supported plant file. It is a deterministic derived result that can later
+feed geometry summaries and tolerance-based reference comparisons without
+embedding procedural meshes in those artifacts.
+
 ## Plant summaries
 
 [`summary_table`](@ref) emits one fixed-schema row per plant. It reports stage,

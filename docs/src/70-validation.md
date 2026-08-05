@@ -122,3 +122,10 @@ a botanical topology error.
 Whole-plant claims remain blocked until the public stage/Time contract can map
 the legacy `-x` age to a Julia simulation horizon. That decision is intentionally
 separate from the structural comparison tooling described here.
+
+[`geometry_table`](@ref) supplies the deterministic internode base, tip,
+direction, and length rows needed for a future coordinate-level comparator.
+The current test suite validates its schema, stable ordering, multi-plant
+identity, missing-geometry policy, zero-length behavior, and invalid-measure
+errors. No legacy-geometry parity claim is made until a reviewed matched input,
+coordinate convention, organ correspondence, and tolerance policy exist.

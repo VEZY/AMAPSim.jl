@@ -47,6 +47,7 @@ provenance, and geometry attributes:
 
 ```julia
 build_geometry!(topology; parameters)
+coordinates = geometry_table(topology)
 plant_path = write_plant("plant.mtg", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```

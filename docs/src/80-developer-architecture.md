@@ -1,0 +1,113 @@
+# [Developer architecture](@id developer-architecture)
+
+AMAPSim separates legacy compatibility rules from package integration. The
+legacy source decides botanical semantics; Julia packages own generic data,
+scheduling, geometry, tables, and visualization mechanisms.
+
+## Layer ownership
+
+| Layer | AMAPSim responsibility | Reused package responsibility |
+| --- | --- | --- |
+| Parameters | Version-2 positional schema, named normalization, legacy coordinates, validation, provenance | Julia standard-library I/O and SHA |
+| Stochastic laws | Source draw order, signed modes, deterministic branches, AMAPSim-specific transitions | Random and Distributions samplers |
+| Event queue | Bud event type, legacy priority, stable sequence, rescheduling semantics | DataStructures priority queue |
+| Model execution | Apical, branching, mortality, pruning, and trace rules | PlantSimEngine model composition, bindings, lifecycle, and multi-object execution |
+| Topology | Botanical symbols, scales, attributes, bearer identity, and mutation policy | MultiScaleTreeGraph storage, traversal, reparenting, pruning, and MTG serialization |
+| Geometry | AMAPSim dimension and orientation attributes, hierarchy-to-organ bridge | PlantGeom organ creation, procedural geometry, scene invalidation, and rendering boundary |
+| Outputs | Stable public schemas, format policy, provenance, overwrite rules | Tables interface, TOML, MTG reader/writer |
+| Visualization | Thin `visualize` entry point and reconstruction defaults | PlantGeom visualization and optional Makie backend |
+
+## Per-plant mutable state
+
+[`ArchitectureDevelopment`](@ref) runs on each `Plant`. Its model object is
+immutable; mutable state belongs to the PlantSimEngine status:
+
+- one concrete-typed [`BudEventQueue`](@ref);
+- one RNG and recorded seed;
+- one [`ApicalBudState`](@ref) per live or pruning bud;
+- internal development time and processed-event counters;
+- normalized event trace rows;
+- the parameter set used by that plant.
+
+This ownership prevents accidental coupling between plants. A scalar seed is
+expanded into independent plant seeds, while functions or dictionaries can
+supply explicit identities. [`ArchitectureCoordinator`](@ref) merges only the
+selection order of due events; it never merges queues or RNGs.
+
+## Event transaction
+
+An apical event follows a consistent sequence:
+
+1. resolve and validate the target bud and owning axis;
+2. copy the bud state and plant RNG;
+3. compute the pure developmental plan and all stochastic choices;
+4. create or update MTG nodes through PlantSimEngine lifecycle operations;
+5. materialize branches and cleanup decisions;
+6. schedule continuation, child, or pruning events;
+7. commit the copied state and RNG;
+8. append one normalized trace row.
+
+Checks that can fail are kept before mutation where practical. Topology
+operations that necessarily span a runtime registry and the MTG always update
+the PlantSimEngine lifecycle first, then the MTG, then queued events and private
+bud registries. Regression tests assert that no dangling runtime object, event,
+or bud state remains after removal.
+
+## Dynamic topology
+
+All botanical nodes use stable MTG IDs. New organs are registered through
+`PlantSimEngine.add_organ!`; reparenting is mirrored through
+`reparent_object!` and `MultiScaleTreeGraph.reparent!`; recursive removal uses
+`remove_object!` before `MultiScaleTreeGraph.prune!`. A bud ID remains stable as
+the bud moves to its newest test site.
+
+Child axes record their physical bearer test site, bearer axis and internode
+IDs, production mode, lateral-production index, whorl identity, order, and
+reiteration order. These attributes allow delayed geometry reconstruction and
+auditable output without inventing additional MTG scales.
+
+## Randomness
+
+Botanical development and reconstruction use separate random streams. The
+plant RNG owns vigor, cycle, mortality, branching, and pruning draws. Geometry
+reconstruction accepts its own RNG for choices such as planar sympodial
+direction and persists sampled attributes so rebuilding is idempotent.
+
+Deterministic probability branches must not consume a draw. The standard mode
+targets law and ensemble equivalence; exact same-seed compatibility would
+require a separately declared legacy generator and sampler policy.
+
+## Geometry reconstruction
+
+The botanical MTG contains hierarchy nodes between successive internodes.
+[`build_geometry!`](@ref) therefore builds a temporary organ-only MTG whose
+successor and branch links match PlantGeom's reconstruction contract. Generated
+geometry is copied back to the source internodes; the temporary graph is not a
+second source of botanical truth.
+
+Only source behavior supported by tests belongs in this bridge. Spatial
+sympody, bending, and remaining insertion modes stay gated on reference
+geometry because their legacy frame and random-direction conventions are not
+yet sufficiently pinned.
+
+## Output boundary
+
+MTG is the supported architectural file format. Event, snapshot, and summary
+APIs return Tables-compatible row tables, and run manifests use deterministic
+TOML with hashes. Output functions protect existing paths and publish
+atomically. OPF or OPS+OPF will be added only after selecting and testing one
+precise dialect.
+
+## Adding a model behavior
+
+For each additional source behavior:
+
+1. cite the active legacy code path and parameters;
+2. isolate pure calculations and random draws from topology mutation;
+3. test boundaries, invalid values, and RNG consumption;
+4. integrate through PlantSimEngine lifecycle calls;
+5. add normalized trace fields and update mixed event schemas if needed;
+6. test single- and multi-plant ordering when the event can interact globally;
+7. update the supported-feature boundary and relevant user documentation;
+8. keep any promoted reference artifact and its provenance in a separate
+   reviewable change.

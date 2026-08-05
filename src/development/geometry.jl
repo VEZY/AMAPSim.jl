@@ -747,6 +747,96 @@ function random_absolute_insertion_angles(draw::Real)
     )
 end
 
+function _geometry_direction3(value, name::AbstractString)
+    (value isa Tuple || value isa AbstractVector) || throw(ArgumentError(
+        "$name must be a tuple or vector with three real components",
+    ))
+    length(value) == 3 || throw(ArgumentError(
+        "$name must have exactly three components",
+    ))
+    components = Float64[]
+    for component in value
+        component isa Real && isfinite(component) || throw(ArgumentError(
+            "$name components must be finite real numbers",
+        ))
+        push!(components, Float64(component))
+    end
+    LinearAlgebra.norm(components) > 0 || throw(DomainError(
+        value,
+        "$name cannot be the zero vector",
+    ))
+    return components
+end
+
+function _projected_secondary(direction, target)
+    projected = target - LinearAlgebra.dot(target, direction) * direction
+    if LinearAlgebra.dot(projected, projected) < 1.0e-4
+        fallback = [1.0, 0.0, 0.0]
+        projected = fallback -
+                    LinearAlgebra.dot(fallback, direction) * direction
+        if LinearAlgebra.dot(projected, projected) < eps(Float64)
+            fallback = [0.0, 1.0, 0.0]
+            projected = fallback -
+                        LinearAlgebra.dot(fallback, direction) * direction
+        end
+    end
+    return projected / LinearAlgebra.norm(projected)
+end
+
+function _rotate_around_axis(vector, axis, angle::Float64)
+    cosine = cos(angle)
+    sine = sin(angle)
+    return vector * cosine +
+           LinearAlgebra.cross(axis, vector) * sine +
+           axis * LinearAlgebra.dot(axis, vector) * (1.0 - cosine)
+end
+
+"""
+    light_directed_insertion_frame(direction, insertion_angle, light_direction;
+                                   up_direction=(0.0, 0.0, 1.0))
+
+Return the source insertion-mode-8 frame. The current axis direction is first
+rotated by `insertion_angle` in the plane selected by `light_direction`; the
+resulting secondary axis is then projected toward `up_direction`. Columns of
+the returned matrix are the normalized direction, secondary, and normal axes.
+
+The historical projection falls back to world `+X` when its squared norm is
+below `1e-4`. This implementation retains that threshold and uses world `+Y`
+only for the otherwise singular case where the direction is itself parallel to
+world `+X`.
+"""
+function light_directed_insertion_frame(
+    direction,
+    insertion_angle::Real,
+    light_direction;
+    up_direction=(0.0, 0.0, 1.0),
+)
+    isfinite(insertion_angle) || throw(ArgumentError(
+        "insertion angle must be finite",
+    ))
+    initial_direction = _geometry_direction3(direction, "axis direction")
+    initial_direction /= LinearAlgebra.norm(initial_direction)
+    light = _geometry_direction3(light_direction, "light direction")
+    up = _geometry_direction3(up_direction, "up direction")
+
+    light_secondary = _projected_secondary(initial_direction, light)
+    rotation_axis = LinearAlgebra.cross(initial_direction, light_secondary)
+    rotation_axis /= LinearAlgebra.norm(rotation_axis)
+    realized_direction = _rotate_around_axis(
+        initial_direction,
+        rotation_axis,
+        Float64(insertion_angle),
+    )
+    realized_direction /= LinearAlgebra.norm(realized_direction)
+    realized_secondary = _projected_secondary(realized_direction, up)
+    realized_normal = LinearAlgebra.cross(
+        realized_direction,
+        realized_secondary,
+    )
+    realized_normal /= LinearAlgebra.norm(realized_normal)
+    return hcat(realized_direction, realized_secondary, realized_normal)
+end
+
 """
     plagiotropic_phyllotaxy(phyllotaxy, branching_order,
                             bearer_internode_index, randomness_ratio, draw)

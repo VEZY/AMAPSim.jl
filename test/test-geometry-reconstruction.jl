@@ -43,6 +43,129 @@
     ) === nothing
 end
 
+@testitem "Insertion mode eight uses and persists an explicit light direction" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: norm
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using StableRNGs: StableRNG
+
+    direction(node) = let geometry = node[:geometry]
+        base = geometry.transformation(first(geometry.path))
+        tip = geometry.transformation(last(geometry.path))
+        (tip - base) / norm(tip - base)
+    end
+    secondary_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_secondary = typeof(local_base)(
+            local_base[1],
+            local_base[2] + 1,
+            local_base[3],
+        )
+        base = geometry.transformation(local_base)
+        secondary = geometry.transformation(local_secondary) - base
+        secondary / norm(secondary)
+    end
+    normal_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_normal = typeof(local_base)(
+            local_base[1],
+            local_base[2],
+            local_base[3] + 1,
+        )
+        base = geometry.transformation(local_base)
+        normal = geometry.transformation(local_normal) - base
+        normal / norm(normal)
+    end
+    frame(node) = hcat(
+        collect(direction(node)),
+        collect(secondary_direction(node)),
+        collect(normal_direction(node)),
+    )
+    function owning_axis(node)
+        current = parent(node)
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
+    end
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=8.0,
+        geometric_randomness_ratio=0.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=765,
+    )
+    run!(model; outputs=:none)
+    run!(model; outputs=:none)
+
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end)
+    branch_internode = only(filter(traverse(branch_axis, identity)) do node
+        symbol(node) == :Internode
+    end)
+    bearer_index = branch_axis[:BearerAxisInternodeIndex]
+    bearer_internode = only(filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === topology.axis || return false
+        get(node_attributes(parent(node)), :AxisInternodeIndex, nothing) == bearer_index
+    end)
+    insertion = branch_internode[:YInsertionAngle]
+
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(815),
+    )
+    @test_throws DomainError build_geometry!(
+        topology;
+        parameters,
+        light_direction=(0.0, 0.0, 0.0),
+    )
+
+    legacy_default_light = (0.0, 0.0, 100.0)
+    build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(815),
+        light_direction=legacy_default_light,
+    )
+    realized_frame = frame(branch_internode)
+    expected_frame = light_directed_insertion_frame(
+        collect(direction(bearer_internode)),
+        insertion,
+        legacy_default_light,
+    )
+
+    @test realized_frame ≈ expected_frame atol=1.0e-12
+    @test branch_internode[:GeometryInsertionAngle] ≈ insertion
+    @test branch_internode[:GeometryPhyllotaxy] == 0.0
+    @test branch_internode[:GeometryInsertionMode] == 8
+    @test branch_internode[:GeometryPlagiotropy] === false
+    @test branch_internode[:GeometryLightDirectionX] == 0.0
+    @test branch_internode[:GeometryLightDirectionY] == 0.0
+    @test branch_internode[:GeometryLightDirectionZ] == 100.0
+
+    build_geometry!(topology)
+    @test frame(branch_internode) ≈ realized_frame atol=1.0e-12
+    @test branch_internode[:GeometryLightDirectionZ] == 100.0
+end
+
 @testitem "Mechanical bending is applied sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
     using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph

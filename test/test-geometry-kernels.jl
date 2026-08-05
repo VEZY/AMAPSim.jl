@@ -92,6 +92,51 @@ end
     @test_throws ArgumentError pseudo_plagiotropic_phyllotaxy(NaN, 0.0)
 end
 
+@testitem "Light-directed insertion returns a proper source-mode-eight frame" begin
+    using LinearAlgebra: det, I, norm
+
+    insertion = π / 6
+    frame = light_directed_insertion_frame(
+        [0.0, 0.0, 1.0],
+        insertion,
+        (0.0, 0.0, 100.0),
+    )
+    expected_direction = [sin(insertion), 0.0, cos(insertion)]
+    expected_secondary = [-cos(insertion), 0.0, sin(insertion)]
+    expected_normal = [0.0, -1.0, 0.0]
+
+    @test frame[:, 1] ≈ expected_direction atol=1.0e-12
+    @test frame[:, 2] ≈ expected_secondary atol=1.0e-12
+    @test frame[:, 3] ≈ expected_normal atol=1.0e-12
+    @test frame' * frame ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-12
+    @test det(frame) ≈ 1.0 atol=1.0e-12
+
+    side_lit = light_directed_insertion_frame(
+        (0.0, 0.0, 2.0),
+        insertion,
+        [0.0, 5.0, 0.0],
+    )
+    @test side_lit[:, 1] ≈ [0.0, sin(insertion), cos(insertion)] atol=1.0e-12
+    @test norm(side_lit[:, 2]) ≈ 1.0
+    @test det(side_lit) ≈ 1.0 atol=1.0e-12
+
+    @test_throws ArgumentError light_directed_insertion_frame(
+        (0.0, 1.0),
+        insertion,
+        (0.0, 0.0, 1.0),
+    )
+    @test_throws DomainError light_directed_insertion_frame(
+        (0.0, 0.0, 1.0),
+        insertion,
+        (0.0, 0.0, 0.0),
+    )
+    @test_throws ArgumentError light_directed_insertion_frame(
+        (0.0, 0.0, 1.0),
+        Inf,
+        (0.0, 0.0, 1.0),
+    )
+end
+
 @testitem "Negative diameter evolution uses current growth-unit controls" begin
     curve(ages, values) = ParameterCurve(ages, values; interpolation=:linear)
     constant_surface(value) = ParameterSurface(

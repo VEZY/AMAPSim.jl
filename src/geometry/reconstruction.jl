@@ -216,8 +216,8 @@ function _axis_bending_spec(
     ))
     lateral = bearer_id !== nothing
     insertion_mode = Int(insertion_type)
-    lateral && !(insertion_mode in (1, 3, 4, 6, 7)) && throw(ArgumentError(
-        "only legacy insertion types 1, 3, 4, 6, and 7 are currently supported",
+    lateral && !(insertion_mode in (1, 3, 4, 6, 7, 8)) && throw(ArgumentError(
+        "only legacy insertion types 1, 3, 4, 6, 7, and 8 are currently supported",
     ))
     geometry_random_draw = _axis_geometry_random_draw(
         axis,
@@ -297,6 +297,12 @@ const _GEOMETRY_FRAME_ATTRIBUTE_COLUMNS = (
     (:GeometryNormalX, :GeometryNormalY, :GeometryNormalZ),
 )
 
+const _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES = (
+    :GeometryLightDirectionX,
+    :GeometryLightDirectionY,
+    :GeometryLightDirectionZ,
+)
+
 mutable struct _FrameResultCell
     frame::Union{Nothing,Matrix{Float64}}
 end
@@ -308,6 +314,28 @@ function _clear_geometry_frame_attributes!(attributes)
         end
     end
     return attributes
+end
+
+function _clear_geometry_light_direction_attributes!(attributes)
+    for name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES
+        pop!(attributes, name, nothing)
+    end
+    return attributes
+end
+
+function _geometry_light_direction_from_attributes(attributes)
+    present = [
+        get(attributes, name, nothing) !== nothing for
+        name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES
+    ]
+    any(present) || return nothing
+    all(present) || throw(ArgumentError(
+        "stored geometry light direction must provide all three components",
+    ))
+    return _geometry_direction3(
+        [attributes[name] for name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES],
+        "stored geometry light direction",
+    )
 end
 
 function _geometry_frame_from_attributes(attributes)
@@ -402,15 +430,27 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
         "FrameResultCell must be an AMAPSim frame result cell",
     ))
     length_axis == :x || throw(ArgumentError(
-        "AMAPSim absolute insertion modes require PlantGeom's local +X length axis",
+        "AMAPSim dynamic insertion frames require PlantGeom's local +X length axis",
     ))
     mode = get(attributes, :GeometryInsertionMode, nothing)
-    mode isa Integer && mode in (4, 7) || throw(ArgumentError(
-        "an absolute insertion frame requires legacy mode 4 or 7",
+    mode isa Integer && mode in (4, 7, 8) || throw(ArgumentError(
+        "a dynamic insertion frame requires legacy mode 4, 7, or 8",
     ))
     insertion = get(attributes, :GeometryInsertionAngle, nothing)
     phyllotaxy = get(attributes, :GeometryPhyllotaxy, nothing)
-    frame = _absolute_insertion_frame(insertion, phyllotaxy)
+    frame = if mode == 8
+        light_direction = _geometry_light_direction_from_attributes(attributes)
+        light_direction === nothing && throw(ArgumentError(
+            "insertion mode 8 requires a light direction",
+        ))
+        light_directed_insertion_frame(
+            _rotation[:, 1],
+            insertion,
+            light_direction,
+        )
+    else
+        _absolute_insertion_frame(insertion, phyllotaxy)
+    end
     return _record_absolute_frame!(attributes, frame)
 end
 
@@ -662,6 +702,7 @@ function _build_geometry_view(
     rng::AbstractRNG,
     policy::AbstractSamplingPolicy,
     parameters::Union{Nothing,AMAPSimParameters},
+    light_direction,
 )
     view = Node(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
@@ -680,6 +721,7 @@ function _build_geometry_view(
     frame_results = Tuple{Node,_FrameResultCell}[]
     realized_insertion_results =
         Tuple{Node,Float64,Float64,Int,Bool}[]
+    light_direction_results = Tuple{Node,NTuple{3,Float64}}[]
     bending_specs = Dict{Int,Any}()
 
     while !isempty(pending)
@@ -726,6 +768,7 @@ function _build_geometry_view(
                     pop!(attributes, :GeometryInsertionMode, nothing)
                     pop!(attributes, :GeometryPlagiotropy, nothing)
                     _clear_geometry_frame_attributes!(attributes)
+                    _clear_geometry_light_direction_attributes!(attributes)
                 end
                 if position == 1 && bearer_id !== nothing
                     if parameters === nothing
@@ -782,7 +825,12 @@ function _build_geometry_view(
                                 isfinite(phyllotaxy) || throw(ArgumentError(
                                     "Phyllotaxy must be finite and real for insertion reconstruction",
                                 ))
-                            realized = if spec.insertion_type == 7
+                            realized = if spec.insertion_type == 8
+                                (
+                                    insertion_angle=Float64(insertion_angle),
+                                    phyllotaxy=0.0,
+                                )
+                            elseif spec.insertion_type == 7
                                 draw = spec.geometry_random_draw
                                 draw === nothing && throw(ArgumentError(
                                     "insertion mode 7 requires a geometry random draw",
@@ -802,20 +850,38 @@ function _build_geometry_view(
                                 )
                             end
                             plagiotropy = spec.insertion_type == 6
-                            attributes[:YInsertionAngle] = realized.insertion_angle
-                            attributes[:Phyllotaxy] = realized.phyllotaxy
+                            attributes[:YInsertionAngle] =
+                                spec.insertion_type == 8 ? 0.0 :
+                                realized.insertion_angle
+                            attributes[:Phyllotaxy] =
+                                spec.insertion_type == 8 ? 0.0 : realized.phyllotaxy
                             attributes[:GeometryInsertionAngle] =
                                 realized.insertion_angle
                             attributes[:GeometryPhyllotaxy] = realized.phyllotaxy
                             attributes[:GeometryInsertionMode] = spec.insertion_type
                             attributes[:GeometryPlagiotropy] = plagiotropy
                             attributes[:Plagiotropy] = plagiotropy
-                            if spec.insertion_type in (4, 7)
+                            if spec.insertion_type in (4, 7, 8)
                                 frame_result = _FrameResultCell(nothing)
                                 attributes[:FrameResultCell] = frame_result
                                 push!(
                                     frame_results,
                                     (source_internode, frame_result),
+                                )
+                            end
+                            if spec.insertion_type == 8
+                                light_direction === nothing && throw(ArgumentError(
+                                    "insertion mode 8 requires build_geometry!'s light_direction keyword",
+                                ))
+                                for (name, component) in zip(
+                                    _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES,
+                                    light_direction,
+                                )
+                                    attributes[name] = component
+                                end
+                                push!(
+                                    light_direction_results,
+                                    (source_internode, Tuple(light_direction)),
                                 )
                             end
                             push!(
@@ -994,12 +1060,14 @@ function _build_geometry_view(
         bending_results,
         frame_results,
         realized_insertion_results,
+        light_direction_results,
     )
 end
 
 """
     build_geometry!(plant; internode_sides=8, cap_ends=false,
-                    rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing)
+                    rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
+                    light_direction=nothing)
 
 Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
 The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
@@ -1017,16 +1085,16 @@ signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
 PlantGeom's generic world-axis-angle reconstruction stage. Bending and legacy
-insertion modes 1, 3, 4, 6, and 7 have live computation paths in this slice;
-modes 2, 5, and 8 remain explicit unsupported boundaries.
+insertion modes 1, 3, 4, 6, 7, and 8 have live computation paths in this slice;
+modes 2 and 5 remain explicit unsupported boundaries.
 
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The realized radian angle is persisted as
 `GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion modes 1, 3, 4, 6,
-and 7, the source's shared geometry-and-bending draw is persisted as
+same bent frames from MTG attributes alone. For insertion modes 1, 3, 4, 6, 7,
+and 8, the source's shared geometry-and-bending draw is persisted as
 `GeometryRandomDraw`
 on each randomized lateral axis. The realized `GeometryInsertionAngle` and
 `GeometryPhyllotaxy`, the mode, and the post-insertion plagiotropy flag are
@@ -1038,6 +1106,12 @@ Mode 4 applies randomized insertion relative to the absolute gravity frame.
 Mode 7 replaces configured insertion and phyllotaxy with the source's random
 absolute angles even when the geometric-randomness ratio is zero. Both absolute
 modes persist their complete pre-bending frame for parameter-free rebuilding.
+Mode 8 requires an explicit three-component `light_direction`, applies the
+configured insertion angle in the plane selected by that vector, and then
+directs the secondary axis toward world `+Z`. Its input vector and complete
+realized frame are persisted, so parameter-free rebuilding does not require an
+environment model. The untouched legacy runtime defaults this vector to
+`(0, 0, 100)`; AMAPSim requires the caller to make that choice explicit.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
@@ -1046,6 +1120,7 @@ function build_geometry!(
     rng::AbstractRNG=Xoshiro(0),
     policy::AbstractSamplingPolicy=StandardSampling(),
     parameters::Union{Nothing,AMAPSimParameters}=nothing,
+    light_direction=nothing,
 )
     internode_sides >= 3 || throw(DomainError(
         internode_sides,
@@ -1054,6 +1129,11 @@ function build_geometry!(
     internode_sides <= typemax(Int) || throw(ArgumentError(
         "internode_sides does not fit in Int",
     ))
+    resolved_light_direction = if light_direction === nothing
+        nothing
+    else
+        _geometry_direction3(light_direction, "light direction")
+    end
     scope = _geometry_scope(plant)
     (
         _,
@@ -1061,6 +1141,7 @@ function build_geometry!(
         bending_results,
         frame_results,
         realized_insertion_results,
+        light_direction_results,
     ) = _build_geometry_view(
         scope,
         Int(internode_sides),
@@ -1068,6 +1149,7 @@ function build_geometry!(
         rng,
         policy,
         parameters,
+        resolved_light_direction,
     )
     for (view_internode, source_internode) in source_by_view
         geometry = get(
@@ -1095,6 +1177,7 @@ function build_geometry!(
             pop!(source_attributes, :GeometryInsertionMode, nothing)
             pop!(source_attributes, :GeometryPlagiotropy, nothing)
             _clear_geometry_frame_attributes!(source_attributes)
+            _clear_geometry_light_direction_attributes!(source_attributes)
             pop!(source_attributes, :GravityBendingAngle, nothing)
         end
     end
@@ -1105,7 +1188,7 @@ function build_geometry!(
         end
         for (source_internode, result) in frame_results
             result.frame === nothing && throw(ArgumentError(
-                "PlantGeom did not realize the requested absolute insertion frame",
+                "PlantGeom did not realize the requested insertion frame",
             ))
             _store_geometry_frame!(source_internode, result.frame)
         end
@@ -1115,6 +1198,14 @@ function build_geometry!(
             source_internode[:GeometryPhyllotaxy] = phyllotaxy
             source_internode[:GeometryInsertionMode] = insertion_mode
             source_internode[:GeometryPlagiotropy] = plagiotropy
+        end
+        for (source_internode, direction) in light_direction_results
+            for (name, component) in zip(
+                _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES,
+                direction,
+            )
+                source_internode[name] = component
+            end
         end
     end
     !isempty(source_by_view) && PlantGeom.bump_scene_version!(scope)

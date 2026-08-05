@@ -26,9 +26,28 @@ apical event, AMAPSim recomputes dimensions for the affected axis, applies them
 through `PlantGeom.set_growth_attributes!`, and invalidates the scene once.
 The MTG retains `GeometryPosition` and `IndexFromTheoreticalEnd` beside
 `Length`, `Width`, and `Thickness`, so supported MTG output carries the inputs
-needed to audit the calculation. Bending and full orientation transforms
+needed to audit the calculation. Live bending and orientation transforms
 outside the supported sympodial modes remain deferred until their attributes
 and reference behavior are validated.
+
+## Mechanical bending kernels
+
+[`initialize_axis_bending`](@ref) ports the multi-internode mechanical branch
+of the source before coupling it to reconstruction. It converts Young's
+modulus, the initial direction's world-Z component, realized internode count,
+and total conicity ratio into an [`AxisBendingInitialization`](@ref). The target
+remains a vertical direction component because that is the state retained by
+the C++ helper, including its weak-deflection shortcut and half-degree numerical
+integration threshold.
+
+[`axis_bending_increment`](@ref) then computes the non-initial internode's
+flexion angle from the current vertical direction, target direction, local
+conicity, current growth-unit size, and the source's truncated inflexion
+position. Its sign reverses after that position. The kernel intentionally does
+not apply terminal straightening or the separate single-internode `rgflexion`
+law, and `build_geometry!` does not yet consume it. Tests compare the weak
+closed form, the strong numerical solution, and the reversal law independently
+of PlantGeom reconstruction.
 
 ## Phyllotaxy and whorls
 

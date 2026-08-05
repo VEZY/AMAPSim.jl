@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning].
   branch insertion, planar sympodial orientation, and positive-probability
   sympody in either the current local frame or the reference's fixed
   near-vertical world-axis mode.
+- Pure source-faithful multi-internode mechanical-bending initialization and
+  per-internode flexion/reversal kernels.
 - MTG input and output, Tables-compatible event and structural results, and
   deterministic TOML run manifests.
 - Optional Makie visualization through a package extension, with an isolated

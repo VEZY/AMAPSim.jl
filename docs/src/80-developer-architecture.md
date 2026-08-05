@@ -94,9 +94,11 @@ angles and realized insertion-mode values are copied through dedicated
 per-internode result cells and ordered source references so concurrent
 PlantGeom work cannot lose results. Modes 1 and 3 use local insertion frames;
 mode 6 additionally delegates its world-up secondary-axis correction to
-PlantGeom's generic plagiotropy projection. Modes 2, 4, 5, 7, and 8 stay
-gated on reference geometry because their legacy frame and random-direction
-conventions are not yet sufficiently pinned.
+PlantGeom's generic plagiotropy projection. Modes 4 and 7 use PlantGeom's
+validated generic frame-orientation hook, while AMAPSim owns the absolute-frame
+equations, source draw order, and persisted direction, secondary, and normal
+vectors. Modes 2, 5, and 8 stay gated on reference geometry because their
+legacy frame or environment conventions are not yet sufficiently pinned.
 
 ## Output boundary
 

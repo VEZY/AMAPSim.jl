@@ -68,8 +68,8 @@ nature-2 axis with one internode instead uses the signed `rgflexion` shortcut.
 The realized radian rotation is stored as `GravityBendingAngle` on the source
 internode. A later parameter-free reconstruction consumes that attribute and
 therefore reproduces the bent frames without needing the `.fpa` file. In
-insertion modes 1, 3, and 6, randomized lateral axes also persist the shared
-`GeometryRandomDraw`. Mode 1 uses the draw for insertion angle, phyllotaxy, and
+insertion modes 1, 3, 4, 6, and 7, randomized lateral axes also persist the
+shared `GeometryRandomDraw`. Mode 1 uses the draw for insertion angle, phyllotaxy, and
 the source Young-modulus multiplier. Straight mode 3 ignores the first two but
 still shares the draw with the Young-modulus law. Mode 6 uses mode 1's realized
 angles and then directs the branch's secondary axis toward world `+Z`. None
@@ -125,9 +125,18 @@ the lateral Young-modulus multiplier.
 Insertion mode 6 first applies the same randomized insertion and phyllotaxy as
 mode 1, then uses PlantGeom's generic plagiotropy projection to direct the local
 secondary axis toward world `+Z` without changing the branch direction. The
-realized mode and projection flag are persisted with the angles. Modes 2, 4,
-5, 7, and 8 remain explicit unsupported boundaries and are rejected on a live
-lateral axis.
+realized mode and projection flag are persisted with the angles.
+
+Insertion mode 4 uses mode 1's randomized insertion angle and phyllotaxy but
+places the resulting frame relative to the absolute gravity frame instead of
+the bearer. Insertion mode 7 ignores the configured angles and derives both
+absolute angles from the source's shared centered fourth draw: `π * (0.5 - u)`
+for insertion and `2π * (0.5 - u)` for phyllotaxy. This draw is required even
+when the geometric-randomness ratio is zero. Both modes use PlantGeom's generic
+validated frame-orientation hook and persist their complete pre-bending frame
+as direction, secondary, and normal MTG attributes. Modes 2, 5, and 8 remain
+explicit unsupported boundaries; mode 8 also requires the deferred light
+environment contract.
 
 ## Sympody
 
@@ -192,8 +201,8 @@ local frame or around the reference's fixed near-vertical world axis. Passing
 `parameters` additionally enables sequential multi-internode mechanical
 bending, terminal straightening, the nature-2 one-internode shortcut, and the
 source geometry draw used by insertion mode 1 and by the lateral-axis Young
-modulus in modes 1, 3, and 6, plus mode 6's world-up secondary frame.
-Historical insertion modes 2, 4, 5, 7, and 8 and
+modulus in modes 1, 3, 4, 6, and 7, plus mode 6's world-up secondary frame and
+the absolute frames of modes 4 and 7. Historical insertion modes 2, 5, and 8 and
 direct coordinate-level reference comparisons are still pending. The
 generated geometry is already consumable by PlantGeom's optional Makie
 extension; neither AMAPSim nor this reconstruction function loads Makie.

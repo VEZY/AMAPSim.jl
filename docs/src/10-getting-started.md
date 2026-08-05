@@ -85,11 +85,12 @@ write_run_manifest("run.toml", model; outputs=(plant_path,))
 ```
 
 Passing `parameters` enables the currently supported mechanical bending and
-insertion modes 1, 3, and 6. It stores each realized radian rotation as
+insertion modes 1, 3, 4, 6, and 7. It stores each realized radian rotation as
 `GravityBendingAngle`, any shared axis draw as `GeometryRandomDraw`, and the
-realized insertion values and frame mode on the first lateral internode. A later
-`build_geometry!(topology)` call reconstructs the same frames from MTG
-attributes alone.
+realized insertion values and frame mode on the first lateral internode.
+Absolute modes also store their complete pre-bending frame as direction,
+secondary, and normal vectors. A later `build_geometry!(topology)` call
+reconstructs the same frames from MTG attributes alone.
 
 `write_plant` publishes atomically and refuses accidental overwrite. The run
 manifest records parameter, RNG, plant-state, and output provenance without a

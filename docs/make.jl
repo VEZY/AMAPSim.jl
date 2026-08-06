@@ -72,6 +72,9 @@ makedocs(;
     pages = list_pages(),
 )
 
+include(joinpath(@__DIR__, "check_static_export.jl"))
+check_static_export()
+
 if get(ENV, "CI", "false") == "true"
     deploydocs(; repo = "github.com/VEZY/AMAPSim.jl")
 end

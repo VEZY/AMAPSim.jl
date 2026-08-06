@@ -113,7 +113,8 @@ MTG is the complete architectural and restart-oriented file format. Standalone
 OPF 2.0 is the embedded-mesh interchange format and delegates to PlantGeom with
 `coordinate_scale=1.0` because AMAPSim geometry is already expressed in legacy
 centimetres. The OPF bridge validates complete internode geometry and native
-`:Scene` topology; OPS bundles remain outside the public contract. Event,
+`:Scene` topology, including several `:Plant` subtrees in one file; OPS bundles
+remain outside the public contract. Event,
 snapshot, and summary APIs return Tables-compatible row tables, and run
 manifests use deterministic TOML with hashes. Output functions protect existing
 paths and publish atomically.

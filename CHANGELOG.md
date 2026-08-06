@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning].
   adding botanical events or choosing public Time and stage semantics.
 - MTG input and output, standalone embedded OPF 2.0 geometry interchange
   delegated to PlantGeom with centimetre-preserving coordinates,
+  including multi-plant native scenes in one self-contained OPF,
   Tables-compatible event, structural, and reconstructed geometry-coordinate
   results, and deterministic TOML run manifests with opt-in legacy-compatible
   geometry envelopes.
@@ -66,8 +67,9 @@ and this project adheres to [Semantic Versioning].
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
 - MTG is the complete architectural and restart-oriented interchange format;
-  standalone OPF 2.0 is supported for embedded materialized geometry. OPS scene
-  bundles and linked multi-file OPF packages remain deferred.
+  standalone OPF 2.0 is supported for embedded materialized geometry, including
+  several plants in one native scene. OPS scene bundles and linked multi-file
+  OPF packages remain deferred.
 - Documentation currently uses Documenter HTML. Bonito remains isolated from
   the package and deferred until its HTTP dependency gate is resolved.
 

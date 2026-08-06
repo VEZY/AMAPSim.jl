@@ -14,7 +14,7 @@ effect is supported.
 | Pruning | Source-timed total and progressive events, terminal growth-unit and borne-branch removal, whole-axis removal, lifecycle cleanup, and trace output | Promoted reference-output parity and optional external pruning plugins |
 | Geometry | Live dimensions and maturing insertion attributes, phyllotaxy, insertion-mode-1 shared randomness, straight insertion mode 3, absolute-gravity mode 4, world-up secondary-axis mode 6, random-absolute mode 7, explicit light-directed mode 8, pure mode-2 and mode-5 phyllotaxy laws, all three inspected sympodial modes, tapered PlantGeom reconstruction, bearer-tip placement, sequential multi-internode mechanical bending, terminal straightening, the one-internode flexion shortcut, ended-axis theoretical geometry projection, persisted bending, light inputs, complete realized insertion frames, and repeatable lateral Young-modulus draws | Optional projection-metadata synthesis for imported MTGs, live insertion modes 2 and 5, PlantMeteo production of mode-8 light direction, and reference-geometry comparisons |
 | Visualization | Optional Makie extension delegating to PlantGeom | Interactive documentation example and validated presentation defaults |
-| Architecture files | Atomic MTG read/write for complete structural, state, provenance, and reconstruction attributes; atomic standalone OPF 2.0 read/write with embedded materialized meshes and centimetre-preserving PlantGeom delegation | OPS scene bundles, linked multi-file OPF packages, and treating non-native legacy OPFs as restartable AMAPSim state |
+| Architecture files | Atomic MTG read/write for complete structural, state, provenance, and reconstruction attributes; atomic standalone OPF 2.0 read/write for single- or multi-plant native scenes with embedded materialized meshes and centimetre-preserving PlantGeom delegation | OPS scene bundles, linked multi-file OPF packages, and treating non-native legacy OPFs as restartable AMAPSim state |
 | Tables and provenance | Deterministic event, node snapshot, reconstructed geometry-coordinate, plant summary, and TOML run-manifest APIs, including opt-in legacy-compatible geometry envelopes | Concrete CSV, Arrow, or database serializers, which intentionally remain downstream choices |
 | Convenience API | Explicit parameter, topology, model, geometry, and output functions | `generate_plant(...; stage=...)` after the time decision |
 | Application | Library components only | Optional CLI that delegates to the future high-level generation API |
@@ -41,7 +41,8 @@ the currently validated PlantGeom representation. Standalone OPF 2.0 is the
 geometry-interchange format: AMAPSim delegates to PlantGeom with a coordinate
 scale of one, embeds materialized meshes, and preserves the native hierarchy,
 IDs, sibling indices, and primitive attributes. It requires geometry on every
-internode before writing.
+internode before writing. One self-contained native scene may contain several
+plants without requiring an OPS bundle.
 
 OPS scene bundles and linked multi-file OPF packages are not yet public output
 formats. Captured legacy OPFs can be parsed by PlantGeom for reference work,

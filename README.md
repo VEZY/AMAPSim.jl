@@ -44,7 +44,8 @@ interpretation has not yet been selected. Multi-plant simulations can use
 chronological order. A PlantGeom reconstruction bridge builds tapered internode
 geometry. MTG preserves the complete structural, state, provenance, and
 reconstruction attributes, while standalone OPF 2.0 embeds the reconstructed
-mesh for exchange and visualization:
+mesh for exchange and visualization. A single native OPF `Scene` can contain
+several plants; this does not require an OPS bundle:
 
 ```julia
 build_geometry!(topology; parameters)

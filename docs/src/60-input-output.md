@@ -31,7 +31,9 @@ because AMAPSim's legacy geometry convention is already centimetres. The
 selected dialect is a self-contained OPF 2.0 file with embedded mesh, material,
 shape, topology, and primitive attribute sections. It does not require a
 separate header or OPS file. Procedural tubes are materialized as meshes, so
-MTG remains the complete restart and parameter-free reconstruction format.
+MTG remains the complete restart and parameter-free reconstruction format. A
+single native `:Scene` OPF may contain several `:Plant` subtrees, so a
+multi-plant simulation does not by itself require OPS or linked OPF files.
 
 Public `read_plant` accepts only files with AMAPSim's native `:Scene` hierarchy.
 Captured legacy OPFs whose root is `:plant` remain valuable reference artifacts

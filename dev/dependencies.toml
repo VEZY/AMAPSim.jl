@@ -1,11 +1,11 @@
 schema_version = 1
-recorded_at = "2026-08-04"
+recorded_at = "2026-08-06"
 
 [packages.PlantSimEngine]
 uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
 url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git"
 branch = "multi-plants"
-commit = "98309935f6c9f9bd74207fc49b1dd521fb5aac7e"
+commit = "16822f2e96add547e9bf8441efb05a79420ded69"
 relative_path = "PlantSimEngine"
 environment = "core"
 
@@ -28,7 +28,7 @@ environment = "core"
 [packages.PlantMeteo]
 uuid = "4630fe09-e0fb-4da5-a846-781cb73437b6"
 url = "https://github.com/PalmStudio/PlantMeteo.jl.git"
-branch = "main"
-commit = "7b39f67e96e0b215c332c1d54eb4669f8ce7f669"
+branch = "dependabot/julia/HTTP-1-and-2.6"
+commit = "b97d1ca11cf5b55038451cd33395efbb054821f0"
 relative_path = "PlantMeteo"
 environment = "integration"

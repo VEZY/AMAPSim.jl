@@ -13,7 +13,7 @@ environment = "core"
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 url = "https://github.com/VEZY/PlantGeom.jl.git"
 branch = "plantsimengine-multi-plant"
-commit = "eb635d58d6878790959e79ddb55cc98e2a129d91"
+commit = "57408a7261b5488d13729d3c6fa87a0c7a940b9b"
 relative_path = "PlantGeom"
 environment = "core"
 

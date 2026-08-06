@@ -1,18 +1,19 @@
 function _plant_io_format(path::AbstractString, format)
     if !isnothing(format)
-        normalized = format isa Symbol ? format : Symbol(lowercase(String(format)))
-        normalized == :mtg || throw(ArgumentError(
-            "unsupported AMAPSim plant format :$normalized; currently only :mtg is writable",
+        normalized = Symbol(lowercase(String(format)))
+        normalized in (:mtg, :opf) || throw(ArgumentError(
+            "unsupported AMAPSim plant format :$normalized; supported formats are :mtg and :opf",
         ))
         return normalized
     end
     extension = lowercase(splitext(path)[2])
     extension == ".mtg" && return :mtg
+    extension == ".opf" && return :opf
     isempty(extension) && throw(ArgumentError(
-        "cannot infer plant format from a path without an extension; pass format=:mtg",
+        "cannot infer plant format from a path without an extension; pass format=:mtg or format=:opf",
     ))
     throw(ArgumentError(
-        "unsupported AMAPSim plant extension $extension; currently only .mtg is supported",
+        "unsupported AMAPSim plant extension $extension; supported extensions are .mtg and .opf",
     ))
 end
 
@@ -26,12 +27,29 @@ end
 
 _plant_root(topology::AMAPSimTopology) = topology.scene
 
+function _validate_opf_geometry(root::Node)
+    missing_geometry = Int[]
+    for node in traverse(root, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        PlantGeom.has_geometry(node) && continue
+        push!(missing_geometry, node_id(node))
+    end
+    isempty(missing_geometry) && return nothing
+    listed_ids = join(first(missing_geometry, min(length(missing_geometry), 8)), ", ")
+    suffix = length(missing_geometry) > 8 ? ", ..." : ""
+    throw(ArgumentError(
+        "OPF output requires reconstructed geometry for every internode; " *
+        "call build_geometry! before write_plant (missing node ids: $listed_ids$suffix)",
+    ))
+end
+
 """
     write_plant(path, topology; format=nothing, overwrite=false)
 
 Write an AMAPSim topology to a supported architectural output. The format is
-inferred from `path` unless supplied explicitly. MTG is the first supported
-format and is delegated to MultiScaleTreeGraph.
+inferred from `path` unless supplied explicitly. MTG delegates the complete
+architecture to MultiScaleTreeGraph. Standalone OPF 2.0 delegates embedded
+geometry to PlantGeom and requires [`build_geometry!`](@ref) first.
 
 The destination directory must already exist. Publication is atomic within
 that directory, and an existing destination is preserved unless
@@ -43,7 +61,7 @@ function write_plant(
     format=nothing,
     overwrite::Bool=false,
 )
-    _plant_io_format(path, format)
+    output_format = _plant_io_format(path, format)
     destination = abspath(path)
     parent_directory = dirname(destination)
     isdir(parent_directory) || throw(ArgumentError(
@@ -57,7 +75,16 @@ function write_plant(
     close(temporary_io)
     published = false
     try
-        MultiScaleTreeGraph.write_mtg(temporary_path, root)
+        if output_format == :mtg
+            MultiScaleTreeGraph.write_mtg(temporary_path, root)
+        else
+            _validate_opf_geometry(root)
+            PlantGeom.write_opf(
+                temporary_path,
+                root;
+                coordinate_scale=1.0,
+            )
+        end
         mv(temporary_path, destination; force=overwrite)
         published = true
     finally
@@ -70,11 +97,17 @@ end
     read_plant(path; format=nothing)
 
 Read a supported AMAPSim architectural output and return its ordinary
-MultiScaleTreeGraph root. MTG is currently the only supported format.
+MultiScaleTreeGraph root. Native MTG files preserve complete architectural
+state. OPF 2.0 files restore the embedded mesh geometry through PlantGeom and
+must contain the native AMAPSim `:Scene` hierarchy.
 """
 function read_plant(path::AbstractString; format=nothing)
-    _plant_io_format(path, format)
+    input_format = _plant_io_format(path, format)
     isfile(path) || throw(ArgumentError("plant input does not exist: $(abspath(path))"))
-    root = MultiScaleTreeGraph.read_mtg(path)
+    root = if input_format == :mtg
+        MultiScaleTreeGraph.read_mtg(path)
+    else
+        PlantGeom.read_opf(path; coordinate_scale=1.0)
+    end
     return _plant_root(root)
 end

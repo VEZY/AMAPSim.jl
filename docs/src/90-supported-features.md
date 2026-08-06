@@ -53,6 +53,8 @@ but `read_plant` deliberately rejects their non-native root schema.
 The maintained documentation uses Documenter HTML. Bonito is a candidate
 documentation-only renderer for future interactive plant examples, but it is
 not in AMAPSim's main project or weak dependencies. It will only be added to
-`docs/Project.toml` after its dependency requirements are compatible with the
-tested documentation environment and both static export and non-WebGL
-fallbacks are covered in CI.
+`docs/Project.toml` after it loads in the tested documentation environment and
+both static export and non-WebGL fallbacks are covered in CI. The 2026-08-06
+spike resolves Bonito 5.1.1 with HTTP 2.6.1 but fails during Bonito
+precompilation on its use of the removed `HTTP.Servers.Server.serve_task`
+field, so Documenter HTML remains the working backend.

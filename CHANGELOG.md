@@ -71,7 +71,8 @@ and this project adheres to [Semantic Versioning].
   several plants in one native scene. OPS scene bundles and linked multi-file
   OPF packages remain deferred.
 - Documentation currently uses Documenter HTML. Bonito remains isolated from
-  the package and deferred until its HTTP dependency gate is resolved.
+  the package and docs environments: the tested Bonito 5.1.1 and HTTP 2.6.1
+  combination resolves but fails during Bonito precompilation.
 
 <!-- Links -->
 

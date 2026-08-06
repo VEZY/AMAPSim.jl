@@ -47,9 +47,13 @@ Build documentation from its own environment:
 julia --project=docs -e 'using Pkg; Pkg.instantiate(); include("docs/make.jl")'
 ```
 
-Bonito is not currently installed. If its dependency gate is resolved, it must
-remain in `docs/Project.toml` and receive both interactive/static-export and
-non-WebGL fallback tests. Makie must remain a weak dependency of AMAPSim.
+Bonito is not currently installed. The tested development graph resolves
+Bonito 5.1.1 with HTTP 2.6.1, but Bonito fails to precompile because it accesses
+the removed `HTTP.Servers.Server.serve_task` field. This is an upstream docs
+backend gate, not a reason to constrain or patch the AMAPSim runtime graph. Once
+a compatible Bonito release is available, it must remain in
+`docs/Project.toml` and receive both interactive/static-export and non-WebGL
+fallback tests. Makie must remain a weak dependency of AMAPSim.
 
 ## Legacy reference boundary
 

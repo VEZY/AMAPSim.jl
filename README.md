@@ -42,17 +42,19 @@ run!(model; steps=10, outputs=:none)
 interpretation has not yet been selected. Multi-plant simulations can use
 `coordinate_plants=true` to process private plant queues in one global
 chronological order. A PlantGeom reconstruction bridge builds tapered internode
-geometry, and the supported MTG output preserves structural, state,
-provenance, and geometry attributes:
+geometry. MTG preserves the complete structural, state, provenance, and
+reconstruction attributes, while standalone OPF 2.0 embeds the reconstructed
+mesh for exchange and visualization:
 
 ```julia
 build_geometry!(topology; parameters)
 coordinates = geometry_table(topology)
 plant_path = write_plant("plant.mtg", topology)
+opf_path = write_plant("plant.opf", topology)
 write_run_manifest(
     "run.toml",
     model;
-    outputs=(plant_path,),
+    outputs=(plant_path, opf_path),
     include_geometry=true,
 )
 ```
@@ -69,8 +71,8 @@ Load a Makie backend such as CairoMakie to activate the optional
 
 The high-level `generate_plant(...; stage=...)` workflow and CLI are deferred
 until the public meaning of time and stage is selected. Live insertion modes 2
-and 5, per-internode legacy-coordinate and mesh comparison, and OPF or OPS+OPF
-output also remain under implementation. A tolerance-based legacy geometry-
-envelope comparator is available through the opt-in reference harness. See the
+and 5, per-internode legacy-coordinate and mesh comparison, and OPS scene
+bundles remain under implementation. A tolerance-based legacy geometry-envelope
+comparator is available through the opt-in reference harness. See the
 documentation for the current workflow and the exact unsupported-feature
 boundary.

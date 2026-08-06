@@ -137,6 +137,9 @@ contract is selected. Until then, report PlantSimEngine step counts and the
 internal `development_increment` exactly as execution settings, not as a
 calendar age or botanical stage.
 
-Likewise, MTG is the supported architectural output. OPF or OPS+OPF should not
-be used as a calibration deliverable until one precise dialect, prototype
-policy, and round-trip test set has been selected.
+Use MTG as the complete calibration and restart deliverable. Standalone OPF
+2.0 is available after geometry reconstruction when a materialized visual or
+geometry-interchange artifact is useful; record its output hash and keep the
+matching MTG. OPS scene bundles remain deferred, and an OPF mesh should not be
+treated as a substitute for the numeric [`geometry_table`](@ref) or a
+matched-stage legacy comparison.

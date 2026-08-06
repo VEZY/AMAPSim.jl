@@ -1,29 +1,44 @@
 # [Plant input and output](@id plant-input-output)
 
-AMAPSim uses MTG with explicit structural, state, provenance, and geometry
-attributes as its first supported architectural output. MultiScaleTreeGraph
-already supplies the parser, writer, and round-trip contract, so AMAPSim adds
-only a small user-facing boundary:
+AMAPSim supports two complementary architectural outputs. MTG stores the full
+botanical hierarchy, scientific state, provenance, and attributes needed to
+reconstruct geometry. Standalone OPF 2.0 stores the same native hierarchy with
+embedded, materialized PlantGeom meshes for exchange and visualization.
+MultiScaleTreeGraph and PlantGeom supply the maintained parsers and writers, so
+AMAPSim adds only a small format and unit boundary:
 
 ```julia
 parameters = read_parameters("species.fpa")
 topology = build_initial_topology(parameters)
 write_plant("plant.mtg", topology)
 restored = read_plant("plant.mtg")
+
+build_geometry!(topology; parameters)
+write_plant("plant.opf", topology)
+restored_geometry = read_plant("plant.opf")
 ```
 
-[`write_plant`](@ref) infers MTG from the `.mtg` extension, refuses to replace
-an existing file unless `overwrite=true`, and publishes through a temporary
-file in the destination directory. Pass `format=:mtg` when the path has no
+[`write_plant`](@ref) infers `.mtg` or `.opf`, refuses to replace an existing
+file unless `overwrite=true`, and publishes through a temporary file in the
+destination directory. Pass `format=:mtg` or `format=:opf` when the path has no
 extension. [`read_plant`](@ref) returns the ordinary MultiScaleTreeGraph root,
-so traversal, attribute access, and downstream PlantGeom reconstruction remain
-available without an opaque AMAPSim wrapper.
+so traversal and attribute access remain available without an opaque AMAPSim
+wrapper.
 
-OPF and OPS+OPF are deliberately not advertised yet. Supporting them requires
-a selected historical dialect, reviewed reference files, a defined treatment
-of organ prototypes and meshes, and exact round-trip or compatibility tests.
-Requests for `.opf` currently fail explicitly instead of silently writing an
-MTG under the wrong extension.
+OPF output requires reconstructed geometry on every internode and reports the
+missing node IDs otherwise. AMAPSim passes `coordinate_scale=1.0` to PlantGeom
+because AMAPSim's legacy geometry convention is already centimetres. The
+selected dialect is a self-contained OPF 2.0 file with embedded mesh, material,
+shape, topology, and primitive attribute sections. It does not require a
+separate header or OPS file. Procedural tubes are materialized as meshes, so
+MTG remains the complete restart and parameter-free reconstruction format.
+
+Public `read_plant` accepts only files with AMAPSim's native `:Scene` hierarchy.
+Captured legacy OPFs whose root is `:plant` remain valuable reference artifacts
+and can be inspected directly with `PlantGeom.read_opf(path;
+coordinate_scale=1.0)`, but they are not silently presented as native AMAPSim
+state. OPS scene bundles and multiple linked OPF files remain deferred until a
+concrete application requires them.
 
 ## Event tables
 
@@ -78,10 +93,11 @@ unbuilt internodes with `missing` coordinate fields. Coincident endpoints for
 a zero-length internode remain finite and have a missing direction because no
 unit direction exists.
 
-This table does not change the architectural interchange boundary: MTG remains
-the supported plant file. It is a deterministic derived result that can later
-feed geometry summaries and tolerance-based reference comparisons without
-embedding procedural meshes in those artifacts.
+This table remains the deterministic numeric comparison boundary. An OPF import
+contains materialized mesh geometry rather than PlantGeom's procedural path;
+call [`build_geometry!`](@ref) again before requesting a new `geometry_table`,
+or compute mesh-specific summaries with PlantGeom. MTG retains the attributes
+needed for parameter-free reconstruction.
 
 ## Plant summaries
 

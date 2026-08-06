@@ -14,7 +14,7 @@ scheduling, geometry, tables, and visualization mechanisms.
 | Model execution | Apical, branching, mortality, pruning, and trace rules | PlantSimEngine model composition, bindings, lifecycle, and multi-object execution |
 | Topology | Botanical symbols, scales, attributes, bearer identity, and mutation policy | MultiScaleTreeGraph storage, traversal, reparenting, pruning, and MTG serialization |
 | Geometry | AMAPSim dimension and orientation attributes, hierarchy-to-organ bridge | PlantGeom organ creation, procedural geometry, scene invalidation, and rendering boundary |
-| Outputs | Stable public schemas, format policy, provenance, overwrite rules | Tables interface, TOML, MTG reader/writer |
+| Outputs | Stable public schemas, MTG-versus-OPF policy, centimetre boundary, provenance, overwrite rules | Tables interface, TOML, MultiScaleTreeGraph MTG I/O, PlantGeom OPF I/O |
 | Visualization | Thin `visualize` entry point and reconstruction defaults | PlantGeom visualization and optional Makie backend |
 
 ## Per-plant mutable state
@@ -109,11 +109,14 @@ exported, and tested separately from that live-frame boundary.
 
 ## Output boundary
 
-MTG is the supported architectural file format. Event, snapshot, and summary
-APIs return Tables-compatible row tables, and run manifests use deterministic
-TOML with hashes. Output functions protect existing paths and publish
-atomically. OPF or OPS+OPF will be added only after selecting and testing one
-precise dialect.
+MTG is the complete architectural and restart-oriented file format. Standalone
+OPF 2.0 is the embedded-mesh interchange format and delegates to PlantGeom with
+`coordinate_scale=1.0` because AMAPSim geometry is already expressed in legacy
+centimetres. The OPF bridge validates complete internode geometry and native
+`:Scene` topology; OPS bundles remain outside the public contract. Event,
+snapshot, and summary APIs return Tables-compatible row tables, and run
+manifests use deterministic TOML with hashes. Output functions protect existing
+paths and publish atomically.
 
 ## Adding a model behavior
 

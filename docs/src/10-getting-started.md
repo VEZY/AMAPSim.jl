@@ -2,7 +2,8 @@
 
 AMAPSim currently exposes the composable library layers needed to read legacy
 parameters, construct one or more plants, run the architecture model through
-PlantSimEngine, inspect the result, reconstruct geometry, and write MTG output.
+PlantSimEngine, inspect the result, reconstruct geometry, and write MTG or OPF
+output.
 The future stage-driven convenience function and command-line application are
 not yet part of the public API because the meaning of public time and stage is
 still a deliberate decision gate.
@@ -82,7 +83,8 @@ plants = summary_table(topology)
 build_geometry!(topology; parameters)
 coordinates = geometry_table(topology)
 plant_path = write_plant("plant.mtg", topology)
-write_run_manifest("run.toml", model; outputs=(plant_path,))
+opf_path = write_plant("plant.opf", topology)
+write_run_manifest("run.toml", model; outputs=(plant_path, opf_path))
 ```
 
 Passing `parameters` enables the currently supported mechanical bending and
@@ -114,10 +116,13 @@ direction, and geometric-length columns. It does not serialize geometry
 objects, so it is suitable for diagnostics and future reference-coordinate
 comparisons.
 
-`write_plant` publishes atomically and refuses accidental overwrite. The run
-manifest records parameter, RNG, plant-state, and output provenance without a
-wall-clock timestamp. See [Plant input and output](@ref plant-input-output) for
-the schemas and format boundary.
+`write_plant` publishes atomically and refuses accidental overwrite. MTG is the
+complete architecture and restart-oriented output. OPF 2.0 materializes the
+current PlantGeom geometry into a standalone file with embedded meshes for
+exchange and visualization. The run manifest records parameter, RNG,
+plant-state, and output provenance without a wall-clock timestamp. See
+[Plant input and output](@ref plant-input-output) for the schemas and format
+boundary.
 
 ## Optional visualization
 
@@ -139,7 +144,7 @@ requested.
 There is not yet a supported call such as
 `generate_plant(parameters; stage=...)`, and the package does not yet ship a
 CLI. Both must call the same future high-level library function after the time
-and stage contract is selected. MTG is the only architectural file dialect
-currently advertised; `.opf` and `.ops` requests fail explicitly. See
-[Supported and deferred features](@ref supported-and-deferred) before using
-the package for compatibility claims.
+and stage contract is selected. MTG and standalone OPF 2.0 are the advertised
+architectural file dialects; OPS scene bundles remain deferred. See [Supported
+and deferred features](@ref supported-and-deferred) before using the package
+for compatibility claims.

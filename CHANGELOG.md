@@ -43,9 +43,11 @@ and this project adheres to [Semantic Versioning].
 - Source-ordered ended-axis geometry projection against the internal output
   clock, refreshing dimension and terminal-straightening attributes without
   adding botanical events or choosing public Time and stage semantics.
-- MTG input and output, Tables-compatible event, structural, and reconstructed
-  geometry-coordinate results, and deterministic TOML run manifests with
-  opt-in legacy-compatible geometry envelopes.
+- MTG input and output, standalone embedded OPF 2.0 geometry interchange
+  delegated to PlantGeom with centimetre-preserving coordinates,
+  Tables-compatible event, structural, and reconstructed geometry-coordinate
+  results, and deterministic TOML run manifests with opt-in legacy-compatible
+  geometry envelopes.
 - Optional Makie visualization through a package extension, with an isolated
   headless CairoMakie test environment.
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference
@@ -63,8 +65,9 @@ and this project adheres to [Semantic Versioning].
   legacy fixtures remain incomplete.
 - The high-level stage-based generation API and separate CLI are deferred until
   the public Time and stage semantics are selected.
-- MTG is the supported architectural interchange format. OPF or OPS+OPF output
-  remains deferred until a precise dialect and reference fixtures are selected.
+- MTG is the complete architectural and restart-oriented interchange format;
+  standalone OPF 2.0 is supported for embedded materialized geometry. OPS scene
+  bundles and linked multi-file OPF packages remain deferred.
 - Documentation currently uses Documenter HTML. Bonito remains isolated from
   the package and deferred until its HTTP dependency gate is resolved.
 

@@ -8,7 +8,7 @@ to compatibility claims.
 
 | Layer | Current local result | What it establishes |
 | --- | --- | --- |
-| Core package | 1,243 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; two unfiltered runs exceeded the fixed reporting window and are not counted as results |
+| Core package | 1,255 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; unfiltered runs that exceeded the fixed reporting window are not counted as results |
 | CairoMakie extension | 5 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, and geometry keyword forwarding |
 | Legacy harness support code | 21 Python 3.11 tests pass | Case validation, output validation, raw comparison, MTG summary, structural comparison, and opt-in geometry-envelope tolerance behavior without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
@@ -139,6 +139,15 @@ a botanical topology error.
 Whole-plant claims remain blocked until the public stage/Time contract can map
 the legacy `-x` age to a Julia simulation horizon. That decision is intentionally
 separate from the structural comparison tooling described here.
+
+The native OPF integration is tested independently of matched-stage parity. It
+checks missing-geometry rejection, atomic publication, embedded OPF 2.0 output,
+native topology IDs and sibling indices, primitive dimensions, and
+centimetre-preserving mesh bounds after `write_plant`/`read_plant`. PlantGeom's
+shared OPF suite passes 99 assertions, including uppercase legacy sections,
+missing `shapeBDD`, configurable coordinate scaling, and index round-trips.
+Both authentic captured OPFs parse through PlantGeom at scale one; this proves
+format readability, not scientific equivalence to a Julia simulation.
 
 [`geometry_table`](@ref) supplies the deterministic internode base, tip,
 direction, and length rows underlying the manifest summary. The current test

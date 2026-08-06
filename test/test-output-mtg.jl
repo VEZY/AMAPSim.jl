@@ -49,6 +49,13 @@ end
         internode_length=1.0,
         internode_width=0.2,
     )
+    second_topology = add_initial_plant!(
+        topology.scene;
+        plant_index=2,
+        position=(5.0, 0.0, 0.0),
+        internode_length=0.5,
+        internode_width=0.1,
+    )
     @test_throws ArgumentError write_plant(tempname() * ".opf", topology)
 
     build_geometry!(topology; internode_sides=6, cap_ends=true)
@@ -69,13 +76,25 @@ end
 
         round_tripped = read_plant(path)
         @test topology_signature(round_tripped) == topology_signature(topology.scene)
-        internode = only(filter(
-            node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.internode,
+        plants = filter(
+            node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant,
             traverse(round_tripped, identity),
-        ))
+        )
+        @test sort(index.(plants)) == [1, 2]
+        internode = MultiScaleTreeGraph.get_node(
+            round_tripped,
+            node_id(topology.internode),
+        )
         @test internode[:Length] == 1.0
         @test internode[:Width] == 0.2
         @test PlantGeom.has_geometry(internode)
+        second_internode = MultiScaleTreeGraph.get_node(
+            round_tripped,
+            node_id(second_topology.internode),
+        )
+        @test second_internode[:Length] == 0.5
+        @test second_internode[:Width] == 0.1
+        @test PlantGeom.has_geometry(second_internode)
 
         bounds_after = (
             PlantGeom.xmin(internode),

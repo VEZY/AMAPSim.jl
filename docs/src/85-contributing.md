@@ -44,16 +44,22 @@ julia --project=test/extensions test/extensions/runtests.jl
 Build documentation from its own environment:
 
 ```sh
-julia --project=docs -e 'using Pkg; Pkg.instantiate(); include("docs/make.jl")'
+julia --project=. dev/setup.jl --core-only --docs
+julia --project=docs docs/make.jl
+julia --project=docs docs/check_static_export.jl
 ```
 
-Bonito is not currently installed. The tested development graph resolves
-Bonito 5.1.1 with HTTP 2.6.1, but Bonito fails to precompile because it accesses
-the removed `HTTP.Servers.Server.serve_task` field. This is an upstream docs
-backend gate, not a reason to constrain or patch the AMAPSim runtime graph. Once
-a compatible Bonito release is available, it must remain in
-`docs/Project.toml` and receive both interactive/static-export and non-WebGL
-fallback tests. Makie must remain a weak dependency of AMAPSim.
+`--docs` uses `Pkg.develop` to put the exact recorded PlantSimEngine,
+PlantMeteo `main`, PlantGeom, and MultiScaleTreeGraph revisions into the docs
+environment. The clean 2026-08-06 compatibility spike resolved Bonito 5.1.1,
+Documenter 1.17.0, and HTTP 2.6.1, loaded AMAPSim with those local siblings,
+and completed a minimal `Bonito.DocumenterBonito()` build. Bonito therefore
+lives only in `docs/Project.toml`; it is absent from the package project,
+weak dependencies, and extension triggers. The CI docs job uses Julia 1.11,
+builds the Bonito site, and checks that every page uses a static session with
+local serialized state and resolvable local assets. Future WGLMakie examples
+must also provide a deterministic non-WebGL fallback. Makie remains a weak
+dependency of AMAPSim.
 
 ## Legacy reference boundary
 

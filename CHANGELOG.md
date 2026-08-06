@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning].
 - Maintained parameter-unit documentation covering centimetres, source-degree
   to normalized-radian conversion, physiological age, unresolved development
   time and mechanical units, and the current no-Unitful core boundary.
+- Bonito v5 documentation rendering in the isolated docs environment, with
+  pinned developed sibling packages and a CI static-export integrity check.
 
 ### Development status
 
@@ -70,9 +72,10 @@ and this project adheres to [Semantic Versioning].
   standalone OPF 2.0 is supported for embedded materialized geometry, including
   several plants in one native scene. OPS scene bundles and linked multi-file
   OPF packages remain deferred.
-- Documentation currently uses Documenter HTML. Bonito remains isolated from
-  the package and docs environments: the tested Bonito 5.1.1 and HTTP 2.6.1
-  combination resolves but fails during Bonito precompilation.
+- Documentation uses Bonito 5.1.1 through `Bonito.DocumenterBonito()` in the
+  docs environment only. The clean compatibility spike and full docs build use
+  HTTP 2.6.1 with the recorded PlantSimEngine and PlantMeteo `main` revisions;
+  interactive WGLMakie examples and their non-WebGL fallbacks remain pending.
 
 <!-- Links -->
 

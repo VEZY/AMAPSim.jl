@@ -50,11 +50,12 @@ but `read_plant` deliberately rejects their non-native root schema.
 
 ## Documentation renderer
 
-The maintained documentation uses Documenter HTML. Bonito is a candidate
-documentation-only renderer for future interactive plant examples, but it is
-not in AMAPSim's main project or weak dependencies. It will only be added to
-`docs/Project.toml` after it loads in the tested documentation environment and
-both static export and non-WebGL fallbacks are covered in CI. The 2026-08-06
-spike resolves Bonito 5.1.1 with HTTP 2.6.1 but fails during Bonito
-precompilation on its use of the removed `HTTP.Servers.Server.serve_task`
-field, so Documenter HTML remains the working backend.
+The maintained documentation uses `Bonito.DocumenterBonito()` with Documenter
+for Markdown expansion, doctests, cross-references, and API generation. Bonito
+is present only in `docs/Project.toml`, not in AMAPSim's main project, weak
+dependencies, or extension triggers. A clean 2026-08-06 spike resolved Bonito
+5.1.1, Documenter 1.17.0, and HTTP 2.6.1 with the recorded local
+PlantSimEngine and PlantMeteo `main` revisions and completed a minimal static
+build. The docs CI job uses Julia 1.11 and validates local assets and serialized
+static Bonito sessions after the complete build. Interactive WGLMakie plant
+examples and their deterministic non-WebGL fallbacks remain to be added.

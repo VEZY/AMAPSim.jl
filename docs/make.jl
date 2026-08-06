@@ -1,4 +1,5 @@
 using AMAPSim
+using Bonito
 using Documenter
 
 DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive = true)
@@ -63,11 +64,14 @@ makedocs(;
     authors = "Rémi Vezy <VEZY@users.noreply.github.com>",
     repo = "https://github.com/VEZY/AMAPSim.jl/blob/{commit}{path}#{line}",
     sitename = "AMAPSim.jl",
-    format = Documenter.HTML(;
-        canonical = "https://VEZY.github.io/AMAPSim.jl",
-        edit_link = "main",
+    format = Bonito.DocumenterBonito(;
+        repo = "github.com/VEZY/AMAPSim.jl",
+        devbranch = "main",
+        devurl = "dev",
     ),
     pages = list_pages(),
 )
 
-deploydocs(; repo = "github.com/VEZY/AMAPSim.jl")
+if get(ENV, "CI", "false") == "true"
+    deploydocs(; repo = "github.com/VEZY/AMAPSim.jl")
+end

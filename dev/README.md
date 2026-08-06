@@ -3,10 +3,11 @@
 AMAPSim uses separate dependency contracts:
 
 - the package environment contains AMAPSim's direct dependencies;
-- this `dev/` environment adds integration-only packages such as PlantMeteo;
+- this `dev/` environment adds any integration-only packages;
 - `test/` participates in the package workspace and owns test-only dependencies;
 - `test/extensions/` isolates the CairoMakie extension test from core tests;
-- `docs/` isolates Documenter and any future documentation-only renderer.
+- `docs/` isolates Documenter, Bonito, and the developed sibling overrides
+  required to build the current documentation graph.
 
 The selected sibling branches and commits are recorded in
 `dependencies.toml`. By default, the setup script develops existing local
@@ -24,10 +25,12 @@ AMAPSIM_DEV_ROOT=/path/to/checkouts julia --project=. dev/setup.jl
 ```
 
 An individual checkout can be overridden with a variable such as
-`AMAPSIM_PLANTSIMENGINE_PATH`. Use `--core-only` to skip the PlantMeteo
-integration environment. A commit mismatch stops setup until the snapshot is
-reviewed and updated. `AMAPSIM_ALLOW_UNPINNED_DEV=true` is reserved for an
-intentional local experiment and must not be used as CI or release evidence.
+`AMAPSIM_PLANTSIMENGINE_PATH`. Use `--core-only` to skip the separate
+integration environment. PlantMeteo is part of the core developed set because
+the selected PlantSimEngine revision depends on it directly. A commit mismatch
+stops setup until the snapshot is reviewed and updated.
+`AMAPSIM_ALLOW_UNPINNED_DEV=true` is reserved for an intentional local
+experiment and must not be used as CI or release evidence.
 
 Clean CI runners opt into provisioning only absent checkouts at the recorded
 branch and commit:
@@ -44,13 +47,16 @@ Codex-driven Julia sessions are started through Kaimon. The shell commands
 above document the ordinary human setup path and are not a workaround for the
 Kaimon workflow.
 
-Build the documentation from its independent environment:
+Develop the pinned package revisions into the independent documentation
+environment, build the Bonito site, and verify its static export:
 
 ```sh
-julia --project=docs -e 'using Pkg; Pkg.instantiate(); include("docs/make.jl")'
+julia --project=. dev/setup.jl --core-only --docs
+julia --project=docs docs/make.jl
+julia --project=docs docs/check_static_export.jl
 ```
 
-The current backend is Documenter HTML. Bonito remains a documentation-only
-candidate and is not installed while its HTTP 2 requirement conflicts with the
-tested PlantSimEngine and PlantMeteo development branches. It must never become
-an AMAPSim runtime dependency.
+Bonito is a documentation-only dependency. It must never become an AMAPSim
+runtime dependency. The setup uses `Pkg.develop` for PlantSimEngine,
+PlantMeteo `main`, PlantGeom, and MultiScaleTreeGraph so a clean docs resolver
+does not silently substitute older registered revisions.

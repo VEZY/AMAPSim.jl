@@ -2,9 +2,10 @@ using Pkg
 using TOML
 
 const PACKAGE_ROOT = normpath(joinpath(@__DIR__, ".."))
+const DOCS_ROOT = joinpath(PACKAGE_ROOT, "docs")
 const SNAPSHOT_PATH = joinpath(@__DIR__, "dependencies.toml")
 const DEFAULT_DEV_ROOT = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const SETUP_FLAGS = Set(("--clone-missing", "--core-only"))
+const SETUP_FLAGS = Set(("--clone-missing", "--core-only", "--docs"))
 
 function package_path(name::String, metadata::Dict{String,Any}, dev_root::String)
     variable = "AMAPSIM_" * uppercase(name) * "_PATH"
@@ -63,7 +64,11 @@ function provision_checkout(
     return validate_checkout(name, metadata, path)
 end
 
-function develop_environment(project::String, packages::Vector{Pair{String,String}})
+function develop_environment(
+    project::String,
+    packages::Vector{Pair{String,String}};
+    transitive::Vector{String}=String[],
+)
     Pkg.activate(project)
     cd(project) do
         specs = [
@@ -71,6 +76,7 @@ function develop_environment(project::String, packages::Vector{Pair{String,Strin
             for (name, path) in packages
         ]
         Pkg.develop(specs)
+        foreach(Pkg.rm, transitive)
         Pkg.resolve()
     end
     return nothing
@@ -94,7 +100,11 @@ function main(args=ARGS)
     end
 
     core = filter(pair -> snapshot["packages"][first(pair)]["environment"] == "core", selected)
-    develop_environment(PACKAGE_ROOT, core)
+    develop_environment(PACKAGE_ROOT, core; transitive=["PlantMeteo"])
+
+    if "--docs" in args
+        develop_environment(DOCS_ROOT, ["AMAPSim" => PACKAGE_ROOT; core])
+    end
 
     if "--core-only" ∉ args
         integration = filter(

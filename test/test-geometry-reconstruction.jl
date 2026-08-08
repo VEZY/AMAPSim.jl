@@ -1,4 +1,6 @@
-@testitem "PlantGeom reconstruction preserves AMAPSim topology and placement" begin
+@testitem "PlantGeom reconstruction preserves AMAPSim topology and placement" setup=[
+    BotanicalArchitectureFixtures,
+] begin
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantGeom
@@ -25,6 +27,18 @@
     @test norm(tip - base) ≈ 2.0 atol=1.0e-12
     @test collect(tip - base) ≈ [0.0, 0.0, 2.0] atol=1.0e-12
 
+    parameterized =
+        build_initial_topology(BotanicalArchitectureFixtures.parameters())
+    @test parameterized.internode[:RuntimeScaffold] === true
+    @test build_geometry!(parameterized) === parameterized
+    @test !haskey(node_attributes(parameterized.internode), :geometry)
+    @test isempty(geometry_table(parameterized))
+
+    # Columnar MTGs materialize an optional projection column as `nothing` on
+    # active axes when another axis in the same scene has projection metadata.
+    topology.axis[:ProjectedTheoreticalTestCount] = nothing
+    @test build_geometry!(topology) === topology
+
     mesh = PlantGeom.refmesh_to_mesh(topology.internode)
     @test PlantGeom.nvertices(mesh) > 0
     @test PlantGeom.nelements(mesh) > 0
@@ -41,6 +55,374 @@
         :SympodialDirectionSign,
         nothing,
     ) === nothing
+end
+
+@testitem "Insertion modes two and five use and persist source plagiotropic frames" setup=[BotanicalArchitectureFixtures] begin
+    using LinearAlgebra: norm
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using StableRNGs: StableRNG
+
+    direction(node) = let geometry = node[:geometry]
+        base = geometry.transformation(first(geometry.path))
+        tip = geometry.transformation(last(geometry.path))
+        (tip - base) / norm(tip - base)
+    end
+    secondary_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_secondary = typeof(local_base)(
+            local_base[1],
+            local_base[2] + 1,
+            local_base[3],
+        )
+        base = geometry.transformation(local_base)
+        secondary = geometry.transformation(local_secondary) - base
+        secondary / norm(secondary)
+    end
+    normal_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_normal = typeof(local_base)(
+            local_base[1],
+            local_base[2],
+            local_base[3] + 1,
+        )
+        base = geometry.transformation(local_base)
+        normal = geometry.transformation(local_normal) - base
+        normal / norm(normal)
+    end
+    frame(node) = hcat(
+        collect(direction(node)),
+        collect(secondary_direction(node)),
+        collect(normal_direction(node)),
+    )
+    function owning_axis(node)
+        current = parent(node)
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
+    end
+    function plagiotropic_case(mode, model_seed)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            maximum_test_count=2.0,
+            preformed_count=2.0,
+            maximum_growth_units=2.0,
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=1.0,
+            immediate_branched_state_probability=0.0,
+            maximum_branching_order=1.0,
+            phyllotaxy_angle=0.6,
+            initial_organ_insertion_angle=0.8,
+            insertion_type=Float64(mode),
+            geometric_randomness_ratio=0.4,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=0.5,
+            parameters,
+            seed=model_seed,
+        )
+        run!(model; outputs=:none)
+        run!(model; outputs=:none)
+        branch_axis = only(filter(traverse(topology.scene, identity)) do node
+            symbol(node) == :Axis && node !== topology.axis
+        end)
+        branch_internode = only(filter(traverse(branch_axis, identity)) do node
+            symbol(node) == :Internode
+        end)
+        bearer_index = branch_axis[:BearerAxisInternodeIndex]
+        bearer_internode = only(filter(traverse(topology.axis, identity)) do node
+            symbol(node) == :Internode || return false
+            owning_axis(node) === topology.axis || return false
+            get(node_attributes(parent(node)), :AxisInternodeIndex, nothing) ==
+                bearer_index
+        end)
+        return (;
+            parameters,
+            topology,
+            branch_axis,
+            branch_internode,
+            bearer_internode,
+            bearer_index,
+        )
+    end
+
+    mode2 = plagiotropic_case(2, 766)
+    mode2_insertion = mode2.branch_internode[:YInsertionAngle]
+    mode2_phyllotaxy = mode2.branch_internode[:Phyllotaxy]
+    mode2_seed = 816
+    mode2_rng = StableRNG(mode2_seed)
+    mode2_draw = last(rand(mode2_rng, 4))
+    mode2_randomized = randomized_insertion_angles(
+        mode2_insertion,
+        mode2_phyllotaxy,
+        0.4,
+        mode2_draw,
+    )
+    mode2_realized_phyllotaxy = plagiotropic_phyllotaxy(
+        mode2_phyllotaxy,
+        1,
+        mode2.bearer_index - 1,
+        0.4,
+        mode2_draw,
+    )
+    build_geometry!(
+        mode2.topology;
+        parameters=mode2.parameters,
+        rng=StableRNG(mode2_seed),
+    )
+    expected_mode2_frame = plagiotropic_insertion_frame(
+        frame(mode2.bearer_internode),
+        mode2_randomized.insertion_angle,
+        mode2_realized_phyllotaxy,
+    )
+    realized_mode2_frame = frame(mode2.branch_internode)
+
+    @test mode2.branch_axis[:GeometryRandomDraw] ≈ mode2_draw
+    @test mode2.branch_internode[:GeometryInsertionAngle] ≈
+          mode2_randomized.insertion_angle
+    @test mode2.branch_internode[:GeometryPhyllotaxy] ≈
+          mode2_realized_phyllotaxy
+    @test mode2.branch_internode[:GeometryInsertionMode] == 2
+    @test mode2.branch_internode[:GeometryPlagiotropy] === true
+    @test realized_mode2_frame ≈ expected_mode2_frame atol=1.0e-12
+    build_geometry!(mode2.topology)
+    @test frame(mode2.branch_internode) ≈ realized_mode2_frame atol=1.0e-12
+
+    nested_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=2.0,
+        phyllotaxy_angle=0.6,
+        initial_organ_insertion_angle=0.8,
+        insertion_type=2.0,
+        geometric_randomness_ratio=0.4,
+    )
+    nested_topology = build_initial_topology(nested_parameters)
+    nested_model = build_model(
+        nested_topology;
+        development_increment=0.5,
+        parameters=nested_parameters,
+        seed=768,
+    )
+    for _ in 1:3
+        run!(nested_model; outputs=:none)
+    end
+    nested_axes = sort!(filter(traverse(nested_topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :Order, nothing) == 2
+    end; by=node_id)
+    @test !isempty(nested_axes)
+    nested_axis = first(nested_axes)
+    nested_internode = first(sort!(filter(traverse(nested_axis, identity)) do node
+        symbol(node) == :Internode && owning_axis(node) === nested_axis
+    end; by=node_id))
+    nested_base_insertion = nested_internode[:YInsertionAngle]
+    nested_base_phyllotaxy = nested_internode[:Phyllotaxy]
+    nested_bearer_axis = only(filter(traverse(nested_topology.scene, identity)) do node
+        symbol(node) == :Axis && node_id(node) == nested_axis[:BearerAxisID]
+    end)
+    nested_bearer_index = nested_axis[:BearerAxisInternodeIndex]
+    nested_bearer_internode = only(filter(traverse(nested_bearer_axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === nested_bearer_axis || return false
+        get(node_attributes(parent(node)), :AxisInternodeIndex, nothing) ==
+            nested_bearer_index
+    end)
+    build_geometry!(
+        nested_topology;
+        parameters=nested_parameters,
+        rng=StableRNG(818),
+    )
+    nested_draw = nested_axis[:GeometryRandomDraw]
+    nested_randomized = randomized_insertion_angles(
+        nested_base_insertion,
+        nested_base_phyllotaxy,
+        0.4,
+        nested_draw,
+    )
+    nested_phyllotaxy = plagiotropic_phyllotaxy(
+        nested_base_phyllotaxy,
+        2,
+        nested_bearer_index - 1,
+        0.4,
+        nested_draw,
+    )
+    @test nested_internode[:GeometryInsertionAngle] ≈
+          nested_randomized.insertion_angle
+    @test nested_internode[:GeometryPhyllotaxy] ≈ nested_phyllotaxy
+    @test frame(nested_internode) ≈ plagiotropic_insertion_frame(
+        frame(nested_bearer_internode),
+        nested_randomized.insertion_angle,
+        nested_phyllotaxy,
+    ) atol=1.0e-12
+
+    mode5 = plagiotropic_case(5, 767)
+    # Tilt the root frame so mode 5's nonlinear phyllotaxy compression is
+    # observable rather than the vertical-bearer identity case.
+    mode5_root_internode = first(filter(traverse(mode5.topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === mode5.topology.axis || return false
+        get(node_attributes(node), :RuntimeScaffold, false) !== true
+    end)
+    mode5_root_internode[:YInsertionAngle] = π / 3
+    mode5_insertion = mode5.branch_internode[:YInsertionAngle]
+    mode5_phyllotaxy = mode5.branch_internode[:Phyllotaxy]
+    mode5_seed = 817
+    mode5_rng = StableRNG(mode5_seed)
+    mode5_draw = last(rand(mode5_rng, 4))
+    mode5_randomized = randomized_insertion_angles(
+        mode5_insertion,
+        mode5_phyllotaxy,
+        0.4,
+        mode5_draw,
+    )
+    build_geometry!(
+        mode5.topology;
+        parameters=mode5.parameters,
+        rng=StableRNG(mode5_seed),
+    )
+    mode5_bearer_frame = frame(mode5.bearer_internode)
+    @test abs(mode5_bearer_frame[3, 1]) < 0.999
+    mode5_realized_phyllotaxy = pseudo_plagiotropic_phyllotaxy(
+        mode5_randomized.phyllotaxy,
+        mode5_bearer_frame[3, 1],
+    )
+    expected_mode5_frame = pseudo_plagiotropic_insertion_frame(
+        mode5_bearer_frame,
+        mode5_randomized.insertion_angle,
+        mode5_realized_phyllotaxy,
+    )
+    realized_mode5_frame = frame(mode5.branch_internode)
+
+    @test mode5.branch_axis[:GeometryRandomDraw] ≈ mode5_draw
+    @test mode5.branch_internode[:GeometryInsertionAngle] ≈
+          mode5_randomized.insertion_angle
+    @test mode5.branch_internode[:GeometryPhyllotaxy] ≈
+          mode5_realized_phyllotaxy
+    @test mode5.branch_internode[:GeometryPhyllotaxy] !=
+          mode5_randomized.phyllotaxy
+    @test mode5.branch_internode[:GeometryInsertionMode] == 5
+    @test mode5.branch_internode[:GeometryPlagiotropy] === false
+    @test realized_mode5_frame ≈ expected_mode5_frame atol=1.0e-12
+    build_geometry!(mode5.topology)
+    @test frame(mode5.branch_internode) ≈ realized_mode5_frame atol=1.0e-12
+    @test mode5.branch_internode[:GeometryPhyllotaxy] ≈
+          mode5_realized_phyllotaxy
+end
+
+@testitem "Imported ended axes synthesize explicit projection metadata" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        initial_organ_length=10.0,
+        length_variation_ratio=2.0,
+        length_variation_zone=1.0,
+        length_variation_lag=0.0,
+        initial_organ_diameter=2.0,
+        diameter_variation_ratio=1.0,
+        diameter_variation_zone=1.0,
+        diameter_variation_lag=0.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=731,
+    )
+    run!(model; outputs=:none)
+    @test topology.axis[:State] == "ended"
+
+    mktempdir() do directory
+        path = joinpath(directory, "imported.mtg")
+        write_plant(path, topology)
+        imported = read_plant(path)
+        imported_plant = only(filter(traverse(imported, identity)) do node
+            symbol(node) == :Plant
+        end)
+        @test !haskey(node_attributes(imported_plant), :plantsimengine_status)
+        imported_axis = only(filter(traverse(imported, identity)) do node
+            symbol(node) == :Axis
+        end)
+        @test imported_axis[:PhysiologicalAge] isa Float64
+        signature = topology_signature(imported)
+        for name in (
+            :TheoreticalGrowthUnitTestCount,
+            :TheoreticalGrowthUnitEndTime,
+            :TheoreticalGrowthUnitDuration,
+            :ProjectedTheoreticalTestCount,
+        )
+            pop!(node_attributes(imported_axis), name, nothing)
+        end
+        simulated_internodes = sort!(filter(traverse(imported_axis, identity)) do node
+            symbol(node) == :Internode || return false
+            get(node_attributes(parent(node)), :AxisTestIndex, nothing) isa Integer
+        end; by=node -> parent(node)[:AxisTestIndex])
+
+        @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [1, 0]
+        @test synthesize_projection_metadata!(
+            imported_axis,
+            parameters;
+            growth_unit_test_count=2,
+            growth_unit_end_time=1.0,
+            growth_unit_duration=1.0,
+            output_time=2.0,
+        ) === imported_axis
+        @test topology_signature(imported) == signature
+        @test imported_axis[:TheoreticalGrowthUnitTestCount] == 2
+        @test imported_axis[:TheoreticalGrowthUnitEndTime] == 1.0
+        @test imported_axis[:TheoreticalGrowthUnitDuration] == 1.0
+        @test imported_axis[:ProjectedTheoreticalTestCount] == 4
+        @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [3, 2]
+        @test getindex.(simulated_internodes, :Length) == [20.0, 20.0]
+
+        @test build_geometry!(imported; parameters) === imported
+        @test all(PlantGeom.has_geometry, simulated_internodes)
+
+        first_test_site = parent(first(simulated_internodes))
+        first_test_index = first_test_site[:AxisTestIndex]
+        first_test_site[:AxisTestIndex] = 2
+        @test_throws ArgumentError synthesize_projection_metadata!(
+            imported_axis,
+            parameters;
+            growth_unit_test_count=2,
+            growth_unit_end_time=1.0,
+            growth_unit_duration=1.0,
+            output_time=2.0,
+        )
+        first_test_site[:AxisTestIndex] = first_test_index
+    end
+
+    active = build_initial_topology(parameters)
+    @test_throws ArgumentError synthesize_projection_metadata!(
+        active.axis,
+        parameters;
+        growth_unit_test_count=2,
+        growth_unit_end_time=1.0,
+        growth_unit_duration=1.0,
+        output_time=2.0,
+    )
+    @test !haskey(node_attributes(active.axis), :ProjectedTheoreticalTestCount)
+    @test_throws ArgumentError synthesize_projection_metadata!(
+        active.plant,
+        parameters;
+        growth_unit_test_count=2,
+        growth_unit_end_time=1.0,
+        growth_unit_duration=1.0,
+        output_time=2.0,
+    )
 end
 
 @testitem "Insertion mode eight uses and persists an explicit light direction" setup=[BotanicalArchitectureFixtures] begin
@@ -212,20 +594,23 @@ end
         seed=730,
     )
     run!(model; outputs=:none)
-    topology.internode[:YInsertionAngle] = pi / 2
     signature = topology_signature(topology.scene)
-
-    build_geometry!(topology; parameters)
-    @test topology_signature(topology.scene) == signature
     internodes = sort!(filter(traverse(topology.axis, identity)) do node
-        symbol(node) == :Internode && owning_axis(node) === topology.axis
+        symbol(node) == :Internode &&
+            owning_axis(node) === topology.axis &&
+            get(node_attributes(node), :RuntimeScaffold, false) !== true
     end; by=node -> begin
         axis_index = get(node_attributes(parent(node)), :AxisInternodeIndex, nothing)
         axis_index isa Integer ? Int(axis_index) : 0
     end)
-    @test length(internodes) == 4
-    @test get(node_attributes(first(internodes)), :GravityBendingAngle, nothing) ===
-          nothing
+    @test length(internodes) == 3
+    first(internodes)[:YInsertionAngle] = pi / 2
+
+    build_geometry!(topology; parameters)
+    @test topology_signature(topology.scene) == signature
+    scaffold_geometry = get(node_attributes(topology.internode), :geometry, nothing)
+    @test scaffold_geometry === nothing || ismissing(scaffold_geometry)
+    @test get(node_attributes(first(internodes)), :GravityBendingAngle, nothing) === nothing
 
     geometry = parameters.axis.geometry
     expected_directions = [collect(direction(first(internodes)))]
@@ -242,7 +627,7 @@ end
         valueat(geometry.straightening_zone, 0.0),
     ))
     expected_angles = Float64[]
-    for position in 1:3
+    for position in 1:2
         previous_direction = last(expected_directions)
         ordinary = axis_bending_increment(
             profile,
@@ -257,7 +642,7 @@ end
             straightening[],
             ordinary,
             previous_direction[3],
-            3 - position,
+            2 - position,
             valueat(geometry.straightening_angle, 0.0),
             valueat(geometry.straightening_zone, 0.0),
         )
@@ -301,7 +686,7 @@ end
     parameters = BotanicalArchitectureFixtures.parameters(
         organ_bending_angle=30.0,
     )
-    topology = build_initial_topology(parameters)
+    topology = build_initial_topology(parameters; runtime_scaffold=false)
     topology.axis[:Nature] = 2
     topology.internode[:YInsertionAngle] = pi / 2
     build_geometry!(topology)
@@ -500,6 +885,12 @@ end
     branch_internode = only(filter(traverse(branch_axis, identity)) do node
         symbol(node) == :Internode
     end)
+    bearer_index = branch_axis[:BearerAxisInternodeIndex]
+    bearer_internode = only(filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === topology.axis || return false
+        get(node_attributes(parent(node)), :AxisInternodeIndex, nothing) == bearer_index
+    end)
     base_insertion = branch_internode[:YInsertionAngle]
     base_phyllotaxy = branch_internode[:Phyllotaxy]
     signature = topology_signature(topology.scene)
@@ -521,17 +912,26 @@ end
     @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     @test branch_internode[:GeometryInsertionMode] == 1
     @test branch_internode[:GeometryPlagiotropy] === false
-    randomized_direction = collect(direction(branch_internode))
+    randomized_frame = frame(branch_internode)
+    expected_bearer_frame = AMAPSim._normal_axis_bearer_frame(
+        frame(bearer_internode),
+        get(node_attributes(bearer_internode), :GravityBendingAngle, nothing) !== nothing,
+    )
+    @test randomized_frame ≈ normal_axis_insertion_frame(
+        expected_bearer_frame,
+        expected.insertion_angle,
+        expected.phyllotaxy,
+    ) atol=1.0e-12
 
     build_geometry!(topology)
-    @test collect(direction(branch_internode)) ≈ randomized_direction atol=1.0e-12
+    @test frame(branch_internode) ≈ randomized_frame atol=1.0e-12
     @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
     @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     build_geometry!(topology; parameters, rng=StableRNG(seed + 1))
     @test branch_axis[:GeometryRandomDraw] ≈ expected_draw
     @test branch_internode[:GeometryInsertionAngle] ≈ expected.insertion_angle
     @test branch_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
-    @test collect(direction(branch_internode)) ≈ randomized_direction atol=1.0e-12
+    @test frame(branch_internode) ≈ randomized_frame atol=1.0e-12
 
     straight_parameters = BotanicalArchitectureFixtures.parameters(
         maximum_test_count=2.0,
@@ -617,6 +1017,13 @@ end
     plagiotropic_internode = only(filter(traverse(plagiotropic_axis, identity)) do node
         symbol(node) == :Internode
     end)
+    plagiotropic_bearer_index = plagiotropic_axis[:BearerAxisInternodeIndex]
+    plagiotropic_bearer = only(filter(traverse(plagiotropic_topology.axis, identity)) do node
+        symbol(node) == :Internode || return false
+        owning_axis(node) === plagiotropic_topology.axis || return false
+        get(node_attributes(parent(node)), :AxisInternodeIndex, nothing) ==
+            plagiotropic_bearer_index
+    end)
     build_geometry!(
         plagiotropic_topology;
         parameters=plagiotropic_parameters,
@@ -624,6 +1031,7 @@ end
     )
     plagiotropic_direction = collect(direction(plagiotropic_internode))
     plagiotropic_secondary = collect(secondary_direction(plagiotropic_internode))
+    plagiotropic_frame = frame(plagiotropic_internode)
     up = [0.0, 0.0, 1.0]
     expected_secondary = up - dot(up, plagiotropic_direction) * plagiotropic_direction
     expected_secondary /= norm(expected_secondary)
@@ -633,13 +1041,24 @@ end
     @test plagiotropic_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     @test plagiotropic_internode[:GeometryInsertionMode] == 6
     @test plagiotropic_internode[:GeometryPlagiotropy] === true
-    @test plagiotropic_direction ≈ randomized_direction atol=1.0e-12
+    expected_plagiotropic_bearer = AMAPSim._normal_axis_bearer_frame(
+        frame(plagiotropic_bearer),
+        get(
+            node_attributes(plagiotropic_bearer),
+            :GravityBendingAngle,
+            nothing,
+        ) !== nothing,
+    )
+    @test frame(plagiotropic_internode) ≈ secondary_up_insertion_frame(
+        expected_plagiotropic_bearer,
+        expected.insertion_angle,
+        expected.phyllotaxy,
+    ) atol=1.0e-12
+    @test plagiotropic_direction ≈ randomized_frame[:, 1] atol=1.0e-12
     @test plagiotropic_secondary ≈ expected_secondary atol=1.0e-12
 
     build_geometry!(plagiotropic_topology)
-    @test collect(direction(plagiotropic_internode)) ≈ plagiotropic_direction atol=1.0e-12
-    @test collect(secondary_direction(plagiotropic_internode)) ≈
-          plagiotropic_secondary atol=1.0e-12
+    @test frame(plagiotropic_internode) ≈ plagiotropic_frame atol=1.0e-12
 
     absolute_parameters = BotanicalArchitectureFixtures.parameters(
         maximum_test_count=2.0,
@@ -758,7 +1177,7 @@ end
         axillary_probability=1.0,
         immediate_branched_state_probability=0.0,
         maximum_branching_order=1.0,
-        insertion_type=2.0,
+        insertion_type=9.0,
         geometric_randomness_ratio=0.4,
     )
     @test_throws ArgumentError build_geometry!(

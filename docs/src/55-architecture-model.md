@@ -13,9 +13,9 @@ When a parameter set is supplied, the status also owns an independent random
 stream, a registry of [`ApicalBudState`](@ref) values, and an event trace. No
 mutable botanical state is stored in the model object itself.
 
-The increment is required because its physical meaning and its future mapping
-to calendar or thermal time remain unresolved. [`build_model`](@ref) therefore
-does not silently select a duration:
+The increment is required because it explicitly advances AMAPSim's legacy
+virtual developmental coordinate. [`build_model`](@ref) does not silently
+select a calendar or thermal duration:
 
 ```@example architecture-model
 using AMAPSim
@@ -25,6 +25,22 @@ model = build_model(topology; development_increment=0.25)
 
 (model_type=typeof(model), nodes=length(topology_signature(topology.scene)))
 ```
+
+Use [`advance_by!`](@ref) and [`advance_to!`](@ref) for validated one-execution
+advancement. The latter is also the boundary used by [`generate_plant`](@ref):
+
+```@example architecture-model
+using PlantSimEngine
+
+simulation = advance_by!(model, 0.5)
+advance_to!(simulation, 1.25)
+
+only(model_objects(model; scale=:Plant)).status.development_time
+```
+
+These values are developmental horizons, not physical-time quantities. A
+coupled producer may map weather or another driver to
+`development_increment`; that model owns the mapping and its unit.
 
 ## Botanical initialization and apical events
 
@@ -150,6 +166,42 @@ event using `(time, legacy priority, plant node ID, local sequence)` and records
 a normalized coordination trace on the scene status. Thus each plant retains
 its own RNG and event identities while cross-plant observers see one globally
 chronological order.
+
+When a cross-plant model must observe or modify the scene between those events,
+declare it as both an ordinary application and an explicit coordinator-owned
+hard call:
+
+```julia
+modifier = ModelSpec(
+    cross_plant_modifier;
+    name=:cross_plant_modifier,
+    on=One(scale=:Scene),
+)
+coupled_model = build_model(
+    [topology, second];
+    development_increment=0.25,
+    applications=modifier,
+    coordinate_plants=true,
+    after_event_calls=(
+        modify_scene=One(scale=:Scene, application=:cross_plant_modifier),
+    ),
+)
+```
+
+Each target named in `after_event_calls` is manual-call-only in the compiled
+PlantSimEngine schedule. The coordinator invokes the targets in declaration
+order after an event has updated its plant and the scene coordination trace,
+then selects the next global event. The declared call names and their order are
+fixed by the coordinator model, but a target may schedule a new plant event at
+the current or a later developmental time. Scheduling before the most recently
+processed global time is rejected before that event mutates the scene.
+
+Ordinarily scheduled applications still observe architecture only at their
+outer PlantSimEngine application boundary. `after_event_calls` is the explicit
+exception for event-resolution coupling; it requires `coordinate_plants=true`
+and a named tuple of PlantSimEngine call selectors. The scene status records
+`after_event_call_count` in addition to `coordinated_events` and the exact
+coordination trace.
 
 The increment may also be a function of the plant node. Additional
 PlantSimEngine applications passed to `build_model` can produce the same

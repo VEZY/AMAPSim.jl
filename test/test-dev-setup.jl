@@ -4,6 +4,9 @@
     include(joinpath(pkgdir(AMAPSim), "dev", "setup.jl"))
     end
 
+    @test "--app" in AMAPSimDevSetup.SETUP_FLAGS
+    @test AMAPSimDevSetup.APP_ROOT == joinpath(pkgdir(AMAPSim), "app")
+
     mktempdir() do directory
         source = joinpath(directory, "FixturePackage-source")
         mkpath(source)
@@ -20,7 +23,9 @@
         run(`git -C $source config user.email "tests@example.invalid"`)
         run(`git -C $source add Project.toml`)
         run(`git -C $source commit -m initial`)
-        commit = readchomp(`git -C $source rev-parse HEAD`)
+        commit = AMAPSimDevSetup._readchomp_command(
+            `git -C $source rev-parse HEAD`,
+        )
         metadata = Dict{String,Any}(
             "uuid" => "9efb75d2-a5fb-48bc-a8f2-d6cd80a05632",
             "url" => source,
@@ -42,8 +47,12 @@
             target;
             clone_missing=true,
         ) == target
-        @test readchomp(`git -C $target rev-parse HEAD`) == commit
-        @test readchomp(`git -C $target rev-parse --abbrev-ref HEAD`) == "HEAD"
+        @test AMAPSimDevSetup._readchomp_command(
+            `git -C $target rev-parse HEAD`,
+        ) == commit
+        @test AMAPSimDevSetup._readchomp_command(
+            `git -C $target rev-parse --abbrev-ref HEAD`,
+        ) == "HEAD"
 
         @test_throws ErrorException AMAPSimDevSetup.clone_checkout(
             "FixturePackage",

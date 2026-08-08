@@ -25,9 +25,11 @@
 
     PlantSimEngine.@process "amapsim_lifecycle_probe" verbose = false
     PlantSimEngine.@process "amapsim_lifecycle_observer" verbose = false
+    PlantSimEngine.@process "amapsim_after_event_observer" verbose = false
 
     struct LifecycleProbe <: AbstractAmapsim_Lifecycle_ProbeModel end
     struct LifecycleObserver <: AbstractAmapsim_Lifecycle_ObserverModel end
+    struct AfterEventObserver <: AbstractAmapsim_After_Event_ObserverModel end
 
     PlantSimEngine.inputs_(::LifecycleProbe) = NamedTuple()
     PlantSimEngine.outputs_(::LifecycleProbe) = (lifecycle_epoch=0,)
@@ -75,6 +77,20 @@
         context=nothing,
     )
         status.observation_count += status.lifecycle_epoch
+        return nothing
+    end
+
+    PlantSimEngine.inputs_(::AfterEventObserver) = NamedTuple()
+    PlantSimEngine.outputs_(::AfterEventObserver) = (after_event_observations=0,)
+
+    function PlantSimEngine.run!(
+        ::AfterEventObserver,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.after_event_observations += 1
         return nothing
     end
 end
@@ -553,6 +569,86 @@ end
     @test all(object.status.development_time == 1.0 for object in plants)
 end
 
+@testitem "ArchitectureCoordinator hard-calls observers after every event" setup=[ArchitectureModelFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    first_plant = build_initial_topology(plant_index=1)
+    second_plant = add_initial_plant!(first_plant.scene; plant_index=2)
+    observer = ModelSpec(
+        ArchitectureModelFixtures.AfterEventObserver();
+        name=:after_event_observer,
+        on=One(scale=:Scene),
+    )
+    calls = (
+        observe_scene=One(
+            scale=:Scene,
+            application=:after_event_observer,
+        ),
+    )
+    model = build_model(
+        [first_plant, second_plant];
+        development_increment=1.0,
+        applications=observer,
+        coordinate_plants=true,
+        after_event_calls=calls,
+    )
+    plants = model_objects(model; scale=:Plant)
+    by_index = Dict(index(object.status.node) => object for object in plants)
+    schedule_event!(
+        by_index[1].status.event_queue,
+        node_id(first_plant.bud),
+        0.8,
+        :noop,
+    )
+    schedule_event!(
+        by_index[2].status.event_queue,
+        node_id(second_plant.bud),
+        0.2,
+        :noop,
+    )
+
+    compiled = Advanced.refresh_bindings!(model)
+    call = only(Diagnostics.explain_calls(compiled))
+    @test call.call == :observe_scene
+    @test call.callee_application_ids == [:after_event_observer]
+    schedule = Dict(
+        row.application_id => row for row in Diagnostics.explain_schedule(compiled)
+    )
+    @test schedule[:after_event_observer].manual_call_only
+    @test !schedule[:architecture_development].manual_call_only
+
+    run!(model; outputs=:none)
+    scene_status = only(model_objects(model; scale=:Scene)).status
+    @test scene_status.coordinated_events == 2
+    @test scene_status.after_event_call_count == 2
+    @test scene_status.after_event_observations == 2
+
+    schedule_event!(
+        by_index[1].status.event_queue,
+        node_id(first_plant.bud),
+        0.1,
+        :noop,
+    )
+    @test_throws ArgumentError run!(model; outputs=:none)
+    @test scene_status.coordinated_events == 2
+
+    @test_throws ArgumentError build_model(
+        first_plant;
+        development_increment=1.0,
+        applications=observer,
+        after_event_calls=calls,
+    )
+    @test_throws ArgumentError build_model(
+        first_plant;
+        development_increment=1.0,
+        coordinate_plants=true,
+        after_event_calls=(:observe_scene,),
+    )
+    @test_throws ArgumentError ArchitectureCoordinator{Float64}((:same, :same))
+    @test_throws ArgumentError ArchitectureCoordinator{Float64}(("not-a-symbol",))
+end
+
 @testitem "ArchitectureCoordinator can follow a same-step increment producer" setup=[ArchitectureModelFixtures] begin
     using PlantSimEngine
 
@@ -857,6 +953,31 @@ end
     ) == initial_test_sites
 end
 
+@testitem "Early cycle completion preserves the growth-unit time horizon" setup=[BotanicalArchitectureFixtures] begin
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=4.0,
+        preformed_count=1.0,
+        initial_polycyclism_probability=0.0,
+        maximum_growth_units=2.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=29,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 2
+    @test last(plant.status.event_trace).growth_unit_ended === true
+    @test peek_event(plant.status.event_queue).time ≈ 1.5
+end
+
 @testitem "Immediate Markov branching creates and schedules a whorl" setup=[BotanicalArchitectureFixtures] begin
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -1087,7 +1208,7 @@ end
     topology = build_initial_topology(parameters)
     model = build_model(
         topology;
-        development_increment=1.0,
+        development_increment=1.5,
         parameters=parameters,
         seed=71,
     )
@@ -1185,7 +1306,7 @@ end
     topology = build_initial_topology(parameters)
     model = build_model(
         topology;
-        development_increment=1.0,
+        development_increment=1.5,
         parameters=parameters,
         seed=73,
     )
@@ -1559,6 +1680,142 @@ end
     ))
     @test pruning_event.bud_id == parent_bud_id
     @test pruning_event.time ≈ 10000.000002
+end
+
+@testitem "Delayed branches start at the theoretical growth-unit end" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=5.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=0.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        delayed_state_1_stay_probability=1.0,
+        delayed_state_1_to_0_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=83,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :time) == [0.2, 0.4]
+    @test topology.axis[:TheoreticalGrowthUnitEndTime] == 1.0
+
+    branch_axes = filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "delayed_type_1"
+    end
+    @test length(branch_axes) == 2
+    @test getindex.(branch_axes, :BirthTime) == [1.0, 1.0]
+
+    child_events = sort!(filter(
+        event -> event.process == :initial_dormancy,
+        collect(values(plant.status.event_queue.events)),
+    ); by=event_priority)
+    @test getfield.(child_events, :time) == [1.2, 1.2]
+end
+
+@testitem "Lateral productions keep independent site occupancy" setup=[BotanicalArchitectureFixtures] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=0.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        delayed_state_1_stay_probability=1.0,
+        delayed_state_1_to_0_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    immediate_parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=2.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        immediate_branched_state_probability=1.0,
+        immediate_initial_rhythm=100.0,
+        delayed_initial_state_0_probability=1.0,
+        delayed_initial_state_1_probability=0.0,
+    )
+    push!(
+        parameters.lateral_productions,
+        only(immediate_parameters.lateral_productions),
+    )
+
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=81,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :immediate_branch_count) == [1, 1]
+    @test getfield.(parent_trace, :delayed_branch_count) == [0, 2]
+
+    parent_axis_id = node_id(topology.axis)
+    branches = filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BearerAxisID, nothing) == parent_axis_id
+    end
+    @test length(branches) == 4
+    @test count(node -> node[:LateralProductionIndex] == 1, branches) == 2
+    @test count(node -> node[:LateralProductionIndex] == 2, branches) == 2
+    simple_immediate_axes = filter(node -> node[:Nature] == 2, branches)
+    @test length(simple_immediate_axes) == 2
+    @test all(axis -> !AMAPSim._axis_allows_lateral_branching(axis), simple_immediate_axes)
+    simple_child_counts = map(simple_immediate_axes) do axis
+        count(traverse(topology.scene, identity)) do node
+            symbol(node) == :Axis || return false
+            get(node_attributes(node), :BearerAxisID, nothing) == node_id(axis)
+        end
+    end
+    @test simple_child_counts == [0, 0]
+
+    bearer_sites = unique(parent.(branches))
+    @test length(bearer_sites) == 2
+    for site in bearer_sites
+        site_axes = filter(
+            child -> symbol(child) == :Axis,
+            children(site),
+        )
+        @test sort(getindex.(site_axes, :LateralProductionIndex)) == [1, 2]
+    end
 end
 
 @testitem "Delayed semi-Markov residence spans a completed growth-unit scan" setup=[BotanicalArchitectureFixtures] begin
@@ -2017,7 +2274,7 @@ end
     @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
     @test count(node -> symbol(node) == :Zone, nodes) == 2
     @test count(node -> symbol(node) == :TestSite, nodes) == 1
-    @test peek_event(plant.status.event_queue).time == 1.0
+    @test peek_event(plant.status.event_queue).time == 2.0
 end
 
 @testitem "Coordinated botanical growth keeps plant state private" setup=[BotanicalArchitectureFixtures] begin

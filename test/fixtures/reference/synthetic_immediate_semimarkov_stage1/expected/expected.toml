@@ -1,0 +1,205 @@
+normalization_version = 2
+schema_version = 1
+
+[[events]]
+axis_ended = true
+bud_died = false
+bud_id = "10"
+cycle_delayed_branch_count = 0
+cycle_ended = true
+cycle_index = 1
+delayed_branch_count = 0
+event_index = 1
+growth_unit_ended = true
+growth_unit_index = 1
+growth_unit_test_index = 1
+immediate_branch_count = 2
+internode_id = 15
+plant_id = 2
+plant_index = 1
+realized = true
+survived = true
+test_site_id = 14
+time = 1.0
+traumatic_branch_count = 0
+zone_kind = "preformed"
+
+[measurements]
+absolute_tolerance = 1.0e-15
+total_internode_length = 0.35
+
+[summary]
+active_axis_count = 2
+annual_shoot_count = 3
+axis_count = 3
+bud_count = 3
+dead_axis_count = 0
+developed_growth_unit_count = 1
+developed_internode_count = 1
+developed_test_site_count = 1
+developed_zone_count = 1
+ended_axis_count = 1
+growth_cycle_count = 2
+growth_unit_count = 2
+internode_count = 2
+legacy_mtg_axis_count = 1
+legacy_mtg_developed_growth_unit_count = 1
+legacy_mtg_developed_zone_count = 1
+legacy_mtg_element_count = 1
+node_count = 20
+other_axis_state_count = 0
+plant_id = 2
+plant_index = 1
+pruned_axis_count = 0
+stage = 1
+test_site_count = 2
+zone_count = 2
+
+[[topology]]
+index = 1
+link = "/"
+node_id = 1
+parent_id = 0
+scale = 0
+symbol = "Scene"
+[[topology]]
+index = 1
+link = "+"
+node_id = 2
+parent_id = 1
+scale = 1
+symbol = "Plant"
+[[topology]]
+index = 1
+link = "/"
+node_id = 3
+parent_id = 2
+scale = 2
+symbol = "Axis"
+[[topology]]
+index = 1
+link = "/"
+node_id = 4
+parent_id = 3
+scale = 3
+symbol = "AnnualShoot"
+[[topology]]
+index = 1
+link = "/"
+node_id = 5
+parent_id = 4
+scale = 4
+symbol = "GrowthUnit"
+[[topology]]
+index = 1
+link = "/"
+node_id = 6
+parent_id = 5
+scale = 5
+symbol = "GrowthCycle"
+[[topology]]
+index = 1
+link = "/"
+node_id = 7
+parent_id = 6
+scale = 6
+symbol = "Zone"
+[[topology]]
+index = 1
+link = "/"
+node_id = 8
+parent_id = 7
+scale = 7
+symbol = "TestSite"
+[[topology]]
+index = 1
+link = "/"
+node_id = 9
+parent_id = 8
+scale = 8
+symbol = "Internode"
+[[topology]]
+index = 1
+link = "/"
+node_id = 10
+parent_id = 14
+scale = 8
+symbol = "Bud"
+[[topology]]
+index = 2
+link = "/"
+node_id = 11
+parent_id = 4
+scale = 4
+symbol = "GrowthUnit"
+[[topology]]
+index = 1
+link = "/"
+node_id = 12
+parent_id = 11
+scale = 5
+symbol = "GrowthCycle"
+[[topology]]
+index = 1
+link = "/"
+node_id = 13
+parent_id = 12
+scale = 6
+symbol = "Zone"
+[[topology]]
+index = 1
+link = "/"
+node_id = 14
+parent_id = 13
+scale = 7
+symbol = "TestSite"
+[[topology]]
+index = 1
+link = "/"
+node_id = 15
+parent_id = 14
+scale = 8
+symbol = "Internode"
+[[topology]]
+index = 1
+link = "+"
+node_id = 16
+parent_id = 14
+scale = 2
+symbol = "Axis"
+[[topology]]
+index = 1
+link = "/"
+node_id = 17
+parent_id = 16
+scale = 3
+symbol = "AnnualShoot"
+[[topology]]
+index = 1
+link = "/"
+node_id = 18
+parent_id = 17
+scale = 8
+symbol = "Bud"
+[[topology]]
+index = 2
+link = "+"
+node_id = 19
+parent_id = 14
+scale = 2
+symbol = "Axis"
+[[topology]]
+index = 1
+link = "/"
+node_id = 20
+parent_id = 19
+scale = 3
+symbol = "AnnualShoot"
+[[topology]]
+index = 1
+link = "/"
+node_id = 21
+parent_id = 20
+scale = 8
+symbol = "Bud"
+

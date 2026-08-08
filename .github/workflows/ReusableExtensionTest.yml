@@ -20,6 +20,9 @@ jobs:
   extension:
     name: Makie extension - Julia ${{ inputs.version }} - ${{ inputs.os }}
     runs-on: ${{ inputs.os }}
+    env:
+      # Reseau 1.3.4's bundled TLS precompile certificate expired in 2026.
+      RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
 
     steps:
       - uses: actions/checkout@v6

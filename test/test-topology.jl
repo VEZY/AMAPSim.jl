@@ -108,6 +108,7 @@ end
     @test topology.axis[:PhysiologicalAge] == 3
     @test topology.internode[:Length] == 0.25
     @test topology.internode[:Width] == 0.04
+    @test topology.internode[:RuntimeScaffold] === true
 
     second = add_initial_plant!(
         topology.scene,
@@ -117,4 +118,5 @@ end
     )
     @test second.axis[:PhysiologicalAge] == 4
     @test second.internode[:Length] == 0.25
+    @test second.internode[:RuntimeScaffold] === true
 end

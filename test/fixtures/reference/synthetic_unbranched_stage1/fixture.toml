@@ -1,0 +1,26 @@
+fixture_schema_version = 1
+case_name = "synthetic_unbranched_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact first-growth-unit event trace and MTG topology for a deterministic unbranched version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "50b050b950b6a7d4221442dc7105e48193a58fb09256d4109b3c26d6ecf1d1f5"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 1
+
+stage = 1
+seed = 7
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"

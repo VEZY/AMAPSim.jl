@@ -5,9 +5,10 @@ Linux64 `gaspp` executable. It is a controlled reference environment for future
 AMAPSim.jl validation, not a Julia implementation and not a redistribution of
 AMAPStudio.
 
-Only the Docker recipe, runner support code, case metadata, and this
-documentation belong in the repository. AMAPStudio executables, libraries,
-parameter files, symbol files, and raw/generated outputs remain external.
+Only the Docker recipe, runner support code, case and promotion-proposal
+metadata, and this documentation belong in the repository before a separate
+fixture-scope review. AMAPStudio executables, libraries, parameter files,
+symbol files, and raw/generated outputs remain external.
 
 The runner and comparison support code has a hermetic unit suite that requires
 Python 3.11 or newer but does not use Docker, AMAPStudio, or the network:
@@ -16,8 +17,59 @@ Python 3.11 or newer but does not use Docker, AMAPStudio, or the network:
 python3 -m unittest discover -s reference/legacy/tests -v
 ```
 
+The current suite passes 74 tests.
+
 CI runs only this support-code suite. Building the image and executing `gaspp`
 remain explicit local reference-capture operations.
+
+## Canonicalize and audit a promotion candidate
+
+The legacy MTG writer places a wall-clock generation timestamp on line 1.
+Create a new derived file that removes only that strictly recognized field and
+records both file hashes, the converter version, and the excluded value:
+
+```sh
+python3 reference/legacy/docker/canonicalize_mtg.py \
+  /external/capture/run-1/raw/plant.mtg \
+  /external/candidate/run-1/canonical.mtg \
+  /external/candidate/run-1/canonicalization.json
+```
+
+The converter rejects an empty input, an unrecognized first line, or any path
+that would overwrite the raw MTG. Running it again with the same paths and
+input is byte-stable. Run it independently for both captures; the canonical
+hashes must agree.
+
+The proposal files under `promotion/` pin the exact two-run capture hashes,
+normalization manifests, schema-5 structural summary, mesh summary, intended
+private-fixture purpose, and selected payload policy. Audit one against the
+external capture, derived candidate directory, verification snapshot, and
+read-only AMAPStudio source tree:
+
+```sh
+python3 reference/legacy/docker/audit_promotion.py \
+  reference/legacy/promotion/mod_rauh_age14_seed1.toml \
+  /external/capture/mod-rauh-final \
+  /external/candidates/mod_rauh_age14_seed1 \
+  reference/legacy/verification/2026-08-04.toml \
+  /external/candidates/mod_rauh_age14_seed1/audit.json \
+  --input-root /external/AMAPSTUDIO-source
+```
+
+The audit hashes every selected source input and raw output, validates the two
+run manifests and comparison, verifies the image and `gaspp`, checks the
+canonical MTGs and normalization records, and ties the structural and mesh
+summaries back to their raw MTG and OPF. It writes only the requested audit
+report and never copies a fixture into `test/fixtures`.
+
+The 2026-08-04 Rauh and Merisier candidates both pass this technical audit.
+Their proposed Git payloads are 3,172,640 and 3,583,548 bytes respectively:
+the complete staged input bundle, one canonical MTG, one normalization
+manifest, and the compact mesh summary. The 12,036,334-byte Rauh and
+13,032,253-byte Merisier schema-5 diagnostic summaries remain external and are
+hash-pinned by the proposals. These results establish provenance,
+repeatability, and size; they do not complete fixture-scope review, copy any
+private data, or establish scientific acceptance.
 
 After a capture, create a compact deterministic summary without changing the
 raw MTG:
@@ -25,15 +77,44 @@ raw MTG:
 ```sh
 python3 reference/legacy/docker/summarize_mtg.py \
   /external/capture/run-1/raw/plant.mtg \
-  /external/capture/plant-summary.json
+  /external/capture/plant-summary.json \
+  --opf /external/capture/run-1/raw/plant.opf
 ```
 
-The JSON keeps the raw file hash and run headers separately from a structural
-hash over common legacy botanical counts, axis states, growth-unit step bounds,
-and coordinate/diameter ranges. It deliberately does not convert the legacy
-`P/B/U/Z/E` hierarchy into the richer Julia MTG schema. Promotion of any
-generated summary still requires the same provenance and redistribution review
-as every other derived reference artifact.
+The OPF is optional. Without it, the summary records physiological-age capture
+as unavailable. A supplied OPF must share the MTG filename stem, and its
+`parameter_file` attribute must match the MTG header when that attribute is
+present. Summary schema 5 keeps the raw file hashes and run headers
+separately from a
+structural hash over common legacy botanical counts, axis states, growth-unit
+step bounds, coordinate/diameter ranges, and counts stratified by global
+branching order. The historical FORM-A writer places every `B/U/Z/E` row in the
+ENTITY-CODE column corresponding to its axis order, so this stratum does not
+infer order from coordinates. The summary also counts every nonprimary axis by
+the positive one-based local `E` position on its immediate bearer axis. This
+complete bearer-rank stratum includes lateral axes at every branching order;
+it is neither geometric height nor a whole-plant primary-axis rank. Schema 3
+introduced source-ordered `E` rows on
+the unique order-0 axis with a derived contiguous one-based
+`axis_internode_index`; it does not reuse the `E` label because that label
+restarts within legacy zones. Schema 4 retains that field and also records
+every legacy-visible axis. Its recursive `axis_path` consists of
+`bearer E index, child rank` pairs, where child rank is local to one bearer
+position rather than the volatile whole-plant `B` number. The raw `B` index is
+retained only as provenance. The summary deliberately does not convert the
+hierarchy into the richer Julia MTG schema. Promotion of any generated summary
+still requires the same provenance and redistribution review as every other
+derived reference artifact.
+
+When a companion OPF is supplied, schema 5 also counts axes by the raw
+`<phyAge>` value on their first own growth unit. Descendant `<branch>` elements
+are excluded while reading one axis, so a child's value cannot be assigned to
+its bearer. Some legacy-visible axes have no own OPF growth unit and therefore
+no recorded `<phyAge>`; the summary reports their number as unobserved instead
+of inferring an age from class, birth time, or order. The raw MTG/OPF pair does
+not expose the delayed, immediate, cycle-delayed, or traumatic ramification
+mechanism. Branch type consequently remains unavailable unless a future
+instrumented legacy summary records it directly.
 
 Once AMAPSim.jl has generated a run manifest for the scientifically matched
 case, compare only the hierarchy shared by both formats:
@@ -46,10 +127,49 @@ python3 reference/legacy/docker/compare_structures.py \
 ```
 
 For a multi-plant Julia manifest, add `--plant-index N`. The command returns
-zero only when the common plant, axis, growth-unit, zone, internode, and axis
-state counts match. Its report explicitly excludes stage/clock interpretation,
-random-draw parity, Julia-only hierarchy scales, and geometry comparison by
-default. It does not make those unresolved equivalence claims implicitly.
+zero only when the common plant, axis, growth-unit, zone, legacy `E` element,
+and axis-state counts match. Current manifests use their `legacy_mtg_*`
+summary fields:
+these exclude nature-2 axes and their descendants because the historical
+`OutputMtgAmapsim` writer skips those axes and records them as organ features
+on bearer internodes instead. They also exclude initialized scaffolds and
+newly created axes without a developed test position because the historical
+writer enters a borne branch only when its geometry contains at least one
+element. The legacy `E` scale is that lowest-level test-position scale: it
+includes positions whose internode was not realized, so it maps to
+`legacy_mtg_element_count` rather than Julia's realized-internode count.
+Older manifests without these fields remain readable, but their unfiltered
+axis metrics are not suitable for cases containing nature-2 or untested
+axes. The report explicitly excludes stage/clock interpretation, random-draw
+parity, Julia-only hierarchy scales, and geometry comparison by default. It
+does not make those unresolved equivalence claims implicitly.
+
+When both inputs supply the newer strata, the report also compares axis,
+growth-unit, zone, `E` element, and axis-state counts for each global branching
+order. Julia run manifests store them under `legacy_mtg_branch_orders`; their
+totals must reproduce the corresponding global `legacy_mtg_*` fields. A schema-
+1 legacy summary or older Julia manifest remains accepted for global comparison
+and names branching-order comparison as unavailable.
+
+Current Julia manifests also provide `legacy_mtg_bearer_ranks`,
+`legacy_mtg_physiological_ages`, and `legacy_mtg_branch_types`. Bearer-rank
+rows exclude the unique primary axis, so their total must equal
+`legacy_mtg_axis_count - 1`; the other two complete Julia strata reproduce the
+global legacy-visible axis total. Bearer-rank metrics use names such as
+`bearer_rank.12.axis_count`, and categories absent from either complete input
+are zero-filled. Physiological-age metrics use names such as
+`physiological_age.61.axis_count`. A partial legacy OPF capture compares only
+ages explicitly present in that capture; an absent age is unknown, not zero.
+Branch-type metrics such as `branch_type.delayed_type_1.axis_count` are
+schema-ready, but are included only when both summaries contain directly
+recorded branch-type rows. Current uninstrumented legacy captures therefore
+report branch-type comparison as unavailable.
+
+For the authentic same-horizon cases, Rauh has 9,612 lateral axes on both
+sides and all 157 zero-filled union-rank metrics match. Merisier has 1,374
+legacy and 1,305 Julia lateral axes; 27 of 301 union-rank metrics match and the
+maximum absolute count difference is 41. These are single-seed structural
+diagnostics, not accepted ensemble thresholds.
 
 After reconstructing every Julia internode, opt into the legacy-compatible
 geometry summary when writing the run manifest:
@@ -73,8 +193,198 @@ python3 reference/legacy/docker/compare_structures.py \
 The tolerance is expressed in the model's coordinate and diameter units and
 must be selected for the declared case; the tool supplies no scientific
 default. This optional check compares complete/incomplete internode counts and
-the minima and maxima of `XX`, `YY`, `ZZ`, and `Dia`. It still excludes
-per-internode correspondence and meshes.
+the minima and maxima of `XX`, `YY`, `ZZ`, and `Dia`.
+
+For a stronger coordinate check, select a separate reviewed tolerance for
+every developed internode on the primary axis:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run.toml \
+  /external/comparison/primary-axis-geometry.json \
+  --primary-axis-geometry-absolute-tolerance 0.01
+```
+
+The comparator uses the unique global-branching-order-0 axis. Legacy `E` rows
+receive one-based indexes in source order; Julia rows use their persisted
+`AxisInternodeIndex`, and the unindexed initialization scaffold is excluded.
+Every `XX`, `YY`, `ZZ`, and `Dia` value is checked. Passing reports retain the
+maximum absolute difference per field; failing reports additionally retain
+every indexed field mismatch. This option requires complete, contiguous rows
+in both inputs and still excludes the separate lateral-axis and mesh layers.
+
+To inspect lateral axes, request the larger opt-in Julia manifest explicitly:
+
+```julia
+write_run_manifest(
+    "run-with-lateral-geometry.toml",
+    model;
+    include_geometry=true,
+    include_lateral_geometry=true,
+)
+```
+
+Then select a separate case-specific tolerance:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run-with-lateral-geometry.toml \
+  /external/comparison/lateral-axis-geometry.json \
+  --lateral-axis-geometry-absolute-tolerance 0.01
+```
+
+The comparator reconstructs the same recursive bearer path from Julia's
+`BearerAxisInternodeIndex` and the MTG child order among legacy-visible siblings.
+It excludes nature-2 subtrees and axes with no developed test position on both
+sides. Axis paths and internode indexes must correspond before coordinate
+tolerances are evaluated: missing axes, extra axes, and developed positions
+without realized Julia geometry remain explicit report entries. The key never
+uses Julia node IDs or legacy whole-plant `B` numbers. This is a diagnostic
+correspondence contract, not an accepted species-level tolerance or a mesh
+equivalence claim.
+
+In the authentic same-horizon diagnostics, Rauh matches all 9,612 lateral-axis
+paths and all 46,185 realized lateral internode indexes, while retaining 627
+legacy developed positions without realized Julia geometry as explicit
+unmatched rows. Merisier has 96 common lateral paths, with 1,278 legacy and
+1,209 Julia paths unmatched because of the independently documented seed-1
+higher-order structural residual. All 6,781 internode indexes on its common
+paths pair. Coordinate differences remain too large to record an accepted
+lateral tolerance in either case.
+
+For mesh-level diagnostics, summarize the raw legacy OPF without rewriting it:
+
+```sh
+python3 reference/legacy/docker/summarize_opf.py \
+  /external/capture/plant.opf \
+  /external/capture/plant-mesh-summary.json \
+  --coordinate-scale 1.0 \
+  --coordinate-unit cm
+```
+
+The summarizer materializes shared OPF reference meshes by applying tapering and
+each instance transform, then records geometry, vertex, and triangle counts plus
+whole-scene XYZ bounds. Request the corresponding Julia data without writing a
+large diagnostic OPF:
+
+```julia
+write_run_manifest(
+    "run-with-mesh-summary.toml",
+    model;
+    include_geometry=true,
+    include_mesh_summary=true,
+)
+```
+
+Compare the two summaries with an explicit case-specific bound tolerance:
+
+```sh
+python3 reference/legacy/docker/compare_meshes.py \
+  /external/capture/plant-mesh-summary.json \
+  /external/julia-run/run-with-mesh-summary.toml \
+  /external/comparison/mesh-comparison.json \
+  --bounds-absolute-tolerance 0.1
+```
+
+Geometry count and XYZ bounds are required. Vertex and triangle totals remain
+diagnostic unless `--require-exact-discretization` is selected. The native
+stage-2 Rauh round-trip matches 194 materialized meshes, 3,104 vertices, 3,104
+triangles, and every bound endpoint exactly, validating the two summary paths.
+The authentic Rauh and Merisier reports retain geometry-count gaps of 627 and
+4,315 instances and bound differences up to 70.807 cm and 17.858 cm
+respectively, so no mesh acceptance threshold is currently recorded.
+
+## Compare reviewed seed ensembles
+
+`compare_ensembles.py` evaluates a criterion that was fixed before examining
+the holdout results. It consumes one index of compact legacy MTG summaries and
+one index of Julia run manifests. Every indexed path must be normalized,
+relative to its index, and remain below that index directory. The tool hashes
+the criterion, both indexes, and every sample; verifies the embedded parameter,
+horizon, and seed provenance; and requires both sample sets to contain exactly
+the declared calibration and holdout seeds.
+
+The criterion schema is TOML. These values illustrate the format only and are
+not accepted Merisier thresholds:
+
+```toml
+schema_version = 1
+case_name = "synthetic_age20"
+legacy_parameter_file = "example.fpa"
+legacy_age = 20
+julia_parameter_sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+julia_development_time = 20.0
+calibration_seeds = [1, 2, 3, 4]
+holdout_seeds = [101, 102, 103, 104]
+confidence_level = 0.95
+quantiles = [0.1, 0.5, 0.9]
+
+[[metrics]]
+name = "branching_order.2.axis_count"
+max_symmetric_relative_mean_difference = 0.10
+max_quantile_symmetric_relative_difference = 0.15
+max_ecdf_distance = 0.30
+
+[[metrics]]
+name = "bearer_rank.12.axis_count"
+max_symmetric_relative_mean_difference = 0.10
+max_quantile_symmetric_relative_difference = 0.15
+max_ecdf_distance = 0.30
+```
+
+Each sample index names its kind and keeps paths relative:
+
+```toml
+schema_version = 1
+case_name = "synthetic_age20"
+kind = "legacy"
+files = [
+  "legacy/seed-1.json",
+  "legacy/seed-2.json",
+  "legacy/seed-3.json",
+  "legacy/seed-4.json",
+  "legacy/seed-101.json",
+  "legacy/seed-102.json",
+  "legacy/seed-103.json",
+  "legacy/seed-104.json",
+]
+```
+
+The Julia index uses `kind = "julia"` and may declare `plant_index` when each
+manifest contains several plants. Run the comparison without Docker or
+AMAPStudio:
+
+```sh
+python3 reference/legacy/docker/compare_ensembles.py \
+  /external/ensemble/criterion.toml \
+  /external/ensemble/legacy-index.toml \
+  /external/ensemble/julia-index.toml \
+  /external/ensemble/comparison.json
+```
+
+For every declared metric, each partition records means, sample standard
+deviations, normal-approximation mean confidence intervals, configured
+quantiles, symmetric relative mean and quantile differences, and the
+two-sample empirical-CDF supremum distance. The command succeeds only when
+every declared threshold passes separately in calibration and holdout.
+Unknown criterion keys are rejected so a misspelled threshold cannot silently
+weaken the gate.
+
+The evaluator covers the global structural metrics shared by
+`compare_structures.py`, the same metrics at any declared global branching
+order, complete local bearer-rank metrics such as
+`bearer_rank.12.axis_count`, directly observed physiological-age metrics such as
+`physiological_age.322.axis_count`, and branch-type metrics such as
+`branch_type.immediate.axis_count` when both inputs contain that stratum.
+Missing categories are zero only for a complete stratum. They remain
+unavailable for a partial legacy physiological-age capture, and current raw
+legacy MTG/OPF files do not expose branch type. The tool also excludes pairwise
+same-seed random-draw identity, per-internode geometry, and meshes.
+Consequently, it is ready for a reviewed criterion but does not by itself close
+Merisier ensemble acceptance. The seed partitions and biologically meaningful
+thresholds still need to be agreed before the holdout cases are run.
 
 ## Prerequisites
 

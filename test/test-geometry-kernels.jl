@@ -92,6 +92,145 @@ end
     @test_throws ArgumentError pseudo_plagiotropic_phyllotaxy(NaN, 0.0)
 end
 
+@testitem "Normal-axis frames preserve source insertion modes one and six" begin
+    using LinearAlgebra: Diagonal, I, cross, det, dot, norm
+
+    bearer = Matrix{Float64}(I, 3, 3)
+    insertion = π / 3
+    phyllotaxy = π / 4
+    ci, si = cos(insertion), sin(insertion)
+    cp, sp = cos(phyllotaxy), sin(phyllotaxy)
+    expected_mode1 = [
+        ci si 0.0
+        -si * cp ci * cp -sp
+        -si * sp ci * sp cp
+    ]
+
+    mode1 = normal_axis_insertion_frame(bearer, insertion, phyllotaxy)
+    mode6 = secondary_up_insertion_frame(bearer, insertion, phyllotaxy)
+    expected_secondary = [0.0, 0.0, 1.0] - mode1[3, 1] * mode1[:, 1]
+    expected_secondary /= norm(expected_secondary)
+
+    @test mode1 ≈ expected_mode1 atol=1.0e-12
+    @test mode1' * mode1 ≈ bearer atol=1.0e-12
+    @test det(mode1) ≈ 1.0 atol=1.0e-12
+    @test mode6[:, 1] ≈ mode1[:, 1] atol=1.0e-12
+    @test mode6[:, 2] ≈ expected_secondary atol=1.0e-12
+    @test mode6' * mode6 ≈ bearer atol=1.0e-12
+    @test det(mode6) ≈ 1.0 atol=1.0e-12
+    @test_throws ArgumentError normal_axis_insertion_frame(
+        bearer,
+        Inf,
+        phyllotaxy,
+    )
+    @test_throws DomainError secondary_up_insertion_frame(
+        bearer,
+        insertion,
+        phyllotaxy;
+        up_direction=(0.0, 0.0, 0.0),
+    )
+
+    drift = sqrt(eps(Float64)) / 2
+    inherited = [drift -1.0 0.0; 0.0 0.0 -1.0; 1.0 0.0 0.0]
+    conditioned = AMAPSim._condition_bearer_frame(inherited)
+    expected_direction = inherited[:, 1] / norm(inherited[:, 1])
+    @test conditioned[:, 1] ≈ expected_direction atol=1.0e-12
+    @test conditioned' * conditioned ≈ bearer atol=1.0e-12
+    @test det(conditioned) ≈ 1.0 atol=1.0e-12
+    source_leveled = AMAPSim._normal_axis_bearer_frame(inherited, true)
+    expected_source_secondary = [1.0, 0.0, 0.0] -
+        expected_direction[1] * expected_direction
+    expected_source_secondary /= norm(expected_source_secondary)
+    @test source_leveled[:, 1] ≈ expected_direction atol=1.0e-12
+    @test source_leveled[:, 2] ≈ expected_source_secondary atol=1.0e-12
+    @test source_leveled[:, 3] ≈
+        cross(expected_direction, expected_source_secondary) atol=1.0e-12
+    @test AMAPSim._normal_axis_bearer_frame(inherited, false) ≈
+        conditioned atol=1.0e-12
+    inherited[1, 1] = 2sqrt(eps(Float64))
+    @test_throws ArgumentError AMAPSim._condition_bearer_frame(inherited)
+    @test_throws ArgumentError AMAPSim._condition_bearer_frame(
+        Diagonal([1.0, 1.0, -1.0]),
+    )
+end
+
+@testitem "Plagiotropic frames preserve reviewed legacy insertion sequences" begin
+    using LinearAlgebra: I, cross, det, dot, norm
+
+    # Compact numeric evidence derived from the synthetic mod_Rauh age-6,
+    # seed-1 legacy captures. Only rgtypins changed between the two FPA files.
+    # mode-2 OPF SHA-256: a0accedfb8f3d48da72e7e213c2ba3ae37d268d57908d5097f77c6c5ddf6bb61
+    # mode-5 OPF SHA-256: 9aa7b8037682150514947fbdca88d2eb6b08e48b2df84aadcef9664616e43466
+    bearer_main = [0.000512765, 5.04437e-13, 5.0]
+    bearer_main /= norm(bearer_main)
+    bearer_secondary = [1.0, 2.29221e-10, -2.55291e-6]
+    bearer_secondary -= dot(bearer_secondary, bearer_main) * bearer_main
+    bearer_secondary /= norm(bearer_secondary)
+    bearer_normal = cross(bearer_main, bearer_secondary)
+    bearer_normal /= norm(bearer_normal)
+    bearer = hcat(bearer_main, bearer_secondary, bearer_normal)
+
+    unit(vector) = vector / norm(vector)
+    expected_mode2 = hcat(
+        unit([-1.31858, -2.23851, 1.50013]),
+        unit([0.253792, 0.430853, 0.866]),
+        unit([-0.861629, 0.507538, -8.9407e-8]),
+    )
+    expected_mode5 = hcat(
+        unit([-1.31859, -2.23851, 1.50013]),
+        unit([-0.861633, 0.507533, 0.000190916]),
+        unit([-0.253976, -0.430847, -0.865948]),
+    )
+    insertion = 1.0471986109580824
+    mode2 = plagiotropic_insertion_frame(
+        bearer,
+        insertion,
+        2.6092749961643253,
+    )
+    mode5 = pseudo_plagiotropic_insertion_frame(
+        bearer,
+        insertion,
+        2.6092139449328653,
+    )
+
+    # The source fallback is slightly non-orthogonal near a vertical bearer;
+    # the Julia frames retain its directions while satisfying PlantGeom's
+    # strict proper-orthonormal-frame contract.
+    @test mode2 ≈ expected_mode2 atol=2.0e-4
+    @test mode5 ≈ expected_mode5 atol=2.0e-4
+    @test mode2' * mode2 ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-12
+    @test mode5' * mode5 ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-12
+    @test det(mode2) ≈ 1.0 atol=1.0e-12
+    @test det(mode5) ≈ 1.0 atol=1.0e-12
+    @test mode2[:, 2] ≈
+          unit([0.0, 0.0, 1.0] - mode2[3, 1] * mode2[:, 1]) atol=1.0e-12
+    @test abs(dot(mode5[:, 2], [0.0, 0.0, 1.0])) > 1.0e-5
+
+    reflection = Matrix{Float64}(I, 3, 3)
+    reflection[:, 3] .*= -1
+    @test_throws ArgumentError plagiotropic_insertion_frame(
+        reflection,
+        insertion,
+        0.0,
+    )
+    @test_throws ArgumentError pseudo_plagiotropic_insertion_frame(
+        ones(2, 2),
+        insertion,
+        0.0,
+    )
+    @test_throws ArgumentError plagiotropic_insertion_frame(
+        bearer,
+        Inf,
+        0.0,
+    )
+    @test_throws DomainError pseudo_plagiotropic_insertion_frame(
+        bearer,
+        insertion,
+        0.0;
+        up_direction=(0.0, 0.0, 0.0),
+    )
+end
+
 @testitem "Light-directed insertion returns a proper source-mode-eight frame" begin
     using LinearAlgebra: det, I, norm
 

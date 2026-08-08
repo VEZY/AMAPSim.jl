@@ -17,7 +17,7 @@ Every parsed parameter retains a unit tag and conversion factor in its
 | `:ratio` | dimensionless ratio or coefficient |
 | `:count` | discrete or count-like value; validation is field-specific |
 | `:physiological_age` | ordinal bud-vigor state or change in that state, not elapsed time |
-| `:development_time` | internal legacy scheduler duration; its physical unit is unresolved |
+| `:development_time` | amount or position on the legacy virtual developmental coordinate; no physical unit is implied |
 | `:position` | position in the source botanical counting convention |
 | `:weight` | nonnegative relative transition weight |
 | `:category`, `:direction`, `:identifier` | encoded discrete choices |
@@ -81,9 +81,11 @@ legacy file stores them as floating-point curve values.
 
 Values tagged `:development_time` belong to the internal event scheduler. The
 current explicit `development_increment` advances that same internal
-coordinate, but neither value has a public physical unit yet. Run manifests
-record both as implementation provenance. They do not convert them into the
-user-facing stage or calendar time that remains a separate design decision.
+coordinate. [`advance_by!`](@ref) accepts an amount on it,
+[`advance_to!`](@ref) accepts an absolute target, and [`generate_plant`](@ref)
+uses a nonnegative integer `stage` as that target for legacy command-line
+parity. Run manifests record the values as provenance. None of these APIs
+converts them into calendar, thermal, physiological-age, or phenological units.
 
 ## Unresolved mechanical quantities
 
@@ -101,8 +103,9 @@ documentation or a reviewed reference case.
 
 Unitful would help at application boundaries only after every physical
 dimension and conversion is known. Adding it to the current core would not
-resolve physiological age, development time, or the mechanical modulus, and
-would complicate direct interpolation and reference-number comparison.
+create a physical unit for the legacy developmental coordinate or resolve the
+mechanical modulus, and would complicate direct interpolation and
+reference-number comparison.
 
 The core therefore keeps validated scalar values plus explicit provenance
 tags. A downstream data-import layer may use Unitful to convert measurements

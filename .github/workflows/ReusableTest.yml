@@ -32,6 +32,10 @@ jobs:
     name: Julia ${{ inputs.version }} - ${{ inputs.os }} - ${{ inputs.arch }} - ${{ github.event_name }}
     runs-on: ${{ inputs.os }}
     continue-on-error: ${{ inputs.allow_failure }}
+    env:
+      # Reseau 1.3.4's bundled TLS precompile certificate expired in 2026;
+      # retain every non-TLS workload until the upstream fixture is renewed.
+      RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
 
     steps:
       - uses: actions/checkout@v6

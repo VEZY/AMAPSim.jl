@@ -5,11 +5,13 @@ on:
     branches:
       - main
     paths:
+      - ".github/workflows/ReusableCLITest.yml"
       - ".github/workflows/ReusableExtensionTest.yml"
       - ".github/workflows/ReusableReferenceHarnessTest.yml"
       - ".github/workflows/ReusableTest.yml"
       - ".github/workflows/Test.yml"
       - ".github/workflows/TestOnPRs.yml"
+      - "app/**"
       - "dev/**"
       - "ext/**"
       - "reference/legacy/**"
@@ -38,6 +40,13 @@ jobs:
 
   extension:
     uses: ./.github/workflows/ReusableExtensionTest.yml
+    with:
+      version: "1"
+      os: ubuntu-latest
+      arch: x64
+
+  cli:
+    uses: ./.github/workflows/ReusableCLITest.yml
     with:
       version: "1"
       os: ubuntu-latest

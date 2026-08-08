@@ -26,10 +26,59 @@ The following environment variables control the run:
 | `AMAPSIM_BENCHMARK_SAMPLES` | `3` | Maximum samples per benchmark |
 | `AMAPSIM_BENCHMARK_OUTPUT` | unset | Optional TOML destination; otherwise print to standard output |
 
-The TOML report records Julia, platform, thread, package, parameter-path, and
-parameter-hash metadata alongside median runtime, memory, and allocation
-counts. It is a machine-specific baseline, not a scientific regression
-fixture. Compare runs only when their metadata and requested workload match.
-Do not add a performance threshold until repeated baselines justify one, and
-never optimize by changing event ordering, random draws, topology, or retained
+The schema-1 TOML report records Julia, platform, thread, package,
+source-revision, source-state, active-manifest, parameter-path, and
+parameter-hash metadata alongside median runtime, allocated bytes, allocation
+counts, and deterministic node and processed-event counts for each applicable
+workload. It is a machine-specific baseline, not a scientific regression
+fixture.
+
+## Compare a candidate with a reviewed budget
+
+`compare_reports.jl` compares two schema-1 reports only after proving that the
+machine, sampling configuration, dependency manifest and source revisions,
+parameter hashes, deterministic workloads, and benchmark names are
+comparable. It never supplies a default tolerance. A budget must pin the exact
+baseline report hash, cite its review, state whether clean source trees are
+required, and name every enforced limit:
+
+```toml
+schema_version = 1
+baseline_report_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+review_reference = "performance-budget-review-1"
+
+[comparability]
+require_clean_sources = true
+
+[benchmarks."single_plant/Merisier"]
+max_time_ratio = 1.10
+max_memory_ratio = 1.05
+max_allocations_ratio = 1.05
+```
+
+The values above illustrate the schema only; they are not approved AMAPSim
+thresholds. Absolute `max_time_ns`, `max_memory_bytes`, and `max_allocations`
+limits are also supported. Unknown keys, a changed baseline hash, dirty source
+trees when cleanliness is required, or any provenance or workload mismatch
+are hard errors rather than failed performance checks.
+
+Run the comparison in the Kaimon-controlled benchmark session:
+
+```julia
+include("compare_reports.jl")
+AMAPSimBenchmarkComparison.main([
+    "/path/to/baseline.toml",
+    "/path/to/candidate.toml",
+    "/path/to/reviewed-budget.toml",
+    "/path/to/comparison.toml",
+])
+```
+
+The return code is `0` only when every declared limit passes and `1` when the
+reports are comparable but at least one limit fails. Setting
+`require_clean_sources = false` is available for explicitly reviewed local
+diagnostics, but such a result is not release evidence.
+
+Do not approve a threshold until repeated baselines justify it, and never
+optimize by changing event ordering, random draws, topology, or retained
 outputs.

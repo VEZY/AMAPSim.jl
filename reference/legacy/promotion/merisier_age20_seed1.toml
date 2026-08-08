@@ -1,0 +1,42 @@
+schema_version = 1
+case_name = "merisier_age20_seed1"
+capture_directory = "merisier-final"
+candidate_directory = "merisier_age20_seed1"
+parameter_file = "merisier.fpa"
+age = 20
+seed = 1
+purpose = "Contrasting private end-to-end architecture candidate with a self-contained Merisier input bundle, canonical legacy MTG topology, and OPF-derived mesh bounds."
+private_reference = true
+
+[capture]
+run_1_manifest_sha256 = "fa43ce026a7d59740adea1f66c06595f5a2803f8c4c56a4c3297ec0b382788ae"
+run_2_manifest_sha256 = "0da60fe283463fb3cd6c3eb5d6f31bec8b90b52f1e75b7ca06ec04a6e36b9f59"
+comparison_sha256 = "188b260afe2e2dcf6cd444f2b3e2235bd256fe96f85fbee4e74ccb4ae858951c"
+gaspp_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+image_sha256 = "cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+raw_output_count = 6
+different_raw_output_count = 1
+
+[derived]
+normalization_tool = "reference/legacy/docker/canonicalize_mtg.py"
+normalization_version = 1
+canonical_mtg_sha256 = "b4c771001fc4e3677fb62c54e5f859c1299ad48c89c4972e8a425cab4ed4aac5"
+canonical_mtg_size_bytes = 3445792
+run_1_normalization_manifest_sha256 = "a16826b0ba36b865256f68cd13f3851b0e319c767d3e659076d9593c446e38a7"
+run_2_normalization_manifest_sha256 = "1e6172a55dd802a2065ae89d75a1b98ef432802dc1c546bc97c2c7ce7e6462cd"
+legacy_summary_schema_version = 5
+legacy_summary_sha256 = "598d4b63cc2c2f8d7fb2122b11d315ccd0f916400fcef426059fa344f6458d56"
+legacy_summary_size_bytes = 13032253
+legacy_structural_sha256 = "41af0e737e069308cf45b002ad1d2a68086a73342fb0f93e1f42d8c8d773db2f"
+mesh_summary_schema_version = 1
+mesh_summary_sha256 = "a63445ac994cd5558fe72f5ffd4e21eee8579ad8b676dace7f86f1ed61c62afa"
+mesh_summary_size_bytes = 1088
+mesh_coordinate_scale = 1.0
+mesh_coordinate_unit = "cm"
+
+[selection]
+input_bundle = "complete_staged_bundle"
+canonical_mtg = "one_derived_copy"
+geometry_summary = "mesh_summary_only"
+full_structure_summary = "external_hash_only"
+raw_outputs = "external_hashes_only"

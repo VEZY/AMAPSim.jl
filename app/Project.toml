@@ -1,0 +1,21 @@
+name = "AMAPSimApp"
+uuid = "d7c62f36-4e5d-4bc8-a523-06bc69e8fb3a"
+version = "0.1.0"
+
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+ArgParse = "c7e460c6-2fb9-53a9-8c5b-16f535851c63"
+
+[compat]
+AMAPSim = "0.1"
+ArgParse = "1.2"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
+
+[sources]
+AMAPSim = {path = ".."}

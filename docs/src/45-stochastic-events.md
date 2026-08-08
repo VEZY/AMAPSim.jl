@@ -64,5 +64,5 @@ or already removed ID. Rescheduling preserves the event identity and process,
 but gives the event a new sequence number so it joins the end of a new tie.
 
 The queue's time type is deliberately explicit and generic over `Real`. This is
-an internal scheduling boundary, not a decision that AMAPSim developmental time
-must be `Float64`; the public time and unit representation remains deferred.
+the representation of AMAPSim's legacy virtual developmental coordinate, not a
+requirement that it be `Float64` and not an assignment of a physical-time unit.

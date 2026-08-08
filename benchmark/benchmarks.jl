@@ -2,8 +2,61 @@ module AMAPSimBenchmarks
 
 using AMAPSim
 using BenchmarkTools
+import PlantGeom
 import PlantSimEngine
+using SHA
 using TOML
+
+const BENCHMARK_REPORT_SCHEMA_VERSION = 1
+
+function _git_output(path::AbstractString, args...)
+    command = Cmd(["git", "-C", path, String.(args)...])
+    return strip(read(pipeline(command; stderr=devnull), String))
+end
+
+function _source_metadata(package::Module)
+    path = pkgdir(package)
+    revision = try
+        _git_output(path, "rev-parse", "HEAD")
+    catch
+        "unavailable"
+    end
+    state = if revision == "unavailable"
+        "unavailable"
+    else
+        status = try
+            _git_output(path, "status", "--porcelain=v1", "--untracked-files=all")
+        catch
+            nothing
+        end
+        isnothing(status) ? "unavailable" : (isempty(status) ? "clean" : "dirty")
+    end
+    return Dict(
+        "version" => string(pkgversion(package)),
+        "path" => path,
+        "revision" => revision,
+        "state" => state,
+    )
+end
+
+function _active_manifest()
+    project = Base.active_project()
+    isnothing(project) && return nothing
+    directory = dirname(project)
+    while true
+        manifest = joinpath(directory, "Manifest.toml")
+        isfile(manifest) && return manifest
+        parent = dirname(directory)
+        parent == directory && return nothing
+        directory = parent
+    end
+end
+
+function _manifest_sha256()
+    manifest = _active_manifest()
+    isnothing(manifest) && return "unavailable"
+    return bytes2hex(open(SHA.sha256, manifest))
+end
 
 function _positive_integer(name::AbstractString, default::Integer)
     value = parse(Int, get(ENV, name, string(default)))
@@ -81,6 +134,71 @@ function _coordinated_plants(parameters, steps::Integer, plant_count::Integer)
     )
     PlantSimEngine.run!(model; steps, outputs=:none)
     return first_topology.scene
+end
+
+function _scene_workload(scene)
+    nodes = collect(AMAPSim.traverse(scene, identity))
+    plant_nodes = filter(
+        node -> AMAPSim.symbol(node) == AMAPSim.AMAPSIM_MTG_SYMBOLS.plant,
+        nodes,
+    )
+    processed_events = 0
+    for plant in plant_nodes
+        status = plant[:plantsimengine_status]
+        hasproperty(status, :processed_events) || continue
+        processed_events += status.processed_events
+    end
+    return Dict(
+        "node_count" => length(nodes),
+        "plant_count" => length(plant_nodes),
+        "axis_count" => count(
+            node -> AMAPSim.symbol(node) == AMAPSim.AMAPSIM_MTG_SYMBOLS.axis,
+            nodes,
+        ),
+        "internode_count" => count(
+            node -> AMAPSim.symbol(node) == AMAPSim.AMAPSIM_MTG_SYMBOLS.internode,
+            nodes,
+        ),
+        "processed_event_count" => processed_events,
+    )
+end
+
+function benchmark_workloads(config=benchmark_config())
+    workloads = Dict{String,Any}(
+        "event_queue/schedule_and_drain" => Dict(
+            "scheduled_event_count" => config.queue_events,
+            "processed_event_count" => config.queue_events,
+            "node_count" => 0,
+        ),
+    )
+    minimal = build_initial_topology()
+    workloads["topology/minimal_initialization"] = _scene_workload(minimal.scene)
+
+    for path in config.parameter_files
+        parameters = read_parameters(path)
+        case_name = parameters.source.plant_name
+        initial = build_initial_topology(parameters)
+        workloads["model_construction/$case_name"] = _scene_workload(initial.scene)
+
+        single = _single_plant(parameters, config.steps)
+        single_workload = _scene_workload(single.scene)
+        workloads["single_plant/$case_name"] = single_workload
+        workloads["outputs/$case_name/snapshot"] = merge(
+            copy(single_workload),
+            Dict("row_count" => length(snapshot_table(single))),
+        )
+        workloads["outputs/$case_name/summary"] = merge(
+            copy(single_workload),
+            Dict("row_count" => length(summary_table(single))),
+        )
+
+        build_geometry!(single)
+        workloads["geometry/$case_name"] = copy(single_workload)
+
+        coordinated = _coordinated_plants(parameters, config.steps, config.plants)
+        workloads["coordinated_plants/$case_name"] = _scene_workload(coordinated)
+    end
+    return workloads
 end
 
 function benchmark_suite(config=benchmark_config())
@@ -161,7 +279,12 @@ function _benchmark_rows!(rows, group::BenchmarkGroup, prefix=String[])
     return rows
 end
 
-function benchmark_report(results, config, parameter_metadata)
+function benchmark_report(
+    results,
+    config,
+    parameter_metadata,
+    workloads=Dict{String,Any}(),
+)
     metadata = Dict{String,Any}(
         "julia_version" => string(VERSION),
         "kernel" => string(Sys.KERNEL),
@@ -180,10 +303,18 @@ function benchmark_report(results, config, parameter_metadata)
         "queue_events" => config.queue_events,
         "seconds" => config.seconds,
         "samples" => config.samples,
+        "manifest_sha256" => _manifest_sha256(),
     )
     return Dict(
+        "schema_version" => BENCHMARK_REPORT_SCHEMA_VERSION,
         "metadata" => metadata,
+        "sources" => Dict(
+            "AMAPSim" => _source_metadata(AMAPSim),
+            "PlantGeom" => _source_metadata(PlantGeom),
+            "PlantSimEngine" => _source_metadata(PlantSimEngine),
+        ),
         "parameters" => parameter_metadata,
+        "workloads" => workloads,
         "benchmarks" => _benchmark_rows!(Dict{String,Any}(), results),
     )
 end
@@ -211,7 +342,8 @@ function main(parameter_files=ARGS)
         samples=config.samples,
         verbose=true,
     )
-    report = benchmark_report(results, config, parameter_metadata)
+    workloads = benchmark_workloads(config)
+    report = benchmark_report(results, config, parameter_metadata, workloads)
     return _write_report(report, config.output)
 end
 

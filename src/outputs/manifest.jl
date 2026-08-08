@@ -31,21 +31,262 @@ const _MANIFEST_GEOMETRY_FIELDS = (
     "Dia" => :top_width,
 )
 
+function _manifest_geometry_value(row, field::Symbol)
+    value = getproperty(row, field)
+    value isa Real && isfinite(value) || throw(ArgumentError(
+        "geometry manifest field $field must contain finite real values",
+    ))
+    return Float64(value)
+end
+
 function _manifest_geometry_range(rows, field::Symbol)
-    values = map(rows) do row
-        value = getproperty(row, field)
-        value isa Real && isfinite(value) || throw(ArgumentError(
-            "geometry manifest field $field must contain finite real values",
-        ))
-        Float64(value)
-    end
+    values = map(row -> _manifest_geometry_value(row, field), rows)
     return Dict{String,Any}(
         "minimum" => minimum(values),
         "maximum" => maximum(values),
     )
 end
 
-function _manifest_geometry(plant_node)
+function _manifest_mesh_summary(plant_node)
+    geometry_nodes = filter(
+        PlantGeom.has_geometry,
+        traverse(plant_node, identity),
+    )
+    vertex_count = 0
+    triangle_count = 0
+    bounds = Dict(
+        "XX" => [Inf, -Inf],
+        "YY" => [Inf, -Inf],
+        "ZZ" => [Inf, -Inf],
+    )
+    for node in geometry_nodes
+        mesh = PlantGeom.refmesh_to_mesh(node)
+        vertex_count = Base.Checked.checked_add(
+            vertex_count,
+            PlantGeom.nvertices(mesh),
+        )
+        triangle_count = Base.Checked.checked_add(
+            triangle_count,
+            PlantGeom.nelements(mesh),
+        )
+        for (field, minimum, maximum) in (
+            ("XX", PlantGeom.xmin(mesh), PlantGeom.xmax(mesh)),
+            ("YY", PlantGeom.ymin(mesh), PlantGeom.ymax(mesh)),
+            ("ZZ", PlantGeom.zmin(mesh), PlantGeom.zmax(mesh)),
+        )
+            minimum isa Real && maximum isa Real &&
+                isfinite(minimum) && isfinite(maximum) || throw(ArgumentError(
+                    "materialized mesh $field bounds must be finite real values",
+                ))
+            minimum <= maximum || throw(ArgumentError(
+                "materialized mesh $field minimum exceeds its maximum",
+            ))
+            bounds[field][1] = min(bounds[field][1], Float64(minimum))
+            bounds[field][2] = max(bounds[field][2], Float64(maximum))
+        end
+    end
+    return Dict{String,Any}(
+        "schema_version" => 1,
+        "coordinate_unit" => "cm",
+        "geometry_count" => length(geometry_nodes),
+        "materialized_vertex_count" => vertex_count,
+        "materialized_triangle_count" => triangle_count,
+        "bounds" => if isempty(geometry_nodes)
+            Dict{String,Any}()
+        else
+            Dict{String,Any}(
+                field => Dict{String,Any}(
+                    "minimum" => values[1],
+                    "maximum" => values[2],
+                )
+                for (field, values) in bounds
+            )
+        end,
+    )
+end
+
+function _manifest_axis_geometry_rows(axis_rows, context::AbstractString)
+    sort!(axis_rows; by=row -> row.axis_internode_index)
+    for (expected_index, row) in enumerate(axis_rows)
+        row.axis_internode_index isa Integer || throw(ArgumentError(
+            "$context geometry requires integer AxisInternodeIndex values",
+        ))
+        row.axis_internode_index == expected_index || throw(ArgumentError(
+            "$context AxisInternodeIndex values must form a contiguous one-based sequence",
+        ))
+    end
+    return map(axis_rows) do row
+        Dict{String,Any}(
+            "axis_internode_index" => row.axis_internode_index,
+            "XX" => _manifest_geometry_value(row, :tip_x),
+            "YY" => _manifest_geometry_value(row, :tip_y),
+            "ZZ" => _manifest_geometry_value(row, :tip_z),
+            "Dia" => _manifest_geometry_value(row, :top_width),
+        )
+    end
+end
+
+function _manifest_axis_geometry_rows(
+    rows,
+    axis_id::Integer,
+    context::AbstractString,
+)
+    axis_rows = filter(rows) do row
+        row.axis_id == axis_id && row.axis_internode_index !== nothing
+    end
+    return _manifest_axis_geometry_rows(axis_rows, context)
+end
+
+function _manifest_legacy_visible_axes(plant_node)
+    nodes = collect(traverse(plant_node, identity))
+    axes = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.axis, nodes)
+    growth_units = filter(
+        node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit,
+        nodes,
+    )
+    scope = _legacy_mtg_scope(nodes, axes, growth_units)
+    return filter(axes) do axis
+        node_id(axis) in scope.legacy_mtg_axis_ids
+    end
+end
+
+function _manifest_primary_axis_internodes(plant_node, rows)
+    primary_axes = filter(traverse(plant_node, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.axis || return false
+        return _axis_branching_order(node) == 0
+    end
+    length(primary_axes) == 1 || throw(ArgumentError(
+        "geometry manifest requires exactly one primary axis, got $(length(primary_axes))",
+    ))
+    primary_axis_id = node_id(only(primary_axes))
+    return _manifest_axis_geometry_rows(
+        rows,
+        primary_axis_id,
+        "primary-axis",
+    )
+end
+
+function _manifest_axis_internodes(plant_node, rows)
+    axes = _manifest_legacy_visible_axes(plant_node)
+    axis_by_id = Dict(node_id(axis) => axis for axis in axes)
+    primary_axes = filter(axis -> _axis_branching_order(axis) == 0, axes)
+    length(primary_axes) == 1 || throw(ArgumentError(
+        "axis geometry manifest requires exactly one primary axis, got $(length(primary_axes))",
+    ))
+    primary_axis = only(primary_axes)
+
+    rows_by_axis = Dict{Int,Vector{eltype(rows)}}()
+    for row in rows
+        row.axis_internode_index === nothing && continue
+        push!(get!(rows_by_axis, row.axis_id, eltype(rows)[]), row)
+    end
+
+    child_groups = Dict{Tuple{Int,Int},Vector{Node}}()
+    for axis in axes
+        axis === primary_axis && continue
+        attributes = MultiScaleTreeGraph.node_attributes(axis)
+        bearer_axis_id = get(attributes, :BearerAxisID, nothing)
+        bearer_axis_id isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerAxisID",
+        ))
+        haskey(axis_by_id, bearer_axis_id) || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) has no legacy-visible bearer axis",
+        ))
+        structural_bearer = _ancestor_with_symbol(
+            parent(axis),
+            AMAPSIM_MTG_SYMBOLS.axis,
+        )
+        !isnothing(structural_bearer) && node_id(structural_bearer) == bearer_axis_id ||
+            throw(ArgumentError(
+                "lateral axis $(node_id(axis)) BearerAxisID disagrees with its MTG ancestry",
+            ))
+        bearer_index = get(attributes, :BearerAxisInternodeIndex, nothing)
+        bearer_index isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerAxisInternodeIndex",
+        ))
+        bearer_index > 0 || throw(DomainError(
+            bearer_index,
+            "BearerAxisInternodeIndex must be positive for lateral-axis correspondence",
+        ))
+        push!(
+            get!(child_groups, (bearer_axis_id, bearer_index), Node[]),
+            axis,
+        )
+    end
+    child_groups_by_parent = Dict{Int,Vector{Tuple{Int,Vector{Node}}}}()
+    for ((parent_id, bearer_index), children) in child_groups
+        push!(
+            get!(
+                child_groups_by_parent,
+                parent_id,
+                Tuple{Int,Vector{Node}}[],
+            ),
+            (bearer_index, children),
+        )
+    end
+    for parent_groups in values(child_groups_by_parent)
+        sort!(parent_groups; by=first)
+    end
+
+    records = Dict{String,Any}[]
+    visited = Set{Int}()
+    function visit_axis!(axis, axis_path::Vector{Int})
+        axis_id = node_id(axis)
+        axis_id in visited && throw(ArgumentError(
+            "axis geometry correspondence contains a cycle at axis $axis_id",
+        ))
+        push!(visited, axis_id)
+        axis_label = isempty(axis_path) ? "root" : join(axis_path, '.')
+        record = Dict{String,Any}(
+            "axis_path" => copy(axis_path),
+            "branching_order" => length(axis_path) ÷ 2,
+            "internodes" => _manifest_axis_geometry_rows(
+                get(rows_by_axis, axis_id, eltype(rows)[]),
+                "axis $axis_label",
+            ),
+        )
+        if !isempty(axis_path)
+            record["bearer_axis_internode_index"] = axis_path[end - 1]
+            record["bearer_child_index"] = axis_path[end]
+        end
+        push!(records, record)
+
+        parent_groups = get(
+            child_groups_by_parent,
+            axis_id,
+            Tuple{Int,Vector{Node}}[],
+        )
+        for (bearer_index, children) in parent_groups
+            child_indexes = map(index, children)
+            all(value -> value isa Integer && value > 0, child_indexes) ||
+                throw(ArgumentError(
+                    "child axis indexes at bearer $axis_id:$bearer_index must be positive integers",
+                ))
+            length(unique(child_indexes)) == length(child_indexes) ||
+                throw(ArgumentError(
+                    "child axis indexes at bearer $axis_id:$bearer_index must be unique",
+                ))
+            sort!(children; by=index)
+            for (bearer_child_index, child) in enumerate(children)
+                visit_axis!(
+                    child,
+                    [axis_path; bearer_index; bearer_child_index],
+                )
+            end
+        end
+    end
+    visit_axis!(primary_axis, Int[])
+    length(visited) == length(axes) || throw(ArgumentError(
+        "axis geometry correspondence did not reach every legacy-visible axis",
+    ))
+    return records
+end
+
+function _manifest_geometry(
+    plant_node;
+    include_lateral_geometry::Bool=false,
+    include_mesh_summary::Bool=false,
+)
     rows = geometry_table(plant_node)
     ranges = Dict{String,Any}()
     if !isempty(rows)
@@ -53,15 +294,33 @@ function _manifest_geometry(plant_node)
             ranges[legacy_name] = _manifest_geometry_range(rows, field)
         end
     end
-    return Dict{String,Any}(
+    geometry = Dict{String,Any}(
         "complete_internode_rows" => length(rows),
         "incomplete_internode_rows" => 0,
+        "primary_axis_internodes" =>
+            _manifest_primary_axis_internodes(plant_node, rows),
         "ranges" => ranges,
     )
+    if include_lateral_geometry
+        geometry["axis_internodes"] = _manifest_axis_internodes(
+            plant_node,
+            rows,
+        )
+    end
+    if include_mesh_summary
+        geometry["mesh_summary"] = _manifest_mesh_summary(plant_node)
+    end
+    return geometry
 end
 
-function _manifest_plant(plant; include_geometry::Bool=false)
+function _manifest_plant(
+    plant;
+    include_geometry::Bool=false,
+    include_lateral_geometry::Bool=false,
+    include_mesh_summary::Bool=false,
+)
     status = plant.status
+    axis_strata = _legacy_mtg_axis_strata_summary(status.node)
     data = Dict{String,Any}(
         "plant_id" => node_id(status.node),
         "plant_index" => index(status.node),
@@ -71,6 +330,11 @@ function _manifest_plant(plant; include_geometry::Bool=false)
         "last_event_id" => string(status.last_event_id),
         "event_trace_count" => length(status.event_trace),
         "summary" => _manifest_summary(status.node),
+        "legacy_mtg_branch_orders" =>
+            _legacy_mtg_branch_order_summary(status.node),
+        "legacy_mtg_physiological_ages" => axis_strata.physiological_ages,
+        "legacy_mtg_branch_types" => axis_strata.branch_types,
+        "legacy_mtg_bearer_ranks" => axis_strata.bearer_ranks,
     )
     if !isnothing(status.random_seed)
         data["random_seed"] = string(status.random_seed)
@@ -82,7 +346,11 @@ function _manifest_plant(plant; include_geometry::Bool=false)
         data["parameters"] = _manifest_parameter_source(status.amapsim_parameters)
     end
     if include_geometry
-        data["geometry"] = _manifest_geometry(status.node)
+        data["geometry"] = _manifest_geometry(
+            status.node;
+            include_lateral_geometry,
+            include_mesh_summary,
+        )
     end
     return data
 end
@@ -108,22 +376,58 @@ function _manifest_output(path)
 end
 
 """
-    run_manifest(model; outputs=(), include_geometry=false)
+    run_manifest(
+        model;
+        outputs=(),
+        include_geometry=false,
+        include_lateral_geometry=false,
+        include_mesh_summary=false,
+    )
 
 Build a deterministic, TOML-compatible provenance dictionary for an AMAPSim
 PlantSimEngine model. It records Julia and package versions, per-plant seeds,
 RNG and parameter identity, the current internal development values, event
-counts, structural summaries, and optional hashes of already-written outputs.
+counts, structural summaries, legacy-export-compatible counts by global
+branching order, complete legacy-visible axis counts by initialization
+physiological age, recorded branching type, and immediate bearer-axis
+internode rank, and optional hashes of already-written outputs. The unique
+order-0 axis is classified as `primary`; a lateral axis without branching
+metadata is retained as `unclassified`. Bearer rank is the one-based local
+test-position rank on each lateral axis's immediate bearer, not a geometric
+height or a whole-plant primary-axis rank.
 Set `include_geometry=true` to additionally summarize the legacy-compatible
-internode tip-coordinate and top-diameter ranges. Geometry must already have
-been reconstructed for every internode in that case.
+internode tip-coordinate and top-diameter ranges and emit developed primary-axis
+internodes in contiguous `AxisInternodeIndex` order. The initialized scaffold
+internode has no such index and is excluded from that correspondence. Geometry
+must already have been reconstructed for every internode in that case. Set
+`include_lateral_geometry=true` together with `include_geometry=true` to emit
+every legacy-MTG-visible axis. Each axis uses a recursive botanical path of
+`BearerAxisInternodeIndex, bearer-child-rank` pairs and contains its contiguous
+developed internode rows. This deliberately excludes process-local MTG node IDs
+from cross-implementation identity. Set `include_mesh_summary=true` together
+with `include_geometry=true` to materialize each geometry-bearing node and
+record whole-plant geometry, vertex, and triangle counts plus XYZ mesh bounds.
+This avoids serializing a large diagnostic OPF merely to compare mesh envelopes
+and discretization.
 
 No wall-clock timestamp is included, so identical model state and output files
 produce identical manifest data. The internal `development_time` value is
 recorded as implementation provenance, not presented as a public stage or
 calendar unit.
 """
-function run_manifest(model; outputs=(), include_geometry::Bool=false)
+function run_manifest(
+    model;
+    outputs=(),
+    include_geometry::Bool=false,
+    include_lateral_geometry::Bool=false,
+    include_mesh_summary::Bool=false,
+)
+    include_lateral_geometry && !include_geometry && throw(ArgumentError(
+        "include_lateral_geometry=true requires include_geometry=true",
+    ))
+    include_mesh_summary && !include_geometry && throw(ArgumentError(
+        "include_mesh_summary=true requires include_geometry=true",
+    ))
     plants = collect(PlantSimEngine.model_objects(
         model;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
@@ -141,7 +445,12 @@ function run_manifest(model; outputs=(), include_geometry::Bool=false)
             "PlantSimEngine" => _manifest_version(PlantSimEngine),
         ),
         "plants" => [
-            _manifest_plant(plant; include_geometry)
+            _manifest_plant(
+                plant;
+                include_geometry,
+                include_lateral_geometry,
+                include_mesh_summary,
+            )
             for plant in plants
         ],
         "outputs" => [_manifest_output(path) for path in output_paths],
@@ -154,6 +463,8 @@ end
         model;
         outputs=(),
         include_geometry=false,
+        include_lateral_geometry=false,
+        include_mesh_summary=false,
         overwrite=false,
     )
 
@@ -165,6 +476,8 @@ function write_run_manifest(
     model;
     outputs=(),
     include_geometry::Bool=false,
+    include_lateral_geometry::Bool=false,
+    include_mesh_summary::Bool=false,
     overwrite::Bool=false,
 )
     destination = abspath(path)
@@ -175,7 +488,13 @@ function write_run_manifest(
     ispath(destination) && !overwrite && throw(ArgumentError(
         "run manifest already exists: $destination",
     ))
-    manifest = run_manifest(model; outputs, include_geometry)
+    manifest = run_manifest(
+        model;
+        outputs,
+        include_geometry,
+        include_lateral_geometry,
+        include_mesh_summary,
+    )
     temporary_path, temporary_io = mktemp(parent_directory)
     published = false
     try

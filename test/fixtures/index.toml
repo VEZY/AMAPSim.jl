@@ -1,0 +1,73 @@
+schema_version = 1
+
+[[fixtures]]
+case_name = "synthetic_unbranched_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_unbranched_stage1/fixture.toml"
+manifest_sha256 = "63ab9036a13877794fefb67cb834129a0097b90d585d2026da62e3e460d91978"
+
+[[fixtures]]
+case_name = "synthetic_immediate_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_immediate_stage1/fixture.toml"
+manifest_sha256 = "3dbc6bf9c4c49db5f12c2f068c9734b1c25e836e21f9835b43bdaaa81e5da736"
+
+[[fixtures]]
+case_name = "synthetic_delayed_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_delayed_stage1/fixture.toml"
+manifest_sha256 = "b19ebe51a9b11097357d5622599f83ac3fcd6abe9881b581f01ca9cb3218111e"
+
+[[fixtures]]
+case_name = "synthetic_cycle_delayed_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_cycle_delayed_stage1/fixture.toml"
+manifest_sha256 = "41b7d99cce75ddb903b347777472d9ed46b13b71378e2bdf07a375c7fde60a62"
+
+[[fixtures]]
+case_name = "synthetic_traumatic_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_traumatic_stage1/fixture.toml"
+manifest_sha256 = "60ce3824c6d9252c44526a0b5efdd863b04bafc118b2f422f793c12c630a3e0b"
+
+[[fixtures]]
+case_name = "synthetic_dormancy_stage3"
+classification = "synthetic"
+manifest = "reference/synthetic_dormancy_stage3/fixture.toml"
+manifest_sha256 = "38a6c7824560b68fdbd133fe7857575782d750cb566fef38d24b95f37ee68c74"
+
+[[fixtures]]
+case_name = "synthetic_immediate_semimarkov_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_immediate_semimarkov_stage1/fixture.toml"
+manifest_sha256 = "375b5b3cde918e3b5aa880d0f1c26efe51f1c8018fe4c6cac95e8e6d5b089d91"
+
+[[fixtures]]
+case_name = "synthetic_progressive_pruning_stage5"
+classification = "synthetic"
+manifest = "reference/synthetic_progressive_pruning_stage5/fixture.toml"
+manifest_sha256 = "0c500af1b9fd33cfe110268ff04b2699e8809085cdb224661ea01bc0bcacf09b"
+
+[[fixtures]]
+case_name = "synthetic_failed_test_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_failed_test_stage1/fixture.toml"
+manifest_sha256 = "25c9ddfaa08a7f20037131da0bd4dd20b07ff67398a92327644ab92f3bfa2266"
+
+[[fixtures]]
+case_name = "synthetic_death_total_pruning_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_death_total_pruning_stage1/fixture.toml"
+manifest_sha256 = "9bc7022ff302f73fd6bb0cd4f604e1959907bcd65f5d631c800b15c95cf5632f"
+
+[[fixtures]]
+case_name = "synthetic_independent_two_plant_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_independent_two_plant_stage1/fixture.toml"
+manifest_sha256 = "7584ae5e0355e583c10c159c584fac62fe98a48a7125b8eeaef6c35a6dba51c9"
+
+[[fixtures]]
+case_name = "synthetic_coupled_two_plant_stage1"
+classification = "synthetic"
+manifest = "reference/synthetic_coupled_two_plant_stage1/fixture.toml"
+manifest_sha256 = "eab5ee75725d6ff1832f7da0f13c50bc475aaae37bba9c375ce1bfaec3cf4f36"

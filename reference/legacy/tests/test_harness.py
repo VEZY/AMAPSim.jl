@@ -21,10 +21,19 @@ def load_module(name: str, filename: str):
 
 run_case = load_module("amapsim_reference_run_case", "run_case.py")
 compare_runs = load_module("amapsim_reference_compare_runs", "compare_runs.py")
+canonicalize_mtg = load_module(
+    "amapsim_reference_canonicalize_mtg",
+    "canonicalize_mtg.py",
+)
 summarize_mtg = load_module("amapsim_reference_summarize_mtg", "summarize_mtg.py")
+summarize_opf = load_module("amapsim_reference_summarize_opf", "summarize_opf.py")
 compare_structures = load_module(
     "amapsim_reference_compare_structures",
     "compare_structures.py",
+)
+compare_meshes = load_module(
+    "amapsim_reference_compare_meshes",
+    "compare_meshes.py",
 )
 
 
@@ -127,6 +136,111 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(sorted(compare_runs.output_map(manifest)), ["raw/a.mtg", "raw/a.opf"])
 
 
+class CanonicalMtgTests(unittest.TestCase):
+    def raw_mtg(self, timestamp: bytes, newline: bytes = b"\n") -> bytes:
+        return (
+            b"#"
+            + timestamp
+            + newline
+            + b"CODE:\tFORM-A"
+            + newline
+            + b"CLASSES:"
+            + newline
+        )
+
+    def test_timestamp_pattern_matches_run_comparison_contract(self):
+        self.assertEqual(
+            canonicalize_mtg.MTG_TIMESTAMP.pattern,
+            compare_runs.MTG_TIMESTAMP.pattern,
+        )
+
+    def test_canonical_file_removes_only_timestamp_and_records_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "raw.mtg"
+            output = root / "canonical.mtg"
+            manifest = root / "canonicalization.json"
+            raw = self.raw_mtg(b"Tue Aug  4 08:03:27 2026")
+            source.write_bytes(raw)
+            expected = b"CODE:\tFORM-A\nCLASSES:\n"
+
+            record = canonicalize_mtg.canonicalize_file(source, output, manifest)
+
+            self.assertEqual(source.read_bytes(), raw)
+            self.assertEqual(output.read_bytes(), expected)
+            self.assertEqual(record, json.loads(manifest.read_text(encoding="utf-8")))
+            self.assertEqual(record["normalization_version"], 1)
+            self.assertEqual(record["source"]["sha256"], canonicalize_mtg.sha256_bytes(raw))
+            self.assertEqual(
+                record["canonical"]["sha256"],
+                canonicalize_mtg.sha256_bytes(expected),
+            )
+            self.assertEqual(
+                record["excluded_fields"],
+                [
+                    {
+                        "field": "MTG generation timestamp",
+                        "line_number": 1,
+                        "source_value": "#Tue Aug  4 08:03:27 2026",
+                    }
+                ],
+            )
+
+    def test_crlf_content_after_timestamp_is_preserved_byte_for_byte(self):
+        raw = self.raw_mtg(b"Tue Aug  4 08:03:27 2026", b"\r\n")
+        canonical, _ = canonicalize_mtg.canonicalize_bytes(raw)
+        self.assertEqual(canonical, b"CODE:\tFORM-A\r\nCLASSES:\r\n")
+
+    def test_conversion_is_repeatable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "raw.mtg"
+            output = root / "canonical.mtg"
+            manifest = root / "canonicalization.json"
+            source.write_bytes(self.raw_mtg(b"Tue Aug  4 08:03:27 2026"))
+
+            canonicalize_mtg.canonicalize_file(source, output, manifest)
+            first = (output.read_bytes(), manifest.read_bytes())
+            canonicalize_mtg.canonicalize_file(source, output, manifest)
+            second = (output.read_bytes(), manifest.read_bytes())
+
+        self.assertEqual(first, second)
+
+    def test_invalid_timestamp_fails_without_publishing_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "raw.mtg"
+            output = root / "canonical.mtg"
+            manifest = root / "canonicalization.json"
+            source.write_bytes(b"#timestamp\nCODE:\tFORM-A\n")
+
+            with self.assertRaisesRegex(
+                canonicalize_mtg.CanonicalizationError,
+                "documented generation timestamp",
+            ):
+                canonicalize_mtg.canonicalize_file(source, output, manifest)
+
+            self.assertFalse(output.exists())
+            self.assertFalse(manifest.exists())
+
+    def test_raw_input_cannot_be_an_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "raw.mtg"
+            manifest = root / "canonicalization.json"
+            raw = self.raw_mtg(b"Tue Aug  4 08:03:27 2026")
+            source.write_bytes(raw)
+
+            with self.assertRaisesRegex(
+                canonicalize_mtg.CanonicalizationError,
+                "must not overwrite",
+            ):
+                canonicalize_mtg.canonicalize_file(source, source, manifest)
+
+            self.assertEqual(source.read_bytes(), raw)
+            self.assertFalse(manifest.exists())
+
+
 class LegacyMtgSummaryTests(unittest.TestCase):
     def legacy_mtg(self, timestamp: str) -> bytes:
         return (
@@ -138,12 +252,44 @@ class LegacyMtgSummaryTests(unittest.TestCase):
             "MTG:\n\n"
             "ENTITY-CODE\t\tXX\tYY\tZZ\tDia\tSTEP\tDEATH\n"
             "/P1\n"
-            "\t^/B1\t0\t0\t0\t2\t\t0\n"
-            "\t^/U1\t\t\t\t\t4\t\n"
-            "\t^/Z1\n"
-            "\t^/E1\t0\t0\t1.5\t2\t\t\n"
-            "\t^<E2\t1\t-2\t3.5\t1.5\t\t\n"
+            "^/B1\t\t0\t0\t0\t2\t\t0\n"
+            "^/U1\t\t\t\t\t\t4\t\n"
+            "^/Z1\n"
+            "^/E1\t\t0\t0\t1.5\t2\t\t\n"
+            "^<E2\t\t1\t-2\t3.5\t1.5\t\t\n"
         ).encode("latin-1")
+
+    def legacy_mtg_with_branch(self, timestamp: str) -> bytes:
+        return self.legacy_mtg(timestamp) + (
+            "\t+B2\t0\t0\t3.5\t1.0\t\t1\n"
+            "\t^/U1\t\t\t\t\t5\t\n"
+            "\t^/Z1\n"
+            "\t^/E1\t0\t0\t4.5\t1.0\t\t\n"
+        ).encode("latin-1")
+
+    def legacy_mtg_with_sibling_branches(self, timestamp: str) -> bytes:
+        return self.legacy_mtg_with_branch(timestamp) + (
+            "\t+B3\t0\t0\t3.5\t0.9\t\t1\n"
+            "\t^/U1\t\t\t\t\t6\t\n"
+            "\t^/Z1\n"
+            "\t^/E1\t0\t0\t4.4\t0.9\t\t\n"
+        ).encode("latin-1")
+
+    def legacy_opf_with_partial_axis_ages(self) -> str:
+        return """<?xml version="1.0"?>
+<opf version="2.0" src="test">
+  <topology id="1" class="plant" scale="1">
+    <branch id="2" class="branches" scale="2">
+      <decomp id="3" class="GU" scale="3"><phyAge>1</phyAge></decomp>
+      <follow id="4" class="GU" scale="3"><phyAge>2</phyAge></follow>
+      <branch id="5" class="branches" scale="2">
+        <decomp id="6" class="GU" scale="3"><phyAge>61</phyAge></decomp>
+      </branch>
+    </branch>
+    <branch id="7" class="inflo" scale="2" />
+  </topology>
+</opf>
+"""
 
     def test_summary_captures_common_botanical_and_geometry_metrics(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -153,18 +299,215 @@ class LegacyMtgSummaryTests(unittest.TestCase):
             summary = summarize_mtg.summarize_mtg(path)
             after = path.read_bytes()
 
-        self.assertEqual(summary["legacy_run"], {"parameter_file": "example.fpa", "age": 12, "seed": 7})
+        self.assertEqual(
+            summary["legacy_run"],
+            {"parameter_file": "example.fpa", "age": 12, "seed": 7},
+        )
         self.assertEqual(
             summary["structure"]["symbol_counts"],
             {"B": 1, "E": 2, "P": 1, "U": 1, "Z": 1},
         )
         self.assertEqual(summary["structure"]["axis_death_counts"], {"0": 1})
         self.assertEqual(summary["structure"]["growth_unit_step"]["minimum"], 4)
+        self.assertEqual(summary["schema_version"], 5)
+        self.assertEqual(
+            summary["structure"]["physiological_age_capture"]["status"],
+            "not available",
+        )
+        self.assertEqual(
+            summary["structure"]["branch_type_capture"]["status"],
+            "not available",
+        )
+        self.assertEqual(summary["structure"]["bearer_ranks"], [])
+        self.assertEqual(
+            summary["structure"]["branching_orders"],
+            [
+                {
+                    "branching_order": 0,
+                    "symbol_counts": {"B": 1, "E": 2, "U": 1, "Z": 1},
+                    "axis_death_counts": {"0": 1},
+                }
+            ],
+        )
         self.assertEqual(
             summary["structure"]["geometry"]["ranges"]["ZZ"],
             {"minimum": 1.5, "maximum": 3.5},
         )
+        self.assertEqual(
+            summary["structure"]["geometry"]["primary_axis_internodes"],
+            [
+                {
+                    "axis_internode_index": 1,
+                    "XX": 0,
+                    "YY": 0,
+                    "ZZ": 1.5,
+                    "Dia": 2,
+                },
+                {
+                    "axis_internode_index": 2,
+                    "XX": 1,
+                    "YY": -2,
+                    "ZZ": 3.5,
+                    "Dia": 1.5,
+                },
+            ],
+        )
+        self.assertEqual(
+            summary["structure"]["geometry"]["axis_internodes"],
+            [
+                {
+                    "axis_path": [],
+                    "branching_order": 0,
+                    "legacy_axis_index": 1,
+                    "internodes": summary["structure"]["geometry"][
+                        "primary_axis_internodes"
+                    ],
+                }
+            ],
+        )
         self.assertEqual(before, after)
+
+    def test_companion_opf_adds_only_directly_observed_axis_physiological_ages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            mtg = root / "legacy.mtg"
+            opf = root / "legacy.opf"
+            mtg.write_bytes(
+                self.legacy_mtg_with_sibling_branches(
+                    "Tue Aug  4 08:03:27 2026"
+                )
+            )
+            opf.write_text(
+                self.legacy_opf_with_partial_axis_ages(),
+                encoding="utf-8",
+            )
+            before = (mtg.read_bytes(), opf.read_bytes())
+            summary = summarize_mtg.summarize_mtg(mtg, opf)
+            after = (mtg.read_bytes(), opf.read_bytes())
+
+        self.assertEqual(
+            summary["structure"]["physiological_ages"],
+            [
+                {"physiological_age": 1, "axis_count": 1},
+                {"physiological_age": 61, "axis_count": 1},
+            ],
+        )
+        self.assertEqual(
+            summary["structure"]["physiological_age_capture"],
+            {
+                "status": "partial",
+                "observed_axis_count": 2,
+                "unobserved_axis_count": 1,
+                "value_definition": (
+                    "first own growth-unit phyAge in each scale-2 OPF branch; "
+                    "nested branches are excluded"
+                ),
+            },
+        )
+        self.assertEqual(summary["companion_opf"]["filename"], "legacy.opf")
+        self.assertEqual(before, after)
+
+    def test_companion_opf_age_scope_is_validated_against_mtg_axis_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            mtg = root / "legacy.mtg"
+            opf = root / "legacy.opf"
+            mtg.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026"))
+            opf.write_text(
+                self.legacy_opf_with_partial_axis_ages(),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                summarize_mtg.SummaryError,
+                "more physiological-age-bearing",
+            ):
+                summarize_mtg.summarize_mtg(mtg, opf)
+
+            mtg.write_bytes(
+                self.legacy_mtg_with_sibling_branches(
+                    "Tue Aug  4 08:03:27 2026"
+                )
+            )
+            opf.write_text(
+                self.legacy_opf_with_partial_axis_ages().replace(
+                    "<phyAge>1</phyAge>",
+                    "<phyAge></phyAge>",
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                summarize_mtg.SummaryError,
+                "must not be empty",
+            ):
+                summarize_mtg.summarize_mtg(mtg, opf)
+
+            opf.write_text(
+                self.legacy_opf_with_partial_axis_ages().replace(
+                    '<topology id="1" class="plant" scale="1">',
+                    '<topology id="1" class="plant" scale="1" '
+                    'parameter_file="other.fpa">',
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                summarize_mtg.SummaryError,
+                "parameter_file does not match",
+            ):
+                summarize_mtg.summarize_mtg(mtg, opf)
+
+    def test_summary_stratifies_hierarchy_by_entity_code_column(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "branched.mtg"
+            path.write_bytes(self.legacy_mtg_with_branch("Tue Aug  4 08:03:27 2026"))
+            summary = summarize_mtg.summarize_mtg(path)
+
+        orders = summary["structure"]["branching_orders"]
+        self.assertEqual([item["branching_order"] for item in orders], [0, 1])
+        self.assertEqual(
+            orders[1],
+            {
+                "branching_order": 1,
+                "symbol_counts": {"B": 1, "E": 1, "U": 1, "Z": 1},
+                "axis_death_counts": {"1": 1},
+            },
+        )
+        self.assertEqual(
+            len(summary["structure"]["geometry"]["primary_axis_internodes"]),
+            2,
+        )
+        axes = summary["structure"]["geometry"]["axis_internodes"]
+        self.assertEqual([axis["axis_path"] for axis in axes], [[], [2, 1]])
+        self.assertEqual(axes[1]["bearer_axis_internode_index"], 2)
+        self.assertEqual(axes[1]["bearer_child_index"], 1)
+        self.assertEqual(axes[1]["internodes"][0]["axis_internode_index"], 1)
+        self.assertEqual(
+            summary["structure"]["bearer_ranks"],
+            [{"bearer_axis_internode_index": 2, "axis_count": 1}],
+        )
+
+    def test_summary_axis_paths_use_local_child_rank_at_one_bearer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "siblings.mtg"
+            path.write_bytes(
+                self.legacy_mtg_with_sibling_branches(
+                    "Tue Aug  4 08:03:27 2026"
+                )
+            )
+            summary = summarize_mtg.summarize_mtg(path)
+
+        axes = summary["structure"]["geometry"]["axis_internodes"]
+        self.assertEqual(
+            [axis["axis_path"] for axis in axes],
+            [[], [2, 1], [2, 2]],
+        )
+        self.assertEqual(
+            [axis.get("bearer_child_index") for axis in axes],
+            [None, 1, 2],
+        )
+        self.assertEqual(
+            summary["structure"]["bearer_ranks"],
+            [{"bearer_axis_internode_index": 2, "axis_count": 2}],
+        )
 
     def test_structural_hash_ignores_timestamp_and_source_filename(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -182,7 +525,7 @@ class LegacyMtgSummaryTests(unittest.TestCase):
     def test_missing_expected_hierarchy_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "invalid.mtg"
-            path.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026").replace(b"\t^/Z1\n", b""))
+            path.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026").replace(b"^/Z1\n", b""))
             with self.assertRaisesRegex(summarize_mtg.SummaryError, "contains no nodes"):
                 summarize_mtg.summarize_mtg(path)
 
@@ -197,6 +540,159 @@ class LegacyMtgSummaryTests(unittest.TestCase):
             after = path.read_bytes()
 
         self.assertEqual(before, after)
+
+    def test_summary_writer_never_replaces_companion_opf(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            mtg = root / "legacy.mtg"
+            opf = root / "legacy.opf"
+            mtg.write_bytes(self.legacy_mtg("Tue Aug  4 08:03:27 2026"))
+            opf.write_text(
+                '<opf version="2.0"><topology scale="1" /></opf>\n',
+                encoding="utf-8",
+            )
+            summary = summarize_mtg.summarize_mtg(mtg, opf)
+            with self.assertRaisesRegex(summarize_mtg.SummaryError, "must not replace"):
+                summarize_mtg.write_summary(summary, opf, True, (mtg, opf))
+
+
+class OpfMeshSummaryTests(unittest.TestCase):
+    def opf(self) -> str:
+        return """<?xml version="1.0"?>
+<opf version="2.0" src="test">
+  <MeshBDD>
+    <Mesh Id="1" name="tube" enableScale="true">
+      <Points>0 1 0  1 1 0  1 -1 0  0 -1 0</Points>
+      <Faces><Face>0 1 2 3</Face></Faces>
+    </Mesh>
+  </MeshBDD>
+  <MaterialBDD><Material Id="2" /></MaterialBDD>
+  <ShapeBDD>
+    <Shape Id="7"><Name>tube</Name><MeshIndex>1</MeshIndex><MaterialIndex>2</MaterialIndex></Shape>
+  </ShapeBDD>
+  <topology id="1" class="plant" scale="1">
+    <geometry class="Mesh">
+      <shapeIndex>7</shapeIndex>
+      <mat>2 0 0 10  0 1 0 0  0 0 1 0</mat>
+      <dUp>0.5</dUp><dDwn>2</dDwn>
+    </geometry>
+  </topology>
+</opf>
+"""
+
+    def test_materialized_counts_taper_and_transform_are_summarized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plant.opf"
+            path.write_text(self.opf(), encoding="utf-8")
+            before = path.read_bytes()
+            summary = summarize_opf.summarize_opf(path)
+            after = path.read_bytes()
+
+        mesh = summary["mesh_summary"]
+        self.assertEqual(mesh["geometry_count"], 1)
+        self.assertEqual(mesh["materialized_vertex_count"], 4)
+        self.assertEqual(mesh["materialized_triangle_count"], 2)
+        self.assertEqual(mesh["reference_mesh_count"], 1)
+        self.assertEqual(mesh["shape_count"], 1)
+        self.assertEqual(mesh["material_count"], 1)
+        self.assertEqual(mesh["bounds"]["XX"], {"minimum": 10.0, "maximum": 12.0})
+        self.assertEqual(mesh["bounds"]["YY"], {"minimum": -2.0, "maximum": 2.0})
+        self.assertEqual(mesh["bounds"]["ZZ"], {"minimum": 0.0, "maximum": 0.0})
+        self.assertEqual(before, after)
+
+    def test_coordinate_scale_applies_to_points_and_translation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plant.opf"
+            path.write_text(self.opf(), encoding="utf-8")
+            summary = summarize_opf.summarize_opf(path, coordinate_scale=2.0)
+
+        bounds = summary["mesh_summary"]["bounds"]
+        self.assertEqual(bounds["XX"], {"minimum": 5.0, "maximum": 6.0})
+        self.assertEqual(bounds["YY"], {"minimum": -1.0, "maximum": 1.0})
+
+    def test_invalid_scale_and_unknown_shape_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plant.opf"
+            path.write_text(self.opf(), encoding="utf-8")
+            with self.assertRaisesRegex(summarize_opf.SummaryError, "finite and positive"):
+                summarize_opf.summarize_opf(path, coordinate_scale=0.0)
+            path.write_text(self.opf().replace("<shapeIndex>7", "<shapeIndex>8"), encoding="utf-8")
+            with self.assertRaisesRegex(summarize_opf.SummaryError, "unknown shape 8"):
+                summarize_opf.summarize_opf(path)
+
+    def test_summary_writer_never_replaces_raw_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "plant.opf"
+            path.write_text(self.opf(), encoding="utf-8")
+            summary = summarize_opf.summarize_opf(path)
+            with self.assertRaisesRegex(summarize_opf.SummaryError, "must not replace"):
+                summarize_opf.write_summary(summary, path, True, path)
+
+
+class MeshComparisonTests(unittest.TestCase):
+    def mesh_summary(self) -> dict:
+        return {
+            "schema_version": 1,
+            "coordinate_unit": "cm",
+            "geometry_count": 2,
+            "materialized_vertex_count": 16,
+            "materialized_triangle_count": 24,
+            "bounds": {
+                "XX": {"minimum": -1.0, "maximum": 2.0},
+                "YY": {"minimum": -3.0, "maximum": 4.0},
+                "ZZ": {"minimum": 0.0, "maximum": 8.0},
+            },
+        }
+
+    def test_bounds_and_geometry_count_define_default_acceptance(self):
+        legacy = self.mesh_summary()
+        julia = json.loads(json.dumps(legacy))
+        julia["materialized_vertex_count"] += 4
+        julia["materialized_triangle_count"] += 8
+        comparison = compare_meshes.compare_meshes(legacy, julia, 0.0)
+
+        self.assertTrue(comparison["all_equal"])
+        self.assertFalse(comparison["counts"]["materialized_vertex_count"]["equal"])
+        self.assertFalse(comparison["counts"]["materialized_vertex_count"]["required"])
+
+    def test_exact_discretization_is_an_explicit_stronger_gate(self):
+        legacy = self.mesh_summary()
+        julia = json.loads(json.dumps(legacy))
+        julia["materialized_triangle_count"] += 1
+        comparison = compare_meshes.compare_meshes(
+            legacy,
+            julia,
+            0.0,
+            require_exact_discretization=True,
+        )
+
+        self.assertFalse(comparison["all_equal"])
+        self.assertTrue(comparison["counts"]["materialized_triangle_count"]["required"])
+
+    def test_geometry_and_bound_mismatches_are_reported(self):
+        legacy = self.mesh_summary()
+        julia = json.loads(json.dumps(legacy))
+        julia["geometry_count"] -= 1
+        julia["bounds"]["ZZ"]["maximum"] += 0.2
+        comparison = compare_meshes.compare_meshes(legacy, julia, 0.1)
+
+        self.assertFalse(comparison["all_equal"])
+        self.assertFalse(comparison["counts"]["geometry_count"]["equal"])
+        self.assertFalse(comparison["bounds"]["ZZ"]["maximum"]["equal"])
+
+    def test_mesh_tolerance_must_be_finite_and_non_negative(self):
+        summary = self.mesh_summary()
+        for tolerance in (-1.0, float("nan"), float("inf")):
+            with self.subTest(tolerance=tolerance):
+                with self.assertRaisesRegex(compare_meshes.ComparisonError, "finite"):
+                    compare_meshes.compare_meshes(summary, summary, tolerance)
+
+    def test_mesh_coordinate_units_must_match(self):
+        legacy = self.mesh_summary()
+        julia = json.loads(json.dumps(legacy))
+        julia["coordinate_unit"] = "m"
+        with self.assertRaisesRegex(compare_meshes.ComparisonError, "units differ"):
+            compare_meshes.compare_meshes(legacy, julia, 0.0)
 
 
 class StructureComparisonTests(unittest.TestCase):
@@ -222,7 +718,13 @@ class StructureComparisonTests(unittest.TestCase):
             },
         }
 
-    def julia_manifest(self, *, internodes: int = 13, geometry: bool = False) -> dict:
+    def julia_manifest(
+        self,
+        *,
+        internodes: int = 13,
+        geometry: bool = False,
+        lateral_geometry: bool = False,
+    ) -> dict:
         manifest = {
             "schema_version": 1,
             "generator": "AMAPSim.jl",
@@ -249,6 +751,22 @@ class StructureComparisonTests(unittest.TestCase):
             manifest["plants"][0]["geometry"] = {
                 "complete_internode_rows": internodes,
                 "incomplete_internode_rows": 0,
+                "primary_axis_internodes": [
+                    {
+                        "axis_internode_index": 1,
+                        "XX": -0.99,
+                        "YY": -3.0,
+                        "ZZ": 0.5,
+                        "Dia": 1.5,
+                    },
+                    {
+                        "axis_internode_index": 2,
+                        "XX": 2.0,
+                        "YY": 4.0,
+                        "ZZ": 12.0,
+                        "Dia": 0.1,
+                    },
+                ],
                 "ranges": {
                     "XX": {"minimum": -1.02, "maximum": 2.01},
                     "YY": {"minimum": -3.0, "maximum": 4.0},
@@ -256,7 +774,98 @@ class StructureComparisonTests(unittest.TestCase):
                     "Dia": {"minimum": 0.1, "maximum": 1.5},
                 },
             }
+            if lateral_geometry:
+                manifest["plants"][0]["geometry"]["axis_internodes"] = (
+                    self.julia_axis_geometry()
+                )
         return manifest
+
+    def legacy_primary_axis_geometry(self) -> dict:
+        legacy = self.legacy_summary()
+        legacy["structure"]["geometry"]["primary_axis_internodes"] = [
+            {
+                "axis_internode_index": 1,
+                "XX": -1.0,
+                "YY": -3.0,
+                "ZZ": 0.5,
+                "Dia": 1.5,
+            },
+            {
+                "axis_internode_index": 2,
+                "XX": 2.0,
+                "YY": 4.0,
+                "ZZ": 12.0,
+                "Dia": 0.1,
+            },
+        ]
+        return legacy
+
+    def legacy_axis_geometry(self) -> list[dict]:
+        return [
+            {
+                "axis_path": [],
+                "branching_order": 0,
+                "legacy_axis_index": 1,
+                "internodes": self.legacy_primary_axis_geometry()["structure"][
+                    "geometry"
+                ]["primary_axis_internodes"],
+            },
+            {
+                "axis_path": [2, 1],
+                "branching_order": 1,
+                "legacy_axis_index": 2,
+                "bearer_axis_internode_index": 2,
+                "bearer_child_index": 1,
+                "internodes": [
+                    {
+                        "axis_internode_index": 1,
+                        "XX": 2.5,
+                        "YY": 4.5,
+                        "ZZ": 12.5,
+                        "Dia": 0.09,
+                    },
+                    {
+                        "axis_internode_index": 2,
+                        "XX": 3.0,
+                        "YY": 5.0,
+                        "ZZ": 13.0,
+                        "Dia": 0.08,
+                    },
+                ],
+            },
+            {
+                "axis_path": [2, 1, 1, 1],
+                "branching_order": 2,
+                "legacy_axis_index": 3,
+                "bearer_axis_internode_index": 1,
+                "bearer_child_index": 1,
+                "internodes": [
+                    {
+                        "axis_internode_index": 1,
+                        "XX": 3.5,
+                        "YY": 5.5,
+                        "ZZ": 13.5,
+                        "Dia": 0.07,
+                    }
+                ],
+            },
+        ]
+
+    def julia_axis_geometry(self) -> list[dict]:
+        rows = self.legacy_axis_geometry()
+        rows[1]["internodes"][0]["XX"] = 2.505
+        rows[2]["internodes"][0]["ZZ"] = 13.506
+        for row in rows:
+            row.pop("legacy_axis_index", None)
+        return rows
+
+    def legacy_lateral_axis_geometry(self) -> dict:
+        legacy = self.legacy_primary_axis_geometry()
+        legacy["schema_version"] = 4
+        legacy["structure"]["geometry"]["axis_internodes"] = (
+            self.legacy_axis_geometry()
+        )
+        return legacy
 
     def test_equal_common_structure_passes_without_time_comparison(self):
         result = compare_structures.compare_structures(
@@ -276,10 +885,254 @@ class StructureComparisonTests(unittest.TestCase):
 
         self.assertFalse(result["all_equal"])
         internodes = next(
-            item for item in result["metrics"] if item["metric"] == "internode_count"
+            item for item in result["metrics"] if item["metric"] == "element_count"
         )
         self.assertEqual(internodes["difference"], -1)
         self.assertFalse(internodes["equal"])
+
+    def test_developed_counts_exclude_the_initialized_scaffold(self):
+        manifest = self.julia_manifest()
+        summary = manifest["plants"][0]["summary"]
+        summary["growth_unit_count"] = 6
+        summary["zone_count"] = 9
+        summary["internode_count"] = 14
+        summary["developed_growth_unit_count"] = 5
+        summary["developed_zone_count"] = 8
+        summary["developed_internode_count"] = 13
+
+        result = compare_structures.compare_structures(
+            self.legacy_summary(),
+            manifest,
+        )
+
+        self.assertTrue(result["all_equal"])
+        self.assertIn("initialized scaffold", result["julia"]["hierarchy_count_basis"])
+
+    def test_legacy_mtg_counts_exclude_nature_two_axis_subtrees(self):
+        manifest = self.julia_manifest()
+        summary = manifest["plants"][0]["summary"]
+        summary.update(
+            {
+                "axis_count": 5,
+                "active_axis_count": 3,
+                "ended_axis_count": 1,
+                "dead_axis_count": 1,
+                "growth_unit_count": 7,
+                "zone_count": 10,
+                "internode_count": 15,
+                "developed_growth_unit_count": 7,
+                "developed_zone_count": 10,
+                "developed_internode_count": 15,
+                "legacy_mtg_axis_count": 3,
+                "legacy_mtg_active_axis_count": 1,
+                "legacy_mtg_ended_axis_count": 1,
+                "legacy_mtg_dead_axis_count": 1,
+                "legacy_mtg_pruned_axis_count": 0,
+                "legacy_mtg_other_axis_state_count": 0,
+                "legacy_mtg_developed_growth_unit_count": 5,
+                "legacy_mtg_developed_zone_count": 8,
+                "legacy_mtg_element_count": 13,
+            }
+        )
+
+        result = compare_structures.compare_structures(
+            self.legacy_summary(),
+            manifest,
+        )
+
+        self.assertTrue(result["all_equal"])
+        self.assertIn("nature-2 axes", result["julia"]["hierarchy_count_basis"])
+
+    def test_branching_order_metrics_are_compared_when_both_inputs_supply_them(self):
+        legacy = self.legacy_summary()
+        legacy["schema_version"] = 2
+        legacy["structure"]["branching_orders"] = [
+            {
+                "branching_order": 0,
+                "symbol_counts": {"B": 1, "U": 2, "Z": 3, "E": 4},
+                "axis_death_counts": {"0": 1},
+            },
+            {
+                "branching_order": 1,
+                "symbol_counts": {"B": 2, "U": 3, "Z": 5, "E": 9},
+                "axis_death_counts": {"1": 1, "2": 1},
+            },
+        ]
+        manifest = self.julia_manifest()
+        manifest["plants"][0]["legacy_mtg_branch_orders"] = [
+            {
+                "branching_order": 0,
+                "axis_count": 1,
+                "active_axis_count": 1,
+                "ended_axis_count": 0,
+                "dead_axis_count": 0,
+                "pruned_axis_count": 0,
+                "other_axis_state_count": 0,
+                "growth_unit_count": 2,
+                "zone_count": 3,
+                "element_count": 4,
+            },
+            {
+                "branching_order": 1,
+                "axis_count": 2,
+                "active_axis_count": 0,
+                "ended_axis_count": 1,
+                "dead_axis_count": 1,
+                "pruned_axis_count": 0,
+                "other_axis_state_count": 0,
+                "growth_unit_count": 3,
+                "zone_count": 5,
+                "element_count": 9,
+            },
+        ]
+
+        result = compare_structures.compare_structures(legacy, manifest)
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["branching_order_comparison"], "included")
+        order_one_elements = next(
+            item
+            for item in result["metrics"]
+            if item["metric"] == "branching_order.1.element_count"
+        )
+        self.assertTrue(order_one_elements["equal"])
+
+        manifest["plants"][0]["legacy_mtg_branch_orders"][1]["element_count"] = 8
+        manifest["plants"][0]["summary"]["internode_count"] = 12
+        mismatch = compare_structures.compare_structures(legacy, manifest)
+        self.assertFalse(mismatch["all_equal"])
+        order_one_elements = next(
+            item
+            for item in mismatch["metrics"]
+            if item["metric"] == "branching_order.1.element_count"
+        )
+        self.assertEqual(order_one_elements["difference"], -1)
+
+    def test_axis_physiological_age_comparison_preserves_partial_capture_boundary(self):
+        legacy = self.legacy_summary()
+        legacy["companion_opf"] = {"sha256": "legacy-opf"}
+        legacy["structure"]["physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 1},
+            {"physiological_age": 61, "axis_count": 1},
+        ]
+        legacy["structure"]["physiological_age_capture"] = {
+            "status": "partial",
+            "observed_axis_count": 2,
+            "unobserved_axis_count": 1,
+        }
+        manifest = self.julia_manifest()
+        manifest["plants"][0]["legacy_mtg_physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 1},
+            {"physiological_age": 61, "axis_count": 1},
+            {"physiological_age": 78, "axis_count": 1},
+        ]
+
+        result = compare_structures.compare_structures(legacy, manifest)
+
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["legacy"]["companion_opf"]["sha256"], "legacy-opf")
+        self.assertEqual(result["physiological_age_comparison"], "partial")
+        self.assertEqual(
+            result["physiological_age_capture"][
+                "julia_ages_not_asserted_from_partial_legacy_capture"
+            ],
+            ["78"],
+        )
+        metric_names = {item["metric"] for item in result["metrics"]}
+        self.assertIn("physiological_age.61.axis_count", metric_names)
+        self.assertNotIn("physiological_age.78.axis_count", metric_names)
+
+    def test_complete_axis_strata_compare_physiological_age_and_branch_type(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 1},
+            {"physiological_age": 61, "axis_count": 2},
+        ]
+        legacy["structure"]["physiological_age_capture"] = {
+            "status": "complete",
+            "observed_axis_count": 3,
+            "unobserved_axis_count": 0,
+        }
+        legacy["structure"]["branch_types"] = [
+            {"branch_type": "delayed_type_1", "axis_count": 2},
+            {"branch_type": "primary", "axis_count": 1},
+        ]
+        legacy["structure"]["branch_type_capture"] = {"status": "complete"}
+        manifest = self.julia_manifest()
+        plant = manifest["plants"][0]
+        plant["legacy_mtg_physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 1},
+            {"physiological_age": 61, "axis_count": 2},
+        ]
+        plant["legacy_mtg_branch_types"] = [
+            {"branch_type": "delayed_type_1", "axis_count": 2},
+            {"branch_type": "primary", "axis_count": 1},
+        ]
+
+        result = compare_structures.compare_structures(legacy, manifest)
+
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["physiological_age_comparison"], "complete")
+        self.assertEqual(result["branch_type_comparison"], "included")
+        metric_names = {item["metric"] for item in result["metrics"]}
+        self.assertIn("physiological_age.61.axis_count", metric_names)
+        self.assertIn("branch_type.delayed_type_1.axis_count", metric_names)
+
+    def test_axis_strata_totals_must_match_global_axis_count(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 1},
+        ]
+        legacy["structure"]["physiological_age_capture"] = {
+            "status": "complete",
+            "observed_axis_count": 1,
+            "unobserved_axis_count": 0,
+        }
+        manifest = self.julia_manifest()
+        manifest["plants"][0]["legacy_mtg_physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 3},
+        ]
+
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "global axis_count",
+        ):
+            compare_structures.compare_structures(legacy, manifest)
+
+    def test_bearer_rank_metrics_compare_the_complete_lateral_population(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["bearer_ranks"] = [
+            {"bearer_axis_internode_index": 1, "axis_count": 1},
+            {"bearer_axis_internode_index": 2, "axis_count": 1},
+        ]
+        manifest = self.julia_manifest()
+        manifest["plants"][0]["legacy_mtg_bearer_ranks"] = [
+            {"bearer_axis_internode_index": 1, "axis_count": 1},
+            {"bearer_axis_internode_index": 2, "axis_count": 1},
+        ]
+
+        result = compare_structures.compare_structures(legacy, manifest)
+
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(result["bearer_rank_comparison"], "included")
+        metric_names = {item["metric"] for item in result["metrics"]}
+        self.assertIn("bearer_rank.1.axis_count", metric_names)
+        self.assertIn("bearer_rank.2.axis_count", metric_names)
+
+    def test_bearer_rank_totals_must_match_global_lateral_axis_count(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["bearer_ranks"] = [
+            {"bearer_axis_internode_index": 1, "axis_count": 1},
+        ]
+        manifest = self.julia_manifest()
+        manifest["plants"][0]["legacy_mtg_bearer_ranks"] = [
+            {"bearer_axis_internode_index": 1, "axis_count": 2},
+        ]
+
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "global lateral axis_count",
+        ):
+            compare_structures.compare_structures(legacy, manifest)
 
     def test_multiple_plants_require_an_explicit_index(self):
         manifest = self.julia_manifest()
@@ -364,6 +1217,206 @@ class StructureComparisonTests(unittest.TestCase):
                         self.legacy_summary(),
                         self.julia_manifest(geometry=True),
                         geometry_absolute_tolerance=tolerance,
+                    )
+
+    def test_primary_axis_geometry_pairs_every_index_with_explicit_tolerance(self):
+        result = compare_structures.compare_structures(
+            self.legacy_primary_axis_geometry(),
+            self.julia_manifest(geometry=True),
+            primary_axis_geometry_absolute_tolerance=0.011,
+        )
+
+        self.assertTrue(result["all_equal"])
+        primary = result["primary_axis_geometry"]
+        self.assertTrue(primary["all_equal"])
+        self.assertEqual(primary["compared_internode_count"], 2)
+        self.assertEqual(primary["fields"]["XX"]["mismatch_count"], 0)
+        self.assertAlmostEqual(
+            primary["fields"]["XX"]["maximum_absolute_difference"],
+            0.01,
+        )
+        self.assertTrue(
+            any("lateral-axis" in item for item in result["excluded"])
+        )
+        self.assertFalse(
+            any("primary- and lateral-axis" in item for item in result["excluded"])
+        )
+
+    def test_primary_axis_geometry_reports_indexed_field_mismatches(self):
+        result = compare_structures.compare_structures(
+            self.legacy_primary_axis_geometry(),
+            self.julia_manifest(geometry=True),
+            primary_axis_geometry_absolute_tolerance=0.005,
+        )
+
+        self.assertFalse(result["all_equal"])
+        primary = result["primary_axis_geometry"]
+        self.assertFalse(primary["all_equal"])
+        self.assertEqual(primary["fields"]["XX"]["mismatch_count"], 1)
+        self.assertEqual(
+            primary["mismatches"][0]["axis_internode_index"],
+            1,
+        )
+        self.assertEqual(primary["mismatches"][0]["field"], "XX")
+
+    def test_primary_axis_geometry_requires_contiguous_complete_rows(self):
+        legacy = self.legacy_primary_axis_geometry()
+        legacy["structure"]["geometry"]["primary_axis_internodes"][1][
+            "axis_internode_index"
+        ] = 3
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "contiguous one-based sequence",
+        ):
+            compare_structures.compare_structures(
+                legacy,
+                self.julia_manifest(geometry=True),
+                primary_axis_geometry_absolute_tolerance=0.1,
+            )
+
+        incomplete = self.legacy_primary_axis_geometry()
+        incomplete["structure"]["geometry"]["primary_axis_internodes"][0][
+            "XX"
+        ] = None
+        with self.assertRaisesRegex(compare_structures.ComparisonError, "must be numeric"):
+            compare_structures.compare_structures(
+                incomplete,
+                self.julia_manifest(geometry=True),
+                primary_axis_geometry_absolute_tolerance=0.1,
+            )
+
+    def test_primary_axis_geometry_tolerance_must_be_finite_and_non_negative(self):
+        for tolerance in (-0.1, float("inf"), float("nan")):
+            with self.subTest(tolerance=tolerance):
+                with self.assertRaisesRegex(
+                    compare_structures.ComparisonError,
+                    "finite and non-negative",
+                ):
+                    compare_structures.compare_structures(
+                        self.legacy_primary_axis_geometry(),
+                        self.julia_manifest(geometry=True),
+                        primary_axis_geometry_absolute_tolerance=tolerance,
+                    )
+
+    def test_lateral_axis_geometry_pairs_recursive_botanical_paths(self):
+        result = compare_structures.compare_structures(
+            self.legacy_lateral_axis_geometry(),
+            self.julia_manifest(geometry=True, lateral_geometry=True),
+            lateral_axis_geometry_absolute_tolerance=0.0061,
+        )
+
+        self.assertTrue(result["all_equal"])
+        lateral = result["lateral_axis_geometry"]
+        self.assertTrue(lateral["all_equal"])
+        self.assertEqual(lateral["compared_axis_count"], 2)
+        self.assertEqual(lateral["compared_internode_count"], 3)
+        self.assertEqual(lateral["unmatched_legacy_axis_paths"], [])
+        self.assertEqual(lateral["unmatched_julia_axis_paths"], [])
+        self.assertAlmostEqual(
+            lateral["fields"]["ZZ"]["maximum_absolute_difference"],
+            0.006,
+        )
+        self.assertFalse(
+            any("lateral-axis" in item for item in result["excluded"])
+        )
+        self.assertTrue(
+            any("primary-axis" in item for item in result["excluded"])
+        )
+
+    def test_lateral_axis_geometry_does_not_hide_unmatched_paths(self):
+        julia = self.julia_manifest(geometry=True, lateral_geometry=True)
+        changed = julia["plants"][0]["geometry"]["axis_internodes"][2]
+        changed["axis_path"] = [2, 2]
+        changed["branching_order"] = 1
+        changed["bearer_axis_internode_index"] = 2
+        changed["bearer_child_index"] = 2
+
+        result = compare_structures.compare_structures(
+            self.legacy_lateral_axis_geometry(),
+            julia,
+            lateral_axis_geometry_absolute_tolerance=0.01,
+        )
+
+        self.assertFalse(result["all_equal"])
+        lateral = result["lateral_axis_geometry"]
+        self.assertEqual(lateral["unmatched_legacy_axis_paths"], [[2, 1, 1, 1]])
+        self.assertEqual(lateral["unmatched_julia_axis_paths"], [[2, 2]])
+
+    def test_lateral_axis_geometry_reports_path_and_internode_mismatch(self):
+        julia = self.julia_manifest(geometry=True, lateral_geometry=True)
+        julia["plants"][0]["geometry"]["axis_internodes"][1]["internodes"][1][
+            "YY"
+        ] = 5.02
+
+        result = compare_structures.compare_structures(
+            self.legacy_lateral_axis_geometry(),
+            julia,
+            lateral_axis_geometry_absolute_tolerance=0.01,
+        )
+
+        self.assertFalse(result["all_equal"])
+        mismatch = next(
+            item
+            for item in result["lateral_axis_geometry"]["mismatches"]
+            if item["field"] == "YY"
+        )
+        self.assertEqual(mismatch["axis_path"], [2, 1])
+        self.assertEqual(mismatch["axis_internode_index"], 2)
+
+    def test_lateral_axis_geometry_reports_axes_without_realized_geometry(self):
+        julia = self.julia_manifest(geometry=True, lateral_geometry=True)
+        julia["plants"][0]["geometry"]["axis_internodes"][1]["internodes"] = []
+
+        result = compare_structures.compare_structures(
+            self.legacy_lateral_axis_geometry(),
+            julia,
+            lateral_axis_geometry_absolute_tolerance=0.01,
+        )
+
+        self.assertFalse(result["all_equal"])
+        lateral = result["lateral_axis_geometry"]
+        self.assertEqual(lateral["unmatched_legacy_internodes"], [
+            {"axis_path": [2, 1], "axis_internode_index": 1},
+            {"axis_path": [2, 1], "axis_internode_index": 2},
+        ])
+        self.assertEqual(lateral["unmatched_julia_internodes"], [])
+
+    def test_lateral_axis_geometry_requires_valid_opt_in_rows(self):
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "include_lateral_geometry=true",
+        ):
+            compare_structures.compare_structures(
+                self.legacy_lateral_axis_geometry(),
+                self.julia_manifest(geometry=True),
+                lateral_axis_geometry_absolute_tolerance=0.1,
+            )
+
+        malformed = self.julia_manifest(geometry=True, lateral_geometry=True)
+        malformed["plants"][0]["geometry"]["axis_internodes"][1][
+            "axis_path"
+        ] = [2]
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "even-length array",
+        ):
+            compare_structures.compare_structures(
+                self.legacy_lateral_axis_geometry(),
+                malformed,
+                lateral_axis_geometry_absolute_tolerance=0.1,
+            )
+
+    def test_lateral_axis_geometry_tolerance_must_be_finite_and_non_negative(self):
+        for tolerance in (-0.1, float("inf"), float("nan")):
+            with self.subTest(tolerance=tolerance):
+                with self.assertRaisesRegex(
+                    compare_structures.ComparisonError,
+                    "finite and non-negative",
+                ):
+                    compare_structures.compare_structures(
+                        self.legacy_lateral_axis_geometry(),
+                        self.julia_manifest(geometry=True, lateral_geometry=True),
+                        lateral_axis_geometry_absolute_tolerance=tolerance,
                     )
 
     def test_file_loaders_and_writer_preserve_both_inputs(self):

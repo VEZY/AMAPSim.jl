@@ -84,7 +84,26 @@ extend `ProjectedTheoreticalTestCount`; dimensions, sympodial maturation, and
 terminal-straightening initialization then consume the resulting
 `IndexFromTheoreticalEnd`. The botanical topology and event queue remain
 unchanged. Imported or hand-built MTGs without these live projection attributes
-still fall back to their realized current-axis remainder.
+still fall back to their realized current-axis remainder. To opt an imported
+ended axis into projection, call [`synthesize_projection_metadata!`](@ref) with
+its current-unit test count, unit end, unit duration, and requested output time:
+
+```julia
+synthesize_projection_metadata!(
+    imported_axis,
+    parameters;
+    growth_unit_test_count=12,
+    growth_unit_end_time=4.0,
+    growth_unit_duration=1.0,
+    output_time=7.0,
+)
+build_geometry!(imported_scene; parameters)
+```
+
+All four values use the caller's simulation-internal clock. The function
+validates the imported axis's one-based test sequence and requires its state to
+be `"ended"` or `"dead"`; it does not infer calendar time, thermal time, or a
+public botanical stage.
 
 ## Phyllotaxy and whorls
 
@@ -111,10 +130,21 @@ randomization. The source advances its geometry generator four times and uses
 the fourth draw for all three axis effects. Its centered value `0.5 - draw`
 scales `YInsertionAngle` and adds a `π * geometric_randomness_ratio`
 perturbation to phyllotaxy; the raw draw also scales the lateral Young modulus.
+[`normal_axis_insertion_frame`](@ref) then reproduces the source frame sequence:
+insertion rotates around the bearer's normal axis before phyllotaxy rotates
+around its direction axis. This differs from PlantGeom's generic secondary-axis
+insertion convention.
+When the bearer has already passed through the source bending step, the bridge
+first restores `determine_plagio`'s leveled secondary and normal axes. This is
+important near vertical, where the source deliberately falls back to world
+`+X` instead of retaining the sign of a numerically tiny projection. Incoming
+PlantGeom frames may also accumulate roundoff through deep transform chains;
+the bridge conditions only drift below `sqrt(eps(Float64))` and still rejects
+larger shear or an improper frame.
 Parameter-aware reconstruction stores the draw as `GeometryRandomDraw` on the
 axis and the realized `GeometryInsertionAngle` and `GeometryPhyllotaxy` on its
 first internode. Parameter-free and later parameter-aware reconstructions then
-reuse those values exactly.
+reuse those values and the persisted complete frame exactly.
 
 Insertion mode 3 is the source's straight mode. It ignores the configured
 insertion angle and phyllotaxy, preserves the bearer direction, and stores zero
@@ -123,9 +153,10 @@ nonzero geometric-randomness ratio still produces the shared fourth draw for
 the lateral Young-modulus multiplier.
 
 Insertion mode 6 first applies the same randomized insertion and phyllotaxy as
-mode 1, then uses PlantGeom's generic plagiotropy projection to direct the local
-secondary axis toward world `+Z` without changing the branch direction. The
-realized mode and projection flag are persisted with the angles.
+mode 1 through [`secondary_up_insertion_frame`](@ref), then directs the local
+secondary axis toward world `+Z` without changing the branch direction. AMAPSim
+passes the completed source frame through PlantGeom's orientation hook and
+persists it with the realized mode and angles.
 
 Insertion mode 4 uses mode 1's randomized insertion angle and phyllotaxy but
 places the resulting frame relative to the absolute gravity frame instead of
@@ -145,21 +176,40 @@ fallback. Parameter-aware reconstruction requires `light_direction` rather
 than silently selecting an environment, and stores its three components plus
 the complete realized frame. Parameter-free reconstruction therefore needs
 neither the `.fpa` file nor a live environment. The untouched legacy
-`VitisConfig` default is `(0, 0, 100)`; PlantMeteo remains an optional future
-producer of the same explicit input. Modes 2 and 5 remain unsupported live
-frame boundaries.
+`VitisConfig` default is `(0, 0, 100)`. Generated plants retain the same
+explicit keyword contract. A future light-interception model may compute this
+direction from illumination and scene geometry; PlantMeteo forcing alone is
+not the directional signal.
 
-The remaining bearer-dependent scalar laws are already available as pure
-kernels without implying live frame support. [`plagiotropic_phyllotaxy`](@ref)
-uses ordinary randomized phyllotaxy for branching orders zero and one. At
-higher orders it replaces that angle with `π` times the zero-based source
-bearer-internode index plus the shared centered perturbation.
-[`pseudo_plagiotropic_phyllotaxy`](@ref) reproduces mode 5's nonlinear
+Insertion mode 2 combines [`plagiotropic_phyllotaxy`](@ref) with
+[`plagiotropic_insertion_frame`](@ref). It uses ordinary randomized phyllotaxy
+for global branching orders zero and one. At higher orders it replaces that
+angle with `π` times the zero-based source bearer-internode index plus the
+shared centered perturbation. The frame law levels the bearer toward world
+`+Z`, applies insertion around the bearer's original secondary axis and
+phyllotaxy around its direction, then levels the final branch frame again.
+This last step is the source's true plagiotropy.
+
+Insertion mode 5 first applies ordinary shared-draw randomization, then uses
+[`pseudo_plagiotropic_phyllotaxy`](@ref) to reproduce the source's nonlinear
 compression toward the vertical planes at zero and `π`, including its
-logarithmic power selection and near-horizontal threshold.
+logarithmic power selection and near-horizontal threshold. The compressed
+angle feeds [`pseudo_plagiotropic_insertion_frame`](@ref): insertion occurs in
+the bearer's leveled frame, but the final roll is retained rather than leveled
+again. Reconstruction persists the compressed phyllotaxy and the complete
+realized frames for both modes, so parameter-free replay does not need to
+re-evaluate bearer-dependent laws.
+
+The live frame sequence was checked against two reviewed synthetic legacy
+captures made from the same `mod_Rauh`, age-6, seed-1 case with only
+`rgtypins` changed. Their compact regression evidence retains the OPF hashes
+`a0accedf…f6bb61` for mode 2 and `9aa7b803…e43466` for mode 5. The legacy
+near-vertical fallback is slightly non-orthogonal; AMAPSim preserves the
+captured directions within `2e-4` while returning the strict proper
+orthonormal frames required by PlantGeom.
+
 [`random_absolute_insertion_angles`](@ref) exposes the mode-7 formula already
-used by live reconstruction. Live modes 2 and 5 remain gated on a
-reference-geometry check of the legacy transverse-axis convention.
+used by live reconstruction.
 
 ## Sympody
 
@@ -223,13 +273,13 @@ planar sympodial direction, and positive-probability sympody in the current
 local frame or around the reference's fixed near-vertical world axis. Passing
 `parameters` additionally enables sequential multi-internode mechanical
 bending, terminal straightening, the nature-2 one-internode shortcut, and the
-source geometry draw used by insertion mode 1 and by the lateral-axis Young
-modulus in modes 1, 3, 4, 6, 7, and 8, plus mode 6's world-up secondary frame,
-the absolute frames of modes 4 and 7, and the explicit light-directed frame of
-mode 8. Historical insertion modes 2 and 5 and
-direct coordinate-level reference comparisons are still pending. The
-generated geometry is already consumable by PlantGeom's optional Makie
-extension; neither AMAPSim nor this reconstruction function loads Makie.
+source geometry draw shared by the randomized insertion laws and lateral-axis
+Young modulus, plus mode 2's true plagiotropy, mode 5's
+pseudo-plagiotropy, mode 6's world-up secondary frame, the absolute frames of
+modes 4 and 7, and the explicit light-directed frame of mode 8. Broader direct
+coordinate-level reference comparisons are still pending. The generated
+geometry is already consumable by PlantGeom's optional Makie extension;
+neither AMAPSim nor this reconstruction function loads Makie.
 
 ## Optional visualization
 

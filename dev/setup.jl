@@ -3,9 +3,22 @@ using TOML
 
 const PACKAGE_ROOT = normpath(joinpath(@__DIR__, ".."))
 const DOCS_ROOT = joinpath(PACKAGE_ROOT, "docs")
+const APP_ROOT = joinpath(PACKAGE_ROOT, "app")
 const SNAPSHOT_PATH = joinpath(@__DIR__, "dependencies.toml")
 const DEFAULT_DEV_ROOT = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const SETUP_FLAGS = Set(("--clone-missing", "--core-only", "--docs"))
+const SETUP_FLAGS = Set(("--app", "--clone-missing", "--core-only", "--docs"))
+
+function _readchomp_command(command::Cmd)
+    path, io = mktemp()
+    try
+        run(pipeline(command; stdout=io))
+        close(io)
+        return chomp(read(path, String))
+    finally
+        isopen(io) && close(io)
+        rm(path; force=true)
+    end
+end
 
 function package_path(name::String, metadata::Dict{String,Any}, dev_root::String)
     variable = "AMAPSIM_" * uppercase(name) * "_PATH"
@@ -40,7 +53,7 @@ function validate_checkout(name::String, metadata::Dict{String,Any}, path::Strin
     get(project, "name", nothing) == name || error("Expected package $name at $path")
     get(project, "uuid", nothing) == metadata["uuid"] || error("Unexpected UUID for $name at $path")
 
-    commit = readchomp(`git -C $path rev-parse HEAD`)
+    commit = _readchomp_command(`git -C $path rev-parse HEAD`)
     if commit != metadata["commit"] && get(ENV, "AMAPSIM_ALLOW_UNPINNED_DEV", "false") != "true"
         error(
             "$name is at $commit, expected $(metadata["commit"]). " *
@@ -104,6 +117,10 @@ function main(args=ARGS)
 
     if "--docs" in args
         develop_environment(DOCS_ROOT, ["AMAPSim" => PACKAGE_ROOT; core])
+    end
+
+    if "--app" in args
+        develop_environment(APP_ROOT, ["AMAPSim" => PACKAGE_ROOT; core])
     end
 
     if "--core-only" ∉ args

@@ -23,17 +23,25 @@ file unless `overwrite=true`, and publishes through a temporary file in the
 destination directory. Pass `format=:mtg` or `format=:opf` when the path has no
 extension. [`read_plant`](@ref) returns the ordinary MultiScaleTreeGraph root,
 so traversal and attribute access remain available without an opaque AMAPSim
-wrapper.
+wrapper. MTG output retains scalar botanical, provenance, and reconstruction
+attributes while omitting process-local PlantSimEngine status objects, scene
+caches, and materialized meshes. Rebuild the model and geometry explicitly
+after import. Numeric features used as both counts and continuous ages are
+declared as real-valued columns so a completed simulation remains readable.
 
-OPF output requires reconstructed geometry on every internode and reports the
-missing node IDs otherwise. AMAPSim passes `coordinate_scale=1.0` to PlantGeom
-because AMAPSim's legacy geometry convention is already centimetres. The
-selected dialect is a self-contained OPF 2.0 file with embedded mesh, material,
-shape, topology, and primitive attribute sections. It does not require a
-separate header or OPS file. Procedural tubes are materialized as meshes, so
-MTG remains the complete restart and parameter-free reconstruction format. A
-single native `:Scene` OPF may contain several `:Plant` subtrees, so a
-multi-plant simulation does not by itself require OPS or linked OPF files.
+OPF output requires reconstructed geometry on every developed internode and
+reports the missing node IDs otherwise. The parameter-derived
+`RuntimeScaffold=true` initialization node remains in the topology but does not
+represent a developed legacy `E` element, so it neither requires nor emits an
+internode mesh. AMAPSim passes `coordinate_scale=1.0` to PlantGeom because
+AMAPSim's legacy geometry convention is already centimetres. The selected
+dialect is a self-contained OPF 2.0 file with embedded mesh, material, shape,
+topology, and primitive attribute sections. It does not require a separate
+header or OPS file. Procedural tubes are materialized as meshes, so MTG remains
+the complete architectural-state and parameter-free reconstruction format
+rather than a serialization of live Julia runtime objects. A single native
+`:Scene` OPF may contain several `:Plant` subtrees, so a multi-plant simulation
+does not by itself require OPS or linked OPF files.
 
 Public `read_plant` accepts only files with AMAPSim's native `:Scene` hierarchy.
 Captured legacy OPFs whose root is `:plant` remain valuable reference artifacts
@@ -87,11 +95,12 @@ build_geometry!(topology; parameters)
 coordinates = geometry_table(topology)
 ```
 
-The table deliberately excludes the in-memory PlantGeom object. This makes it
-suitable for CSV, Arrow, database, statistical, or legacy-coordinate
-comparison workflows chosen downstream. By default every selected internode
-must have reconstructed geometry. Use `require_geometry=false` to retain
-unbuilt internodes with `missing` coordinate fields. Coincident endpoints for
+The table deliberately excludes the in-memory PlantGeom object and any
+parameter-derived runtime scaffold. This makes it suitable for CSV, Arrow,
+database, statistical, or legacy-coordinate comparison workflows chosen
+downstream. By default every selected developed internode must have
+reconstructed geometry. Use `require_geometry=false` to retain unbuilt
+developed internodes with `missing` coordinate fields. Coincident endpoints for
 a zero-length internode remain finite and have a missing direction because no
 unit direction exists.
 
@@ -104,8 +113,8 @@ needed for parameter-free reconstruction.
 ## Plant summaries
 
 [`summary_table`](@ref) emits one fixed-schema row per plant. It reports stage,
-node and hierarchy counts, axis counts by state, and total realized internode
-length:
+node and hierarchy counts, including zones, axis counts by state, and total
+realized internode length:
 
 ```julia
 summaries = summary_table(topology)
@@ -113,15 +122,38 @@ summaries = summary_table(topology)
 
 Rows are ordered by stable plant node ID and remain self-identifying through
 `plant_id` and `plant_index`. The summary is intentionally structural: it does
-not expose a public development-time unit while the time and stage mapping is
-still deferred.
+not reinterpret the legacy developmental horizon as a physical-time unit.
+The ordinary hierarchy counts include the initialized root growth-unit, zone,
+test-site, and internode scaffold. The corresponding `developed_*_count`
+fields exclude nodes below a growth unit without a physiological age. Reference
+comparison uses the more specific `legacy_mtg_*` fields when present. They also
+exclude nature-2 axes and axes without a developed test position, reproducing
+the historical writer's visible hierarchy without removing those objects from
+the ordinary Julia summary. `legacy_mtg_element_count` maps the writer's `E`
+scale to developed test positions, including positions whose internode was not
+realized.
 
 ## Run manifests
 
 [`run_manifest`](@ref) captures reproducibility metadata already owned by a
 PlantSimEngine model: Julia and package versions, plant IDs, seeds, RNG types,
 parameter source hashes, internal development values, event counts, and the
-fixed structural summary. Hash any architectural files after writing them:
+fixed structural summary. Each plant also carries
+`legacy_mtg_branch_orders`, whose ordered rows stratify the export-compatible
+axis, growth-unit, zone, test-position, and state counts by global topological
+branch depth. Their totals reproduce the corresponding global `legacy_mtg_*`
+fields. `legacy_mtg_bearer_ranks` counts every lateral axis by the positive
+one-based local test-position index on its immediate bearer axis. It includes
+lateral axes at every branching order, excludes the unique primary axis, and
+therefore sums to `legacy_mtg_axis_count - 1`; it is not geometric height or a
+whole-plant primary-axis rank. `legacy_mtg_physiological_ages` counts the same
+visible axes by their one-based initialization age, and
+`legacy_mtg_branch_types` counts them by the recorded ramification mechanism.
+The unique order-0 axis uses the explicit
+`primary` category; a lateral axis without mechanism metadata is retained as
+`unclassified`, not guessed from order or age. The physiological-age and
+branch-type tables each reproduce `legacy_mtg_axis_count`. Hash any
+architectural files after writing them:
 
 ```julia
 plant_path = write_plant("plant.mtg", topology)
@@ -135,8 +167,8 @@ write_run_manifest(
 [`write_run_manifest`](@ref) publishes atomically and protects existing files
 by default. Manifests contain no wall-clock timestamp, so identical model state
 and outputs produce identical TOML data. The recorded internal
-`development_time` is provenance only and does not decide the future public
-stage or calendar-time API.
+`development_time` is the legacy virtual developmental coordinate and remains
+provenance rather than calendar or thermal time.
 
 Geometry summaries are opt-in because they require a completed reconstruction:
 
@@ -155,3 +187,39 @@ the minima and maxima of legacy-compatible `XX`, `YY`, `ZZ`, and `Dia` fields.
 Those fields are respectively the reconstructed internode tip coordinates and
 top width, matching the inspected legacy MTG writer. No tolerance or parity
 claim is embedded in the manifest itself.
+
+The compact default also includes the developed primary-axis rows. Reference
+work that needs lateral-axis correspondence can opt into the larger recursive
+axis table:
+
+```julia
+write_run_manifest(
+    "run-with-lateral-geometry.toml",
+    model;
+    include_geometry=true,
+    include_lateral_geometry=true,
+)
+```
+
+Each axis is identified by a path of bearer-internode indexes and local child
+ranks in the historical MTG-visible scope. Process-local node IDs are not part
+of that identity. The manifest records geometry and provenance only; reviewed
+tolerances and comparison outcomes belong in a separate reference report.
+
+Materialized mesh diagnostics are a separate opt-in that does not require
+writing a potentially very large OPF:
+
+```julia
+write_run_manifest(
+    "run-with-mesh-summary.toml",
+    model;
+    include_geometry=true,
+    include_mesh_summary=true,
+)
+```
+
+The nested mesh summary records the number of geometry instances, the total
+vertex and triangle counts after materialization, and whole-plant XYZ bounds
+in centimetres. It materializes each geometry-bearing node through PlantGeom,
+so procedural and reference-mesh-backed geometry share one comparison layer.
+The default manifest remains compact and does not perform this work.

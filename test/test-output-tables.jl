@@ -56,7 +56,7 @@
 end
 
 @testitem "Plant summaries report fixed structural and state metrics" begin
-    using MultiScaleTreeGraph: node_id
+    using MultiScaleTreeGraph: node_id, prune!
     using Tables
 
     first_topology = build_initial_topology(
@@ -79,12 +79,47 @@ end
     @test getfield.(rows, :plant_index) == [1, 2]
     @test getfield.(rows, :stage) == [4, 7]
     @test getfield.(rows, :axis_count) == [1, 1]
+    @test getfield.(rows, :legacy_mtg_axis_count) == [0, 0]
+    @test getfield.(rows, :developed_growth_unit_count) == [0, 0]
+    @test getfield.(rows, :zone_count) == [1, 1]
+    @test getfield.(rows, :developed_zone_count) == [0, 0]
+    @test getfield.(rows, :developed_test_site_count) == [0, 0]
     @test getfield.(rows, :internode_count) == [1, 1]
+    @test getfield.(rows, :developed_internode_count) == [0, 0]
     @test getfield.(rows, :bud_count) == [1, 1]
     @test getfield.(rows, :dead_axis_count) == [1, 0]
     @test getfield.(rows, :active_axis_count) == [0, 1]
     @test getfield.(rows, :other_axis_state_count) == [0, 0]
     @test getfield.(rows, :total_internode_length) == [1.25, 0.75]
+
+    first_topology.growth_unit[:PhysiologicalAge] = 1.0
+    visible = only(summary_table(first_topology))
+    @test visible.legacy_mtg_axis_count == 1
+    @test visible.legacy_mtg_dead_axis_count == 1
+    @test visible.legacy_mtg_developed_growth_unit_count == 1
+    @test visible.legacy_mtg_developed_zone_count == 1
+    @test visible.legacy_mtg_element_count == 1
+
+    test_only_topology = build_initial_topology()
+    test_only_topology.growth_unit[:PhysiologicalAge] = 1.0
+    prune!(test_only_topology.internode)
+    test_only = only(summary_table(test_only_topology))
+    @test test_only.developed_internode_count == 0
+    @test test_only.legacy_mtg_axis_count == 1
+    @test test_only.legacy_mtg_element_count == 1
+
+    second_topology.axis[:Nature] = 2
+    second_topology.growth_unit[:PhysiologicalAge] = 1.0
+    filtered = only(summary_table(second_topology))
+    @test filtered.axis_count == 1
+    @test filtered.developed_growth_unit_count == 1
+    @test filtered.developed_zone_count == 1
+    @test filtered.developed_internode_count == 1
+    @test filtered.legacy_mtg_axis_count == 0
+    @test filtered.legacy_mtg_active_axis_count == 0
+    @test filtered.legacy_mtg_developed_growth_unit_count == 0
+    @test filtered.legacy_mtg_developed_zone_count == 0
+    @test filtered.legacy_mtg_element_count == 0
 
     containing = summary_table(second_topology.internode)
     @test length(containing) == 1

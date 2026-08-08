@@ -918,3 +918,163 @@ function pseudo_plagiotropic_phyllotaxy(
     end
     return (angle - 2π) * compression
 end
+
+function _geometry_frame3(frame, name::AbstractString)
+    frame isa AbstractMatrix || throw(ArgumentError(
+        "$name must be a 3 × 3 matrix",
+    ))
+    size(frame) == (3, 3) || throw(ArgumentError(
+        "$name must be a 3 × 3 matrix",
+    ))
+    all(value -> value isa Real && isfinite(value), frame) || throw(
+        ArgumentError("$name must contain only finite real components"),
+    )
+    realized = Matrix{Float64}(frame)
+    identity3 = Matrix{Float64}(LinearAlgebra.I, 3, 3)
+    isapprox(realized' * realized, identity3; atol=1.0e-10, rtol=1.0e-10) ||
+        throw(ArgumentError("$name must be orthonormal"))
+    isapprox(LinearAlgebra.det(realized), 1.0; atol=1.0e-10, rtol=1.0e-10) ||
+        throw(ArgumentError("$name must be a proper right-handed frame"))
+    return realized
+end
+
+function _plagiotropic_reference_frame(direction, up_direction)
+    main = _geometry_direction3(direction, "axis direction")
+    main /= LinearAlgebra.norm(main)
+    up = _geometry_direction3(up_direction, "up direction")
+    up /= LinearAlgebra.norm(up)
+    secondary = _projected_secondary(main, up)
+    normal = LinearAlgebra.cross(main, secondary)
+    normal /= LinearAlgebra.norm(normal)
+    return hcat(main, secondary, normal)
+end
+
+function _rotate_geometry_frame(frame, axis, angle::Float64)
+    return hcat((
+        _rotate_around_axis(frame[:, column], axis, angle) for column in 1:3
+    )...)
+end
+
+"""
+    normal_axis_insertion_frame(bearer_frame, insertion_angle, phyllotaxy)
+
+Return the source insertion-mode-1 frame. `bearer_frame` is a proper
+orthonormal matrix whose columns are the bearer direction, secondary, and
+normal axes. The source applies insertion around the bearer's normal axis and
+then phyllotaxy around its direction axis.
+"""
+function normal_axis_insertion_frame(
+    bearer_frame,
+    insertion_angle::Real,
+    phyllotaxy::Real,
+)
+    all(isfinite, (insertion_angle, phyllotaxy)) || throw(ArgumentError(
+        "normal-axis insertion angles must be finite",
+    ))
+    bearer = _geometry_frame3(bearer_frame, "bearer frame")
+    inserted = _rotate_geometry_frame(
+        bearer,
+        bearer[:, 3],
+        -Float64(insertion_angle),
+    )
+    return _rotate_geometry_frame(
+        inserted,
+        bearer[:, 1],
+        Float64(phyllotaxy),
+    )
+end
+
+"""
+    secondary_up_insertion_frame(
+        bearer_frame, insertion_angle, phyllotaxy;
+        up_direction=(0.0, 0.0, 1.0),
+    )
+
+Return the source insertion-mode-6 frame. The branch direction first follows
+the mode-1 normal-axis insertion sequence, then the secondary axis is projected
+toward world up without changing that direction.
+"""
+function secondary_up_insertion_frame(
+    bearer_frame,
+    insertion_angle::Real,
+    phyllotaxy::Real;
+    up_direction=(0.0, 0.0, 1.0),
+)
+    inserted = normal_axis_insertion_frame(
+        bearer_frame,
+        insertion_angle,
+        phyllotaxy,
+    )
+    return _plagiotropic_reference_frame(inserted[:, 1], up_direction)
+end
+
+"""
+    plagiotropic_insertion_frame(
+        bearer_frame, insertion_angle, phyllotaxy;
+        up_direction=(0.0, 0.0, 1.0),
+    )
+
+Return the source insertion-mode-2 frame. `bearer_frame` is a proper
+orthonormal matrix whose columns are the bearer direction, secondary, and
+normal axes. The source first levels the bearer frame toward world up, rotates
+it around the bearer's original secondary and direction axes, and finally
+levels the resulting branch frame again. This final leveling is what makes the
+mode truly plagiotropic.
+"""
+function plagiotropic_insertion_frame(
+    bearer_frame,
+    insertion_angle::Real,
+    phyllotaxy::Real;
+    up_direction=(0.0, 0.0, 1.0),
+)
+    all(isfinite, (insertion_angle, phyllotaxy)) || throw(ArgumentError(
+        "plagiotropic insertion angles must be finite",
+    ))
+    bearer = _geometry_frame3(bearer_frame, "bearer frame")
+    leveled = _plagiotropic_reference_frame(bearer[:, 1], up_direction)
+    inserted = _rotate_geometry_frame(
+        leveled,
+        bearer[:, 2],
+        -Float64(insertion_angle),
+    )
+    inserted = _rotate_geometry_frame(
+        inserted,
+        bearer[:, 1],
+        Float64(phyllotaxy),
+    )
+    return _plagiotropic_reference_frame(inserted[:, 1], up_direction)
+end
+
+"""
+    pseudo_plagiotropic_insertion_frame(
+        bearer_frame, insertion_angle, phyllotaxy;
+        up_direction=(0.0, 0.0, 1.0),
+    )
+
+Return the source insertion-mode-5 frame after phyllotaxy has been compressed
+with [`pseudo_plagiotropic_phyllotaxy`](@ref). The bearer is first leveled
+toward world up, then rotated around that leveled secondary and the original
+bearer direction. Unlike mode 2, the resulting roll is retained.
+"""
+function pseudo_plagiotropic_insertion_frame(
+    bearer_frame,
+    insertion_angle::Real,
+    phyllotaxy::Real;
+    up_direction=(0.0, 0.0, 1.0),
+)
+    all(isfinite, (insertion_angle, phyllotaxy)) || throw(ArgumentError(
+        "pseudo-plagiotropic insertion angles must be finite",
+    ))
+    bearer = _geometry_frame3(bearer_frame, "bearer frame")
+    leveled = _plagiotropic_reference_frame(bearer[:, 1], up_direction)
+    inserted = _rotate_geometry_frame(
+        leveled,
+        leveled[:, 2],
+        -Float64(insertion_angle),
+    )
+    return _rotate_geometry_frame(
+        inserted,
+        bearer[:, 1],
+        Float64(phyllotaxy),
+    )
+end

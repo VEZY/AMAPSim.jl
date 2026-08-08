@@ -4,60 +4,96 @@ using Documenter
 
 DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive = true)
 
-# Add titles of sections and overrides page titles
-const titles = Dict(
-    # "10-tutorials" => "Tutorials", # example folder title
-    "91-developer.md" => "Developer docs",
+const home = (
+    name = "AMAPSim.jl",
+    text = "Plant architecture, grown from bud-scale rules",
+    tagline = "Read historical AMAPSim parameters, simulate explicit botanical " *
+              "events in Julia, and inspect or export the resulting architecture.",
+    image = "assets/amapsim-architecture.svg",
+    actions = [
+        (text = "Get started", link = "10-getting-started.html", theme = "brand"),
+        (
+            text = "Explore a plant",
+            link = "65-interactive-visualization.html",
+            theme = "alt",
+        ),
+        (
+            text = "View on GitHub",
+            link = "https://github.com/VEZY/AMAPSim.jl",
+            theme = "alt",
+        ),
+    ],
+    features = [
+        (
+            icon = "🌱",
+            title = "Botanical development",
+            details = "Grow explicit buds, axes, growth units, and branches from inspectable rules.",
+            link = "20-botanical-concepts.html",
+        ),
+        (
+            icon = "⚙️",
+            title = "Composable simulations",
+            details = "Run AMAPSim as an ordinary PlantSimEngine model with plant-local state.",
+            link = "55-architecture-model.html",
+        ),
+        (
+            icon = "📄",
+            title = "Traceable parameters",
+            details = "Read and validate version-2 parameter files while retaining source provenance.",
+            link = "40-parameters.html",
+        ),
+        (
+            icon = "🌳",
+            title = "Geometry and exchange",
+            details = "Reconstruct with PlantGeom, explore in WebGL, and write MTG or embedded OPF.",
+            link = "60-input-output.html",
+        ),
+        (
+            icon = "🔬",
+            title = "Evidence-led compatibility",
+            details = "Keep package tests, historical captures, and scientific parity claims distinct.",
+            link = "70-validation.html",
+        ),
+        (
+            icon = "🔗",
+            title = "Open Julia objects",
+            details = "Work directly with MultiScaleTreeGraph topology and Tables-compatible results.",
+            link = "50-topology.html",
+        ),
+    ],
 )
 
-function recursively_list_pages(folder; path_prefix="")
-    pages_list = Any[]
-    for file in readdir(folder)
-        if file == "index.md"
-            # We add index.md separately to make sure it is the first in the list
-            continue
-        end
-        # this is the relative path according to our prefix, not @__DIR__, i.e., relative to `src`
-        relpath = joinpath(path_prefix, file)
-        # full path of the file
-        fullpath = joinpath(folder, relpath)
-
-        if isdir(fullpath)
-            # If this is a folder, enter the recursion case
-            subsection = recursively_list_pages(fullpath; path_prefix=relpath)
-
-            # Ignore empty folders
-            if length(subsection) > 0
-                title = if haskey(titles, relpath)
-                titles[relpath]
-                else
-                @error "Bad usage: '$relpath' does not have a title set. Fix in 'docs/make.jl'"
-                relpath
-                end
-                push!(pages_list, title => subsection)
-            end
-
-            continue
-        end
-
-        if splitext(file)[2] != ".md" # non .md files are ignored
-            continue
-        elseif haskey(titles, relpath) # case 'title => path'
-            push!(pages_list, titles[relpath] => relpath)
-        else # case 'title'
-            push!(pages_list, relpath)
-        end
-    end
-
-    return pages_list
-end
-
-function list_pages()
-    root_dir = joinpath(@__DIR__, "src")
-    pages_list = recursively_list_pages(root_dir)
-
-    return ["index.md"; pages_list]
-end
+const pages = [
+    "Home" => "index.md",
+    "Getting started" => "10-getting-started.md",
+    "Model and concepts" => [
+        "Botanical concepts" => "20-botanical-concepts.md",
+        "Parameters and legacy files" => "40-parameters.md",
+        "Parameterization workflow" => "42-parameterization-workflow.md",
+        "Parameter units" => "43-parameter-units.md",
+        "Sampling and bud events" => "45-stochastic-events.md",
+        "Development kernels" => "47-development-kernels.md",
+        "Branching kernels" => "48-branching-kernels.md",
+        "Geometry kernels" => "49-geometry-kernels.md",
+    ],
+    "Architecture and workflows" => [
+        "Architecture topology" => "50-topology.md",
+        "PlantSimEngine model" => "55-architecture-model.md",
+        "Plant input and output" => "60-input-output.md",
+        "Command-line application" => "62-command-line.md",
+        "Interactive visualization" => "65-interactive-visualization.md",
+    ],
+    "Validation and development" => [
+        "Validation" => "70-validation.md",
+        "Performance" => "75-performance.md",
+        "Developer architecture" => "80-developer-architecture.md",
+        "Contributing" => "85-contributing.md",
+        "Supported and deferred features" => "90-supported-features.md",
+        "Legacy command line and plugins" => "91-legacy-boundaries.md",
+        "Release checklist" => "92-release-checklist.md",
+    ],
+    "API reference" => "95-reference.md",
+]
 
 makedocs(;
     modules = [AMAPSim],
@@ -68,8 +104,10 @@ makedocs(;
         repo = "github.com/VEZY/AMAPSim.jl",
         devbranch = "main",
         devurl = "dev",
+        home = home,
+        description = "A Julia implementation of the AMAPSim plant architecture model.",
     ),
-    pages = list_pages(),
+    pages,
 )
 
 include(joinpath(@__DIR__, "check_static_export.jl"))

@@ -9,25 +9,45 @@ PlantSimEngine.process_(::Type{<:AbstractArchitectureDevelopmentModel}) =
 
 PlantSimEngine model that advances each plant's private AMAPSim event queue by
 the required `development_increment`. `T` is an internal real-valued scheduling
-type, not a decision about AMAPSim's future public time or unit API.
+type for the legacy virtual developmental coordinate, not a physical-time unit.
 """
 struct ArchitectureDevelopment{T<:Real} <: AbstractArchitectureDevelopmentModel end
 
 """
     ArchitectureCoordinator{T}()
+    ArchitectureCoordinator{T}(after_event_call_names)
 
 Scene-level architecture model that merges due events from private per-plant
-queues into one deterministic chronological order. Use this path when models
-can observe or modify more than one plant during an outer step.
+queues into one deterministic chronological order. Optional PlantSimEngine
+hard calls run after each processed event and before the next event is
+selected, so coupled models can inspect the updated scene without hiding a
+callback in AMAPSim. Use this path when models can observe or modify more than
+one plant during an outer step.
 """
-struct ArchitectureCoordinator{T<:Real} <: AbstractArchitectureDevelopmentModel end
+struct ArchitectureCoordinator{T<:Real,C<:Tuple} <: AbstractArchitectureDevelopmentModel
+    after_event_call_names::C
+end
+
+ArchitectureCoordinator{T}() where {T<:Real} = ArchitectureCoordinator{T}(())
+
+function ArchitectureCoordinator{T}(after_event_call_names::Tuple) where {T<:Real}
+    all(name -> name isa Symbol, after_event_call_names) || throw(ArgumentError(
+        "after-event call names must be symbols",
+    ))
+    length(unique(after_event_call_names)) == length(after_event_call_names) ||
+        throw(ArgumentError("after-event call names must be unique"))
+    return ArchitectureCoordinator{T,typeof(after_event_call_names)}(
+        after_event_call_names,
+    )
+end
 
 """
 Mutable, per-bud state for the first unbranched apical-growth slice.
 
 Node identifiers are stable MTG identifiers. A zero identifier means that the
 next event must create that hierarchy level. The scheduling type `T` remains
-internal while the public developmental-time representation is deferred.
+generic so the legacy virtual developmental coordinate is not tied to
+`Float64`.
 """
 mutable struct ApicalBudState{T<:Real}
     bud_id::UInt64
@@ -85,6 +105,7 @@ PlantSimEngine.inputs_(::ArchitectureCoordinator{T}) where {T<:Real} = (
 PlantSimEngine.outputs_(::ArchitectureCoordinator) = (
     coordinated_events=0,
     coordination_trace=NamedTuple[],
+    after_event_call_count=0,
 )
 
 function _validate_development_increment(increment::Real)
@@ -115,9 +136,22 @@ function _checked_node_id(id::UInt64)
     return Int(id)
 end
 
-function _event_node(status, event::BudEvent)
-    root = MultiScaleTreeGraph.get_root(status.node)
-    node = MultiScaleTreeGraph.get_node(root, _checked_node_id(event.bud_id))
+function _registered_node(context, id::UInt64)
+    model = PlantSimEngine.runtime_model(context)
+    object = try
+        PlantSimEngine.model_object(model, _checked_node_id(id))
+    catch error
+        error isa ErrorException || rethrow()
+        return nothing
+    end
+    hasproperty(object.status, :node) || throw(ArgumentError(
+        "registered object $(id) has no MTG node in its status",
+    ))
+    return object.status.node
+end
+
+function _event_node(event::BudEvent, context)
+    node = _registered_node(context, event.bud_id)
     isnothing(node) && throw(ArgumentError("event bud $(event.bud_id) is absent from the MTG"))
     symbol(node) == AMAPSIM_MTG_SYMBOLS.bud || throw(ArgumentError(
         "event target $(event.bud_id) is :$(symbol(node)), not :Bud",
@@ -495,6 +529,15 @@ function _current_basal_position(state, parameters, reference_age)
     )
 end
 
+function _axis_allows_lateral_branching(axis)
+    nature = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :Nature,
+        nothing,
+    )
+    return nature != 2
+end
+
 function _plan_immediate_branches!(
     state::ApicalBudState{T},
     rng,
@@ -642,6 +685,7 @@ function _plan_apical_test!(
     parent_order,
     parent_reiteration_order,
     axis_initial_reference_age,
+    lateral_branching_enabled,
 )
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
@@ -817,7 +861,7 @@ function _plan_apical_test!(
 
     branch_position = _current_basal_position(state, parameters, reference_age)
     zone_index = zone_kind == :neoformed ? 2 : 1
-    immediate_plan = if realized && !bud_died
+    immediate_plan = if lateral_branching_enabled && realized && !bud_died
         _plan_immediate_branches!(
             state,
             rng,
@@ -840,7 +884,9 @@ function _plan_apical_test!(
     next_time = if state.ended
         nothing
     else
-        candidate = event_time + next_interval
+        next_anchor = growth_unit_ended ?
+                      theoretical_growth_unit_end_time : event_time
+        candidate = next_anchor + next_interval
         isfinite(candidate) ||
             throw(ArgumentError("next apical event time must be finite"))
         candidate > event_time ||
@@ -919,11 +965,7 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             ),
         )
     else
-        root = MultiScaleTreeGraph.get_root(status.node)
-        node = MultiScaleTreeGraph.get_node(
-            root,
-            _checked_node_id(state.growth_unit_node_id),
-        )
+        node = _registered_node(context, state.growth_unit_node_id)
         isnothing(node) && throw(ArgumentError("active growth unit is absent from the MTG"))
         node
     end
@@ -952,9 +994,8 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         )
         (new_cycle, new_zone)
     else
-        root = MultiScaleTreeGraph.get_root(status.node)
-        cycle = MultiScaleTreeGraph.get_node(root, _checked_node_id(state.cycle_node_id))
-        zone = MultiScaleTreeGraph.get_node(root, _checked_node_id(state.zone_node_id))
+        cycle = _registered_node(context, state.cycle_node_id)
+        zone = _registered_node(context, state.zone_node_id)
         (isnothing(cycle) || isnothing(zone)) && throw(ArgumentError(
             "active growth cycle or zone is absent from the MTG",
         ))
@@ -1172,6 +1213,7 @@ function _geometry_position_for_test_site(
     parent_axis,
     parameters,
     reference_age,
+    scope_totals::Dict{Tuple{Int,Symbol,Bool},Int},
 )
     counting_base = _truncate_parameter_integer(
         valueat(parameters.axis.topology.topology_counting_base, reference_age),
@@ -1210,22 +1252,25 @@ function _geometry_position_for_test_site(
         "internode geometry position index must be one-based",
     ))
     scope = _ancestor_with_symbol(test_site, scope_symbol)
-    total = count(traverse(scope, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
-            return false
-        index_value = get(
-            MultiScaleTreeGraph.node_attributes(node),
-            index_attribute,
-            nothing,
-        )
-        index_value isa Integer || return false
-        iszero(counting_base) && return true
-        return get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :RealizedInternode,
-            false,
-        ) === true
+    counts_tests = iszero(counting_base)
+    total = get!(scope_totals, (node_id(scope), index_attribute, counts_tests)) do
+        count(traverse(scope, identity)) do node
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
+                return false
+            index_value = get(
+                MultiScaleTreeGraph.node_attributes(node),
+                index_attribute,
+                nothing,
+            )
+            index_value isa Integer || return false
+            counts_tests && return true
+            return get(
+                MultiScaleTreeGraph.node_attributes(node),
+                :RealizedInternode,
+                false,
+            ) === true
+        end
     end
     current_index <= total || throw(DomainError(
         current_index,
@@ -1236,19 +1281,24 @@ end
 
 function _update_axis_dimensions!(
     parent_axis,
-    state,
+    actual_test_count::Integer,
     parameters;
-    theoretical_test_count=state.test_count_on_axis,
+    theoretical_test_count=actual_test_count,
 )
+    actual_test_count = _validate_development_count(
+        actual_test_count,
+        "actual axis test count for geometry",
+    )
     theoretical_test_count = _validate_development_count(
         theoretical_test_count,
         "theoretical axis test count for geometry",
     )
-    theoretical_test_count >= state.test_count_on_axis || throw(DomainError(
+    theoretical_test_count >= actual_test_count || throw(DomainError(
         theoretical_test_count,
         "theoretical geometry test count cannot be smaller than the realized count",
     ))
     initial_reference_age = _axis_initial_reference_age(parent_axis)
+    scope_totals = Dict{Tuple{Int,Symbol,Bool},Int}()
     test_sites = filter(traverse(parent_axis, identity)) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
@@ -1281,6 +1331,7 @@ function _update_axis_dimensions!(
             parent_axis,
             parameters,
             reference_age,
+            scope_totals,
         )
         index_from_end = Base.Checked.checked_sub(
             theoretical_test_count,
@@ -1334,17 +1385,16 @@ function _update_axis_dimensions!(
     return nothing
 end
 
-function _refresh_ended_axis_geometry!(status, output_time)
+function _refresh_ended_axis_geometry!(status, output_time, context)
     hasproperty(status, :amapsim_parameters) || return false
     hasproperty(status, :node) || return false
     hasproperty(status, :bud_states) || return false
     parameters = status.amapsim_parameters
     parameters isa AMAPSimParameters || return false
-    root = MultiScaleTreeGraph.get_root(status.node)
     changed = false
     for (bud_id, state) in status.bud_states
         state.ended || continue
-        bud_node = MultiScaleTreeGraph.get_node(root, _checked_node_id(bud_id))
+        bud_node = _registered_node(context, bud_id)
         bud_node === nothing && continue
         axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
         attributes = MultiScaleTreeGraph.node_attributes(axis)
@@ -1393,7 +1443,7 @@ function _refresh_ended_axis_geometry!(status, output_time)
         projected_test_count == previous_test_count && continue
         _update_axis_dimensions!(
             axis,
-            state,
+            state.test_count_on_axis,
             parameters;
             theoretical_test_count=projected_test_count,
         )
@@ -1866,11 +1916,16 @@ function _delayed_branching_state_label(state::DelayedBranchState)
     return "delayed_type_2"
 end
 
-function _test_site_has_lateral_axis(test_site)
-    return any(
-        child -> symbol(child) == AMAPSIM_MTG_SYMBOLS.axis,
-        MultiScaleTreeGraph.children(test_site),
-    )
+function _test_site_has_lateral_axis(test_site, lateral_index)
+    return any(MultiScaleTreeGraph.children(test_site)) do child
+        symbol(child) == AMAPSIM_MTG_SYMBOLS.axis || return false
+        existing_index = get(
+            MultiScaleTreeGraph.node_attributes(child),
+            :LateralProductionIndex,
+            nothing,
+        )
+        return isnothing(existing_index) || existing_index == lateral_index
+    end
 end
 
 function _axis_initial_reference_age(parent_axis)
@@ -1985,7 +2040,7 @@ function _plan_delayed_branches!(
             plan.reference_age,
         ) - 1
         for test_site in ordered_sites
-            _test_site_has_lateral_axis(test_site) && continue
+            _test_site_has_lateral_axis(test_site, lateral_index) && continue
             basal_position = _branching_position_for_test_site(
                 test_site,
                 state,
@@ -2078,6 +2133,8 @@ function _plan_delayed_branches!(
                 if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
             )
             for slot in whorl.emitted_slots
+                # Legacy endGu() assigns the theoretical GU end to
+                # previousInstant before the delayed-branch scan.
                 push!(branch_plans, (;
                     test_site,
                     bearer_internode,
@@ -2089,6 +2146,7 @@ function _plan_delayed_branches!(
                     slot_count=whorl.requested_slot_count,
                     branch_type=previous_state,
                     branching_label=_delayed_branching_state_label(previous_state),
+                    birth_time=plan.theoretical_growth_unit_end_time,
                     initialization,
                     child_state=_initialize_lateral_bud_state(
                         rng,
@@ -2170,7 +2228,7 @@ function _plan_cycle_delayed_branches!(
             plan.reference_age,
         ) - 1
         for test_site in ordered_sites
-            _test_site_has_lateral_axis(test_site) && continue
+            _test_site_has_lateral_axis(test_site, lateral_index) && continue
             basal_position = _branching_position_for_test_site(
                 test_site,
                 state,
@@ -2354,7 +2412,7 @@ function _plan_traumatic_branches!(
             plan.reference_age,
         ) - 1
         for test_site in ordered_sites
-            occupied = _test_site_has_lateral_axis(test_site)
+            occupied = _test_site_has_lateral_axis(test_site, lateral_index)
             is_markov && occupied && continue
             basal_position = _branching_position_for_test_site(
                 test_site,
@@ -2678,7 +2736,7 @@ function _process_pruning_event!(
         "pruning bud $(event.bud_id) has no developmental state",
     ))
 
-    bud_node = _event_node(status, event)
+    bud_node = _event_node(event, context)
     axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
     state = status.bud_states[event.bud_id]
     reference_age = state.pruning_reference_age
@@ -2800,9 +2858,10 @@ function _process_apical_growth_event!(
         "event bud $(event.bud_id) has no developmental state",
     ))
 
-    bud_node = _event_node(status, event)
+    bud_node = _event_node(event, context)
     parent_axis = _ancestor_with_symbol(bud_node, AMAPSIM_MTG_SYMBOLS.axis)
     parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
+    lateral_branching_enabled = _axis_allows_lateral_branching(parent_axis)
     reiteration_context = _axis_reiteration_context(parent_axis)
     candidate_state = deepcopy(status.bud_states[event.bud_id])
     candidate_rng = copy(status.rng)
@@ -2866,6 +2925,7 @@ function _process_apical_growth_event!(
         parent_order,
         reiteration_context.parent_order,
         reiteration_context.initial_reference_age,
+        lateral_branching_enabled,
     )
     nodes = _materialize_apical_test!(
         status,
@@ -2898,7 +2958,8 @@ function _process_apical_growth_event!(
         context,
         status.amapsim_parameters,
     )
-    traumatic_branch_plans = _plan_traumatic_branches!(
+    traumatic_branch_plans = lateral_branching_enabled ?
+                              _plan_traumatic_branches!(
         candidate_state,
         candidate_rng,
         status.amapsim_parameters,
@@ -2907,14 +2968,15 @@ function _process_apical_growth_event!(
         plan,
         parent_order,
         previous_event_time,
-    )
+    ) : NamedTuple[]
     traumatic_branches = _materialize_delayed_branches!(
         traumatic_branch_plans,
         event,
         context,
         status.amapsim_parameters,
     )
-    delayed_branch_plans = _plan_delayed_branches!(
+    delayed_branch_plans = lateral_branching_enabled ?
+                           _plan_delayed_branches!(
         candidate_state,
         candidate_rng,
         status.amapsim_parameters,
@@ -2922,14 +2984,14 @@ function _process_apical_growth_event!(
         parent_axis,
         plan,
         parent_order,
-    )
+    ) : NamedTuple[]
     delayed_branches = _materialize_delayed_branches!(
         delayed_branch_plans,
         event,
         context,
         status.amapsim_parameters,
     )
-    cycle_delayed_branch_plans = if plan.bud_died
+    cycle_delayed_branch_plans = if !lateral_branching_enabled || plan.bud_died
         NamedTuple[]
     else
         _plan_cycle_delayed_branches!(
@@ -2974,7 +3036,7 @@ function _process_apical_growth_event!(
     end
     _update_axis_dimensions!(
         parent_axis,
-        candidate_state,
+        candidate_state.test_count_on_axis,
         status.amapsim_parameters,
     )
 
@@ -3166,6 +3228,13 @@ function PlantSimEngine.run!(
             end
         end
         isnothing(selected_event) && break
+        if !isempty(status.coordination_trace)
+            previous_time = last(status.coordination_trace).time
+            selected_event.time >= previous_time || throw(ArgumentError(
+                "coordinated event time $(selected_event.time) precedes the " *
+                "previous processed time $previous_time",
+            ))
+        end
 
         _process_architecture_event!(
             model,
@@ -3187,12 +3256,16 @@ function PlantSimEngine.run!(
                 process=popped.process,
             ),
         )
+        for call_name in model.after_event_call_names
+            PlantSimEngine.run_call!(context, call_name; publish=true)
+            status.after_event_call_count += 1
+        end
     end
 
     for plant in plants
         target_time = targets[node_id(plant.status.node)]
         plant.status.development_time = target_time
-        _refresh_ended_axis_geometry!(plant.status, target_time)
+        _refresh_ended_axis_geometry!(plant.status, target_time, context)
     end
     return nothing
 end
@@ -3232,7 +3305,7 @@ function PlantSimEngine.run!(
     status.processed_events += processed
     status.last_event_id = last_event_id
     status.development_time = convert(T, target_time)
-    _refresh_ended_axis_geometry!(status, target_time)
+    _refresh_ended_axis_geometry!(status, target_time, context)
     return nothing
 end
 
@@ -3393,6 +3466,13 @@ function _application_tuple(applications)
     return (applications,)
 end
 
+function _normalize_after_event_calls(after_event_calls)
+    after_event_calls isa NamedTuple || throw(ArgumentError(
+        "after_event_calls must be a named tuple of PlantSimEngine call selectors",
+    ))
+    return after_event_calls
+end
+
 function _coordinator_increment_selector(source)
     if isnothing(source)
         return PlantSimEngine.Many(
@@ -3414,13 +3494,15 @@ end
     build_model(source; development_increment, parameters=nothing, seed=0,
                 time_type=Float64,
                 applications=(), environment=nothing,
-                coordinate_plants=false, development_increment_source=nothing)
+                coordinate_plants=false, development_increment_source=nothing,
+                after_event_calls=NamedTuple())
 
 Construct a PlantSimEngine `CompositeModel` over one AMAPSim topology, a shared
 scene root, or several `AMAPSimTopology` handles belonging to the same scene.
-The development increment is deliberately required because its physical
-meaning has not yet been chosen. Supply one real value, a function of each
-plant node, or a dictionary keyed by plant index.
+The development increment is deliberately required: it is the amount added to
+AMAPSim's legacy virtual developmental coordinate during one outer execution,
+not an implicit calendar or thermal duration. Supply one real value, a
+function of each plant node, or a dictionary keyed by plant index.
 
 Supplying `parameters` initializes the main bud's botanical state and schedules
 its first `:apical_growth` event. Use one `AMAPSimParameters` value, a function,
@@ -3435,6 +3517,9 @@ the normal PlantSimEngine binding graph. Set `coordinate_plants=true` when
 cross-plant effects require all due events to be merged chronologically. If an
 additional application produces the increments in that mode, name it with
 `development_increment_source` to make the scheduling dependency explicit.
+Use `after_event_calls=(name=selector, ...)` to declare PlantSimEngine hard
+calls owned by the coordinator. Each declared target runs after one globally
+ordered event has updated the scene and before the next event is selected.
 """
 function build_model(
     scene::Node;
@@ -3446,13 +3531,15 @@ function build_model(
     environment=nothing,
     coordinate_plants::Bool=false,
     development_increment_source=nothing,
+    after_event_calls=NamedTuple(),
 ) where {T<:Real}
     _validate_model_scene(scene)
     isconcretetype(T) || throw(ArgumentError("time_type must be a concrete Real type"))
     application_tuple = _application_tuple(applications)
+    normalized_after_event_calls = _normalize_after_event_calls(after_event_calls)
     architecture = if coordinate_plants
         PlantSimEngine.ModelSpec(
-            ArchitectureCoordinator{T}();
+            ArchitectureCoordinator{T}(Tuple(keys(normalized_after_event_calls)));
             name=:architecture_development,
             on=PlantSimEngine.One(scale=AMAPSIM_MTG_SYMBOLS.scene),
             inputs=(
@@ -3460,10 +3547,14 @@ function build_model(
                     development_increment_source,
                 ),
             ),
+            calls=normalized_after_event_calls,
         )
     else
         isnothing(development_increment_source) || throw(ArgumentError(
             "development_increment_source is only needed with coordinate_plants=true",
+        ))
+        isempty(normalized_after_event_calls) || throw(ArgumentError(
+            "after_event_calls requires coordinate_plants=true",
         ))
         PlantSimEngine.ModelSpec(
             ArchitectureDevelopment{T}();

@@ -1,0 +1,28 @@
+fixture_schema_version = 1
+case_name = "synthetic_delayed_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact forced-delayed Markov branching trace and MTG topology at parent growth-unit completion for a deterministic version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "9f745a82966303a371f38dbb036b635ab2cf75e417b8163606b09458af12acfc"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 1
+
+stage = 1
+seed = 79
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1
+

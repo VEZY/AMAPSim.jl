@@ -1,0 +1,27 @@
+fixture_schema_version = 1
+case_name = "synthetic_dormancy_stage3"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact initial growth-unit dormancy, wake-up, apical trace, and MTG topology through legacy horizon 3 for a deterministic version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "ad94246bf3a1abd1e15315797934136ec9b04a77d8c7c91f614be6e48b276758"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 2
+
+stage = 3
+seed = 14
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1

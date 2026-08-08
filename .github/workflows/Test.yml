@@ -39,5 +39,12 @@ jobs:
       os: ubuntu-latest
       arch: x64
 
+  cli:
+    uses: ./.github/workflows/ReusableCLITest.yml
+    with:
+      version: "1"
+      os: ubuntu-latest
+      arch: x64
+
   reference-harness:
     uses: ./.github/workflows/ReusableReferenceHarnessTest.yml

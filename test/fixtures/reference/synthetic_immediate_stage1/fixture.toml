@@ -1,0 +1,28 @@
+fixture_schema_version = 1
+case_name = "synthetic_immediate_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact forced-immediate Markov whorl trace and MTG topology for a deterministic version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "309b20dbdcf9bad1236abbce889eb9faef6a362838b23141f64a898e6e299dd1"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 1
+
+stage = 1
+seed = 61
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1
+

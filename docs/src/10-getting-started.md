@@ -3,10 +3,8 @@
 AMAPSim currently exposes the composable library layers needed to read legacy
 parameters, construct one or more plants, run the architecture model through
 PlantSimEngine, inspect the result, reconstruct geometry, and write MTG or OPF
-output.
-The future stage-driven convenience function and command-line application are
-not yet part of the public API because the meaning of public time and stage is
-still a deliberate decision gate.
+output. [`generate_plant`](@ref) is the short one-plant workflow; the topology,
+model, and simulation it returns remain ordinary ecosystem objects.
 
 ## Inspect a plant without a parameter file
 
@@ -38,10 +36,59 @@ build_geometry!(topology; internode_sides=8)
 topology.internode[:geometry] !== nothing
 ```
 
-## Run a parameterized architecture
+## Generate a parameterized architecture
 
-Read an AMAPSim version-2 `.fpa` file and pass the normalized parameters to
-both topology construction and model construction:
+Read an AMAPSim version-2 `.fpa` file and advance directly to a requested
+legacy developmental horizon:
+
+```julia
+parameters = read_parameters("my_species.fpa")
+plant = generate_plant(
+    parameters;
+    stage=20,
+    seed=42,
+    position=(0.0, 0.0, 0.0),
+)
+
+plant.topology
+plant.model
+plant.simulation
+```
+
+`stage=20` means target value 20 on AMAPSim's legacy virtual developmental
+coordinate. It does not mean 20 days, degree-days, years, physiological-age
+classes, or a calibrated phenological stage. Generation accepts a nonnegative
+integer horizon for parity with the historical command-line workflow.
+
+The result also delegates the common inspection and output operations:
+
+```julia
+events = event_table(plant)
+nodes = snapshot_table(plant)
+plants = summary_table(plant)
+
+plant_path = write_plant("plant.mtg", plant)
+build_geometry!(plant)
+coordinates = geometry_table(plant)
+opf_path = write_plant("plant.opf", plant)
+write_run_manifest(
+    "run.toml",
+    plant;
+    outputs=(plant_path, opf_path),
+    include_geometry=true,
+)
+```
+
+The parameter path itself can be passed when no intermediate parameter
+inspection is needed:
+
+```julia
+plant = generate_plant("my_species.fpa"; stage=20, seed=42)
+```
+
+## Compose the PlantSimEngine model directly
+
+Model composers can construct and advance the same runtime explicitly:
 
 ```julia
 using AMAPSim
@@ -59,11 +106,25 @@ model = build_model(
 run!(model; steps=10, outputs=:none)
 ```
 
-`steps` is a PlantSimEngine execution count, not a public botanical stage.
-Likewise, `development_increment` is currently an explicit model input whose
-physical unit has not been selected. This interface makes the unresolved
-choice visible rather than silently equating a stage, calendar duration, and
-the legacy scheduler clock.
+`steps` is a PlantSimEngine execution count. `development_increment` is the
+amount added to the legacy virtual coordinate during each execution. It has no
+implicit physical unit. A coupled model may produce this input from calendar,
+thermal, stress, or phenological drivers, but that producer owns and documents
+the mapping.
+
+For explicit horizon control, use [`advance_by!`](@ref) or
+[`advance_to!`](@ref):
+
+```julia
+simulation = advance_by!(model, 0.5)
+advance_to!(simulation, 2.0)
+```
+
+Both calls perform one outer PlantSimEngine execution and process every AMAPSim
+event due through the resulting target. Large increments preserve event-queue
+order. Ordinarily scheduled coupled models observe only the state published at
+that outer execution boundary; a coordinated model may opt into the explicit
+`after_event_calls` contract when event-resolution feedback is required.
 
 Pass several topologies to `build_model` for independent plants. Use
 `coordinate_plants=true` when their private queues must be processed in one
@@ -71,7 +132,7 @@ globally ordered event stream. See
 [PlantSimEngine architecture model](@ref architecture-model) for composition
 details.
 
-## Inspect, write, and reproduce the result
+## Inspect, write, and reproduce an explicit model
 
 After running the model, the current supported output workflow is:
 
@@ -87,9 +148,9 @@ opf_path = write_plant("plant.opf", topology)
 write_run_manifest("run.toml", model; outputs=(plant_path, opf_path))
 ```
 
-Passing `parameters` enables the currently supported mechanical bending and
-insertion modes 1, 3, 4, 6, 7, and 8. Mode 8 additionally requires the
-plant-level light vector to be explicit:
+Passing `parameters` enables mechanical bending and all source insertion modes
+1 through 8. Mode 8 additionally requires the plant-level light vector to be
+explicit:
 
 ```julia
 build_geometry!(
@@ -100,15 +161,19 @@ build_geometry!(
 ```
 
 `(0, 0, 100)` is the untouched legacy runtime default, not an AMAPSim or
-PlantMeteo assumption. A later PlantMeteo coupling can supply the same keyword
-without changing the geometry law. Reconstruction stores each realized radian
+PlantMeteo assumption. AMAPSim deliberately does not infer the vector from
+meteorological variables or simulation status: an upstream light-interception
+model must compute it from illumination and scene geometry, then pass it
+explicitly. Reconstruction stores each realized radian
 rotation as `GravityBendingAngle`, any shared axis draw as
 `GeometryRandomDraw`, and the realized insertion values and frame mode on the
 first lateral internode.
-Absolute and light-directed modes also store their complete pre-bending frame
-as direction, secondary, and normal vectors. Mode 8 records the three supplied
-light-direction components as well. A later `build_geometry!(topology)` call
-reconstructs the same frames from MTG attributes alone.
+Bearer-dependent plagiotropic modes 2 and 5, absolute modes 4 and 7, and
+light-directed mode 8 also store their complete pre-bending frame as
+direction, secondary, and normal vectors. Mode 5 stores its realized compressed
+phyllotaxy, and mode 8 records the three supplied light-direction components as
+well. A later `build_geometry!(topology)` call reconstructs the same frames
+from MTG attributes alone.
 
 [`geometry_table`](@ref) converts the in-memory PlantGeom result into ordinary
 Tables.jl rows with internode identity, model dimensions, and base, tip, unit
@@ -139,12 +204,21 @@ AMAPSim delegates rendering to PlantGeom. Makie and its concrete backends are
 therefore absent from the main project and loaded only when visualization is
 requested.
 
-## What is not implied by this workflow
+## Run the same workflow from the terminal
 
-There is not yet a supported call such as
-`generate_plant(parameters; stage=...)`, and the package does not yet ship a
-CLI. Both must call the same future high-level library function after the time
-and stage contract is selected. MTG and standalone OPF 2.0 are the advertised
-architectural file dialects; OPS scene bundles remain deferred. See [Supported
-and deferred features](@ref supported-and-deferred) before using the package
-for compatibility claims.
+The optional application lives in its own environment and delegates to the
+same public functions:
+
+```sh
+julia --project=app app/amapsim.jl my_species.fpa 20 \
+  --seed 42 --format mtg --output plant.mtg --manifest run.toml
+```
+
+Use `--format opf` to reconstruct geometry and write standalone embedded OPF
+instead. See [Command-line application](@ref command-line-application) for
+deterministic naming, all options, and exit codes.
+
+MTG and standalone OPF 2.0 are the advertised architectural file dialects;
+OPS scene bundles remain deferred. Standalone executable packaging is also a
+later application concern. See [Supported and deferred features](@ref
+supported-and-deferred) before using the package for compatibility claims.

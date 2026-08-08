@@ -34,6 +34,11 @@ function _axis_geometry_internodes(axis)
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
         return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
     end
+    scaffold_count = count(_is_runtime_scaffold, internodes)
+    scaffold_count <= 1 || throw(ArgumentError(
+        "an axis may have at most one runtime scaffold internode",
+    ))
+    filter!(node -> !_is_runtime_scaffold(node), internodes)
     sort!(internodes; by=node -> begin
         axis_index = _internode_axis_index_value(node)
         (axis_index isa Integer ? Int(axis_index) : 0, node_id(node))
@@ -45,6 +50,21 @@ function _axis_geometry_internodes(axis)
         "an axis may have at most one initial internode without AxisInternodeIndex",
     ))
     return internodes
+end
+
+function _clear_runtime_scaffold_geometry!(scope)
+    changed = false
+    for node in traverse(scope, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        _is_runtime_scaffold(node) || continue
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        for name in (:geometry, :BaseDiameterRatio)
+            haskey(attributes, name) || continue
+            pop!(attributes, name)
+            changed = true
+        end
+    end
+    return changed
 end
 
 function _bending_axis_initial_reference_age(axis)
@@ -126,6 +146,45 @@ function _axis_actual_last_test_index(axis, internodes)
         push!(positions, Int(value))
     end
     return isempty(positions) ? 0 : maximum(positions)
+end
+
+function _projection_axis_actual_test_count(axis)
+    symbol(axis) == AMAPSIM_MTG_SYMBOLS.axis || throw(ArgumentError(
+        "projection metadata can only be synthesized for an :Axis node",
+    ))
+    scale(axis) == AMAPSIM_MTG_SCALES.axis || throw(ArgumentError(
+        "an AMAPSim projection axis must use the axis MTG scale",
+    ))
+
+    indices = Int[]
+    for node in traverse(axis, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || continue
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
+        value = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :AxisTestIndex,
+            nothing,
+        )
+        value === nothing && continue
+        value isa Integer || throw(ArgumentError(
+            "axis test site $(node_id(node)) must have an integer AxisTestIndex for projection synthesis",
+        ))
+        index_value = _validate_development_count(
+            value,
+            "axis test index for projection synthesis",
+        )
+        index_value > 0 || throw(DomainError(
+            index_value,
+            "AxisTestIndex must be one-based for projection synthesis",
+        ))
+        push!(indices, index_value)
+    end
+    isempty(indices) && return 0
+    sort!(indices)
+    indices == collect(1:last(indices)) || throw(ArgumentError(
+        "AxisTestIndex values must form one unique contiguous sequence for projection synthesis",
+    ))
+    return last(indices)
 end
 
 function _growth_unit_internode_counts(internodes)
@@ -216,8 +275,8 @@ function _axis_bending_spec(
     ))
     lateral = bearer_id !== nothing
     insertion_mode = Int(insertion_type)
-    lateral && !(insertion_mode in (1, 3, 4, 6, 7, 8)) && throw(ArgumentError(
-        "only legacy insertion types 1, 3, 4, 6, 7, and 8 are currently supported",
+    lateral && !(insertion_mode in 1:8) && throw(ArgumentError(
+        "only legacy insertion types 1 through 8 are currently supported",
     ))
     geometry_random_draw = _axis_geometry_random_draw(
         axis,
@@ -287,6 +346,68 @@ function _stored_gravity_bending_hook(node, _direction_z)
     return Float64(angle)
 end
 
+"""
+    synthesize_projection_metadata!(axis, parameters;
+        growth_unit_test_count, growth_unit_end_time,
+        growth_unit_duration, output_time, epsilon=1.0e-6)
+
+Opt an imported or hand-built ended AMAPSim axis into the same theoretical
+geometry-horizon projection used by a live simulation. The realized axis test
+count is inferred from a unique contiguous one-based `AxisTestIndex` sequence.
+The other values must be supplied explicitly in one consistent internal
+development-clock convention; this function does not define or infer a public
+calendar, thermal-time, or botanical-stage meaning.
+
+The function stores `TheoreticalGrowthUnitTestCount`,
+`TheoreticalGrowthUnitEndTime`, `TheoreticalGrowthUnitDuration`, and
+`ProjectedTheoreticalTestCount` on `axis`. It also refreshes realized internode
+dimensions, `IndexFromTheoreticalEnd`, sympodial maturation, and lateral
+insertion maturation without adding botanical nodes or events. Call
+[`build_geometry!`](@ref) afterward to materialize geometry from the refreshed
+attributes.
+"""
+function synthesize_projection_metadata!(
+    axis::Node,
+    parameters::AMAPSimParameters;
+    growth_unit_test_count::Integer,
+    growth_unit_end_time::Real,
+    growth_unit_duration::Real,
+    output_time::Real,
+    epsilon::Real=1.0e-6,
+)
+    actual_test_count = _projection_axis_actual_test_count(axis)
+    attributes = MultiScaleTreeGraph.node_attributes(axis)
+    state = get(attributes, :State, nothing)
+    state isa AbstractString && lowercase(strip(state)) in ("ended", "dead") ||
+        throw(ArgumentError(
+            "projection metadata requires an axis whose State is \"ended\" or \"dead\"",
+        ))
+    unit_test_count = _validate_development_count(
+        growth_unit_test_count,
+        "growth-unit test count for projection synthesis",
+    )
+    projected_test_count = projected_axis_test_count(
+        actual_test_count,
+        unit_test_count,
+        growth_unit_end_time,
+        output_time,
+        growth_unit_duration;
+        epsilon,
+    )
+
+    _update_axis_dimensions!(
+        axis,
+        actual_test_count,
+        parameters;
+        theoretical_test_count=projected_test_count,
+    )
+    axis[:TheoreticalGrowthUnitTestCount] = unit_test_count
+    axis[:TheoreticalGrowthUnitEndTime] = Float64(growth_unit_end_time)
+    axis[:TheoreticalGrowthUnitDuration] = Float64(growth_unit_duration)
+    axis[:ProjectedTheoreticalTestCount] = projected_test_count
+    return axis
+end
+
 mutable struct _BendingResultCell
     angle::Union{Nothing,Float64}
 end
@@ -305,7 +426,10 @@ const _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES = (
 
 mutable struct _FrameResultCell
     frame::Union{Nothing,Matrix{Float64}}
+    phyllotaxy::Union{Nothing,Float64}
 end
+
+_FrameResultCell(frame) = _FrameResultCell(frame, nothing)
 
 function _clear_geometry_frame_attributes!(attributes)
     for column in _GEOMETRY_FRAME_ATTRIBUTE_COLUMNS
@@ -413,12 +537,71 @@ function _stored_frame_orientation_hook(node, _rotation, length_axis)
     return frame
 end
 
-function _record_absolute_frame!(attributes, frame::AbstractMatrix)
+const _BEARER_FRAME_DRIFT_TOLERANCE = sqrt(eps(Float64))
+
+function _condition_bearer_frame(frame)
+    frame isa AbstractMatrix || throw(ArgumentError(
+        "bearer frame must be a 3 × 3 matrix",
+    ))
+    size(frame) == (3, 3) || throw(ArgumentError(
+        "bearer frame must be a 3 × 3 matrix",
+    ))
+    all(value -> value isa Real && isfinite(value), frame) || throw(
+        ArgumentError("bearer frame must contain only finite real components"),
+    )
+    realized = Matrix{Float64}(frame)
+    identity3 = Matrix{Float64}(LinearAlgebra.I, 3, 3)
+    gram_deviation = maximum(abs, realized' * realized - identity3)
+    determinant = LinearAlgebra.det(realized)
+    gram_deviation <= _BEARER_FRAME_DRIFT_TOLERANCE || throw(ArgumentError(
+        "bearer frame drift exceeds the numerical conditioning tolerance",
+    ))
+    abs(determinant - 1.0) <= _BEARER_FRAME_DRIFT_TOLERANCE || throw(
+        ArgumentError("bearer frame must be a proper right-handed frame"),
+    )
+
+    main = realized[:, 1]
+    main /= LinearAlgebra.norm(main)
+    secondary = realized[:, 2] - LinearAlgebra.dot(realized[:, 2], main) * main
+    secondary_norm = LinearAlgebra.norm(secondary)
+    secondary_norm > _BEARER_FRAME_DRIFT_TOLERANCE || throw(ArgumentError(
+        "bearer frame has a degenerate secondary axis",
+    ))
+    secondary /= secondary_norm
+    normal = LinearAlgebra.cross(main, secondary)
+    normal /= LinearAlgebra.norm(normal)
+    if LinearAlgebra.dot(normal, realized[:, 3]) < 0.0
+        secondary .*= -1.0
+        normal .*= -1.0
+    end
+    return _geometry_frame3(hcat(main, secondary, normal), "bearer frame")
+end
+
+function _normal_axis_bearer_frame(frame, source_bending_applied::Bool)
+    conditioned = _condition_bearer_frame(frame)
+    source_bending_applied || return conditioned
+    return _plagiotropic_reference_frame(
+        conditioned[:, 1],
+        (0.0, 0.0, 1.0),
+    )
+end
+
+function _record_absolute_frame!(
+    attributes,
+    frame::AbstractMatrix;
+    phyllotaxy=nothing,
+)
     cell = get(attributes, :FrameResultCell, nothing)
     cell isa _FrameResultCell || throw(ArgumentError(
         "FrameResultCell is absent while recording an absolute insertion frame",
     ))
     cell.frame = Matrix{Float64}(frame)
+    if phyllotaxy !== nothing
+        phyllotaxy isa Real && isfinite(phyllotaxy) || throw(ArgumentError(
+            "recorded frame phyllotaxy must be finite and real",
+        ))
+        cell.phyllotaxy = Float64(phyllotaxy)
+    end
     return frame
 end
 
@@ -433,25 +616,88 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
         "AMAPSim dynamic insertion frames require PlantGeom's local +X length axis",
     ))
     mode = get(attributes, :GeometryInsertionMode, nothing)
-    mode isa Integer && mode in (4, 7, 8) || throw(ArgumentError(
-        "a dynamic insertion frame requires legacy mode 4, 7, or 8",
+    mode isa Integer && mode in (1, 2, 4, 5, 6, 7, 8) || throw(ArgumentError(
+        "a dynamic insertion frame requires legacy mode 1, 2, 4, 5, 6, 7, or 8",
     ))
     insertion = get(attributes, :GeometryInsertionAngle, nothing)
     phyllotaxy = get(attributes, :GeometryPhyllotaxy, nothing)
-    frame = if mode == 8
+    bearer_frame = if mode in (1, 6)
+        bearer = MultiScaleTreeGraph.parent(node)
+        bending_angle = isnothing(bearer) ? nothing : get(
+            MultiScaleTreeGraph.node_attributes(bearer),
+            :GravityBendingAngle,
+            nothing,
+        )
+        source_bending_applied =
+            bending_angle !== nothing && !ismissing(bending_angle)
+        _normal_axis_bearer_frame(_rotation, source_bending_applied)
+    elseif mode in (2, 5)
+        _condition_bearer_frame(_rotation)
+    else
+        _rotation
+    end
+    frame, realized_phyllotaxy = if mode == 1
+        (
+            normal_axis_insertion_frame(
+                bearer_frame,
+                insertion,
+                phyllotaxy,
+            ),
+            nothing,
+        )
+    elseif mode == 2
+        (
+            plagiotropic_insertion_frame(
+                bearer_frame,
+                insertion,
+                phyllotaxy,
+            ),
+            nothing,
+        )
+    elseif mode == 5
+        ordinary_phyllotaxy = phyllotaxy
+        realized = pseudo_plagiotropic_phyllotaxy(
+                ordinary_phyllotaxy,
+                clamp(Float64(bearer_frame[3, 1]), -1.0, 1.0),
+        )
+        (
+            pseudo_plagiotropic_insertion_frame(
+                bearer_frame,
+                insertion,
+                realized,
+            ),
+            realized,
+        )
+    elseif mode == 6
+        (
+            secondary_up_insertion_frame(
+                bearer_frame,
+                insertion,
+                phyllotaxy,
+            ),
+            nothing,
+        )
+    elseif mode == 8
         light_direction = _geometry_light_direction_from_attributes(attributes)
         light_direction === nothing && throw(ArgumentError(
             "insertion mode 8 requires a light direction",
         ))
-        light_directed_insertion_frame(
-            _rotation[:, 1],
-            insertion,
-            light_direction,
+        (
+            light_directed_insertion_frame(
+                _rotation[:, 1],
+                insertion,
+                light_direction,
+            ),
+            nothing,
         )
     else
-        _absolute_insertion_frame(insertion, phyllotaxy)
+        (_absolute_insertion_frame(insertion, phyllotaxy), nothing)
     end
-    return _record_absolute_frame!(attributes, frame)
+    return _record_absolute_frame!(
+        attributes,
+        frame;
+        phyllotaxy=realized_phyllotaxy,
+    )
 end
 
 function _record_bending_angle!(attributes, angle::Real)
@@ -715,6 +961,7 @@ function _build_geometry_view(
 
     pending = copy(axes)
     processed_axes = Set{Int}()
+    branching_order_by_axis = Dict{Int,Int}()
     view_by_bearer_position = Dict{Tuple{Int,Int},Node}()
     source_by_view = IdDict{Node,Node}()
     bending_results = Tuple{Node,_BendingResultCell}[]
@@ -730,6 +977,12 @@ function _build_geometry_view(
             axis_id = node_id(axis)
             bearer_id = _axis_bearer_id(axis)
             bearer_id === nothing || bearer_id in processed_axes || continue
+            branching_order = if bearer_id === nothing
+                0
+            else
+                Base.Checked.checked_add(branching_order_by_axis[bearer_id], 1)
+            end
+            branching_order_by_axis[axis_id] = branching_order
 
             source_internodes = _axis_geometry_internodes(axis)
             if isempty(source_internodes)
@@ -787,6 +1040,11 @@ function _build_geometry_view(
                             :GeometryPlagiotropy,
                             nothing,
                         )
+                        stored_mode = get(
+                            attributes,
+                            :GeometryInsertionMode,
+                            nothing,
+                        )
                         stored_insertion === nothing ||
                             (attributes[:YInsertionAngle] = stored_insertion)
                         stored_phyllotaxy === nothing ||
@@ -795,7 +1053,8 @@ function _build_geometry_view(
                             stored_plagiotropy isa Bool || throw(ArgumentError(
                                 "GeometryPlagiotropy must be a boolean",
                             ))
-                            attributes[:Plagiotropy] = stored_plagiotropy
+                            attributes[:Plagiotropy] =
+                                stored_plagiotropy && stored_mode == 6
                         end
                     else
                         spec = bending_specs[axis_id]
@@ -849,19 +1108,35 @@ function _build_geometry_view(
                                     spec.geometry_random_draw,
                                 )
                             end
-                            plagiotropy = spec.insertion_type == 6
-                            attributes[:YInsertionAngle] =
-                                spec.insertion_type == 8 ? 0.0 :
-                                realized.insertion_angle
-                            attributes[:Phyllotaxy] =
-                                spec.insertion_type == 8 ? 0.0 : realized.phyllotaxy
+                            if spec.insertion_type == 2
+                                draw = something(spec.geometry_random_draw, 0.5)
+                                realized = (
+                                    insertion_angle=realized.insertion_angle,
+                                    phyllotaxy=plagiotropic_phyllotaxy(
+                                        phyllotaxy,
+                                        branching_order,
+                                        _axis_bearer_internode_index(axis) - 1,
+                                        spec.randomness_ratio,
+                                        draw,
+                                    ),
+                                )
+                            end
+                            plagiotropy = spec.insertion_type in (2, 6)
+                attributes[:YInsertionAngle] =
+                    spec.insertion_type in (1, 2, 5, 6, 8) ? 0.0 :
+                    realized.insertion_angle
+                attributes[:Phyllotaxy] =
+                    spec.insertion_type in (1, 2, 5, 6, 8) ? 0.0 :
+                    realized.phyllotaxy
                             attributes[:GeometryInsertionAngle] =
                                 realized.insertion_angle
                             attributes[:GeometryPhyllotaxy] = realized.phyllotaxy
                             attributes[:GeometryInsertionMode] = spec.insertion_type
                             attributes[:GeometryPlagiotropy] = plagiotropy
-                            attributes[:Plagiotropy] = plagiotropy
-                            if spec.insertion_type in (4, 7, 8)
+                # Modes 2 and 6 perform their source-specific final leveling
+                # inside AMAPSim's frame hook before bending.
+                attributes[:Plagiotropy] = false
+                if spec.insertion_type in (1, 2, 4, 5, 6, 7, 8)
                                 frame_result = _FrameResultCell(nothing)
                                 attributes[:FrameResultCell] = frame_result
                                 push!(
@@ -935,6 +1210,9 @@ function _build_geometry_view(
                         :ProjectedTheoreticalTestCount,
                         actual_last_test_index,
                     )
+                    if projected_test_count === nothing || ismissing(projected_test_count)
+                        projected_test_count = actual_last_test_index
+                    end
                     projected_test_count isa Integer || throw(ArgumentError(
                         "ProjectedTheoreticalTestCount must be an integer for bending",
                     ))
@@ -1073,7 +1351,10 @@ Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
 The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
 creates a temporary organ-only MTG view, delegates placement and procedural
 tube construction to PlantGeom, then copies the resulting geometry objects
-back to the corresponding source internodes.
+back to the corresponding source internodes. Parameter-derived initialization
+internodes marked `RuntimeScaffold=true` retain their topology and truncated-node
+attributes but are excluded because the legacy AMAPSim seed contains no
+developed internode geometry.
 
 The current validated slice applies length, top and basal diameter, branch
 insertion angle, phyllotaxy, and sympodial deviation in radians. Negative
@@ -1084,17 +1365,16 @@ dedicated `rng` to control the equiprobable sympodial direction signs; sampled
 signs are persisted as `SympodialDirectionSign` and reused on reconstruction.
 For nonplanar transitions whose initial sympodial angle is negative, the
 source's fixed near-vertical world-axis rotation is applied through
-PlantGeom's generic world-axis-angle reconstruction stage. Bending and legacy
-insertion modes 1, 3, 4, 6, 7, and 8 have live computation paths in this slice;
-modes 2 and 5 remain explicit unsupported boundaries.
+PlantGeom's generic world-axis-angle reconstruction stage. Bending and all
+legacy insertion modes 1 through 8 have live computation paths in this slice.
 
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The realized radian angle is persisted as
 `GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion modes 1, 3, 4, 6, 7,
-and 8, the source's shared geometry-and-bending draw is persisted as
+same bent frames from MTG attributes alone. For insertion modes 1 through 8,
+the source's shared geometry-and-bending draw is persisted as
 `GeometryRandomDraw`
 on each randomized lateral axis. The realized `GeometryInsertionAngle` and
 `GeometryPhyllotaxy`, the mode, and the post-insertion plagiotropy flag are
@@ -1102,6 +1382,14 @@ stored on its first internode, so both parameter-free and later parameter-aware
 reconstructions reproduce the same frame. Mode 3 stores zero angles because the
 source preserves the bearer direction. Mode 6 applies ordinary randomized
 insertion and then directs the branch's secondary axis toward world `+Z`.
+Mode 2 uses ordinary randomized phyllotaxy at global branching orders zero and
+one, alternates higher-order branches from the zero-based bearer-internode
+index, and levels both the bearer and final branch frames toward world `+Z`.
+Mode 5 nonlinearly compresses ordinary randomized phyllotaxy toward the two
+vertical planes according to the reconstructed bearer's vertical direction;
+it starts from the same leveled bearer frame but retains the resulting branch
+roll. Both modes persist their complete realized frames, and mode 5 persists
+the compressed rather than pre-compression phyllotaxy.
 Mode 4 applies randomized insertion relative to the absolute gravity frame.
 Mode 7 replaces configured insertion and phyllotaxy with the source's random
 absolute angles even when the geometric-randomness ratio is zero. Both absolute
@@ -1135,6 +1423,7 @@ function build_geometry!(
         _geometry_direction3(light_direction, "light direction")
     end
     scope = _geometry_scope(plant)
+    cleared_scaffold_geometry = _clear_runtime_scaffold_geometry!(scope)
     (
         _,
         source_by_view,
@@ -1186,18 +1475,21 @@ function build_geometry!(
             result.angle === nothing && continue
             source_internode[:GravityBendingAngle] = result.angle
         end
-        for (source_internode, result) in frame_results
-            result.frame === nothing && throw(ArgumentError(
-                "PlantGeom did not realize the requested insertion frame",
-            ))
-            _store_geometry_frame!(source_internode, result.frame)
-        end
         for (source_internode, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
             realized_insertion_results
             source_internode[:GeometryInsertionAngle] = insertion_angle
             source_internode[:GeometryPhyllotaxy] = phyllotaxy
             source_internode[:GeometryInsertionMode] = insertion_mode
             source_internode[:GeometryPlagiotropy] = plagiotropy
+        end
+        for (source_internode, result) in frame_results
+            result.frame === nothing && throw(ArgumentError(
+                "PlantGeom did not realize the requested insertion frame",
+            ))
+            _store_geometry_frame!(source_internode, result.frame)
+            if result.phyllotaxy !== nothing
+                source_internode[:GeometryPhyllotaxy] = result.phyllotaxy
+            end
         end
         for (source_internode, direction) in light_direction_results
             for (name, component) in zip(
@@ -1208,6 +1500,7 @@ function build_geometry!(
             end
         end
     end
-    !isempty(source_by_view) && PlantGeom.bump_scene_version!(scope)
+    (!isempty(source_by_view) || cleared_scaffold_geometry) &&
+        PlantGeom.bump_scene_version!(scope)
     return plant
 end

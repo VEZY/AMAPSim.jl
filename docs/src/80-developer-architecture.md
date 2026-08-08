@@ -15,6 +15,7 @@ scheduling, geometry, tables, and visualization mechanisms.
 | Topology | Botanical symbols, scales, attributes, bearer identity, and mutation policy | MultiScaleTreeGraph storage, traversal, reparenting, pruning, and MTG serialization |
 | Geometry | AMAPSim dimension and orientation attributes, hierarchy-to-organ bridge | PlantGeom organ creation, procedural geometry, scene invalidation, and rendering boundary |
 | Outputs | Stable public schemas, MTG-versus-OPF policy, centimetre boundary, provenance, overwrite rules | Tables interface, TOML, MultiScaleTreeGraph MTG I/O, PlantGeom OPF I/O |
+| High-level workflow | Legacy-horizon advancement, transparent generation result, and thin CLI orchestration | PlantSimEngine runtime and ArgParse in the separate application environment |
 | Visualization | Thin `visualize` entry point and reconstruction defaults | PlantGeom visualization and optional Makie backend |
 
 ## Per-plant mutable state
@@ -92,20 +93,28 @@ sequential mechanical bending, terminal straightening, the one-internode
 shortcut, and ended-axis theoretical geometry projection. The realized bending
 angles and realized insertion-mode values are copied through dedicated
 per-internode result cells and ordered source references so concurrent
-PlantGeom work cannot lose results. Modes 1 and 3 use local insertion frames;
-mode 6 additionally delegates its world-up secondary-axis correction to
-PlantGeom's generic plagiotropy projection. Modes 4 and 7 use PlantGeom's
-validated generic frame-orientation hook, while AMAPSim owns the absolute-frame
-equations, source draw order, and persisted direction, secondary, and normal
-vectors. Mode 8 uses the same validated hook, but AMAPSim constructs its frame
+PlantGeom work cannot lose results. Modes 1 and 6 use AMAPSim-owned complete
+frames: both apply insertion around the bearer normal before phyllotaxy around
+its direction, and mode 6 then levels the secondary axis toward world up. The
+bridge also restores the source's post-bending world-`+X` fallback for a nearly
+vertical bearer and conditions only machine-scale transform drift before the
+strict frame kernels run. Mode 3 preserves the bearer direction. Modes 4 and 7
+use PlantGeom's validated generic frame-orientation hook, while AMAPSim owns
+the absolute-frame equations, source draw order, and persisted direction,
+secondary, and normal
+vectors. Modes 1, 2, 5, and 6 also use that hook, but AMAPSim reconstructs the
+bearer frame before applying each reviewed source-specific sequence.
+Global branching depth and the zero-based bearer position select mode 2's
+phyllotaxy; the reconstructed bearer direction selects mode 5's nonlinear
+compression. Mode 8 uses the same validated hook, but AMAPSim constructs its frame
 from the inherited direction, configured insertion angle, explicit light
 vector, and world up. The complete frame and light vector cross the temporary
-view transaction only after successful reconstruction. A future PlantMeteo
-application can produce that vector without adding a PlantMeteo dependency to
-the geometry kernel. Modes 2 and 5 stay gated on reference geometry because
-their legacy transverse-frame conventions are not yet sufficiently pinned. The
-unambiguous scalar phyllotaxy laws for modes 2 and 5 are nevertheless pure,
-exported, and tested separately from that live-frame boundary.
+view transaction only after successful reconstruction. AMAPSim keeps this
+vector as an explicit geometry input. A separate light-interception model may
+produce it from illumination and scene geometry, but AMAPSim does not bind
+PlantMeteo forcing directly to mode 8. Compact regressions derived from
+reviewed synthetic legacy captures pin modes 2 and 5 without making proprietary
+raw outputs part of the package test environment.
 
 ## Output boundary
 

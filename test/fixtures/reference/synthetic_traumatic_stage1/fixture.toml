@@ -1,0 +1,28 @@
+fixture_schema_version = 1
+case_name = "synthetic_traumatic_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact forced traumatic branching trace and MTG topology for a deterministic fatal parent event in a version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "2e547a9e2ac94d68408d9d90fa51c467e0c0cd16459604ecb358d12e0df31f4c"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 1
+
+stage = 1
+seed = 109
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1
+

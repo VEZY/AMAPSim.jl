@@ -1,0 +1,114 @@
+using AMAPSim
+using AMAPSimApp
+using Test
+
+const FIXTURE = joinpath(@__DIR__, "fixtures", "synthetic.fpa")
+
+@testset "AMAPSim command-line application" begin
+    @testset "help and stable usage errors" begin
+        stdout = IOBuffer()
+        stderr = IOBuffer()
+        @test AMAPSimApp.main(["--help"]; stdout, stderr) == 0
+        help = String(take!(stdout))
+        @test occursin("usage: amapsim", help)
+        @test occursin("legacy developmental horizon", help)
+        @test isempty(String(take!(stderr)))
+
+        @test AMAPSimApp.main(String[]; stdout, stderr) == 2
+        @test occursin("usage: amapsim", String(take!(stderr)))
+        @test AMAPSimApp.main([FIXTURE, "not-an-integer"]; stdout, stderr) == 2
+        @test occursin("amapsim:", String(take!(stderr)))
+        @test AMAPSimApp.main([FIXTURE, "2", "--format", "csv"]; stdout, stderr) == 2
+        @test occursin("amapsim:", String(take!(stderr)))
+    end
+
+    @testset "deterministic MTG generation and manifest" begin
+        mktempdir() do directory
+            output = joinpath(directory, "plant.mtg")
+            manifest = joinpath(directory, "run.toml")
+            stdout = IOBuffer()
+            stderr = IOBuffer()
+            arguments = [
+                FIXTURE,
+                "2",
+                "--seed",
+                "7",
+                "--format",
+                "mtg",
+                "--output",
+                output,
+                "--manifest",
+                manifest,
+                "--position",
+                "1",
+                "2",
+                "3",
+            ]
+
+            @test AMAPSimApp.main(arguments; stdout, stderr) == 0
+            @test isempty(String(take!(stderr)))
+            success = String(take!(stdout))
+            @test occursin("plant: $(abspath(output))", success)
+            @test occursin("manifest: $(abspath(manifest))", success)
+            @test isfile(output)
+            @test isfile(manifest)
+            restored = read_plant(output)
+            summary = only(summary_table(restored))
+            @test summary.stage == 2
+            plant = only(row for row in snapshot_table(restored) if row.symbol == :Plant)
+            @test (plant.attr_X, plant.attr_Y, plant.attr_Z) == (1.0, 2.0, 3.0)
+
+            @test AMAPSimApp.main(arguments; stdout, stderr) == 1
+            @test occursin("already exists", String(take!(stderr)))
+            @test AMAPSimApp.main([arguments; "--overwrite"]; stdout, stderr) == 0
+            @test isempty(String(take!(stderr)))
+        end
+    end
+
+    @testset "default naming and OPF workflow" begin
+        mktempdir() do directory
+            stdout = IOBuffer()
+            stderr = IOBuffer()
+            cd(directory) do
+                @test AMAPSimApp.main([FIXTURE, "2", "--seed", "5"]; stdout, stderr) == 0
+            end
+            default_output = joinpath(directory, "synthetic_2_5.mtg")
+            @test isfile(default_output)
+            @test isempty(String(take!(stderr)))
+
+            opf = joinpath(directory, "plant.opf")
+            manifest = joinpath(directory, "opf-run.toml")
+            @test AMAPSimApp.main(
+                [
+                    FIXTURE,
+                    "2",
+                    "--format",
+                    "opf",
+                    "--output",
+                    opf,
+                    "--manifest",
+                    manifest,
+                    "--internode-sides",
+                    "6",
+                    "--cap-ends",
+                ];
+                stdout,
+                stderr,
+            ) == 0
+            @test isfile(opf)
+            @test isfile(manifest)
+            @test only(summary_table(read_plant(opf))).internode_count > 0
+            @test isempty(String(take!(stderr)))
+        end
+    end
+
+    @testset "workflow errors and optional dependency boundary" begin
+        stdout = IOBuffer()
+        stderr = IOBuffer()
+        @test AMAPSimApp.main([joinpath(@__DIR__, "missing.fpa"), "2"]; stdout, stderr) == 1
+        @test occursin("does not exist", String(take!(stderr)))
+        @test AMAPSimApp.main([FIXTURE, "-1"]; stdout, stderr) == 1
+        @test occursin("cannot be negative", String(take!(stderr)))
+        @test !any(package_id -> package_id.name == "Makie", keys(Base.loaded_modules))
+    end
+end

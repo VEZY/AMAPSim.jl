@@ -94,8 +94,9 @@ growth unit, growth cycle, zone, test site, realized internode, and apical bud.
 This is the topology seed used before the developmental kernels add further
 sites or lateral axes.
 
-No simulation clock or public time unit is chosen here. `stage` is retained as
-an integer architecture attribute only.
+`stage` is retained as the nonnegative integer legacy developmental horizon
+associated with the architecture. It is not a calendar, thermal, physiological
+age, or calibrated phenological unit.
 """
 function build_initial_topology(;
     kwargs...,
@@ -107,8 +108,12 @@ end
     build_initial_topology(parameters; kwargs...) -> AMAPSimTopology
 
 Build the topology seed using the initial physiological age, truncated
-internode length, and truncated internode diameter from `parameters`. Explicit
-keywords may override those defaults.
+internode length, and truncated internode diameter from `parameters`. The
+parameter-derived internode is marked as a runtime scaffold: it retains the
+legacy truncated-node values for provenance and process initialization, but it
+is not a developed AMAPSim internode and geometry/output workflows omit it.
+Explicit keywords may override those defaults, including
+`runtime_scaffold=false` for a deliberately geometric seed.
 """
 function build_initial_topology(
     parameters::AMAPSimParameters;
@@ -118,6 +123,7 @@ function build_initial_topology(
     position=(0.0, 0.0, 0.0),
     internode_length::Real=parameters.initialization.initial_truncated_internode_length,
     internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
+    runtime_scaffold::Bool=true,
 )
     return build_initial_topology(
         ;
@@ -127,6 +133,7 @@ function build_initial_topology(
         position,
         internode_length,
         internode_width,
+        runtime_scaffold,
     )
 end
 
@@ -145,6 +152,7 @@ function add_initial_plant!(
     position=(0.0, 0.0, 0.0),
     internode_length::Real=0.0,
     internode_width::Real=0.0,
+    runtime_scaffold::Bool=false,
 )
     parent(scene) === nothing || throw(ArgumentError("scene must be an MTG root"))
     symbol(scene) == AMAPSIM_MTG_SYMBOLS.scene ||
@@ -244,7 +252,7 @@ function add_initial_plant!(
         length=internode_length,
         width=internode_width,
         thickness=internode_width,
-        attributes=(OrganIndex=1,),
+        attributes=(OrganIndex=1, RuntimeScaffold=runtime_scaffold),
         bump_scene=false,
     )
     bud = _amapsim_node(
@@ -275,7 +283,8 @@ end
     add_initial_plant!(scene, parameters; kwargs...) -> AMAPSimTopology
 
 Add a topology seed to `scene`, taking its initial age and truncated internode
-dimensions from `parameters`. Explicit keywords may override those defaults.
+dimensions from `parameters`. The parameter-derived internode is a non-geometric
+runtime scaffold by default. Explicit keywords may override those defaults.
 """
 function add_initial_plant!(
     scene::Node,
@@ -286,6 +295,7 @@ function add_initial_plant!(
     position=(0.0, 0.0, 0.0),
     internode_length::Real=parameters.initialization.initial_truncated_internode_length,
     internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
+    runtime_scaffold::Bool=true,
 )
     return add_initial_plant!(
         scene;
@@ -295,7 +305,17 @@ function add_initial_plant!(
         position,
         internode_length,
         internode_width,
+        runtime_scaffold,
     )
+end
+
+function _is_runtime_scaffold(node)
+    value = get(MultiScaleTreeGraph.node_attributes(node), :RuntimeScaffold, false)
+    (value === nothing || ismissing(value)) && return false
+    value isa Bool || throw(ArgumentError(
+        "RuntimeScaffold must be a boolean on node $(node_id(node))",
+    ))
+    return value
 end
 
 """

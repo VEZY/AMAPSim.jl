@@ -27,55 +27,204 @@ and this project adheres to [Semantic Versioning].
 - Parameter-aware sequential mechanical bending during PlantGeom
   reconstruction, with persisted internode rotations and repeatable lateral
   Young-modulus draws for parameter-free MTG reconstruction.
-- Source insertion-mode-1 geometric randomization, with one persisted axis draw
-  shared by insertion angle, phyllotaxy, and the lateral Young-modulus
-  multiplier, plus straight insertion mode 3, world-up secondary-axis mode 6,
-  and deterministic parameter-free reconstruction for all three modes.
+- Source insertion-mode-1 geometric randomization and normal-axis frame
+  sequence, with one persisted axis draw shared by insertion angle, phyllotaxy,
+  and the lateral Young-modulus multiplier, plus straight insertion mode 3,
+  source-sequenced world-up secondary-axis mode 6, and deterministic
+  parameter-free reconstruction for all three modes.
 - Absolute-gravity insertion mode 4 and random-absolute insertion mode 7,
   using PlantGeom's validated generic frame hook and persisted complete frame
   vectors for deterministic parameter-free reconstruction.
-- Pure source formulas for mode-2 higher-order phyllotaxy, mode-5 nonlinear
-  pseudo-plagiotropy compression, and mode-7 absolute random angles, separated
-  from the still-deferred live frame conventions of modes 2 and 5.
+- Source insertion modes 2 and 5, combining the higher-order phyllotaxy and
+  nonlinear pseudo-plagiotropy laws with reviewed bearer-dependent frame
+  sequences, compact legacy-capture regressions, persisted realized frames,
+  and deterministic parameter-free replay.
 - Light-directed insertion mode 8 with an explicit reconstruction-time light
   vector, source-threshold projection behavior, and persisted light and frame
   attributes for parameter-free reconstruction.
 - Source-ordered ended-axis geometry projection against the internal output
   clock, refreshing dimension and terminal-straightening attributes without
-  adding botanical events or choosing public Time and stage semantics.
+  adding botanical events or assigning a physical-time meaning to the legacy
+  developmental coordinate.
 - MTG input and output, standalone embedded OPF 2.0 geometry interchange
   delegated to PlantGeom with centimetre-preserving coordinates,
   including multi-plant native scenes in one self-contained OPF,
+  readable numeric-feature normalization for completed simulations, and
+  exclusion of process-local status, cache, and materialized-mesh objects,
   Tables-compatible event, structural, and reconstructed geometry-coordinate
   results, and deterministic TOML run manifests with opt-in legacy-compatible
   geometry envelopes.
+- Validated `advance_by!` and `advance_to!` boundaries for the legacy virtual
+  developmental coordinate, plus `generate_plant` and a transparent
+  `GeneratedPlant` result exposing its ordinary topology, model, and
+  simulation.
+- A separate ArgParse command-line application with deterministic output
+  naming, MTG and OPF generation, optional manifests, stable exit codes, a
+  synthetic end-to-end fixture, pinned dependency setup, and an isolated CI
+  job.
 - Optional Makie visualization through a package extension, with an isolated
   headless CairoMakie test environment.
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference
   capture testbed with structural and tolerance-based geometry-envelope
   comparison.
+- Schema-5 legacy summaries and opt-in primary- and lateral-axis per-internode
+  geometry comparison. Primary rows pair source-ordered order-0 `E` elements
+  with Julia's contiguous `AxisInternodeIndex` while excluding the unindexed
+  initialization scaffold. Lateral rows use recursive bearer-internode and
+  local-child paths, expose unmatched axes and internodes before applying a
+  tolerance, and never use process-local node IDs as cross-run identity.
+- Read-only OPF mesh summaries and an opt-in Julia materialized-mesh manifest
+  layer that compare geometry-instance counts and whole-scene XYZ bounds with
+  an explicit case tolerance, while keeping exact vertex/triangle
+  discretization as a separate stronger gate.
+- A hermetic ensemble comparator that verifies legacy and Julia parameter,
+  horizon, seed, index, and file-hash provenance; evaluates predeclared
+  calibration and holdout partitions independently; and records means,
+  quantiles, confidence intervals, relative effects, and empirical-CDF
+  distances without choosing scientific acceptance thresholds. Legacy summary
+  schema 5 and Julia run manifests additionally expose export-compatible axis,
+  growth-unit, zone, element, and state counts by global branching order.
+- Complete Julia run-manifest axis strata by initialization physiological age
+  and recorded branch mechanism. An optional companion legacy OPF supplies raw
+  first-growth-unit `<phyAge>` values, while axes without that value remain
+  explicitly unobserved. The structural and ensemble comparators support
+  physiological-age and instrumented branch-type criteria without inferring
+  missing legacy categories.
+- A deterministic legacy-MTG canonicalizer that removes only the documented
+  line-1 generation timestamp into a new derived artifact, plus strict Rauh
+  and Merisier promotion proposals and a read-only technical auditor covering
+  source inputs, raw outputs, two-run repeatability, image and executable
+  provenance, normalization, selected payload size, and review boundaries.
+- Complete legacy-summary and Julia run-manifest counts for every lateral axis
+  by its positive one-based local test-position rank on the immediate bearer
+  axis. Structural and ensemble comparators validate the stratum totals,
+  zero-fill absent ranks, and expose `bearer_rank.<rank>.axis_count` metrics
+  without treating rank as geometric height.
+- Twelve self-contained hashed synthetic reference fixtures that pin exact
+  unbranched, forced-immediate Markov and semi-Markov, forced-delayed,
+  cycle-delayed, traumatic, initial-dormancy, and progressive-pruning event
+  traces, an unrealized test site without an internode, and deterministic
+  mortality followed by total-axis pruning. Every case includes the complete
+  scene topology, structural counts, and an explicitly tolerant length
+  expectation. A shared-scene two-plant case pins independently derived seeds
+  and verifies per-plant trace, summary, and local-topology equivalence against
+  isolated runs. A second two-plant case pins global event interleaving and a
+  deterministic cross-plant modifier invoked through an explicit
+  coordinator-owned PlantSimEngine hard call after each event. Normalization
+  version 2 records heterogeneous event-field absence explicitly. Package tests
+  validate the fixture index and every artifact hash without a regeneration
+  path.
+- Explicit `after_event_calls` on coordinated architecture models. Named
+  PlantSimEngine hard-call targets run after each globally ordered event has
+  updated the scene and before the coordinator selects the next event, with
+  diagnostics, execution counts, and rejection of newly scheduled past events.
 - Maintained parameter-unit documentation covering centimetres, source-degree
-  to normalized-radian conversion, physiological age, unresolved development
-  time and mechanical units, and the current no-Unitful core boundary.
+  to normalized-radian conversion, physiological age, the legacy virtual
+  developmental coordinate, unresolved physical-time mapping and mechanical
+  units, and the current no-Unitful core boundary.
 - Bonito v5 documentation rendering in the isolated docs environment, with
   pinned developed sibling packages and a CI static-export integrity check.
+- A deterministic interactive WGLMakie documentation scene with a numerical
+  `geometry_table` fallback, while keeping WGLMakie outside the core project.
+- A Bonito-native documentation landing page with a responsive hero,
+  architecture illustration, task-oriented actions, feature cards, and
+  intentionally grouped navigation.
+- A maintained release-readiness checklist that records dependency revisions,
+  exact fixture hashes, versioning expectations, scientific acceptance gates,
+  clean test environments, benchmark evidence, licensing, and deployment
+  requirements without treating a development checkpoint as release proof.
+- A maintained legacy-boundary guide that classifies 20 historical `gaspp`
+  command markers, inventories all 39 archived process and output plugin
+  directories, and separates supported Julia replacements, composition points,
+  deferred work, unsupported interfaces, and reference-only artifacts.
+- Explicit ended-axis projection metadata synthesis for imported native MTGs,
+  including topology-sequence validation and dimension/maturation refresh.
+- Docs-local preferences that bypass the Bonito and WGLMakie optional
+  precompile workloads affected by Bonito 5.1.1's HTTP server incompatibility,
+  while retaining clean-process interactive builds.
+
+### Changed
+
+- Refresh the developed PlantMeteo snapshot to commit `b6bc3cfc257f`; the
+  AMAPSim environment now resolves HTTP 2.6.2 and Reseau 1.3.4 while Bonito
+  remains isolated to the documentation project.
+- Keep CI precompilation reproducible after Reseau 1.3.4's bundled TLS
+  certificate expired by selecting all of its non-TLS precompile workloads;
+  runtime TLS behavior and AMAPSim tests are not disabled.
+- Cache invariant geometry-position scope counts during each ended-axis
+  dimension refresh. Authentic Merisier benchmarks retain identical workload
+  counts while reducing one- and two-plant architecture allocations by about
+  57%.
+- Include deterministic node, plant, axis, internode, and processed-event
+  counts in benchmark reports, and describe BenchmarkTools memory estimates as
+  allocated bytes.
+- Version benchmark reports with Git source-state and active-manifest
+  provenance, and add a strict comparator that pins a reviewed baseline hash,
+  rejects incomparable reports, and enforces only explicitly supplied relative
+  or absolute budgets.
+
+### Fixed
+
+- Apply source insertion modes 1 and 6 around the bearer normal rather than
+  PlantGeom's generic secondary axis, restore the source's post-bending
+  near-vertical frame phase, and condition only machine-scale inherited frame
+  drift before the strict orientation hook.
+- Retain the parameter-derived truncated internode as a runtime-only scaffold
+  while excluding it from developed-axis reconstruction, coordinate tables,
+  geometry manifests, and OPF geometry validation. This restores the legacy
+  seed contract in which the plant begins with a branch and bud and creates its
+  first geometric internode during development.
+- Schedule delayed child buds from the bearer's theoretical growth-unit end,
+  matching the legacy `previousInstant` transition when a cycle finishes before
+  that boundary.
+- Compare only axes visible to the historical MTG writer: nature-2 axes and
+  axes without a developed test position, together with their descendants,
+  remain in Julia's native summary but are excluded from the new
+  `legacy_mtg_*` compatibility counts. Map legacy `E` elements to developed
+  test positions, including positions whose internodes were not realized.
+- Track lateral-site occupancy independently for every lateral production and
+  prevent nature-2 simple immediate organs from producing child axes.
+- Preserve the theoretical growth-unit end before scheduling the next unit
+  when a cycle finishes early, matching the legacy `endGu()` clock transition
+  and preventing compressed growth-unit succession and premature pruning.
+- Include `zone_count` in the fixed plant-summary schema so generated run
+  manifests satisfy the documented legacy structural-comparison contract.
+- Report developed hierarchy counts separately from the initialized root
+  scaffold, and use them for legacy structural comparison when available.
+- Treat `nothing` or `missing` projection-count cells on active axes as absent
+  optional metadata during bending reconstruction. This supports columnar MTGs
+  in which ended axes cause the optional column to exist scene-wide.
+- Capture Git command output through explicit temporary files in the
+  development setup helper so checkout validation remains reliable in managed
+  Julia sessions.
 
 ### Development status
 
 - This is an unreleased implementation. The reference harness can compare
-  opt-in tip-coordinate and top-diameter envelopes, while per-internode and
-  mesh comparisons, insertion modes 2 and 5, and validation against promoted
-  legacy fixtures remain incomplete.
-- The high-level stage-based generation API and separate CLI are deferred until
-  the public Time and stage semantics are selected.
+  opt-in tip-coordinate and top-diameter envelopes and every developed
+  primary-axis internode, while lateral-axis and mesh comparisons and
+  validation against promoted whole-plant legacy fixtures remain incomplete.
+  Insertion modes 2 and 5 use compact numeric regressions
+  derived from reviewed synthetic legacy captures; raw proprietary outputs
+  remain outside the package. Ensemble-comparison infrastructure is available,
+  global branching-order, complete local bearer-rank, and directly observed
+  physiological-age metrics are available. Current raw legacy captures do not
+  expose branch mechanism, and the Merisier thresholds, seed partitions, any
+  instrumented branch-type capture, and actual legacy and Julia ensemble runs
+  still require scientific review.
+- Stage-driven Julia generation and the separate CLI target the resolved legacy
+  virtual developmental horizon. No calendar, thermal, physiological-age, or
+  calibrated phenological interpretation is implied; relocatable application
+  packaging remains deferred.
 - MTG is the complete architectural and restart-oriented interchange format;
   standalone OPF 2.0 is supported for embedded materialized geometry, including
   several plants in one native scene. OPS scene bundles and linked multi-file
   OPF packages remain deferred.
 - Documentation uses Bonito 5.1.1 through `Bonito.DocumenterBonito()` in the
-  docs environment only. The clean compatibility spike and full docs build use
-  HTTP 2.6.1 with the recorded PlantSimEngine and PlantMeteo `main` revisions;
-  interactive WGLMakie examples and their non-WebGL fallbacks remain pending.
+  docs environment only. The refreshed full docs build uses HTTP 2.6.2 with
+  the recorded PlantSimEngine and PlantMeteo `main` revisions;
+  the first interactive WGLMakie scene and its deterministic numerical fallback
+  are included in the maintained documentation.
 
 <!-- Links -->
 

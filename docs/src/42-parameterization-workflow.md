@@ -131,15 +131,19 @@ For every revision, record:
 
 The parser, pure laws, architecture model, MTG output, and geometry bridge can
 already be exercised through the explicit workflow in [Getting started](@ref
-getting-started). The future `generate_plant(...; stage=...)` convenience and
-matched-stage legacy comparison remain deferred until the public Time and stage
-contract is selected. Until then, report PlantSimEngine step counts and the
-internal `development_increment` exactly as execution settings, not as a
-calendar age or botanical stage.
+getting-started). [`generate_plant`](@ref) now supplies the short vertical path
+to a requested legacy developmental horizon. Matched-horizon legacy comparison
+now executes for the authentic Rauh and Merisier cases. Rauh's common MTG
+structure matches exactly at stage 14, while Merisier retains a higher-order
+stochastic-branch residual at stage 20. Neither result establishes exact event,
+RNG, or geometry parity, and Merisier still needs an agreed ensemble criterion.
+Report the requested stage and any explicit `development_increment` values as
+legacy-coordinate settings, not as calendar, thermal, physiological-age, or
+calibrated phenological values.
 
 Use MTG as the complete calibration and restart deliverable. Standalone OPF
 2.0 is available after geometry reconstruction when a materialized visual or
 geometry-interchange artifact is useful; record its output hash and keep the
 matching MTG. OPS scene bundles remain deferred, and an OPF mesh should not be
 treated as a substitute for the numeric [`geometry_table`](@ref) or a
-matched-stage legacy comparison.
+passing same-horizon legacy comparison.

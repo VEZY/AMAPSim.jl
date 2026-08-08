@@ -1,0 +1,27 @@
+fixture_schema_version = 1
+case_name = "synthetic_death_total_pruning_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact deterministic mortality and same-time total-axis pruning trace at legacy horizon 1 for a version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "70259c86eafad42d1363613f8bb0cf8b91b685960667eb0553ba33f533f954b3"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 2
+
+stage = 1
+seed = 713
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1

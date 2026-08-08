@@ -49,6 +49,16 @@ Scene / Plant / Axis / AnnualShoot / GrowthUnit / GrowthCycle / Zone / TestSite
 Keeping unrealized test sites is important: mortality, branching, and geometry
 may count test positions rather than only visible internodes.
 
+When parameters initialize a plant, AMAPSim also retains the historical
+truncated-node length and diameter on one internal internode marked
+`RuntimeScaffold=true`. This node supports process initialization and preserves
+parameter provenance, but it is not a developed internode: the legacy seed
+contains a branch and bud, and its first `E` element appears only after the
+first successful developmental test. Geometry reconstruction, coordinate
+tables, geometry manifests, and the OPF geometry requirement therefore omit
+the runtime scaffold. The parameter-free teaching constructor instead creates
+an ordinary geometric seed internode.
+
 ## Apical development
 
 At the start of a growth unit, AMAPSim selects the number of cycles, the
@@ -90,8 +100,9 @@ borne within it are removed. Once no realized growth unit remains, the whole
 axis is removed without another random draw.
 
 Pruning removes the PlantSimEngine runtime objects, queued descendant events,
-bud states, and MTG subtree together. The internal clock used for these events
-does not define AMAPSim's future public calendar, thermal-time, or stage API.
+bud states, and MTG subtree together. These events use AMAPSim's legacy virtual
+developmental coordinate; that coordinate is not a calendar, thermal-time,
+physiological-age, or calibrated phenological unit.
 
 ## Topology and geometry remain separate
 

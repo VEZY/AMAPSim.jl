@@ -1,0 +1,27 @@
+fixture_schema_version = 1
+case_name = "synthetic_progressive_pruning_stage5"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact two-growth-unit completion and progressive-pruning trace through complete axis removal at legacy horizon 5 for a deterministic version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "a44d709462e5584b67d91ac8b67c3cf9dca18dcdaa1047c656bc86fc72275b0e"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 2
+
+stage = 5
+seed = 709
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1

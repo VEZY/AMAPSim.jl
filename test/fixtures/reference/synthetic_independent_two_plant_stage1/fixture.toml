@@ -1,0 +1,31 @@
+fixture_schema_version = 1
+case_name = "synthetic_independent_two_plant_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact shared-scene trace and topology for two uncoupled deterministic plants with independently derived seeds at legacy horizon 1."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "528b8b4d1f59d76b80400f02f89f0b67c9b9e925abf36a9c6596899625a0f5f6"
+comparison_mode = "exact_independent_multi_plant_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 2
+
+scenario = "independent_two_plant_shared_scene"
+plant_count = 2
+plant_positions = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]]
+coordinate_plants = false
+stage = 1
+seed = 719
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1

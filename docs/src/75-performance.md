@@ -32,17 +32,51 @@ set step, plant, event, sampling, and output limits.
 
 ## Reports and comparisons
 
-The suite emits TOML containing median runtime, retained memory, and allocation
-counts for each named case. Its metadata records Julia, platform, CPU, thread,
-AMAPSim version, workload sizes, and the path and SHA-256 digest of every
-parameter file. Treat each report as a machine-specific baseline rather than a
-portable expected result.
+The suite emits schema-1 TOML containing median runtime, allocated bytes, and
+allocation counts for each named case. Deterministic workload metadata adds
+node, plant, axis, internode, and processed-event counts where they apply. The
+report also records Julia, platform, CPU, thread, package versions, Git
+revisions and source state, the active manifest hash, workload sizes, and the
+path and SHA-256 digest of every parameter file. Treat each report as a
+machine-specific baseline rather than a portable expected result.
 
-Compare two reports only when their metadata and workload agree. Establish
-repeated baselines before approving a regression threshold. Longer realistic
-cases belong after correctness tests and outside ordinary package tests; small
-allocation-stable kernels may later receive focused development gates once
-their natural variability is measured.
+`benchmark/compare_reports.jl` applies an explicit reviewed-budget TOML to a
+baseline and candidate report. The budget pins the baseline SHA-256, records a
+review reference, and declares only named relative or absolute limits. The
+comparator rejects changed machine or sampling metadata, dependency manifests
+or source revisions, parameter hashes, workload counts, and benchmark sets. It
+also rejects dirty sources when the budget requires clean checkouts. A
+provenance mismatch is therefore an invalid comparison, not a performance
+failure.
+
+No threshold is built into the repository. Establish repeated baselines before
+approving a regression budget, then keep that budget fixed while evaluating the
+candidate. Longer realistic cases belong after correctness tests and outside
+ordinary package tests; small allocation-stable kernels may later receive
+focused development gates once their natural variability is measured. The
+complete schema and Kaimon invocation are documented in `benchmark/README.md`.
+
+## Current local baseline
+
+The 2026-08-06 development baseline uses one architecture step, two coordinated
+plants, 1,000 queue events, three samples per complete-suite run, and the
+authentic Rauh and Merisier parameter files recorded by path and SHA-256 in the
+report. Two warmed complete-suite runs identified repeated geometry-position
+scope counting as the dominant Merisier architecture allocation source.
+
+Caching each invariant count for the duration of one axis-dimension refresh
+preserves the topology, event order, and random stream while reducing the
+measured medians as follows:
+
+| Case | Before | After | Allocations before | Allocations after |
+| --- | ---: | ---: | ---: | ---: |
+| Merisier, one plant | 3.38-3.43 s | 2.17-2.61 s | 29.30 million | 12.58 million |
+| Merisier, two coordinated plants | 7.68-7.70 s | 5.10-5.96 s | 60.98 million | 26.08 million |
+
+These are local diagnostic baselines, not accepted regression thresholds. The
+allocation reduction is repeatable; timing remains sensitive to machine load,
+compilation state, and garbage collection and must be remeasured on a proposed
+release runner before setting a budget.
 
 Performance work must not change event priority, equal-time ordering, random
 number consumption, retained topology, requested geometry, or output content.

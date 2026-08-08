@@ -27,10 +27,51 @@ end
 
 _plant_root(topology::AMAPSimTopology) = topology.scene
 
+@inline function _skip_native_mtg_attribute(name::Symbol)
+    name in (
+        :plantsimengine_status,
+        :geometry,
+        :ref_meshes,
+        :source_topology_id,
+        :description,
+    ) && return true
+    return startswith(String(name), "_scene_")
+end
+
+function _native_mtg_features(root::Node)
+    discovered = MultiScaleTreeGraph.get_features(root)
+    names = Symbol[]
+    types = String[]
+    positions = Dict{Symbol,Int}()
+    for row in eachindex(discovered.NAME)
+        name = Symbol(discovered.NAME[row])
+        _skip_native_mtg_attribute(name) && continue
+        feature_type = String(discovered.TYPE[row])
+        position = get(positions, name, 0)
+        if iszero(position)
+            push!(names, name)
+            push!(types, feature_type)
+            positions[name] = length(names)
+        elseif types[position] != feature_type
+            Set((types[position], feature_type)) == Set(("INT", "REAL")) ||
+                throw(ArgumentError(
+                    "MTG attribute $name uses incompatible scalar types " *
+                    "$(types[position]) and $feature_type",
+                ))
+            types[position] = "REAL"
+        end
+    end
+    return MultiScaleTreeGraph.ColumnTable(
+        Symbol[:NAME, :TYPE],
+        AbstractVector[names, types],
+    )
+end
+
 function _validate_opf_geometry(root::Node)
     missing_geometry = Int[]
     for node in traverse(root, identity)
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        _is_runtime_scaffold(node) && continue
         PlantGeom.has_geometry(node) && continue
         push!(missing_geometry, node_id(node))
     end
@@ -38,7 +79,7 @@ function _validate_opf_geometry(root::Node)
     listed_ids = join(first(missing_geometry, min(length(missing_geometry), 8)), ", ")
     suffix = length(missing_geometry) > 8 ? ", ..." : ""
     throw(ArgumentError(
-        "OPF output requires reconstructed geometry for every internode; " *
+        "OPF output requires reconstructed geometry for every developed internode; " *
         "call build_geometry! before write_plant (missing node ids: $listed_ids$suffix)",
     ))
 end
@@ -50,6 +91,11 @@ Write an AMAPSim topology to a supported architectural output. The format is
 inferred from `path` unless supplied explicitly. MTG delegates the complete
 architecture to MultiScaleTreeGraph. Standalone OPF 2.0 delegates embedded
 geometry to PlantGeom and requires [`build_geometry!`](@ref) first.
+
+Native MTG output retains scalar botanical, provenance, and reconstruction
+attributes. Process-local PlantSimEngine status objects, scene caches, and
+materialized geometry are omitted; mixed integer/real occurrences of one
+feature are declared as `REAL` so simulated architectures remain readable.
 
 The destination directory must already exist. Publication is atomic within
 that directory, and an existing destination is preserved unless
@@ -76,7 +122,13 @@ function write_plant(
     published = false
     try
         if output_format == :mtg
-            MultiScaleTreeGraph.write_mtg(temporary_path, root)
+            MultiScaleTreeGraph.write_mtg(
+                temporary_path,
+                root,
+                MultiScaleTreeGraph.get_classes(root),
+                nothing,
+                _native_mtg_features(root),
+            )
         else
             _validate_opf_geometry(root)
             PlantGeom.write_opf(

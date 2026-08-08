@@ -1,0 +1,42 @@
+schema_version = 1
+case_name = "mod_rauh_age14_seed1"
+capture_directory = "mod-rauh-final"
+candidate_directory = "mod_rauh_age14_seed1"
+parameter_file = "mod_Rauh.fpa"
+age = 14
+seed = 1
+purpose = "Primary private end-to-end architecture candidate with a compact six-file input bundle, canonical legacy MTG topology, and OPF-derived mesh bounds."
+private_reference = true
+
+[capture]
+run_1_manifest_sha256 = "4c4953a2b5ad1484d283ae35366faf62384bc4f7d1b793615a6aee362b95753e"
+run_2_manifest_sha256 = "0fac5a920e3b9b94384e29faa12e02c4918bf44d9098b2a731aa667be8ec839f"
+comparison_sha256 = "c2a5f8769a9d34ba21ab713577be84d7631bad4356ecb5d6a754dee9c8fff9b8"
+gaspp_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+image_sha256 = "cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+raw_output_count = 6
+different_raw_output_count = 1
+
+[derived]
+normalization_tool = "reference/legacy/docker/canonicalize_mtg.py"
+normalization_version = 1
+canonical_mtg_sha256 = "d92fc676cf1c6ded5160e38cce562a6548d1764a2ab1c8175cfe11da0f37cd52"
+canonical_mtg_size_bytes = 3148243
+run_1_normalization_manifest_sha256 = "4936d65e54fe80a0df9519a7d9298c38bc9eb32a25db62ebf1e6517efd5a17a6"
+run_2_normalization_manifest_sha256 = "1199bbaa27397a815dbe5aae2707dc8a92a68ba2b4be36d7eef4942996b20d36"
+legacy_summary_schema_version = 5
+legacy_summary_sha256 = "09675ea577476a682f43e23b2aedddf5cf05d166b3e5e8e5d2763a8b56e99672"
+legacy_summary_size_bytes = 12036334
+legacy_structural_sha256 = "25a8fd3ed01e61b48e03dc1eaf00d5ba08581dc6384f09483bb42f06baab4da3"
+mesh_summary_schema_version = 1
+mesh_summary_sha256 = "c54c9ffe9400c464ac7d0955c6b1652377038f0ee6981ede7f72916560fbb29d"
+mesh_summary_size_bytes = 1037
+mesh_coordinate_scale = 1.0
+mesh_coordinate_unit = "cm"
+
+[selection]
+input_bundle = "complete_staged_bundle"
+canonical_mtg = "one_derived_copy"
+geometry_summary = "mesh_summary_only"
+full_structure_summary = "external_hash_only"
+raw_outputs = "external_hashes_only"

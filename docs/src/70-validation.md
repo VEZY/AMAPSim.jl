@@ -8,16 +8,92 @@ to compatibility claims.
 
 | Layer | Current local result | What it establishes |
 | --- | --- | --- |
-| Core package | 1,259 assertions pass across exhaustive local shards | Parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, geometry, output, metadata, and extension-boundary regressions; unfiltered runs that exceeded the fixed reporting window are not counted as results |
-| CairoMakie extension | 5 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, and geometry keyword forwarding |
-| Legacy harness support code | 21 Python 3.11 tests pass | Case validation, output validation, raw comparison, MTG summary, structural comparison, and opt-in geometry-envelope tolerance behavior without Docker or AMAPStudio |
+| Core package | A fresh clean-session Kaimon-controlled TestItemRunner run passes 2,008/2,008 in 7m17.9s; the reference-fixture item passes 430/430 and the manifest item passes 108/108 | The complete run covers parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, public generation, explicit mode-8 light input, geometry, output, immutable synthetic reference evidence, metadata including branching-order, bearer-rank, physiological-age, branch-type, primary-axis, lateral-axis, and mesh manifests, benchmark-reporting, extension-boundary, and package-quality regressions |
+| Package quality | 35 assertions pass | Aqua and release-metadata checks keep PlantMeteo transitive through PlantSimEngine while the selected local checkout remains developed in the resolved graph |
+| CairoMakie extension | 9 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, topology and generated-result visualization, and geometry keyword forwarding |
+| Command-line application | 35 assertions pass in the separate `app/` environment | Help and parsing, stable exit codes, deterministic naming and seeds, MTG and OPF generation, manifests, overwrite behavior, failure handling, and the no-Makie core boundary |
+| Bonito/WGLMakie documentation | Complete Kaimon-controlled build and static-export gate pass | Complete site execution plus landing-page structure, local WGLMakie bundle, canvas, serialized Bonito state, and deterministic numerical fallback |
+| Legacy harness support code | 74 offline Python tests pass | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
-| Julia-to-legacy reference comparison | Not yet claimed | Requires a scientifically matched Julia stage, promoted summaries, and approved tolerances |
+| Plagiotropic frame capture | Two independent runs each for synthetic mode-2 and mode-5 `mod_Rauh`, age-6, seed-1 cases | With only `rgtypins` changed, both cases retain identical `B`, `U`, `Z`, and `E` counts but distinct geometry; compact OPF-hash regressions pin the transverse-frame sequence within `2e-4` without committing proprietary raw outputs |
+| Julia-to-legacy reference comparison | Rauh's common MTG structure and all 157 local bearer-rank metrics pass exactly; Merisier retains a higher-order stochastic-branch residual and matches 27 of 301 rank metrics; all 238 Rauh and 505 Merisier primary-axis internodes pair and pass explicit case tolerances of 0.12 cm and 0.08 cm respectively; schema-5 reports retain recursive lateral-axis correspondence, add partial OPF physiological-age evidence, and provide materialized mesh diagnostics for both cases | The derived reports remain external; legacy branch-mechanism capture, Merisier thresholds, seed partitions, actual ensemble and holdout runs, exact event streams, lateral-coordinate and mesh acceptance, RNG parity, and fixture promotion are still separate gates |
 
-The first three layers run without the archived executable or proprietary
-assets. External capture is opt-in and remains outside package tests. A passing
+The package, quality, extension, application, and documentation layers run
+without the archived executable or proprietary assets. External capture is
+opt-in and remains outside package tests. A passing
 kernel test or successful legacy capture is not, by itself, a whole-plant
 equivalence result.
+
+## Current matched-horizon diagnostic
+
+The public workflow has now been exercised at the same numeric legacy horizons
+as the two captured cases: Rauh at age/stage 14 and Merisier at age/stage 20,
+both with seed 1 and the exact captured parameter-file hashes. After correcting
+the developmental and exporter contracts, Rauh matches every common structural
+and axis-state metric. Merisier is much closer but remains unequal:
+
+| Case | Metric | Legacy | Julia |
+| --- | --- | ---: | ---: |
+| Rauh 14 | MTG-visible axes | 9,613 | 9,613 |
+| Rauh 14 | MTG-visible developed growth units | 12,299 | 12,299 |
+| Rauh 14 | MTG-visible developed zones | 17,983 | 17,983 |
+| Rauh 14 | legacy `E` elements | 47,050 | 47,050 |
+| Merisier 20 | MTG-visible axes | 1,375 | 1,306 |
+| Merisier 20 | MTG-visible developed growth units | 4,910 | 5,200 |
+| Merisier 20 | MTG-visible developed zones | 7,652 | 7,549 |
+| Merisier 20 | legacy `E` elements | 67,038 | 65,333 |
+
+The diagnostic exposed implementation defects that are now covered by package
+regressions: the missing summary `zone_count`, premature next-growth-unit
+scheduling after early cycle completion, shared lateral-site occupancy across
+different productions, branching from nature-2 simple immediate organs, and
+delayed children born at the processing event rather than at the bearer's
+theoretical growth-unit end.
+
+The comparison now also distinguishes ordinary topology totals from developed
+hierarchy counts. AMAPSim initializes one root growth-unit, zone, test-site, and
+internode scaffold before the first event; these nodes have no growth-unit
+physiological age and are excluded from the legacy-compatible counts above.
+It also follows the source-level export boundary in `OutputMtgAmapsim`:
+nature-2 axes and their descendants are absent from the historical `B/U/Z/E`
+hierarchy and are represented as organ features on their bearer internodes.
+Newly created axes without a developed test position are absent too because the
+writer traverses a borne axis only after its geometry has at least one element.
+The legacy `E` scale represents those lowest-level test positions, including
+positions whose internodes were unrealized. The Julia manifest retains both
+its full native counts and separate `legacy_mtg_*` counts, and the comparator
+selects the latter when available.
+
+The next event-level split localizes the large residual gap. On the primary
+axis, the realized Julia and legacy profiles agree exactly: Rauh has 14 growth
+units and 238 internodes, while Merisier has 20 growth units and 505 internodes.
+The per-growth-unit internode sequences also agree. Divergence begins with
+lateral branch realization, survival, and pruning, not with the requested
+developmental horizon or primary-axis apical timing.
+
+The schema-2 diagnostic adds eight metrics at each of the five observed global
+branching orders. Rauh now has `all_equal = true` for all 49 global and
+order-stratified structure and state metrics. Merisier still differs globally
+by 69 visible axes, 290 growth units, 103 zones, and 1,705 `E` elements. Its
+order-0 primary axis is exact, while the remaining structure shifts from
+orders 3 and 4 toward orders 1 and 2:
+
+| Global order | Rauh axes, legacy / Julia | Rauh `E`, legacy / Julia | Merisier axes, legacy / Julia | Merisier `E`, legacy / Julia |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 1 / 1 | 238 / 238 | 1 / 1 | 505 / 505 |
+| 1 | 75 / 75 | 4,485 / 4,485 | 61 / 74 | 7,478 / 9,282 |
+| 2 | 981 / 981 | 17,931 / 17,931 | 846 / 996 | 36,656 / 45,344 |
+| 3 | 3,756 / 3,756 | 19,596 / 19,596 | 415 / 213 | 21,451 / 9,908 |
+| 4 | 4,800 / 4,800 | 4,800 / 4,800 | 52 / 22 | 948 / 294 |
+
+The Rauh result remains structural parity at one selected horizon, not exact
+event, RNG, geometry, or mesh parity. For Merisier, 30 of the 49 metrics differ
+at seed 1, including the active/ended split inside the higher orders. Because
+AMAPSim.jl intentionally uses its documented Julia random stream rather than
+the historical generator, the next scientific gate is an agreed ensemble
+criterion and holdout cases, not a fixture edit or forced seed-1 topology
+identity. The exploratory manifests, summaries, and reports remain outside the
+repository.
 
 ## Legacy capture boundary
 
@@ -45,13 +121,25 @@ Create a separate summary from an external raw MTG:
 ```sh
 python3 reference/legacy/docker/summarize_mtg.py \
   /external/capture/run-1/raw/plant.mtg \
-  /external/capture/plant-summary.json
+  /external/capture/plant-summary.json \
+  --opf /external/capture/run-1/raw/plant.opf
 ```
 
 The summary retains the raw file hash and legacy file, age, and seed headers.
 Its structural hash excludes the volatile timestamp and source filename and
 covers node counts, legacy axis states, growth-unit step bounds, and coordinate
-and diameter ranges. It never rewrites the MTG.
+and diameter ranges. Current summary schema 5 also records `B/U/Z/E` and
+axis-state counts by the FORM-A ENTITY-CODE column, which is the writer's
+global branching order, source-ordered geometry rows for every developed
+internode on the unique order-0 axis, and recursive bearer paths for every
+legacy-visible axis. Every nonprimary axis is also counted by the positive
+one-based local `E` position on its immediate bearer axis. This complete rank
+stratum spans all branching orders; it is not geometric height or a
+whole-plant primary-axis rank. With the optional raw OPF, the summary
+additionally records the
+first own growth-unit `<phyAge>` value for each axis on which that value exists,
+plus the exact number of legacy-visible axes for which it is unobserved. It
+never rewrites either raw input.
 
 MultiScaleTreeGraph can parse the legacy FORM-A files, but their hierarchy is
 not AMAPSim.jl's native schema. The public [`read_plant`](@ref) function
@@ -75,18 +163,63 @@ The comparison uses these explicit mappings:
 | Legacy MTG | Julia run-manifest summary |
 | --- | --- |
 | `P` | one selected plant |
-| `B` | `axis_count` |
-| `U` | `growth_unit_count` |
-| `Z` | `zone_count` |
-| `E` | `internode_count` |
-| `DEATH = 0` | `active_axis_count` |
-| `DEATH = 1` | `ended_axis_count` |
-| `DEATH = 2` | `dead_axis_count` |
-| missing or unknown `DEATH` | `pruned_axis_count + other_axis_state_count` |
+| `B` | `legacy_mtg_axis_count` |
+| `U` | `legacy_mtg_developed_growth_unit_count` |
+| `Z` | `legacy_mtg_developed_zone_count` |
+| `E` | `legacy_mtg_element_count` |
+| `DEATH = 0` | `legacy_mtg_active_axis_count` |
+| `DEATH = 1` | `legacy_mtg_ended_axis_count` |
+| `DEATH = 2` | `legacy_mtg_dead_axis_count` |
+| missing or unknown `DEATH` | `legacy_mtg_pruned_axis_count + legacy_mtg_other_axis_state_count` |
+
+The historical MTG writer skips nature-2 axes and their subtrees, as well as
+borne axes without a developed test position. The `legacy_mtg_*` fields
+reproduce that export scope while leaving the complete Julia hierarchy
+available under the ordinary summary fields. The comparator falls back to
+developed or total counts only for older manifests that predate the
+export-scope fields.
 
 For a multi-plant Julia manifest, select one plant explicitly with
 `--plant-index`. The report gives each signed difference and returns success
 only when all common metrics match.
+
+Summary-schema-2-or-newer files and current Julia manifests additionally compare each
+global branching order. The Julia `legacy_mtg_branch_orders` rows use the same
+historical export scope, and their totals are validated against the global
+`legacy_mtg_*` counts before comparison. Older schema-1 summaries and manifests
+remain readable for global metrics and report that the stratification is
+unavailable.
+
+Both sides also provide complete bearer-rank rows for all lateral axes in the
+same export scope. The comparator validates that their totals equal the global
+axis count minus the unique primary axis, then zero-fills ranks absent from one
+side. Metrics use names such as `bearer_rank.12.axis_count`. On the authentic
+Rauh age-14 pair, all 157 union-rank metrics match and both totals are 9,612.
+For Merisier age 20, 27 of 301 union-rank metrics match, the maximum absolute
+count difference is 41, and the totals are 1,374 legacy versus 1,305 Julia.
+This measures the already-recorded stochastic topology residual without
+turning rank into a height proxy.
+
+Julia manifests also stratify every legacy-visible axis by its initialization
+physiological age and recorded branch mechanism. Legacy OPF stores the raw
+growth-unit `<phyAge>` value directly, but some MTG-visible axes have no own OPF
+growth unit. The current authentic Rauh capture therefore has 2,998 observed
+and 6,615 unobserved physiological-age axes, while Merisier has 1,332 observed
+and 43 unobserved. Comparisons and ensemble criteria may use only the ages
+actually observed in a partial capture; absent ages are not treated as zero.
+The raw legacy MTG/OPF does not store ramification mechanism, so branch type is
+not inferred from OPF class, birth time, branching order, or physiological age.
+The comparator supports branch-type rows from a future instrumented capture,
+but reports the current legacy branch-type stratum as unavailable.
+
+On the authentic Rauh age-14 pair, all four directly observed axis-age
+categories match exactly: age 1 has 1 axis, age 61 has 39, age 71 has 414, and
+age 76 has 2,544 in both implementations. Julia additionally has 6,615 axes at
+age 78, but the legacy OPF leaves exactly 6,615 axes unobserved; that numerical
+agreement is reported as context and is not promoted to an age-78 comparison.
+For Merisier age 20, 3 of 28 directly observed age categories match and 25
+differ, with a maximum absolute count difference of 85. This refines the
+existing stochastic-topology residual without changing its acceptance status.
 
 By default the comparator deliberately excludes public stage, development
 time, legacy `STEP` interpretation, exact random draws, Julia-only annual-
@@ -109,7 +242,196 @@ the extrema of the legacy `E`-row fields. Inspection of the historical writer
 establishes the exact mapping: `XX`, `YY`, and `ZZ` are internode tip
 coordinates, while `Dia` is the top diameter. The tolerance uses the model's
 coordinate and diameter units; the tool intentionally provides no default.
-The report still excludes per-internode correspondence and mesh comparison.
+To compare every developed primary-axis internode instead of only extrema, pass
+a separately reviewed tolerance:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run-with-geometry.toml \
+  /external/comparison/primary-axis-geometry.json \
+  --primary-axis-geometry-absolute-tolerance 0.01
+```
+
+Summary schema 4 retains the schema-3 primary-axis table and enumerates the
+unique order-0 axis's legacy `E` rows in source order because the raw `E`
+labels restart inside zones. The Julia manifest uses
+the explicit contiguous `AxisInternodeIndex` and excludes the one unindexed
+initialization scaffold. The comparator checks every `XX`, `YY`, `ZZ`, and
+`Dia` cell, records per-field maxima and every failure, and rejects missing or
+noncontiguous rows. Lateral axes use the separate schema-4 correspondence below;
+mesh comparison is handled by the separate materialized layer below.
+
+The authentic Rauh age-14 case pairs all 238 developed primary-axis rows after
+the runtime scaffold is omitted. At zero tolerance, the largest remaining
+absolute differences are `0.1184997362` cm for `XX`, `9.59359e-8` cm for
+`YY`, `0.0008089483` cm for `ZZ`, and `1.78e-15` cm for `Dia`; an explicit
+`0.12`-cm tolerance passes this case. The X residual is cumulative and follows
+the inspected C++ `axeInsertionOn` singularity workaround: before each
+post-first bending step, a near-vertical frame has its main-vector X component
+set to `0.0001` without restoring a proper orthonormal frame. AMAPSim retains
+PlantGeom's validated orthonormal frames instead of reproducing that numerical
+deformation. The `0.12` value is evidence for this one case, not a general
+scientific acceptance threshold.
+
+The authentic Merisier age-20 case likewise pairs all 505 primary-axis rows.
+Its maximum absolute differences are `0.0776071147` cm for `XX`, `0.054839`
+cm for `YY`, `0.0009047286` cm for `ZZ`, and `1.55e-7` cm for `Dia`, so the
+primary-axis layer passes at an explicit `0.08`-cm tolerance. Here the legacy
+near-vertical perturbation also interacts with the nonzero geometry-randomness
+ratio: even a zero insertion angle can rotate the non-orthonormal main vector
+through randomized phyllotaxy. The complete comparison still fails the 30
+already-recorded higher-order structural metrics; primary-axis geometry
+agreement does not conceal that separate stochastic-branching residual.
+
+### Lateral-axis geometry correspondence
+
+Summary schema 4 assigns each axis a recursive botanical path. Each path adds
+two integers at every branching step: the bearer axis's one-based legacy `E`
+index and the source-order rank of the child among legacy-visible axes attached
+at that position. The Julia manifest reconstructs the same path from
+`BearerAxisInternodeIndex` and the MTG child order among siblings. Neither side
+uses a process-local node ID or the legacy writer's whole-plant `B` number.
+
+Because all-axis manifests are much larger than primary-axis summaries, the
+Julia side requires a second explicit opt-in:
+
+```julia
+write_run_manifest(
+    "run-with-lateral-geometry.toml",
+    model;
+    include_geometry=true,
+    include_lateral_geometry=true,
+)
+```
+
+Select a case-specific tolerance independently of the primary-axis value:
+
+```sh
+python3 reference/legacy/docker/compare_structures.py \
+  /external/capture/plant-summary.json \
+  /external/julia-run/run-with-lateral-geometry.toml \
+  /external/comparison/lateral-axis-geometry.json \
+  --lateral-axis-geometry-absolute-tolerance 0.01
+```
+
+The report first compares the exact axis-path sets, then the exact developed
+internode-index sets on every common path, and only then applies the tolerance
+to `XX`, `YY`, `ZZ`, and `Dia`. An axis with developed legacy test positions
+but no realized Julia internode geometry is retained with an empty row set, so
+the missing positions are reported rather than silently discarded. Nature-2
+subtrees and axes without a developed test position are excluded according to
+the already-documented historical MTG export scope. No accepted lateral-axis
+tolerance is currently recorded; this layer supplies correspondence evidence
+without turning it into a scientific acceptance claim.
+
+The authentic Rauh age-14 diagnostic has identical sets of all 9,612 lateral
+axis paths. It pairs 46,185 realized lateral internode rows and reports the 627
+remaining legacy developed positions explicitly; each belongs to a visible
+axis without realized Julia internode geometry. Among common rows, maximum
+absolute differences reach 652.495 cm in `XX`, 802.962 cm in `YY`, and
+121.829 cm in `ZZ`, while `Dia` differs only at floating-point noise. Exact
+botanical correspondence therefore does not imply lateral-coordinate
+acceptance.
+
+The Merisier age-20 diagnostic reflects its already-established seed-1
+higher-order structural residual. Of 1,374 legacy and 1,305 Julia lateral
+paths, only 96 are common; 1,278 legacy paths and 1,209 Julia paths remain
+unmatched. All 6,781 internode indexes on those common paths pair, but their
+maximum absolute coordinate differences reach 331.970 cm in `XX`, 251.086 cm
+in `YY`, and 107.411 cm in `ZZ`. These results validate that the comparator
+localizes topology and geometry separately. They do not establish a lateral
+tolerance for either case.
+
+### Materialized OPF mesh diagnostics
+
+Mesh diagnostics use a separate summary because legacy OPF stores a few shared
+reference meshes plus per-node transforms, whereas native AMAPSim OPF can
+contain a materialized mesh for every procedural internode. First derive a
+read-only summary of the legacy OPF in the case's documented centimetre unit:
+
+```sh
+python3 reference/legacy/docker/summarize_opf.py \
+  /external/capture/plant.opf \
+  /external/capture/plant-mesh-summary.json \
+  --coordinate-scale 1.0 \
+  --coordinate-unit cm
+```
+
+The summarizer applies OPF tapering and each 3-by-4 affine transform before it
+counts materialized instances, vertices, and triangles and derives whole-scene
+XYZ bounds. It hashes but never modifies the raw OPF. Generate the corresponding
+Julia data without serializing another large scene:
+
+```julia
+write_run_manifest(
+    "run-with-mesh-summary.toml",
+    model;
+    include_geometry=true,
+    include_mesh_summary=true,
+)
+```
+
+Then select a case-specific bound tolerance explicitly:
+
+```sh
+python3 reference/legacy/docker/compare_meshes.py \
+  /external/capture/plant-mesh-summary.json \
+  /external/julia-run/run-with-mesh-summary.toml \
+  /external/comparison/mesh-comparison.json \
+  --bounds-absolute-tolerance 0.1
+```
+
+Geometry-instance count and the six bound endpoints are required. Vertex and
+triangle totals are always reported but affect `all_equal` only with
+`--require-exact-discretization`; this separates spatial agreement from the
+stronger requirement that two implementations use identical tessellation. A
+native stage-2 Rauh OPF round-trip matches its Julia manifest exactly at zero
+tolerance, including all 194 meshes, 3,104 vertices, 3,104 triangles, and six
+bound endpoints. This independently validates the Python materializer against
+PlantGeom's writer and in-memory mesh summary.
+
+The authentic cases remain diagnostics rather than accepted mesh fixtures.
+Rauh has 51,154 legacy versus 50,527 Julia geometry instances, the same 627-row
+gap already exposed by lateral correspondence. Its bound endpoint differences
+range from numerical noise to 70.807 cm. Merisier has 78,467 versus 74,152
+instances and bound differences up to 17.858 cm, alongside its known stochastic
+topology residual. Both implementations also use different vertex and triangle
+totals. No mesh tolerance or exact-discretization requirement is currently
+approved.
+
+## Predeclared ensemble comparison
+
+The offline reference layer now includes `compare_ensembles.py`. It accepts a
+reviewed TOML criterion plus separate indexes of compact legacy summaries and
+Julia run manifests. Before computing any statistic, it verifies that both
+indexes name the criterion's case, every sample is below its index directory,
+all files have recorded hashes, legacy parameter filename and age match, Julia
+parameter hash and development time match, and both ensembles contain exactly
+the predeclared calibration and holdout seeds.
+
+Calibration and holdout are evaluated independently. For each selected common
+structural metric, including names such as
+`branching_order.2.element_count` and `bearer_rank.12.axis_count`, the report records the mean, sample standard
+deviation, normal-approximation confidence interval, configured quantiles,
+symmetric relative mean and quantile differences, and two-sample empirical-CDF
+supremum distance. A report is accepted only when every declared threshold
+passes in both partitions. Unknown criterion fields are errors, which prevents
+a misspelled threshold from being ignored.
+
+This is comparison infrastructure, not a Merisier acceptance claim. The
+metric set covers global and global-branching-order counts, complete local
+bearer-rank counts, directly observed physiological-age categories, and
+branch-type categories when both inputs contain instrumented rows. Bearer-rank
+categories absent from one complete input are zero; a category absent from a
+partial legacy OPF age capture is unavailable rather than zero, and current raw
+legacy captures contain no branch-type mechanism. Pairwise same-seed
+random-draw identity, per-internode
+geometry, and meshes remain excluded. The Merisier seed
+partitions, effect-size thresholds, and holdout runs must be agreed before data
+are inspected. The reference
+harness README documents the criterion and index schemas and labels its values
+as illustrative rather than approved.
 
 ## Fixture promotion
 
@@ -127,6 +449,64 @@ needs a separate review that records:
 Raw outputs remain immutable. Canonical or summarized artifacts are separate
 derived files and are never regenerated automatically by package tests.
 
+### First hermetic package fixtures
+
+The package suite now consumes twelve authored version-2 cases through the
+hashed `test/fixtures/index.toml` registry:
+
+- `synthetic_unbranched_stage1` advances an unbranched plant to legacy
+  horizon 1 and pins two apical events;
+- `synthetic_immediate_stage1` forces a two-axis immediate whorl in one
+  parent event;
+- `synthetic_delayed_stage1` suppresses immediate branching and forces two
+  delayed axes only when the parent growth unit completes;
+- `synthetic_cycle_delayed_stage1` forces one axis at an internal parent
+  cycle boundary, before the growth unit ends;
+- `synthetic_traumatic_stage1` forces one axis during a fatal parent event
+  while retaining the dead parent and active child states.
+- `synthetic_dormancy_stage3` delays the first bud for two units, resumes at
+  horizon 2.5, and pins the two following apical events;
+- `synthetic_immediate_semimarkov_stage1` selects the semi-Markov immediate
+  law and forces a two-axis whorl;
+- `synthetic_progressive_pruning_stage5` pins two growth-unit completions,
+  two terminal growth-unit removals, and final total-axis removal.
+- `synthetic_failed_test_stage1` pins one unrealized test site, its missing
+  internode, and the bud's retained attachment to that site;
+- `synthetic_death_total_pruning_stage1` pins a fatal apical event and the
+  same-time total-pruning event that removes the complete dead axis.
+- `synthetic_independent_two_plant_stage1` pins independently derived seeds,
+  both plants' exact events and complete shared-scene topology, and equivalence
+  of each plant's semantic trace, summary, and local topology with an isolated
+  run using the same base seed.
+- `synthetic_coupled_two_plant_stage1` pins five globally interleaved events,
+  including a target-plant event injected at horizon 0.75 by a deterministic
+  cross-plant modifier. Its per-event observations prove that the explicit
+  PlantSimEngine hard call sees the updated source and target state before the
+  coordinator selects the next event.
+
+Each explicit expectation pins the complete scene topology, structural
+counts, and total internode length with an explicit numerical tolerance. The
+branching cases deliberately protect the timing and mortality distinctions
+between their mechanisms rather than merely checking final axis counts. The
+failure and death-pruning cases protect topology absence and same-time event
+ordering directly. The independent multi-plant case separates scene-global
+node identity from plant-local biological equivalence. The coupled case pins
+the event-level scene-observation boundary and the modifier's deterministic
+queue mutation. Normalization version 2 additionally pins `missing` and
+`nothing` as distinct sentinels in heterogeneous dormancy and pruning rows.
+
+Every bundle is labelled `synthetic` and
+`algorithmic_only_not_calibrated`. None claims biological realism,
+legacy-executable parity, or a promoted Rauh or Merisier result. Each fixture
+manifest pins both the parameter file and expected result; the fixture index
+pins every manifest. Tests validate all hashes and paths before running the
+cases, and contain no regeneration path.
+
+!!! warning
+    Do not edit the expected TOML to accommodate a failing implementation.
+    Diagnose the first trace or topology mismatch. A justified fixture change
+    is a separate provenance review with updated hashes.
+
 ## Equivalence strategy
 
 Use exact deterministic comparisons for source rules, event order, topology
@@ -136,11 +516,21 @@ requirement. Geometry validation proceeds from dimensions and transformations
 to coordinates, then meshes and images, so a rendering difference cannot hide
 a botanical topology error.
 
-Whole-plant claims remain blocked until the public stage/Time contract can map
-the legacy `-x` age to a Julia simulation horizon. That decision is intentionally
-separate from the structural comparison tooling described here.
+The [Release-readiness checklist](@ref release-checklist) turns these evidence
+layers into candidate gates. It keeps a passing development test separate from
+an immutable dependency graph, an approved scientific claim, and a deployed
+release artifact. [Legacy command-line and plugin boundaries](@ref
+legacy-boundaries) separately prevents reference-only executables, compiled
+modules, and output formats from being inferred from a successful comparison.
 
-The native OPF integration is tested independently of matched-stage parity. It
+For a matched-horizon run, pass the legacy `gaspp` age as the same numeric
+`stage` to [`generate_plant`](@ref) and record both values in the comparison
+provenance. They name the legacy simulator's virtual developmental horizon,
+not calendar age or thermal time. A matching horizon makes the structural
+comparison scientifically interpretable, but it does not by itself establish
+random-stream, event-trace, topology, or geometry parity.
+
+The native OPF integration is tested independently of same-horizon parity. It
 checks missing-geometry rejection, atomic publication, embedded OPF 2.0 output,
 single- and multi-plant native topology IDs and sibling indices, per-plant
 primitive dimensions and geometry, and centimetre-preserving mesh bounds after

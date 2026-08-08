@@ -1,3 +1,71 @@
+using SHA
+using TOML
+
+const LEGACY_PLUGIN_NAMES = (
+    "AxeBendingTorsionPlugin",
+    "F",
+    "FwholePlant",
+    "GLAmapSim",
+    "PTE",
+    "WindPlugin",
+    "browse",
+    "clink",
+    "crownShrink",
+    "light",
+    "palmPlugin",
+    "physiomeca",
+    "pinalep",
+    "profs",
+    "rootPlugin",
+    "timidity",
+    "vlight",
+    "Diffusion",
+    "ExtractBiomass",
+    "GL1",
+    "Glds2",
+    "LightThroughVoxels",
+    "PipeModel",
+    "PlantVolume",
+    "RecordLog",
+    "Thinning",
+    "pruner",
+    "OutputForestry",
+    "OutputGlds",
+    "OutputLineTree",
+    "OutputLineTreeAmapsim",
+    "OutputLineTreeNatfx",
+    "OutputMtg",
+    "OutputMtgAmapsim",
+    "OutputMtgPipe",
+    "OutputObj",
+    "OutputProfile",
+    "OutputRawGlds",
+    "OutputVoxelSpace",
+)
+
+const LEGACY_COMMAND_MARKERS = (
+    "-sGeomSimplification",
+    "-STopoSimplification",
+    "-deltaDelta",
+    "-g[step]",
+    "-gl[step]",
+    "-a[step]",
+    "-n[step]",
+    "-oOutputFileName",
+    "-cModule",
+    "-eModuleData",
+    "-foCustomOutputFormat",
+    "-fsstep",
+    "-swap",
+    "-posx",
+    "-posy",
+    "-posz",
+    "-begin",
+    "`-h`",
+    "MIRScript",
+    "gaspcp aerial root",
+)
+
 function local_reference_path(html_path::AbstractString, reference::AbstractString)
     startswith(reference, "//") && return nothing
     occursin(r"^[A-Za-z][A-Za-z0-9+.-]*:", reference) && return nothing
@@ -7,6 +75,58 @@ function local_reference_path(html_path::AbstractString, reference::AbstractStri
     isempty(path) && return nothing
     startswith(path, "/") && error("Root-relative documentation asset is not portable: $reference")
     return normpath(joinpath(dirname(html_path), path))
+end
+
+function check_release_fixture_ledger(docs_root=@__DIR__)
+    package_root = normpath(joinpath(docs_root, ".."))
+    fixture_root = joinpath(package_root, "test", "fixtures")
+    index_path = joinpath(fixture_root, "index.toml")
+    release_source_path = joinpath(docs_root, "src", "92-release-checklist.md")
+    isfile(release_source_path) || error(
+        "Release-checklist source is missing: $release_source_path",
+    )
+    release_source = read(release_source_path, String)
+
+    index_hash = bytes2hex(SHA.sha256(read(index_path)))
+    occursin(index_hash, release_source) || error(
+        "Release checklist does not record current fixture-index hash $index_hash",
+    )
+
+    index = TOML.parsefile(index_path)
+    for row in index["fixtures"]
+        manifest_hash = row["manifest_sha256"]
+        occursin(manifest_hash, release_source) || error(
+            "Release checklist does not record manifest hash for $(row["case_name"])",
+        )
+        manifest = TOML.parsefile(joinpath(fixture_root, row["manifest"]))
+        for field in ("parameter_sha256", "expected_sha256")
+            occursin(manifest[field], release_source) || error(
+                "Release checklist does not record $field for $(row["case_name"])",
+            )
+        end
+    end
+    return length(index["fixtures"])
+end
+
+function check_legacy_boundary_source(docs_root=@__DIR__)
+    boundary_path = joinpath(docs_root, "src", "91-legacy-boundaries.md")
+    isfile(boundary_path) || error("Legacy-boundary source is missing: $boundary_path")
+    source = read(boundary_path, String)
+
+    for command in LEGACY_COMMAND_MARKERS
+        occursin(command, source) || error(
+            "Legacy-boundary page does not classify historical command $command",
+        )
+    end
+    for plugin in LEGACY_PLUGIN_NAMES
+        occursin("`$plugin`", source) || error(
+            "Legacy-boundary page does not inventory archived plugin $plugin",
+        )
+    end
+    occursin("No binary plugin compatibility", source) || error(
+        "Legacy-boundary page is missing the binary-compatibility warning",
+    )
+    return (commands=length(LEGACY_COMMAND_MARKERS), plugins=length(LEGACY_PLUGIN_NAMES))
 end
 
 function check_static_export(build_dir=joinpath(@__DIR__, "build"))
@@ -41,9 +161,74 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     end
 
     isempty(binary_references) && error("Static export contains no serialized Bonito state")
+
+    home_path = joinpath(build_dir, "index.html")
+    isfile(home_path) || error("Static export is missing the documentation home page")
+    home_html = read(home_path, String)
+    occursin("class=\"VPHome\"", home_html) || error(
+        "Documentation home page does not use Bonito's landing-page layout",
+    )
+    occursin("Plant architecture, grown from bud-scale rules", home_html) || error(
+        "Documentation home page is missing its hero message",
+    )
+    occursin("class=\"VPFeatures\"", home_html) || error(
+        "Documentation home page contains no feature cards",
+    )
+    occursin("assets/amapsim-architecture.svg", home_html) || error(
+        "Documentation home page is missing its architecture illustration",
+    )
+
+    interactive_path = joinpath(build_dir, "65-interactive-visualization.html")
+    isfile(interactive_path) || error(
+        "Static export is missing the interactive visualization page: $interactive_path",
+    )
+    interactive_html = read(interactive_path, String)
+    occursin("WGLMakie.bundled", interactive_html) || error(
+        "Interactive visualization page contains no bundled WGLMakie application",
+    )
+    occursin("<canvas", interactive_html) || error(
+        "Interactive visualization page contains no WebGL canvas",
+    )
+    occursin("geometric_lengths", interactive_html) || error(
+        "Interactive visualization page contains no deterministic numerical fallback",
+    )
+    occursin("Bonito.fetch_binary", interactive_html) || error(
+        "Interactive visualization page contains no serialized Bonito state",
+    )
+
+    release_path = joinpath(build_dir, "92-release-checklist.html")
+    isfile(release_path) || error(
+        "Static export is missing the release checklist: $release_path",
+    )
+    release_html = read(release_path, String)
+    occursin("Release-readiness checklist", release_html) || error(
+        "Release-checklist page is missing its title",
+    )
+    occursin("The first release is not ready yet", release_html) || error(
+        "Release-checklist page is missing its current blocker",
+    )
+    fixture_count = check_release_fixture_ledger()
+
+    legacy_path = joinpath(build_dir, "91-legacy-boundaries.html")
+    isfile(legacy_path) || error(
+        "Static export is missing the legacy-boundary page: $legacy_path",
+    )
+    legacy_html = read(legacy_path, String)
+    occursin("Legacy command-line and plugin boundaries", legacy_html) || error(
+        "Legacy-boundary page is missing its title",
+    )
+    occursin("No binary plugin compatibility", legacy_html) || error(
+        "Legacy-boundary page is missing its binary-compatibility warning",
+    )
+    legacy_count = check_legacy_boundary_source()
+
     println(
         "Validated $(length(html_files)) static HTML pages and " *
-        "$(length(unique(binary_references))) Bonito state files in $build_dir",
+        "$(length(unique(binary_references))) Bonito state files, including the " *
+        "landing page, WGLMakie visualization, release checklist, " *
+        "$(legacy_count.commands) legacy command markers, " *
+        "$(legacy_count.plugins) archived plugin names, and " *
+        "$fixture_count fixture-ledger entries, in $build_dir",
     )
     return nothing
 end

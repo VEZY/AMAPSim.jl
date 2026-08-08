@@ -1,0 +1,28 @@
+fixture_schema_version = 1
+case_name = "synthetic_cycle_delayed_stage1"
+classification = "synthetic"
+private_reference = false
+biological_interpretation = "algorithmic_only_not_calibrated"
+purpose = "Exact forced cycle-delayed branching trace and MTG topology at an internal parent cycle boundary for a deterministic version-2 parameter set."
+
+parameter_file = "input/synthetic.fpa"
+parameter_format_version = 2
+parameter_sha256 = "e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33"
+
+expected_file = "expected/expected.toml"
+expected_sha256 = "5b7b4324d8012f6941629bf53f662fd065b84309996be9b662823cbf6f0355fe"
+comparison_mode = "exact_event_trace_and_topology"
+normalization_tool = "test/test-reference-fixtures.jl"
+normalization_version = 1
+
+stage = 1
+seed = 89
+
+[provenance]
+source_kind = "authored_synthetic"
+legacy_capture = "not_applicable"
+gaspp_binary = "not_used"
+container_image = "not_used"
+redistribution = "MIT_repository_fixture"
+schema_version = 1
+

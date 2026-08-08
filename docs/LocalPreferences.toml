@@ -1,0 +1,5 @@
+[Bonito]
+precompile_workload = false
+
+[WGLMakie]
+precompile_workload = false

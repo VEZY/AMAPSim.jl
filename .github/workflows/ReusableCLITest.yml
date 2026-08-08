@@ -25,7 +25,7 @@ jobs:
       RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v2
         with:
           version: ${{ inputs.version }}

@@ -10,9 +10,17 @@
     @test ENSEMBLE_SEEDS == collect(2026:2045)
 
     parameters = read_parameters(PARAMETER_PATH)
-    @test length(parameters.lateral_productions) == 2
+    @test length(parameters.lateral_productions) == 3
     @test parameters.lateral_productions[1].name == "Primary branch pairs"
-    @test parameters.lateral_productions[2].name == "Opposite leaf pairs"
+    @test parameters.lateral_productions[2].name == "Secondary proleptic branches"
+    @test parameters.lateral_productions[3].name == "Opposite leaf pairs"
+    @test getfield.(coffee_leaf_trait_distributions(), :attribute) == [
+        :MatureLengthScale,
+        :MatureWidthScale,
+        :LeafCurvatureScale,
+        :LeafPitchOffset,
+        :LeafRollOffset,
+    ]
 
     output = IOBuffer()
     write_parameters(output, parameters)
@@ -26,7 +34,10 @@
 
     provenance = TOML.parsefile(PROVENANCE_PATH)
     @test provenance["calibration_status"] ==
-          "authored pedagogical parameterization; not calibrated"
+    "thesis-backed S3 structural target; not a calibrated phenology or crop model"
+    @test provenance["rubi_irrigated_s3_targets"]["sample_size"] == 10
+    @test RUBI_S3_TARGETS.primary_metamers == (mean=242.4, se=10.1)
+    @test RUBI_S3_95_CI_MULTIPLIER ≈ 2.2621571628540993
     @test length(provenance["parameters"]) >= 25
     @test all(
         entry -> lowercase(entry["evidence_class"]) != "calibrated",
@@ -39,15 +50,22 @@
 
     @test architecture.trunk_internode_count == 24
     @test architecture.primary_branch_count == 28
-    @test architecture.primary_branch_pair_count == 13
-    @test architecture.developed_leaf_count == 389
-    @test architecture.basal_primary_branch_growth_unit_count == 3
-    @test architecture.apical_primary_branch_growth_unit_count == 2
-    @test architecture.basal_primary_branch_internode_count == 12
-    @test architecture.apical_primary_branch_internode_count == 5
+    @test architecture.primary_branch_metamer_count == 241
+    @test architecture.primary_branch_pair_count == 12
+    @test architecture.primary_metamer_curve_rmse ≈ 0.8204288948035475
+    @test architecture.secondary_branch_count == 18
+    @test architecture.secondary_branch_metamer_count == 66
+    @test architecture.developed_leaf_count == 649
+    @test architecture.leaves_on_secondary_branches_count > 0
+    @test architecture.estimated_leaf_area_m2 ≈ 1.6870245601991567
+    @test architecture.basal_primary_branch_growth_unit_count == 6
+    @test architecture.apical_primary_branch_growth_unit_count == 1
+    @test architecture.basal_primary_branch_internode_count == 16
+    @test architecture.apical_primary_branch_internode_count == 1
+    @test architecture.maximum_primary_growth_unit_metamer_count == 3
     @test 110.0 <= geometry.height_cm <= 160.0
-    @test 60.0 <= geometry.crown_width_x_cm <= 100.0
-    @test 60.0 <= geometry.crown_width_y_cm <= 100.0
+    @test 80.0 <= geometry.crown_width_x_cm <= 120.0
+    @test 80.0 <= geometry.crown_width_y_cm <= 120.0
 
     leaf_nodes = reduce(vcat, _axis_internodes.(_leaf_axes(snapshot.result)); init=Any[])
     @test length(leaf_nodes) == architecture.developed_leaf_count
@@ -56,6 +74,10 @@
         leaf_nodes,
     )
     @test all(leaf -> leaf[:DorsiventralRollApplied], leaf_nodes)
+    @test all(leaf -> leaf[:EstimatedLeafAreaCm2] > 0, leaf_nodes)
+    secondary_axes = _secondary_branch_axes(snapshot.result)
+    @test all(axis -> axis[:BranchingType] == "delayed_type_1", secondary_axes)
+    @test all(axis -> axis[:PhysiologicalAge] == 3, secondary_axes)
     @test length(PlantGeom.GeometryBasics.coordinates(
         COFFEE_LEAF_PROTOTYPE.ref_mesh.mesh,
     )) == 319

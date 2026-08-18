@@ -1,6 +1,6 @@
 using AMAPSim
 using AMAPSim.Modeling: valueat
-using Distributions: Normal, Uniform, truncated
+using Distributions: Normal, TDist, Uniform, quantile, truncated
 using LinearAlgebra
 using MultiScaleTreeGraph
 using PlantGeom
@@ -21,25 +21,57 @@ const DEVELOPMENTAL_HORIZONS = (1, 2, 3)
 const FINAL_HORIZON = last(DEVELOPMENTAL_HORIZONS)
 const ENSEMBLE_SEEDS = collect(CANONICAL_SEED:(CANONICAL_SEED + 19))
 const LEAF_EXPANSION_HORIZON = 1.0
-const COFFEE_LEAF_TRAIT_DISTRIBUTIONS = [
-    AMAPSim.AttributeDistribution(
-        :MatureLengthScale,
-        truncated(Normal(1.0, 0.06), 0.85, 1.15),
+const RUBI_S3_TARGETS = (
+    sample_size=10,
+    days_after_planting=352,
+    trunk_metamers=(mean=22.8, se=0.6),
+    primary_branches=(mean=27.8, se=0.7),
+    primary_metamers=(mean=242.4, se=10.1),
+    secondary_branches=(mean=16.7, se=3.3),
+    secondary_metamers=(mean=53.8, se=5.6),
+    leaves=(mean=638.0, se=34.4),
+    leaf_area_m2=(mean=1.56, se=0.10),
+)
+const RUBI_S3_95_CI_MULTIPLIER = quantile(
+    TDist(RUBI_S3_TARGETS.sample_size - 1),
+    0.975,
+)
+
+"Mean primary-axis metamer count measured for irrigated Rubi coffee."
+rubi_primary_metamer_mean(metamers_above_insertion::Real) = max(
+    0.0,
+    -1.0 + 1.2 * metamers_above_insertion - 0.01 * metamers_above_insertion^2,
+)
+
+"Leaf-area allometry measured for Rubi coffee, with length and area in centimetres."
+rubi_leaf_area_cm2(blade_length_cm::Real) =
+    0.4616 * blade_length_cm + 0.3067 * blade_length_cm^2
+
+function coffee_leaf_trait_distributions(;
+    mature_length_scale=truncated(Normal(1.0, 0.06), 0.85, 1.15),
+    mature_width_scale=truncated(Normal(1.0, 0.05), 0.88, 1.12),
+    curvature_scale=Uniform(0.75, 1.25),
+    pitch_offset=truncated(
+        Normal(0.0, deg2rad(4.0)),
+        deg2rad(-10.0),
+        deg2rad(10.0),
     ),
-    AMAPSim.AttributeDistribution(
-        :MatureWidthScale,
-        truncated(Normal(1.0, 0.05), 0.88, 1.12),
+    roll_offset=truncated(
+        Normal(0.0, deg2rad(6.0)),
+        deg2rad(-15.0),
+        deg2rad(15.0),
     ),
-    AMAPSim.AttributeDistribution(:LeafCurvatureScale, Uniform(0.75, 1.25)),
-    AMAPSim.AttributeDistribution(
-        :LeafPitchOffset,
-        truncated(Normal(0.0, deg2rad(4.0)), deg2rad(-10.0), deg2rad(10.0)),
-    ),
-    AMAPSim.AttributeDistribution(
-        :LeafRollOffset,
-        truncated(Normal(0.0, deg2rad(6.0)), deg2rad(-15.0), deg2rad(15.0)),
-    ),
-]
+)
+    return [
+        AMAPSim.AttributeDistribution(:MatureLengthScale, mature_length_scale),
+        AMAPSim.AttributeDistribution(:MatureWidthScale, mature_width_scale),
+        AMAPSim.AttributeDistribution(:LeafCurvatureScale, curvature_scale),
+        AMAPSim.AttributeDistribution(:LeafPitchOffset, pitch_offset),
+        AMAPSim.AttributeDistribution(:LeafRollOffset, roll_offset),
+    ]
+end
+
+const COFFEE_LEAF_TRAIT_DISTRIBUTIONS = coffee_leaf_trait_distributions()
 
 _attributes(node) = MultiScaleTreeGraph.node_attributes(node)
 
@@ -74,6 +106,14 @@ function _owning_axis(node)
     return current
 end
 
+function _owning_growth_unit(node)
+    current = MultiScaleTreeGraph.parent(node)
+    while current !== nothing && MultiScaleTreeGraph.symbol(current) != :GrowthUnit
+        current = MultiScaleTreeGraph.parent(current)
+    end
+    return current
+end
+
 function _developed_internodes(root)
     return filter(MultiScaleTreeGraph.traverse(root, identity)) do node
         MultiScaleTreeGraph.symbol(node) == :Internode || return false
@@ -94,6 +134,12 @@ function _axis_growth_units(axis)
     end
 end
 
+function _growth_unit_internodes(growth_unit)
+    return filter(_developed_internodes(growth_unit)) do node
+        _owning_growth_unit(node) === growth_unit
+    end
+end
+
 function _axes(result)
     return filter(MultiScaleTreeGraph.traverse(result.topology.scene, identity)) do node
         MultiScaleTreeGraph.symbol(node) == :Axis
@@ -106,17 +152,26 @@ function _leaf_axes(result)
     end
 end
 
-function _branch_axes(result)
+function _primary_branch_axes(result)
     return filter(_axes(result)) do axis
         get(_attributes(axis), :LateralProductionIndex, nothing) == 1
     end
 end
 
-function realize_coffee_variability!(result)
+function _secondary_branch_axes(result)
+    return filter(_axes(result)) do axis
+        get(_attributes(axis), :LateralProductionIndex, nothing) == 2
+    end
+end
+
+function realize_coffee_variability!(
+    result,
+    rules=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
+)
     leaf_axes = sort(_leaf_axes(result); by=MultiScaleTreeGraph.node_id)
     AMAPSim.realize_attributes!(
         leaf_axes,
-        COFFEE_LEAF_TRAIT_DISTRIBUTIONS;
+        rules;
         seed=result.seed,
         stream=:coffee_leaf_traits,
     )
@@ -145,6 +200,7 @@ function apply_leaf_dimensions!(result, horizon::Real)
             leaf[:LeafRollOffset] = axis[:LeafRollOffset]
             leaf[:LeafBladeLength] =
                 COFFEE_LEAF_BLADE_LENGTH_CM * maturity * mature_length_scale
+            leaf[:EstimatedLeafAreaCm2] = rubi_leaf_area_cm2(leaf[:LeafBladeLength])
             leaf[:PetioleLength] =
                 (COFFEE_LEAF_TOTAL_LENGTH_CM - COFFEE_LEAF_BLADE_LENGTH_CM) *
                 maturity * mature_length_scale
@@ -222,10 +278,11 @@ function grow_coffee(
     horizon::Real=FINAL_HORIZON;
     seed::Integer=CANONICAL_SEED,
     reconstruct_geometry::Bool=true,
+    leaf_trait_distributions=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
 )
     parameters = read_parameters(PARAMETER_PATH)
     result = generate_plant(parameters; stage=horizon, seed)
-    realize_coffee_variability!(result)
+    realize_coffee_variability!(result, leaf_trait_distributions)
     apply_leaf_dimensions!(result, horizon)
     if reconstruct_geometry
         build_geometry!(
@@ -243,27 +300,47 @@ end
 
 function architecture_metrics(snapshot)
     result = snapshot.result
-    branches = _branch_axes(result)
+    primary_branches = _primary_branch_axes(result)
+    secondary_branches = _secondary_branch_axes(result)
     leaves = _leaf_axes(result)
     trunk = result.topology.axis
-    branch_bearers = sort(Int[
-        get(_attributes(axis), :BearerAxisInternodeIndex, 0) for axis in branches
+    trunk_metamer_count = length(_axis_internodes(trunk))
+    primary_bearers = sort(Int[
+        get(_attributes(axis), :BearerAxisInternodeIndex, 0) for axis in primary_branches
     ])
     pair_counts = Dict{Int,Int}()
-    for bearer in branch_bearers
+    for bearer in primary_bearers
         pair_counts[bearer] = get(pair_counts, bearer, 0) + 1
     end
-    leaf_internode_count = sum(length(_axis_internodes(axis)) for axis in leaves; init=0)
-    branch_growth_unit_counts = length.(_axis_growth_units.(branches))
-    basal_rank = isempty(branch_bearers) ? nothing : first(branch_bearers)
-    apical_rank = isempty(branch_bearers) ? nothing : last(branch_bearers)
+    primary_metamer_counts = length.(_axis_internodes.(primary_branches))
+    secondary_metamer_counts = length.(_axis_internodes.(secondary_branches))
+    leaf_internodes = reduce(vcat, _axis_internodes.(leaves); init=Any[])
+    primary_growth_units = reduce(
+        vcat,
+        _axis_growth_units.(primary_branches);
+        init=Any[],
+    )
+    primary_growth_unit_metamer_counts =
+        length.(_growth_unit_internodes.(primary_growth_units))
+    primary_branch_growth_unit_counts = length.(_axis_growth_units.(primary_branches))
+    predicted_primary_metamers = [
+        rubi_primary_metamer_mean(
+            trunk_metamer_count - Int(axis[:BearerAxisInternodeIndex]),
+        ) for axis in primary_branches
+    ]
+    primary_curve_rmse = isempty(primary_metamer_counts) ? missing : sqrt(
+        sum((primary_metamer_counts .- predicted_primary_metamers) .^ 2) /
+        length(primary_metamer_counts),
+    )
+    basal_rank = isempty(primary_bearers) ? nothing : first(primary_bearers)
+    apical_rank = isempty(primary_bearers) ? nothing : last(primary_bearers)
     basal_branches = isnothing(basal_rank) ? Any[] : filter(
         axis -> axis[:BearerAxisInternodeIndex] == basal_rank,
-        branches,
+        primary_branches,
     )
     apical_branches = isnothing(apical_rank) ? Any[] : filter(
         axis -> axis[:BearerAxisInternodeIndex] == apical_rank,
-        branches,
+        primary_branches,
     )
     basal_growth_units = isempty(basal_branches) ? missing :
                          maximum(length.(_axis_growth_units.(basal_branches)))
@@ -276,17 +353,36 @@ function architecture_metrics(snapshot)
     return (
         seed=snapshot.seed,
         horizon=snapshot.horizon,
-        trunk_internode_count=length(_axis_internodes(trunk)),
-        primary_branch_count=length(branches),
+        trunk_internode_count=trunk_metamer_count,
+        primary_branch_count=length(primary_branches),
+        primary_branch_metamer_count=sum(primary_metamer_counts; init=0),
         primary_branch_pair_count=count(==(2), values(pair_counts)),
-        first_primary_branch_rank=isempty(branch_bearers) ? missing : first(branch_bearers),
-        last_primary_branch_rank=isempty(branch_bearers) ? missing : last(branch_bearers),
+        first_primary_branch_rank=
+            isempty(primary_bearers) ? missing : first(primary_bearers),
+        last_primary_branch_rank=
+            isempty(primary_bearers) ? missing : last(primary_bearers),
+        primary_metamer_curve_rmse=primary_curve_rmse,
+        secondary_branch_count=length(secondary_branches),
+        secondary_branch_metamer_count=sum(secondary_metamer_counts; init=0),
         leaf_axis_count=length(leaves),
-        developed_leaf_count=leaf_internode_count,
-        minimum_primary_branch_growth_unit_count=
-            isempty(branch_growth_unit_counts) ? missing : minimum(branch_growth_unit_counts),
-        maximum_primary_branch_growth_unit_count=
-            isempty(branch_growth_unit_counts) ? missing : maximum(branch_growth_unit_counts),
+        developed_leaf_count=length(leaf_internodes),
+        leaves_on_trunk_count=count(axis -> axis[:Order] == 0, leaves),
+        leaves_on_primary_branches_count=count(axis -> axis[:Order] == 1, leaves),
+        leaves_on_secondary_branches_count=count(axis -> axis[:Order] == 2, leaves),
+        estimated_leaf_area_m2=sum(
+            Float64(get(_attributes(leaf), :EstimatedLeafAreaCm2, 0.0)) for
+            leaf in leaf_internodes;
+            init=0.0,
+        ) / 10_000,
+        minimum_primary_branch_growth_unit_count=isempty(
+            primary_branch_growth_unit_counts,
+        ) ? missing : minimum(primary_branch_growth_unit_counts),
+        maximum_primary_branch_growth_unit_count=isempty(
+            primary_branch_growth_unit_counts,
+        ) ? missing : maximum(primary_branch_growth_unit_counts),
+        maximum_primary_growth_unit_metamer_count=isempty(
+            primary_growth_unit_metamer_counts,
+        ) ? missing : maximum(primary_growth_unit_metamer_counts),
         basal_primary_branch_growth_unit_count=basal_growth_units,
         apical_primary_branch_growth_unit_count=apical_growth_units,
         basal_primary_branch_internode_count=basal_internodes,
@@ -353,16 +449,26 @@ function validate_architecture(snapshot)
     metrics = architecture_metrics(snapshot)
     snapshot.horizon == FINAL_HORIZON || return metrics
     metrics.trunk_internode_count == 24 || error("Expected 24 trunk internodes.")
-    28 <= metrics.primary_branch_count <= 32 ||
+    24 <= metrics.primary_branch_count <= 32 ||
         error("Primary branch count left the declared envelope.")
-    12 <= metrics.primary_branch_pair_count <= 16 ||
+    10 <= metrics.primary_branch_pair_count <= 16 ||
         error("Primary branch pair count left the declared envelope.")
+    210 <= metrics.primary_branch_metamer_count <= 270 ||
+        error("Primary-branch metamer count left the Rubi S3 envelope.")
     metrics.first_primary_branch_rank == 7 ||
         error("Primary branching must begin at trunk rank 7.")
     metrics.last_primary_branch_rank == 22 ||
         error("Primary branching must extend through trunk rank 22.")
-    380 <= metrics.developed_leaf_count <= 425 ||
-        error("Final leaf count left the declared envelope.")
+    metrics.primary_metamer_curve_rmse <= 1.5 ||
+        error("Primary metamer counts no longer follow the measured positional curve.")
+    6 <= metrics.secondary_branch_count <= 26 ||
+        error("Secondary branch count left the Rubi S3 envelope.")
+    35 <= metrics.secondary_branch_metamer_count <= 80 ||
+        error("Secondary-branch metamer count left the Rubi S3 envelope.")
+    540 <= metrics.developed_leaf_count <= 740 ||
+        error("Final leaf count left the Rubi S3 envelope.")
+    1.2 <= metrics.estimated_leaf_area_m2 <= 2.1 ||
+        error("Rubi-allometry leaf area left the declared S3 envelope.")
     metrics.basal_primary_branch_growth_unit_count >
         metrics.apical_primary_branch_growth_unit_count ||
         error("Older basal branches must contain more growth units than apical branches.")
@@ -372,8 +478,14 @@ function validate_architecture(snapshot)
             "More growth units must make basal branches longer " *
             "without lengthening their internodes.",
         )
+    metrics.maximum_primary_growth_unit_metamer_count == 3 || error(
+        "Primary branch length must vary through growth-unit count, " *
+        "not through longer growth units.",
+    )
 
-    branch_groups = _group_axes_by_bearer(_branch_axes(snapshot.result))
+    primary_branches = _primary_branch_axes(snapshot.result)
+    secondary_branches = _secondary_branch_axes(snapshot.result)
+    branch_groups = _group_axes_by_bearer(primary_branches)
     all(length(group) in (1, 2) for group in values(branch_groups)) ||
         error("A primary branch rank may realize one or two configured slots.")
     complete_branch_pairs = filter(group -> length(group) == 2, collect(values(branch_groups)))
@@ -390,7 +502,7 @@ function validate_architecture(snapshot)
             0.0,
         )
         slot_axes = sort(
-            [axis for axis in _branch_axes(snapshot.result) if axis[:WhorlSlot] == slot];
+            [axis for axis in primary_branches if axis[:WhorlSlot] == slot];
             by=axis -> axis[:BearerAxisInternodeIndex],
         )
         isempty(slot_axes) && continue
@@ -419,11 +531,25 @@ function validate_architecture(snapshot)
         end) && length(_axis_internodes(axis)) <= 1
     end || error("Nature-2 leaf axes must be pending or one-organ, non-branching axes.")
 
-    all(_branch_axes(snapshot.result)) do axis
+    all(primary_branches) do axis
         attributes = _attributes(axis)
         get(attributes, :PhysiologicalAge, nothing) == 2 &&
             get(attributes, :Order, nothing) == 1
     end || error("Primary branches must be PA2 axes of branching order 1.")
+
+    primary_ids = Set(MultiScaleTreeGraph.node_id.(primary_branches))
+    all(secondary_branches) do axis
+        attributes = _attributes(axis)
+        get(attributes, :PhysiologicalAge, nothing) == 3 &&
+            get(attributes, :Order, nothing) == 2 &&
+            get(attributes, :BranchingType, nothing) == "delayed_type_1" &&
+            get(attributes, :BearerAxisID, nothing) in primary_ids
+    end || error("Secondary branches must be proleptic PA3 children of primary axes.")
+    metrics.leaves_on_secondary_branches_count > 0 ||
+    error("Secondary branches must bear leaves.")
+    all(_leaf_axes(snapshot.result)) do axis
+        get(_attributes(axis), :PhysiologicalAge, nothing) == 4
+    end || error("Leaf axes must use the dedicated PA4 category.")
     return metrics
 end
 
@@ -507,31 +633,37 @@ end
 
 function parameter_summary(parameters)
     axis = parameters.axis
-    branches, leaves = parameters.lateral_productions
+    primary, secondary, leaves = parameters.lateral_productions
     return [
         (
-            name="trunk/branch/leaf maximum growth-unit count",
-            value="1 / 4 / 1",
+            name="trunk/primary/secondary/leaf maximum growth-unit count",
+            value="1 / 8 / 2 / 1",
             unit="growth units",
-            evidence="authored",
+            evidence="tuned to Rubi S3 architecture",
         ),
         (
-            name="trunk/branch/leaf tests per growth unit",
-            value="24 / 4 / 1",
+            name="trunk/primary/secondary/leaf tests per growth unit",
+            value="24 / 3 / 3 / 1",
             unit="metamers or organs",
-            evidence="tuned",
+            evidence="tuned to Rubi S3 architecture",
         ),
         (
-            name="trunk/branch/leaf organ length",
-            value="5 / 3.3 / 13",
-            unit="cm",
-            evidence="observed range plus tuned",
+            name="trunk/primary/secondary/leaf local growth rhythm",
+            value="0.3333 / 2.55 / 2.8 / 100",
+            unit="relative rate",
+            evidence="tuned to Rubi S3 architecture",
         ),
         (
-            name="trunk/branch/leaf width or diameter",
-            value="0.9 / 0.45 / 5",
+            name="trunk/primary/secondary/leaf organ length",
+            value="5 / 3.3 / 2.2 / 13",
             unit="cm",
-            evidence="observed range plus authored",
+            evidence="observed specimen plus authored",
+        ),
+        (
+            name="trunk/primary/secondary/leaf width or diameter",
+            value="0.9 / 0.45 / 0.28 / 5",
+            unit="cm",
+            evidence="observed specimen plus authored",
         ),
         (
             name="PA2 insertion angle",
@@ -543,7 +675,7 @@ function parameter_summary(parameters)
             evidence="observed range",
         ),
         (
-            name="PA3 insertion angle",
+            name="PA3 secondary insertion angle",
             value=string(round(
                 rad2deg(valueat(axis.geometry.initial_organ_insertion_angle, 2.0));
                 digits=1,
@@ -553,21 +685,39 @@ function parameter_summary(parameters)
         ),
         (
             name="first primary branch rank",
-            value=string(valueat(branches.global_parameters.production_start, 0.0)),
+            value=string(valueat(primary.global_parameters.production_start, 0.0)),
             unit="trunk rank",
-            evidence="observed range",
+            evidence="tuned",
         ),
         (
             name="primary branches per eligible rank",
-            value=string(valueat(branches.global_parameters.axillary_count, 0.0)),
+            value=string(valueat(primary.global_parameters.axillary_count, 0.0)),
             unit="axes",
-            evidence="derived",
+            evidence="coffee opposite-node organization",
         ),
         (
             name="primary branch realization probability",
-            value=string(valueat(branches.global_parameters.axillary_probability, 0.0)),
+            value=string(valueat(primary.global_parameters.axillary_probability, 0.0)),
             unit="probability",
-            evidence="authored",
+            evidence="tuned to S3 primary branch count",
+        ),
+        (
+            name="primary metamer-position relationship",
+            value="-1 + 1.2x - 0.01x^2",
+            unit="metamers; x=trunk metamers above insertion",
+            evidence="measured Rubi irrigated relationship (R2=0.94)",
+        ),
+        (
+            name="secondary branch realization probability",
+            value=string(valueat(secondary.global_parameters.axillary_probability, 1.0)),
+            unit="probability per eligible primary metamer",
+            evidence="tuned to S3 secondary branch count",
+        ),
+        (
+            name="secondary branch type",
+            value="delayed type 1 (proleptic)",
+            unit="AMAPSim branching pathway",
+            evidence="coffee architecture description",
         ),
         (
             name="leaves per metamer",
@@ -580,6 +730,12 @@ function parameter_summary(parameters)
             value=string(valueat(leaves.global_parameters.axillary_probability, 0.0)),
             unit="probability",
             evidence="authored",
+        ),
+        (
+            name="Rubi leaf-area allometry",
+            value="0.4616l + 0.3067l^2",
+            unit="cm2; l in cm",
+            evidence="measured relationship (R2=0.994)",
         ),
         (
             name="successive pair rotation",
@@ -598,18 +754,41 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
         snapshot = grow_coffee(FINAL_HORIZON; seed, reconstruct_geometry=false)
         metrics = architecture_metrics(snapshot)
         passed = metrics.trunk_internode_count == 24 &&
-                 28 <= metrics.primary_branch_count <= 32 &&
-                 12 <= metrics.primary_branch_pair_count <= 16 &&
+                 20 <= metrics.primary_branch_count <= 34 &&
+                 180 <= metrics.primary_branch_metamer_count <= 290 &&
                  metrics.first_primary_branch_rank == 7 &&
                  metrics.last_primary_branch_rank == 22 &&
-                 380 <= metrics.developed_leaf_count <= 425 &&
+                 metrics.primary_metamer_curve_rmse <= 2.0 &&
+                 1 <= metrics.secondary_branch_count <= 30 &&
+                 1 <= metrics.secondary_branch_metamer_count <= 100 &&
+                 450 <= metrics.developed_leaf_count <= 780 &&
+                 metrics.maximum_primary_growth_unit_metamer_count == 3 &&
                  metrics.basal_primary_branch_growth_unit_count >
-                    metrics.apical_primary_branch_growth_unit_count &&
+                 metrics.apical_primary_branch_growth_unit_count &&
                  metrics.basal_primary_branch_internode_count >
                     metrics.apical_primary_branch_internode_count
         merge(metrics, (; passed))
     end
     all(row -> row.passed, rows) || error("At least one predeclared ensemble seed failed.")
+
+    target_fields = (
+        trunk_internode_count=RUBI_S3_TARGETS.trunk_metamers,
+        primary_branch_count=RUBI_S3_TARGETS.primary_branches,
+        primary_branch_metamer_count=RUBI_S3_TARGETS.primary_metamers,
+        secondary_branch_count=RUBI_S3_TARGETS.secondary_branches,
+        secondary_branch_metamer_count=RUBI_S3_TARGETS.secondary_metamers,
+        developed_leaf_count=RUBI_S3_TARGETS.leaves,
+        estimated_leaf_area_m2=RUBI_S3_TARGETS.leaf_area_m2,
+    )
+    for (field, target) in pairs(target_fields)
+        ensemble_mean = sum(Float64(getproperty(row, field)) for row in rows) / length(rows)
+        inside_confidence_envelope =
+            abs(ensemble_mean - target.mean) <=
+            RUBI_S3_95_CI_MULTIPLIER * target.se
+        inside_confidence_envelope || error(
+            "Ensemble mean for $field left the Rubi S3 95% mean-confidence envelope.",
+        )
+    end
     return rows
 end
 
@@ -733,9 +912,9 @@ function write_example_record(path, snapshots, ensemble, artifacts)
     final_architecture = architecture_metrics(last(snapshots))
     final_geometry = geometry_metrics(last(snapshots))
     record = Dict(
-        "schema_version" => 1,
-        "example" => "Young Coffea arabica under a simplified Roux programme",
-        "scope" => "authored pedagogical parameterization; not a calibrated crop model",
+        "schema_version" => 2,
+        "example" => "Coffea arabica cv. Rubi, irrigated S3 structural example",
+        "scope" => "thesis-backed structural target; developmental time is not mapped to days after planting",
         "canonical_seed" => CANONICAL_SEED,
         "developmental_horizons" => collect(DEVELOPMENTAL_HORIZONS),
         "ensemble_seeds" => collect(getfield.(ensemble, :seed)),

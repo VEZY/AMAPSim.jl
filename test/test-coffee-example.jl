@@ -58,4 +58,11 @@
     @test length(PlantGeom.GeometryBasics.faces(
         COFFEE_LEAF_PROTOTYPE.ref_mesh.mesh,
     )) == 560
+
+    replay = grow_coffee()
+    @test architecture_metrics(replay) == architecture
+    @test Tables.rowtable(event_table(replay.result)) ==
+          Tables.rowtable(event_table(snapshot.result))
+    @test Tables.rowtable(geometry_table(replay.result)) ==
+          Tables.rowtable(geometry_table(snapshot.result))
 end

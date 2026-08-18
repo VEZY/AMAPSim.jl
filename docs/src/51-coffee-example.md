@@ -48,7 +48,7 @@ snapshot by horizon and makes no calendar claim.
 | Horizon 1 | Horizon 2 | Horizon 3 |
 |:--:|:--:|:--:|
 | ![Wood architecture at horizon 1](coffee-assets/coffee-horizon-1.svg) | ![Partially expanded foliage at horizon 2](coffee-assets/coffee-horizon-2.svg) | ![Final foliage at horizon 3](coffee-assets/coffee-horizon-3.svg) |
-| 24 trunk internodes; branch axes developing | 250 realized leaves | 423 realized leaves |
+| 12 trunk internodes, 12 primaries, 12 leaves | 24 trunk internodes, 28 primaries, 119 leaves | 389 realized leaves |
 
 The topology is generated dynamically at every stage. Leaves are not added as
 decoration after growth: each one descends from an immediate nature-2 lateral
@@ -61,15 +61,15 @@ The first version uses three developmental categories:
 | Visible role | AMAPSim representation | Reviewed behaviour |
 |---|---|---|
 | Orthotropic trunk | primary PA1 axis | upright, monopodial, 24 developed metamers |
-| Plagiotropic primary branch | immediate nature-0 PA2 axis | eight opposite pairs at trunk ranks 7–14; 12 metamers each |
+| Plagiotropic primary branch | immediate nature-0 PA2 axis | 28 realized primaries from ranks 7–22; 5–12 developed metamers according to axis age |
 | Leaf | immediate nature-2 PA3 axis | one realized organ, never branches, opposite pair phase retained |
 
 Successive branch and leaf pairs rotate by `90°`; the two members of each
 complete pair differ by `180°`. PA describes a developmental category and is
 not interchangeable with visible branching order.
 
-The final canonical plant is `127.3 cm` high and about `91.3 cm` wide in both
-horizontal directions. It contains 216 woody internodes and 423 leaves. Those
+The final canonical plant is `128.1 cm` high and about `70.2 × 76.6 cm` across
+the horizontal directions. It contains 266 woody internodes and 389 leaves. Those
 numbers are authored acceptance targets for a compact documentation plant, not
 field calibration results.
 

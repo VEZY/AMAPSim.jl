@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410" role="img" aria-labelledby="title description">
   <title id="title">Coffee example parameters by physiological age</title>
-  <desc id="description">Original chart of maximum organ count, organ length, and insertion angle for PA1, PA2, and PA3.</desc>
+  <desc id="description">Original chart of tests per growth unit, organ length, and insertion angle for PA1, PA2, and PA3.</desc>
   <rect width="1080" height="410" rx="22" fill="#f7f5ed"/>
   <style>
     .title { font: 700 22px system-ui, sans-serif; fill: #263126; }
@@ -14,13 +14,13 @@
   <text x="540" y="34" text-anchor="middle" class="title">Finite organ targets by physiological age</text>
   <g transform="translate(35 62)">
     <rect width="320" height="310" rx="16" fill="#fff" stroke="#d8ddd3"/>
-    <text x="160" y="30" text-anchor="middle" class="label">Maximum test count</text>
+    <text x="160" y="30" text-anchor="middle" class="label">Tests per growth unit</text>
     <line x1="45" y1="260" x2="285" y2="260" class="axis"/>
     <rect x="65" y="68" width="50" height="192" rx="4" class="pa1"/>
-    <rect x="135" y="164" width="50" height="96" rx="4" class="pa2"/>
+    <rect x="135" y="228" width="50" height="32" rx="4" class="pa2"/>
     <rect x="205" y="252" width="50" height="8" rx="4" class="pa3"/>
     <text x="90" y="61" text-anchor="middle" class="label">24</text>
-    <text x="160" y="157" text-anchor="middle" class="label">12</text>
+    <text x="160" y="221" text-anchor="middle" class="label">4</text>
     <text x="230" y="245" text-anchor="middle" class="label">1</text>
     <text x="90" y="285" text-anchor="middle" class="small">PA1 trunk</text>
     <text x="160" y="285" text-anchor="middle" class="small">PA2 branch</text>

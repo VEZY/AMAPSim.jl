@@ -34,7 +34,7 @@
     <text x="82.5" y="34" text-anchor="middle" class="head">AMAPSim events</text>
     <text x="18" y="72" class="body">buds and tests</text>
     <text x="18" y="99" class="body">branch slots</text>
-    <text x="18" y="126" class="body">nature-2 axes</text>
+    <text x="18" y="126" class="body">sampled traits</text>
     <text x="18" y="153" class="body">birth times</text>
   </g>
   <path d="M595 160H620" class="arrow"/>
@@ -44,7 +44,7 @@
     <text x="18" y="72" class="body">bearer and rank</text>
     <text x="18" y="99" class="body">whorl slot</text>
     <text x="18" y="126" class="body">organ kind</text>
-    <text x="18" y="153" class="body">length and width</text>
+    <text x="18" y="153" class="body">realized traits</text>
   </g>
   <path d="M795 160H820" class="arrow"/>
   <g transform="translate(825 65)">

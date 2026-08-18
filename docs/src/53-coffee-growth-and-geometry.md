@@ -19,10 +19,17 @@ validate_geometry(snapshot; check_idempotence=true)
 ensemble = ensemble_summary()
 ```
 
-Across the 20 reviewed seeds, every plant retained 24 trunk internodes, 16
-primary branches in eight complete pairs, and branch ranks 7–14. The `0.98`
-leaf realization probability produced 419–427 developed leaves. Failures are
-reported; seeds are never filtered to select an attractive plant.
+Across the 20 reviewed seeds, every plant retained 24 trunk internodes and
+primary branching from rank 7 through rank 22. The `0.96` primary-branch
+probability produced 28–32 primary axes and 12–16 complete pairs; the `0.98`
+leaf probability produced 380–424 developed leaves. Failures are reported;
+seeds are never filtered to select an attractive plant.
+
+The final horizon preserves an age gradient rather than assigning a different
+internode length by crown position. Canonical basal primaries contain three
+growth units and twelve developed internodes; the youngest apical primaries
+contain two initiated growth units and five internodes. Every PA2 internode is
+still computed from the same `3.3 cm` parameter law.
 
 ## From one lateral rule to one leaf
 
@@ -51,17 +58,52 @@ It is constructed once from control points with:
 - blade width along local `y`; and
 - the upper surface toward local `+z`.
 
-Every one of the 423 final leaves references the same `RefMesh` object. Each
-leaf owns only its affine transformation and therefore differs by position,
+Every one of the 389 developed leaves in the canonical final plant references
+the same `RefMesh` object. Each leaf owns only its affine transformation and
+therefore differs by position,
 orientation, length, width, curvature depth, and maturity scale. This is both
-simpler and more efficient than tessellating 423 nearly identical meshes.
+simpler and more efficient than tessellating 389 nearly identical meshes.
 
-After AMAPSim fixes a leaf's midrib direction, the example applies one explicit
-dorsiventral roll: world `+Z` is projected into the plane normal to the midrib
-and used as the blade normal. Translation, midrib direction, paired identity,
-and scale are unchanged. This localized visual rule keeps plagiotropic foliage
-readable without pretending that AMAPSim contains a calibrated coffee leaf
-expansion or torsion model.
+## Variability belongs to AMAPSim
+
+The example declares ordinary Distributions.jl objects for mature leaf length
+and width, curvature depth, pitch, and roll. AMAPSim derives a named random
+substream from the plant seed, samples one value per leaf axis, and persists
+the realizations as MTG attributes. PlantGeom and the example's orientation
+adapter only consume those stored values; neither draws random numbers.
+
+```julia
+using Distributions: Normal, Uniform, truncated
+
+rules = [
+    AMAPSim.AttributeDistribution(
+        :MatureLengthScale,
+        truncated(Normal(1.0, 0.06), 0.85, 1.15),
+    ),
+    AMAPSim.AttributeDistribution(
+        :LeafCurvatureScale,
+        Uniform(0.75, 1.25),
+    ),
+]
+
+AMAPSim.realize_attributes!(
+    leaf_axes,
+    rules;
+    seed=result.seed,
+    stream=:coffee_leaf_traits,
+)
+```
+
+Each attribute receives its own derived substream. Adding a new distribution
+therefore leaves already-declared trait realizations unchanged and cannot
+consume the botanical event stream.
+
+After AMAPSim fixes a leaf's initial midrib and stores its pitch and roll
+offsets, the example adapter constructs a dorsiventral frame from world `+Z`
+and applies those stored offsets. It does not sample. Translation, paired
+identity, and scale are unchanged. This localized visual rule keeps
+plagiotropic foliage readable without pretending that the example contains a
+calibrated coffee leaf expansion or torsion model.
 
 ## Coordinate and unit contract
 
@@ -73,13 +115,13 @@ The final canonical geometry has:
 
 | Metric | Reviewed value |
 |---|---:|
-| woody organs | 216 |
-| leaf organs | 423 |
-| merged vertices | 138,825 |
-| merged triangles | 243,792 |
-| height | 127.3 cm |
-| crown width X / Y | 91.3 / 91.3 cm |
-| merged surface area | 19,474.1 cm² |
+| woody organs | 266 |
+| leaf organs | 389 |
+| merged vertices | 128,879 |
+| merged triangles | 226,352 |
+| height | 128.1 cm |
+| crown width X / Y | 70.2 / 76.6 cm |
+| merged surface area | 16,336.8 cm² |
 
 The merged counts describe expanded scene geometry for validation and export;
 they do not mean the canonical leaf was tessellated again during construction.
@@ -99,6 +141,14 @@ transforms. Leaf outlines use the canonical mesh boundary; wood uses the
 validated base and tip coordinates. The OPF export retains the complete mesh
 geometry for downstream inspection.
 
+The plant is now a better architectural example, but it remains stylized rather
+than field-realistic. Its strict opposite-decussate programme is visible as a
+cross in top view, branch axes are straight, and some leaves intersect because
+the model does not yet include collision avoidance, gravitropic curvature,
+light-directed reorientation, or branch bending. Those processes should be
+added as AMAPSim traits or developmental rules before PlantGeom consumes their
+realizations.
+
 ## Automated acceptance gates
 
 The example and package tests check:
@@ -114,11 +164,9 @@ The example and package tests check:
 - configured leaf-size bounds and positive mesh area; and
 - idempotent geometry rebuilding after the example adapter is reapplied.
 
-A warmed local pilot on the documented 639-organ plant took about `0.36 s` for
-architecture generation and `1.65 s` for geometry reconstruction. These are
-environment-specific observations, not cross-machine benchmarks. A provisional
-smoke ceiling of 2 seconds for architecture and 5 seconds for geometry may be
-considered only after CI measurements are collected.
+Performance ceilings are deliberately deferred until equivalent measurements
+are collected in CI. The reviewed values above are structural and geometric
+acceptance targets, not cross-machine timing claims.
 
 ## Outputs and reproducibility record
 

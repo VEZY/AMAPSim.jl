@@ -193,6 +193,7 @@ end
         :axis_index,
         :internode_id,
         :axis_internode_index,
+        :organ_kind,
         :model_length,
         :top_width,
         :base_width,

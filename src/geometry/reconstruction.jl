@@ -52,6 +52,36 @@ function _axis_geometry_internodes(axis)
     return internodes
 end
 
+function _axis_organ_kind(axis)
+    nature = get(MultiScaleTreeGraph.node_attributes(axis), :Nature, 0)
+    return nature == 2 ? :leaf : :wood
+end
+
+function _geometry_prototypes(
+    internode_sides::Int,
+    cap_ends::Bool,
+    organ_prototypes::Union{Nothing,AbstractDict},
+)
+    prototypes = Dict{Symbol,PlantGeom.AbstractMeshPrototype}(
+        :Internode => _internode_extrusion_prototype(internode_sides, cap_ends),
+    )
+    organ_prototypes === nothing && return prototypes
+
+    for (organ_symbol, prototype) in pairs(organ_prototypes)
+        organ_symbol isa Symbol || throw(ArgumentError(
+            "organ prototype keys must be symbols",
+        ))
+        organ_symbol in (:Internode, :Leaf) || throw(ArgumentError(
+            "organ prototype key $organ_symbol is unsupported; use :Internode or :Leaf",
+        ))
+        prototype isa PlantGeom.AbstractMeshPrototype || throw(ArgumentError(
+            "prototype for $organ_symbol must be a PlantGeom.AbstractMeshPrototype",
+        ))
+        prototypes[organ_symbol] = prototype
+    end
+    return prototypes
+end
+
 function _clear_runtime_scaffold_geometry!(scope)
     changed = false
     for node in traverse(scope, identity)
@@ -949,6 +979,7 @@ function _build_geometry_view(
     policy::AbstractSamplingPolicy,
     parameters::Union{Nothing,AMAPSimParameters},
     light_direction,
+    organ_prototypes::Union{Nothing,AbstractDict},
 )
     view = Node(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
@@ -975,6 +1006,11 @@ function _build_geometry_view(
         progressed = false
         for axis in copy(pending)
             axis_id = node_id(axis)
+            organ_kind = _axis_organ_kind(axis)
+            leaf_geometry = organ_kind === :leaf &&
+                            organ_prototypes !== nothing &&
+                            haskey(organ_prototypes, :Leaf)
+            geometry_symbol = leaf_geometry ? :Leaf : :Internode
             bearer_id = _axis_bearer_id(axis)
             bearer_id === nothing || bearer_id in processed_axes || continue
             branching_order = if bearer_id === nothing
@@ -1184,7 +1220,8 @@ function _build_geometry_view(
                     "computed internode base-diameter ratio must be finite",
                 ))
                 attributes[:BaseDiameterRatio] = base_ratio
-                attributes[:GeometryPrototype] = :Internode
+                attributes[:OrganKind] = organ_kind
+                attributes[:GeometryPrototype] = geometry_symbol
                 attributes[:SourceNodeID] = node_id(source_internode)
                 test_position = _axis_test_position(
                     source_internode,
@@ -1282,7 +1319,7 @@ function _build_geometry_view(
                 axis_index = _axis_internode_index(source_internode, position - 1)
                 view_internode = Node(
                     view_parent,
-                    NodeMTG(view_link, AMAPSIM_MTG_SYMBOLS.internode, axis_index, 1),
+                    NodeMTG(view_link, geometry_symbol, axis_index, 1),
                     attributes,
                 )
                 source_by_view[view_internode] = source_internode
@@ -1304,7 +1341,11 @@ function _build_geometry_view(
         ))
     end
 
-    prototype = _internode_extrusion_prototype(internode_sides, cap_ends)
+    prototypes = _geometry_prototypes(
+        internode_sides,
+        cap_ends,
+        organ_prototypes,
+    )
     bending_hook = if parameters === nothing
         _stored_gravity_bending_hook
     else
@@ -1317,7 +1358,7 @@ function _build_geometry_view(
     end
     PlantGeom.rebuild_geometry!(
         view,
-        Dict(:Internode => prototype);
+        prototypes;
         convention=PlantGeom.default_amap_geometry_convention(angle_unit=:rad),
         verticil_mode=:none,
         amap_options=PlantGeom.AmapReconstructionOptions(
@@ -1345,7 +1386,7 @@ end
 """
     build_geometry!(plant; internode_sides=8, cap_ends=false,
                     rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
-                    light_direction=nothing)
+                    light_direction=nothing, organ_prototypes=nothing)
 
 Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
 The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
@@ -1355,6 +1396,15 @@ back to the corresponding source internodes. Parameter-derived initialization
 internodes marked `RuntimeScaffold=true` retain their topology and truncated-node
 attributes but are excluded because the legacy AMAPSim seed contains no
 developed internode geometry.
+
+Pass an `organ_prototypes` dictionary to opt into organ-specific geometry.
+The supported keys are `:Internode` and `:Leaf`. When a `:Leaf` prototype is
+provided, internodes belonging to nature-2 axes are represented as `:Leaf`
+organs in the temporary view and reconstructed from that prototype. A
+normalized PlantGeom `RefMeshPrototype` therefore lets every leaf share one
+reference mesh while PlantGeom applies an independent translation, rotation,
+and length/width/thickness scale to each instance. Omitting the dictionary
+preserves the historical tube-only reconstruction.
 
 The current validated slice applies length, top and basal diameter, branch
 insertion angle, phyllotaxy, and sympodial deviation in radians. Negative
@@ -1409,6 +1459,7 @@ function build_geometry!(
     policy::AbstractSamplingPolicy=StandardSampling(),
     parameters::Union{Nothing,AMAPSimParameters}=nothing,
     light_direction=nothing,
+    organ_prototypes::Union{Nothing,AbstractDict}=nothing,
 )
     internode_sides >= 3 || throw(DomainError(
         internode_sides,
@@ -1439,6 +1490,7 @@ function build_geometry!(
         policy,
         parameters,
         resolved_light_direction,
+        organ_prototypes,
     )
     for (view_internode, source_internode) in source_by_view
         geometry = get(
@@ -1451,6 +1503,8 @@ function build_geometry!(
         ))
         source_internode[:geometry] = geometry
         source_internode[:BaseDiameterRatio] = view_internode[:BaseDiameterRatio]
+        source_internode[:OrganKind] = view_internode[:OrganKind]
+        source_internode[:GeometryPrototype] = view_internode[:GeometryPrototype]
         direction_sign = get(
             MultiScaleTreeGraph.node_attributes(view_internode),
             :SympodialDirectionSign,

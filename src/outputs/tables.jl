@@ -182,22 +182,28 @@ function _geometry_coordinates(node, require_geometry::Bool)
             geometric_length=missing,
         )
     end
-    hasproperty(geometry, :path) || throw(ArgumentError(
-        "geometry for internode $internode_id has no path",
-    ))
     hasproperty(geometry, :transformation) || throw(ArgumentError(
         "geometry for internode $internode_id has no transformation",
     ))
-    isempty(geometry.path) && throw(ArgumentError(
-        "geometry path for internode $internode_id cannot be empty",
-    ))
+    local_base, local_tip = if hasproperty(geometry, :path)
+        isempty(geometry.path) && throw(ArgumentError(
+            "geometry path for internode $internode_id cannot be empty",
+        ))
+        (first(geometry.path), last(geometry.path))
+    elseif hasproperty(geometry, :ref_mesh)
+        ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0))
+    else
+        throw(ArgumentError(
+            "geometry for internode $internode_id has neither a path nor a reference mesh",
+        ))
+    end
     base = _geometry_endpoint(
-        geometry.transformation(first(geometry.path)),
+        PlantGeom.apply_transformation_to_point(geometry.transformation, local_base),
         "geometry base",
         internode_id,
     )
     tip = _geometry_endpoint(
-        geometry.transformation(last(geometry.path)),
+        PlantGeom.apply_transformation_to_point(geometry.transformation, local_tip),
         "geometry tip",
         internode_id,
     )
@@ -211,12 +217,29 @@ function _geometry_coordinates(node, require_geometry::Bool)
     return (; base, tip, direction, geometric_length)
 end
 
+function _geometry_organ_kind(node, axis)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    organ_kind = get(attributes, :OrganKind, nothing)
+    if organ_kind === nothing
+        nature = get(MultiScaleTreeGraph.node_attributes(axis), :Nature, 0)
+        return nature == 2 ? :leaf : :wood
+    end
+    organ_kind isa Symbol || throw(ArgumentError(
+        "OrganKind for internode $(node_id(node)) must be a symbol",
+    ))
+    organ_kind in (:wood, :leaf) || throw(ArgumentError(
+        "OrganKind for internode $(node_id(node)) must be :wood or :leaf",
+    ))
+    return organ_kind
+end
+
 """
     geometry_table(source; require_geometry=true)
 
 Return one deterministic Tables.jl-compatible row per developed AMAPSim
 internode with
-plant, axis, and internode identity; model length and diameters; and the
+plant, axis, and internode identity; stable `:wood` or `:leaf` organ kind;
+model length and diameters; and the
 reconstructed base, tip, direction, and geometric length. Rows are ordered by
 stable MTG node ID and never contain the in-memory geometry object itself.
 Parameter-derived runtime scaffolds are internal initialization nodes and are
@@ -227,6 +250,10 @@ after [`build_geometry!`](@ref). Set `require_geometry=false` to retain
 internodes without geometry and fill their derived coordinate fields with
 `missing`. A zero-length geometry has finite coincident endpoints and a missing
 direction because no unit direction is defined.
+
+Reference-mesh geometry follows PlantGeom's normalized prototype convention:
+the reported base and tip are transformed local `(0, 0, 0)` and `(1, 0, 0)`
+points, respectively.
 """
 function geometry_table(
     source::Union{AMAPSimTopology,Node};
@@ -266,6 +293,7 @@ function geometry_table(
             axis_index=index(axis),
             internode_id=node_id(node),
             axis_internode_index=_internode_axis_index_value(node),
+            organ_kind=_geometry_organ_kind(node, axis),
             model_length,
             top_width,
             base_width,

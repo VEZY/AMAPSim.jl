@@ -11,14 +11,18 @@ The generated topology contains an orthotropic PA1 trunk, opposite pairs of
 immediate PA2 primary branches, proleptic PA3 secondary branches, and immediate
 nature-2 PA4 leaf axes. Basal primaries are longer because they complete more
 three-metamer growth units, not because their growth units or internodes are
-longer. AMAPSim decides when and where every organ occurs. During geometry
+longer. Every PA2 branch uses the same emission rhythm and begins when its
+supporting trunk metamer is emitted. PA3 buds use AMAPSim's negative-binomial
+initial-dormancy law before they can extend. AMAPSim decides when and where
+every organ occurs. During geometry
 reconstruction, woody internodes use PlantGeom tubes while every leaf instances
 the same normalized reference mesh. Leaves differ only by translation,
 rotation, and scale; the mesh is not tessellated separately for each leaf.
 
 The primary metamer profile follows the measured irrigated-Rubi relationship
 `mu(x) = -1 + 1.2x - 0.01x^2`, where `x` is the number of main-stem metamers
-above the insertion node. The 20-seed ensemble is checked against the S3 means
+above the insertion node. This polynomial is a validation target, never a rule
+that assigns branch length. The 20-seed ensemble is checked against the S3 means
 and standard errors. The thesis SE values are validation uncertainty, not
 biological standard deviations supplied to a distribution.
 
@@ -75,7 +79,9 @@ developmental stages are abstract AMAPSim horizons and have no calendar-time
 interpretation in this example. The driver contains no direct `rand` call:
 botanical-event variability is handled by AMAPSim's branching kernels, while
 leaf traits use `AMAPSim.AttributeDistribution` with ordinary
-Distributions.jl objects and named streams.
+Distributions.jl objects and named streams. The FPA dormancy selector exposes
+deterministic, binomial, geometric, and negative-binomial delay families; the
+coffee example selects `NegativeBinomial(2, 0.65)` for PA3 only.
 
 The source thesis is [Pérez-Molina (2018), *Impacts of drought on
 coffee*](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content).

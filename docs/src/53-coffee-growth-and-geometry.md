@@ -20,8 +20,8 @@ ensemble = ensemble_summary()
 ```
 
 Across the 20 reviewed seeds, every plant retained 24 trunk internodes and
-primary branching from rank 7 through rank 22. The `0.88` primary probability
-and `0.125` delayed-secondary probability are evaluated as an ensemble against
+primary branching from rank 7 through rank 22. The `0.88` primary probability,
+`0.17` delayed-secondary probability, and PA3 dormancy law are evaluated as an ensemble against
 the irrigated Rubi S3 means for primary axes and metamers, secondary axes and
 metamers, leaves, and leaf area. Failures are reported; seeds are never
 filtered to select an attractive plant.
@@ -29,12 +29,12 @@ filtered to select an attractive plant.
 | Thesis quantity | Rubi irrigated S3 mean (SE) | AMAPSim 20-seed mean |
 |---|---:|---:|
 | trunk metamers | 22.8 (0.6) | 24.0 |
-| primary axes | 27.8 (0.7) | 28.1 |
-| primary metamers | 242.4 (10.1) | 237.2 |
-| secondary axes | 16.7 (3.3) | 16.3 |
-| secondary metamers | 53.8 (5.6) | 56.05 |
-| leaves | 638.0 (34.4) | 617.45 |
-| leaf area | 1.56 m² (0.10) | 1.62 m² |
+| primary axes | 27.8 (0.7) | 27.4 |
+| primary metamers | 242.4 (10.1) | 233.4 |
+| developed secondary axes | 16.7 (3.3) | 16.55 |
+| secondary metamers | 53.8 (5.6) | 60.65 |
+| leaves | 638.0 (34.4) | 619.75 |
+| leaf area | 1.56 m² (0.10) | 1.61 m² |
 
 All ensemble means fall inside the corresponding two-sided 95% confidence
 envelope computed from the thesis SE and `n = 10`. These are population-level
@@ -42,16 +42,22 @@ checks: they do not imply that the variation among 20 simulations reproduces
 the observed biological variance.
 
 The final horizon preserves an age gradient rather than assigning a different
-internode length by crown position. Canonical basal primaries contain six
-growth units and 16 total metamers; the youngest apical primary contains one
-growth unit and one metamer. Each growth unit contains at most three metamers,
-and every PA2 internode is still computed from the same `3.3 cm` parameter law.
-The resulting primary profile has an RMSE of about `0.82` metamer against the
-thesis relationship.
+internode length or growth rule by crown position. A primary is born in the
+same AMAPSim event that emits its supporting trunk metamer. Every PA2 axis then
+uses the same metamer interval and at-most-three-metamers-per-growth-unit law.
+Canonical basal primaries contain six growth units and 16 total metamers; the
+youngest apical primary contains one growth unit and one metamer. Every PA2
+internode is still computed from the same `3.3 cm` parameter law. The resulting
+primary profile has an RMSE of about `0.81` metamer against the thesis
+relationship, which is checked only after simulation.
 
 Secondary axes are created only through delayed type-1 branching after a
-primary growth unit completes. They are therefore proleptic PA3 axes, not
-decorative twigs attached after simulation.
+primary growth unit completes. Each PA3 bud then samples an additional
+`NegativeBinomial(2, 0.65)` dormancy from AMAPSim before extension. For seed
+`2026`, 23 secondary axes are initiated, 18 have developed at least one
+metamer by the final horizon, three sampled buds are still dormant, and two
+newer buds have not yet reached their first scheduled dormancy event. They are
+therefore proleptic PA3 axes, not decorative twigs attached after simulation.
 
 ## From one lateral rule to one leaf
 
@@ -81,11 +87,11 @@ It is constructed once from control points with:
 - blade width along local `y`; and
 - the upper surface toward local `+z`.
 
-Every one of the 649 developed leaves in the canonical final plant references
+Every one of the 606 developed leaves in the canonical final plant references
 the same `RefMesh` object. Each leaf owns only its affine transformation and
 therefore differs by position,
 orientation, length, width, curvature depth, and maturity scale. This is both
-simpler and more efficient than tessellating 649 nearly identical meshes.
+simpler and more efficient than tessellating 606 nearly identical meshes.
 
 ## Variability belongs to AMAPSim
 
@@ -136,10 +142,25 @@ therefore leaves already-declared trait realizations unchanged and cannot
 consume the botanical event stream.
 
 Topology variability also remains inside AMAPSim: branch-slot occurrence is
-sampled by the branching kernels from the FPA probabilities. The driver never
-calls `rand`. The thesis standard errors are used only to validate ensemble
+sampled by the branching kernels from the FPA probabilities, and the PA3
+initial-dormancy kernel samples the secondary delay. The driver never calls
+`rand`. The thesis standard errors are used only to validate ensemble
 means; treating `SE` as a per-organ `Normal` standard deviation would inflate
 or misstate biological variability.
+
+The signed FPA dormancy selector makes alternative laws a parameter change,
+not a new sampling loop:
+
+| `test_dormancy_trial_count` | probability setting | AMAPSim law |
+|---:|---:|---|
+| positive | `0 ≤ p ≤ 1` | `Binomial(ceil(n), p)` |
+| zero | `0 < p < 1` | geometric run of successes |
+| negative | `0 < p ≤ 1` | `NegativeBinomial(-n, p)` |
+| zero | `p = 0` | deterministic configured lag |
+
+All of these laws are implemented with Distributions.jl and consume AMAPSim's
+explicit botanical RNG. The coffee FPA applies the negative-binomial row only
+to PA3; PA1, PA2, and PA4 retain zero initial dormancy.
 
 After AMAPSim fixes a leaf's initial midrib and stores its pitch and roll
 offsets, the example adapter constructs a dorsiventral frame from world `+Z`
@@ -158,13 +179,13 @@ The final canonical geometry has:
 
 | Metric | Reviewed value |
 |---|---:|
-| woody organs | 331 |
-| leaf organs | 649 |
-| merged vertices | 212,989 |
-| merged triangles | 374,032 |
+| woody organs | 309 |
+| leaf organs | 606 |
+| merged vertices | 198,876 |
+| merged triangles | 349,248 |
 | height | 120.0 cm |
-| crown width X / Y | 101.7 / 108.2 cm |
-| merged surface area | 18,073.7 cm² |
+| crown width X / Y | 102.2 / 108.5 cm |
+| merged surface area | 16,696.5 cm² |
 
 The merged counts describe expanded scene geometry for validation and export;
 they do not mean the canonical leaf was tessellated again during construction.
@@ -197,10 +218,13 @@ realizations.
 The example and package tests check:
 
 - fixed-seed topology and thesis-targeted 20-seed ensemble means;
-- the measured primary metamer-position curve;
+- primary birth in the supporting trunk-metamer event and one shared PA2
+  emission rhythm;
+- the measured primary metamer-position curve as an output-only validation;
 - longer basal primaries through growth-unit count with at most three metamers
   per primary growth unit;
-- delayed type-1 PA3 secondary branches borne by PA2 primaries;
+- delayed type-1 PA3 secondary branches borne by PA2 primaries, with sampled
+  non-fatal initial dormancy and separate initiated/developed counts;
 - `180°` separation within complete branch and leaf pairs;
 - `90°` rotation between successive primary branch pairs;
 - one non-branching organ on each nature-2 leaf axis;

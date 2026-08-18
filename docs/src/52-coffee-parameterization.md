@@ -36,6 +36,21 @@ The example retains six observations:
 - an ontogenetic primary-branch gradient: older basal axes have completed more
   growth units than younger apical axes.
 
+Primary taper is entirely chronological. If trunk metamer `i` is emitted at
+`t_emit,i`, then its PA2 branch is born in that same event:
+
+```math
+t_{birth,i}=t_{emit,i}, \qquad
+N_{GU,i}(T)=\left\lfloor\frac{T-t_{birth,i}}{\Delta t_{B1}}\right\rfloor .
+```
+
+All PA2 axes share `Δt_B1`, the three-metamers-per-growth-unit law, and the
+same internode dimensions. The thesis polynomial is consequently used only as
+an output validation relationship. It never stretches, truncates, or changes
+the growth rate of an individual primary branch. This interpretation is also
+supported by the thesis: B1 axes are sylleptic, usually share the main-stem
+phyllochron, and their metamer production is synchronized with the main stem.
+
 The first side-shoot candidate at trunk rank 7 is a transparent tuned boundary,
 not a measurement extracted from the thesis. Branch inclination remains within
 the coffee reconstruction envelope described by
@@ -56,11 +71,12 @@ treated as a universal coffee constant.
 | orthotropic main axis | initial PA and PA1 insertion | PA1, `0°` | derived |
 | repeatable primary growth | maximum growth units and tests by PA | PA2: up to `8` growth units, `3` metamers each | tuned to measured curve |
 | opposite primary branches | nature-0 lateral count, probability, and phase | 2 slots, `0.88`, `180°` | observed + tuned |
-| primary metamer gradient | PA1/PA2 rhythms plus finite horizon | `mu(x)=-1+1.2x-0.01x²` | observed relationship |
+| primary metamer gradient | common PA1/PA2 rhythms plus finite horizon | `mu(x)=-1+1.2x-0.01x²`, validation only | observed relationship |
 | first primary tier | branch production start | rank `7` | tuned |
 | last eligible primary tier | branch production end | rank `22` | authored |
 | successive tiers | lateral phyllotaxy | `90°` | observed |
-| proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.125`, positions 2–3 per completed unit | observed pathway + tuned frequency |
+| proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.17`, positions 2–3 per completed unit | observed pathway + tuned frequency |
+| secondary dormancy | PA3 initial test-dormancy law | `NegativeBinomial(2, 0.65)` | observed family + tuned parameters |
 | simple leaf organ | nature-2 lateral path | PA4, one test | implementation-derived |
 | opposite foliage | leaf count and phase | 2 slots, `180°` | observed + derived |
 | incomplete foliage | leaf realization probability | `0.98` | authored |
@@ -96,6 +112,24 @@ basal primaries have six growth units and 16 metamers, while the youngest
 apical primary has one growth unit and one metamer. Against the thesis equation,
 the per-axis metamer profile has an RMSE of about `0.82` metamer.
 
+Secondary branches have two delays. A bearer metamer must exist before its
+axillary site can be eligible, and the version-2 delayed pathway scans that
+site when its primary growth unit completes. The resulting PA3 bud then draws
+an additional proleptic delay `D` inside AMAPSim. With `Δt_B2` denoting the
+common PA3 metamer interval, the first secondary metamer is emitted at
+
+```math
+t_{first\ metamer,B2}=t_{eligible}+(1+D)\Delta t_{B2},
+\qquad D\sim\operatorname{NegativeBinomial}(2,0.65).
+```
+
+The leading interval is the ordinary time to the first PA3 metamer; `D` is the
+additional sampled dormancy. The distribution family follows
+[Snoeck's coffee branching formulation](https://publications.cirad.fr/une_notice.php?dk=397695),
+while its two illustrative parameters are tuned against
+the Rubi S3 secondary-axis and metamer totals rather than claimed as measured
+Rubi dormancy parameters.
+
 ## Complete positional file, named ledger
 
 The `.fpa` format remains positional so it can preserve the historical
@@ -116,8 +150,9 @@ survive this round trip.
 
 ## Neutralized processes and scope
 
-The file populates every version-2 record, but deliberately neutralizes axis
-dormancy, neoformation, polycyclism within growth units, nondifferentiation,
+The file populates every version-2 record. It activates initial dormancy only
+for PA3 secondary buds and deliberately neutralizes PA1, PA2, and PA4 dormancy,
+dormancy aging, neoformation, polycyclism within growth units, nondifferentiation,
 sympody, cycle-delayed and traumatic branching, pruning, and mortality. Normal
 delayed type-1 branching remains active for proleptic PA3 axes. These are not
 hidden defaults: the sidecar lists the neutral families and why they are
@@ -138,7 +173,7 @@ then update the copied provenance ledger with the reason for each change.
 | PA2 insertion angle | more upright or flatter crown | AMAPSim angle convention and branch attachment |
 | PA2 growth-unit rhythm or limit | number of completed units and crown taper | invariant three-metamers-per-unit and internode-length laws |
 | PA2 internode length | length contributed by each metamer | published range or explicit authored status |
-| PA3 delayed probability or rhythm | secondary-axis count and metamer total | proleptic pathway and PA2 bearer identity |
+| PA3 delayed probability, rhythm, or dormancy law | secondary-axis count, activation time, and metamer total | proleptic pathway, PA2 bearer identity, and developed-versus-initiated counts |
 | PA4 length and width distributions | leaf size and total area | AMAPSim attribute realization and shared reference-mesh identity |
 
 Changing these values changes the realized plant while leaving the same

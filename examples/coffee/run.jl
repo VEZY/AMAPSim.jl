@@ -164,6 +164,23 @@ function _secondary_branch_axes(result)
     end
 end
 
+function _axis_apical_bud(axis)
+    buds = filter(MultiScaleTreeGraph.traverse(axis, identity)) do node
+        MultiScaleTreeGraph.symbol(node) == :Bud || return false
+        return _owning_axis(node) === axis
+    end
+    length(buds) == 1 || error("Expected exactly one apical bud on each coffee axis.")
+    return only(buds)
+end
+
+function _axis_apical_bud_state(result, axis)
+    plant_status = result.topology.plant[:plantsimengine_status]
+    bud_id = UInt64(MultiScaleTreeGraph.node_id(_axis_apical_bud(axis)))
+    haskey(plant_status.bud_states, bud_id) ||
+        error("Coffee axis apical bud has no AMAPSim developmental state.")
+    return plant_status.bud_states[bud_id]
+end
+
 function realize_coffee_variability!(
     result,
     rules=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
@@ -302,6 +319,10 @@ function architecture_metrics(snapshot)
     result = snapshot.result
     primary_branches = _primary_branch_axes(result)
     secondary_branches = _secondary_branch_axes(result)
+    developed_secondary_branches = filter(
+        axis -> !isempty(_axis_internodes(axis)),
+        secondary_branches,
+    )
     leaves = _leaf_axes(result)
     trunk = result.topology.axis
     trunk_metamer_count = length(_axis_internodes(trunk))
@@ -323,6 +344,48 @@ function architecture_metrics(snapshot)
     primary_growth_unit_metamer_counts =
         length.(_growth_unit_internodes.(primary_growth_units))
     primary_branch_growth_unit_counts = length.(_axis_growth_units.(primary_branches))
+    primary_bud_states = _axis_apical_bud_state.(Ref(result), primary_branches)
+    primary_time_per_tests = getfield.(primary_bud_states, :time_per_test)
+    primary_birth_times_by_rank = Dict{Int,Vector{Float64}}()
+    for axis in primary_branches
+        rank = Int(axis[:BearerAxisInternodeIndex])
+        push!(get!(primary_birth_times_by_rank, rank, Float64[]), axis[:BirthTime])
+    end
+    ranked_primary_birth_times = sort(collect(primary_birth_times_by_rank); by=first)
+    primary_birth_chronology_consistent = all(
+        times -> all(time -> isapprox(time, first(times); atol=1.0e-12), times),
+        values(primary_birth_times_by_rank),
+    ) && all(
+        index -> first(last(ranked_primary_birth_times[index])) <
+                 first(last(ranked_primary_birth_times[index + 1])),
+        1:max(length(ranked_primary_birth_times) - 1, 0),
+    )
+    primary_event_times = Dict{Int,Float64}()
+    for trace in result.topology.plant[:plantsimengine_status].event_trace
+        for axis_id in get(trace, :immediate_branch_axis_ids, Int[])
+            primary_event_times[Int(axis_id)] = Float64(trace.time)
+        end
+    end
+    primary_birth_matches_emission_event = all(primary_branches) do axis
+        axis_id = MultiScaleTreeGraph.node_id(axis)
+        haskey(primary_event_times, axis_id) && isapprox(
+            axis[:BirthTime],
+            primary_event_times[axis_id];
+            atol=1.0e-12,
+        )
+    end
+    primary_shared_time_per_test = isempty(primary_time_per_tests) || all(
+        time -> isapprox(time, first(primary_time_per_tests); atol=1.0e-12),
+        primary_time_per_tests,
+    )
+    secondary_bud_states =
+        _axis_apical_bud_state.(Ref(result), secondary_branches)
+    sampled_secondary_dormancies = filter(
+        !isnothing,
+        getfield.(secondary_bud_states, :initial_dormancy),
+    )
+    secondary_dormancy_test_delays =
+        getfield.(sampled_secondary_dormancies, :test_delay)
     predicted_primary_metamers = [
         rubi_primary_metamer_mean(
             trunk_metamer_count - Int(axis[:BearerAxisInternodeIndex]),
@@ -362,7 +425,26 @@ function architecture_metrics(snapshot)
         last_primary_branch_rank=
             isempty(primary_bearers) ? missing : last(primary_bearers),
         primary_metamer_curve_rmse=primary_curve_rmse,
-        secondary_branch_count=length(secondary_branches),
+        secondary_branch_count=length(developed_secondary_branches),
+        initiated_secondary_axis_count=length(secondary_branches),
+        undeveloped_secondary_axis_count=
+            length(secondary_branches) - length(developed_secondary_branches),
+        pending_secondary_bud_count=count(
+            state -> !state.dormancy_complete,
+            secondary_bud_states,
+        ),
+        dormant_secondary_bud_count=count(
+            axis -> _axis_apical_bud(axis)[:State] == "dormant",
+            secondary_branches,
+        ),
+        sampled_secondary_dormancy_count=length(sampled_secondary_dormancies),
+        mean_secondary_dormancy_test_delay=isempty(
+            secondary_dormancy_test_delays,
+        ) ? missing : sum(secondary_dormancy_test_delays) /
+                    length(secondary_dormancy_test_delays),
+        maximum_secondary_dormancy_test_delay=isempty(
+            secondary_dormancy_test_delays,
+        ) ? missing : maximum(secondary_dormancy_test_delays),
         secondary_branch_metamer_count=sum(secondary_metamer_counts; init=0),
         leaf_axis_count=length(leaves),
         developed_leaf_count=length(leaf_internodes),
@@ -387,6 +469,9 @@ function architecture_metrics(snapshot)
         apical_primary_branch_growth_unit_count=apical_growth_units,
         basal_primary_branch_internode_count=basal_internodes,
         apical_primary_branch_internode_count=apical_internodes,
+        primary_birth_chronology_consistent,
+        primary_birth_matches_emission_event,
+        primary_shared_time_per_test,
         total_axis_count=length(_axes(result)),
         developed_internode_count=length(_developed_internodes(result.topology.scene)),
     )
@@ -482,6 +567,15 @@ function validate_architecture(snapshot)
         "Primary branch length must vary through growth-unit count, " *
         "not through longer growth units.",
     )
+    metrics.primary_birth_chronology_consistent || error(
+        "Primary branch birth times must increase with trunk insertion rank.",
+    )
+    metrics.primary_birth_matches_emission_event || error(
+        "Each primary branch must be born in its supporting trunk-metamer event.",
+    )
+    metrics.primary_shared_time_per_test || error(
+        "All PA2 primary branches must use one shared metamer-emission rhythm.",
+    )
 
     primary_branches = _primary_branch_axes(snapshot.result)
     secondary_branches = _secondary_branch_axes(snapshot.result)
@@ -545,6 +639,33 @@ function validate_architecture(snapshot)
             get(attributes, :BranchingType, nothing) == "delayed_type_1" &&
             get(attributes, :BearerAxisID, nothing) in primary_ids
     end || error("Secondary branches must be proleptic PA3 children of primary axes.")
+    primary_dormancies = getfield.(
+        _axis_apical_bud_state.(Ref(snapshot.result), primary_branches),
+        :initial_dormancy,
+    )
+    all(primary_dormancies) do dormancy
+        !isnothing(dormancy) && iszero(dormancy.growth_unit_delay) &&
+            iszero(dormancy.test_delay) && !dormancy.dead
+    end || error("PA2 primary branches must remain sylleptic, without dormancy.")
+    secondary_dormancies = filter(
+        !isnothing,
+        getfield.(
+            _axis_apical_bud_state.(Ref(snapshot.result), secondary_branches),
+            :initial_dormancy,
+        ),
+    )
+    all(secondary_dormancies) do dormancy
+        iszero(dormancy.growth_unit_delay) && !dormancy.dead
+    end || error("Coffee PA3 dormancy must use the non-fatal test-delay pathway.")
+    any(dormancy -> dormancy.test_delay > 0, secondary_dormancies) ||
+        error("The canonical coffee seed must realize proleptic PA3 dormancy.")
+    growth = snapshot.parameters.axis.growth
+    valueat(growth.test_dormancy_trial_count, 1.0) == 0 ||
+        error("PA2 primary branches must not receive a dormancy distribution.")
+    valueat(growth.test_dormancy_trial_count, 2.0) == -2 ||
+        error("PA3 secondary dormancy must use two negative-binomial successes.")
+    isapprox(valueat(growth.test_dormancy_probability, 2.0), 0.65) ||
+        error("PA3 secondary dormancy probability changed unexpectedly.")
     metrics.leaves_on_secondary_branches_count > 0 ||
     error("Secondary branches must bear leaves.")
     all(_leaf_axes(snapshot.result)) do axis
@@ -720,6 +841,12 @@ function parameter_summary(parameters)
             evidence="coffee architecture description",
         ),
         (
+            name="secondary proleptic dormancy",
+            value="NegativeBinomial(2, 0.65)",
+            unit="PA3 metamer-emission intervals",
+            evidence="Snoeck law family; authored illustrative parameters",
+        ),
+        (
             name="leaves per metamer",
             value=string(valueat(leaves.global_parameters.axillary_count, 0.0)),
             unit="axes",
@@ -763,6 +890,9 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
                  1 <= metrics.secondary_branch_metamer_count <= 100 &&
                  450 <= metrics.developed_leaf_count <= 780 &&
                  metrics.maximum_primary_growth_unit_metamer_count == 3 &&
+                 metrics.primary_birth_chronology_consistent &&
+                 metrics.primary_birth_matches_emission_event &&
+                 metrics.primary_shared_time_per_test &&
                  metrics.basal_primary_branch_growth_unit_count >
                  metrics.apical_primary_branch_growth_unit_count &&
                  metrics.basal_primary_branch_internode_count >

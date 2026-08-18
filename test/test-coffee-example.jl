@@ -14,6 +14,9 @@
     @test parameters.lateral_productions[1].name == "Primary branch pairs"
     @test parameters.lateral_productions[2].name == "Secondary proleptic branches"
     @test parameters.lateral_productions[3].name == "Opposite leaf pairs"
+    @test valueat(parameters.axis.growth.test_dormancy_trial_count, 1.0) == 0
+    @test valueat(parameters.axis.growth.test_dormancy_trial_count, 2.0) == -2
+    @test valueat(parameters.axis.growth.test_dormancy_probability, 2.0) == 0.65
     @test getfield.(coffee_leaf_trait_distributions(), :attribute) == [
         :MatureLengthScale,
         :MatureWidthScale,
@@ -49,20 +52,30 @@
     geometry = validate_geometry(snapshot; check_idempotence=true)
 
     @test architecture.trunk_internode_count == 24
-    @test architecture.primary_branch_count == 28
-    @test architecture.primary_branch_metamer_count == 241
-    @test architecture.primary_branch_pair_count == 12
-    @test architecture.primary_metamer_curve_rmse ≈ 0.8204288948035475
+    @test architecture.primary_branch_count == 26
+    @test architecture.primary_branch_metamer_count == 227
+    @test architecture.primary_branch_pair_count == 10
+    @test architecture.primary_metamer_curve_rmse ≈ 0.8126807491260015
     @test architecture.secondary_branch_count == 18
-    @test architecture.secondary_branch_metamer_count == 66
-    @test architecture.developed_leaf_count == 649
+    @test architecture.initiated_secondary_axis_count == 23
+    @test architecture.undeveloped_secondary_axis_count == 5
+    @test architecture.pending_secondary_bud_count == 2
+    @test architecture.dormant_secondary_bud_count == 3
+    @test architecture.sampled_secondary_dormancy_count == 21
+    @test architecture.mean_secondary_dormancy_test_delay ≈ 20 / 21
+    @test architecture.maximum_secondary_dormancy_test_delay == 4
+    @test architecture.secondary_branch_metamer_count == 58
+    @test architecture.developed_leaf_count == 606
     @test architecture.leaves_on_secondary_branches_count > 0
-    @test architecture.estimated_leaf_area_m2 ≈ 1.6870245601991567
+    @test architecture.estimated_leaf_area_m2 ≈ 1.549548538717235
     @test architecture.basal_primary_branch_growth_unit_count == 6
     @test architecture.apical_primary_branch_growth_unit_count == 1
     @test architecture.basal_primary_branch_internode_count == 16
     @test architecture.apical_primary_branch_internode_count == 1
     @test architecture.maximum_primary_growth_unit_metamer_count == 3
+    @test architecture.primary_birth_chronology_consistent
+    @test architecture.primary_birth_matches_emission_event
+    @test architecture.primary_shared_time_per_test
     @test 110.0 <= geometry.height_cm <= 160.0
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 120.0
@@ -76,8 +89,17 @@
     @test all(leaf -> leaf[:DorsiventralRollApplied], leaf_nodes)
     @test all(leaf -> leaf[:EstimatedLeafAreaCm2] > 0, leaf_nodes)
     secondary_axes = _secondary_branch_axes(snapshot.result)
+    @test count(axis -> !isempty(_axis_internodes(axis)), secondary_axes) ==
+          architecture.secondary_branch_count
     @test all(axis -> axis[:BranchingType] == "delayed_type_1", secondary_axes)
     @test all(axis -> axis[:PhysiologicalAge] == 3, secondary_axes)
+    secondary_states = _axis_apical_bud_state.(Ref(snapshot.result), secondary_axes)
+    sampled_dormancies = filter(
+        !isnothing,
+        getfield.(secondary_states, :initial_dormancy),
+    )
+    @test any(dormancy -> dormancy.test_delay > 0, sampled_dormancies)
+    @test all(dormancy -> !dormancy.dead, sampled_dormancies)
     @test length(PlantGeom.GeometryBasics.coordinates(
         COFFEE_LEAF_PROTOTYPE.ref_mesh.mesh,
     )) == 319
@@ -87,8 +109,10 @@
 
     replay = grow_coffee()
     @test architecture_metrics(replay) == architecture
-    @test Tables.rowtable(event_table(replay.result)) ==
-          Tables.rowtable(event_table(snapshot.result))
+    @test isequal(
+        Tables.rowtable(event_table(replay.result)),
+        Tables.rowtable(event_table(snapshot.result)),
+    )
     @test Tables.rowtable(geometry_table(replay.result)) ==
           Tables.rowtable(geometry_table(snapshot.result))
 end

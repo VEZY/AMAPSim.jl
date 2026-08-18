@@ -4,11 +4,12 @@ This worked example grows a recognizable young *Coffea arabica* plant from a
 complete AMAPSim parameter file, then reconstructs both wood and leaves with
 PlantGeom.
 
-!!! warning "Pedagogical architecture, not a calibrated coffee model"
+!!! warning "Thesis-backed structure, not a calendar-calibrated coffee model"
 
-    The dimensions and rules combine published observations with explicit
-    authored and tuned choices. The example is not a calibrated cultivar,
-    phenology, yield, or calendar-time model.
+    Horizon 3 targets the irrigated Rubi S3 population summaries measured by
+    Pérez-Molina (2018). The mapping from AMAPSim horizon 3 to the experiment's
+    352 days after planting is deliberately not calibrated, and the example is
+    not a yield or resource-response model.
 
 ![Final coffee plant generated at developmental horizon 3](coffee-assets/coffee-final-perspective.svg)
 
@@ -42,13 +43,14 @@ no private or historical parameter file is needed.
 ## Development in three integer horizons
 
 AMAPSim's generation stage is an integer developmental horizon. It is not a
-day, month, thermal time, or plant age. The example therefore labels each
-snapshot by horizon and makes no calendar claim.
+day, month, thermal time, or plant age. S3 is used as a structural target only:
+its organ-count means and standard errors validate the final ensemble, while
+the snapshots remain labelled by AMAPSim horizon.
 
 | Horizon 1 | Horizon 2 | Horizon 3 |
 |:--:|:--:|:--:|
 | ![Wood architecture at horizon 1](coffee-assets/coffee-horizon-1.svg) | ![Partially expanded foliage at horizon 2](coffee-assets/coffee-horizon-2.svg) | ![Final foliage at horizon 3](coffee-assets/coffee-horizon-3.svg) |
-| 12 trunk internodes, 12 primaries, 12 leaves | 24 trunk internodes, 28 primaries, 119 leaves | 389 realized leaves |
+| 8 trunk metamers, 4 primary axes, 14 leaves | 16 trunk metamers, 18 primary and 4 secondary axes, 169 leaves | 24 trunk metamers, 28 primary and 18 secondary axes, 649 leaves |
 
 The topology is generated dynamically at every stage. Leaves are not added as
 decoration after growth: each one descends from an immediate nature-2 lateral
@@ -56,22 +58,24 @@ production and keeps its bearer, rank, whorl slot, birth time, and PA.
 
 ## Read the plant
 
-The first version uses three developmental categories:
+The example uses four developmental categories:
 
 | Visible role | AMAPSim representation | Reviewed behaviour |
 |---|---|---|
 | Orthotropic trunk | primary PA1 axis | upright, monopodial, 24 developed metamers |
-| Plagiotropic primary branch | immediate nature-0 PA2 axis | 28 realized primaries from ranks 7–22; 5–12 developed metamers according to axis age |
-| Leaf | immediate nature-2 PA3 axis | one realized organ, never branches, opposite pair phase retained |
+| Plagiotropic primary branch | sylleptic nature-0 PA2 axis | basal axes complete more three-metamer growth units; the final profile follows the measured positional curve |
+| Plagiotropic secondary branch | proleptic nature-0 PA3 axis | emitted from lignified primary growth units through AMAPSim's delayed type-1 pathway |
+| Leaf | immediate nature-2 PA4 axis | one realized organ, never branches, opposite pair phase retained on PA1-PA3 bearers |
 
 Successive branch and leaf pairs rotate by `90°`; the two members of each
 complete pair differ by `180°`. PA describes a developmental category and is
 not interchangeable with visible branching order.
 
-The final canonical plant is `128.1 cm` high and about `70.2 × 76.6 cm` across
-the horizontal directions. It contains 266 woody internodes and 389 leaves. Those
-numbers are authored acceptance targets for a compact documentation plant, not
-field calibration results.
+For canonical seed `2026`, horizon 3 produces 24 trunk metamers, 28 primary
+axes with 241 metamers, 18 secondary axes with 66 metamers, and 649 realized
+leaf organs. The Rubi leaf-length allometry estimates about `1.69 m²` of total
+leaf area. These are one stochastic realization; acceptance is based on the
+fixed 20-seed ensemble rather than selecting a visually convenient seed.
 
 ## What comes next
 

@@ -1,12 +1,29 @@
-schema_version = 1
+schema_version = 2
 parameter_file = "coffee_demo.fpa"
 species = "Coffea arabica"
-architectural_model = "simplified Roux programme"
-calibration_status = "authored pedagogical parameterization; not calibrated"
+variety = "Rubi"
+treatment = "irrigated"
+structural_stage = "S3; 352 days after planting in the source experiment"
+architectural_model = "simplified Roux programme with primary and secondary plagiotropic axes"
+calibration_status = "thesis-backed S3 structural target; not a calibrated phenology or crop model"
 length_unit = "cm"
 angle_source_unit = "degree"
 angle_runtime_unit = "radian"
 development_time = "AMAPSim developmental horizon; no calendar mapping"
+
+[rubi_irrigated_s3_targets]
+source_id = "perez_molina_2018"
+sample_size = 10
+days_after_planting = 352
+uncertainty = "parenthesized values in the thesis table are standard errors, not standard deviations"
+trunk_metamers = "22.8 (SE 0.6)"
+primary_branches = "27.8 (SE 0.7)"
+primary_metamers = "242.4 (SE 10.1)"
+secondary_branches = "16.7 (SE 3.3)"
+secondary_metamers = "53.8 (SE 5.6)"
+leaves = "638.0 (SE 34.4)"
+leaf_area = "1.56 m2 (SE 0.10)"
+meaning = "Population summaries used as ensemble validation targets; the SE values define a two-sided 95% t-confidence envelope with 9 degrees of freedom and are never passed to Distributions.jl as biological standard deviations."
 
 [[parameters]]
 id = "initialization.maximum_age"
@@ -35,10 +52,10 @@ meaning = "Short repository-owned seed segment; excluded from developed geometry
 [[parameters]]
 id = "initialization.lateral_production_count"
 fpa_record = "gllnghoup"
-value = "2"
+value = "3"
 unit = "lateral productions"
 evidence_class = "derived"
-meaning = "Separates primary branches from leaves."
+meaning = "Separates primary branches, delayed secondary branches, and leaves."
 
 [[parameters]]
 id = "initialization.initial_truncated_internode_diameter"
@@ -51,42 +68,43 @@ meaning = "Matches the authored basal trunk diameter scale."
 [[parameters]]
 id = "axis.topology.maximum_branching_order_nature_zero"
 fpa_record = "rtmaxbrazero"
-value = "PA1=1, PA2=1, PA3=0"
+value = "PA1=1, PA2=2, PA3=2, PA4=2"
 unit = "branching order"
-evidence_class = "authored"
-meaning = "Keeps the first version to trunk plus primary plagiotropic branches."
+evidence_class = "implementation-derived"
+meaning = "Allows nature-0 PA2 primaries from the trunk and PA3 secondaries from PA2 primaries while preventing third-order nature-0 branching."
 
 [[parameters]]
 id = "axis.topology.maximum_reiteration_order"
 fpa_record = "rtmaxreiteration"
-value = "2"
+value = "3"
 unit = "reiteration order"
 evidence_class = "implementation-derived"
-meaning = "Permits PA2 immediate axes and their PA3 leaves under the legacy reiteration classifier."
+meaning = "Permits the dedicated PA4 leaf axes under the legacy reiteration classifier after PA3 secondary axes."
 
 [[parameters]]
 id = "axis.topology.maximum_immediate_branching_order"
 fpa_record = "rtmaxanticipe"
-value = "PA1=2, PA2=1, PA3=0"
+value = "PA1=2, PA2=1, PA3=2, PA4=0"
 unit = "branching order"
-evidence_class = "authored"
-meaning = "Allows immediate primary branches and immediate leaves only."
+evidence_class = "implementation-derived"
+meaning = "Allows immediate primaries and leaves on PA1-PA3; secondary nature-0 axes use the delayed pathway instead."
 
 [[parameters]]
 id = "axis.topology.maximum_growth_unit_count"
 fpa_record = "rtagelim"
-value = "PA1=1, PA2=4, PA3=1"
+value = "PA1=1, PA2=8, PA3=2, PA4=1"
 unit = "growth unit per axis"
-evidence_class = "authored"
-meaning = "Allows older PA2 primaries to accumulate more growth units than younger primaries while PA1 and PA3 remain single-growth-unit axes."
+evidence_class = "tuned"
+meaning = "Lets older PA2 primaries accumulate enough three-metamer growth units to follow the measured positional relationship and gives PA3 secondaries at most two units."
+source_ids = ["perez_molina_2018"]
 
 [[parameters]]
 id = "axis.topology.maximum_axis_physiological_age"
 fpa_record = "rtmaxetap"
-value = "3"
+value = "4"
 unit = "physiological-age class"
 evidence_class = "derived"
-meaning = "PA1 trunk, PA2 primary branches, and PA3 simple leaf axes."
+meaning = "PA1 trunk, PA2 primary branches, PA3 secondary branches, and PA4 simple leaf axes."
 
 [[parameters]]
 id = "axis.topology.survival_probability"
@@ -107,26 +125,27 @@ meaning = "Keeps each axis in its assigned PA class during the short run."
 [[parameters]]
 id = "axis.growth.local_growth_rhythm"
 fpa_record = "rtrythme"
-value = "PA1=0.5, PA2=1.25, PA3=2"
+value = "PA1=0.3333333333333333, PA2=2.55, PA3=2.8, PA4=100"
 unit = "relative developmental rate"
-evidence_class = "authored"
-meaning = "Spreads trunk metamer emission across the internal horizon, lets primary-axis age produce different realized growth-unit counts, and develops one-organ leaf axes soon after their bearer metamers without assigning calendar time."
+evidence_class = "tuned"
+meaning = "Spreads 24 trunk metamers across the final horizon, reproduces the measured primary metamer-position gradient through growth-unit count, develops finite secondary axes, and instantiates each one-organ leaf axis effectively immediately; leaf expansion is handled separately."
+source_ids = ["perez_molina_2018"]
 
 [[parameters]]
 id = "axis.growth.maximum_test_count"
 fpa_record = "rtnben"
-value = "PA1=24, PA2=4, PA3=1"
+value = "PA1=24, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Keeps four comparable internode tests in each PA2 growth unit; total primary length emerges from the number of growth units completed."
+meaning = "Keeps at most three comparable metamers in PA2 and PA3 growth units; branch length emerges from the number of growth units completed, not from increasing growth-unit size."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_test_count"
 fpa_record = "rtprefn1"
-value = "PA1=24, PA2=4, PA3=1"
+value = "PA1=24, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Realizes four preformed internode tests per PA2 growth unit and one simple organ on each PA3 leaf axis."
+meaning = "Realizes three preformed metamers per woody lateral growth unit and one simple organ on each PA4 leaf axis."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_elongation_probability"
@@ -147,44 +166,44 @@ meaning = "Excludes additional growth cycles from version 1."
 [[parameters]]
 id = "axis.geometry.insertion_type"
 fpa_record = "rgtypins"
-value = "PA1=1, PA2=2, PA3=2"
+value = "PA1=1, PA2=2, PA3=2, PA4=2"
 unit = "legacy insertion mode"
 evidence_class = "implementation-derived"
-meaning = "Uses normal mode 1 for the trunk and the validated true-plagiotropic mode 2 for branches and leaf midribs; the example adapter then applies only the blade roll."
+meaning = "Uses normal mode 1 for the trunk and true-plagiotropic mode 2 for primary branches, secondary branches, and leaf midribs; the example adapter then applies only the blade roll."
 
 [[parameters]]
 id = "axis.geometry.initial_organ_insertion_angle"
 fpa_record = "anginsinit"
-value = "PA1=0, PA2=75, PA3=55"
+value = "PA1=0, PA2=75, PA3=45, PA4=55"
 unit = "degree in FPA, radian at runtime"
-evidence_class = "observed-range plus authored"
-meaning = "Makes PA2 axes near-horizontal and gives leaves an open crown orientation."
+evidence_class = "observed-specimen plus authored"
+meaning = "Uses the shipped Rubi specimen's primary-branch angle range, an authored secondary angle, and an open leaf orientation."
 source_ids = ["coffee_3d_2010", "coffee_3d_2016"]
 
 [[parameters]]
 id = "axis.geometry.conicity"
 fpa_record = "rgconicite"
-value = "PA1=0.18, PA2=0.12, PA3=0"
+value = "PA1=0.18, PA2=0.12, PA3=0.10, PA4=0"
 unit = "ratio"
 evidence_class = "authored"
-meaning = "Adds readable woody taper; ignored visually for reference-mesh leaves."
+meaning = "Adds readable woody taper to PA1-PA3; ignored visually for reference-mesh PA4 leaves."
 
 [[parameters]]
 id = "axis.geometry.initial_organ_length"
 fpa_record = "lnginit"
-value = "PA1=5, PA2=3.3, PA3=13"
+value = "PA1=5, PA2=3.3, PA3=2.2, PA4=13"
 unit = "cm"
-evidence_class = "observed-range plus tuned"
-meaning = "Five-centimetre trunk metamers, observed-range primary internodes, and a 12 cm blade plus 1 cm petiole."
-source_ids = ["internode_biometry_2016", "kew", "wfo"]
+evidence_class = "observed-specimen plus authored"
+meaning = "Five-centimetre trunk metamers, the shipped Rubi specimen's mean primary internode scale, an authored secondary internode, and a 12 cm blade plus 1 cm petiole."
+source_ids = ["plantgeom_rubi_specimen", "kew", "wfo"]
 
 [[parameters]]
 id = "axis.geometry.initial_organ_diameter"
 fpa_record = "diaminit"
-value = "PA1=0.9, PA2=0.45, PA3=5"
+value = "PA1=0.9, PA2=0.45, PA3=0.28, PA4=5"
 unit = "cm"
 evidence_class = "authored plus observed-range"
-meaning = "PA3 width is interpreted as leaf blade width; the example overrides leaf curvature depth separately."
+meaning = "PA1-PA3 values are woody diameters; PA4 width is interpreted as leaf blade width and the example overrides curvature depth separately."
 source_ids = ["kew", "wfo"]
 
 [[parameters]]
@@ -226,11 +245,11 @@ meaning = "AMAPSim samples and stores small orientation offsets; the geometry ad
 [[parameters]]
 id = "lateral.primary_branches"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=0, slots=2, probability=0.96, ranks=7:22, pair phase=180 degrees, step=90 degrees"
+value = "nature=0, PA1 slots=2, probability=0.88, trunk ranks=7:22, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
-evidence_class = "observed plus derived"
-meaning = "Continues PA2 primary initiation above the juvenile transition while allowing AMAPSim to realize occasional single or missing branches."
-source_ids = ["coffee_3d_2016", "prosea"]
+evidence_class = "observed plus tuned"
+meaning = "Creates sylleptic PA2 primary pairs while matching the Rubi irrigated S3 primary-axis count across the fixed ensemble."
+source_ids = ["perez_molina_2018", "coffee_3d_2016"]
 
 [[parameters]]
 id = "lateral.primary_branch_initialization"
@@ -241,21 +260,46 @@ evidence_class = "implementation-derived"
 meaning = "Realizes a primary branch at every eligible slot without activating delayed or traumatic pathways."
 
 [[parameters]]
+id = "lateral.primary_metamer_position_relationship"
+value = "mu(x)=-1+1.2x-0.01x^2; x=number of main-stem metamers above the insertion node; R2=0.94"
+unit = "metamers"
+evidence_class = "observed"
+meaning = "The final-horizon primary branch profile is generated by a constant three-metamers-per-growth-unit law and age-dependent growth-unit count, then checked against this measured relationship."
+source_ids = ["perez_molina_2018"]
+
+[[parameters]]
+id = "lateral.secondary_branches"
+fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rcpbinitret1"]
+value = "nature=0, PA2 slots=1, probability=0.125, positions=2:3 within completed primary growth units, delayed-state-1 initialization"
+unit = "mixed; see value"
+evidence_class = "observed pathway plus tuned frequency"
+meaning = "Creates proleptic PA3 secondary branches only after a primary growth unit completes; the ensemble frequency and total secondary metamers target Rubi irrigated S3 means."
+source_ids = ["perez_molina_2018"]
+
+[[parameters]]
 id = "lateral.leaves"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:24, PA2 ranks=1:12, pair phase=180 degrees, step=90 degrees"
+value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:24, PA2 and PA3 positions=1:3 per growth unit, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
-evidence_class = "observed plus authored"
-meaning = "Creates nearly complete opposite-decussate leaf pairs on trunk and primary branches."
-source_ids = ["coffee_3d_2013", "coffee_3d_2016", "prosea"]
+evidence_class = "observed plus tuned"
+meaning = "Creates nearly complete opposite-decussate leaf pairs on trunk, primary branches, and secondary branches."
+source_ids = ["perez_molina_2018", "coffee_3d_2013", "coffee_3d_2016"]
 
 [[parameters]]
 id = "lateral.leaf_initialization"
 fpa_records = ["rcsautramiant", "rcpbinitant", "rcpb_nbant"]
-value = "absolute PA3, initially branched, branched-state probability=1"
+value = "absolute PA4, initially branched, branched-state probability=1"
 unit = "legacy branching-state parameters"
 evidence_class = "implementation-derived"
 meaning = "Routes every realized leaf through AMAPSim's one-organ nature-2 path."
+
+[[parameters]]
+id = "example.rubi_leaf_area_allometry"
+value = "LA=0.4616*l+0.3067*l^2; R2=0.994"
+unit = "LA in cm2; blade length l in cm"
+evidence_class = "observed"
+meaning = "Estimates leaf area from each realized, maturity-scaled blade length for comparison with the S3 total leaf-area target."
+source_ids = ["perez_molina_2018"]
 
 [[parameters]]
 id = "example.leaf_maturity"
@@ -270,7 +314,7 @@ id = "example.leaf_curvature_depth"
 value = "0.35"
 unit = "cm"
 evidence_class = "authored visual rule"
-meaning = "Overrides PA3 Thickness so normalized mesh curvature is not confused with blade width."
+meaning = "Overrides PA4 Thickness so normalized mesh curvature is not confused with blade width."
 
 [neutralization]
 meaning = "The following families are deliberately disabled or held constant for the short vegetative example."
@@ -281,7 +325,6 @@ families = [
   "nondifferentiation transitions",
   "sympody",
   "geometric randomness",
-  "delayed branching",
   "cycle-delayed branching",
   "traumatic branching",
   "mortality and progressive pruning",
@@ -332,6 +375,17 @@ accessed = "2026-08-17"
 citation = "Rakocevic and Matsunaga (2018), Variations in leaf growth parameters within the tree structure of adult Coffea arabica"
 url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6025198/"
 accessed = "2026-08-17"
+
+[sources.perez_molina_2018]
+citation = "Pérez-Molina (2018), Impacts of drought on coffee: integrating physiological and morphological processes from the leaf to the whole-plant scale, doctoral thesis, Universidade Federal de Viçosa"
+url = "https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content"
+accessed = "2026-08-18"
+
+[sources.plantgeom_rubi_specimen]
+citation = "PlantGeom shipped coffee.mtg specimen P6_Ru_ii_L2P02; Rubi, irrigated, structurally closest to thesis stage S6"
+path = "../../../../../PlantGeom/test/files/coffee.mtg"
+accessed = "2026-08-18"
+meaning = "One reconstructed specimen used only for geometric scale and empirical angle inspection, not as a population calibration distribution."
 
 [sources.helios]
 citation = "Bailey Laboratory, Helios Plant Architecture Model Plugin documentation"

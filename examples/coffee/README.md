@@ -1,16 +1,26 @@
-# Young coffee architecture
+# Rubi coffee architecture
 
-This standalone example grows a young *Coffea arabica* plant from a complete
-AMAPSim version-2 parameter file. The model is a research-backed teaching
-example of a simplified Roux architectural programme; it is not a calibrated
-cultivar, phenology, or yield model.
+This standalone example grows a *Coffea arabica* cv. Rubi plant from a complete
+AMAPSim version-2 parameter file. Its final structural target is the irrigated
+S3 treatment measured by Pérez-Molina (2018): 352 days after planting in the
+experiment, with reported population means for trunk, primary and secondary
+branch metamers, leaves, and leaf area. AMAPSim horizon 3 is tuned to those
+structural summaries but is not asserted to equal 352 days.
 
 The generated topology contains an orthotropic PA1 trunk, opposite pairs of
-immediate PA2 primary branches, and immediate nature-2 leaf axes. AMAPSim
-decides when and where every organ occurs. During geometry reconstruction,
-woody internodes use PlantGeom tubes while every leaf instances the same
-normalized reference mesh. Leaves differ only by translation, rotation, and
-scale; the mesh is not tessellated separately for each leaf.
+immediate PA2 primary branches, proleptic PA3 secondary branches, and immediate
+nature-2 PA4 leaf axes. Basal primaries are longer because they complete more
+three-metamer growth units, not because their growth units or internodes are
+longer. AMAPSim decides when and where every organ occurs. During geometry
+reconstruction, woody internodes use PlantGeom tubes while every leaf instances
+the same normalized reference mesh. Leaves differ only by translation,
+rotation, and scale; the mesh is not tessellated separately for each leaf.
+
+The primary metamer profile follows the measured irrigated-Rubi relationship
+`mu(x) = -1 + 1.2x - 0.01x^2`, where `x` is the number of main-stem metamers
+above the insertion node. The 20-seed ensemble is checked against the S3 means
+and standard errors. The thesis SE values are validation uncertainty, not
+biological standard deviations supplied to a distribution.
 
 ## Run it
 
@@ -22,10 +32,10 @@ include("run.jl")
 main()
 ```
 
-The full run generates original SVG projections for the three documented developmental stages, validates
-the final topology and geometry, checks reconstruction idempotence, evaluates
-the 20 fixed seeds `2026:2045`, exports MTG and OPF plants, and renders the
-reviewed views.
+The full run generates original SVG projections for the three documented
+developmental stages, validates the final topology and geometry, checks
+reconstruction idempotence, evaluates the 20 fixed seeds `2026:2045`, exports
+MTG and OPF plants, and renders the reviewed views.
 
 For a quicker check with three ensemble seeds and no rendering:
 
@@ -56,10 +66,28 @@ explicit `output_dir` to preserve several runs independently.
   reference mesh once. Its petiole attaches at the origin, the midrib follows
   `+x`, blade width follows `y`, and the upper surface faces `+z`.
 - `run.jl` fixes the canonical seed, the 20-seed ensemble, acceptance checks,
-  exports, and artifact hashes.
+  thesis targets, AMAPSim-owned variability, exports, and artifact hashes.
 - `Project.toml` and `Manifest.toml` define the example environment using the
   sibling development checkouts recorded in the source table.
 
 Lengths at the AMAPSim and PlantGeom boundary are centimetres. The integer
 developmental stages are abstract AMAPSim horizons and have no calendar-time
-interpretation in this example.
+interpretation in this example. The driver contains no direct `rand` call:
+botanical-event variability is handled by AMAPSim's branching kernels, while
+leaf traits use `AMAPSim.AttributeDistribution` with ordinary
+Distributions.jl objects and named streams.
+
+The source thesis is [Pérez-Molina (2018), *Impacts of drought on
+coffee*](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content).
+
+To substitute another statistical law, pass distributions through the helper
+and keep sampling inside AMAPSim:
+
+```julia
+using Distributions: LogNormal
+
+traits = coffee_leaf_trait_distributions(
+    mature_length_scale=LogNormal(-0.002, 0.06),
+)
+snapshot = grow_coffee(; leaf_trait_distributions=traits)
+```

@@ -17,19 +17,28 @@ successive pairs at right angles. These traits and the use of metamers in 3-D
 coffee reconstruction are described by
 [Matsunaga et al. (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5138180/).
 
-The example retains five observations:
+The quantitative target comes from
+[Pérez-Molina's 2018 doctoral thesis](https://locus.ufv.br/server/api/core/bitstreams/be1cdf4c-2e3c-433c-9aae-e91ee0bbc71c/content).
+For irrigated Rubi plants at sampling stage S3 (352 days after planting,
+`n = 10`), the reported means were 22.8 main-stem metamers, 27.8 primary axes
+with 242.4 metamers, 16.7 secondary axes with 53.8 metamers, 638 leaves, and
+`1.56 m²` of leaf area. Parenthesized uncertainties in the source table are
+standard errors; they are validation uncertainty, not biological standard
+deviations for stochastic sampling.
+
+The example retains six observations:
 
 - one continuously growing orthotropic trunk;
 - opposite pairs of immediate plagiotropic primary branches;
-- a `90°` sequence between successive pairs; and
+- a `90°` sequence between successive pairs;
+- sparse proleptic secondary branches on lignified primary metamers;
 - simple opposite leaves represented as one-organ immediate axes; and
 - an ontogenetic primary-branch gradient: older basal axes have completed more
   growth units than younger apical axes.
 
-The first side-shoot candidate is trunk rank 7, the midpoint of the reported
-juvenile range used in the
-[PROSEA coffee account](https://prosea.prota4u.org/view.aspx?id=91). Branch
-inclination remains within the coffee reconstruction envelope described by
+The first side-shoot candidate at trunk rank 7 is a transparent tuned boundary,
+not a measurement extracted from the thesis. Branch inclination remains within
+the coffee reconstruction envelope described by
 [Rakocevic and Androcioli-Filho (2010)](https://coffeescience.ufla.br/index.php/Coffeescience/article/download/117/pdf/1339).
 
 Mature coffee leaves are elliptic to elliptic-oblong and acuminate. The
@@ -45,19 +54,21 @@ treated as a universal coffee constant.
 | Observation | AMAPSim field or structure | Example value | Evidence class |
 |---|---|---:|---|
 | orthotropic main axis | initial PA and PA1 insertion | PA1, `0°` | derived |
-| repeatable primary growth | maximum growth units and tests by PA | PA2: up to `4` growth units, `4` tests each | authored + tuned |
-| opposite primary branches | nature-0 lateral count, probability, and phase | 2 slots, `0.96`, `180°` | observed + authored + derived |
-| first primary tier | branch production start | rank `7` | derived |
+| repeatable primary growth | maximum growth units and tests by PA | PA2: up to `8` growth units, `3` metamers each | tuned to measured curve |
+| opposite primary branches | nature-0 lateral count, probability, and phase | 2 slots, `0.88`, `180°` | observed + tuned |
+| primary metamer gradient | PA1/PA2 rhythms plus finite horizon | `mu(x)=-1+1.2x-0.01x²` | observed relationship |
+| first primary tier | branch production start | rank `7` | tuned |
 | last eligible primary tier | branch production end | rank `22` | authored |
 | successive tiers | lateral phyllotaxy | `90°` | observed |
-| simple leaf organ | nature-2 lateral path | PA3, one test | implementation-derived |
+| proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.125`, positions 2–3 per completed unit | observed pathway + tuned frequency |
+| simple leaf organ | nature-2 lateral path | PA4, one test | implementation-derived |
 | opposite foliage | leaf count and phase | 2 slots, `180°` | observed + derived |
 | incomplete foliage | leaf realization probability | `0.98` | authored |
 
 ![Principal finite targets by physiological age](coffee-assets/coffee-parameter-curves.svg)
 
-PA3's configured `13 cm` is the complete one-organ leaf length: a `12 cm`
-blade plus a `1 cm` petiole region inside the shared mesh. PA3's configured
+PA4's configured `13 cm` is the complete one-organ leaf length: a `12 cm`
+blade plus a `1 cm` petiole region inside the shared mesh. PA4's configured
 width is interpreted as blade width rather than woody diameter.
 
 ## Evidence classes
@@ -71,17 +82,19 @@ roles:
 - `implementation-derived`: required by the version-2 state-machine mapping;
 - `tuned`: selected against the declared structural and visual envelope.
 
-No entry is classified as `calibrated`. Leaf expansion in particular is an
-example-owned maturity scale, because expansion and retention depend on crown
-position and environment; see
+No entry is classified as a calendar-time or physiological calibration. The S3
+means constrain structure, while leaf expansion remains an example-owned
+maturity scale because expansion and retention depend on crown position and
+environment; see
 [Rakocevic and Matsunaga (2018)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6025198/).
 
-The `3.3 cm` PA2 internode target is shared across primary growth units. Basal
-branches become longer because they are born earlier and complete more growth
-units before the requested horizon—not because their growth units or
-internodes are stretched. In the canonical realization, basal primaries have
-three growth units and twelve developed internodes, while the youngest apical
-primaries have two initiated growth units and five developed internodes.
+The `3.3 cm` PA2 internode target and at-most-three-metamers-per-unit law are shared
+across primary growth units. Basal branches become longer because they are born
+earlier and complete more growth units before the requested horizon—not because
+their growth units or internodes are stretched. In the canonical realization,
+basal primaries have six growth units and 16 metamers, while the youngest
+apical primary has one growth unit and one metamer. Against the thesis equation,
+the per-axis metamer profile has an RMSE of about `0.82` metamer.
 
 ## Complete positional file, named ledger
 
@@ -103,15 +116,16 @@ survive this round trip.
 
 ## Neutralized processes and scope
 
-The file populates every version-2 record, but deliberately neutralizes
+The file populates every version-2 record, but deliberately neutralizes axis
 dormancy, neoformation, polycyclism within growth units, nondifferentiation,
-sympody, delayed and traumatic branching, pruning, and mortality. These are
-not hidden defaults: the sidecar lists the neutral families and why they are
+sympody, cycle-delayed and traumatic branching, pruning, and mortality. Normal
+delayed type-1 branching remains active for proleptic PA3 axes. These are not
+hidden defaults: the sidecar lists the neutral families and why they are
 outside the short vegetative lesson.
 
-The first version also omits secondary plagiotropic branching, flowers,
-berries, pruning, resource limitation, and yield. Adding any of them should be
-a new model layer, not an unlabelled visual tweak.
+The example still omits tertiary plagiotropic branching, flowers, berries,
+pruning, resource limitation, and yield. Adding any of them should be a new
+model layer, not an unlabelled visual tweak.
 
 ## Controlled variants
 
@@ -122,9 +136,10 @@ then update the copied provenance ledger with the reason for each change.
 |---|---|---|
 | primary-branch probability | frequency of complete, single, or absent pairs | two eligible slots and correct pair identity |
 | PA2 insertion angle | more upright or flatter crown | AMAPSim angle convention and branch attachment |
-| PA2 growth-unit rhythm or limit | number of completed units and crown taper | invariant PA2 internode-length law |
+| PA2 growth-unit rhythm or limit | number of completed units and crown taper | invariant three-metamers-per-unit and internode-length laws |
 | PA2 internode length | length contributed by each metamer | published range or explicit authored status |
-| PA3 length and width | leaf size and total area | shared reference-mesh identity |
+| PA3 delayed probability or rhythm | secondary-axis count and metamer total | proleptic pathway and PA2 bearer identity |
+| PA4 length and width distributions | leaf size and total area | AMAPSim attribute realization and shared reference-mesh identity |
 
 Changing these values changes the realized plant while leaving the same
 observation-to-parameter workflow. It does not convert the example into a

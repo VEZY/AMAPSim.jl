@@ -14,18 +14,18 @@
   <g transform="translate(25 65)">
     <rect width="165" height="190" rx="15" class="box"/>
     <text x="82.5" y="34" text-anchor="middle" class="head">Observation</text>
-    <text x="18" y="72" class="body">Roux programme</text>
-    <text x="18" y="99" class="body">paired organs</text>
-    <text x="18" y="126" class="body">axis dimorphism</text>
-    <text x="18" y="153" class="body">leaf dimensions</text>
+    <text x="18" y="72" class="body">Rubi S3 means</text>
+    <text x="18" y="99" class="body">metamer curve</text>
+    <text x="18" y="126" class="body">proleptic B2</text>
+    <text x="18" y="153" class="body">leaf allometry</text>
   </g>
   <path d="M195 160H220" class="arrow"/>
   <g transform="translate(225 65)">
     <rect width="165" height="190" rx="15" class="box"/>
     <text x="82.5" y="34" text-anchor="middle" class="head">Version-2 FPA</text>
     <text x="18" y="72" class="body">PA curves</text>
-    <text x="18" y="99" class="body">growth limits</text>
-    <text x="18" y="126" class="body">lateral rules</text>
+    <text x="18" y="99" class="body">3-metamer units</text>
+    <text x="18" y="126" class="body">3 lateral rules</text>
     <text x="18" y="153" class="body">neutral families</text>
   </g>
   <path d="M395 160H420" class="arrow"/>
@@ -33,7 +33,7 @@
     <rect width="165" height="190" rx="15" class="box"/>
     <text x="82.5" y="34" text-anchor="middle" class="head">AMAPSim events</text>
     <text x="18" y="72" class="body">buds and tests</text>
-    <text x="18" y="99" class="body">branch slots</text>
+    <text x="18" y="99" class="body">immediate + delayed</text>
     <text x="18" y="126" class="body">sampled traits</text>
     <text x="18" y="153" class="body">birth times</text>
   </g>
@@ -61,7 +61,7 @@
     <text x="55" y="34" text-anchor="middle" class="head">Validate</text>
     <text x="14" y="72" class="body">topology</text>
     <text x="14" y="99" class="body">geometry</text>
-    <text x="14" y="126" class="body">20 seeds</text>
+    <text x="14" y="126" class="body">S3 ensemble</text>
     <text x="14" y="153" class="body">exports</text>
   </g>
 </svg>

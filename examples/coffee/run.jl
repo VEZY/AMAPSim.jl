@@ -22,23 +22,30 @@ const FINAL_HORIZON = last(DEVELOPMENTAL_HORIZONS)
 const ENSEMBLE_SEEDS = collect(CANONICAL_SEED:(CANONICAL_SEED + 19))
 const LEAF_EXPANSION_HORIZON = 1.0
 
-function _load_csv()
-    Base.find_package("CSV") === nothing && error(
-        "CSV is required to write the example outputs; use examples/coffee/Project.toml.",
-    )
-    @eval import CSV
-    return nothing
-end
-
-function _load_render_backend()
-    Base.find_package("CairoMakie") === nothing && error(
-        "CairoMakie is required to render the example; use examples/coffee/Project.toml.",
-    )
-    @eval using CairoMakie
-    return nothing
-end
-
 _attributes(node) = MultiScaleTreeGraph.node_attributes(node)
+
+function _csv_cell(value)
+    ismissing(value) && return ""
+    text = string(value)
+    if occursin(',', text) || occursin('"', text) || occursin('\n', text)
+        escaped = replace(text, "\"" => "\"\"")
+        return "\"" * escaped * "\""
+    end
+    return text
+end
+
+function write_csv(path, table)
+    rows = Tables.rowtable(table)
+    isempty(rows) && error("Cannot infer CSV columns from an empty table.")
+    names = propertynames(first(rows))
+    open(path, "w") do io
+        write(io, join(string.(names), ','), '\n')
+        for row in rows
+            write(io, join((_csv_cell(getproperty(row, name)) for name in names), ','), '\n')
+        end
+    end
+    return path
+end
 
 function _owning_axis(node)
     current = MultiScaleTreeGraph.parent(node)
@@ -103,6 +110,50 @@ function apply_leaf_dimensions!(result, horizon::Real)
     return result
 end
 
+function orient_leaf_laminae!(result)
+    world_up = [0.0, 0.0, 1.0]
+    for axis in _leaf_axes(result), leaf in _axis_internodes(axis)
+        geometry = leaf[:geometry]
+        geometry isa PlantGeom.Geometry ||
+            error("Leaf dorsiventral orientation requires reference-mesh geometry.")
+        transformation = geometry.transformation
+        linear = Matrix{Float64}(transformation.linear)
+        scales = [norm(linear[:, index]) for index in 1:3]
+        all(>(0.0), scales) || error("Leaf transformation scales must be positive.")
+
+        midrib = linear[:, 1] / scales[1]
+        normal = world_up - dot(world_up, midrib) * midrib
+        if norm(normal) <= 1.0e-10
+            normal = linear[:, 3] / scales[3]
+        else
+            normal /= norm(normal)
+        end
+        secondary = cross(normal, midrib)
+        secondary /= norm(secondary)
+        normal = cross(midrib, secondary)
+        normal /= norm(normal)
+        normal[3] < 0 && (secondary .*= -1; normal .*= -1)
+
+        oriented_linear = hcat(
+            midrib * scales[1],
+            secondary * scales[2],
+            normal * scales[3],
+        )
+        oriented_transformation = typeof(transformation)(
+            oriented_linear,
+            transformation.translation,
+        )
+        leaf[:geometry] = typeof(geometry)(
+            geometry.ref_mesh,
+            oriented_transformation,
+            geometry.dUp,
+            geometry.dDwn,
+        )
+        leaf[:DorsiventralRollApplied] = true
+    end
+    return result
+end
+
 function grow_coffee(
     horizon::Real=FINAL_HORIZON;
     seed::Integer=CANONICAL_SEED,
@@ -120,6 +171,7 @@ function grow_coffee(
             cap_ends=true,
             organ_prototypes=Dict(:Leaf => coffee_leaf_prototype()),
         )
+        orient_leaf_laminae!(result)
     end
     return (; horizon=Float64(horizon), seed=Int(seed), parameters, result)
 end
@@ -150,6 +202,17 @@ function architecture_metrics(snapshot)
         total_axis_count=length(_axes(result)),
         developed_internode_count=length(_developed_internodes(result.topology.scene)),
     )
+end
+
+_angle_distance(a, b) = abs(mod(Float64(a) - Float64(b) + π, 2π) - π)
+
+function _group_axes_by_bearer(axes)
+    groups = Dict{Int,Vector{Any}}()
+    for axis in axes
+        bearer = Int(get(_attributes(axis), :BearerInternodeID, 0))
+        push!(get!(groups, bearer, Any[]), axis)
+    end
+    return groups
 end
 
 function _mesh_area(mesh)
@@ -204,6 +267,38 @@ function validate_architecture(snapshot)
     metrics.last_primary_branch_rank == 14 || error("Primary branching must end at trunk rank 14.")
     380 <= metrics.developed_leaf_count <= 450 || error("Final leaf count left the declared envelope.")
 
+    branch_groups = _group_axes_by_bearer(_branch_axes(snapshot.result))
+    all(length(group) == 2 for group in values(branch_groups)) ||
+        error("Every eligible trunk metamer must realize both branch slots.")
+    all(values(branch_groups)) do group
+        isapprox(
+            _angle_distance(group[1][:Phyllotaxy], group[2][:Phyllotaxy]),
+            π;
+            atol=1.0e-5,
+        )
+    end || error("Primary branch pairs must retain their 180-degree phase.")
+    slot_one = sort(
+        [axis for axis in _branch_axes(snapshot.result) if axis[:WhorlSlot] == 1];
+        by=axis -> axis[:BearerAxisInternodeIndex],
+    )
+    all(zip(slot_one[1:(end - 1)], slot_one[2:end])) do (first_axis, second_axis)
+        isapprox(
+            _angle_distance(first_axis[:Phyllotaxy], second_axis[:Phyllotaxy]),
+            π / 2;
+            atol=1.0e-5,
+        )
+    end || error("Successive primary branch pairs must rotate by 90 degrees.")
+
+    leaf_groups = _group_axes_by_bearer(_leaf_axes(snapshot.result))
+    complete_leaf_pairs = filter(group -> length(group) == 2, collect(values(leaf_groups)))
+    all(complete_leaf_pairs) do group
+        isapprox(
+            _angle_distance(group[1][:Phyllotaxy], group[2][:Phyllotaxy]),
+            π;
+            atol=1.0e-5,
+        )
+    end || error("Complete leaf pairs must retain their 180-degree phase.")
+
     all(_leaf_axes(snapshot.result)) do axis
         isempty(filter(MultiScaleTreeGraph.traverse(axis, identity)) do node
             node !== axis && MultiScaleTreeGraph.symbol(node) == :Axis
@@ -237,6 +332,13 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
         error("Every leaf must use reference-mesh geometry.")
     all(leaf -> leaf[:geometry].ref_mesh === COFFEE_LEAF_PROTOTYPE.ref_mesh, leaves) ||
         error("All leaves must share the canonical reference mesh.")
+    all(leaf -> get(_attributes(leaf), :DorsiventralRollApplied, false), leaves) ||
+        error("Every leaf must receive the example's dorsiventral blade roll.")
+    all(leaves) do leaf
+        linear = leaf[:geometry].transformation.linear
+        normal = linear[:, 3] / norm(linear[:, 3])
+        normal[3] >= -1.0e-10
+    end || error("Leaf upper surfaces must face the non-negative world-Z hemisphere.")
     all(leaf -> 4.5 <= leaf[:Length] <= COFFEE_LEAF_TOTAL_LENGTH_CM, leaves) ||
         error("Leaf lengths left the configured maturity envelope.")
     all(leaf -> 2.5 <= leaf[:Width] <= COFFEE_LEAF_WIDTH_CM, leaves) ||
@@ -270,6 +372,7 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
             cap_ends=true,
             organ_prototypes=Dict(:Leaf => coffee_leaf_prototype()),
         )
+        orient_leaf_laminae!(snapshot.result)
         for node in nodes
             after = PlantGeom.transformation_matrix4(node[:geometry].transformation)
             before[MultiScaleTreeGraph.node_id(node)] ≈ after ||
@@ -312,13 +415,117 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
     return rows
 end
 
-function render_snapshot(snapshot, path; azimuth=0.78, elevation=0.38)
-    _load_render_backend()
-    figure, axis, _ = visualize(snapshot.result; reconstruct_geometry=false)
-    axis.azimuth[] = azimuth
-    axis.elevation[] = elevation
-    axis.title = "Coffee architecture - developmental horizon $(snapshot.horizon)"
-    CairoMakie.save(path, figure; px_per_unit=2)
+function _transformed_point(geometry, point)
+    matrix = PlantGeom.transformation_matrix4(geometry.transformation)
+    transformed = matrix * [point[1], point[2], point[3], 1.0]
+    return (transformed[1], transformed[2], transformed[3])
+end
+
+function _projection_basis(azimuth, elevation)
+    right = (cos(azimuth), sin(azimuth), 0.0)
+    view = (
+        -sin(azimuth) * cos(elevation),
+        cos(azimuth) * cos(elevation),
+        sin(elevation),
+    )
+    up = (
+        right[2] * view[3] - right[3] * view[2],
+        right[3] * view[1] - right[1] * view[3],
+        right[1] * view[2] - right[2] * view[1],
+    )
+    return right, up, view
+end
+
+_dot3(a, b) = a[1] * b[1] + a[2] * b[2] + a[3] * b[3]
+
+function _leaf_outline_coordinates(ref_mesh)
+    coordinates = PlantGeom.GeometryBasics.coordinates(ref_mesh.mesh)
+    column_count = 11
+    length(coordinates) % column_count == 0 ||
+        error("The coffee reference mesh grid changed; update the SVG outline sampler.")
+    lower = coordinates[1:column_count:end]
+    upper = coordinates[column_count:column_count:end]
+    return vcat(lower[1:2:end], reverse(upper[1:2:end]))
+end
+
+function render_snapshot(
+    snapshot,
+    path;
+    azimuth=0.78,
+    elevation=0.38,
+    width::Integer=820,
+    height::Integer=900,
+)
+    endswith(lowercase(path), ".svg") ||
+        throw(ArgumentError("the dependency-free coffee renderer writes SVG files"))
+    right, up, view = _projection_basis(azimuth, elevation)
+    leaf_outline = _leaf_outline_coordinates(COFFEE_LEAF_PROTOTYPE.ref_mesh)
+    geometry_rows = Dict(row.internode_id => row for row in geometry_table(snapshot.result))
+    shapes = NamedTuple[]
+
+    for node in _developed_internodes(snapshot.result.topology.scene)
+        geometry = node[:geometry]
+        kind = get(_attributes(node), :OrganKind, :wood)
+        if kind == :leaf
+            world = [_transformed_point(geometry, point) for point in leaf_outline]
+            projected = [(_dot3(point, right), _dot3(point, up)) for point in world]
+            depth = sum(_dot3(point, view) for point in world) / length(world)
+            push!(shapes, (; kind=:leaf, projected, depth, model_width=0.0))
+        else
+            row = geometry_rows[MultiScaleTreeGraph.node_id(node)]
+            world = [
+                (row.base_x, row.base_y, row.base_z),
+                (row.tip_x, row.tip_y, row.tip_z),
+            ]
+            projected = [(_dot3(point, right), _dot3(point, up)) for point in world]
+            depth = sum(_dot3(point, view) for point in world) / length(world)
+            model_width = Float64(row.top_width)
+            push!(shapes, (; kind=:wood, projected, depth, model_width))
+        end
+    end
+    isempty(shapes) && error("Cannot render an empty plant.")
+
+    all_points = reduce(vcat, getfield.(shapes, :projected))
+    umin, umax = extrema(first.(all_points))
+    vmin, vmax = extrema(last.(all_points))
+    margin = 32.0
+    title_height = 34.0
+    scale = min(
+        (width - 2margin) / max(umax - umin, eps()),
+        (height - 2margin - title_height) / max(vmax - vmin, eps()),
+    )
+    screen(point) = (
+        margin + (point[1] - umin) * scale,
+        height - margin - (point[2] - vmin) * scale,
+    )
+    number(value) = string(round(value; digits=2))
+
+    mkpath(dirname(path))
+    open(path, "w") do io
+        write(io, """<svg xmlns="http://www.w3.org/2000/svg" width="$width" height="$height" viewBox="0 0 $width $height" role="img" aria-labelledby="title description">
+<title id="title">AMAPSim coffee plant at developmental horizon $(snapshot.horizon)</title>
+<desc id="description">Original vector projection generated from the realized PlantGeom transforms for seed $(snapshot.seed).</desc>
+<metadata>generator=examples/coffee/run.jl; seed=$(snapshot.seed); horizon=$(snapshot.horizon); units=cm</metadata>
+<rect width="100%" height="100%" fill="#f7f5ed"/>
+<text x="$(width / 2)" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#263126">Developmental horizon $(snapshot.horizon)</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+""")
+        for shape in sort(shapes; by=shape -> shape.depth)
+            points = screen.(shape.projected)
+            if shape.kind == :leaf
+                coordinates = join(
+                    ("$(number(point[1])),$(number(point[2]))" for point in points),
+                    " ",
+                )
+                write(io, "<polygon points=\"$coordinates\" fill=\"#2f7d45\" fill-opacity=\"0.82\" stroke=\"#205b32\" stroke-width=\"0.45\"/>\n")
+            else
+                start, stop = points
+                line_width = clamp(shape.model_width * scale * 0.55, 0.65, 7.0)
+                write(io, "<line x1=\"$(number(start[1]))\" y1=\"$(number(start[2]))\" x2=\"$(number(stop[1]))\" y2=\"$(number(stop[2]))\" stroke=\"#735139\" stroke-width=\"$(number(line_width))\"/>\n")
+            end
+        end
+        write(io, "</g>\n</svg>\n")
+    end
     return path
 end
 
@@ -369,7 +576,6 @@ function main(;
     render::Bool=!smoke,
     output_dir::AbstractString=DEFAULT_OUTPUT_DIR,
 )
-    _load_csv()
     mkpath(output_dir)
     horizons = smoke ? (DEVELOPMENTAL_HORIZONS[2], FINAL_HORIZON) : DEVELOPMENTAL_HORIZONS
     snapshots = [grow_coffee(horizon) for horizon in horizons]
@@ -390,11 +596,11 @@ function main(;
     mtg_path = joinpath(output_dir, "coffee-final.mtg")
     opf_path = joinpath(output_dir, "coffee-final.opf")
 
-    CSV.write(parameter_path, parameter_summary(first(snapshots).parameters))
-    CSV.write(topology_path, architecture_rows)
-    CSV.write(geometry_summary_path, geometry_rows)
-    CSV.write(geometry_table_path, geometry_table(last(snapshots).result))
-    CSV.write(ensemble_path, ensemble)
+    write_csv(parameter_path, parameter_summary(first(snapshots).parameters))
+    write_csv(topology_path, architecture_rows)
+    write_csv(geometry_summary_path, geometry_rows)
+    write_csv(geometry_table_path, geometry_table(last(snapshots).result))
+    write_csv(ensemble_path, ensemble)
     write_run_manifest(
         manifest_path,
         last(snapshots).result;
@@ -412,7 +618,7 @@ function main(;
         for snapshot in snapshots
             image_path = joinpath(
                 output_dir,
-                "coffee-horizon-$(replace(string(snapshot.horizon), '.' => '-')).png",
+                "coffee-horizon-$(Int(snapshot.horizon)).svg",
             )
             render_snapshot(snapshot, image_path)
             push!(image_paths, image_path)
@@ -423,7 +629,7 @@ function main(;
             ("top", 0.0, π / 2 - 0.03),
             ("perspective", 0.78, 0.38),
         )
-            image_path = joinpath(output_dir, "coffee-final-$name.png")
+            image_path = joinpath(output_dir, "coffee-final-$name.svg")
             render_snapshot(last(snapshots), image_path; azimuth, elevation)
             push!(image_paths, image_path)
         end

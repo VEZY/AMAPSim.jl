@@ -51,6 +51,7 @@
         leaf -> leaf[:geometry].ref_mesh === COFFEE_LEAF_PROTOTYPE.ref_mesh,
         leaf_nodes,
     )
+    @test all(leaf -> leaf[:DorsiventralRollApplied], leaf_nodes)
     @test length(PlantGeom.GeometryBasics.coordinates(
         COFFEE_LEAF_PROTOTYPE.ref_mesh.mesh,
     )) == 319

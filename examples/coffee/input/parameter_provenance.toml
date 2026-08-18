@@ -150,7 +150,7 @@ fpa_record = "rgtypins"
 value = "PA1=1, PA2=2, PA3=2"
 unit = "legacy insertion mode"
 evidence_class = "implementation-derived"
-meaning = "Uses the validated normal mode for the trunk and plagiotropic mode 2 for branches and leaves."
+meaning = "Uses normal mode 1 for the trunk and the validated true-plagiotropic mode 2 for branches and leaf midribs; the example adapter then applies only the blade roll."
 
 [[parameters]]
 id = "axis.geometry.initial_organ_insertion_angle"
@@ -198,7 +198,7 @@ meaning = "Keeps the configured mature length, insertion, and diameter values in
 [[parameters]]
 id = "lateral.primary_branches"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=0, slots=2, probability=1, ranks=7:14, step=90 degrees"
+value = "nature=0, slots=2, probability=1, ranks=7:14, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus derived"
 meaning = "Creates eight complete opposite-decussate pairs of PA2 primary branches."
@@ -215,7 +215,7 @@ meaning = "Realizes a primary branch at every eligible slot without activating d
 [[parameters]]
 id = "lateral.leaves"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:24, PA2 ranks=1:12, step=90 degrees"
+value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:24, PA2 ranks=1:12, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus authored"
 meaning = "Creates nearly complete opposite-decussate leaf pairs on trunk and primary branches."
@@ -258,6 +258,12 @@ families = [
   "traumatic branching",
   "mortality and progressive pruning",
 ]
+
+[geometry_adapter]
+leaf_roll = "After AMAPSim fixes each leaf midrib direction, project world +Z into the plane normal to that midrib and use it as the shared mesh normal."
+evidence_class = "derived visual rule"
+meaning = "Preserves AMAPSim translation and insertion while giving plagiotropic foliage a dorsiventral blade display; no leaf is remeshed."
+source_ids = ["coffee_3d_2013", "coffee_3d_2016"]
 
 [sources.coffee_3d_2010]
 citation = "Rakocevic and Androcioli-Filho (2010), Morphophysiological characteristics of Coffea arabica"

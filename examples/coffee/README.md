@@ -22,7 +22,7 @@ include("run.jl")
 main()
 ```
 
-The full run generates the three documented developmental stages, validates
+The full run generates original SVG projections for the three documented developmental stages, validates
 the final topology and geometry, checks reconstruction idempotence, evaluates
 the 20 fixed seeds `2026:2045`, exports MTG and OPF plants, and renders the
 reviewed views.

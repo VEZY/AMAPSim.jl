@@ -76,6 +76,11 @@ const pages = [
         "Branching kernels" => "48-branching-kernels.md",
         "Geometry kernels" => "49-geometry-kernels.md",
     ],
+    "Worked coffee example" => [
+        "Grow a coffee plant" => "51-coffee-example.md",
+        "Botany to parameters" => "52-coffee-parameterization.md",
+        "Growth, geometry, and validation" => "53-coffee-growth-and-geometry.md",
+    ],
     "Architecture and workflows" => [
         "Architecture topology" => "50-topology.md",
         "PlantSimEngine model" => "55-architecture-model.md",

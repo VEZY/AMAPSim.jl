@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="330" viewBox="0 0 1160 330" role="img" aria-labelledby="title description">
+  <title id="title">Coffee observation to geometry workflow</title>
+  <desc id="description">Original diagram connecting botanical observations, version-2 parameters, AMAPSim events, MTG organ identity, PlantGeom prototypes, and validation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#647064"/></marker>
+  </defs>
+  <rect width="1160" height="330" rx="22" fill="#f7f5ed"/>
+  <style>
+    .box { fill: #fff; stroke: #c8d0c6; stroke-width: 2; }
+    .head { font: 700 17px system-ui, sans-serif; fill: #263126; }
+    .body { font: 14px system-ui, sans-serif; fill: #4c594d; }
+    .arrow { stroke: #647064; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <g transform="translate(25 65)">
+    <rect width="165" height="190" rx="15" class="box"/>
+    <text x="82.5" y="34" text-anchor="middle" class="head">Observation</text>
+    <text x="18" y="72" class="body">Roux programme</text>
+    <text x="18" y="99" class="body">paired organs</text>
+    <text x="18" y="126" class="body">axis dimorphism</text>
+    <text x="18" y="153" class="body">leaf dimensions</text>
+  </g>
+  <path d="M195 160H220" class="arrow"/>
+  <g transform="translate(225 65)">
+    <rect width="165" height="190" rx="15" class="box"/>
+    <text x="82.5" y="34" text-anchor="middle" class="head">Version-2 FPA</text>
+    <text x="18" y="72" class="body">PA curves</text>
+    <text x="18" y="99" class="body">growth limits</text>
+    <text x="18" y="126" class="body">lateral rules</text>
+    <text x="18" y="153" class="body">neutral families</text>
+  </g>
+  <path d="M395 160H420" class="arrow"/>
+  <g transform="translate(425 65)">
+    <rect width="165" height="190" rx="15" class="box"/>
+    <text x="82.5" y="34" text-anchor="middle" class="head">AMAPSim events</text>
+    <text x="18" y="72" class="body">buds and tests</text>
+    <text x="18" y="99" class="body">branch slots</text>
+    <text x="18" y="126" class="body">nature-2 axes</text>
+    <text x="18" y="153" class="body">birth times</text>
+  </g>
+  <path d="M595 160H620" class="arrow"/>
+  <g transform="translate(625 65)">
+    <rect width="165" height="190" rx="15" class="box"/>
+    <text x="82.5" y="34" text-anchor="middle" class="head">MTG identity</text>
+    <text x="18" y="72" class="body">bearer and rank</text>
+    <text x="18" y="99" class="body">whorl slot</text>
+    <text x="18" y="126" class="body">organ kind</text>
+    <text x="18" y="153" class="body">length and width</text>
+  </g>
+  <path d="M795 160H820" class="arrow"/>
+  <g transform="translate(825 65)">
+    <rect width="165" height="190" rx="15" class="box"/>
+    <text x="82.5" y="34" text-anchor="middle" class="head">PlantGeom view</text>
+    <text x="18" y="72" class="body">wood tubes</text>
+    <text x="18" y="99" class="body">one leaf mesh</text>
+    <text x="18" y="126" class="body">affine instances</text>
+    <text x="18" y="153" class="body">blade roll</text>
+  </g>
+  <path d="M995 160H1020" class="arrow"/>
+  <g transform="translate(1025 65)">
+    <rect width="110" height="190" rx="15" class="box"/>
+    <text x="55" y="34" text-anchor="middle" class="head">Validate</text>
+    <text x="14" y="72" class="body">topology</text>
+    <text x="14" y="99" class="body">geometry</text>
+    <text x="14" y="126" class="body">20 seeds</text>
+    <text x="14" y="153" class="body">exports</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+[deps]
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+MultiScaleTreeGraph = "dd4a991b-8a45-4075-bede-262ee62d5583"
+PlantGeom = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
+
+[sources]
+AMAPSim = {path = "../.."}
+MultiScaleTreeGraph = {path = "../../../../MultiScaleTreeGraph"}
+PlantGeom = {path = "../../../../PlantGeom"}
+
+[compat]
+AMAPSim = "0.1"
+CSV = "0.10"
+CairoMakie = "0.15"
+LinearAlgebra = "1"
+MultiScaleTreeGraph = "0.15.5"
+PlantGeom = "0.19.2"
+Random = "1"
+SHA = "0.7"
+TOML = "1"
+Tables = "1"
+julia = "1.10"

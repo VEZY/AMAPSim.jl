@@ -1,0 +1,305 @@
+schema_version = 1
+parameter_file = "coffee_demo.fpa"
+species = "Coffea arabica"
+architectural_model = "simplified Roux programme"
+calibration_status = "authored pedagogical parameterization; not calibrated"
+length_unit = "cm"
+angle_source_unit = "degree"
+angle_runtime_unit = "radian"
+development_time = "AMAPSim developmental horizon; no calendar mapping"
+
+[[parameters]]
+id = "initialization.maximum_age"
+fpa_record = "glmaxcalc"
+value = "20"
+unit = "developmental horizon"
+evidence_class = "authored"
+meaning = "Allows all documented horizons without assigning calendar time."
+
+[[parameters]]
+id = "initialization.initial_physiological_age"
+fpa_record = "glPhyAgeune"
+value = "1"
+unit = "physiological-age class"
+evidence_class = "derived"
+meaning = "Starts the orthotropic trunk in PA1."
+
+[[parameters]]
+id = "initialization.initial_truncated_internode_length"
+fpa_record = "gllnginit"
+value = "1.5"
+unit = "cm"
+evidence_class = "authored"
+meaning = "Short repository-owned seed segment; excluded from developed geometry."
+
+[[parameters]]
+id = "initialization.lateral_production_count"
+fpa_record = "gllnghoup"
+value = "2"
+unit = "lateral productions"
+evidence_class = "derived"
+meaning = "Separates primary branches from leaves."
+
+[[parameters]]
+id = "initialization.initial_truncated_internode_diameter"
+fpa_record = "glsurfhoup"
+value = "0.9"
+unit = "cm"
+evidence_class = "authored"
+meaning = "Matches the authored basal trunk diameter scale."
+
+[[parameters]]
+id = "axis.topology.maximum_branching_order_nature_zero"
+fpa_record = "rtmaxbrazero"
+value = "PA1=1, PA2=1, PA3=0"
+unit = "branching order"
+evidence_class = "authored"
+meaning = "Keeps the first version to trunk plus primary plagiotropic branches."
+
+[[parameters]]
+id = "axis.topology.maximum_reiteration_order"
+fpa_record = "rtmaxreiteration"
+value = "2"
+unit = "reiteration order"
+evidence_class = "implementation-derived"
+meaning = "Permits PA2 immediate axes and their PA3 leaves under the legacy reiteration classifier."
+
+[[parameters]]
+id = "axis.topology.maximum_immediate_branching_order"
+fpa_record = "rtmaxanticipe"
+value = "PA1=2, PA2=1, PA3=0"
+unit = "branching order"
+evidence_class = "authored"
+meaning = "Allows immediate primary branches and immediate leaves only."
+
+[[parameters]]
+id = "axis.topology.maximum_growth_unit_count"
+fpa_record = "rtagelim"
+value = "1"
+unit = "growth unit per axis"
+evidence_class = "authored"
+meaning = "Produces a compact young-plant example."
+
+[[parameters]]
+id = "axis.topology.maximum_axis_physiological_age"
+fpa_record = "rtmaxetap"
+value = "3"
+unit = "physiological-age class"
+evidence_class = "derived"
+meaning = "PA1 trunk, PA2 primary branches, and PA3 simple leaf axes."
+
+[[parameters]]
+id = "axis.topology.survival_probability"
+fpa_record = "rtpbvie"
+value = "1"
+unit = "probability"
+evidence_class = "authored"
+meaning = "Mortality and pruning are outside the short vegetative scope."
+
+[[parameters]]
+id = "axis.growth.reference_axis_progression_probability"
+fpa_record = "rtprogress"
+value = "0"
+unit = "probability"
+evidence_class = "authored"
+meaning = "Keeps each axis in its assigned PA class during the short run."
+
+[[parameters]]
+id = "axis.growth.local_growth_rhythm"
+fpa_record = "rtrythme"
+value = "1"
+unit = "relative developmental rate"
+evidence_class = "authored"
+meaning = "Uses one shared developmental-rate reference without calendar interpretation."
+
+[[parameters]]
+id = "axis.growth.maximum_test_count"
+fpa_record = "rtnben"
+value = "PA1=24, PA2=12, PA3=1"
+unit = "metamers or simple organs"
+evidence_class = "tuned"
+meaning = "Creates a 24-metamer trunk, finite 12-metamer primaries, and one-organ leaves."
+
+[[parameters]]
+id = "axis.growth.first_cycle_preformed_test_count"
+fpa_record = "rtprefn1"
+value = "PA1=24, PA2=12, PA3=1"
+unit = "metamers or simple organs"
+evidence_class = "tuned"
+meaning = "Realizes each finite axis in one preformed growth unit."
+
+[[parameters]]
+id = "axis.growth.first_cycle_preformed_elongation_probability"
+fpa_record = "rtprefp1"
+value = "1"
+unit = "probability"
+evidence_class = "authored"
+meaning = "Avoids missing stem metamers in the canonical pedagogical structure."
+
+[[parameters]]
+id = "axis.growth.initial_polycyclism_probability"
+fpa_record = "rtpolyini"
+value = "0"
+unit = "probability"
+evidence_class = "authored"
+meaning = "Excludes additional growth cycles from version 1."
+
+[[parameters]]
+id = "axis.geometry.insertion_type"
+fpa_record = "rgtypins"
+value = "PA1=1, PA2=2, PA3=2"
+unit = "legacy insertion mode"
+evidence_class = "implementation-derived"
+meaning = "Uses the validated normal mode for the trunk and plagiotropic mode 2 for branches and leaves."
+
+[[parameters]]
+id = "axis.geometry.initial_organ_insertion_angle"
+fpa_record = "anginsinit"
+value = "PA1=0, PA2=75, PA3=55"
+unit = "degree in FPA, radian at runtime"
+evidence_class = "observed-range plus authored"
+meaning = "Makes PA2 axes near-horizontal and gives leaves an open crown orientation."
+source_ids = ["coffee_3d_2010", "coffee_3d_2016"]
+
+[[parameters]]
+id = "axis.geometry.conicity"
+fpa_record = "rgconicite"
+value = "PA1=0.18, PA2=0.12, PA3=0"
+unit = "ratio"
+evidence_class = "authored"
+meaning = "Adds readable woody taper; ignored visually for reference-mesh leaves."
+
+[[parameters]]
+id = "axis.geometry.initial_organ_length"
+fpa_record = "lnginit"
+value = "PA1=5, PA2=3.3, PA3=13"
+unit = "cm"
+evidence_class = "observed-range plus tuned"
+meaning = "Five-centimetre trunk metamers, observed-range primary internodes, and a 12 cm blade plus 1 cm petiole."
+source_ids = ["internode_biometry_2016", "kew", "wfo"]
+
+[[parameters]]
+id = "axis.geometry.initial_organ_diameter"
+fpa_record = "diaminit"
+value = "PA1=0.9, PA2=0.45, PA3=5"
+unit = "cm"
+evidence_class = "authored plus observed-range"
+meaning = "PA3 width is interpreted as leaf blade width; the example overrides leaf curvature depth separately."
+source_ids = ["kew", "wfo"]
+
+[[parameters]]
+id = "axis.geometry.maturation_ratios"
+fpa_records = ["reevollng", "reevolangins", "reevolgross"]
+value = "1"
+unit = "ratio"
+evidence_class = "authored"
+meaning = "Keeps the configured mature length, insertion, and diameter values in this finite demonstration."
+
+[[parameters]]
+id = "lateral.primary_branches"
+fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
+value = "nature=0, slots=2, probability=1, ranks=7:14, step=90 degrees"
+unit = "mixed; see value"
+evidence_class = "observed plus derived"
+meaning = "Creates eight complete opposite-decussate pairs of PA2 primary branches."
+source_ids = ["coffee_3d_2016", "prosea"]
+
+[[parameters]]
+id = "lateral.primary_branch_initialization"
+fpa_records = ["rcsautramiant", "rcpbinitant", "rcpb_nbant"]
+value = "absolute PA2, initially branched, branched-state probability=1"
+unit = "legacy branching-state parameters"
+evidence_class = "implementation-derived"
+meaning = "Realizes a primary branch at every eligible slot without activating delayed or traumatic pathways."
+
+[[parameters]]
+id = "lateral.leaves"
+fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
+value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:24, PA2 ranks=1:12, step=90 degrees"
+unit = "mixed; see value"
+evidence_class = "observed plus authored"
+meaning = "Creates nearly complete opposite-decussate leaf pairs on trunk and primary branches."
+source_ids = ["coffee_3d_2013", "coffee_3d_2016", "prosea"]
+
+[[parameters]]
+id = "lateral.leaf_initialization"
+fpa_records = ["rcsautramiant", "rcpbinitant", "rcpb_nbant"]
+value = "absolute PA3, initially branched, branched-state probability=1"
+unit = "legacy branching-state parameters"
+evidence_class = "implementation-derived"
+meaning = "Routes every realized leaf through AMAPSim's one-organ nature-2 path."
+
+[[parameters]]
+id = "example.leaf_maturity"
+value = "clamp((horizon - BirthTime) / 1.0, 0.35, 1.0)"
+unit = "dimensionless"
+evidence_class = "authored visual rule"
+meaning = "Scales one shared mesh without claiming calibrated expansion kinetics."
+source_ids = ["leaf_growth_2018"]
+
+[[parameters]]
+id = "example.leaf_curvature_depth"
+value = "0.35"
+unit = "cm"
+evidence_class = "authored visual rule"
+meaning = "Overrides PA3 Thickness so normalized mesh curvature is not confused with blade width."
+
+[neutralization]
+meaning = "The following families are deliberately disabled or held constant for the short vegetative example."
+families = [
+  "axis dormancy and dormancy aging",
+  "neoformed and secondary-preformed zones",
+  "additional growth cycles",
+  "nondifferentiation transitions",
+  "sympody",
+  "geometric randomness",
+  "delayed branching",
+  "cycle-delayed branching",
+  "traumatic branching",
+  "mortality and progressive pruning",
+]
+
+[sources.coffee_3d_2010]
+citation = "Rakocevic and Androcioli-Filho (2010), Morphophysiological characteristics of Coffea arabica"
+url = "https://coffeescience.ufla.br/index.php/Coffeescience/article/download/117/pdf/1339"
+accessed = "2026-08-17"
+
+[sources.coffee_3d_2013]
+citation = "Rakocevic et al. (2013), AmostraCafe3D and VirtualCafe3D reconstruction report"
+url = "https://www-sop.inria.fr/virtualplants/Publications/2013/RMCBGDJ13/RakocevicTakeshiMatsunagaCostesTostiGuedondeCassiaSantinJohann2013.pdf"
+accessed = "2026-08-17"
+
+[sources.coffee_3d_2016]
+citation = "Matsunaga et al. (2016), Strategies to reconstruct 3D Coffea arabica plant structure"
+url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5138180/"
+accessed = "2026-08-17"
+
+[sources.internode_biometry_2016]
+citation = "Rodrigues et al. (2016), Biometry and diversity of Arabica coffee genotypes"
+url = "https://pubmed.ncbi.nlm.nih.gov/26909972/"
+accessed = "2026-08-17"
+
+[sources.kew]
+citation = "Royal Botanic Gardens, Kew, Coffea arabica in Plants of the World Online"
+url = "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:747038-1/general-information"
+accessed = "2026-08-17"
+
+[sources.prosea]
+citation = "Plant Resources of South-East Asia, Coffea arabica growth and development"
+url = "https://prosea.prota4u.org/view.aspx?id=91"
+accessed = "2026-08-17"
+
+[sources.wfo]
+citation = "World Flora Online, Coffea arabica taxon description"
+url = "https://www.worldfloraonline.org/taxon/wfo-0000910097"
+accessed = "2026-08-17"
+
+[sources.leaf_growth_2018]
+citation = "Rakocevic and Matsunaga (2018), Variations in leaf growth parameters within the tree structure of adult Coffea arabica"
+url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6025198/"
+accessed = "2026-08-17"
+
+[sources.helios]
+citation = "Bailey Laboratory, Helios Plant Architecture Model Plugin documentation"
+url = "https://plantsimulationlab.github.io/Helios/_plant_architecture_doc.html"
+accessed = "2026-08-17"

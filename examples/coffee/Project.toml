@@ -1,5 +1,6 @@
 [deps]
 AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MultiScaleTreeGraph = "dd4a991b-8a45-4075-bede-262ee62d5583"
 PlantGeom = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
@@ -15,6 +16,7 @@ PlantGeom = {path = "../../../../PlantGeom"}
 
 [compat]
 AMAPSim = "0.1"
+Distributions = "0.25"
 LinearAlgebra = "1"
 MultiScaleTreeGraph = "0.15.5"
 PlantGeom = "0.19.2"

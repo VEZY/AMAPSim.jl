@@ -1,9 +1,9 @@
 using AMAPSim
 using AMAPSim.Modeling: valueat
+using Distributions: Normal, Uniform, truncated
 using LinearAlgebra
 using MultiScaleTreeGraph
 using PlantGeom
-using Random
 using SHA
 using TOML
 using Tables
@@ -21,6 +21,25 @@ const DEVELOPMENTAL_HORIZONS = (1, 2, 3)
 const FINAL_HORIZON = last(DEVELOPMENTAL_HORIZONS)
 const ENSEMBLE_SEEDS = collect(CANONICAL_SEED:(CANONICAL_SEED + 19))
 const LEAF_EXPANSION_HORIZON = 1.0
+const COFFEE_LEAF_TRAIT_DISTRIBUTIONS = [
+    AMAPSim.AttributeDistribution(
+        :MatureLengthScale,
+        truncated(Normal(1.0, 0.06), 0.85, 1.15),
+    ),
+    AMAPSim.AttributeDistribution(
+        :MatureWidthScale,
+        truncated(Normal(1.0, 0.05), 0.88, 1.12),
+    ),
+    AMAPSim.AttributeDistribution(:LeafCurvatureScale, Uniform(0.75, 1.25)),
+    AMAPSim.AttributeDistribution(
+        :LeafPitchOffset,
+        truncated(Normal(0.0, deg2rad(4.0)), deg2rad(-10.0), deg2rad(10.0)),
+    ),
+    AMAPSim.AttributeDistribution(
+        :LeafRollOffset,
+        truncated(Normal(0.0, deg2rad(6.0)), deg2rad(-15.0), deg2rad(15.0)),
+    ),
+]
 
 _attributes(node) = MultiScaleTreeGraph.node_attributes(node)
 
@@ -68,6 +87,13 @@ function _axis_internodes(axis)
     end
 end
 
+function _axis_growth_units(axis)
+    return filter(MultiScaleTreeGraph.traverse(axis, identity)) do node
+        MultiScaleTreeGraph.symbol(node) == :GrowthUnit || return false
+        return _owning_axis(node) === axis
+    end
+end
+
 function _axes(result)
     return filter(MultiScaleTreeGraph.traverse(result.topology.scene, identity)) do node
         MultiScaleTreeGraph.symbol(node) == :Axis
@@ -86,6 +112,17 @@ function _branch_axes(result)
     end
 end
 
+function realize_coffee_variability!(result)
+    leaf_axes = sort(_leaf_axes(result); by=MultiScaleTreeGraph.node_id)
+    AMAPSim.realize_attributes!(
+        leaf_axes,
+        COFFEE_LEAF_TRAIT_DISTRIBUTIONS;
+        seed=result.seed,
+        stream=:coffee_leaf_traits,
+    )
+    return result
+end
+
 function apply_leaf_dimensions!(result, horizon::Real)
     for axis in _leaf_axes(result)
         birth_time = get(_attributes(axis), :BirthTime, 0.0)
@@ -95,16 +132,27 @@ function apply_leaf_dimensions!(result, horizon::Real)
             0.35,
             1.0,
         )
+        mature_length_scale = axis[:MatureLengthScale]
+        mature_width_scale = axis[:MatureWidthScale]
+        curvature_scale = axis[:LeafCurvatureScale]
         for leaf in _axis_internodes(axis)
             leaf[:OrganKind] = :leaf
             leaf[:MaturityScale] = maturity
-            leaf[:LeafBladeLength] = COFFEE_LEAF_BLADE_LENGTH_CM * maturity
+            leaf[:MatureLengthScale] = mature_length_scale
+            leaf[:MatureWidthScale] = mature_width_scale
+            leaf[:LeafCurvatureScale] = curvature_scale
+            leaf[:LeafPitchOffset] = axis[:LeafPitchOffset]
+            leaf[:LeafRollOffset] = axis[:LeafRollOffset]
+            leaf[:LeafBladeLength] =
+                COFFEE_LEAF_BLADE_LENGTH_CM * maturity * mature_length_scale
             leaf[:PetioleLength] =
                 (COFFEE_LEAF_TOTAL_LENGTH_CM - COFFEE_LEAF_BLADE_LENGTH_CM) *
-                maturity
-            leaf[:Length] = COFFEE_LEAF_TOTAL_LENGTH_CM * maturity
-            leaf[:Width] = COFFEE_LEAF_WIDTH_CM * (0.55 + 0.45 * maturity)
-            leaf[:Thickness] = COFFEE_LEAF_CURVATURE_DEPTH_CM
+                maturity * mature_length_scale
+            leaf[:Length] =
+                COFFEE_LEAF_TOTAL_LENGTH_CM * maturity * mature_length_scale
+            leaf[:Width] =
+                COFFEE_LEAF_WIDTH_CM * (0.55 + 0.45 * maturity) * mature_width_scale
+            leaf[:Thickness] = COFFEE_LEAF_CURVATURE_DEPTH_CM * curvature_scale
         end
     end
     return result
@@ -128,6 +176,22 @@ function orient_leaf_laminae!(result)
         else
             normal /= norm(normal)
         end
+        secondary = cross(normal, midrib)
+        secondary /= norm(secondary)
+        normal = cross(midrib, secondary)
+        normal /= norm(normal)
+
+        pitch = Float64(leaf[:LeafPitchOffset])
+        pitched_midrib =
+            cos(pitch) * midrib + sin(pitch) * cross(secondary, midrib)
+        pitched_normal =
+            cos(pitch) * normal + sin(pitch) * cross(secondary, normal)
+        midrib = pitched_midrib / norm(pitched_midrib)
+        normal = pitched_normal / norm(pitched_normal)
+
+        roll = Float64(leaf[:LeafRollOffset])
+        normal = cos(roll) * normal + sin(roll) * cross(midrib, normal)
+        normal /= norm(normal)
         secondary = cross(normal, midrib)
         secondary /= norm(secondary)
         normal = cross(midrib, secondary)
@@ -161,12 +225,13 @@ function grow_coffee(
 )
     parameters = read_parameters(PARAMETER_PATH)
     result = generate_plant(parameters; stage=horizon, seed)
+    realize_coffee_variability!(result)
     apply_leaf_dimensions!(result, horizon)
     if reconstruct_geometry
         build_geometry!(
             result;
             parameters,
-            rng=Xoshiro(seed),
+            rng=AMAPSim.stochastic_stream(seed, :coffee_geometry),
             internode_sides=8,
             cap_ends=true,
             organ_prototypes=Dict(:Leaf => coffee_leaf_prototype()),
@@ -189,6 +254,25 @@ function architecture_metrics(snapshot)
         pair_counts[bearer] = get(pair_counts, bearer, 0) + 1
     end
     leaf_internode_count = sum(length(_axis_internodes(axis)) for axis in leaves; init=0)
+    branch_growth_unit_counts = length.(_axis_growth_units.(branches))
+    basal_rank = isempty(branch_bearers) ? nothing : first(branch_bearers)
+    apical_rank = isempty(branch_bearers) ? nothing : last(branch_bearers)
+    basal_branches = isnothing(basal_rank) ? Any[] : filter(
+        axis -> axis[:BearerAxisInternodeIndex] == basal_rank,
+        branches,
+    )
+    apical_branches = isnothing(apical_rank) ? Any[] : filter(
+        axis -> axis[:BearerAxisInternodeIndex] == apical_rank,
+        branches,
+    )
+    basal_growth_units = isempty(basal_branches) ? missing :
+                         maximum(length.(_axis_growth_units.(basal_branches)))
+    apical_growth_units = isempty(apical_branches) ? missing :
+                          maximum(length.(_axis_growth_units.(apical_branches)))
+    basal_internodes = isempty(basal_branches) ? missing :
+                       maximum(length.(_axis_internodes.(basal_branches)))
+    apical_internodes = isempty(apical_branches) ? missing :
+                        maximum(length.(_axis_internodes.(apical_branches)))
     return (
         seed=snapshot.seed,
         horizon=snapshot.horizon,
@@ -199,6 +283,14 @@ function architecture_metrics(snapshot)
         last_primary_branch_rank=isempty(branch_bearers) ? missing : last(branch_bearers),
         leaf_axis_count=length(leaves),
         developed_leaf_count=leaf_internode_count,
+        minimum_primary_branch_growth_unit_count=
+            isempty(branch_growth_unit_counts) ? missing : minimum(branch_growth_unit_counts),
+        maximum_primary_branch_growth_unit_count=
+            isempty(branch_growth_unit_counts) ? missing : maximum(branch_growth_unit_counts),
+        basal_primary_branch_growth_unit_count=basal_growth_units,
+        apical_primary_branch_growth_unit_count=apical_growth_units,
+        basal_primary_branch_internode_count=basal_internodes,
+        apical_primary_branch_internode_count=apical_internodes,
         total_axis_count=length(_axes(result)),
         developed_internode_count=length(_developed_internodes(result.topology.scene)),
     )
@@ -261,33 +353,55 @@ function validate_architecture(snapshot)
     metrics = architecture_metrics(snapshot)
     snapshot.horizon == FINAL_HORIZON || return metrics
     metrics.trunk_internode_count == 24 || error("Expected 24 trunk internodes.")
-    metrics.primary_branch_count == 16 || error("Expected eight primary branch pairs.")
-    metrics.primary_branch_pair_count == 8 || error("Every primary branch rank must retain both slots.")
-    metrics.first_primary_branch_rank == 7 || error("Primary branching must begin at trunk rank 7.")
-    metrics.last_primary_branch_rank == 14 || error("Primary branching must end at trunk rank 14.")
-    380 <= metrics.developed_leaf_count <= 450 || error("Final leaf count left the declared envelope.")
+    28 <= metrics.primary_branch_count <= 32 ||
+        error("Primary branch count left the declared envelope.")
+    12 <= metrics.primary_branch_pair_count <= 16 ||
+        error("Primary branch pair count left the declared envelope.")
+    metrics.first_primary_branch_rank == 7 ||
+        error("Primary branching must begin at trunk rank 7.")
+    metrics.last_primary_branch_rank == 22 ||
+        error("Primary branching must extend through trunk rank 22.")
+    380 <= metrics.developed_leaf_count <= 425 ||
+        error("Final leaf count left the declared envelope.")
+    metrics.basal_primary_branch_growth_unit_count >
+        metrics.apical_primary_branch_growth_unit_count ||
+        error("Older basal branches must contain more growth units than apical branches.")
+    metrics.basal_primary_branch_internode_count >
+        metrics.apical_primary_branch_internode_count ||
+        error(
+            "More growth units must make basal branches longer " *
+            "without lengthening their internodes.",
+        )
 
     branch_groups = _group_axes_by_bearer(_branch_axes(snapshot.result))
-    all(length(group) == 2 for group in values(branch_groups)) ||
-        error("Every eligible trunk metamer must realize both branch slots.")
-    all(values(branch_groups)) do group
+    all(length(group) in (1, 2) for group in values(branch_groups)) ||
+        error("A primary branch rank may realize one or two configured slots.")
+    complete_branch_pairs = filter(group -> length(group) == 2, collect(values(branch_groups)))
+    all(complete_branch_pairs) do group
         isapprox(
             _angle_distance(group[1][:Phyllotaxy], group[2][:Phyllotaxy]),
             π;
             atol=1.0e-5,
         )
     end || error("Primary branch pairs must retain their 180-degree phase.")
-    slot_one = sort(
-        [axis for axis in _branch_axes(snapshot.result) if axis[:WhorlSlot] == 1];
-        by=axis -> axis[:BearerAxisInternodeIndex],
-    )
-    all(zip(slot_one[1:(end - 1)], slot_one[2:end])) do (first_axis, second_axis)
-        isapprox(
-            _angle_distance(first_axis[:Phyllotaxy], second_axis[:Phyllotaxy]),
-            π / 2;
-            atol=1.0e-5,
+    for slot in (1, 2)
+        phyllotaxy_step = valueat(
+            snapshot.parameters.lateral_productions[1].global_parameters.phyllotaxy_angle,
+            0.0,
         )
-    end || error("Successive primary branch pairs must rotate by 90 degrees.")
+        slot_axes = sort(
+            [axis for axis in _branch_axes(snapshot.result) if axis[:WhorlSlot] == slot];
+            by=axis -> axis[:BearerAxisInternodeIndex],
+        )
+        isempty(slot_axes) && continue
+        anchor = first(slot_axes)
+        anchor_rank = anchor[:BearerAxisInternodeIndex]
+        all(slot_axes) do axis
+            rank_delta = axis[:BearerAxisInternodeIndex] - anchor_rank
+            expected = anchor[:Phyllotaxy] + rank_delta * phyllotaxy_step
+            isapprox(_angle_distance(axis[:Phyllotaxy], expected), 0.0; atol=1.0e-5)
+        end || error("Primary branch slots must retain their 90-degree rank sequence.")
+    end
 
     leaf_groups = _group_axes_by_bearer(_leaf_axes(snapshot.result))
     complete_leaf_pairs = filter(group -> length(group) == 2, collect(values(leaf_groups)))
@@ -302,8 +416,8 @@ function validate_architecture(snapshot)
     all(_leaf_axes(snapshot.result)) do axis
         isempty(filter(MultiScaleTreeGraph.traverse(axis, identity)) do node
             node !== axis && MultiScaleTreeGraph.symbol(node) == :Axis
-        end) && length(_axis_internodes(axis)) == 1
-    end || error("Nature-2 leaf axes must be one-organ, non-branching axes.")
+        end) && length(_axis_internodes(axis)) <= 1
+    end || error("Nature-2 leaf axes must be pending or one-organ, non-branching axes.")
 
     all(_branch_axes(snapshot.result)) do axis
         attributes = _attributes(axis)
@@ -339,10 +453,19 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
         normal = linear[:, 3] / norm(linear[:, 3])
         normal[3] >= -1.0e-10
     end || error("Leaf upper surfaces must face the non-negative world-Z hemisphere.")
-    all(leaf -> 4.5 <= leaf[:Length] <= COFFEE_LEAF_TOTAL_LENGTH_CM, leaves) ||
+    all(leaf -> 3.5 <= leaf[:Length] <= 1.15 * COFFEE_LEAF_TOTAL_LENGTH_CM, leaves) ||
         error("Leaf lengths left the configured maturity envelope.")
-    all(leaf -> 2.5 <= leaf[:Width] <= COFFEE_LEAF_WIDTH_CM, leaves) ||
+    all(leaf -> 3.0 <= leaf[:Width] <= 1.12 * COFFEE_LEAF_WIDTH_CM, leaves) ||
         error("Leaf widths left the configured maturity envelope.")
+    all(leaves) do leaf
+        all(isfinite, (
+            leaf[:MatureLengthScale],
+            leaf[:MatureWidthScale],
+            leaf[:LeafCurvatureScale],
+            leaf[:LeafPitchOffset],
+            leaf[:LeafRollOffset],
+        ))
+    end || error("AMAPSim leaf-trait realizations must remain finite.")
 
     wood = filter(_developed_internodes(snapshot.result.topology.scene)) do node
         get(_attributes(node), :OrganKind, nothing) == :wood
@@ -367,7 +490,7 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
         )
         build_geometry!(
             snapshot.result;
-            rng=Xoshiro(snapshot.seed),
+            rng=AMAPSim.stochastic_stream(snapshot.seed, :coffee_geometry),
             internode_sides=8,
             cap_ends=true,
             organ_prototypes=Dict(:Leaf => coffee_leaf_prototype()),
@@ -386,16 +509,87 @@ function parameter_summary(parameters)
     axis = parameters.axis
     branches, leaves = parameters.lateral_productions
     return [
-        (name="trunk/branch/leaf maximum test count", value="24 / 12 / 1", unit="organs", evidence="tuned"),
-        (name="trunk/branch/leaf organ length", value="5 / 3.3 / 13", unit="cm", evidence="observed range plus tuned"),
-        (name="trunk/branch/leaf width or diameter", value="0.9 / 0.45 / 5", unit="cm", evidence="observed range plus authored"),
-        (name="PA2 insertion angle", value=string(round(rad2deg(valueat(axis.geometry.initial_organ_insertion_angle, 1.0)); digits=1)), unit="degrees", evidence="observed range"),
-        (name="PA3 insertion angle", value=string(round(rad2deg(valueat(axis.geometry.initial_organ_insertion_angle, 2.0)); digits=1)), unit="degrees", evidence="authored"),
-        (name="first primary branch rank", value=string(valueat(branches.global_parameters.production_start, 0.0)), unit="trunk rank", evidence="observed range"),
-        (name="primary branches per eligible rank", value=string(valueat(branches.global_parameters.axillary_count, 0.0)), unit="axes", evidence="derived"),
-        (name="leaves per metamer", value=string(valueat(leaves.global_parameters.axillary_count, 0.0)), unit="axes", evidence="observed"),
-        (name="leaf realization probability", value=string(valueat(leaves.global_parameters.axillary_probability, 0.0)), unit="probability", evidence="authored"),
-        (name="successive pair rotation", value=string(round(rad2deg(valueat(leaves.global_parameters.phyllotaxy_angle, 0.0)); digits=1)), unit="degrees", evidence="observed"),
+        (
+            name="trunk/branch/leaf maximum growth-unit count",
+            value="1 / 4 / 1",
+            unit="growth units",
+            evidence="authored",
+        ),
+        (
+            name="trunk/branch/leaf tests per growth unit",
+            value="24 / 4 / 1",
+            unit="metamers or organs",
+            evidence="tuned",
+        ),
+        (
+            name="trunk/branch/leaf organ length",
+            value="5 / 3.3 / 13",
+            unit="cm",
+            evidence="observed range plus tuned",
+        ),
+        (
+            name="trunk/branch/leaf width or diameter",
+            value="0.9 / 0.45 / 5",
+            unit="cm",
+            evidence="observed range plus authored",
+        ),
+        (
+            name="PA2 insertion angle",
+            value=string(round(
+                rad2deg(valueat(axis.geometry.initial_organ_insertion_angle, 1.0));
+                digits=1,
+            )),
+            unit="degrees",
+            evidence="observed range",
+        ),
+        (
+            name="PA3 insertion angle",
+            value=string(round(
+                rad2deg(valueat(axis.geometry.initial_organ_insertion_angle, 2.0));
+                digits=1,
+            )),
+            unit="degrees",
+            evidence="authored",
+        ),
+        (
+            name="first primary branch rank",
+            value=string(valueat(branches.global_parameters.production_start, 0.0)),
+            unit="trunk rank",
+            evidence="observed range",
+        ),
+        (
+            name="primary branches per eligible rank",
+            value=string(valueat(branches.global_parameters.axillary_count, 0.0)),
+            unit="axes",
+            evidence="derived",
+        ),
+        (
+            name="primary branch realization probability",
+            value=string(valueat(branches.global_parameters.axillary_probability, 0.0)),
+            unit="probability",
+            evidence="authored",
+        ),
+        (
+            name="leaves per metamer",
+            value=string(valueat(leaves.global_parameters.axillary_count, 0.0)),
+            unit="axes",
+            evidence="observed",
+        ),
+        (
+            name="leaf realization probability",
+            value=string(valueat(leaves.global_parameters.axillary_probability, 0.0)),
+            unit="probability",
+            evidence="authored",
+        ),
+        (
+            name="successive pair rotation",
+            value=string(round(
+                rad2deg(valueat(leaves.global_parameters.phyllotaxy_angle, 0.0));
+                digits=1,
+            )),
+            unit="degrees",
+            evidence="observed",
+        ),
     ]
 end
 
@@ -404,11 +598,15 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
         snapshot = grow_coffee(FINAL_HORIZON; seed, reconstruct_geometry=false)
         metrics = architecture_metrics(snapshot)
         passed = metrics.trunk_internode_count == 24 &&
-                 metrics.primary_branch_count == 16 &&
-                 metrics.primary_branch_pair_count == 8 &&
+                 28 <= metrics.primary_branch_count <= 32 &&
+                 12 <= metrics.primary_branch_pair_count <= 16 &&
                  metrics.first_primary_branch_rank == 7 &&
-                 metrics.last_primary_branch_rank == 14 &&
-                 380 <= metrics.developed_leaf_count <= 450
+                 metrics.last_primary_branch_rank == 22 &&
+                 380 <= metrics.developed_leaf_count <= 425 &&
+                 metrics.basal_primary_branch_growth_unit_count >
+                    metrics.apical_primary_branch_growth_unit_count &&
+                 metrics.basal_primary_branch_internode_count >
+                    metrics.apical_primary_branch_internode_count
         merge(metrics, (; passed))
     end
     all(row -> row.passed, rows) || error("At least one predeclared ensemble seed failed.")

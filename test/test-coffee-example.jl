@@ -38,12 +38,16 @@
     geometry = validate_geometry(snapshot; check_idempotence=true)
 
     @test architecture.trunk_internode_count == 24
-    @test architecture.primary_branch_count == 16
-    @test architecture.primary_branch_pair_count == 8
-    @test architecture.developed_leaf_count == 423
+    @test architecture.primary_branch_count == 28
+    @test architecture.primary_branch_pair_count == 13
+    @test architecture.developed_leaf_count == 389
+    @test architecture.basal_primary_branch_growth_unit_count == 3
+    @test architecture.apical_primary_branch_growth_unit_count == 2
+    @test architecture.basal_primary_branch_internode_count == 12
+    @test architecture.apical_primary_branch_internode_count == 5
     @test 110.0 <= geometry.height_cm <= 160.0
-    @test 90.0 <= geometry.crown_width_x_cm <= 150.0
-    @test 90.0 <= geometry.crown_width_y_cm <= 150.0
+    @test 60.0 <= geometry.crown_width_x_cm <= 100.0
+    @test 60.0 <= geometry.crown_width_y_cm <= 100.0
 
     leaf_nodes = reduce(vcat, _axis_internodes.(_leaf_axes(snapshot.result)); init=Any[])
     @test length(leaf_nodes) == architecture.developed_leaf_count

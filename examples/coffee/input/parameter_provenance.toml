@@ -75,10 +75,10 @@ meaning = "Allows immediate primary branches and immediate leaves only."
 [[parameters]]
 id = "axis.topology.maximum_growth_unit_count"
 fpa_record = "rtagelim"
-value = "1"
+value = "PA1=1, PA2=4, PA3=1"
 unit = "growth unit per axis"
 evidence_class = "authored"
-meaning = "Produces a compact young-plant example."
+meaning = "Allows older PA2 primaries to accumulate more growth units than younger primaries while PA1 and PA3 remain single-growth-unit axes."
 
 [[parameters]]
 id = "axis.topology.maximum_axis_physiological_age"
@@ -107,26 +107,26 @@ meaning = "Keeps each axis in its assigned PA class during the short run."
 [[parameters]]
 id = "axis.growth.local_growth_rhythm"
 fpa_record = "rtrythme"
-value = "1"
+value = "PA1=0.5, PA2=1.25, PA3=2"
 unit = "relative developmental rate"
 evidence_class = "authored"
-meaning = "Uses one shared developmental-rate reference without calendar interpretation."
+meaning = "Spreads trunk metamer emission across the internal horizon, lets primary-axis age produce different realized growth-unit counts, and develops one-organ leaf axes soon after their bearer metamers without assigning calendar time."
 
 [[parameters]]
 id = "axis.growth.maximum_test_count"
 fpa_record = "rtnben"
-value = "PA1=24, PA2=12, PA3=1"
-unit = "metamers or simple organs"
+value = "PA1=24, PA2=4, PA3=1"
+unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Creates a 24-metamer trunk, finite 12-metamer primaries, and one-organ leaves."
+meaning = "Keeps four comparable internode tests in each PA2 growth unit; total primary length emerges from the number of growth units completed."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_test_count"
 fpa_record = "rtprefn1"
-value = "PA1=24, PA2=12, PA3=1"
-unit = "metamers or simple organs"
+value = "PA1=24, PA2=4, PA3=1"
+unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Realizes each finite axis in one preformed growth unit."
+meaning = "Realizes four preformed internode tests per PA2 growth unit and one simple organ on each PA3 leaf axis."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_elongation_probability"
@@ -196,12 +196,40 @@ evidence_class = "authored"
 meaning = "Keeps the configured mature length, insertion, and diameter values in this finite demonstration."
 
 [[parameters]]
+id = "example.leaf_mature_length_scale"
+value = "Truncated(Normal(1, 0.06), 0.85, 1.15)"
+unit = "ratio"
+evidence_class = "authored"
+meaning = "AMAPSim samples and stores one mature-length multiplier per leaf axis on the named coffee-leaf-traits stream."
+
+[[parameters]]
+id = "example.leaf_mature_width_scale"
+value = "Truncated(Normal(1, 0.05), 0.88, 1.12)"
+unit = "ratio"
+evidence_class = "authored"
+meaning = "AMAPSim samples and stores one mature-width multiplier per leaf axis."
+
+[[parameters]]
+id = "example.leaf_curvature_scale"
+value = "Uniform(0.75, 1.25)"
+unit = "ratio"
+evidence_class = "authored"
+meaning = "AMAPSim samples and stores the affine curvature-depth multiplier consumed by PlantGeom."
+
+[[parameters]]
+id = "example.leaf_pitch_and_roll_offsets"
+value = "pitch=Truncated(Normal(0, 4 degrees), -10, 10); roll=Truncated(Normal(0, 6 degrees), -15, 15)"
+unit = "degree in ledger, radian at runtime"
+evidence_class = "authored"
+meaning = "AMAPSim samples and stores small orientation offsets; the geometry adapter applies the realized radians without drawing randomness."
+
+[[parameters]]
 id = "lateral.primary_branches"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=0, slots=2, probability=1, ranks=7:14, pair phase=180 degrees, step=90 degrees"
+value = "nature=0, slots=2, probability=0.96, ranks=7:22, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus derived"
-meaning = "Creates eight complete opposite-decussate pairs of PA2 primary branches."
+meaning = "Continues PA2 primary initiation above the juvenile transition while allowing AMAPSim to realize occasional single or missing branches."
 source_ids = ["coffee_3d_2016", "prosea"]
 
 [[parameters]]

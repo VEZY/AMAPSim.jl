@@ -9,6 +9,156 @@ comes from the explicit `AbstractRNG` passed to a sampling function.
 """
 struct StandardSampling <: AbstractSamplingPolicy end
 
+"""
+    AttributeDistribution(attribute, distribution; transform=(value, target) -> value)
+
+Declare one stochastic attribute realized by AMAPSim. `distribution` may be any
+object accepted by `rand(rng, distribution)`, including the distributions from
+Distributions.jl, or a function of the target that returns such an object. The
+optional two-argument `transform` receives the sampled value and target before
+the value is stored.
+
+Distribution definitions remain model inputs; realized values are persisted on
+the target MTG nodes by [`realize_attributes!`](@ref), so geometry and export
+code do not draw random values independently.
+"""
+struct AttributeDistribution{D,F}
+    attribute::Symbol
+    distribution::D
+    transform::F
+end
+
+function AttributeDistribution(
+    attribute::Symbol,
+    distribution;
+    transform=(value, target) -> value,
+)
+    return AttributeDistribution(attribute, distribution, transform)
+end
+
+function _validate_sampling_seed(seed::Integer)
+    0 <= seed <= typemax(UInt64) || throw(DomainError(
+        seed,
+        "sampling seed must be between zero and typemax(UInt64)",
+    ))
+    return UInt64(seed)
+end
+
+function _sampling_stream_seed(seed::Integer, stream::Union{Symbol,AbstractString})
+    normalized_seed = _validate_sampling_seed(seed)
+    label = String(stream)
+    isempty(label) && throw(ArgumentError("sampling stream name cannot be empty"))
+    digest = sha256(string(normalized_seed, '\0', label))
+    derived = UInt64(0)
+    for byte in @view digest[1:8]
+        derived = (derived << 8) | UInt64(byte)
+    end
+    return derived
+end
+
+"""
+    stochastic_stream(seed, stream)
+
+Create a deterministic AMAPSim random substream identified by `stream`. Named
+substreams keep additional trait families from consuming the botanical event
+stream or one another. The plant seed and stream name are hashed before the
+`Xoshiro` generator is initialized.
+"""
+function stochastic_stream(seed::Integer, stream::Union{Symbol,AbstractString})
+    return Xoshiro(_sampling_stream_seed(seed, stream))
+end
+
+"""
+    sample_distribution(rng, distribution; policy=StandardSampling())
+
+Sample any Distributions.jl-compatible distribution using AMAPSim's explicit
+random stream and sampling policy.
+"""
+function sample_distribution(
+    rng::AbstractRNG,
+    distribution;
+    policy::AbstractSamplingPolicy=StandardSampling(),
+)
+    return sample_distribution(rng, policy, distribution)
+end
+
+sample_distribution(rng::AbstractRNG, ::StandardSampling, distribution) =
+    rand(rng, distribution)
+
+_attribute_store(target::Node) = MultiScaleTreeGraph.node_attributes(target)
+_attribute_store(target::AbstractDict) = target
+
+function _target_distribution(distribution, target)
+    return distribution isa Function ? distribution(target) : distribution
+end
+
+"""
+    realize_attributes!(rng, targets, rules; overwrite=false)
+    realize_attributes!(targets, rules; seed, stream, overwrite=false)
+
+Sample `AttributeDistribution` rules and persist their realized values on every
+MTG node or attribute dictionary. The explicit-RNG method samples in
+target-major, rule-minor order. The seed-and-stream method derives one stable
+substream per attribute, so adding another rule does not perturb existing trait
+realizations. Existing attributes are rejected before any draw unless
+`overwrite=true`.
+
+Callers control the target order. Sort MTG nodes by `node_id` when the order of
+an upstream traversal is not already part of the model contract.
+"""
+function realize_attributes!(
+    rng::AbstractRNG,
+    targets,
+    rules::AbstractVector{<:AttributeDistribution};
+    overwrite::Bool=false,
+)
+    collected_targets = collect(targets)
+    for target in collected_targets, rule in rules
+        attributes = _attribute_store(target)
+        !overwrite && haskey(attributes, rule.attribute) && throw(ArgumentError(
+            "attribute $(rule.attribute) is already realized on a target",
+        ))
+    end
+    for target in collected_targets, rule in rules
+        distribution = _target_distribution(rule.distribution, target)
+        sampled = sample_distribution(rng, distribution)
+        value = rule.transform(sampled, target)
+        _attribute_store(target)[rule.attribute] = value
+    end
+    return collected_targets
+end
+
+function _validate_attribute_realization(targets, rules, overwrite)
+    attributes = getfield.(rules, :attribute)
+    allunique(attributes) || throw(ArgumentError(
+        "attribute distribution rules must use unique attribute names",
+    ))
+    for target in targets, rule in rules
+        store = _attribute_store(target)
+        !overwrite && haskey(store, rule.attribute) && throw(ArgumentError(
+            "attribute $(rule.attribute) is already realized on a target",
+        ))
+    end
+    return nothing
+end
+
+function realize_attributes!(
+    targets,
+    rules::AbstractVector{<:AttributeDistribution};
+    seed,
+    stream,
+    overwrite::Bool=false,
+)
+    collected_targets = collect(targets)
+    _validate_attribute_realization(collected_targets, rules, overwrite)
+    stream_name = String(stream)
+    for rule in rules
+        rng = stochastic_stream(seed, string(stream_name, '/', rule.attribute))
+        realize_attributes!(rng, collected_targets, [rule]; overwrite=true)
+    end
+    return collected_targets
+end
+
 function _validate_probability(probability::Real)
     isfinite(probability) || throw(ArgumentError("probability must be finite"))
     0 <= probability <= 1 ||

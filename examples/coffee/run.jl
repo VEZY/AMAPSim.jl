@@ -39,6 +39,7 @@ const RUBI_S3_TARGETS = (
     secondary_metamers=(mean=53.8, se=5.6),
     leaves=(mean=638.0, se=34.4),
     leaf_area_m2=(mean=1.56, se=0.10),
+    trunk_basal_area_cm2=(mean=4.1, se=0.35),
 )
 const RUBI_S3_95_CI_MULTIPLIER = quantile(
     TDist(RUBI_S3_TARGETS.sample_size - 1),
@@ -61,9 +62,18 @@ const PLANTGEOM_RUBI_TARGETS = (
     leaf_area_m2=7.7961477327,
     leaf_length_cm_median=15.345,
     leaf_width_cm_median=8.8215,
+    trunk_basal_diameter_cm=4.1765,
+    trunk_apical_diameter_cm=0.5,
     height_cm=160.4674272008375,
     crown_width_x_cm=168.66808884066642,
     crown_width_y_cm=208.21384462009727,
+)
+const COFFEE_PIPE_MODEL = (
+    demand_attribute=:EstimatedLeafAreaCm2,
+    demand_scale=1.0e-4,
+    area_coefficient=2.400041799384522,
+    demand_exponent=0.8250499944422907,
+    woody_physiological_ages=(1, 2, 3),
 )
 
 "Mean primary-axis metamer count measured for irrigated Rubi coffee."
@@ -267,6 +277,8 @@ function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PAT
     primary_axes = filter(axis -> _axis_order(axis) == 1, axes)
     secondary_axes = filter(axis -> _axis_order(axis) == 2, axes)
     length(trunk_axes) == 1 || error("Expected one trunk axis in PlantGeom Rubi OPF.")
+    trunk_metamers = _reference_axis_organs(only(trunk_axes), metamers)
+    trunk_widths = Float64[metamer[:Width] for metamer in trunk_metamers]
 
     primary_metamer_counts = [
         length(_reference_axis_organs(axis, metamers)) for axis in primary_axes
@@ -275,6 +287,14 @@ function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PAT
         length(_reference_axis_organs(axis, metamers)) for axis in secondary_axes
     ]
     primary_lengths = Float64[axis[:Length] for axis in primary_axes]
+    primary_basal_diameters = Float64[
+        first(_reference_axis_organs(axis, metamers))[:Width] for
+        axis in primary_axes if !isempty(_reference_axis_organs(axis, metamers))
+    ]
+    secondary_basal_diameters = Float64[
+        first(_reference_axis_organs(axis, metamers))[:Width] for
+        axis in secondary_axes if !isempty(_reference_axis_organs(axis, metamers))
+    ]
     leaf_lengths = Float64[leaf[:Length] for leaf in leaves]
     leaf_widths = Float64[leaf[:Width] for leaf in leaves]
     leaf_area_m2 = sum(Float64(leaf[:Area]) for leaf in leaves) / 10_000
@@ -287,22 +307,26 @@ function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PAT
     metres_to_centimetres = 100.0
 
     return (
-        trunk_internode_count=length(_reference_axis_organs(only(trunk_axes), metamers)),
+        trunk_internode_count=length(trunk_metamers),
         primary_branch_count=length(primary_axes),
         primary_branch_metamer_count=sum(primary_metamer_counts; init=0),
         primary_metamer_median=_median(primary_metamer_counts),
         primary_metamer_maximum=maximum(primary_metamer_counts),
         primary_length_cm_median=_median(primary_lengths),
         primary_length_cm_maximum=maximum(primary_lengths),
+        primary_basal_diameter_cm_median=_median(primary_basal_diameters),
         secondary_branch_count=length(secondary_axes),
         secondary_branch_metamer_count=sum(secondary_metamer_counts; init=0),
         secondary_metamer_median=_median(secondary_metamer_counts),
         secondary_metamer_maximum=maximum(secondary_metamer_counts),
+        secondary_basal_diameter_cm_median=_median(secondary_basal_diameters),
         woody_metamer_count=length(metamers),
         developed_leaf_count=length(leaves),
         estimated_leaf_area_m2=leaf_area_m2,
         leaf_length_cm_median=_median(leaf_lengths),
         leaf_width_cm_median=_median(leaf_widths),
+        trunk_basal_diameter_cm=first(trunk_widths),
+        trunk_apical_diameter_cm=last(trunk_widths),
         height_cm=(zmax - zmin) * metres_to_centimetres,
         crown_width_x_cm=(xmax - xmin) * metres_to_centimetres,
         crown_width_y_cm=(ymax - ymin) * metres_to_centimetres,
@@ -409,6 +433,20 @@ function apply_leaf_dimensions!(result, horizon::Real)
     return result
 end
 
+function apply_coffee_secondary_growth!(result)
+    AMAPSim.apply_pipe_model!(
+        result;
+        demand_attribute=COFFEE_PIPE_MODEL.demand_attribute,
+        woody_physiological_ages=COFFEE_PIPE_MODEL.woody_physiological_ages,
+        demand_scale=COFFEE_PIPE_MODEL.demand_scale,
+        area_coefficient=COFFEE_PIPE_MODEL.area_coefficient,
+        demand_exponent=COFFEE_PIPE_MODEL.demand_exponent,
+        include_inactive_demand=true,
+        irreversible=true,
+    )
+    return result
+end
+
 function orient_leaf_laminae!(result)
     world_up = [0.0, 0.0, 1.0]
     for axis in _leaf_axes(result), leaf in _axis_internodes(axis)
@@ -485,6 +523,7 @@ function grow_coffee(
     )
     apply_leaf_dimensions!(result, horizon)
     update_coffee_leaf_states!(result, horizon)
+    apply_coffee_secondary_growth!(result)
     if reconstruct_geometry
         build_geometry!(
             result;
@@ -732,6 +771,52 @@ function late_architecture_metrics(snapshot)
     )
 end
 
+function secondary_growth_metrics(snapshot)
+    woody_axes = filter(_axes(snapshot.result)) do axis
+        pa = get(_attributes(axis), :PhysiologicalAge, nothing)
+        pa in COFFEE_PIPE_MODEL.woody_physiological_ages &&
+            !isempty(_axis_internodes(axis))
+    end
+    woody_internodes = reduce(vcat, _axis_internodes.(woody_axes); init=Any[])
+    trunk_internodes = _axis_internodes(snapshot.result.topology.axis)
+    isempty(trunk_internodes) && error("Coffee trunk has no realized internode.")
+    trunk_diameters = Float64[internode[:Width] for internode in trunk_internodes]
+    primary_basal_diameters = Float64[
+        first(_axis_internodes(axis))[:Width] for
+        axis in _primary_branch_axes(snapshot.result) if !isempty(_axis_internodes(axis))
+    ]
+    secondary_basal_diameters = Float64[
+        first(_axis_internodes(axis))[:Width] for
+        axis in _secondary_branch_axes(snapshot.result) if !isempty(_axis_internodes(axis))
+    ]
+    allometry_applied = all(woody_internodes) do internode
+        get(_attributes(internode), :SecondaryGrowthApplied, false) === true &&
+            haskey(_attributes(internode), :PrimaryGrowthDiameter) &&
+            haskey(_attributes(internode), :PipeModelSupportedDemand) &&
+            haskey(_attributes(internode), :PipeModelCrossSectionArea)
+    end
+    taper_consistent = all(woody_axes) do axis
+        diameters = Float64[internode[:Width] for internode in _axis_internodes(axis)]
+        all(diff(diameters) .<= 1.0e-12)
+    end
+    basal_diameter = first(trunk_diameters)
+    return (
+        trunk_basal_diameter_cm=basal_diameter,
+        trunk_apical_diameter_cm=last(trunk_diameters),
+        trunk_basal_area_cm2=pi * basal_diameter^2 / 4,
+        trunk_supported_leaf_area_m2=Float64(
+            first(trunk_internodes)[:PipeModelSupportedDemand],
+        ),
+        primary_basal_diameter_cm_median=_median(primary_basal_diameters),
+        secondary_basal_diameter_cm_median=_median(secondary_basal_diameters),
+        maximum_wood_diameter_cm=maximum(
+            Float64(internode[:Width]) for internode in woody_internodes
+        ),
+        allometry_applied,
+        taper_consistent,
+    )
+end
+
 function _mesh_area(mesh)
     coordinates = PlantGeom.GeometryBasics.coordinates(mesh)
     faces = PlantGeom.GeometryBasics.faces(mesh)
@@ -776,6 +861,7 @@ end
 
 function coffee_comparison_metrics(snapshot)
     architecture = late_architecture_metrics(snapshot)
+    secondary_growth = secondary_growth_metrics(snapshot)
     primary_axes = _primary_branch_axes(snapshot.result)
     secondary_axes = _secondary_branch_axes(snapshot.result)
     primary_metamer_counts = length.(_axis_internodes.(primary_axes))
@@ -786,6 +872,7 @@ function coffee_comparison_metrics(snapshot)
     geometry = geometry_metrics(snapshot)
     return merge(
         architecture,
+        secondary_growth,
         (
             primary_metamer_median=_median(primary_metamer_counts),
             primary_metamer_maximum=maximum(primary_metamer_counts),
@@ -812,15 +899,19 @@ function plantgeom_comparison_rows(snapshot, reference=plantgeom_reference_metri
         (:primary_metamer_maximum, "metamers per axis"),
         (:primary_length_cm_median, "cm"),
         (:primary_length_cm_maximum, "cm"),
+        (:primary_basal_diameter_cm_median, "cm"),
         (:secondary_branch_count, "count"),
         (:secondary_branch_metamer_count, "count"),
         (:secondary_metamer_median, "metamers per axis"),
         (:secondary_metamer_maximum, "metamers per axis"),
+        (:secondary_basal_diameter_cm_median, "cm"),
         (:woody_metamer_count, "count"),
         (:developed_leaf_count, "count"),
         (:estimated_leaf_area_m2, "m2"),
         (:leaf_length_cm_median, "cm"),
         (:leaf_width_cm_median, "cm"),
+        (:trunk_basal_diameter_cm, "cm"),
+        (:trunk_apical_diameter_cm, "cm"),
         (:height_cm, "cm"),
         (:crown_width_x_cm, "cm"),
         (:crown_width_y_cm, "cm"),
@@ -1001,6 +1092,17 @@ function validate_architecture(snapshot)
             get(_attributes(axis), :Lifespan, 0.0) > 0 &&
             AMAPSim.organ_is_active(axis)
     end || error("S3 leaf axes must be active PA4 organs with positive lifespans.")
+    radial = secondary_growth_metrics(snapshot)
+    radial.allometry_applied || error(
+        "Every S3 woody internode must receive secondary-growth allometry.",
+    )
+    radial.taper_consistent || error(
+        "S3 woody diameters must decrease monotonically toward axis tips.",
+    )
+    abs(
+        radial.trunk_basal_area_cm2 - RUBI_S3_TARGETS.trunk_basal_area_cm2.mean,
+    ) <= RUBI_S3_95_CI_MULTIPLIER * RUBI_S3_TARGETS.trunk_basal_area_cm2.se ||
+        error("S3 trunk basal area left the Rubi mean-confidence envelope.")
     return metrics
 end
 
@@ -1033,6 +1135,15 @@ function validate_plantgeom_comparison(snapshot)
         metrics.apical_primary_branch_growth_unit_count || error(
         "The PlantGeom comparison must retain the chronological primary gradient.",
     )
+    radial = secondary_growth_metrics(snapshot)
+    radial.allometry_applied && radial.taper_consistent || error(
+        "The PlantGeom comparison requires complete monotone radial allometry.",
+    )
+    isapprox(
+        radial.trunk_basal_diameter_cm,
+        target.trunk_basal_diameter_cm;
+        rtol=0.10,
+    ) || error("Comparison trunk basal diameter left the 10% specimen envelope.")
     return metrics
 end
 
@@ -1067,6 +1178,10 @@ function validate_continuing_architecture(snapshot, comparison_snapshot)
     all(structural_axes) do axis
         !_axis_apical_bud_state(snapshot.result, axis).ended
     end || error("No PA1, PA2, or PA3 apex may be ended at horizon 8.")
+    radial = secondary_growth_metrics(snapshot)
+    comparison_radial = secondary_growth_metrics(comparison_snapshot)
+    radial.trunk_basal_diameter_cm > comparison_radial.trunk_basal_diameter_cm ||
+        error("Trunk diameter must continue increasing after horizon 5.")
     return metrics
 end
 
@@ -1115,6 +1230,15 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
     end
     all(node -> node[:geometry] isa PlantGeom.ExtrudedTubeGeometry, wood) ||
         error("Every woody organ must retain tube geometry.")
+    all(wood) do node
+        node[:SecondaryGrowthApplied] === true &&
+            node[:Width] >= node[:PrimaryGrowthDiameter] &&
+            node[:PipeModelCrossSectionArea] >=
+            pi * node[:PrimaryGrowthDiameter]^2 / 4
+    end || error("Every woody organ must retain valid secondary-growth attributes.")
+    all(filter(row -> row.organ_kind == :wood, rows)) do row
+        row.base_width + 1.0e-12 >= row.top_width
+    end || error("Woody geometry must taper from base to tip.")
 
     reference_coordinates = PlantGeom.GeometryBasics.coordinates(
         COFFEE_LEAF_PROTOTYPE.ref_mesh.mesh,
@@ -1180,7 +1304,19 @@ function parameter_summary(parameters)
             name="trunk/primary/secondary/leaf width or diameter",
             value="0.9 / 0.45 / 0.28 / 5",
             unit="cm",
-            evidence="observed specimen plus authored",
+            evidence="primary diameter before secondary-growth allometry",
+        ),
+        (
+            name="pipe-model cross-section coefficient",
+            value=string(COFFEE_PIPE_MODEL.area_coefficient),
+            unit="cm2 / m2^p of historically supported leaf area",
+            evidence="derived from Rubi S3 basal area and PlantGeom specimen",
+        ),
+        (
+            name="pipe-model demand exponent",
+            value=string(COFFEE_PIPE_MODEL.demand_exponent),
+            unit="p",
+            evidence="derived from Rubi S3 basal area and PlantGeom specimen",
         ),
         (
             name="PA2 insertion angle",
@@ -1400,7 +1536,7 @@ function render_snapshot(
             ]
             projected = [(_dot3(point, right), _dot3(point, up)) for point in world]
             depth = sum(_dot3(point, view) for point in world) / length(world)
-            model_width = Float64(row.top_width)
+            model_width = (Float64(row.base_width) + Float64(row.top_width)) / 2
             push!(shapes, (; kind=:wood, projected, depth, model_width))
         end
     end
@@ -1441,7 +1577,7 @@ function render_snapshot(
                 write(io, "<polygon points=\"$coordinates\" fill=\"#2f7d45\" fill-opacity=\"0.82\" stroke=\"#205b32\" stroke-width=\"0.45\"/>\n")
             else
                 start, stop = points
-                line_width = clamp(shape.model_width * scale * 0.55, 0.65, 7.0)
+                line_width = clamp(shape.model_width * scale * 0.55, 0.65, 14.0)
                 write(io, "<line x1=\"$(number(start[1]))\" y1=\"$(number(start[2]))\" x2=\"$(number(stop[1]))\" y2=\"$(number(stop[2]))\" stroke=\"#735139\" stroke-width=\"$(number(line_width))\"/>\n")
             end
         end

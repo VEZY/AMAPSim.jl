@@ -25,6 +25,10 @@
     @test valueat(parameters.axis.growth.maximum_test_count, 0.0) == 160
     @test valueat(parameters.axis.growth.maximum_test_count, 1.0) == 3
     @test valueat(parameters.axis.growth.maximum_test_count, 2.0) == 3
+    @test COFFEE_PIPE_MODEL.demand_attribute == :EstimatedLeafAreaCm2
+    @test COFFEE_PIPE_MODEL.demand_scale == 1.0e-4
+    @test COFFEE_PIPE_MODEL.area_coefficient ≈ 2.400041799384522
+    @test COFFEE_PIPE_MODEL.demand_exponent ≈ 0.8250499944422907
     @test getfield.(coffee_leaf_trait_distributions(), :attribute) == [
         :MatureLengthScale,
         :MatureWidthScale,
@@ -64,6 +68,7 @@
     snapshot = grow_coffee()
     architecture = validate_architecture(snapshot)
     geometry = validate_geometry(snapshot; check_idempotence=true)
+    radial = secondary_growth_metrics(snapshot)
 
     @test architecture.trunk_internode_count == 24
     @test architecture.primary_branch_count == 30
@@ -93,6 +98,12 @@
     @test architecture.primary_birth_chronology_consistent
     @test architecture.primary_birth_matches_emission_event
     @test architecture.primary_shared_time_per_test
+    @test radial.trunk_basal_diameter_cm ≈ 2.229654888863566
+    @test radial.trunk_basal_area_cm2 ≈ 3.9044977388502775
+    @test radial.trunk_supported_leaf_area_m2 ≈ architecture.estimated_leaf_area_m2
+    @test radial.trunk_basal_diameter_cm > radial.trunk_apical_diameter_cm
+    @test radial.allometry_applied
+    @test radial.taper_consistent
     @test 110.0 <= geometry.height_cm <= 160.0
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 125.0
@@ -145,6 +156,8 @@
     @test reference.secondary_branch_metamer_count == 631
     @test reference.woody_metamer_count == 1853
     @test reference.developed_leaf_count == 2179
+    @test reference.trunk_basal_diameter_cm == 4.1765
+    @test reference.trunk_apical_diameter_cm == 0.5
     @test reference.height_cm ≈ 160.4674272008375
 
     comparison_snapshot = grow_coffee(
@@ -159,6 +172,14 @@
     @test comparison.secondary_branch_metamer_count == 467
     @test comparison.woody_metamer_count == 1468
     @test comparison.developed_leaf_count == 2823
+    comparison_radial = secondary_growth_metrics(comparison_snapshot)
+    @test comparison_radial.trunk_basal_diameter_cm ≈ 4.36347911834884
+    @test isapprox(
+        comparison_radial.trunk_basal_diameter_cm,
+        reference.trunk_basal_diameter_cm;
+        rtol=0.05,
+    )
+    @test comparison_radial.taper_consistent
 
     continuation_snapshot = grow_coffee(
         CONTINUATION_AUDIT_HORIZON;
@@ -175,6 +196,8 @@
     @test continuation.secondary_branch_metamer_count == 2633
     @test continuation.woody_metamer_count == 5597
     @test continuation.basal_primary_branch_growth_unit_count == 20
+    @test secondary_growth_metrics(continuation_snapshot).trunk_basal_diameter_cm >
+          comparison_radial.trunk_basal_diameter_cm
 
     horizon_nine = architecture_metrics(grow_coffee(9; reconstruct_geometry=false))
     @test horizon_nine.trunk_internode_count > continuation.trunk_internode_count

@@ -352,6 +352,14 @@ unit = "cm"
 evidence_class = "authored visual rule"
 meaning = "Overrides PA4 Thickness so normalized mesh curvature is not confused with blade width."
 
+[[parameters]]
+id = "geometry.secondary_growth.pipe_model"
+value = "A=A0+2.400041799384522*L^0.8250499944422907"
+unit = "A in cm2; historically supported leaf area L in m2"
+evidence_class = "derived two-point allometry"
+meaning = "AMAPSim accumulates distal leaf area through bearer relationships, preserves the FPA diameter as primary diameter A0, and realizes irreversible radial growth before PlantGeom reconstruction. The coefficient and exponent jointly reproduce the Rubi S3 mean basal area and the basal diameter of the shipped PlantGeom Rubi specimen at their observed leaf areas."
+source_ids = ["perez_molina_2018", "plantgeom_rubi_specimen"]
+
 [neutralization]
 meaning = "The following families are deliberately disabled or held constant for the short vegetative example."
 families = [
@@ -368,8 +376,9 @@ families = [
 
 [geometry_adapter]
 leaf_roll = "After AMAPSim fixes each leaf midrib direction, project world +Z into the plane normal to that midrib and use it as the shared mesh normal."
+secondary_growth = "AMAPSim writes primary diameter, supported demand, cross-sectional area, and realized diameter on every PA1-PA3 internode before geometry reconstruction."
 evidence_class = "derived visual rule"
-meaning = "Preserves AMAPSim translation and insertion while giving plagiotropic foliage a dorsiventral blade display; no leaf is remeshed."
+meaning = "Preserves AMAPSim ownership of organ state and allometry: PlantGeom consumes realized diameters and leaf transforms without sampling or computing biological growth."
 source_ids = ["coffee_3d_2013", "coffee_3d_2016"]
 
 [sources.coffee_3d_2010]
@@ -431,8 +440,8 @@ accessed = "2026-08-18"
 meaning = "Primary branches are sylleptic; secondary and tertiary branches are proleptic, their length includes a dormancy term z, and the published dormancy family is negative binomial."
 
 [sources.plantgeom_rubi_specimen]
-citation = "PlantGeom shipped coffee.mtg specimen P6_Ru_ii_L2P02; Rubi, irrigated, structurally closest to thesis stage S6"
-path = "../../../../../PlantGeom/test/files/coffee.mtg"
+citation = "PlantGeom shipped coffee.opf specimen P6_Ru_ii_L2P02; Rubi, irrigated, structurally closest to thesis stage S6"
+path = "../../../../../PlantGeom/test/files/coffee.opf"
 accessed = "2026-08-18"
 meaning = "One reconstructed specimen used only for geometric scale and empirical angle inspection, not as a population calibration distribution."
 

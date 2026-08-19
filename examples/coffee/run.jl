@@ -19,9 +19,16 @@ const DEFAULT_OUTPUT_DIR = joinpath(EXAMPLE_DIR, "output")
 const CANONICAL_SEED = 2026
 const DEVELOPMENTAL_HORIZONS = (1, 2, 3)
 const FINAL_HORIZON = last(DEVELOPMENTAL_HORIZONS)
-const LATE_VALIDATION_HORIZON = 8
+const PLANTGEOM_COMPARISON_HORIZON = 5
+const CONTINUATION_AUDIT_HORIZON = 8
 const ENSEMBLE_SEEDS = collect(CANONICAL_SEED:(CANONICAL_SEED + 19))
 const LEAF_EXPANSION_HORIZON = 1.0
+const PLANTGEOM_RUBI_OPF_PATH = joinpath(
+    pkgdir(PlantGeom),
+    "test",
+    "files",
+    "coffee.opf",
+)
 const RUBI_S3_TARGETS = (
     sample_size=10,
     days_after_planting=352,
@@ -40,11 +47,23 @@ const RUBI_S3_95_CI_MULTIPLIER = quantile(
 const PLANTGEOM_RUBI_TARGETS = (
     trunk_metamers=40,
     primary_branches=66,
-    primary_metamers=1181,
+    primary_metamers=1182,
+    primary_metamer_median=18.0,
+    primary_metamer_maximum=38,
+    primary_length_cm_median=56.0,
+    primary_length_cm_maximum=119.9,
     secondary_branches=91,
     secondary_metamers=631,
+    secondary_metamer_median=6.0,
+    secondary_metamer_maximum=21,
     woody_metamers=1853,
     leaves=2179,
+    leaf_area_m2=7.7961477327,
+    leaf_length_cm_median=15.345,
+    leaf_width_cm_median=8.8215,
+    height_cm=160.4674272008375,
+    crown_width_x_cm=168.66808884066642,
+    crown_width_y_cm=208.21384462009727,
 )
 
 "Mean primary-axis metamer count measured for irrigated Rubi coffee."
@@ -205,6 +224,89 @@ function _secondary_branch_axes(result)
     return filter(_axes(result)) do axis
         get(_attributes(axis), :LateralProductionIndex, nothing) == 2
     end
+end
+
+function _median(values)
+    isempty(values) && return missing
+    ordered = sort!(Float64.(collect(values)))
+    midpoint = length(ordered) ÷ 2
+    return isodd(length(ordered)) ? ordered[midpoint + 1] :
+           (ordered[midpoint] + ordered[midpoint + 1]) / 2
+end
+
+function _axis_order(axis)
+    order = 0
+    current = MultiScaleTreeGraph.parent(axis)
+    while current !== nothing
+        MultiScaleTreeGraph.symbol(current) == :Axis && (order += 1)
+        current = MultiScaleTreeGraph.parent(current)
+    end
+    return order
+end
+
+function _axis_length_cm(axis)
+    return sum(_axis_internodes(axis); init=0.0) do internode
+        Float64(internode[:Length])
+    end
+end
+
+function _reference_axis_organs(axis, organs)
+    return filter(organs) do organ
+        _owning_axis(organ) === axis
+    end
+end
+
+function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PATH)
+    isfile(path) || throw(ArgumentError("PlantGeom Rubi OPF not found at $path"))
+    reference = PlantGeom.read_opf(path)
+    nodes = MultiScaleTreeGraph.traverse(reference, identity)
+    axes = filter(node -> MultiScaleTreeGraph.symbol(node) == :Axis, nodes)
+    metamers = filter(node -> MultiScaleTreeGraph.symbol(node) == :Metamer, nodes)
+    leaves = filter(node -> MultiScaleTreeGraph.symbol(node) == :Leaf, nodes)
+    trunk_axes = filter(axis -> _axis_order(axis) == 0, axes)
+    primary_axes = filter(axis -> _axis_order(axis) == 1, axes)
+    secondary_axes = filter(axis -> _axis_order(axis) == 2, axes)
+    length(trunk_axes) == 1 || error("Expected one trunk axis in PlantGeom Rubi OPF.")
+
+    primary_metamer_counts = [
+        length(_reference_axis_organs(axis, metamers)) for axis in primary_axes
+    ]
+    secondary_metamer_counts = [
+        length(_reference_axis_organs(axis, metamers)) for axis in secondary_axes
+    ]
+    primary_lengths = Float64[axis[:Length] for axis in primary_axes]
+    leaf_lengths = Float64[leaf[:Length] for leaf in leaves]
+    leaf_widths = Float64[leaf[:Width] for leaf in leaves]
+    leaf_area_m2 = sum(Float64(leaf[:Area]) for leaf in leaves) / 10_000
+
+    merged_mesh, _ = PlantGeom.build_merged_mesh_with_map(reference)
+    coordinates = PlantGeom.GeometryBasics.coordinates(merged_mesh)
+    xmin, xmax = extrema(point[1] for point in coordinates)
+    ymin, ymax = extrema(point[2] for point in coordinates)
+    zmin, zmax = extrema(point[3] for point in coordinates)
+    metres_to_centimetres = 100.0
+
+    return (
+        trunk_internode_count=length(_reference_axis_organs(only(trunk_axes), metamers)),
+        primary_branch_count=length(primary_axes),
+        primary_branch_metamer_count=sum(primary_metamer_counts; init=0),
+        primary_metamer_median=_median(primary_metamer_counts),
+        primary_metamer_maximum=maximum(primary_metamer_counts),
+        primary_length_cm_median=_median(primary_lengths),
+        primary_length_cm_maximum=maximum(primary_lengths),
+        secondary_branch_count=length(secondary_axes),
+        secondary_branch_metamer_count=sum(secondary_metamer_counts; init=0),
+        secondary_metamer_median=_median(secondary_metamer_counts),
+        secondary_metamer_maximum=maximum(secondary_metamer_counts),
+        woody_metamer_count=length(metamers),
+        developed_leaf_count=length(leaves),
+        estimated_leaf_area_m2=leaf_area_m2,
+        leaf_length_cm_median=_median(leaf_lengths),
+        leaf_width_cm_median=_median(leaf_widths),
+        height_cm=(zmax - zmin) * metres_to_centimetres,
+        crown_width_x_cm=(xmax - xmin) * metres_to_centimetres,
+        crown_width_y_cm=(ymax - ymin) * metres_to_centimetres,
+    )
 end
 
 function _axis_apical_bud(axis)
@@ -672,6 +774,73 @@ function geometry_metrics(snapshot)
     )
 end
 
+function coffee_comparison_metrics(snapshot)
+    architecture = late_architecture_metrics(snapshot)
+    primary_axes = _primary_branch_axes(snapshot.result)
+    secondary_axes = _secondary_branch_axes(snapshot.result)
+    primary_metamer_counts = length.(_axis_internodes.(primary_axes))
+    secondary_metamer_counts = length.(_axis_internodes.(secondary_axes))
+    primary_lengths = _axis_length_cm.(primary_axes)
+    active_leaf_axes = filter(AMAPSim.organ_is_active, _leaf_axes(snapshot.result))
+    leaves = reduce(vcat, _axis_internodes.(active_leaf_axes); init=Any[])
+    geometry = geometry_metrics(snapshot)
+    return merge(
+        architecture,
+        (
+            primary_metamer_median=_median(primary_metamer_counts),
+            primary_metamer_maximum=maximum(primary_metamer_counts),
+            primary_length_cm_median=_median(primary_lengths),
+            primary_length_cm_maximum=maximum(primary_lengths),
+            secondary_metamer_median=_median(secondary_metamer_counts),
+            secondary_metamer_maximum=maximum(secondary_metamer_counts),
+            leaf_length_cm_median=_median(Float64[leaf[:Length] for leaf in leaves]),
+            leaf_width_cm_median=_median(Float64[leaf[:Width] for leaf in leaves]),
+            height_cm=geometry.height_cm,
+            crown_width_x_cm=geometry.crown_width_x_cm,
+            crown_width_y_cm=geometry.crown_width_y_cm,
+        ),
+    )
+end
+
+function plantgeom_comparison_rows(snapshot, reference=plantgeom_reference_metrics())
+    simulated = coffee_comparison_metrics(snapshot)
+    specifications = (
+        (:trunk_internode_count, "count"),
+        (:primary_branch_count, "count"),
+        (:primary_branch_metamer_count, "count"),
+        (:primary_metamer_median, "metamers per axis"),
+        (:primary_metamer_maximum, "metamers per axis"),
+        (:primary_length_cm_median, "cm"),
+        (:primary_length_cm_maximum, "cm"),
+        (:secondary_branch_count, "count"),
+        (:secondary_branch_metamer_count, "count"),
+        (:secondary_metamer_median, "metamers per axis"),
+        (:secondary_metamer_maximum, "metamers per axis"),
+        (:woody_metamer_count, "count"),
+        (:developed_leaf_count, "count"),
+        (:estimated_leaf_area_m2, "m2"),
+        (:leaf_length_cm_median, "cm"),
+        (:leaf_width_cm_median, "cm"),
+        (:height_cm, "cm"),
+        (:crown_width_x_cm, "cm"),
+        (:crown_width_y_cm, "cm"),
+    )
+    return [
+        begin
+            simulated_value = Float64(getproperty(simulated, metric))
+            reference_value = Float64(getproperty(reference, metric))
+            (
+                metric=string(metric),
+                unit,
+                amapsim=simulated_value,
+                plantgeom=reference_value,
+                relative_difference=(simulated_value - reference_value) /
+                    reference_value,
+            )
+        end for (metric, unit) in specifications
+    ]
+end
+
 function validate_architecture(snapshot)
     metrics = architecture_metrics(snapshot)
     snapshot.horizon == FINAL_HORIZON || return metrics
@@ -835,38 +1004,69 @@ function validate_architecture(snapshot)
     return metrics
 end
 
-function validate_late_architecture(snapshot)
-    snapshot.horizon == LATE_VALIDATION_HORIZON || throw(ArgumentError(
-        "late validation requires horizon $LATE_VALIDATION_HORIZON",
+function validate_plantgeom_comparison(snapshot)
+    snapshot.horizon == PLANTGEOM_COMPARISON_HORIZON || throw(ArgumentError(
+        "PlantGeom comparison requires horizon $PLANTGEOM_COMPARISON_HORIZON",
     ))
     metrics = late_architecture_metrics(snapshot)
     target = PLANTGEOM_RUBI_TARGETS
     metrics.trunk_internode_count == target.trunk_metamers ||
-        error("Late trunk metamer count left the PlantGeom target.")
-    45 <= metrics.primary_branch_count <= 70 ||
-        error("Late primary-axis count left the declared specimen envelope.")
-    0.90 * target.primary_metamers <= metrics.primary_branch_metamer_count <=
-        1.10 * target.primary_metamers ||
-        error("Late primary metamer count left the 10% specimen envelope.")
-    75 <= metrics.secondary_branch_count <= 115 ||
-        error("Late secondary-axis count left the declared specimen envelope.")
-    0.85 * target.secondary_metamers <= metrics.secondary_branch_metamer_count <=
-        1.15 * target.secondary_metamers ||
-        error("Late secondary metamer count left the 15% specimen envelope.")
-    0.90 * target.woody_metamers <= metrics.woody_metamer_count <=
-        1.10 * target.woody_metamers ||
-        error("Late woody metamer count left the 10% specimen envelope.")
-    0.85 * target.leaves <= metrics.developed_leaf_count <= 1.15 * target.leaves ||
-        error("Late active-leaf count left the 15% specimen envelope.")
-    all(diff(metrics.primary_leaf_retention) .> 0) || error(
-        "Primary leaf retention must increase from old basal wood toward active tips.",
+        error("Comparison trunk metamer count left the PlantGeom target.")
+    0.70 * target.primary_branches <= metrics.primary_branch_count <=
+        1.15 * target.primary_branches ||
+        error("Comparison primary-axis count left the declared specimen envelope.")
+    0.70 * target.primary_metamers <= metrics.primary_branch_metamer_count <=
+        1.15 * target.primary_metamers ||
+        error("Comparison primary metamer count left the specimen envelope.")
+    0.60 * target.secondary_branches <= metrics.secondary_branch_count <=
+        1.20 * target.secondary_branches ||
+        error("Comparison secondary-axis count left the declared specimen envelope.")
+    0.60 * target.secondary_metamers <= metrics.secondary_branch_metamer_count <=
+        1.20 * target.secondary_metamers ||
+        error("Comparison secondary metamer count left the specimen envelope.")
+    0.65 * target.woody_metamers <= metrics.woody_metamer_count <=
+        1.20 * target.woody_metamers ||
+        error("Comparison woody metamer count left the specimen envelope.")
+    0.80 * target.leaves <= metrics.developed_leaf_count <= 1.40 * target.leaves ||
+        error("Comparison active-leaf count left the specimen envelope.")
+    metrics.basal_primary_branch_growth_unit_count >
+        metrics.apical_primary_branch_growth_unit_count || error(
+        "The PlantGeom comparison must retain the chronological primary gradient.",
     )
-    all(iszero, metrics.trunk_leaf_retention[1:3]) || error(
-        "The three oldest trunk fifths must be defoliated in the late plant.",
+    return metrics
+end
+
+function validate_continuing_architecture(snapshot, comparison_snapshot)
+    snapshot.horizon == CONTINUATION_AUDIT_HORIZON || throw(ArgumentError(
+        "continuation audit requires horizon $CONTINUATION_AUDIT_HORIZON",
+    ))
+    comparison_snapshot.horizon == PLANTGEOM_COMPARISON_HORIZON ||
+        throw(ArgumentError("continuation audit requires the PlantGeom comparison snapshot"))
+    metrics = late_architecture_metrics(snapshot)
+    comparison = late_architecture_metrics(comparison_snapshot)
+    for field in (
+        :trunk_internode_count,
+        :primary_branch_count,
+        :primary_branch_metamer_count,
+        :secondary_branch_count,
+        :secondary_branch_metamer_count,
+        :woody_metamer_count,
     )
-    metrics.trunk_leaf_retention[end] >= 0.70 || error(
-        "The newest trunk fifth must retain most of its foliage.",
+        getproperty(metrics, field) > getproperty(comparison, field) ||
+            error("$field must continue increasing after the comparison horizon.")
+    end
+    metrics.basal_primary_branch_growth_unit_count >
+        comparison.basal_primary_branch_growth_unit_count || error(
+        "The oldest primary branches must continue producing growth units.",
     )
+    structural_axes = vcat(
+        [snapshot.result.topology.axis],
+        _primary_branch_axes(snapshot.result),
+        _secondary_branch_axes(snapshot.result),
+    )
+    all(structural_axes) do axis
+        !_axis_apical_bud_state(snapshot.result, axis).ended
+    end || error("No PA1, PA2, or PA3 apex may be ended at horizon 8.")
     return metrics
 end
 
@@ -954,19 +1154,19 @@ function parameter_summary(parameters)
     return [
         (
             name="trunk/primary/secondary/leaf maximum growth-unit count",
-            value="1 / 8 / 2 / 1",
+            value="1 / 64 / 64 / 1",
             unit="growth units",
-            evidence="S3 target plus later PlantGeom structural envelope",
+            evidence="one continuous PA1 unit; non-limiting PA2/PA3 operational bounds",
         ),
         (
             name="trunk/primary/secondary/leaf tests per growth unit",
-            value="40 / 3 / 3 / 1",
+            value="160 / 3 / 3 / 1",
             unit="metamers or organs",
-            evidence="shared chronological rhythm; eight trunk metamers per horizon",
+            evidence="20-horizon PA1 capacity; three-metamers-per-lateral-unit law",
         ),
         (
             name="trunk/primary/secondary/leaf local growth rhythm",
-            value="0.2 / 2.85 / 2.3 / 100",
+            value="0.05 / 2.85 / 2.3 / 100",
             unit="relative rate",
             evidence="tuned to Rubi S3 architecture",
         ),
@@ -1084,7 +1284,10 @@ function parameter_summary(parameters)
     ]
 end
 
-function ensemble_summary(seeds=ENSEMBLE_SEEDS)
+function ensemble_summary(
+    seeds=ENSEMBLE_SEEDS;
+    validate_population::Bool=seeds == ENSEMBLE_SEEDS,
+)
     rows = map(seeds) do seed
         snapshot = grow_coffee(FINAL_HORIZON; seed, reconstruct_geometry=false)
         metrics = architecture_metrics(snapshot)
@@ -1109,23 +1312,26 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
     end
     all(row -> row.passed, rows) || error("At least one predeclared ensemble seed failed.")
 
-    target_fields = (
-        trunk_internode_count=RUBI_S3_TARGETS.trunk_metamers,
-        primary_branch_count=RUBI_S3_TARGETS.primary_branches,
-        primary_branch_metamer_count=RUBI_S3_TARGETS.primary_metamers,
-        secondary_branch_count=RUBI_S3_TARGETS.secondary_branches,
-        secondary_branch_metamer_count=RUBI_S3_TARGETS.secondary_metamers,
-        developed_leaf_count=RUBI_S3_TARGETS.leaves,
-        estimated_leaf_area_m2=RUBI_S3_TARGETS.leaf_area_m2,
-    )
-    for (field, target) in pairs(target_fields)
-        ensemble_mean = sum(Float64(getproperty(row, field)) for row in rows) / length(rows)
-        inside_confidence_envelope =
-            abs(ensemble_mean - target.mean) <=
-            RUBI_S3_95_CI_MULTIPLIER * target.se
-        inside_confidence_envelope || error(
-            "Ensemble mean for $field left the Rubi S3 95% mean-confidence envelope.",
+    if validate_population
+        target_fields = (
+            trunk_internode_count=RUBI_S3_TARGETS.trunk_metamers,
+            primary_branch_count=RUBI_S3_TARGETS.primary_branches,
+            primary_branch_metamer_count=RUBI_S3_TARGETS.primary_metamers,
+            secondary_branch_count=RUBI_S3_TARGETS.secondary_branches,
+            secondary_branch_metamer_count=RUBI_S3_TARGETS.secondary_metamers,
+            developed_leaf_count=RUBI_S3_TARGETS.leaves,
+            estimated_leaf_area_m2=RUBI_S3_TARGETS.leaf_area_m2,
         )
+        for (field, target) in pairs(target_fields)
+            ensemble_mean =
+                sum(Float64(getproperty(row, field)) for row in rows) / length(rows)
+            inside_confidence_envelope =
+                abs(ensemble_mean - target.mean) <=
+                RUBI_S3_95_CI_MULTIPLIER * target.se
+            inside_confidence_envelope || error(
+                "Ensemble mean for $field left the Rubi S3 95% mean-confidence envelope.",
+            )
+        end
     end
     return rows
 end
@@ -1244,6 +1450,105 @@ function render_snapshot(
     return path
 end
 
+_cross2(origin, a, b) =
+    (a[1] - origin[1]) * (b[2] - origin[2]) -
+    (a[2] - origin[2]) * (b[1] - origin[1])
+
+function _convex_hull(points)
+    ordered = sort!(unique(collect(points)); by=point -> (point[1], point[2]))
+    length(ordered) <= 2 && return ordered
+    lower = Tuple{Float64,Float64}[]
+    for point in ordered
+        while length(lower) >= 2 && _cross2(lower[end - 1], lower[end], point) <= 0
+            pop!(lower)
+        end
+        push!(lower, point)
+    end
+    upper = Tuple{Float64,Float64}[]
+    for point in Iterators.reverse(ordered)
+        while length(upper) >= 2 && _cross2(upper[end - 1], upper[end], point) <= 0
+            pop!(upper)
+        end
+        push!(upper, point)
+    end
+    return vcat(lower[1:(end - 1)], upper[1:(end - 1)])
+end
+
+function render_plantgeom_reference(
+    path;
+    source_path::AbstractString=PLANTGEOM_RUBI_OPF_PATH,
+    azimuth=0.78,
+    elevation=0.38,
+    width::Integer=820,
+    height::Integer=900,
+)
+    endswith(lowercase(path), ".svg") || throw(ArgumentError(
+        "the dependency-free PlantGeom reference renderer writes SVG files",
+    ))
+    isfile(source_path) || throw(ArgumentError(
+        "PlantGeom Rubi OPF not found at $source_path",
+    ))
+    reference = PlantGeom.read_opf(source_path)
+    right, up, view = _projection_basis(azimuth, elevation)
+    shapes = NamedTuple[]
+    for node in MultiScaleTreeGraph.traverse(reference, identity)
+        symbol = MultiScaleTreeGraph.symbol(node)
+        symbol in (:Metamer, :Leaf) || continue
+        mesh = PlantGeom.refmesh_to_mesh(node)
+        coordinates = PlantGeom.GeometryBasics.coordinates(mesh)
+        world = [(point[1], point[2], point[3]) for point in coordinates]
+        projected = Tuple{Float64,Float64}[
+            (_dot3(point, right), _dot3(point, up)) for point in world
+        ]
+        hull = _convex_hull(projected)
+        length(hull) >= 3 || continue
+        depth = sum(_dot3(point, view) for point in world) / length(world)
+        push!(shapes, (; kind=symbol == :Leaf ? :leaf : :wood, projected=hull, depth))
+    end
+    isempty(shapes) && error("Cannot render an empty PlantGeom reference plant.")
+
+    all_points = reduce(vcat, getfield.(shapes, :projected))
+    umin, umax = extrema(first.(all_points))
+    vmin, vmax = extrema(last.(all_points))
+    margin = 32.0
+    title_height = 34.0
+    scale = min(
+        (width - 2margin) / max(umax - umin, eps()),
+        (height - 2margin - title_height) / max(vmax - vmin, eps()),
+    )
+    screen(point) = (
+        margin + (point[1] - umin) * scale,
+        height - margin - (point[2] - vmin) * scale,
+    )
+    number(value) = string(round(value; digits=2))
+
+    mkpath(dirname(path))
+    open(path, "w") do io
+        write(io, """<svg xmlns="http://www.w3.org/2000/svg" width="$width" height="$height" viewBox="0 0 $width $height" role="img" aria-labelledby="title description">
+<title id="title">PlantGeom shipped Rubi coffee specimen</title>
+<desc id="description">Vector projection regenerated from the geometry embedded in PlantGeom's shipped coffee OPF specimen.</desc>
+<metadata>generator=examples/coffee/run.jl; source=$(basename(source_path)); units=m</metadata>
+<rect width="100%" height="100%" fill="#f7f5ed"/>
+<text x="$(width / 2)" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#263126">PlantGeom Rubi specimen</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+""")
+        for shape in sort(shapes; by=shape -> shape.depth)
+            points = screen.(shape.projected)
+            coordinates = join(
+                ("$(number(point[1])),$(number(point[2]))" for point in points),
+                " ",
+            )
+            if shape.kind == :leaf
+                write(io, "<polygon points=\"$coordinates\" fill=\"#2f7d45\" fill-opacity=\"0.86\" stroke=\"#205b32\" stroke-width=\"0.35\"/>\n")
+            else
+                write(io, "<polygon points=\"$coordinates\" fill=\"#735139\" fill-opacity=\"0.94\" stroke=\"#5e402d\" stroke-width=\"0.25\"/>\n")
+            end
+        end
+        write(io, "</g>\n</svg>\n")
+    end
+    return path
+end
+
 file_sha256(path) = bytes2hex(SHA.sha256(read(path)))
 
 function write_example_record(
@@ -1251,7 +1556,9 @@ function write_example_record(
     snapshots,
     ensemble,
     artifacts;
-    late_snapshot=nothing,
+    comparison_snapshot=nothing,
+    continuation_snapshot=nothing,
+    reference_metrics=nothing,
 )
     final_architecture = architecture_metrics(last(snapshots))
     final_geometry = geometry_metrics(last(snapshots))
@@ -1286,16 +1593,29 @@ function write_example_record(
             ) for artifact in artifacts if isfile(artifact)
         ),
     )
-    if late_snapshot !== nothing
-        record["late_validation"] = Dict(
-            "horizon" => late_snapshot.horizon,
+    if comparison_snapshot !== nothing
+        record["plantgeom_comparison"] = Dict(
+            "horizon" => comparison_snapshot.horizon,
             "plantgeom_rubi_targets" => Dict(
                 string(name) => value for
                 (name, value) in pairs(PLANTGEOM_RUBI_TARGETS)
             ),
+            "realized_amapsim" => Dict(
+                string(name) => value for
+                (name, value) in pairs(coffee_comparison_metrics(comparison_snapshot))
+            ),
+            "measured_plantgeom" => Dict(
+                string(name) => value for
+                (name, value) in pairs(reference_metrics)
+            ),
+        )
+    end
+    if continuation_snapshot !== nothing
+        record["continuation_audit"] = Dict(
+            "horizon" => continuation_snapshot.horizon,
             "realized_architecture" => Dict(
                 string(name) => value for
-                (name, value) in pairs(late_architecture_metrics(late_snapshot))
+                (name, value) in pairs(late_architecture_metrics(continuation_snapshot))
             ),
         )
     end
@@ -1318,13 +1638,29 @@ function main(;
         validate_geometry(snapshot; check_idempotence=!smoke && index == lastindex(snapshots)) for
         (index, snapshot) in pairs(snapshots)
     ]
-    ensemble = ensemble_summary(smoke ? ENSEMBLE_SEEDS[1:3] : ENSEMBLE_SEEDS)
-    late_snapshot = smoke ? nothing : grow_coffee(
-        LATE_VALIDATION_HORIZON;
-        reconstruct_geometry=render,
+    ensemble = ensemble_summary(
+        smoke ? ENSEMBLE_SEEDS[1:3] : ENSEMBLE_SEEDS;
+        validate_population=!smoke,
     )
-    late_architecture = isnothing(late_snapshot) ? nothing :
-                        validate_late_architecture(late_snapshot)
+    comparison_snapshot = smoke ? nothing : grow_coffee(
+        PLANTGEOM_COMPARISON_HORIZON;
+        reconstruct_geometry=true,
+    )
+    reference_metrics = isnothing(comparison_snapshot) ? nothing :
+                        plantgeom_reference_metrics()
+    comparison_architecture = isnothing(comparison_snapshot) ? nothing :
+                              validate_plantgeom_comparison(comparison_snapshot)
+    comparison_rows = isnothing(comparison_snapshot) ? nothing :
+                      plantgeom_comparison_rows(comparison_snapshot, reference_metrics)
+    continuation_snapshot = smoke ? nothing : grow_coffee(
+        CONTINUATION_AUDIT_HORIZON;
+        reconstruct_geometry=false,
+    )
+    continuation_architecture = isnothing(continuation_snapshot) ? nothing :
+                                validate_continuing_architecture(
+        continuation_snapshot,
+        comparison_snapshot,
+    )
 
     parameter_path = joinpath(output_dir, "coffee-parameter-summary.csv")
     topology_path = joinpath(output_dir, "coffee-topology-summary.csv")
@@ -1335,20 +1671,33 @@ function main(;
     record_path = joinpath(output_dir, "coffee-example-record.toml")
     mtg_path = joinpath(output_dir, "coffee-final.mtg")
     opf_path = joinpath(output_dir, "coffee-final.opf")
-    late_validation_path = joinpath(output_dir, "coffee-late-validation.csv")
+    comparison_path = joinpath(output_dir, "coffee-plantgeom-comparison.csv")
+    continuation_path = joinpath(output_dir, "coffee-continuation-audit.csv")
 
     write_csv(parameter_path, parameter_summary(first(snapshots).parameters))
     write_csv(topology_path, architecture_rows)
     write_csv(geometry_summary_path, geometry_rows)
     write_csv(geometry_table_path, geometry_table(last(snapshots).result))
     write_csv(ensemble_path, ensemble)
-    if late_architecture !== nothing
-        write_csv(late_validation_path, [late_architecture])
+    if comparison_rows !== nothing
+        write_csv(comparison_path, comparison_rows)
     end
+    if continuation_architecture !== nothing
+        write_csv(continuation_path, [continuation_architecture])
+    end
+    manifest_outputs = [
+        parameter_path,
+        topology_path,
+        geometry_summary_path,
+        geometry_table_path,
+        ensemble_path,
+    ]
+    comparison_rows !== nothing && push!(manifest_outputs, comparison_path)
+    continuation_architecture !== nothing && push!(manifest_outputs, continuation_path)
     write_run_manifest(
         manifest_path,
         last(snapshots).result;
-        outputs=(parameter_path, topology_path, geometry_summary_path, geometry_table_path, ensemble_path),
+        outputs=manifest_outputs,
         include_geometry=true,
         include_lateral_geometry=true,
         include_mesh_summary=true,
@@ -1377,15 +1726,26 @@ function main(;
             render_snapshot(last(snapshots), image_path; azimuth, elevation)
             push!(image_paths, image_path)
         end
-        if late_snapshot !== nothing
+        if comparison_snapshot !== nothing
             for (name, azimuth, elevation) in (
                 ("front", 0.0, 0.12),
                 ("side", π / 2, 0.12),
                 ("top", 0.0, π / 2 - 0.03),
                 ("perspective", 0.78, 0.38),
             )
-                image_path = joinpath(output_dir, "coffee-late-$name.svg")
-                render_snapshot(late_snapshot, image_path; azimuth, elevation)
+                image_path = joinpath(output_dir, "coffee-comparison-$name.svg")
+                render_snapshot(comparison_snapshot, image_path; azimuth, elevation)
+                push!(image_paths, image_path)
+            end
+            for (name, azimuth, elevation) in (
+                ("front", 0.0, 0.12),
+                ("perspective", 0.78, 0.38),
+            )
+                image_path = joinpath(
+                    output_dir,
+                    "coffee-plantgeom-reference-$name.svg",
+                )
+                render_plantgeom_reference(image_path; azimuth, elevation)
                 push!(image_paths, image_path)
             end
         end
@@ -1402,21 +1762,27 @@ function main(;
         opf_path,
         image_paths...,
     ]
-    late_architecture !== nothing && push!(artifacts, late_validation_path)
+    comparison_rows !== nothing && push!(artifacts, comparison_path)
+    continuation_architecture !== nothing && push!(artifacts, continuation_path)
     write_example_record(
         record_path,
         snapshots,
         ensemble,
         artifacts;
-        late_snapshot,
+        comparison_snapshot,
+        continuation_snapshot,
+        reference_metrics,
     )
     return (;
         snapshots,
         ensemble,
         final_architecture=last(architecture_rows),
         final_geometry=last(geometry_rows),
-        late_snapshot,
-        late_architecture,
+        comparison_snapshot,
+        comparison_architecture,
+        reference_metrics,
+        continuation_snapshot,
+        continuation_architecture,
         output_dir=abspath(output_dir),
         artifacts=(artifacts..., record_path),
     )

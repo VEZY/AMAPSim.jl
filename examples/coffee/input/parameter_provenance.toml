@@ -104,10 +104,10 @@ meaning = "Allows immediate primaries and leaves on PA1-PA3; secondary nature-0 
 [[parameters]]
 id = "axis.topology.maximum_growth_unit_count"
 fpa_record = "rtagelim"
-value = "PA1=1, PA2=8, PA3=2, PA4=1"
+value = "PA1=1, PA2=64, PA3=64, PA4=1"
 unit = "growth unit per axis"
-evidence_class = "tuned"
-meaning = "Lets older PA2 primaries accumulate enough three-metamer growth units to follow the measured positional relationship and gives PA3 secondaries at most two units."
+evidence_class = "authored operational bound"
+meaning = "Keeps PA2 and PA3 apices non-limiting through the documented horizon-8 audit, while each PA4 leaf remains a one-organ axis. The PA1 trunk is represented by one 160-metamer continuous unit over the configured 20-horizon run. The value 64 is an explicit computational bound rather than a fitted terminal size; lateral-axis length remains an outcome of birth time and the shared PA-specific emission rhythm."
 source_ids = ["perez_molina_2018"]
 
 [[parameters]]
@@ -137,10 +137,10 @@ meaning = "Keeps each axis in its assigned PA class during the short run."
 [[parameters]]
 id = "axis.growth.local_growth_rhythm"
 fpa_record = "rtrythme"
-value = "PA1=0.2, PA2=2.85, PA3=2.3, PA4=100"
+value = "PA1=0.05, PA2=2.85, PA3=2.3, PA4=100"
 unit = "relative developmental rate"
 evidence_class = "tuned"
-meaning = "Emits eight trunk metamers per horizon from one continuing PA1 growth unit, reproduces the measured S3 primary metamer-position gradient through growth-unit count, continues development toward the later PlantGeom structure, and instantiates each one-organ leaf axis effectively immediately."
+meaning = "Emits eight trunk metamers per horizon from one continuous PA1 unit, reproduces the measured S3 primary metamer-position gradient through growth-unit count, continues all woody axes beyond the comparison horizon, and instantiates each one-organ leaf axis effectively immediately."
 source_ids = ["perez_molina_2018", "plantgeom_rubi_specimen"]
 
 [[parameters]]
@@ -155,18 +155,18 @@ source_ids = ["snoeck_1993", "perez_molina_2018"]
 [[parameters]]
 id = "axis.growth.maximum_test_count"
 fpa_record = "rtnben"
-value = "PA1=40, PA2=3, PA3=3, PA4=1"
+value = "PA1=160, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Keeps at most three comparable metamers in PA2 and PA3 growth units; branch length emerges from the number of growth units completed, not from increasing growth-unit size."
+meaning = "Uses one continuing trunk unit over the configured run and repeatable three-metamer PA2 and PA3 units; lateral-axis length emerges from the number of growth units completed, not from increasing growth-unit size."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_test_count"
 fpa_record = "rtprefn1"
-value = "PA1=40, PA2=3, PA3=3, PA4=1"
+value = "PA1=160, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Realizes three preformed metamers per woody lateral growth unit and one simple organ on each PA4 leaf axis."
+meaning = "Provides the PA1 trunk's 160-metamer operational capacity, three preformed metamers per woody lateral growth unit, and one simple organ on each PA4 leaf axis."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_elongation_probability"
@@ -281,7 +281,7 @@ source_ids = ["cavatte_2012"]
 [[parameters]]
 id = "lateral.primary_branches"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=0, PA1 slots=2, probability=0.78, trunk ranks=7:40, pair phase=180 degrees, step=90 degrees"
+value = "nature=0, PA1 slots=2, probability=0.78, trunk ranks=7:160 operationally, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus tuned"
 meaning = "Creates sylleptic PA2 primary pairs while matching the Rubi irrigated S3 primary-axis count across the fixed ensemble."
@@ -315,7 +315,7 @@ source_ids = ["perez_molina_2018", "snoeck_1993"]
 [[parameters]]
 id = "lateral.leaves"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:40, PA2 and PA3 positions=1:3 per growth unit, pair phase=180 degrees, step=90 degrees"
+value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:160 operationally, PA2 and PA3 positions=1:3 per growth unit, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus tuned"
 meaning = "Creates nearly complete opposite-decussate leaf pairs on trunk, primary branches, and secondary branches."

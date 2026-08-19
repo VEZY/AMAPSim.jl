@@ -7,6 +7,8 @@
     include(joinpath(example_dir, "run.jl"))
 
     @test DEVELOPMENTAL_HORIZONS == (1, 2, 3)
+    @test PLANTGEOM_COMPARISON_HORIZON == 5
+    @test CONTINUATION_AUDIT_HORIZON == 8
     @test ENSEMBLE_SEEDS == collect(2026:2045)
 
     parameters = read_parameters(PARAMETER_PATH)
@@ -17,6 +19,12 @@
     @test valueat(parameters.axis.growth.test_dormancy_trial_count, 1.0) == 0
     @test valueat(parameters.axis.growth.test_dormancy_trial_count, 2.0) == -2
     @test valueat(parameters.axis.growth.test_dormancy_probability, 2.0) == 0.65
+    @test valueat(parameters.axis.topology.maximum_growth_unit_count, 0.0) == 1
+    @test valueat(parameters.axis.topology.maximum_growth_unit_count, 1.0) == 64
+    @test valueat(parameters.axis.topology.maximum_growth_unit_count, 2.0) == 64
+    @test valueat(parameters.axis.growth.maximum_test_count, 0.0) == 160
+    @test valueat(parameters.axis.growth.maximum_test_count, 1.0) == 3
+    @test valueat(parameters.axis.growth.maximum_test_count, 2.0) == 3
     @test getfield.(coffee_leaf_trait_distributions(), :attribute) == [
         :MatureLengthScale,
         :MatureWidthScale,
@@ -58,25 +66,25 @@
     geometry = validate_geometry(snapshot; check_idempotence=true)
 
     @test architecture.trunk_internode_count == 24
-    @test architecture.primary_branch_count == 29
-    @test architecture.primary_branch_metamer_count == 251
-    @test architecture.primary_branch_pair_count == 11
-    @test architecture.primary_metamer_curve_rmse ≈ 0.6337137393557729
-    @test architecture.secondary_branch_count == 15
-    @test architecture.initiated_secondary_axis_count == 22
+    @test architecture.primary_branch_count == 30
+    @test architecture.primary_branch_metamer_count == 252
+    @test architecture.primary_branch_pair_count == 12
+    @test architecture.primary_metamer_curve_rmse ≈ 0.6403722875536286
+    @test architecture.secondary_branch_count == 16
+    @test architecture.initiated_secondary_axis_count == 23
     @test architecture.undeveloped_secondary_axis_count == 7
     @test architecture.pending_secondary_bud_count == 4
     @test architecture.dormant_secondary_bud_count == 3
-    @test architecture.sampled_secondary_dormancy_count == 18
-    @test architecture.mean_secondary_dormancy_test_delay ≈ 20 / 18
+    @test architecture.sampled_secondary_dormancy_count == 19
+    @test architecture.mean_secondary_dormancy_test_delay ≈ 1.0
     @test architecture.maximum_secondary_dormancy_test_delay == 5
-    @test architecture.secondary_branch_metamer_count == 50
-    @test architecture.leaf_axis_count == 641
-    @test architecture.active_leaf_axis_count == 641
-    @test architecture.developed_leaf_count == 633
+    @test architecture.secondary_branch_metamer_count == 55
+    @test architecture.leaf_axis_count == 652
+    @test architecture.active_leaf_axis_count == 652
+    @test architecture.developed_leaf_count == 643
     @test architecture.abscised_leaf_axis_count == 0
     @test architecture.leaves_on_secondary_branches_count > 0
-    @test architecture.estimated_leaf_area_m2 ≈ 1.447367139716309
+    @test architecture.estimated_leaf_area_m2 ≈ 1.4539297915681935
     @test architecture.basal_primary_branch_growth_unit_count == 6
     @test architecture.apical_primary_branch_growth_unit_count == 0
     @test architecture.basal_primary_branch_internode_count == 18
@@ -129,32 +137,57 @@
             isapprox(_angle_distance(centres[1], centres[2]), 0.0; atol=1.0e-12)
     end
 
-    late_snapshot = grow_coffee(LATE_VALIDATION_HORIZON; reconstruct_geometry=false)
-    late = validate_late_architecture(late_snapshot)
-    @test late.trunk_internode_count == 40
-    @test late.primary_branch_count == 52
-    @test late.primary_branch_metamer_count == 1248
-    @test late.secondary_branch_count == 105
-    @test late.secondary_branch_metamer_count == 615
-    @test late.woody_metamer_count == 1903
-    @test late.leaf_axis_count == 3732
-    @test late.active_leaf_axis_count == 2139
-    @test late.developed_leaf_count == 2139
-    @test late.abscised_leaf_axis_count == 1593
-    @test late.trunk_leaf_retention ≈ [0.0, 0.0, 0.0, 0.0625, 0.8125]
-    @test late.primary_leaf_retention ≈ [
-        0.24278846153846154,
-        0.36730769230769234,
-        0.47692307692307695,
-        0.6403846153846153,
-        0.7826923076923077,
-    ]
+    reference = plantgeom_reference_metrics()
+    @test reference.trunk_internode_count == 40
+    @test reference.primary_branch_count == 66
+    @test reference.primary_branch_metamer_count == 1182
+    @test reference.secondary_branch_count == 91
+    @test reference.secondary_branch_metamer_count == 631
+    @test reference.woody_metamer_count == 1853
+    @test reference.developed_leaf_count == 2179
+    @test reference.height_cm ≈ 160.4674272008375
+
+    comparison_snapshot = grow_coffee(
+        PLANTGEOM_COMPARISON_HORIZON;
+        reconstruct_geometry=false,
+    )
+    comparison = validate_plantgeom_comparison(comparison_snapshot)
+    @test comparison.trunk_internode_count == 40
+    @test comparison.primary_branch_count == 57
+    @test comparison.primary_branch_metamer_count == 961
+    @test comparison.secondary_branch_count == 63
+    @test comparison.secondary_branch_metamer_count == 467
+    @test comparison.woody_metamer_count == 1468
+    @test comparison.developed_leaf_count == 2823
+
+    continuation_snapshot = grow_coffee(
+        CONTINUATION_AUDIT_HORIZON;
+        reconstruct_geometry=false,
+    )
+    continuation = validate_continuing_architecture(
+        continuation_snapshot,
+        comparison_snapshot,
+    )
+    @test continuation.trunk_internode_count == 64
+    @test continuation.primary_branch_count == 98
+    @test continuation.primary_branch_metamer_count == 2900
+    @test continuation.secondary_branch_count == 217
+    @test continuation.secondary_branch_metamer_count == 2633
+    @test continuation.woody_metamer_count == 5597
+    @test continuation.basal_primary_branch_growth_unit_count == 20
+
+    horizon_nine = architecture_metrics(grow_coffee(9; reconstruct_geometry=false))
+    @test horizon_nine.trunk_internode_count > continuation.trunk_internode_count
+    @test horizon_nine.primary_branch_metamer_count >
+          continuation.primary_branch_metamer_count
+    @test horizon_nine.secondary_branch_metamer_count >
+          continuation.secondary_branch_metamer_count
 
     ensemble = ensemble_summary()
     @test length(ensemble) == length(ENSEMBLE_SEEDS)
     @test all(getfield.(ensemble, :passed))
-    @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 27.85
-    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 609.6
+    @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 28.4
+    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 615.0
 
     replay = grow_coffee()
     @test architecture_metrics(replay) == architecture

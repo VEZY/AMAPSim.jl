@@ -42,9 +42,10 @@ main()
 The full run generates original SVG projections for the three documented
 developmental stages, validates the final topology and geometry, checks
 reconstruction idempotence, evaluates the 20 fixed seeds `2026:2045`, and
-performs a separate horizon-8 audit against the shipped PlantGeom Rubi
-specimen. It exports MTG and OPF plants and renders both the S3-targeted and
-late reviewed views.
+compares horizon 5 with the shipped PlantGeom Rubi specimen at the same 40
+trunk metamers. A separate horizon-8 audit verifies that PA1, PA2, and PA3
+axes are still growing. The run exports MTG and OPF plants and renders both
+the S3-targeted and PlantGeom-comparison views.
 
 For a quicker check with three ensemble seeds and no rendering:
 
@@ -60,8 +61,11 @@ snapshot = grow_coffee()
 validate_architecture(snapshot)
 validate_geometry(snapshot)
 
-late_snapshot = grow_coffee(LATE_VALIDATION_HORIZON)
-validate_late_architecture(late_snapshot)
+comparison = grow_coffee(PLANTGEOM_COMPARISON_HORIZON)
+validate_plantgeom_comparison(comparison)
+
+continuation = grow_coffee(CONTINUATION_AUDIT_HORIZON; reconstruct_geometry=false)
+validate_continuing_architecture(continuation, comparison)
 ```
 
 Generated files are written to `output/`, which is ignored by Git. Pass an

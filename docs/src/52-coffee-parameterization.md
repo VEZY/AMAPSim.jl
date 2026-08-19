@@ -72,11 +72,11 @@ treated as a universal coffee constant.
 | Observation | AMAPSim field or structure | Example value | Evidence class |
 |---|---|---:|---|
 | orthotropic main axis | initial PA and PA1 insertion | PA1, `0°` | derived |
-| repeatable primary growth | maximum growth units and tests by PA | PA2: up to `8` growth units, `3` metamers each | tuned to measured curve |
+| repeatable primary growth | maximum growth units and tests by PA | PA2/PA3: operational bound `64`, `3` metamers per unit | non-limiting implementation bound |
 | opposite primary branches | nature-0 lateral count, probability, and phase | 2 slots, `0.78`, `180° ± 5°` | observed + tuned + authored residual |
 | primary metamer gradient | common PA1/PA2 rhythms plus finite horizon | `mu(x)=-1+1.2x-0.01x²`, validation only | observed relationship |
 | first primary tier | branch production start | rank `7` | tuned |
-| last eligible primary tier | branch production end | rank `40` | late-structure envelope |
+| primary-production capacity | branch production end | rank `160` | non-limiting 20-horizon bound |
 | successive tiers | lateral phyllotaxy | `90°` | observed |
 | proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.13`, positions 2–3 per completed unit | observed pathway + tuned frequency |
 | secondary dormancy | PA3 initial test-dormancy law | `NegativeBinomial(2, 0.65)` | observed family + tuned parameters |
@@ -114,8 +114,14 @@ earlier and complete more growth units before the requested horizon—not becaus
 their growth units or internodes are stretched. In the canonical realization,
 basal primaries have six growth units and 18 metamers, while the youngest
 primary tier has been initiated but has not yet emitted a metamer. Against the
-thesis equation, the per-axis metamer profile has an RMSE of about `0.63`
+thesis equation, the per-axis metamer profile has an RMSE of about `0.64`
 metamer.
+
+The values `160` for PA1 test capacity and primary-production end, and `64`
+for PA2/PA3 maximum growth-unit count, are explicit operational bounds. They
+prevent the example from stopping within its documented 20-horizon domain;
+they are not estimates of coffee meristem longevity or mature branch size.
+The horizon-8 audit checks that no structural apex has reached those bounds.
 
 Secondary branches have two delays. A bearer metamer must exist before its
 axillary site can be eligible, and the version-2 delayed pathway scans that

@@ -36,8 +36,9 @@ result = main(smoke=true, render=false, output_dir=mktempdir())
 ```
 
 The full run validates three S3-targeted developmental horizons, replays 20
-fixed seeds, performs a separate horizon-8 structural audit, writes
-Tables-compatible summaries, and exports the final S3 plant as MTG and OPF.
+fixed seeds, compares horizon 5 with the shipped PlantGeom specimen at the
+same 40 trunk metamers, and audits continued growth at horizon 8. It writes
+Tables-compatible summaries and exports the final S3 plant as MTG and OPF.
 All inputs are under
 [`examples/coffee`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/coffee);
 no private or historical parameter file is needed.
@@ -52,7 +53,7 @@ the snapshots remain labelled by AMAPSim horizon.
 | Horizon 1 | Horizon 2 | Horizon 3 |
 |:--:|:--:|:--:|
 | ![Wood architecture at horizon 1](coffee-assets/coffee-horizon-1.svg) | ![Partially expanded foliage at horizon 2](coffee-assets/coffee-horizon-2.svg) | ![Final foliage at horizon 3](coffee-assets/coffee-horizon-3.svg) |
-| 8 trunk metamers | 16 trunk metamers | 24 trunk metamers, 29 primary axes, 15 of 22 initiated secondary axes developed, 633 active leaves |
+| 8 trunk metamers | 16 trunk metamers | 24 trunk metamers, 30 primary axes, 16 of 23 initiated secondary axes developed, 643 active leaves |
 
 The topology is generated dynamically at every stage. Leaves are not added as
 decoration after growth: each one descends from an immediate nature-2 lateral
@@ -75,20 +76,22 @@ AMAPSim-owned residual and differs by `180° ± 5°` without moving its pair
 centre. PA describes a developmental category and is not interchangeable with
 visible branching order.
 
-For canonical seed `2026`, horizon 3 produces 24 trunk metamers, 29 primary
-axes with 251 metamers, 22 initiated secondary axes of which 15 have developed
-at least one metamer, 50 secondary metamers, and 633 active leaf organs. The
+For canonical seed `2026`, horizon 3 produces 24 trunk metamers, 30 primary
+axes with 252 metamers, 23 initiated secondary axes of which 16 have developed
+at least one metamer, 55 secondary metamers, and 643 active leaf organs. The
 Rubi leaf-length allometry estimates about `1.45 m²` of total leaf area. These
 are one stochastic realization; acceptance is based on the fixed 20-seed
 ensemble rather than selecting a visually convenient seed. The measured
 primary positional polynomial is a validation target, not a branch-length
 generator.
 
-At horizon 8, the same seed provides an independent comparison with the
-shipped PlantGeom Rubi specimen: `1,903` versus `1,853` woody metamers and
-`2,139` versus `2,179` active leaves. A sampled lifespan has abscised another
-`1,593` historical leaf axes, which remain queryable in the MTG but are omitted
-from the render.
+Horizon 5 is the direct comparison point because both plants then have 40
+trunk metamers. AMAPSim has `1,468` woody metamers and `2,823` developed leaf
+organs, versus `1,853` and `2,179` in the shipped PlantGeom specimen. Horizon 8 is no
+longer treated as the visual target: it is a continuation audit. By then the
+same seed has 64 trunk metamers, 98 primaries, and 217 secondaries; every PA1,
+PA2, and PA3 apex remains open, and all woody counts increase again at horizon
+9.
 
 ## What comes next
 

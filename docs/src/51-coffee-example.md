@@ -76,6 +76,15 @@ AMAPSim-owned residual and differs by `180° ± 5°` without moving its pair
 centre. PA describes a developmental category and is not interchangeable with
 visible branching order.
 
+Initial insertion and later posture are separate. For seed `2026`, the median
+PA2 and PA3 insertion angles are `51.7°` and `59.9°`, compared with `50.0°`
+and `60.0°` measured directly from the shipped PlantGeom Rubi transforms. The
+axes then turn upward by `5.5°` and `1.5°` in median, versus `6.6°` and `1.1°`
+in the reference. These quantities are sampled from replaceable AMAPSim
+distributions and stored on the MTG. A specimen-informed leaf-pitch
+distribution similarly changes the median leaf elevation from an erect pose
+to `-9.7°`, close to the reference `-10.7°`.
+
 For canonical seed `2026`, horizon 3 produces 24 trunk metamers, 30 primary
 axes with 252 metamers, 23 initiated secondary axes of which 16 have developed
 at least one metamer, 55 secondary metamers, and 643 active leaf organs. The

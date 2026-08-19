@@ -78,6 +78,9 @@ treated as a universal coffee constant.
 | first primary tier | branch production start | rank `7` | tuned |
 | primary-production capacity | branch production end | rank `160` | non-limiting 20-horizon bound |
 | successive tiers | lateral phyllotaxy | `90°` | observed |
+| PA2 initial insertion | bearer-relative AMAPSim attribute distribution | `Truncated(Normal(48°, 7.5°), 45°, 75°)` | shipped-specimen transforms |
+| PA3 initial insertion | bearer-relative AMAPSim attribute distribution | `Truncated(Normal(60°, 3°), 52°, 68°)` | shipped-specimen transforms |
+| post-insertion upturn | total angle sampled by PA, then distributed along the axis | PA2 around `7°`; PA3 around `1.5°` | specimen-informed proxy |
 | proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.13`, positions 2–3 per completed unit | observed pathway + tuned frequency |
 | secondary dormancy | PA3 initial test-dormancy law | `NegativeBinomial(2, 0.65)` | observed family + tuned parameters |
 | simple leaf organ | nature-2 lateral path | PA4, one test | implementation-derived |
@@ -255,9 +258,10 @@ model layer, not an unlabelled visual tweak. The evidence review still
 identifies finer diameter-profile calibration, conditional leaf-angle
 distributions, reproductive organs, and mechanical posture as priorities for
 a field-realistic reconstruction. Long-term structural growth, irreversible
-radial allometry, and a first leaf-lifespan process are now present. Branch age
-determines how much structure and load can accumulate; it should not directly prescribe droop when a
-biomechanical model will compute that posture.
+radial allometry, a first leaf-lifespan process, specimen-informed insertion,
+and a small upward tropic proxy are now present. Branch age determines how
+much structure and load can accumulate; it should not directly prescribe
+downward sag when a biomechanical model will compute that posture.
 
 ## Controlled variants
 
@@ -268,11 +272,13 @@ then update the copied provenance ledger with the reason for each change.
 |---|---|---|
 | primary-branch probability | frequency of complete, single, or absent pairs | two eligible slots and correct pair identity |
 | pair opposition residual | separation near `180°`, for example within `±5°` | one grouped AMAPSim draw per pair, preserved pair centre, stored azimuths |
-| PA2 insertion angle | more upright or flatter crown | AMAPSim angle convention and branch attachment |
+| PA2/PA3 insertion distributions | more upright or flatter crown | bearer-relative angle, PA identity, and named AMAPSim stream |
+| PA2/PA3 upturn distributions | progressive upward curvature after attachment | first internode unchanged, stored total and per-internode increments, no claim of light-driven heliotropism |
 | PA2 growth-unit rhythm or limit | number of completed units and crown taper | invariant three-metamers-per-unit and internode-length laws |
 | PA2 internode length | length contributed by each metamer | published range or explicit authored status |
 | PA3 delayed probability, rhythm, or dormancy law | secondary-axis count, activation time, and metamer total | proleptic pathway, PA2 bearer identity, and developed-versus-initiated counts |
 | PA4 length and width distributions | leaf size and total area | AMAPSim attribute realization and shared reference-mesh identity |
+| PA4 pitch and roll distributions | drooping or erect foliage and blade torsion | stored AMAPSim draws, dorsiventral upper surface, and leaf-elevation validation |
 | PA4 lifespan distribution | empty old wood and foliage concentrated toward active tips | birth time, explicit abscised state, and no random sampling in PlantGeom |
 | pipe-model coefficient or exponent | trunk and branch diameter for a given supported leaf area | units, irreversibility, primary diameter, and basal-area validation |
 

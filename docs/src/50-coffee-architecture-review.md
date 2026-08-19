@@ -472,6 +472,9 @@ already controlled by topology and chronology:
 - secondary axes are proleptic and their dormancy is sampled by AMAPSim;
 - one leaf mesh is reused efficiently, with AMAPSim-owned size and orientation
   attributes;
+- PA2 and PA3 insertion angles and their post-insertion upward change are
+  sampled by AMAPSim from replaceable distributions fitted to the shipped
+  Rubi geometry;
 - leaf lifespan and abscission are explicit AMAPSim states, not geometry noise;
 - canonical leaf count and area, and aggregate branch lengths, are close to
   Rubi S3 observations.
@@ -487,24 +490,27 @@ The quantitative geometry audit is less favourable:
 | leaf area | about `1.45 m²` | `1.56 ± 0.10 m²` | close in aggregate |
 
 The model can therefore have the right amount of branch and leaf material but
-the wrong silhouette. In the present render:
+the wrong silhouette. In the revised render:
 
-- every primary begins at approximately the same `75°` angle from the trunk,
-  while insertion posture and subsequent mechanical bending are not yet
-  distinguished;
-- straight axes preserve the decussate programme visibly in top view, although
-  primary opposition now has a bounded residual;
+- PA2 insertion has a `51.7°` median for seed 2026, against `50.0°` in the
+  shipped Rubi specimen, and PA3 insertion is `59.9°` against `60.0°`;
+- the direction rises after insertion by `5.5°` in median on PA2 and `1.5°` on
+  PA3, close to the specimen medians of `6.6°` and `1.1°`;
+- the axes remain smoother and less mechanically heterogeneous than the
+  reference because the current upturn is a distributed angle, not a load-
+  dependent solution;
 - the trunk now has load-dependent diameter and a base-to-tip gradient, but
   the `0.90 cm` primary-growth diameter still leaves the youngest trunk tip
   thicker than the `0.50 cm` tip of the shipped PlantGeom specimen;
 - the young S3 plant remains fully foliated, while sampled lifespan removes
   leaves from old zones during continued growth;
-- leaf pitch and roll are sampled as small independent offsets rather than
-  being conditioned on axis order, stratum, and local light;
-- branch bending, torsion, collision response, asymmetric light response, and
-  mechanical load are absent; and
-- no measured crown width, branch-elevation distribution, diameter profile, or
-  leaf-angle distribution is currently an acceptance target.
+- leaf pitch gives a median elevation of `-9.7°`, close to `-10.7°` in the
+  specimen, but is not yet conditioned on axis order, stratum, age, or light;
+- torsion, collision response, asymmetric light response, and mechanical load
+  remain absent; and
+- crown width, branch insertion and upturn, diameter profile, and median leaf
+  elevation are now acceptance targets, but full distributions and
+  covariances are not.
 
 The revised model now uses the same chronological process beyond S3 instead of
 plateauing on the young plant. Comparison with PlantGeom is made at horizon
@@ -520,8 +526,10 @@ lacks inner crown fill. Conversely it has 2,823 developed leaf organs versus
 2,179, but their median dimensions are only `11.09 × 4.72 cm` versus
 `15.35 × 8.82 cm`. Total leaf area is consequently much closer (`8.50` versus
 `7.80 m²`) than either leaf count or individual size. The simulated plant is
-also `200.0 cm` high versus `160.5 cm`, and its X/Y crown widths are
-`213.4/229.2 cm` versus `168.7/208.2 cm`.
+also `200.0 cm` high versus `160.5 cm`. The posture revision brings its X/Y
+crown widths to `164.4/199.1 cm`, close to the reference
+`168.7/208.2 cm`, although this bounding-box agreement does not prove that the
+internal crown volume and gap distribution are realistic.
 
 Radial growth is no longer missing. At horizon `5`, AMAPSim's basal trunk
 diameter is `4.36 cm`, only `4.5%` above the PlantGeom value of `4.18 cm`.
@@ -559,17 +567,23 @@ the shipped reconstruction, whose opposite pairs are essentially exact.
 ### Insertion angle is not branch posture
 
 The current audit does not justify a direct rule that lowers a branch merely
-because it is old. AMAPSim should represent the developmental insertion angle
-and its small variability. A later biomechanical model should compute the
-posture that follows from branch length, diameter and taper, material
-properties, gravity, and foliage and fruit loads. This avoids encoding the
-same bending twice. Until that model is coupled, straight branches are an
-explicit visual limitation; an age-to-droop curve should at most be labelled
-as a temporary rendering surrogate, not coffee developmental biology.
+because it is old. Direct measurements of the shipped OPF transformations do,
+however, distinguish initial insertion from a later change in direction. The
+primary axes have a `50.0°` median insertion and gain `6.6°` of elevation from
+their first to distal metamer; the corresponding secondary medians are
+`60.0°` and `1.1°`. The example therefore samples these two quantities
+separately and distributes a small positive reorientation after attachment.
+
+This is a minimal specimen-informed tropic proxy, not true heliotropism: the
+example has no incident-light direction. A later biomechanical model should
+still compute the posture that follows from branch length, diameter and taper,
+material properties, gravity, and foliage and fruit loads. The upward proxy
+can then be replaced by a light-response model, while mechanical sag must not
+be encoded a second time as an age-to-droop curve.
 
 ### Implemented minimal improvements and remaining priorities
 
-The first revision deliberately adds only five reusable mechanisms:
+The first revision deliberately adds seven reusable mechanisms:
 
 1. **Continued chronological growth.** The trunk remains one growth unit with
    a shared emission rhythm and a larger metamer capacity; branch differences
@@ -586,6 +600,11 @@ The first revision deliberately adds only five reusable mechanisms:
    historically supported leaf area through the topology. Its cross-sectional
    area is `A = A0 + k L^p`; AMAPSim stores the primary diameter, supported
    demand, realized area, and realized diameter before PlantGeom reconstruction.
+6. **Separate axis insertion and upturn.** Replaceable PA2 and PA3
+   `Distributions.jl` laws are sampled by AMAPSim and persisted before the
+   geometry adapter distributes the stored upturn over the axis.
+7. **Specimen-informed leaf pitch.** A replaceable AMAPSim distribution gives
+   the foliage a slightly drooping median without changing the shared mesh.
 
 The next evidence-driven priorities are:
 

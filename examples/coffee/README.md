@@ -16,7 +16,12 @@ supporting trunk metamer is emitted. PA3 buds use AMAPSim's negative-binomial
 initial-dormancy law before they can extend. AMAPSim decides when and where
 every organ occurs. Complete primary pairs also receive one AMAPSim-owned
 `Uniform(-5°, 5°)` opposition residual, applied symmetrically around their
-unchanged pair centre. Each leaf receives an AMAPSim-owned lifespan; abscised
+unchanged pair centre. PA2 and PA3 axes receive separate, replaceable
+AMAPSim distributions for their initial bearer-relative insertion and total
+upward reorientation. The latter is spread over the internodes after the
+attachment, so insertion and subsequent posture remain distinct. Each leaf
+receives an AMAPSim-owned lifespan and pitch; the pitch distribution gives the
+blade a slightly drooping median posture. Abscised
 leaves remain in the MTG provenance but are omitted from geometry. During
 geometry reconstruction, AMAPSim first applies irreversible pipe-model radial
 growth from the historical leaf area supported by each woody internode. The
@@ -94,7 +99,9 @@ interpretation in this example. The driver contains no direct `rand` call:
 botanical-event variability is handled by AMAPSim's branching kernels, while
 leaf traits use `AMAPSim.AttributeDistribution` and paired angles use
 `AMAPSim.GroupedAttributeDistribution`, both with ordinary Distributions.jl
-objects and named streams. The FPA dormancy selector exposes
+objects and named streams. Axis insertion, tropic upturn, leaf pitch, and pair
+opposition are therefore replaceable configurations rather than random draws
+inside PlantGeom. The FPA dormancy selector exposes
 deterministic, binomial, geometric, and negative-binomial delay families; the
 coffee example selects `NegativeBinomial(2, 0.65)` for PA3 only.
 
@@ -113,12 +120,34 @@ traits = coffee_leaf_trait_distributions(
 snapshot = grow_coffee(; leaf_trait_distributions=traits)
 ```
 
-The same configuration boundary accepts another pair-level law without a new
-sampling loop:
+Axis posture is configured through the same boundary:
 
 ```julia
 using Distributions: Normal, truncated
 
+posture = coffee_axis_posture_distributions(
+    primary_insertion=truncated(
+        Normal(deg2rad(50), deg2rad(5)),
+        deg2rad(40),
+        deg2rad(65),
+    ),
+    primary_upturn=truncated(
+        Normal(deg2rad(7), deg2rad(3)),
+        0,
+        deg2rad(18),
+    ),
+)
+snapshot = grow_coffee(; axis_posture_distributions=posture)
+```
+
+The upward term is an explicit minimal tropic proxy. It is not a response to a
+simulated light direction and it does not replace the future biomechanical
+calculation of gravity- and load-driven sag.
+
+The same configuration boundary accepts another pair-level law without a new
+sampling loop:
+
+```julia
 pairs = coffee_primary_pair_distributions(
     opposition_residual=truncated(
         Normal(0, deg2rad(2)),

@@ -36,6 +36,66 @@ function AttributeDistribution(
     return AttributeDistribution(attribute, distribution, transform)
 end
 
+"""
+    GroupedAttributeDistribution(attributes, distribution, groupby; transform)
+
+Declare attributes that share one stochastic realization within each group of
+targets. `attributes` is a symbol or tuple of symbols, `groupby(target)` returns
+the group identity, and `distribution` may be any object accepted by
+`rand(rng, distribution)` or a function `(group, members) -> distribution`.
+
+The transform receives `(sample, target, members)` and must return either a
+named tuple or dictionary containing every declared attribute. A scalar is also
+accepted when exactly one attribute is declared. This supports correlated
+structures such as an opposite branch pair: AMAPSim draws one angular residual
+for the pair, then derives and stores one realized azimuth per member.
+"""
+struct GroupedAttributeDistribution{A,D,G,F}
+    attributes::A
+    distribution::D
+    groupby::G
+    transform::F
+end
+
+_grouped_attribute_names(attribute::Symbol) = (attribute,)
+
+function _grouped_attribute_names(attributes)
+    normalized = Tuple(attributes)
+    isempty(normalized) && throw(ArgumentError(
+        "a grouped attribute distribution must declare at least one attribute",
+    ))
+    all(attribute -> attribute isa Symbol, normalized) || throw(ArgumentError(
+        "grouped attribute names must be symbols",
+    ))
+    allunique(normalized) || throw(ArgumentError(
+        "grouped attribute names must be unique",
+    ))
+    return normalized
+end
+
+function GroupedAttributeDistribution(
+    attributes,
+    distribution,
+    groupby;
+    transform=nothing,
+)
+    normalized = _grouped_attribute_names(attributes)
+    resolved_transform = if transform === nothing
+        length(normalized) == 1 || throw(ArgumentError(
+            "a transform is required when a grouped rule declares multiple attributes",
+        ))
+        (value, _target, _members) -> value
+    else
+        transform
+    end
+    return GroupedAttributeDistribution(
+        normalized,
+        distribution,
+        groupby,
+        resolved_transform,
+    )
+end
+
 function _validate_sampling_seed(seed::Integer)
     0 <= seed <= typemax(UInt64) || throw(DomainError(
         seed,
@@ -155,6 +215,129 @@ function realize_attributes!(
     for rule in rules
         rng = stochastic_stream(seed, string(stream_name, '/', rule.attribute))
         realize_attributes!(rng, collected_targets, [rule]; overwrite=true)
+    end
+    return collected_targets
+end
+
+function _group_targets(targets, groupby)
+    keys = Any[]
+    members = Dict{Any,Vector{Any}}()
+    for target in targets
+        key = groupby(target)
+        if !haskey(members, key)
+            push!(keys, key)
+            members[key] = Any[]
+        end
+        push!(members[key], target)
+    end
+    return [(key, members[key]) for key in keys]
+end
+
+function _group_distribution(distribution, key, members)
+    return distribution isa Function ? distribution(key, members) : distribution
+end
+
+function _grouped_assignment(attributes, transformed)
+    if length(attributes) == 1 &&
+       !(transformed isa NamedTuple) &&
+       !(transformed isa AbstractDict)
+        return (attributes[1] => transformed,)
+    end
+    return Tuple(attribute => if transformed isa NamedTuple
+        hasproperty(transformed, attribute) || throw(ArgumentError(
+            "grouped transform did not return attribute $attribute",
+        ))
+        getproperty(transformed, attribute)
+    elseif transformed isa AbstractDict
+        haskey(transformed, attribute) || throw(ArgumentError(
+            "grouped transform did not return attribute $attribute",
+        ))
+        transformed[attribute]
+    else
+        throw(ArgumentError(
+            "a multi-attribute grouped transform must return a named tuple or dictionary",
+        ))
+    end for attribute in attributes)
+end
+
+function _validate_grouped_attribute_realization(targets, rules, overwrite)
+    declared = Symbol[]
+    for rule in rules
+        append!(declared, rule.attributes)
+    end
+    allunique(declared) || throw(ArgumentError(
+        "grouped distribution rules must use unique attribute names",
+    ))
+    for target in targets, attribute in declared
+        store = _attribute_store(target)
+        !overwrite && haskey(store, attribute) && throw(ArgumentError(
+            "attribute $attribute is already realized on a target",
+        ))
+    end
+    return nothing
+end
+
+"""
+    realize_grouped_attributes!(rng, targets, rules; overwrite=false)
+    realize_grouped_attributes!(targets, rules; seed, stream, overwrite=false)
+
+Group targets with each rule's `groupby` function, draw exactly once per group,
+derive target-level values with the rule transform, and persist all declared
+attributes. Groups and members follow first-occurrence order in `targets`.
+
+The seed-and-stream method derives one named substream per rule, so adding an
+unrelated grouped trait does not perturb existing realizations. Sort MTG nodes
+by `node_id` before the call when traversal order is not part of the model
+contract.
+"""
+function realize_grouped_attributes!(
+    rng::AbstractRNG,
+    targets,
+    rules::AbstractVector{<:GroupedAttributeDistribution};
+    overwrite::Bool=false,
+)
+    collected_targets = collect(targets)
+    _validate_grouped_attribute_realization(collected_targets, rules, overwrite)
+    assignments = Tuple{Any,Tuple}[]
+    for rule in rules
+        for (key, members) in _group_targets(collected_targets, rule.groupby)
+            distribution = _group_distribution(rule.distribution, key, members)
+            sampled = sample_distribution(rng, distribution)
+            for target in members
+                transformed = rule.transform(sampled, target, members)
+                values = _grouped_assignment(rule.attributes, transformed)
+                push!(assignments, (target, values))
+            end
+        end
+    end
+    for (target, values) in assignments
+        store = _attribute_store(target)
+        for (attribute, value) in values
+            store[attribute] = value
+        end
+    end
+    return collected_targets
+end
+
+function realize_grouped_attributes!(
+    targets,
+    rules::AbstractVector{<:GroupedAttributeDistribution};
+    seed,
+    stream,
+    overwrite::Bool=false,
+)
+    collected_targets = collect(targets)
+    _validate_grouped_attribute_realization(collected_targets, rules, overwrite)
+    stream_name = String(stream)
+    for rule in rules
+        rule_name = join(string.(rule.attributes), "+")
+        rng = stochastic_stream(seed, string(stream_name, '/', rule_name))
+        realize_grouped_attributes!(
+            rng,
+            collected_targets,
+            [rule];
+            overwrite=true,
+        )
     end
     return collected_targets
 end

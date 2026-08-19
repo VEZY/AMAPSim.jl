@@ -47,6 +47,7 @@ include("outputs/mtg.jl")
 include("outputs/tables.jl")
 include("outputs/manifest.jl")
 include("generation.jl")
+include("geometry/secondary_growth.jl")
 
 export AbstractSamplingPolicy,
     AMAPSIM_MTG_SCALES,
@@ -123,6 +124,7 @@ export AbstractSamplingPolicy,
     advance_immediate_semimarkov_state,
     advance_traumatic_semimarkov_state,
     add_initial_plant!,
+    apply_pipe_model!,
     build_model,
     build_initial_topology,
     branch_azimuth,

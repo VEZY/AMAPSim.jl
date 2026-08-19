@@ -14,9 +14,12 @@ three-metamer growth units, not because their growth units or internodes are
 longer. Every PA2 branch uses the same emission rhythm and begins when its
 supporting trunk metamer is emitted. PA3 buds use AMAPSim's negative-binomial
 initial-dormancy law before they can extend. AMAPSim decides when and where
-every organ occurs. During geometry
-reconstruction, woody internodes use PlantGeom tubes while every leaf instances
-the same normalized reference mesh. Leaves differ only by translation,
+every organ occurs. Complete primary pairs also receive one AMAPSim-owned
+`Uniform(-5°, 5°)` opposition residual, applied symmetrically around their
+unchanged pair centre. Each leaf receives an AMAPSim-owned lifespan; abscised
+leaves remain in the MTG provenance but are omitted from geometry. During
+geometry reconstruction, woody internodes use PlantGeom tubes while every
+active leaf instances the same normalized reference mesh. Leaves differ only by translation,
 rotation, and scale; the mesh is not tessellated separately for each leaf.
 
 The primary metamer profile follows the measured irrigated-Rubi relationship
@@ -38,8 +41,10 @@ main()
 
 The full run generates original SVG projections for the three documented
 developmental stages, validates the final topology and geometry, checks
-reconstruction idempotence, evaluates the 20 fixed seeds `2026:2045`, exports
-MTG and OPF plants, and renders the reviewed views.
+reconstruction idempotence, evaluates the 20 fixed seeds `2026:2045`, and
+performs a separate horizon-8 audit against the shipped PlantGeom Rubi
+specimen. It exports MTG and OPF plants and renders both the S3-targeted and
+late reviewed views.
 
 For a quicker check with three ensemble seeds and no rendering:
 
@@ -54,6 +59,9 @@ To inspect one plant without writing output files:
 snapshot = grow_coffee()
 validate_architecture(snapshot)
 validate_geometry(snapshot)
+
+late_snapshot = grow_coffee(LATE_VALIDATION_HORIZON)
+validate_late_architecture(late_snapshot)
 ```
 
 Generated files are written to `output/`, which is ignored by Git. Pass an
@@ -78,8 +86,9 @@ Lengths at the AMAPSim and PlantGeom boundary are centimetres. The integer
 developmental stages are abstract AMAPSim horizons and have no calendar-time
 interpretation in this example. The driver contains no direct `rand` call:
 botanical-event variability is handled by AMAPSim's branching kernels, while
-leaf traits use `AMAPSim.AttributeDistribution` with ordinary
-Distributions.jl objects and named streams. The FPA dormancy selector exposes
+leaf traits use `AMAPSim.AttributeDistribution` and paired angles use
+`AMAPSim.GroupedAttributeDistribution`, both with ordinary Distributions.jl
+objects and named streams. The FPA dormancy selector exposes
 deterministic, binomial, geometric, and negative-binomial delay families; the
 coffee example selects `NegativeBinomial(2, 0.65)` for PA3 only.
 
@@ -96,4 +105,20 @@ traits = coffee_leaf_trait_distributions(
     mature_length_scale=LogNormal(-0.002, 0.06),
 )
 snapshot = grow_coffee(; leaf_trait_distributions=traits)
+```
+
+The same configuration boundary accepts another pair-level law without a new
+sampling loop:
+
+```julia
+using Distributions: Normal, truncated
+
+pairs = coffee_primary_pair_distributions(
+    opposition_residual=truncated(
+        Normal(0, deg2rad(2)),
+        deg2rad(-5),
+        deg2rad(5),
+    ),
+)
+snapshot = grow_coffee(; primary_pair_distributions=pairs)
 ```

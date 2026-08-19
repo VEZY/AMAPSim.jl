@@ -22,8 +22,8 @@ ensemble = ensemble_summary()
 ```
 
 Across the 20 reviewed seeds, every plant retained 24 trunk internodes and
-primary branching from rank 7 through rank 22. The `0.88` primary probability,
-`0.17` delayed-secondary probability, and PA3 dormancy law are evaluated as an ensemble against
+reached primary branching at rank 23 or 24. The `0.78` primary probability,
+`0.13` delayed-secondary probability, and PA3 dormancy law are evaluated as an ensemble against
 the irrigated Rubi S3 means for primary axes and metamers, secondary axes and
 metamers, leaves, and leaf area. Failures are reported; seeds are never
 filtered to select an attractive plant.
@@ -31,12 +31,12 @@ filtered to select an attractive plant.
 | Thesis quantity | Rubi irrigated S3 mean (SE) | AMAPSim 20-seed mean |
 |---|---:|---:|
 | trunk metamers | 22.8 (0.6) | 24.0 |
-| primary axes | 27.8 (0.7) | 27.4 |
-| primary metamers | 242.4 (10.1) | 233.4 |
-| developed secondary axes | 16.7 (3.3) | 16.55 |
-| secondary metamers | 53.8 (5.6) | 60.65 |
-| leaves | 638.0 (34.4) | 619.75 |
-| leaf area | 1.56 m² (0.10) | 1.61 m² |
+| primary axes | 27.8 (0.7) | 27.85 |
+| primary metamers | 242.4 (10.1) | 245.65 |
+| developed secondary axes | 16.7 (3.3) | 12.8 |
+| secondary metamers | 53.8 (5.6) | 45.0 |
+| leaves | 638.0 (34.4) | 609.6 |
+| leaf area | 1.56 m² (0.10) | 1.40 m² |
 
 All ensemble means fall inside the corresponding two-sided 95% confidence
 envelope computed from the thesis SE and `n = 10`. These are population-level
@@ -47,26 +47,31 @@ The final horizon preserves an age gradient rather than assigning a different
 internode length or growth rule by crown position. A primary is born in the
 same AMAPSim event that emits its supporting trunk metamer. Every PA2 axis then
 uses the same metamer interval and at-most-three-metamers-per-growth-unit law.
-Canonical basal primaries contain six growth units and 16 total metamers; the
-youngest apical primary contains one growth unit and one metamer. Every PA2
-internode is still computed from the same `3.3 cm` parameter law. The resulting
-primary profile has an RMSE of about `0.81` metamer against the thesis
+Canonical basal primaries contain six growth units and 18 total metamers; the
+youngest apical primary has been initiated but has not emitted a metamer.
+Every PA2 internode is still computed from the same `3.3 cm` parameter law. The resulting
+primary profile has an RMSE of about `0.63` metamer against the thesis
 relationship, which is checked only after simulation.
 
-This S3 agreement must not be extrapolated to an adult plant. With the current
-finite growth-unit and eligible-rank limits, seed `2026` stops changing after
-horizon `8`. It then contains `1,092` woody metamers and `2,153` leaves. The
-shipped PlantGeom Rubi reconstruction contains about `1,853` woody metamers
-and `2,179` leaves. Thus a similar leaf total currently hides two errors: too
-little old wood and almost complete leaf retention. The next validation step
-must extend the existing chronological growth process and add leaf lifespan
-together; simply running for more horizons cannot solve either cap.
+The S3 agreement is not extrapolated as an adult calibration. Instead, horizon
+8 is a separate structural audit against the shipped PlantGeom Rubi specimen.
+Seed `2026` produces `1,903` woody metamers and `2,139` active leaves, compared
+with `1,853` and `2,179` in that specimen: differences of about `+2.7%` and
+`-1.8%`. This agreement emerged after extending the same chronological growth
+process and adding leaf lifespan together; it is not a fit to a population or
+a calendar-age claim.
+
+The retained foliage is now strongly age structured. From the oldest to newest
+fifth, trunk retention is `0, 0, 0, 0.06, 0.81`, while primary retention rises
+monotonically from `0.24` to `0.78`. Abscised leaf axes remain in the MTG: at
+horizon 8 there are `3,732` realized leaf axes, of which `2,139` are active and
+`1,593` are abscised.
 
 Secondary axes are created only through delayed type-1 branching after a
 primary growth unit completes. Each PA3 bud then samples an additional
 `NegativeBinomial(2, 0.65)` dormancy from AMAPSim before extension. For seed
-`2026`, 23 secondary axes are initiated, 18 have developed at least one
-metamer by the final horizon, three sampled buds are still dormant, and two
+`2026`, 22 secondary axes are initiated, 15 have developed at least one
+metamer by the final horizon, three sampled buds are still dormant, and four
 newer buds have not yet reached their first scheduled dormancy event. They are
 therefore proleptic PA3 axes, not decorative twigs attached after simulation.
 
@@ -98,11 +103,11 @@ It is constructed once from control points with:
 - blade width along local `y`; and
 - the upper surface toward local `+z`.
 
-Every one of the 606 developed leaves in the canonical final plant references
+Every one of the 633 developed leaves in the canonical final plant references
 the same `RefMesh` object. Each leaf owns only its affine transformation and
 therefore differs by position,
 orientation, length, width, curvature depth, and maturity scale. This is both
-simpler and more efficient than tessellating 606 nearly identical meshes.
+simpler and more efficient than tessellating 633 nearly identical meshes.
 
 ## Variability belongs to AMAPSim
 
@@ -118,7 +123,7 @@ using Distributions: Normal, Uniform, truncated
 rules = [
     AMAPSim.AttributeDistribution(
         :MatureLengthScale,
-        truncated(Normal(1.0, 0.06), 0.85, 1.15),
+        truncated(Normal(0.93, 0.06), 0.80, 1.06),
     ),
     AMAPSim.AttributeDistribution(
         :LeafCurvatureScale,
@@ -148,17 +153,32 @@ snapshot = grow_coffee(; leaf_trait_distributions=traits)
 The helper accepts any compatible `Distributions.jl` object for each trait;
 the call site does not need a new sampling loop.
 
-Angular deviations from exact opposition require a grouped realization rather
-than two independent organ draws. One bounded residual should be sampled for
-the pair, used symmetrically around the pair centre, and stored with the
-realized azimuths. Leaf lifespan likewise belongs to AMAPSim as a sampled
-time-to-event or survival process attached to the leaf birth time. PlantGeom
-must neither sample these quantities nor decide whether a leaf is alive.
+Angular deviations from exact opposition use a grouped realization, not two
+independent organ draws. The coffee rule draws one bounded residual for each
+complete primary pair, uses it symmetrically around the pair centre, and stores
+the residual, centre, and realized azimuth on both axes:
 
-These two additions are intentionally not emulated by geometry-only noise in
-the current example. The required grouped-pair and organ-state APIs should be
-implemented once in AMAPSim so other species can select different
-`Distributions.jl` objects without rewriting coffee-specific sampling loops.
+```julia
+pairs = coffee_primary_pair_distributions(
+    opposition_residual=Uniform(deg2rad(-5), deg2rad(5)),
+)
+AMAPSim.realize_grouped_attributes!(
+    primary_axes,
+    pairs;
+    seed=result.seed,
+    stream=:coffee_primary_pairs,
+)
+```
+
+Leaf lifespan is another ordinary `AttributeDistribution`. After realization,
+`update_organ_states!` compares `BirthTime + Lifespan` with the requested
+horizon. Active leaves receive geometry; abscised leaves keep their complete
+MTG provenance but their stale geometry is cleared. Neither PlantGeom nor the
+coffee adapter samples these quantities or decides whether a leaf is alive.
+
+Both generic APIs live in AMAPSim. Another species can substitute any
+compatible `Distributions.jl` law and another grouping key without rewriting a
+coffee-specific random loop.
 
 Each attribute receives its own derived substream. Adding a new distribution
 therefore leaves already-declared trait realizations unchanged and cannot
@@ -202,13 +222,13 @@ The final canonical geometry has:
 
 | Metric | Reviewed value |
 |---|---:|
-| woody organs | 309 |
-| leaf organs | 606 |
-| merged vertices | 198,876 |
-| merged triangles | 349,248 |
+| woody organs | 325 |
+| leaf organs | 633 |
+| merged vertices | 207,777 |
+| merged triangles | 364,880 |
 | height | 120.0 cm |
-| crown width X / Y | 102.2 / 108.5 cm |
-| merged surface area | 16,696.5 cm² |
+| crown width X / Y | 104.6 / 120.5 cm |
+| merged surface area | 16,642.9 cm² |
 
 The merged counts describe expanded scene geometry for validation and export;
 they do not mean the canonical leaf was tessellated again during construction.
@@ -221,16 +241,31 @@ they do not mean the canonical leaf was tessellated again during construction.
 
 | Top | Perspective |
 |:--:|:--:|
-| ![Top orthographic review](coffee-assets/coffee-final-top.svg) | ![Perspective review](coffee-assets/coffee-final-perspective.svg) |
+| ![Top orthographic review](coffee-assets/coffee-final-top.svg) | ![Perspective review](coffee-assets/coffee-final-perspective.png) |
 
 These original SVGs are dependency-free projections of the realized organ
 transforms. Leaf outlines use the canonical mesh boundary; wood uses the
 validated base and tip coordinates. The OPF export retains the complete mesh
-geometry for downstream inspection.
+geometry for downstream inspection. The PNGs embedded on this page are direct
+raster previews of those repository-owned SVGs, not externally sourced images.
+
+### Late structural audit
+
+| Front | Perspective |
+|:--:|:--:|
+| ![Late front review](coffee-assets/coffee-late-front.png) | ![Late perspective review](coffee-assets/coffee-late-perspective.png) |
+
+These horizon-8 views are a diagnostic bridge to the shipped PlantGeom Rubi
+specimen, not an adult-age reconstruction. They make the new retention pattern
+visible: old trunk and basal branch zones are largely bare, while foliage is
+concentrated on recent growth. The count agreement is encouraging, but the
+remaining straight axes and simplistic diameter laws prevent a claim of visual
+realism.
 
 The plant is now a better architectural example, but it remains stylized rather
-than field-realistic. Its strict opposite-decussate programme is visible as a
-cross in top view, branch axes are straight, and some leaves intersect because
+than field-realistic. Its opposite-decussate programme is softened by the
+bounded pair residual but remains visible in top view, branch axes are straight,
+and some leaves intersect because
 the model does not yet include collision avoidance, gravitropic curvature,
 light-directed reorientation, or branch bending. Those processes should be
 added as AMAPSim traits or developmental rules before PlantGeom consumes their
@@ -250,7 +285,8 @@ The example and package tests check:
   per primary growth unit;
 - delayed type-1 PA3 secondary branches borne by PA2 primaries, with sampled
   non-fatal initial dormancy and separate initiated/developed counts;
-- `180°` separation within complete branch and leaf pairs;
+- `180° ± 5°` separation within complete primary pairs, with a shared residual
+  and preserved pair centre; exact opposition within complete leaf pairs;
 - `90°` rotation between successive primary branch pairs;
 - one non-branching organ on each nature-2 leaf axis;
 - finite positive wood and leaf geometry;
@@ -258,7 +294,11 @@ The example and package tests check:
 - object identity of the shared leaf reference mesh;
 - non-negative world-Z orientation of the rolled upper leaf surface;
 - configured leaf-size bounds and positive mesh area; and
-- idempotent geometry rebuilding after the example adapter is reapplied.
+- idempotent geometry rebuilding after the example adapter is reapplied;
+- explicit active/abscised leaf state with provenance retained and inactive
+  geometry omitted; and
+- horizon-8 wood and active-leaf totals plus increasing tipward leaf retention
+  against the declared PlantGeom specimen envelope.
 
 Performance ceilings are deliberately deferred until equivalent measurements
 are collected in CI. The reviewed values above are structural and geometric
@@ -266,9 +306,10 @@ acceptance targets, not cross-machine timing claims.
 
 ## Outputs and reproducibility record
 
-`main()` writes parameter, topology, geometry, final-organ, and ensemble CSV
-tables; a run manifest; MTG and OPF plants; reviewed SVG views; and an example
-record containing software versions and SHA-256 hashes. The generated
+`main()` writes parameter, topology, geometry, final-organ, ensemble, and late
+validation CSV tables; a run manifest; MTG and OPF plants; reviewed S3 and
+horizon-8 SVG views; and an example record containing software versions,
+late-structure metrics, and SHA-256 hashes. The generated
 `examples/coffee/output` directory is ignored by Git.
 
 The optional ArchimedLight coupling is deliberately deferred. It should be

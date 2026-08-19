@@ -12,7 +12,7 @@ first on [Coffee architecture: evidence review and modelling brief](50-coffee-ar
     352 days after planting is deliberately not calibrated, and the example is
     not a yield or resource-response model.
 
-![Final coffee plant generated at developmental horizon 3](coffee-assets/coffee-final-perspective.svg)
+![Final coffee plant generated at developmental horizon 3](coffee-assets/coffee-final-perspective.png)
 
 The image is an original vector projection generated from the realized
 PlantGeom transformations for seed `2026`. It is reproducible from
@@ -35,8 +35,9 @@ include("run.jl")
 result = main(smoke=true, render=false, output_dir=mktempdir())
 ```
 
-The full run validates three developmental horizons, replays 20 fixed seeds,
-writes Tables-compatible summaries, and exports the final plant as MTG and OPF.
+The full run validates three S3-targeted developmental horizons, replays 20
+fixed seeds, performs a separate horizon-8 structural audit, writes
+Tables-compatible summaries, and exports the final S3 plant as MTG and OPF.
 All inputs are under
 [`examples/coffee`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/coffee);
 no private or historical parameter file is needed.
@@ -51,7 +52,7 @@ the snapshots remain labelled by AMAPSim horizon.
 | Horizon 1 | Horizon 2 | Horizon 3 |
 |:--:|:--:|:--:|
 | ![Wood architecture at horizon 1](coffee-assets/coffee-horizon-1.svg) | ![Partially expanded foliage at horizon 2](coffee-assets/coffee-horizon-2.svg) | ![Final foliage at horizon 3](coffee-assets/coffee-horizon-3.svg) |
-| 8 trunk metamers, 4 primary axes, 14 leaves | 16 trunk metamers, 17 primary axes, 2 of 4 initiated secondary axes developed, 156 leaves | 24 trunk metamers, 26 primary axes, 18 of 23 initiated secondary axes developed, 606 leaves |
+| 8 trunk metamers | 16 trunk metamers | 24 trunk metamers, 29 primary axes, 15 of 22 initiated secondary axes developed, 633 active leaves |
 
 The topology is generated dynamically at every stage. Leaves are not added as
 decoration after growth: each one descends from an immediate nature-2 lateral
@@ -68,18 +69,26 @@ The example uses four developmental categories:
 | Plagiotropic secondary branch | proleptic nature-0 PA3 axis | emitted from lignified primary growth units, then delayed by AMAPSim's sampled negative-binomial dormancy |
 | Leaf | immediate nature-2 PA4 axis | one realized organ, never branches, opposite pair phase retained on PA1-PA3 bearers |
 
-Successive branch and leaf pairs rotate by `90°`; the two members of each
-complete pair differ by `180°`. PA describes a developmental category and is
-not interchangeable with visible branching order.
+Successive branch and leaf pairs rotate by `90°`. Complete leaf pairs retain
+exact opposition, while each complete primary pair receives one shared
+AMAPSim-owned residual and differs by `180° ± 5°` without moving its pair
+centre. PA describes a developmental category and is not interchangeable with
+visible branching order.
 
-For canonical seed `2026`, horizon 3 produces 24 trunk metamers, 26 primary
-axes with 227 metamers, 23 initiated secondary axes of which 18 have developed
-at least one metamer, 58 secondary metamers, and 606 realized leaf organs. The
-Rubi leaf-length allometry estimates about `1.55 m²` of total leaf area. These
+For canonical seed `2026`, horizon 3 produces 24 trunk metamers, 29 primary
+axes with 251 metamers, 22 initiated secondary axes of which 15 have developed
+at least one metamer, 50 secondary metamers, and 633 active leaf organs. The
+Rubi leaf-length allometry estimates about `1.45 m²` of total leaf area. These
 are one stochastic realization; acceptance is based on the fixed 20-seed
 ensemble rather than selecting a visually convenient seed. The measured
 primary positional polynomial is a validation target, not a branch-length
 generator.
+
+At horizon 8, the same seed provides an independent comparison with the
+shipped PlantGeom Rubi specimen: `1,903` versus `1,853` woody metamers and
+`2,139` versus `2,179` active leaves. A sampled lifespan has abscised another
+`1,593` historical leaf axes, which remain queryable in the MTG but are omitted
+from the render.
 
 ## What comes next
 

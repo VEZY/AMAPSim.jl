@@ -329,9 +329,11 @@ than a Rubi-specific calibration: high-light *C. arabica* leaves abscised
 still apparently healthy at `420` days
 ([Cavatte et al. 2012](https://doi.org/10.1093/jxb/ers027)). This indicates a
 leaf life of roughly one year under those conditions, not immediate loss from
-every completed growth unit. The value must still be conditioned on light,
-axis order, season, stress, and genotype before it is used as a distribution
-for Rubi.
+every completed growth unit. The example translates that magnitude into
+`Truncated(Normal(3.7, 0.45), 3.05, 5.0)` abstract horizons only as an authored
+pedagogical law. It is explicitly not a Rubi calendar-time calibration; a
+biological distribution must still be conditioned on light, axis order,
+season, stress, and genotype.
 
 The PlantGeom Rubi reconstruction supplies a useful spatial validation target.
 It is derived from the same research programme rather than an independent
@@ -448,7 +450,7 @@ The worked example has a deliberately narrow biological identity:
 | establishment | five-month-old seedlings, planted in full sun at `3.0 × 0.7 m` |
 | target population | irrigated treatment, S3, `352 DAP`, `n = 10` |
 | represented structure | one orthotropic trunk, sylleptic primaries, proleptic secondaries, leaves |
-| excluded processes | calendar and thermal-time calibration, tertiary axes, roots, flowers, berries, pruning, mortality, resource limitation |
+| excluded processes | calendar and thermal-time calibration, tertiary axes, roots, flowers, berries, pruning, woody-axis mortality, resource limitation |
 | stochastic acceptance | fixed 20-seed ensemble against S3 population summaries |
 
 The AMAPSim horizon is an integer developmental horizon, not `352` days. The
@@ -465,10 +467,12 @@ already controlled by topology and chronology:
 - the trunk/primary/secondary axis identities are explicit;
 - primary branches are born with their supporting trunk metamer;
 - basal branches are longer because they contain more growth units;
-- opposite pair identity and successive `90°` phase are retained;
+- opposite pair identity and successive `90°` phase are retained, with one
+  bounded shared residual per complete primary pair;
 - secondary axes are proleptic and their dormancy is sampled by AMAPSim;
 - one leaf mesh is reused efficiently, with AMAPSim-owned size and orientation
-  attributes; and
+  attributes;
+- leaf lifespan and abscission are explicit AMAPSim states, not geometry noise;
 - canonical leaf count and area, and aggregate branch lengths, are close to
   Rubi S3 observations.
 
@@ -477,10 +481,10 @@ The quantitative geometry audit is less favourable:
 | Quantity | Current seed 2026 | Rubi irrigated S3 | Assessment |
 |---|---:|---:|---|
 | height | `1.20 m` | `0.75 ± 0.023 m` | about `60%` too tall; trunk internodes are too long |
-| trunk basal diameter | `0.90 cm`, constant | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | much too thin and without taper |
-| summed primary length | about `7.49 m` (`227 × 3.3 cm`) | `7.60 ± 0.38 m` | close in aggregate |
-| summed secondary length | about `1.28 m` (`58 × 2.2 cm`) | `1.37 ± 0.29 m` | close in aggregate |
-| leaf area | about `1.55 m²` | `1.56 ± 0.10 m²` | close in aggregate |
+| trunk basal diameter | `0.90 cm` parameter, without supported-load allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | much too thin despite local organ taper |
+| summed primary length | about `8.28 m` (`251 × 3.3 cm`) | `7.60 ± 0.38 m` | somewhat high in the canonical seed |
+| summed secondary length | about `1.10 m` (`50 × 2.2 cm`) | `1.37 ± 0.29 m` | slightly low but within the reported interval |
+| leaf area | about `1.45 m²` | `1.56 ± 0.10 m²` | close in aggregate |
 
 The model can therefore have the right amount of branch and leaf material but
 the wrong silhouette. In the present render:
@@ -488,10 +492,12 @@ the wrong silhouette. In the present render:
 - every primary begins at approximately the same `75°` angle from the trunk,
   while insertion posture and subsequent mechanical bending are not yet
   distinguished;
-- straight axes preserve the decussate cross too visibly in top view;
+- straight axes preserve the decussate programme visibly in top view, although
+  primary opposition now has a bounded residual;
 - the trunk is visually under-scaled and does not support the apparent crown
   mass;
-- leaves are too uniformly retained and still form locally repetitive rows;
+- the young S3 plant remains fully foliated, while the separate late audit now
+  removes leaves from old zones;
 - leaf pitch and roll are sampled as small independent offsets rather than
   being conditioned on axis order, stratum, and local light;
 - branch bending, torsion, collision response, asymmetric light response, and
@@ -499,21 +505,21 @@ the wrong silhouette. In the present render:
 - no measured crown width, branch-elevation distribution, diameter profile, or
   leaf-angle distribution is currently an acceptance target.
 
-Running the same parameterization for longer does not recover the shipped
-PlantGeom specimen. The simulation plateaus after horizon `8`: seed `2026` has
-`24` trunk metamers, `624` primary metamers, `444` secondary metamers, and
-`2,153` leaves, and horizons `10` and `15` are identical. The PlantGeom Rubi
-specimen has `40`, `1,181`, and `631` corresponding woody metamers and `2,179`
-leaves. The near-equal leaf total is therefore misleading: AMAPSim has only
-`1,092` woody metamers versus about `1,853`, but retains almost two leaves on
-each one. It reproduces the final leaf number by making a much smaller plant
-nearly permanently foliated.
+The revised model now uses the same chronological process beyond S3 instead of
+plateauing on the young plant. At horizon `8`, seed `2026` has `40` trunk,
+`1,248` primary, and `615` secondary metamers: `1,903` woody metamers in total.
+It has `3,732` historical leaf axes, but sampled lifespan leaves only `2,139`
+active and marks `1,593` as abscised. The PlantGeom Rubi specimen has `1,853`
+woody metamers and `2,179` leaves, so the total differences are about `+2.7%`
+and `-1.8%`.
 
-This comparison identifies two separate missing processes. Existing growth
-limits must first permit the trunk and primary axes to continue producing
-metamers; leaf lifespan must then remove foliage from old zones. Adding leaf
-abscission alone to the current capped plant would make it too small and nearly
-bare after growth stops.
+This is a much stronger structural endpoint, but it remains a comparison with
+one shipped specimen, not a fitted late-stage population. Its most useful
+validation signal is spatial: the oldest three trunk fifths have no retained
+leaves, the newest fifth retains `81%`, and primary retention rises from `24%`
+on basal old wood to `78%` near active tips. The process therefore produces the
+expected separation between persistent structure and recent foliage without
+assigning a special basal branch-length law.
 
 ### Small deviations from exact opposite pairs
 
@@ -530,7 +536,7 @@ pair. For pair phase `φ`, draw one AMAPSim-owned residual
 
 The realized separation is then `180° + δ`, without independently rotating
 both members or shifting the pair as a whole. `δ` and the two realized
-azimuths must be persisted on the MTG; PlantGeom only consumes them. The
+azimuths are persisted on the MTG; PlantGeom only consumes them. The
 `±5°` bound is an authored naturalism tolerance, not a variance estimated from
 the shipped reconstruction, whose opposite pairs are essentially exact.
 
@@ -545,27 +551,33 @@ same bending twice. Until that model is coupled, straight branches are an
 explicit visual limitation; an age-to-droop curve should at most be labelled
 as a temporary rendering surrogate, not coffee developmental biology.
 
-### Priority improvements
+### Implemented minimal improvements and remaining priorities
 
-1. **Correct scale and remove the long-term growth cap.** Refit PA1 internode
-   length, diameter, and taper for S3, then use the existing repeated-growth-unit
-   machinery to continue trunk and primary growth toward the later specimen.
-2. **Add one leaf-lifespan process.** Sample a positive lifespan or survival
-   trajectory at leaf birth, retain the abscised organ in provenance, and omit
-   its geometry after death. Start with one shared distribution and introduce
-   order, light, or stress effects only if validation requires them.
-3. **Relax opposition without breaking pairs.** Sample one bounded angular
-   residual per pair in AMAPSim and store the realized azimuths.
-4. **Condition foliage display.** Preserve opposite pairs but sample leaf
+The first revision deliberately adds only three reusable mechanisms:
+
+1. **Continued chronological growth.** The trunk remains one growth unit with
+   a shared emission rhythm and a larger metamer capacity; branch differences
+   still emerge from birth time and common PA-specific rhythms.
+2. **One leaf-lifespan process.** A replaceable `Distributions.jl` law is
+   sampled by AMAPSim. Expired organs remain in topology and provenance, while
+   geometry omits them.
+3. **Grouped pair residuals.** One replaceable distribution is sampled per
+   complete primary pair and applied symmetrically around its centre.
+
+The next evidence-driven priorities are:
+
+1. **Correct scale and diameter allometry.** Refit PA1 internode length,
+   basal diameter, and taper for S3 and later stages.
+2. **Condition foliage display.** Preserve opposite pairs but sample leaf
    inclination from distributions indexed by axis order and crown stratum;
    add torsion and petiole reorientation before a smaller residual roll.
-5. **Couple mechanics for posture.** Supply insertion angle, tapered geometry,
+3. **Couple mechanics for posture.** Supply insertion angle, tapered geometry,
    material properties, and leaf and fruit loads; let the mechanical model
    produce sag and curvature rather than adding an age-dependent droop law.
-6. **Validate variability.** Compare multiple simulated plants with observed
+4. **Validate variability.** Compare multiple simulated plants with observed
    means, variances, covariances, and vertical profiles. The present thesis SE
    supports uncertainty on means, not calibration of within-plant noise.
-7. **Only then add reproduction and management.** Flowers, berries, fruit-load
+5. **Only then add reproduction and management.** Flowers, berries, fruit-load
    feedback, suckers, and pruning should operate on the corrected vegetative
    architecture.
 

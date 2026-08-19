@@ -73,16 +73,17 @@ treated as a universal coffee constant.
 |---|---|---:|---|
 | orthotropic main axis | initial PA and PA1 insertion | PA1, `0°` | derived |
 | repeatable primary growth | maximum growth units and tests by PA | PA2: up to `8` growth units, `3` metamers each | tuned to measured curve |
-| opposite primary branches | nature-0 lateral count, probability, and phase | 2 slots, `0.88`, `180°` | observed + tuned |
+| opposite primary branches | nature-0 lateral count, probability, and phase | 2 slots, `0.78`, `180° ± 5°` | observed + tuned + authored residual |
 | primary metamer gradient | common PA1/PA2 rhythms plus finite horizon | `mu(x)=-1+1.2x-0.01x²`, validation only | observed relationship |
 | first primary tier | branch production start | rank `7` | tuned |
-| last eligible primary tier | branch production end | rank `22` | authored |
+| last eligible primary tier | branch production end | rank `40` | late-structure envelope |
 | successive tiers | lateral phyllotaxy | `90°` | observed |
-| proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.17`, positions 2–3 per completed unit | observed pathway + tuned frequency |
+| proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.13`, positions 2–3 per completed unit | observed pathway + tuned frequency |
 | secondary dormancy | PA3 initial test-dormancy law | `NegativeBinomial(2, 0.65)` | observed family + tuned parameters |
 | simple leaf organ | nature-2 lateral path | PA4, one test | implementation-derived |
 | opposite foliage | leaf count and phase | 2 slots, `180°` | observed + derived |
 | incomplete foliage | leaf realization probability | `0.98` | authored |
+| leaf longevity | sampled PA4 lifespan and explicit state | `Truncated(Normal(3.7, 0.45), 3.05, 5.0)` horizons | observed persistence + authored time mapping |
 
 ![Principal finite targets by physiological age](coffee-assets/coffee-parameter-curves.svg)
 
@@ -111,9 +112,10 @@ The `3.3 cm` PA2 internode target and at-most-three-metamers-per-unit law are sh
 across primary growth units. Basal branches become longer because they are born
 earlier and complete more growth units before the requested horizon—not because
 their growth units or internodes are stretched. In the canonical realization,
-basal primaries have six growth units and 16 metamers, while the youngest
-apical primary has one growth unit and one metamer. Against the thesis equation,
-the per-axis metamer profile has an RMSE of about `0.82` metamer.
+basal primaries have six growth units and 18 metamers, while the youngest
+primary tier has been initiated but has not yet emitted a metamer. Against the
+thesis equation, the per-axis metamer profile has an RMSE of about `0.63`
+metamer.
 
 Secondary branches have two delays. A bearer metamer must exist before its
 axillary site can be eligible, and the version-2 delayed pathway scans that
@@ -151,6 +153,41 @@ canonical = read_parameters(IOBuffer(String(take!(buffer))); source="coffee-cano
 The example test checks that initialization and lateral-production identities
 survive this round trip.
 
+## Replace distributions without rewriting the species model
+
+The coffee driver exposes stochastic laws as configuration. Ordinary
+`Distributions.jl` objects are passed to AMAPSim; the geometry layer never
+draws them:
+
+```julia
+using Distributions: LogNormal, Normal, truncated
+
+leaf_rules = coffee_leaf_trait_distributions(
+    mature_length_scale=LogNormal(-0.08, 0.05),
+    lifespan=truncated(Normal(4.0, 0.5), 3.0, 5.5),
+)
+pair_rules = coffee_primary_pair_distributions(
+    opposition_residual=truncated(
+        Normal(0, deg2rad(2)),
+        deg2rad(-5),
+        deg2rad(5),
+    ),
+)
+
+snapshot = grow_coffee(
+    8;
+    leaf_trait_distributions=leaf_rules,
+    primary_pair_distributions=pair_rules,
+)
+```
+
+`AttributeDistribution` draws one value per leaf axis.
+`GroupedAttributeDistribution` draws one value per bearer-metamer group and
+can transform it into several correlated attributes. The coffee pair rule uses
+that one draw to preserve the pair centre and return both realized azimuths.
+Named substreams keep botanical events, leaf traits, and pair residuals
+reproducible and separate.
+
 ## Neutralized processes and scope
 
 The file populates every version-2 record. It activates initial dormancy only
@@ -161,13 +198,19 @@ delayed type-1 branching remains active for proleptic PA3 axes. These are not
 hidden defaults: the sidecar lists the neutral families and why they are
 outside the short vegetative lesson.
 
+Here “mortality” means woody-axis mortality. PA4 leaf lifespan is active:
+AMAPSim samples it at realization, updates `OrganState` from birth time and
+lifespan, retains abscised leaves in the MTG, and excludes them from the
+default geometry view.
+
 The example still omits tertiary plagiotropic branching, flowers, berries,
 pruning, resource limitation, and yield. Adding any of them should be a new
-model layer, not an unlabelled visual tweak. The evidence review also identifies
-continued long-term growth, diameter taper, conditional leaf-angle
-distributions, leaf lifespan, and mechanical posture as priorities for a
-field-realistic reconstruction. Branch age determines how much structure and
-load can accumulate; it should not directly prescribe droop when a
+model layer, not an unlabelled visual tweak. The evidence review still
+identifies diameter allometry, conditional leaf-angle distributions,
+reproductive organs, and mechanical posture as priorities for a field-realistic
+reconstruction. Long-term structural growth and a first leaf-lifespan process
+are now present. Branch age determines how much structure and load can
+accumulate; it should not directly prescribe droop when a
 biomechanical model will compute that posture.
 
 ## Controlled variants

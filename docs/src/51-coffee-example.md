@@ -85,6 +85,12 @@ ensemble rather than selecting a visually convenient seed. The measured
 primary positional polynomial is a validation target, not a branch-length
 generator.
 
+Woody diameter is not constant. AMAPSim accumulates the historical leaf area
+supported beyond each PA1–PA3 internode and applies an irreversible pipe-model
+allometry before PlantGeom reconstruction. At horizon 3 the canonical trunk
+has a `2.23 cm` basal diameter (`3.90 cm²` basal area); at horizon 5 it reaches
+`4.36 cm`, compared with `4.18 cm` in the shipped PlantGeom specimen.
+
 Horizon 5 is the direct comparison point because both plants then have 40
 trunk metamers. AMAPSim has `1,468` woody metamers and `2,823` developed leaf
 organs, versus `1,853` and `2,179` in the shipped PlantGeom specimen. Horizon 8 is no

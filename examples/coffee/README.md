@@ -18,9 +18,11 @@ every organ occurs. Complete primary pairs also receive one AMAPSim-owned
 `Uniform(-5°, 5°)` opposition residual, applied symmetrically around their
 unchanged pair centre. Each leaf receives an AMAPSim-owned lifespan; abscised
 leaves remain in the MTG provenance but are omitted from geometry. During
-geometry reconstruction, woody internodes use PlantGeom tubes while every
-active leaf instances the same normalized reference mesh. Leaves differ only by translation,
-rotation, and scale; the mesh is not tessellated separately for each leaf.
+geometry reconstruction, AMAPSim first applies irreversible pipe-model radial
+growth from the historical leaf area supported by each woody internode. The
+realized diameters feed PlantGeom tubes while every active leaf instances the
+same normalized reference mesh. Leaves differ only by translation, rotation,
+and scale; the mesh is not tessellated separately for each leaf.
 
 The primary metamer profile follows the measured irrigated-Rubi relationship
 `mu(x) = -1 + 1.2x - 0.01x^2`, where `x` is the number of main-stem metamers

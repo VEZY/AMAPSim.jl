@@ -84,6 +84,7 @@ treated as a universal coffee constant.
 | opposite foliage | leaf count and phase | 2 slots, `180°` | observed + derived |
 | incomplete foliage | leaf realization probability | `0.98` | authored |
 | leaf longevity | sampled PA4 lifespan and explicit state | `Truncated(Normal(3.7, 0.45), 3.05, 5.0)` horizons | observed persistence + authored time mapping |
+| woody radial growth | distal historical leaf-area demand | `A=A0+2.40004 L^0.82505` | derived two-point allometry |
 
 ![Principal finite targets by physiological age](coffee-assets/coffee-parameter-curves.svg)
 
@@ -140,6 +141,45 @@ additional sampled dormancy. The distribution family follows
 while its two illustrative parameters are tuned against
 the Rubi S3 secondary-axis and metamer totals rather than claimed as measured
 Rubi dormancy parameters.
+
+## Secondary growth from supported foliage
+
+The FPA diameters (`0.90`, `0.45`, and `0.28 cm` for PA1–PA3) are primary-
+growth diameters, not fixed final cylinders. Before geometry reconstruction,
+the example calls the generic AMAPSim pipe-model kernel:
+
+```julia
+AMAPSim.apply_pipe_model!(
+    result;
+    demand_attribute=:EstimatedLeafAreaCm2,
+    demand_scale=1e-4,
+    area_coefficient=2.400041799384522,
+    demand_exponent=0.8250499944422907,
+    woody_physiological_ages=(1, 2, 3),
+    include_inactive_demand=true,
+    irreversible=true,
+)
+```
+
+For every woody internode, AMAPSim traverses bearer relationships and sums the
+historical leaf area `L` that it supports. It then computes
+
+```math
+A=A_0+kL^p, \qquad d=\sqrt{4A/\pi}.
+```
+
+`A0` comes from the FPA primary diameter, `L` is converted from `cm²` to `m²`,
+and `A` remains in `cm²`. Abscised leaves are included because their former
+support contributed to irreversible wood formation; their geometry remains
+absent. The two fitted constants reproduce the thesis S3 mean trunk basal area
+and the basal diameter of the shipped PlantGeom Rubi specimen at their
+respective leaf areas. This is a two-point working allometry, not a measured
+coffee pipe-model exponent.
+
+The kernel is deterministic. If supported demand or coefficients should vary
+between plants, realize those values first with AMAPSim's ordinary
+`AttributeDistribution` or `GroupedAttributeDistribution` interface and a
+`Distributions.jl` law; PlantGeom still only consumes stored diameters.
 
 ## Complete positional file, named ledger
 
@@ -212,11 +252,11 @@ default geometry view.
 The example still omits tertiary plagiotropic branching, flowers, berries,
 pruning, resource limitation, and yield. Adding any of them should be a new
 model layer, not an unlabelled visual tweak. The evidence review still
-identifies diameter allometry, conditional leaf-angle distributions,
-reproductive organs, and mechanical posture as priorities for a field-realistic
-reconstruction. Long-term structural growth and a first leaf-lifespan process
-are now present. Branch age determines how much structure and load can
-accumulate; it should not directly prescribe droop when a
+identifies finer diameter-profile calibration, conditional leaf-angle
+distributions, reproductive organs, and mechanical posture as priorities for
+a field-realistic reconstruction. Long-term structural growth, irreversible
+radial allometry, and a first leaf-lifespan process are now present. Branch age
+determines how much structure and load can accumulate; it should not directly prescribe droop when a
 biomechanical model will compute that posture.
 
 ## Controlled variants
@@ -234,6 +274,7 @@ then update the copied provenance ledger with the reason for each change.
 | PA3 delayed probability, rhythm, or dormancy law | secondary-axis count, activation time, and metamer total | proleptic pathway, PA2 bearer identity, and developed-versus-initiated counts |
 | PA4 length and width distributions | leaf size and total area | AMAPSim attribute realization and shared reference-mesh identity |
 | PA4 lifespan distribution | empty old wood and foliage concentrated toward active tips | birth time, explicit abscised state, and no random sampling in PlantGeom |
+| pipe-model coefficient or exponent | trunk and branch diameter for a given supported leaf area | units, irreversibility, primary diameter, and basal-area validation |
 
 Changing these values changes the realized plant while leaving the same
 observation-to-parameter workflow. It does not convert the example into a

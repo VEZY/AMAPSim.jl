@@ -481,7 +481,7 @@ The quantitative geometry audit is less favourable:
 | Quantity | Current seed 2026 | Rubi irrigated S3 | Assessment |
 |---|---:|---:|---|
 | height | `1.20 m` | `0.75 ± 0.023 m` | about `60%` too tall; trunk internodes are too long |
-| trunk basal diameter | `0.90 cm` parameter, without supported-load allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | much too thin despite local organ taper |
+| trunk basal diameter | `2.23 cm` after supported-leaf-area allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | close; realized basal area is `3.90 cm²` |
 | summed primary length | about `8.32 m` (`252 × 3.3 cm`) | `7.60 ± 0.38 m` | somewhat high in the canonical seed |
 | summed secondary length | about `1.21 m` (`55 × 2.2 cm`) | `1.37 ± 0.29 m` | slightly low but within the reported interval |
 | leaf area | about `1.45 m²` | `1.56 ± 0.10 m²` | close in aggregate |
@@ -494,8 +494,9 @@ the wrong silhouette. In the present render:
   distinguished;
 - straight axes preserve the decussate programme visibly in top view, although
   primary opposition now has a bounded residual;
-- the trunk is visually under-scaled and does not support the apparent crown
-  mass;
+- the trunk now has load-dependent diameter and a base-to-tip gradient, but
+  the `0.90 cm` primary-growth diameter still leaves the youngest trunk tip
+  thicker than the `0.50 cm` tip of the shipped PlantGeom specimen;
 - the young S3 plant remains fully foliated, while sampled lifespan removes
   leaves from old zones during continued growth;
 - leaf pitch and roll are sampled as small independent offsets rather than
@@ -521,6 +522,13 @@ lacks inner crown fill. Conversely it has 2,823 developed leaf organs versus
 `7.80 m²`) than either leaf count or individual size. The simulated plant is
 also `200.0 cm` high versus `160.5 cm`, and its X/Y crown widths are
 `213.4/229.2 cm` versus `168.7/208.2 cm`.
+
+Radial growth is no longer missing. At horizon `5`, AMAPSim's basal trunk
+diameter is `4.36 cm`, only `4.5%` above the PlantGeom value of `4.18 cm`.
+Median basal diameters are `0.88 cm` versus `0.67 cm` on primary axes and
+`0.46 cm` versus `0.39 cm` on secondary axes. The remaining radial mismatch is
+therefore chiefly the overly large `0.90 cm` trunk tip and somewhat thick
+primary branches, not the absence of cambial growth.
 
 Horizon `8` is now a continuation test rather than a visual target. The same
 seed reaches 64 trunk metamers, 98 primaries, 217 secondaries, and 5,597 woody
@@ -561,7 +569,7 @@ as a temporary rendering surrogate, not coffee developmental biology.
 
 ### Implemented minimal improvements and remaining priorities
 
-The first revision deliberately adds only four reusable mechanisms:
+The first revision deliberately adds only five reusable mechanisms:
 
 1. **Continued chronological growth.** The trunk remains one growth unit with
    a shared emission rhythm and a larger metamer capacity; branch differences
@@ -574,11 +582,17 @@ The first revision deliberately adds only four reusable mechanisms:
 4. **A measured specimen comparison.** Counts, axis lengths, leaf dimensions,
    area, and bounding dimensions are extracted from the shipped OPF instead of
    copied into an untraceable visual judgement.
+5. **Irreversible pipe-model radial growth.** Each woody internode accumulates
+   historically supported leaf area through the topology. Its cross-sectional
+   area is `A = A0 + k L^p`; AMAPSim stores the primary diameter, supported
+   demand, realized area, and realized diameter before PlantGeom reconstruction.
 
 The next evidence-driven priorities are:
 
-1. **Correct scale and diameter allometry.** Refit PA1 internode length,
-   basal diameter, and taper for S3 and later stages.
+1. **Correct trunk height and the remaining diameter profile.** Refit PA1
+   internode length and primary-growth tip diameter while retaining the
+   supported-load allometry, whose basal diameter already matches both scale
+   targets closely.
 2. **Calibrate leaf size and survival jointly.** The comparison needs fewer
    but substantially broader and longer leaves. Preserve opposite pairs, then
    condition size, lifespan, inclination, and petiole torsion on PA, organ age,

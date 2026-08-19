@@ -53,6 +53,15 @@ internode is still computed from the same `3.3 cm` parameter law. The resulting
 primary profile has an RMSE of about `0.81` metamer against the thesis
 relationship, which is checked only after simulation.
 
+This S3 agreement must not be extrapolated to an adult plant. With the current
+finite growth-unit and eligible-rank limits, seed `2026` stops changing after
+horizon `8`. It then contains `1,092` woody metamers and `2,153` leaves. The
+shipped PlantGeom Rubi reconstruction contains about `1,853` woody metamers
+and `2,179` leaves. Thus a similar leaf total currently hides two errors: too
+little old wood and almost complete leaf retention. The next validation step
+must extend the existing chronological growth process and add leaf lifespan
+together; simply running for more horizons cannot solve either cap.
+
 Secondary axes are created only through delayed type-1 branching after a
 primary growth unit completes. Each PA3 bud then samples an additional
 `NegativeBinomial(2, 0.65)` dormancy from AMAPSim before extension. For seed
@@ -138,6 +147,18 @@ snapshot = grow_coffee(; leaf_trait_distributions=traits)
 
 The helper accepts any compatible `Distributions.jl` object for each trait;
 the call site does not need a new sampling loop.
+
+Angular deviations from exact opposition require a grouped realization rather
+than two independent organ draws. One bounded residual should be sampled for
+the pair, used symmetrically around the pair centre, and stored with the
+realized azimuths. Leaf lifespan likewise belongs to AMAPSim as a sampled
+time-to-event or survival process attached to the leaf birth time. PlantGeom
+must neither sample these quantities nor decide whether a leaf is alive.
+
+These two additions are intentionally not emulated by geometry-only noise in
+the current example. The required grouped-pair and organ-state APIs should be
+implemented once in AMAPSim so other species can select different
+`Distributions.jl` objects without rewriting coffee-specific sampling loops.
 
 Each attribute receives its own derived substream. Adding a new distribution
 therefore leaves already-declared trait realizations unchanged and cannot

@@ -323,6 +323,25 @@ thesis states that water-stress leaf lifespan corresponded to “20
 phyllochrons” and “28 days”; these two quantities are internally inconsistent,
 so this review does **not** convert them into a leaf-lifespan parameter.
 
+An independent controlled experiment gives a more defensible magnitude rather
+than a Rubi-specific calibration: high-light *C. arabica* leaves abscised
+`394 ± 14` days after full blade expansion, while tagged low-light leaves were
+still apparently healthy at `420` days
+([Cavatte et al. 2012](https://doi.org/10.1093/jxb/ers027)). This indicates a
+leaf life of roughly one year under those conditions, not immediate loss from
+every completed growth unit. The value must still be conditioned on light,
+axis order, season, stress, and genotype before it is used as a distribution
+for Rubi.
+
+The PlantGeom Rubi reconstruction supplies a useful spatial validation target.
+It is derived from the same research programme rather than an independent
+field sample, so it is not treated as new biological evidence. Nevertheless,
+an audit of leaf presence along its axes strongly supports an age-driven empty
+wood process. From the basal to the apical fifth of primary axes, the fractions
+of the two potential leaf positions that remain occupied are approximately
+`0.27`, `0.36`, `0.49`, `0.76`, and `0.93`. The three basal fifths of the trunk
+have no leaves, compared with `0.50` and `0.88` in the two apical fifths.
+
 Realistic adult crowns must contain old, defoliated basal branch segments,
 productive zones that move outward, occasional dead apices, and gaps. Fruit is
 a strong sink: high load suppresses vegetative extension and increases the
@@ -398,6 +417,7 @@ The distribution family should follow the variable:
 | bounded probability or scale | `Beta` or transformed distribution | condition on cultivar and developmental state |
 | leaf inclination | empirical, `Beta`, or ellipsoidal angular law | condition on crown stratum and axis order |
 | survival or abscission | discrete-time hazard or time-to-event distribution | depend on age, fruit load, drought, and disease where represented |
+| departure from exact opposition | bounded symmetric angular distribution sampled once per pair | preserve pair identity and its mean phase; store both realized azimuths |
 
 Different distributions should be replaceable at the configuration boundary.
 Fixed seeds and named random streams are needed so adding one new trait does
@@ -466,7 +486,8 @@ The model can therefore have the right amount of branch and leaf material but
 the wrong silhouette. In the present render:
 
 - every primary begins at approximately the same `75°` angle from the trunk,
-  producing a rigid, flat crown instead of an age-dependent transition;
+  while insertion posture and subsequent mechanical bending are not yet
+  distinguished;
 - straight axes preserve the decussate cross too visibly in top view;
 - the trunk is visually under-scaled and does not support the apparent crown
   mass;
@@ -478,23 +499,69 @@ the wrong silhouette. In the present render:
 - no measured crown width, branch-elevation distribution, diameter profile, or
   leaf-angle distribution is currently an acceptance target.
 
+Running the same parameterization for longer does not recover the shipped
+PlantGeom specimen. The simulation plateaus after horizon `8`: seed `2026` has
+`24` trunk metamers, `624` primary metamers, `444` secondary metamers, and
+`2,153` leaves, and horizons `10` and `15` are identical. The PlantGeom Rubi
+specimen has `40`, `1,181`, and `631` corresponding woody metamers and `2,179`
+leaves. The near-equal leaf total is therefore misleading: AMAPSim has only
+`1,092` woody metamers versus about `1,853`, but retains almost two leaves on
+each one. It reproduces the final leaf number by making a much smaller plant
+nearly permanently foliated.
+
+This comparison identifies two separate missing processes. Existing growth
+limits must first permit the trunk and primary axes to continue producing
+metamers; leaf lifespan must then remove foliage from old zones. Adding leaf
+abscission alone to the current capped plant would make it too small and nearly
+bare after growth stops.
+
+### Small deviations from exact opposite pairs
+
+Opposite-decussate organization should remain the invariant, but a rendered
+plant need not use a mathematically exact `180°` separation for every realized
+pair. The smallest useful stochastic extension preserves the centre of the
+pair. For pair phase `φ`, draw one AMAPSim-owned residual
+`δ ∼ Uniform(-5°, 5°)` and assign
+
+```math
+\alpha_1=\phi-90°-\delta/2, \qquad
+\alpha_2=\phi+90°+\delta/2.
+```
+
+The realized separation is then `180° + δ`, without independently rotating
+both members or shifting the pair as a whole. `δ` and the two realized
+azimuths must be persisted on the MTG; PlantGeom only consumes them. The
+`±5°` bound is an authored naturalism tolerance, not a variance estimated from
+the shipped reconstruction, whose opposite pairs are essentially exact.
+
+### Insertion angle is not branch posture
+
+The current audit does not justify a direct rule that lowers a branch merely
+because it is old. AMAPSim should represent the developmental insertion angle
+and its small variability. A later biomechanical model should compute the
+posture that follows from branch length, diameter and taper, material
+properties, gravity, and foliage and fruit loads. This avoids encoding the
+same bending twice. Until that model is coupled, straight branches are an
+explicit visual limitation; an age-to-droop curve should at most be labelled
+as a temporary rendering surrogate, not coffee developmental biology.
+
 ### Priority improvements
 
-1. **Correct the whole-plant scale.** Reduce PA1 internode length to reproduce
-   S3 height while retaining the observed trunk-metamer count; fit basal
-   diameter and taper to the S3 basal area.
-2. **Add age-dependent primary geometry.** Young apical branches should begin
-   more upright and older basal branches should approach horizontal, with
-   AMAPSim storing insertion and curvature traits for PlantGeom.
-3. **Replace straight axes by developmental curvature.** Use a small set of
-   axis-level curvature parameters or a spline whose shape changes with age
-   and load, then validate front, side, and top silhouettes.
+1. **Correct scale and remove the long-term growth cap.** Refit PA1 internode
+   length, diameter, and taper for S3, then use the existing repeated-growth-unit
+   machinery to continue trunk and primary growth toward the later specimen.
+2. **Add one leaf-lifespan process.** Sample a positive lifespan or survival
+   trajectory at leaf birth, retain the abscised organ in provenance, and omit
+   its geometry after death. Start with one shared distribution and introduce
+   order, light, or stress effects only if validation requires them.
+3. **Relax opposition without breaking pairs.** Sample one bounded angular
+   residual per pair in AMAPSim and store the realized azimuths.
 4. **Condition foliage display.** Preserve opposite pairs but sample leaf
    inclination from distributions indexed by axis order and crown stratum;
    add torsion and petiole reorientation before a smaller residual roll.
-5. **Model retention and gaps.** Introduce age- and environment-dependent leaf
-   survival, bud mortality, and later apex death rather than lowering a single
-   global leaf probability.
+5. **Couple mechanics for posture.** Supply insertion angle, tapered geometry,
+   material properties, and leaf and fruit loads; let the mechanical model
+   produce sag and curvature rather than adding an age-dependent droop law.
 6. **Validate variability.** Compare multiple simulated plants with observed
    means, variances, covariances, and vertical profiles. The present thesis SE
    supports uncertainty on means, not calibration of within-plant noise.

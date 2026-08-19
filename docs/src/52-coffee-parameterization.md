@@ -164,8 +164,11 @@ outside the short vegetative lesson.
 The example still omits tertiary plagiotropic branching, flowers, berries,
 pruning, resource limitation, and yield. Adding any of them should be a new
 model layer, not an unlabelled visual tweak. The evidence review also identifies
-diameter taper, age-dependent curvature, conditional leaf-angle distributions,
-and leaf retention as priorities for a field-realistic reconstruction.
+continued long-term growth, diameter taper, conditional leaf-angle
+distributions, leaf lifespan, and mechanical posture as priorities for a
+field-realistic reconstruction. Branch age determines how much structure and
+load can accumulate; it should not directly prescribe droop when a
+biomechanical model will compute that posture.
 
 ## Controlled variants
 
@@ -175,11 +178,13 @@ then update the copied provenance ledger with the reason for each change.
 | Parameter to vary | Expected architectural effect | What must remain checked |
 |---|---|---|
 | primary-branch probability | frequency of complete, single, or absent pairs | two eligible slots and correct pair identity |
+| pair opposition residual | separation near `180°`, for example within `±5°` | one grouped AMAPSim draw per pair, preserved pair centre, stored azimuths |
 | PA2 insertion angle | more upright or flatter crown | AMAPSim angle convention and branch attachment |
 | PA2 growth-unit rhythm or limit | number of completed units and crown taper | invariant three-metamers-per-unit and internode-length laws |
 | PA2 internode length | length contributed by each metamer | published range or explicit authored status |
 | PA3 delayed probability, rhythm, or dormancy law | secondary-axis count, activation time, and metamer total | proleptic pathway, PA2 bearer identity, and developed-versus-initiated counts |
 | PA4 length and width distributions | leaf size and total area | AMAPSim attribute realization and shared reference-mesh identity |
+| PA4 lifespan distribution | empty old wood and foliage concentrated toward active tips | birth time, explicit abscised state, and no random sampling in PlantGeom |
 
 Changing these values changes the realized plant while leaving the same
 observation-to-parameter workflow. It does not convert the example into a

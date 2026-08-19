@@ -81,7 +81,7 @@
         ),
     )
 
-    @test apply_pipe_model!(
+    @test AMAPSim.apply_pipe_model!(
         scene;
         demand_attribute=:EstimatedArea,
         woody_physiological_ages=(1, 2),
@@ -104,7 +104,7 @@
         trunk_tip[:Width],
         branch_internode[:Width],
     )
-    apply_pipe_model!(
+    AMAPSim.apply_pipe_model!(
         scene;
         demand_attribute=:EstimatedArea,
         woody_physiological_ages=(1, 2),
@@ -118,7 +118,7 @@
 
     branch_leaf_organ[:EstimatedArea] = 0.0
     trunk_leaf_organ[:EstimatedArea] = 0.0
-    apply_pipe_model!(
+    AMAPSim.apply_pipe_model!(
         scene;
         demand_attribute=:EstimatedArea,
         woody_physiological_ages=(1, 2),
@@ -131,7 +131,7 @@
     )
 
     branch_leaf_organ[:EstimatedArea] = -1.0
-    @test_throws DomainError apply_pipe_model!(
+    @test_throws DomainError AMAPSim.apply_pipe_model!(
         scene;
         demand_attribute=:EstimatedArea,
         woody_physiological_ages=(1, 2),

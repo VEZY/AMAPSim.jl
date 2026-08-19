@@ -30,9 +30,11 @@ function _internode_axis_index_value(node)
 end
 
 function _axis_geometry_internodes(axis)
+    organ_is_active(axis) || return Node[]
     internodes = filter(traverse(axis, identity)) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
-        return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || return false
+        return organ_is_active(node)
     end
     scaffold_count = count(_is_runtime_scaffold, internodes)
     scaffold_count <= 1 || throw(ArgumentError(
@@ -87,6 +89,24 @@ function _clear_runtime_scaffold_geometry!(scope)
     for node in traverse(scope, identity)
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
         _is_runtime_scaffold(node) || continue
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        for name in (:geometry, :BaseDiameterRatio)
+            haskey(attributes, name) || continue
+            pop!(attributes, name)
+            changed = true
+        end
+    end
+    return changed
+end
+
+function _clear_inactive_geometry!(scope)
+    changed = false
+    for node in traverse(scope, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
+        active = organ_is_active(node) &&
+                 (axis === nothing || organ_is_active(axis))
+        active && continue
         attributes = MultiScaleTreeGraph.node_attributes(node)
         for name in (:geometry, :BaseDiameterRatio)
             haskey(attributes, name) || continue
@@ -1475,6 +1495,7 @@ function build_geometry!(
     end
     scope = _geometry_scope(plant)
     cleared_scaffold_geometry = _clear_runtime_scaffold_geometry!(scope)
+    cleared_inactive_geometry = _clear_inactive_geometry!(scope)
     (
         _,
         source_by_view,
@@ -1554,7 +1575,7 @@ function build_geometry!(
             end
         end
     end
-    (!isempty(source_by_view) || cleared_scaffold_geometry) &&
+    (!isempty(source_by_view) || cleared_scaffold_geometry || cleared_inactive_geometry) &&
         PlantGeom.bump_scene_version!(scope)
     return plant
 end

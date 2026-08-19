@@ -234,7 +234,7 @@ function _geometry_organ_kind(node, axis)
 end
 
 """
-    geometry_table(source; require_geometry=true)
+    geometry_table(source; require_geometry=true, include_inactive=false)
 
 Return one deterministic Tables.jl-compatible row per developed AMAPSim
 internode with
@@ -245,11 +245,12 @@ stable MTG node ID and never contain the in-memory geometry object itself.
 Parameter-derived runtime scaffolds are internal initialization nodes and are
 omitted.
 
-By default, every selected internode must already have geometry, for example
-after [`build_geometry!`](@ref). Set `require_geometry=false` to retain
-internodes without geometry and fill their derived coordinate fields with
-`missing`. A zero-length geometry has finite coincident endpoints and a missing
-direction because no unit direction is defined.
+By default, inactive internodes and internodes belonging to inactive axes are
+omitted, and every selected internode must already have geometry, for example
+after [`build_geometry!`](@ref). Set `include_inactive=true` and
+`require_geometry=false` to retain abscised or otherwise inactive organs with
+`missing` coordinate fields. A zero-length geometry has finite coincident
+endpoints and a missing direction because no unit direction is defined.
 
 Reference-mesh geometry follows PlantGeom's normalized prototype convention:
 the reported base and tip are transformed local `(0, 0, 0)` and `(1, 0, 0)`
@@ -258,9 +259,15 @@ points, respectively.
 function geometry_table(
     source::Union{AMAPSimTopology,Node};
     require_geometry::Bool=true,
+    include_inactive::Bool=false,
 )
     nodes = filter(traverse(_snapshot_scope(source), identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode && !_is_runtime_scaffold(node)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
+        _is_runtime_scaffold(node) && return false
+        include_inactive && return true
+        axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
+        return organ_is_active(node) &&
+               (axis === nothing || organ_is_active(axis))
     end
     sort!(nodes; by=node_id)
     rows = map(nodes) do node

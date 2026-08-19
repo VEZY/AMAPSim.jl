@@ -342,6 +342,93 @@ function realize_grouped_attributes!(
     return collected_targets
 end
 
+function _finite_lifecycle_value(value, attribute::Symbol)
+    value isa Real && isfinite(value) || throw(ArgumentError(
+        "$attribute must be a finite real number",
+    ))
+    return Float64(value)
+end
+
+"""
+    update_organ_states!(targets, current_time; kwargs...)
+
+Update explicit organ states from stored birth times and lifespans. Targets
+born after `current_time` receive `not_emerged_state`; targets whose age is
+strictly less than their lifespan receive `active_state`; and older targets
+receive `expired_state` (by default `:abscised`).
+
+The function does not sample. Realize the lifespan first with
+[`realize_attributes!`](@ref), using any compatible `Distributions.jl`
+distribution. All values are validated before any state is changed.
+"""
+function update_organ_states!(
+    targets,
+    current_time;
+    birth_attribute::Symbol=:BirthTime,
+    lifespan_attribute::Symbol=:Lifespan,
+    state_attribute::Symbol=:OrganState,
+    not_emerged_state::Symbol=:not_emerged,
+    active_state::Symbol=:active,
+    expired_state::Symbol=:abscised,
+)
+    time = _finite_lifecycle_value(current_time, :current_time)
+    allunique((not_emerged_state, active_state, expired_state)) || throw(ArgumentError(
+        "organ lifecycle states must be distinct",
+    ))
+    collected_targets = collect(targets)
+    updates = Tuple{Any,Symbol}[]
+    for target in collected_targets
+        attributes = _attribute_store(target)
+        haskey(attributes, birth_attribute) || throw(ArgumentError(
+            "target has no $birth_attribute attribute",
+        ))
+        haskey(attributes, lifespan_attribute) || throw(ArgumentError(
+            "target has no $lifespan_attribute attribute",
+        ))
+        birth = _finite_lifecycle_value(attributes[birth_attribute], birth_attribute)
+        lifespan = _finite_lifecycle_value(
+            attributes[lifespan_attribute],
+            lifespan_attribute,
+        )
+        lifespan >= 0 || throw(DomainError(
+            lifespan,
+            "$lifespan_attribute cannot be negative",
+        ))
+        age = time - birth
+        state = if age < 0
+            not_emerged_state
+        elseif age < lifespan
+            active_state
+        else
+            expired_state
+        end
+        push!(updates, (target, state))
+    end
+    for (target, state) in updates
+        _attribute_store(target)[state_attribute] = state
+    end
+    return collected_targets
+end
+
+"""
+    organ_is_active(target; state_attribute=:OrganState, active_states=(:active,))
+
+Return whether an organ should participate in current-state consumers such as
+geometry reconstruction. A target without an explicit state remains active for
+backward compatibility. Once a lifecycle state exists, only `active_states`
+are considered active.
+"""
+function organ_is_active(
+    target;
+    state_attribute::Symbol=:OrganState,
+    active_states=(:active,),
+)
+    attributes = _attribute_store(target)
+    state = get(attributes, state_attribute, nothing)
+    (state === nothing || ismissing(state)) && return true
+    return state in active_states
+end
+
 function _validate_probability(probability::Real)
     isfinite(probability) || throw(ArgumentError("probability must be finite"))
     0 <= probability <= 1 ||

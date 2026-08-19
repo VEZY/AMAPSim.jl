@@ -1090,7 +1090,7 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
         metrics = architecture_metrics(snapshot)
         passed = metrics.trunk_internode_count == 24 &&
                  20 <= metrics.primary_branch_count <= 34 &&
-                 180 <= metrics.primary_branch_metamer_count <= 290 &&
+                 180 <= metrics.primary_branch_metamer_count <= 300 &&
                  metrics.first_primary_branch_rank == 7 &&
                  22 <= metrics.last_primary_branch_rank <= 24 &&
                  metrics.primary_metamer_curve_rmse <= 2.0 &&

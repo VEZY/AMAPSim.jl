@@ -150,6 +150,12 @@
         0.7826923076923077,
     ]
 
+    ensemble = ensemble_summary()
+    @test length(ensemble) == length(ENSEMBLE_SEEDS)
+    @test all(getfield.(ensemble, :passed))
+    @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 27.85
+    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 609.6
+
     replay = grow_coffee()
     @test architecture_metrics(replay) == architecture
     @test isequal(

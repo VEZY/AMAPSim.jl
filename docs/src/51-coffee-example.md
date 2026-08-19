@@ -2,7 +2,8 @@
 
 This worked example grows a recognizable young *Coffea arabica* plant from a
 complete AMAPSim parameter file, then reconstructs both wood and leaves with
-PlantGeom.
+PlantGeom. The biological assumptions and quantitative evidence are reviewed
+first on [Coffee architecture: evidence review and modelling brief](50-coffee-architecture-review.md).
 
 !!! warning "Thesis-backed structure, not a calendar-calibrated coffee model"
 
@@ -82,7 +83,9 @@ generator.
 
 ## What comes next
 
-The [parameterization page](52-coffee-parameterization.md) traces the botanical
+The [evidence review](50-coffee-architecture-review.md) defines what is known,
+context-dependent, or still missing. The
+[parameterization page](52-coffee-parameterization.md) traces the retained
 observations into the complete version-2 file. The
 [growth and geometry page](53-coffee-growth-and-geometry.md) follows one leaf
 from its lateral rule to a shared reference-mesh instance and records the

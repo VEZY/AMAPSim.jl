@@ -2,7 +2,9 @@
 
 The example keeps three responsibilities separate: AMAPSim generates events
 and topology, PlantGeom reconstructs organ geometry, and the example adapter
-interprets leaf dimensions and blade roll.
+interprets leaf dimensions and blade roll. Biological acceptance targets and
+the evidence-based realism audit are maintained in the
+[coffee architecture review](50-coffee-architecture-review.md).
 
 ## Deterministic replay and the fixed ensemble
 
@@ -211,7 +213,9 @@ cross in top view, branch axes are straight, and some leaves intersect because
 the model does not yet include collision avoidance, gravitropic curvature,
 light-directed reorientation, or branch bending. Those processes should be
 added as AMAPSim traits or developmental rules before PlantGeom consumes their
-realizations.
+realizations. The evidence review further shows that the canonical plant is too
+tall and its constant-diameter trunk too thin for the Rubi S3 target, even
+though aggregate branch length and leaf area are close.
 
 ## Automated acceptance gates
 

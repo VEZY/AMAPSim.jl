@@ -77,6 +77,7 @@ const pages = [
         "Geometry kernels" => "49-geometry-kernels.md",
     ],
     "Worked coffee example" => [
+        "Coffee architecture review" => "50-coffee-architecture-review.md",
         "Grow a coffee plant" => "51-coffee-example.md",
         "Botany to parameters" => "52-coffee-parameterization.md",
         "Growth, geometry, and validation" => "53-coffee-growth-and-geometry.md",

@@ -1,7 +1,10 @@
 # From coffee botany to AMAPSim parameters
 
 The coffee example is intentionally small enough that every modelling choice
-can remain visible. Its complete input is
+can remain visible. The preceding
+[coffee architecture review](50-coffee-architecture-review.md) is the
+biological evidence base; this page documents which parts were retained in the
+current narrow scenario. Its complete input is
 [`coffee_demo.fpa`](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/input/coffee_demo.fpa),
 and its machine-readable evidence ledger is
 [`parameter_provenance.toml`](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/input/parameter_provenance.toml).
@@ -160,7 +163,9 @@ outside the short vegetative lesson.
 
 The example still omits tertiary plagiotropic branching, flowers, berries,
 pruning, resource limitation, and yield. Adding any of them should be a new
-model layer, not an unlabelled visual tweak.
+model layer, not an unlabelled visual tweak. The evidence review also identifies
+diameter taper, age-dependent curvature, conditional leaf-angle distributions,
+and leaf retention as priorities for a field-realistic reconstruction.
 
 ## Controlled variants
 

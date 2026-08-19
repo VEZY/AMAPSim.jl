@@ -11,6 +11,18 @@ angle_source_unit = "degree"
 angle_runtime_unit = "radian"
 development_time = "AMAPSim developmental horizon; no calendar mapping"
 
+[plantgeom_rubi_late_targets]
+source_id = "plantgeom_rubi_specimen"
+developmental_horizon = 8
+role = "independent late-structure audit; not a fitted population target"
+trunk_metamers = 40
+primary_branches = 66
+primary_metamers = 1181
+secondary_branches = 91
+secondary_metamers = 631
+woody_metamers = 1853
+leaves = 2179
+
 [rubi_irrigated_s3_targets]
 source_id = "perez_molina_2018"
 sample_size = 10
@@ -112,7 +124,7 @@ fpa_record = "rtpbvie"
 value = "1"
 unit = "probability"
 evidence_class = "authored"
-meaning = "Mortality and pruning are outside the short vegetative scope."
+meaning = "Woody-axis mortality and pruning are disabled. Leaf longevity is modeled separately as an explicit organ lifecycle."
 
 [[parameters]]
 id = "axis.growth.reference_axis_progression_probability"
@@ -125,11 +137,11 @@ meaning = "Keeps each axis in its assigned PA class during the short run."
 [[parameters]]
 id = "axis.growth.local_growth_rhythm"
 fpa_record = "rtrythme"
-value = "PA1=0.3333333333333333, PA2=2.55, PA3=2.8, PA4=100"
+value = "PA1=0.2, PA2=2.85, PA3=2.3, PA4=100"
 unit = "relative developmental rate"
 evidence_class = "tuned"
-meaning = "Spreads 24 trunk metamers across the final horizon, reproduces the measured primary metamer-position gradient through growth-unit count, develops finite secondary axes, and instantiates each one-organ leaf axis effectively immediately; leaf expansion is handled separately."
-source_ids = ["perez_molina_2018"]
+meaning = "Emits eight trunk metamers per horizon from one continuing PA1 growth unit, reproduces the measured S3 primary metamer-position gradient through growth-unit count, continues development toward the later PlantGeom structure, and instantiates each one-organ leaf axis effectively immediately."
+source_ids = ["perez_molina_2018", "plantgeom_rubi_specimen"]
 
 [[parameters]]
 id = "axis.growth.initial_test_dormancy"
@@ -143,7 +155,7 @@ source_ids = ["snoeck_1993", "perez_molina_2018"]
 [[parameters]]
 id = "axis.growth.maximum_test_count"
 fpa_record = "rtnben"
-value = "PA1=24, PA2=3, PA3=3, PA4=1"
+value = "PA1=40, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
 meaning = "Keeps at most three comparable metamers in PA2 and PA3 growth units; branch length emerges from the number of growth units completed, not from increasing growth-unit size."
@@ -151,7 +163,7 @@ meaning = "Keeps at most three comparable metamers in PA2 and PA3 growth units; 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_test_count"
 fpa_record = "rtprefn1"
-value = "PA1=24, PA2=3, PA3=3, PA4=1"
+value = "PA1=40, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
 meaning = "Realizes three preformed metamers per woody lateral growth unit and one simple organ on each PA4 leaf axis."
@@ -225,7 +237,7 @@ meaning = "Keeps the configured mature length, insertion, and diameter values in
 
 [[parameters]]
 id = "example.leaf_mature_length_scale"
-value = "Truncated(Normal(1, 0.06), 0.85, 1.15)"
+value = "Truncated(Normal(0.93, 0.06), 0.80, 1.06)"
 unit = "ratio"
 evidence_class = "authored"
 meaning = "AMAPSim samples and stores one mature-length multiplier per leaf axis on the named coffee-leaf-traits stream."
@@ -252,9 +264,24 @@ evidence_class = "authored"
 meaning = "AMAPSim samples and stores small orientation offsets; the geometry adapter applies the realized radians without drawing randomness."
 
 [[parameters]]
+id = "example.primary_pair_opposition_residual"
+value = "Uniform(-5 degrees, 5 degrees), one shared draw per complete primary pair"
+unit = "degree in ledger, radian at runtime"
+evidence_class = "authored naturalism tolerance"
+meaning = "AMAPSim preserves the pair centre, stores the shared residual, and places the two axes symmetrically at a realized separation of 180 degrees plus the residual."
+
+[[parameters]]
+id = "example.leaf_lifespan"
+value = "Truncated(Normal(3.7, 0.45), 3.05, 5.0)"
+unit = "developmental horizon"
+evidence_class = "authored conversion pending calendar calibration"
+meaning = "AMAPSim samples one positive lifespan per leaf axis. At BirthTime plus Lifespan the leaf is retained in the MTG with state abscised, while PlantGeom omits its geometry. The distribution is a pedagogical horizon-scale translation of roughly annual observed leaf persistence, not a fitted calendar-time law."
+source_ids = ["cavatte_2012"]
+
+[[parameters]]
 id = "lateral.primary_branches"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=0, PA1 slots=2, probability=0.88, trunk ranks=7:22, pair phase=180 degrees, step=90 degrees"
+value = "nature=0, PA1 slots=2, probability=0.78, trunk ranks=7:40, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus tuned"
 meaning = "Creates sylleptic PA2 primary pairs while matching the Rubi irrigated S3 primary-axis count across the fixed ensemble."
@@ -279,7 +306,7 @@ source_ids = ["perez_molina_2018"]
 [[parameters]]
 id = "lateral.secondary_branches"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rcpbinitret1"]
-value = "nature=0, PA2 slots=1, probability=0.17, positions=2:3 within completed primary growth units, delayed-state-1 initialization"
+value = "nature=0, PA2 slots=1, probability=0.13, positions=2:3 within completed primary growth units, delayed-state-1 initialization"
 unit = "mixed; see value"
 evidence_class = "observed pathway plus tuned frequency"
 meaning = "Creates proleptic PA3 secondary branches only after a primary growth unit completes; the ensemble frequency and total secondary metamers target Rubi irrigated S3 means."
@@ -288,7 +315,7 @@ source_ids = ["perez_molina_2018", "snoeck_1993"]
 [[parameters]]
 id = "lateral.leaves"
 fpa_records = ["retype", "renbre", "repbaxil", "redebprod", "refinprod", "rgphyllotaxie"]
-value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:24, PA2 and PA3 positions=1:3 per growth unit, pair phase=180 degrees, step=90 degrees"
+value = "nature=2, slots=2, probability=0.98, PA1 ranks=1:40, PA2 and PA3 positions=1:3 per growth unit, pair phase=180 degrees, step=90 degrees"
 unit = "mixed; see value"
 evidence_class = "observed plus tuned"
 meaning = "Creates nearly complete opposite-decussate leaf pairs on trunk, primary branches, and secondary branches."
@@ -336,7 +363,7 @@ families = [
   "geometric randomness",
   "cycle-delayed branching",
   "traumatic branching",
-  "mortality and progressive pruning",
+  "woody-axis mortality and progressive pruning",
 ]
 
 [geometry_adapter]
@@ -384,6 +411,12 @@ accessed = "2026-08-17"
 citation = "Rakocevic and Matsunaga (2018), Variations in leaf growth parameters within the tree structure of adult Coffea arabica"
 url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6025198/"
 accessed = "2026-08-17"
+
+[sources.cavatte_2012]
+citation = "Cavatte et al. (2012), The physiology of abiotic stresses in coffee: a review, Journal of Experimental Botany 63:3503-3515"
+url = "https://doi.org/10.1093/jxb/ers027"
+accessed = "2026-08-19"
+meaning = "Tagged high-light leaves persisted for 394 plus or minus 14 days after full expansion, while low-light leaves remained apparently healthy at 420 days; used only as evidence for roughly annual persistence."
 
 [sources.perez_molina_2018]
 citation = "Pérez-Molina (2018), Impacts of drought on coffee: integrating physiological and morphological processes from the leaf to the whole-plant scale, doctoral thesis, Universidade Federal de Viçosa"

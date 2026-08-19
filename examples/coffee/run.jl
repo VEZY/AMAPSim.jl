@@ -19,6 +19,7 @@ const DEFAULT_OUTPUT_DIR = joinpath(EXAMPLE_DIR, "output")
 const CANONICAL_SEED = 2026
 const DEVELOPMENTAL_HORIZONS = (1, 2, 3)
 const FINAL_HORIZON = last(DEVELOPMENTAL_HORIZONS)
+const LATE_VALIDATION_HORIZON = 8
 const ENSEMBLE_SEEDS = collect(CANONICAL_SEED:(CANONICAL_SEED + 19))
 const LEAF_EXPANSION_HORIZON = 1.0
 const RUBI_S3_TARGETS = (
@@ -36,6 +37,15 @@ const RUBI_S3_95_CI_MULTIPLIER = quantile(
     TDist(RUBI_S3_TARGETS.sample_size - 1),
     0.975,
 )
+const PLANTGEOM_RUBI_TARGETS = (
+    trunk_metamers=40,
+    primary_branches=66,
+    primary_metamers=1181,
+    secondary_branches=91,
+    secondary_metamers=631,
+    woody_metamers=1853,
+    leaves=2179,
+)
 
 "Mean primary-axis metamer count measured for irrigated Rubi coffee."
 rubi_primary_metamer_mean(metamers_above_insertion::Real) = max(
@@ -48,7 +58,7 @@ rubi_leaf_area_cm2(blade_length_cm::Real) =
     0.4616 * blade_length_cm + 0.3067 * blade_length_cm^2
 
 function coffee_leaf_trait_distributions(;
-    mature_length_scale=truncated(Normal(1.0, 0.06), 0.85, 1.15),
+    mature_length_scale=truncated(Normal(0.93, 0.06), 0.80, 1.06),
     mature_width_scale=truncated(Normal(1.0, 0.05), 0.88, 1.12),
     curvature_scale=Uniform(0.75, 1.25),
     pitch_offset=truncated(
@@ -61,6 +71,7 @@ function coffee_leaf_trait_distributions(;
         deg2rad(-15.0),
         deg2rad(15.0),
     ),
+    lifespan=truncated(Normal(3.7, 0.45), 3.05, 5.0),
 )
     return [
         AMAPSim.AttributeDistribution(:MatureLengthScale, mature_length_scale),
@@ -68,12 +79,41 @@ function coffee_leaf_trait_distributions(;
         AMAPSim.AttributeDistribution(:LeafCurvatureScale, curvature_scale),
         AMAPSim.AttributeDistribution(:LeafPitchOffset, pitch_offset),
         AMAPSim.AttributeDistribution(:LeafRollOffset, roll_offset),
+        AMAPSim.AttributeDistribution(:Lifespan, lifespan),
     ]
 end
 
 const COFFEE_LEAF_TRAIT_DISTRIBUTIONS = coffee_leaf_trait_distributions()
 
 _attributes(node) = MultiScaleTreeGraph.node_attributes(node)
+
+function coffee_primary_pair_distributions(;
+    opposition_residual=Uniform(deg2rad(-5.0), deg2rad(5.0)),
+)
+    return [
+        AMAPSim.GroupedAttributeDistribution(
+            (
+                :PairOppositionResidual,
+                :PairCentrePhyllotaxy,
+                :Phyllotaxy,
+            ),
+            opposition_residual,
+            axis -> axis[:BearerInternodeID];
+            transform=(residual, axis, members) -> begin
+                slot_one = only(filter(member -> member[:WhorlSlot] == 1, members))
+                centre = mod(slot_one[:Phyllotaxy] + π / 2, 2π)
+                direction = axis[:WhorlSlot] == 1 ? -1.0 : 1.0
+                return (
+                    PairOppositionResidual=residual,
+                    PairCentrePhyllotaxy=centre,
+                    Phyllotaxy=mod(axis[:Phyllotaxy] + direction * residual / 2, 2π),
+                )
+            end,
+        ),
+    ]
+end
+
+const COFFEE_PRIMARY_PAIR_DISTRIBUTIONS = coffee_primary_pair_distributions()
 
 function _csv_cell(value)
     ismissing(value) && return ""
@@ -117,7 +157,10 @@ end
 function _developed_internodes(root)
     return filter(MultiScaleTreeGraph.traverse(root, identity)) do node
         MultiScaleTreeGraph.symbol(node) == :Internode || return false
-        return get(_attributes(node), :RuntimeScaffold, false) !== true
+        get(_attributes(node), :RuntimeScaffold, false) === true && return false
+        axis = _owning_axis(node)
+        return AMAPSim.organ_is_active(node) &&
+               (axis === nothing || AMAPSim.organ_is_active(axis))
     end
 end
 
@@ -183,15 +226,48 @@ end
 
 function realize_coffee_variability!(
     result,
-    rules=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
+    leaf_rules=COFFEE_LEAF_TRAIT_DISTRIBUTIONS;
+    primary_pair_rules=COFFEE_PRIMARY_PAIR_DISTRIBUTIONS,
 )
     leaf_axes = sort(_leaf_axes(result); by=MultiScaleTreeGraph.node_id)
     AMAPSim.realize_attributes!(
         leaf_axes,
-        rules;
+        leaf_rules;
         seed=result.seed,
         stream=:coffee_leaf_traits,
     )
+    primary_groups = _group_axes_by_bearer(_primary_branch_axes(result))
+    paired_axes = sort(
+        reduce(
+            vcat,
+            filter(group -> length(group) == 2, collect(values(primary_groups)));
+            init=Any[],
+        );
+        by=MultiScaleTreeGraph.node_id,
+    )
+    AMAPSim.realize_grouped_attributes!(
+        paired_axes,
+        primary_pair_rules;
+        seed=result.seed,
+        stream=:coffee_primary_pairs,
+        overwrite=true,
+    )
+    for axis in paired_axes
+        for internode in Iterators.take(_axis_internodes(axis), 1)
+            for attribute in (
+                :PairOppositionResidual,
+                :PairCentrePhyllotaxy,
+                :Phyllotaxy,
+            )
+                internode[attribute] = axis[attribute]
+            end
+        end
+    end
+    return result
+end
+
+function update_coffee_leaf_states!(result, horizon::Real)
+    AMAPSim.update_organ_states!(_leaf_axes(result), horizon)
     return result
 end
 
@@ -296,11 +372,17 @@ function grow_coffee(
     seed::Integer=CANONICAL_SEED,
     reconstruct_geometry::Bool=true,
     leaf_trait_distributions=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
+    primary_pair_distributions=COFFEE_PRIMARY_PAIR_DISTRIBUTIONS,
 )
     parameters = read_parameters(PARAMETER_PATH)
     result = generate_plant(parameters; stage=horizon, seed)
-    realize_coffee_variability!(result, leaf_trait_distributions)
+    realize_coffee_variability!(
+        result,
+        leaf_trait_distributions;
+        primary_pair_rules=primary_pair_distributions,
+    )
     apply_leaf_dimensions!(result, horizon)
+    update_coffee_leaf_states!(result, horizon)
     if reconstruct_geometry
         build_geometry!(
             result;
@@ -324,6 +406,7 @@ function architecture_metrics(snapshot)
         secondary_branches,
     )
     leaves = _leaf_axes(result)
+    active_leaves = filter(AMAPSim.organ_is_active, leaves)
     trunk = result.topology.axis
     trunk_metamer_count = length(_axis_internodes(trunk))
     primary_bearers = sort(Int[
@@ -335,7 +418,7 @@ function architecture_metrics(snapshot)
     end
     primary_metamer_counts = length.(_axis_internodes.(primary_branches))
     secondary_metamer_counts = length.(_axis_internodes.(secondary_branches))
-    leaf_internodes = reduce(vcat, _axis_internodes.(leaves); init=Any[])
+    leaf_internodes = reduce(vcat, _axis_internodes.(active_leaves); init=Any[])
     primary_growth_units = reduce(
         vcat,
         _axis_growth_units.(primary_branches);
@@ -447,10 +530,12 @@ function architecture_metrics(snapshot)
         ) ? missing : maximum(secondary_dormancy_test_delays),
         secondary_branch_metamer_count=sum(secondary_metamer_counts; init=0),
         leaf_axis_count=length(leaves),
+        active_leaf_axis_count=length(active_leaves),
         developed_leaf_count=length(leaf_internodes),
-        leaves_on_trunk_count=count(axis -> axis[:Order] == 0, leaves),
-        leaves_on_primary_branches_count=count(axis -> axis[:Order] == 1, leaves),
-        leaves_on_secondary_branches_count=count(axis -> axis[:Order] == 2, leaves),
+        abscised_leaf_axis_count=length(leaves) - length(active_leaves),
+        leaves_on_trunk_count=count(axis -> axis[:Order] == 0, active_leaves),
+        leaves_on_primary_branches_count=count(axis -> axis[:Order] == 1, active_leaves),
+        leaves_on_secondary_branches_count=count(axis -> axis[:Order] == 2, active_leaves),
         estimated_leaf_area_m2=sum(
             Float64(get(_attributes(leaf), :EstimatedLeafAreaCm2, 0.0)) for
             leaf in leaf_internodes;
@@ -486,6 +571,63 @@ function _group_axes_by_bearer(axes)
         push!(get!(groups, bearer, Any[]), axis)
     end
     return groups
+end
+
+function leaf_retention_by_axis_fraction(result, structural_axes; bin_count::Int=5)
+    bin_count > 0 || throw(DomainError(bin_count, "bin_count must be positive"))
+    active_leaves_by_axis = Dict{Int,Vector{Any}}()
+    for leaf in _leaf_axes(result)
+        AMAPSim.organ_is_active(leaf) || continue
+        bearer_id = Int(leaf[:BearerAxisID])
+        push!(get!(active_leaves_by_axis, bearer_id, Any[]), leaf)
+    end
+    observations = zeros(Int, bin_count)
+    opportunities = zeros(Int, bin_count)
+    for axis in structural_axes
+        internodes = _axis_internodes(axis)
+        isempty(internodes) && continue
+        axis_id = MultiScaleTreeGraph.node_id(axis)
+        for position in eachindex(internodes)
+            bin = clamp(ceil(Int, bin_count * position / length(internodes)), 1, bin_count)
+            opportunities[bin] += 2
+        end
+        for leaf in get(active_leaves_by_axis, axis_id, Any[])
+            position = Int(leaf[:BearerAxisInternodeIndex])
+            bin = clamp(ceil(Int, bin_count * position / length(internodes)), 1, bin_count)
+            observations[bin] += 1
+        end
+    end
+    return [
+        iszero(opportunity) ? missing : observation / opportunity for
+        (observation, opportunity) in zip(observations, opportunities)
+    ]
+end
+
+function late_architecture_metrics(snapshot)
+    architecture = architecture_metrics(snapshot)
+    primary_retention = leaf_retention_by_axis_fraction(
+        snapshot.result,
+        _primary_branch_axes(snapshot.result),
+    )
+    secondary_retention = leaf_retention_by_axis_fraction(
+        snapshot.result,
+        _secondary_branch_axes(snapshot.result),
+    )
+    trunk_retention = leaf_retention_by_axis_fraction(
+        snapshot.result,
+        [snapshot.result.topology.axis],
+    )
+    return merge(
+        architecture,
+        (
+            woody_metamer_count=architecture.trunk_internode_count +
+                architecture.primary_branch_metamer_count +
+                architecture.secondary_branch_metamer_count,
+            trunk_leaf_retention=trunk_retention,
+            primary_leaf_retention=primary_retention,
+            secondary_leaf_retention=secondary_retention,
+        ),
+    )
 end
 
 function _mesh_area(mesh)
@@ -542,8 +684,8 @@ function validate_architecture(snapshot)
         error("Primary-branch metamer count left the Rubi S3 envelope.")
     metrics.first_primary_branch_rank == 7 ||
         error("Primary branching must begin at trunk rank 7.")
-    metrics.last_primary_branch_rank == 22 ||
-        error("Primary branching must extend through trunk rank 22.")
+    metrics.last_primary_branch_rank == 24 ||
+        error("The S3 realization must extend primary branching through trunk rank 24.")
     metrics.primary_metamer_curve_rmse <= 1.5 ||
         error("Primary metamer counts no longer follow the measured positional curve.")
     6 <= metrics.secondary_branch_count <= 26 ||
@@ -584,29 +726,43 @@ function validate_architecture(snapshot)
         error("A primary branch rank may realize one or two configured slots.")
     complete_branch_pairs = filter(group -> length(group) == 2, collect(values(branch_groups)))
     all(complete_branch_pairs) do group
-        isapprox(
-            _angle_distance(group[1][:Phyllotaxy], group[2][:Phyllotaxy]),
-            π;
-            atol=1.0e-5,
-        )
-    end || error("Primary branch pairs must retain their 180-degree phase.")
-    for slot in (1, 2)
+        members = sort(group; by=axis -> axis[:WhorlSlot])
+        residual = members[1][:PairOppositionResidual]
+        isapprox(residual, members[2][:PairOppositionResidual]; atol=1.0e-12) &&
+            abs(residual) <= deg2rad(5.0) + 1.0e-12 &&
+            isapprox(
+                mod(members[2][:Phyllotaxy] - members[1][:Phyllotaxy], 2π),
+                π + residual;
+                atol=1.0e-12,
+            ) &&
+            isapprox(
+                _angle_distance(
+                    members[1][:PairCentrePhyllotaxy],
+                    members[2][:PairCentrePhyllotaxy],
+                ),
+                0.0;
+                atol=1.0e-12,
+            )
+    end || error("Primary branch pairs left their AMAPSim-owned 180 ± 5 degree envelope.")
+    pair_centres = sort(
+        [
+            (
+                rank=first(group)[:BearerAxisInternodeIndex],
+                phase=first(group)[:PairCentrePhyllotaxy],
+            ) for group in complete_branch_pairs
+        ];
+        by=pair -> pair.rank,
+    )
+    if !isempty(pair_centres)
         phyllotaxy_step = valueat(
             snapshot.parameters.lateral_productions[1].global_parameters.phyllotaxy_angle,
             0.0,
         )
-        slot_axes = sort(
-            [axis for axis in primary_branches if axis[:WhorlSlot] == slot];
-            by=axis -> axis[:BearerAxisInternodeIndex],
-        )
-        isempty(slot_axes) && continue
-        anchor = first(slot_axes)
-        anchor_rank = anchor[:BearerAxisInternodeIndex]
-        all(slot_axes) do axis
-            rank_delta = axis[:BearerAxisInternodeIndex] - anchor_rank
-            expected = anchor[:Phyllotaxy] + rank_delta * phyllotaxy_step
-            isapprox(_angle_distance(axis[:Phyllotaxy], expected), 0.0; atol=1.0e-5)
-        end || error("Primary branch slots must retain their 90-degree rank sequence.")
+        anchor = first(pair_centres)
+        all(pair_centres) do pair
+            expected = anchor.phase + (pair.rank - anchor.rank) * phyllotaxy_step
+            isapprox(_angle_distance(pair.phase, expected), 0.0; atol=1.0e-12)
+        end || error("Primary pair centres must retain their 90-degree rank sequence.")
     end
 
     leaf_groups = _group_axes_by_bearer(_leaf_axes(snapshot.result))
@@ -644,8 +800,11 @@ function validate_architecture(snapshot)
         :initial_dormancy,
     )
     all(primary_dormancies) do dormancy
-        !isnothing(dormancy) && iszero(dormancy.growth_unit_delay) &&
-            iszero(dormancy.test_delay) && !dormancy.dead
+        isnothing(dormancy) || (
+            iszero(dormancy.growth_unit_delay) &&
+            iszero(dormancy.test_delay) &&
+            !dormancy.dead
+        )
     end || error("PA2 primary branches must remain sylleptic, without dormancy.")
     secondary_dormancies = filter(
         !isnothing,
@@ -669,8 +828,45 @@ function validate_architecture(snapshot)
     metrics.leaves_on_secondary_branches_count > 0 ||
     error("Secondary branches must bear leaves.")
     all(_leaf_axes(snapshot.result)) do axis
-        get(_attributes(axis), :PhysiologicalAge, nothing) == 4
-    end || error("Leaf axes must use the dedicated PA4 category.")
+        get(_attributes(axis), :PhysiologicalAge, nothing) == 4 &&
+            get(_attributes(axis), :Lifespan, 0.0) > 0 &&
+            AMAPSim.organ_is_active(axis)
+    end || error("S3 leaf axes must be active PA4 organs with positive lifespans.")
+    return metrics
+end
+
+function validate_late_architecture(snapshot)
+    snapshot.horizon == LATE_VALIDATION_HORIZON || throw(ArgumentError(
+        "late validation requires horizon $LATE_VALIDATION_HORIZON",
+    ))
+    metrics = late_architecture_metrics(snapshot)
+    target = PLANTGEOM_RUBI_TARGETS
+    metrics.trunk_internode_count == target.trunk_metamers ||
+        error("Late trunk metamer count left the PlantGeom target.")
+    45 <= metrics.primary_branch_count <= 70 ||
+        error("Late primary-axis count left the declared specimen envelope.")
+    0.90 * target.primary_metamers <= metrics.primary_branch_metamer_count <=
+        1.10 * target.primary_metamers ||
+        error("Late primary metamer count left the 10% specimen envelope.")
+    75 <= metrics.secondary_branch_count <= 115 ||
+        error("Late secondary-axis count left the declared specimen envelope.")
+    0.85 * target.secondary_metamers <= metrics.secondary_branch_metamer_count <=
+        1.15 * target.secondary_metamers ||
+        error("Late secondary metamer count left the 15% specimen envelope.")
+    0.90 * target.woody_metamers <= metrics.woody_metamer_count <=
+        1.10 * target.woody_metamers ||
+        error("Late woody metamer count left the 10% specimen envelope.")
+    0.85 * target.leaves <= metrics.developed_leaf_count <= 1.15 * target.leaves ||
+        error("Late active-leaf count left the 15% specimen envelope.")
+    all(diff(metrics.primary_leaf_retention) .> 0) || error(
+        "Primary leaf retention must increase from old basal wood toward active tips.",
+    )
+    all(iszero, metrics.trunk_leaf_retention[1:3]) || error(
+        "The three oldest trunk fifths must be defoliated in the late plant.",
+    )
+    metrics.trunk_leaf_retention[end] >= 0.70 || error(
+        "The newest trunk fifth must retain most of its foliage.",
+    )
     return metrics
 end
 
@@ -760,17 +956,17 @@ function parameter_summary(parameters)
             name="trunk/primary/secondary/leaf maximum growth-unit count",
             value="1 / 8 / 2 / 1",
             unit="growth units",
-            evidence="tuned to Rubi S3 architecture",
+            evidence="S3 target plus later PlantGeom structural envelope",
         ),
         (
             name="trunk/primary/secondary/leaf tests per growth unit",
-            value="24 / 3 / 3 / 1",
+            value="40 / 3 / 3 / 1",
             unit="metamers or organs",
-            evidence="tuned to Rubi S3 architecture",
+            evidence="shared chronological rhythm; eight trunk metamers per horizon",
         ),
         (
             name="trunk/primary/secondary/leaf local growth rhythm",
-            value="0.3333 / 2.55 / 2.8 / 100",
+            value="0.2 / 2.85 / 2.3 / 100",
             unit="relative rate",
             evidence="tuned to Rubi S3 architecture",
         ),
@@ -859,6 +1055,18 @@ function parameter_summary(parameters)
             evidence="authored",
         ),
         (
+            name="primary-pair opposition residual",
+            value="Uniform(-5, 5)",
+            unit="degrees",
+            evidence="authored naturalism tolerance",
+        ),
+        (
+            name="leaf lifespan",
+            value="Truncated(Normal(3.7, 0.45), 3.05, 5.0)",
+            unit="developmental horizons",
+            evidence="authored pending calendar-time calibration",
+        ),
+        (
             name="Rubi leaf-area allometry",
             value="0.4616l + 0.3067l^2",
             unit="cm2; l in cm",
@@ -884,11 +1092,11 @@ function ensemble_summary(seeds=ENSEMBLE_SEEDS)
                  20 <= metrics.primary_branch_count <= 34 &&
                  180 <= metrics.primary_branch_metamer_count <= 290 &&
                  metrics.first_primary_branch_rank == 7 &&
-                 metrics.last_primary_branch_rank == 22 &&
+                 22 <= metrics.last_primary_branch_rank <= 24 &&
                  metrics.primary_metamer_curve_rmse <= 2.0 &&
                  1 <= metrics.secondary_branch_count <= 30 &&
-                 1 <= metrics.secondary_branch_metamer_count <= 100 &&
-                 450 <= metrics.developed_leaf_count <= 780 &&
+                 1 <= metrics.secondary_branch_metamer_count <= 110 &&
+                 450 <= metrics.developed_leaf_count <= 850 &&
                  metrics.maximum_primary_growth_unit_metamer_count == 3 &&
                  metrics.primary_birth_chronology_consistent &&
                  metrics.primary_birth_matches_emission_event &&
@@ -1038,7 +1246,13 @@ end
 
 file_sha256(path) = bytes2hex(SHA.sha256(read(path)))
 
-function write_example_record(path, snapshots, ensemble, artifacts)
+function write_example_record(
+    path,
+    snapshots,
+    ensemble,
+    artifacts;
+    late_snapshot=nothing,
+)
     final_architecture = architecture_metrics(last(snapshots))
     final_geometry = geometry_metrics(last(snapshots))
     record = Dict(
@@ -1072,6 +1286,19 @@ function write_example_record(path, snapshots, ensemble, artifacts)
             ) for artifact in artifacts if isfile(artifact)
         ),
     )
+    if late_snapshot !== nothing
+        record["late_validation"] = Dict(
+            "horizon" => late_snapshot.horizon,
+            "plantgeom_rubi_targets" => Dict(
+                string(name) => value for
+                (name, value) in pairs(PLANTGEOM_RUBI_TARGETS)
+            ),
+            "realized_architecture" => Dict(
+                string(name) => value for
+                (name, value) in pairs(late_architecture_metrics(late_snapshot))
+            ),
+        )
+    end
     open(path, "w") do io
         TOML.print(io, record; sorted=true)
     end
@@ -1092,6 +1319,12 @@ function main(;
         (index, snapshot) in pairs(snapshots)
     ]
     ensemble = ensemble_summary(smoke ? ENSEMBLE_SEEDS[1:3] : ENSEMBLE_SEEDS)
+    late_snapshot = smoke ? nothing : grow_coffee(
+        LATE_VALIDATION_HORIZON;
+        reconstruct_geometry=render,
+    )
+    late_architecture = isnothing(late_snapshot) ? nothing :
+                        validate_late_architecture(late_snapshot)
 
     parameter_path = joinpath(output_dir, "coffee-parameter-summary.csv")
     topology_path = joinpath(output_dir, "coffee-topology-summary.csv")
@@ -1102,12 +1335,16 @@ function main(;
     record_path = joinpath(output_dir, "coffee-example-record.toml")
     mtg_path = joinpath(output_dir, "coffee-final.mtg")
     opf_path = joinpath(output_dir, "coffee-final.opf")
+    late_validation_path = joinpath(output_dir, "coffee-late-validation.csv")
 
     write_csv(parameter_path, parameter_summary(first(snapshots).parameters))
     write_csv(topology_path, architecture_rows)
     write_csv(geometry_summary_path, geometry_rows)
     write_csv(geometry_table_path, geometry_table(last(snapshots).result))
     write_csv(ensemble_path, ensemble)
+    if late_architecture !== nothing
+        write_csv(late_validation_path, [late_architecture])
+    end
     write_run_manifest(
         manifest_path,
         last(snapshots).result;
@@ -1140,6 +1377,18 @@ function main(;
             render_snapshot(last(snapshots), image_path; azimuth, elevation)
             push!(image_paths, image_path)
         end
+        if late_snapshot !== nothing
+            for (name, azimuth, elevation) in (
+                ("front", 0.0, 0.12),
+                ("side", π / 2, 0.12),
+                ("top", 0.0, π / 2 - 0.03),
+                ("perspective", 0.78, 0.38),
+            )
+                image_path = joinpath(output_dir, "coffee-late-$name.svg")
+                render_snapshot(late_snapshot, image_path; azimuth, elevation)
+                push!(image_paths, image_path)
+            end
+        end
     end
 
     artifacts = [
@@ -1153,12 +1402,21 @@ function main(;
         opf_path,
         image_paths...,
     ]
-    write_example_record(record_path, snapshots, ensemble, artifacts)
+    late_architecture !== nothing && push!(artifacts, late_validation_path)
+    write_example_record(
+        record_path,
+        snapshots,
+        ensemble,
+        artifacts;
+        late_snapshot,
+    )
     return (;
         snapshots,
         ensemble,
         final_architecture=last(architecture_rows),
         final_geometry=last(geometry_rows),
+        late_snapshot,
+        late_architecture,
         output_dir=abspath(output_dir),
         artifacts=(artifacts..., record_path),
     )

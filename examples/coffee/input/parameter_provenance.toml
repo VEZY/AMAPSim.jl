@@ -190,16 +190,16 @@ fpa_record = "rgtypins"
 value = "PA1=1, PA2=2, PA3=2, PA4=2"
 unit = "legacy insertion mode"
 evidence_class = "implementation-derived"
-meaning = "Uses normal mode 1 for the trunk and true-plagiotropic mode 2 for primary branches, secondary branches, and leaf midribs; the example adapter then applies only the blade roll."
+meaning = "Uses normal mode 1 for the trunk and true-plagiotropic mode 2 for primary branches, secondary branches, and leaf midribs. The example adapter consumes AMAPSim-realized insertion, upturn, pitch, and roll attributes without drawing randomness."
 
 [[parameters]]
 id = "axis.geometry.initial_organ_insertion_angle"
 fpa_record = "anginsinit"
-value = "PA1=0, PA2=75, PA3=45, PA4=55"
+value = "PA1=0, PA2=50, PA3=60, PA4=55"
 unit = "degree in FPA, radian at runtime"
-evidence_class = "observed-specimen plus authored"
-meaning = "Uses the shipped Rubi specimen's primary-branch angle range, an authored secondary angle, and an open leaf orientation."
-source_ids = ["coffee_3d_2010", "coffee_3d_2016"]
+evidence_class = "specimen-derived central fallback plus authored leaf angle"
+meaning = "The FPA values are deterministic central fallbacks. Direct transform measurements in the shipped Rubi OPF give a 50-degree median PA2 insertion (45-75-degree range) and an approximately 60-degree median PA3 insertion relative to its bearer. AMAPSim distributions replace these central PA2 and PA3 values in the rendered example."
+source_ids = ["plantgeom_rubi_specimen", "coffee_3d_2010", "coffee_3d_2016"]
 
 [[parameters]]
 id = "axis.geometry.conicity"
@@ -258,10 +258,27 @@ meaning = "AMAPSim samples and stores the affine curvature-depth multiplier cons
 
 [[parameters]]
 id = "example.leaf_pitch_and_roll_offsets"
-value = "pitch=Truncated(Normal(0, 4 degrees), -10, 10); roll=Truncated(Normal(0, 6 degrees), -15, 15)"
+value = "pitch=Truncated(Normal(30 degrees, 8 degrees), 10, 50); roll=Truncated(Normal(0, 6 degrees), -15, 15)"
 unit = "degree in ledger, radian at runtime"
-evidence_class = "authored"
-meaning = "AMAPSim samples and stores small orientation offsets; the geometry adapter applies the realized radians without drawing randomness."
+evidence_class = "specimen-informed authored distribution"
+meaning = "AMAPSim samples and stores the orientation offsets; the geometry adapter applies the realized radians without drawing randomness. Positive pitch lowers the blade midrib in the adapter convention. The distribution targets the shipped Rubi specimen's median leaf elevation of about -10.7 degrees rather than an exact leaf-by-leaf reconstruction."
+source_ids = ["plantgeom_rubi_specimen"]
+
+[[parameters]]
+id = "example.axis_insertion_angle"
+value = "PA2=Truncated(Normal(48 degrees, 7.5 degrees), 45, 75); PA3=Truncated(Normal(60 degrees, 3 degrees), 52, 68)"
+unit = "degree in ledger, radian at runtime"
+evidence_class = "specimen-derived working distribution"
+meaning = "AMAPSim samples one initial bearer-relative insertion angle per structural lateral axis on a named stream. The PA2 support reproduces the shipped Rubi range; the narrower PA3 distribution is centered on the specimen median. Basal branches receive no special angle rule."
+source_ids = ["plantgeom_rubi_specimen"]
+
+[[parameters]]
+id = "example.axis_tropic_upturn"
+value = "PA2=Truncated(Normal(7 degrees, 4 degrees), 0, 20); PA3=Truncated(Normal(1.5 degrees, 1 degree), 0, 6)"
+unit = "total degrees per axis in ledger, radians per internode at runtime"
+evidence_class = "specimen-informed authored distribution"
+meaning = "AMAPSim samples one total upward reorientation and distributes it uniformly after the insertion internode. It approximates the shipped Rubi medians of 6.6 degrees for PA2 and 1.1 degrees for PA3. This is a minimal tropic-upturn proxy, not light-driven heliotropism and not a biomechanical sag model."
+source_ids = ["plantgeom_rubi_specimen"]
 
 [[parameters]]
 id = "example.primary_pair_opposition_residual"
@@ -368,7 +385,7 @@ families = [
   "additional growth cycles",
   "nondifferentiation transitions",
   "sympody",
-  "geometric randomness",
+  "legacy monolithic geometric-randomness ratio",
   "cycle-delayed branching",
   "traumatic branching",
   "woody-axis mortality and progressive pruning",
@@ -376,9 +393,10 @@ families = [
 
 [geometry_adapter]
 leaf_roll = "After AMAPSim fixes each leaf midrib direction, project world +Z into the plane normal to that midrib and use it as the shared mesh normal."
+axis_posture = "After the first build persists insertion frames, distribute each AMAPSim-realized total upturn across all internodes after the insertion internode and rebuild from the stored frames. Positive bending is toward world +Z."
 secondary_growth = "AMAPSim writes primary diameter, supported demand, cross-sectional area, and realized diameter on every PA1-PA3 internode before geometry reconstruction."
 evidence_class = "derived visual rule"
-meaning = "Preserves AMAPSim ownership of organ state and allometry: PlantGeom consumes realized diameters and leaf transforms without sampling or computing biological growth."
+meaning = "Preserves AMAPSim ownership of organ state, stochastic posture, and allometry: PlantGeom consumes realized diameters, bend increments, and leaf transforms without sampling or computing biological growth."
 source_ids = ["coffee_3d_2013", "coffee_3d_2016"]
 
 [sources.coffee_3d_2010]
@@ -443,7 +461,7 @@ meaning = "Primary branches are sylleptic; secondary and tertiary branches are p
 citation = "PlantGeom shipped coffee.opf specimen P6_Ru_ii_L2P02; Rubi, irrigated, structurally closest to thesis stage S6"
 path = "../../../../../PlantGeom/test/files/coffee.opf"
 accessed = "2026-08-18"
-meaning = "One reconstructed specimen used only for geometric scale and empirical angle inspection, not as a population calibration distribution."
+meaning = "One reconstructed specimen used for geometric scale and direct transform measurements: PA2 insertion median 50.0 degrees and upturn 6.6 degrees; PA3 insertion median 60.0 degrees and upturn 1.1 degrees; leaf elevation median -10.7 degrees. It is not a population calibration distribution."
 
 [sources.helios]
 citation = "Bailey Laboratory, Helios Plant Architecture Model Plugin documentation"

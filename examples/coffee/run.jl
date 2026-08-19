@@ -91,9 +91,9 @@ function coffee_leaf_trait_distributions(;
     mature_width_scale=truncated(Normal(1.0, 0.05), 0.88, 1.12),
     curvature_scale=Uniform(0.75, 1.25),
     pitch_offset=truncated(
-        Normal(0.0, deg2rad(4.0)),
-        deg2rad(-10.0),
+        Normal(deg2rad(30.0), deg2rad(8.0)),
         deg2rad(10.0),
+        deg2rad(50.0),
     ),
     roll_offset=truncated(
         Normal(0.0, deg2rad(6.0)),
@@ -113,6 +113,48 @@ function coffee_leaf_trait_distributions(;
 end
 
 const COFFEE_LEAF_TRAIT_DISTRIBUTIONS = coffee_leaf_trait_distributions()
+
+function coffee_axis_posture_distributions(;
+    primary_insertion=truncated(
+        Normal(deg2rad(48.0), deg2rad(7.5)),
+        deg2rad(45.0),
+        deg2rad(75.0),
+    ),
+    secondary_insertion=truncated(
+        Normal(deg2rad(60.0), deg2rad(3.0)),
+        deg2rad(52.0),
+        deg2rad(68.0),
+    ),
+    primary_upturn=truncated(
+        Normal(deg2rad(7.0), deg2rad(4.0)),
+        0.0,
+        deg2rad(20.0),
+    ),
+    secondary_upturn=truncated(
+        Normal(deg2rad(1.5), deg2rad(1.0)),
+        0.0,
+        deg2rad(6.0),
+    ),
+)
+    distribution_by_pa(primary, secondary) = axis -> begin
+        pa = get(_attributes(axis), :PhysiologicalAge, nothing)
+        pa == 2 && return primary
+        pa == 3 && return secondary
+        throw(ArgumentError("coffee posture rules require a PA2 or PA3 axis"))
+    end
+    return [
+        AMAPSim.AttributeDistribution(
+            :PostureInsertionAngle,
+            distribution_by_pa(primary_insertion, secondary_insertion),
+        ),
+        AMAPSim.AttributeDistribution(
+            :TropicUpturnAngle,
+            distribution_by_pa(primary_upturn, secondary_upturn),
+        ),
+    ]
+end
+
+const COFFEE_AXIS_POSTURE_DISTRIBUTIONS = coffee_axis_posture_distributions()
 
 _attributes(node) = MultiScaleTreeGraph.node_attributes(node)
 
@@ -266,6 +308,43 @@ function _reference_axis_organs(axis, organs)
     end
 end
 
+function _geometry_direction(node)
+    geometry = node[:geometry]
+    vector = if hasproperty(geometry, :path)
+        base = geometry.transformation(first(geometry.path))
+        tip = geometry.transformation(last(geometry.path))
+        Vector{Float64}(tip - base)
+    else
+        Vector{Float64}(geometry.transformation.linear[:, 1])
+    end
+    magnitude = norm(vector)
+    magnitude > 0.0 || return fill(NaN, 3)
+    return vector / magnitude
+end
+
+_direction_elevation_degrees(node) =
+    rad2deg(asin(clamp(_geometry_direction(node)[3], -1.0, 1.0)))
+
+function _direction_angle_degrees(first_node, second_node)
+    first_direction = _geometry_direction(first_node)
+    second_direction = _geometry_direction(second_node)
+    return rad2deg(acos(clamp(dot(first_direction, second_direction), -1.0, 1.0)))
+end
+
+function _reference_posture(axis, metamers)
+    axis_metamers = _reference_axis_organs(axis, metamers)
+    isempty(axis_metamers) && return nothing
+    bearer = MultiScaleTreeGraph.parent(axis)
+    insertion = _direction_angle_degrees(first(axis_metamers), bearer)
+    initial_elevation = _direction_elevation_degrees(first(axis_metamers))
+    distal_elevation = _direction_elevation_degrees(last(axis_metamers))
+    all(isfinite, (insertion, initial_elevation, distal_elevation)) || return nothing
+    return (
+        insertion_angle_degrees=insertion,
+        upturn_degrees=distal_elevation - initial_elevation,
+    )
+end
+
 function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PATH)
     isfile(path) || throw(ArgumentError("PlantGeom Rubi OPF not found at $path"))
     reference = PlantGeom.read_opf(path)
@@ -298,6 +377,18 @@ function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PAT
     leaf_lengths = Float64[leaf[:Length] for leaf in leaves]
     leaf_widths = Float64[leaf[:Width] for leaf in leaves]
     leaf_area_m2 = sum(Float64(leaf[:Area]) for leaf in leaves) / 10_000
+    primary_postures = filter(
+        !isnothing,
+        _reference_posture.(primary_axes, Ref(metamers)),
+    )
+    secondary_postures = filter(
+        !isnothing,
+        _reference_posture.(secondary_axes, Ref(metamers)),
+    )
+    leaf_elevations = filter(
+        isfinite,
+        _direction_elevation_degrees.(leaves),
+    )
 
     merged_mesh, _ = PlantGeom.build_merged_mesh_with_map(reference)
     coordinates = PlantGeom.GeometryBasics.coordinates(merged_mesh)
@@ -315,16 +406,29 @@ function plantgeom_reference_metrics(path::AbstractString=PLANTGEOM_RUBI_OPF_PAT
         primary_length_cm_median=_median(primary_lengths),
         primary_length_cm_maximum=maximum(primary_lengths),
         primary_basal_diameter_cm_median=_median(primary_basal_diameters),
+        primary_insertion_angle_degrees_median=_median(
+            getfield.(primary_postures, :insertion_angle_degrees),
+        ),
+        primary_upturn_degrees_median=_median(
+            getfield.(primary_postures, :upturn_degrees),
+        ),
         secondary_branch_count=length(secondary_axes),
         secondary_branch_metamer_count=sum(secondary_metamer_counts; init=0),
         secondary_metamer_median=_median(secondary_metamer_counts),
         secondary_metamer_maximum=maximum(secondary_metamer_counts),
         secondary_basal_diameter_cm_median=_median(secondary_basal_diameters),
+        secondary_insertion_angle_degrees_median=_median(
+            getfield.(secondary_postures, :insertion_angle_degrees),
+        ),
+        secondary_upturn_degrees_median=_median(
+            getfield.(secondary_postures, :upturn_degrees),
+        ),
         woody_metamer_count=length(metamers),
         developed_leaf_count=length(leaves),
         estimated_leaf_area_m2=leaf_area_m2,
         leaf_length_cm_median=_median(leaf_lengths),
         leaf_width_cm_median=_median(leaf_widths),
+        leaf_elevation_degrees_median=_median(leaf_elevations),
         trunk_basal_diameter_cm=first(trunk_widths),
         trunk_apical_diameter_cm=last(trunk_widths),
         height_cm=(zmax - zmin) * metres_to_centimetres,
@@ -354,6 +458,7 @@ function realize_coffee_variability!(
     result,
     leaf_rules=COFFEE_LEAF_TRAIT_DISTRIBUTIONS;
     primary_pair_rules=COFFEE_PRIMARY_PAIR_DISTRIBUTIONS,
+    axis_posture_rules=COFFEE_AXIS_POSTURE_DISTRIBUTIONS,
 )
     leaf_axes = sort(_leaf_axes(result); by=MultiScaleTreeGraph.node_id)
     AMAPSim.realize_attributes!(
@@ -378,6 +483,31 @@ function realize_coffee_variability!(
         stream=:coffee_primary_pairs,
         overwrite=true,
     )
+    structural_laterals = sort(
+        vcat(_primary_branch_axes(result), _secondary_branch_axes(result));
+        by=MultiScaleTreeGraph.node_id,
+    )
+    AMAPSim.realize_attributes!(
+        structural_laterals,
+        axis_posture_rules;
+        seed=result.seed,
+        stream=:coffee_axis_posture,
+    )
+    for axis in structural_laterals
+        insertion = Float64(axis[:PostureInsertionAngle])
+        0.0 <= insertion <= π || throw(DomainError(
+            insertion,
+            "coffee posture insertion angles must lie between zero and pi radians",
+        ))
+        upturn = Float64(axis[:TropicUpturnAngle])
+        0.0 <= upturn <= π || throw(DomainError(
+            upturn,
+            "coffee tropic upturn angles must lie between zero and pi radians",
+        ))
+        axis[:YInsertionAngle] = insertion
+        internodes = _axis_internodes(axis)
+        isempty(internodes) || (first(internodes)[:YInsertionAngle] = insertion)
+    end
     for axis in paired_axes
         for internode in Iterators.take(_axis_internodes(axis), 1)
             for attribute in (
@@ -387,6 +517,27 @@ function realize_coffee_variability!(
             )
                 internode[attribute] = axis[attribute]
             end
+        end
+    end
+    return result
+end
+
+function apply_coffee_tropic_upturn!(result)
+    axes = vcat(_primary_branch_axes(result), _secondary_branch_axes(result))
+    for axis in axes
+        internodes = _axis_internodes(axis)
+        isempty(internodes) && continue
+        total_upturn = Float64(axis[:TropicUpturnAngle])
+        increment = if length(internodes) == 1
+            0.0
+        else
+            total_upturn / (length(internodes) - 1)
+        end
+        for (position, internode) in enumerate(internodes)
+            realized = position == 1 ? 0.0 : increment
+            internode[:TropicUpturnAngle] = total_upturn
+            internode[:TropicUpturnIncrement] = realized
+            internode[:GravityBendingAngle] = realized
         end
     end
     return result
@@ -513,6 +664,7 @@ function grow_coffee(
     reconstruct_geometry::Bool=true,
     leaf_trait_distributions=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
     primary_pair_distributions=COFFEE_PRIMARY_PAIR_DISTRIBUTIONS,
+    axis_posture_distributions=COFFEE_AXIS_POSTURE_DISTRIBUTIONS,
 )
     parameters = read_parameters(PARAMETER_PATH)
     result = generate_plant(parameters; stage=horizon, seed)
@@ -520,6 +672,7 @@ function grow_coffee(
         result,
         leaf_trait_distributions;
         primary_pair_rules=primary_pair_distributions,
+        axis_posture_rules=axis_posture_distributions,
     )
     apply_leaf_dimensions!(result, horizon)
     update_coffee_leaf_states!(result, horizon)
@@ -528,6 +681,15 @@ function grow_coffee(
         build_geometry!(
             result;
             parameters,
+            rng=AMAPSim.stochastic_stream(seed, :coffee_geometry),
+            internode_sides=8,
+            cap_ends=true,
+            organ_prototypes=Dict(:Leaf => coffee_leaf_prototype()),
+        )
+        apply_coffee_tropic_upturn!(result)
+        build_geometry!(
+            result;
+            parameters=nothing,
             rng=AMAPSim.stochastic_stream(seed, :coffee_geometry),
             internode_sides=8,
             cap_ends=true,
@@ -817,6 +979,61 @@ function secondary_growth_metrics(snapshot)
     )
 end
 
+function posture_metrics(snapshot)
+    result = snapshot.result
+    axes = _axes(result)
+    axis_by_id = Dict(MultiScaleTreeGraph.node_id(axis) => axis for axis in axes)
+
+    function axis_posture(axis)
+        internodes = _axis_internodes(axis)
+        isempty(internodes) && return nothing
+        bearer_id = Int(axis[:BearerAxisID])
+        bearer_index = Int(axis[:BearerAxisInternodeIndex])
+        bearer_axis = axis_by_id[bearer_id]
+        bearer_internode = _axis_internodes(bearer_axis)[bearer_index]
+        insertion = _direction_angle_degrees(first(internodes), bearer_internode)
+        initial_elevation = _direction_elevation_degrees(first(internodes))
+        distal_elevation = _direction_elevation_degrees(last(internodes))
+        all(isfinite, (insertion, initial_elevation, distal_elevation)) || return nothing
+        return (
+            insertion_angle_degrees=insertion,
+            upturn_degrees=distal_elevation - initial_elevation,
+        )
+    end
+
+    primary = filter(!isnothing, axis_posture.(_primary_branch_axes(result)))
+    secondary = filter(!isnothing, axis_posture.(_secondary_branch_axes(result)))
+    leaf_internodes = reduce(
+        vcat,
+        _axis_internodes.(filter(AMAPSim.organ_is_active, _leaf_axes(result)));
+        init=Any[],
+    )
+    leaf_elevations = filter(
+        isfinite,
+        _direction_elevation_degrees.(leaf_internodes),
+    )
+    return (
+        primary_insertion_angle_degrees_median=_median(
+            getfield.(primary, :insertion_angle_degrees),
+        ),
+        primary_upturn_degrees_median=_median(getfield.(primary, :upturn_degrees)),
+        secondary_insertion_angle_degrees_median=_median(
+            getfield.(secondary, :insertion_angle_degrees),
+        ),
+        secondary_upturn_degrees_median=_median(
+            getfield.(secondary, :upturn_degrees),
+        ),
+        leaf_elevation_degrees_median=_median(leaf_elevations),
+        posture_applied=all(vcat(
+            _primary_branch_axes(result),
+            _secondary_branch_axes(result),
+        )) do axis
+            haskey(_attributes(axis), :PostureInsertionAngle) &&
+                haskey(_attributes(axis), :TropicUpturnAngle)
+        end,
+    )
+end
+
 function _mesh_area(mesh)
     coordinates = PlantGeom.GeometryBasics.coordinates(mesh)
     faces = PlantGeom.GeometryBasics.faces(mesh)
@@ -862,6 +1079,7 @@ end
 function coffee_comparison_metrics(snapshot)
     architecture = late_architecture_metrics(snapshot)
     secondary_growth = secondary_growth_metrics(snapshot)
+    posture = posture_metrics(snapshot)
     primary_axes = _primary_branch_axes(snapshot.result)
     secondary_axes = _secondary_branch_axes(snapshot.result)
     primary_metamer_counts = length.(_axis_internodes.(primary_axes))
@@ -873,6 +1091,7 @@ function coffee_comparison_metrics(snapshot)
     return merge(
         architecture,
         secondary_growth,
+        posture,
         (
             primary_metamer_median=_median(primary_metamer_counts),
             primary_metamer_maximum=maximum(primary_metamer_counts),
@@ -900,16 +1119,21 @@ function plantgeom_comparison_rows(snapshot, reference=plantgeom_reference_metri
         (:primary_length_cm_median, "cm"),
         (:primary_length_cm_maximum, "cm"),
         (:primary_basal_diameter_cm_median, "cm"),
+        (:primary_insertion_angle_degrees_median, "degree"),
+        (:primary_upturn_degrees_median, "degree"),
         (:secondary_branch_count, "count"),
         (:secondary_branch_metamer_count, "count"),
         (:secondary_metamer_median, "metamers per axis"),
         (:secondary_metamer_maximum, "metamers per axis"),
         (:secondary_basal_diameter_cm_median, "cm"),
+        (:secondary_insertion_angle_degrees_median, "degree"),
+        (:secondary_upturn_degrees_median, "degree"),
         (:woody_metamer_count, "count"),
         (:developed_leaf_count, "count"),
         (:estimated_leaf_area_m2, "m2"),
         (:leaf_length_cm_median, "cm"),
         (:leaf_width_cm_median, "cm"),
+        (:leaf_elevation_degrees_median, "degree"),
         (:trunk_basal_diameter_cm, "cm"),
         (:trunk_apical_diameter_cm, "cm"),
         (:height_cm, "cm"),
@@ -1240,6 +1464,44 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
         row.base_width + 1.0e-12 >= row.top_width
     end || error("Woody geometry must taper from base to tip.")
 
+    structural_laterals = vcat(
+        _primary_branch_axes(snapshot.result),
+        _secondary_branch_axes(snapshot.result),
+    )
+    all(structural_laterals) do axis
+        attributes = _attributes(axis)
+        haskey(attributes, :PostureInsertionAngle) &&
+            haskey(attributes, :TropicUpturnAngle) &&
+            isfinite(axis[:PostureInsertionAngle]) &&
+            isfinite(axis[:TropicUpturnAngle]) &&
+            all(_axis_internodes(axis)) do internode
+                haskey(_attributes(internode), :TropicUpturnIncrement) &&
+                    haskey(_attributes(internode), :GravityBendingAngle) &&
+                    isfinite(internode[:TropicUpturnIncrement]) &&
+                    isfinite(internode[:GravityBendingAngle])
+            end
+    end || error(
+        "AMAPSim must realize finite insertion and upturn attributes on every lateral axis.",
+    )
+
+    if snapshot.horizon >= last(DEVELOPMENTAL_HORIZONS)
+        posture = posture_metrics(snapshot)
+        45.0 <= posture.primary_insertion_angle_degrees_median <= 60.0 ||
+            error("Median PA2 insertion left the PlantGeom-informed envelope.")
+        2.0 <= posture.primary_upturn_degrees_median <= 12.0 ||
+            error("Median PA2 upturn left the PlantGeom-informed envelope.")
+        if !isempty(_secondary_branch_axes(snapshot.result))
+            55.0 <= posture.secondary_insertion_angle_degrees_median <= 65.0 ||
+                error("Median PA3 insertion left the PlantGeom-informed envelope.")
+            0.0 <= posture.secondary_upturn_degrees_median <= 4.0 ||
+                error("Median PA3 upturn left the PlantGeom-informed envelope.")
+        end
+        -20.0 <= posture.leaf_elevation_degrees_median <= 0.0 ||
+            error(
+                "Median leaf elevation must express the configured slightly drooping posture.",
+            )
+    end
+
     reference_coordinates = PlantGeom.GeometryBasics.coordinates(
         COFFEE_LEAF_PROTOTYPE.ref_mesh.mesh,
     )
@@ -1257,6 +1519,7 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
         )
         build_geometry!(
             snapshot.result;
+            parameters=nothing,
             rng=AMAPSim.stochastic_stream(snapshot.seed, :coffee_geometry),
             internode_sides=8,
             cap_ends=true,
@@ -1325,7 +1588,7 @@ function parameter_summary(parameters)
                 digits=1,
             )),
             unit="degrees",
-            evidence="observed range",
+            evidence="specimen-derived central fallback; distribution overrides it",
         ),
         (
             name="PA3 secondary insertion angle",
@@ -1334,7 +1597,19 @@ function parameter_summary(parameters)
                 digits=1,
             )),
             unit="degrees",
-            evidence="authored",
+            evidence="specimen-derived central fallback; distribution overrides it",
+        ),
+        (
+            name="PA2 / PA3 sampled insertion",
+            value="Truncated Normal around 48 / 60",
+            unit="degrees",
+            evidence="measured PlantGeom transforms; AMAPSim-owned distributions",
+        ),
+        (
+            name="PA2 / PA3 total tropic upturn",
+            value="Truncated Normal around 7 / 1.5",
+            unit="degrees per axis",
+            evidence="specimen-informed temporary proxy; not light-driven",
         ),
         (
             name="first primary branch rank",

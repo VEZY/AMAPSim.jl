@@ -37,10 +37,24 @@
         :LeafRollOffset,
         :Lifespan,
     ]
+    @test getfield.(coffee_axis_posture_distributions(), :attribute) == [
+        :PostureInsertionAngle,
+        :TropicUpturnAngle,
+    ]
     @test only(coffee_primary_pair_distributions()).attributes == (
         :PairOppositionResidual,
         :PairCentrePhyllotaxy,
         :Phyllotaxy,
+    )
+    @test isapprox(
+        valueat(parameters.axis.geometry.initial_organ_insertion_angle, 1.0),
+        deg2rad(50.0);
+        atol=1.0e-6,
+    )
+    @test isapprox(
+        valueat(parameters.axis.geometry.initial_organ_insertion_angle, 2.0),
+        deg2rad(60.0);
+        atol=1.0e-6,
     )
 
     output = IOBuffer()
@@ -69,6 +83,7 @@
     architecture = validate_architecture(snapshot)
     geometry = validate_geometry(snapshot; check_idempotence=true)
     radial = secondary_growth_metrics(snapshot)
+    posture = posture_metrics(snapshot)
 
     @test architecture.trunk_internode_count == 24
     @test architecture.primary_branch_count == 30
@@ -104,6 +119,12 @@
     @test radial.trunk_basal_diameter_cm > radial.trunk_apical_diameter_cm
     @test radial.allometry_applied
     @test radial.taper_consistent
+    @test posture.posture_applied
+    @test 45.0 <= posture.primary_insertion_angle_degrees_median <= 60.0
+    @test 2.0 <= posture.primary_upturn_degrees_median <= 12.0
+    @test 55.0 <= posture.secondary_insertion_angle_degrees_median <= 65.0
+    @test 0.0 <= posture.secondary_upturn_degrees_median <= 4.0
+    @test -20.0 <= posture.leaf_elevation_degrees_median <= 0.0
     @test 110.0 <= geometry.height_cm <= 160.0
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 125.0
@@ -159,6 +180,11 @@
     @test reference.trunk_basal_diameter_cm == 4.1765
     @test reference.trunk_apical_diameter_cm == 0.5
     @test reference.height_cm ≈ 160.4674272008375
+    @test reference.primary_insertion_angle_degrees_median ≈ 50.00000201648625
+    @test reference.primary_upturn_degrees_median ≈ 6.612363253194744
+    @test reference.secondary_insertion_angle_degrees_median ≈ 60.000001483182665
+    @test reference.secondary_upturn_degrees_median ≈ 1.0772166245796777
+    @test reference.leaf_elevation_degrees_median ≈ -10.668429046521448
 
     comparison_snapshot = grow_coffee(
         PLANTGEOM_COMPARISON_HORIZON;

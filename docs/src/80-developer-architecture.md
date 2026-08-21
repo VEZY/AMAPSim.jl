@@ -23,9 +23,10 @@ scheduling, geometry, tables, and visualization mechanisms.
 [`ArchitectureDevelopment`](@ref) runs on each `Plant`. Its model object is
 immutable; mutable state belongs to the PlantSimEngine status:
 
-- one concrete-typed [`BudEventQueue`](@ref);
+- one concrete-typed [`BudEventQueue`](@ref AMAPSim.BudEventQueue);
 - one RNG and recorded seed;
-- one [`ApicalBudState`](@ref) per live or pruning bud;
+- one [`ApicalBudState`](@ref AMAPSim.ApicalBudState) per live or
+  pruning bud;
 - internal development time and processed-event counters;
 - normalized event trace rows;
 - the parameter set used by that plant.
@@ -96,9 +97,14 @@ per-internode result cells and ordered source references so concurrent
 PlantGeom work cannot lose results. Modes 1 and 6 use AMAPSim-owned complete
 frames: both apply insertion around the bearer normal before phyllotaxy around
 its direction, and mode 6 then levels the secondary axis toward world up. The
-bridge also restores the source's post-bending world-`+X` fallback for a nearly
-vertical bearer and conditions only machine-scale transform drift before the
-strict frame kernels run. Mode 3 preserves the bearer direction. Modes 4 and 7
+bridge initializes the primary axis with the source's world-up phase, then
+applies each bending angle to the complete inherited frame rather than
+rebuilding its transverse axes from world up. This parallel-transports the
+bearer's roll for later child insertion while retaining PlantGeom's validated
+gravity-bend plane for the main direction. The primary phase keeps the source's
+world-`+X` fallback for a nearly vertical direction, and the bridge conditions
+only machine-scale transform drift before the strict frame kernels run. Mode 3
+preserves the bearer direction. Modes 4 and 7
 use PlantGeom's validated generic frame-orientation hook, while AMAPSim owns
 the absolute-frame equations, source draw order, and persisted direction,
 secondary, and normal

@@ -8,12 +8,13 @@ to compatibility claims.
 
 | Layer | Current local result | What it establishes |
 | --- | --- | --- |
-| Core package | A fresh clean-session Kaimon-controlled TestItemRunner run passes 2,008/2,008 in 7m17.9s; the reference-fixture item passes 430/430 and the manifest item passes 108/108 | The complete run covers parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, public generation, explicit mode-8 light input, geometry, output, immutable synthetic reference evidence, metadata including branching-order, bearer-rank, physiological-age, branch-type, primary-axis, lateral-axis, and mesh manifests, benchmark-reporting, extension-boundary, and package-quality regressions |
-| Package quality | 35 assertions pass | Aqua and release-metadata checks keep PlantMeteo transitive through PlantSimEngine while the selected local checkout remains developed in the resolved graph |
+| Core package | A fresh Kaimon-controlled Julia 1.12.1 and HTTP 2.6.3 run passes 2,084/2,084 in 7m24.1s; the reference-fixture item passes 430/430, the fixture-ledger item passes 11/11, the development-setup item passes 13/13, the environment-evidence item passes 8/8, the manifest item passes 108/108, and package quality passes 56/56 | The complete run covers parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, public generation, explicit mode-8 light input, geometry, output, immutable synthetic reference evidence, metadata including branching-order, bearer-rank, physiological-age, branch-type, primary-axis, lateral-axis, and mesh manifests, benchmark-reporting, extension-boundary, the pinned 25-name user API, the 126-name implementer namespace, citation and documentation-asset provenance, and package-quality regressions |
+| Package quality | 56 assertions pass | Aqua, the pinned two-tier public surface, citation and documentation-asset provenance, and release-metadata checks keep PlantMeteo transitive through PlantSimEngine while the selected local checkout remains developed in the resolved graph |
 | CairoMakie extension | 9 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, topology and generated-result visualization, and geometry keyword forwarding |
-| Command-line application | 35 assertions pass in the separate `app/` environment | Help and parsing, stable exit codes, deterministic naming and seeds, MTG and OPF generation, manifests, overwrite behavior, failure handling, and the no-Makie core boundary |
+| Command-line application | 42 assertions pass in the separate `app/` environment | Help and parsing, explicit legacy-boundary exclusions, stable exit codes, deterministic naming and seeds, MTG and OPF generation, manifests, overwrite behavior, failure handling, and the no-Makie core boundary |
 | Bonito/WGLMakie documentation | Complete Kaimon-controlled build and static-export gate pass | Complete site execution plus landing-page structure, local WGLMakie bundle, canvas, serialized Bonito state, and deterministic numerical fallback |
-| Legacy harness support code | 74 offline Python tests pass | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
+| Benchmark smoke | The workflow-equivalent deterministic queue and minimal-topology run emits and validates a schema-1 report with the intended AMAPSim, PlantGeom, and PlantSimEngine source paths | The clean-checkout workflow can provision and execute the harness while archiving its resolved environment; this is not a performance baseline or acceptance threshold |
+| Legacy harness support code | 79 offline Python tests pass | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict future-schema rejection at file and programmatic boundaries, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
 | Plagiotropic frame capture | Two independent runs each for synthetic mode-2 and mode-5 `mod_Rauh`, age-6, seed-1 cases | With only `rgtypins` changed, both cases retain identical `B`, `U`, `Z`, and `E` counts but distinct geometry; compact OPF-hash regressions pin the transverse-frame sequence within `2e-4` without committing proprietary raw outputs |
 | Julia-to-legacy reference comparison | Rauh's common MTG structure and all 157 local bearer-rank metrics pass exactly; Merisier retains a higher-order stochastic-branch residual and matches 27 of 301 rank metrics; all 238 Rauh and 505 Merisier primary-axis internodes pair and pass explicit case tolerances of 0.12 cm and 0.08 cm respectively; schema-5 reports retain recursive lateral-axis correspondence, add partial OPF physiological-age evidence, and provide materialized mesh diagnostics for both cases | The derived reports remain external; legacy branch-mechanism capture, Merisier thresholds, seed partitions, actual ensemble and holdout runs, exact event streams, lateral-coordinate and mesh acceptance, RNG parity, and fixture promotion are still separate gates |
@@ -23,6 +24,11 @@ without the archived executable or proprietary assets. External capture is
 opt-in and remains outside package tests. A passing
 kernel test or successful legacy capture is not, by itself, a whole-plant
 equivalence result.
+
+The same path-developed graph also passes 2,084/2,084 on the declared Julia
+1.10 line using Julia 1.10.11 and HTTP 2.6.3 in 3m05.1s. These local minimum-
+and current-Julia results establish development compatibility; they do not
+replace the remote candidate workflows or a clean registered installation.
 
 ## Current matched-horizon diagnostic
 
@@ -328,11 +334,17 @@ without turning it into a scientific acceptance claim.
 The authentic Rauh age-14 diagnostic has identical sets of all 9,612 lateral
 axis paths. It pairs 46,185 realized lateral internode rows and reports the 627
 remaining legacy developed positions explicitly; each belongs to a visible
-axis without realized Julia internode geometry. Among common rows, maximum
-absolute differences reach 652.495 cm in `XX`, 802.962 cm in `YY`, and
-121.829 cm in `ZZ`, while `Dia` differs only at floating-point noise. Exact
-botanical correspondence therefore does not imply lateral-coordinate
-acceptance.
+axis without realized Julia internode geometry. The original generic
+secondary-axis bridge produced maximum common-row differences of 652.495 cm in
+`XX`, 802.962 cm in `YY`, and 121.829 cm in `ZZ`. Correcting insertion modes 1
+and 6 around the bearer normal reduced these intermediate maxima to 52.479,
+51.821, and 21.343 cm. The complete-frame bending bridge now retains the
+validated main-direction bend plane while parallel-transporting bearer roll;
+the maxima fall to 0.115435 cm in `XX`, 0.030681 cm in `YY`, and 0.046105 cm in
+`ZZ`, while `Dia` differs only at floating-point noise. The explicit 0.12-cm
+case diagnostic therefore passes every common-row field, but the 627 unrealized
+positions keep the overall lateral comparison unequal. This is engineering
+evidence for the captured case, not an accepted scientific lateral tolerance.
 
 The Merisier age-20 diagnostic reflects its already-established seed-1
 higher-order structural residual. Of 1,374 legacy and 1,305 Julia lateral
@@ -500,7 +512,14 @@ Every bundle is labelled `synthetic` and
 legacy-executable parity, or a promoted Rauh or Merisier result. Each fixture
 manifest pins both the parameter file and expected result; the fixture index
 pins every manifest. Tests validate all hashes and paths before running the
-cases, and contain no regeneration path.
+cases, and contain no regeneration path. The stdlib-only
+`test/fixture_integrity.jl` command also rejects unregistered reference files,
+path escapes, unsupported snapshot schemas, inconsistent provenance or
+redistribution fields, and any index, manifest, parameter, expected-output, or
+other fixture byte that changes between its pre-test and post-test snapshots.
+The reusable Julia 1.10 and current-stable jobs upload that snapshot together
+with Julia system information and the complete resolved manifest status as
+durable core-environment and fixture-integrity evidence.
 
 !!! warning
     Do not edit the expected TOML to accommodate a failing implementation.

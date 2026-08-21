@@ -60,7 +60,7 @@ The maintained documentation uses `Bonito.DocumenterBonito()` with Documenter
 for Markdown expansion, doctests, cross-references, and API generation. Bonito
 is present only in `docs/Project.toml`, not in AMAPSim's main project, weak
 dependencies, or extension triggers. A clean 2026-08-06 spike resolved Bonito
-5.1.1, Documenter 1.17.0, and HTTP 2.6.2 with the recorded local
+5.1.1, Documenter 1.17.0, and HTTP 2.6.3 with the recorded local
 PlantSimEngine and PlantMeteo `main` revisions and completed a minimal static
 build. The docs CI job uses Julia 1.11 and validates local assets and serialized
 static Bonito sessions after the complete build. The first deterministic

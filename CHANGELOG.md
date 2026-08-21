@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- A reusable clean-checkout benchmark smoke workflow that provisions the
+  workspace graph, validates deterministic queue and topology report
+  provenance, and archives the report with full environment evidence without
+  imposing an unreviewed performance budget.
+- A hashed documentation-asset ledger with explicit origin, media type,
+  license, and redistribution fields; the static-export and package-quality
+  gates reject unregistered or modified assets. The landing page now links the
+  publisher-verified original AMAPSim article recorded in `CITATION.cff`.
 - Complete reader, validator, provenance model, and canonical writer for
   version-2 AMAPSim `.fpa` parameter files.
 - Explicit stochastic kernels and stable per-plant bud event queues.
@@ -58,6 +66,15 @@ and this project adheres to [Semantic Versioning].
   developmental coordinate, plus `generate_plant` and a transparent
   `GeneratedPlant` result exposing its ordinary topology, model, and
   simulation.
+- A reviewed two-tier public surface: `using AMAPSim` imports 25 ordinary
+  composition, generation, inspection, geometry, and exchange names, while
+  `using AMAPSim.Modeling` explicitly imports the parameter, stochastic,
+  event, developmental, topology, and geometry kernels used by model
+  implementers.
+- Strict unsupported-future-version rejection for parameter files, benchmark
+  reports and budgets, legacy capture manifests, mesh and structure
+  comparisons, ensemble criteria and indexes, and fixture-promotion proposals,
+  including direct programmatic comparison calls that bypass file loaders.
 - A separate ArgParse command-line application with deterministic output
   naming, MTG and OPF generation, optional manifests, stable exit codes, a
   synthetic end-to-end fixture, pinned dependency setup, and an isolated CI
@@ -67,6 +84,16 @@ and this project adheres to [Semantic Versioning].
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference
   capture testbed with structural and tolerance-based geometry-envelope
   comparison.
+- A stdlib-only fixture-ledger verifier that validates every registered hash,
+  rejects unregistered or misclassified reference content, snapshots all
+  fixture bytes before the package suite, verifies them afterward, and uploads
+  the immutable snapshot and resolved environment status from each core
+  Julia-version workflow job.
+- Versioned environment-evidence reports for the core, Makie extension, CLI,
+  Bonito documentation, and benchmark-smoke Julia graphs, plus equivalent
+  interpreter metadata for the stdlib-only Python reference-harness job. Every
+  workflow archives its report as a required artifact for release-candidate
+  review.
 - Schema-5 legacy summaries and opt-in primary- and lateral-axis per-internode
   geometry comparison. Primary rows pair source-ordered order-0 `E` elements
   with Julia's contiguous `AxisInternodeIndex` while excluding the unindexed
@@ -145,8 +172,16 @@ and this project adheres to [Semantic Versioning].
 
 ### Changed
 
+- Benchmark setup now provisions `benchmark/` explicitly and records its
+  workspace-root-relative local source paths, preventing a stale ancestor
+  manifest from silently selecting unrelated sibling checkouts.
+- Clarify the optional CLI help and guide: only native MTG and standalone
+  embedded OPF 2.0 are written, the stage argument has no physical-time
+  interpretation, and linked OPS, legacy output modules, compiled plugins, and
+  same-seed C++ compatibility are not claimed.
+
 - Refresh the developed PlantMeteo snapshot to commit `b6bc3cfc257f`; the
-  AMAPSim environment now resolves HTTP 2.6.2 and Reseau 1.3.4 while Bonito
+  AMAPSim environment now resolves HTTP 2.6.3 and Reseau 1.3.4 while Bonito
   remains isolated to the documentation project.
 - Keep CI precompilation reproducible after Reseau 1.3.4's bundled TLS
   certificate expired by selecting all of its non-TLS precompile workloads;
@@ -166,9 +201,13 @@ and this project adheres to [Semantic Versioning].
 ### Fixed
 
 - Apply source insertion modes 1 and 6 around the bearer normal rather than
-  PlantGeom's generic secondary axis, restore the source's post-bending
-  near-vertical frame phase, and condition only machine-scale inherited frame
-  drift before the strict orientation hook.
+  PlantGeom's generic secondary axis, initialize the primary axis with the
+  source's world-up phase, parallel-transport the complete bearer frame through
+  mechanical bending instead of rebuilding its transverse axes from world up,
+  retain PlantGeom's validated gravity-bend plane for the main direction and
+  the source's near-vertical world-`+X` fallback for the primary phase, and
+  condition only machine-scale inherited frame drift before the strict
+  orientation hook.
 - Retain the parameter-derived truncated internode as a runtime-only scaffold
   while excluding it from developed-axis reconstruction, coordinate tables,
   geometry manifests, and OPF geometry validation. This restores the legacy
@@ -221,7 +260,7 @@ and this project adheres to [Semantic Versioning].
   several plants in one native scene. OPS scene bundles and linked multi-file
   OPF packages remain deferred.
 - Documentation uses Bonito 5.1.1 through `Bonito.DocumenterBonito()` in the
-  docs environment only. The refreshed full docs build uses HTTP 2.6.2 with
+  docs environment only. The refreshed full docs build uses HTTP 2.6.3 with
   the recorded PlantSimEngine and PlantMeteo `main` revisions;
   the first interactive WGLMakie scene and its deterministic numerical fallback
   are included in the maintained documentation.

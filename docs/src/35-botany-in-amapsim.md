@@ -1,0 +1,152 @@
+# [Botany in AMAPSim](@id botany-in-amapsim)
+
+AMAPSim does not begin with a mesh and make it look tree-like. It begins with
+virtual buds, gives each bud a differentiation state and a future event, then
+records the botanical entities produced by those events. Geometry is
+reconstructed only after the topology and dimensions are known.
+
+![The AMAPSim botanical pipeline from bud state and parameters to events, hierarchy, topology, geometry, and outputs.](assets/amapsim-botany-map.svg)
+
+*Figure 4. How botanical concepts become AMAPSim data and processes. Original
+vector artwork generated for this manual, with package boundaries checked
+against the current AMAPSim.jl implementation.*
+
+## Translation table
+
+| Botanical concept | AMAPSim representation | Important boundary |
+| --- | --- | --- |
+| Meristem and bud | A `Bud` MTG node plus an [`ApicalBudState`](@ref AMAPSim.ApicalBudState) and scheduled [`BudEvent`](@ref AMAPSim.BudEvent) values | The state summarizes architectural potential; it does not simulate cells or molecular regulation |
+| Physiological age | A [`VigorState`](@ref AMAPSim.VigorState) and a zero-based reference-age coordinate used to query parameter surfaces | Legacy-facing MTG attributes retain one-based physiological-age labels |
+| Axis | An `Axis` MTG node with order, nature, state, physiological age, and bearer information | All axes use the same MTG scale; category is carried by attributes rather than a different scale |
+| Annual shoot | An `AnnualShoot` hierarchy node | The historical name is retained, but the current virtual development coordinate does not by itself define a calendar year |
+| Growth unit | A `GrowthUnit` node created at a new flush | One unit may contain one or more growth cycles |
+| Preformed / neoformed parts | `Zone` nodes whose `ZoneKind` records `preformed` or `neoformed` | The distinction is created from parameterized developmental tests |
+| Potential metamer position | A `TestSite` node | A site can remain unrealized, preserving failed developmental tests that would disappear from a geometry-only model |
+| Realized stem segment | An `Internode` node beneath a successful test site | Current geometry uses internodes; a complete leaf-bearing phytomer is not materialized |
+| Lateral branch | A new `Axis` attached through stable bearer-site attributes | Immediate, delayed, cycle-delayed, traumatic, and reiterative mechanisms keep distinct provenance |
+| Shape | Length, diameter, phyllotaxy, insertion, sympody, and bending attributes reconstructed by PlantGeom | Topology can be simulated, inspected, and written without constructing meshes |
+
+## The explicit hierarchy
+
+AMAPSim stores architecture as a
+[multiscale tree graph](https://doi.org/10.1006/jtbi.1997.0561) (MTG):
+
+```text
+Scene / Plant / Axis / AnnualShoot / GrowthUnit / GrowthCycle / Zone / TestSite
+                                                                    / Internode
+                                                                    / Bud
+```
+
+The following executable example shows the smallest teaching topology. The
+numbers are MTG scales, not biological ages or branching orders.
+
+```@example botanical-mapping
+using AMAPSim
+
+topology = build_initial_topology(
+    internode_length=3.0,
+    internode_width=0.35,
+)
+
+[(symbol=row.symbol, scale=row.scale, link=row.link)
+ for row in snapshot_table(topology)]
+```
+
+[`AMAPSIM_MTG_SCALES`](@ref AMAPSim.AMAPSIM_MTG_SCALES) assigns one
+decomposition scale to each hierarchy level. MTG nodes also carry topological
+links and attributes. This lets the same graph answer questions at several
+scales without pretending that an internode and an axis are interchangeable.
+
+## Why AMAPSim stores test sites
+
+A geometric model could record only internodes that exist. AMAPSim instead
+records each developmental **test site** and marks whether its internode was
+realized. This preserves the positions over which mortality and branching laws
+were evaluated. It also separates “the fifth potential position” from “the
+fourth visible internode” when one earlier test failed.
+
+The active apical bud is a stable process target. As its axis grows, the bud is
+reparented under the latest site rather than replaced by an unrelated process.
+This mirrors botanical continuity while allowing the event queue to retain a
+stable identity.
+
+## One apical event, step by step
+
+When an apical event becomes due, the current implementation can:
+
+1. start a new growth unit or cycle when required;
+2. choose the preformed or neoformed zone;
+3. create a test site for the next potential position;
+4. evaluate bud survival and whether an internode is realized;
+5. assign length, diameter, phyllotaxy, and insertion state to a realized
+   internode;
+6. evaluate the appropriate immediate or delayed branching mechanisms;
+7. advance or end the cycle, growth unit, bud, or axis;
+8. schedule the next apical, dormancy, or pruning event.
+
+Stochastic choices use an explicit random stream per plant. Markov branching
+states retain the current category; semi-Markov states also retain a residence
+stock. This is why two simulations with the same parameters and seed are
+reproducible, while different seeds can express natural architectural
+variability.
+
+## Physiological age becomes a reference axis
+
+The original AMAPSim model uses a finite **reference axis** to encode the
+gradient of meristem differentiation. Parameter curves describe what a bud of
+a given reference age can produce. [`VigorState`](@ref AMAPSim.VigorState)
+stores the current reference age, the candidate age for a later growth unit,
+and the remaining residence stock.
+
+A transition can retain the current state or move toward a more differentiated
+reference state. Reiteration is recorded separately because repeating an
+architectural organization is not equivalent to silently making a meristem
+physiologically younger.
+
+## Runtime scaffold versus developed internode
+
+Parameterized initialization retains the historical truncated-node length and
+diameter in one internal `Internode` marked `RuntimeScaffold=true`. It supports
+process initialization and parameter provenance, but it is not a developed
+internode. Geometry reconstruction, coordinate tables, geometry manifests, and
+OPF output omit it. The parameter-free teaching constructor can instead create
+an ordinary geometric seed internode.
+
+## Topology first, geometry second
+
+Botanical events create and annotate the MTG. PlantGeom then reconstructs
+internode geometry from lengths, diameters, phyllotaxy, insertion modes,
+sympodial transitions, plagiotropy, and bending attributes. Makie is optional
+and only visualizes the reconstructed result.
+
+This separation supports three distinct kinds of question:
+
+- **topological:** Which site bears this axis? How many growth units were
+  produced? Which potential sites failed?
+- **geometrical:** Where is each internode? What are its length, diameter, and
+  orientation?
+- **developmental:** Which bud event, physiological-age state, and stochastic
+  draw produced the structure?
+
+## What is not yet a botanical output
+
+The current public development workflow materializes internodes, buds, axes,
+and their enclosing hierarchy. It does not yet grow explicit leaves, flowers,
+fruits, roots, cambial tissues, or cellular meristems. Some legacy plugins
+addressed functional or below-ground processes, but binary compatibility with
+those plugins is outside this package. See [Supported and deferred
+features](@ref supported-and-deferred) and [Legacy command-line and plugin
+boundaries](@ref legacy-boundaries) for the authoritative scope.
+
+## Where to go next
+
+- [Parameters and legacy files](@ref parameters) explains how botanical rules
+  are encoded in `.fpa` surfaces.
+- [Development kernels](@ref development-kernels) and [Branching
+  kernels](@ref branching-kernels) give the exact equations and draws.
+- [Architecture topology](@ref topology) documents MTG construction and
+  round-tripping.
+- [PlantSimEngine architecture model](@ref architecture-model) explains
+  scheduling, plant-local state, and coupling.
+- [Geometry kernels](@ref geometry-kernels) documents the topology-to-shape
+  step.

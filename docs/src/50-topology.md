@@ -3,13 +3,19 @@
 AMAPSim represents architecture as an ordinary MultiScaleTreeGraph. The initial
 schema keeps the botanical hierarchy explicit:
 
+!!! tip "New to the terminology?"
+    Start with [Reading a plant](@ref botanical-concepts), then [Botany in
+    AMAPSim](@ref botany-in-amapsim). This page assumes that internodes, growth
+    units, axes, topology, and MTG nodes are already distinct concepts.
+
 ```text
 Scene / Plant / Axis / AnnualShoot / GrowthUnit / GrowthCycle / Zone / TestSite
                                                                     / Internode
                                                                     / Bud
 ```
 
-[`AMAPSIM_MTG_SCALES`](@ref) assigns numerical scales zero through eight to
+[`AMAPSIM_MTG_SCALES`](@ref AMAPSim.AMAPSIM_MTG_SCALES) assigns
+numerical scales zero through eight to
 these levels. Symbols remain the semantic selector used by AMAPSim and
 PlantSimEngine. All axes stay at the axis scale; a future lateral axis will
 record the stable ID of its physical `TestSite` attachment rather than changing
@@ -24,6 +30,7 @@ simulated growth units are appended beside it by apical events.
 
 ```@example topology
 using AMAPSim
+using AMAPSim.Modeling: topology_signature
 
 topology = build_initial_topology(
     stage=0,
@@ -55,7 +62,8 @@ PlantGeom and stores `Length`, `Width`, and `Thickness` attributes, but no mesh
 is built at this stage.
 
 The graph round-trips through `MultiScaleTreeGraph.write_mtg` and `read_mtg`.
-[`topology_signature`](@ref) provides a stable structural comparison containing
+[`topology_signature`](@ref AMAPSim.topology_signature) provides a
+stable structural comparison containing
 node ID, parent ID, link, symbol, index, and scale. Geometry attributes and
 developmental state are compared separately.
 

@@ -59,6 +59,10 @@ captures the current release boundary:
 | MultiScaleTreeGraph | `fe0c875c3d503c35219283188ad5eb60d2d0e4f5` | Direct, `0.15.5` | **Verified:** exact tag `v0.15.5` |
 | PlantMeteo | `b6bc3cfc257fa7806559e806b08223b2b1ea2b02` | Developed integration and docs dependency; transitive in the core graph | `v0.8.5` contains the revision; rerun the candidate graph against the tag |
 
+A read-only remote-tag refresh on 2026-08-08 found no tag pointing at either
+the selected PlantSimEngine or PlantGeom revision. Those two blockers are
+therefore current remote state, not merely stale local tag information.
+
 After immutable releases exist:
 
 - [ ] replace development-path resolution with ordinary registered resolution
@@ -87,11 +91,21 @@ patch release. Apply that rule to more than exported Julia names:
 | Fixture manifests and expected normalization | Add a separately hashed fixture using the existing contract | Increment fixture or normalization schema, review every affected expectation, and update all hashes |
 | CLI arguments, filenames, and exit codes | Add an optional flag with unchanged defaults | Rename or remove syntax, change default output, or change an exit code; require a minor release |
 
-- [ ] review the exported symbol list and keep the common high-level API small;
-- [ ] compare generated API documentation with the intended public surface;
-- [ ] record every deliberate deprecation or breaking change in the changelog;
-- [ ] verify that readers reject unsupported future schema versions rather than
-  silently interpreting them as the current schema.
+- [x] review the exported symbol list and keep the common high-level API small:
+  `using AMAPSim` is pinned to 25 workflow names, while 126 expert bindings
+  require the explicit `AMAPSim.Modeling` namespace;
+- [x] compare generated API documentation with the intended public surface:
+  the reference page lists the complete user tier, explains the implementer
+  tier, and passes the Bonito cross-reference and static-export gates;
+- [x] record every deliberate deprecation or breaking change in the changelog:
+  the unreleased section records the two-tier export change and the corrected
+  complete-frame geometry behavior; no deprecation shim is introduced before
+  the first release;
+- [x] verify that readers reject unsupported future schema versions rather than
+  silently interpreting them as the current schema: the Julia parameter,
+  benchmark-report, and benchmark-budget readers and the offline capture-manifest,
+  mesh, structure, ensemble-criterion, ensemble-index, and promotion-proposal
+  boundaries all have explicit future-version regressions.
 
 ## Package fixture ledger
 
@@ -113,6 +127,13 @@ It pins these authored, synthetic, non-calibrated bundles:
 | `synthetic_death_total_pruning_stage1` | `9bc7022ff302f73fd6bb0cd4f604e1959907bcd65f5d631c800b15c95cf5632f` | `2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e` | `70259c86eafad42d1363613f8bb0cf8b91b685960667eb0553ba33f533f954b3` |
 | `synthetic_independent_two_plant_stage1` | `7584ae5e0355e583c10c159c584fac62fe98a48a7125b8eeaef6c35a6dba51c9` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `528b8b4d1f59d76b80400f02f89f0b67c9b9e925abf36a9c6596899625a0f5f6` |
 | `synthetic_coupled_two_plant_stage1` | `eab5ee75725d6ff1832f7da0f13c50bc475aaae37bba9c375ce1bfaec3cf4f36` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `20c977e4c00e4c65dc9a94c2f033373a2af28edd90be6681c29a267916349a7e` |
+
+The reusable Julia-version jobs run the stdlib-only fixture-integrity command
+before and after `Pkg.test()`. It validates all 38 files, rejects unregistered
+reference content and inconsistent synthetic provenance, and uploads the
+complete pre-test SHA-256 snapshot together with Julia system information and
+the resolved manifest status. This makes the candidate checks below repeatable,
+but does not check them for a still-dirty development worktree.
 
 For the release candidate:
 
@@ -151,23 +172,34 @@ expectation is a separate provenance decision.
 
 ## Test and workflow matrix
 
-The current development checkpoint passes 2,008 core assertions, including
-430 package-fixture assertions, 108 manifest assertions, and 35 package-quality
-assertions. The offline legacy support suite passes 74 tests, including strict
-canonicalization and promotion-audit tamper checks. The checkpoint also passes
+The current development checkpoint passes 2,084 core assertions on both Julia
+1.10.11 and Julia 1.12.1 with HTTP 2.6.3, including 430 package-fixture
+assertions, 11 fixture-ledger assertions, 13 development-setup assertions, 8
+environment-evidence assertions, 108 manifest assertions, and 56 package-quality assertions. The offline legacy
+support suite passes 79 tests, including strict
+future-schema rejection, canonicalization, and promotion-audit tamper checks.
+The checkpoint also passes
 the complete local Bonito build and static-export gate. These are
 development-graph results and must be repeated from the clean candidate.
+Every Julia validation workflow now writes the same versioned environment
+report with system information and complete manifest-mode package status. The
+core, extension, CLI, documentation, and benchmark-smoke jobs archive those
+reports; the stdlib-only Python job archives equivalent interpreter and
+platform metadata. The documentation integrity gate verifies all six
+evidence-producing workflows so this release record cannot silently regress
+to transient logs.
 
 | Gate | Candidate command or workflow | Required evidence |
 | --- | --- | --- |
 | Core, minimum Julia | `Test.yml`, Julia 1.10 | Green workflow URL and manifest |
 | Core, current Julia | `Test.yml`, Julia current stable | Green workflow URL, manifest, and coverage artifact |
 | Package quality | Included in `Pkg.test()` | Aqua and metadata assertions in the core log |
-| Makie extension | `ReusableExtensionTest.yml` | Green headless CairoMakie log |
-| CLI | `ReusableCLITest.yml` | Green application test log and stable exit-code checks |
-| Legacy support tools | `ReusableReferenceHarnessTest.yml` | Green Python 3.11 canonicalization, comparison, promotion-audit, and summary unit log; no Docker or AMAPStudio execution |
-| Documentation | `Docs.yml`, Julia 1.11 | Doctest, Bonito build, static-export log, and deployed URL |
-| Benchmarks | Kaimon-controlled `benchmark/` run and strict report comparator | Two comparable runs per selected case, reviewed budget, report hashes, and passing comparison artifact |
+| Makie extension | `ReusableExtensionTest.yml` | Green headless CairoMakie log and archived extension manifest |
+| CLI | `ReusableCLITest.yml` | Green application test log, stable exit-code checks, and archived application manifest |
+| Legacy support tools | `ReusableReferenceHarnessTest.yml` | Green Python 3.11 canonicalization, comparison, promotion-audit, and summary unit log plus archived interpreter metadata; no Docker or AMAPStudio execution |
+| Documentation | `Docs.yml`, Julia 1.11 | Doctest, Bonito build, static-export log, archived documentation manifest, and deployed URL |
+| Benchmark smoke | `ReusableBenchmarkTest.yml` | Green deterministic queue/topology run, validated schema-1 report, and archived benchmark environment; no acceptance threshold |
+| Candidate performance | Kaimon-controlled `benchmark/` runs and strict report comparator | Two comparable runs per selected case, reviewed budget, report hashes, and passing comparison artifact |
 | Registered installation | Fresh depot, no path development | Successful instantiate, load, smoke generation, MTG round trip, and OPF round trip |
 
 - [ ] run all jobs for the exact candidate commit;
@@ -197,6 +229,26 @@ pull request and link it from the candidate evidence table.
 
 ## Metadata, licenses, and publication
 
+The versioned documentation-asset ledger currently contains nine repository
+assets: five original vector artworks and four original generated outputs from
+the yearly AMAPSim × ArchimedLight tutorial:
+
+| Asset | SHA-256 | Origin and redistribution |
+| --- | --- | --- |
+| `docs/src/assets/amapsim-architecture.svg` | `73d7b37c4a59402a51d0fcb7c368838f5476562ca7a61fc7fe6e6da4dae5fd05` | Original vector artwork created for AMAPSim.jl in commit `474220f`; included under the repository MIT license |
+| `docs/src/assets/botanical-building-blocks.svg` | `9e52a31a2011590cf1736740830bbb7a783b0563783d743aa024812370b15b0e` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/growth-and-branching.svg` | `540582f48510c6bbc54a7975caf61b212335d2286895f12684f4eb97e5c0623d` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/architecture-ontogeny.svg` | `7cfa71896a5c3b3165316ddc04ecb7ddcebab9f9a0006b4c75367e1137425412` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/amapsim-botany-map.svg` | `26055032ccba9b6c4d3f5d56cf765238a8e052c69ea8a41446f56b3ad8ee7c25` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year-daily.csv` | `7c7e2d4b68e088f4f8a78487ae5236262fd2083fed7940a110cfb42824f84fcc` | Original 365-day synthetic coupling output generated by the reviewed example; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year-poster.png` | `d4973067414f5b32fc406491fd92459802a0ae0ff5b7a9a60b858a6bf0967b22` | Original poster rendered from the validated yearly coupling run; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year.mp4` | `5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year-run.toml` | `b1c1864d8464e779ac3a4ea0893fbc762faf7e7fcc3176f00a90957d99cd1092` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
+
+The static-export gate rejects a missing, unregistered, unhashed, path-escaping,
+or license-incomplete documentation asset. Adding an asset therefore requires a
+reviewable `docs/assets.toml` entry rather than an unrecorded file copy.
+
 - [x] `Project.toml` and `CITATION.cff` agree on AMAPSim 0.1.0, while
   `CITATION.cff` and `LICENSE` agree on MIT licensing;
 - [x] the selected direct and weak runtime dependencies use MIT-compatible
@@ -205,15 +257,23 @@ pull request and link it from the candidate evidence table.
   MIT repository redistribution metadata;
 - [x] Bonito, Makie, CLI, benchmark, and reference-harness dependencies remain
   outside the core dependency graph;
-- [ ] audit every new documentation asset and any future authentic fixture for
-  ownership, license, and redistribution permission;
+- [x] audit every current documentation asset for provenance, license, and
+  redistribution permission, and require the same fields for every future
+  asset through the hashed ledger and static-export gate;
+- [ ] audit any future authentic fixture for ownership, license, storage, and
+  redistribution permission before promotion;
 - [ ] update the changelog date and release comparison link;
-- [ ] verify repository URLs, DOI metadata, authors, and the original AMAPSim
-  article in `CITATION.cff`;
-- [ ] compare the release notes and CLI help with [Legacy command-line and
-  plugin boundaries](@ref legacy-boundaries), including unsupported dynamic
-  modules and output writers, deferred OPS output, same-seed RNG compatibility,
-  physical-time coupling, and known numerical differences;
+- [x] verify repository URLs, DOI metadata, authors, and the original AMAPSim
+  article in `CITATION.cff`: the local `origin` is
+  `https://github.com/VEZY/AMAPSim.jl.git`, and the publisher and PubMed records
+  confirm the seven authors, *Annals of Botany* 101(8), 1125–1138 (2008), and
+  DOI `10.1093/aob/mcm194`;
+- [x] compare the release notes and CLI help with [Legacy command-line and
+  plugin boundaries](@ref legacy-boundaries): the tested help names only MTG
+  and standalone embedded OPF 2.0, rejects physical-time interpretations, and
+  states that linked OPS, legacy output modules, and compiled plugins are not
+  supported; the CLI guide and unreleased notes separately record same-seed RNG
+  and known numerical boundaries;
 - [ ] create the tag only after all earlier gates are checked;
 - [ ] verify registration, TagBot, release notes, and documentation deployment
   from their resulting URLs.

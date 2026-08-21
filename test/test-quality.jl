@@ -1,5 +1,7 @@
 @testitem "Package quality checks" begin
+    using AMAPSim.Modeling
     using Aqua
+    using SHA
     using TOML
 
     Aqua.test_all(
@@ -25,6 +27,18 @@
         r"(?m)^repository-code:\s+https://github\.com/VEZY/AMAPSim\.jl\s*$",
         citation,
     )
+    @test occursin(r"(?m)^url:\s+https://github\.com/VEZY/AMAPSim\.jl\s*$", citation)
+    @test occursin(r"(?m)^\s+doi:\s+10\.1093/aob/mcm194\s*$", citation)
+    @test occursin(r"(?m)^\s+journal:\s+Annals of Botany\s*$", citation)
+    @test occursin(r"(?m)^\s+year:\s+2008\s*$", citation)
+    @test occursin(r"(?m)^\s+volume:\s+101\s*$", citation)
+    @test occursin(r"(?m)^\s+issue:\s+8\s*$", citation)
+    @test occursin(r"(?m)^\s+start:\s+1125\s*$", citation)
+    @test occursin(r"(?m)^\s+end:\s+1138\s*$", citation)
+    @test all(
+        name -> occursin("family-names: $name", citation),
+        ("Barczi", "Rey", "Caraglio", "de Reffye", "Barthélémy", "Dong", "Fourcaud"),
+    )
     @test !occursin("cff-initializer", lowercase(citation))
 
     benchmark_project = TOML.parsefile(
@@ -35,10 +49,33 @@
     docs_preferences = TOML.parsefile(
         joinpath(pkgdir(AMAPSim), "docs", "LocalPreferences.toml"),
     )
+    docs_assets = TOML.parsefile(joinpath(pkgdir(AMAPSim), "docs", "assets.toml"))
+    @test docs_assets["schema_version"] == 1
+    @test length(docs_assets["assets"]) == 9
+    documentation_asset = only(filter(
+        asset -> asset["path"] == "src/assets/amapsim-architecture.svg",
+        docs_assets["assets"],
+    ))
+    @test documentation_asset["path"] == "src/assets/amapsim-architecture.svg"
+    @test documentation_asset["license"] == "MIT"
+    @test documentation_asset["media_type"] == "image/svg+xml"
+    for asset in docs_assets["assets"]
+        documentation_asset_path = joinpath(
+            pkgdir(AMAPSim),
+            "docs",
+            asset["path"],
+        )
+        @test isfile(documentation_asset_path)
+        @test bytes2hex(sha256(read(documentation_asset_path))) == asset["sha256"]
+        @test !isempty(asset["license"])
+        @test !isempty(asset["media_type"])
+        @test !isempty(asset["provenance"])
+        @test !isempty(asset["redistribution"])
+    end
     @test "benchmark" in project["workspace"]["projects"]
     @test benchmark_project["deps"]["AMAPSim"] == project["uuid"]
     @test haskey(benchmark_project["deps"], "BenchmarkTools")
-    @test benchmark_project["sources"]["AMAPSim"]["path"] == ".."
+    @test benchmark_project["sources"]["AMAPSim"]["path"] == "."
 
     @test app_project["deps"]["AMAPSim"] == project["uuid"]
     @test haskey(app_project["deps"], "ArgParse")
@@ -56,4 +93,42 @@
     @test !haskey(project["deps"], "WGLMakie")
     @test !haskey(get(project, "weakdeps", Dict{String,Any}()), "Bonito")
     @test !haskey(get(project, "weakdeps", Dict{String,Any}()), "WGLMakie")
+
+    expected_user_api = Set((
+        :AMAPSimParameters,
+        :AMAPSimTopology,
+        :ArchitectureCoordinator,
+        :ArchitectureDevelopment,
+        :GeneratedPlant,
+        :LegacyParameterError,
+        :Modeling,
+        :add_initial_plant!,
+        :advance_by!,
+        :advance_to!,
+        :build_geometry!,
+        :build_initial_topology,
+        :build_model,
+        :event_table,
+        :generate_plant,
+        :geometry_table,
+        :read_parameters,
+        :read_plant,
+        :run_manifest,
+        :snapshot_table,
+        :summary_table,
+        :visualize,
+        :write_parameters,
+        :write_plant,
+        :write_run_manifest,
+    ))
+    exported_user_api = Set(filter(!=(:AMAPSim), names(AMAPSim)))
+    exported_modeling_api = Set(filter(!=(:Modeling), names(AMAPSim.Modeling)))
+
+    @test exported_user_api == expected_user_api
+    @test length(exported_modeling_api) == 126
+    @test isempty(intersect(exported_user_api, exported_modeling_api))
+    @test all(exported_modeling_api) do name
+        isdefined(AMAPSim, name) &&
+            getfield(AMAPSim.Modeling, name) === getfield(AMAPSim, name)
+    end
 end

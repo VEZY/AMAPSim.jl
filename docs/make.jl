@@ -66,8 +66,13 @@ const home = (
 const pages = [
     "Home" => "index.md",
     "Getting started" => "10-getting-started.md",
-    "Model and concepts" => [
-        "Botanical concepts" => "20-botanical-concepts.md",
+    "Botanical foundations" => [
+        "Reading a plant" => "20-botanical-concepts.md",
+        "Growth and branching" => "25-growth-and-branching.md",
+        "Architecture through ontogeny" => "30-architecture-and-ontogeny.md",
+        "Botany in AMAPSim" => "35-botany-in-amapsim.md",
+    ],
+    "Model and parameters" => [
         "Parameters and legacy files" => "40-parameters.md",
         "Parameterization workflow" => "42-parameterization-workflow.md",
         "Parameter units" => "43-parameter-units.md",
@@ -85,6 +90,7 @@ const pages = [
     "Architecture and workflows" => [
         "Architecture topology" => "50-topology.md",
         "PlantSimEngine model" => "55-architecture-model.md",
+        "Yearly growth and daily light" => "58-yearly-light-coupling.md",
         "Plant input and output" => "60-input-output.md",
         "Command-line application" => "62-command-line.md",
         "Interactive visualization" => "65-interactive-visualization.md",
@@ -103,6 +109,7 @@ const pages = [
 
 makedocs(;
     modules = [AMAPSim],
+    checkdocs = :exports,
     authors = "Rémi Vezy <VEZY@users.noreply.github.com>",
     repo = "https://github.com/VEZY/AMAPSim.jl/blob/{commit}{path}#{line}",
     sitename = "AMAPSim.jl",

@@ -1,4 +1,5 @@
 @testmodule CoupledFixtureModel begin
+    using AMAPSim.Modeling
     using AMAPSim
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -79,6 +80,7 @@
 end
 
 @testmodule ReferenceFixtureSupport begin
+    using AMAPSim.Modeling
     using AMAPSim
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -541,6 +543,7 @@ end
 end
 
 @testitem "Reference fixture index pins self-contained immutable bundles" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     using TOML
 
     index_path = joinpath(ReferenceFixtureSupport.FIXTURE_ROOT, "index.toml")
@@ -586,6 +589,7 @@ end
 end
 
 @testitem "Synthetic unbranched fixture preserves exact trace and topology" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_unbranched_stage1",
     )
@@ -596,6 +600,7 @@ end
 end
 
 @testitem "Synthetic immediate fixture preserves exact whorl trace and topology" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_immediate_stage1",
     )
@@ -606,6 +611,7 @@ end
 end
 
 @testitem "Synthetic delayed fixture branches only at growth-unit completion" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_delayed_stage1",
     )
@@ -616,6 +622,7 @@ end
 end
 
 @testitem "Synthetic cycle-delayed fixture branches at an internal cycle boundary" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_cycle_delayed_stage1",
     )
@@ -629,6 +636,7 @@ end
 end
 
 @testitem "Synthetic traumatic fixture branches in a fatal parent event" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_traumatic_stage1",
     )
@@ -645,6 +653,7 @@ end
 end
 
 @testitem "Synthetic dormancy fixture delays and resumes apical growth" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_dormancy_stage3",
     )
@@ -658,6 +667,7 @@ end
 end
 
 @testitem "Synthetic semi-Markov fixture pins the selected branching model" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_immediate_semimarkov_stage1",
     )
@@ -670,6 +680,7 @@ end
 end
 
 @testitem "Synthetic progressive-pruning fixture removes growth units then the axis" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_progressive_pruning_stage5",
     )
@@ -688,6 +699,7 @@ end
 end
 
 @testitem "Synthetic failed-test fixture retains the site without an internode" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_failed_test_stage1",
     )
@@ -703,6 +715,7 @@ end
 end
 
 @testitem "Synthetic mortality fixture prunes the dead axis at the same time" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_death_total_pruning_stage1",
     )
@@ -721,6 +734,7 @@ end
 end
 
 @testitem "Synthetic two-plant fixture preserves independent streams and results" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_independent_multi_plant_fixture(
         "synthetic_independent_two_plant_stage1",
     )
@@ -735,6 +749,7 @@ end
     ReferenceFixtureSupport,
     CoupledFixtureModel,
 ] begin
+    using AMAPSim.Modeling
     modifier = CoupledFixtureModel.SyntheticCrossPlantModifier(1, 2, 0.75)
     result = ReferenceFixtureSupport.assert_coupled_multi_plant_fixture(
         "synthetic_coupled_two_plant_stage1",

@@ -1,4 +1,5 @@
 @testitem "Run manifests preserve deterministic model and output provenance" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using PlantSimEngine
     using SHA
     using TOML
@@ -196,6 +197,7 @@
 end
 
 @testitem "Run manifests stratify legacy-visible structure by global branch order" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using PlantSimEngine
 
     parameters = BotanicalArchitectureFixtures.parameters(

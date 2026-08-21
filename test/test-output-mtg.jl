@@ -1,4 +1,5 @@
 @testitem "High-level MTG plant output is atomic and round-trippable" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
 
     topology = build_initial_topology(internode_length=0.2, internode_width=0.02)
@@ -22,6 +23,7 @@
 end
 
 @testitem "High-level plant output rejects unsupported or ambiguous formats" begin
+    using AMAPSim.Modeling
     topology = build_initial_topology()
     mktempdir() do directory
         @test_throws ArgumentError write_plant(
@@ -41,6 +43,7 @@ end
 end
 
 @testitem "High-level OPF output embeds centimetre geometry and round-trips" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantGeom
 

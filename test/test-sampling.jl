@@ -1,4 +1,5 @@
 @testitem "Standard sampling validates and preserves deterministic RNG branches" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -38,6 +39,7 @@
 end
 
 @testitem "Standard sampling has the expected distribution properties" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     sample_count = 20_000

@@ -52,6 +52,13 @@ Legacy `.fpa` coordinates are one-based and are converted with the same
 truncate-then-subtract behavior as the reference C++ reader. The normalized
 Julia positions and physiological ages are zero-based.
 
+Programmatic construction and positional compatibility helpers belong to the
+model-implementer namespace:
+
+```julia
+using AMAPSim.Modeling
+```
+
 `PreviousStep` returns the value at an exact knot and the preceding value
 between knots. `LinearInterpolation` interpolates between irregularly spaced
 knots. Both modes clamp below the first and above the last knot. A

@@ -1,4 +1,5 @@
 @testitem "Snapshot tables flatten deterministic multi-plant MTG rows" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using Tables
 
@@ -56,6 +57,7 @@
 end
 
 @testitem "Plant summaries report fixed structural and state metrics" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph: node_id, prune!
     using Tables
 
@@ -130,6 +132,7 @@ end
 end
 
 @testitem "Snapshot geometry inclusion is explicit" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph: node_id
     using PlantGeom
 
@@ -155,6 +158,7 @@ end
 end
 
 @testitem "Geometry tables expose deterministic coordinates without objects" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph: node_id
     using Tables
 

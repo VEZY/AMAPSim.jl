@@ -5,12 +5,14 @@ AMAPSim. The ordinary uncoupled path runs once per `Plant` object and owns no
 mutable simulation state. Each plant status instead contains:
 
 - a required `development_increment`;
-- its own typed [`BudEventQueue`](@ref);
+- its own typed [`BudEventQueue`](@ref AMAPSim.BudEventQueue);
 - the current internal `development_time`;
 - processed-event counters.
 
 When a parameter set is supplied, the status also owns an independent random
-stream, a registry of [`ApicalBudState`](@ref) values, and an event trace. No
+stream, a registry of
+[`ApicalBudState`](@ref AMAPSim.ApicalBudState) values, and an event
+trace. No
 mutable botanical state is stored in the model object itself.
 
 The increment is required because it explicitly advances AMAPSim's legacy
@@ -19,6 +21,7 @@ select a calendar or thermal duration:
 
 ```@example architecture-model
 using AMAPSim
+using AMAPSim.Modeling: topology_signature
 
 topology = build_initial_topology()
 model = build_model(topology; development_increment=0.25)

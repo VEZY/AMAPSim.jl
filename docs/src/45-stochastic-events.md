@@ -1,5 +1,9 @@
 # [Sampling and bud events](@id stochastic-events)
 
+```@meta
+CurrentModule = AMAPSim
+```
+
 AMAPSim keeps stochastic choices and event scheduling explicit. Botanical
 kernels receive a random-number generator, while every plant will own its own
 generator and event queue at the orchestration layer.
@@ -13,6 +17,7 @@ advancing the random stream.
 
 ```@example stochastic
 using AMAPSim
+using AMAPSim.Modeling
 using Random
 
 rng = Xoshiro(42)

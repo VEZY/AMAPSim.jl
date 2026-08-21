@@ -1,5 +1,9 @@
 # [Apical development kernels](@id development-kernels)
 
+```@meta
+CurrentModule = AMAPSim
+```
+
 The first botanical kernels expose the legacy growth-unit timing,
 polycyclism, shifted-count, and vigor-transition equations as small functions.
 They are independent from PlantSimEngine orchestration, so their botanical
@@ -18,6 +22,7 @@ number of tests to an integer and divides the duration evenly between them.
 
 ```@example development-kernels
 using AMAPSim
+using AMAPSim.Modeling
 
 constant_curve(value) = ParameterCurve([0.0], [value])
 

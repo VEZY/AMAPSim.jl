@@ -1,4 +1,5 @@
 @testitem "Initial AMAPSim topology fixes symbols, scales, links, and IDs" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
 
     topology = build_initial_topology(
@@ -40,6 +41,7 @@
 end
 
 @testitem "Several initial plants share one scene and monotonic IDs" begin
+    using AMAPSim.Modeling
     first_plant = build_initial_topology(plant_index=1)
     second_plant = add_initial_plant!(
         first_plant.scene;
@@ -56,6 +58,7 @@ end
 end
 
 @testitem "Initial AMAPSim topology round-trips through MTG" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
 
     topology = build_initial_topology(internode_length=0.2, internode_width=0.02)
@@ -77,6 +80,7 @@ end
 end
 
 @testitem "Initial AMAPSim topology rejects invalid construction inputs" begin
+    using AMAPSim.Modeling
     @test_throws DomainError build_initial_topology(plant_index=0)
     @test_throws DomainError build_initial_topology(stage=-1)
     @test_throws DomainError build_initial_topology(physiological_age=0)
@@ -88,6 +92,7 @@ end
 
 
 @testitem "Parameter-aware topology construction uses initialization values" begin
+    using AMAPSim.Modeling
     initialization = PlantInitialization(10, 3, 0.2, 0.25, 0, 0.04)
     source = ParameterSource("", "", :programmatic, 2, "Synthetic")
     axis = AxisParameters(

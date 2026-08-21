@@ -1,4 +1,5 @@
 @testitem "Immediate Markov branching preserves state probabilities" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -72,6 +73,7 @@
 end
 
 @testitem "Immediate semi-Markov branching tracks and caps residence" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -158,6 +160,7 @@ end
 end
 
 @testitem "Delayed Markov branching preserves three-state transition rows" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -284,6 +287,7 @@ end
 end
 
 @testitem "Cycle-delayed Markov branching uses its dedicated surfaces" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -345,6 +349,7 @@ end
 end
 
 @testitem "Traumatic Markov branching uses its dedicated surfaces" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -406,6 +411,7 @@ end
 end
 
 @testitem "Traumatic semi-Markov branching preserves the source stock behavior" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -481,6 +487,7 @@ end
 end
 
 @testitem "Cycle-delayed branch initialization uses its dedicated vigor law" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     curve(value) = ParameterCurve([0.0], [value])
@@ -545,6 +552,7 @@ end
 end
 
 @testitem "Traumatic branch initialization uses its dedicated vigor law" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     curve(value) = ParameterCurve([0.0], [value])
@@ -617,6 +625,7 @@ end
 end
 
 @testitem "Reiteration classification uses child vigor and parent order" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     topology(maximum) = ParameterGroup((;
         maximum_reiteration_order=curve(maximum),
@@ -631,6 +640,7 @@ end
 end
 
 @testitem "Delayed branch initialization preserves type-specific vigor laws" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     curve(value) = ParameterCurve([0.0], [value])
@@ -726,6 +736,7 @@ end
 end
 
 @testitem "Delayed semi-Markov branching tracks three-state residence" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -815,6 +826,7 @@ end
 end
 
 @testitem "Immediate production windows retain legacy position offsets" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     global_parameters(direction) = ParameterGroup((;
         delayed_branch_counting_direction=curve(direction),
@@ -839,6 +851,7 @@ end
 end
 
 @testitem "Immediate branching state resets on the configured topology unit" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     topology(unit) = ParameterGroup((; topology_counting_unit=curve(unit)))
 
@@ -880,6 +893,7 @@ end
 end
 
 @testitem "Floating apical windows expire only current-scope branches" begin
+    using AMAPSim.Modeling
     @test !is_outside_apical_production_window(3, 3, 2, 1)
     @test is_outside_apical_production_window(3, 3, 1, 1)
     @test !is_outside_apical_production_window(6, 2, 3, 1)
@@ -891,6 +905,7 @@ end
 end
 
 @testitem "Axillary whorls retain independently sampled slot identities" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -921,6 +936,7 @@ end
 end
 
 @testitem "Immediate child initialization preserves signed vigor jumps" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 

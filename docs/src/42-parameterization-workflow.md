@@ -42,10 +42,12 @@ Use named groups during analysis:
 
 Each lateral production retains its `name`, global parameters, branching-model
 selection, and two production `zones`. Use
-[`parameter_by_legacy_index`](@ref) only when tracing a result back to the C++
+[`parameter_by_legacy_index`](@ref AMAPSim.parameter_by_legacy_index)
+only when tracing a result back to the C++
 reader, an old parameter document, or a precise source record.
 
-Every retained curve and surface includes [`ParameterProvenance`](@ref): source
+Every retained curve and surface includes
+[`ParameterProvenance`](@ref AMAPSim.ParameterProvenance): source
 file, line, legacy index and name, scientific unit when known, conversion, and
 raw line. Preserve that information in diagnostics instead of reporting only a
 floating-point value. Review [Units and numerical conventions](@ref
@@ -59,6 +61,7 @@ The same public curve API can be used for a small reproducible diagnostic:
 
 ```@example parameterization-workflow
 using AMAPSim
+using AMAPSim.Modeling
 
 rhythm = ParameterCurve(
     [0, 2, 4],
@@ -94,11 +97,11 @@ state, residence stock, reset positions, draw order, and event priority are
 part of the legacy compatibility contract. A generic Markov-chain dependency
 would not remove that model-specific logic.
 
-Use the exported pure sampling and transition functions to test boundary cases
-before a whole-plant run. Pass an explicit RNG or seed, and keep the seed with
-the parameter-file hash. Do not calibrate against one lucky realization. Use
-replicated ensembles for stochastic criteria and reserve independent plants or
-conditions for validation.
+Use the pure sampling and transition functions in [`AMAPSim.Modeling`](@ref)
+to test boundary cases before a whole-plant run. Pass an explicit RNG or seed,
+and keep the seed with the parameter-file hash. Do not calibrate against one
+lucky realization. Use replicated ensembles for stochastic criteria and
+reserve independent plants or conditions for validation.
 
 ## Round-trip and review a revision
 

@@ -1,4 +1,5 @@
 @testitem "Growth-unit timing preserves the legacy equations" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     growth = ParameterGroup((;
         local_growth_rhythm=curve(2.0),
@@ -30,6 +31,7 @@
 end
 
 @testitem "Ended-axis geometry horizon follows the legacy output clock" begin
+    using AMAPSim.Modeling
     @test projected_axis_test_count(7, 3, 4.0, 4.0, 1.0) == 7
     @test projected_axis_test_count(7, 3, 4.0, 4.5, 1.0) == 10
     @test projected_axis_test_count(7, 3, 4.0, 6.0, 1.0) == 13
@@ -51,6 +53,7 @@ end
 end
 
 @testitem "Polycyclism follows the two-state legacy automaton" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -107,6 +110,7 @@ end
 end
 
 @testitem "Shifted counts preserve binodec standard-sampling semantics" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -131,6 +135,7 @@ end
 end
 
 @testitem "Cycle initialization preserves legacy preformation and neoformation" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -264,6 +269,7 @@ end
 end
 
 @testitem "Vigor differentiation advances residence and signed jumps" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -348,6 +354,7 @@ end
 
 
 @testitem "Neoformed tests preserve entry and resampled stopping laws" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -399,6 +406,7 @@ end
 
 
 @testitem "Initial dormancy preserves the active legacy law branches" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -505,6 +513,7 @@ end
 end
 
 @testitem "Cycle-tail mortality fills tests after the first death" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -560,6 +569,7 @@ end
 end
 
 @testitem "Progressive pruning uses the coefficient fractional part" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -599,6 +609,7 @@ end
 
 
 @testitem "Mortality position and survival preserve topology counting modes" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 

@@ -1,4 +1,5 @@
 @testmodule ArchitectureModelFixtures begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantGeom
     using PlantSimEngine
@@ -96,6 +97,7 @@
 end
 
 @testmodule BotanicalArchitectureFixtures begin
+    using AMAPSim.Modeling
     using AMAPSim
 
     parameter_value(spec, overrides) = get(overrides, spec.name, 0.5)
@@ -406,6 +408,7 @@ end
 end
 
 @testitem "ArchitectureDevelopment has an explicit direct model contract" begin
+    using AMAPSim.Modeling
     using PlantSimEngine
 
     model = ArchitectureDevelopment{Float32}()
@@ -437,6 +440,7 @@ end
 end
 
 @testitem "build_model composes required increments and diagnostics" setup=[ArchitectureModelFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -475,6 +479,7 @@ end
 end
 
 @testitem "build_model keeps several plant queues and increments independent" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -508,6 +513,7 @@ end
 end
 
 @testitem "ArchitectureCoordinator merges private queues chronologically" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -570,6 +576,7 @@ end
 end
 
 @testitem "ArchitectureCoordinator hard-calls observers after every event" setup=[ArchitectureModelFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -650,6 +657,7 @@ end
 end
 
 @testitem "ArchitectureCoordinator can follow a same-step increment producer" setup=[ArchitectureModelFixtures] begin
+    using AMAPSim.Modeling
     using PlantSimEngine
 
     topology = build_initial_topology()
@@ -675,6 +683,7 @@ end
 end
 
 @testitem "MTG lifecycle additions join later applications" setup=[ArchitectureModelFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -715,6 +724,7 @@ end
 end
 
 @testitem "ArchitectureDevelopment rejects unsupported events transactionally" begin
+    using AMAPSim.Modeling
     using PlantSimEngine
 
     queue = BudEventQueue{Float64}()
@@ -738,6 +748,7 @@ end
 end
 
 @testitem "Apical events grow a deterministic unbranched MTG" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -793,6 +804,7 @@ end
 end
 
 @testitem "Initial growth-unit dormancy delays live apical growth" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -862,6 +874,7 @@ end
 end
 
 @testitem "Initial test dormancy uses aggregate and aging schedules" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -919,6 +932,7 @@ end
 end
 
 @testitem "Fatal initial dormancy ends an unsprouted axis" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -954,6 +968,7 @@ end
 end
 
 @testitem "Early cycle completion preserves the growth-unit time horizon" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using PlantSimEngine
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -979,6 +994,7 @@ end
 end
 
 @testitem "Immediate Markov branching creates and schedules a whorl" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1061,6 +1077,7 @@ end
 end
 
 @testitem "Live internode dimensions mature through PlantGeom attributes" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1110,6 +1127,7 @@ end
 end
 
 @testitem "Maximum reiteration order inhibits a qualifying immediate whorl" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1147,6 +1165,7 @@ end
 end
 
 @testitem "Immediate semi-Markov branching retains positional residence" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1192,6 +1211,7 @@ end
 end
 
 @testitem "Immediate Markov state resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1232,6 +1252,7 @@ end
 end
 
 @testitem "Immediate Markov state resets when initial probability changes" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1289,6 +1310,7 @@ end
 end
 
 @testitem "Immediate semi-Markov residence resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1322,6 +1344,7 @@ end
 end
 
 @testitem "Live insertion angle matures as the bearer extends" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1369,6 +1392,7 @@ end
 end
 
 @testitem "Live sympodial boundaries retain topology mode and maturing angle" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1459,6 +1483,7 @@ end
 end
 
 @testitem "PlantGeom bridge reconstructs branched axes without compounding insertion" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
     using PlantGeom
@@ -1542,6 +1567,7 @@ end
 end
 
 @testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1611,6 +1637,7 @@ end
 end
 
 @testitem "Delayed Markov branching scans a completed growth unit" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1683,6 +1710,7 @@ end
 end
 
 @testitem "Delayed branches start at the theoretical growth-unit end" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1735,6 +1763,7 @@ end
 end
 
 @testitem "Lateral productions keep independent site occupancy" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1819,6 +1848,7 @@ end
 end
 
 @testitem "Delayed semi-Markov residence spans a completed growth-unit scan" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1877,6 +1907,7 @@ end
 end
 
 @testitem "Cycle-delayed branches materialize at an internal cycle boundary" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1939,6 +1970,7 @@ end
 end
 
 @testitem "Cycle-delayed semi-Markov flag preserves the inactive source path" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1979,6 +2011,7 @@ end
 end
 
 @testitem "Traumatic Markov branches use the previous event time" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2041,6 +2074,7 @@ end
 end
 
 @testitem "Traumatic semi-Markov branches preserve the source death scan" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2095,6 +2129,7 @@ end
 end
 
 @testitem "Apical mortality ends the current axis without rescheduling" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2134,6 +2169,7 @@ end
 end
 
 @testitem "Cycle-end mortality fills unrealized test sites" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2174,6 +2210,7 @@ end
 end
 
 @testitem "A bud may die in the cycle-end mortality tail" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2212,6 +2249,7 @@ end
 end
 
 @testitem "Neoformed apical events create the second cycle zone" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2242,6 +2280,7 @@ end
 end
 
 @testitem "Neoformed entry may end without a test site" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2278,6 +2317,7 @@ end
 end
 
 @testitem "Coordinated botanical growth keeps plant state private" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2317,6 +2357,7 @@ end
 end
 
 @testitem "Event tables retain deterministic multi-plant identity" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
     using Tables
@@ -2346,6 +2387,7 @@ end
 end
 
 @testitem "Apical growth ends at the configured growth-unit limit" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2374,6 +2416,7 @@ end
 end
 
 @testitem "Total pruning removes an ended axis and cancels descendant events" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2427,6 +2470,7 @@ end
 end
 
 @testitem "Progressive pruning removes terminal growth units before the axis" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -2473,6 +2517,7 @@ end
 end
 
 @testitem "Invalid preformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using Random: rand
     using PlantSimEngine
 

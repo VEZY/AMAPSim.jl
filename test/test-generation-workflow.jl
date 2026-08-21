@@ -1,4 +1,5 @@
 @testitem "Public advancement validates and reaches exact horizons" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -47,6 +48,7 @@
 end
 
 @testitem "Public advancement validates every plant before mutation" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -78,6 +80,7 @@ end
 @testitem "Stage generation exposes reproducible ordinary runtime state" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -131,6 +134,7 @@ end
 @testitem "Generated plants delegate parameter, geometry, and output workflows" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantGeom
 
@@ -182,6 +186,7 @@ end
 @testitem "Generated plants keep mode-8 light direction explicit" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
 
     parameters = BotanicalArchitectureFixtures.parameters(

@@ -6,6 +6,11 @@ on:
       - main
     paths:
       - ".github/workflows/Docs.yml"
+      - ".github/workflows/ReusableBenchmarkTest.yml"
+      - ".github/workflows/ReusableCLITest.yml"
+      - ".github/workflows/ReusableExtensionTest.yml"
+      - ".github/workflows/ReusableReferenceHarnessTest.yml"
+      - ".github/workflows/ReusableTest.yml"
       - "dev/**"
       - "docs/**"
       - "src/**"
@@ -16,6 +21,11 @@ on:
       - main
     paths:
       - ".github/workflows/Docs.yml"
+      - ".github/workflows/ReusableBenchmarkTest.yml"
+      - ".github/workflows/ReusableCLITest.yml"
+      - ".github/workflows/ReusableExtensionTest.yml"
+      - ".github/workflows/ReusableReferenceHarnessTest.yml"
+      - ".github/workflows/ReusableTest.yml"
       - "dev/**"
       - "docs/**"
       - "src/**"
@@ -46,6 +56,8 @@ jobs:
         run: julia --project=. dev/setup.jl --clone-missing --core-only --docs
       - name: Instantiate documentation environment
         run: julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+      - name: Record resolved documentation environment
+        run: julia --project=docs dev/record_environment.jl "${{ runner.temp }}/amapsim-docs-environment.txt"
       - name: Run doctest
         run: |
           julia --project=docs -e '
@@ -62,3 +74,10 @@ jobs:
           GKSwstype: "100" # https://discourse.julialang.org/t/generation-of-documentation-fails-qt-qpa-xcb-could-not-connect-to-display/60988
       - name: Verify static documentation export
         run: julia --project=docs docs/check_static_export.jl
+      - name: Archive documentation environment evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-evidence-julia-1.11-${{ runner.os }}-${{ runner.arch }}
+          path: ${{ runner.temp }}/amapsim-docs-environment.txt
+          if-no-files-found: error

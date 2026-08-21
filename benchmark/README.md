@@ -1,7 +1,19 @@
 # AMAPSim benchmarks
 
 This workspace measures performance without adding BenchmarkTools to the
-AMAPSim package. Run it through a Kaimon session connected to `benchmark/`.
+AMAPSim package. Provision its exact local dependency graph once from the
+package root, then run it through a Kaimon session connected to `benchmark/`:
+
+```sh
+julia --project=. dev/setup.jl --core-only --benchmark
+```
+
+The repository declares `benchmark/` as a Julia workspace project, so it uses
+the root workspace manifest. Its `[sources]` paths are therefore relative to
+the package root rather than to `benchmark/Project.toml`. Re-run the setup
+command after changing sibling checkouts; starting the benchmark project
+without provisioning can otherwise reuse a stale ancestor manifest.
+
 The suite always covers the event queue and minimal topology construction.
 Pass one or more version-2 `.fpa` paths to add parameter parsing, model
 construction, architecture execution, geometry reconstruction, and output
@@ -32,6 +44,15 @@ parameter-hash metadata alongside median runtime, allocated bytes, allocation
 counts, and deterministic node and processed-event counts for each applicable
 workload. It is a machine-specific baseline, not a scientific regression
 fixture.
+
+## Continuous-integration smoke evidence
+
+`ReusableBenchmarkTest.yml` provisions the benchmark graph, records the full
+resolved environment, runs only the deterministic event-queue and minimal-
+topology cases, validates the report schema and provenance, and archives both
+files. This proves that the benchmark harness is runnable from a clean
+checkout. The smoke report is neither an approved baseline nor a performance
+gate: CI applies no timing, allocation, or memory threshold.
 
 ## Compare a candidate with a reviewed budget
 

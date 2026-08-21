@@ -63,7 +63,7 @@ julia --project=docs docs/check_static_export.jl
 `--docs` uses `Pkg.develop` to put the exact recorded PlantSimEngine,
 PlantMeteo `main`, PlantGeom, and MultiScaleTreeGraph revisions into the docs
 environment. The clean 2026-08-06 compatibility spike resolved Bonito 5.1.1,
-Documenter 1.17.0, and HTTP 2.6.2, loaded AMAPSim with those local siblings,
+Documenter 1.17.0, and HTTP 2.6.3, loaded AMAPSim with those local siblings,
 and completed a minimal `Bonito.DocumenterBonito()` build. Bonito 5.1.1's
 optional PrecompileTools workload still reads HTTP's removed `serve_task`
 field, so the tracked docs preferences disable the Bonito and WGLMakie
@@ -105,6 +105,23 @@ and deterministic queue mutation made by a coordinator-owned after-event hard
 call. Package tests validate and read these files but never rewrite them.
 Follow `test/fixtures/README.md` when promoting a new synthetic or reviewed
 private reference case.
+
+Before proposing any fixture change, run:
+
+```sh
+julia --project=test test/fixture_integrity.jl check
+```
+
+The reusable core workflow takes a full fixture snapshot before the package
+suite, verifies it afterward, and uploads the snapshot with the resolved core
+environment for review. The command will not write a snapshot inside
+`test/fixtures/`, so generated evidence cannot silently become fixture input.
+The extension, CLI, documentation, and benchmark-smoke workflows use the same
+`dev/record_environment.jl` report format, while the offline Python workflow
+archives equivalent interpreter metadata. The benchmark artifact proves that
+the harness ran against its recorded graph; it is not an approved baseline or
+budget. Keep these artifacts alongside the workflow URLs when assembling a
+release-candidate evidence table.
 
 ## Change discipline
 

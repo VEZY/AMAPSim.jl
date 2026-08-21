@@ -1,6 +1,7 @@
 module AMAPSimBenchmarks
 
 using AMAPSim
+using AMAPSim.Modeling
 using BenchmarkTools
 import PlantGeom
 import PlantSimEngine

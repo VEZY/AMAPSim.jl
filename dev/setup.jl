@@ -4,9 +4,16 @@ using TOML
 const PACKAGE_ROOT = normpath(joinpath(@__DIR__, ".."))
 const DOCS_ROOT = joinpath(PACKAGE_ROOT, "docs")
 const APP_ROOT = joinpath(PACKAGE_ROOT, "app")
+const BENCHMARK_ROOT = joinpath(PACKAGE_ROOT, "benchmark")
 const SNAPSHOT_PATH = joinpath(@__DIR__, "dependencies.toml")
 const DEFAULT_DEV_ROOT = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const SETUP_FLAGS = Set(("--app", "--clone-missing", "--core-only", "--docs"))
+const SETUP_FLAGS = Set((
+    "--app",
+    "--benchmark",
+    "--clone-missing",
+    "--core-only",
+    "--docs",
+))
 
 function _readchomp_command(command::Cmd)
     path, io = mktemp()
@@ -121,6 +128,10 @@ function main(args=ARGS)
 
     if "--app" in args
         develop_environment(APP_ROOT, ["AMAPSim" => PACKAGE_ROOT; core])
+    end
+
+    if "--benchmark" in args
+        develop_environment(BENCHMARK_ROOT, ["AMAPSim" => PACKAGE_ROOT])
     end
 
     if "--core-only" ∉ args

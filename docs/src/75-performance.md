@@ -13,6 +13,17 @@ become a dependency of AMAPSim itself. The benchmark suite always measures:
 - scheduling and draining a deterministic event queue;
 - construction of the minimal AMAPSim topology.
 
+Provision the benchmark graph from the package root before opening its Kaimon
+session:
+
+```sh
+julia --project=. dev/setup.jl --core-only --benchmark
+```
+
+The benchmark project shares the root workspace manifest. Its local source
+paths are consequently resolved from the package root, and the setup command
+refreshes those pins after a sibling checkout changes.
+
 Supplying one or more version-2 `.fpa` files adds separate measurements for
 parameter parsing, parameter-aware model construction, a single-plant run, a
 coordinated multi-plant run, geometry reconstruction, and snapshot and summary
@@ -29,6 +40,15 @@ AMAPSimBenchmarks.main([
 Start or connect the Julia process through Kaimon with the `benchmark/`
 project active. See `benchmark/README.md` for the environment variables that
 set step, plant, event, sampling, and output limits.
+
+## Continuous-integration smoke
+
+The reusable benchmark workflow runs the deterministic queue and minimal-
+topology cases with small sampling limits, validates the schema-1 report, and
+archives it with the complete resolved benchmark environment. This is a clean-
+checkout harness check, not a performance acceptance test. It contains no
+runtime, allocation, or memory budget, and its report must not be promoted to a
+release baseline merely because the workflow is green.
 
 ## Reports and comparisons
 

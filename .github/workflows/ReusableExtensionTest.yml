@@ -36,7 +36,16 @@ jobs:
         run: julia --project=. dev/setup.jl --clone-missing --core-only
       - name: Instantiate extension test environment
         run: julia --project=test/extensions -e 'using Pkg; Pkg.instantiate()'
+      - name: Record resolved extension environment
+        run: julia --project=test/extensions dev/record_environment.jl "${{ runner.temp }}/amapsim-extension-environment.txt"
       - name: Run headless Makie extension tests
         run: julia --project=test/extensions test/extensions/runtests.jl
         env:
           GKSwstype: "100"
+      - name: Archive extension environment evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-evidence-julia-${{ inputs.version }}-${{ inputs.os }}-${{ inputs.arch }}
+          path: ${{ runner.temp }}/amapsim-extension-environment.txt
+          if-no-files-found: error

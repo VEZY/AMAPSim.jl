@@ -46,5 +46,12 @@ jobs:
       os: ubuntu-latest
       arch: x64
 
+  benchmark:
+    uses: ./.github/workflows/ReusableBenchmarkTest.yml
+    with:
+      version: "1"
+      os: ubuntu-latest
+      arch: x64
+
   reference-harness:
     uses: ./.github/workflows/ReusableReferenceHarnessTest.yml

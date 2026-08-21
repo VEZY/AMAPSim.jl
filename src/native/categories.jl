@@ -71,7 +71,9 @@ function Base.show(io::IO, category::AxisCategory)
 end
 
 function _validated_axis_categories(categories)
-    realized = Tuple(categories)
+    realized = categories isa AxisCategory ?
+               (categories,) :
+               categories isa Tuple ? categories : Tuple(categories)
     isempty(realized) && throw(ArgumentError(
         "a plant definition must contain at least one axis category",
     ))

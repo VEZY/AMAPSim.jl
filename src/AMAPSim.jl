@@ -44,6 +44,7 @@ include("development/kernels.jl")
 include("development/branching.jl")
 include("development/geometry.jl")
 include("topology/schema.jl")
+include("native/templates.jl")
 include("models/architecture_development.jl")
 include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
@@ -67,12 +68,17 @@ export AMAPSimParameters,
     Leaves,
     Modeling,
     Plant,
+    PlantInstance,
+    PlantTemplate,
+    SceneDefinition,
     advance_by!,
     advance_to!,
     add_initial_plant!,
     build_model,
     build_initial_topology,
     build_geometry!,
+    compile_plant_template,
+    compile_scene,
     event_table,
     geometry_table,
     generate_plant,

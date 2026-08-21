@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning].
   scale-dependent `PhysiologicalAge` MTG attribute as a checked legacy alias.
 - Named `Apply` declarations and ownership-aware botanical selectors that
   lower directly to PlantSimEngine `ModelSpec` targets.
+- Reusable native `PlantTemplate` and `PlantInstance` definitions plus
+  heterogeneous `SceneDefinition` compilation to one PlantSimEngine
+  `CompositeModel`, with fresh instance-local state, scoped overrides, and
+  lifecycle-aware category labels.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without

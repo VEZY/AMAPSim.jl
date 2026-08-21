@@ -80,6 +80,7 @@ const pages = [
         "Parameters and legacy files" => "40-parameters.md",
         "Parameterization workflow" => "42-parameterization-workflow.md",
         "Parameter units" => "43-parameter-units.md",
+        "Native TOML exchange" => "44-native-toml.md",
         "Sampling and bud events" => "45-stochastic-events.md",
         "Development kernels" => "47-development-kernels.md",
         "Branching kernels" => "48-branching-kernels.md",

@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning].
   growth-unit, position, branching, time, environment, and RNG context;
   emitted axes receive one stable category and derive consistent axis and
   meristem initial physiological ages from it.
+- A safe versioned model registry and deterministic native TOML scene format
+  for templates, categories, selectors, registered applications, parameters,
+  and instance overrides, with strict validation and no Julia source
+  evaluation while loading.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without

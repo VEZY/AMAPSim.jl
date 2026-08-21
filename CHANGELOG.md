@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- Native `AxisCategory` definitions with user-owned stable identifiers and a
+  required immutable initial physiological age, without built-in
+  trunk/primary/secondary semantics.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without

@@ -71,6 +71,7 @@ const pages = [
         "Growth and branching" => "25-growth-and-branching.md",
         "Architecture through ontogeny" => "30-architecture-and-ontogeny.md",
         "Botany in AMAPSim" => "35-botany-in-amapsim.md",
+        "Axis categories and physiological age" => "37-axis-categories.md",
     ],
     "Model and parameters" => [
         "Parameters and legacy files" => "40-parameters.md",

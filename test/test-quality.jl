@@ -99,6 +99,7 @@
         :AMAPSimTopology,
         :ArchitectureCoordinator,
         :ArchitectureDevelopment,
+        :AxisCategory,
         :GeneratedPlant,
         :LegacyParameterError,
         :Modeling,

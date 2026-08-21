@@ -35,6 +35,7 @@ include("parameters/types.jl")
 include("parameters/interpolation.jl")
 include("parameters/legacy_schema.jl")
 include("parameters/legacy_fpa.jl")
+include("native/categories.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
 include("development/kernels.jl")
@@ -54,6 +55,7 @@ export AMAPSimParameters,
     AMAPSimTopology,
     ArchitectureCoordinator,
     ArchitectureDevelopment,
+    AxisCategory,
     GeneratedPlant,
     LegacyParameterError,
     Modeling,

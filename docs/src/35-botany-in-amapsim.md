@@ -16,8 +16,8 @@ against the current AMAPSim.jl implementation.*
 | Botanical concept | AMAPSim representation | Important boundary |
 | --- | --- | --- |
 | Meristem and bud | A `Bud` MTG node plus an [`ApicalBudState`](@ref AMAPSim.ApicalBudState) and scheduled [`BudEvent`](@ref AMAPSim.BudEvent) values | The state summarizes architectural potential; it does not simulate cells or molecular regulation |
-| Physiological age | A [`VigorState`](@ref AMAPSim.VigorState) and a zero-based reference-age coordinate used to query parameter surfaces | Legacy-facing MTG attributes retain one-based physiological-age labels |
-| Axis | An `Axis` MTG node with order, nature, state, physiological age, and bearer information | All axes use the same MTG scale; category is carried by attributes rather than a different scale |
+| Physiological age | A [`VigorState`](@ref AMAPSim.VigorState) and a zero-based reference-age coordinate used to query parameter surfaces | Native definitions distinguish the axis's initial age, the meristem's current age, and each growth-unit snapshot; legacy-facing MTG attributes still use one ambiguous one-based label |
+| Axis | An `Axis` MTG node with order, nature, state, physiological age, and bearer information | A native [`AxisCategory`](@ref) is assigned once at birth and is not inferred from scale or branching order |
 | Annual shoot | An `AnnualShoot` hierarchy node | The historical name is retained, but the current virtual development coordinate does not by itself define a calendar year |
 | Growth unit | A `GrowthUnit` node created at a new flush | One unit may contain one or more growth cycles |
 | Preformed / neoformed parts | `Zone` nodes whose `ZoneKind` records `preformed` or `neoformed` | The distinction is created from parameterized developmental tests |
@@ -102,6 +102,12 @@ A transition can retain the current state or move toward a more differentiated
 reference state. Reiteration is recorded separately because repeating an
 architectural organization is not equivalent to silently making a meristem
 physiologically younger.
+
+For native plant definitions, keep four concepts explicit: the immutable axis
+category, its immutable initial physiological age, the evolving current age of
+the apical meristem, and the production-time age snapshot of each growth unit.
+See [Axis categories and physiological age](@ref axis-categories) for the
+authoring vocabulary and its compatibility boundary.
 
 ## Runtime scaffold versus developed internode
 

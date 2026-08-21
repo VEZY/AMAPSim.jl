@@ -1,6 +1,7 @@
 @testitem "PlantGeom reconstruction preserves AMAPSim topology and placement" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantGeom
@@ -58,6 +59,7 @@
 end
 
 @testitem "Insertion modes two and five use and persist source plagiotropic frames" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -68,6 +70,7 @@ end
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
     end
+
     secondary_direction(node) = let geometry = node[:geometry]
         local_base = first(geometry.path)
         local_secondary = typeof(local_base)(
@@ -319,6 +322,7 @@ end
 end
 
 @testitem "Imported ended axes synthesize explicit projection metadata" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantGeom
     using PlantSimEngine
@@ -426,6 +430,7 @@ end
 end
 
 @testitem "Insertion mode eight uses and persists an explicit light direction" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -548,7 +553,8 @@ end
     @test branch_internode[:GeometryLightDirectionZ] == 100.0
 end
 
-@testitem "Mechanical bending is applied sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Mechanical bending transports frames sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -566,6 +572,36 @@ end
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
     end
+
+    secondary_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_secondary = typeof(local_base)(
+            local_base[1],
+            local_base[2] + 1,
+            local_base[3],
+        )
+        base = geometry.transformation(local_base)
+        secondary = geometry.transformation(local_secondary) - base
+        secondary / norm(secondary)
+    end
+
+    normal_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_normal = typeof(local_base)(
+            local_base[1],
+            local_base[2],
+            local_base[3] + 1,
+        )
+        base = geometry.transformation(local_base)
+        normal = geometry.transformation(local_normal) - base
+        normal / norm(normal)
+    end
+
+    frame(node) = hcat(
+        collect(direction(node)),
+        collect(secondary_direction(node)),
+        collect(normal_direction(node)),
+    )
 
     function gravity_rotate(vector, angle)
         up = [0.0, 0.0, 1.0]
@@ -652,20 +688,37 @@ end
         push!(expected_directions, gravity_rotate(previous_direction, angle))
     end
 
+    expected_frames = [frame(first(internodes))]
+    expected_primary_secondary = AMAPSim._projected_secondary(
+        expected_frames[1][:, 1],
+        [0.0, 0.0, 1.0],
+    )
+    @test expected_frames[1][:, 2] ≈ expected_primary_secondary atol=1.0e-12
+    for angle in expected_angles
+        push!(
+            expected_frames,
+            AMAPSim._transport_gravity_bending_frame(last(expected_frames), angle),
+        )
+    end
+
     for (position, internode) in enumerate(internodes)
         @test collect(direction(internode)) ≈ expected_directions[position] atol=1.0e-12
+        @test frame(internode) ≈ expected_frames[position] atol=1.0e-12
         if position > 1
             @test internode[:GravityBendingAngle] ≈ expected_angles[position - 1]
         end
     end
 
     persisted_directions = collect.(direction.(internodes))
+    persisted_frames = frame.(internodes)
     build_geometry!(topology)
     @test topology_signature(topology.scene) == signature
     @test collect.(direction.(internodes)) ≈ persisted_directions atol=1.0e-12
+    @test frame.(internodes) ≈ persisted_frames atol=1.0e-12
 end
 
 @testitem "Nature-two one-internode bending uses the signed shortcut" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: cross, dot, norm
 
     direction(node) = let geometry = node[:geometry]
@@ -707,6 +760,7 @@ end
 end
 
 @testitem "Planar and spatial sympodial reconstruction persist direction draws" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -802,6 +856,7 @@ end
 end
 
 @testitem "Insertion modes one, three, four, six, and seven persist reconstructable frames" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -913,10 +968,7 @@ end
     @test branch_internode[:GeometryInsertionMode] == 1
     @test branch_internode[:GeometryPlagiotropy] === false
     randomized_frame = frame(branch_internode)
-    expected_bearer_frame = AMAPSim._normal_axis_bearer_frame(
-        frame(bearer_internode),
-        get(node_attributes(bearer_internode), :GravityBendingAngle, nothing) !== nothing,
-    )
+    expected_bearer_frame = AMAPSim._condition_bearer_frame(frame(bearer_internode))
     @test randomized_frame ≈ normal_axis_insertion_frame(
         expected_bearer_frame,
         expected.insertion_angle,
@@ -1041,14 +1093,8 @@ end
     @test plagiotropic_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     @test plagiotropic_internode[:GeometryInsertionMode] == 6
     @test plagiotropic_internode[:GeometryPlagiotropy] === true
-    expected_plagiotropic_bearer = AMAPSim._normal_axis_bearer_frame(
-        frame(plagiotropic_bearer),
-        get(
-            node_attributes(plagiotropic_bearer),
-            :GravityBendingAngle,
-            nothing,
-        ) !== nothing,
-    )
+    expected_plagiotropic_bearer =
+        AMAPSim._condition_bearer_frame(frame(plagiotropic_bearer))
     @test frame(plagiotropic_internode) ≈ secondary_up_insertion_frame(
         expected_plagiotropic_bearer,
         expected.insertion_angle,

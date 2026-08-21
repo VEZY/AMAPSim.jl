@@ -627,13 +627,81 @@ function _condition_bearer_frame(frame)
     return _geometry_frame3(hcat(main, secondary, normal), "bearer frame")
 end
 
-function _normal_axis_bearer_frame(frame, source_bending_applied::Bool)
-    conditioned = _condition_bearer_frame(frame)
-    source_bending_applied || return conditioned
-    return _plagiotropic_reference_frame(
-        conditioned[:, 1],
-        (0.0, 0.0, 1.0),
+function _gravity_bending_secondary(main)
+    # Keep PlantGeom's validated gravity-bend plane so the main direction is
+    # unchanged; AMAPSim differs only by retaining the rotated transverse axes.
+    up = [0.0, 0.0, 1.0]
+    secondary = up - LinearAlgebra.dot(up, main) * main
+    magnitude = LinearAlgebra.norm(secondary)
+    if magnitude <= 1.0e-12
+        fallback = [1.0, 0.0, 0.0]
+        secondary = fallback - LinearAlgebra.dot(fallback, main) * main
+        magnitude = LinearAlgebra.norm(secondary)
+        if magnitude <= 1.0e-12
+            fallback = [0.0, 1.0, 0.0]
+            secondary = fallback - LinearAlgebra.dot(fallback, main) * main
+            magnitude = LinearAlgebra.norm(secondary)
+        end
+    end
+    return secondary / magnitude
+end
+
+function _transport_gravity_bending_frame(frame, angle::Real)
+    isfinite(angle) || throw(ArgumentError(
+        "gravity bending angle must be finite",
+    ))
+    realized = _geometry_frame3(frame, "pre-bending frame")
+    iszero(angle) && return realized
+
+    main = realized[:, 1]
+    secondary = _gravity_bending_secondary(main)
+    bend_axis = LinearAlgebra.cross(main, secondary)
+    bend_axis /= LinearAlgebra.norm(bend_axis)
+    return _geometry_frame3(
+        _rotate_geometry_frame(realized, bend_axis, Float64(angle)),
+        "transported bending frame",
     )
+end
+
+function _source_frame_orientation_hook(frame_hook, bending_hook)
+    return function (node, rotation, length_axis)
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        primary_initial_value = get(
+            attributes,
+            :GeometryPrimaryInitialFrame,
+            false,
+        )
+        primary_initial = if primary_initial_value isa Bool
+            primary_initial_value
+        elseif primary_initial_value === nothing ||
+               ismissing(primary_initial_value)
+            false
+        else
+            throw(ArgumentError(
+                "GeometryPrimaryInitialFrame must be a boolean",
+            ))
+        end
+        # PlantGeom's root-alignment frame uses a different transverse phase
+        # than the legacy default frame. Establish the source phase once; all
+        # later bending rotations then parallel-transport that complete frame.
+        replacement = if primary_initial
+            _plagiotropic_reference_frame(
+                rotation[:, 1],
+                (0.0, 0.0, 1.0),
+            )
+        else
+            frame_hook(node, rotation, length_axis)
+        end
+        frame = replacement === nothing ? rotation : replacement
+        length_axis == :x || throw(ArgumentError(
+            "AMAPSim source bending requires PlantGeom's local +X length axis",
+        ))
+        direction = frame[:, 1]
+        direction /= LinearAlgebra.norm(direction)
+        angle = bending_hook(node, clamp(direction[3], -1.0, 1.0))
+        angle === nothing && return replacement
+        return _transport_gravity_bending_frame(frame, angle)
+    end
 end
 
 function _record_absolute_frame!(
@@ -671,17 +739,7 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
     ))
     insertion = get(attributes, :GeometryInsertionAngle, nothing)
     phyllotaxy = get(attributes, :GeometryPhyllotaxy, nothing)
-    bearer_frame = if mode in (1, 6)
-        bearer = MultiScaleTreeGraph.parent(node)
-        bending_angle = isnothing(bearer) ? nothing : get(
-            MultiScaleTreeGraph.node_attributes(bearer),
-            :GravityBendingAngle,
-            nothing,
-        )
-        source_bending_applied =
-            bending_angle !== nothing && !ismissing(bending_angle)
-        _normal_axis_bearer_frame(_rotation, source_bending_applied)
-    elseif mode in (2, 5)
+    bearer_frame = if mode in (1, 2, 5, 6)
         _condition_bearer_frame(_rotation)
     else
         _rotation
@@ -1066,6 +1124,9 @@ function _build_geometry_view(
             previous_width = nothing
             for (position, source_internode) in enumerate(source_internodes)
                 attributes = _geometry_attribute_copy(source_internode)
+                if position == 1 && bearer_id === nothing
+                    attributes[:GeometryPrimaryInitialFrame] = true
+                end
                 parameters === nothing || pop!(
                     attributes,
                     :GravityBendingAngle,
@@ -1366,16 +1427,22 @@ function _build_geometry_view(
         cap_ends,
         organ_prototypes,
     )
-    bending_hook = if parameters === nothing
+    source_bending_hook = if parameters === nothing
         _stored_gravity_bending_hook
     else
         _dynamic_gravity_bending_hook(bending_specs)
     end
-    frame_hook = if parameters === nothing
+    source_frame_hook = if parameters === nothing
         _stored_frame_orientation_hook
     else
         _dynamic_frame_orientation_hook
     end
+    frame_hook = _source_frame_orientation_hook(
+        source_frame_hook,
+        source_bending_hook,
+    )
+    # The composed frame hook applies bending to all three frame axes. Leaving
+    # PlantGeom's bending stage disabled avoids its generic world-up rephasing.
     PlantGeom.rebuild_geometry!(
         view,
         prototypes;
@@ -1385,7 +1452,7 @@ function _build_geometry_view(
             verticil_mode=:none,
             world_axis_angle_unit=:rad,
             frame_orientation_hook=frame_hook,
-            gravity_bending_hook=bending_hook,
+            gravity_bending_hook=nothing,
             allometry_enabled=false,
             auto_compute_branching_order=false,
         ),
@@ -1441,9 +1508,12 @@ legacy insertion modes 1 through 8 have live computation paths in this slice.
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
-applied before sympodial orientation. The realized radian angle is persisted as
-`GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion modes 1 through 8,
+applied before sympodial orientation. The primary axis starts from the source's
+world-up phase; each realized angle then rotates the complete inherited frame,
+preserving its transported roll for later child insertion. The radian angle is
+persisted as `GravityBendingAngle`, so a later call without
+`parameters` reconstructs the same bent frames from MTG attributes alone. For
+insertion modes 1 through 8,
 the source's shared geometry-and-bending draw is persisted as
 `GeometryRandomDraw`
 on each randomized lateral axis. The realized `GeometryInsertionAngle` and

@@ -1,4 +1,5 @@
 @testitem "Internode dimensions preserve legacy maturation and position factors" begin
+    using AMAPSim.Modeling
     curve(values) = ParameterCurve([0.0, 2.0], values; interpolation=:linear)
     surface(values) = ParameterSurface(
         [0.0, 2.0],
@@ -41,6 +42,7 @@
 end
 
 @testitem "Insertion-mode-one randomness shares one centered axis draw" begin
+    using AMAPSim.Modeling
     randomized = randomized_insertion_angles(pi / 3, pi / 4, 0.4, 0.25)
     @test randomized.insertion_angle ≈ 1.1 * pi / 3
     @test randomized.phyllotaxy ≈ pi / 4 + 0.1pi
@@ -54,6 +56,7 @@ end
 end
 
 @testitem "Remaining insertion scalar laws preserve source angle formulas" begin
+    using AMAPSim.Modeling
     @test random_absolute_insertion_angles(0.0) == (
         insertion_angle=π / 2,
         phyllotaxy=Float64(π),
@@ -93,6 +96,7 @@ end
 end
 
 @testitem "Normal-axis frames preserve source insertion modes one and six" begin
+    using AMAPSim.Modeling
     using LinearAlgebra: Diagonal, I, cross, det, dot, norm
 
     bearer = Matrix{Float64}(I, 3, 3)
@@ -137,16 +141,32 @@ end
     @test conditioned[:, 1] ≈ expected_direction atol=1.0e-12
     @test conditioned' * conditioned ≈ bearer atol=1.0e-12
     @test det(conditioned) ≈ 1.0 atol=1.0e-12
-    source_leveled = AMAPSim._normal_axis_bearer_frame(inherited, true)
-    expected_source_secondary = [1.0, 0.0, 0.0] -
-        expected_direction[1] * expected_direction
-    expected_source_secondary /= norm(expected_source_secondary)
-    @test source_leveled[:, 1] ≈ expected_direction atol=1.0e-12
-    @test source_leveled[:, 2] ≈ expected_source_secondary atol=1.0e-12
-    @test source_leveled[:, 3] ≈
-        cross(expected_direction, expected_source_secondary) atol=1.0e-12
-    @test AMAPSim._normal_axis_bearer_frame(inherited, false) ≈
+    bending_angle = 0.2
+    @test AMAPSim._gravity_bending_secondary([0.0, 0.0, 1.0]) ≈
+        [1.0, 0.0, 0.0] atol=1.0e-12
+    bending_secondary = AMAPSim._gravity_bending_secondary(expected_direction)
+    bend_axis = cross(expected_direction, bending_secondary)
+    bend_axis /= norm(bend_axis)
+    transported = AMAPSim._transport_gravity_bending_frame(
+        conditioned,
+        bending_angle,
+    )
+    expected_transport = hcat((
+        AMAPSim._rotate_around_axis(
+            conditioned[:, column],
+            bend_axis,
+            bending_angle,
+        ) for column in 1:3
+    )...)
+    @test transported ≈ expected_transport atol=1.0e-12
+    @test transported' * transported ≈ bearer atol=1.0e-12
+    @test det(transported) ≈ 1.0 atol=1.0e-12
+    @test AMAPSim._transport_gravity_bending_frame(conditioned, 0.0) ≈
         conditioned atol=1.0e-12
+    @test_throws ArgumentError AMAPSim._transport_gravity_bending_frame(
+        conditioned,
+        Inf,
+    )
     inherited[1, 1] = 2sqrt(eps(Float64))
     @test_throws ArgumentError AMAPSim._condition_bearer_frame(inherited)
     @test_throws ArgumentError AMAPSim._condition_bearer_frame(
@@ -155,6 +175,7 @@ end
 end
 
 @testitem "Plagiotropic frames preserve reviewed legacy insertion sequences" begin
+    using AMAPSim.Modeling
     using LinearAlgebra: I, cross, det, dot, norm
 
     # Compact numeric evidence derived from the synthetic mod_Rauh age-6,
@@ -232,6 +253,7 @@ end
 end
 
 @testitem "Light-directed insertion returns a proper source-mode-eight frame" begin
+    using AMAPSim.Modeling
     using LinearAlgebra: det, I, norm
 
     insertion = π / 6
@@ -277,6 +299,7 @@ end
 end
 
 @testitem "Negative diameter evolution uses current growth-unit controls" begin
+    using AMAPSim.Modeling
     curve(ages, values) = ParameterCurve(ages, values; interpolation=:linear)
     constant_surface(value) = ParameterSurface(
         [0.0],
@@ -301,6 +324,7 @@ end
 end
 
 @testitem "Internode dimension inputs reject invalid geometry coordinates" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     surface(value) = ParameterSurface([0.0], [curve(value)])
     geometry = ParameterGroup((;
@@ -323,6 +347,7 @@ end
 end
 
 @testitem "Phyllotaxy accumulates before phase and whorl rotation" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     lateral = LateralProductionParameters(
         "synthetic",
@@ -348,6 +373,7 @@ end
 end
 
 @testitem "Branch insertion angle matures with legacy clamping" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     geometry = ParameterGroup((;
         initial_organ_insertion_angle=curve(1.0),
@@ -366,6 +392,7 @@ end
 end
 
 @testitem "Sympodial transitions retain sign mode and angle maturation" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -399,6 +426,7 @@ end
 end
 
 @testitem "Mechanical bending preserves the legacy target and reversal laws" begin
+    using AMAPSim.Modeling
     using PlantGeom: final_angle
 
     weak_young = 1.0e8
@@ -459,6 +487,7 @@ end
 end
 
 @testitem "Single-internode bending preserves the signed legacy shortcut" begin
+    using AMAPSim.Modeling
     @test single_internode_bending_angle(-0.4, 0.25) ≈ 0.3
     @test single_internode_bending_angle(0.4, 0.25) == -0.5
     @test single_internode_bending_angle(-0.4, 1.0) == 0.0
@@ -470,6 +499,7 @@ end
 end
 
 @testitem "Terminal straightening preserves initialization and boundary state" begin
+    using AMAPSim.Modeling
     direction_z = 0.5
     straightening_angle = 0.1
     expected_full = (asin(direction_z) - straightening_angle) / 4

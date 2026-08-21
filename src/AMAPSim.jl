@@ -37,6 +37,7 @@ include("parameters/legacy_schema.jl")
 include("parameters/legacy_fpa.jl")
 include("native/categories.jl")
 include("native/physiological_age.jl")
+include("native/applications.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
 include("development/kernels.jl")
@@ -56,10 +57,16 @@ export AMAPSimParameters,
     AMAPSimTopology,
     ArchitectureCoordinator,
     ArchitectureDevelopment,
+    ApicalMeristems,
+    Apply,
     AxisCategory,
+    Axes,
     GeneratedPlant,
+    GrowthUnits,
     LegacyParameterError,
+    Leaves,
     Modeling,
+    Plant,
     advance_by!,
     advance_to!,
     add_initial_plant!,

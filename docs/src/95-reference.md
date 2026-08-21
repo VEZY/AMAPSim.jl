@@ -15,12 +15,13 @@ Pages = ["95-reference.md"]
 ## User workflow API
 
 `using AMAPSim` imports only the concise composition and execution surface.
-The release gate pins these 26 names so adding an expert kernel cannot silently
+The release gate pins these 32 names so adding an expert kernel cannot silently
 expand every user's namespace.
 
 | Purpose | Public names |
 | --- | --- |
 | Results and definition types | [`AxisCategory`](@ref), [`AMAPSimParameters`](@ref), [`AMAPSimTopology`](@ref), [`GeneratedPlant`](@ref), [`LegacyParameterError`](@ref) |
+| Native applications | [`Apply`](@ref), [`Plant`](@ref), [`Axes`](@ref), [`ApicalMeristems`](@ref), [`GrowthUnits`](@ref), [`Leaves`](@ref) |
 | PlantSimEngine composition | [`ArchitectureDevelopment`](@ref), [`ArchitectureCoordinator`](@ref), [`build_initial_topology`](@ref), [`add_initial_plant!`](@ref), [`build_model`](@ref) |
 | Generation and advancement | [`generate_plant`](@ref), [`advance_by!`](@ref), [`advance_to!`](@ref) |
 | Geometry and visualization | [`build_geometry!`](@ref), [`visualize`](@ref) |

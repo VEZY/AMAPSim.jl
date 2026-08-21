@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning].
 - Explicit `InitialPhysiologicalAge` axis state and
   `CurrentPhysiologicalAge` apical-meristem state, while retaining the
   scale-dependent `PhysiologicalAge` MTG attribute as a checked legacy alias.
+- Named `Apply` declarations and ownership-aware botanical selectors that
+  lower directly to PlantSimEngine `ModelSpec` targets.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without

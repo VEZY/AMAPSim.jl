@@ -1,4 +1,5 @@
 @testitem "Benchmark reports include deterministic workload metadata" begin
+    using AMAPSim.Modeling
     using TOML
 
     include(joinpath(pkgdir(AMAPSim), "benchmark", "benchmarks.jl"))
@@ -62,6 +63,7 @@
 end
 
 @testitem "Benchmark comparison enforces reviewed budgets and comparability" begin
+    using AMAPSim.Modeling
     using SHA
     using TOML
 
@@ -232,6 +234,34 @@ end
         bad_budget["benchmarks"]["single_plant/synthetic"]["max_time_rato"] = 1.1
         open(budget_path, "w") do io
             TOML.print(io, bad_budget; sorted=true)
+        end
+        @test_throws ArgumentError comparison_module.compare_report_files(
+            baseline_path,
+            candidate_path,
+            budget_path,
+        )
+
+        future_report = synthetic_report()
+        future_report["schema_version"] = 2
+        open(candidate_path, "w") do io
+            TOML.print(io, future_report; sorted=true)
+        end
+        open(budget_path, "w") do io
+            TOML.print(io, budget; sorted=true)
+        end
+        @test_throws ArgumentError comparison_module.compare_report_files(
+            baseline_path,
+            candidate_path,
+            budget_path,
+        )
+
+        open(candidate_path, "w") do io
+            TOML.print(io, synthetic_report(); sorted=true)
+        end
+        future_budget = deepcopy(budget)
+        future_budget["schema_version"] = 2
+        open(budget_path, "w") do io
+            TOML.print(io, future_budget; sorted=true)
         end
         @test_throws ArgumentError comparison_module.compare_report_files(
             baseline_path,

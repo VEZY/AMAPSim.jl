@@ -63,13 +63,16 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_legacy_summary(path: Path) -> dict[str, Any]:
-    try:
-        summary = json.loads(path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, UnicodeError) as error:
-        raise ComparisonError(f"invalid legacy summary JSON: {path}") from error
+def validate_legacy_schema_version(summary: Any) -> dict[str, Any]:
+    if not isinstance(summary, dict):
+        raise ComparisonError("legacy summary must be an object")
     if summary.get("schema_version") not in SUPPORTED_LEGACY_SUMMARY_VERSIONS:
         raise ComparisonError("unsupported legacy summary schema_version")
+    return summary
+
+
+def validate_legacy_summary(summary: Any) -> dict[str, Any]:
+    summary = validate_legacy_schema_version(summary)
     structure = summary.get("structure")
     if not isinstance(structure, dict):
         raise ComparisonError("legacy summary has no structure object")
@@ -130,18 +133,37 @@ def load_legacy_summary(path: Path) -> dict[str, Any]:
     return summary
 
 
+def load_legacy_summary(path: Path) -> dict[str, Any]:
+    try:
+        summary = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeError) as error:
+        raise ComparisonError(f"invalid legacy summary JSON: {path}") from error
+    return validate_legacy_summary(summary)
+
+
+def validate_julia_schema_version(manifest: Any) -> dict[str, Any]:
+    if not isinstance(manifest, dict):
+        raise ComparisonError("Julia run manifest must be an object")
+    if manifest.get("schema_version") != 1 or manifest.get("generator") != "AMAPSim.jl":
+        raise ComparisonError("input is not an AMAPSim.jl schema-version-1 run manifest")
+    return manifest
+
+
+def validate_julia_manifest(manifest: Any) -> dict[str, Any]:
+    manifest = validate_julia_schema_version(manifest)
+    plants = manifest.get("plants")
+    if not isinstance(plants, list) or not plants:
+        raise ComparisonError("Julia run manifest has no plants")
+    return manifest
+
+
 def load_julia_manifest(path: Path) -> dict[str, Any]:
     try:
         with path.open("rb") as stream:
             manifest = tomllib.load(stream)
     except tomllib.TOMLDecodeError as error:
         raise ComparisonError(f"invalid Julia run manifest TOML: {path}") from error
-    if manifest.get("schema_version") != 1 or manifest.get("generator") != "AMAPSim.jl":
-        raise ComparisonError("input is not an AMAPSim.jl schema-version-1 run manifest")
-    plants = manifest.get("plants")
-    if not isinstance(plants, list) or not plants:
-        raise ComparisonError("Julia run manifest has no plants")
-    return manifest
+    return validate_julia_manifest(manifest)
 
 
 def select_plant(manifest: dict[str, Any], plant_index: int | None) -> dict[str, Any]:
@@ -1094,6 +1116,8 @@ def compare_structures(
     primary_axis_geometry_absolute_tolerance: float | None = None,
     lateral_axis_geometry_absolute_tolerance: float | None = None,
 ) -> dict[str, Any]:
+    legacy_summary = validate_legacy_schema_version(legacy_summary)
+    julia_manifest = validate_julia_schema_version(julia_manifest)
     structure = legacy_summary["structure"]
     symbol_counts = structure.get("symbol_counts")
     death_counts = structure.get("axis_death_counts")

@@ -12,15 +12,26 @@ from pathlib import Path
 from typing import Any
 
 
+SCHEMA_VERSION = 1
 MTG_TIMESTAMP = re.compile(
     rb"^#[A-Z][a-z]{2} [A-Z][a-z]{2} [ 0-9][0-9] [0-9]{2}:[0-9]{2}:[0-9]{2} [0-9]{4}\r?\n?$"
 )
 
 
+class ComparisonError(RuntimeError):
+    pass
+
+
 def load_manifest(run_dir: Path) -> dict[str, Any]:
     path = run_dir / "manifest.json"
     with path.open("r", encoding="utf-8") as stream:
-        return json.load(stream)
+        manifest = json.load(stream)
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema_version") != SCHEMA_VERSION
+    ):
+        raise ComparisonError("unsupported capture manifest schema_version")
+    return manifest
 
 
 def first_difference(left: Path, right: Path) -> dict[str, int | None]:
@@ -149,7 +160,7 @@ def main() -> int:
         for record in differing_results
     )
     comparison = {
-        "schema_version": 1,
+        "schema_version": SCHEMA_VERSION,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "case_name_run_1": left_manifest.get("case", {}).get("case_name"),
         "case_name_run_2": right_manifest.get("case", {}).get("case_name"),

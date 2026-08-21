@@ -129,6 +129,8 @@ def compare_meshes(
     bounds_absolute_tolerance: float,
     require_exact_discretization: bool = False,
 ) -> dict[str, Any]:
+    legacy = validate_mesh_summary(legacy, "legacy")
+    julia = validate_mesh_summary(julia, "Julia")
     if not math.isfinite(bounds_absolute_tolerance) or bounds_absolute_tolerance < 0:
         raise ComparisonError(
             "mesh bounds absolute tolerance must be finite and non-negative"

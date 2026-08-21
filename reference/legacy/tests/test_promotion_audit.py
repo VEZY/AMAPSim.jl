@@ -301,6 +301,17 @@ class PromotionAuditTests(unittest.TestCase):
             ):
                 audit_promotion.audit_promotion(*evidence)
 
+    def test_future_promotion_proposal_schema_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = list(self.build_evidence(Path(directory)))
+            evidence[0] = copy.deepcopy(evidence[0])
+            evidence[0]["schema_version"] = 2
+            with self.assertRaisesRegex(
+                audit_promotion.PromotionAuditError,
+                "schema_version must be 1",
+            ):
+                audit_promotion.audit_promotion(*evidence)
+
 
 if __name__ == "__main__":
     unittest.main()

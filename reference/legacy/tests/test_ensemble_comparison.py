@@ -213,6 +213,22 @@ def add_bearer_rank_summaries(
 
 
 class EnsembleComparisonTests(unittest.TestCase):
+    def test_future_criterion_and_index_schemas_are_rejected(self):
+        future_criterion = criterion()
+        future_criterion["schema_version"] = 2
+        with self.assertRaisesRegex(compare_ensembles.EnsembleError, "unsupported"):
+            compare_ensembles.validate_criterion(future_criterion)
+
+        with tempfile.TemporaryDirectory() as directory:
+            future_index = Path(directory) / "future-index.toml"
+            future_index.write_text("schema_version = 2\n", encoding="utf-8")
+            with self.assertRaisesRegex(compare_ensembles.EnsembleError, "unsupported"):
+                compare_ensembles.load_index(
+                    future_index,
+                    "legacy",
+                    "synthetic_age20",
+                )
+
     def test_calibration_and_holdout_statistics_pass_independently(self):
         legacy, julia = sample_maps(
             [100, 110, 105, 95],

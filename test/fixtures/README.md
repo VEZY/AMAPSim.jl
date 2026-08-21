@@ -64,3 +64,16 @@ read them. To add or change a fixture:
 Never update an expected file merely to make a failure pass. A changed
 expectation needs an explained scientific or implementation reason and a new
 review of every affected hash.
+
+Run the standalone ledger check without loading AMAPSim:
+
+```sh
+julia --project=test test/fixture_integrity.jl check
+```
+
+The reusable core workflow writes a complete SHA-256 snapshot before
+`Pkg.test()`, verifies the same snapshot afterward, and uploads it together
+with the resolved manifest status as a CI artifact for each Julia-version job.
+The snapshot must live outside
+`test/fixtures/`; the verifier refuses to publish generated evidence inside
+the immutable fixture tree.

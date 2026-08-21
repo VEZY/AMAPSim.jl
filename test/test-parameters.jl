@@ -1,4 +1,5 @@
 @testmodule ParameterFixtures begin
+    using AMAPSim.Modeling
     using AMAPSim
 
     function parameter_value(spec, overrides)
@@ -65,6 +66,7 @@
 end
 
 @testitem "Parameter interpolation preserves legacy boundaries" begin
+    using AMAPSim.Modeling
     step = ParameterCurve([0, 2, 5], [1, 3, 9]; interpolation=PreviousStep)
     linear = ParameterCurve([0, 2, 5], [1, 3, 9]; interpolation=LinearInterpolation)
 
@@ -88,6 +90,7 @@ end
 end
 
 @testitem "Parameter constructors reject invalid grids and modes" begin
+    using AMAPSim.Modeling
     @test_throws ArgumentError ParameterCurve(Int[], Float64[])
     @test_throws ArgumentError ParameterCurve([0, 0], [1, 2])
     @test_throws ArgumentError ParameterCurve([0, 1], [1, Inf])
@@ -95,6 +98,7 @@ end
 end
 
 @testitem "Legacy mode 2 preserves its source code and evaluates linearly" begin
+    using AMAPSim.Modeling
     curve = ParameterCurve([0, 2], [1, 5]; interpolation=2)
     @test curve.interpolation == LegacyLinearInterpolation
     @test Int(curve.interpolation) == 2
@@ -110,6 +114,7 @@ end
 end
 
 @testitem "Version-2 schema covers every lateral-zone offset" begin
+    using AMAPSim.Modeling
     schema = legacy_parameter_schema()
     scalar_rows = filter(row -> row.scope == :initialization, schema)
     axis_rows = filter(row -> row.scope == :axis, schema)
@@ -125,6 +130,7 @@ end
 end
 
 @testitem "Full synthetic version-2 file parses and round-trips" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
     text = ParameterFixtures.synthetic_fpa()
     parameters = read_parameters(IOBuffer(text); source="synthetic.fpa")
 
@@ -173,6 +179,7 @@ end
 end
 
 @testitem "Version-2 curves and surfaces may span physical lines" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
     text = ParameterFixtures.synthetic_fpa(
         line_overrides=Dict{Symbol,String}(
             :local_growth_rhythm => "0 2 1\n0.25 61 0.5",
@@ -193,6 +200,7 @@ end
 end
 
 @testitem "Legacy parser preserves duplicate curve positions" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
     text = ParameterFixtures.synthetic_fpa(
         line_overrides=Dict{Symbol,String}(
             :axillary_probability => "0 4 1 1 1 0 76 1 78 0",
@@ -211,6 +219,7 @@ end
 end
 
 @testitem "Version-2 dormancy trials retain their signed law selector" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
     text = ParameterFixtures.synthetic_fpa(
         overrides=Dict{Symbol,Float64}(:test_dormancy_trial_count => -2.5),
     )
@@ -224,6 +233,7 @@ end
 end
 
 @testitem "Version-2 sympody probabilities retain their signed planar mode" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
     text = ParameterFixtures.synthetic_fpa(
         overrides=Dict{Symbol,Float64}(
             :sympodial_probability_between_growth_units => -0.75,
@@ -266,6 +276,22 @@ end
 end
 
 @testitem "Version-2 parser reports source-aware validation errors" setup=[ParameterFixtures] begin
+    using AMAPSim.Modeling
+    future_version = replace(
+        ParameterFixtures.synthetic_fpa(),
+        "#AMAPSIM parameter file Version 2" => "#AMAPSIM parameter file Version 3";
+        count=1,
+    )
+    future_error = try
+        read_parameters(IOBuffer(future_version); source="future-version.fpa")
+        nothing
+    catch caught
+        caught
+    end
+    @test future_error isa LegacyParameterError
+    @test future_error.field == :version
+    @test occursin("only version 2 is supported", sprint(showerror, future_error))
+
     invalid_mode = ParameterFixtures.synthetic_fpa(
         modes=Dict{Symbol,Any}(:maximum_branching_order_nature_zero => 3),
     )

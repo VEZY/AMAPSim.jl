@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning].
 - Native `AxisCategory` definitions with user-owned stable identifiers and a
   required immutable initial physiological age, without built-in
   trunk/primary/secondary semantics.
+- Explicit `InitialPhysiologicalAge` axis state and
+  `CurrentPhysiologicalAge` apical-meristem state, while retaining the
+  scale-dependent `PhysiologicalAge` MTG attribute as a checked legacy alias.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without

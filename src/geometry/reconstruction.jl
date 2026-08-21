@@ -118,18 +118,7 @@ function _clear_inactive_geometry!(scope)
 end
 
 function _bending_axis_initial_reference_age(axis)
-    value = get(
-        MultiScaleTreeGraph.node_attributes(axis),
-        :PhysiologicalAge,
-        nothing,
-    )
-    value isa Real && isfinite(value) || throw(ArgumentError(
-        "an axis must have a finite real PhysiologicalAge for bending",
-    ))
-    value >= 1 || throw(DomainError(
-        value,
-        "axis PhysiologicalAge must be at least one for bending",
-    ))
+    value = _axis_initial_physiological_age(axis)
     return Float64(value) - 1.0
 end
 

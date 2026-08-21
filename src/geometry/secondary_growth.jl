@@ -116,11 +116,12 @@ function _pipe_model_primary_diameter(node)
 end
 
 function _pipe_model_axis_pa(axis)
-    value = get(
-        MultiScaleTreeGraph.node_attributes(axis),
-        :PhysiologicalAge,
-        nothing,
-    )
+    attributes = MultiScaleTreeGraph.node_attributes(axis)
+    explicit = get(attributes, :InitialPhysiologicalAge, nothing)
+    legacy = get(attributes, :PhysiologicalAge, nothing)
+    (explicit === nothing || ismissing(explicit)) &&
+        (legacy === nothing || ismissing(legacy)) && return nothing
+    value = _axis_initial_physiological_age(axis)
     value isa Integer && return Int(value)
     value isa Real && isfinite(value) && isinteger(value) && return Int(value)
     return nothing

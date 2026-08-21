@@ -419,11 +419,18 @@ end
 function _initialize_apical_bud_state(
     rng,
     parameters::AMAPSimParameters,
-    bud_id::UInt64,
+    bud,
     ::Type{T},
 ) where {T<:Real}
-    vigor = _legacy_initial_vigor(rng, parameters)
-    return _build_apical_bud_state(parameters, bud_id, T, vigor, 1.0)
+    physiological_age = _meristem_current_physiological_age(bud)
+    vigor = _legacy_initial_vigor(rng, parameters, physiological_age)
+    return _build_apical_bud_state(
+        parameters,
+        UInt64(node_id(bud)),
+        T,
+        vigor,
+        1.0,
+    )
 end
 
 function _initialize_lateral_bud_state(
@@ -1172,7 +1179,10 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         )
         MultiScaleTreeGraph.reparent!(bud_node, bud_parent)
     end
-    bud_node[:PhysiologicalAge] = state.vigor.reference_age + 1
+    _set_meristem_current_physiological_age!(
+        bud_node,
+        state.vigor.reference_age + 1,
+    )
     axis_node = _ancestor_with_symbol(bud_node, symbols.axis)
     if plan.bud_died
         bud_node[:State] = "dead"
@@ -1929,10 +1939,9 @@ function _test_site_has_lateral_axis(test_site, lateral_index)
 end
 
 function _axis_initial_reference_age(parent_axis)
-    initial_physiological_age = Float64(parent_axis[:PhysiologicalAge])
-    isfinite(initial_physiological_age) || throw(ArgumentError(
-        "axis initial physiological age must be finite",
-    ))
+    initial_physiological_age = Float64(
+        _axis_initial_physiological_age(parent_axis),
+    )
     return max(initial_physiological_age - 1, 0.0)
 end
 
@@ -2547,6 +2556,9 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
     scales = AMAPSIM_MTG_SCALES
     materialized = NamedTuple[]
     for branch in branch_plans
+        age_attributes = _axis_meristem_initialization_attributes(
+            branch.initialization.physiological_age,
+        )
         bearer_axis = _ancestor_with_symbol(branch.test_site, symbols.axis)
         branch_type = branch.branching_label
         birth_time = get(branch, :birth_time, event.time)
@@ -2565,13 +2577,12 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
             scales.axis;
             link=:+,
             index=_next_child_index(branch.test_site, symbols.axis),
-            attributes=(
+            attributes=merge((
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
                 InitialPhyllotaxyAngle=0.0,
                 Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
-                PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
                 BirthTime=birth_time,
                 BranchingType=branch_type,
@@ -2581,7 +2592,7 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
                 BearerAxisID=node_id(bearer_axis),
                 BearerAxisInternodeIndex=branch.test_site[:AxisInternodeIndex],
                 BearerInternodeID=node_id(branch.bearer_internode),
-            ),
+            ), age_attributes.axis),
         )
         annual_shoot = _add_hierarchy_node!(
             axis,
@@ -2597,12 +2608,11 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
             symbols.bud,
             scales.organ;
             index=1,
-            attributes=(
-                PhysiologicalAge=branch.initialization.physiological_age,
+            attributes=merge((
                 State="active",
                 BirthTime=birth_time,
                 BranchingType=branch_type,
-            ),
+            ), age_attributes.meristem),
         )
         branch.child_state.bud_id = UInt64(node_id(bud))
         next_time = birth_time + branch.child_state.time_per_test
@@ -2637,6 +2647,9 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
     bearer_axis = _ancestor_with_symbol(nodes.internode, symbols.axis)
     materialized = NamedTuple[]
     for branch in plan.immediate_branches
+        age_attributes = _axis_meristem_initialization_attributes(
+            branch.initialization.physiological_age,
+        )
         axis_index = _next_child_index(nodes.test_site, symbols.axis)
         phyllotaxy = _branch_phyllotaxy(
             parameters,
@@ -2653,13 +2666,12 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             scales.axis;
             link=:+,
             index=axis_index,
-            attributes=(
+            attributes=merge((
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
                 InitialPhyllotaxyAngle=0.0,
                 Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
-                PhysiologicalAge=branch.initialization.physiological_age,
                 State="active",
                 BirthTime=event.time,
                 BranchingType="immediate",
@@ -2669,7 +2681,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
                 BearerAxisID=node_id(bearer_axis),
                 BearerAxisInternodeIndex=plan.bearer_axis_internode_index,
                 BearerInternodeID=node_id(nodes.internode),
-            ),
+            ), age_attributes.axis),
         )
         annual_shoot = _add_hierarchy_node!(
             axis,
@@ -2685,12 +2697,11 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             symbols.bud,
             scales.organ;
             index=1,
-            attributes=(
-                PhysiologicalAge=branch.initialization.physiological_age,
+            attributes=merge((
                 State="active",
                 BirthTime=event.time,
                 BranchingType="immediate",
-            ),
+            ), age_attributes.meristem),
         )
         child_state = branch.child_state
         child_state.bud_id = UInt64(node_id(bud))
@@ -3424,11 +3435,12 @@ function _initial_model_status(
             length(buds) == 1 || throw(ArgumentError(
                 "botanical initialization requires exactly one bud per initial plant",
             ))
-            bud_id = UInt64(node_id(only(buds)))
+            bud = only(buds)
+            bud_id = UInt64(node_id(bud))
             bud_state = _initialize_apical_bud_state(
                 rng,
                 parameters,
-                bud_id,
+                bud,
                 T,
             )
             data[:amapsim_parameters] = parameters

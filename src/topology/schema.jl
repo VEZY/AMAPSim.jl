@@ -119,17 +119,24 @@ function build_initial_topology(
     parameters::AMAPSimParameters;
     plant_index::Integer=1,
     stage::Integer=0,
-    physiological_age::Integer=parameters.initialization.initial_physiological_age,
+    axis_category::Union{Nothing,AxisCategory}=nothing,
+    physiological_age::Union{Nothing,Integer}=nothing,
     position=(0.0, 0.0, 0.0),
     internode_length::Real=parameters.initialization.initial_truncated_internode_length,
     internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
     runtime_scaffold::Bool=true,
 )
+    resolved_age = _resolved_initial_physiological_age(
+        axis_category,
+        physiological_age,
+        parameters.initialization.initial_physiological_age,
+    )
     return build_initial_topology(
         ;
         plant_index,
         stage,
-        physiological_age,
+        axis_category,
+        physiological_age=resolved_age,
         position,
         internode_length,
         internode_width,
@@ -142,13 +149,17 @@ end
 
 Add one minimally initialized plant below an existing AMAPSim scene. Plant
 indices must be unique within the scene; graph node IDs remain monotonic across
-all plants.
+all plants. When `axis_category` is supplied, its initial physiological age is
+used unless the same value is given explicitly through `physiological_age`.
+The new axis and apical bud receive scale-specific age attributes while the
+legacy `PhysiologicalAge` alias is retained on both nodes.
 """
 function add_initial_plant!(
     scene::Node;
     plant_index::Integer=1,
     stage::Integer=0,
-    physiological_age::Integer=1,
+    axis_category::Union{Nothing,AxisCategory}=nothing,
+    physiological_age::Union{Nothing,Integer}=nothing,
     position=(0.0, 0.0, 0.0),
     internode_length::Real=0.0,
     internode_width::Real=0.0,
@@ -166,9 +177,21 @@ function add_initial_plant!(
     )
     duplicate_index && throw(ArgumentError("plant index $plant_index already exists"))
     stage = _validate_topology_count(stage, "stage"; allow_zero=true)
+    physiological_age = _resolved_initial_physiological_age(
+        axis_category,
+        physiological_age,
+        1,
+    )
+    physiological_age isa Integer || throw(ArgumentError(
+        "initial topology physiological age must be an integer",
+    ))
     physiological_age = _validate_topology_count(
         physiological_age,
-        "physiological age",
+        "initial topology physiological age",
+    )
+    age_attributes = _axis_meristem_initialization_attributes(
+        physiological_age;
+        category=axis_category,
     )
     x, y, z = _validate_position(position)
     internode_length = _validate_topology_measure(internode_length, "internode length")
@@ -191,14 +214,13 @@ function add_initial_plant!(
         symbols.axis,
         1,
         scales.axis;
-        attributes=(
+        attributes=merge((
             Order=0,
             ReiterationOrder=0,
             InitialPhyllotaxyAngle=0.0,
             Nature=0,
-            PhysiologicalAge=physiological_age,
             State="active",
-        ),
+        ), age_attributes.axis),
     )
     annual_shoot = _amapsim_node(
         axis,
@@ -261,7 +283,7 @@ function add_initial_plant!(
         symbols.bud,
         1,
         scales.organ;
-        attributes=(PhysiologicalAge=physiological_age, State="active"),
+        attributes=merge((State="active",), age_attributes.meristem),
     )
 
     return AMAPSimTopology(
@@ -291,17 +313,24 @@ function add_initial_plant!(
     parameters::AMAPSimParameters;
     plant_index::Integer=1,
     stage::Integer=0,
-    physiological_age::Integer=parameters.initialization.initial_physiological_age,
+    axis_category::Union{Nothing,AxisCategory}=nothing,
+    physiological_age::Union{Nothing,Integer}=nothing,
     position=(0.0, 0.0, 0.0),
     internode_length::Real=parameters.initialization.initial_truncated_internode_length,
     internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
     runtime_scaffold::Bool=true,
 )
+    resolved_age = _resolved_initial_physiological_age(
+        axis_category,
+        physiological_age,
+        parameters.initialization.initial_physiological_age,
+    )
     return add_initial_plant!(
         scene;
         plant_index,
         stage,
-        physiological_age,
+        axis_category,
+        physiological_age=resolved_age,
         position,
         internode_length,
         internode_width,

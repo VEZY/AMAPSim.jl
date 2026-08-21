@@ -13,6 +13,13 @@ categories = (
     AxisCategory(:plagiotropic; initial_physiological_age=2),
     AxisCategory(:short_shoot; initial_physiological_age=2),
 )
+
+topology = build_initial_topology(axis_category=categories[1])
+(
+    category=topology.axis[:AxisCategory],
+    initial_age=topology.axis[:InitialPhysiologicalAge],
+    current_meristem_age=topology.bud[:CurrentPhysiologicalAge],
+)
 ```
 
 The identifier is chosen by the plant-model author. AMAPSim does not attach
@@ -37,6 +44,20 @@ This distinction is important when one bearer emits several lateral axes. The
 child category is selected once from the bearer context, then belongs to that
 child for life. Later differentiation of either meristem does not rename the
 bearer or the child.
+
+The native MTG attributes make ownership visible in inspection tables and
+saved native MTG files:
+
+- `AxisCategory` and `InitialPhysiologicalAge` belong to an `Axis` node;
+- `CurrentPhysiologicalAge` belongs to its active apical `Bud` node;
+- `PhysiologicalAge` on a `GrowthUnit` is the production-time snapshot.
+
+During migration, axes and buds also retain a scale-dependent
+`PhysiologicalAge` alias for legacy readers. Native calculations prefer the
+explicit field and reject a graph when the explicit value disagrees with its
+legacy alias. An older imported graph that only has `PhysiologicalAge` remains
+readable through the compatibility path; reading it does not mutate or rewrite
+the source graph.
 
 ## Deliberately small first definition
 

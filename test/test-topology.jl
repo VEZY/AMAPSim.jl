@@ -31,10 +31,13 @@
     @test topology.plant[:Stage] == 4
     @test topology.plant[:X] == 1.0
     @test topology.axis[:PhysiologicalAge] == 3
+    @test topology.axis[:InitialPhysiologicalAge] == 3
     @test topology.test_site[:RealizedInternode] === true
     @test topology.internode[:Length] == 0.12
     @test topology.internode[:Width] == 0.01
     @test topology.bud[:State] == "active"
+    @test topology.bud[:CurrentPhysiologicalAge] == 3
+    @test topology.bud[:PhysiologicalAge] == 3
     @test parent(topology.axis) === topology.plant
     @test parent(topology.internode) === topology.test_site
     @test parent(topology.bud) === topology.test_site
@@ -72,10 +75,12 @@ end
             symbol(node) => node for node in traverse(round_tripped, identity)
         )
         @test round_trip_nodes[:Plant][:Stage] == 0
-        @test round_trip_nodes[:Axis][:PhysiologicalAge] == 1
+    @test round_trip_nodes[:Axis][:PhysiologicalAge] == 1
+    @test round_trip_nodes[:Axis][:InitialPhysiologicalAge] == 1
         @test round_trip_nodes[:TestSite][:RealizedInternode] === true
         @test round_trip_nodes[:Internode][:Length] == 0.2
-        @test round_trip_nodes[:Bud][:State] == "active"
+    @test round_trip_nodes[:Bud][:State] == "active"
+    @test round_trip_nodes[:Bud][:CurrentPhysiologicalAge] == 1
     end
 end
 
@@ -111,6 +116,8 @@ end
 
     topology = build_initial_topology(parameters)
     @test topology.axis[:PhysiologicalAge] == 3
+    @test topology.axis[:InitialPhysiologicalAge] == 3
+    @test topology.bud[:CurrentPhysiologicalAge] == 3
     @test topology.internode[:Length] == 0.25
     @test topology.internode[:Width] == 0.04
     @test topology.internode[:RuntimeScaffold] === true
@@ -122,6 +129,8 @@ end
         physiological_age=4,
     )
     @test second.axis[:PhysiologicalAge] == 4
+    @test second.axis[:InitialPhysiologicalAge] == 4
+    @test second.bud[:CurrentPhysiologicalAge] == 4
     @test second.internode[:Length] == 0.25
     @test second.internode[:RuntimeScaffold] === true
 end

@@ -61,6 +61,13 @@ node, while `scene` is the MTG root. The realized internode is created through
 PlantGeom and stores `Length`, `Width`, and `Thickness` attributes, but no mesh
 is built at this stage.
 
+Native axes store `AxisCategory` and `InitialPhysiologicalAge`; apical buds
+store `CurrentPhysiologicalAge`; growth units retain the age at which they were
+produced. The older scale-dependent `PhysiologicalAge` attribute remains as a
+compatibility alias on axes and buds during migration. See [Axis categories
+and physiological age](@ref axis-categories) for the ownership and evolution
+rules.
+
 The graph round-trips through `MultiScaleTreeGraph.write_mtg` and `read_mtg`.
 [`topology_signature`](@ref AMAPSim.topology_signature) provides a
 stable structural comparison containing

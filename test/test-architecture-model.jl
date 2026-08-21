@@ -803,6 +803,54 @@ end
     @test state.growth_unit_node_id == 0
 end
 
+@testitem "Meristem differentiation preserves stable axis age and growth-unit snapshots" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=3.0,
+        nondifferentiation_shift=1.0,
+        differentiation_state_1_physiological_age=1.0,
+    )
+    category = AxisCategory(:orthotropic; initial_physiological_age=1)
+    topology = build_initial_topology(parameters; axis_category=category)
+    model = build_model(
+        topology;
+        development_increment=4.0,
+        parameters,
+        seed=9,
+    )
+
+    run!(model; outputs=:none)
+
+    nodes = traverse(topology.axis, identity)
+    growth_units = sort!(
+        filter(nodes) do node
+            symbol(node) == :GrowthUnit &&
+                get(node_attributes(node), :PhysiologicalAge, nothing) isa Real
+        end;
+        by=node -> node[:GrowthUnitIndex],
+    )
+    snapshots = getindex.(growth_units, :PhysiologicalAge)
+    bud = only(node for node in nodes if symbol(node) == :Bud)
+
+    @test snapshots == [1.0, 2.0, 3.0]
+    @test topology.axis[:AxisCategory] === :orthotropic
+    @test topology.axis[:InitialPhysiologicalAge] == 1
+    @test topology.axis[:PhysiologicalAge] == 1
+    @test bud[:CurrentPhysiologicalAge] == 4.0
+    @test bud[:PhysiologicalAge] == 4.0
+    @test AMAPSim._validate_physiological_age_state(
+        topology.scene;
+        categories=(category,),
+    )
+end
+
 @testitem "Initial growth-unit dormancy delays live apical growth" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
@@ -1042,6 +1090,13 @@ end
     @test getindex.(branch_axes, :WhorlSize) == [2, 2]
     @test getindex.(branch_axes, :Phyllotaxy) ≈ [0.0, π]
     @test getindex.(branch_axes, :PhysiologicalAge) == [2.0, 2.0]
+    @test getindex.(branch_axes, :InitialPhysiologicalAge) == [2.0, 2.0]
+    branch_buds = filter(
+        node -> symbol(node) == :Bud && node !== topology.bud,
+        nodes,
+    )
+    @test getindex.(branch_buds, :CurrentPhysiologicalAge) == [2.0, 2.0]
+    @test getindex.(branch_buds, :PhysiologicalAge) == [2.0, 2.0]
     @test length(model_objects(model; scale=:Axis)) == 3
     @test length(model_objects(model; scale=:Bud)) == 3
 

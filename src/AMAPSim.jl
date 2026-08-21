@@ -37,6 +37,7 @@ include("parameters/legacy_schema.jl")
 include("parameters/legacy_fpa.jl")
 include("native/categories.jl")
 include("native/physiological_age.jl")
+include("native/initiation.jl")
 include("native/applications.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
@@ -58,18 +59,22 @@ export AMAPSimParameters,
     AMAPSimTopology,
     ArchitectureCoordinator,
     ArchitectureDevelopment,
+    AbstractAxisCategoryInitiationModel,
     ApicalMeristems,
     Apply,
+    AxisInitiationContext,
     AxisCategory,
     Axes,
     GeneratedPlant,
     GrowthUnits,
+    CategoryInitiationModel,
     LegacyParameterError,
     Leaves,
     Modeling,
     Plant,
     PlantInstance,
     PlantTemplate,
+    PhysiologicalAgeInitiation,
     SceneDefinition,
     advance_by!,
     advance_to!,
@@ -85,6 +90,7 @@ export AMAPSimParameters,
     read_parameters,
     read_plant,
     run_manifest,
+    select_axis_category,
     snapshot_table,
     summary_table,
     visualize,

@@ -1131,6 +1131,119 @@ end
     end
 end
 
+@testitem "Emitted child axes select one stable category from bearer context" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        nondifferentiation_shift=1.0,
+        differentiation_state_1_physiological_age=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    root = AxisCategory(:orthotropic; initial_physiological_age=1)
+    juvenile = AxisCategory(:juvenile_lateral; initial_physiological_age=2)
+    adult = AxisCategory(:adult_lateral; initial_physiological_age=3)
+    categories = (root, juvenile, adult)
+    contexts = AxisInitiationContext[]
+    initiation = CategoryInitiationModel() do context
+        push!(contexts, context)
+        return context.bearer_current_physiological_age < 3 ?
+               :juvenile_lateral : :adult_lateral
+    end
+    topology = build_initial_topology(parameters; axis_category=root)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=71,
+        axis_categories=categories,
+        category_initiation=initiation,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    first_child = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end)
+    first_bud = only(node for node in traverse(first_child, identity) if symbol(node) == :Bud)
+    @test first_child[:AxisCategory] === :juvenile_lateral
+    @test first_child[:InitialPhysiologicalAge] == 2
+    @test first_bud[:CurrentPhysiologicalAge] == 2
+
+    plant.status.development_increment = 1.0
+    run!(model; outputs=:none)
+
+    children = sort!(
+        filter(traverse(topology.scene, identity)) do node
+            symbol(node) == :Axis &&
+                node !== topology.axis &&
+                node[:BearerAxisID] == node_id(topology.axis)
+        end;
+        by=node -> node[:BirthTime],
+    )
+    @test getindex.(children, :AxisCategory) == [
+        :juvenile_lateral,
+        :adult_lateral,
+    ]
+    @test getindex.(children, :InitialPhysiologicalAge) == [2, 3]
+    @test getindex.(children, :PhysiologicalAge) == [2, 3]
+    @test first_child[:AxisCategory] === :juvenile_lateral
+    @test first_child[:InitialPhysiologicalAge] == 2
+    @test getfield.(contexts, :bearer_category) == [:orthotropic, :orthotropic]
+    @test getfield.(contexts, :bearer_current_physiological_age) == [2.0, 3.0]
+    @test getfield.(contexts, :growth_unit_physiological_age) == [1.0, 2.0]
+    @test getfield.(contexts, :branching_type) == [:immediate, :immediate]
+    @test all(context -> context.environment === nothing, contexts)
+    @test AMAPSim._validate_physiological_age_state(
+        topology.scene;
+        categories,
+        allow_legacy=false,
+    )
+
+    blocked_calls = Ref(0)
+    blocked_parameters = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        maximum_reiteration_order=0.0,
+    )
+    blocked_topology = build_initial_topology(
+        blocked_parameters;
+        axis_category=root,
+    )
+    blocked_model = build_model(
+        blocked_topology;
+        development_increment=0.5,
+        parameters=blocked_parameters,
+        seed=72,
+        axis_categories=categories,
+        category_initiation=CategoryInitiationModel(context -> begin
+            blocked_calls[] += 1
+            :juvenile_lateral
+        end),
+    )
+    run!(blocked_model; outputs=:none)
+    @test blocked_calls[] == 0
+    @test count(
+        node -> symbol(node) == :Axis,
+        traverse(blocked_topology.scene, identity),
+    ) == 1
+end
+
 @testitem "Live internode dimensions mature through PlantGeom attributes" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph

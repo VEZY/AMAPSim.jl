@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning].
   heterogeneous `SceneDefinition` compilation to one PlantSimEngine
   `CompositeModel`, with fresh instance-local state, scoped overrides, and
   lifecycle-aware category labels.
+- Reusable child-axis category-initiation models with explicit bearer,
+  growth-unit, position, branching, time, environment, and RNG context;
+  emitted axes receive one stable category and derive consistent axis and
+  meristem initial physiological ages from it.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without

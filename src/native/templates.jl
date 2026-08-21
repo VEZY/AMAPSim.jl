@@ -93,6 +93,7 @@ end
 
 """
     PlantTemplate(id; axis_categories, initial_axis_category,
+                  initiation=nothing,
                   applications=(), species=nothing,
                   initialization=NamedTuple(), parameters=NamedTuple())
 
@@ -105,10 +106,11 @@ The template contains declarations, not plant state. [`compile_scene`](@ref)
 creates fresh topology and status objects for every [`PlantInstance`](@ref),
 while PlantSimEngine may safely share the template's model values.
 """
-struct PlantTemplate{C,A,I,P}
+struct PlantTemplate{C,M,A,I,P}
     id::Symbol
     axis_categories::C
     initial_axis_category::Symbol
+    initiation::M
     applications::A
     species::Union{Nothing,Symbol}
     initialization::I
@@ -119,6 +121,7 @@ function PlantTemplate(
     id;
     axis_categories,
     initial_axis_category=nothing,
+    initiation=nothing,
     applications=(),
     species=nothing,
     initialization=NamedTuple(),
@@ -137,6 +140,11 @@ function PlantTemplate(
         "$(repr(initial_identifier)) is not defined; available categories are " *
         "$(Tuple(sort!(collect(category_ids); by=string)))",
     ))
+    initiation isa Union{Nothing,AbstractAxisCategoryInitiationModel} ||
+        throw(ArgumentError(
+            "plant template $(repr(identifier)) initiation must be an " *
+            "AbstractAxisCategoryInitiationModel or nothing",
+        ))
     declared_applications = _validated_applications(applications)
     _validate_application_categories(
         declared_applications,
@@ -153,6 +161,7 @@ function PlantTemplate(
         identifier,
         categories,
         initial_identifier,
+        initiation,
         declared_applications,
         normalized_species,
         normalized_initialization,
@@ -180,6 +189,7 @@ function compile_plant_template(template::PlantTemplate)
         template_id=template.id,
         axis_categories=template.axis_categories,
         initial_axis_category=template.initial_axis_category,
+        initiation=template.initiation,
         initialization=template.initialization,
         user_parameters=template.parameters,
     )
@@ -345,6 +355,32 @@ function _native_initial_status(node)
     return status
 end
 
+function _native_scene_initial_status(node, plants)
+    plant_node = if symbol(node) == AMAPSIM_MTG_SYMBOLS.plant
+        node
+    else
+        current = parent(node)
+        while current !== nothing &&
+              symbol(current) != AMAPSIM_MTG_SYMBOLS.plant
+            current = parent(current)
+        end
+        current
+    end
+    plant_node === nothing && return _native_initial_status(node)
+    plant = plants[index(plant_node)]
+    parameters = plant.template.parameters isa AMAPSimParameters ?
+                 plant.template.parameters : nothing
+    return _initial_model_status(
+        node,
+        Float64,
+        0.0,
+        parameters,
+        0,
+        plant.template.axis_categories,
+        plant.template.initiation,
+    )
+end
+
 function _compiled_scene_templates(plants)
     definitions = Dict{Symbol,PlantTemplate}()
     compiled = Dict{Symbol,PlantSimEngine.CompositeModelTemplate}()
@@ -415,7 +451,7 @@ function compile_scene(scene::SceneDefinition)
         applications=_lower_applications(scene.applications),
         environment=scene.environment,
         kind=_native_compilation_kind,
-        status=_native_initial_status,
+        status=node -> _native_scene_initial_status(node, scene.plants),
     )
     for object in scene.objects
         PlantSimEngine.register_object!(model, object)

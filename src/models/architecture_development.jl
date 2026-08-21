@@ -120,10 +120,17 @@ function _process_architecture_event!(
     event::BudEvent,
     status,
     context,
+    environment=nothing,
 )
     event.process == :noop && return nothing
     event.process in (:initial_dormancy, :apical_growth) &&
-        return _process_apical_growth_event!(model, event, status, context)
+        return _process_apical_growth_event!(
+            model,
+            event,
+            status,
+            context,
+            environment,
+        )
     event.process in (:progressive_pruning, :total_pruning) &&
         return _process_pruning_event!(model, event, status, context)
     throw(ArgumentError(
@@ -458,6 +465,139 @@ function _initialize_lateral_bud_state(
     )
 end
 
+function _branch_initialization_with_age(
+    initialization::ImmediateBranchInitialization,
+    physiological_age,
+)
+    age = Float64(_validated_physiological_age(
+        physiological_age,
+        "selected child-axis initial physiological age",
+    ))
+    return ImmediateBranchInitialization(
+        age - 1,
+        age,
+        initialization.rhythm,
+        initialization.absolute_jump,
+    )
+end
+
+function _branch_initialization_with_age(
+    initialization::CycleDelayedBranchInitialization,
+    physiological_age,
+)
+    age = Float64(_validated_physiological_age(
+        physiological_age,
+        "selected child-axis initial physiological age",
+    ))
+    return CycleDelayedBranchInitialization(
+        age - 1,
+        age,
+        initialization.rhythm,
+        initialization.absolute_jump,
+    )
+end
+
+function _branch_initialization_with_age(
+    initialization::TraumaticBranchInitialization,
+    physiological_age,
+)
+    age = Float64(_validated_physiological_age(
+        physiological_age,
+        "selected child-axis initial physiological age",
+    ))
+    return TraumaticBranchInitialization(
+        age - 1,
+        age,
+        initialization.rhythm,
+        initialization.absolute_jump,
+    )
+end
+
+function _branch_initialization_with_age(
+    initialization::DelayedBranchInitialization,
+    physiological_age,
+)
+    age = Float64(_validated_physiological_age(
+        physiological_age,
+        "selected child-axis initial physiological age",
+    ))
+    return DelayedBranchInitialization(
+        initialization.branch_type,
+        age - 1,
+        age,
+        initialization.rhythm,
+        initialization.absolute_jump,
+    )
+end
+
+function _axis_category_configuration(status)
+    has_categories = hasproperty(status, :axis_categories)
+    has_model = hasproperty(status, :axis_category_initiation)
+    has_categories == has_model || throw(ArgumentError(
+        "plant status must define axis_categories and axis_category_initiation together",
+    ))
+    has_categories || return nothing
+    categories = _validated_axis_categories(status.axis_categories)
+    model = status.axis_category_initiation
+    model isa AbstractAxisCategoryInitiationModel || throw(ArgumentError(
+        "plant status axis_category_initiation must be an " *
+        "AbstractAxisCategoryInitiationModel",
+    ))
+    return (; categories, model)
+end
+
+function _resolve_child_axis_initialization(
+    status,
+    rng,
+    bearer_axis,
+    state,
+    initialization;
+    growth_unit_physiological_age,
+    position,
+    zone,
+    branching_type,
+    lateral_production,
+    slot,
+    time,
+    environment,
+)
+    configuration = _axis_category_configuration(status)
+    configuration === nothing && return (;
+        category=nothing,
+        initialization,
+        context=nothing,
+    )
+    context = AxisInitiationContext(;
+        bearer_axis_id=node_id(bearer_axis),
+        bearer_category=_axis_category_identifier(bearer_axis),
+        bearer_current_physiological_age=state.vigor.reference_age + 1,
+        growth_unit_physiological_age,
+        position,
+        zone,
+        branching_type,
+        lateral_production,
+        slot,
+        time,
+        environment,
+        proposed_initial_physiological_age=initialization.physiological_age,
+    )
+    selection = select_axis_category(
+        configuration.model,
+        context,
+        configuration.categories,
+        rng,
+    )
+    category = _resolved_selected_axis_category(
+        selection,
+        configuration.categories,
+    )
+    resolved_initialization = _branch_initialization_with_age(
+        initialization,
+        category.initial_physiological_age,
+    )
+    return (; category, initialization=resolved_initialization, context)
+end
+
 function _prepare_cycle!(state, rng, parameters)
     starts_growth_unit = iszero(state.growth_unit_node_id)
     growth_unit_sympody = nothing
@@ -556,6 +696,10 @@ function _plan_immediate_branches!(
     parent_order,
     parent_reiteration_order,
     axis_initial_reference_age,
+    status,
+    bearer_axis,
+    event_time,
+    environment,
 ) where {T<:Real}
     plans = NamedTuple[]
     floating_cleanup_lateral_indices = Int[]
@@ -660,20 +804,45 @@ function _plan_immediate_branches!(
         isnothing(child_reiteration_order) && continue
         whorl = sample_axillary_whorl(rng, lateral, bearer_reference_age)
         for slot in whorl.emitted_slots
+            resolved = _resolve_child_axis_initialization(
+                status,
+                rng,
+                bearer_axis,
+                state,
+                initialization;
+                growth_unit_physiological_age=bearer_reference_age + 1,
+                position,
+                zone=zone_index,
+                branching_type=:immediate,
+                lateral_production=lateral_index,
+                slot,
+                time=event_time,
+                environment,
+            )
+            resolved_reiteration_order = reiteration_order(
+                parameters.axis.topology,
+                axis_initial_reference_age,
+                bearer_reference_age,
+                resolved.initialization.physiological_age,
+                parent_reiteration_order,
+            )
+            isnothing(resolved_reiteration_order) && continue
             child_state = _initialize_lateral_bud_state(
                 rng,
                 parameters,
                 T,
-                initialization,
+                resolved.initialization,
             )
             push!(plans, (;
                 lateral_index,
                 nature,
                 child_order,
-                reiteration_order=child_reiteration_order,
+                reiteration_order=resolved_reiteration_order,
                 slot,
                 slot_count=whorl.requested_slot_count,
-                initialization,
+                category=resolved.category,
+                initialization=resolved.initialization,
+                initiation_context=resolved.context,
                 child_state,
             ))
         end
@@ -693,6 +862,9 @@ function _plan_apical_test!(
     parent_reiteration_order,
     axis_initial_reference_age,
     lateral_branching_enabled,
+    status,
+    parent_axis,
+    environment,
 )
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
@@ -880,6 +1052,10 @@ function _plan_apical_test!(
             parent_order,
             parent_reiteration_order,
             axis_initial_reference_age,
+            status,
+            parent_axis,
+            event_time,
+            environment,
         )
     else
         (;
@@ -1979,6 +2155,8 @@ function _plan_delayed_branches!(
     parent_axis,
     plan,
     parent_order,
+    status,
+    environment,
 ) where {T<:Real}
     plan.growth_unit_ended || return NamedTuple[]
     test_sites = filter(traverse(growth_unit_node, identity)) do node
@@ -2144,24 +2322,48 @@ function _plan_delayed_branches!(
             for slot in whorl.emitted_slots
                 # Legacy endGu() assigns the theoretical GU end to
                 # previousInstant before the delayed-branch scan.
+                resolved = _resolve_child_axis_initialization(
+                    status,
+                    rng,
+                    parent_axis,
+                    state,
+                    initialization;
+                    growth_unit_physiological_age=plan.reference_age + 1,
+                    position=strength_position,
+                    zone=zone_index,
+                    branching_type=Symbol(_delayed_branching_state_label(previous_state)),
+                    lateral_production=lateral_index,
+                    slot,
+                    time=plan.theoretical_growth_unit_end_time,
+                    environment,
+                )
+                resolved_reiteration_order = _child_reiteration_order(
+                    parameters,
+                    parent_axis,
+                    plan.reference_age,
+                    resolved.initialization.physiological_age,
+                )
+                isnothing(resolved_reiteration_order) && continue
                 push!(branch_plans, (;
                     test_site,
                     bearer_internode,
                     lateral_index,
                     nature,
                     child_order,
-                    reiteration_order=child_reiteration_order,
+                    reiteration_order=resolved_reiteration_order,
                     slot,
                     slot_count=whorl.requested_slot_count,
                     branch_type=previous_state,
                     branching_label=_delayed_branching_state_label(previous_state),
                     birth_time=plan.theoretical_growth_unit_end_time,
-                    initialization,
+                    category=resolved.category,
+                    initialization=resolved.initialization,
+                    initiation_context=resolved.context,
                     child_state=_initialize_lateral_bud_state(
                         rng,
                         parameters,
                         T,
-                        initialization,
+                        resolved.initialization,
                     ),
                 ))
             end
@@ -2179,6 +2381,8 @@ function _plan_cycle_delayed_branches!(
     parent_axis,
     plan,
     parent_order,
+    status,
+    environment,
 ) where {T<:Real}
     plan.cycle_ended && !plan.growth_unit_ended || return NamedTuple[]
     test_sites = filter(traverse(cycle_node, identity)) do node
@@ -2321,22 +2525,46 @@ function _plan_cycle_delayed_branches!(
                 if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
             )
             for slot in whorl.emitted_slots
+                resolved = _resolve_child_axis_initialization(
+                    status,
+                    rng,
+                    parent_axis,
+                    state,
+                    initialization;
+                    growth_unit_physiological_age=plan.reference_age + 1,
+                    position=strength_position,
+                    zone=zone_index,
+                    branching_type=:cycle_delayed,
+                    lateral_production=lateral_index,
+                    slot,
+                    time=plan.theoretical_growth_unit_end_time,
+                    environment,
+                )
+                resolved_reiteration_order = _child_reiteration_order(
+                    parameters,
+                    parent_axis,
+                    plan.reference_age,
+                    resolved.initialization.physiological_age,
+                )
+                isnothing(resolved_reiteration_order) && continue
                 push!(branch_plans, (;
                     test_site,
                     bearer_internode,
                     lateral_index,
                     nature,
                     child_order,
-                    reiteration_order=child_reiteration_order,
+                    reiteration_order=resolved_reiteration_order,
                     slot,
                     slot_count=whorl.requested_slot_count,
                     branching_label="cycle_delayed",
-                    initialization,
+                    category=resolved.category,
+                    initialization=resolved.initialization,
+                    initiation_context=resolved.context,
                     child_state=_initialize_lateral_bud_state(
                         rng,
                         parameters,
                         T,
-                        initialization,
+                        resolved.initialization,
                     ),
                 ))
             end
@@ -2354,6 +2582,8 @@ function _plan_traumatic_branches!(
     plan,
     parent_order,
     birth_time,
+    status,
+    environment,
 ) where {T<:Real}
     plan.bud_died || return NamedTuple[]
     test_sites = filter(traverse(growth_unit_node, identity)) do node
@@ -2525,23 +2755,47 @@ function _plan_traumatic_branches!(
                 if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
             )
             for slot in whorl.emitted_slots
+                resolved = _resolve_child_axis_initialization(
+                    status,
+                    rng,
+                    parent_axis,
+                    state,
+                    initialization;
+                    growth_unit_physiological_age=plan.reference_age + 1,
+                    position=strength_position,
+                    zone=zone_index,
+                    branching_type=:traumatic,
+                    lateral_production=lateral_index,
+                    slot,
+                    time=birth_time,
+                    environment,
+                )
+                resolved_reiteration_order = _child_reiteration_order(
+                    parameters,
+                    parent_axis,
+                    plan.reference_age,
+                    resolved.initialization.physiological_age,
+                )
+                isnothing(resolved_reiteration_order) && continue
                 push!(branch_plans, (;
                     test_site,
                     bearer_internode,
                     lateral_index,
                     nature,
                     child_order,
-                    reiteration_order=child_reiteration_order,
+                    reiteration_order=resolved_reiteration_order,
                     slot,
                     slot_count=whorl.requested_slot_count,
                     branching_label="traumatic",
                     birth_time,
-                    initialization,
+                    category=resolved.category,
+                    initialization=resolved.initialization,
+                    initiation_context=resolved.context,
                     child_state=_initialize_lateral_bud_state(
                         rng,
                         parameters,
                         T,
-                        initialization,
+                        resolved.initialization,
                     ),
                 ))
             end
@@ -2558,6 +2812,7 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
     for branch in branch_plans
         age_attributes = _axis_meristem_initialization_attributes(
             branch.initialization.physiological_age,
+            category=branch.category,
         )
         bearer_axis = _ancestor_with_symbol(branch.test_site, symbols.axis)
         branch_type = branch.branching_label
@@ -2649,6 +2904,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
     for branch in plan.immediate_branches
         age_attributes = _axis_meristem_initialization_attributes(
             branch.initialization.physiological_age,
+            category=branch.category,
         )
         axis_index = _next_child_index(nodes.test_site, symbols.axis)
         phyllotaxy = _branch_phyllotaxy(
@@ -2851,6 +3107,7 @@ function _process_apical_growth_event!(
     event::BudEvent,
     status,
     context,
+    environment=nothing,
 )
     isnothing(context) && throw(ArgumentError(
         "apical growth requires a PlantSimEngine runtime context",
@@ -2937,6 +3194,9 @@ function _process_apical_growth_event!(
         reiteration_context.parent_order,
         reiteration_context.initial_reference_age,
         lateral_branching_enabled,
+        status,
+        parent_axis,
+        environment,
     )
     nodes = _materialize_apical_test!(
         status,
@@ -2979,6 +3239,8 @@ function _process_apical_growth_event!(
         plan,
         parent_order,
         previous_event_time,
+        status,
+        environment,
     ) : NamedTuple[]
     traumatic_branches = _materialize_delayed_branches!(
         traumatic_branch_plans,
@@ -2995,6 +3257,8 @@ function _process_apical_growth_event!(
         parent_axis,
         plan,
         parent_order,
+        status,
+        environment,
     ) : NamedTuple[]
     delayed_branches = _materialize_delayed_branches!(
         delayed_branch_plans,
@@ -3013,6 +3277,8 @@ function _process_apical_growth_event!(
             parent_axis,
             plan,
             parent_order,
+            status,
+            environment,
         )
     end
     cycle_delayed_branches = _materialize_delayed_branches!(
@@ -3252,6 +3518,7 @@ function PlantSimEngine.run!(
             selected_event,
             selected_plant.status,
             context,
+            environment,
         )
         popped = pop_event!(selected_plant.status.event_queue)
         selected_plant.status.processed_events += 1
@@ -3307,7 +3574,7 @@ function PlantSimEngine.run!(
         event = peek_event(queue)
         isnothing(event) && break
         event.time <= target_time || break
-        _process_architecture_event!(model, event, status, context)
+        _process_architecture_event!(model, event, status, context, environment)
         popped = pop_event!(queue)
         last_event_id = popped.id.value
         processed += 1
@@ -3393,12 +3660,58 @@ function _seed_for_plant(specification, node)
     ))
 end
 
+function _axis_categories_for_plant(specification, node)
+    specification === nothing && return nothing
+    categories = if specification isa Function
+        specification(node)
+    elseif specification isa AbstractDict
+        plant_index = index(node)
+        haskey(specification, plant_index) || throw(ArgumentError(
+            "no axis categories were supplied for plant index $plant_index",
+        ))
+        specification[plant_index]
+    else
+        specification
+    end
+    return _validated_axis_categories(categories)
+end
+
+function _category_initiation_for_plant(specification, categories, node)
+    if categories === nothing
+        specification === nothing || throw(ArgumentError(
+            "category_initiation requires axis_categories for plant index " *
+            "$(index(node))",
+        ))
+        return nothing
+    end
+    model = if specification === nothing
+        PhysiologicalAgeInitiation()
+    elseif specification isa Function
+        specification(node)
+    elseif specification isa AbstractDict
+        plant_index = index(node)
+        haskey(specification, plant_index) || throw(ArgumentError(
+            "no category-initiation model was supplied for plant index $plant_index",
+        ))
+        specification[plant_index]
+    else
+        specification
+    end
+    model isa AbstractAxisCategoryInitiationModel || throw(ArgumentError(
+        "category initiation for plant index $(index(node)) must be an " *
+        "AbstractAxisCategoryInitiationModel",
+    ))
+    return model
+end
+
 function _initial_model_status(
     node,
     ::Type{T},
     increment_specification,
     parameter_specification,
     seed_specification,
+    axis_category_specification=nothing,
+    category_initiation_specification=nothing,
 ) where {T<:Real}
     data = Dict{Symbol,Any}()
     for (key, value) in pairs(MultiScaleTreeGraph.node_attributes(node))
@@ -3423,6 +3736,20 @@ function _initial_model_status(
         data[:rng] = nothing
         data[:bud_states] = Dict{UInt64,ApicalBudState{T}}()
         data[:event_trace] = NamedTuple[]
+
+        axis_categories = _axis_categories_for_plant(
+            axis_category_specification,
+            node,
+        )
+        category_initiation = _category_initiation_for_plant(
+            category_initiation_specification,
+            axis_categories,
+            node,
+        )
+        if axis_categories !== nothing
+            data[:axis_categories] = axis_categories
+            data[:axis_category_initiation] = category_initiation
+        end
 
         if !isnothing(parameter_specification)
             parameters = _parameters_for_plant(parameter_specification, node)
@@ -3460,6 +3787,23 @@ function _initial_model_status(
     status = PlantSimEngine.Status((; data...))
     node[:plantsimengine_status] = status
     return status
+end
+
+function _validate_initial_axis_categories!(scene, specification)
+    specification === nothing && return scene
+    plants = filter(
+        node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant,
+        traverse(scene, identity),
+    )
+    for plant in plants
+        categories = _axis_categories_for_plant(specification, plant)
+        _validate_physiological_age_state(
+            plant;
+            categories,
+            allow_legacy=false,
+        )
+    end
+    return scene
 end
 
 function _validate_model_scene(scene::Node)
@@ -3504,6 +3848,7 @@ end
 
 """
     build_model(source; development_increment, parameters=nothing, seed=0,
+                axis_categories=nothing, category_initiation=nothing,
                 time_type=Float64,
                 applications=(), environment=nothing,
                 coordinate_plants=false, development_increment_source=nothing,
@@ -3523,6 +3868,13 @@ per-plant streams by adding `plant_index - 1`; functions and dictionaries
 supply explicit per-plant seeds. Omitting `parameters` retains the scheduler-only
 model used for composition and custom event setup.
 
+Supplying `axis_categories` enables one-time category assignment for emitted
+child axes. `category_initiation` may be one reusable
+`AbstractAxisCategoryInitiationModel`, a function of the plant node, or a
+dictionary keyed by plant index. When omitted, `PhysiologicalAgeInitiation()`
+maps the numeric child age to the unique matching category. Existing axes must
+already carry a category from the supplied set.
+
 Additional PlantSimEngine applications may be supplied through `applications`;
 they use the same object registry and may produce `development_increment` in
 the normal PlantSimEngine binding graph. Set `coordinate_plants=true` when
@@ -3538,6 +3890,8 @@ function build_model(
     development_increment,
     parameters=nothing,
     seed=0,
+    axis_categories=nothing,
+    category_initiation=nothing,
     time_type::Type{T}=Float64,
     applications=(),
     environment=nothing,
@@ -3546,6 +3900,7 @@ function build_model(
     after_event_calls=NamedTuple(),
 ) where {T<:Real}
     _validate_model_scene(scene)
+    _validate_initial_axis_categories!(scene, axis_categories)
     isconcretetype(T) || throw(ArgumentError("time_type must be a concrete Real type"))
     application_tuple = _application_tuple(applications)
     normalized_after_event_calls = _normalize_after_event_calls(after_event_calls)
@@ -3580,6 +3935,8 @@ function build_model(
         development_increment,
         parameters,
         seed,
+        axis_categories,
+        category_initiation,
     )
     return PlantSimEngine.CompositeModel(
         scene;

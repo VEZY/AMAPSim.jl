@@ -74,6 +74,7 @@ const pages = [
         "Axis categories and physiological age" => "37-axis-categories.md",
         "Applications and selectors" => "38-applications-and-selectors.md",
         "Plant templates and scenes" => "39-templates-and-scenes.md",
+        "Child-axis initiation" => "41-axis-initiation.md",
     ],
     "Model and parameters" => [
         "Parameters and legacy files" => "40-parameters.md",

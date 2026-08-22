@@ -99,6 +99,7 @@ const pages = [
         "PlantSimEngine model" => "55-architecture-model.md",
         "Replacing and switching models" => "56-model-replacement.md",
         "Yearly growth and daily light" => "58-yearly-light-coupling.md",
+        "Leaf photosynthesis and allocation" => "59-leaf-photosynthesis-and-allocation.md",
         "Plant input and output" => "60-input-output.md",
         "Command-line application" => "62-command-line.md",
         "Interactive visualization" => "65-interactive-visualization.md",

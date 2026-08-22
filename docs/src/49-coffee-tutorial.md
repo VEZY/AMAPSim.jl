@@ -69,6 +69,7 @@ The same separation is useful when extending the example:
 
 After this tutorial, [A year of growth and daily light
 interception](58-yearly-light-coupling.md) introduces the AMAPSim–PlantGeom–
-ArchimedLight boundary. The following ecophysiology tutorial then reuses that
-boundary to compute leaf photosynthesis and plant-scale carbon allocation with
+ArchimedLight boundary. [From light to leaf photosynthesis and plant
+allocation](59-leaf-photosynthesis-and-allocation.md) then reuses that boundary
+to compute leaf photosynthesis and plant-scale carbon allocation with
 PlantSimEngine.

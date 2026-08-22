@@ -109,6 +109,16 @@ end
     @test haskey(registry, "AMAPSim.PhysiologicalAgeInitiation@1")
     @test haskey(registry, "AMAPSimTests.NativeTomlProbe@1")
     @test !haskey(registry, "not a reference")
+    metadata = registered_models(registry)
+    @test getproperty.(metadata, :reference) == [
+        "AMAPSim.PhysiologicalAgeInitiation@1",
+        "AMAPSimTests.NativeTomlProbe@1",
+    ]
+    probe_metadata = last(metadata)
+    @test probe_metadata.model_type === NativeTomlFixtures.NativeTomlProbe
+    @test keys(probe_metadata.parameters) == (:gain, :label)
+    @test probe_metadata.parameters.gain.minimum == 0.0
+    @test probe_metadata.parameters.gain.maximum == 10.0
     register_model!(
         registry,
         "AMAPSimTests.NativeTomlProbe@2",

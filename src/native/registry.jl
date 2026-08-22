@@ -141,6 +141,28 @@ catch error
     false
 end
 
+"""
+    registered_models(registry) -> Vector{NamedTuple}
+
+Return the stable, editor-safe metadata for every model in `registry`, sorted
+by versioned reference. Each record contains `reference`, `model_type`, and the
+declared `parameters` named tuple of [`ModelParameterSpec`](@ref) values.
+
+Constructor and extractor closures remain private to the registry. This lets
+interactive tools present only models that can actually be serialized without
+turning the registry into an executable-code exchange format.
+"""
+function registered_models(registry::ModelRegistry)
+    records = [
+        (
+            reference="$(registration.identifier)@$(registration.version)",
+            model_type=registration.model_type,
+            parameters=registration.parameters,
+        ) for registration in values(registry.entries)
+    ]
+    return sort!(records; by=record -> record.reference)
+end
+
 function _model_reference(reference)
     reference isa Union{Symbol,AbstractString} || throw(ArgumentError(
         "registered model reference must be a symbol or string",

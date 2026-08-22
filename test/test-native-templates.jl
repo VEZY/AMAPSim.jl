@@ -218,6 +218,8 @@ end
         applications=(Apply(:signal, base_model; on=Axes(category=:axis)),),
     )
     instance = PlantInstance(:plant_1, template)
+    @test instance.seed === UInt64(0)
+    @test PlantInstance(:seeded, template; seed=42).seed === UInt64(42)
 
     @test_throws ArgumentError SceneDefinition(plants=())
     @test_throws ArgumentError SceneDefinition(plants=(instance, instance))
@@ -237,6 +239,9 @@ end
         template;
         overrides=(signal=1.0,),
     )
+    @test_throws ArgumentError PlantInstance(:bad_seed, template; seed=true)
+    @test_throws ArgumentError PlantInstance(:bad_seed, template; seed=1.5)
+    @test_throws DomainError PlantInstance(:bad_seed, template; seed=-1)
     @test_throws ErrorException compile_scene(SceneDefinition(plants=(
         PlantInstance(
             :unknown_override,

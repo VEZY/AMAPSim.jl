@@ -103,21 +103,21 @@ and keep the seed with the parameter-file hash. Do not calibrate against one
 lucky realization. Use replicated ensembles for stochastic criteria and
 reserve independent plants or conditions for validation.
 
-## Round-trip and review a revision
+## Review a legacy revision
 
-After a source file parses, write its canonical representation and parse it
-again:
+Treat the source FPA file as an immutable imported artifact:
 
 ```julia
 original = read_parameters("my_species.fpa")
-write_parameters("my_species.canonical.fpa", original)
-canonical = read_parameters("my_species.canonical.fpa")
+original.source.sha256
+template = import_fpa(original; id=:my_species)
 ```
 
-Compare normalized named parameters and provenance-aware diagnostics. The
-canonical writer is not a formatting-preserving editor, so whitespace and
-comments are not scientific equality criteria. Keep the hand-edited source and
-the canonical diagnostic separate when comments carry useful provenance.
+Compare normalized named parameters and provenance-aware diagnostics between
+source revisions. AMAPSim.jl does not expose an FPA writer or promise
+round-trip compatibility with historical software. Keep the source file and
+its hash with the run record. For a new editable definition, migrate the
+botanical meaning to the [native TOML format](@ref native-toml-exchange).
 
 For every revision, record:
 

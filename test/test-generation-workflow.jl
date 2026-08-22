@@ -141,7 +141,7 @@ end
     parameters = BotanicalArchitectureFixtures.parameters(maximum_growth_units = 3.0)
     mktempdir() do directory
         parameter_path = joinpath(directory, "synthetic.fpa")
-        AMAPSim.write_parameters(parameter_path, parameters)
+        AMAPSim._write_legacy_parameters(parameter_path, parameters)
         result = generate_plant(parameter_path; stage = 2, seed = 7)
 
         @test result.parameters.source.path == abspath(parameter_path)

@@ -186,21 +186,21 @@ between plants, realize those values first with AMAPSim's ordinary
 
 ## Complete positional file, named ledger
 
-The `.fpa` format remains positional so it can preserve the historical
-version-2 contract. The sidecar supplies stable names, units, meanings, and
-source IDs. Read and canonicalize the full file with:
+The `.fpa` format remains positional so the importer can interpret the
+historical version-2 contract. The sidecar supplies stable names, units,
+meanings, and source IDs. Read the full file and retain its provenance with:
 
 ```julia
 using AMAPSim
 
 parameters = read_parameters("input/coffee_demo.fpa")
-buffer = IOBuffer()
-write_parameters(buffer, parameters)
-canonical = read_parameters(IOBuffer(String(take!(buffer))); source="coffee-canonical.fpa")
+parameters.source.sha256
+coffee_template = import_fpa(parameters; id=:coffee_demo)
 ```
 
-The example test checks that initialization and lateral-production identities
-survive this round trip.
+FPA remains import-only. New editable and shareable definitions use the native
+TOML format; no FPA output compatibility with RAP or historical AMAPSim is
+promised.
 
 ## Replace distributions without rewriting the species model
 

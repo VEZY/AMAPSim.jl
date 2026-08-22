@@ -49,6 +49,7 @@ include("native/templates.jl")
 include("native/registry.jl")
 include("native/toml_exchange.jl")
 include("models/architecture_development.jl")
+include("native/fpa_import.jl")
 include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
 include("outputs/tables.jl")
@@ -91,6 +92,7 @@ export AMAPSimParameters,
     event_table,
     geometry_table,
     generate_plant,
+    import_fpa,
     read_parameters,
     read_native_scene,
     read_plant,
@@ -102,7 +104,6 @@ export AMAPSimParameters,
     visualize,
     write_native_scene,
     write_plant,
-    write_run_manifest,
-    write_parameters
+    write_run_manifest
 
 end

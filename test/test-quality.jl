@@ -129,6 +129,7 @@
         :event_table,
         :generate_plant,
         :geometry_table,
+        :import_fpa,
         :read_parameters,
         :read_native_scene,
         :read_plant,
@@ -139,7 +140,6 @@
         :summary_table,
         :visualize,
         :write_native_scene,
-        :write_parameters,
         :write_plant,
         :write_run_manifest,
     ))

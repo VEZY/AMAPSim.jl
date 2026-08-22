@@ -27,8 +27,12 @@ and this project adheres to [Semantic Versioning].
   meristem initial physiological ages from it.
 - A safe versioned model registry and deterministic native TOML scene format
   for templates, categories, selectors, registered applications, parameters,
-  and instance overrides, with strict validation and no Julia source
-  evaluation while loading.
+  instance-local stochastic seeds, and instance overrides, with strict
+  validation and no Julia source evaluation while loading.
+- A one-way `import_fpa` adapter that turns legacy numeric physiological ages
+  into explicit neutral axis categories (or a complete user mapping), retains
+  all source provenance, and compiles through the same native PlantSimEngine
+  scene path.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without
@@ -37,8 +41,9 @@ and this project adheres to [Semantic Versioning].
   license, and redistribution fields; the static-export and package-quality
   gates reject unregistered or modified assets. The landing page now links the
   publisher-verified original AMAPSim article recorded in `CITATION.cff`.
-- Complete reader, validator, provenance model, and canonical writer for
-  version-2 AMAPSim `.fpa` parameter files.
+- Complete read-only reader, validator, and provenance model for version-2
+  AMAPSim `.fpa` parameter files. FPA output and historical-software
+  round-trip compatibility are deliberately not part of the public API.
 - Explicit stochastic kernels and stable per-plant bud event queues.
 - PlantSimEngine-backed initial proleptic dormancy, apical development,
   mortality, all source-activated lateral-production modes, reiteration order,
@@ -86,7 +91,7 @@ and this project adheres to [Semantic Versioning].
   developmental coordinate, plus `generate_plant` and a transparent
   `GeneratedPlant` result exposing its ordinary topology, model, and
   simulation.
-- A reviewed two-tier public surface: `using AMAPSim` imports 25 ordinary
+- A reviewed two-tier public surface: `using AMAPSim` imports 47 ordinary
   composition, generation, inspection, geometry, and exchange names, while
   `using AMAPSim.Modeling` explicitly imports the parameter, stochastic,
   event, developmental, topology, and geometry kernels used by model

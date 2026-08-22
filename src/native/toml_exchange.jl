@@ -5,6 +5,10 @@ const _NATIVE_TOML_TYPE_KEY = "__amapsim_type"
 function _toml_encode_value(value, context)
     value isa Bool && return value
     if value isa Integer
+        value isa UInt64 && value > typemax(Int64) && return Dict(
+            _NATIVE_TOML_TYPE_KEY => "uint64",
+            "value" => string(value),
+        )
         typemin(Int64) <= value <= typemax(Int64) || throw(ArgumentError(
             "$context integer is outside the TOML Int64 range",
         ))
@@ -107,6 +111,21 @@ function _toml_decode_value(value, context)
                 _toml_decode_value(item, "$context tuple item $position")
                 for (position, item) in pairs(items)
             )
+        elseif tag == "uint64"
+            _validate_toml_keys(
+                value,
+                (_NATIVE_TOML_TYPE_KEY, "value"),
+                context,
+            )
+            text = value["value"]
+            text isa AbstractString || throw(ArgumentError(
+                "$context UInt64 value must be a decimal string",
+            ))
+            parsed = tryparse(UInt64, text)
+            parsed === nothing && throw(ArgumentError(
+                "$context contains invalid UInt64 value $(repr(text))",
+            ))
+            return parsed
         end
         throw(ArgumentError("$context has unknown typed value tag $(repr(tag))"))
     end
@@ -476,6 +495,7 @@ function _plant_to_toml(plant::PlantInstance, registry, context)
     return Dict(
         "id" => String(plant.id),
         "template" => String(plant.template.id),
+        "seed" => _toml_encode_value(plant.seed, "$context seed"),
         "initialization" => _toml_encode_value(
             plant.initialization,
             "$context initialization",
@@ -487,8 +507,9 @@ end
 function _plant_from_toml(table, templates, registry, context)
     _validate_toml_keys(
         table,
-        ("id", "template", "initialization", "overrides"),
-        context,
+        ("id", "template", "seed", "initialization", "overrides"),
+        context;
+        required=("id", "template", "initialization", "overrides"),
     )
     identifier = table["id"]
     template_identifier = table["template"]
@@ -526,11 +547,15 @@ function _plant_from_toml(table, templates, registry, context)
         )
     end
     overrides = NamedTuple{Tuple(names)}(Tuple(models))
+    seed = _toml_decode_value(get(table, "seed", 0), "$context seed")
+    seed isa Integer && !(seed isa Bool) || throw(ArgumentError(
+        "$context seed must be an integer",
+    ))
     initialization = _toml_decode_value(
         table["initialization"],
         "$context initialization",
     )
-    return PlantInstance(identifier, template; initialization, overrides)
+    return PlantInstance(identifier, template; initialization, seed, overrides)
 end
 
 function _native_scene_document(scene::SceneDefinition, registry::ModelRegistry)

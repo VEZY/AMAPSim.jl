@@ -202,17 +202,21 @@ function compile_plant_template(template::PlantTemplate)
 end
 
 """
-    PlantInstance(id, template; initialization=NamedTuple(), position=nothing,
+    PlantInstance(id, template; initialization=NamedTuple(), position=nothing, seed=0,
                   overrides=NamedTuple(), object_overrides=())
 
 Declare one plant occurrence. Initialization values are merged with the
 template defaults. `overrides` maps a stable application name to a compatible
 replacement PlantSimEngine model and affects only this instance.
+
+`seed` identifies the plant-local deterministic stochastic stream. Reusing a
+template never shares random state between instances.
 """
 struct PlantInstance{T,I,O,OO}
     id::Symbol
     template::T
     initialization::I
+    seed::UInt64
     overrides::O
     object_overrides::OO
 end
@@ -222,6 +226,7 @@ function PlantInstance(
     template::PlantTemplate;
     initialization=NamedTuple(),
     position=nothing,
+    seed=0,
     overrides=NamedTuple(),
     object_overrides=(),
 )
@@ -242,6 +247,14 @@ function PlantInstance(
         base=template.initialization,
         context="plant instance $(repr(identifier)) initialization",
     )
+    seed isa Integer && !(seed isa Bool) || throw(ArgumentError(
+        "plant instance $(repr(identifier)) seed must be an integer",
+    ))
+    0 <= seed <= typemax(UInt64) || throw(DomainError(
+        seed,
+        "plant instance $(repr(identifier)) seed must be between zero and " *
+        "typemax(UInt64)",
+    ))
     overrides isa NamedTuple || throw(ArgumentError(
         "plant instance $(repr(identifier)) overrides must be a named tuple " *
         "keyed by application name",
@@ -266,6 +279,7 @@ function PlantInstance(
         identifier,
         template,
         normalized_initialization,
+        UInt64(seed),
         overrides,
         normalized_object_overrides,
     )
@@ -375,7 +389,7 @@ function _native_scene_initial_status(node, plants)
         Float64,
         0.0,
         parameters,
-        0,
+        plant.seed,
         plant.template.axis_categories,
         plant.template.initiation,
     )

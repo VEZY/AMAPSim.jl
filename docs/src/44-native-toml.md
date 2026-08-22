@@ -112,6 +112,12 @@ plant order and application order remain meaningful and are preserved.
 
 Every document has these top-level fields:
 
+Each plant's nonnegative integer `seed` is optional on input for backward
+compatibility, defaults to zero, and is always emitted. This keeps stochastic
+instances reproducible without sharing random state between plants. Values
+above TOML's signed 64-bit integer limit use an explicit, validated `uint64`
+tag rather than executable code.
+
 ```toml
 format = "AMAPSim.native_scene"
 schema_version = 1
@@ -143,6 +149,7 @@ values = [0.0, 0.0, 0.0]
 [[plants]]
 id = "coffee_1"
 template = "coffee"
+seed = 0
 overrides = []
 
 [plants.initialization]

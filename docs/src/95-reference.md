@@ -28,7 +28,7 @@ expand every user's namespace.
 | Generation and advancement | [`generate_plant`](@ref), [`advance_by!`](@ref), [`advance_to!`](@ref) |
 | Geometry and visualization | [`build_geometry!`](@ref), [`visualize`](@ref) |
 | Inspection tables | [`event_table`](@ref), [`snapshot_table`](@ref), [`summary_table`](@ref), [`geometry_table`](@ref) |
-| Parameters and exchange | [`read_parameters`](@ref), [`write_parameters`](@ref), [`read_plant`](@ref), [`write_plant`](@ref) |
+| Parameters and exchange | [`read_parameters`](@ref), [`import_fpa`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref), [`read_plant`](@ref), [`write_plant`](@ref) |
 | Provenance | [`run_manifest`](@ref), [`write_run_manifest`](@ref) |
 | Expert namespace | [`Modeling`](@ref) |
 

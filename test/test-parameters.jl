@@ -164,7 +164,7 @@ end
           parameters.lateral_productions[1].global_parameters.axillary_probability
 
     output = IOBuffer()
-    write_parameters(output, parameters)
+    AMAPSim._write_legacy_parameters(output, parameters)
     round_tripped = read_parameters(IOBuffer(String(take!(output))); source="roundtrip.fpa")
     @test round_tripped.initialization == parameters.initialization
     @test round_tripped.lateral_productions[1].name ==
@@ -254,7 +254,7 @@ end
     @test all(row -> row.domain == :signed_probability, schema_rows)
 
     output = IOBuffer()
-    write_parameters(output, parameters)
+    AMAPSim._write_legacy_parameters(output, parameters)
     round_tripped = read_parameters(
         IOBuffer(String(take!(output)));
         source="signed-sympody-roundtrip.fpa",

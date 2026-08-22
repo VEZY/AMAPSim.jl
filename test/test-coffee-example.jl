@@ -58,7 +58,7 @@
     )
 
     output = IOBuffer()
-    write_parameters(output, parameters)
+    AMAPSim._write_legacy_parameters(output, parameters)
     round_tripped = read_parameters(
         IOBuffer(String(take!(output)));
         source="coffee-roundtrip.fpa",

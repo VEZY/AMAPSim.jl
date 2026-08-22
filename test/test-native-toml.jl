@@ -78,11 +78,12 @@
                     :coffee_2,
                     coffee;
                     position=(2.0, 0.0, 0.0),
+                    seed=42,
                     overrides=(
                         allocation=NativeTomlProbe(; gain=2.0, label=:override),
                     ),
                 ),
-                PlantInstance(:shade_1, shade),
+                PlantInstance(:shade_1, shade; seed=typemax(UInt64)),
             ),
             applications=(
                 Apply(
@@ -195,6 +196,9 @@ end
     )
     @test loaded.plants[2].overrides.allocation.gain == 2.0
     @test loaded.plants[2].overrides.allocation.label === :override
+    @test loaded.plants[1].seed === UInt64(0)
+    @test loaded.plants[2].seed === UInt64(42)
+    @test loaded.plants[3].seed === typemax(UInt64)
     @test loaded.plants[2].initialization.position == (2.0, 0.0, 0.0)
     @test loaded.applications[1].on == Leaves(axis=Axes(category=:lateral))
     @test loaded.environment == (coordinates=(44.0, 3.0), site=:plot_a)

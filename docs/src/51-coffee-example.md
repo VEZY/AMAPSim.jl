@@ -1,9 +1,12 @@
-# Grow a coffee plant
+# Part 2.2 — Run the coffee model
 
 This worked example grows a recognizable young *Coffea arabica* plant from a
 complete AMAPSim parameter file, then reconstructs both wood and leaves with
 PlantGeom. The biological assumptions and quantitative evidence are reviewed
 first on [Coffee architecture: evidence review and modelling brief](50-coffee-architecture-review.md).
+For the complete learning sequence, start from the [coffee tutorial
+path](49-coffee-tutorial.md), then read the [botany-to-parameter
+mapping](52-coffee-parameterization.md) before running this page.
 
 !!! warning "Thesis-backed structure, not a calendar-calibrated coffee model"
 

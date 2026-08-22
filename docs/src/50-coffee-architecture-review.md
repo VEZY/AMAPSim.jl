@@ -1,10 +1,15 @@
-# Coffee architecture: evidence review and modelling brief
+# Part 1 — Coffee architecture: evidence review and modelling brief
 
 This page assembles the botanical and quantitative evidence needed to build a
 *Coffea arabica* model in AMAPSim. It is deliberately separate from the
 [worked simulation](51-coffee-example.md): the evidence is reviewed here,
 then translated into AMAPSim parameters on the
 [parameterization page](52-coffee-parameterization.md).
+
+It is the observation-and-specification half of the [coffee tutorial
+path](49-coffee-tutorial.md). Read it as a checklist for studying a new plant:
+the expected output is a modelling brief with explicit evidence and validation
+targets, not a parameter file assembled prematurely.
 
 !!! warning "A reference for modelling, not a universal coffee parameter set"
 

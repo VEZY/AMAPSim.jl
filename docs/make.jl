@@ -88,10 +88,11 @@ const pages = [
         "Geometry kernels" => "49-geometry-kernels.md",
     ],
     "Worked coffee example" => [
-        "Coffee architecture review" => "50-coffee-architecture-review.md",
-        "Grow a coffee plant" => "51-coffee-example.md",
-        "Botany to parameters" => "52-coffee-parameterization.md",
-        "Growth, geometry, and validation" => "53-coffee-growth-and-geometry.md",
+        "Start here: field to model" => "49-coffee-tutorial.md",
+        "Part 1 — Observe and specify" => "50-coffee-architecture-review.md",
+        "Part 2.1 — Botany to parameters" => "52-coffee-parameterization.md",
+        "Part 2.2 — Run the model" => "51-coffee-example.md",
+        "Part 2.3 — Validate growth and geometry" => "53-coffee-growth-and-geometry.md",
     ],
     "Architecture and workflows" => [
         "Architecture topology" => "50-topology.md",

@@ -1,4 +1,4 @@
-# From coffee botany to AMAPSim parameters
+# Part 2.1 — From coffee botany to AMAPSim parameters
 
 The coffee example is intentionally small enough that every modelling choice
 can remain visible. The preceding
@@ -8,6 +8,10 @@ current narrow scenario. Its complete input is
 [`coffee_demo.fpa`](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/input/coffee_demo.fpa),
 and its machine-readable evidence ledger is
 [`parameter_provenance.toml`](https://github.com/VEZY/AMAPSim.jl/blob/main/examples/coffee/input/parameter_provenance.toml).
+
+This is the first implementation step in the [coffee tutorial
+path](49-coffee-tutorial.md): each retained observation is assigned to an
+AMAPSim entity, event, parameter, distribution, or explicit adapter rule.
 
 ![Observation to AMAPSim geometry workflow](coffee-assets/coffee-observation-to-geometry.svg)
 

@@ -1,10 +1,14 @@
-# Coffee growth, geometry, and validation
+# Part 2.3 — Coffee growth, geometry, and validation
 
 The example keeps three responsibilities separate: AMAPSim generates events,
 topology, sampled traits, and radial allometry; PlantGeom reconstructs organ
 geometry; and the example adapter interprets leaf dimensions and blade roll.
 Biological acceptance targets and the evidence-based realism audit are maintained in the
 [coffee architecture review](50-coffee-architecture-review.md).
+This is the final implementation step in the [coffee tutorial
+path](49-coffee-tutorial.md): it checks that the executable model still matches
+the modelling brief instead of judging only whether the rendered plant looks
+plausible.
 
 ## Deterministic replay and the fixed ensemble
 

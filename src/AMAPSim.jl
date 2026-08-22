@@ -16,6 +16,34 @@ AMAPSim dependency.
 """
 function visualize end
 
+"""
+    scene_editor(scene; registry=ModelRegistry(), readonly=false)
+
+Create the optional Bonito native-scene editor. A method is installed when
+Bonito v5 is loaded; Bonito remains outside AMAPSim's core dependencies.
+"""
+function scene_editor end
+
+"""Return the last valid [`SceneDefinition`](@ref) held by a scene editor."""
+function editor_scene end
+
+"""
+    editor_toml(editor; draft=false)
+
+Return the canonical TOML for the last valid editor scene. With `draft=true`,
+return the possibly invalid unsaved text retained by the editor.
+"""
+function editor_toml end
+
+"""
+    load_editor_toml!(editor, source) -> Bool
+
+Try to load native TOML into an editor transactionally. Return `true` on
+success. Invalid input remains visible as a draft and leaves the current valid
+scene unchanged.
+"""
+function load_editor_toml! end
+
 using DataStructures: PriorityQueue
 using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
@@ -93,9 +121,12 @@ export AMAPSimParameters,
     compile_plant_template,
     compile_scene,
     event_table,
+    editor_scene,
+    editor_toml,
     geometry_table,
     generate_plant,
     import_fpa,
+    load_editor_toml!,
     read_parameters,
     read_native_scene,
     read_plant,
@@ -103,6 +134,7 @@ export AMAPSimParameters,
     registered_models,
     replace_model,
     run_manifest,
+    scene_editor,
     select_axis_category,
     select_model_variant,
     snapshot_table,

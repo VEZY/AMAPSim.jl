@@ -18,7 +18,7 @@ on:
 
 jobs:
   extension:
-    name: Makie extension - Julia ${{ inputs.version }} - ${{ inputs.os }}
+    name: Makie and Bonito extensions - Julia ${{ inputs.version }} - ${{ inputs.os }}
     runs-on: ${{ inputs.os }}
     env:
       # Reseau 1.3.4's bundled TLS precompile certificate expired in 2026.
@@ -38,7 +38,7 @@ jobs:
         run: julia --project=test/extensions -e 'using Pkg; Pkg.instantiate()'
       - name: Record resolved extension environment
         run: julia --project=test/extensions dev/record_environment.jl "${{ runner.temp }}/amapsim-extension-environment.txt"
-      - name: Run headless Makie extension tests
+      - name: Run headless extension tests
         run: julia --project=test/extensions test/extensions/runtests.jl
         env:
           GKSwstype: "100"

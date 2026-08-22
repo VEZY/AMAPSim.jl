@@ -91,7 +91,9 @@
     @test docs_preferences["WGLMakie"]["precompile_workload"] === false
     @test !haskey(project["deps"], "Bonito")
     @test !haskey(project["deps"], "WGLMakie")
-    @test !haskey(get(project, "weakdeps", Dict{String,Any}()), "Bonito")
+    @test project["weakdeps"]["Bonito"] == docs_project["deps"]["Bonito"]
+    @test project["extensions"]["AMAPSimBonitoExt"] == "Bonito"
+    @test project["compat"]["Bonito"] == "5"
     @test !haskey(get(project, "weakdeps", Dict{String,Any}()), "WGLMakie")
 
     expected_user_api = Set((
@@ -127,10 +129,13 @@
         :build_model,
         :compile_plant_template,
         :compile_scene,
+        :editor_scene,
+        :editor_toml,
         :event_table,
         :generate_plant,
         :geometry_table,
         :import_fpa,
+        :load_editor_toml!,
         :read_parameters,
         :read_native_scene,
         :read_plant,
@@ -138,6 +143,7 @@
         :registered_models,
         :replace_model,
         :run_manifest,
+        :scene_editor,
         :select_axis_category,
         :select_model_variant,
         :snapshot_table,

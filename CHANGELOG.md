@@ -39,6 +39,10 @@ and this project adheres to [Semantic Versioning].
 - A contract-checked `SwitchingModel` and extensible selection rule for
   predeclared biological algorithm changes without rebuilding the compiled
   application graph or pretending to migrate arbitrary live state.
+- An optional Bonito v5 native-scene editor with guided category, template,
+  application, selector, model-parameter, plant, and instance-override edits;
+  model choices come from `ModelRegistry`, invalid candidates leave the last
+  valid scene unchanged, and native TOML can be loaded or downloaded.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without
@@ -213,7 +217,7 @@ and this project adheres to [Semantic Versioning].
 
 - Refresh the developed PlantMeteo snapshot to commit `b6bc3cfc257f`; the
   AMAPSim environment now resolves HTTP 2.6.3 and Reseau 1.3.4 while Bonito
-  remains isolated to the documentation project.
+  remains optional through the editor extension and documentation project.
 - Keep CI precompilation reproducible after Reseau 1.3.4's bundled TLS
   certificate expired by selecting all of its non-TLS precompile workloads;
   runtime TLS behavior and AMAPSim tests are not disabled.

@@ -1,0 +1,238 @@
+@testmodule NativeReplacementFixtures begin
+    using AMAPSim
+    using PlantSimEngine
+
+    PlantSimEngine.@process "native_replacement_carbon" verbose = false
+    PlantSimEngine.@process "native_replacement_leaf_growth" verbose = false
+    PlantSimEngine.@process "native_replacement_orientation" verbose = false
+
+    struct CarbonAllocation <: AbstractNative_Replacement_CarbonModel
+        value::Float64
+    end
+
+    struct IncompatibleCarbon <: AbstractNative_Replacement_CarbonModel end
+
+    struct LeafGrowth <: AbstractNative_Replacement_Leaf_GrowthModel
+        value::Float64
+    end
+
+    struct AxisOrientation <: AbstractNative_Replacement_OrientationModel
+        value::Float64
+    end
+
+    PlantSimEngine.inputs_(::CarbonAllocation) = NamedTuple()
+    PlantSimEngine.outputs_(::CarbonAllocation) = (carbon_pool=0.0,)
+    PlantSimEngine.inputs_(::IncompatibleCarbon) = NamedTuple()
+    PlantSimEngine.outputs_(::IncompatibleCarbon) = (wrong_output=0.0,)
+    PlantSimEngine.inputs_(::LeafGrowth) = NamedTuple()
+    PlantSimEngine.outputs_(::LeafGrowth) = (leaf_size=0.0,)
+    PlantSimEngine.inputs_(::AxisOrientation) = NamedTuple()
+    PlantSimEngine.outputs_(::AxisOrientation) = (axis_angle=0.0,)
+
+    function PlantSimEngine.run!(
+        model::CarbonAllocation,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.carbon_pool = model.value
+        return nothing
+    end
+
+    function PlantSimEngine.run!(
+        ::IncompatibleCarbon,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.wrong_output = 1.0
+        return nothing
+    end
+
+    function PlantSimEngine.run!(
+        model::LeafGrowth,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.leaf_size = model.value
+        return nothing
+    end
+
+    function PlantSimEngine.run!(
+        model::AxisOrientation,
+        status,
+        environment,
+        constants=nothing,
+        context=nothing,
+    )
+        status.axis_angle = model.value
+        return nothing
+    end
+
+    function template()
+        category = AxisCategory(:orthotropic; initial_physiological_age=1)
+        return PlantTemplate(
+            :coffee;
+            axis_categories=(category,),
+            applications=(
+                Apply(:carbon_allocation, CarbonAllocation(1.0); on=Plant()),
+                Apply(:leaf_growth, LeafGrowth(1.0); on=Leaves()),
+                Apply(
+                    :axis_orientation,
+                    AxisOrientation(1.0);
+                    on=Axes(category=:orthotropic),
+                ),
+            ),
+            parameters=(cultivar=:demo,),
+        )
+    end
+end
+
+@testitem "Template and plant replacements are immutable and contract checked" setup=[
+    NativeReplacementFixtures,
+] begin
+    template = NativeReplacementFixtures.template()
+    replaced_template = replace_model(
+        template,
+        :leaf_growth,
+        NativeReplacementFixtures.LeafGrowth(2.0),
+    )
+
+    @test replaced_template !== template
+    @test template.applications[2].model.value == 1.0
+    @test replaced_template.applications[2].model.value == 2.0
+    @test replaced_template.applications[2].on == template.applications[2].on
+    @test replaced_template.parameters === template.parameters
+
+    plant = PlantInstance(:coffee_1, template; seed=42)
+    replaced_plant = replace_model(
+        plant,
+        "carbon_allocation",
+        NativeReplacementFixtures.CarbonAllocation(3.0),
+    )
+    @test replaced_plant !== plant
+    @test isempty(plant.overrides)
+    @test replaced_plant.overrides.carbon_allocation.value == 3.0
+    @test replaced_plant.seed == plant.seed
+
+    replaced_again = replace_model(
+        replaced_plant,
+        :carbon_allocation,
+        NativeReplacementFixtures.CarbonAllocation(4.0),
+    )
+    @test keys(replaced_again.overrides) == (:carbon_allocation,)
+    @test replaced_again.overrides.carbon_allocation.value == 4.0
+
+    object_replaced = replace_model(
+        plant,
+        99,
+        :axis_orientation,
+        NativeReplacementFixtures.AxisOrientation(5.0),
+    )
+    object_replaced = replace_model(
+        object_replaced,
+        99,
+        :axis_orientation,
+        NativeReplacementFixtures.AxisOrientation(6.0),
+    )
+    @test length(object_replaced.object_overrides) == 1
+    @test only(object_replaced.object_overrides).model.value == 6.0
+
+    @test_throws ArgumentError replace_model(
+        template,
+        :missing,
+        NativeReplacementFixtures.LeafGrowth(2.0),
+    )
+    @test_throws ArgumentError replace_model(
+        plant,
+        :carbon_allocation,
+        NativeReplacementFixtures.IncompatibleCarbon(),
+    )
+end
+
+@testitem "Plant and object replacements preserve scope transactionally" setup=[
+    NativeReplacementFixtures,
+] begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function instance_identifier(object)
+        node = object.status.node
+        while MultiScaleTreeGraph.symbol(node) != :Plant
+            node = parent(node)
+        end
+        return node[:NativePlantInstance]
+    end
+
+    template = NativeReplacementFixtures.template()
+    control = PlantInstance(:control, template)
+    alternative = replace_model(
+        PlantInstance(:alternative, template),
+        :carbon_allocation,
+        NativeReplacementFixtures.CarbonAllocation(3.0),
+    )
+    model = compile_scene(SceneDefinition(plants=(control, alternative)))
+
+    alternative_axis = only(filter(
+        object -> instance_identifier(object) == :alternative,
+        model_objects(model; scale=:Axis),
+    ))
+    edited = replace_model(
+        model,
+        :alternative,
+        alternative_axis.id,
+        :axis_orientation,
+        NativeReplacementFixtures.AxisOrientation(9.0),
+    )
+    whole_plant_edited = replace_model(
+        model,
+        :control,
+        :carbon_allocation,
+        NativeReplacementFixtures.CarbonAllocation(7.0),
+    )
+
+    @test edited !== model
+    @test isempty(model.instances[2].object_overrides)
+    @test length(edited.instances[2].object_overrides) == 1
+
+    run!(model; outputs=:none)
+    run!(edited; outputs=:none)
+    run!(whole_plant_edited; outputs=:none)
+    original_carbon = Dict(
+        instance_identifier(object) => object.status.carbon_pool
+        for object in model_objects(model; scale=:Plant)
+    )
+    edited_carbon = Dict(
+        instance_identifier(object) => object.status.carbon_pool
+        for object in model_objects(edited; scale=:Plant)
+    )
+    @test original_carbon == Dict(:control => 1.0, :alternative => 3.0)
+    @test edited_carbon == original_carbon
+    @test Dict(
+        instance_identifier(object) => object.status.carbon_pool
+        for object in model_objects(whole_plant_edited; scale=:Plant)
+    ) == Dict(:control => 7.0, :alternative => 3.0)
+
+    original_angles = Dict(
+        instance_identifier(object) => object.status.axis_angle
+        for object in model_objects(model; scale=:Axis)
+    )
+    edited_angles = Dict(
+        instance_identifier(object) => object.status.axis_angle
+        for object in model_objects(edited; scale=:Axis)
+    )
+    @test original_angles == Dict(:control => 1.0, :alternative => 1.0)
+    @test edited_angles == Dict(:control => 1.0, :alternative => 9.0)
+
+    @test_throws ErrorException replace_model(
+        model,
+        :control,
+        alternative_axis.id,
+        :axis_orientation,
+        NativeReplacementFixtures.AxisOrientation(5.0),
+    )
+end

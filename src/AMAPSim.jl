@@ -46,6 +46,7 @@ include("development/branching.jl")
 include("development/geometry.jl")
 include("topology/schema.jl")
 include("native/templates.jl")
+include("native/replacement.jl")
 include("native/registry.jl")
 include("native/toml_exchange.jl")
 include("models/architecture_development.jl")
@@ -97,6 +98,7 @@ export AMAPSimParameters,
     read_native_scene,
     read_plant,
     register_model!,
+    replace_model,
     run_manifest,
     select_axis_category,
     snapshot_table,

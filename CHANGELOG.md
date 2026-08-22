@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning].
   into explicit neutral axis categories (or a complete user mapping), retains
   all source provenance, and compiles through the same native PlantSimEngine
   scene path.
+- Immutable `replace_model` operations for template defaults, plant-instance
+  overrides, and exceptional objects, with eager PlantSimEngine contract
+  checks and transactional compiled-definition edits.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without
@@ -91,7 +94,7 @@ and this project adheres to [Semantic Versioning].
   developmental coordinate, plus `generate_plant` and a transparent
   `GeneratedPlant` result exposing its ordinary topology, model, and
   simulation.
-- A reviewed two-tier public surface: `using AMAPSim` imports 47 ordinary
+- A reviewed two-tier public surface: `using AMAPSim` imports 48 ordinary
   composition, generation, inspection, geometry, and exchange names, while
   `using AMAPSim.Modeling` explicitly imports the parameter, stochastic,
   event, developmental, topology, and geometry kernels used by model

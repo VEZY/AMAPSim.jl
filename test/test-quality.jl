@@ -134,6 +134,7 @@
         :read_native_scene,
         :read_plant,
         :register_model!,
+        :replace_model,
         :run_manifest,
         :select_axis_category,
         :snapshot_table,

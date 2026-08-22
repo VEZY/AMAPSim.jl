@@ -68,7 +68,7 @@ It returns a `PlantSimEngine.CompositeModelTemplate`; botanical category and
 initialization information is retained under `parameters.amapsim` rather than
 being reinterpreted by PlantSimEngine.
 
-## Instance-local model replacement
+## Model replacement by scope
 
 An application name is the override key. Given compatible PlantSimEngine
 models `default_allocation` and `alternative_allocation`, the declaration is:
@@ -83,20 +83,56 @@ coffee = PlantTemplate(
     ),
 )
 
-scene = SceneDefinition(plants=(
-    PlantInstance(:control, coffee),
-    PlantInstance(
-        :alternative,
-        coffee;
-        overrides=(carbon_allocation=alternative_allocation,),
-    ),
-))
+control = PlantInstance(:control, coffee)
+alternative = replace_model(
+    PlantInstance(:alternative, coffee),
+    :carbon_allocation,
+    alternative_allocation,
+)
+scene = SceneDefinition(plants=(control, alternative))
 ```
 
-PlantSimEngine validates that a replacement preserves the process and variable
-contract. The override affects only `:alternative`; `:control` retains the
-template model. This is a configuration-time replacement. It does not imply
-arbitrary model hot-swapping inside an already running simulation.
+`replace_model` always returns a new definition and checks the PlantSimEngine
+process and variable contract immediately. Its first argument makes the scope
+explicit:
+
+```julia
+# New default for instances created from this new template.
+coffee_with_new_leaves = replace_model(
+    coffee,
+    :leaf_growth,
+    alternative_leaf_growth,
+)
+
+# One plant only; other instances keep the template default.
+alternative = replace_model(
+    PlantInstance(:alternative, coffee),
+    :carbon_allocation,
+    alternative_allocation,
+)
+```
+
+After compilation, an exceptional existing organ can be edited
+transactionally through the same name:
+
+```julia
+edited_model = replace_model(
+    model,
+    :alternative,
+    axis_object.id,
+    :axis_orientation,
+    alternative_orientation,
+)
+```
+
+This last form delegates to PlantSimEngine's graph-edit transaction. It checks
+that the object belongs to the plant and returns a new validated
+`CompositeModel`; `model` remains unchanged. The equivalent four-argument
+compiled-model form replaces an application for the whole plant instance.
+
+These operations edit configuration. They do not mutate a live `Simulation`
+or migrate its state. Recompile before running, or use a predeclared switching
+model when the biological hypothesis itself changes during a simulation.
 
 ## Category labels and lifecycle growth
 
@@ -111,8 +147,6 @@ created with `PlantSimEngine.add_organ!` below an instance axis inherits the
 instance's species and the owning axis's category label, then joins matching
 precompiled `Many(...)` applications at the next lifecycle barrier.
 
-The current native compiler seeds one minimal plant topology per instance.
-Legacy FPA-driven architecture initialization remains available through
-[`build_model`](@ref) while the category-initiation and FPA-adapter tasks are
-connected to this native layer. FPA remains an import format; this API does not
-introduce an FPA writer.
+The native compiler seeds one minimal plant topology per instance. Legacy FPA
+architecture can enter the same layer through [`import_fpa`](@ref). FPA
+remains an import format; this API does not introduce an FPA writer.

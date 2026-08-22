@@ -36,6 +36,9 @@ and this project adheres to [Semantic Versioning].
 - Immutable `replace_model` operations for template defaults, plant-instance
   overrides, and exceptional objects, with eager PlantSimEngine contract
   checks and transactional compiled-definition edits.
+- A contract-checked `SwitchingModel` and extensible selection rule for
+  predeclared biological algorithm changes without rebuilding the compiled
+  application graph or pretending to migrate arbitrary live state.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
   workspace graph, validates deterministic queue and topology report
   provenance, and archives the report with full environment evidence without
@@ -94,7 +97,7 @@ and this project adheres to [Semantic Versioning].
   developmental coordinate, plus `generate_plant` and a transparent
   `GeneratedPlant` result exposing its ordinary topology, model, and
   simulation.
-- A reviewed two-tier public surface: `using AMAPSim` imports 48 ordinary
+- A reviewed two-tier public surface: `using AMAPSim` imports 50 ordinary
   composition, generation, inspection, geometry, and exchange names, while
   `using AMAPSim.Modeling` explicitly imports the parameter, stochastic,
   event, developmental, topology, and geometry kernels used by model

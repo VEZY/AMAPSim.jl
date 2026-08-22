@@ -134,6 +134,48 @@ These operations edit configuration. They do not mutate a live `Simulation`
 or migrate its state. Recompile before running, or use a predeclared switching
 model when the biological hypothesis itself changes during a simulation.
 
+## Predeclared switching during a simulation
+
+[`SwitchingModel`](@ref) keeps one compiled application and chooses between
+contract-compatible algorithms for each call. A reusable rule extends
+[`select_model_variant`](@ref):
+
+```julia
+struct DevelopmentPhase
+    adult_at::Float64
+end
+
+function AMAPSim.select_model_variant(
+    rule::DevelopmentPhase,
+    status,
+    environment,
+    constants,
+    context,
+)
+    return context.time < rule.adult_at ? :juvenile : :adult
+end
+
+allocation = SwitchingModel(
+    (
+        juvenile=juvenile_allocation,
+        adult=adult_allocation,
+    );
+    select=DevelopmentPhase(20.0),
+)
+coffee = replace_model(coffee, :carbon_allocation, allocation)
+```
+
+The rule may use object status, environment, constants, or PlantSimEngine's
+runtime context. Function rules are convenient in scripts; named rule types
+are reusable and can define explicit serialization policy in a model registry.
+Every variant must expose exactly the same process and variable names, and all
+variants intentionally share the same object status. The application graph
+does not change when the selected variant changes.
+
+This is a biological switching model, not arbitrary live graph mutation. A
+change that needs a different variable contract or state representation still
+requires stopping, rebuilding, and an explicit state-migration procedure.
+
 ## Category labels and lifecycle growth
 
 The explicit `AxisCategory` attribute remains on an axis. During compilation,

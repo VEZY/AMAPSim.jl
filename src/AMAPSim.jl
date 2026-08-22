@@ -47,6 +47,7 @@ include("development/geometry.jl")
 include("topology/schema.jl")
 include("native/templates.jl")
 include("native/replacement.jl")
+include("native/switching.jl")
 include("native/registry.jl")
 include("native/toml_exchange.jl")
 include("models/architecture_development.jl")
@@ -82,6 +83,7 @@ export AMAPSimParameters,
     PlantTemplate,
     PhysiologicalAgeInitiation,
     SceneDefinition,
+    SwitchingModel,
     advance_by!,
     advance_to!,
     add_initial_plant!,
@@ -101,6 +103,7 @@ export AMAPSimParameters,
     replace_model,
     run_manifest,
     select_axis_category,
+    select_model_variant,
     snapshot_table,
     summary_table,
     visualize,

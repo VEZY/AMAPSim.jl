@@ -15,13 +15,13 @@ Pages = ["95-reference.md"]
 ## User workflow API
 
 `using AMAPSim` imports only the concise composition and execution surface.
-The release gate pins these 48 names so adding an expert kernel cannot silently
+The release gate pins these 50 names so adding an expert kernel cannot silently
 expand every user's namespace.
 
 | Purpose | Public names |
 | --- | --- |
-| Results and definition types | [`AxisCategory`](@ref), [`PlantTemplate`](@ref), [`PlantInstance`](@ref), [`SceneDefinition`](@ref), [`AMAPSimParameters`](@ref), [`AMAPSimTopology`](@ref), [`GeneratedPlant`](@ref), [`LegacyParameterError`](@ref) |
-| Native applications | [`Apply`](@ref), [`Plant`](@ref), [`Axes`](@ref), [`ApicalMeristems`](@ref), [`GrowthUnits`](@ref), [`Leaves`](@ref) |
+| Results and definition types | [`AxisCategory`](@ref), [`PlantTemplate`](@ref), [`PlantInstance`](@ref), [`SceneDefinition`](@ref), [`SwitchingModel`](@ref), [`AMAPSimParameters`](@ref), [`AMAPSimTopology`](@ref), [`GeneratedPlant`](@ref), [`LegacyParameterError`](@ref) |
+| Native applications | [`Apply`](@ref), [`Plant`](@ref), [`Axes`](@ref), [`ApicalMeristems`](@ref), [`GrowthUnits`](@ref), [`Leaves`](@ref), [`select_model_variant`](@ref) |
 | Axis initiation | [`AbstractAxisCategoryInitiationModel`](@ref), [`AxisInitiationContext`](@ref), [`CategoryInitiationModel`](@ref), [`PhysiologicalAgeInitiation`](@ref), [`select_axis_category`](@ref) |
 | Native TOML exchange | [`ModelParameterSpec`](@ref), [`ModelRegistry`](@ref), [`register_model!`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref) |
 | PlantSimEngine composition | [`ArchitectureDevelopment`](@ref), [`ArchitectureCoordinator`](@ref), [`build_initial_topology`](@ref), [`add_initial_plant!`](@ref), [`build_model`](@ref), [`replace_model`](@ref), [`compile_plant_template`](@ref), [`compile_scene`](@ref) |

@@ -20,6 +20,10 @@
         value::Float64
     end
 
+    struct DevelopmentPhase
+        adult_at::Float64
+    end
+
     PlantSimEngine.inputs_(::CarbonAllocation) = NamedTuple()
     PlantSimEngine.outputs_(::CarbonAllocation) = (carbon_pool=0.0,)
     PlantSimEngine.inputs_(::IncompatibleCarbon) = NamedTuple()
@@ -38,6 +42,16 @@
     )
         status.carbon_pool = model.value
         return nothing
+    end
+
+    function AMAPSim.select_model_variant(
+        rule::DevelopmentPhase,
+        status,
+        environment,
+        constants,
+        context,
+    )
+        return context.time < rule.adult_at ? :juvenile : :adult
     end
 
     function PlantSimEngine.run!(
@@ -92,6 +106,75 @@
     end
 end
 
+@testitem "Switching models change behavior without rebuilding applications" setup=[
+    NativeReplacementFixtures,
+] begin
+    using PlantSimEngine
+
+    switch = SwitchingModel(
+        (
+            juvenile=NativeReplacementFixtures.CarbonAllocation(1.0),
+            adult=NativeReplacementFixtures.CarbonAllocation(5.0),
+        );
+        select=NativeReplacementFixtures.DevelopmentPhase(2.0),
+    )
+    @test process(switch) == process(switch.models.juvenile)
+    @test keys(PlantSimEngine.inputs_(switch)) ==
+          keys(PlantSimEngine.inputs_(switch.models.juvenile))
+    @test keys(PlantSimEngine.outputs_(switch)) ==
+          keys(PlantSimEngine.outputs_(switch.models.juvenile))
+
+    category = AxisCategory(:axis; initial_physiological_age=1)
+    template = PlantTemplate(
+        :switching_plant;
+        axis_categories=(category,),
+        applications=(Apply(:carbon_allocation, switch; on=Plant()),),
+    )
+    model = compile_scene(SceneDefinition(plants=(
+        PlantInstance(:plant, template),
+    )))
+    application_graph = model.applications
+    simulation = run!(model; steps=1, outputs=:none)
+    plant = only(model_objects(model; scale=:Plant))
+    @test plant.status.carbon_pool == 1.0
+    @test model.applications === application_graph
+
+    continue!(simulation; steps=1)
+    @test plant.status.carbon_pool == 5.0
+    @test model.applications === application_graph
+    @test length(model.applications) == 1
+
+    function_switch = SwitchingModel(
+        first=NativeReplacementFixtures.CarbonAllocation(1.0),
+        second=NativeReplacementFixtures.CarbonAllocation(2.0),
+        select=context -> :first,
+    )
+    @test function_switch.selector(nothing) === :first
+
+    @test_throws ArgumentError SwitchingModel(
+        (only=NativeReplacementFixtures.CarbonAllocation(1.0),);
+        select=context -> :only,
+    )
+    @test_throws ArgumentError SwitchingModel(
+        (
+            valid=NativeReplacementFixtures.CarbonAllocation(1.0),
+            invalid=NativeReplacementFixtures.IncompatibleCarbon(),
+        );
+        select=context -> :valid,
+    )
+
+    invalid_switch = SwitchingModel(
+        first=NativeReplacementFixtures.CarbonAllocation(1.0),
+        second=NativeReplacementFixtures.CarbonAllocation(2.0),
+        select=context -> :missing,
+    )
+    invalid_template = replace_model(template, :carbon_allocation, invalid_switch)
+    invalid_model = compile_scene(SceneDefinition(plants=(
+        PlantInstance(:invalid, invalid_template),
+    )))
+    @test_throws ArgumentError run!(invalid_model; outputs=:none)
+end
+
 @testitem "Template and plant replacements are immutable and contract checked" setup=[
     NativeReplacementFixtures,
 ] begin
@@ -126,7 +209,6 @@ end
     )
     @test keys(replaced_again.overrides) == (:carbon_allocation,)
     @test replaced_again.overrides.carbon_allocation.value == 4.0
-
     object_replaced = replace_model(
         plant,
         99,

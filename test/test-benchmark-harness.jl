@@ -54,8 +54,28 @@
         "internode_count" => 1,
         "processed_event_count" => 0,
     )
+    small_compile = workloads["native_scene/compile_small"]
+    small_run = workloads["native_scene/run_small"]
+    branching_compile = workloads["native_scene/compile_branching"]
+    branching_run = workloads["native_scene/run_branching"]
+    @test small_compile["plant_count"] == 2
+    @test small_compile["model_instance_count"] == 2
+    @test small_run == small_compile
+    @test branching_compile["plant_count"] == 1
+    @test branching_compile["axis_count"] == 1
+    @test branching_run["axis_count"] > branching_compile["axis_count"]
+    @test branching_run["model_object_count"] > branching_compile["model_object_count"]
+    @test branching_run["processed_event_count"] > 0
     @test haskey(report["benchmarks"], "event_queue/schedule_and_drain")
     @test haskey(report["benchmarks"], "topology/minimal_initialization")
+    for name in (
+        "native_scene/compile_small",
+        "native_scene/run_small",
+        "native_scene/compile_branching",
+        "native_scene/run_branching",
+    )
+        @test haskey(report["benchmarks"], name)
+    end
 
     serialized = sprint(io -> TOML.print(io, report; sorted=true))
     @test occursin("[workloads.\"event_queue/schedule_and_drain\"]", serialized)

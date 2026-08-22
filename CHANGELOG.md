@@ -44,9 +44,10 @@ and this project adheres to [Semantic Versioning].
   model choices come from `ModelRegistry`, invalid candidates leave the last
   valid scene unchanged, and native TOML can be loaded or downloaded.
 - A reusable clean-checkout benchmark smoke workflow that provisions the
-  workspace graph, validates deterministic queue and topology report
-  provenance, and archives the report with full environment evidence without
-  imposing an unreviewed performance budget.
+  workspace graph, validates deterministic queue, topology, native two-plant,
+  and synthetic branching workloads, and archives compilation, runtime,
+  allocation, and full environment evidence without imposing an unreviewed
+  performance budget.
 - A hashed documentation-asset ledger with explicit origin, media type,
   license, and redistribution fields; the static-export and package-quality
   gates reject unregistered or modified assets. The landing page now links the
@@ -101,7 +102,7 @@ and this project adheres to [Semantic Versioning].
   developmental coordinate, plus `generate_plant` and a transparent
   `GeneratedPlant` result exposing its ordinary topology, model, and
   simulation.
-- A reviewed two-tier public surface: `using AMAPSim` imports 50 ordinary
+- A reviewed two-tier public surface: `using AMAPSim` imports 55 ordinary
   composition, generation, inspection, geometry, and exchange names, while
   `using AMAPSim.Modeling` explicitly imports the parameter, stochastic,
   event, developmental, topology, and geometry kernels used by model
@@ -294,11 +295,13 @@ and this project adheres to [Semantic Versioning].
   standalone OPF 2.0 is supported for embedded materialized geometry, including
   several plants in one native scene. OPS scene bundles and linked multi-file
   OPF packages remain deferred.
-- Documentation uses Bonito 5.1.1 through `Bonito.DocumenterBonito()` in the
-  docs environment only. The refreshed full docs build uses HTTP 2.6.3 with
-  the recorded PlantSimEngine and PlantMeteo `main` revisions;
-  the first interactive WGLMakie scene and its deterministic numerical fallback
-  are included in the maintained documentation.
+- Bonito v5 remains optional: it activates the native-scene editor through a
+  package extension and renders the maintained documentation through
+  `Bonito.DocumenterBonito()`. The recorded documentation environment resolves
+  Bonito 5.1.1 and HTTP 2.6.3; the isolated editor suite also validates against
+  Bonito 5.2.0. The first interactive WGLMakie scene, its deterministic
+  numerical fallback, and a read-only native-editor export are included in the
+  maintained documentation.
 
 <!-- Links -->
 

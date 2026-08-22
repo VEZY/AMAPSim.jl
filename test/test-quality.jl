@@ -75,6 +75,8 @@
     @test "benchmark" in project["workspace"]["projects"]
     @test benchmark_project["deps"]["AMAPSim"] == project["uuid"]
     @test haskey(benchmark_project["deps"], "BenchmarkTools")
+    @test benchmark_project["deps"]["MultiScaleTreeGraph"] ==
+          project["deps"]["MultiScaleTreeGraph"]
     @test benchmark_project["sources"]["AMAPSim"]["path"] == "."
 
     @test app_project["deps"]["AMAPSim"] == project["uuid"]

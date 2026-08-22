@@ -14,10 +14,12 @@ the package root rather than to `benchmark/Project.toml`. Re-run the setup
 command after changing sibling checkouts; starting the benchmark project
 without provisioning can otherwise reuse a stale ancestor manifest.
 
-The suite always covers the event queue and minimal topology construction.
-Pass one or more version-2 `.fpa` paths to add parameter parsing, model
-construction, architecture execution, geometry reconstruction, and output
-materialization for realistic cases:
+The suite always covers the event queue, minimal topology construction, native
+two-plant scene compilation/execution, and compilation/execution of a
+deterministic synthetic scene that emits two branches. Pass one or more
+version-2 `.fpa` paths to add parameter parsing, model construction,
+architecture execution, geometry reconstruction, and output materialization
+for realistic cases:
 
 ```julia
 include("benchmarks.jl")
@@ -45,14 +47,21 @@ counts, and deterministic node and processed-event counts for each applicable
 workload. It is a machine-specific baseline, not a scientific regression
 fixture.
 
+The `native_scene/compile_*` cases isolate native definition lowering to
+PlantSimEngine. Their `native_scene/run_*` counterparts construct a fresh
+compiled model during benchmark setup, then measure only execution. The
+branching case uses the repository's hashed immediate-branching fixture and
+records the resulting axes, objects, and processed events so a faster but
+botanically different workload cannot be mistaken for a performance gain.
+
 ## Continuous-integration smoke evidence
 
 `ReusableBenchmarkTest.yml` provisions the benchmark graph, records the full
-resolved environment, runs only the deterministic event-queue and minimal-
-topology cases, validates the report schema and provenance, and archives both
-files. This proves that the benchmark harness is runnable from a clean
-checkout. The smoke report is neither an approved baseline nor a performance
-gate: CI applies no timing, allocation, or memory threshold.
+resolved environment, runs the deterministic event-queue, minimal-topology,
+and native-scene cases, validates the report schema and provenance, and
+archives both files. This proves that the benchmark harness is runnable from a
+clean checkout. The smoke report is neither an approved baseline nor a
+performance gate: CI applies no timing, allocation, or memory threshold.
 
 ## Compare a candidate with a reviewed budget
 

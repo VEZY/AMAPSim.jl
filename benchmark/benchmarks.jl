@@ -3,12 +3,22 @@ module AMAPSimBenchmarks
 using AMAPSim
 using AMAPSim.Modeling
 using BenchmarkTools
+using MultiScaleTreeGraph: parent, symbol, traverse
 import PlantGeom
 import PlantSimEngine
 using SHA
 using TOML
 
 const BENCHMARK_REPORT_SCHEMA_VERSION = 1
+const NATIVE_BRANCHING_FIXTURE = joinpath(
+    pkgdir(AMAPSim),
+    "test",
+    "fixtures",
+    "reference",
+    "synthetic_immediate_stage1",
+    "input",
+    "synthetic.fpa",
+)
 
 function _git_output(path::AbstractString, args...)
     command = Cmd(["git", "-C", path, String.(args)...])
@@ -137,10 +147,52 @@ function _coordinated_plants(parameters, steps::Integer, plant_count::Integer)
     return first_topology.scene
 end
 
+function _native_small_definition()
+    category = AxisCategory(:benchmark_root; initial_physiological_age=1)
+    template = PlantTemplate(:benchmark_small; axis_categories=(category,))
+    return SceneDefinition(plants=(
+        PlantInstance(:small_1, template; seed=1),
+        PlantInstance(:small_2, template; position=(2.0, 0.0, 0.0), seed=2),
+    ))
+end
+
+function _native_branching_definition()
+    template = import_fpa(
+        NATIVE_BRANCHING_FIXTURE;
+        id=:benchmark_branching,
+        warn_on_neutral_categories=false,
+    )
+    return SceneDefinition(plants=(
+        PlantInstance(:branching_1, template; seed=1),
+    ))
+end
+
+function _run_native_small(definition, steps::Integer)
+    model = compile_scene(definition)
+    PlantSimEngine.run!(model; steps, outputs=:none)
+    return model
+end
+
+function _run_native_branching(definition, horizon::Real)
+    model = compile_scene(definition)
+    advance_to!(model, horizon; outputs=:none)
+    return model
+end
+
+function _model_scene(model)
+    plants = PlantSimEngine.model_objects(model; scale=:Plant)
+    isempty(plants) && error("native benchmark model contains no Plant object")
+    scene = first(plants).status.node
+    while parent(scene) !== nothing
+        scene = parent(scene)
+    end
+    return scene
+end
+
 function _scene_workload(scene)
-    nodes = collect(AMAPSim.traverse(scene, identity))
+    nodes = collect(traverse(scene, identity))
     plant_nodes = filter(
-        node -> AMAPSim.symbol(node) == AMAPSim.AMAPSIM_MTG_SYMBOLS.plant,
+        node -> symbol(node) == :Plant,
         nodes,
     )
     processed_events = 0
@@ -153,15 +205,22 @@ function _scene_workload(scene)
         "node_count" => length(nodes),
         "plant_count" => length(plant_nodes),
         "axis_count" => count(
-            node -> AMAPSim.symbol(node) == AMAPSim.AMAPSIM_MTG_SYMBOLS.axis,
+            node -> symbol(node) == :Axis,
             nodes,
         ),
         "internode_count" => count(
-            node -> AMAPSim.symbol(node) == AMAPSim.AMAPSIM_MTG_SYMBOLS.internode,
+            node -> symbol(node) == :Internode,
             nodes,
         ),
         "processed_event_count" => processed_events,
     )
+end
+
+function _native_model_workload(model)
+    workload = _scene_workload(_model_scene(model))
+    workload["model_instance_count"] = length(model.instances)
+    workload["model_object_count"] = length(PlantSimEngine.model_objects(model))
+    return workload
 end
 
 function benchmark_workloads(config=benchmark_config())
@@ -174,6 +233,20 @@ function benchmark_workloads(config=benchmark_config())
     )
     minimal = build_initial_topology()
     workloads["topology/minimal_initialization"] = _scene_workload(minimal.scene)
+
+    small_definition = _native_small_definition()
+    small_compiled = compile_scene(small_definition)
+    workloads["native_scene/compile_small"] = _native_model_workload(small_compiled)
+    workloads["native_scene/run_small"] =
+        _native_model_workload(_run_native_small(small_definition, config.steps))
+
+    branching_definition = _native_branching_definition()
+    branching_compiled = compile_scene(branching_definition)
+    workloads["native_scene/compile_branching"] =
+        _native_model_workload(branching_compiled)
+    workloads["native_scene/run_branching"] = _native_model_workload(
+        _run_native_branching(branching_definition, Float64(config.steps)),
+    )
 
     for path in config.parameter_files
         parameters = read_parameters(path)
@@ -210,6 +283,24 @@ function benchmark_suite(config=benchmark_config())
     suite["topology"] = BenchmarkGroup()
     suite["topology"]["minimal_initialization"] =
         @benchmarkable build_initial_topology() evals = 1
+
+    small_definition = _native_small_definition()
+    branching_definition = _native_branching_definition()
+    suite["native_scene"] = BenchmarkGroup()
+    suite["native_scene"]["compile_small"] =
+        @benchmarkable compile_scene($small_definition) evals = 1
+    suite["native_scene"]["run_small"] = @benchmarkable PlantSimEngine.run!(
+        model;
+        steps=$(config.steps),
+        outputs=:none,
+    ) setup = (model = compile_scene($small_definition)) evals = 1
+    suite["native_scene"]["compile_branching"] =
+        @benchmarkable compile_scene($branching_definition) evals = 1
+    suite["native_scene"]["run_branching"] = @benchmarkable advance_to!(
+        model,
+        $(Float64(config.steps));
+        outputs=:none,
+    ) setup = (model = compile_scene($branching_definition)) evals = 1
 
     isempty(config.parameter_files) && return suite, Dict{String,Any}()
 

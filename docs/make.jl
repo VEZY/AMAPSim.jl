@@ -7,14 +7,14 @@ DocMeta.setdocmeta!(AMAPSim, :DocTestSetup, :(using AMAPSim); recursive = true)
 const home = (
     name = "AMAPSim.jl",
     text = "Plant architecture, grown from bud-scale rules",
-    tagline = "Read historical AMAPSim parameters, simulate explicit botanical " *
-              "events in Julia, and inspect or export the resulting architecture.",
+    tagline = "Define reusable plant models, compose heterogeneous scenes with " *
+              "PlantSimEngine, or bring historical FPA parameters into the same Julia workflow.",
     image = "assets/amapsim-architecture.svg",
     actions = [
-        (text = "Get started", link = "10-getting-started.html", theme = "brand"),
+        (text = "Define a scene", link = "12-native-quickstart.html", theme = "brand"),
         (
-            text = "Explore a plant",
-            link = "65-interactive-visualization.html",
+            text = "Open the editor",
+            link = "66-native-editor.html",
             theme = "alt",
         ),
         (
@@ -26,39 +26,39 @@ const home = (
     features = [
         (
             icon = "🌱",
-            title = "Botanical development",
-            details = "Grow explicit buds, axes, growth units, and branches from inspectable rules.",
-            link = "20-botanical-concepts.html",
+            title = "Stable botanical identities",
+            details = "Name axis categories yourself and keep axis, meristem, and growth-unit physiological ages distinct.",
+            link = "37-axis-categories.html",
         ),
         (
             icon = "⚙️",
-            title = "Composable simulations",
-            details = "Run AMAPSim as an ordinary PlantSimEngine model with plant-local state.",
-            link = "55-architecture-model.html",
+            title = "Replaceable models",
+            details = "Attach named applications, override one template, plant, or object, and predeclare biological switching.",
+            link = "56-model-replacement.html",
         ),
         (
             icon = "📄",
-            title = "Traceable parameters",
-            details = "Read and validate version-2 parameter files while retaining source provenance.",
-            link = "40-parameters.html",
+            title = "Heterogeneous scenes",
+            details = "Reuse a template across plants or compile unrelated species and model sets into one runtime.",
+            link = "39-templates-and-scenes.html",
         ),
         (
             icon = "🌳",
-            title = "Geometry and exchange",
-            details = "Reconstruct with PlantGeom, explore in WebGL, and write MTG or embedded OPF.",
-            link = "60-input-output.html",
+            title = "Safe model exchange",
+            details = "Share versioned TOML backed by an explicit model registry, without evaluating code.",
+            link = "44-native-toml.html",
         ),
         (
             icon = "🔬",
-            title = "Evidence-led compatibility",
-            details = "Keep package tests, historical captures, and scientific parity claims distinct.",
-            link = "70-validation.html",
+            title = "One-way legacy import",
+            details = "Read FPA with full provenance while keeping RAP compatibility claims outside the native API.",
+            link = "40-parameters.html",
         ),
         (
             icon = "🔗",
-            title = "Open Julia objects",
-            details = "Work directly with MultiScaleTreeGraph topology and Tables-compatible results.",
-            link = "50-topology.html",
+            title = "Open Julia ecosystem",
+            details = "Compile to PlantSimEngine, reconstruct with PlantGeom, and inspect ordinary MTG and Tables objects.",
+            link = "55-architecture-model.html",
         ),
     ],
 )
@@ -66,6 +66,7 @@ const home = (
 const pages = [
     "Home" => "index.md",
     "Getting started" => "10-getting-started.md",
+    "Native API quickstart" => "12-native-quickstart.md",
     "Botanical foundations" => [
         "Reading a plant" => "20-botanical-concepts.md",
         "Growth and branching" => "25-growth-and-branching.md",
@@ -95,10 +96,12 @@ const pages = [
     "Architecture and workflows" => [
         "Architecture topology" => "50-topology.md",
         "PlantSimEngine model" => "55-architecture-model.md",
+        "Replacing and switching models" => "56-model-replacement.md",
         "Yearly growth and daily light" => "58-yearly-light-coupling.md",
         "Plant input and output" => "60-input-output.md",
         "Command-line application" => "62-command-line.md",
         "Interactive visualization" => "65-interactive-visualization.md",
+        "Native scene editor" => "66-native-editor.md",
     ],
     "Validation and development" => [
         "Validation" => "70-validation.md",

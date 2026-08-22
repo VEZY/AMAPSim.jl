@@ -64,6 +64,25 @@ When the same Julia type has several registered versions, export uses the
 highest version; registering the same type under unrelated identifiers is
 rejected as ambiguous.
 
+## Describe the editor palette
+
+[`registered_models`](@ref) exposes only stable presentation metadata, sorted
+by versioned reference:
+
+```@example native-registry
+metadata = registered_models(registry)
+(
+    references=getproperty.(metadata, :reference),
+    parameter_names=keys(last(metadata).parameters),
+)
+```
+
+Each record contains `reference`, `model_type`, and the named tuple of
+[`ModelParameterSpec`](@ref) values. Constructor and extractor closures stay
+private to the registry. The [Bonito editor](@ref native-scene-editor) uses
+this view for its model dropdown and parameter help, so an unregistered or
+script-only model is never presented as safely exchangeable.
+
 ## Write and read a scene
 
 ```@example native-toml
@@ -212,5 +231,7 @@ declarative representation:
 
 Template parameters currently round-trip when they are composed of TOML-safe
 scalars, arrays, tuples, symbols, `nothing`, dictionaries, and named tuples.
-Legacy `AMAPSimParameters` values remain part of the FPA import workflow until
-the dedicated import adapter maps and records them explicitly.
+FPA-imported templates retain their complete `AMAPSimParameters` provenance.
+That legacy structure is intentionally not serialized as a native model
+definition: create a registry-backed native template for editable TOML, and
+keep the original FPA as the immutable imported artifact.

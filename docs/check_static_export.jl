@@ -335,6 +335,27 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     occursin("assets/amapsim-architecture.svg", home_html) || error(
         "Documentation home page is missing its architecture illustration",
     )
+    occursin("12-native-quickstart.html", home_html) || error(
+        "Documentation home page does not link the native API quickstart",
+    )
+    occursin("coffee-assets/coffee-final-perspective.png", home_html) || error(
+        "Documentation home page is missing its generated plant example",
+    )
+
+    editor_path = joinpath(build_dir, "66-native-editor.html")
+    isfile(editor_path) || error(
+        "Static export is missing the native scene editor page: $editor_path",
+    )
+    editor_html = read(editor_path, String)
+    occursin("amapsim-scene-editor", editor_html) || error(
+        "Native scene editor page contains no exported editor application",
+    )
+    occursin("Read-only static export", editor_html) || error(
+        "Native scene editor page is missing its no-backend fallback",
+    )
+    occursin("Explicitly unavailable", editor_html) || error(
+        "Native scene editor page does not expose unavailable model extensions",
+    )
 
     interactive_path = joinpath(build_dir, "65-interactive-visualization.html")
     isfile(interactive_path) || error(
@@ -411,7 +432,7 @@ function check_static_export(build_dir=joinpath(@__DIR__, "build"))
     println(
         "Validated $(length(html_files)) static HTML pages and " *
         "$(length(unique(binary_references))) Bonito state files, including the " *
-        "landing page, WGLMakie visualization, release checklist, " *
+        "landing page, native editor fallback, WGLMakie visualization, release checklist, " *
         "$(legacy_count.commands) legacy command markers, " *
         "$(legacy_count.plugins) archived plugin names, and " *
         "$fixture_count fixture-ledger entries plus " *

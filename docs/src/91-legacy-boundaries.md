@@ -97,8 +97,9 @@ makes those binaries a package, documentation, or CI dependency.
 
 ## Known differences that remain intentional
 
-- Version-2 `.fpa` is the only supported parameter dialect. Comments and
-  original formatting are not preserved by the canonical writer.
+- Version-2 `.fpa` is the only supported parameter dialect and is read-only.
+  AMAPSim.jl provides no public FPA writer and makes no formatting or
+  historical-executable round-trip promise.
 - The default stochastic policy uses Julia's documented random stream. A
   numeric seed is reproducible within the recorded Julia environment but does
   not claim same-seed identity with the historical generator.

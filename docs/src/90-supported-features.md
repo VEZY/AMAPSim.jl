@@ -7,7 +7,9 @@ effect is supported.
 
 | Area | Current support | Boundary still to validate or implement |
 | --- | --- | --- |
-| Parameters | Complete version-2 `.fpa` positional parser, validation, canonical writer, provenance, and legacy index lookup | Other historical parameter versions and lossless preservation of comments or formatting |
+| Parameters | Complete read-only version-2 `.fpa` positional parser, validation, provenance, legacy index lookup, and one-way import to neutral or explicitly mapped native categories | FPA writing, RAP or historical executable round-trip guarantees, and other historical parameter versions |
+| Native authoring and exchange | Stable axis categories, named applications and selectors, reusable templates, heterogeneous scenes, scoped model overrides, predeclared switching, explicit model registry, and deterministic schema-version-1 TOML | Arbitrary Julia code in TOML, unregistered scene objects, serializable object selectors, and arbitrary live-state migration |
+| Native editor | Optional Bonito v5 extension for guided categories, templates, applications, selectors, model parameters, plants, instance overrides, safe TOML loading/download, and read-only static export | Editing script-only object overrides in TOML and pretending unregistered tropism or biomechanics implementations exist |
 | Scheduling | Stable per-plant event queues, legacy priority ordering, cancellation, rescheduling, coordinated multi-plant ordering, explicit PlantSimEngine hard calls after each globally ordered event, rejection of cross-plant modifiers that schedule into the processed past, and validated relative or absolute legacy-horizon advancement | Optional calendar, thermal-time, or other physical-time coupling |
 | Apical development | Source-timed initial proleptic dormancy, including whole-growth-unit and aggregate or incremental per-test delays, dormancy aging, fatal dormancy, preformed and neoformed cycles, unrealized tests, growth-unit and axis limits, vigor changes, and complete apical mortality test stacks | Promoted reference-fixture parity for dormancy and apical event sequences |
 | Branching | Immediate, ordinary delayed, cycle-delayed, traumatic, and reiterative paths for source-activated Markov and semi-Markov modes; exact hermetic synthetic fixtures for forced immediate, ordinary delayed, cycle-delayed, and traumatic timing | Promoted reference-fixture parity for the remaining mechanism combinations and authentic cases |
@@ -58,18 +60,18 @@ callback, plugin, and output-module statuses.
 
 The maintained documentation uses `Bonito.DocumenterBonito()` with Documenter
 for Markdown expansion, doctests, cross-references, and API generation. Bonito
-is present only in `docs/Project.toml`, not in AMAPSim's main project, weak
-dependencies, or extension triggers. A clean 2026-08-06 spike resolved Bonito
-5.1.1, Documenter 1.17.0, and HTTP 2.6.3 with the recorded local
-PlantSimEngine and PlantMeteo `main` revisions and completed a minimal static
-build. The docs CI job uses Julia 1.11 and validates local assets and serialized
-static Bonito sessions after the complete build. The first deterministic
+is an AMAPSim weak dependency used by the optional native-editor extension and
+is also installed directly by `docs/Project.toml`; it remains outside the core
+dependency set. The resolved documentation environment records its concrete
+Bonito, Documenter, HTTP, PlantSimEngine, and PlantMeteo revisions. The docs CI
+job uses Julia 1.11 and validates local assets and serialized static Bonito
+sessions after the complete build. The first deterministic
 WGLMakie scene is built on [Interactive visualization](@ref
 interactive-visualization), with a `geometry_table` result as its non-WebGL
 fallback. The home page uses Bonito's native hero and feature-card layout with
 an explicit task-oriented navigation rather than exposing numbered source
-filenames. A docs-local preference disables Bonito 5.1.1's currently broken
-optional HTTP precompile workload, together with the WGLMakie workload that
+filenames. A docs-local preference disables Bonito's optional HTTP precompile
+workload, together with the WGLMakie workload that
 exercises the same server path. They do not disable either package or the
 executed static-export test. CI additionally omits Reseau 1.3.4's expired
 bundled TLS precompile fixture while retaining its other precompile workloads

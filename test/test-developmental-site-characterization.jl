@@ -1,0 +1,418 @@
+@testmodule DevelopmentalSiteCharacterization begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using TOML
+
+    const FIXTURE_ROOT = joinpath(pkgdir(AMAPSim), "test", "fixtures", "reference")
+
+    function fixture_result(case_name)
+        case_root = joinpath(FIXTURE_ROOT, case_name)
+        fixture = TOML.parsefile(joinpath(case_root, "fixture.toml"))
+        parameters = read_parameters(joinpath(case_root, fixture["parameter_file"]))
+        return generate_plant(
+            parameters;
+            stage=fixture["stage"],
+            seed=fixture["seed"],
+        )
+    end
+
+    function enclosing_axis(node)
+        current = node
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
+    end
+
+    nodes_with_symbol(root, target) =
+        filter(node -> symbol(node) == target, traverse(root, identity))
+
+    direct_children_with_symbol(node, target) =
+        filter(child -> symbol(child) == target, children(node))
+
+    function source_internodes(axis)
+        return filter(traverse(axis, identity)) do node
+            symbol(node) == :Internode && enclosing_axis(node) === axis
+        end
+    end
+
+    function branch_nodes(result, event, mechanism)
+        root = result.topology.scene
+        axis_ids = getproperty(event, Symbol(mechanism, :_branch_axis_ids))
+        bud_ids = getproperty(event, Symbol(mechanism, :_branch_bud_ids))
+        axes = MultiScaleTreeGraph.get_node.(Ref(root), Int.(axis_ids))
+        buds = MultiScaleTreeGraph.get_node.(Ref(root), Int.(bud_ids))
+        return (; axes, buds)
+    end
+
+    function replace_growth_curve(parameters, name, curve)
+        replacement = NamedTuple{(name,)}((curve,))
+        growth = AMAPSim.ParameterGroup(merge(parameters.axis.growth.values, replacement))
+        axis = AMAPSim.AxisParameters(
+            parameters.axis.topology,
+            parameters.axis.differentiation,
+            growth,
+            parameters.axis.geometry,
+        )
+        return AMAPSim.AMAPSimParameters(
+            parameters.source,
+            parameters.initialization,
+            axis,
+            parameters.lateral_productions,
+            parameters.legacy,
+        )
+    end
+
+    function constant_curve_like(curve, value)
+        return AMAPSim.ParameterCurve(
+            copy(curve.positions),
+            fill(Float64(value), length(curve.values));
+            interpolation=curve.interpolation,
+        )
+    end
+
+    function terminal_curve_value(curve, value)
+        values = copy(curve.values)
+        values[end] = Float64(value)
+        return AMAPSim.ParameterCurve(
+            copy(curve.positions),
+            values;
+            interpolation=curve.interpolation,
+        )
+    end
+end
+
+@testitem "Developmental attempts distinguish realized, failed, and cycle-tail sites" setup=[
+    DevelopmentalSiteCharacterization,
+] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+
+    realized = DevelopmentalSiteCharacterization.fixture_result(
+        "synthetic_unbranched_stage1",
+    )
+    realized_events = AMAPSim.event_table(realized.model)
+    @test getproperty.(realized_events, :realized) == [true, true]
+    @test getproperty.(realized_events, :test_site_id) == [14, 16]
+    @test getproperty.(realized_events, :internode_id) == [15, 17]
+    for event in realized_events
+        site = MultiScaleTreeGraph.get_node(realized.topology.scene, event.test_site_id)
+        internode = MultiScaleTreeGraph.get_node(
+            realized.topology.scene,
+            event.internode_id,
+        )
+        @test site[:RealizedInternode] === true
+        @test parent(internode) === site
+        @test only(
+            DevelopmentalSiteCharacterization.direct_children_with_symbol(
+                site,
+                :Internode,
+            ),
+        ) === internode
+        @test site[:GrowthUnitTestIndex] == event.growth_unit_test_index
+        @test site[:BirthTime] == event.time
+    end
+    final_realized_site = MultiScaleTreeGraph.get_node(realized.topology.scene, 16)
+    realized_bud = only(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            realized.topology.scene,
+            :Bud,
+        ),
+    )
+    @test parent(realized_bud) === final_realized_site
+
+    failed = DevelopmentalSiteCharacterization.fixture_result(
+        "synthetic_failed_test_stage1",
+    )
+    failed_event = only(AMAPSim.event_table(failed.model))
+    failed_site = MultiScaleTreeGraph.get_node(
+        failed.topology.scene,
+        failed_event.test_site_id,
+    )
+    failed_bud = only(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            failed.topology.scene,
+            :Bud,
+        ),
+    )
+    @test failed_event.realized === false
+    @test failed_event.internode_id === nothing
+    @test failed_site[:RealizedInternode] === false
+    @test isempty(
+        DevelopmentalSiteCharacterization.direct_children_with_symbol(
+            failed_site,
+            :Internode,
+        ),
+    )
+    @test parent(failed_bud) === failed_site
+    @test failed_site[:GrowthUnitTestIndex] == failed_event.growth_unit_test_index
+    @test failed_site[:BirthTime] == failed_event.time
+
+    failed_parameters = failed.parameters
+    preformed_count = failed_parameters.axis.growth.first_cycle_preformed_test_count
+    cycle_tail_parameters = DevelopmentalSiteCharacterization.replace_growth_curve(
+        failed_parameters,
+        :first_cycle_preformed_test_count,
+        DevelopmentalSiteCharacterization.constant_curve_like(preformed_count, 2.0),
+    )
+    maximum_test_count = cycle_tail_parameters.axis.growth.maximum_test_count
+    cycle_tail_parameters = DevelopmentalSiteCharacterization.replace_growth_curve(
+        cycle_tail_parameters,
+        :maximum_test_count,
+        DevelopmentalSiteCharacterization.constant_curve_like(
+            maximum_test_count,
+            2.0,
+        ),
+    )
+    cycle_tail = generate_plant(cycle_tail_parameters; stage=1, seed=711)
+    tail_events = AMAPSim.event_table(cycle_tail.model)
+    tail_sites = filter(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            cycle_tail.topology.scene,
+            :TestSite,
+        ),
+    ) do site
+        get(node_attributes(site), :CycleTail, false) === true
+    end
+    @test length(tail_events) == 2
+    @test all(event -> event.realized === false, tail_events)
+    @test all(event -> event.growth_unit_test_index == 1, tail_events)
+    @test all(event -> event.cycle_tail_test_count == 1, tail_events)
+    @test all(event -> event.cycle_tail_survival_test_count == 1, tail_events)
+    @test length(tail_sites) == length(tail_events)
+
+    main_sites = MultiScaleTreeGraph.get_node.(
+        Ref(cycle_tail.topology.scene),
+        getproperty.(tail_events, :test_site_id),
+    )
+    sort!(main_sites; by=site -> site[:AxisTestIndex])
+    sort!(tail_sites; by=site -> site[:AxisTestIndex])
+    @test getindex.(main_sites, :GrowthUnitTestIndex) == [1, 1]
+    @test getindex.(main_sites, :CycleTestIndex) == [1, 1]
+    @test getindex.(main_sites, :AxisTestIndex) == [1, 3]
+    @test getindex.(tail_sites, :GrowthUnitTestIndex) == [2, 2]
+    @test getindex.(tail_sites, :CycleTestIndex) == [2, 2]
+    @test getindex.(tail_sites, :AxisTestIndex) == [2, 4]
+    for (main_site, tail_site) in zip(main_sites, tail_sites)
+        @test parent(main_site) === parent(tail_site)
+        @test tail_site[:AxisTestIndex] == main_site[:AxisTestIndex] + 1
+        @test tail_site[:RealizedInternode] === false
+        @test isempty(
+            DevelopmentalSiteCharacterization.direct_children_with_symbol(
+                main_site,
+                :Internode,
+            ),
+        )
+        @test isempty(
+            DevelopmentalSiteCharacterization.direct_children_with_symbol(
+                tail_site,
+                :Internode,
+            ),
+        )
+        @test node_id(tail_site) > node_id(main_site)
+    end
+    tail_bud = only(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            cycle_tail.topology.scene,
+            :Bud,
+        ),
+    )
+    @test parent(tail_bud) === last(tail_sites)
+end
+
+@testitem "Branch mechanisms retain event order, bearer identity, and geometry inputs" setup=[
+    DevelopmentalSiteCharacterization,
+] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+
+    cases = (
+        (
+            name="synthetic_immediate_stage1",
+            mechanism=:immediate,
+            branching_type="immediate",
+            expected_count=2,
+            birth=:event,
+        ),
+        (
+            name="synthetic_delayed_stage1",
+            mechanism=:delayed,
+            branching_type="delayed_type_1",
+            expected_count=2,
+            birth=:event,
+        ),
+        (
+            name="synthetic_traumatic_stage1",
+            mechanism=:traumatic,
+            branching_type="traumatic",
+            expected_count=1,
+            birth=:previous_event,
+        ),
+    )
+
+    for case in cases
+        result = DevelopmentalSiteCharacterization.fixture_result(case.name)
+        count_field = Symbol(case.mechanism, :_branch_count)
+        event = only(filter(
+            row -> getproperty(row, count_field) > 0,
+            AMAPSim.event_table(result.model),
+        ))
+        branches = DevelopmentalSiteCharacterization.branch_nodes(
+            result,
+            event,
+            case.mechanism,
+        )
+        @test length(branches.axes) == case.expected_count
+        @test length(branches.buds) == case.expected_count
+        @test issorted(node_id.(branches.axes))
+
+        for (axis, bud) in zip(branches.axes, branches.buds)
+            site = parent(axis)
+            bearer_axis = MultiScaleTreeGraph.get_node(
+                result.topology.scene,
+                axis[:BearerAxisID],
+            )
+            bearer_internode = MultiScaleTreeGraph.get_node(
+                result.topology.scene,
+                axis[:BearerInternodeID],
+            )
+            @test symbol(site) == :TestSite
+            @test site[:RealizedInternode] === true
+            @test parent(bearer_internode) === site
+            @test DevelopmentalSiteCharacterization.enclosing_axis(site) === bearer_axis
+            @test axis[:BearerAxisInternodeIndex] == site[:AxisInternodeIndex]
+            @test axis[:BranchingType] == case.branching_type
+            @test site[:BranchingState] == case.branching_type
+            @test link(axis) == :+
+            @test DevelopmentalSiteCharacterization.enclosing_axis(bud) === axis
+            @test axis[:WhorlSlot] in 1:axis[:WhorlSize]
+            @test isfinite(Float64(axis[:Phyllotaxy]))
+            @test isfinite(Float64(axis[:YInsertionAngle]))
+            @test axis[:InsertionPositionFromTip] isa Integer
+        end
+
+        if case.birth === :event
+            @test all(axis -> axis[:BirthTime] == event.time, branches.axes)
+        else
+            @test event.bud_died === true
+            @test all(axis -> axis[:BirthTime] < event.time, branches.axes)
+            @test all(axis -> axis[:BirthTime] == 0.0, branches.axes)
+        end
+    end
+
+    delayed = DevelopmentalSiteCharacterization.fixture_result(
+        "synthetic_delayed_stage1",
+    )
+    delayed_event = only(filter(
+        row -> row.delayed_branch_count > 0,
+        AMAPSim.event_table(delayed.model),
+    ))
+    delayed_axes = DevelopmentalSiteCharacterization.branch_nodes(
+        delayed,
+        delayed_event,
+        :delayed,
+    ).axes
+    @test getindex.(delayed_axes, :BearerAxisInternodeIndex) == [1, 2]
+    @test node_id.(parent.(delayed_axes)) == [14, 16]
+    @test delayed_event.test_site_id == 16
+end
+
+@testitem "Nature-two multiplicity remains general while the coffee rule stays scoped" setup=[
+    DevelopmentalSiteCharacterization,
+] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+
+    parameter_path = joinpath(
+        pkgdir(AMAPSim),
+        "examples",
+        "coffee",
+        "input",
+        "coffee_demo.fpa",
+    )
+    parameters = read_parameters(parameter_path)
+    leaf_production = parameters.lateral_productions[3].global_parameters
+
+    @test getfield.(parameters.lateral_productions, :name) == [
+        "Primary branch pairs",
+        "Secondary proleptic branches",
+        "Opposite leaf pairs",
+    ]
+    @test [valueat(leaf_production.nature, age) for age in 0:3] == [2, 2, 2, 2]
+    @test [valueat(leaf_production.axillary_count, age) for age in 0:3] ==
+          [2, 2, 2, 0]
+    @test valueat(parameters.axis.growth.maximum_test_count, 3) == 1
+    @test valueat(parameters.axis.topology.maximum_growth_unit_count, 3) == 1
+
+    coffee = generate_plant(parameters; stage=1, seed=2026)
+    coffee_axes = filter(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            coffee.topology.scene,
+            :Axis,
+        ),
+    ) do axis
+        get(node_attributes(axis), :Nature, nothing) == 2
+    end
+    coffee_counts = length.(
+        DevelopmentalSiteCharacterization.source_internodes.(coffee_axes),
+    )
+    @test length(coffee_axes) == 20
+    @test count(==(0), coffee_counts) == 6
+    @test count(==(1), coffee_counts) == 14
+    @test all(<=(1), coffee_counts)
+    @test all(axis -> !AMAPSim._axis_allows_lateral_branching(axis), coffee_axes)
+    @test all(coffee_axes) do axis
+        !any(traverse(axis, identity)) do node
+            node !== axis && symbol(node) == :Axis
+        end
+    end
+
+    outside_profile_parameters =
+        DevelopmentalSiteCharacterization.replace_growth_curve(
+            parameters,
+            :first_cycle_preformed_test_count,
+            DevelopmentalSiteCharacterization.terminal_curve_value(
+                parameters.axis.growth.first_cycle_preformed_test_count,
+                3.0,
+            ),
+        )
+    outside_profile_parameters =
+        DevelopmentalSiteCharacterization.replace_growth_curve(
+            outside_profile_parameters,
+            :maximum_test_count,
+            DevelopmentalSiteCharacterization.terminal_curve_value(
+                outside_profile_parameters.axis.growth.maximum_test_count,
+                3.0,
+            ),
+        )
+    outside_profile = generate_plant(outside_profile_parameters; stage=1, seed=2026)
+    outside_profile_axes = filter(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            outside_profile.topology.scene,
+            :Axis,
+        ),
+    ) do axis
+        get(node_attributes(axis), :Nature, nothing) == 2
+    end
+    outside_profile_counts = length.(
+        DevelopmentalSiteCharacterization.source_internodes.(outside_profile_axes),
+    )
+    @test length(outside_profile_axes) == 20
+    @test count(==(0), outside_profile_counts) == 2
+    @test count(==(2), outside_profile_counts) == 4
+    @test count(==(3), outside_profile_counts) == 14
+    @test maximum(outside_profile_counts) == 3
+    @test all(
+        axis -> !AMAPSim._axis_allows_lateral_branching(axis),
+        outside_profile_axes,
+    )
+    @test all(outside_profile_axes) do axis
+        !any(traverse(axis, identity)) do node
+            node !== axis && symbol(node) == :Axis
+        end
+    end
+end

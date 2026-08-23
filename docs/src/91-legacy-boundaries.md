@@ -95,6 +95,61 @@ The external `gaspp` capture testbed may invoke the archived output modules to
 preserve reference evidence. It mounts the installation read-only and never
 makes those binaries a package, documentation, or CI dependency.
 
+## Developmental tests and nature-2 productions
+
+`TestSite` and `Nature == 2` are legacy developmental concepts, not canonical
+botanical names. This distinction is part of the migration contract: a schema
+change must preserve their evidence before it replaces their public shape.
+
+In the current Julia runtime, a `TestSite` records one developmental attempt.
+A realized attempt has a directly owned `Internode`; a failed attempt remains
+without one. When a cycle ends before every mortality position has been
+visited, `CycleTail=true` sites record the remaining tests and carry the apical
+bud without claiming that an organ was realized. In a characterized two-test
+cycle, the main test has growth-unit/cycle rank 1, the tail has rank 2, and the
+axis rank advances in main-then-tail order. Immediate, delayed, and traumatic
+child axes retain three independent bearer identities:
+`BearerAxisID`, the one-based `BearerAxisInternodeIndex`, and
+`BearerInternodeID`. Their birth time, whorl slot, phyllotaxy, insertion angle,
+and `InsertionPositionFromTip` are the inputs needed to preserve event order and
+reconstruct geometry.
+The hermetic synthetic fixtures exercise all three outcomes and branching
+mechanisms; they characterize the Julia algorithm and are not biological
+calibrations or legacy-executable captures.
+
+The archived C++ source audit gives the following narrower facts. These paths
+refer to the read-only `thevitisnew` reference tree used during the audit; the
+package and its tests do not require that tree to exist.
+
+| Observation | Archived evidence | Scope |
+| --- | --- | --- |
+| numeric nature 2 is `SimpleImmediateOrgan` | `src/VitisModels/AmapSimMod/Include/BrancAMAP.h` and `src/VitisModels/AmapSimMod/BrancAMAP.cpp` | Historical enum and serialization identity only; it does not say “one leaf”. |
+| a nature-2 axis does not ramify | `src/VitisModels/AmapSimMod/RamifEngineAMAP.cpp` returns before ramification for `SimpleImmediateOrgan` | Safe structural invariant for the legacy axis. |
+| zero realized internodes is a valid transient state | `src/AmapSimPlugins/F/F.cpp` handles newly born buds whose branch test count is zero | Evidence for a pending production, not for an absent botanical organ. |
+| several internodes are possible | `src/VitisModels/AmapSimMod/GeomBrancAMAP.cpp` explicitly applies bending to a nature-2 branch when `branchTotalEntnNumber > 1`; `src/VitisModels/AmapSimMod/GrowthEngineAMAP.cpp` obtains the growth-unit test count from the ordinary `rtnben` parameter | Refutes a universal one-production/one-leaf conversion. It does not identify what a particular multi-internode production represents. |
+| some outputs treat the production as foliage | `src/VitisPlugins/OutputForestry/OutputForestry.cpp` counts `SimpleImmediateOrgan` geometry as leaf number and surface | Output convention, not a canonical topology definition. |
+| legacy MTG is lossy for this identity | `src/VitisPlugins/OutputMtgAmapsim/MtgAmapsimFormat.cpp` skips `SimpleImmediateOrgan` axes | An MTG/OPF pair can support geometry and physiological-age audits, but cannot by itself prove a one-to-one leaf mapping for skipped axes. |
+
+The coffee example is an explicitly narrower profile. Its third FPA lateral
+production selects nature 2 for bearers PA1–PA3, routes the child to PA4, and
+sets PA4 to at most one test per growth unit. At stage 1 with seed 2026, 6 of
+20 nature-2 axes are pending, 14 own one source internode, and none has a child
+axis. Raising both PA4 test-count limits to three, deliberately outside that
+validated profile, instead gives 2 axes with zero, 4 with two, and 14 with
+three source internodes. In the declared coffee profile, one validated realized
+production may be normalized to one `Leaf`; this is an importer rule, not a
+global interpretation of `Nature == 2`.
+
+Therefore:
+
+- a failed or cycle-tail `TestSite` must not become a `Phytomer`;
+- an unknown nature-2 production must remain unclassified until an importer or
+  species profile supplies evidence;
+- no converter may create one leaf per historical internode merely from the
+  numeric nature; and
+- any topology migration must retain event-to-object identity, bearer
+  identity, ordering, and the geometry inputs listed above.
+
 ## Known differences that remain intentional
 
 - Version-2 `.fpa` is the only supported parameter dialect and is read-only.

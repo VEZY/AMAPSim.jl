@@ -1198,6 +1198,18 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         preformed_or_active_zone
     end
 
+    main_growth_unit_test_index = Base.Checked.checked_sub(
+        state.test_index_within_growth_unit,
+        plan.cycle_tail_test_count,
+    )
+    main_cycle_test_index = Base.Checked.checked_sub(
+        state.test_index_within_cycle,
+        plan.cycle_tail_test_count,
+    )
+    main_axis_test_index = Base.Checked.checked_sub(
+        state.test_count_on_axis,
+        plan.cycle_tail_test_count,
+    )
     test_site = if plan.creates_test_site
         _add_hierarchy_node!(
             zone_node,
@@ -1207,9 +1219,9 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             index=plan.zone_test_index,
             attributes=(
                 TestSiteIndex=plan.zone_test_index,
-                GrowthUnitTestIndex=state.test_index_within_growth_unit,
-                CycleTestIndex=state.test_index_within_cycle,
-                AxisTestIndex=state.test_count_on_axis,
+                GrowthUnitTestIndex=main_growth_unit_test_index,
+                CycleTestIndex=main_cycle_test_index,
+                AxisTestIndex=main_axis_test_index,
                 GrowthUnitInternodeIndex=state.internode_count_within_growth_unit,
                 CycleInternodeIndex=state.internode_count_within_cycle,
                 AxisInternodeIndex=state.internode_count_on_axis,
@@ -1243,17 +1255,17 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             nothing,
         ) : nothing
         internode_attributes = if isnothing(insertion_position_from_tip)
-            (OrganIndex=state.test_index_within_growth_unit,)
+            (OrganIndex=main_growth_unit_test_index,)
         else
             (
-                OrganIndex=state.test_index_within_growth_unit,
+                OrganIndex=main_growth_unit_test_index,
                 InsertionPositionFromTip=insertion_position_from_tip,
             )
         end
         sympodial_boundary = if state.internode_count_within_growth_unit == 1 &&
                                 state.growth_unit_index > 1
             (node=growth_unit_node, kind="growth_unit")
-        elseif state.test_index_within_cycle == 1 && state.cycle_index > 1
+        elseif main_cycle_test_index == 1 && state.cycle_index > 1
             (node=cycle_node, kind="growth_cycle")
         else
             nothing
@@ -1279,7 +1291,7 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         emit_internode!(
             test_site,
             context;
-            index=state.test_index_within_growth_unit,
+            index=main_growth_unit_test_index,
             scale=scales.organ,
             link=:/,
             length=length,
@@ -1295,30 +1307,18 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
     end
 
     cycle_tail_test_sites = Any[]
-    first_tail_growth_unit_index = Base.Checked.checked_sub(
-        state.test_index_within_growth_unit,
-        plan.cycle_tail_test_count,
-    )
-    first_tail_cycle_index = Base.Checked.checked_sub(
-        state.test_index_within_cycle,
-        plan.cycle_tail_test_count,
-    )
-    first_tail_axis_index = Base.Checked.checked_sub(
-        state.test_count_on_axis,
-        plan.cycle_tail_test_count,
-    )
     for tail_index in 1:plan.cycle_tail_test_count
         test_site_index = _next_child_index(zone_node, symbols.test_site)
         growth_unit_test_index = Base.Checked.checked_add(
-            first_tail_growth_unit_index,
+            main_growth_unit_test_index,
             tail_index,
         )
         cycle_test_index = Base.Checked.checked_add(
-            first_tail_cycle_index,
+            main_cycle_test_index,
             tail_index,
         )
         axis_test_index = Base.Checked.checked_add(
-            first_tail_axis_index,
+            main_axis_test_index,
             tail_index,
         )
         push!(

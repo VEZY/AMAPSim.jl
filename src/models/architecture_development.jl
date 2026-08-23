@@ -1128,7 +1128,161 @@ function _add_hierarchy_node!(
     ).node
 end
 
-function _materialize_apical_test!(status, bud_node, state, plan, event, context)
+function _development_site_batch(state, plan)
+    tail_count = _validate_development_count(
+        plan.cycle_tail_test_count,
+        "cycle-tail developmental-site count",
+    )
+    base_growth_unit_test_index = _validate_development_count(
+        Base.Checked.checked_sub(
+            _validate_development_count(
+                state.test_index_within_growth_unit,
+                "growth-unit developmental-site count",
+            ),
+            tail_count,
+        ),
+        "growth-unit developmental-site base rank",
+    )
+    base_cycle_test_index = _validate_development_count(
+        Base.Checked.checked_sub(
+            _validate_development_count(
+                state.test_index_within_cycle,
+                "cycle developmental-site count",
+            ),
+            tail_count,
+        ),
+        "cycle developmental-site base rank",
+    )
+    base_axis_test_index = _validate_development_count(
+        Base.Checked.checked_sub(
+            _validate_development_count(
+                state.test_count_on_axis,
+                "axis developmental-site count",
+            ),
+            tail_count,
+        ),
+        "axis developmental-site base rank",
+    )
+    actual_zone_kind = state.neoformed_zone_started ? :neoformed : :preformed
+    base_zone_test_index = if actual_zone_kind === :preformed
+        base_cycle_test_index
+    else
+        _validate_development_count(
+            state.neoformed_test_count,
+            "neoformed-zone developmental-site count",
+        )
+    end
+    main_outcome = if plan.creates_test_site
+        plan.realized ? RealizedDevelopmentSite : FailedDevelopmentSite
+    else
+        plan.realized && throw(ArgumentError(
+            "a developmental test cannot be realized when no test was created",
+        ))
+        nothing
+    end
+    if !isnothing(main_outcome)
+        all(>(0), (
+            base_zone_test_index,
+            base_growth_unit_test_index,
+            base_cycle_test_index,
+            base_axis_test_index,
+        )) || throw(DomainError(
+            (
+                base_zone_test_index,
+                base_growth_unit_test_index,
+                base_cycle_test_index,
+                base_axis_test_index,
+            ),
+            "a created developmental site must have strictly positive ranks",
+        ))
+        plan.zone_kind === actual_zone_kind || throw(ArgumentError(
+            "planned and active developmental-site zones disagree",
+        ))
+        _validate_development_count(
+            plan.zone_test_index,
+            "planned zone developmental-site rank",
+        ) == base_zone_test_index || throw(ArgumentError(
+            "planned and counted developmental-site zone ranks disagree",
+        ))
+    end
+    growth_unit_internode_index = _validate_development_count(
+        state.internode_count_within_growth_unit,
+        "growth-unit internode count",
+    )
+    cycle_internode_index = _validate_development_count(
+        state.internode_count_within_cycle,
+        "cycle internode count",
+    )
+    axis_internode_index = _validate_development_count(
+        state.internode_count_on_axis,
+        "axis internode count",
+    )
+
+    # Validate the final ranks now, before any public MTG node is created.
+    Base.Checked.checked_add(base_zone_test_index, tail_count)
+    Base.Checked.checked_add(base_growth_unit_test_index, tail_count)
+    Base.Checked.checked_add(base_cycle_test_index, tail_count)
+    Base.Checked.checked_add(base_axis_test_index, tail_count)
+
+    return _DevelopmentSiteBatch(
+        main_outcome,
+        actual_zone_kind,
+        base_zone_test_index,
+        base_growth_unit_test_index,
+        base_cycle_test_index,
+        base_axis_test_index,
+        growth_unit_internode_index,
+        cycle_internode_index,
+        axis_internode_index,
+        tail_count,
+    )
+end
+
+@inline function _main_development_site(batch::_DevelopmentSiteBatch)
+    isnothing(batch.main_outcome) && return nothing
+    return _DevelopmentSiteSpecification(
+        batch.zone_kind,
+        batch.base_zone_test_index,
+        batch.base_growth_unit_test_index,
+        batch.base_cycle_test_index,
+        batch.base_axis_test_index,
+        batch.growth_unit_internode_index,
+        batch.cycle_internode_index,
+        batch.axis_internode_index,
+        something(batch.main_outcome),
+    )
+end
+
+@inline function _cycle_tail_development_site(
+    batch::_DevelopmentSiteBatch,
+    tail_index::Int,
+)
+    1 <= tail_index <= batch.tail_count || throw(BoundsError(
+        Base.OneTo(batch.tail_count),
+        tail_index,
+    ))
+    return _DevelopmentSiteSpecification(
+        batch.zone_kind,
+        batch.base_zone_test_index + tail_index,
+        batch.base_growth_unit_test_index + tail_index,
+        batch.base_cycle_test_index + tail_index,
+        batch.base_axis_test_index + tail_index,
+        batch.growth_unit_internode_index,
+        batch.cycle_internode_index,
+        batch.axis_internode_index,
+        CycleTailDevelopmentSite,
+    )
+end
+
+function _materialize_apical_test!(
+    status,
+    bud_node,
+    state,
+    plan,
+    site_batch::_DevelopmentSiteBatch,
+    event,
+    context,
+)
     symbols = AMAPSIM_MTG_SYMBOLS
     scales = AMAPSIM_MTG_SCALES
     growth_unit_node = if plan.starts_growth_unit
@@ -1198,34 +1352,23 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         preformed_or_active_zone
     end
 
-    main_growth_unit_test_index = Base.Checked.checked_sub(
-        state.test_index_within_growth_unit,
-        plan.cycle_tail_test_count,
-    )
-    main_cycle_test_index = Base.Checked.checked_sub(
-        state.test_index_within_cycle,
-        plan.cycle_tail_test_count,
-    )
-    main_axis_test_index = Base.Checked.checked_sub(
-        state.test_count_on_axis,
-        plan.cycle_tail_test_count,
-    )
-    test_site = if plan.creates_test_site
+    main_site = _main_development_site(site_batch)
+    test_site = if !isnothing(main_site)
         _add_hierarchy_node!(
             zone_node,
             context,
             symbols.test_site,
             scales.test_site;
-            index=plan.zone_test_index,
+            index=main_site.zone_test_index,
             attributes=(
-                TestSiteIndex=plan.zone_test_index,
-                GrowthUnitTestIndex=main_growth_unit_test_index,
-                CycleTestIndex=main_cycle_test_index,
-                AxisTestIndex=main_axis_test_index,
-                GrowthUnitInternodeIndex=state.internode_count_within_growth_unit,
-                CycleInternodeIndex=state.internode_count_within_cycle,
-                AxisInternodeIndex=state.internode_count_on_axis,
-                RealizedInternode=plan.realized,
+                TestSiteIndex=main_site.zone_test_index,
+                GrowthUnitTestIndex=main_site.growth_unit_test_index,
+                CycleTestIndex=main_site.cycle_test_index,
+                AxisTestIndex=main_site.axis_test_index,
+                GrowthUnitInternodeIndex=main_site.growth_unit_internode_index,
+                CycleInternodeIndex=main_site.cycle_internode_index,
+                AxisInternodeIndex=main_site.axis_internode_index,
+                RealizedInternode=main_site.outcome === RealizedDevelopmentSite,
                 BranchingState="undifferentiated",
                 BirthTime=event.time,
             ),
@@ -1255,17 +1398,17 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
             nothing,
         ) : nothing
         internode_attributes = if isnothing(insertion_position_from_tip)
-            (OrganIndex=main_growth_unit_test_index,)
+            (OrganIndex=main_site.growth_unit_test_index,)
         else
             (
-                OrganIndex=main_growth_unit_test_index,
+                OrganIndex=main_site.growth_unit_test_index,
                 InsertionPositionFromTip=insertion_position_from_tip,
             )
         end
         sympodial_boundary = if state.internode_count_within_growth_unit == 1 &&
                                 state.growth_unit_index > 1
             (node=growth_unit_node, kind="growth_unit")
-        elseif main_cycle_test_index == 1 && state.cycle_index > 1
+        elseif main_site.cycle_test_index == 1 && state.cycle_index > 1
             (node=cycle_node, kind="growth_cycle")
         else
             nothing
@@ -1291,7 +1434,7 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         emit_internode!(
             test_site,
             context;
-            index=main_growth_unit_test_index,
+            index=main_site.growth_unit_test_index,
             scale=scales.organ,
             link=:/,
             length=length,
@@ -1307,20 +1450,8 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
     end
 
     cycle_tail_test_sites = Any[]
-    for tail_index in 1:plan.cycle_tail_test_count
-        test_site_index = _next_child_index(zone_node, symbols.test_site)
-        growth_unit_test_index = Base.Checked.checked_add(
-            main_growth_unit_test_index,
-            tail_index,
-        )
-        cycle_test_index = Base.Checked.checked_add(
-            main_cycle_test_index,
-            tail_index,
-        )
-        axis_test_index = Base.Checked.checked_add(
-            main_axis_test_index,
-            tail_index,
-        )
+    for tail_index in 1:site_batch.tail_count
+        tail_site = _cycle_tail_development_site(site_batch, tail_index)
         push!(
             cycle_tail_test_sites,
             _add_hierarchy_node!(
@@ -1328,15 +1459,15 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
                 context,
                 symbols.test_site,
                 scales.test_site;
-                index=test_site_index,
+                index=tail_site.zone_test_index,
                 attributes=(
-                    TestSiteIndex=test_site_index,
-                    GrowthUnitTestIndex=growth_unit_test_index,
-                    CycleTestIndex=cycle_test_index,
-                    AxisTestIndex=axis_test_index,
-                    GrowthUnitInternodeIndex=state.internode_count_within_growth_unit,
-                    CycleInternodeIndex=state.internode_count_within_cycle,
-                    AxisInternodeIndex=state.internode_count_on_axis,
+                    TestSiteIndex=tail_site.zone_test_index,
+                    GrowthUnitTestIndex=tail_site.growth_unit_test_index,
+                    CycleTestIndex=tail_site.cycle_test_index,
+                    AxisTestIndex=tail_site.axis_test_index,
+                    GrowthUnitInternodeIndex=tail_site.growth_unit_internode_index,
+                    CycleInternodeIndex=tail_site.cycle_internode_index,
+                    AxisInternodeIndex=tail_site.axis_internode_index,
                     RealizedInternode=false,
                     BranchingState="undifferentiated",
                     BirthTime=event.time,
@@ -1392,6 +1523,120 @@ function _materialize_apical_test!(status, bud_node, state, plan, event, context
         internode,
         cycle_tail_test_sites,
     )
+end
+
+function _development_site_record(
+    event::BudEvent{T},
+    trace_index::Int,
+    axis_id::UInt64,
+    growth_unit_id::UInt64,
+    cycle_id::UInt64,
+    zone_id::UInt64,
+    site::_DevelopmentSiteSpecification;
+    legacy_test_site_id::Union{Nothing,UInt64}=nothing,
+    realized_object_id::Union{Nothing,UInt64}=nothing,
+) where {T<:Real}
+    realized = site.outcome === RealizedDevelopmentSite
+    realized == !isnothing(realized_object_id) || throw(ArgumentError(
+        "developmental-site outcome and realized-object identity disagree",
+    ))
+    return DevelopmentSiteRecord{T}(
+        event.id,
+        trace_index,
+        event.process,
+        event.bud_id,
+        event.time,
+        axis_id,
+        growth_unit_id,
+        cycle_id,
+        zone_id,
+        site.zone_kind,
+        site.zone_test_index,
+        site.growth_unit_test_index,
+        site.cycle_test_index,
+        site.axis_test_index,
+        site.growth_unit_internode_index,
+        site.cycle_internode_index,
+        site.axis_internode_index,
+        site.outcome,
+        legacy_test_site_id,
+        realized_object_id,
+    )
+end
+
+function _append_development_site_records!(
+    records::Vector{DevelopmentSiteRecord{T}},
+    event::BudEvent{T},
+    trace_index::Int,
+    axis_node,
+    nodes,
+    site_batch::_DevelopmentSiteBatch,
+) where {T<:Real}
+    main_site = _main_development_site(site_batch)
+    isnothing(main_site) && !isnothing(nodes.test_site) && throw(ArgumentError(
+        "a legacy test site was materialized without a developmental test",
+    ))
+    isnothing(main_site) && !isnothing(nodes.internode) && throw(ArgumentError(
+        "an organ was materialized without a developmental test",
+    ))
+    tail_node_count = length(nodes.cycle_tail_test_sites)
+    tail_node_count in (0, site_batch.tail_count) || throw(ArgumentError(
+        "legacy cycle-tail sites must be absent or align with every planned tail",
+    ))
+
+    axis_id = UInt64(node_id(axis_node))
+    growth_unit_id = UInt64(node_id(nodes.growth_unit_node))
+    cycle_id = UInt64(node_id(nodes.cycle_node))
+    zone_id = UInt64(node_id(nodes.zone_node))
+
+    if !isnothing(main_site)
+        realized_object_id = if main_site.outcome === RealizedDevelopmentSite
+            isnothing(nodes.internode) && throw(ArgumentError(
+                "a realized developmental test has no materialized organ",
+            ))
+            UInt64(node_id(nodes.internode))
+        else
+            isnothing(nodes.internode) || throw(ArgumentError(
+                "an unrealized developmental test materialized an organ",
+            ))
+            nothing
+        end
+        legacy_test_site_id = isnothing(nodes.test_site) ?
+                              nothing : UInt64(node_id(nodes.test_site))
+        push!(
+            records,
+            _development_site_record(
+                event,
+                trace_index,
+                axis_id,
+                growth_unit_id,
+                cycle_id,
+                zone_id,
+                main_site;
+                legacy_test_site_id,
+                realized_object_id,
+            ),
+        )
+    end
+    for tail_index in 1:site_batch.tail_count
+        test_site = iszero(tail_node_count) ?
+                    nothing : nodes.cycle_tail_test_sites[tail_index]
+        push!(
+            records,
+            _development_site_record(
+                event,
+                trace_index,
+                axis_id,
+                growth_unit_id,
+                cycle_id,
+                zone_id,
+                _cycle_tail_development_site(site_batch, tail_index);
+                legacy_test_site_id=isnothing(test_site) ?
+                                    nothing : UInt64(node_id(test_site)),
+            ),
+        )
+    end
+    return records
 end
 
 function _geometry_position_for_test_site(
@@ -3104,11 +3349,11 @@ end
 
 function _process_apical_growth_event!(
     ::AbstractArchitectureDevelopmentModel,
-    event::BudEvent,
+    event::BudEvent{T},
     status,
     context,
     environment=nothing,
-)
+) where {T<:Real}
     isnothing(context) && throw(ArgumentError(
         "apical growth requires a PlantSimEngine runtime context",
     ))
@@ -3122,6 +3367,11 @@ function _process_apical_growth_event!(
     hasproperty(status, :bud_states) || throw(ArgumentError(
         "plant status has no AMAPSim bud-state registry",
     ))
+    hasproperty(status, :development_sites) &&
+        status.development_sites isa Vector{DevelopmentSiteRecord{T}} ||
+        throw(ArgumentError(
+            "plant status has no typed AMAPSim developmental-site ledger",
+        ))
     haskey(status.bud_states, event.bud_id) || throw(ArgumentError(
         "event bud $(event.bud_id) has no developmental state",
     ))
@@ -3198,11 +3448,13 @@ function _process_apical_growth_event!(
         parent_axis,
         environment,
     )
+    site_batch = _development_site_batch(candidate_state, plan)
     nodes = _materialize_apical_test!(
         status,
         bud_node,
         candidate_state,
         plan,
+        site_batch,
         event,
         context,
     )
@@ -3381,6 +3633,7 @@ function _process_apical_growth_event!(
     end
     status.bud_states[event.bud_id] = candidate_state
     status.rng = candidate_rng
+    main_site = _main_development_site(site_batch)
     push!(
         status.event_trace,
         (
@@ -3390,8 +3643,8 @@ function _process_apical_growth_event!(
             cycle_index=Int(nodes.cycle_node[:CycleIndex]),
             zone_kind=plan.zone_kind,
             test_site_id=isnothing(nodes.test_site) ? nothing : node_id(nodes.test_site),
-            growth_unit_test_index=isnothing(nodes.test_site) ?
-                                   nothing : nodes.test_site[:GrowthUnitTestIndex],
+            growth_unit_test_index=isnothing(main_site) ?
+                                   nothing : main_site.growth_unit_test_index,
             realized=plan.realized,
             growth_unit_ended=plan.growth_unit_ended,
             axis_ended=plan.axis_ended,
@@ -3439,6 +3692,14 @@ function _process_apical_growth_event!(
             cycle_ended=plan.cycle_ended,
             internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
         ),
+    )
+    _append_development_site_records!(
+        status.development_sites,
+        event,
+        length(status.event_trace),
+        parent_axis,
+        nodes,
+        site_batch,
     )
     return nothing
 end
@@ -3735,6 +3996,7 @@ function _initial_model_status(
         data[:random_seed] = nothing
         data[:rng] = nothing
         data[:bud_states] = Dict{UInt64,ApicalBudState{T}}()
+        data[:development_sites] = DevelopmentSiteRecord{T}[]
         data[:event_trace] = NamedTuple[]
 
         axis_categories = _axis_categories_for_plant(

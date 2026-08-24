@@ -8,8 +8,8 @@ to compatibility claims.
 
 | Layer | Current local result | What it establishes |
 | --- | --- | --- |
-| Core package | A fresh Kaimon-controlled Julia 1.12.1 and HTTP 2.6.3 run passes 2,084/2,084 in 7m24.1s; the reference-fixture item passes 430/430, the fixture-ledger item passes 11/11, the development-setup item passes 13/13, the environment-evidence item passes 8/8, the manifest item passes 108/108, and package quality passes 56/56 | The complete run covers parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, public generation, explicit mode-8 light input, geometry, output, immutable synthetic reference evidence, metadata including branching-order, bearer-rank, physiological-age, branch-type, primary-axis, lateral-axis, and mesh manifests, benchmark-reporting, extension-boundary, the pinned 25-name user API, the 126-name implementer namespace, citation and documentation-asset provenance, and package-quality regressions |
-| Package quality | 56 assertions pass | Aqua, the pinned two-tier public surface, citation and documentation-asset provenance, and release-metadata checks keep PlantMeteo transitive through PlantSimEngine while the selected local checkout remains developed in the resolved graph |
+| Core package | A fresh Kaimon-controlled Julia 1.12.1 exhaustive partition passes 3,421/3,421 assertions across 198/198 unique testitems in 35 files, with zero failures, errors, or broken tests; the summed TestItemRunner time is 54m41.986s. The canonical reference-fixture gate also passes 457/457 assertions across its 13 testitems | The complete inventory covers parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, public generation, explicit mode-8 light input, geometry, output, immutable synthetic reference evidence, metadata including branching-order, bearer-rank, physiological-age, branch-type, primary-axis, lateral-axis, and mesh manifests, benchmark-reporting, extension-boundary, the pinned user and implementer APIs, citation and documentation-asset provenance, and package-quality regressions. Kaimon's ten-minute silent-evaluation watchdog made the monolithic wrapper unobservable, so the inventory was hash-pinned and executed exactly once in ten disjoint batches |
+| Package quality | Included in the 3,421-assertion exhaustive gate; after synchronizing the edited botany SVG with `docs/assets.toml`, its dedicated item passes 110/110 | Aqua, the pinned two-tier public surface, citation and documentation-asset provenance, and release-metadata checks keep PlantMeteo transitive through PlantSimEngine while the selected local checkout remains developed in the resolved graph |
 | CairoMakie extension | 9 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, topology and generated-result visualization, and geometry keyword forwarding |
 | Command-line application | 42 assertions pass in the separate `app/` environment | Help and parsing, explicit legacy-boundary exclusions, stable exit codes, deterministic naming and seeds, MTG and OPF generation, manifests, overwrite behavior, failure handling, and the no-Makie core boundary |
 | Bonito/WGLMakie documentation | Complete Kaimon-controlled build and static-export gate pass | Complete site execution plus landing-page structure, local WGLMakie bundle, canvas, serialized Bonito state, and deterministic numerical fallback |
@@ -25,10 +25,12 @@ opt-in and remains outside package tests. A passing
 kernel test or successful legacy capture is not, by itself, a whole-plant
 equivalence result.
 
-The same path-developed graph also passes 2,084/2,084 on the declared Julia
-1.10 line using Julia 1.10.11 and HTTP 2.6.3 in 3m05.1s. These local minimum-
-and current-Julia results establish development compatibility; they do not
-replace the remote candidate workflows or a clean registered installation.
+The preceding pre-canonical checkpoint passed 2,084/2,084 on the declared
+Julia 1.10 line using Julia 1.10.11 and HTTP 2.6.3 in 3m05.1s. The canonical
+MTG v0.2 changes have not yet been rerun locally on Julia 1.10, so that older
+result is historical evidence rather than a compatibility claim for the
+current tree. Neither local result replaces the remote candidate workflows or
+a clean registered installation.
 
 ## Current matched-horizon diagnostic
 
@@ -57,18 +59,20 @@ delayed children born at the processing event rather than at the bearer's
 theoretical growth-unit end.
 
 The comparison now also distinguishes ordinary topology totals from developed
-hierarchy counts. AMAPSim initializes one root growth-unit, zone, test-site, and
-internode scaffold before the first event; these nodes have no growth-unit
-physiological age and are excluded from the legacy-compatible counts above.
+hierarchy counts. AMAPSim initializes one root growth unit, zone, and internode
+scaffold before the first event; the scaffold is deliberately not wrapped in a
+`Phytomer`. These nodes have no growth-unit physiological age and are excluded
+from the legacy-compatible counts above.
 It also follows the source-level export boundary in `OutputMtgAmapsim`:
 nature-2 axes and their descendants are absent from the historical `B/U/Z/E`
 hierarchy and are represented as organ features on their bearer internodes.
 Newly created axes without a developed test position are absent too because the
 writer traverses a borne axis only after its geometry has at least one element.
-The legacy `E` scale represents those lowest-level test positions, including
-positions whose internodes were unrealized. The Julia manifest retains both
-its full native counts and separate `legacy_mtg_*` counts, and the comparator
-selects the latter when available.
+The legacy `E` scale represents those lowest-level numerical test positions,
+including positions whose internodes were unrealized. Schema v0.2 derives this
+metric from `LegacyTestCount` on retained zones rather than public placeholder
+nodes. The Julia manifest retains both its full native counts and separate
+`legacy_mtg_*` counts, and the comparator selects the latter when available.
 
 The next event-level split localizes the large residual gap. On the primary
 axis, the realized Julia and legacy profiles agree exactly: Rauh has 14 growth
@@ -229,7 +233,8 @@ existing stochastic-topology residual without changing its acceptance status.
 
 By default the comparator deliberately excludes public stage, development
 time, legacy `STEP` interpretation, exact random draws, Julia-only annual-
-shoot, growth-cycle, test-site and bud levels, and geometry. Those omissions
+shoot, growth-cycle, canonical phytomer and bud levels, the private
+developmental-site ledger, and geometry. Those omissions
 are named in every report rather than hidden behind a single pass/fail flag.
 
 After calling [`build_geometry!`](@ref), write the Julia manifest with
@@ -296,8 +301,10 @@ Summary schema 4 assigns each axis a recursive botanical path. Each path adds
 two integers at every branching step: the bearer axis's one-based legacy `E`
 index and the source-order rank of the child among legacy-visible axes attached
 at that position. The Julia manifest reconstructs the same path from
-`BearerAxisInternodeIndex` and the MTG child order among siblings. Neither side
-uses a process-local node ID or the legacy writer's whole-plant `B` number.
+the bearer phytomere's `LegacyAxisTestIndex` and the MTG child order among
+siblings. `BearerAxisInternodeIndex` remains the separate contiguous botanical
+rank and is validated against that phytomere. Neither side uses a process-local
+node ID or the legacy writer's whole-plant `B` number.
 
 Because all-axis manifests are much larger than primary-axis summaries, the
 Julia side requires a second explicit opt-in:
@@ -482,8 +489,9 @@ hashed `test/fixtures/index.toml` registry:
   law and forces a two-axis whorl;
 - `synthetic_progressive_pruning_stage5` pins two growth-unit completions,
   two terminal growth-unit removals, and final total-axis removal.
-- `synthetic_failed_test_stage1` pins one unrealized test site, its missing
-  internode, and the bud's retained attachment to that site;
+- `synthetic_failed_test_stage1` pins one unrealized private developmental
+  record, the absence of both phytomere and internode, and the bud's retained
+  botanical attachment;
 - `synthetic_death_total_pruning_stage1` pins a fatal apical event and the
   same-time total-pruning event that removes the complete dead axis.
 - `synthetic_independent_two_plant_stage1` pins independently derived seeds,
@@ -504,8 +512,11 @@ failure and death-pruning cases protect topology absence and same-time event
 ordering directly. The independent multi-plant case separates scene-global
 node identity from plant-local biological equivalence. The coupled case pins
 the event-level scene-observation boundary and the modifier's deterministic
-queue mutation. Normalization version 2 additionally pins `missing` and
-`nothing` as distinct sentinels in heterogeneous dormancy and pruning rows.
+queue mutation. Normalization version 2 pins `missing` and `nothing` as
+distinct sentinels in heterogeneous dormancy and pruning rows. Version 3 adds
+the canonical MTG v0.2 identities: realized units are `Phytomer` nodes,
+failed tests and cycle tails remain private records, public `TestSite` counts
+are zero, and developed-length measurements exclude the runtime scaffold.
 
 Every bundle is labelled `synthetic` and
 `algorithmic_only_not_calibrated`. None claims biological realism,
@@ -550,7 +561,7 @@ comparison scientifically interpretable, but it does not by itself establish
 random-stream, event-trace, topology, or geometry parity.
 
 The native OPF integration is tested independently of same-horizon parity. It
-checks missing-geometry rejection, atomic publication, embedded OPF 2.0 output,
+checks missing-geometry rejection, temporary-file publication, embedded OPF 2.0 output,
 single- and multi-plant native topology IDs and sibling indices, per-plant
 primitive dimensions and geometry, and centimetre-preserving mesh bounds after
 `write_plant`/`read_plant`. PlantGeom's

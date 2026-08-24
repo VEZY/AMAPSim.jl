@@ -21,9 +21,9 @@ against the current AMAPSim.jl implementation.*
 | Annual shoot | An `AnnualShoot` hierarchy node | The historical name is retained, but the current virtual development coordinate does not by itself define a calendar year |
 | Growth unit | A `GrowthUnit` node created at a new flush | One unit may contain one or more growth cycles |
 | Preformed / neoformed parts | `Zone` nodes whose `ZoneKind` records `preformed` or `neoformed` | The distinction is created from parameterized developmental tests |
-| Potential metamer position | A `TestSite` node | A site can remain unrealized, preserving failed developmental tests that would disappear from a geometry-only model |
-| Realized stem segment | An `Internode` node beneath a successful test site | Current geometry uses internodes; a complete leaf-bearing phytomer is not materialized |
-| Lateral branch | A new `Axis` attached through stable bearer-site attributes | Immediate, delayed, cycle-delayed, traumatic, and reiterative mechanisms keep distinct provenance |
+| Potential metamer position | A private typed developmental-site record | Failed and cycle-tail tests remain auditable without masquerading as botanical MTG nodes |
+| Realized repeated unit | A `Phytomer` containing its `Internode`; the newest also bears the stable apical `Bud` | Canonical phytomere rank is contiguous; separate `Legacy*TestIndex` attributes retain the numerical developmental rank |
+| Lateral branch | A new `Axis` attached directly to its bearer `Phytomer` | Stable bearer-phytomere, bearer-axis, and bearer-internode IDs preserve immediate, delayed, cycle-delayed, traumatic, and reiterative provenance |
 | Shape | Length, diameter, phyllotaxy, insertion, sympody, and bending attributes reconstructed by PlantGeom | Topology can be simulated, inspected, and written without constructing meshes |
 
 ## The explicit hierarchy
@@ -32,9 +32,9 @@ AMAPSim stores architecture as a
 [multiscale tree graph](https://doi.org/10.1006/jtbi.1997.0561) (MTG):
 
 ```text
-Scene / Plant / Axis / AnnualShoot / GrowthUnit / GrowthCycle / Zone / TestSite
-                                                                    / Internode
-                                                                    / Bud
+Scene / Plant / Axis / [AnnualShoot / GrowthUnit / GrowthCycle / Zone] / Phytomer
+                                                                      / Internode
+                                                                      / Bud
 ```
 
 The following executable example shows the smallest teaching topology. The
@@ -57,18 +57,21 @@ decomposition scale to each hierarchy level. MTG nodes also carry topological
 links and attributes. This lets the same graph answer questions at several
 scales without pretending that an internode and an axis are interchangeable.
 
-## Why AMAPSim stores test sites
+## Why developmental tests are private
 
-A geometric model could record only internodes that exist. AMAPSim instead
-records each developmental **test site** and marks whether its internode was
-realized. This preserves the positions over which mortality and branching laws
-were evaluated. It also separates “the fifth potential position” from “the
-fourth visible internode” when one earlier test failed.
+A geometric model could record only internodes that exist. AMAPSim additionally
+records every numerical developmental test in a typed, plant-private ledger.
+This preserves the positions over which mortality and branching laws were
+evaluated, including failed and cycle-tail tests. It also separates “the fifth
+potential position” from “the fourth visible phytomere” when one earlier test
+failed, without exposing a non-botanical placeholder in the MTG.
 
 The active apical bud is a stable process target. As its axis grows, the bud is
-reparented under the latest site rather than replaced by an unrelated process.
-This mirrors botanical continuity while allowing the event queue to retain a
-stable identity.
+reparented under the latest realized `Phytomer` rather than replaced by an
+unrelated process. A failed test or theoretical cycle tail creates no public
+node and leaves the bud on its preceding botanical bearer. This mirrors
+botanical continuity while allowing the event queue to retain a stable
+identity.
 
 ## One apical event, step by step
 
@@ -76,10 +79,10 @@ When an apical event becomes due, the current implementation can:
 
 1. start a new growth unit or cycle when required;
 2. choose the preformed or neoformed zone;
-3. create a test site for the next potential position;
+3. plan and record the next numerical developmental test;
 4. evaluate bud survival and whether an internode is realized;
-5. assign length, diameter, phyllotaxy, and insertion state to a realized
-   internode;
+5. create a `Phytomer` only for a realized outcome, then assign length,
+   diameter, phyllotaxy, and insertion state to its internode;
 6. evaluate the appropriate immediate or delayed branching mechanisms;
 7. advance or end the cycle, growth unit, bud, or axis;
 8. schedule the next apical, dormancy, or pruning event.
@@ -114,9 +117,11 @@ authoring vocabulary and its compatibility boundary.
 Parameterized initialization retains the historical truncated-node length and
 diameter in one internal `Internode` marked `RuntimeScaffold=true`. It supports
 process initialization and parameter provenance, but it is not a developed
-internode. Geometry reconstruction, coordinate tables, geometry manifests, and
-OPF output omit it. The parameter-free teaching constructor can instead create
-an ordinary geometric seed internode.
+internode and is not wrapped in a false `Phytomer`. Geometry reconstruction,
+coordinate tables, and geometry manifests omit it. OPF retains the scaffold
+node in the architectural topology but emits no mesh for it. The
+parameter-free teaching constructor can instead create an ordinary botanical
+seed `Phytomer` and internode.
 
 ## Topology first, geometry second
 
@@ -127,7 +132,7 @@ and only visualizes the reconstructed result.
 
 This separation supports three distinct kinds of question:
 
-- **topological:** Which site bears this axis? How many growth units were
+- **topological:** Which phytomere bears this axis? How many growth units were
   produced? Which potential sites failed?
 - **geometrical:** Where is each internode? What are its length, diameter, and
   orientation?

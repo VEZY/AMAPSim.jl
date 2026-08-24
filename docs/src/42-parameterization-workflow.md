@@ -144,9 +144,12 @@ Report the requested stage and any explicit `development_increment` values as
 legacy-coordinate settings, not as calendar, thermal, physiological-age, or
 calibrated phenological values.
 
-Use MTG as the complete calibration and restart deliverable. Standalone OPF
-2.0 is available after geometry reconstruction when a materialized visual or
+Use MTG as the complete calibration and architectural-reconstruction
+deliverable. It does not retain the event queue, RNG, private bud state, or
+development-site ledger required to resume an identical live trajectory;
+initialize those explicitly for a new run. Standalone OPF 2.0 is available
+after geometry reconstruction when a materialized visual or
 geometry-interchange artifact is useful; record its output hash and keep the
 matching MTG. OPS scene bundles remain deferred, and an OPF mesh should not be
-treated as a substitute for the numeric [`geometry_table`](@ref) or a
-passing same-horizon legacy comparison.
+treated as a substitute for the numeric [`geometry_table`](@ref) or a passing
+same-horizon legacy comparison.

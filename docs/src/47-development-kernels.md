@@ -69,9 +69,9 @@ the first, tests already completed in the growth unit reduce the available
 count.
 
 The returned [`CycleInitialization`](@ref) is a pure description. A later
-event handler uses it to create zones and test sites in the MTG. Keeping the
-sampling step independent makes its random draw order and parameter routing
-directly testable.
+event handler uses it to create zones, private developmental records, and
+realized phytomeres. Keeping the sampling step independent makes its random
+draw order and parameter routing directly testable.
 
 The C++ reference has a counterintuitive preformation cap: in some over-limit
 cases, it replaces the distribution shift with the entire available count. The
@@ -80,10 +80,11 @@ as legacy semantics rather than silently changed during the port.
 
 [`sample_neoformed_test`](@ref) preserves the separate neoformed-zone draw
 order. On entry, a nested shifted count may end the cycle without creating a
-test site. A successful entry then realizes the current test and independently
-resamples the stopping count. Every later test resamples that stopping count
-again. [`NeoformedTestResult`](@ref) makes the no-site, unrealized-site, and
-realized-internode outcomes explicit for the graph-mutating event layer.
+developmental attempt. A successful entry then realizes the current test as a
+canonical phytomere and independently resamples the stopping count. Every
+later test resamples that stopping count again. [`NeoformedTestResult`](@ref)
+makes the no-test, unrealized-test, and realized-internode outcomes explicit
+for the graph-mutating event layer.
 
 ## Shifted counts and vigor
 
@@ -133,8 +134,10 @@ inactive-growth-unit sampler is introduced for code that is not executed.
 
 [`mortality_position`](@ref) converts the configured topology counting base
 and unit into the zero-based basal position used by the survival surface. It
-supports test-site or realized-internode counts within the current growth unit,
-growth cycle, or whole axis. A selected completed count of zero yields position
+supports numerical developmental-test or realized-phytomer counts within the
+current growth unit, growth cycle, or whole axis. Failed tests and cycle tails
+therefore remain represented by the private ledger and scope counters without
+public placeholder nodes. A selected completed count of zero yields position
 `-1`.
 
 [`sample_bud_survival`](@ref) evaluates the two-dimensional survival
@@ -142,12 +145,13 @@ probability at the current reference age and position. Position `-1` survives
 without consuming randomness, exactly as in `testBudDeath`; ordinary positions
 use the explicit RNG and sampling-policy boundary.
 
-When a cycle has ended and mortality uses test-site positions,
+When a cycle has ended and mortality uses developmental-test positions,
 [`sample_cycle_tail_mortality`](@ref) reproduces the reference tail loop. It
 fills every remaining theoretical test position, samples successive survival
 probabilities only until the first death, and reports both the filled and
 actually sampled counts. Keeping this as a pure kernel lets the live topology
-integration create the corresponding unrealized test sites transactionally.
+integration record the corresponding unrealized tails transactionally without
+creating botanical MTG nodes.
 
 ## Progressive-pruning action
 

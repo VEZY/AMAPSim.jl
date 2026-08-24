@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" role="img" aria-labelledby="title desc">
   <title id="title">From botanical state to AMAPSim architecture</title>
-  <desc id="desc">A flow diagram connects physiological-age-indexed parameters and bud state to scheduled events, growth units and test sites, realized internodes and branches, the multiscale tree graph, PlantGeom geometry, and exported tables, MTG, and OPF files.</desc>
+  <desc id="desc">A flow diagram connects physiological-age-indexed parameters and bud state to scheduled events, private developmental tests, realized phytomeres and branches, the multiscale tree graph, PlantGeom geometry, and exported tables, MTG, and OPF files.</desc>
   <defs>
     <style>
       .head{font:700 26px system-ui,-apple-system,sans-serif;fill:#172554}
@@ -31,16 +31,16 @@
   <path class="flow" d="M575 152 H629"/>
   <g transform="translate(640 88)">
     <rect width="240" height="128" rx="18" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
-    <text class="title" x="20" y="34">Developmental record</text>
+    <text class="title" x="20" y="34">Development record</text>
     <text class="text" x="20" y="64">growth unit + cycle</text>
     <text class="text" x="20" y="88">preformed / neoformed</text>
-    <text class="text" x="20" y="112">every potential test site</text>
+    <text class="text" x="20" y="112">private outcomes + ranks</text>
   </g>
   <path class="flow" d="M885 152 H919"/>
   <g transform="translate(930 88)">
     <rect width="210" height="128" rx="18" fill="#fdf2f8" stroke="#be185d" stroke-width="3"/>
     <text class="title" x="20" y="34">Realized structure</text>
-    <text class="text" x="20" y="64">internodes</text>
+    <text class="text" x="20" y="64">phytomeres + organs</text>
     <text class="text" x="20" y="88">lateral axes</text>
     <text class="text" x="20" y="112">active or ended buds</text>
   </g>
@@ -49,7 +49,7 @@
   <g transform="translate(330 318)">
     <rect width="520" height="120" rx="18" fill="#ecfeff" stroke="#0e7490" stroke-width="3"/>
     <text class="title" x="20" y="34">MultiScaleTreeGraph topology</text>
-    <text class="text" x="20" y="64">plant → axis → annual shoot → growth unit → zone → site → organ</text>
+    <text class="text" x="20" y="64">plant → axis → optional modular levels → phytomer → organ</text>
     <text class="text" x="20" y="92">connections · scales · identities · attributes · provenance</text>
   </g>
 
@@ -57,7 +57,7 @@
   <path class="flow" d="M700 444 V479"/>
   <g transform="translate(140 490)">
     <rect width="365" height="96" rx="18" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
-    <text class="title" x="20" y="34">Structural inspection and exchange</text>
+    <text class="title" x="20" y="34">Structural outputs</text>
     <text class="text" x="20" y="65">tables · event traces · manifests · MTG</text>
   </g>
   <g transform="translate(675 490)">

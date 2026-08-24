@@ -57,14 +57,16 @@ or bud state remains after removal.
 
 ## Dynamic topology
 
-All botanical nodes use stable MTG IDs. New organs are registered through
+All botanical nodes use stable process-local MTG IDs. New phytomeres and organs are registered through
 `PlantSimEngine.add_organ!`; reparenting is mirrored through
 `reparent_object!` and `MultiScaleTreeGraph.reparent!`; recursive removal uses
 `remove_object!` before `MultiScaleTreeGraph.prune!`. A bud ID remains stable as
-the bud moves to its newest test site.
+the bud moves to its newest realized phytomere. Failed and cycle-tail tests are
+private ledger rows and do not move it.
 
-Child axes record their physical bearer test site, bearer axis and internode
-IDs, production mode, lateral-production index, whorl identity, order, and
+Child axes are direct children of their physical bearer phytomere and record
+the bearer phytomere, bearer axis and internode IDs, canonical bearer rank,
+production mode, lateral-production index, whorl identity, order, and
 reiteration order. These attributes allow delayed geometry reconstruction and
 auditable output without inventing additional MTG scales.
 
@@ -124,15 +126,24 @@ raw outputs part of the package test environment.
 
 ## Output boundary
 
-MTG is the complete architectural and restart-oriented file format. Standalone
+MTG is the complete architectural reconstruction format. It is not an exact
+runtime checkpoint: event queues, RNG state, private bud state, and the private
+development-site ledger are not serialized, their prior contents cannot be
+recovered from MTG, and a new run must initialize them explicitly. Standalone
 OPF 2.0 is the embedded-mesh interchange format and delegates to PlantGeom with
 `coordinate_scale=1.0` because AMAPSim geometry is already expressed in legacy
-centimetres. The OPF bridge validates complete internode geometry and native
+centimetres. The OPF bridge validates complete developed-internode geometry and native
 `:Scene` topology, including several `:Plant` subtrees in one file; OPS bundles
 remain outside the public contract. Event,
 snapshot, and summary APIs return Tables-compatible row tables, and run
 manifests use deterministic TOML with hashes. Output functions protect existing
-paths and publish atomically.
+paths and publish through temporary files in the destination directory; this is
+not a concurrent-writer coordination guarantee.
+
+The generic MTG writer stores a dense preorder node-ID namespace. A sparse
+live tree is copied privately for serialization; topology-local initialization,
+bearer, and bending references are remapped while `SourceNodeID` and `EventID`
+retain their own provenance namespaces. The live tree is never renumbered.
 
 ## Adding a model behavior
 

@@ -28,6 +28,12 @@ attributes while omitting process-local PlantSimEngine status objects, scene
 caches, and materialized meshes. Rebuild the model and geometry explicitly
 after import. Numeric features used as both counts and continuous ages are
 declared as real-valued columns so a completed simulation remains readable.
+MTG itself assigns dense node IDs in serialization order. If the live graph has
+sparse IDs, AMAPSim serializes a private dense copy, remaps
+`InitializationBearerID`, `BearerPhytomerID`, `BearerAxisID`,
+`BearerInternodeID`, and `BendingAxisID`, and leaves `SourceNodeID` and
+`EventID` unchanged in their provenance namespaces. This does not mutate the
+live graph, but raw node IDs are not a round-trip identity for sparse graphs.
 
 OPF output requires reconstructed geometry on every developed internode and
 reports the missing node IDs otherwise. The parameter-derived
@@ -38,8 +44,8 @@ AMAPSim's legacy geometry convention is already centimetres. The selected
 dialect is a self-contained OPF 2.0 file with embedded mesh, material, shape,
 topology, and primitive attribute sections. It does not require a separate
 header or OPS file. Procedural tubes are materialized as meshes, so MTG remains
-the complete architectural-state and parameter-free reconstruction format
-rather than a serialization of live Julia runtime objects. A single native
+the complete architectural reconstruction format rather than a serialization
+of live Julia runtime objects or an exact simulation checkpoint. A single native
 `:Scene` OPF may contain several `:Plant` subtrees, so a multi-plant simulation
 does not by itself require OPS or linked OPF files.
 
@@ -62,6 +68,9 @@ Arrow, database, or data-frame representation.
 Different event kinds expose different trace fields. `event_table` constructs
 their deterministic union and fills non-applicable cells with `missing`, so a
 mixed apical-growth and pruning trace retains one concrete table schema.
+For an apical event, `phytomer_id` identifies the realized botanical result or
+is `nothing` when no phytomere was produced. `test_site_id` is retained only as
+an empty v0.1 compatibility column; it never identifies a canonical v0.2 node.
 
 ## Structural snapshots
 
@@ -123,15 +132,20 @@ summaries = summary_table(topology)
 Rows are ordered by stable plant node ID and remain self-identifying through
 `plant_id` and `plant_index`. The summary is intentionally structural: it does
 not reinterpret the legacy developmental horizon as a physical-time unit.
-The ordinary hierarchy counts include the initialized root growth-unit, zone,
-test-site, and internode scaffold. The corresponding `developed_*_count`
-fields exclude nodes below a growth unit without a physiological age. Reference
-comparison uses the more specific `legacy_mtg_*` fields when present. They also
-exclude nature-2 axes and axes without a developed test position, reproducing
-the historical writer's visible hierarchy without removing those objects from
-the ordinary Julia summary. `legacy_mtg_element_count` maps the writer's `E`
-scale to developed test positions, including positions whose internode was not
-realized.
+The parameter-derived hierarchy includes the initialized root growth unit,
+zone, and internode scaffold, but no false root phytomere. The corresponding
+`developed_*_count` fields exclude nodes below a growth unit without a
+physiological age. `phytomer_count` is strictly botanical, while the retained
+`test_site_count` compatibility column is always zero in schema v0.2.
+Reference comparison uses the more specific `legacy_mtg_*` fields when
+present. They exclude nature-2 axes and axes without a developed numerical
+position, reproducing the historical writer's visible hierarchy without
+putting placeholders back into the MTG. `legacy_mtg_element_count` sums
+per-zone `LegacyTestCount`, so failed and cycle-tail positions remain visible
+to the legacy `E` metric even though no `TestSite` node exists.
+Canonical imports may omit every legacy modular container. In that case the
+ordinary botanical counts remain valid, while growth-unit/zone-dependent
+`legacy_mtg_*` strata are not synthesized and can be empty.
 
 ## Run manifests
 
@@ -164,9 +178,10 @@ write_run_manifest(
 )
 ```
 
-[`write_run_manifest`](@ref) publishes atomically and protects existing files
-by default. Manifests contain no wall-clock timestamp, so identical model state
-and outputs produce identical TOML data. The recorded internal
+[`write_run_manifest`](@ref) writes through a temporary file in the destination
+directory and protects existing files by default; it does not coordinate
+concurrent writers. Manifests contain no wall-clock timestamp, so identical
+model state and outputs produce identical TOML data. The recorded internal
 `development_time` is the legacy virtual developmental coordinate and remains
 provenance rather than calendar or thermal time.
 
@@ -201,10 +216,16 @@ write_run_manifest(
 )
 ```
 
-Each axis is identified by a path of bearer-internode indexes and local child
-ranks in the historical MTG-visible scope. Process-local node IDs are not part
-of that identity. The manifest records geometry and provenance only; reviewed
-tolerances and comparison outcomes belong in a separate reference report.
+Each axis is identified by a path of bearer-phytomere
+`LegacyAxisTestIndex` values and local child ranks in the historical
+MTG-visible scope. The canonical contiguous bearer-internode rank is validated
+separately and is not substituted for the historical `E` position.
+For schema compatibility, the manifest record keeps the key
+`bearer_axis_internode_index`; its value is this historical test-position rank,
+not `BearerAxisInternodeIndex`.
+Process-local node IDs are not part of that identity. The manifest records
+geometry and provenance only; reviewed tolerances and comparison outcomes
+belong in a separate reference report.
 
 Materialized mesh diagnostics are a separate opt-in that does not require
 writing a potentially very large OPF:

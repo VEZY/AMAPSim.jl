@@ -42,7 +42,7 @@ legacy spellings as silent aliases.
 | `-gl[step]` OPF output | **Supported replacement** | `--format opf` writes one final, standalone embedded OPF 2.0 through PlantGeom. It is not the linked legacy package and does not copy a `.headeropf` resource. |
 | `-a[step]` MTG output | **Supported replacement** | `--format mtg` writes one final native `Scene/Plant/Axis/...` MTG. It is not the historical `P/B/U/Z/E` dialect. |
 | `-n[step]` NatFX output | **Unsupported** | No NatFX writer is provided. |
-| `-oOutputFileName` | **Supported replacement** | Use `--output PATH`; publication is atomic and refuses replacement unless `--overwrite` is explicit. |
+| `-oOutputFileName` | **Supported replacement** | Use `--output PATH`; publication uses a same-directory temporary file and refuses replacement unless `--overwrite` is explicit. It does not coordinate concurrent writers. |
 | `-cModule` and `-eModuleData` | **Unsupported** | Compiled external modules and their private configuration-file ABI are not loaded. Use typed PlantSimEngine composition where an equivalent process is scientifically defined. |
 | `-foCustomOutputFormat` and `-fsstep` | **Unsupported** | There is no dynamic output-plugin loader. Use [`write_plant`](@ref), the Tables-compatible views, or an ordinary downstream Julia serializer. |
 | `-swap` | **Unsupported** | Byte-order switching belonged to legacy binary output; the supported MTG and OPF writers expose no equivalent flag. |
@@ -98,24 +98,31 @@ makes those binaries a package, documentation, or CI dependency.
 ## Developmental tests and nature-2 productions
 
 `TestSite` and `Nature == 2` are legacy developmental concepts, not canonical
-botanical names. This distinction is part of the migration contract: a schema
-change must preserve their evidence before it replaces their public shape.
+botanical names. In native MTG schema v0.1, one `TestSite` represented a
+realized, failed, or cycle-tail developmental attempt. Renaming every such node
+would make failed numerical attempts look like botanical units.
 
-In the current Julia runtime, a `TestSite` records one developmental attempt.
-A realized attempt has a directly owned `Internode`; a failed attempt remains
-without one. When a cycle ends before every mortality position has been
-visited, `CycleTail=true` sites record the remaining tests and carry the apical
-bud without claiming that an organ was realized. In a characterized two-test
-cycle, the main test has growth-unit/cycle rank 1, the tail has rank 2, and the
-axis rank advances in main-then-tail order. Immediate, delayed, and traumatic
-child axes retain three independent bearer identities:
-`BearerAxisID`, the one-based `BearerAxisInternodeIndex`, and
-`BearerInternodeID`. Their birth time, whorl slot, phyllotaxy, insertion angle,
-and `InsertionPositionFromTip` are the inputs needed to preserve event order and
-reconstruct geometry.
-The hermetic synthetic fixtures exercise all three outcomes and branching
-mechanisms; they characterize the Julia algorithm and are not biological
-calibrations or legacy-executable captures.
+During a live schema-v0.2 simulation, these attempts are recorded in a typed
+plant-private ledger, and a `Phytomer` is created only when an internode is
+realized. Failed and cycle-tail tests create no public node and do not move the
+apical bud.
+`Legacy*TestIndex` attributes on realized phytomeres and `LegacyTestCount` on
+their scopes preserve the numerical ranks, while `Phytomer*Index` and
+`PhytomerCount` remain contiguous botanical measures. A v0.1 native MTG is
+accepted only through `read_plant(...; normalize_legacy=true)`; `Metamer` is an
+input alias normalized to the stable `Phytomer` spelling. That import preserves
+the ranks of realized sites and aggregate test horizons, but it cannot rebuild
+the per-attempt runtime ledger rows that were never serialized.
+
+Immediate, delayed, cycle-delayed, and traumatic child axes are direct
+children of their bearer phytomere. They retain `BearerPhytomerID`,
+`BearerAxisID`, the one-based `BearerAxisPhytomerIndex` and
+`BearerAxisInternodeIndex`, and `BearerInternodeID`. Their birth time, whorl
+slot, phyllotaxy, insertion angle, and `InsertionPositionFromTip` preserve event
+order and geometry reconstruction. The hermetic synthetic fixtures exercise
+all three developmental outcomes and branching mechanisms; they characterize
+the Julia algorithm and are not biological calibrations or legacy-executable
+captures.
 
 The archived C++ source audit gives the following narrower facts. These paths
 refer to the read-only `thevitisnew` reference tree used during the audit; the
@@ -142,7 +149,7 @@ global interpretation of `Nature == 2`.
 
 Therefore:
 
-- a failed or cycle-tail `TestSite` must not become a `Phytomer`;
+- a failed or cycle-tail developmental test must not become a `Phytomer`;
 - an unknown nature-2 production must remain unclassified until an importer or
   species profile supplies evidence;
 - no converter may create one leaf per historical internode merely from the

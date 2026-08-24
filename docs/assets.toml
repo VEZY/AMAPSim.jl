@@ -34,7 +34,7 @@ redistribution = "Included under the repository MIT license."
 
 [[assets]]
 path = "src/assets/amapsim-botany-map.svg"
-sha256 = "26055032ccba9b6c4d3f5d56cf765238a8e052c69ea8a41446f56b3ad8ee7c25"
+sha256 = "3475be21081c7b83272e9646f1196a6158fd74b1a18900498744e5ec966fbf3a"
 media_type = "image/svg+xml"
 license = "MIT"
 provenance = "Original vector artwork generated directly for the AMAPSim.jl botanical foundations; no external asset or source figure was used."

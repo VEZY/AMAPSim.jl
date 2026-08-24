@@ -110,23 +110,23 @@ patch release. Apply that rule to more than exported Julia names:
 ## Package fixture ledger
 
 The current package-fixture registry has SHA-256
-`4a8e88e5eb0475cdc4f426083831c7840d416af1643ed004f2aeed011d3e1b94`.
+`4df980bb9abf55490a268e59a38faa60053d4d346e150449677b9cfc5fa80776`.
 It pins these authored, synthetic, non-calibrated bundles:
 
 | Case | Manifest SHA-256 | Parameter SHA-256 | Expected SHA-256 |
 | --- | --- | --- | --- |
-| `synthetic_unbranched_stage1` | `63ab9036a13877794fefb67cb834129a0097b90d585d2026da62e3e460d91978` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `50b050b950b6a7d4221442dc7105e48193a58fb09256d4109b3c26d6ecf1d1f5` |
-| `synthetic_immediate_stage1` | `3dbc6bf9c4c49db5f12c2f068c9734b1c25e836e21f9835b43bdaaa81e5da736` | `64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c` | `309b20dbdcf9bad1236abbce889eb9faef6a362838b23141f64a898e6e299dd1` |
-| `synthetic_delayed_stage1` | `b19ebe51a9b11097357d5622599f83ac3fcd6abe9881b581f01ca9cb3218111e` | `f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388` | `9f745a82966303a371f38dbb036b635ab2cf75e417b8163606b09458af12acfc` |
-| `synthetic_cycle_delayed_stage1` | `41b7d99cce75ddb903b347777472d9ed46b13b71378e2bdf07a375c7fde60a62` | `e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33` | `5b7b4324d8012f6941629bf53f662fd065b84309996be9b662823cbf6f0355fe` |
-| `synthetic_traumatic_stage1` | `60ce3824c6d9252c44526a0b5efdd863b04bafc118b2f422f793c12c630a3e0b` | `6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525` | `2e547a9e2ac94d68408d9d90fa51c467e0c0cd16459604ecb358d12e0df31f4c` |
-| `synthetic_dormancy_stage3` | `38a6c7824560b68fdbd133fe7857575782d750cb566fef38d24b95f37ee68c74` | `0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a` | `ad94246bf3a1abd1e15315797934136ec9b04a77d8c7c91f614be6e48b276758` |
-| `synthetic_immediate_semimarkov_stage1` | `375b5b3cde918e3b5aa880d0f1c26efe51f1c8018fe4c6cac95e8e6d5b089d91` | `43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505` | `8eef277e5add1eead69ca5a6d9adfaea2633d66ed2913b6230d6a00a511d2546` |
-| `synthetic_progressive_pruning_stage5` | `0c500af1b9fd33cfe110268ff04b2699e8809085cdb224661ea01bc0bcacf09b` | `12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928` | `a44d709462e5584b67d91ac8b67c3cf9dca18dcdaa1047c656bc86fc72275b0e` |
-| `synthetic_failed_test_stage1` | `25c9ddfaa08a7f20037131da0bd4dd20b07ff67398a92327644ab92f3bfa2266` | `f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9` | `9da37acc8526841432e912249c7f7e8c1cf5dfea21745609e05a8162815397f4` |
-| `synthetic_death_total_pruning_stage1` | `9bc7022ff302f73fd6bb0cd4f604e1959907bcd65f5d631c800b15c95cf5632f` | `2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e` | `70259c86eafad42d1363613f8bb0cf8b91b685960667eb0553ba33f533f954b3` |
-| `synthetic_independent_two_plant_stage1` | `7584ae5e0355e583c10c159c584fac62fe98a48a7125b8eeaef6c35a6dba51c9` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `528b8b4d1f59d76b80400f02f89f0b67c9b9e925abf36a9c6596899625a0f5f6` |
-| `synthetic_coupled_two_plant_stage1` | `eab5ee75725d6ff1832f7da0f13c50bc475aaae37bba9c375ce1bfaec3cf4f36` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `20c977e4c00e4c65dc9a94c2f033373a2af28edd90be6681c29a267916349a7e` |
+| `synthetic_unbranched_stage1` | `85bf5bd0ed7de27baa5bf102f6a96cace9651e843db926b0f66256500557a6af` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `0b77c7dfbeab78114b07384e296c16f6a75b644f6fc8be39de5b5c3a0459ffc8` |
+| `synthetic_immediate_stage1` | `6743a22026330dbe7090eb5543e82f831f30a05328c35a0f83d145bb7e99bc7d` | `64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c` | `4bc48d1f4fd6e7472d89a14c063a194c76cc9b6a401382b22bd7ccaa1b3b26ac` |
+| `synthetic_delayed_stage1` | `a8248f141f45076a9f00c90a8e9721285f0c09d6690a110dee6f4e293cd529eb` | `f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388` | `f70b0e8cef81e3793e48127d8ef7f4f9af2a8b8d974e511405c134c43fff62d6` |
+| `synthetic_cycle_delayed_stage1` | `7dfd43abcb9d6939d70c2056738ebd31e6ae7c382f6d8baf5531a2cc653b204c` | `e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33` | `966a94054cbf8547c80815dcce05812465e93a80d8f5da271e7979c5755d5485` |
+| `synthetic_traumatic_stage1` | `b660fbd35b6754c2e336de9840e40001c7959585d68414848a2feec17d309871` | `6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525` | `bbbbf73911c9d1c4336da3add0069e2c155e0211fe8a8ef3350bdf6052e90ba8` |
+| `synthetic_dormancy_stage3` | `176290a8c4d4fcd1092de33b71725c27b92d849cc419f1f9fac84d062fe0573f` | `0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a` | `3dd754351586e2c212f95f6583653b415f898be12f0a2d5b59fd61ed8c703347` |
+| `synthetic_immediate_semimarkov_stage1` | `66df35138114f5683bb24765b15281840219d19f1f08860d5f47b6d4e461baf1` | `43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505` | `4bc48d1f4fd6e7472d89a14c063a194c76cc9b6a401382b22bd7ccaa1b3b26ac` |
+| `synthetic_progressive_pruning_stage5` | `78f978e12a450facfacdf3f067e48389e64f4aac135a6f229d20147968b74e8f` | `12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928` | `835406c59b57fbbbacd43f7d3c9a1b1211d48c4debbb44f270122abf17964136` |
+| `synthetic_failed_test_stage1` | `815ec78052f6792422493bf3f33e44a48875e3c36468929b153db165142ec72d` | `f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9` | `0e45b1d889b618e6425abb68fef02128d760012c1b906c86f86c67cd622b7aa7` |
+| `synthetic_death_total_pruning_stage1` | `6bfe857b6a2fd0eec11794d03f8bcc9da967e99908dce27825b71ede80625cf5` | `2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e` | `6bb69770448641846949eb05713ff70a33963ab1de782875f4cb89af04d4086e` |
+| `synthetic_independent_two_plant_stage1` | `b3302bf847a7d641ce5dfaa7c21a5a5928caaf31a572fad25b8f4f021c928c2a` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `b846d2d3d34590b40144bcab4c7ecfa606e746895de0a401420cbd8abf517b15` |
+| `synthetic_coupled_two_plant_stage1` | `11598466d5da25b70d7274d0a06176f09dbf4c921f09c96e45919da11f04834e` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `eeae359792559ace417f33291f67e5f40a0dc4fae7be625db6d630e71d0e7b3e` |
 
 The reusable Julia-version jobs run the stdlib-only fixture-integrity command
 before and after `Pkg.test()`. It validates all 38 files, rejects unregistered
@@ -172,11 +172,16 @@ expectation is a separate provenance decision.
 
 ## Test and workflow matrix
 
-The current development checkpoint passes 2,084 core assertions on both Julia
-1.10.11 and Julia 1.12.1 with HTTP 2.6.3, including 430 package-fixture
-assertions, 11 fixture-ledger assertions, 13 development-setup assertions, 8
-environment-evidence assertions, 108 manifest assertions, and 56 package-quality assertions. The offline legacy
-support suite passes 79 tests, including strict
+The canonical MTG v0.2 development checkpoint passes 3,421/3,421 core
+assertions across 198/198 unique testitems on Julia 1.12.1, with zero failures,
+errors, or broken tests, in a summed TestItemRunner time of 54m41.986s. The
+hash-pinned inventory was executed exactly once in ten disjoint
+Kaimon-controlled batches because the monolithic wrapper exceeds Kaimon's
+silent-evaluation watchdog. The canonical reference-fixture gate
+passes 457/457 assertions across its 13 testitems. This current tree has not
+yet been rerun locally on Julia 1.10; the preceding pre-canonical checkpoint's
+2,084/2,084 Julia 1.10.11 result is historical evidence only. The offline
+legacy support suite passes 79 tests, including strict
 future-schema rejection, canonicalization, and promotion-audit tamper checks.
 The checkpoint also passes
 the complete local Bonito build and static-export gate. These are
@@ -239,7 +244,7 @@ the yearly AMAPSim × ArchimedLight tutorial:
 | `docs/src/assets/botanical-building-blocks.svg` | `9e52a31a2011590cf1736740830bbb7a783b0563783d743aa024812370b15b0e` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
 | `docs/src/assets/growth-and-branching.svg` | `540582f48510c6bbc54a7975caf61b212335d2286895f12684f4eb97e5c0623d` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
 | `docs/src/assets/architecture-ontogeny.svg` | `7cfa71896a5c3b3165316ddc04ecb7ddcebab9f9a0006b4c75367e1137425412` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
-| `docs/src/assets/amapsim-botany-map.svg` | `26055032ccba9b6c4d3f5d56cf765238a8e052c69ea8a41446f56b3ad8ee7c25` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/amapsim-botany-map.svg` | `3475be21081c7b83272e9646f1196a6158fd74b1a18900498744e5ec966fbf3a` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-daily.csv` | `7c7e2d4b68e088f4f8a78487ae5236262fd2083fed7940a110cfb42824f84fcc` | Original 365-day synthetic coupling output generated by the reviewed example; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-poster.png` | `d4973067414f5b32fc406491fd92459802a0ae0ff5b7a9a60b858a6bf0967b22` | Original poster rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |

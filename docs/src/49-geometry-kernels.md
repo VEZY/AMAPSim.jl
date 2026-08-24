@@ -257,12 +257,13 @@ world-axis-angle stage. None of these modes consumes the bud-development RNG.
 
 [`build_geometry!`](@ref AMAPSim.build_geometry!) turns the validated AMAPSim attributes into concrete
 PlantGeom geometry without changing the botanical MTG hierarchy. Internodes in
-that hierarchy are components of test sites, growth cycles, and axes rather
-than one flat organ chain. The bridge therefore creates a temporary organ-only
-MTG view: successor internodes use `:<`, and the first internode of a lateral
-axis uses `:+` from its bearer internode. PlantGeom performs the placement in
-radians and returns procedural `ExtrudedTubeGeometry` objects, which are copied
-back onto the original internodes.
+that hierarchy are components of phytomeres and axes; optional modular
+containers such as growth cycles may occur between them. They are not one flat
+organ chain. The bridge therefore creates a temporary organ-only MTG view:
+successor internodes use `:<`, and the first internode of a lateral axis uses
+`:+` from its bearer internode. PlantGeom performs the placement in radians and
+returns procedural `ExtrudedTubeGeometry` objects, which are copied back onto
+the original internodes.
 
 ```julia
 topology = build_initial_topology(

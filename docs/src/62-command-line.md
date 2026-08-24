@@ -31,7 +31,7 @@ age, or calibrated phenology.
 
 ## MTG and OPF examples
 
-Write the complete restart-oriented architecture and a deterministic manifest:
+Write the complete architectural reconstruction state and a deterministic manifest:
 
 ```sh
 julia --project=app app/amapsim.jl species.fpa 20 \
@@ -76,9 +76,10 @@ visible caller choice. `--cap-ends` requests capped internode meshes.
 Without `--output`, the application writes
 `<parameter>_<stage>_<seed>.<format>` in the current directory. Output and
 manifest destinations are checked before generation, must use existing parent
-directories, and must be different paths. Publication retains the atomic
-per-file behavior and overwrite protection of [`write_plant`](@ref) and
-[`write_run_manifest`](@ref).
+directories, and must be different paths. Publication retains the
+same-directory temporary-file behavior and overwrite protection of
+[`write_plant`](@ref) and [`write_run_manifest`](@ref); it does not coordinate
+concurrent writers.
 
 ## Exit codes and architecture boundary
 

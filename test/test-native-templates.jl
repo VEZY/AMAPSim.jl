@@ -85,6 +85,75 @@ end
     )
 end
 
+@testitem "Native parameterized botanical seeds are rejected before status attachment" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    category = AxisCategory(:axis; initial_physiological_age=1)
+    template = PlantTemplate(
+        :botanical_seed;
+        axis_categories=(category,),
+        initial_axis_category=category,
+        parameters,
+    )
+    definition = SceneDefinition(
+        plants=(PlantInstance(:plant_1, template; seed=42),),
+    )
+    error = try
+        compile_scene(definition)
+        nothing
+    catch caught
+        caught
+    end
+    @test error isa ArgumentError
+    @test occursin(
+        "native compile_scene instance :plant_1 cannot initialize Plant 1",
+        sprint(showerror, error),
+    )
+    @test occursin("private developmental state", sprint(showerror, error))
+
+    seed = build_initial_topology(parameters; runtime_scaffold=false)
+    attributes_before = [
+        (id=node_id(node), attributes=Dict(pairs(node_attributes(node))))
+        for node in traverse(seed.scene, identity)
+    ]
+    @test_throws ArgumentError AMAPSim._validate_parameterized_plant_seed(
+        seed.plant,
+        parameters;
+        context="native compile_scene transaction probe",
+    )
+    @test attributes_before == [
+        (id=node_id(node), attributes=Dict(pairs(node_attributes(node))))
+        for node in traverse(seed.scene, identity)
+    ]
+    @test all(
+        node -> !haskey(node_attributes(node), :plantsimengine_status),
+        traverse(seed.scene, identity),
+    )
+
+    imported = import_fpa(
+        parameters;
+        id=:imported_fpa,
+        warn_on_neutral_categories=false,
+    )
+    @test imported.initialization.runtime_scaffold === true
+    imported_model = compile_scene(SceneDefinition(
+        plants=(PlantInstance(:imported_1, imported; seed=42),),
+    ))
+    imported_plant = only(model_objects(imported_model; scale=:Plant))
+    @test imported_plant.status.amapsim_parameters === parameters
+    @test count(
+        node -> symbol(node) == :Internode &&
+                get(node_attributes(node), :RuntimeScaffold, false) === true,
+        traverse(imported_plant.status.node, identity),
+    ) == 1
+end
+
 @testitem "Heterogeneous scenes share templates but keep state and overrides local" setup=[
     NativeTemplateFixtures,
 ] begin

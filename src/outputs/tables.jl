@@ -73,7 +73,7 @@ function _snapshot_attribute_names(nodes, attributes, include_geometry::Bool)
     names = if attributes === :all
         collected = Set{Symbol}()
         for node in nodes
-            union!(collected, Symbol.(keys(MultiScaleTreeGraph.node_attributes(node))))
+            union!(collected, keys(MultiScaleTreeGraph.node_attributes(node)))
         end
         sort!(collect(collected); by=String)
     elseif attributes isa Symbol || attributes isa AbstractString
@@ -95,6 +95,31 @@ function _snapshot_attribute_columns(attribute_names)
     return columns
 end
 
+function _snapshot_row(
+    node,
+    ::Val{attribute_names},
+    ::Val{row_names},
+) where {attribute_names,row_names}
+    plant = _snapshot_plant(node)
+    node_parent = parent(node)
+    node_attributes = MultiScaleTreeGraph.node_attributes(node)
+    values = (
+        isnothing(plant) ? nothing : node_id(plant),
+        isnothing(plant) ? nothing : index(plant),
+        node_id(node),
+        isnothing(node_parent) ? nothing : node_id(node_parent),
+        link(node),
+        symbol(node),
+        index(node),
+        scale(node),
+        ntuple(
+            position -> get(node_attributes, attribute_names[position], nothing),
+            Val(length(attribute_names)),
+        )...,
+    )
+    return NamedTuple{row_names}(values)
+end
+
 """
     snapshot_table(source; attributes=:all, include_geometry=false)
 
@@ -113,31 +138,15 @@ function snapshot_table(
     attributes=:all,
     include_geometry::Bool=false,
 )
-    nodes = collect(traverse(_snapshot_scope(source), identity))
+    scope = _snapshot_scope(source)
+    nodes = traverse(scope, identity; type=typeof(scope))
     sort!(nodes; by=node_id)
-    attribute_names = _snapshot_attribute_names(nodes, attributes, include_geometry)
+    attribute_names = Tuple(_snapshot_attribute_names(nodes, attributes, include_geometry))
     attribute_columns = _snapshot_attribute_columns(attribute_names)
     row_names = (_SNAPSHOT_STRUCTURAL_COLUMNS..., attribute_columns...)
-
-    rows = map(nodes) do node
-        plant = _snapshot_plant(node)
-        node_parent = parent(node)
-        structural_values = (
-            isnothing(plant) ? nothing : node_id(plant),
-            isnothing(plant) ? nothing : index(plant),
-            node_id(node),
-            isnothing(node_parent) ? nothing : node_id(node_parent),
-            link(node),
-            symbol(node),
-            index(node),
-            scale(node),
-        )
-        node_attributes = MultiScaleTreeGraph.node_attributes(node)
-        attribute_values = map(attribute_names) do name
-            get(node_attributes, name, nothing)
-        end
-        NamedTuple{row_names}((structural_values..., attribute_values...))
-    end
+    attribute_schema = Val(attribute_names)
+    row_schema = Val(row_names)
+    rows = map(node -> _snapshot_row(node, attribute_schema, row_schema), nodes)
     return Tables.rowtable(rows)
 end
 
@@ -339,6 +348,7 @@ function _summary_total_length(nodes)
     total = 0.0
     for node in nodes
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        _is_runtime_scaffold(node) && continue
         length_value = get(
             MultiScaleTreeGraph.node_attributes(node),
             :Length,
@@ -357,6 +367,24 @@ function _summary_total_length(nodes)
     return total
 end
 
+function _legacy_zone_test_count(zone)
+    symbol(zone) == AMAPSIM_MTG_SYMBOLS.zone || throw(ArgumentError(
+        "legacy developmental-test counts require a Zone node",
+    ))
+    value = get(
+        MultiScaleTreeGraph.node_attributes(zone),
+        :LegacyTestCount,
+        nothing,
+    )
+    value isa Integer || throw(ArgumentError(
+        "canonical Zone $(node_id(zone)) requires an integer LegacyTestCount",
+    ))
+    return _validate_development_count(
+        value,
+        "zone legacy developmental-test count",
+    )
+end
+
 function _legacy_mtg_scope(nodes, axes, growth_units)
     developed_growth_unit_ids = Set(
         node_id(node) for node in growth_units if
@@ -367,18 +395,19 @@ function _legacy_mtg_scope(nodes, axes, growth_units)
         ) isa Real
     )
     is_developed_descendant(node) = begin
-        growth_unit = _ancestor_with_symbol(
+        growth_unit = _normalization_scope(
             node,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
-        !isnothing(growth_unit) &&
+        symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit &&
             node_id(growth_unit) in developed_growth_unit_ids
     end
     developed_test_axis_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis))
         for node in nodes if
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site &&
-        is_developed_descendant(node)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
+        is_developed_descendant(node) &&
+        _legacy_zone_test_count(node) > 0
     )
     legacy_mtg_axis_visible(axis) = begin
         node_id(axis) in developed_test_axis_ids || return false
@@ -474,22 +503,45 @@ function _legacy_mtg_branch_order_summary(plant)
         row[state_field] += 1
     end
     for node in nodes
-        count_field = if symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit
-            "growth_unit_count"
-        elseif symbol(node) == AMAPSIM_MTG_SYMBOLS.zone
-            "zone_count"
-        elseif symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site
-            "element_count"
-        else
-            continue
-        end
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+            AMAPSIM_MTG_SYMBOLS.zone,
+        ) || continue
         scope.is_developed_descendant(node) || continue
         scope.is_legacy_mtg_descendant(node) || continue
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         order = axis_order[node_id(axis)]
-        row_for_order(order)[count_field] += 1
+        row = row_for_order(order)
+        if node_symbol == AMAPSIM_MTG_SYMBOLS.growth_unit
+            row["growth_unit_count"] += 1
+        else
+            row["zone_count"] += 1
+            row["element_count"] += _legacy_zone_test_count(node)
+        end
     end
     return [rows_by_order[order] for order in sort!(collect(keys(rows_by_order)))]
+end
+
+function _legacy_bearer_test_rank(axis)
+    phytomer = parent(axis)
+    !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer ||
+        throw(ArgumentError(
+            "legacy-visible lateral axis $(node_id(axis)) must be a direct child of its bearer Phytomer",
+        ))
+    value = get(
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :LegacyAxisTestIndex,
+        nothing,
+    )
+    value isa Integer && !(value isa Bool) || throw(ArgumentError(
+        "legacy-visible lateral axis $(node_id(axis)) requires an integer LegacyAxisTestIndex on its bearer Phytomer",
+    ))
+    value > 0 || throw(DomainError(
+        value,
+        "bearer Phytomer LegacyAxisTestIndex must be positive for legacy correspondence",
+    ))
+    return Int(value)
 end
 
 function _legacy_mtg_axis_strata_summary(plant)
@@ -503,6 +555,11 @@ function _legacy_mtg_axis_strata_summary(plant)
     visible_axes = filter(
         axis -> node_id(axis) in scope.legacy_mtg_axis_ids,
         axes,
+    )
+    isempty(visible_axes) && return (;
+        physiological_ages=Dict{String,Any}[],
+        branch_types=Dict{String,Any}[],
+        bearer_ranks=Dict{String,Any}[],
     )
     physiological_age_counts = Dict{Float64,Int}()
     branch_type_counts = Dict{String,Int}()
@@ -531,17 +588,7 @@ function _legacy_mtg_axis_strata_summary(plant)
             primary_axis_count += 1
             "primary"
         else
-            bearer_rank = get(attributes, :BearerAxisInternodeIndex, nothing)
-            bearer_rank isa Integer && !(bearer_rank isa Bool) ||
-                throw(ArgumentError(
-                    "legacy-visible lateral axes require an integer " *
-                    "BearerAxisInternodeIndex for run-manifest stratification",
-                ))
-            bearer_rank > 0 || throw(DomainError(
-                bearer_rank,
-                "BearerAxisInternodeIndex must be positive for run-manifest stratification",
-            ))
-            rank = Int(bearer_rank)
+            rank = _legacy_bearer_test_rank(axis)
             bearer_rank_counts[rank] = get(bearer_rank_counts, rank, 0) + 1
 
             raw_branch_type = get(attributes, :BranchingType, nothing)
@@ -688,15 +735,19 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                         is_legacy_mtg_descendant(node),
                 nodes,
             ),
-            test_site_count=count(
-                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site,
+            phytomer_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer,
                 nodes,
             ),
-            developed_test_site_count=count(
-                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site &&
+            developed_phytomer_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer &&
                         is_developed_descendant(node),
                 nodes,
             ),
+            # Compatibility columns make removal of public TestSite nodes
+            # explicit instead of silently changing the table schema.
+            test_site_count=0,
+            developed_test_site_count=0,
             internode_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.internode,
                 nodes,
@@ -706,11 +757,12 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                         is_developed_descendant(node),
                 nodes,
             ),
-            legacy_mtg_element_count=count(
-                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site &&
-                        is_developed_descendant(node) &&
-                        is_legacy_mtg_descendant(node),
-                nodes,
+            legacy_mtg_element_count=sum(
+                _legacy_zone_test_count(node) for node in nodes if
+                symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
+                is_developed_descendant(node) &&
+                is_legacy_mtg_descendant(node);
+                init=0,
             ),
             bud_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.bud,

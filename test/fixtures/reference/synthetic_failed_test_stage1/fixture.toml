@@ -3,17 +3,17 @@ case_name = "synthetic_failed_test_stage1"
 classification = "synthetic"
 private_reference = false
 biological_interpretation = "algorithmic_only_not_calibrated"
-purpose = "Exact unrealized test-site trace without an internode at legacy horizon 1 for a deterministic version-2 parameter set."
+purpose = "Exact unrealized private developmental-test trace without a public phytomer or internode at legacy horizon 1 for a deterministic version-2 parameter set."
 
 parameter_file = "input/synthetic.fpa"
 parameter_format_version = 2
 parameter_sha256 = "f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9"
 
 expected_file = "expected/expected.toml"
-expected_sha256 = "9da37acc8526841432e912249c7f7e8c1cf5dfea21745609e05a8162815397f4"
+expected_sha256 = "0e45b1d889b618e6425abb68fef02128d760012c1b906c86f86c67cd622b7aa7"
 comparison_mode = "exact_event_trace_and_topology"
 normalization_tool = "test/test-reference-fixtures.jl"
-normalization_version = 2
+normalization_version = 3
 
 stage = 1
 seed = 711

@@ -89,6 +89,7 @@ end
     using TOML
 
     const FIXTURE_ROOT = joinpath(pkgdir(AMAPSim), "test", "fixtures")
+    const MEASUREMENT_CONTRACT = "developed_internodes_excluding_runtime_scaffold"
 
     const BASE_EVENT_FIELDS = (
         "plant_id",
@@ -99,6 +100,7 @@ end
         "growth_unit_index",
         "cycle_index",
         "zone_kind",
+        "phytomer_id",
         "test_site_id",
         "growth_unit_test_index",
         "realized",
@@ -133,6 +135,17 @@ end
     )
 
     file_sha256(path) = bytes2hex(SHA.sha256(read(path)))
+
+    function assert_measurement_contract(expected)
+        measurements = expected["measurements"]
+        rows = measurements isa AbstractDict ? (measurements,) : measurements
+        @test expected["normalization_version"] == 3
+        @test all(
+            get(measurement, "contract", nothing) == MEASUREMENT_CONTRACT for
+            measurement in rows
+        )
+        return nothing
+    end
 
     function normalize_event_value(field::AbstractString, value)
         ismissing(value) && return "<missing>"
@@ -219,6 +232,7 @@ end
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
         expected = TOML.parsefile(expected_path)
+        assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
         @test fixture["classification"] == "synthetic"
@@ -283,6 +297,7 @@ end
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
         expected = TOML.parsefile(expected_path)
+        assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
         @test fixture["classification"] == "synthetic"
@@ -414,6 +429,7 @@ end
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
         expected = TOML.parsefile(expected_path)
+        assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
         @test fixture["classification"] == "synthetic"
@@ -692,13 +708,13 @@ end
         :remove_terminal_growth_unit,
         :total_axis_pruning,
     ]
-    @test getproperty.(events[3:4], :pruned_growth_unit_id) == [16, 11]
+    @test getproperty.(events[3:4], :pruned_growth_unit_id) == [15, 10]
     @test events[5].pruned_axis_id == 3
     @test summary.axis_count == 0
     @test summary.bud_count == 0
 end
 
-@testitem "Synthetic failed-test fixture retains the site without an internode" setup=[ReferenceFixtureSupport] begin
+@testitem "Synthetic failed-test fixture keeps a private attempt without a phytomer" setup=[ReferenceFixtureSupport] begin
     using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_failed_test_stage1",
@@ -706,11 +722,14 @@ end
     event = only(event_table(result.model))
     summary = only(summary_table(result))
     @test event.realized === false
-    @test event.test_site_id == 14
+    @test event.phytomer_id === nothing
+    @test event.test_site_id === nothing
     @test event.internode_id === nothing
     @test event.growth_unit_ended === true
-    @test summary.test_site_count == 2
-    @test summary.developed_test_site_count == 1
+    @test summary.phytomer_count == 0
+    @test summary.developed_phytomer_count == 0
+    @test summary.test_site_count == 0
+    @test summary.developed_test_site_count == 0
     @test summary.developed_internode_count == 0
 end
 
@@ -764,6 +783,6 @@ end
         :apical_growth,
         :apical_growth,
     ]
-    @test getproperty.(trace, :plant_id) == [2, 11, 11, 2, 11]
+    @test getproperty.(trace, :plant_id) == [2, 10, 10, 2, 10]
     @test result.scene_status.modifier_call_count == 5
 end

@@ -123,42 +123,24 @@ function _bending_axis_initial_reference_age(axis)
 end
 
 function _internode_reference_age(internode, fallback::Float64)
-    growth_unit = _ancestor_with_symbol(
-        internode,
-        AMAPSIM_MTG_SYMBOLS.growth_unit,
-    )
-    growth_unit === nothing && return fallback
-    value = get(
-        MultiScaleTreeGraph.node_attributes(growth_unit),
-        :PhysiologicalAge,
-        nothing,
-    )
-    value === nothing && return fallback
-    value isa Real && isfinite(value) || throw(ArgumentError(
-        "growth-unit PhysiologicalAge must be a finite real number for bending",
-    ))
-    value >= 1 || throw(DomainError(
-        value,
-        "growth-unit PhysiologicalAge must be at least one for bending",
-    ))
-    return Float64(value) - 1.0
+    return _geometry_reference_age(internode, fallback)
 end
 
 function _axis_test_position(internode, fallback::Int)
-    test_site = parent(internode)
-    test_site === nothing && return fallback
+    phytomer = parent(internode)
+    phytomer === nothing && return fallback
     value = get(
-        MultiScaleTreeGraph.node_attributes(test_site),
-        :AxisTestIndex,
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :LegacyAxisTestIndex,
         nothing,
     )
     value === nothing && return fallback
     value isa Integer || throw(ArgumentError(
-        "AxisTestIndex must be an integer for bending",
+        "LegacyAxisTestIndex must be an integer for bending",
     ))
     value >= 0 || throw(DomainError(
         value,
-        "AxisTestIndex cannot be negative for bending",
+        "LegacyAxisTestIndex cannot be negative for bending",
     ))
     return Int(value)
 end
@@ -166,23 +148,19 @@ end
 function _axis_actual_last_test_index(axis, internodes)
     positions = Int[_axis_test_position(node, position - 1) for
                     (position, node) in enumerate(internodes)]
-    for node in traverse(axis, identity)
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || continue
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
-        value = get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :AxisTestIndex,
-            nothing,
-        )
-        value === nothing && continue
-        value isa Integer || throw(ArgumentError(
-            "AxisTestIndex must be an integer for bending",
+    legacy_count = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :LegacyTestCount,
+        nothing,
+    )
+    if !isnothing(legacy_count)
+        legacy_count isa Integer || throw(ArgumentError(
+            "axis LegacyTestCount must be an integer for bending",
         ))
-        value >= 0 || throw(DomainError(
-            value,
-            "AxisTestIndex cannot be negative for bending",
+        push!(positions, _validate_development_count(
+            legacy_count,
+            "axis legacy test count for bending",
         ))
-        push!(positions, Int(value))
     end
     return isempty(positions) ? 0 : maximum(positions)
 end
@@ -195,50 +173,65 @@ function _projection_axis_actual_test_count(axis)
         "an AMAPSim projection axis must use the axis MTG scale",
     ))
 
-    indices = Int[]
+    value = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :LegacyTestCount,
+        nothing,
+    )
+    value isa Integer || throw(ArgumentError(
+        "axis LegacyTestCount must be an integer for projection synthesis",
+    ))
+    count = _validate_development_count(
+        value,
+        "axis legacy test count for projection synthesis",
+    )
+    ranks = Set{Int}()
     for node in traverse(axis, identity)
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || continue
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || continue
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
-        value = get(
+        rank = get(
             MultiScaleTreeGraph.node_attributes(node),
-            :AxisTestIndex,
+            :LegacyAxisTestIndex,
             nothing,
         )
-        value === nothing && continue
-        value isa Integer || throw(ArgumentError(
-            "axis test site $(node_id(node)) must have an integer AxisTestIndex for projection synthesis",
+        rank isa Integer || throw(ArgumentError(
+            "Phytomer $(node_id(node)) LegacyAxisTestIndex must be an integer for projection synthesis",
         ))
-        index_value = _validate_development_count(
-            value,
-            "axis test index for projection synthesis",
+        rank = _validate_development_count(
+            rank,
+            "phytomer legacy axis test index for projection synthesis",
         )
-        index_value > 0 || throw(DomainError(
-            index_value,
-            "AxisTestIndex must be one-based for projection synthesis",
+        rank > 0 || throw(DomainError(
+            rank,
+            "phytomer legacy axis test index must be one-based for projection synthesis",
         ))
-        push!(indices, index_value)
+        rank <= count || throw(DomainError(
+            rank,
+            "phytomer legacy axis test index cannot exceed axis LegacyTestCount",
+        ))
+        rank in ranks && throw(ArgumentError(
+            "axis $(node_id(axis)) has duplicate LegacyAxisTestIndex $rank",
+        ))
+        push!(ranks, rank)
     end
-    isempty(indices) && return 0
-    sort!(indices)
-    indices == collect(1:last(indices)) || throw(ArgumentError(
-        "AxisTestIndex values must form one unique contiguous sequence for projection synthesis",
-    ))
-    return last(indices)
+    return count
 end
 
 function _growth_unit_internode_counts(internodes)
     counts = IdDict{Any,Int}()
     owners = IdDict{Any,Any}()
     for internode in internodes
-        growth_unit = _ancestor_with_symbol(
-            internode,
-            AMAPSIM_MTG_SYMBOLS.growth_unit,
-        )
-        growth_unit === nothing && throw(ArgumentError(
-            "every bent internode must belong to a growth unit",
+        scope = internode
+        while !isnothing(scope) &&
+              symbol(scope) != AMAPSIM_MTG_SYMBOLS.growth_unit &&
+              symbol(scope) != AMAPSIM_MTG_SYMBOLS.axis
+            scope = parent(scope)
+        end
+        isnothing(scope) && throw(ArgumentError(
+            "every bent internode must belong to an Axis",
         ))
-        owners[internode] = growth_unit
-        counts[growth_unit] = get(counts, growth_unit, 0) + 1
+        owners[internode] = scope
+        counts[scope] = get(counts, scope, 0) + 1
     end
     return owners, counts
 end
@@ -391,8 +384,9 @@ end
         growth_unit_duration, output_time, epsilon=1.0e-6)
 
 Opt an imported or hand-built ended AMAPSim axis into the same theoretical
-geometry-horizon projection used by a live simulation. The realized axis test
-count is inferred from a unique contiguous one-based `AxisTestIndex` sequence.
+geometry-horizon projection used by a live simulation. The numerical
+developmental horizon is read from the axis `LegacyTestCount`; failed tests and
+cycle tails therefore remain represented without public placeholder nodes.
 The other values must be supplied explicitly in one consistent internal
 development-clock convention; this function does not define or infer a public
 calendar, thermal-time, or botanical-stage meaning.
@@ -907,13 +901,74 @@ function _dynamic_gravity_bending_hook(specs)
     end
 end
 
+function _validated_axis_bearer_phytomer(axis)
+    phytomer = parent(axis)
+    !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer ||
+        throw(ArgumentError(
+            "lateral axis $(node_id(axis)) must be a direct child of a Phytomer",
+        ))
+    attributes = MultiScaleTreeGraph.node_attributes(axis)
+    bearer_phytomer_id = get(attributes, :BearerPhytomerID, nothing)
+    bearer_phytomer_id isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerPhytomerID",
+    ))
+    bearer_phytomer_id == node_id(phytomer) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) BearerPhytomerID disagrees with its MTG parent",
+    ))
+    bearer_axis = _normalization_owner_axis(phytomer)
+    bearer_axis_id = get(attributes, :BearerAxisID, nothing)
+    bearer_axis_id isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerAxisID",
+    ))
+    bearer_axis_id == node_id(bearer_axis) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) BearerAxisID disagrees with its bearer Phytomer owner",
+    ))
+    bearer_phytomer_index = get(
+        attributes,
+        :BearerAxisPhytomerIndex,
+        nothing,
+    )
+    bearer_phytomer_index isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerAxisPhytomerIndex",
+    ))
+    bearer_phytomer_index > 0 || throw(DomainError(
+        bearer_phytomer_index,
+        "BearerAxisPhytomerIndex must be positive",
+    ))
+    bearer_phytomer_index == get(
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :AxisPhytomerIndex,
+        nothing,
+    ) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) bearer phytomer rank disagrees with its MTG parent",
+    ))
+    bearer_internode_id = get(attributes, :BearerInternodeID, nothing)
+    bearer_internode_id isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerInternodeID",
+    ))
+    any(MultiScaleTreeGraph.children(phytomer)) do child
+        symbol(child) == AMAPSIM_MTG_SYMBOLS.internode &&
+            node_id(child) == bearer_internode_id
+    end || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) bearer Internode is not a child of its Phytomer",
+    ))
+    return phytomer
+end
+
 function _axis_bearer_id(axis)
     bearer_id = get(
         MultiScaleTreeGraph.node_attributes(axis),
         :BearerAxisID,
         nothing,
     )
-    bearer_id === nothing && return nothing
+    if bearer_id === nothing
+        axis_parent = parent(axis)
+        !isnothing(axis_parent) &&
+            symbol(axis_parent) == AMAPSIM_MTG_SYMBOLS.phytomer &&
+            _validated_axis_bearer_phytomer(axis)
+        return nothing
+    end
+    _validated_axis_bearer_phytomer(axis)
     bearer_id isa Integer || throw(ArgumentError(
         "BearerAxisID must be an integer MTG node identifier",
     ))
@@ -921,6 +976,7 @@ function _axis_bearer_id(axis)
 end
 
 function _axis_bearer_internode_index(axis)
+    phytomer = _validated_axis_bearer_phytomer(axis)
     bearer_index = get(
         MultiScaleTreeGraph.node_attributes(axis),
         :BearerAxisInternodeIndex,
@@ -932,6 +988,13 @@ function _axis_bearer_internode_index(axis)
     bearer_index > 0 || throw(DomainError(
         bearer_index,
         "BearerAxisInternodeIndex must be positive",
+    ))
+    bearer_index == get(
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :AxisInternodeIndex,
+        nothing,
+    ) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) bearer rank disagrees with its Phytomer",
     ))
     return Int(bearer_index)
 end

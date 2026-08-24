@@ -1,5 +1,5 @@
 schema_version = 1
-recorded_at = "2026-08-06"
+recorded_at = "2026-08-24"
 
 [packages.PlantSimEngine]
 uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
@@ -12,16 +12,16 @@ environment = "core"
 [packages.PlantGeom]
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 url = "https://github.com/VEZY/PlantGeom.jl.git"
-branch = "plantsimengine-multi-plant"
-commit = "57408a7261b5488d13729d3c6fa87a0c7a940b9b"
+branch = "source-owner-identity"
+commit = "db5cb8e441f6f8d7b7f9a2a95ab03a76f9517e8f"
 relative_path = "PlantGeom"
 environment = "core"
 
 [packages.MultiScaleTreeGraph]
 uuid = "dd4a991b-8a45-4075-bede-262ee62d5583"
 url = "https://github.com/VEZY/MultiScaleTreeGraph.jl.git"
-branch = "master"
-commit = "fe0c875c3d503c35219283188ad5eb60d2d0e4f5"
+branch = "streaming-mtg-write"
+commit = "51bf756a4e1a23c540897a2243eb1b9244f497d3"
 relative_path = "MultiScaleTreeGraph"
 environment = "core"
 

@@ -432,13 +432,16 @@ end
 
 Sample one event in a neoformed zone. At zone entry the legacy implementation
 first samples a nested shifted stopping count. A zero result ends the cycle
-without creating a zone test. Otherwise it creates the zone and samples the
-current test realization, then independently resamples the stopping count.
+without creating a developmental test. Otherwise it creates the zone and
+samples the current test realization, then independently resamples the stopping
+count.
 Subsequent tests repeat the realization and stopping draws.
 
 `completed_test_count` counts only tests already created in the neoformed zone.
-The result reports whether this event starts the zone, creates a test site,
-realizes an internode, and ends the cycle.
+The result reports whether this event starts the zone, creates a developmental
+site record, realizes an internode, and ends the cycle. The result field
+`created_test_site` retains the legacy kernel spelling; it does not imply a
+public canonical `TestSite` MTG node.
 """
 function sample_neoformed_test(
     rng::AbstractRNG,
@@ -639,9 +642,10 @@ end
     mortality_position(topology, reference_age; counts...)
 
 Return the zero-based basal position used by the legacy survival surface.
-`topology_counting_base == 0` selects test sites and any other value selects
-realized internodes. `topology_counting_unit == 0` selects the growth unit,
-one selects the growth cycle, and any other value selects the whole axis.
+`topology_counting_base == 0` selects numerical developmental tests and any
+other value selects realized phytomers/internodes. `topology_counting_unit ==
+0` selects the growth unit, one selects the growth cycle, and any other value
+selects the whole axis.
 
 All keyword values are completed counts after the current event. A selected
 count of zero therefore returns `-1`, which the reference treats as an

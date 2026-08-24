@@ -44,19 +44,42 @@
     )
         status.lifecycle_epoch == 0 || return nothing
         nodes = traverse(status.node, identity)
-        test_site = only(node for node in nodes if symbol(node) == :TestSite)
+        zone = only(node for node in nodes if symbol(node) == :Zone)
         bud = only(node for node in nodes if symbol(node) == :Bud)
 
-        emit_internode!(
-            test_site,
-            context;
+        phytomer = PlantSimEngine.add_organ!(
+            zone,
+            context,
+            :/,
+            :Phytomer,
+            7;
             index=2,
+            attributes=(
+                AxisPhytomerIndex=2,
+                GrowthUnitPhytomerIndex=2,
+                CyclePhytomerIndex=2,
+                ZonePhytomerIndex=2,
+                LegacyAxisTestIndex=2,
+                LegacyGrowthUnitTestIndex=2,
+                LegacyCycleTestIndex=2,
+                LegacyZoneTestIndex=2,
+                AxisInternodeIndex=2,
+                GrowthUnitInternodeIndex=2,
+                CycleInternodeIndex=2,
+                BranchingState="undifferentiated",
+            ),
+        ).node
+
+        emit_internode!(
+            phytomer,
+            context;
+            index=1,
             scale=8,
             link=:/,
             length=0.15,
             width=0.01,
             thickness=0.01,
-            initial_status=(OrganIndex=2,),
+            initial_status=(OrganIndex=1,),
             bump_scene=false,
         )
         PlantSimEngine.remove_object!(PlantSimEngine.runtime_model(context), node_id(bud))
@@ -135,6 +158,7 @@ end
         pruning_lag_after_axis_death=9999.0,
         progressive_pruning_coefficient=0.0,
         survival_probability=1.0,
+        topology_counting_base=0.5,
         topology_counting_unit=0.0,
         lateral_nature=10.0,
         axillary_count=1.0,
@@ -225,6 +249,7 @@ end
             :maximum_branching_order_nature_zero => maximum_branching_order,
             :maximum_reiteration_order => maximum_reiteration_order,
             :survival_probability => survival_probability,
+            :topology_counting_base => topology_counting_base,
             :topology_counting_unit => topology_counting_unit,
             :local_growth_rhythm => 1.0,
             :initial_polycyclism_probability => initial_polycyclism_probability,
@@ -697,7 +722,7 @@ end
         ModelSpec(
             ArchitectureModelFixtures.LifecycleObserver();
             name=:lifecycle_observer,
-            on=Many(scale=:Internode),
+            on=Many(scale=:Phytomer),
             inputs=(
                 :lifecycle_epoch => One(
                     scale=:Plant,
@@ -715,10 +740,13 @@ end
     )
 
     run!(model; outputs=:none)
+    phytomers = model_objects(model; scale=:Phytomer)
+    @test length(phytomers) == 2
+    @test all(object.status.observation_count == 1 for object in phytomers)
     internodes = model_objects(model; scale=:Internode)
     @test length(internodes) == 2
-    @test all(object.status.observation_count == 1 for object in internodes)
     @test isempty(model_objects(model; scale=:Bud))
+    @test count(row -> row.symbol == :Phytomer, topology_signature(topology.scene)) == 2
     @test count(row -> row.symbol == :Internode, topology_signature(topology.scene)) == 2
     @test count(row -> row.symbol == :Bud, topology_signature(topology.scene)) == 0
 end
@@ -745,6 +773,87 @@ end
     @test status.development_time == 0.0
     @test status.processed_events == 0
     @test peek_event(queue).id == id
+end
+
+@testitem "build_model rejects botanical parameter restarts before status mutation" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    topology = build_initial_topology(parameters; runtime_scaffold=false)
+    attributes_before = [
+        (id=node_id(node), attributes=Dict(pairs(node_attributes(node))))
+        for node in traverse(topology.scene, identity)
+    ]
+
+    error = try
+        build_model(
+            topology;
+            development_increment=1.0,
+            parameters=parameters,
+            seed=42,
+        )
+        nothing
+    catch caught
+        caught
+    end
+    @test error isa ArgumentError
+    @test occursin("private developmental state", sprint(showerror, error))
+    @test attributes_before == [
+        (id=node_id(node), attributes=Dict(pairs(node_attributes(node))))
+        for node in traverse(topology.scene, identity)
+    ]
+    @test all(
+        node -> !haskey(node_attributes(node), :plantsimengine_status),
+        traverse(topology.scene, identity),
+    )
+
+    mixed_scene = build_initial_topology(
+        parameters;
+        plant_index=1,
+        runtime_scaffold=true,
+    ).scene
+    second_topology = add_initial_plant!(
+        mixed_scene,
+        parameters;
+        plant_index=2,
+        runtime_scaffold=false,
+    )
+    mixed_attributes_before = [
+        (id=node_id(node), attributes=Dict(pairs(node_attributes(node))))
+        for node in traverse(mixed_scene, identity)
+    ]
+    mixed_error = try
+        build_model(
+            mixed_scene;
+            development_increment=1.0,
+            parameters=parameters,
+            seed=42,
+        )
+        nothing
+    catch caught
+        caught
+    end
+    @test mixed_error isa ArgumentError
+    @test occursin(
+        "parameterized build_model cannot initialize Plant 2",
+        sprint(showerror, mixed_error),
+    )
+    @test node_id(second_topology.plant) in node_id.(traverse(mixed_scene, identity))
+    @test mixed_attributes_before == [
+        (id=node_id(node), attributes=Dict(pairs(node_attributes(node))))
+        for node in traverse(mixed_scene, identity)
+    ]
+    @test all(
+        node -> !haskey(node_attributes(node), :plantsimengine_status),
+        traverse(mixed_scene, identity),
+    )
+
+    scheduler_only = build_model(topology; development_increment=0.0)
+    @test length(model_objects(scheduler_only; scale=:Plant)) == 1
 end
 
 @testitem "Apical events grow a deterministic unbranched MTG" setup=[BotanicalArchitectureFixtures] begin
@@ -784,18 +893,37 @@ end
     @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
     @test count(node -> symbol(node) == :GrowthCycle, nodes) == 2
     @test count(node -> symbol(node) == :Zone, nodes) == 2
-    @test count(node -> symbol(node) == :TestSite, nodes) == 3
+    @test count(node -> symbol(node) == :Phytomer, nodes) == 2
+    @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 3
     @test length(model_objects(model; scale=:Internode)) == 3
+    @test length(model_objects(model; scale=:Phytomer)) == 2
+    @test count(
+        node -> symbol(node) == :Internode &&
+                get(node_attributes(node), :RuntimeScaffold, false) === true,
+        nodes,
+    ) == 1
 
     bud = only(node for node in nodes if symbol(node) == :Bud)
-    @test parent(bud)[:GrowthUnitTestIndex] == 2
+    @test symbol(parent(bud)) == :Phytomer
+    @test parent(bud)[:GrowthUnitPhytomerIndex] == 2
+    @test parent(bud)[:LegacyGrowthUnitTestIndex] == 2
+    @test getfield.(plant.status.event_trace, :test_site_id) == [nothing, nothing]
+    @test all(id -> !isnothing(id), getfield.(plant.status.event_trace, :phytomer_id))
     new_internodes = filter(
         node -> symbol(node) == :Internode && node !== topology.internode,
         nodes,
     )
     @test getindex.(new_internodes, :Length) == [0.1, 0.1]
     @test all(node -> node[:Width] == 0.01, new_internodes)
+    @test all(node -> symbol(parent(node)) == :Phytomer, new_internodes)
+    @test all(node -> index(node) == node[:OrganIndex] == 1, new_internodes)
+    phytomers = sort!(
+        filter(node -> symbol(node) == :Phytomer, nodes);
+        by=node -> node[:AxisPhytomerIndex],
+    )
+    @test getindex.(phytomers, :AxisPhytomerIndex) == [1, 2]
+    @test getindex.(phytomers, :LegacyAxisTestIndex) == [1, 2]
 
     state = only(values(plant.status.bud_states))
     @test state isa ApicalBudState{Float64}
@@ -1042,6 +1170,7 @@ end
 end
 
 @testitem "Immediate Markov branching creates and schedules a whorl" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -1071,8 +1200,13 @@ end
     @test trace.immediate_branch_count == 2
     @test length(trace.immediate_branch_axis_ids) == 2
     @test length(trace.immediate_branch_bud_ids) == 2
-    @test topology.test_site[:BranchingState] == "undifferentiated"
-    @test parent(topology.bud)[:BranchingState] == "immediate"
+    @test topology.phytomer === nothing
+    @test trace.test_site_id === nothing
+    @test trace.phytomer_id !== nothing
+    bearer_phytomer = parent(topology.bud)
+    @test symbol(bearer_phytomer) == :Phytomer
+    @test node_id(bearer_phytomer) == trace.phytomer_id
+    @test bearer_phytomer[:BranchingState] == "immediate"
 
     nodes = traverse(topology.scene, identity)
     branch_axes = filter(
@@ -1081,7 +1215,39 @@ end
     )
     @test length(branch_axes) == 2
     @test all(node -> link(node) == :+, branch_axes)
-    @test all(node -> symbol(parent(node)) == :TestSite, branch_axes)
+    @test all(node -> parent(node) === bearer_phytomer, branch_axes)
+    @test AMAPSim._surviving_branching_state(bearer_phytomer) == "immediate"
+    for axis in branch_axes
+        axis[:BranchingType] = "traumatic"
+    end
+    bearer_phytomer[:BranchingState] = "cycle_delayed"
+    @test AMAPSim._surviving_branching_state(bearer_phytomer) == "traumatic"
+    for axis in branch_axes
+        axis[:BranchingType] = "immediate"
+    end
+    bearer_phytomer[:BranchingState] = "immediate"
+    @test all(
+        node -> node[:BearerPhytomerID] == node_id(bearer_phytomer),
+        branch_axes,
+    )
+    @test all(node -> node[:BearerAxisID] == node_id(topology.axis), branch_axes)
+    @test all(
+        node -> node[:BearerAxisPhytomerIndex] ==
+                bearer_phytomer[:AxisPhytomerIndex],
+        branch_axes,
+    )
+    @test all(
+        node -> node[:BearerAxisInternodeIndex] ==
+                bearer_phytomer[:AxisInternodeIndex],
+        branch_axes,
+    )
+    bearer_internode = only(
+        child for child in children(bearer_phytomer) if symbol(child) == :Internode
+    )
+    @test all(
+        node -> node[:BearerInternodeID] == node_id(bearer_internode),
+        branch_axes,
+    )
     @test getindex.(branch_axes, :Nature) == [0, 0]
     @test getindex.(branch_axes, :Order) == [1, 1]
     @test getindex.(branch_axes, :ReiterationOrder) == [1, 1]
@@ -1091,6 +1257,8 @@ end
     @test getindex.(branch_axes, :Phyllotaxy) ≈ [0.0, π]
     @test getindex.(branch_axes, :PhysiologicalAge) == [2.0, 2.0]
     @test getindex.(branch_axes, :InitialPhysiologicalAge) == [2.0, 2.0]
+    @test getindex.(branch_axes, :LegacyTestCount) == [0, 0]
+    @test getindex.(branch_axes, :PhytomerCount) == [0, 0]
     branch_buds = filter(
         node -> symbol(node) == :Bud && node !== topology.bud,
         nodes,
@@ -1099,6 +1267,10 @@ end
     @test getindex.(branch_buds, :PhysiologicalAge) == [2.0, 2.0]
     @test length(model_objects(model; scale=:Axis)) == 3
     @test length(model_objects(model; scale=:Bud)) == 3
+    mktempdir() do directory
+        path = joinpath(directory, "immediate-branches.mtg")
+        @test write_plant(path, topology) == abspath(path)
+    end
 
     events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
     @test getfield.(events, :time) == [1.0, 1.0, 1.0]
@@ -1127,6 +1299,7 @@ end
             node for node in traverse(branch_axis, identity)
             if symbol(node) == :Internode
         )
+        @test symbol(parent(child_internode)) == :Phytomer
         @test child_internode[:Phyllotaxy] == branch_axis[:Phyllotaxy]
     end
 end
@@ -1792,12 +1965,14 @@ end
     end
     @test length(surviving_branches) == 1
     @test only(surviving_branches)[:BearerAxisInternodeIndex] == 2
-    removed_bearer = only(filter(nodes) do node
-        symbol(node) == :TestSite || return false
+    @test symbol(parent(only(surviving_branches))) == :Phytomer
+    removed_bearer_phytomer = only(filter(nodes) do node
+        symbol(node) == :Phytomer || return false
         attributes = node_attributes(node)
-        get(attributes, :GrowthUnitTestIndex, nothing) == 1
+        get(attributes, :GrowthUnitPhytomerIndex, nothing) == 1
     end)
-    @test removed_bearer[:BranchingState] == "delayed_unbranched"
+    @test removed_bearer_phytomer[:LegacyGrowthUnitTestIndex] == 1
+    @test removed_bearer_phytomer[:BranchingState] == "delayed_unbranched"
     @test !any(
         event -> event.bud_id in parent_trace[2].floating_branch_bud_ids,
         values(plant.status.event_queue.events),
@@ -1805,6 +1980,7 @@ end
 end
 
 @testitem "Delayed Markov branching scans a completed growth unit" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -1857,12 +2033,33 @@ end
     @test length(branch_axes) == 2
     @test getindex.(branch_axes, :PhysiologicalAge) == [3.0, 3.0]
     @test getindex.(branch_axes, :ReiterationOrder) == [0, 0]
+    @test getindex.(branch_axes, :LegacyTestCount) == [0, 0]
+    @test getindex.(branch_axes, :PhytomerCount) == [0, 0]
     @test sort(getindex.(branch_axes, :BearerAxisInternodeIndex)) == [1, 2]
-    delayed_sites = filter(nodes) do node
-        symbol(node) == :TestSite || return false
+    delayed_phytomers = filter(nodes) do node
+        symbol(node) == :Phytomer || return false
         get(node_attributes(node), :BranchingState, nothing) == "delayed_type_1"
     end
-    @test length(delayed_sites) == 2
+    @test length(delayed_phytomers) == 2
+    @test all(axis -> parent(axis) in delayed_phytomers, branch_axes)
+    @test all(
+        axis -> axis[:BearerPhytomerID] == node_id(parent(axis)),
+        branch_axes,
+    )
+    @test all(axis -> axis[:BearerAxisID] == node_id(topology.axis), branch_axes)
+    @test all(branch_axes) do axis
+        phytomer = parent(axis)
+        bearer_internode = only(
+            child for child in children(phytomer) if symbol(child) == :Internode
+        )
+        axis[:BearerAxisPhytomerIndex] == phytomer[:AxisPhytomerIndex] &&
+            axis[:BearerAxisInternodeIndex] == phytomer[:AxisInternodeIndex] &&
+            axis[:BearerInternodeID] == node_id(bearer_internode)
+    end
+    mktempdir() do directory
+        path = joinpath(directory, "delayed-branches.mtg")
+        @test write_plant(path, topology) == abspath(path)
+    end
     events = sort!(filter(
         event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
@@ -2004,14 +2201,19 @@ end
     end
     @test simple_child_counts == [0, 0]
 
-    bearer_sites = unique(parent.(branches))
-    @test length(bearer_sites) == 2
-    for site in bearer_sites
-        site_axes = filter(
+    bearer_phytomers = unique(parent.(branches))
+    @test length(bearer_phytomers) == 2
+    @test all(phytomer -> symbol(phytomer) == :Phytomer, bearer_phytomers)
+    for phytomer in bearer_phytomers
+        phytomer_axes = filter(
             child -> symbol(child) == :Axis,
-            children(site),
+            children(phytomer),
         )
-        @test sort(getindex.(site_axes, :LateralProductionIndex)) == [1, 2]
+        @test sort(getindex.(phytomer_axes, :LateralProductionIndex)) == [1, 2]
+        @test all(
+            axis -> axis[:BearerPhytomerID] == node_id(phytomer),
+            phytomer_axes,
+        )
     end
 end
 
@@ -2072,6 +2274,11 @@ end
     end
     @test length(delayed_axes) == 2
     @test sort(getindex.(delayed_axes, :BearerAxisInternodeIndex)) == [1, 2]
+    @test all(axis -> symbol(parent(axis)) == :Phytomer, delayed_axes)
+    @test all(
+        axis -> axis[:BearerPhytomerID] == node_id(parent(axis)),
+        delayed_axes,
+    )
 end
 
 @testitem "Cycle-delayed branches materialize at an internal cycle boundary" setup=[BotanicalArchitectureFixtures] begin
@@ -2130,8 +2337,19 @@ end
     @test branch_axis[:BearerAxisInternodeIndex] == 2
     @test branch_axis[:WhorlSlot] == 1
     @test branch_axis[:WhorlSize] == 1
-    bearer_site = parent(branch_axis)
-    @test bearer_site[:BranchingState] == "cycle_delayed"
+    bearer_phytomer = parent(branch_axis)
+    @test symbol(bearer_phytomer) == :Phytomer
+    @test bearer_phytomer[:BranchingState] == "cycle_delayed"
+    @test branch_axis[:BearerPhytomerID] == node_id(bearer_phytomer)
+    @test branch_axis[:BearerAxisID] == node_id(topology.axis)
+    @test branch_axis[:BearerAxisPhytomerIndex] ==
+          bearer_phytomer[:AxisPhytomerIndex]
+    @test branch_axis[:BearerAxisInternodeIndex] ==
+          bearer_phytomer[:AxisInternodeIndex]
+    bearer_internode = only(
+        child for child in children(bearer_phytomer) if symbol(child) == :Internode
+    )
+    @test branch_axis[:BearerInternodeID] == node_id(bearer_internode)
     events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
     @test getfield.(events, :time) == [0.75, 1.0]
     @test getfield.(events, :legacy_priority) == [10, 21]
@@ -2228,7 +2446,17 @@ end
     @test branch_axis[:ReiterationOrder] == 0
     @test branch_axis[:BirthTime] == 0.0
     @test branch_axis[:BearerAxisInternodeIndex] == 1
-    @test parent(branch_axis)[:BranchingState] == "traumatic"
+    bearer_phytomer = parent(branch_axis)
+    @test symbol(bearer_phytomer) == :Phytomer
+    @test bearer_phytomer[:BranchingState] == "traumatic"
+    @test branch_axis[:BearerPhytomerID] == node_id(bearer_phytomer)
+    @test branch_axis[:BearerAxisID] == node_id(topology.axis)
+    @test branch_axis[:BearerAxisPhytomerIndex] ==
+          bearer_phytomer[:AxisPhytomerIndex]
+    bearer_internode = only(
+        child for child in children(bearer_phytomer) if symbol(child) == :Internode
+    )
+    @test branch_axis[:BearerInternodeID] == node_id(bearer_internode)
     child_bud = only(node for node in nodes if
         symbol(node) == :Bud && node_id(node) != Int(parent_bud_id))
     @test child_bud[:BirthTime] == 0.0
@@ -2287,7 +2515,17 @@ end
     @test branch_axis[:BirthTime] == 0.0
     @test branch_axis[:PhysiologicalAge] == 4.0
     @test branch_axis[:ReiterationOrder] == 0
-    @test parent(branch_axis)[:BranchingState] == "traumatic"
+    bearer_phytomer = parent(branch_axis)
+    @test symbol(bearer_phytomer) == :Phytomer
+    @test bearer_phytomer[:BranchingState] == "traumatic"
+    @test branch_axis[:BearerPhytomerID] == node_id(bearer_phytomer)
+    @test branch_axis[:BearerAxisID] == node_id(topology.axis)
+    @test branch_axis[:BearerAxisPhytomerIndex] ==
+          bearer_phytomer[:AxisPhytomerIndex]
+    bearer_internode = only(
+        child for child in children(bearer_phytomer) if symbol(child) == :Internode
+    )
+    @test branch_axis[:BearerInternodeID] == node_id(bearer_internode)
     child_event = only(filter(
         event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
@@ -2332,11 +2570,14 @@ end
     @test topology.bud[:State] == "dead"
     nodes = traverse(topology.scene, identity)
     @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
-    @test count(node -> symbol(node) == :TestSite, nodes) == 2
+    @test count(node -> symbol(node) == :Phytomer, nodes) == 1
+    @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 2
+    @test trace.phytomer_id !== nothing
+    @test trace.test_site_id === nothing
 end
 
-@testitem "Cycle-end mortality fills unrealized test sites" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Cycle-end mortality records unrealized tests without phytomers" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -2362,16 +2603,22 @@ end
     @test trace.cycle_tail_survival_test_count == 1
     @test trace.survived === true
     @test trace.mortality_death_position === nothing
+    @test trace.phytomer_id === nothing
+    @test trace.test_site_id === nothing
+    @test trace.internode_id === nothing
     nodes = traverse(topology.scene, identity)
-    test_sites = filter(node -> symbol(node) == :TestSite, nodes)
-    @test length(test_sites) == 3
-    @test count(
-        node -> get(node_attributes(node), :CycleTail, false) === true,
-        test_sites,
-    ) == 1
+    @test count(node -> symbol(node) == :Phytomer, nodes) == 0
+    @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 1
-    @test parent(topology.bud)[:CycleTail] === true
-    @test parent(topology.bud)[:GrowthUnitTestIndex] == 2
+    @test parent(topology.bud) === topology.zone
+    @test topology.zone[:LegacyTestCount] == 0
+    @test topology.zone[:PhytomerCount] == 0
+    @test topology.axis[:LegacyTestCount] == 2
+    @test topology.axis[:PhytomerCount] == 0
+    active_zone_id = first(plant.status.development_sites).zone_id
+    active_zone = only(node for node in nodes if UInt64(node_id(node)) == active_zone_id)
+    @test active_zone[:LegacyTestCount] == 2
+    @test active_zone[:PhytomerCount] == 0
     state = only(values(plant.status.bud_states))
     @test state.test_count_on_axis == 2
     @test state.internode_count_on_axis == 0
@@ -2410,9 +2657,13 @@ end
     @test trace.bud_died === true
     @test topology.axis[:State] == "dead"
     @test topology.bud[:State] == "dead"
-    @test parent(topology.bud)[:CycleTail] === true
+    @test trace.phytomer_id === nothing
+    @test trace.test_site_id === nothing
+    @test trace.internode_id === nothing
+    @test parent(topology.bud) === topology.zone
     nodes = traverse(topology.scene, identity)
-    @test count(node -> symbol(node) == :TestSite, nodes) == 3
+    @test count(node -> symbol(node) == :Phytomer, nodes) == 0
+    @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 1
 end
 
@@ -2441,13 +2692,17 @@ end
     nodes = traverse(topology.scene, identity)
     zones = filter(node -> symbol(node) == :Zone, nodes)
     @test count(node -> node[:ZoneKind] == "neoformed", zones) == 1
-    @test count(node -> symbol(node) == :TestSite, nodes) == 3
+    @test all(zone -> zone[:LegacyTestCount] isa Integer, zones)
+    @test all(zone -> zone[:PhytomerCount] isa Integer, zones)
+    @test only(summary_table(topology)).phytomer_count == 2
+    @test count(node -> symbol(node) == :Phytomer, nodes) == 2
+    @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 3
     bud = only(node for node in nodes if symbol(node) == :Bud)
     @test parent(parent(bud))[:ZoneKind] == "neoformed"
 end
 
-@testitem "Neoformed entry may end without a test site" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Neoformed entry may end without a phytomer" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -2472,6 +2727,7 @@ end
     @test length(plant.status.event_trace) == 1
     trace = only(plant.status.event_trace)
     @test trace.zone_kind == :neoformed
+    @test trace.phytomer_id === nothing
     @test trace.test_site_id === nothing
     @test trace.internode_id === nothing
     @test trace.cycle_ended === true
@@ -2480,7 +2736,8 @@ end
     nodes = traverse(topology.scene, identity)
     @test count(node -> symbol(node) == :GrowthUnit, nodes) == 2
     @test count(node -> symbol(node) == :Zone, nodes) == 2
-    @test count(node -> symbol(node) == :TestSite, nodes) == 1
+    @test count(node -> symbol(node) == :Phytomer, nodes) == 0
+    @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test peek_event(plant.status.event_queue).time == 2.0
 end
 
@@ -2684,6 +2941,62 @@ end
     @test pruning_trace[3].pruned_axis_id == node_id(topology.axis)
 end
 
+@testitem "Progressive pruning refreshes surviving canonical axis counts" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        pruning_lag_after_axis_end=10.0,
+        progressive_pruning_coefficient=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=3.0,
+        parameters,
+        seed=709,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    @test plant.status.processed_events == 3
+    @test length(model_objects(model; scale=:Axis)) == 1
+    growth_units = filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :GrowthUnit
+    end
+    phytomers = filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Phytomer
+    end
+    zones = filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Zone
+    end
+    # The runtime scaffold retains its empty initial growth unit. The first
+    # progressive step removes the terminal developed unit, leaving that
+    # scaffold scope plus the first developed growth unit.
+    @test length(growth_units) == 2
+    @test length(phytomers) == 1
+    pruning_trace = filter(
+        row -> hasproperty(row, :pruning_action),
+        plant.status.event_trace,
+    )
+    @test length(pruning_trace) == 1
+    @test only(pruning_trace).pruning_action == :remove_terminal_growth_unit
+    @test topology.axis[:PhytomerCount] == length(phytomers)
+    @test topology.axis[:LegacyTestCount] ==
+          sum(zone[:LegacyTestCount] for zone in zones)
+
+    build_geometry!(topology; parameters)
+    mktempdir() do directory
+        path = joinpath(directory, "progressively-pruned.mtg")
+        @test write_plant(path, topology) == abspath(path)
+    end
+end
+
 @testitem "Invalid preformation is rejected before graph mutation" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using Random: rand
@@ -2693,7 +3006,7 @@ end
         preformed_count=0.0,
         preformed_shift=-1.0,
     )
-    topology = build_initial_topology()
+    topology = build_initial_topology(parameters)
     model = build_model(
         topology;
         development_increment=1.0,

@@ -15,12 +15,14 @@ legacy test ranks needed to explain a realized organ, a failed test, or a
 cycle-tail test after public `TestSite` nodes are removed from the canonical
 MTG. Node identifiers are the stable identifiers of the runtime MTG at the
 time of materialization; `realized_object_id` is present only when the test
-created an organ.
+created its Internode. The canonical Phytomer is the Internode's parent, so
+this field keeps its v0.1 meaning while exposing the botanical hierarchy.
 
 Branching decisions are intentionally not copied into this immutable record:
-delayed and traumatic scans may decide them during a later event. The legacy
-`TestSite` remains the compatibility source for that mutable state until the
-branching provenance is migrated separately.
+delayed and traumatic scans may decide them during a later event. Their latest
+live state belongs to the realized canonical Phytomer; emitted child axes are
+the structural authority. Canonical v0.2 records leave `legacy_test_site_id`
+empty. Legacy MTG normalization does not reconstruct runtime ledger rows.
 """
 struct DevelopmentSiteRecord{T<:Real}
     event_id::EventID

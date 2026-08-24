@@ -4,70 +4,70 @@ schema_version = 1
 case_name = "synthetic_unbranched_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_unbranched_stage1/fixture.toml"
-manifest_sha256 = "63ab9036a13877794fefb67cb834129a0097b90d585d2026da62e3e460d91978"
+manifest_sha256 = "85bf5bd0ed7de27baa5bf102f6a96cace9651e843db926b0f66256500557a6af"
 
 [[fixtures]]
 case_name = "synthetic_immediate_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_immediate_stage1/fixture.toml"
-manifest_sha256 = "3dbc6bf9c4c49db5f12c2f068c9734b1c25e836e21f9835b43bdaaa81e5da736"
+manifest_sha256 = "6743a22026330dbe7090eb5543e82f831f30a05328c35a0f83d145bb7e99bc7d"
 
 [[fixtures]]
 case_name = "synthetic_delayed_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_delayed_stage1/fixture.toml"
-manifest_sha256 = "b19ebe51a9b11097357d5622599f83ac3fcd6abe9881b581f01ca9cb3218111e"
+manifest_sha256 = "a8248f141f45076a9f00c90a8e9721285f0c09d6690a110dee6f4e293cd529eb"
 
 [[fixtures]]
 case_name = "synthetic_cycle_delayed_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_cycle_delayed_stage1/fixture.toml"
-manifest_sha256 = "41b7d99cce75ddb903b347777472d9ed46b13b71378e2bdf07a375c7fde60a62"
+manifest_sha256 = "7dfd43abcb9d6939d70c2056738ebd31e6ae7c382f6d8baf5531a2cc653b204c"
 
 [[fixtures]]
 case_name = "synthetic_traumatic_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_traumatic_stage1/fixture.toml"
-manifest_sha256 = "60ce3824c6d9252c44526a0b5efdd863b04bafc118b2f422f793c12c630a3e0b"
+manifest_sha256 = "b660fbd35b6754c2e336de9840e40001c7959585d68414848a2feec17d309871"
 
 [[fixtures]]
 case_name = "synthetic_dormancy_stage3"
 classification = "synthetic"
 manifest = "reference/synthetic_dormancy_stage3/fixture.toml"
-manifest_sha256 = "38a6c7824560b68fdbd133fe7857575782d750cb566fef38d24b95f37ee68c74"
+manifest_sha256 = "176290a8c4d4fcd1092de33b71725c27b92d849cc419f1f9fac84d062fe0573f"
 
 [[fixtures]]
 case_name = "synthetic_immediate_semimarkov_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_immediate_semimarkov_stage1/fixture.toml"
-manifest_sha256 = "375b5b3cde918e3b5aa880d0f1c26efe51f1c8018fe4c6cac95e8e6d5b089d91"
+manifest_sha256 = "66df35138114f5683bb24765b15281840219d19f1f08860d5f47b6d4e461baf1"
 
 [[fixtures]]
 case_name = "synthetic_progressive_pruning_stage5"
 classification = "synthetic"
 manifest = "reference/synthetic_progressive_pruning_stage5/fixture.toml"
-manifest_sha256 = "0c500af1b9fd33cfe110268ff04b2699e8809085cdb224661ea01bc0bcacf09b"
+manifest_sha256 = "78f978e12a450facfacdf3f067e48389e64f4aac135a6f229d20147968b74e8f"
 
 [[fixtures]]
 case_name = "synthetic_failed_test_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_failed_test_stage1/fixture.toml"
-manifest_sha256 = "25c9ddfaa08a7f20037131da0bd4dd20b07ff67398a92327644ab92f3bfa2266"
+manifest_sha256 = "815ec78052f6792422493bf3f33e44a48875e3c36468929b153db165142ec72d"
 
 [[fixtures]]
 case_name = "synthetic_death_total_pruning_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_death_total_pruning_stage1/fixture.toml"
-manifest_sha256 = "9bc7022ff302f73fd6bb0cd4f604e1959907bcd65f5d631c800b15c95cf5632f"
+manifest_sha256 = "6bfe857b6a2fd0eec11794d03f8bcc9da967e99908dce27825b71ede80625cf5"
 
 [[fixtures]]
 case_name = "synthetic_independent_two_plant_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_independent_two_plant_stage1/fixture.toml"
-manifest_sha256 = "7584ae5e0355e583c10c159c584fac62fe98a48a7125b8eeaef6c35a6dba51c9"
+manifest_sha256 = "b3302bf847a7d641ce5dfaa7c21a5a5928caaf31a572fad25b8f4f021c928c2a"
 
 [[fixtures]]
 case_name = "synthetic_coupled_two_plant_stage1"
 classification = "synthetic"
 manifest = "reference/synthetic_coupled_two_plant_stage1/fixture.toml"
-manifest_sha256 = "eab5ee75725d6ff1832f7da0f13c50bc475aaae37bba9c375ce1bfaec3cf4f36"
+manifest_sha256 = "11598466d5da25b70d7274d0a06176f09dbf4c921f09c96e45919da11f04834e"

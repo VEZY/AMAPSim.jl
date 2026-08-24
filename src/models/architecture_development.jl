@@ -75,6 +75,7 @@ mutable struct ApicalBudState{T<:Real}
     internode_count_within_growth_unit::Int
     internode_count_within_cycle::Int
     internode_count_on_axis::Int
+    phytomer_count_within_zone::Int
     immediate_markov_states::Vector{Union{Nothing,Bool}}
     immediate_markov_initial_probabilities::Vector{Union{Nothing,Float64}}
     immediate_semimarkov_states::Vector{ImmediateSemiMarkovState}
@@ -406,6 +407,7 @@ function _build_apical_bud_state(
         0,
         0,
         0,
+        0,
         Union{Nothing,Bool}[nothing for _ in parameters.lateral_productions],
         Union{Nothing,Float64}[nothing for _ in parameters.lateral_productions],
         ImmediateSemiMarkovState[
@@ -626,6 +628,7 @@ function _prepare_cycle!(state, rng, parameters)
     end
     state.test_index_within_cycle = 0
     state.internode_count_within_cycle = 0
+    state.phytomer_count_within_zone = 0
     state.neoformed_zone_started = false
     state.neoformed_test_count = 0
     cycle = initialize_cycle(
@@ -902,6 +905,7 @@ function _plan_apical_test!(
         realized = neoformed.realized_internode
         cycle_ended = neoformed.ended_cycle
         state.neoformed_zone_started |= neoformed.started_zone
+        starts_neoformed_zone && (state.phytomer_count_within_zone = 0)
         if creates_test_site
             state.test_index_within_growth_unit = Base.Checked.checked_add(
                 state.test_index_within_growth_unit,
@@ -948,6 +952,10 @@ function _plan_apical_test!(
         )
         state.internode_count_on_axis = Base.Checked.checked_add(
             state.internode_count_on_axis,
+            1,
+        )
+        state.phytomer_count_within_zone = Base.Checked.checked_add(
+            state.phytomer_count_within_zone,
             1,
         )
     end
@@ -1295,6 +1303,8 @@ function _materialize_apical_test!(
             index=_next_child_index(annual_shoot, symbols.growth_unit),
             attributes=(
                 GrowthUnitIndex=state.growth_unit_index,
+                LegacyTestCount=0,
+                PhytomerCount=0,
                 PhysiologicalAge=plan.reference_age + 1,
                 BirthTime=event.time,
                 SympodialTransition=plan.growth_unit_sympody.deviates,
@@ -1316,6 +1326,8 @@ function _materialize_apical_test!(
             index=state.cycle_index,
             attributes=(
                 CycleIndex=state.cycle_index,
+                LegacyTestCount=0,
+                PhytomerCount=0,
                 BirthTime=event.time,
                 SympodialTransition=plan.cycle_sympody.deviates,
                 SympodialPlanar=plan.cycle_sympody.planar,
@@ -1327,7 +1339,12 @@ function _materialize_apical_test!(
             symbols.zone,
             scales.zone;
             index=1,
-            attributes=(ZoneIndex=1, ZoneKind="preformed"),
+            attributes=(
+                ZoneIndex=1,
+                ZoneKind="preformed",
+                LegacyTestCount=0,
+                PhytomerCount=0,
+            ),
         )
         (new_cycle, new_zone)
     else
@@ -1346,29 +1363,38 @@ function _materialize_apical_test!(
             symbols.zone,
             scales.zone;
             index=2,
-            attributes=(ZoneIndex=2, ZoneKind="neoformed"),
+            attributes=(
+                ZoneIndex=2,
+                ZoneKind="neoformed",
+                LegacyTestCount=0,
+                PhytomerCount=0,
+            ),
         )
     else
         preformed_or_active_zone
     end
 
     main_site = _main_development_site(site_batch)
-    test_site = if !isnothing(main_site)
+    phytomer = if !isnothing(main_site) &&
+                  main_site.outcome === RealizedDevelopmentSite
         _add_hierarchy_node!(
             zone_node,
             context,
-            symbols.test_site,
-            scales.test_site;
-            index=main_site.zone_test_index,
+            symbols.phytomer,
+            scales.phytomer;
+            index=state.phytomer_count_within_zone,
             attributes=(
-                TestSiteIndex=main_site.zone_test_index,
-                GrowthUnitTestIndex=main_site.growth_unit_test_index,
-                CycleTestIndex=main_site.cycle_test_index,
-                AxisTestIndex=main_site.axis_test_index,
+                ZonePhytomerIndex=state.phytomer_count_within_zone,
+                GrowthUnitPhytomerIndex=main_site.growth_unit_internode_index,
+                CyclePhytomerIndex=main_site.cycle_internode_index,
+                AxisPhytomerIndex=main_site.axis_internode_index,
+                LegacyZoneTestIndex=main_site.zone_test_index,
+                LegacyGrowthUnitTestIndex=main_site.growth_unit_test_index,
+                LegacyCycleTestIndex=main_site.cycle_test_index,
+                LegacyAxisTestIndex=main_site.axis_test_index,
                 GrowthUnitInternodeIndex=main_site.growth_unit_internode_index,
                 CycleInternodeIndex=main_site.cycle_internode_index,
                 AxisInternodeIndex=main_site.axis_internode_index,
-                RealizedInternode=main_site.outcome === RealizedDevelopmentSite,
                 BranchingState="undifferentiated",
                 BirthTime=event.time,
             ),
@@ -1376,7 +1402,7 @@ function _materialize_apical_test!(
     else
         nothing
     end
-    internode = if plan.realized && !isnothing(test_site)
+    internode = if plan.realized && !isnothing(phytomer)
         reference_age = plan.reference_age
         length = valueat(status.amapsim_parameters.axis.geometry.initial_organ_length, reference_age)
         width = valueat(status.amapsim_parameters.axis.geometry.initial_organ_diameter, reference_age)
@@ -1398,10 +1424,10 @@ function _materialize_apical_test!(
             nothing,
         ) : nothing
         internode_attributes = if isnothing(insertion_position_from_tip)
-            (OrganIndex=main_site.growth_unit_test_index,)
+            (OrganIndex=1,)
         else
             (
-                OrganIndex=main_site.growth_unit_test_index,
+                OrganIndex=1,
                 InsertionPositionFromTip=insertion_position_from_tip,
             )
         end
@@ -1432,9 +1458,9 @@ function _materialize_apical_test!(
             )
         end
         emit_internode!(
-            test_site,
+            phytomer,
             context;
-            index=main_site.growth_unit_test_index,
+            index=1,
             scale=scales.organ,
             link=:/,
             length=length,
@@ -1449,42 +1475,15 @@ function _materialize_apical_test!(
         nothing
     end
 
-    cycle_tail_test_sites = Any[]
-    for tail_index in 1:site_batch.tail_count
-        tail_site = _cycle_tail_development_site(site_batch, tail_index)
-        push!(
-            cycle_tail_test_sites,
-            _add_hierarchy_node!(
-                zone_node,
-                context,
-                symbols.test_site,
-                scales.test_site;
-                index=tail_site.zone_test_index,
-                attributes=(
-                    TestSiteIndex=tail_site.zone_test_index,
-                    GrowthUnitTestIndex=tail_site.growth_unit_test_index,
-                    CycleTestIndex=tail_site.cycle_test_index,
-                    AxisTestIndex=tail_site.axis_test_index,
-                    GrowthUnitInternodeIndex=tail_site.growth_unit_internode_index,
-                    CycleInternodeIndex=tail_site.cycle_internode_index,
-                    AxisInternodeIndex=tail_site.axis_internode_index,
-                    RealizedInternode=false,
-                    BranchingState="undifferentiated",
-                    BirthTime=event.time,
-                    CycleTail=true,
-                ),
-            ),
-        )
-    end
-
-    bud_parent = isempty(cycle_tail_test_sites) ? test_site : last(cycle_tail_test_sites)
-    if !isnothing(bud_parent)
+    # Failed tests and theoretical cycle tails remain private ledger records.
+    # They are numerical developmental events, not botanical phytomers.
+    if !isnothing(phytomer)
         PlantSimEngine.reparent_object!(
             PlantSimEngine.runtime_model(context),
             _checked_node_id(event.bud_id),
-            node_id(bud_parent),
+            node_id(phytomer),
         )
-        MultiScaleTreeGraph.reparent!(bud_node, bud_parent)
+        MultiScaleTreeGraph.reparent!(bud_node, phytomer)
     end
     _set_meristem_current_physiological_age!(
         bud_node,
@@ -1507,21 +1506,25 @@ function _materialize_apical_test!(
             plan.theoretical_growth_unit_duration
         axis_node[:ProjectedTheoreticalTestCount] = state.test_count_on_axis
     end
-    scene_version_node = if !isempty(cycle_tail_test_sites)
-        last(cycle_tail_test_sites)
-    elseif !isnothing(test_site)
-        test_site
-    else
-        cycle_node
-    end
+    axis_node[:LegacyTestCount] = state.test_count_on_axis
+    axis_node[:PhytomerCount] = state.internode_count_on_axis
+    growth_unit_node[:LegacyTestCount] = state.test_index_within_growth_unit
+    growth_unit_node[:PhytomerCount] = state.internode_count_within_growth_unit
+    cycle_node[:LegacyTestCount] = state.test_index_within_cycle
+    cycle_node[:PhytomerCount] = state.internode_count_within_cycle
+    zone_node[:LegacyTestCount] = Base.Checked.checked_add(
+        site_batch.base_zone_test_index,
+        site_batch.tail_count,
+    )
+    zone_node[:PhytomerCount] = state.phytomer_count_within_zone
+    scene_version_node = isnothing(phytomer) ? zone_node : phytomer
     PlantGeom.bump_scene_version!(scene_version_node)
     return (;
         growth_unit_node,
         cycle_node,
         zone_node,
-        test_site,
+        phytomer,
         internode,
-        cycle_tail_test_sites,
     )
 end
 
@@ -1573,15 +1576,11 @@ function _append_development_site_records!(
     site_batch::_DevelopmentSiteBatch,
 ) where {T<:Real}
     main_site = _main_development_site(site_batch)
-    isnothing(main_site) && !isnothing(nodes.test_site) && throw(ArgumentError(
-        "a legacy test site was materialized without a developmental test",
+    isnothing(main_site) && !isnothing(nodes.phytomer) && throw(ArgumentError(
+        "a phytomer was materialized without a developmental test",
     ))
     isnothing(main_site) && !isnothing(nodes.internode) && throw(ArgumentError(
         "an organ was materialized without a developmental test",
-    ))
-    tail_node_count = length(nodes.cycle_tail_test_sites)
-    tail_node_count in (0, site_batch.tail_count) || throw(ArgumentError(
-        "legacy cycle-tail sites must be absent or align with every planned tail",
     ))
 
     axis_id = UInt64(node_id(axis_node))
@@ -1591,18 +1590,22 @@ function _append_development_site_records!(
 
     if !isnothing(main_site)
         realized_object_id = if main_site.outcome === RealizedDevelopmentSite
+            isnothing(nodes.phytomer) && throw(ArgumentError(
+                "a realized developmental test has no materialized phytomer",
+            ))
             isnothing(nodes.internode) && throw(ArgumentError(
                 "a realized developmental test has no materialized organ",
             ))
             UInt64(node_id(nodes.internode))
         else
+            isnothing(nodes.phytomer) || throw(ArgumentError(
+                "an unrealized developmental test materialized a phytomer",
+            ))
             isnothing(nodes.internode) || throw(ArgumentError(
                 "an unrealized developmental test materialized an organ",
             ))
             nothing
         end
-        legacy_test_site_id = isnothing(nodes.test_site) ?
-                              nothing : UInt64(node_id(nodes.test_site))
         push!(
             records,
             _development_site_record(
@@ -1613,14 +1616,12 @@ function _append_development_site_records!(
                 cycle_id,
                 zone_id,
                 main_site;
-                legacy_test_site_id,
+                legacy_test_site_id=nothing,
                 realized_object_id,
             ),
         )
     end
     for tail_index in 1:site_batch.tail_count
-        test_site = iszero(tail_node_count) ?
-                    nothing : nodes.cycle_tail_test_sites[tail_index]
         push!(
             records,
             _development_site_record(
@@ -1631,16 +1632,15 @@ function _append_development_site_records!(
                 cycle_id,
                 zone_id,
                 _cycle_tail_development_site(site_batch, tail_index);
-                legacy_test_site_id=isnothing(test_site) ?
-                                    nothing : UInt64(node_id(test_site)),
+                legacy_test_site_id=nothing,
             ),
         )
     end
     return records
 end
 
-function _geometry_position_for_test_site(
-    test_site,
+function _geometry_position_for_phytomer(
+    phytomer,
     parent_axis,
     parameters,
     reference_age,
@@ -1663,10 +1663,10 @@ function _geometry_position_for_test_site(
     )
     scope_symbol, index_attribute = if iszero(counting_base)
         iszero(counting_unit) ?
-        (AMAPSIM_MTG_SYMBOLS.growth_unit, :GrowthUnitTestIndex) :
+        (AMAPSIM_MTG_SYMBOLS.growth_unit, :LegacyGrowthUnitTestIndex) :
         counting_unit == 1 ?
-        (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleTestIndex) :
-        (AMAPSIM_MTG_SYMBOLS.axis, :AxisTestIndex)
+        (AMAPSIM_MTG_SYMBOLS.growth_cycle, :LegacyCycleTestIndex) :
+        (AMAPSIM_MTG_SYMBOLS.axis, :LegacyAxisTestIndex)
     else
         iszero(counting_unit) ?
         (AMAPSIM_MTG_SYMBOLS.growth_unit, :GrowthUnitInternodeIndex) :
@@ -1674,40 +1674,64 @@ function _geometry_position_for_test_site(
         (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleInternodeIndex) :
         (AMAPSIM_MTG_SYMBOLS.axis, :AxisInternodeIndex)
     end
+    scope = _normalization_scope(phytomer, scope_symbol)
+    effective_index_attribute = if symbol(scope) == AMAPSIM_MTG_SYMBOLS.axis &&
+                                   scope_symbol != AMAPSIM_MTG_SYMBOLS.axis
+        iszero(counting_base) ? :LegacyAxisTestIndex : :AxisInternodeIndex
+    else
+        index_attribute
+    end
     current_index = _validate_development_count(
-        test_site[index_attribute],
+        phytomer[effective_index_attribute],
         "internode geometry position index",
     )
     current_index > 0 || throw(DomainError(
         current_index,
         "internode geometry position index must be one-based",
     ))
-    scope = _ancestor_with_symbol(test_site, scope_symbol)
     counts_tests = iszero(counting_base)
-    total = get!(scope_totals, (node_id(scope), index_attribute, counts_tests)) do
-        count(traverse(scope, identity)) do node
-            symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
-            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
-                return false
-            index_value = get(
-                MultiScaleTreeGraph.node_attributes(node),
-                index_attribute,
-                nothing,
-            )
-            index_value isa Integer || return false
-            counts_tests && return true
-            return get(
-                MultiScaleTreeGraph.node_attributes(node),
-                :RealizedInternode,
-                false,
-            ) === true
-        end
+    total = get!(
+        scope_totals,
+        (node_id(scope), effective_index_attribute, counts_tests),
+    ) do
+        count_attribute = counts_tests ? :LegacyTestCount : :PhytomerCount
+        count_value = get(
+            MultiScaleTreeGraph.node_attributes(scope),
+            count_attribute,
+            nothing,
+        )
+        count_value isa Integer || throw(ArgumentError(
+            "$(symbol(scope)) $(node_id(scope)) has no integer $count_attribute",
+        ))
+        _validate_development_count(count_value, "geometry scope count")
     end
     current_index <= total || throw(DomainError(
         current_index,
         "internode geometry position index cannot exceed its scope count",
     ))
     return iszero(direction) ? current_index - 1 : total - current_index
+end
+
+function _geometry_reference_age(node, fallback::Float64)
+    growth_unit = _normalization_scope(
+        node,
+        AMAPSIM_MTG_SYMBOLS.growth_unit,
+    )
+    symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit || return fallback
+    value = get(
+        MultiScaleTreeGraph.node_attributes(growth_unit),
+        :PhysiologicalAge,
+        nothing,
+    )
+    (value === nothing || ismissing(value)) && return fallback
+    value isa Real && !(value isa Bool) && isfinite(value) || throw(ArgumentError(
+        "growth-unit PhysiologicalAge must be a finite real number for geometry",
+    ))
+    value >= 1 || throw(DomainError(
+        value,
+        "growth-unit PhysiologicalAge must be at least one for geometry",
+    ))
+    return Float64(value) - 1.0
 end
 
 function _update_axis_dimensions!(
@@ -1730,35 +1754,29 @@ function _update_axis_dimensions!(
     ))
     initial_reference_age = _axis_initial_reference_age(parent_axis)
     scope_totals = Dict{Tuple{Int,Symbol,Bool},Int}()
-    test_sites = filter(traverse(parent_axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+    phytomers = filter(traverse(parent_axis, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
             return false
-        axis_test_index = get(
+        axis_phytomer_index = get(
             MultiScaleTreeGraph.node_attributes(node),
-            :AxisTestIndex,
+            :AxisPhytomerIndex,
             nothing,
         )
-        axis_test_index isa Integer || return false
-        get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :RealizedInternode,
-            false,
-        ) === true
+        return axis_phytomer_index isa Integer
     end
-    sort!(test_sites; by=node -> node[:AxisTestIndex])
-    for test_site in test_sites
+    sort!(phytomers; by=node -> node[:AxisPhytomerIndex])
+    for phytomer in phytomers
         internode = only(
-            child for child in MultiScaleTreeGraph.children(test_site)
+            child for child in MultiScaleTreeGraph.children(phytomer)
             if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
         )
-        growth_unit = _ancestor_with_symbol(
-            test_site,
-            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        reference_age = _geometry_reference_age(
+            phytomer,
+            initial_reference_age,
         )
-        reference_age = Float64(growth_unit[:PhysiologicalAge]) - 1
-        topology_position = _geometry_position_for_test_site(
-            test_site,
+        topology_position = _geometry_position_for_phytomer(
+            phytomer,
             parent_axis,
             parameters,
             reference_age,
@@ -1767,7 +1785,7 @@ function _update_axis_dimensions!(
         index_from_end = Base.Checked.checked_sub(
             theoretical_test_count,
             _validate_development_count(
-                test_site[:AxisTestIndex],
+                phytomer[:LegacyAxisTestIndex],
                 "axis test index for internode geometry",
             ),
         )
@@ -1811,7 +1829,7 @@ function _update_axis_dimensions!(
         end
     end
     updated_child_count = _update_lateral_insertion_angles!(parent_axis, parameters)
-    (!isempty(test_sites) || updated_child_count > 0) &&
+    (!isempty(phytomers) || updated_child_count > 0) &&
         PlantGeom.bump_scene_version!(parent_axis)
     return nothing
 end
@@ -1887,18 +1905,18 @@ end
 function _branch_phyllotaxy(
     parameters,
     bearer_axis,
-    bearer_test_site,
+    bearer_phytomer,
     lateral_index,
     slot,
     slot_count,
 )
     lateral = parameters.lateral_productions[lateral_index]
     bearer_index = _validate_development_count(
-        bearer_test_site[:AxisInternodeIndex],
+        bearer_phytomer[:AxisInternodeIndex],
         "bearer axis internode index for phyllotaxy",
     )
     previous_sites = filter(traverse(bearer_axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === bearer_axis ||
             return false
         axis_internode_index = get(
@@ -1907,30 +1925,32 @@ function _branch_phyllotaxy(
             nothing,
         )
         axis_internode_index isa Integer || return false
-        return axis_internode_index < bearer_index && get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :RealizedInternode,
-            false,
-        ) === true
+        return axis_internode_index < bearer_index
     end
     sort!(previous_sites; by=node -> node[:AxisInternodeIndex])
     current_phyllotaxy = 0.0
-    for test_site in previous_sites
-        growth_unit = _ancestor_with_symbol(
-            test_site,
+    fallback_physiological_age = _axis_initial_physiological_age(bearer_axis)
+    for phytomer in previous_sites
+        growth_unit = _normalization_scope(
+            phytomer,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
+        physiological_age = if symbol(growth_unit) ==
+                               AMAPSIM_MTG_SYMBOLS.growth_unit
+            growth_unit[:PhysiologicalAge]
+        else
+            fallback_physiological_age
+        end
         current_phyllotaxy = advance_phyllotaxy(
             current_phyllotaxy,
             lateral,
-            growth_unit[:PhysiologicalAge],
+            physiological_age,
         )
     end
-    bearer_growth_unit = _ancestor_with_symbol(
-        bearer_test_site,
-        AMAPSIM_MTG_SYMBOLS.growth_unit,
+    bearer_reference_age = _geometry_reference_age(
+        bearer_phytomer,
+        Float64(fallback_physiological_age) - 1.0,
     )
-    bearer_reference_age = Float64(bearer_growth_unit[:PhysiologicalAge]) - 1
     initial_angle = get(
         MultiScaleTreeGraph.node_attributes(bearer_axis),
         :InitialPhyllotaxyAngle,
@@ -1967,20 +1987,28 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
     end
     sort!(child_axes; by=node_id)
     for child_axis in child_axes
-        bearer_test_site = parent(child_axis)
-        bearer_growth_unit = _ancestor_with_symbol(
-            bearer_test_site,
+        bearer_phytomer = parent(child_axis)
+        bearer_growth_unit = _normalization_scope(
+            bearer_phytomer,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
-        growth_unit_index = _validate_development_count(
-            bearer_growth_unit[:GrowthUnitIndex],
-            "bearer growth-unit index for insertion angle",
-        )
+        scope_count, growth_unit_index = if symbol(bearer_growth_unit) ==
+                                           AMAPSIM_MTG_SYMBOLS.growth_unit
+            (
+                total_growth_units,
+                _validate_development_count(
+                    bearer_growth_unit[:GrowthUnitIndex],
+                    "bearer growth-unit index for insertion angle",
+                ),
+            )
+        else
+            (1, 1)
+        end
         growth_unit_index > 0 || throw(DomainError(
             growth_unit_index,
             "bearer growth-unit index must be one-based",
         ))
-        position_from_tip = total_growth_units - (growth_unit_index - 1) - 2
+        position_from_tip = scope_count - (growth_unit_index - 1) - 2
         get(
             MultiScaleTreeGraph.node_attributes(child_axis),
             :BranchingType,
@@ -2035,6 +2063,37 @@ function _topology_scope_internode_count(state, parameters, reference_age)
            state.internode_count_on_axis
 end
 
+function _surviving_branching_state(bearer_phytomer; excluding=nothing)
+    current_state = get(
+        MultiScaleTreeGraph.node_attributes(bearer_phytomer),
+        :BranchingState,
+        nothing,
+    )
+    selected_type = nothing
+    selected_key = (typemax(Int), typemax(Int), typemax(Int))
+    for child in MultiScaleTreeGraph.children(bearer_phytomer)
+        child === excluding && continue
+        symbol(child) == AMAPSIM_MTG_SYMBOLS.axis || continue
+        attributes = MultiScaleTreeGraph.node_attributes(child)
+        branching_type = get(attributes, :BranchingType, nothing)
+        branching_type isa AbstractString || throw(ArgumentError(
+            "lateral Axis $(node_id(child)) requires a string BranchingType",
+        ))
+        current_state isa AbstractString && branching_type == current_state &&
+            return String(current_state)
+        lateral_index = get(attributes, :LateralProductionIndex, typemax(Int))
+        whorl_slot = get(attributes, :WhorlSlot, typemax(Int))
+        lateral_index = lateral_index isa Integer ? Int(lateral_index) : typemax(Int)
+        whorl_slot = whorl_slot isa Integer ? Int(whorl_slot) : typemax(Int)
+        key = (lateral_index, whorl_slot, node_id(child))
+        if key < selected_key
+            selected_key = key
+            selected_type = String(branching_type)
+        end
+    end
+    return isnothing(selected_type) ? "undifferentiated" : selected_type
+end
+
 function _remove_axis_subtree!(
     status,
     axis,
@@ -2060,6 +2119,9 @@ function _remove_axis_subtree!(
     )
     axis_id = node_id(axis)
     bearer = parent(axis)
+    surviving_branching_state =
+        symbol(bearer) == AMAPSIM_MTG_SYMBOLS.phytomer ?
+        _surviving_branching_state(bearer; excluding=axis) : nothing
     PlantSimEngine.remove_object!(
         PlantSimEngine.runtime_model(context),
         axis_id,
@@ -2071,12 +2133,8 @@ function _remove_axis_subtree!(
         delete!(status.bud_states, bud_id)
     end
     MultiScaleTreeGraph.prune!(axis)
-    if symbol(bearer) == AMAPSIM_MTG_SYMBOLS.test_site
-        has_branch = any(
-            child -> symbol(child) == AMAPSIM_MTG_SYMBOLS.axis,
-            MultiScaleTreeGraph.children(bearer),
-        )
-        bearer[:BranchingState] = has_branch ? "immediate" : "undifferentiated"
+    if symbol(bearer) == AMAPSIM_MTG_SYMBOLS.phytomer
+        bearer[:BranchingState] = surviving_branching_state
     end
     return (;
         axis_id,
@@ -2172,17 +2230,88 @@ function _plan_initial_pruning(
     return (; process, time, reference_age, coefficient)
 end
 
-function _last_axis_test_site_outside(axis, excluded_subtree)
+function _last_axis_phytomer_outside(axis, excluded_subtree)
     excluded_ids = Set(node_id(node) for node in traverse(excluded_subtree, identity))
-    test_sites = filter(traverse(axis, identity)) do node
+    phytomers = filter(traverse(axis, identity)) do node
         node_id(node) in excluded_ids && return false
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
     end
-    isempty(test_sites) && throw(ArgumentError(
-        "axis $(node_id(axis)) has no test site outside its terminal growth unit",
+    if !isempty(phytomers)
+        return argmax(phytomers) do phytomer
+            rank = _validate_development_count(
+                get(
+                    MultiScaleTreeGraph.node_attributes(phytomer),
+                    :AxisPhytomerIndex,
+                    nothing,
+                ),
+                "surviving axis phytomer rank",
+            )
+            rank > 0 || throw(DomainError(
+                rank,
+                "surviving axis phytomer rank must be one-based",
+            ))
+            return (rank, node_id(phytomer))
+        end
+    end
+    bearer_id = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :InitializationBearerID,
+        nothing,
+    )
+    bearer_id isa Integer || throw(ArgumentError(
+        "axis $(node_id(axis)) has neither a surviving phytomer nor an initialization bearer",
     ))
-    return argmax(node_id, test_sites)
+    bearer = MultiScaleTreeGraph.get_node(
+        MultiScaleTreeGraph.get_root(axis),
+        Int(bearer_id),
+    )
+    isnothing(bearer) && throw(ArgumentError(
+        "axis $(node_id(axis)) initialization bearer $bearer_id is absent",
+    ))
+    node_id(bearer) in excluded_ids && throw(ArgumentError(
+        "axis $(node_id(axis)) initialization bearer belongs to the pruned subtree",
+    ))
+    return bearer
+end
+
+function _axis_development_counts(axis, excluded_subtree=nothing)
+    excluded_ids = isnothing(excluded_subtree) ? Set{Int}() :
+                   Set(node_id(node) for node in traverse(excluded_subtree, identity))
+    legacy_test_count = 0
+    phytomer_count = 0
+    for node in traverse(axis, identity)
+        node === axis && continue
+        node_id(node) in excluded_ids && continue
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
+        node_symbol = symbol(node)
+        if node_symbol == AMAPSIM_MTG_SYMBOLS.phytomer
+            phytomer_count = Base.Checked.checked_add(phytomer_count, 1)
+        elseif node_symbol == AMAPSIM_MTG_SYMBOLS.zone
+            zone_count = get(
+                MultiScaleTreeGraph.node_attributes(node),
+                :LegacyTestCount,
+                nothing,
+            )
+            zone_count isa Integer || throw(ArgumentError(
+                "Zone $(node_id(node)) requires an integer LegacyTestCount before pruning",
+            ))
+            legacy_test_count = Base.Checked.checked_add(
+                legacy_test_count,
+                _validate_development_count(
+                    zone_count,
+                    "zone legacy test count before pruning",
+                ),
+            )
+        end
+    end
+    return (; legacy_test_count, phytomer_count)
+end
+
+function _refresh_axis_development_counts!(axis, counts)
+    axis[:LegacyTestCount] = counts.legacy_test_count
+    axis[:PhytomerCount] = counts.phytomer_count
+    return axis
 end
 
 function _remove_terminal_growth_unit!(status, axis, bud_node, context)
@@ -2205,7 +2334,8 @@ function _remove_terminal_growth_unit!(status, axis, bud_node, context)
         id for (id, queued) in status.event_queue.events
         if queued.bud_id in removed_bud_id_set
     ]; by=id -> id.value)
-    new_parent = _last_axis_test_site_outside(axis, terminal)
+    new_parent = _last_axis_phytomer_outside(axis, terminal)
+    surviving_counts = _axis_development_counts(axis, terminal)
 
     PlantSimEngine.reparent_object!(
         PlantSimEngine.runtime_model(context),
@@ -2224,6 +2354,7 @@ function _remove_terminal_growth_unit!(status, axis, bud_node, context)
         delete!(status.bud_states, bud_id)
     end
     MultiScaleTreeGraph.prune!(terminal)
+    _refresh_axis_development_counts!(axis, surviving_counts)
     PlantGeom.bump_scene_version!(axis)
     return (;
         growth_unit_id=node_id(terminal),
@@ -2294,8 +2425,8 @@ function _cleanup_floating_immediate_branches!(
     )
 end
 
-function _branching_position_for_test_site(
-    test_site,
+function _branching_position_for_phytomer(
+    phytomer,
     state,
     parameters,
     reference_age,
@@ -2311,10 +2442,10 @@ function _branching_position_for_test_site(
     )
     attribute, total = if iszero(counting_base)
         iszero(counting_unit) ?
-        (:GrowthUnitTestIndex, state.test_index_within_growth_unit) :
+        (:LegacyGrowthUnitTestIndex, state.test_index_within_growth_unit) :
         counting_unit == 1 ?
-        (:CycleTestIndex, state.test_index_within_cycle) :
-        (:AxisTestIndex, state.test_count_on_axis)
+        (:LegacyCycleTestIndex, state.test_index_within_cycle) :
+        (:LegacyAxisTestIndex, state.test_count_on_axis)
     else
         iszero(counting_unit) ?
         (:GrowthUnitInternodeIndex, state.internode_count_within_growth_unit) :
@@ -2322,21 +2453,21 @@ function _branching_position_for_test_site(
         (:CycleInternodeIndex, state.internode_count_within_cycle) :
         (:AxisInternodeIndex, state.internode_count_on_axis)
     end
-    haskey(test_site, attribute) || throw(ArgumentError(
-        "test site $(node_id(test_site)) has no $attribute branching index",
+    haskey(phytomer, attribute) || throw(ArgumentError(
+        "phytomer $(node_id(phytomer)) has no $attribute branching index",
     ))
     current_index = _validate_development_count(
-        test_site[attribute],
-        "test-site branching index",
+        phytomer[attribute],
+        "phytomer branching index",
     )
     current_index > 0 || throw(DomainError(
         current_index,
-        "test-site branching index must be one-based",
+        "phytomer branching index must be one-based",
     ))
     total = _validate_development_count(total, "branching topology-scope count")
     current_index <= total || throw(DomainError(
         current_index,
-        "test-site branching index cannot exceed its topology-scope count",
+        "phytomer branching index cannot exceed its topology-scope count",
     ))
     return iszero(direction) ? current_index - 1 : total - current_index
 end
@@ -2347,8 +2478,8 @@ function _delayed_branching_state_label(state::DelayedBranchState)
     return "delayed_type_2"
 end
 
-function _test_site_has_lateral_axis(test_site, lateral_index)
-    return any(MultiScaleTreeGraph.children(test_site)) do child
+function _phytomer_has_lateral_axis(phytomer, lateral_index)
+    return any(MultiScaleTreeGraph.children(phytomer)) do child
         symbol(child) == AMAPSIM_MTG_SYMBOLS.axis || return false
         existing_index = get(
             MultiScaleTreeGraph.node_attributes(child),
@@ -2404,17 +2535,12 @@ function _plan_delayed_branches!(
     environment,
 ) where {T<:Real}
     plan.growth_unit_ended || return NamedTuple[]
-    test_sites = filter(traverse(growth_unit_node, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
-        get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :RealizedInternode,
-            false,
-        ) === true || return false
+    phytomers = filter(traverse(growth_unit_node, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis
     end
-    sort!(test_sites; by=node -> node[:GrowthUnitTestIndex])
-    isempty(test_sites) && return NamedTuple[]
+    sort!(phytomers; by=node -> node[:GrowthUnitPhytomerIndex])
+    isempty(phytomers) && return NamedTuple[]
 
     branch_plans = NamedTuple[]
     for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
@@ -2447,7 +2573,7 @@ function _plan_delayed_branches!(
             ),
             "delayed branch counting direction",
         )
-        ordered_sites = iszero(direction) ? test_sites : reverse(test_sites)
+        ordered_phytomers = iszero(direction) ? phytomers : reverse(phytomers)
         counting_unit = _truncate_parameter_integer(
             valueat(
                 parameters.axis.topology.topology_counting_unit,
@@ -2471,10 +2597,10 @@ function _plan_delayed_branches!(
             global_parameters.production_end,
             plan.reference_age,
         ) - 1
-        for test_site in ordered_sites
-            _test_site_has_lateral_axis(test_site, lateral_index) && continue
-            basal_position = _branching_position_for_test_site(
-                test_site,
+        for phytomer in ordered_phytomers
+            _phytomer_has_lateral_axis(phytomer, lateral_index) && continue
+            basal_position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
@@ -2487,19 +2613,19 @@ function _plan_delayed_branches!(
             elseif basal_position > end_position
                 previous_state = DelayedUnbranched
                 semi_markov_state = DelayedSemiMarkovState(previous_state, 0)
-                test_site[:BranchingState] =
+                phytomer[:BranchingState] =
                     _delayed_branching_state_label(previous_state)
                 continue
             end
-            position = _branching_position_for_test_site(
-                test_site,
+            position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
                 direction,
             )
             zone_index = _truncate_parameter_integer(
-                _ancestor_with_symbol(test_site, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
+                _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
             zone = lateral.zones[zone_index]
@@ -2525,7 +2651,7 @@ function _plan_delayed_branches!(
                 previous_state = transition.current_state
                 transition.emitted_branch
             end
-            test_site[:BranchingState] =
+            phytomer[:BranchingState] =
                 _delayed_branching_state_label(previous_state)
             emitted_branch || continue
 
@@ -2536,8 +2662,8 @@ function _plan_delayed_branches!(
                 ),
                 "delayed branch strength direction",
             )
-            strength_position = _branching_position_for_test_site(
-                test_site,
+            strength_position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
@@ -2561,7 +2687,7 @@ function _plan_delayed_branches!(
             isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
             bearer_internode = only(
-                child for child in MultiScaleTreeGraph.children(test_site)
+                child for child in MultiScaleTreeGraph.children(phytomer)
                 if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
             )
             for slot in whorl.emitted_slots
@@ -2590,7 +2716,7 @@ function _plan_delayed_branches!(
                 )
                 isnothing(resolved_reiteration_order) && continue
                 push!(branch_plans, (;
-                    test_site,
+                    phytomer=phytomer,
                     bearer_internode,
                     lateral_index,
                     nature,
@@ -2630,17 +2756,12 @@ function _plan_cycle_delayed_branches!(
     environment,
 ) where {T<:Real}
     plan.cycle_ended && !plan.growth_unit_ended || return NamedTuple[]
-    test_sites = filter(traverse(cycle_node, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
-        get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :RealizedInternode,
-            false,
-        ) === true || return false
+    phytomers = filter(traverse(cycle_node, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis
     end
-    sort!(test_sites; by=node -> node[:CycleTestIndex])
-    isempty(test_sites) && return NamedTuple[]
+    sort!(phytomers; by=node -> node[:CyclePhytomerIndex])
+    isempty(phytomers) && return NamedTuple[]
 
     branch_plans = NamedTuple[]
     for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
@@ -2674,7 +2795,7 @@ function _plan_cycle_delayed_branches!(
             ),
             "cycle-delayed branch counting direction",
         )
-        ordered_sites = iszero(direction) ? test_sites : reverse(test_sites)
+        ordered_phytomers = iszero(direction) ? phytomers : reverse(phytomers)
         previous_branched = nothing
         previous_initial_probability = nothing
         start_position = valueat(
@@ -2685,10 +2806,10 @@ function _plan_cycle_delayed_branches!(
             global_parameters.production_end,
             plan.reference_age,
         ) - 1
-        for test_site in ordered_sites
-            _test_site_has_lateral_axis(test_site, lateral_index) && continue
-            basal_position = _branching_position_for_test_site(
-                test_site,
+        for phytomer in ordered_phytomers
+            _phytomer_has_lateral_axis(phytomer, lateral_index) && continue
+            basal_position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
@@ -2699,15 +2820,15 @@ function _plan_cycle_delayed_branches!(
                 previous_initial_probability = nothing
                 continue
             end
-            position = _branching_position_for_test_site(
-                test_site,
+            position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
                 direction,
             )
             zone_index = _truncate_parameter_integer(
-                _ancestor_with_symbol(test_site, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
+                _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
             zone = lateral.zones[zone_index]
@@ -2718,7 +2839,7 @@ function _plan_cycle_delayed_branches!(
                     plan.reference_age,
                     position,
                 ))
-                test_site[:BranchingState] = "cycle_delayed_unbranched"
+                phytomer[:BranchingState] = "cycle_delayed_unbranched"
                 continue
             end
             transition = sample_cycle_delayed_markov_state(
@@ -2731,7 +2852,7 @@ function _plan_cycle_delayed_branches!(
             )
             previous_branched = transition.branched
             previous_initial_probability = transition.initial_probability
-            test_site[:BranchingState] = transition.branched ?
+            phytomer[:BranchingState] = transition.branched ?
                                            "cycle_delayed" :
                                            "cycle_delayed_unbranched"
             transition.branched || continue
@@ -2743,8 +2864,8 @@ function _plan_cycle_delayed_branches!(
                 ),
                 "cycle-delayed branch strength direction",
             )
-            strength_position = _branching_position_for_test_site(
-                test_site,
+            strength_position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
@@ -2766,7 +2887,7 @@ function _plan_cycle_delayed_branches!(
             isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
             bearer_internode = only(
-                child for child in MultiScaleTreeGraph.children(test_site)
+                child for child in MultiScaleTreeGraph.children(phytomer)
                 if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
             )
             for slot in whorl.emitted_slots
@@ -2793,7 +2914,7 @@ function _plan_cycle_delayed_branches!(
                 )
                 isnothing(resolved_reiteration_order) && continue
                 push!(branch_plans, (;
-                    test_site,
+                    phytomer=phytomer,
                     bearer_internode,
                     lateral_index,
                     nature,
@@ -2831,17 +2952,12 @@ function _plan_traumatic_branches!(
     environment,
 ) where {T<:Real}
     plan.bud_died || return NamedTuple[]
-    test_sites = filter(traverse(growth_unit_node, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || return false
-        get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :RealizedInternode,
-            false,
-        ) === true || return false
+    phytomers = filter(traverse(growth_unit_node, identity)) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis
     end
-    sort!(test_sites; by=node -> node[:GrowthUnitTestIndex])
-    isempty(test_sites) && return NamedTuple[]
+    sort!(phytomers; by=node -> node[:GrowthUnitPhytomerIndex])
+    isempty(phytomers) && return NamedTuple[]
 
     branch_plans = NamedTuple[]
     for (lateral_index, lateral) in enumerate(parameters.lateral_productions)
@@ -2883,7 +2999,7 @@ function _plan_traumatic_branches!(
             ),
             "traumatic branch counting direction",
         )
-        ordered_sites = iszero(direction) ? test_sites : reverse(test_sites)
+        ordered_phytomers = iszero(direction) ? phytomers : reverse(phytomers)
         previous_branched = nothing
         previous_initial_probability = nothing
         semi_markov_state = TraumaticSemiMarkovState()
@@ -2895,25 +3011,25 @@ function _plan_traumatic_branches!(
             global_parameters.production_end,
             plan.reference_age,
         ) - 1
-        for test_site in ordered_sites
-            occupied = _test_site_has_lateral_axis(test_site, lateral_index)
+        for phytomer in ordered_phytomers
+            occupied = _phytomer_has_lateral_axis(phytomer, lateral_index)
             is_markov && occupied && continue
-            basal_position = _branching_position_for_test_site(
-                test_site,
+            basal_position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
                 0,
             )
-            position = _branching_position_for_test_site(
-                test_site,
+            position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
                 direction,
             )
             zone_index = _truncate_parameter_integer(
-                _ancestor_with_symbol(test_site, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
+                _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
             zone = lateral.zones[zone_index]
@@ -2929,7 +3045,7 @@ function _plan_traumatic_branches!(
                         plan.reference_age,
                         position,
                     ))
-                    test_site[:BranchingState] = "traumatic_unbranched"
+                    phytomer[:BranchingState] = "traumatic_unbranched"
                     continue
                 end
                 transition = sample_traumatic_markov_state(
@@ -2942,7 +3058,7 @@ function _plan_traumatic_branches!(
                 )
                 previous_branched = transition.branched
                 previous_initial_probability = transition.initial_probability
-                test_site[:BranchingState] = transition.branched ?
+                phytomer[:BranchingState] = transition.branched ?
                                                "traumatic" :
                                                "traumatic_unbranched"
                 transition.branched
@@ -2956,7 +3072,7 @@ function _plan_traumatic_branches!(
                 )
                 semi_markov_state = transition.next_state
                 if !occupied
-                    test_site[:BranchingState] = transition.current_branched ?
+                    phytomer[:BranchingState] = transition.current_branched ?
                                                    "traumatic" :
                                                    "traumatic_unbranched"
                 end
@@ -2972,8 +3088,8 @@ function _plan_traumatic_branches!(
                 ),
                 "traumatic branch strength direction",
             )
-            strength_position = _branching_position_for_test_site(
-                test_site,
+            strength_position = _branching_position_for_phytomer(
+                phytomer,
                 state,
                 parameters,
                 plan.reference_age,
@@ -2996,7 +3112,7 @@ function _plan_traumatic_branches!(
             isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
             bearer_internode = only(
-                child for child in MultiScaleTreeGraph.children(test_site)
+                child for child in MultiScaleTreeGraph.children(phytomer)
                 if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
             )
             for slot in whorl.emitted_slots
@@ -3023,7 +3139,7 @@ function _plan_traumatic_branches!(
                 )
                 isnothing(resolved_reiteration_order) && continue
                 push!(branch_plans, (;
-                    test_site,
+                    phytomer=phytomer,
                     bearer_internode,
                     lateral_index,
                     nature,
@@ -3059,27 +3175,29 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
             branch.initialization.physiological_age,
             category=branch.category,
         )
-        bearer_axis = _ancestor_with_symbol(branch.test_site, symbols.axis)
+        bearer_axis = _ancestor_with_symbol(branch.phytomer, symbols.axis)
         branch_type = branch.branching_label
         birth_time = get(branch, :birth_time, event.time)
         phyllotaxy = _branch_phyllotaxy(
             parameters,
             bearer_axis,
-            branch.test_site,
+            branch.phytomer,
             branch.lateral_index,
             branch.slot,
             branch.slot_count,
         )
         axis = _add_hierarchy_node!(
-            branch.test_site,
+            branch.phytomer,
             context,
             symbols.axis,
             scales.axis;
             link=:+,
-            index=_next_child_index(branch.test_site, symbols.axis),
+            index=_next_child_index(branch.phytomer, symbols.axis),
             attributes=merge((
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
+                LegacyTestCount=0,
+                PhytomerCount=0,
                 InitialPhyllotaxyAngle=0.0,
                 Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
@@ -3089,8 +3207,10 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
                 WhorlSize=branch.slot_count,
+                BearerPhytomerID=node_id(branch.phytomer),
                 BearerAxisID=node_id(bearer_axis),
-                BearerAxisInternodeIndex=branch.test_site[:AxisInternodeIndex],
+                BearerAxisPhytomerIndex=branch.phytomer[:AxisPhytomerIndex],
+                BearerAxisInternodeIndex=branch.phytomer[:AxisInternodeIndex],
                 BearerInternodeID=node_id(branch.bearer_internode),
             ), age_attributes.axis),
         )
@@ -3102,6 +3222,7 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
             index=1,
             attributes=(AnnualShootIndex=1, BirthTime=birth_time),
         )
+        axis[:InitializationBearerID] = node_id(annual_shoot)
         bud = _add_hierarchy_node!(
             annual_shoot,
             context,
@@ -3136,8 +3257,8 @@ end
 
 function _materialize_immediate_branches!(nodes, plan, event, context, parameters)
     isempty(plan.immediate_branches) && return NamedTuple[]
-    isnothing(nodes.test_site) && throw(ArgumentError(
-        "immediate branches require a realized test site",
+    isnothing(nodes.phytomer) && throw(ArgumentError(
+        "immediate branches require a realized phytomer",
     ))
     isnothing(nodes.internode) && throw(ArgumentError(
         "immediate branches require a realized bearer internode",
@@ -3151,17 +3272,17 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             branch.initialization.physiological_age,
             category=branch.category,
         )
-        axis_index = _next_child_index(nodes.test_site, symbols.axis)
+        axis_index = _next_child_index(nodes.phytomer, symbols.axis)
         phyllotaxy = _branch_phyllotaxy(
             parameters,
             bearer_axis,
-            nodes.test_site,
+            nodes.phytomer,
             branch.lateral_index,
             branch.slot,
             branch.slot_count,
         )
         axis = _add_hierarchy_node!(
-            nodes.test_site,
+            nodes.phytomer,
             context,
             symbols.axis,
             scales.axis;
@@ -3170,6 +3291,8 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             attributes=merge((
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
+                LegacyTestCount=0,
+                PhytomerCount=0,
                 InitialPhyllotaxyAngle=0.0,
                 Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
@@ -3179,7 +3302,9 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
                 WhorlSize=branch.slot_count,
+                BearerPhytomerID=node_id(nodes.phytomer),
                 BearerAxisID=node_id(bearer_axis),
+                BearerAxisPhytomerIndex=nodes.phytomer[:AxisPhytomerIndex],
                 BearerAxisInternodeIndex=plan.bearer_axis_internode_index,
                 BearerInternodeID=node_id(nodes.internode),
             ), age_attributes.axis),
@@ -3192,6 +3317,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             index=1,
             attributes=(AnnualShootIndex=1, BirthTime=event.time),
         )
+        axis[:InitializationBearerID] = node_id(annual_shoot)
         bud = _add_hierarchy_node!(
             annual_shoot,
             context,
@@ -3223,7 +3349,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             slot=branch.slot,
         ))
     end
-    nodes.test_site[:BranchingState] = "immediate"
+    nodes.phytomer[:BranchingState] = "immediate"
     PlantGeom.bump_scene_version!(last(materialized).bud)
     return materialized
 end
@@ -3642,7 +3768,10 @@ function _process_apical_growth_event!(
             growth_unit_index=candidate_state.growth_unit_index,
             cycle_index=Int(nodes.cycle_node[:CycleIndex]),
             zone_kind=plan.zone_kind,
-            test_site_id=isnothing(nodes.test_site) ? nothing : node_id(nodes.test_site),
+            phytomer_id=isnothing(nodes.phytomer) ? nothing : node_id(nodes.phytomer),
+            # Retained as an explicit empty compatibility column for v0.1
+            # event consumers; canonical v0.2 never emits TestSite nodes.
+            test_site_id=nothing,
             growth_unit_test_index=isnothing(main_site) ?
                                    nothing : main_site.growth_unit_test_index,
             realized=plan.realized,
@@ -4068,12 +4197,80 @@ function _validate_initial_axis_categories!(scene, specification)
     return scene
 end
 
-function _validate_model_scene(scene::Node)
+function _validated_model_scene_preorder(scene::Node)
     parent(scene) === nothing || throw(ArgumentError("model scene must be an MTG root"))
     symbol(scene) == AMAPSIM_MTG_SYMBOLS.scene ||
         throw(ArgumentError("model scene root must have symbol :Scene"))
-    any(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant, traverse(scene, identity)) ||
+    nodes = traverse(scene, identity; type=typeof(scene))
+    any(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.plant, nodes) ||
         throw(ArgumentError("model scene must contain at least one :Plant node"))
+    return nodes
+end
+
+function _validate_model_scene(scene::Node)
+    _validated_model_scene_preorder(scene)
+    return scene
+end
+
+function _parameterized_plant_seed_error(
+    plant::Node,
+    context::AbstractString,
+)
+    return ArgumentError(
+        "$context cannot initialize Plant $(index(plant)) from a botanical " *
+        "topology that already contains Phytomer nodes: AMAPSim's private " *
+        "developmental state (bud histories, event queue, and random-number " *
+        "state) cannot be reconstructed from the MTG. Reuse the live " *
+        "simulation state, or omit parameters for scheduler-only composition " *
+        "and geometry workflows.",
+    )
+end
+
+function _outermost_seed_plant(node::Node)
+    containing_plant = nothing
+    current = node
+    while !isnothing(current)
+        symbol(current) == AMAPSIM_MTG_SYMBOLS.plant && (containing_plant = current)
+        current = parent(current)
+    end
+    return containing_plant
+end
+
+function _validate_parameterized_plant_seed(
+    plant::Node,
+    parameters;
+    context::AbstractString="parameterized build_model",
+)
+    isnothing(parameters) && return plant
+    symbol(plant) == AMAPSIM_MTG_SYMBOLS.plant || throw(ArgumentError(
+        "$context seed must be an AMAPSim Plant node",
+    ))
+    botanical_phytomer = findfirst(
+        node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer,
+        traverse(plant, identity),
+    )
+    isnothing(botanical_phytomer) && return plant
+    throw(_parameterized_plant_seed_error(plant, context))
+end
+
+function _validate_parameterized_model_seed(
+    nodes::AbstractVector{<:Node},
+    parameters,
+)
+    isnothing(parameters) && return nodes
+    for node in nodes
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || continue
+        plant = _outermost_seed_plant(node)
+        isnothing(plant) && continue
+        throw(_parameterized_plant_seed_error(plant, "parameterized build_model"))
+    end
+    return nodes
+end
+
+function _validate_parameterized_model_seed(scene::Node, parameters)
+    isnothing(parameters) && return scene
+    nodes = traverse(scene, identity; type=typeof(scene))
+    _validate_parameterized_model_seed(nodes, parameters)
     return scene
 end
 
@@ -4124,11 +4321,15 @@ not an implicit calendar or thermal duration. Supply one real value, a
 function of each plant node, or a dictionary keyed by plant index.
 
 Supplying `parameters` initializes the main bud's botanical state and schedules
-its first `:apical_growth` event. Use one `AMAPSimParameters` value, a function,
-or a dictionary keyed by plant index. A scalar `seed` derives independent
-per-plant streams by adding `plant_index - 1`; functions and dictionaries
-supply explicit per-plant seeds. Omitting `parameters` retains the scheduler-only
-model used for composition and custom event setup.
+its first `:apical_growth` event. Parameterized initialization requires the
+runtime-scaffold seed: an MTG that already contains botanical `Phytomer` nodes
+does not retain the private bud history, event queue, or random-number state
+needed to resume development and is rejected before statuses are attached.
+Use one `AMAPSimParameters` value, a function, or a dictionary keyed by plant
+index. A scalar `seed` derives independent per-plant streams by adding
+`plant_index - 1`; functions and dictionaries supply explicit per-plant seeds.
+Omitting `parameters` retains the scheduler-only model used for composition,
+custom event setup, and geometry workflows over an existing botanical MTG.
 
 Supplying `axis_categories` enables one-time category assignment for emitted
 child axes. `category_initiation` may be one reusable
@@ -4161,7 +4362,8 @@ function build_model(
     development_increment_source=nothing,
     after_event_calls=NamedTuple(),
 ) where {T<:Real}
-    _validate_model_scene(scene)
+    scene_nodes = _validated_model_scene_preorder(scene)
+    _validate_parameterized_model_seed(scene_nodes, parameters)
     _validate_initial_axis_categories!(scene, axis_categories)
     isconcretetype(T) || throw(ArgumentError("time_type must be a concrete Real type"))
     application_tuple = _application_tuple(applications)

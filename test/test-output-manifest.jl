@@ -1,5 +1,6 @@
 @testitem "Run manifests preserve deterministic model and output provenance" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
+    using MultiScaleTreeGraph
     using PlantSimEngine
     using SHA
     using TOML
@@ -164,6 +165,19 @@
                   mesh_summary["bounds"][field]["maximum"]
         end
 
+        developed_internode = only(
+            node for node in traverse(topology.scene, identity)
+            if symbol(node) == :Internode && node !== topology.internode
+        )
+        topology.internode[:geometry] = developed_internode[:geometry]
+        residual_scaffold_summary = only(run_manifest(
+            model;
+            include_geometry=true,
+            include_mesh_summary=true,
+        )["plants"])["geometry"]["mesh_summary"]
+        @test residual_scaffold_summary == mesh_summary
+        topology.internode[:geometry] = nothing
+
         geometry_manifest_path = joinpath(directory, "geometry-run.toml")
         write_run_manifest(
             geometry_manifest_path,
@@ -198,6 +212,7 @@ end
 
 @testitem "Run manifests stratify legacy-visible structure by global branch order" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
+    using MultiScaleTreeGraph
     using PlantSimEngine
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -267,4 +282,46 @@ end
     @test getindex.(axes[2:3], "bearer_axis_internode_index") == [1, 1]
     @test getindex.(axes[2:3], "bearer_child_index") == [1, 2]
     @test all(axis -> !haskey(axis, "axis_id"), axes)
+
+    # A failed developmental test before a realized bearer separates the
+    # historical E position from the contiguous botanical internode rank.
+    # Legacy correspondence must follow the former without changing the
+    # canonical bearer attributes used by geometry and lifecycle code.
+    lateral_axes = filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Axis && parent(node) !== nothing &&
+            symbol(parent(node)) == :Phytomer
+    end
+    bearer = only(unique(parent.(lateral_axes)))
+    @test bearer[:AxisInternodeIndex] == 1
+    @test all(axis -> axis[:BearerAxisInternodeIndex] == 1, lateral_axes)
+    for name in (
+        :LegacyAxisTestIndex,
+        :LegacyGrowthUnitTestIndex,
+        :LegacyCycleTestIndex,
+        :LegacyZoneTestIndex,
+    )
+        bearer[name] = 2
+    end
+    let current_scope = parent(bearer)
+        while !isnothing(current_scope) && symbol(current_scope) != :Plant
+            symbol(current_scope) in (:Axis, :GrowthUnit, :GrowthCycle, :Zone) &&
+                (current_scope[:LegacyTestCount] = 2)
+            current_scope = parent(current_scope)
+        end
+    end
+
+    shifted = only(run_manifest(
+        model;
+        include_geometry=true,
+        include_lateral_geometry=true,
+    )["plants"])
+    @test shifted["legacy_mtg_bearer_ranks"] == [
+        Dict{String,Any}(
+            "bearer_axis_internode_index" => 2,
+            "axis_count" => 2,
+        ),
+    ]
+    shifted_axes = shifted["geometry"]["axis_internodes"]
+    @test getindex.(shifted_axes, "axis_path") == [Int[], [2, 1], [2, 2]]
+    @test getindex.(shifted_axes[2:3], "bearer_axis_internode_index") == [2, 2]
 end

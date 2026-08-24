@@ -13,6 +13,8 @@ const AMAPSIM_MTG_SCALES = (
     growth_unit=4,
     growth_cycle=5,
     zone=6,
+    phytomer=7,
+    # Legacy v0.1 input only. Canonical v0.2 scenes never emit TestSite.
     test_site=7,
     organ=8,
 )
@@ -26,11 +28,16 @@ const AMAPSIM_MTG_SYMBOLS = (
     growth_unit=:GrowthUnit,
     growth_cycle=:GrowthCycle,
     zone=:Zone,
+    phytomer=:Phytomer,
+    # Legacy v0.1 input only. Canonical v0.2 scenes never emit TestSite.
     test_site=:TestSite,
     internode=:Internode,
     bud=:Bud,
     leaf=:Leaf,
 )
+
+const _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION = "0.1"
+const _AMAPSIM_MTG_SCHEMA_VERSION = "0.2"
 
 """
     AMAPSimTopology
@@ -46,7 +53,7 @@ struct AMAPSimTopology{N}
     growth_unit::N
     growth_cycle::N
     zone::N
-    test_site::N
+    phytomer::Union{Nothing,N}
     internode::N
     bud::N
 end
@@ -82,7 +89,7 @@ function _new_amapsim_scene()
     symbols = AMAPSIM_MTG_SYMBOLS
     return Node(
         NodeMTG(:/, symbols.scene, 1, scales.scene),
-        (Schema="AMAPSim.jl", SchemaVersion="0.1"),
+        (Schema="AMAPSim.jl", SchemaVersion=_AMAPSIM_MTG_SCHEMA_VERSION),
     )
 end
 
@@ -90,9 +97,10 @@ end
     build_initial_topology(; kwargs...) -> AMAPSimTopology
 
 Build a minimal AMAPSim scene containing one plant, main axis, annual shoot,
-growth unit, growth cycle, zone, test site, realized internode, and apical bud.
-This is the topology seed used before the developmental kernels add further
-sites or lateral axes.
+growth unit, growth cycle, zone, internode, and apical bud. A deliberately
+botanical seed (`runtime_scaffold=false`) places the organs below a real
+`Phytomer`; the parameter-derived runtime scaffold deliberately has no
+phytomer because it is not a developed botanical unit.
 
 `stage` is retained as the nonnegative integer legacy developmental horizon
 associated with the architecture. It is not a calendar, thermal, physiological
@@ -199,6 +207,9 @@ function add_initial_plant!(
 
     scales = AMAPSIM_MTG_SCALES
     symbols = AMAPSIM_MTG_SYMBOLS
+    scope_counts = runtime_scaffold ?
+                   (LegacyTestCount=0, PhytomerCount=0) :
+                   (LegacyTestCount=1, PhytomerCount=1)
 
     plant = _amapsim_node(
         scene,
@@ -214,13 +225,17 @@ function add_initial_plant!(
         symbols.axis,
         1,
         scales.axis;
-        attributes=merge((
-            Order=0,
-            ReiterationOrder=0,
-            InitialPhyllotaxyAngle=0.0,
-            Nature=0,
-            State="active",
-        ), age_attributes.axis),
+        attributes=merge(
+            (
+                Order=0,
+                ReiterationOrder=0,
+                InitialPhyllotaxyAngle=0.0,
+                Nature=0,
+                State="active",
+            ),
+            scope_counts,
+            age_attributes.axis,
+        ),
     )
     annual_shoot = _amapsim_node(
         axis,
@@ -230,13 +245,14 @@ function add_initial_plant!(
         scales.annual_shoot;
         attributes=(AnnualShootIndex=1,),
     )
+    axis[:InitializationBearerID] = node_id(annual_shoot)
     growth_unit = _amapsim_node(
         annual_shoot,
         :/,
         symbols.growth_unit,
         1,
         scales.growth_unit;
-        attributes=(GrowthUnitIndex=1,),
+        attributes=merge((GrowthUnitIndex=1,), scope_counts),
     )
     growth_cycle = _amapsim_node(
         growth_unit,
@@ -244,7 +260,7 @@ function add_initial_plant!(
         symbols.growth_cycle,
         1,
         scales.growth_cycle;
-        attributes=(CycleIndex=1,),
+        attributes=merge((CycleIndex=1,), scope_counts),
     )
     zone = _amapsim_node(
         growth_cycle,
@@ -252,22 +268,32 @@ function add_initial_plant!(
         symbols.zone,
         1,
         scales.zone;
-        attributes=(ZoneIndex=1, ZoneKind="preformed"),
+        attributes=merge((ZoneIndex=1, ZoneKind="preformed"), scope_counts),
     )
-    test_site = _amapsim_node(
+    phytomer = runtime_scaffold ? nothing : _amapsim_node(
         zone,
         :/,
-        symbols.test_site,
+        symbols.phytomer,
         1,
-        scales.test_site;
+        scales.phytomer;
         attributes=(
-            TestSiteIndex=1,
-            RealizedInternode=true,
+            AxisPhytomerIndex=1,
+            GrowthUnitPhytomerIndex=1,
+            CyclePhytomerIndex=1,
+            ZonePhytomerIndex=1,
+            LegacyAxisTestIndex=1,
+            LegacyGrowthUnitTestIndex=1,
+            LegacyCycleTestIndex=1,
+            LegacyZoneTestIndex=1,
+            AxisInternodeIndex=1,
+            GrowthUnitInternodeIndex=1,
+            CycleInternodeIndex=1,
             BranchingState="undifferentiated",
         ),
     )
+    organ_parent = isnothing(phytomer) ? zone : phytomer
     internode = emit_internode!(
-        test_site;
+        organ_parent;
         index=1,
         scale=scales.organ,
         link=:/,
@@ -278,7 +304,7 @@ function add_initial_plant!(
         bump_scene=false,
     )
     bud = _amapsim_node(
-        test_site,
+        organ_parent,
         :/,
         symbols.bud,
         1,
@@ -294,7 +320,7 @@ function add_initial_plant!(
         growth_unit,
         growth_cycle,
         zone,
-        test_site,
+        phytomer,
         internode,
         bud,
     )

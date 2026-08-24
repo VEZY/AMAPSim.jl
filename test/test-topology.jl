@@ -21,7 +21,7 @@
         :GrowthUnit,
         :GrowthCycle,
         :Zone,
-        :TestSite,
+        :Phytomer,
         :Internode,
         :Bud,
     ]
@@ -32,15 +32,30 @@
     @test topology.plant[:X] == 1.0
     @test topology.axis[:PhysiologicalAge] == 3
     @test topology.axis[:InitialPhysiologicalAge] == 3
-    @test topology.test_site[:RealizedInternode] === true
+    @test topology.scene[:SchemaVersion] == "0.2"
+    @test topology.phytomer[:AxisPhytomerIndex] == 1
+    @test topology.phytomer[:GrowthUnitPhytomerIndex] == 1
+    @test topology.phytomer[:CyclePhytomerIndex] == 1
+    @test topology.phytomer[:ZonePhytomerIndex] == 1
+    @test topology.phytomer[:LegacyAxisTestIndex] == 1
+    @test topology.phytomer[:LegacyGrowthUnitTestIndex] == 1
+    @test topology.phytomer[:LegacyCycleTestIndex] == 1
+    @test topology.phytomer[:LegacyZoneTestIndex] == 1
+    @test topology.axis[:LegacyTestCount] == topology.axis[:PhytomerCount] == 1
+    @test topology.growth_unit[:LegacyTestCount] ==
+          topology.growth_unit[:PhytomerCount] == 1
+    @test topology.growth_cycle[:LegacyTestCount] ==
+          topology.growth_cycle[:PhytomerCount] == 1
+    @test topology.zone[:LegacyTestCount] == topology.zone[:PhytomerCount] == 1
     @test topology.internode[:Length] == 0.12
     @test topology.internode[:Width] == 0.01
     @test topology.bud[:State] == "active"
     @test topology.bud[:CurrentPhysiologicalAge] == 3
     @test topology.bud[:PhysiologicalAge] == 3
     @test parent(topology.axis) === topology.plant
-    @test parent(topology.internode) === topology.test_site
-    @test parent(topology.bud) === topology.test_site
+    @test parent(topology.internode) === topology.phytomer
+    @test parent(topology.bud) === topology.phytomer
+    @test !any(node -> symbol(node) == :TestSite, traverse(topology.scene, identity))
 end
 
 @testitem "Several initial plants share one scene and monotonic IDs" begin
@@ -75,12 +90,17 @@ end
             symbol(node) => node for node in traverse(round_tripped, identity)
         )
         @test round_trip_nodes[:Plant][:Stage] == 0
-    @test round_trip_nodes[:Axis][:PhysiologicalAge] == 1
-    @test round_trip_nodes[:Axis][:InitialPhysiologicalAge] == 1
-        @test round_trip_nodes[:TestSite][:RealizedInternode] === true
+        @test round_tripped[:SchemaVersion] == "0.2"
+        @test round_trip_nodes[:Axis][:PhysiologicalAge] == 1
+        @test round_trip_nodes[:Axis][:InitialPhysiologicalAge] == 1
+        @test round_trip_nodes[:Phytomer][:AxisPhytomerIndex] == 1
+        @test round_trip_nodes[:Phytomer][:LegacyAxisTestIndex] == 1
         @test round_trip_nodes[:Internode][:Length] == 0.2
-    @test round_trip_nodes[:Bud][:State] == "active"
-    @test round_trip_nodes[:Bud][:CurrentPhysiologicalAge] == 1
+        @test parent(round_trip_nodes[:Internode]) === round_trip_nodes[:Phytomer]
+        @test parent(round_trip_nodes[:Bud]) === round_trip_nodes[:Phytomer]
+        @test !haskey(round_trip_nodes, :TestSite)
+        @test round_trip_nodes[:Bud][:State] == "active"
+        @test round_trip_nodes[:Bud][:CurrentPhysiologicalAge] == 1
     end
 end
 
@@ -98,6 +118,7 @@ end
 
 @testitem "Parameter-aware topology construction uses initialization values" begin
     using AMAPSim.Modeling
+    using MultiScaleTreeGraph
     initialization = PlantInitialization(10, 3, 0.2, 0.25, 0, 0.04)
     source = ParameterSource("", "", :programmatic, 2, "Synthetic")
     axis = AxisParameters(
@@ -121,6 +142,19 @@ end
     @test topology.internode[:Length] == 0.25
     @test topology.internode[:Width] == 0.04
     @test topology.internode[:RuntimeScaffold] === true
+    @test topology.phytomer === nothing
+    @test parent(topology.internode) === topology.zone
+    @test parent(topology.bud) === topology.zone
+    @test topology.axis[:LegacyTestCount] == topology.axis[:PhytomerCount] == 0
+    @test topology.growth_unit[:LegacyTestCount] ==
+          topology.growth_unit[:PhytomerCount] == 0
+    @test topology.growth_cycle[:LegacyTestCount] ==
+          topology.growth_cycle[:PhytomerCount] == 0
+    @test topology.zone[:LegacyTestCount] == topology.zone[:PhytomerCount] == 0
+    @test !any(
+        node -> symbol(node) in (:Phytomer, :TestSite),
+        traverse(topology.scene, identity),
+    )
 
     second = add_initial_plant!(
         topology.scene,
@@ -133,4 +167,16 @@ end
     @test second.bud[:CurrentPhysiologicalAge] == 4
     @test second.internode[:Length] == 0.25
     @test second.internode[:RuntimeScaffold] === true
+    @test second.phytomer === nothing
+    @test parent(second.internode) === second.zone
+    @test parent(second.bud) === second.zone
+    @test count(
+        node -> symbol(node) == :Internode &&
+                get(node_attributes(node), :RuntimeScaffold, false) === true,
+        traverse(topology.scene, identity),
+    ) == 2
+    @test !any(
+        node -> symbol(node) in (:Phytomer, :TestSite),
+        traverse(topology.scene, identity),
+    )
 end

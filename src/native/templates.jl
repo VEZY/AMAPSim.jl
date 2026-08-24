@@ -369,6 +369,11 @@ function _native_initial_status(node)
     return status
 end
 
+function _native_amapsim_parameters(plant::PlantInstance)
+    return plant.template.parameters isa AMAPSimParameters ?
+           plant.template.parameters : nothing
+end
+
 function _native_scene_initial_status(node, plants)
     plant_node = if symbol(node) == AMAPSIM_MTG_SYMBOLS.plant
         node
@@ -382,13 +387,11 @@ function _native_scene_initial_status(node, plants)
     end
     plant_node === nothing && return _native_initial_status(node)
     plant = plants[index(plant_node)]
-    parameters = plant.template.parameters isa AMAPSimParameters ?
-                 plant.template.parameters : nothing
     return _initial_model_status(
         node,
         Float64,
         0.0,
-        parameters,
+        _native_amapsim_parameters(plant),
         plant.seed,
         plant.template.axis_categories,
         plant.template.initiation,
@@ -439,6 +442,11 @@ function compile_scene(scene::SceneDefinition)
             plant_index,
             axis_category=category,
             plant.initialization...,
+        )
+        _validate_parameterized_plant_seed(
+            topology.plant,
+            _native_amapsim_parameters(plant);
+            context="native compile_scene instance $(repr(plant.id))",
         )
         topology.plant[:NativePlantInstance] = plant.id
         topology.plant[:NativePlantTemplate] = plant.template.id

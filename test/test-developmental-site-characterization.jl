@@ -2,6 +2,7 @@
     using AMAPSim
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
+    using PlantSimEngine
     using TOML
 
     const FIXTURE_ROOT = joinpath(pkgdir(AMAPSim), "test", "fixtures", "reference")
@@ -45,6 +46,10 @@
         buds = MultiScaleTreeGraph.get_node.(Ref(root), Int.(bud_ids))
         return (; axes, buds)
     end
+
+    plant_status(result) = only(
+        model_objects(result.model; scale=:Plant),
+    ).status
 
     function replace_growth_curve(parameters, name, curve)
         replacement = NamedTuple{(name,)}((curve,))
@@ -95,42 +100,58 @@ end
     )
     realized_events = AMAPSim.event_table(realized.model)
     @test getproperty.(realized_events, :realized) == [true, true]
-    @test getproperty.(realized_events, :test_site_id) == [14, 16]
-    @test getproperty.(realized_events, :internode_id) == [15, 17]
+    @test all(isnothing, getproperty.(realized_events, :test_site_id))
+    @test all(
+        value -> !isnothing(value),
+        getproperty.(realized_events, :phytomer_id),
+    )
+    @test all(
+        value -> !isnothing(value),
+        getproperty.(realized_events, :internode_id),
+    )
     for event in realized_events
-        site = MultiScaleTreeGraph.get_node(realized.topology.scene, event.test_site_id)
+        phytomer = MultiScaleTreeGraph.get_node(
+            realized.topology.scene,
+            event.phytomer_id,
+        )
         internode = MultiScaleTreeGraph.get_node(
             realized.topology.scene,
             event.internode_id,
         )
-        @test site[:RealizedInternode] === true
-        @test parent(internode) === site
+        @test symbol(phytomer) == :Phytomer
+        @test parent(internode) === phytomer
         @test only(
             DevelopmentalSiteCharacterization.direct_children_with_symbol(
-                site,
+                phytomer,
                 :Internode,
             ),
         ) === internode
-        @test site[:GrowthUnitTestIndex] == event.growth_unit_test_index
-        @test site[:BirthTime] == event.time
+        @test phytomer[:LegacyGrowthUnitTestIndex] ==
+              event.growth_unit_test_index
+        @test phytomer[:BirthTime] == event.time
     end
-    final_realized_site = MultiScaleTreeGraph.get_node(realized.topology.scene, 16)
+    final_phytomer = MultiScaleTreeGraph.get_node(
+        realized.topology.scene,
+        last(realized_events).phytomer_id,
+    )
     realized_bud = only(
         DevelopmentalSiteCharacterization.nodes_with_symbol(
             realized.topology.scene,
             :Bud,
         ),
     )
-    @test parent(realized_bud) === final_realized_site
+    @test parent(realized_bud) === final_phytomer
+    @test isempty(
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            realized.topology.scene,
+            :TestSite,
+        ),
+    )
 
     failed = DevelopmentalSiteCharacterization.fixture_result(
         "synthetic_failed_test_stage1",
     )
     failed_event = only(AMAPSim.event_table(failed.model))
-    failed_site = MultiScaleTreeGraph.get_node(
-        failed.topology.scene,
-        failed_event.test_site_id,
-    )
     failed_bud = only(
         DevelopmentalSiteCharacterization.nodes_with_symbol(
             failed.topology.scene,
@@ -138,17 +159,24 @@ end
         ),
     )
     @test failed_event.realized === false
+    @test failed_event.phytomer_id === nothing
+    @test failed_event.test_site_id === nothing
     @test failed_event.internode_id === nothing
-    @test failed_site[:RealizedInternode] === false
+    @test symbol(parent(failed_bud)) == :Zone
     @test isempty(
-        DevelopmentalSiteCharacterization.direct_children_with_symbol(
-            failed_site,
-            :Internode,
+        DevelopmentalSiteCharacterization.nodes_with_symbol(
+            failed.topology.scene,
+            :Phytomer,
         ),
     )
-    @test parent(failed_bud) === failed_site
-    @test failed_site[:GrowthUnitTestIndex] == failed_event.growth_unit_test_index
-    @test failed_site[:BirthTime] == failed_event.time
+    failed_record = only(
+        DevelopmentalSiteCharacterization.plant_status(failed).development_sites,
+    )
+    @test failed_record.outcome === AMAPSim.FailedDevelopmentSite
+    @test failed_record.growth_unit_test_index ==
+          failed_event.growth_unit_test_index
+    @test failed_record.time == failed_event.time
+    @test failed_record.legacy_test_site_id === nothing
 
     failed_parameters = failed.parameters
     preformed_count = failed_parameters.axis.growth.first_cycle_preformed_test_count
@@ -168,50 +196,44 @@ end
     )
     cycle_tail = generate_plant(cycle_tail_parameters; stage=1, seed=711)
     tail_events = AMAPSim.event_table(cycle_tail.model)
-    tail_sites = filter(
-        DevelopmentalSiteCharacterization.nodes_with_symbol(
-            cycle_tail.topology.scene,
-            :TestSite,
-        ),
-    ) do site
-        get(node_attributes(site), :CycleTail, false) === true
-    end
+    site_records =
+        DevelopmentalSiteCharacterization.plant_status(cycle_tail).development_sites
     @test length(tail_events) == 2
     @test all(event -> event.realized === false, tail_events)
+    @test all(event -> event.phytomer_id === nothing, tail_events)
+    @test all(event -> event.test_site_id === nothing, tail_events)
     @test all(event -> event.growth_unit_test_index == 1, tail_events)
     @test all(event -> event.cycle_tail_test_count == 1, tail_events)
     @test all(event -> event.cycle_tail_survival_test_count == 1, tail_events)
-    @test length(tail_sites) == length(tail_events)
-
-    main_sites = MultiScaleTreeGraph.get_node.(
-        Ref(cycle_tail.topology.scene),
-        getproperty.(tail_events, :test_site_id),
+    @test isempty(
+        filter(
+            node -> symbol(node) in (:Phytomer, :TestSite),
+            traverse(cycle_tail.topology.scene, identity),
+        ),
     )
-    sort!(main_sites; by=site -> site[:AxisTestIndex])
-    sort!(tail_sites; by=site -> site[:AxisTestIndex])
-    @test getindex.(main_sites, :GrowthUnitTestIndex) == [1, 1]
-    @test getindex.(main_sites, :CycleTestIndex) == [1, 1]
-    @test getindex.(main_sites, :AxisTestIndex) == [1, 3]
-    @test getindex.(tail_sites, :GrowthUnitTestIndex) == [2, 2]
-    @test getindex.(tail_sites, :CycleTestIndex) == [2, 2]
-    @test getindex.(tail_sites, :AxisTestIndex) == [2, 4]
-    for (main_site, tail_site) in zip(main_sites, tail_sites)
-        @test parent(main_site) === parent(tail_site)
-        @test tail_site[:AxisTestIndex] == main_site[:AxisTestIndex] + 1
-        @test tail_site[:RealizedInternode] === false
-        @test isempty(
-            DevelopmentalSiteCharacterization.direct_children_with_symbol(
-                main_site,
-                :Internode,
-            ),
-        )
-        @test isempty(
-            DevelopmentalSiteCharacterization.direct_children_with_symbol(
-                tail_site,
-                :Internode,
-            ),
-        )
-        @test node_id(tail_site) > node_id(main_site)
+    @test length(site_records) == 4
+    main_records = filter(
+        record -> record.outcome === AMAPSim.FailedDevelopmentSite,
+        site_records,
+    )
+    tail_records = filter(
+        record -> record.outcome === AMAPSim.CycleTailDevelopmentSite,
+        site_records,
+    )
+    @test getproperty.(main_records, :growth_unit_test_index) == [1, 1]
+    @test getproperty.(main_records, :cycle_test_index) == [1, 1]
+    @test getproperty.(main_records, :axis_test_index) == [1, 3]
+    @test getproperty.(tail_records, :growth_unit_test_index) == [2, 2]
+    @test getproperty.(tail_records, :cycle_test_index) == [2, 2]
+    @test getproperty.(tail_records, :axis_test_index) == [2, 4]
+    for (main_record, tail_record) in zip(main_records, tail_records)
+        @test tail_record.axis_id == main_record.axis_id
+        @test tail_record.growth_unit_id == main_record.growth_unit_id
+        @test tail_record.cycle_id == main_record.cycle_id
+        @test tail_record.zone_id == main_record.zone_id
+        @test tail_record.axis_test_index == main_record.axis_test_index + 1
+        @test tail_record.realized_object_id === nothing
+        @test tail_record.legacy_test_site_id === nothing
     end
     tail_bud = only(
         DevelopmentalSiteCharacterization.nodes_with_symbol(
@@ -219,7 +241,7 @@ end
             :Bud,
         ),
     )
-    @test parent(tail_bud) === last(tail_sites)
+    @test symbol(parent(tail_bud)) == :Zone
 end
 
 @testitem "Branch mechanisms retain event order, bearer identity, and geometry inputs" setup=[
@@ -270,7 +292,7 @@ end
         @test issorted(node_id.(branches.axes))
 
         for (axis, bud) in zip(branches.axes, branches.buds)
-            site = parent(axis)
+            phytomer = parent(axis)
             bearer_axis = MultiScaleTreeGraph.get_node(
                 result.topology.scene,
                 axis[:BearerAxisID],
@@ -279,13 +301,17 @@ end
                 result.topology.scene,
                 axis[:BearerInternodeID],
             )
-            @test symbol(site) == :TestSite
-            @test site[:RealizedInternode] === true
-            @test parent(bearer_internode) === site
-            @test DevelopmentalSiteCharacterization.enclosing_axis(site) === bearer_axis
-            @test axis[:BearerAxisInternodeIndex] == site[:AxisInternodeIndex]
+            @test symbol(phytomer) == :Phytomer
+            @test parent(bearer_internode) === phytomer
+            @test axis[:BearerPhytomerID] == node_id(phytomer)
+            @test DevelopmentalSiteCharacterization.enclosing_axis(phytomer) ===
+                  bearer_axis
+            @test axis[:BearerAxisInternodeIndex] ==
+                  phytomer[:AxisPhytomerIndex]
+            @test axis[:BearerAxisPhytomerIndex] ==
+                  phytomer[:AxisPhytomerIndex]
             @test axis[:BranchingType] == case.branching_type
-            @test site[:BranchingState] == case.branching_type
+            @test phytomer[:BranchingState] == case.branching_type
             @test link(axis) == :+
             @test DevelopmentalSiteCharacterization.enclosing_axis(bud) === axis
             @test axis[:WhorlSlot] in 1:axis[:WhorlSize]
@@ -316,8 +342,10 @@ end
         :delayed,
     ).axes
     @test getindex.(delayed_axes, :BearerAxisInternodeIndex) == [1, 2]
-    @test node_id.(parent.(delayed_axes)) == [14, 16]
-    @test delayed_event.test_site_id == 16
+    @test getindex.(delayed_axes, :BearerAxisPhytomerIndex) == [1, 2]
+    @test all(axis -> symbol(parent(axis)) == :Phytomer, delayed_axes)
+    @test delayed_event.test_site_id === nothing
+    @test delayed_event.phytomer_id == node_id(parent(last(delayed_axes)))
 end
 
 @testitem "Nature-two multiplicity remains general while the coffee rule stays scoped" setup=[

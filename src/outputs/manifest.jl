@@ -48,10 +48,9 @@ function _manifest_geometry_range(rows, field::Symbol)
 end
 
 function _manifest_mesh_summary(plant_node)
-    geometry_nodes = filter(
-        PlantGeom.has_geometry,
-        traverse(plant_node, identity),
-    )
+    geometry_nodes = filter(traverse(plant_node, identity)) do node
+        PlantGeom.has_geometry(node) && !_is_runtime_scaffold(node)
+    end
     vertex_count = 0
     triangle_count = 0
     bounds = Dict(
@@ -168,6 +167,7 @@ end
 
 function _manifest_axis_internodes(plant_node, rows)
     axes = _manifest_legacy_visible_axes(plant_node)
+    isempty(axes) && return Dict{String,Any}[]
     axis_by_id = Dict(node_id(axis) => axis for axis in axes)
     primary_axes = filter(axis -> _axis_branching_order(axis) == 0, axes)
     length(primary_axes) == 1 || throw(ArgumentError(
@@ -185,6 +185,18 @@ function _manifest_axis_internodes(plant_node, rows)
     for axis in axes
         axis === primary_axis && continue
         attributes = MultiScaleTreeGraph.node_attributes(axis)
+        phytomer = parent(axis)
+        !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer ||
+            throw(ArgumentError(
+                "lateral axis $(node_id(axis)) must be a direct child of its bearer Phytomer",
+            ))
+        bearer_phytomer_id = get(attributes, :BearerPhytomerID, nothing)
+        bearer_phytomer_id isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerPhytomerID",
+        ))
+        bearer_phytomer_id == node_id(phytomer) || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) BearerPhytomerID disagrees with its MTG parent",
+        ))
         bearer_axis_id = get(attributes, :BearerAxisID, nothing)
         bearer_axis_id isa Integer || throw(ArgumentError(
             "lateral axis $(node_id(axis)) requires an integer BearerAxisID",
@@ -200,13 +212,55 @@ function _manifest_axis_internodes(plant_node, rows)
             throw(ArgumentError(
                 "lateral axis $(node_id(axis)) BearerAxisID disagrees with its MTG ancestry",
             ))
-        bearer_index = get(attributes, :BearerAxisInternodeIndex, nothing)
-        bearer_index isa Integer || throw(ArgumentError(
+        canonical_bearer_index = get(
+            attributes,
+            :BearerAxisInternodeIndex,
+            nothing,
+        )
+        canonical_bearer_index isa Integer || throw(ArgumentError(
             "lateral axis $(node_id(axis)) requires an integer BearerAxisInternodeIndex",
         ))
-        bearer_index > 0 || throw(DomainError(
-            bearer_index,
+        canonical_bearer_index > 0 || throw(DomainError(
+            canonical_bearer_index,
             "BearerAxisInternodeIndex must be positive for lateral-axis correspondence",
+        ))
+        phytomer_index = get(
+            MultiScaleTreeGraph.node_attributes(phytomer),
+            :AxisInternodeIndex,
+            nothing,
+        )
+        phytomer_index == canonical_bearer_index || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) bearer rank disagrees with its Phytomer",
+        ))
+        bearer_index = _legacy_bearer_test_rank(axis)
+        bearer_phytomer_index = get(
+            attributes,
+            :BearerAxisPhytomerIndex,
+            nothing,
+        )
+        bearer_phytomer_index isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerAxisPhytomerIndex",
+        ))
+        bearer_phytomer_index > 0 || throw(DomainError(
+            bearer_phytomer_index,
+            "BearerAxisPhytomerIndex must be positive for lateral-axis correspondence",
+        ))
+        bearer_phytomer_index == get(
+            MultiScaleTreeGraph.node_attributes(phytomer),
+            :AxisPhytomerIndex,
+            nothing,
+        ) || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) bearer phytomer rank disagrees with its MTG parent",
+        ))
+        bearer_internode_id = get(attributes, :BearerInternodeID, nothing)
+        bearer_internode_id isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerInternodeID",
+        ))
+        any(MultiScaleTreeGraph.children(phytomer)) do child
+            symbol(child) == AMAPSIM_MTG_SYMBOLS.internode &&
+                node_id(child) == bearer_internode_id
+        end || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) bearer Internode is not a child of its Phytomer",
         ))
         push!(
             get!(child_groups, (bearer_axis_id, bearer_index), Node[]),
@@ -390,21 +444,23 @@ RNG and parameter identity, the current internal development values, event
 counts, structural summaries, legacy-export-compatible counts by global
 branching order, complete legacy-visible axis counts by initialization
 physiological age, recorded branching type, and immediate bearer-axis
-internode rank, and optional hashes of already-written outputs. The unique
-order-0 axis is classified as `primary`; a lateral axis without branching
-metadata is retained as `unclassified`. Bearer rank is the one-based local
+historical test-position rank, and optional hashes of already-written outputs.
+The unique order-0 axis is classified as `primary`; a lateral axis without
+branching metadata is retained as `unclassified`. Bearer rank is the one-based local
 test-position rank on each lateral axis's immediate bearer, not a geometric
 height or a whole-plant primary-axis rank.
 Set `include_geometry=true` to additionally summarize the legacy-compatible
 internode tip-coordinate and top-diameter ranges and emit developed primary-axis
 internodes in contiguous `AxisInternodeIndex` order. The initialized scaffold
 internode has no such index and is excluded from that correspondence. Geometry
-must already have been reconstructed for every internode in that case. Set
+must already have been reconstructed for every developed internode in that
+case. Set
 `include_lateral_geometry=true` together with `include_geometry=true` to emit
 every legacy-MTG-visible axis. Each axis uses a recursive botanical path of
-`BearerAxisInternodeIndex, bearer-child-rank` pairs and contains its contiguous
-developed internode rows. This deliberately excludes process-local MTG node IDs
-from cross-implementation identity. Set `include_mesh_summary=true` together
+`LegacyAxisTestIndex, bearer-child-rank` pairs from its bearer phytomeres and
+contains its contiguous developed internode rows. This deliberately excludes
+process-local MTG node IDs from cross-implementation identity. Set
+`include_mesh_summary=true` together
 with `include_geometry=true` to materialize each geometry-bearing node and
 record whole-plant geometry, vertex, and triangle counts plus XYZ mesh bounds.
 This avoids serializing a large diagnostic OPF merely to compare mesh envelopes
@@ -468,8 +524,9 @@ end
         overwrite=false,
     )
 
-Write [`run_manifest`](@ref) as TOML using atomic publication in the existing
-destination directory. Existing files are preserved unless `overwrite=true`.
+Write [`run_manifest`](@ref) as TOML through a same-directory temporary file.
+Existing files are preserved unless `overwrite=true`; this does not coordinate
+concurrent writers.
 """
 function write_run_manifest(
     path::AbstractString,

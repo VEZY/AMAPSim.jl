@@ -58,6 +58,204 @@
     ) === nothing
 end
 
+@testitem "Parameterized geometry supports omitted modular containers" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+    using StableRNGs
+
+    function direct_axis_fixture(counting_base, counting_unit)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            topology_counting_base=counting_base,
+            topology_counting_unit=counting_unit,
+            initial_organ_length=2.0,
+            initial_organ_diameter=0.2,
+        )
+        topology = build_initial_topology()
+        reparent!(topology.phytomer, topology.axis)
+        for empty_scope in (
+            topology.growth_unit,
+            topology.growth_cycle,
+            topology.zone,
+        )
+            empty_scope[:LegacyTestCount] = 0
+            empty_scope[:PhytomerCount] = 0
+        end
+        topology.axis[:LegacyTestCount] = 4
+        topology.axis[:PhytomerCount] = 1
+        topology.axis[:State] = "ended"
+        topology.phytomer[:LegacyAxisTestIndex] = 3
+        topology.phytomer[:LegacyGrowthUnitTestIndex] = 1
+        topology.phytomer[:LegacyCycleTestIndex] = 1
+        topology.phytomer[:AxisInternodeIndex] = 1
+        topology.phytomer[:GrowthUnitInternodeIndex] = 4
+        topology.phytomer[:CycleInternodeIndex] = 4
+        return (; topology, parameters)
+    end
+
+    ordinary = build_initial_topology()
+    ordinary_parameters = BotanicalArchitectureFixtures.parameters(
+        topology_counting_base=1.0,
+        topology_counting_unit=0.0,
+    )
+    @test build_geometry!(
+        ordinary;
+        parameters=ordinary_parameters,
+        rng=StableRNG(1699),
+    ) === ordinary
+    @test PlantGeom.has_geometry(ordinary.internode)
+
+    for (case_index, counting_base, counting_unit) in (
+        (1, 0.0, 0.0),
+        (2, 0.0, 1.0),
+        (3, 1.0, 0.0),
+        (4, 1.0, 1.0),
+    )
+        fixture = direct_axis_fixture(counting_base, counting_unit)
+        topology = fixture.topology
+        parameters = fixture.parameters
+        @test synthesize_projection_metadata!(
+            topology.axis,
+            parameters;
+            growth_unit_test_count=4,
+            growth_unit_end_time=1.0,
+            growth_unit_duration=1.0,
+            output_time=1.0,
+        ) === topology.axis
+        @test topology.internode[:GeometryPosition] ==
+              (iszero(counting_base) ? 2 : 0)
+        @test build_geometry!(
+            topology;
+            parameters,
+            rng=StableRNG(1700 + case_index),
+        ) === topology
+        @test PlantGeom.has_geometry(topology.internode)
+        summary = only(summary_table(topology))
+        @test summary.phytomer_count == 1
+        @test summary.developed_phytomer_count == 0
+        strata = AMAPSim._legacy_mtg_axis_strata_summary(topology.plant)
+        @test isempty(strata.physiological_ages)
+        @test isempty(strata.branch_types)
+        @test isempty(strata.bearer_ranks)
+        @test isempty(AMAPSim._manifest_axis_internodes(
+            topology.plant,
+            geometry_table(topology),
+        ))
+    end
+
+    branch_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        insertion_type=2.0,
+        topology_counting_base=1.0,
+        topology_counting_unit=0.0,
+    )
+    branched = build_initial_topology(branch_parameters)
+    branch_model = build_model(
+        branched;
+        development_increment=0.5,
+        parameters=branch_parameters,
+        seed=1710,
+    )
+    run!(branch_model; outputs=:none)
+    run!(branch_model; outputs=:none)
+    branch_axis = only(filter(traverse(branched.scene, identity)) do node
+        symbol(node) == :Axis && node !== branched.axis
+    end)
+    bearer_phytomer = parent(branch_axis)
+    reparent!(bearer_phytomer, branched.axis)
+    @test isfinite(AMAPSim._branch_phyllotaxy(
+        branch_parameters,
+        branched.axis,
+        bearer_phytomer,
+        1,
+        1,
+        1,
+    ))
+    @test synthesize_projection_metadata!(
+        branched.axis,
+        branch_parameters;
+        growth_unit_test_count=2,
+        growth_unit_end_time=1.0,
+        growth_unit_duration=1.0,
+        output_time=1.0,
+    ) === branched.axis
+    @test branch_axis[:InsertionPositionFromTip] == 0
+    @test build_geometry!(
+        branched;
+        parameters=branch_parameters,
+        rng=StableRNG(1711),
+    ) === branched
+end
+
+@testitem "Geometry rejects inconsistent lateral bearer identities" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using StableRNGs
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        insertion_type=2.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=991,
+    )
+    run!(model; outputs=:none)
+    run!(model; outputs=:none)
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end)
+
+    bearer_axis_id = branch_axis[:BearerAxisID]
+    branch_axis[:BearerAxisID] = node_id(branch_axis)
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(992),
+    )
+    branch_axis[:BearerAxisID] = bearer_axis_id
+
+    bearer_phytomer_index = branch_axis[:BearerAxisPhytomerIndex]
+    branch_axis[:BearerAxisPhytomerIndex] = bearer_phytomer_index + 1
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(993),
+    )
+    branch_axis[:BearerAxisPhytomerIndex] = bearer_phytomer_index
+
+    delete!(node_attributes(branch_axis), :BearerAxisID)
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(994),
+    )
+    branch_axis[:BearerAxisID] = bearer_axis_id
+
+    build_geometry!(topology; parameters, rng=StableRNG(995))
+end
+
 @testitem "Insertion modes two and five use and persist source plagiotropic frames" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using LinearAlgebra: norm
@@ -372,8 +570,12 @@ end
         end
         simulated_internodes = sort!(filter(traverse(imported_axis, identity)) do node
             symbol(node) == :Internode || return false
-            get(node_attributes(parent(node)), :AxisTestIndex, nothing) isa Integer
-        end; by=node -> parent(node)[:AxisTestIndex])
+            get(
+                node_attributes(parent(node)),
+                :LegacyAxisTestIndex,
+                nothing,
+            ) isa Integer
+        end; by=node -> parent(node)[:LegacyAxisTestIndex])
 
         @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [1, 0]
         @test synthesize_projection_metadata!(
@@ -395,9 +597,9 @@ end
         @test build_geometry!(imported; parameters) === imported
         @test all(PlantGeom.has_geometry, simulated_internodes)
 
-        first_test_site = parent(first(simulated_internodes))
-        first_test_index = first_test_site[:AxisTestIndex]
-        first_test_site[:AxisTestIndex] = 2
+        first_phytomer = parent(first(simulated_internodes))
+        first_test_index = first_phytomer[:LegacyAxisTestIndex]
+        first_phytomer[:LegacyAxisTestIndex] = 2
         @test_throws ArgumentError synthesize_projection_metadata!(
             imported_axis,
             parameters;
@@ -406,7 +608,7 @@ end
             growth_unit_duration=1.0,
             output_time=2.0,
         )
-        first_test_site[:AxisTestIndex] = first_test_index
+        first_phytomer[:LegacyAxisTestIndex] = first_test_index
     end
 
     active = build_initial_topology(parameters)

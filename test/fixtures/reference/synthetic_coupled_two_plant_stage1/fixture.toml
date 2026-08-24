@@ -10,10 +10,10 @@ parameter_format_version = 2
 parameter_sha256 = "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3"
 
 expected_file = "expected/expected.toml"
-expected_sha256 = "20c977e4c00e4c65dc9a94c2f033373a2af28edd90be6681c29a267916349a7e"
+expected_sha256 = "eeae359792559ace417f33291f67e5f40a0dc4fae7be625db6d630e71d0e7b3e"
 comparison_mode = "exact_coupled_multi_plant_trace_and_topology"
 normalization_tool = "test/test-reference-fixtures.jl"
-normalization_version = 2
+normalization_version = 3
 
 scenario = "coupled_two_plant_after_event_modifier"
 plant_count = 2

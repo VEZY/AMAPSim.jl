@@ -37,6 +37,7 @@
     @test getfield.(realized_records, :axis_internode_index) == [1, 2]
     @test all(record -> record.axis_id == node_id(realized_topology.axis), realized_records)
     @test all(!isnothing(record.realized_object_id) for record in realized_records)
+    @test all(isnothing(record.legacy_test_site_id) for record in realized_records)
 
     realized_nodes = Dict(
         UInt64(node_id(node)) => node
@@ -47,8 +48,8 @@
         growth_unit = realized_nodes[record.growth_unit_id]
         cycle = realized_nodes[record.cycle_id]
         zone = realized_nodes[record.zone_id]
-        test_site = realized_nodes[something(record.legacy_test_site_id)]
         internode = realized_nodes[something(record.realized_object_id)]
+        phytomer = parent(internode)
         @test symbol(axis) == :Axis
         @test symbol(growth_unit) == :GrowthUnit
         @test parent(cycle) === growth_unit
@@ -58,10 +59,24 @@
             bearer = parent(bearer)
         end
         @test bearer === axis
-        @test symbol(test_site) == :TestSite
+        @test symbol(phytomer) == :Phytomer
         @test symbol(internode) == :Internode
-        @test parent(internode) === test_site
+        @test phytomer[:LegacyAxisTestIndex] == record.axis_test_index
+        @test phytomer[:LegacyGrowthUnitTestIndex] == record.growth_unit_test_index
+        @test phytomer[:LegacyCycleTestIndex] == record.cycle_test_index
+        @test phytomer[:LegacyZoneTestIndex] == record.zone_test_index
+        @test phytomer[:AxisPhytomerIndex] == record.axis_internode_index
+        @test phytomer[:AxisInternodeIndex] == record.axis_internode_index
+        @test index(internode) == internode[:OrganIndex] == 1
     end
+    @test count(
+        node -> symbol(node) == :Phytomer,
+        traverse(realized_topology.scene, identity),
+    ) == 2
+    @test !any(
+        node -> symbol(node) == :TestSite,
+        traverse(realized_topology.scene, identity),
+    )
     @test :branching_state ∉ fieldnames(AMAPSim.DevelopmentSiteRecord{Float64})
 
     tail_parameters = BotanicalArchitectureFixtures.parameters(
@@ -84,20 +99,36 @@
     @test getfield.(tail_records, :axis_test_index) == [1, 2]
     @test getfield.(tail_records, :axis_internode_index) == [0, 0]
     @test all(isnothing(record.realized_object_id) for record in tail_records)
+    @test all(isnothing(record.legacy_test_site_id) for record in tail_records)
     @test all(record -> record.event_id == first(tail_records).event_id, tail_records)
     @test all(record -> record.time == 0.5, tail_records)
     @test length(tail_plant.status.event_trace) == 1
 
-    tail_test_sites = sort!(
-        filter(traverse(tail_topology.scene, identity)) do node
-            symbol(node) == :TestSite &&
-                get(node_attributes(node), :AxisTestIndex, nothing) isa Integer
-        end;
-        by=node -> node[:AxisTestIndex],
+    tail_nodes = traverse(tail_topology.scene, identity)
+    @test !any(node -> symbol(node) in (:Phytomer, :TestSite), tail_nodes)
+    @test count(node -> symbol(node) == :Internode, tail_nodes) == 1
+    @test tail_topology.internode[:RuntimeScaffold] === true
+    @test parent(tail_topology.bud) === tail_topology.zone
+    @test tail_topology.axis[:LegacyTestCount] == 2
+    @test tail_topology.axis[:PhytomerCount] == 0
+    @test tail_topology.growth_unit[:LegacyTestCount] == 0
+    @test tail_topology.growth_unit[:PhytomerCount] == 0
+    @test tail_topology.growth_cycle[:LegacyTestCount] == 0
+    @test tail_topology.growth_cycle[:PhytomerCount] == 0
+    @test tail_topology.zone[:LegacyTestCount] == 0
+    @test tail_topology.zone[:PhytomerCount] == 0
+    tail_nodes_by_id = Dict(
+        UInt64(node_id(node)) => node for node in tail_nodes
     )
-    @test getindex.(tail_test_sites, :AxisTestIndex) == [1, 2]
-    @test getindex.(tail_test_sites, :CycleTestIndex) == [1, 2]
-    @test getindex.(tail_test_sites, :GrowthUnitTestIndex) == [1, 2]
+    active_growth_unit = tail_nodes_by_id[first(tail_records).growth_unit_id]
+    active_cycle = tail_nodes_by_id[first(tail_records).cycle_id]
+    active_zone = tail_nodes_by_id[first(tail_records).zone_id]
+    @test active_growth_unit[:LegacyTestCount] == 2
+    @test active_growth_unit[:PhytomerCount] == 0
+    @test active_cycle[:LegacyTestCount] == 2
+    @test active_cycle[:PhytomerCount] == 0
+    @test active_zone[:LegacyTestCount] == 2
+    @test active_zone[:PhytomerCount] == 0
 end
 
 @testitem "Developmental ledger preserves bearer provenance and scalar type" setup=[
@@ -134,18 +165,41 @@ end
     @test record.trace_index == 1
     @test record.bud_id == UInt64(node_id(topology.bud))
     @test record.axis_id == UInt64(node_id(topology.axis))
-    @test record.legacy_test_site_id == UInt64(trace.test_site_id)
+    @test record.legacy_test_site_id === nothing
+    @test trace.test_site_id === nothing
+    @test trace.phytomer_id !== nothing
     @test record.realized_object_id !== nothing
 
-    branch_axes = filter(traverse(topology.scene, identity)) do node
+    nodes = Dict(
+        UInt64(node_id(node)) => node
+        for node in traverse(topology.scene, identity)
+    )
+    internode = nodes[something(record.realized_object_id)]
+    phytomer = parent(internode)
+    @test symbol(phytomer) == :Phytomer
+    @test UInt64(node_id(phytomer)) == UInt64(trace.phytomer_id)
+    @test phytomer[:LegacyAxisTestIndex] == record.axis_test_index
+    @test phytomer[:AxisPhytomerIndex] == record.axis_internode_index
+
+    branch_axes = filter(collect(values(nodes))) do node
         symbol(node) == :Axis && node !== topology.axis
     end
     @test length(branch_axes) == 2
     @test all(
-        branch -> UInt64(node_id(parent(branch))) == record.legacy_test_site_id,
+        branch -> parent(branch) === phytomer,
         branch_axes,
     )
     @test all(branch -> branch[:BearerAxisID] == Int(record.axis_id), branch_axes)
+    @test all(branch -> branch[:BearerPhytomerID] == node_id(phytomer), branch_axes)
+    @test all(
+        branch -> branch[:BearerAxisPhytomerIndex] == phytomer[:AxisPhytomerIndex],
+        branch_axes,
+    )
+    @test all(
+        branch -> branch[:BearerAxisInternodeIndex] == phytomer[:AxisInternodeIndex],
+        branch_axes,
+    )
+    @test all(branch -> branch[:BearerInternodeID] == node_id(internode), branch_axes)
     @test trace.immediate_branch_count == 2
 end
 
@@ -320,6 +374,7 @@ end
     @test getfield.(records, :trace_index) == [1, 1, 2, 2]
     @test getfield.(records, :growth_unit_test_index) == [1, 2, 1, 2]
     @test getfield.(records, :axis_test_index) == [1, 2, 3, 4]
+    @test all(isnothing(record.legacy_test_site_id) for record in records)
 
     nodes = Dict(
         UInt64(node_id(node)) => node
@@ -328,14 +383,31 @@ end
     for main_index in (1, 3)
         main = records[main_index]
         tail = records[main_index + 1]
-        test_site = nodes[something(main.legacy_test_site_id)]
         internode = nodes[something(main.realized_object_id)]
-        tail_site = nodes[something(tail.legacy_test_site_id)]
-        @test index(internode) == internode[:OrganIndex] ==
-              test_site[:GrowthUnitTestIndex] == main.growth_unit_test_index
+        phytomer = parent(internode)
+        @test symbol(phytomer) == :Phytomer
+        @test index(internode) == internode[:OrganIndex] == 1
+        @test phytomer[:GrowthUnitPhytomerIndex] == 1
+        @test phytomer[:AxisPhytomerIndex] == (main_index + 1) ÷ 2
+        @test phytomer[:LegacyGrowthUnitTestIndex] == main.growth_unit_test_index
+        @test phytomer[:LegacyAxisTestIndex] == main.axis_test_index
+        @test phytomer[:AxisInternodeIndex] == main.axis_internode_index
         @test tail.growth_unit_test_index == main.growth_unit_test_index + 1
         @test tail.axis_test_index == main.axis_test_index + 1
-        @test tail_site[:GrowthUnitTestIndex] == tail.growth_unit_test_index
-        @test tail_site[:AxisTestIndex] == tail.axis_test_index
+        @test isnothing(tail.realized_object_id)
+        zone = nodes[main.zone_id]
+        @test zone[:LegacyTestCount] == 2
+        @test zone[:PhytomerCount] == 1
     end
+    topology_nodes = traverse(result.topology.scene, identity)
+    @test count(node -> symbol(node) == :Phytomer, topology_nodes) == 2
+    @test count(node -> symbol(node) == :Internode, topology_nodes) == 3
+    @test count(
+        node -> symbol(node) == :Internode &&
+                get(node_attributes(node), :RuntimeScaffold, false) === true,
+        topology_nodes,
+    ) == 1
+    @test !any(node -> symbol(node) == :TestSite, topology_nodes)
+    @test result.topology.axis[:LegacyTestCount] == 4
+    @test result.topology.axis[:PhytomerCount] == 2
 end

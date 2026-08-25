@@ -6,7 +6,6 @@ using PlantBiophysics
 using PlantGeom
 using PlantMeteo
 using PlantSimEngine
-using Tables
 
 # Reuse the reviewed coffee architecture, traits, and geometry instead of
 # maintaining a second coffee parameterization in this coupling example.
@@ -15,20 +14,19 @@ include(joinpath(@__DIR__, "..", "coffee", "run.jl"))
 const PAR_WATT_TO_MICROMOL = 4.57
 const CARBON_MOLAR_MASS_G_PER_MICROMOL = 12.0e-6
 const CENTIMETRES_TO_METRES = 0.01
+const COFFEE_LIGHT_PLANT_ID = 1
 
 PlantSimEngine.@process "leaf_carbon_gain" verbose = false
 PlantSimEngine.@process "fixed_fraction_allocation" verbose = false
 
-is_coffee_leaf(node) =
-    MultiScaleTreeGraph.symbol(node) == :Internode &&
-    MultiScaleTreeGraph.attribute(node, :OrganKind; default=nothing) === :leaf
+is_coffee_leaf(node) = MultiScaleTreeGraph.symbol(node) == :Leaf
 
 """Convert one leaf's net assimilation rate into carbon mass for the timestep."""
 struct LeafCarbonGain <: AbstractLeaf_Carbon_GainModel end
 
 PlantSimEngine.inputs_(::LeafCarbonGain) = (
     A=PlantSimEngine.Required(Real),
-    leaf_area_m2=PlantSimEngine.Required(Real),
+    radiative_mesh_area=PlantSimEngine.Required(Real),
 )
 PlantSimEngine.outputs_(::LeafCarbonGain) = (carbon_gain_g=0.0,)
 
@@ -44,7 +42,7 @@ function PlantSimEngine.run!(
     context=nothing,
 )
     status.carbon_gain_g =
-        status.A * status.leaf_area_m2 * _duration_seconds(environment) *
+        status.A * status.radiative_mesh_area * _duration_seconds(environment) *
         CARBON_MOLAR_MASS_G_PER_MICROMOL
     return nothing
 end
@@ -101,13 +99,20 @@ end
 
 function tutorial_atmosphere()
     Atmosphere(
+        date=DateTime(2023, 6, 21, 12),
+        duration=Hour(1),
         T=25.0,
         Wind=1.0,
         P=101.3,
         Rh=0.65,
         Cₐ=400.0,
         Ri_PAR_f=450.0,
-        duration=Hour(1),
+        Ri_NIR_f=0.0,
+        # These explicit values are the resolved sky for the fixed date,
+        # latitude, and one-hour interval in `tutorial_light_weather()`.
+        sun_azimuth_deg=336.89450500744636,
+        sun_elevation_deg=73.11086765482884,
+        direct_fraction=0.7413369872488782,
     )
 end
 
@@ -176,7 +181,7 @@ function coffee_light_scene(snapshot)
             builder,
             plant;
             group="coffee",
-            id=1,
+            id=COFFEE_LIGHT_PLANT_ID,
             source_length_unit="cm",
             scene_length_unit="m",
             source_to_scene_scale=CENTIMETRES_TO_METRES,
@@ -184,7 +189,19 @@ function coffee_light_scene(snapshot)
     end
 end
 
-function run_light_stage(snapshot)
+function _coffee_light_source_roots(snapshot, scene)
+    source_instance_ids = Set(
+        owner.source_instance_id for owner in values(PlantGeom.source_owners(scene))
+        if owner !== nothing
+    )
+    length(source_instance_ids) == 1 || error(
+        "The coffee light scene must contain exactly one source-instance " *
+        "namespace; got $(sort!(collect(source_instance_ids))).",
+    )
+    return Dict(only(source_instance_ids) => snapshot.result.topology.plant)
+end
+
+function prepare_light_stage(snapshot)
     scene = coffee_light_scene(snapshot)
     models = tutorial_light_models()
     options = tutorial_light_options()
@@ -192,44 +209,21 @@ function run_light_stage(snapshot)
     report = check_simulation(scene, [weather]; models, options)
     isempty(report.errors) || error(join(report.errors, "\n"))
     simulation = LightSimulation(scene, models; options)
-    step = run_light(simulation, weather)
-    leaves = light_metric_values(
-        simulation,
-        step,
-        :absorbed_par_flux;
-        type="Leaf",
-    )
-    return (; simulation, step, leaves)
+    source_roots = _coffee_light_source_roots(snapshot, scene)
+    return (; simulation, source_roots)
 end
 
-function initialize_leaf_physiology!(snapshot, light)
-    atmosphere = tutorial_atmosphere()
+function initialize_leaf_physiology!(snapshot, atmosphere)
     all_leaf_nodes = filter(
         is_coffee_leaf,
         MultiScaleTreeGraph.traverse(snapshot.result.topology.scene, identity),
     )
     for leaf in all_leaf_nodes
-        leaf[:kind] = :leaf
-        leaf[:aPPFD] = 0.0
-        leaf[:leaf_area_m2] = 0.0
         leaf[:Tₗ] = atmosphere.T
         leaf[:Cₛ] = atmosphere.Cₐ
         leaf[:Dₗ] = atmosphere.VPD
     end
-
-    areas = PlantGeom.node_areas(light.simulation.scene)
-    for row in Tables.rows(light.leaves)
-        leaf = MultiScaleTreeGraph.get_node(
-            snapshot.result.topology.scene,
-            row.source_topology_id,
-        )
-        leaf === nothing && error(
-            "light component $(row.node_id) has no AMAPSim source node",
-        )
-        leaf[:aPPFD] = max(0.0, row.value) * PAR_WATT_TO_MICROMOL
-        leaf[:leaf_area_m2] = areas[row.node_id]
-    end
-    return atmosphere
+    return nothing
 end
 
 function physiology_applications(;
@@ -241,7 +235,7 @@ function physiology_applications(;
         ModelSpec(
             photosynthesis_model;
             name=:photosynthesis,
-            on=Many(scale=:Internode, kind=:leaf),
+            on=Many(scale=:Leaf),
             calls=(
                 :stomatal_conductance => One(
                     within=Self(),
@@ -252,12 +246,12 @@ function physiology_applications(;
         ModelSpec(
             conductance_model;
             name=:stomatal_conductance,
-            on=Many(scale=:Internode, kind=:leaf),
+            on=Many(scale=:Leaf),
         ),
         ModelSpec(
             LeafCarbonGain();
             name=:leaf_carbon_gain,
-            on=Many(scale=:Internode, kind=:leaf),
+            on=Many(scale=:Leaf),
             inputs=(
                 :A => One(
                     within=Self(),
@@ -273,8 +267,7 @@ function physiology_applications(;
             on=Many(scale=:Plant),
             inputs=(
                 :leaf_carbon_g => Many(
-                    scale=:Internode,
-                    kind=:leaf,
+                    scale=:Leaf,
                     within=Subtree(),
                     application=:leaf_carbon_gain,
                     var=:carbon_gain_g,
@@ -284,34 +277,63 @@ function physiology_applications(;
     )
 end
 
+function distributed_light_application(light)
+    kernel = ArchimedLightModel(
+        light.simulation;
+        output_schema=:coupling,
+        output_group=:organs,
+        source_roots=light.source_roots,
+        par_energy_to_photon=PAR_WATT_TO_MICROMOL,
+    )
+    application = ModelSpec(
+        kernel;
+        name=:archimed_light,
+        on=One(scale=:Scene),
+        outputs_to=(
+            organs=OutputTo(
+                Many(scale=:Leaf, within=SceneScope());
+                vars=archimed_light_outputs(:coupling),
+                coverage=:exact,
+            ),
+        ),
+    )
+    return (; kernel, application)
+end
+
 function run_physiology_stage!(
     snapshot,
     light;
     applications=physiology_applications(),
 )
-    atmosphere = initialize_leaf_physiology!(snapshot, light)
+    atmosphere = tutorial_atmosphere()
+    initialize_leaf_physiology!(snapshot, atmosphere)
+    distributed_light = distributed_light_application(light)
     model = build_model(
         snapshot.result.topology;
         development_increment=0.0,
-        applications,
+        applications=(applications..., distributed_light.application),
         environment=atmosphere,
     )
     simulation = PlantSimEngine.run!(model; steps=1, outputs=:all)
-    return (; model, simulation)
+    return (;
+        model,
+        simulation,
+        light_kernel=distributed_light.kernel,
+    )
 end
 
 function leaf_results(model)
     rows = [
         (
-            source_topology_id=MultiScaleTreeGraph.node_id(leaf.status.node),
-            leaf_area_m2=Float64(leaf.status.leaf_area_m2),
+            organ_id=MultiScaleTreeGraph.node_id(leaf.status.node),
+            radiative_mesh_area=Float64(leaf.status.radiative_mesh_area),
             aPPFD=Float64(leaf.status.aPPFD),
             A=Float64(leaf.status.A),
             carbon_gain_g=Float64(leaf.status.carbon_gain_g),
-        ) for leaf in model_objects(model; scale=:Internode, kind=:leaf)
-        if leaf.status.leaf_area_m2 > 0
+        ) for leaf in model_objects(model; scale=:Leaf)
+        if leaf.status.radiative_mesh_area > 0
     ]
-    sort!(rows; by=row -> row.source_topology_id)
+    sort!(rows; by=row -> row.organ_id)
 end
 
 function plant_result(model)
@@ -339,13 +361,13 @@ function run_example(;
     applications=physiology_applications(),
 )
     snapshot = grow_coffee(horizon; seed)
-    light = run_light_stage(snapshot)
+    light = prepare_light_stage(snapshot)
     physiology = run_physiology_stage!(snapshot, light; applications)
     leaves = leaf_results(physiology.model)
     plant = plant_result(physiology.model)
 
     isempty(leaves) && error("the selected coffee horizon produced no geometric leaves")
-    all(row -> row.leaf_area_m2 > 0 && row.aPPFD >= 0, leaves) ||
+    all(row -> row.radiative_mesh_area > 0 && row.aPPFD >= 0, leaves) ||
         error("invalid leaf light or area values")
     isapprox(
         plant.assimilated_carbon_g,

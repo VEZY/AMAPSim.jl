@@ -58,9 +58,19 @@ the snapshots remain labelled by AMAPSim horizon.
 | ![Wood architecture at horizon 1](coffee-assets/coffee-horizon-1.svg) | ![Partially expanded foliage at horizon 2](coffee-assets/coffee-horizon-2.svg) | ![Final foliage at horizon 3](coffee-assets/coffee-horizon-3.svg) |
 | 8 trunk metamers | 16 trunk metamers | 24 trunk metamers, 30 primary axes, 16 of 23 initiated secondary axes developed, 643 active leaves |
 
-The topology is generated dynamically at every stage. Leaves are not added as
-decoration after growth: each one descends from an immediate nature-2 lateral
-production and keeps its bearer, rank, whorl slot, birth time, and PA.
+The topology is generated dynamically at every stage. The raw FPA reader keeps
+the compatible `:Internode` product for every lateral program; the coffee
+profile explicitly changes only the validated third program to
+`organ_symbol=:Leaf`. When that program realizes a developmental test, the
+ordinary apical event creates its `Phytomer` and `Leaf` product through
+PlantSimEngine in the same transaction. A pending test creates neither. The
+Leaf stays below the phytomere on its owning PA4 program axis and carries its
+woody-bearer, rank, whorl, birth-time, and physiological-age provenance
+directly from the original event and lifecycle transaction. As the phytomere's
+single product, it has MTG `index == 1` and `OrganIndex=1`. Its separately
+copied `WhorlSlot` is `1` or `2`: it identifies the opposite lateral site that
+produced the PA4 program axis, not a second product position inside the
+phytomere.
 
 ## Read the plant
 
@@ -71,7 +81,7 @@ The example uses four developmental categories:
 | Orthotropic trunk | primary PA1 axis | upright, monopodial, 24 developed metamers |
 | Plagiotropic primary branch | sylleptic nature-0 PA2 axis | born with its supporting trunk metamer; basal axes complete more shared three-metamer growth units |
 | Plagiotropic secondary branch | proleptic nature-0 PA3 axis | emitted from lignified primary growth units, then delayed by AMAPSim's sampled negative-binomial dormancy |
-| Leaf | immediate nature-2 PA4 axis | one realized organ, never branches, opposite pair phase retained on PA1-PA3 bearers |
+| Leaf | native scale-8 `Leaf` emitted below the realized `Phytomer` of a profile-3 PA4 program axis | one Leaf per realized declared product, never a conversion based only on nature 2; opposite pair phase and woody-bearer provenance retained |
 
 Successive branch and leaf pairs rotate by `90°`. Complete leaf pairs retain
 exact opposition, while each complete primary pair receives one shared
@@ -97,7 +107,7 @@ ensemble rather than selecting a visually convenient seed. The measured
 primary positional polynomial is a validation target, not a branch-length
 generator.
 
-Woody diameter is not constant. AMAPSim accumulates the historical leaf area
+Woody diameter is not constant. AMAPSim accumulates native leaf area
 supported beyond each PA1–PA3 internode and applies an irreversible pipe-model
 allometry before PlantGeom reconstruction. At horizon 3 the canonical trunk
 has a `2.23 cm` basal diameter (`3.90 cm²` basal area); at horizon 5 it reaches

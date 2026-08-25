@@ -11,7 +11,8 @@ and its machine-readable evidence ledger is
 
 This is the first implementation step in the [coffee tutorial
 path](49-coffee-tutorial.md): each retained observation is assigned to an
-AMAPSim entity, event, parameter, distribution, or explicit adapter rule.
+AMAPSim entity, event, parameter, distribution, developmental-program
+declaration, or explicit import mapping.
 
 ![Observation to AMAPSim geometry workflow](coffee-assets/coffee-observation-to-geometry.svg)
 
@@ -39,7 +40,8 @@ The example retains six observations:
 - opposite pairs of immediate plagiotropic primary branches;
 - a `90°` sequence between successive pairs;
 - sparse proleptic secondary branches on lignified primary metamers;
-- simple opposite leaves represented as one-organ immediate axes; and
+- simple opposite leaves justified by one-organ immediate productions and
+  emitted as native `Leaf` nodes by their ordinary developmental events; and
 - an ontogenetic primary-branch gradient: older basal axes have completed more
   growth units than younger apical axes.
 
@@ -87,17 +89,27 @@ treated as a universal coffee constant.
 | post-insertion upturn | total angle sampled by PA, then distributed along the axis | PA2 around `7°`; PA3 around `1.5°` | specimen-informed proxy |
 | proleptic secondary axes | delayed nature-0 lateral on PA2 | PA3, probability `0.13`, positions 2–3 per completed unit | observed pathway + tuned frequency |
 | secondary dormancy | PA3 initial test-dormancy law | `NegativeBinomial(2, 0.65)` | observed family + tuned parameters |
-| simple leaf organ | nature-2 lateral path | PA4, one test | implementation-derived |
+| simple leaf organ | explicit product symbol on the validated third lateral program | raw FPA default `:Internode`; effective coffee mapping `organ_symbol=:Leaf` | implementation-derived mapping backed by the reviewed profile |
 | opposite foliage | leaf count and phase | 2 slots, `180°` | observed + derived |
 | incomplete foliage | leaf realization probability | `0.98` | authored |
-| leaf longevity | sampled PA4 lifespan and explicit state | `Truncated(Normal(3.7, 0.45), 3.05, 5.0)` horizons | observed persistence + authored time mapping |
+| leaf longevity | explicit Leaf-lifespan trait and state | `Truncated(Normal(3.7, 0.45), 3.05, 5.0)` horizons | observed persistence + authored time mapping |
 | woody radial growth | distal historical leaf-area demand | `A=A0+2.40004 L^0.82505` | derived two-point allometry |
 
 ![Principal finite targets by physiological age](coffee-assets/coffee-parameter-curves.svg)
 
-PA4's configured `13 cm` is the complete one-organ leaf length: a `12 cm`
-blade plus a `1 cm` petiole region inside the shared mesh. PA4's configured
-width is interpreted as blade width rather than woody diameter.
+The third program retains its raw nature-2 and PA4 fields as import and
+developmental provenance. Before simulation, `coffee_parameters` maps only its
+declared product symbol to `:Leaf`; the source hash and all timing, probability,
+growth, and topology parameters remain unchanged. Its configured `13 cm` is
+interpreted as the native Leaf's complete length: a `12 cm` blade plus a `1 cm`
+petiole region inside the shared mesh. Its configured width becomes blade width
+rather than woody diameter. The realized Leaf owns those dimensions and its
+lifecycle state directly.
+
+`organ_symbol` declares botanical identity only. It does not choose the leaf
+prototype, lifespan, physiology, pair arrangement, number of products, or any
+geometry law. Those remain explicit and independently replaceable parts of the
+coffee example.
 
 ## Evidence classes
 
@@ -234,7 +246,10 @@ snapshot = grow_coffee(
 )
 ```
 
-`AttributeDistribution` draws one value per leaf axis.
+`AttributeDistribution` preserves the historical draw order by drawing once
+per validated foliar-program axis. The example projects the realized traits to
+the corresponding Leaf, which already exists as the event's native product,
+without drawing again or changing topology.
 `GroupedAttributeDistribution` draws one value per bearer-metamer group and
 can transform it into several correlated attributes. The coffee pair rule uses
 that one draw to preserve the pair centre and return both realized azimuths.
@@ -251,10 +266,11 @@ delayed type-1 branching remains active for proleptic PA3 axes. These are not
 hidden defaults: the sidecar lists the neutral families and why they are
 outside the short vegetative lesson.
 
-Here “mortality” means woody-axis mortality. PA4 leaf lifespan is active:
-AMAPSim samples it at realization, updates `OrganState` from birth time and
-lifespan, retains abscised leaves in the MTG, and excludes them from the
-default geometry view.
+Here “mortality” means woody-axis mortality. The foliar program's independent
+Leaf-lifespan rule is active: AMAPSim samples it for the realized product,
+updates `OrganState` from birth time and lifespan, retains abscised Leaves in
+the MTG, and excludes them from the default geometry view. The `:Leaf` symbol
+does not activate that lifecycle rule implicitly.
 
 The example still omits tertiary plagiotropic branching, flowers, berries,
 pruning, resource limitation, and yield. Adding any of them should be a new
@@ -281,9 +297,9 @@ then update the copied provenance ledger with the reason for each change.
 | PA2 growth-unit rhythm or limit | number of completed units and crown taper | invariant three-metamers-per-unit and internode-length laws |
 | PA2 internode length | length contributed by each metamer | published range or explicit authored status |
 | PA3 delayed probability, rhythm, or dormancy law | secondary-axis count, activation time, and metamer total | proleptic pathway, PA2 bearer identity, and developed-versus-initiated counts |
-| PA4 length and width distributions | leaf size and total area | AMAPSim attribute realization and shared reference-mesh identity |
-| PA4 pitch and roll distributions | drooping or erect foliage and blade torsion | stored AMAPSim draws, dorsiventral upper surface, and leaf-elevation validation |
-| PA4 lifespan distribution | empty old wood and foliage concentrated toward active tips | birth time, explicit abscised state, and no random sampling in PlantGeom |
+| foliar-program length and width distributions (imported from PA4 fields) | leaf size and total area | AMAPSim attribute realization, direct Leaf ownership, and shared reference-mesh identity |
+| foliar-program pitch and roll distributions | drooping or erect foliage and blade torsion | stored AMAPSim draws, dorsiventral upper surface, and leaf-elevation validation |
+| explicit Leaf lifespan distribution | empty old wood and foliage concentrated toward active tips | birth time, explicit abscised state, and no lifecycle inference or random sampling in PlantGeom |
 | pipe-model coefficient or exponent | trunk and branch diameter for a given supported leaf area | units, irreversibility, primary diameter, and basal-area validation |
 
 Changing these values changes the realized plant while leaving the same

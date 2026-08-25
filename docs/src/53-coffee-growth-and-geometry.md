@@ -2,7 +2,8 @@
 
 The example keeps three responsibilities separate: AMAPSim generates events,
 topology, sampled traits, and radial allometry; PlantGeom reconstructs organ
-geometry; and the example adapter interprets leaf dimensions and blade roll.
+geometry; and an example-owned geometry helper interprets the dimensions and
+blade roll already stored on each native Leaf.
 Biological acceptance targets and the evidence-based realism audit are maintained in the
 [coffee architecture review](50-coffee-architecture-review.md).
 This is the final implementation step in the [coffee tutorial
@@ -66,12 +67,13 @@ remain open. Horizon 9 reaches 72 trunk metamers and increases the primary and
 secondary metamer totals again, so horizon 8 is no longer an artificial
 plateau.
 
-Leaf lifespan remains active during that continuation. At horizon 8, `10,949`
-leaf axes have been realized, `9,130` remain active, and `1,819` are abscised.
-Expired axes stay in the MTG provenance but are omitted from geometry. These
-large later totals are not asserted to describe an adult coffee plant; they
-show that biological stopping rules still need calibration separately from
-the operational growth bounds.
+Leaf lifespan remains active during that continuation. The executable audit
+reports foliar-program axes, pending developmental tests, native Leaves, and
+active or abscised Leaves separately. Expired Leaves stay in the MTG provenance
+but are omitted from geometry; an unrealized test has neither a phytomere nor a
+product node. The large later totals are not asserted to describe an adult
+coffee plant: they show that biological stopping rules still need calibration
+separately from the operational growth bounds.
 
 Secondary axes are created only through delayed type-1 branching after a
 primary growth unit completes. Each PA3 bud then samples an additional
@@ -85,19 +87,27 @@ therefore proleptic PA3 axes, not decorative twigs attached after simulation.
 
 The path for a leaf is:
 
-1. the third lateral production exposes two immediate nature-2 sites on PA1,
-   PA2, and PA3 metamers;
-2. AMAPSim records bearer ID, bearer rank, whorl slot, phase, PA, and birth time;
-3. the one-organ nature-2 axis realizes one source `:Internode`;
-4. the geometry view classifies that source organ as `:Leaf` and selects
-   `GeometryPrototype=:Leaf`;
-5. PlantGeom applies the organ's translation, rotation, length, width, and
-   thickness to a normalized reference mesh; and
-6. the resulting geometry is copied back to the same source node with
-   `OrganKind=:leaf` for tables and export.
+1. the FPA reader preserves `:Internode` as the compatibility default and raw
+   nature 2 as source data;
+2. the coffee profile explicitly maps only lateral production 3 to
+   `organ_symbol=:Leaf` before simulation;
+3. that program exposes two immediate sites on PA1, PA2, and PA3 metamers, and
+   AMAPSim records the woody bearer, rank, whorl slot, phase, PA, and birth time
+   on each child program axis;
+4. when the child's developmental test succeeds, its ordinary apical event
+   creates a `Phytomer` and one scale-8 `Leaf` product in the same PlantSimEngine
+   transaction; a pending test creates neither;
+5. the product copies the program and woody-bearer provenance needed for
+   insertion and reconstruction, and owns its dimensions, lifecycle state, and
+   geometry directly; and
+6. PlantGeom applies translation, rotation, length, width, and thickness to a
+   normalized reference mesh owned by that Leaf.
 
-The source topology remains authoritative. The temporary geometry view does
-not invent leaves or re-parent organs.
+The botanical source topology remains authoritative. Geometry reconstruction
+does not create or reparent organs, and downstream selectors use `scale=:Leaf`
+without knowing the historical nature code. The owning PA4 axis is ordinary
+developmental machinery, not a second botanical Leaf or an auxiliary
+geometry-owner contract.
 
 ## Why one mesh is enough
 
@@ -121,8 +131,8 @@ The example declares ordinary Distributions.jl objects for mature leaf length
 and width, curvature depth, pitch, roll, structural-axis insertion, and
 post-insertion upturn. AMAPSim derives named random substreams from the plant
 seed, samples one value per target axis, and persists the realizations as MTG
-attributes. PlantGeom and the example's geometry adapters only consume those
-stored values; neither draws random numbers.
+attributes. PlantGeom and the example's geometry helpers only consume those
+stored values; neither draws random numbers or decides botanical identity.
 
 ```julia
 using Distributions: Normal, Uniform, truncated
@@ -181,7 +191,8 @@ Leaf lifespan is another ordinary `AttributeDistribution`. After realization,
 `update_organ_states!` compares `BirthTime + Lifespan` with the requested
 horizon. Active leaves receive geometry; abscised leaves keep their complete
 MTG provenance but their stale geometry is cleared. Neither PlantGeom nor the
-coffee adapter samples these quantities or decides whether a leaf is alive.
+coffee geometry helper samples these quantities or decides whether a leaf is
+alive. The lifecycle rule is explicit and is not implied by `organ_symbol`.
 
 Both generic APIs live in AMAPSim. Another species can substitute any
 compatible `Distributions.jl` law and another grouping key without rewriting a
@@ -209,10 +220,11 @@ snapshot = grow_coffee(; axis_posture_distributions=posture)
 ```
 
 AMAPSim stores the initial angle and one total upward-reorientation angle on
-each PA2 and PA3 axis. The adapter leaves the insertion internode unchanged,
-distributes the total over the remaining internodes, and asks PlantGeom to
-rebuild from the persisted insertion frames. This is deliberately described
-as a tropic-upturn proxy: no light field or biomechanical load is evaluated.
+each PA2 and PA3 axis. The posture helper leaves the insertion internode
+unchanged, distributes the total over the remaining internodes, and asks
+PlantGeom to rebuild from the persisted insertion frames. This is deliberately
+described as a tropic-upturn proxy: no light field or biomechanical load is
+evaluated.
 
 Each attribute receives its own derived substream. Adding a new distribution
 therefore leaves already-declared trait realizations unchanged and cannot
@@ -240,8 +252,8 @@ explicit botanical RNG. The coffee FPA applies the negative-binomial row only
 to PA3; PA1, PA2, and PA4 retain zero initial dormancy.
 
 After AMAPSim fixes a leaf's initial midrib and stores its pitch and roll
-offsets, the example adapter constructs a dorsiventral frame from world `+Z`
-and applies those stored offsets. It does not sample. Translation, paired
+offsets, the example geometry helper constructs a dorsiventral frame from world
+`+Z` and applies those stored offsets. It does not sample. Translation, paired
 identity, and scale are unchanged. This localized visual rule keeps
 plagiotropic foliage readable without pretending that the example contains a
 calibrated coffee leaf expansion or torsion model.
@@ -378,7 +390,8 @@ The example and package tests check:
 - `90°` rotation between successive primary branch pairs;
 - PA2 and PA3 insertion and post-insertion upturn within the envelopes measured
   from the shipped PlantGeom specimen;
-- one non-branching organ on each nature-2 leaf axis;
+- one native `Leaf` emitted by each realized profile-3 developmental event,
+  none for a pending test, and no conversion of unrelated nature-2 programs;
 - finite positive wood and leaf geometry;
 - irreversible pipe-model radial growth, stored primary diameter and supported
   demand, monotone base-to-tip taper, and S3 basal area within the thesis
@@ -389,7 +402,9 @@ The example and package tests check:
 - a slightly negative median leaf elevation produced by stored AMAPSim pitch
   draws;
 - configured leaf-size bounds and positive mesh area; and
-- idempotent geometry rebuilding after the example adapter is reapplied;
+- exactly one direct Leaf product and PlantSimEngine object per realized
+  foliar-program phytomere, plus idempotent geometry rebuilding without later
+  organ creation;
 - explicit active/abscised leaf state with provenance retained and inactive
   geometry omitted; and
 - direct extraction of counts, dimensions, area, and bounding dimensions from

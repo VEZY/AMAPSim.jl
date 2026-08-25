@@ -29,6 +29,33 @@ AMAPSimBenchmarks.main([
 ])
 ```
 
+The Task 13 coffee-Leaf cases are deliberately opt-in so their horizon-3
+fixtures do not expand the ordinary benchmark smoke. In the Kaimon-controlled
+`benchmark/` session, enable them before reading the configuration:
+
+```julia
+ENV["AMAPSIM_BENCHMARK_COFFEE_LEAF"] = "true"
+include("benchmarks.jl")
+AMAPSimBenchmarks.main()
+```
+
+This adds four named workloads:
+
+- `coffee_leaf/topology_growth` grows the deterministic horizon-3 topology while
+  the declared foliar program emits native Leaves through ordinary development;
+- `coffee_leaf/finalization` applies deterministic coffee traits, dimensions,
+  lifecycle state, and secondary growth to those existing Leaves;
+- `coffee_leaf/geometry_construction` reconstructs the complete coffee geometry
+  with native Leaves as geometry owners; and
+- `coffee_leaf/lifecycle_continuation` advances a fresh horizon-1 simulation to
+  horizon 3 through the ordinary PlantSimEngine lifecycle.
+
+The flag is `false` by default, including in the reusable CI smoke. The coffee
+report records its horizon, seed, validated raw/effective organ-symbol mapping,
+program-axis counts, native-Leaf/PSE identity, geometry-owner counts, lifecycle
+deltas, and binding state so a faster but different workload cannot pass as a
+performance improvement.
+
 The following environment variables control the run:
 
 | Variable | Default | Meaning |
@@ -38,6 +65,7 @@ The following environment variables control the run:
 | `AMAPSIM_BENCHMARK_QUEUE_EVENTS` | `1000` | Events scheduled and drained in the queue case |
 | `AMAPSIM_BENCHMARK_SECONDS` | `1.0` | Maximum sampling time per benchmark |
 | `AMAPSIM_BENCHMARK_SAMPLES` | `3` | Maximum samples per benchmark |
+| `AMAPSIM_BENCHMARK_COFFEE_LEAF` | `false` | Enable the four deterministic Task 13 coffee-Leaf workloads |
 | `AMAPSIM_BENCHMARK_OUTPUT` | unset | Optional TOML destination; otherwise print to standard output |
 
 The schema-1 TOML report records Julia, platform, thread, package,
@@ -112,3 +140,22 @@ diagnostics, but such a result is not release evidence.
 Do not approve a threshold until repeated baselines justify it, and never
 optimize by changing event ordering, random draws, topology, or retained
 outputs.
+
+## Accepted Task 13 v3 diagnostic boundary
+
+The Task 13 review accepts candidate v3 based on the comparable local A/v3
+measurements. Relative to candidate A, geometry construction used 653 more
+allocations (`+0.034%`) and `3.67%` more allocated bytes, while finalization's
+median runtime was `6.27%` higher. These bounded microbenchmark differences are
+accepted compromises.
+
+Across the complete pipeline, v3 was approximately `18.15%` faster, performed
+1,029,759 fewer allocations (about 1.03 million), and allocated `0.12%` more
+bytes than A. This complete-pipeline signal takes precedence over forcing
+microbenchmark parity. No production change is required solely to remove the
+accepted microbenchmark differences.
+
+These figures are directional single-machine diagnostics, not replicated
+statistical estimates or causal evidence. They are not general regression
+thresholds. Reopen Task 13 performance only if evidence reveals a leak or a
+material complete-pipeline regression.

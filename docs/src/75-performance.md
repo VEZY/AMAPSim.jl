@@ -24,6 +24,58 @@ The benchmark project shares the root workspace manifest. Its local source
 paths are consequently resolved from the package root, and the setup command
 refreshes those pins after a sibling checkout changes.
 
+## Native coffee-Leaf development
+
+The horizon-3 coffee workloads are opt-in so the default benchmark and reusable
+CI smoke remain bounded. Start or connect the Julia process through Kaimon with
+the `benchmark/` project active, then enable the cases before constructing the
+benchmark configuration:
+
+```julia
+using AMAPSim
+ENV["AMAPSIM_BENCHMARK_COFFEE_LEAF"] = "true"
+include(joinpath(pkgdir(AMAPSim), "benchmark", "benchmarks.jl"))
+AMAPSimBenchmarks.main()
+```
+
+`AMAPSIM_BENCHMARK_COFFEE_LEAF` defaults to `false`. When enabled, it adds four
+separate measurements:
+
+- `coffee_leaf/topology_growth` for deterministic topology generation;
+- `coffee_leaf/finalization` for deterministic traits, dimensions, lifecycle
+  state, and secondary growth on the Leaves already emitted by development;
+- `coffee_leaf/geometry_construction` for the complete coffee reconstruction
+  with Leaf-owned geometry; and
+- `coffee_leaf/lifecycle_continuation` for advancing a fresh horizon-1
+  simulation to horizon 3 through the ordinary PlantSimEngine lifecycle.
+
+Their deterministic metadata records the coffee horizon, seed, validated
+raw-to-effective organ-symbol mapping, developmental-program axis counts,
+native-Leaf/PlantSimEngine identity, geometry-owner counts, lifecycle deltas,
+and binding state. The topology case measures the ordinary event in which the
+validated foliar program emits a `Leaf`; subsequent cases consume that already
+registered canonical node.
+
+Compare timings and allocations only on the same machine, Julia version,
+thread count, dependency graph, and normalized botanical workload.
+
+!!! note "Accepted Task 13 v3 boundary"
+    The reviewed local A/v3 comparison accepts candidate v3. Relative to A,
+    geometry construction used 653 more allocations (`+0.034%`) and `3.67%`
+    more allocated bytes, while finalization's median runtime was `6.27%`
+    higher. These bounded microbenchmark differences are accepted compromises.
+
+    Across the complete pipeline, v3 was approximately `18.15%` faster,
+    performed 1,029,759 fewer allocations (about 1.03 million), and allocated
+    `0.12%` more bytes than A. The complete-pipeline signal takes precedence;
+    no production change is required solely to force microbenchmark parity.
+
+    These single-machine results are directional diagnostics, not replicated
+    statistical estimates or causal evidence. They do not by themselves
+    establish release readiness or a general regression threshold. Reopen
+    Task 13 performance only if evidence reveals a leak or a material
+    complete-pipeline regression.
+
 Supplying one or more version-2 `.fpa` files adds separate measurements for
 parameter parsing, parameter-aware model construction, a single-plant run, a
 coordinated multi-plant run, geometry reconstruction, and snapshot and summary

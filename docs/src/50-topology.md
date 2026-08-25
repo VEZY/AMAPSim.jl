@@ -10,17 +10,25 @@ schema keeps the botanical hierarchy explicit:
 
 ```text
 Scene / Plant / Axis / [AnnualShoot / GrowthUnit / GrowthCycle / Zone] / Phytomer
-                                                                      / Internode
+                                                                      / Product (:Internode, :Leaf, ...)
                                                                       / Bud
 ```
 
 [`AMAPSIM_MTG_SCALES`](@ref AMAPSim.AMAPSIM_MTG_SCALES) assigns
 numerical scales zero through eight to these levels. `Phytomer` occupies scale
-seven and its organs scale eight. Symbols remain the semantic selector used by
-AMAPSim and PlantSimEngine. All axes stay at the axis scale; a lateral axis is
-a direct child of its physical bearer `Phytomer` and records stable IDs for the
-phytomere, bearer axis, and bearer internode rather than changing its numerical
-scale. `AnnualShoot`, `GrowthUnit`, `GrowthCycle`, and `Zone` are optional
+seven and its product organs scale eight. The active developmental program's
+`organ_symbol` selects the product-node symbol, with `:Internode` as the
+compatibility default; it does not select any organ-specific model. Symbols
+remain the semantic selector used by AMAPSim and PlantSimEngine. Every realized
+`Phytomer` contains exactly one direct botanical product: that node has MTG
+`index == 1` and the attribute `OrganIndex=1`. This product position is
+independent of lateral arrangement. When present, `WhorlSlot` records which
+lateral site produced the owning developmental axis and may be copied to its
+product as provenance; it does not replace or modify `OrganIndex`. All axes stay
+at the axis scale; a lateral axis is a direct child of its physical bearer
+`Phytomer` and records stable IDs for the phytomere, bearer axis, and bearer
+internode rather than changing its numerical scale. `AnnualShoot`, `GrowthUnit`,
+`GrowthCycle`, and `Zone` are optional
 containers: an imported canonical phytomere may skip levels that have no
 botanical meaning for that species while retaining its stable symbol and
 scale.

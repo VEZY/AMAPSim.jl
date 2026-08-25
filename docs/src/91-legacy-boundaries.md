@@ -103,9 +103,10 @@ realized, failed, or cycle-tail developmental attempt. Renaming every such node
 would make failed numerical attempts look like botanical units.
 
 During a live schema-v0.2 simulation, these attempts are recorded in a typed
-plant-private ledger, and a `Phytomer` is created only when an internode is
-realized. Failed and cycle-tail tests create no public node and do not move the
-apical bud.
+plant-private ledger, and a `Phytomer` is created only when a declared
+botanical product is realized. The active program's `organ_symbol` selects that
+product-node symbol; failed and cycle-tail tests create no public node and do
+not move the apical bud.
 `Legacy*TestIndex` attributes on realized phytomeres and `LegacyTestCount` on
 their scopes preserve the numerical ranks, while `Phytomer*Index` and
 `PhytomerCount` remain contiguous botanical measures. A v0.1 native MTG is
@@ -139,19 +140,31 @@ package and its tests do not require that tree to exist.
 
 The coffee example is an explicitly narrower profile. Its third FPA lateral
 production selects nature 2 for bearers PA1–PA3, routes the child to PA4, and
-sets PA4 to at most one test per growth unit. At stage 1 with seed 2026, 6 of
-20 nature-2 axes are pending, 14 own one source internode, and none has a child
-axis. Raising both PA4 test-count limits to three, deliberately outside that
-validated profile, instead gives 2 axes with zero, 4 with two, and 14 with
-three source internodes. In the declared coffee profile, one validated realized
-production may be normalized to one `Leaf`; this is an importer rule, not a
-global interpretation of `Nature == 2`.
+sets PA4 to at most one test per growth unit. When the raw file is exercised
+without a species mapping, every program retains the compatible `:Internode`
+product: at stage 1 with seed 2026, 6 of 20 nature-2 axes are pending, 14 own one
+source internode, and none has a child axis. Raising both PA4 test-count limits
+to three, deliberately outside that profile, instead gives 2 axes with zero, 4
+with two, and 14 with three source internodes. These compatibility results show
+why nature alone cannot define botanical identity.
+
+Before the documented coffee simulation, the example maps only this validated
+third program to `organ_symbol=:Leaf` while preserving the raw source and its
+hash. The symbol travels with the child developmental state. When its test is
+realized, the ordinary apical event creates a `Phytomer` and one native `Leaf`
+below it through the same PlantSimEngine transaction used by compatible
+Internode products. The nature-2 PA4 axis remains scheduling and import
+provenance; it contains no substitute Internode and defines no auxiliary
+geometry-owner contract. A pending test creates neither phytomere nor Leaf.
+This is an explicit species/example mapping, not a global interpretation of
+`Nature == 2`.
 
 Therefore:
 
 - a failed or cycle-tail developmental test must not become a `Phytomer`;
-- an unknown nature-2 production must remain unclassified until an importer or
-  species profile supplies evidence;
+- an unknown nature-2 production must retain the compatible product and remain
+  botanically unclassified until an importer or species profile supplies
+  evidence;
 - no converter may create one leaf per historical internode merely from the
   numeric nature; and
 - any topology migration must retain event-to-object identity, bearer

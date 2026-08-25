@@ -64,14 +64,21 @@ silently normalized.
 
 [`initialize_cycle`](@ref) selects the dedicated first-cycle, second-cycle, or
 later-cycle parameter family. It samples whether the cycle has a neoformed
-zone, then samples its preformed test and internode counts. For cycles after
-the first, tests already completed in the growth unit reduce the available
-count.
+zone, then samples its preformed test and realized-product counts. These counts
+retain their historical internode interpretation for compatible programs. For
+cycles after the first, tests already completed in the growth unit reduce the
+available count.
 
 The returned [`CycleInitialization`](@ref) is a pure description. A later
 event handler uses it to create zones, private developmental records, and
 realized phytomeres. Keeping the sampling step independent makes its random
 draw order and parameter routing directly testable.
+
+`CycleInitialization.preformed_internode_count` and
+`NeoformedTestResult.realized_internode` are compatibility spellings inherited
+from the historical kernel. In the native event layer they count or report a
+realized product; the active program's `organ_symbol`, not either field name,
+defines that product's botanical identity.
 
 The C++ reference has a counterintuitive preformation cap: in some over-limit
 cases, it replaces the distribution shift with the entire available count. The
@@ -83,8 +90,10 @@ order. On entry, a nested shifted count may end the cycle without creating a
 developmental attempt. A successful entry then realizes the current test as a
 canonical phytomere and independently resamples the stopping count. Every
 later test resamples that stopping count again. [`NeoformedTestResult`](@ref)
-makes the no-test, unrealized-test, and realized-internode outcomes explicit
-for the graph-mutating event layer.
+makes the no-test, unrealized-test, and realized-product outcomes explicit for
+the graph-mutating event layer. The event uses the active program's
+`organ_symbol` when it creates that product; the sampling kernel does not infer
+identity from a legacy nature code.
 
 ## Shifted counts and vigor
 

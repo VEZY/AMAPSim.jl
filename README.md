@@ -103,8 +103,16 @@ write_run_manifest(
 
 Parameterized initialization retains the historical truncated-node values on
 an internal runtime scaffold. Because the legacy seed itself contains no
-developed internode, reconstruction, `geometry_table`, geometry manifests, and
-OPF meshes start with the first internode created by development.
+developed geometric organ, reconstruction, `geometry_table`, geometry
+manifests, and OPF meshes start with the first geometric Internode or Leaf
+created by development. Each developmental program declares the botanical
+symbol of its realized product through `organ_symbol`; existing and unresolved
+legacy programs retain the compatible `:Internode` default. The ordinary
+developmental event creates that product below its realized `Phytomer` and
+registers it with PlantSimEngine in the same transaction. A `Leaf` therefore
+owns its node, state, provenance, and reconstructed mesh directly. The symbol
+declares identity only: geometry, lifecycle, physiology, arrangement, and
+multiplicity still require their own explicit configuration.
 
 This parameter-aware reconstruction applies the supported insertion and
 mechanical-bending laws and persists their realized attributes for a later

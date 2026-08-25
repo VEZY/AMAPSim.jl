@@ -22,7 +22,7 @@ against the current AMAPSim.jl implementation.*
 | Growth unit | A `GrowthUnit` node created at a new flush | One unit may contain one or more growth cycles |
 | Preformed / neoformed parts | `Zone` nodes whose `ZoneKind` records `preformed` or `neoformed` | The distinction is created from parameterized developmental tests |
 | Potential metamer position | A private typed developmental-site record | Failed and cycle-tail tests remain auditable without masquerading as botanical MTG nodes |
-| Realized repeated unit | A `Phytomer` containing its `Internode`; the newest also bears the stable apical `Bud` | Canonical phytomere rank is contiguous; separate `Legacy*TestIndex` attributes retain the numerical developmental rank |
+| Realized repeated unit | A `Phytomer` containing one product node whose symbol is declared by the active developmental program; the newest also bears the stable apical `Bud` | Existing and unresolved programs default to `:Internode`; canonical phytomere rank is contiguous and separate `Legacy*TestIndex` attributes retain the numerical developmental rank |
 | Lateral branch | A new `Axis` attached directly to its bearer `Phytomer` | Stable bearer-phytomere, bearer-axis, and bearer-internode IDs preserve immediate, delayed, cycle-delayed, traumatic, and reiterative provenance |
 | Shape | Length, diameter, phyllotaxy, insertion, sympody, and bending attributes reconstructed by PlantGeom | Topology can be simulated, inspected, and written without constructing meshes |
 
@@ -33,7 +33,7 @@ AMAPSim stores architecture as a
 
 ```text
 Scene / Plant / Axis / [AnnualShoot / GrowthUnit / GrowthCycle / Zone] / Phytomer
-                                                                      / Internode
+                                                                      / Product (:Internode, :Leaf, ...)
                                                                       / Bud
 ```
 
@@ -80,9 +80,10 @@ When an apical event becomes due, the current implementation can:
 1. start a new growth unit or cycle when required;
 2. choose the preformed or neoformed zone;
 3. plan and record the next numerical developmental test;
-4. evaluate bud survival and whether an internode is realized;
-5. create a `Phytomer` only for a realized outcome, then assign length,
-   diameter, phyllotaxy, and insertion state to its internode;
+4. evaluate bud survival and whether a botanical product is realized;
+5. create a `Phytomer` only for a realized outcome, then create the declared
+   product through PlantSimEngine and assign its symbol-independent dimensions,
+   phyllotaxy, insertion state, and provenance;
 6. evaluate the appropriate immediate or delayed branching mechanisms;
 7. advance or end the cycle, growth unit, bud, or axis;
 8. schedule the next apical, dormancy, or pruning event.
@@ -134,20 +135,24 @@ This separation supports three distinct kinds of question:
 
 - **topological:** Which phytomere bears this axis? How many growth units were
   produced? Which potential sites failed?
-- **geometrical:** Where is each internode? What are its length, diameter, and
-  orientation?
+- **geometrical:** Where is each geometric product? What are its stored
+  dimensions and orientation?
 - **developmental:** Which bud event, physiological-age state, and stochastic
   draw produced the structure?
 
-## What is not yet a botanical output
+## Identity is not a biological model
 
-The current public development workflow materializes internodes, buds, axes,
-and their enclosing hierarchy. It does not yet grow explicit leaves, flowers,
-fruits, roots, cambial tissues, or cellular meristems. Some legacy plugins
-addressed functional or below-ground processes, but binary compatibility with
-those plugins is outside this package. See [Supported and deferred
-features](@ref supported-and-deferred) and [Legacy command-line and plugin
-boundaries](@ref legacy-boundaries) for the authoritative scope.
+The public development workflow can emit a declared product symbol such as
+`:Internode`, `:Leaf`, or `:Flower` through the same event and lifecycle
+transaction. `organ_symbol` declares botanical identity only. It does not
+choose geometry, lifecycle, physiology, arrangement, multiplicity, or a growth
+law, so a symbol is not evidence that those organ-specific processes have been
+implemented or calibrated. Roots, cambial tissues, and cellular meristems also
+remain outside the current aerial architecture. Some legacy plugins addressed
+functional or below-ground processes, but binary compatibility with those
+plugins is outside this package. See [Supported and deferred features](@ref
+supported-and-deferred) and [Legacy command-line and plugin boundaries](@ref
+legacy-boundaries) for the authoritative scope.
 
 ## Where to go next
 

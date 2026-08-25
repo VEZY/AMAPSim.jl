@@ -63,10 +63,13 @@ model = build_model(
 This path initializes the main bud's legacy vigor residence state, derives its
 growth-unit timing, and schedules the first `:apical_growth` event. Each due
 event creates hierarchy nodes through PlantSimEngine, records its numerical
-developmental attempt privately, and creates a `Phytomer` plus internode only
-for a realized outcome. The same stable bud is then reparented to that
-phytomere. The initial seed hierarchy remains the collar/truncation container;
-the first event creates the first simulated growth unit.
+developmental attempt privately, and creates a `Phytomer` plus one product only
+for a realized outcome. The product symbol comes from the active developmental
+program's `organ_symbol` and defaults compatibly to `:Internode`; it is created
+and registered through PlantSimEngine in the same event transaction. The same
+stable bud is then reparented to that phytomere. The initial seed hierarchy
+remains the collar/truncation container; the first event creates the first
+simulated growth unit.
 
 The current vertical slice supports deterministic and stochastic preformed and
 neoformed cycles. It advances tests, creates the second zone on successful

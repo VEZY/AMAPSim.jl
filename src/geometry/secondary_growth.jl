@@ -97,6 +97,94 @@ function _pipe_model_demand(
     return Float64(value) * demand_scale
 end
 
+function _pipe_model_axis_direct_product_demand(
+    axis,
+    demand_attribute::Symbol,
+    demand_scale::Float64,
+    include_inactive_demand::Bool,
+    traversal_stack,
+    direct_internodes,
+    direct_leaves,
+)
+    empty!(traversal_stack)
+    empty!(direct_internodes)
+    empty!(direct_leaves)
+    push!(traversal_stack, axis)
+    while !isempty(traversal_stack)
+        product = pop!(traversal_stack)
+        product_symbol = symbol(product)
+        if product !== axis && product_symbol == AMAPSIM_MTG_SYMBOLS.axis
+            continue
+        end
+        if product_symbol == AMAPSIM_MTG_SYMBOLS.internode &&
+           _pipe_model_owner_axis(product) === axis &&
+           get(
+               MultiScaleTreeGraph.node_attributes(product),
+               :RuntimeScaffold,
+               false,
+           ) !== true
+            push!(direct_internodes, product)
+        elseif product_symbol == AMAPSIM_MTG_SYMBOLS.leaf &&
+               _pipe_model_owner_axis(product) === axis
+            push!(direct_leaves, product)
+        end
+        product_children = MultiScaleTreeGraph.children(product)
+        @inbounds for index in lastindex(product_children):-1:firstindex(product_children)
+            child = product_children[index]
+            symbol(child) == AMAPSIM_MTG_SYMBOLS.axis && continue
+            push!(traversal_stack, child)
+        end
+    end
+
+    sort!(direct_internodes; by=node -> begin
+        position = _internode_axis_index_value(node)
+        position isa Integer ? (0, Int(position), node_id(node)) : (1, 0, node_id(node))
+    end)
+    demand = sum(direct_internodes; init=0.0) do internode
+        (!include_inactive_demand && !organ_is_active(internode)) && return 0.0
+        _pipe_model_demand(internode, demand_attribute, demand_scale)
+    end
+    leaf_demand = 0.0
+    for leaf in direct_leaves
+        phytomer = MultiScaleTreeGraph.parent(leaf)
+        (
+            phytomer !== nothing &&
+            symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer
+        ) || throw(ArgumentError(
+            "direct pipe-model Leaf $(node_id(leaf)) must be a child of a Phytomer",
+        ))
+        scale(leaf) == AMAPSIM_MTG_SCALES.organ || throw(ArgumentError(
+            "direct pipe-model Leaf $(node_id(leaf)) must be at organ scale",
+        ))
+        if include_inactive_demand || organ_is_active(leaf)
+            leaf_demand += _pipe_model_demand(
+                leaf,
+                demand_attribute,
+                demand_scale,
+            )
+        end
+    end
+    demand += leaf_demand
+    return demand
+end
+
+function _pipe_model_axis_direct_product_demand(
+    axis,
+    demand_attribute::Symbol,
+    demand_scale::Float64,
+    include_inactive_demand::Bool,
+)
+    return _pipe_model_axis_direct_product_demand(
+        axis,
+        demand_attribute,
+        demand_scale,
+        include_inactive_demand,
+        typeof(axis)[],
+        typeof(axis)[],
+        typeof(axis)[],
+    )
+end
+
 function _pipe_model_primary_diameter(node)
     attributes = MultiScaleTreeGraph.node_attributes(node)
     stored = get(attributes, _PIPE_PRIMARY_DIAMETER_ATTRIBUTE, nothing)
@@ -136,6 +224,9 @@ Apply secondary radial growth to realized woody internodes using the distal
 conductive demand that they support.
 
 `demand_attribute` names a non-negative organ attribute such as leaf area.
+Native `Leaf` products on non-woody developmental axes contribute at the woody
+bearer position declared by their owning axis. Compatible programs that still
+realize `Internode` products contribute the demand stored on those products.
 `demand_scale` converts its stored unit into the unit expected by the allometry.
 For each internode, AMAPSim accumulates demand from organs borne distally on the
 same axis and from all descendant axes, then computes
@@ -203,7 +294,6 @@ function apply_pipe_model!(
     isempty(woody_axis_ids) && throw(ArgumentError(
         "no axis belongs to woody_physiological_ages",
     ))
-
     internodes_by_axis = Dict{Int,Vector{Node}}()
     positions_by_axis = Dict{Int,Dict{Int,Int}}()
     position_nodes_by_axis = Dict{Int,Dict{Int,Node}}()
@@ -244,14 +334,22 @@ function apply_pipe_model!(
         push!(get!(child_axes, (bearer.axis_id, bearer.position), Int[]), axis_id)
     end
 
+    product_traversal_stack = typeof(scope)[]
+    direct_internodes = typeof(scope)[]
+    direct_leaves = typeof(scope)[]
     for axis in axes
         axis_id = node_id(axis)
         axis_id in woody_axis_ids && continue
         (!include_inactive_demand && !organ_is_active(axis)) && continue
-        demand = sum(_pipe_model_axis_internodes(axis); init=0.0) do internode
-            (!include_inactive_demand && !organ_is_active(internode)) && return 0.0
-            _pipe_model_demand(internode, demand_attribute, demand_scale)
-        end
+        demand = _pipe_model_axis_direct_product_demand(
+            axis,
+            demand_attribute,
+            demand_scale,
+            include_inactive_demand,
+            product_traversal_stack,
+            direct_internodes,
+            direct_leaves,
+        )
         iszero(demand) && continue
         bearer = _pipe_model_bearer(axis)
         bearer === nothing && throw(ArgumentError(

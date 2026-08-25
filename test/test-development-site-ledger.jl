@@ -38,6 +38,12 @@
     @test all(record -> record.axis_id == node_id(realized_topology.axis), realized_records)
     @test all(!isnothing(record.realized_object_id) for record in realized_records)
     @test all(isnothing(record.legacy_test_site_id) for record in realized_records)
+    @test getfield.(realized_plant.status.event_trace, :organ_id) ==
+          Int.(getfield.(realized_records, :realized_object_id))
+    @test getfield.(realized_plant.status.event_trace, :organ_symbol) ==
+          fill(:Internode, 2)
+    @test getfield.(realized_plant.status.event_trace, :internode_id) ==
+          getfield.(realized_plant.status.event_trace, :organ_id)
 
     realized_nodes = Dict(
         UInt64(node_id(node)) => node
@@ -103,6 +109,9 @@
     @test all(record -> record.event_id == first(tail_records).event_id, tail_records)
     @test all(record -> record.time == 0.5, tail_records)
     @test length(tail_plant.status.event_trace) == 1
+    @test only(tail_plant.status.event_trace).organ_id === nothing
+    @test only(tail_plant.status.event_trace).organ_symbol === nothing
+    @test only(tail_plant.status.event_trace).internode_id === nothing
 
     tail_nodes = traverse(tail_topology.scene, identity)
     @test !any(node -> symbol(node) in (:Phytomer, :TestSite), tail_nodes)
@@ -168,6 +177,9 @@ end
     @test record.legacy_test_site_id === nothing
     @test trace.test_site_id === nothing
     @test trace.phytomer_id !== nothing
+    @test trace.organ_id == Int(something(record.realized_object_id))
+    @test trace.organ_symbol === :Internode
+    @test trace.internode_id == trace.organ_id
     @test record.realized_object_id !== nothing
 
     nodes = Dict(

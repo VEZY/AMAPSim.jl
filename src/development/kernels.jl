@@ -439,9 +439,10 @@ Subsequent tests repeat the realization and stopping draws.
 
 `completed_test_count` counts only tests already created in the neoformed zone.
 The result reports whether this event starts the zone, creates a developmental
-site record, realizes an internode, and ends the cycle. The result field
-`created_test_site` retains the legacy kernel spelling; it does not imply a
-public canonical `TestSite` MTG node.
+site record, realizes the active program's botanical product, and ends the
+cycle. The fields `created_test_site` and `realized_internode` retain legacy
+kernel spellings for compatibility; they do not imply a public canonical
+`TestSite` node or force the realized product to have symbol `:Internode`.
 """
 function sample_neoformed_test(
     rng::AbstractRNG,

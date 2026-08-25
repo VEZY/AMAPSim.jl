@@ -15,8 +15,9 @@ legacy test ranks needed to explain a realized organ, a failed test, or a
 cycle-tail test after public `TestSite` nodes are removed from the canonical
 MTG. Node identifiers are the stable identifiers of the runtime MTG at the
 time of materialization; `realized_object_id` is present only when the test
-created its Internode. The canonical Phytomer is the Internode's parent, so
-this field keeps its v0.1 meaning while exposing the botanical hierarchy.
+created its declared botanical product. The canonical Phytomer is that
+product's parent, so this field keeps its v0.1 meaning while exposing the
+botanical hierarchy without assuming that every product is an Internode.
 
 Branching decisions are intentionally not copied into this immutable record:
 delayed and traumatic scans may decide them during a later event. Their latest

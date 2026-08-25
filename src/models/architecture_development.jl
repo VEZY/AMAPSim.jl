@@ -86,6 +86,88 @@ mutable struct ApicalBudState{T<:Real}
     cycle_node_id::UInt64
     zone_node_id::UInt64
     cycle::Union{Nothing,CycleInitialization}
+    organ_symbol::Symbol
+end
+
+ApicalBudState{T}(args::Vararg{Any,36}) where {T<:Real} =
+    ApicalBudState{T}(args..., :Internode)
+
+function ApicalBudState(
+    bud_id::UInt64,
+    vigor::VigorState,
+    rhythm::Float64,
+    previous_polycyclic::Union{Nothing,Bool},
+    growth_unit_index::Int,
+    maximum_growth_unit_count::Int,
+    maximum_reference_age::Float64,
+    ended::Bool,
+    initial_dormancy::Union{Nothing,InitialDormancy},
+    dormancy_growth_unit_delay_remaining::Int,
+    dormancy_test_delay_remaining::Int,
+    dormancy_test_index_within_growth_unit::Int,
+    dormancy_incremental_test_delay::Bool,
+    dormancy_complete::Bool,
+    pruning_reference_age::Union{Nothing,Float64},
+    growth_unit_test_count::Int,
+    time_per_test::T,
+    planned_cycle_count::Int,
+    cycle_index::Int,
+    test_index_within_growth_unit::Int,
+    test_index_within_cycle::Int,
+    test_count_on_axis::Int,
+    internode_count_within_growth_unit::Int,
+    internode_count_within_cycle::Int,
+    internode_count_on_axis::Int,
+    phytomer_count_within_zone::Int,
+    immediate_markov_states::Vector{Union{Nothing,Bool}},
+    immediate_markov_initial_probabilities::Vector{Union{Nothing,Float64}},
+    immediate_semimarkov_states::Vector{ImmediateSemiMarkovState},
+    delayed_markov_states::Vector{Union{Nothing,DelayedBranchState}},
+    neoformed_zone_started::Bool,
+    neoformed_test_count::Int,
+    growth_unit_node_id::UInt64,
+    cycle_node_id::UInt64,
+    zone_node_id::UInt64,
+    cycle::Union{Nothing,CycleInitialization},
+) where {T<:Real}
+    return ApicalBudState{T}(
+        bud_id,
+        vigor,
+        rhythm,
+        previous_polycyclic,
+        growth_unit_index,
+        maximum_growth_unit_count,
+        maximum_reference_age,
+        ended,
+        initial_dormancy,
+        dormancy_growth_unit_delay_remaining,
+        dormancy_test_delay_remaining,
+        dormancy_test_index_within_growth_unit,
+        dormancy_incremental_test_delay,
+        dormancy_complete,
+        pruning_reference_age,
+        growth_unit_test_count,
+        time_per_test,
+        planned_cycle_count,
+        cycle_index,
+        test_index_within_growth_unit,
+        test_index_within_cycle,
+        test_count_on_axis,
+        internode_count_within_growth_unit,
+        internode_count_within_cycle,
+        internode_count_on_axis,
+        phytomer_count_within_zone,
+        immediate_markov_states,
+        immediate_markov_initial_probabilities,
+        immediate_semimarkov_states,
+        delayed_markov_states,
+        neoformed_zone_started,
+        neoformed_test_count,
+        growth_unit_node_id,
+        cycle_node_id,
+        zone_node_id,
+        cycle,
+    )
 end
 
 PlantSimEngine.inputs_(::ArchitectureDevelopment{T}) where {T<:Real} = (
@@ -353,6 +435,7 @@ function _build_apical_bud_state(
     ::Type{T},
     vigor::VigorState,
     rhythm::Real,
+    organ_symbol=:Internode,
 ) where {T<:Real}
     isfinite(rhythm) || throw(ArgumentError("bud rhythm must be finite"))
     rhythm > 0 || throw(DomainError(rhythm, "bud rhythm must be positive"))
@@ -422,6 +505,7 @@ function _build_apical_bud_state(
         UInt64(0),
         UInt64(0),
         nothing,
+        _normalized_organ_symbol(organ_symbol),
     )
 end
 
@@ -452,6 +536,7 @@ function _initialize_lateral_bud_state(
         DelayedBranchInitialization,
         TraumaticBranchInitialization,
     },
+    organ_symbol=:Internode,
 ) where {T<:Real}
     vigor = _legacy_initial_vigor(
         rng,
@@ -464,6 +549,7 @@ function _initialize_lateral_bud_state(
         T,
         vigor,
         initialization.rhythm,
+        organ_symbol,
     )
 end
 
@@ -835,6 +921,7 @@ function _plan_immediate_branches!(
                 parameters,
                 T,
                 resolved.initialization,
+                lateral.organ_symbol,
             )
             push!(plans, (;
                 lateral_index,
@@ -1133,6 +1220,13 @@ function _add_hierarchy_node!(
         node_scale;
         index=index,
         attributes=attributes,
+        # The AMAPSim status adapter adds runtime state only for Plant nodes.
+        # Every other hierarchy node is fully described by its creation
+        # attributes, so asking PSE to call the adapter would construct and
+        # immediately discard one equivalent Status. Keep the adapter for an
+        # explicitly declared :Plant product to preserve that existing path.
+        use_status_adapter=
+            Symbol(node_symbol) === AMAPSIM_MTG_SYMBOLS.plant,
     ).node
 end
 
@@ -1402,28 +1496,28 @@ function _materialize_apical_test!(
     else
         nothing
     end
-    internode = if plan.realized && !isnothing(phytomer)
+    organ = if plan.realized && !isnothing(phytomer)
         reference_age = plan.reference_age
         length = valueat(status.amapsim_parameters.axis.geometry.initial_organ_length, reference_age)
         width = valueat(status.amapsim_parameters.axis.geometry.initial_organ_diameter, reference_age)
         parent_axis = _ancestor_with_symbol(bud_node, symbols.axis)
-        first_axis_internode = state.internode_count_on_axis == 1
-        phyllotaxy = first_axis_internode ? get(
+        first_axis_organ = state.internode_count_on_axis == 1
+        phyllotaxy = first_axis_organ ? get(
             MultiScaleTreeGraph.node_attributes(parent_axis),
             :Phyllotaxy,
             nothing,
         ) : nothing
-        y_insertion_angle = first_axis_internode ? get(
+        y_insertion_angle = first_axis_organ ? get(
             MultiScaleTreeGraph.node_attributes(parent_axis),
             :YInsertionAngle,
             nothing,
         ) : nothing
-        insertion_position_from_tip = first_axis_internode ? get(
+        insertion_position_from_tip = first_axis_organ ? get(
             MultiScaleTreeGraph.node_attributes(parent_axis),
             :InsertionPositionFromTip,
             nothing,
         ) : nothing
-        internode_attributes = if isnothing(insertion_position_from_tip)
+        product_attributes = if isnothing(insertion_position_from_tip)
             (OrganIndex=1,)
         else
             (
@@ -1443,8 +1537,8 @@ function _materialize_apical_test!(
             boundary_attributes = MultiScaleTreeGraph.node_attributes(
                 sympodial_boundary.node,
             )
-            internode_attributes = merge(
-                internode_attributes,
+            product_attributes = merge(
+                product_attributes,
                 (
                     SympodialBoundary=sympodial_boundary.kind,
                     SympodialTransition=boundary_attributes[:SympodialTransition],
@@ -1457,20 +1551,45 @@ function _materialize_apical_test!(
                 ),
             )
         end
-        emit_internode!(
+        # Keep product policy independent of botanical identity. The active
+        # axis already owns the event's program and bearer provenance; copy
+        # those values into the same creation transaction for every symbol.
+        attributes = Dict{Symbol,Any}(
+            :Length => length,
+            :Width => width,
+            :Thickness => width,
+            :EmissionTime => event.time,
+        )
+        parent_axis_attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
+        for name in (
+            :BirthTime,
+            :PhysiologicalAge,
+            :LateralProductionIndex,
+            :WhorlSlot,
+            :WhorlSize,
+            :BearerPhytomerID,
+            :BearerAxisID,
+            :BearerAxisPhytomerIndex,
+            :BearerAxisInternodeIndex,
+            :BearerInternodeID,
+        )
+            value = get(parent_axis_attributes, name, nothing)
+            (value === nothing || ismissing(value)) && continue
+            attributes[name] = value
+        end
+        isnothing(phyllotaxy) || (attributes[:Phyllotaxy] = phyllotaxy)
+        isnothing(y_insertion_angle) ||
+            (attributes[:YInsertionAngle] = y_insertion_angle)
+        merge!(attributes, pairs(product_attributes))
+        _add_hierarchy_node!(
             phytomer,
-            context;
+            context,
+            state.organ_symbol,
+            scales.organ;
             index=1,
-            scale=scales.organ,
             link=:/,
-            length=length,
-            width=width,
-            thickness=width,
-            phyllotaxy,
-            y_insertion_angle,
-            attributes=internode_attributes,
-            bump_scene=false,
-        ).node
+            attributes,
+        )
     else
         nothing
     end
@@ -1524,7 +1643,7 @@ function _materialize_apical_test!(
         cycle_node,
         zone_node,
         phytomer,
-        internode,
+        organ,
     )
 end
 
@@ -1579,7 +1698,7 @@ function _append_development_site_records!(
     isnothing(main_site) && !isnothing(nodes.phytomer) && throw(ArgumentError(
         "a phytomer was materialized without a developmental test",
     ))
-    isnothing(main_site) && !isnothing(nodes.internode) && throw(ArgumentError(
+    isnothing(main_site) && !isnothing(nodes.organ) && throw(ArgumentError(
         "an organ was materialized without a developmental test",
     ))
 
@@ -1593,15 +1712,15 @@ function _append_development_site_records!(
             isnothing(nodes.phytomer) && throw(ArgumentError(
                 "a realized developmental test has no materialized phytomer",
             ))
-            isnothing(nodes.internode) && throw(ArgumentError(
+            isnothing(nodes.organ) && throw(ArgumentError(
                 "a realized developmental test has no materialized organ",
             ))
-            UInt64(node_id(nodes.internode))
+            UInt64(node_id(nodes.organ))
         else
             isnothing(nodes.phytomer) || throw(ArgumentError(
                 "an unrealized developmental test materialized a phytomer",
             ))
-            isnothing(nodes.internode) || throw(ArgumentError(
+            isnothing(nodes.organ) || throw(ArgumentError(
                 "an unrealized developmental test materialized an organ",
             ))
             nothing
@@ -1739,6 +1858,7 @@ function _update_axis_dimensions!(
     actual_test_count::Integer,
     parameters;
     theoretical_test_count=actual_test_count,
+    organ_symbol::Symbol=:Internode,
 )
     actual_test_count = _validate_development_count(
         actual_test_count,
@@ -1754,22 +1874,28 @@ function _update_axis_dimensions!(
     ))
     initial_reference_age = _axis_initial_reference_age(parent_axis)
     scope_totals = Dict{Tuple{Int,Symbol,Bool},Int}()
-    phytomers = filter(traverse(parent_axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
-            return false
-        axis_phytomer_index = get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :AxisPhytomerIndex,
-            nothing,
-        )
-        return axis_phytomer_index isa Integer
-    end
+    phytomers = traverse(
+        parent_axis,
+        identity;
+        type=typeof(parent_axis),
+        filter_fun=node -> begin
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
+            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
+                parent_axis || return false
+            axis_phytomer_index = get(
+                MultiScaleTreeGraph.node_attributes(node),
+                :AxisPhytomerIndex,
+                nothing,
+            )
+            return axis_phytomer_index isa Integer
+        end,
+    )
     sort!(phytomers; by=node -> node[:AxisPhytomerIndex])
     for phytomer in phytomers
-        internode = only(
+        organ = only(
             child for child in MultiScaleTreeGraph.children(phytomer)
-            if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
+            if symbol(child) == organ_symbol &&
+               scale(child) == AMAPSIM_MTG_SCALES.organ
         )
         reference_age = _geometry_reference_age(
             phytomer,
@@ -1786,7 +1912,7 @@ function _update_axis_dimensions!(
             theoretical_test_count,
             _validate_development_count(
                 phytomer[:LegacyAxisTestIndex],
-                "axis test index for internode geometry",
+                "axis test index for organ geometry",
             ),
         )
         dimensions = internode_dimensions(
@@ -1797,7 +1923,7 @@ function _update_axis_dimensions!(
             index_from_end,
         )
         PlantGeom.set_growth_attributes!(
-            internode,
+            organ,
             (
                 Length=dimensions.length,
                 Width=dimensions.diameter,
@@ -1807,14 +1933,24 @@ function _update_axis_dimensions!(
             );
             bump_scene=false,
         )
+        organ_attributes = MultiScaleTreeGraph.node_attributes(organ)
+        stored_primary_diameter = get(
+            organ_attributes,
+            :PrimaryGrowthDiameter,
+            nothing,
+        )
+        if stored_primary_diameter !== nothing &&
+           !ismissing(stored_primary_diameter)
+            organ_attributes[:PrimaryGrowthDiameter] = dimensions.diameter
+        end
         sympodial_boundary = get(
-            MultiScaleTreeGraph.node_attributes(internode),
+            organ_attributes,
             :SympodialBoundary,
             nothing,
         )
         if sympodial_boundary isa AbstractString
             transition = get(
-                MultiScaleTreeGraph.node_attributes(internode),
+                organ_attributes,
                 :SympodialTransition,
                 false,
             ) === true
@@ -1822,7 +1958,7 @@ function _update_axis_dimensions!(
                     sympodial_angle(parameters, reference_age, index_from_end) :
                     0.0
             PlantGeom.set_growth_attributes!(
-                internode,
+                organ,
                 (SympodialAngle=angle,);
                 bump_scene=false,
             )
@@ -1895,6 +2031,7 @@ function _refresh_ended_axis_geometry!(status, output_time, context)
             state.test_count_on_axis,
             parameters;
             theoretical_test_count=projected_test_count,
+            organ_symbol=state.organ_symbol,
         )
         axis[:ProjectedTheoreticalTestCount] = projected_test_count
         changed = true
@@ -1967,24 +2104,35 @@ function _branch_phyllotaxy(
 end
 
 function _update_lateral_insertion_angles!(bearer_axis, parameters)
-    growth_units = filter(traverse(bearer_axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === bearer_axis ||
-            return false
-        physiological_age = get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :PhysiologicalAge,
-            nothing,
-        )
-        return physiological_age isa Real
-    end
+    growth_units = traverse(
+        bearer_axis,
+        identity;
+        type=typeof(bearer_axis),
+        filter_fun=node -> begin
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
+            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
+                bearer_axis || return false
+            physiological_age = get(
+                MultiScaleTreeGraph.node_attributes(node),
+                :PhysiologicalAge,
+                nothing,
+            )
+            return physiological_age isa Real
+        end,
+    )
     total_growth_units = length(growth_units)
-    child_axes = filter(traverse(bearer_axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.axis || return false
-        node === bearer_axis && return false
-        attributes = MultiScaleTreeGraph.node_attributes(node)
-        get(attributes, :BearerAxisID, nothing) == node_id(bearer_axis)
-    end
+    child_axes = traverse(
+        bearer_axis,
+        identity;
+        type=typeof(bearer_axis),
+        filter_fun=node -> begin
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.axis || return false
+            node === bearer_axis && return false
+            attributes = MultiScaleTreeGraph.node_attributes(node)
+            return get(attributes, :BearerAxisID, nothing) ==
+                   node_id(bearer_axis)
+        end,
+    )
     sort!(child_axes; by=node_id)
     for child_axis in child_axes
         bearer_phytomer = parent(child_axis)
@@ -2024,24 +2172,47 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
             (YInsertionAngle=angle, InsertionPositionFromTip=position_from_tip);
             bump_scene=false,
         )
-        child_internodes = filter(traverse(child_axis, identity)) do node
-            symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
-            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === child_axis ||
-                return false
-            axis_internode_index = get(
-                MultiScaleTreeGraph.node_attributes(parent(node)),
-                :AxisInternodeIndex,
-                nothing,
+        child_axis_attributes = MultiScaleTreeGraph.node_attributes(child_axis)
+        lateral_index_value = get(
+            child_axis_attributes,
+            :LateralProductionIndex,
+            nothing,
+        )
+        product_symbol = if lateral_index_value === nothing ||
+                            ismissing(lateral_index_value)
+            AMAPSIM_MTG_SYMBOLS.internode
+        else
+            lateral_index = _validate_development_count(
+                lateral_index_value,
+                "lateral-production index for insertion angle",
             )
-            axis_internode_index isa Integer
+            1 <= lateral_index <= length(parameters.lateral_productions) ||
+                throw(BoundsError(parameters.lateral_productions, lateral_index))
+            parameters.lateral_productions[lateral_index].organ_symbol
         end
-        if !isempty(child_internodes)
-            first_internode = argmin(
+        child_products = traverse(
+            child_axis,
+            identity;
+            type=typeof(child_axis),
+            filter_fun=node -> begin
+                symbol(node) == product_symbol || return false
+                _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
+                    child_axis || return false
+                axis_product_index = get(
+                    MultiScaleTreeGraph.node_attributes(parent(node)),
+                    :AxisInternodeIndex,
+                    nothing,
+                )
+                return axis_product_index isa Integer
+            end,
+        )
+        if !isempty(child_products)
+            first_product = argmin(
                 node -> parent(node)[:AxisInternodeIndex],
-                child_internodes,
+                child_products,
             )
             PlantGeom.set_growth_attributes!(
-                first_internode,
+                first_product,
                 (
                     YInsertionAngle=angle,
                     InsertionPositionFromTip=position_from_tip,
@@ -2523,6 +2694,35 @@ function _child_reiteration_order(
     )
 end
 
+@inline function _require_internode_bearer_product(
+    phytomer,
+    branching_label::AbstractString,
+)
+    product = nothing
+    for child in MultiScaleTreeGraph.children(phytomer)
+        child_symbol = symbol(child)
+        child_symbol in (
+            AMAPSIM_MTG_SYMBOLS.bud,
+            AMAPSIM_MTG_SYMBOLS.axis,
+        ) && continue
+        product === nothing || throw(ArgumentError(
+            "$branching_label branching requires Phytomer " *
+            "$(node_id(phytomer)) to contain exactly one direct botanical product",
+        ))
+        product = child
+    end
+    product === nothing && throw(ArgumentError(
+        "$branching_label branching requires Phytomer $(node_id(phytomer)) " *
+        "to contain exactly one direct botanical product",
+    ))
+    product_symbol = symbol(product)
+    product_symbol == AMAPSIM_MTG_SYMBOLS.internode || throw(ArgumentError(
+        "$branching_label branching requires the bearer product of Phytomer " *
+        "$(node_id(phytomer)) to be an Internode; got $(repr(product_symbol))",
+    ))
+    return product
+end
+
 function _plan_delayed_branches!(
     state::ApicalBudState{T},
     rng,
@@ -2686,9 +2886,9 @@ function _plan_delayed_branches!(
             )
             isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
-            bearer_internode = only(
-                child for child in MultiScaleTreeGraph.children(phytomer)
-                if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
+            bearer_internode = _require_internode_bearer_product(
+                phytomer,
+                "delayed",
             )
             for slot in whorl.emitted_slots
                 # Legacy endGu() assigns the theoretical GU end to
@@ -2735,6 +2935,7 @@ function _plan_delayed_branches!(
                         parameters,
                         T,
                         resolved.initialization,
+                        lateral.organ_symbol,
                     ),
                 ))
             end
@@ -2886,9 +3087,9 @@ function _plan_cycle_delayed_branches!(
             )
             isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
-            bearer_internode = only(
-                child for child in MultiScaleTreeGraph.children(phytomer)
-                if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
+            bearer_internode = _require_internode_bearer_product(
+                phytomer,
+                "cycle-delayed",
             )
             for slot in whorl.emitted_slots
                 resolved = _resolve_child_axis_initialization(
@@ -2931,6 +3132,7 @@ function _plan_cycle_delayed_branches!(
                         parameters,
                         T,
                         resolved.initialization,
+                        lateral.organ_symbol,
                     ),
                 ))
             end
@@ -3111,9 +3313,9 @@ function _plan_traumatic_branches!(
             )
             isnothing(child_reiteration_order) && continue
             whorl = sample_axillary_whorl(rng, lateral, plan.reference_age)
-            bearer_internode = only(
-                child for child in MultiScaleTreeGraph.children(phytomer)
-                if symbol(child) == AMAPSIM_MTG_SYMBOLS.internode
+            bearer_internode = _require_internode_bearer_product(
+                phytomer,
+                "traumatic",
             )
             for slot in whorl.emitted_slots
                 resolved = _resolve_child_axis_initialization(
@@ -3157,6 +3359,7 @@ function _plan_traumatic_branches!(
                         parameters,
                         T,
                         resolved.initialization,
+                        lateral.organ_symbol,
                     ),
                 ))
             end
@@ -3260,12 +3463,17 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
     isnothing(nodes.phytomer) && throw(ArgumentError(
         "immediate branches require a realized phytomer",
     ))
-    isnothing(nodes.internode) && throw(ArgumentError(
+    isnothing(nodes.organ) && throw(ArgumentError(
         "immediate branches require a realized bearer internode",
     ))
     symbols = AMAPSIM_MTG_SYMBOLS
     scales = AMAPSIM_MTG_SCALES
-    bearer_axis = _ancestor_with_symbol(nodes.internode, symbols.axis)
+    symbol(nodes.organ) == symbols.internode || throw(ArgumentError(
+        "immediate branches require the realized developmental product to " *
+        "be an Internode; got $(symbol(nodes.organ))",
+    ))
+    bearer_internode = nodes.organ
+    bearer_axis = _ancestor_with_symbol(bearer_internode, symbols.axis)
     materialized = NamedTuple[]
     for branch in plan.immediate_branches
         age_attributes = _axis_meristem_initialization_attributes(
@@ -3306,7 +3514,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
                 BearerAxisID=node_id(bearer_axis),
                 BearerAxisPhytomerIndex=nodes.phytomer[:AxisPhytomerIndex],
                 BearerAxisInternodeIndex=plan.bearer_axis_internode_index,
-                BearerInternodeID=node_id(nodes.internode),
+                BearerInternodeID=node_id(bearer_internode),
             ), age_attributes.axis),
         )
         annual_shoot = _add_hierarchy_node!(
@@ -3692,7 +3900,8 @@ function _process_apical_growth_event!(
     _update_axis_dimensions!(
         parent_axis,
         candidate_state.test_count_on_axis,
-        status.amapsim_parameters,
+        status.amapsim_parameters;
+        organ_symbol=candidate_state.organ_symbol,
     )
 
     if !candidate_state.ended
@@ -3819,7 +4028,12 @@ function _process_apical_growth_event!(
                 node_id(branch.bud) for branch in cycle_delayed_branches
             ],
             cycle_ended=plan.cycle_ended,
-            internode_id=isnothing(nodes.internode) ? nothing : node_id(nodes.internode),
+            organ_id=isnothing(nodes.organ) ? nothing : node_id(nodes.organ),
+            organ_symbol=isnothing(nodes.organ) ? nothing : symbol(nodes.organ),
+            # Compatibility alias for v0.1 consumers. It is intentionally
+            # empty when the realized product is not botanically an Internode.
+            internode_id=isnothing(nodes.organ) || symbol(nodes.organ) != :Internode ?
+                          nothing : node_id(nodes.organ),
         ),
     )
     _append_development_site_records!(

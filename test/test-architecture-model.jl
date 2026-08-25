@@ -430,6 +430,25 @@ end
             source="botanical-test.fpa",
         )
     end
+
+    function with_organ_symbol(parameters, organ_symbol)
+        lateral_productions = [
+            LateralProductionParameters(
+                lateral.name,
+                lateral.global_parameters,
+                lateral.branching_models,
+                lateral.zones;
+                organ_symbol,
+            ) for lateral in parameters.lateral_productions
+        ]
+        return AMAPSimParameters(
+            parameters.source,
+            parameters.initialization,
+            parameters.axis,
+            lateral_productions,
+            parameters.legacy,
+        )
+    end
 end
 
 @testitem "ArchitectureDevelopment has an explicit direct model contract" begin
@@ -462,6 +481,484 @@ end
     status.development_increment = -1.0f0
     @test_throws DomainError PlantSimEngine.run!(model, status, nothing)
     @test status.development_time === 0.75f0
+end
+
+@testitem "Lateral child state preserves the declared organ symbol without changing draws" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using Random: Xoshiro, rand
+
+    parameters = BotanicalArchitectureFixtures.parameters()
+    initializations = (
+        ImmediateBranchInitialization(0.0, 1.0, 1.0, false),
+        DelayedBranchInitialization(DelayedType1, 0.0, 1.0, 1.0, false),
+        CycleDelayedBranchInitialization(0.0, 1.0, 1.0, false),
+        TraumaticBranchInitialization(0.0, 1.0, 1.0, false),
+    )
+    symbols = (:Internode, :Leaf, :Flower)
+
+    for initialization in initializations
+        states = map(symbols) do organ_symbol
+            rng = Xoshiro(2026)
+            state = AMAPSim._initialize_lateral_bud_state(
+                rng,
+                parameters,
+                Float64,
+                initialization,
+                organ_symbol,
+            )
+            return (; state, next_draw=rand(rng))
+        end
+        @test getfield.(getfield.(states, :state), :organ_symbol) == symbols
+        reference = first(states)
+        for candidate in Iterators.drop(states, 1)
+            @test candidate.next_draw == reference.next_draw
+            for field in fieldnames(ApicalBudState{Float64})
+                field === :organ_symbol && continue
+                @test isequal(
+                    getfield(candidate.state, field),
+                    getfield(reference.state, field),
+                )
+            end
+        end
+    end
+
+    explicit_state = AMAPSim._initialize_lateral_bud_state(
+        Xoshiro(17),
+        parameters,
+        Float64,
+        first(initializations),
+        :Leaf,
+    )
+    legacy_values = ntuple(
+        index -> getfield(explicit_state, index),
+        fieldcount(ApicalBudState{Float64}) - 1,
+    )
+    legacy_state = ApicalBudState{Float64}(legacy_values...)
+    @test legacy_state.organ_symbol == :Internode
+    inferred_legacy_state = ApicalBudState(legacy_values...)
+    @test inferred_legacy_state isa ApicalBudState{Float64}
+    @test inferred_legacy_state.organ_symbol == :Internode
+    convertible_values = Base.setindex(
+        Base.setindex(
+            Base.setindex(legacy_values, Int(explicit_state.bud_id), 1),
+            Float32(explicit_state.rhythm),
+            3,
+        ),
+        Float32(explicit_state.time_per_test),
+        17,
+    )
+    converted_legacy_state = ApicalBudState{Float64}(convertible_values...)
+    @test converted_legacy_state.bud_id == explicit_state.bud_id
+    @test converted_legacy_state.rhythm == explicit_state.rhythm
+    @test converted_legacy_state.time_per_test == explicit_state.time_per_test
+    @test converted_legacy_state.organ_symbol == :Internode
+    float32_values = Base.setindex(
+        legacy_values,
+        Float32(explicit_state.time_per_test),
+        17,
+    )
+    inferred_float32_state = ApicalBudState(float32_values...)
+    @test inferred_float32_state isa ApicalBudState{Float32}
+    @test inferred_float32_state.organ_symbol == :Internode
+    @test ApicalBudState{Float64}(legacy_values..., :Leaf).organ_symbol == :Leaf
+    @test ApicalBudState(legacy_values..., :Flower).organ_symbol == :Flower
+
+    scenarios = (
+        (
+            name=:immediate,
+            increment=0.5,
+            seed=61,
+            overrides=(;
+                lateral_nature=0.0,
+                axillary_count=1.0,
+                axillary_probability=1.0,
+                immediate_branched_state_probability=0.0,
+                maximum_branching_order=1.0,
+            ),
+        ),
+        (
+            name=:delayed,
+            increment=1.0,
+            seed=79,
+            overrides=(;
+                preformed_count=2.0,
+                maximum_growth_units=1.0,
+                topology_counting_unit=0.0,
+                lateral_nature=0.0,
+                axillary_count=1.0,
+                axillary_probability=1.0,
+                immediate_initial_probability=0.0,
+                delayed_initial_state_0_probability=0.0,
+                delayed_initial_state_1_probability=1.0,
+                delayed_state_1_stay_probability=1.0,
+                delayed_state_1_to_0_probability=0.0,
+                maximum_branching_order=1.0,
+            ),
+        ),
+        (
+            name=:cycle_delayed,
+            increment=0.5,
+            seed=89,
+            overrides=(;
+                initial_polycyclism_probability=0.0,
+                maximum_test_count=4.0,
+                second_cycle_preformed_count=2.0,
+                lateral_nature=0.0,
+                axillary_count=1.0,
+                axillary_probability=1.0,
+                branching_direction=1.0,
+                immediate_initial_probability=0.0,
+                immediate_unbranched_state_probability=1.0,
+                cycle_delayed_initial_probability=1.0,
+                cycle_delayed_branched_state_probability=0.0,
+                cycle_delayed_minimum_jump=-4.0,
+                cycle_delayed_initial_rhythm=0.5,
+                maximum_branching_order=1.0,
+            ),
+        ),
+        (
+            name=:traumatic,
+            increment=0.5,
+            seed=109,
+            overrides=(;
+                survival_probability=0.0,
+                lateral_nature=0.0,
+                axillary_probability=1.0,
+                bearing_axis_death_influence=1.0,
+                traumatic_initial_probability=1.0,
+                traumatic_minimum_jump=-4.0,
+                traumatic_initial_rhythm=0.5,
+                maximum_branching_order=1.0,
+            ),
+        ),
+    )
+
+    for scenario in scenarios
+        results = map((:Internode, :Leaf)) do organ_symbol
+            parsed = BotanicalArchitectureFixtures.parameters(
+                ; scenario.overrides...,
+            )
+            configured = BotanicalArchitectureFixtures.with_organ_symbol(
+                parsed,
+                organ_symbol,
+            )
+            topology = build_initial_topology(configured)
+            model = build_model(
+                topology;
+                development_increment=scenario.increment,
+                parameters=configured,
+                seed=scenario.seed,
+            )
+            plant = only(model_objects(model; scale=:Plant))
+            parent_bud_id = UInt64(node_id(topology.bud))
+            run!(model; outputs=:none)
+            all_child_bud_ids = sort!(UInt64[
+                child_id for child_id in keys(plant.status.bud_states)
+                if child_id != parent_bud_id
+            ])
+            trace_field = Symbol(scenario.name, :_branch_bud_ids)
+            child_bud_ids = sort!(UInt64[
+                child_id for trace in plant.status.event_trace
+                for child_id in getfield(trace, trace_field)
+            ])
+            @test !isempty(child_bud_ids)
+            @test child_bud_ids == all_child_bud_ids
+            @test all(
+                child_id -> plant.status.bud_states[child_id].organ_symbol ===
+                            organ_symbol,
+                child_bud_ids,
+            )
+            return (;
+                child_bud_ids,
+                child_states=[plant.status.bud_states[id] for id in child_bud_ids],
+                event_trace=deepcopy(plant.status.event_trace),
+                queued_events=sort!(
+                    collect(values(plant.status.event_queue.events));
+                    by=event_priority,
+                ),
+                next_draw=rand(copy(plant.status.rng)),
+            )
+        end
+
+        reference, candidate = results
+        @test candidate.child_bud_ids == reference.child_bud_ids
+        @test isequal(candidate.event_trace, reference.event_trace)
+        @test isequal(candidate.queued_events, reference.queued_events)
+        @test candidate.next_draw == reference.next_draw
+        for (reference_state, candidate_state) in
+            zip(reference.child_states, candidate.child_states)
+            for field in fieldnames(typeof(reference_state))
+                field === :organ_symbol && continue
+                @test isequal(
+                    getfield(candidate_state, field),
+                    getfield(reference_state, field),
+                )
+            end
+        end
+    end
+
+    # The declaration must reach the ordinary developmental event itself. The
+    # program symbol changes the MTG/PSE identity, while every numerical draw,
+    # schedule, identifier and developmental attribute stays invariant.
+    realized = map(symbols) do organ_symbol
+        parsed = BotanicalArchitectureFixtures.parameters(
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=1.0,
+            immediate_branched_state_probability=0.0,
+            maximum_branching_order=1.0,
+        )
+        configured = BotanicalArchitectureFixtures.with_organ_symbol(
+            parsed,
+            organ_symbol,
+        )
+        topology = build_initial_topology(configured)
+        model = build_model(
+            topology;
+            development_increment=0.5,
+            parameters=configured,
+            seed=61,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        parent_bud_id = UInt64(node_id(topology.bud))
+        run!(model; outputs=:none)
+        child_bud_id = only(
+            UInt64(child_id) for child_id in keys(plant.status.bud_states)
+            if child_id != parent_bud_id
+        )
+        child_event = only(
+            event for event in values(plant.status.event_queue.events)
+            if event.bud_id == child_bud_id
+        )
+        @test child_event.time == 1.0
+        @test child_event.process === :initial_dormancy
+        @test plant.status.bud_states[child_bud_id].organ_symbol === organ_symbol
+
+        run!(model; outputs=:none)
+        product_trace_indices = findall(plant.status.event_trace) do trace
+            hasproperty(trace, :organ_id) || return false
+            trace.bud_id == child_bud_id || return false
+            return trace.organ_id !== nothing
+        end
+        trace_index = only(product_trace_indices)
+        trace = plant.status.event_trace[trace_index]
+        nodes = Dict(node_id(node) => node for node in traverse(topology.scene, identity))
+        organ = nodes[trace.organ_id]
+        phytomer = parent(organ)
+        owner_axis = AMAPSim._ancestor_with_symbol(organ, :Axis)
+        object = only(
+            candidate for candidate in model_objects(model; scale=organ_symbol)
+            if candidate.status.node === organ
+        )
+        record = only(
+            candidate for candidate in plant.status.development_sites
+            if candidate.trace_index == trace_index &&
+               candidate.realized_object_id == UInt64(node_id(organ))
+        )
+
+        @test symbol(organ) == organ_symbol
+        @test symbol(phytomer) == :Phytomer
+        @test link(organ) == :/
+        @test scale(organ) == AMAPSim.AMAPSIM_MTG_SCALES.organ
+        @test index(organ) == organ[:OrganIndex] == 1
+        @test organ[:Length] == 0.1
+        @test organ[:Width] == organ[:Thickness] == 0.01
+        @test organ[:GeometryPosition] == 0
+        @test organ[:IndexFromTheoreticalEnd] == 0
+        @test get(node_attributes(organ), :RuntimeScaffold, false) !== true
+        @test organ[:BirthTime] == owner_axis[:BirthTime] == 0.5
+        @test organ[:EmissionTime] == phytomer[:BirthTime] == 1.0
+        @test organ[:YInsertionAngle] == owner_axis[:YInsertionAngle]
+        @test organ[:InsertionPositionFromTip] ==
+              owner_axis[:InsertionPositionFromTip]
+        for name in (
+            :BirthTime,
+            :EmissionTime,
+            :PhysiologicalAge,
+            :LateralProductionIndex,
+            :WhorlSlot,
+            :WhorlSize,
+            :BearerPhytomerID,
+            :BearerAxisID,
+            :BearerAxisPhytomerIndex,
+            :BearerAxisInternodeIndex,
+            :BearerInternodeID,
+        )
+            expected = name === :EmissionTime ? phytomer[:BirthTime] :
+                       owner_axis[name]
+            @test isequal(organ[name], expected)
+            @test hasproperty(object.status, name)
+            @test isequal(getproperty(object.status, name), expected)
+        end
+        @test get(node_attributes(organ), :PlacementAxisID, nothing) === nothing
+        @test get(
+            node_attributes(organ),
+            :PlacementInternodeID,
+            nothing,
+        ) === nothing
+        @test object.status.node === organ
+        @test object.scale === organ_symbol
+        @test object.id == object_id(model, organ)
+        @test organ[:plantsimengine_status] === object.status
+        @test record.realized_object_id == UInt64(node_id(organ))
+        @test trace.organ_id == node_id(organ)
+        @test trace.organ_symbol == organ_symbol
+        @test trace.internode_id == (
+            organ_symbol == :Internode ? node_id(organ) : nothing
+        )
+
+        return (;
+            child_bud_id,
+            organ_id=node_id(organ),
+            phytomer_id=node_id(phytomer),
+            attributes=Dict(
+                name => value for (name, value) in pairs(node_attributes(organ))
+                if name != :plantsimengine_status &&
+                   value !== nothing &&
+                   !ismissing(value)
+            ),
+            child_state=deepcopy(plant.status.bud_states[child_bud_id]),
+            event_trace=deepcopy(plant.status.event_trace),
+            queued_events=sort!(
+                collect(values(plant.status.event_queue.events));
+                by=event_priority,
+            ),
+            ledger=deepcopy(plant.status.development_sites),
+            next_draw=rand(copy(plant.status.rng)),
+        )
+    end
+
+    reference = first(realized)
+    for candidate in Iterators.drop(realized, 1)
+        @test candidate.child_bud_id == reference.child_bud_id
+        @test candidate.organ_id == reference.organ_id
+        @test candidate.phytomer_id == reference.phytomer_id
+        @test candidate.attributes == reference.attributes
+        @test candidate.queued_events == reference.queued_events
+        @test candidate.ledger == reference.ledger
+        @test candidate.next_draw == reference.next_draw
+        for field in fieldnames(typeof(reference.child_state))
+            field === :organ_symbol && continue
+            @test isequal(
+                getfield(candidate.child_state, field),
+                getfield(reference.child_state, field),
+            )
+        end
+        @test length(candidate.event_trace) == length(reference.event_trace)
+        for (reference_trace, candidate_trace) in
+            zip(reference.event_trace, candidate.event_trace)
+            @test propertynames(candidate_trace) == propertynames(reference_trace)
+            for field in propertynames(reference_trace)
+                field in (:organ_symbol, :internode_id) && continue
+                @test isequal(
+                    getfield(candidate_trace, field),
+                    getfield(reference_trace, field),
+                )
+            end
+        end
+    end
+end
+
+@testitem "Internode-borne delayed planners reject non-Internode products explicitly" setup=[
+    BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    scenarios = (
+        (
+            label="delayed",
+            increment=1.0,
+            seed=79,
+            overrides=(;
+                preformed_count=2.0,
+                maximum_growth_units=1.0,
+                topology_counting_unit=0.0,
+                lateral_nature=0.0,
+                axillary_count=1.0,
+                axillary_probability=1.0,
+                immediate_initial_probability=0.0,
+                delayed_initial_state_0_probability=0.0,
+                delayed_initial_state_1_probability=1.0,
+                delayed_state_1_stay_probability=1.0,
+                delayed_state_1_to_0_probability=0.0,
+                maximum_branching_order=1.0,
+            ),
+        ),
+        (
+            label="cycle-delayed",
+            increment=0.5,
+            seed=89,
+            overrides=(;
+                initial_polycyclism_probability=0.0,
+                maximum_test_count=4.0,
+                second_cycle_preformed_count=2.0,
+                lateral_nature=0.0,
+                axillary_count=1.0,
+                axillary_probability=1.0,
+                branching_direction=1.0,
+                immediate_initial_probability=0.0,
+                immediate_unbranched_state_probability=1.0,
+                cycle_delayed_initial_probability=1.0,
+                cycle_delayed_branched_state_probability=0.0,
+                cycle_delayed_minimum_jump=-4.0,
+                cycle_delayed_initial_rhythm=0.5,
+                maximum_branching_order=1.0,
+            ),
+        ),
+        (
+            label="traumatic",
+            increment=0.5,
+            seed=109,
+            overrides=(;
+                survival_probability=0.0,
+                lateral_nature=0.0,
+                axillary_probability=1.0,
+                immediate_initial_probability=0.0,
+                immediate_unbranched_state_probability=1.0,
+                bearing_axis_death_influence=1.0,
+                traumatic_initial_probability=1.0,
+                traumatic_minimum_jump=-4.0,
+                traumatic_initial_rhythm=0.5,
+                maximum_branching_order=1.0,
+            ),
+        ),
+    )
+
+    for scenario in scenarios
+        parameters = BotanicalArchitectureFixtures.parameters(
+            ; scenario.overrides...,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=scenario.increment,
+            parameters,
+            seed=scenario.seed,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        root_bud_id = UInt64(node_id(topology.bud))
+        plant.status.bud_states[root_bud_id].organ_symbol = :Leaf
+
+        failure = try
+            run!(model; outputs=:none)
+            nothing
+        catch exception
+            exception
+        end
+        @test failure isa ArgumentError
+        if failure isa ArgumentError
+            message = sprint(showerror, failure)
+            @test occursin("$(scenario.label) branching", message)
+            @test occursin("to be an Internode; got :Leaf", message)
+        end
+    end
 end
 
 @testitem "build_model composes required increments and diagnostics" setup=[ArchitectureModelFixtures] begin
@@ -927,6 +1424,7 @@ end
 
     state = only(values(plant.status.bud_states))
     @test state isa ApicalBudState{Float64}
+    @test state.organ_symbol == :Internode
     @test state.growth_unit_index == 1
     @test state.growth_unit_node_id == 0
 end
@@ -1824,6 +2322,7 @@ end
 end
 
 @testitem "PlantGeom bridge reconstructs branched axes without compounding insertion" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
     using AMAPSim.Modeling
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
@@ -1905,6 +2404,86 @@ end
           branch_axis[:YInsertionAngle] atol=1.0e-12
     @test collect(second_direction) ≈ collect(first_direction) atol=1.0e-12
     @test first_geometry.n_sides == 7
+
+    # Geometry refreshes must select the first product by the explicit
+    # AxisInternodeIndex, not by tree order, while ignoring nested-axis and
+    # non-program products.
+    direct_products = traverse(
+        branch_axis,
+        identity;
+        type=typeof(branch_axis),
+        filter_fun=node ->
+            symbol(node) == :Internode &&
+            AMAPSim._ancestor_with_symbol(node, :Axis) === branch_axis,
+    )
+    @test length(direct_products) == 2
+    tree_first, tree_second = direct_products
+    parent(tree_first)[:AxisInternodeIndex] = 2
+    parent(tree_second)[:AxisInternodeIndex] = 1
+    tree_first[:YInsertionAngle] = -101.0
+    tree_second[:YInsertionAngle] = -102.0
+
+    decoy = Node(
+        parent(tree_first),
+        NodeMTG(:/, :Flower, 2, AMAPSim.AMAPSIM_MTG_SCALES.organ),
+        Dict{Symbol,Any}(
+            :YInsertionAngle => -201.0,
+            :InsertionPositionFromTip => -201,
+        ),
+    )
+    nested_axis = Node(
+        parent(tree_first),
+        NodeMTG(:+, :Axis, 99, AMAPSim.AMAPSIM_MTG_SCALES.axis),
+        Dict{Symbol,Any}(
+            :BearerAxisID => node_id(branch_axis),
+            :PhysiologicalAge => 99.0,
+        ),
+    )
+    nested_growth_unit = Node(
+        nested_axis,
+        NodeMTG(:/, :GrowthUnit, 99, AMAPSim.AMAPSIM_MTG_SCALES.growth_unit),
+        Dict{Symbol,Any}(
+            :GrowthUnitIndex => 99,
+            :PhysiologicalAge => 99.0,
+        ),
+    )
+    nested_phytomer = Node(
+        nested_growth_unit,
+        NodeMTG(:/, :Phytomer, 99, AMAPSim.AMAPSIM_MTG_SCALES.phytomer),
+        Dict{Symbol,Any}(
+            :AxisPhytomerIndex => 99,
+            :AxisInternodeIndex => 0,
+            :LegacyAxisTestIndex => 99,
+        ),
+    )
+    nested_product = Node(
+        nested_phytomer,
+        NodeMTG(:/, :Internode, 1, AMAPSim.AMAPSIM_MTG_SCALES.organ),
+        Dict{Symbol,Any}(
+            :YInsertionAngle => -301.0,
+            :InsertionPositionFromTip => -301,
+        ),
+    )
+    @test nested_product in traverse(branch_axis, identity)
+
+    expected_angle = branch_axis[:YInsertionAngle]
+    expected_position = branch_axis[:InsertionPositionFromTip]
+    scene_version_before = PlantGeom.scene_version(topology.scene)
+    AMAPSim._update_axis_dimensions!(
+        topology.axis,
+        topology.axis[:LegacyTestCount],
+        parameters,
+    )
+
+    @test PlantGeom.scene_version(topology.scene) == scene_version_before + 1
+    @test branch_axis[:YInsertionAngle] == expected_angle
+    @test branch_axis[:InsertionPositionFromTip] == expected_position
+    @test tree_first[:YInsertionAngle] == -101.0
+    @test tree_second[:YInsertionAngle] == expected_angle
+    @test decoy[:YInsertionAngle] == -201.0
+    @test decoy[:InsertionPositionFromTip] == -201
+    @test nested_product[:YInsertionAngle] == -301.0
+    @test nested_product[:InsertionPositionFromTip] == -301
 end
 
 @testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin

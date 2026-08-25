@@ -58,6 +58,139 @@
     @test !any(node -> symbol(node) == :TestSite, traverse(topology.scene, identity))
 end
 
+@testitem "Canonical Phytomers accept exactly one declared botanical product" begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+
+    function topology_with_product(organ_symbol)
+        topology = build_initial_topology()
+        symbol!(topology.internode, organ_symbol)
+        return topology
+    end
+
+    for organ_symbol in (:Internode, :Leaf, :Flower)
+        topology = topology_with_product(organ_symbol)
+        @test AMAPSim._validate_canonical_mtg(
+            topology.scene;
+            context="test $organ_symbol product",
+        ) === topology.scene
+        @test symbol(topology.internode) == organ_symbol
+        @test parent(topology.internode) === topology.phytomer
+        @test scale(topology.internode) == AMAPSIM_MTG_SCALES.organ
+        @test link(topology.internode) == :/
+        @test index(topology.internode) == 1
+        @test topology.internode[:OrganIndex] == 1
+    end
+
+    native_leaf = topology_with_product(:Leaf)
+    @test !haskey(node_attributes(native_leaf.internode), :WhorlSlot)
+    @test AMAPSim._validate_canonical_mtg(
+        native_leaf.scene;
+        context="native Leaf product",
+    ) === native_leaf.scene
+
+    native_leaf.internode[:WhorlSlot] = 2
+    native_leaf.internode[:OrganKind] = :leaf
+    native_leaf.internode[:OrganState] = :active
+    native_leaf.internode[:GeometryPrototype] = :Lamina
+    @test AMAPSim._validate_canonical_mtg(
+        native_leaf.scene;
+        context="native Leaf with independent metadata",
+    ) === native_leaf.scene
+    @test index(native_leaf.internode) == 1
+    @test native_leaf.internode[:OrganIndex] == 1
+    @test native_leaf.internode[:WhorlSlot] == 2
+
+    for (name, invalid_value) in (
+        :OrganKind => :wood,
+        :OrganState => "active",
+        :GeometryPrototype => "Lamina",
+    )
+        previous_value = native_leaf.internode[name]
+        native_leaf.internode[name] = invalid_value
+        @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+            native_leaf.scene;
+            context="native Leaf with invalid $name",
+        )
+        native_leaf.internode[name] = previous_value
+    end
+
+    legacy = build_initial_topology()
+    @test AMAPSim._validate_import_phytomer_structure(
+        legacy.phytomer,
+        "legacy import",
+    ) === legacy.internode
+    symbol!(legacy.internode, :Leaf)
+    @test_throws ArgumentError AMAPSim._validate_import_phytomer_structure(
+        legacy.phytomer,
+        "legacy import",
+    )
+
+    missing = topology_with_product(:Flower)
+    prune!(missing.internode)
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        missing.scene;
+        context="missing direct product",
+    )
+
+    duplicate = topology_with_product(:Internode)
+    AMAPSim._amapsim_node(
+        duplicate.phytomer,
+        :/,
+        :Leaf,
+        1,
+        AMAPSIM_MTG_SCALES.organ;
+        attributes=(OrganIndex=1, RuntimeScaffold=false),
+    )
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        duplicate.scene;
+        context="two direct products",
+    )
+
+    wrong_scale = topology_with_product(:Flower)
+    scale!(wrong_scale.internode, AMAPSIM_MTG_SCALES.phytomer)
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        wrong_scale.scene;
+        context="wrong product scale",
+    )
+
+    wrong_link = topology_with_product(:Flower)
+    link!(wrong_link.internode, :+)
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        wrong_link.scene;
+        context="wrong product link",
+    )
+
+    wrong_index = topology_with_product(:Flower)
+    index!(wrong_index.internode, 2)
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        wrong_index.scene;
+        context="wrong product MTG index",
+    )
+
+    wrong_organ_index = topology_with_product(:Flower)
+    wrong_organ_index.internode[:OrganIndex] = 2
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        wrong_organ_index.scene;
+        context="wrong product OrganIndex",
+    )
+
+    scaffold = topology_with_product(:Flower)
+    scaffold.internode[:RuntimeScaffold] = true
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        scaffold.scene;
+        context="runtime scaffold product",
+    )
+
+    malformed_scaffold = topology_with_product(:Flower)
+    malformed_scaffold.internode[:RuntimeScaffold] = "false"
+    @test_throws ArgumentError AMAPSim._validate_canonical_mtg(
+        malformed_scaffold.scene;
+        context="malformed runtime scaffold product",
+    )
+end
+
 @testitem "Several initial plants share one scene and monotonic IDs" begin
     using AMAPSim.Modeling
     first_plant = build_initial_topology(plant_index=1)

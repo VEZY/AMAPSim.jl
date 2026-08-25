@@ -150,6 +150,39 @@ end
         AMAPSim.MarkovModel,
         AMAPSim.SemiMarkovModel,
     )
+    @test parameters.lateral_productions[1].organ_symbol == :Internode
+
+    source_program = only(parameters.lateral_productions)
+    leaf_program = LateralProductionParameters(
+        source_program.name,
+        source_program.global_parameters,
+        source_program.branching_models,
+        source_program.zones;
+        organ_symbol="Leaf",
+    )
+    flower_program = LateralProductionParameters(
+        source_program.name,
+        source_program.global_parameters,
+        source_program.branching_models,
+        source_program.zones,
+        :Flower,
+    )
+    @test leaf_program.organ_symbol == :Leaf
+    @test flower_program.organ_symbol == :Flower
+    @test_throws ArgumentError LateralProductionParameters(
+        source_program.name,
+        source_program.global_parameters,
+        source_program.branching_models,
+        source_program.zones;
+        organ_symbol=" ",
+    )
+    @test_throws ArgumentError LateralProductionParameters(
+        source_program.name,
+        source_program.global_parameters,
+        source_program.branching_models,
+        source_program.zones;
+        organ_symbol=1,
+    )
 
     @test valueat(parameters.axis.topology.maximum_branching_order_nature_zero, 20) == 0.5
     @test valueat(parameters.axis.topology.survival_probability, 0, 0) == 0.5
@@ -169,6 +202,7 @@ end
     @test round_tripped.initialization == parameters.initialization
     @test round_tripped.lateral_productions[1].name ==
           parameters.lateral_productions[1].name
+    @test round_tripped.lateral_productions[1].organ_symbol == :Internode
     @test valueat(round_tripped.axis.growth.local_growth_rhythm, 0) ==
           valueat(parameters.axis.growth.local_growth_rhythm, 0)
     @test valueat(

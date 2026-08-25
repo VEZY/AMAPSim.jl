@@ -77,6 +77,7 @@ struct _CanonicalValidationContext{N<:Node}
     phytomers::Vector{N}
     buds::Vector{N}
     internodes::Vector{N}
+    leaves::Vector{N}
     test_site_ids::Vector{Int}
     metamers::Vector{N}
 end
@@ -138,6 +139,7 @@ function _canonical_validation_context(
     phytomers = N[]
     buds = N[]
     internodes = N[]
+    leaves = N[]
     test_site_ids = Int[]
     metamers = N[]
     for (identifier, node) in zip(node_identifiers, nodes)
@@ -158,6 +160,8 @@ function _canonical_validation_context(
             push!(buds, node)
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.internode
             push!(internodes, node)
+        elseif node_symbol == AMAPSIM_MTG_SYMBOLS.leaf
+            push!(leaves, node)
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.test_site
             push!(test_site_ids, identifier)
         elseif node_symbol == _AMAPSIM_IMPORT_PHYTOMER_ALIAS
@@ -173,6 +177,7 @@ function _canonical_validation_context(
         phytomers,
         buds,
         internodes,
+        leaves,
         test_site_ids,
         metamers,
     )
@@ -209,6 +214,49 @@ function _validate_canonical_bending_axis_references(
         ))
         symbol(bending_axis) == AMAPSIM_MTG_SYMBOLS.axis || throw(ArgumentError(
             "$context node $(node_id(node)) BendingAxisID $bending_axis_id does not reference an Axis",
+        ))
+    end
+    return nothing
+end
+
+function _validate_canonical_leaves(
+    validation::_CanonicalValidationContext,
+    context::AbstractString,
+)
+    for leaf in validation.leaves
+        leaf_parent = parent(leaf)
+        (!isnothing(leaf_parent) &&
+         symbol(leaf_parent) == AMAPSIM_MTG_SYMBOLS.phytomer) ||
+            throw(ArgumentError(
+                "$context Leaf $(node_id(leaf)) must be a direct child of a Phytomer",
+            ))
+        scale(leaf) == AMAPSIM_MTG_SCALES.organ || throw(ArgumentError(
+            "$context Leaf $(node_id(leaf)) must be at MTG scale $(AMAPSIM_MTG_SCALES.organ)",
+        ))
+        link(leaf) == :/ || throw(ArgumentError(
+            "$context Leaf $(node_id(leaf)) must use the / link from its Phytomer",
+        ))
+        attributes = MultiScaleTreeGraph.node_attributes(leaf)
+        organ_kind = get(attributes, :OrganKind, nothing)
+        (organ_kind === nothing || ismissing(organ_kind) || organ_kind === :leaf) ||
+            throw(ArgumentError(
+                "$context Leaf $(node_id(leaf)) OrganKind must be :leaf when present",
+            ))
+        organ_state = get(attributes, :OrganState, nothing)
+        (
+            organ_state === nothing ||
+            ismissing(organ_state) ||
+            organ_state isa Symbol
+        ) || throw(ArgumentError(
+            "$context Leaf $(node_id(leaf)) OrganState must be a Symbol when present",
+        ))
+        geometry_prototype = get(attributes, :GeometryPrototype, nothing)
+        (
+            geometry_prototype === nothing ||
+            ismissing(geometry_prototype) ||
+            geometry_prototype isa Symbol
+        ) || throw(ArgumentError(
+            "$context Leaf $(node_id(leaf)) GeometryPrototype must be a Symbol when present",
         ))
     end
     return nothing
@@ -523,6 +571,63 @@ function _validate_import_phytomer_structure(node, label::AbstractString)
         "$label $(node_id(node)) Internode must be at MTG scale $(AMAPSIM_MTG_SCALES.organ)",
     ))
     return internode
+end
+
+function _validate_canonical_phytomer_product(node, label::AbstractString)
+    node_parent = parent(node)
+    (!isnothing(node_parent) &&
+     symbol(node_parent) in _AMAPSIM_PHYTOMER_CONTAINER_SYMBOLS) ||
+        throw(ArgumentError(
+            "$label $(node_id(node)) must be a direct child of an Axis or an available modular container",
+        ))
+    _normalization_owner_axis(node)
+    scale(node) == AMAPSIM_MTG_SCALES.phytomer || throw(ArgumentError(
+        "$label $(node_id(node)) must be at MTG scale $(AMAPSIM_MTG_SCALES.phytomer)",
+    ))
+
+    product = nothing
+    product_count = 0
+    for child in MultiScaleTreeGraph.children(node)
+        child_symbol = symbol(child)
+        child_symbol in (AMAPSIM_MTG_SYMBOLS.bud, AMAPSIM_MTG_SYMBOLS.axis) &&
+            continue
+        product = child
+        product_count += 1
+    end
+    product_count == 1 || throw(ArgumentError(
+        "$label $(node_id(node)) must contain exactly one direct botanical product",
+    ))
+    product = something(product)
+    product_symbol = symbol(product)
+    scale(product) == AMAPSIM_MTG_SCALES.organ || throw(ArgumentError(
+        "$label $(node_id(node)) $product_symbol product must be at MTG scale $(AMAPSIM_MTG_SCALES.organ)",
+    ))
+    link(product) == :/ || throw(ArgumentError(
+        "$label $(node_id(node)) $product_symbol product must use the / link from its Phytomer",
+    ))
+    _canonical_index(
+        index(product),
+        (label, " ", product_symbol, " ", node_id(product), " MTG index"),
+    ) == 1 || throw(ArgumentError(
+        "$label $(node_id(node)) $product_symbol product index must equal one",
+    ))
+    product_attributes = MultiScaleTreeGraph.node_attributes(product)
+    _canonical_index(
+        get(product_attributes, :OrganIndex, nothing),
+        (label, " ", product_symbol, " ", node_id(product), " OrganIndex"),
+    ) == 1 || throw(ArgumentError(
+        "$label $(node_id(node)) $product_symbol product OrganIndex must equal one",
+    ))
+    runtime_scaffold = get(product_attributes, :RuntimeScaffold, false)
+    if !(runtime_scaffold === nothing || ismissing(runtime_scaffold))
+        runtime_scaffold isa Bool || throw(ArgumentError(
+            "$label $(node_id(node)) $product_symbol product RuntimeScaffold must be Bool",
+        ))
+        runtime_scaffold && throw(ArgumentError(
+            "$label $(node_id(node)) $product_symbol product cannot be a runtime scaffold",
+        ))
+    end
+    return product
 end
 
 function _legacy_test_site_plan(root)
@@ -1398,6 +1503,7 @@ function _validate_canonical_mtg(
     ))
     node_by_id = validation.node_by_id
     _validate_canonical_bending_axis_references(validation, context)
+    _validate_canonical_leaves(validation, context)
     _validate_optional_modular_hierarchy(
         root;
         context,
@@ -1486,7 +1592,10 @@ function _validate_canonical_mtg(
     end
     phytomer_statistics = _CanonicalPhytomerStatistics()
     for phytomer in phytomers
-        internode = _validate_import_phytomer_structure(phytomer, "canonical Phytomer")
+        _validate_canonical_phytomer_product(
+            phytomer,
+            "canonical Phytomer",
+        )
         attributes = MultiScaleTreeGraph.node_attributes(phytomer)
         ranks = _canonical_phytomer_ranks(phytomer, attributes)
         branching_state = get(attributes, :BranchingState, nothing)
@@ -1517,26 +1626,6 @@ function _validate_canonical_mtg(
         ))
         link(phytomer) == :/ || throw(ArgumentError(
             "canonical Phytomer $(node_id(phytomer)) must use the / link from its modular container",
-        ))
-        _canonical_index(
-            index(internode),
-            ("canonical Internode ", node_id(internode), " MTG index"),
-        ) == 1 || throw(ArgumentError(
-            "canonical Internode $(node_id(internode)) index must equal one",
-        ))
-        link(internode) == :/ || throw(ArgumentError(
-            "canonical Internode $(node_id(internode)) must use the / link from its Phytomer",
-        ))
-        _canonical_index(get(
-            MultiScaleTreeGraph.node_attributes(internode),
-            :OrganIndex,
-            nothing,
-        ), (
-            "canonical Internode ",
-            node_id(internode),
-            " OrganIndex",
-        )) == 1 || throw(ArgumentError(
-            "canonical Internode $(node_id(internode)) OrganIndex must equal one",
         ))
         _record_canonical_phytomer_statistics!(
             phytomer_statistics,
@@ -1635,10 +1724,14 @@ function _validate_canonical_mtg(
             "canonical Axis $(node_id(axis)) must be a direct child of a Plant or bearer Phytomer",
         ))
         phytomer = axis_parent
-        bearer_internode = something(_normalization_unique_direct_child(
+        bearer_internode_match = _normalization_unique_direct_child(
             phytomer,
             AMAPSIM_MTG_SYMBOLS.internode,
-        ).match)
+        )
+        bearer_internode_match.count == 1 || throw(ArgumentError(
+            "lateral Axis $(node_id(axis)) bearer Phytomer $(node_id(phytomer)) must contain exactly one direct Internode",
+        ))
+        bearer_internode = something(bearer_internode_match.match)
         expected = (
             BearerPhytomerID=node_id(phytomer),
             BearerAxisID=node_id(_normalization_owner_axis(phytomer)),

@@ -121,7 +121,9 @@ end
             LegacyTestCount=1,
             PhytomerCount=1,
             BranchingType="immediate",
-            LateralProductionIndex=1,
+            LateralProductionIndex=3,
+            Nature=0,
+            PhysiologicalAge=4.0,
             WhorlSlot=1,
             WhorlSize=1,
             BearerPhytomerID=node_id(bearer_phytomer),
@@ -153,17 +155,28 @@ end
             BranchingState="undifferentiated",
         ),
     )
-    AMAPSim._amapsim_node(
+    native_leaf = AMAPSim._amapsim_node(
         lateral_phytomer,
         :/,
-        :Internode,
+        :Leaf,
         1,
         AMAPSIM_MTG_SCALES.organ;
         attributes=(
             OrganIndex=1,
             RuntimeScaffold=false,
-            Length=0.1,
-            Width=0.01,
+            WhorlSlot=1,
+            BearerPhytomerID=node_id(bearer_phytomer),
+            BearerAxisID=node_id(retained.axis),
+            BearerInternodeID=node_id(bearer_internode),
+            PhysiologicalAge=4.0,
+            BirthTime=0.0,
+            Lifespan=10.0,
+            OrganState=:active,
+            OrganKind=:leaf,
+            GeometryPrototype=:Leaf,
+            Length=0.2,
+            Width=0.1,
+            Thickness=0.01,
         ),
     )
     bearer_internode[:BendingAxisID] = node_id(lateral_axis)
@@ -191,6 +204,9 @@ end
         bearer_axis=lateral_axis[:BearerAxisID],
         bearer_internode=lateral_axis[:BearerInternodeID],
         bending=bearer_internode[:BendingAxisID],
+        leaf_bearer_phytomer=native_leaf[:BearerPhytomerID],
+        leaf_bearer_axis=native_leaf[:BearerAxisID],
+        leaf_bearer_internode=native_leaf[:BearerInternodeID],
         source=bearer_internode[:SourceNodeID],
         event=bearer_internode[:EventID],
     )
@@ -318,6 +334,9 @@ end
             node for node in children(restored_bearer_phytomer)
             if symbol(node) == :Internode
         )
+        restored_leaf = only(
+            node for node in restored_nodes if symbol(node) == :Leaf
+        )
         primary_initialization_bearer = only(
             node for node in children(primary_axis)
             if symbol(node) == :AnnualShoot
@@ -340,6 +359,18 @@ end
               node_id(restored_bearer_internode)
         @test provenance_internode[:BendingAxisID] ==
               node_id(restored_lateral_axis)
+        restored_leaf_phytomer = parent(restored_leaf)
+        @test symbol(restored_leaf_phytomer) == :Phytomer
+        @test parent(restored_leaf_phytomer) === restored_lateral_axis
+        @test restored_leaf[:BearerPhytomerID] ==
+              node_id(restored_bearer_phytomer)
+        @test restored_leaf[:BearerAxisID] == node_id(primary_axis)
+        @test restored_leaf[:BearerInternodeID] ==
+              node_id(restored_bearer_internode)
+        @test restored_leaf[:OrganState] === :active
+        @test restored_leaf[:OrganKind] === :leaf
+        @test restored_leaf[:GeometryPrototype] === :Leaf
+        @test AMAPSim.organ_is_active(restored_leaf)
         @test provenance_internode[:SourceNodeID] == source_references.source
         @test provenance_internode[:EventID] == source_references.event
 
@@ -357,6 +388,9 @@ end
             bearer_axis=lateral_axis[:BearerAxisID],
             bearer_internode=lateral_axis[:BearerInternodeID],
             bending=bearer_internode[:BendingAxisID],
+            leaf_bearer_phytomer=native_leaf[:BearerPhytomerID],
+            leaf_bearer_axis=native_leaf[:BearerAxisID],
+            leaf_bearer_internode=native_leaf[:BearerInternodeID],
             source=bearer_internode[:SourceNodeID],
             event=bearer_internode[:EventID],
         ) == source_references
@@ -1251,5 +1285,66 @@ end
         @test write_plant(explicit, topology; format=:OPF) == abspath(explicit)
         @test topology_signature(read_plant(explicit; format="opf")) ==
               topology_signature(topology.scene)
+    end
+end
+
+@testitem "OPF retains inactive native Leaves without geometry" begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantGeom
+
+    topology = build_initial_topology(
+        internode_length=0.2,
+        internode_width=0.02,
+    )
+    leaf_topology = add_initial_plant!(
+        topology.scene;
+        plant_index=2,
+        internode_length=0.1,
+        internode_width=0.05,
+    )
+    inactive_leaf = leaf_topology.internode
+    MultiScaleTreeGraph.symbol!(inactive_leaf, :Leaf)
+    inactive_leaf[:WhorlSlot] = 2
+    inactive_leaf[:OrganState] = :abscised
+    inactive_leaf[:OrganKind] = :leaf
+    inactive_leaf[:GeometryPrototype] = :Leaf
+    inactive_leaf[:Thickness] = 0.001
+    build_geometry!(topology)
+    @test !AMAPSim.organ_is_active(inactive_leaf)
+    @test !PlantGeom.has_geometry(inactive_leaf)
+
+    mktempdir() do directory
+        path = joinpath(directory, "inactive-leaf.opf")
+        @test write_plant(path, topology) == abspath(path)
+        restored = read_plant(path)
+        restored_leaf = MultiScaleTreeGraph.get_node(
+            restored,
+            MultiScaleTreeGraph.node_id(inactive_leaf),
+        )
+        @test restored_leaf !== nothing
+        @test MultiScaleTreeGraph.symbol(restored_leaf) == :Leaf
+        @test restored_leaf[:OrganState] === :abscised
+        @test !AMAPSim.organ_is_active(restored_leaf)
+        @test !PlantGeom.has_geometry(restored_leaf)
+
+        inactive_leaf[:geometry] = topology.internode[:geometry]
+        sentinel = "preserve inactive geometry destination"
+        write(path, sentinel)
+        entries = sort(readdir(directory))
+        error = try
+            write_plant(path, topology; overwrite=true)
+            nothing
+        catch caught
+            caught
+        end
+        @test error isa ArgumentError
+        @test occursin(
+            "inactive native organs with materialized geometry",
+            sprint(showerror, error),
+        )
+        @test read(path, String) == sentinel
+        @test sort(readdir(directory)) == entries
     end
 end

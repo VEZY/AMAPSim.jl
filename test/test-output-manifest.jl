@@ -1,6 +1,8 @@
 @testitem "Run manifests preserve deterministic model and output provenance" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
+    using PlantGeom
     using PlantSimEngine
     using SHA
     using TOML
@@ -32,6 +34,42 @@
         @test plant["processed_events"] == 1
         @test plant["event_trace_count"] == 1
         @test plant["parameters"]["sha256"] == parameters.source.sha256
+        effective_programs = plant["parameters"]["effective_lateral_productions"]
+        @test length(effective_programs) == length(parameters.lateral_productions)
+        @test getindex.(effective_programs, "lateral_production_index") ==
+              collect(eachindex(parameters.lateral_productions))
+        @test getindex.(effective_programs, "name") ==
+              getfield.(parameters.lateral_productions, :name)
+        @test getindex.(effective_programs, "organ_symbol") ==
+              string.(getfield.(parameters.lateral_productions, :organ_symbol))
+
+        mapped_productions = copy(parameters.lateral_productions)
+        mapped_profile = first(mapped_productions)
+        mapped_productions[1] = LateralProductionParameters(
+            mapped_profile.name,
+            mapped_profile.global_parameters,
+            mapped_profile.branching_models,
+            mapped_profile.zones;
+            organ_symbol=:Leaf,
+        )
+        mapped_parameters = AMAPSimParameters(
+            parameters.source,
+            parameters.initialization,
+            parameters.axis,
+            mapped_productions,
+            parameters.legacy,
+        )
+        mapped_source = AMAPSim._manifest_parameter_source(mapped_parameters)
+        @test mapped_source["sha256"] == plant["parameters"]["sha256"]
+        @test mapped_source["path"] == plant["parameters"]["path"]
+        @test mapped_source["effective_lateral_productions"][1][
+            "organ_symbol"
+        ] == "Leaf"
+        @test mapped_source["effective_lateral_productions"][2:end] ==
+              effective_programs[2:end]
+        mapped_io = IOBuffer()
+        TOML.print(mapped_io, Dict("parameters" => mapped_source))
+        @test TOML.parse(String(take!(mapped_io)))["parameters"] == mapped_source
         @test plant["summary"]["stage"] == 2
         @test plant["summary"]["zone_count"] == 2
         @test plant["summary"]["developed_growth_unit_count"] == 1
@@ -71,6 +109,9 @@
         @test parsed["schema_version"] == 1
         @test parsed["plants"][1]["parameters"]["sha256"] ==
               parameters.source.sha256
+        @test parsed["plants"][1]["parameters"][
+            "effective_lateral_productions"
+        ] == effective_programs
         @test parsed["plants"][1]["legacy_mtg_branch_orders"] == branch_orders
         @test parsed["plants"][1]["legacy_mtg_physiological_ages"] ==
               physiological_ages
@@ -113,6 +154,8 @@
         geometry = only(geometry_manifest["plants"])["geometry"]
         @test geometry["complete_internode_rows"] == 1
         @test geometry["incomplete_internode_rows"] == 0
+        @test geometry["complete_leaf_rows"] == 0
+        @test geometry["incomplete_leaf_rows"] == 0
         @test geometry["ranges"]["XX"]["minimum"] ≈ 0.0 atol = 1.0e-12
         @test geometry["ranges"]["XX"]["maximum"] ≈ 0.0 atol = 1.0e-12
         @test geometry["ranges"]["YY"]["minimum"] ≈ 0.0 atol = 1.0e-12
@@ -154,7 +197,8 @@
         mesh_summary = only(mesh_manifest["plants"])["geometry"]["mesh_summary"]
         @test mesh_summary["schema_version"] == 1
         @test mesh_summary["coordinate_unit"] == "cm"
-        @test mesh_summary["geometry_count"] == geometry["complete_internode_rows"]
+        @test mesh_summary["geometry_count"] ==
+              geometry["complete_internode_rows"] + geometry["complete_leaf_rows"]
         @test mesh_summary["materialized_vertex_count"] >
               mesh_summary["geometry_count"]
         @test mesh_summary["materialized_triangle_count"] > 0
@@ -208,6 +252,47 @@
         @test parsed_mesh_geometry["plants"][1]["geometry"]["mesh_summary"] ==
               mesh_summary
     end
+end
+
+@testitem "Run manifests summarize direct native Leaf geometry" begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+
+    topology = build_initial_topology(
+        internode_length=1.0,
+        internode_width=0.2,
+    )
+    native_leaf = topology.internode
+    MultiScaleTreeGraph.symbol!(native_leaf, :Leaf)
+    native_leaf[:RuntimeScaffold] = false
+    native_leaf[:OrganIndex] = 1
+    native_leaf[:WhorlSlot] = 1
+    native_leaf[:PhysiologicalAge] = 4.0
+    native_leaf[:BirthTime] = 0.0
+    native_leaf[:Lifespan] = 10.0
+    native_leaf[:OrganState] = :active
+    model = build_model(topology; development_increment=0.0)
+    build_geometry!(topology)
+
+    plant = only(run_manifest(
+        model;
+        include_geometry=true,
+        include_mesh_summary=true,
+    )["plants"])
+    geometry = plant["geometry"]
+    @test plant["summary"]["leaf_count"] == 1
+    @test plant["summary"]["active_leaf_count"] == 1
+    @test plant["summary"]["inactive_leaf_count"] == 0
+    @test geometry["complete_internode_rows"] == 0
+    @test geometry["incomplete_internode_rows"] == 0
+    @test geometry["complete_leaf_rows"] == 1
+    @test geometry["incomplete_leaf_rows"] == 0
+    @test isempty(geometry["primary_axis_internodes"])
+    @test geometry["mesh_summary"]["geometry_count"] == 1
+    @test PlantGeom.has_geometry(native_leaf)
 end
 
 @testitem "Run manifests stratify legacy-visible structure by global branch order" setup=[BotanicalArchitectureFixtures] begin

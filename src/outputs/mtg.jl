@@ -59,9 +59,33 @@ function _unsupported_plant_schema(version::AbstractString, context::AbstractStr
     ))
 end
 
+const _CANONICAL_IMPORTED_SYMBOL_ATTRIBUTES = (
+    :OrganState,
+    :OrganKind,
+    :GeometryPrototype,
+)
+
+function _normalize_imported_symbol_attributes!(root::Node)
+    for node in traverse(root, identity)
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        for name in _CANONICAL_IMPORTED_SYMBOL_ATTRIBUTES
+            haskey(attributes, name) || continue
+            value = attributes[name]
+            (value === nothing || ismissing(value) || value isa Symbol) &&
+                continue
+            value isa AbstractString || throw(ArgumentError(
+                "read_plant node $(node_id(node)) attribute $name must be a symbol or string; got $(repr(value))",
+            ))
+            attributes[name] = Symbol(value)
+        end
+    end
+    return root
+end
+
 function _canonical_imported_plant(root::Node; normalize_legacy::Bool)
     version = _plant_schema_version(root; context="read_plant")
     if version == _AMAPSIM_MTG_SCHEMA_VERSION
+        _normalize_imported_symbol_attributes!(root)
         validation = _canonical_validation_context(root; context="read_plant")
         isempty(validation.metamers) && return _validate_canonical_mtg(
             root;
@@ -75,6 +99,7 @@ function _canonical_imported_plant(root::Node; normalize_legacy::Bool)
         )
         aliases = _metamer_aliases(normalized_validation)
         _normalize_metamer_aliases!(normalized, aliases)
+        _normalize_imported_symbol_attributes!(normalized)
         return _validate_canonical_mtg(normalized; context="read_plant")
     elseif version == _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION
         normalize_legacy || throw(ArgumentError(
@@ -84,6 +109,7 @@ function _canonical_imported_plant(root::Node; normalize_legacy::Bool)
         ))
         normalized = deepcopy(root)
         _normalize_legacy_mtg!(normalized)
+        _normalize_imported_symbol_attributes!(normalized)
         return _validate_canonical_mtg(normalized; context="read_plant")
     else
         _unsupported_plant_schema(version, "read_plant")
@@ -283,10 +309,23 @@ end
 function _validate_opf_geometry(root::Node)
     missing_geometry = Int[]
     geometric_scaffolds = Int[]
+    geometric_inactive_organs = Int[]
     for node in traverse(root, identity)
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
-        if _is_runtime_scaffold(node)
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || continue
+        if node_symbol == AMAPSIM_MTG_SYMBOLS.internode &&
+           _is_runtime_scaffold(node)
             PlantGeom.has_geometry(node) && push!(geometric_scaffolds, node_id(node))
+            continue
+        end
+        if !organ_is_active(node)
+            PlantGeom.has_geometry(node) && push!(
+                geometric_inactive_organs,
+                node_id(node),
+            )
             continue
         end
         PlantGeom.has_geometry(node) && continue
@@ -305,11 +344,27 @@ function _validate_opf_geometry(root::Node)
             "scaffolds remain non-geometric",
         ))
     end
+    if !isempty(geometric_inactive_organs)
+        listed_ids = join(
+            first(
+                geometric_inactive_organs,
+                min(length(geometric_inactive_organs), 8),
+            ),
+            ", ",
+        )
+        suffix = length(geometric_inactive_organs) > 8 ? ", ..." : ""
+        throw(ArgumentError(
+            "OPF output refuses inactive native organs with materialized " *
+            "geometry (node ids: $listed_ids$suffix); rebuild geometry so " *
+            "inactive organs remain in the topology without geometry",
+        ))
+    end
     isempty(missing_geometry) && return nothing
     listed_ids = join(first(missing_geometry, min(length(missing_geometry), 8)), ", ")
     suffix = length(missing_geometry) > 8 ? ", ..." : ""
     throw(ArgumentError(
-        "OPF output requires reconstructed geometry for every developed internode; " *
+        "OPF output requires reconstructed geometry for every developed native " *
+        "Internode and Leaf; " *
         "call build_geometry! before write_plant (missing node ids: $listed_ids$suffix)",
     ))
 end

@@ -150,39 +150,39 @@ function snapshot_table(
     return Tables.rowtable(rows)
 end
 
-function _geometry_endpoint(point, name::AbstractString, internode_id::Int)
+function _geometry_endpoint(point, name::AbstractString, organ_id::Int)
     length(point) == 3 || throw(ArgumentError(
-        "$name for internode $internode_id must have three coordinates",
+        "$name for organ $organ_id must have three coordinates",
     ))
     return ntuple(3) do coordinate
         value = point[coordinate]
         value isa Real && isfinite(value) || throw(ArgumentError(
-            "$name for internode $internode_id must contain finite real coordinates",
+            "$name for organ $organ_id must contain finite real coordinates",
         ))
         Float64(value)
     end
 end
 
-function _geometry_measure(attributes, name::Symbol, internode_id::Int)
+function _geometry_measure(attributes, name::Symbol, organ_id::Int)
     value = get(attributes, name, nothing)
     value === nothing && return nothing
     value isa Real && isfinite(value) || throw(ArgumentError(
-        "$name for internode $internode_id must be a finite real number",
+        "$name for organ $organ_id must be a finite real number",
     ))
     value >= 0 || throw(DomainError(
         value,
-        "$name for internode $internode_id cannot be negative",
+        "$name for organ $organ_id cannot be negative",
     ))
     return Float64(value)
 end
 
 function _geometry_coordinates(node, require_geometry::Bool)
-    internode_id = node_id(node)
+    organ_id = node_id(node)
     attributes = MultiScaleTreeGraph.node_attributes(node)
     geometry = get(attributes, :geometry, nothing)
     if geometry === nothing
         require_geometry && throw(ArgumentError(
-            "internode $internode_id has no reconstructed geometry",
+            "organ $organ_id has no reconstructed geometry",
         ))
         return (
             base=(missing, missing, missing),
@@ -192,29 +192,29 @@ function _geometry_coordinates(node, require_geometry::Bool)
         )
     end
     hasproperty(geometry, :transformation) || throw(ArgumentError(
-        "geometry for internode $internode_id has no transformation",
+        "geometry for organ $organ_id has no transformation",
     ))
     local_base, local_tip = if hasproperty(geometry, :path)
         isempty(geometry.path) && throw(ArgumentError(
-            "geometry path for internode $internode_id cannot be empty",
+            "geometry path for organ $organ_id cannot be empty",
         ))
         (first(geometry.path), last(geometry.path))
     elseif hasproperty(geometry, :ref_mesh)
         ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0))
     else
         throw(ArgumentError(
-            "geometry for internode $internode_id has neither a path nor a reference mesh",
+            "geometry for organ $organ_id has neither a path nor a reference mesh",
         ))
     end
     base = _geometry_endpoint(
         PlantGeom.apply_transformation_to_point(geometry.transformation, local_base),
         "geometry base",
-        internode_id,
+        organ_id,
     )
     tip = _geometry_endpoint(
         PlantGeom.apply_transformation_to_point(geometry.transformation, local_tip),
         "geometry tip",
-        internode_id,
+        organ_id,
     )
     delta = collect(tip) - collect(base)
     geometric_length = LinearAlgebra.norm(delta)
@@ -226,36 +226,45 @@ function _geometry_coordinates(node, require_geometry::Bool)
     return (; base, tip, direction, geometric_length)
 end
 
-function _geometry_organ_kind(node, axis)
-    attributes = MultiScaleTreeGraph.node_attributes(node)
-    organ_kind = get(attributes, :OrganKind, nothing)
-    if organ_kind === nothing
-        nature = get(MultiScaleTreeGraph.node_attributes(axis), :Nature, 0)
-        return nature == 2 ? :leaf : :wood
-    end
-    organ_kind isa Symbol || throw(ArgumentError(
-        "OrganKind for internode $(node_id(node)) must be a symbol",
+function _geometry_organ_kind(node)
+    node_symbol = symbol(node)
+    node_symbol == AMAPSIM_MTG_SYMBOLS.leaf && return :leaf
+    node_symbol == AMAPSIM_MTG_SYMBOLS.internode && return :wood
+    throw(ArgumentError(
+        "geometry organ $(node_id(node)) must be an Internode or Leaf",
     ))
-    organ_kind in (:wood, :leaf) || throw(ArgumentError(
-        "OrganKind for internode $(node_id(node)) must be :wood or :leaf",
+end
+
+function _geometry_axis_bearer_internode_index(axis)
+    value = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :BearerAxisInternodeIndex,
+        nothing,
+    )
+    (value === nothing || ismissing(value)) && return nothing
+    value isa Integer && !(value isa Bool) || throw(ArgumentError(
+        "Axis $(node_id(axis)) BearerAxisInternodeIndex must be an integer",
     ))
-    return organ_kind
+    value > 0 || throw(DomainError(
+        value,
+        "BearerAxisInternodeIndex must be positive",
+    ))
+    return Int(value)
 end
 
 """
     geometry_table(source; require_geometry=true, include_inactive=false)
 
-Return one deterministic Tables.jl-compatible row per developed AMAPSim
-internode with
-plant, axis, and internode identity; stable `:wood` or `:leaf` organ kind;
-model length and diameters; and the
+Return one deterministic Tables.jl-compatible row per developed geometric
+AMAPSim organ with plant, owning-axis, organ-owner, and bearer provenance;
+stable `:wood` or `:leaf` organ kind; model length and diameters; and the
 reconstructed base, tip, direction, and geometric length. Rows are ordered by
 stable MTG node ID and never contain the in-memory geometry object itself.
 Parameter-derived runtime scaffolds are internal initialization nodes and are
-omitted.
+omitted. Native leaves own their geometry and dimensions directly.
 
-By default, inactive internodes and internodes belonging to inactive axes are
-omitted, and every selected internode must already have geometry, for example
+By default, inactive organs and organs belonging to inactive axes are omitted,
+and every selected organ must already have geometry, for example
 after [`build_geometry!`](@ref). Set `include_inactive=true` and
 `require_geometry=false` to retain abscised or otherwise inactive organs with
 `missing` coordinate fields. A zero-length geometry has finite coincident
@@ -270,9 +279,18 @@ function geometry_table(
     require_geometry::Bool=true,
     include_inactive::Bool=false,
 )
-    nodes = filter(traverse(_snapshot_scope(source), identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
-        _is_runtime_scaffold(node) && return false
+    scope = _snapshot_scope(source)
+    scope_nodes = collect(traverse(scope, identity))
+    nodes = filter(scope_nodes) do node
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || return false
+        if node_symbol == AMAPSIM_MTG_SYMBOLS.internode &&
+           _is_runtime_scaffold(node)
+            return false
+        end
         include_inactive && return true
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         return organ_is_active(node) &&
@@ -282,20 +300,25 @@ function geometry_table(
     rows = map(nodes) do node
         plant = _snapshot_plant(node)
         plant === nothing && throw(ArgumentError(
-            "internode $(node_id(node)) does not belong to a plant",
+            "organ $(node_id(node)) does not belong to a plant",
         ))
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         axis === nothing && throw(ArgumentError(
-            "internode $(node_id(node)) does not belong to an axis",
+            "organ $(node_id(node)) does not belong to an axis",
         ))
         coordinates = _geometry_coordinates(node, require_geometry)
         attributes = MultiScaleTreeGraph.node_attributes(node)
-        model_length = _geometry_measure(attributes, :Length, node_id(node))
-        top_width = _geometry_measure(attributes, :Width, node_id(node))
+        organ_id = node_id(node)
+        organ_symbol = symbol(node)
+        is_leaf = organ_symbol == AMAPSIM_MTG_SYMBOLS.leaf
+        axis_internode_index = is_leaf ? nothing : _internode_axis_index_value(node)
+        bearer_axis_internode_index = _geometry_axis_bearer_internode_index(axis)
+        model_length = _geometry_measure(attributes, :Length, organ_id)
+        top_width = _geometry_measure(attributes, :Width, organ_id)
         base_ratio = _geometry_measure(
             attributes,
             :BaseDiameterRatio,
-            node_id(node),
+            organ_id,
         )
         base_width = if top_width === nothing || base_ratio === nothing
             nothing
@@ -307,9 +330,13 @@ function geometry_table(
             plant_index=index(plant),
             axis_id=node_id(axis),
             axis_index=index(axis),
-            internode_id=node_id(node),
-            axis_internode_index=_internode_axis_index_value(node),
-            organ_kind=_geometry_organ_kind(node, axis),
+            organ_id,
+            organ_symbol,
+            organ_index=index(node),
+            internode_id=is_leaf ? nothing : organ_id,
+            axis_internode_index,
+            bearer_axis_internode_index,
+            organ_kind=_geometry_organ_kind(node),
             model_length,
             top_width,
             base_width,
@@ -648,7 +675,8 @@ Return one deterministic Tables.jl-compatible summary row per plant in
 `source`. Rows report the plant and stage identifiers, total node count,
 botanical hierarchy counts, developed hierarchy counts that exclude the
 initialized root scaffold, axis-state counts, and the sum of realized internode
-`Length` attributes. The summary is structural and deliberately does not assign
+`Length` attributes. Native leaf totals are reported separately from active
+and inactive lifecycle counts. The summary is structural and deliberately does not assign
 a public meaning to AMAPSim development time. The `legacy_mtg_*` counts match
 the historical `OutputMtgAmapsim` export scope, which omits nature-2 axes and
 their descendants as well as axes without a developed test position. The
@@ -755,6 +783,20 @@ function summary_table(source::Union{AMAPSimTopology,Node})
             developed_internode_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.internode &&
                         is_developed_descendant(node),
+                nodes,
+            ),
+            leaf_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.leaf,
+                nodes,
+            ),
+            active_leaf_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.leaf &&
+                        organ_is_active(node),
+                nodes,
+            ),
+            inactive_leaf_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.leaf &&
+                        !organ_is_active(node),
                 nodes,
             ),
             legacy_mtg_element_count=sum(

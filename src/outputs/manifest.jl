@@ -11,6 +11,14 @@ function _manifest_parameter_source(parameters::AMAPSimParameters)
         "format" => string(source.format),
         "version" => source.version,
         "plant_name" => source.plant_name,
+        "effective_lateral_productions" => [
+            Dict{String,Any}(
+                "lateral_production_index" => lateral_production_index,
+                "name" => production.name,
+                "organ_symbol" => string(production.organ_symbol),
+            ) for (lateral_production_index, production) in
+            enumerate(parameters.lateral_productions)
+        ],
     )
 end
 
@@ -342,6 +350,14 @@ function _manifest_geometry(
     include_mesh_summary::Bool=false,
 )
     rows = geometry_table(plant_node)
+    internode_rows = filter(
+        row -> row.organ_symbol == AMAPSIM_MTG_SYMBOLS.internode,
+        rows,
+    )
+    leaf_rows = filter(
+        row -> row.organ_symbol == AMAPSIM_MTG_SYMBOLS.leaf,
+        rows,
+    )
     ranges = Dict{String,Any}()
     if !isempty(rows)
         for (legacy_name, field) in _MANIFEST_GEOMETRY_FIELDS
@@ -349,16 +365,18 @@ function _manifest_geometry(
         end
     end
     geometry = Dict{String,Any}(
-        "complete_internode_rows" => length(rows),
+        "complete_internode_rows" => length(internode_rows),
         "incomplete_internode_rows" => 0,
+        "complete_leaf_rows" => length(leaf_rows),
+        "incomplete_leaf_rows" => 0,
         "primary_axis_internodes" =>
-            _manifest_primary_axis_internodes(plant_node, rows),
+            _manifest_primary_axis_internodes(plant_node, internode_rows),
         "ranges" => ranges,
     )
     if include_lateral_geometry
         geometry["axis_internodes"] = _manifest_axis_internodes(
             plant_node,
-            rows,
+            internode_rows,
         )
     end
     if include_mesh_summary
@@ -440,21 +458,24 @@ end
 
 Build a deterministic, TOML-compatible provenance dictionary for an AMAPSim
 PlantSimEngine model. It records Julia and package versions, per-plant seeds,
-RNG and parameter identity, the current internal development values, event
-counts, structural summaries, legacy-export-compatible counts by global
-branching order, complete legacy-visible axis counts by initialization
+RNG and parameter identity, the ordered effective lateral-production names and
+declared botanical product symbols, the current internal development values,
+event counts, structural summaries, legacy-export-compatible counts by
+global branching order, complete legacy-visible axis counts by initialization
 physiological age, recorded branching type, and immediate bearer-axis
 historical test-position rank, and optional hashes of already-written outputs.
 The unique order-0 axis is classified as `primary`; a lateral axis without
 branching metadata is retained as `unclassified`. Bearer rank is the one-based local
 test-position rank on each lateral axis's immediate bearer, not a geometric
 height or a whole-plant primary-axis rank.
-Set `include_geometry=true` to additionally summarize the legacy-compatible
-internode tip-coordinate and top-diameter ranges and emit developed primary-axis
-internodes in contiguous `AxisInternodeIndex` order. The initialized scaffold
-internode has no such index and is excluded from that correspondence. Geometry
-must already have been reconstructed for every developed internode in that
-case. Set
+Set `include_geometry=true` to additionally summarize complete native
+`Internode` and `Leaf` geometry rows, their shared tip-coordinate and
+top-width ranges, and developed primary-axis internodes in contiguous
+`AxisInternodeIndex` order. Native leaves contribute to the whole-organ ranges
+and mesh summary but never enter the internode sequence. The initialized
+scaffold internode has no such index and is excluded from that correspondence.
+Geometry must already have been reconstructed for every developed geometric
+organ in that case. Set
 `include_lateral_geometry=true` together with `include_geometry=true` to emit
 every legacy-MTG-visible axis. Each axis uses a recursive botanical path of
 `LegacyAxisTestIndex, bearer-child-rank` pairs from its bearer phytomeres and

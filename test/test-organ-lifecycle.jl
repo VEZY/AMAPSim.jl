@@ -55,6 +55,7 @@ end
     BotanicalArchitectureFixtures,
 ] begin
     using MultiScaleTreeGraph
+    using PlantGeom
 
     topology = build_initial_topology(
         internode_length=2.0,
@@ -65,13 +66,13 @@ end
 
     AMAPSim.update_organ_states!([topology.axis], 0.5)
     build_geometry!(topology)
-    @test haskey(node_attributes(topology.internode), :geometry)
+    @test PlantGeom.has_geometry(topology.internode)
     @test length(geometry_table(topology)) == 1
 
     AMAPSim.update_organ_states!([topology.axis], 1.0)
     @test topology.axis[:OrganState] == :abscised
     build_geometry!(topology)
-    @test !haskey(node_attributes(topology.internode), :geometry)
+    @test !PlantGeom.has_geometry(topology.internode)
     @test isempty(geometry_table(topology))
 
     retained = geometry_table(
@@ -89,6 +90,6 @@ end
 
     AMAPSim.update_organ_states!([topology.axis], 0.5)
     build_geometry!(topology)
-    @test haskey(node_attributes(topology.internode), :geometry)
+    @test PlantGeom.has_geometry(topology.internode)
     @test length(geometry_table(topology)) == 1
 end

@@ -6,12 +6,24 @@ function _geometry_scope(node::Node)
     return node
 end
 
+const _GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST = (
+    :geometry,
+    :plantsimengine_status,
+    :BaseDiameterRatio,
+    :OrganKind,
+    :GeometryPrototype,
+    :SourceNodeID,
+)
+
 function _geometry_attribute_copy(node)
+    source_attributes = MultiScaleTreeGraph.node_attributes(node)
     copied = Dict{Symbol,Any}()
-    for (name, value) in pairs(MultiScaleTreeGraph.node_attributes(node))
+    sizehint!(copied, length(source_attributes))
+    for (name, value) in pairs(source_attributes)
         value === nothing && continue
-        name === :geometry && continue
-        copied[Symbol(name)] = value
+        attribute = Symbol(name)
+        attribute in _GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST && continue
+        copied[attribute] = value
     end
     return copied
 end
@@ -29,34 +41,60 @@ function _internode_axis_index_value(node)
     return nothing
 end
 
-function _axis_geometry_internodes(axis)
+function _axis_geometry_products(axis)
     organ_is_active(axis) || return Node[]
-    internodes = filter(traverse(axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
+    products = filter(traverse(axis, identity)) do node
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || return false
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || return false
         return organ_is_active(node)
     end
-    scaffold_count = count(_is_runtime_scaffold, internodes)
+    scaffold_count = count(products) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode &&
+            _is_runtime_scaffold(node)
+    end
     scaffold_count <= 1 || throw(ArgumentError(
         "an axis may have at most one runtime scaffold internode",
     ))
-    filter!(node -> !_is_runtime_scaffold(node), internodes)
-    sort!(internodes; by=node -> begin
+    filter!(products) do node
+        symbol(node) != AMAPSIM_MTG_SYMBOLS.internode ||
+            !_is_runtime_scaffold(node)
+    end
+    sort!(products; by=node -> begin
         axis_index = _internode_axis_index_value(node)
         (axis_index isa Integer ? Int(axis_index) : 0, node_id(node))
     end)
-    missing_indices = count(internodes) do node
+    missing_indices = count(products) do node
         _internode_axis_index_value(node) === nothing
     end
     missing_indices <= 1 || throw(ArgumentError(
-        "an axis may have at most one initial internode without AxisInternodeIndex",
+        "an axis may have at most one initial product without AxisInternodeIndex",
     ))
-    return internodes
+    return products
 end
 
-function _axis_organ_kind(axis)
-    nature = get(MultiScaleTreeGraph.node_attributes(axis), :Nature, 0)
-    return nature == 2 ? :leaf : :wood
+function _geometry_owner_contract(geometry_owner, organ_prototypes)
+    owner_symbol = symbol(geometry_owner)
+    organ_kind = if owner_symbol == AMAPSIM_MTG_SYMBOLS.internode
+        :wood
+    elseif owner_symbol == AMAPSIM_MTG_SYMBOLS.leaf
+        :leaf
+    else
+        throw(ArgumentError(
+            "geometry owner $(node_id(geometry_owner)) must be an Internode or Leaf",
+        ))
+    end
+    geometry_symbol = if owner_symbol == AMAPSIM_MTG_SYMBOLS.leaf &&
+                         organ_prototypes !== nothing &&
+                         haskey(organ_prototypes, AMAPSIM_MTG_SYMBOLS.leaf)
+        AMAPSIM_MTG_SYMBOLS.leaf
+    else
+        AMAPSIM_MTG_SYMBOLS.internode
+    end
+    return (; organ_kind, geometry_symbol)
 end
 
 function _geometry_prototypes(
@@ -91,8 +129,9 @@ function _clear_runtime_scaffold_geometry!(scope)
         _is_runtime_scaffold(node) || continue
         attributes = MultiScaleTreeGraph.node_attributes(node)
         for name in (:geometry, :BaseDiameterRatio)
-            haskey(attributes, name) || continue
-            pop!(attributes, name)
+            value = get(attributes, name, nothing)
+            (value === nothing || ismissing(value)) && continue
+            attributes[name] = nothing
             changed = true
         end
     end
@@ -102,15 +141,19 @@ end
 function _clear_inactive_geometry!(scope)
     changed = false
     for node in traverse(scope, identity)
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        symbol(node) in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || continue
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         active = organ_is_active(node) &&
                  (axis === nothing || organ_is_active(axis))
         active && continue
         attributes = MultiScaleTreeGraph.node_attributes(node)
         for name in (:geometry, :BaseDiameterRatio)
-            haskey(attributes, name) || continue
-            pop!(attributes, name)
+            value = get(attributes, name, nothing)
+            (value === nothing || ismissing(value)) && continue
+            attributes[name] = nothing
             changed = true
         end
     end
@@ -476,6 +519,33 @@ end
 function _clear_geometry_light_direction_attributes!(attributes)
     for name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES
         pop!(attributes, name, nothing)
+    end
+    return attributes
+end
+
+@inline function _clear_geometry_attribute_value!(attributes, name::Symbol)
+    if attributes isa MultiScaleTreeGraph.ColumnarAttrs
+        value = get(attributes, name, nothing)
+        (value === nothing || ismissing(value)) && return attributes
+        attributes[name] = nothing
+    else
+        pop!(attributes, name, nothing)
+    end
+    return attributes
+end
+
+function _clear_geometry_frame_attribute_values!(attributes)
+    for column in _GEOMETRY_FRAME_ATTRIBUTE_COLUMNS
+        for name in column
+            _clear_geometry_attribute_value!(attributes, name)
+        end
+    end
+    return attributes
+end
+
+function _clear_geometry_light_direction_attribute_values!(attributes)
+    for name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES
+        _clear_geometry_attribute_value!(attributes, name)
     end
     return attributes
 end
@@ -1136,11 +1206,6 @@ function _build_geometry_view(
         progressed = false
         for axis in copy(pending)
             axis_id = node_id(axis)
-            organ_kind = _axis_organ_kind(axis)
-            leaf_geometry = organ_kind === :leaf &&
-                            organ_prototypes !== nothing &&
-                            haskey(organ_prototypes, :Leaf)
-            geometry_symbol = leaf_geometry ? :Leaf : :Internode
             bearer_id = _axis_bearer_id(axis)
             bearer_id === nothing || bearer_id in processed_axes || continue
             branching_order = if bearer_id === nothing
@@ -1150,8 +1215,8 @@ function _build_geometry_view(
             end
             branching_order_by_axis[axis_id] = branching_order
 
-            source_internodes = _axis_geometry_internodes(axis)
-            if isempty(source_internodes)
+            source_products = _axis_geometry_products(axis)
+            if isempty(source_products)
                 push!(processed_axes, axis_id)
                 filter!(candidate -> candidate !== axis, pending)
                 progressed = true
@@ -1159,14 +1224,14 @@ function _build_geometry_view(
             end
             actual_last_test_index = _axis_actual_last_test_index(
                 axis,
-                source_internodes,
+                source_products,
             )
             growth_unit_owner, growth_unit_counts =
-                _growth_unit_internode_counts(source_internodes)
+                _growth_unit_internode_counts(source_products)
             if parameters !== nothing
                 bending_specs[axis_id] = _axis_bending_spec(
                     axis,
-                    source_internodes,
+                    source_products,
                     parameters,
                     bearer_id,
                     rng,
@@ -1174,8 +1239,14 @@ function _build_geometry_view(
             end
             previous_view = nothing
             previous_width = nothing
-            for (position, source_internode) in enumerate(source_internodes)
-                attributes = _geometry_attribute_copy(source_internode)
+            for (position, source_organ) in enumerate(source_products)
+                owner_contract = _geometry_owner_contract(
+                    source_organ,
+                    organ_prototypes,
+                )
+                organ_kind = owner_contract.organ_kind
+                geometry_symbol = owner_contract.geometry_symbol
+                attributes = _geometry_attribute_copy(source_organ)
                 if position == 1 && bearer_id === nothing
                     attributes[:GeometryPrimaryInitialFrame] = true
                 end
@@ -1236,7 +1307,7 @@ function _build_geometry_view(
                             attributes[:GeometryPlagiotropy] = false
                             push!(
                                 realized_insertion_results,
-                                (source_internode, 0.0, 0.0, 3, false),
+                                (source_organ, 0.0, 0.0, 3, false),
                             )
                         else
                             insertion_angle = get(
@@ -1310,7 +1381,7 @@ function _build_geometry_view(
                                 attributes[:FrameResultCell] = frame_result
                                 push!(
                                     frame_results,
-                                    (source_internode, frame_result),
+                                    (source_organ, frame_result),
                                 )
                             end
                             if spec.insertion_type == 8
@@ -1325,13 +1396,13 @@ function _build_geometry_view(
                                 end
                                 push!(
                                     light_direction_results,
-                                    (source_internode, Tuple(light_direction)),
+                                    (source_organ, Tuple(light_direction)),
                                 )
                             end
                             push!(
                                 realized_insertion_results,
                                 (
-                                    source_internode,
+                                    source_organ,
                                     realized.insertion_angle,
                                     realized.phyllotaxy,
                                     spec.insertion_type,
@@ -1346,7 +1417,7 @@ function _build_geometry_view(
                     rng,
                     policy,
                 )
-                current_width = _geometry_width(source_internode)
+                current_width = _geometry_width(source_organ)
                 base_width = isnothing(previous_width) ? current_width : previous_width
                 base_ratio = iszero(current_width) ? 1.0 : base_width / current_width
                 isfinite(base_ratio) || throw(ArgumentError(
@@ -1355,9 +1426,9 @@ function _build_geometry_view(
                 attributes[:BaseDiameterRatio] = base_ratio
                 attributes[:OrganKind] = organ_kind
                 attributes[:GeometryPrototype] = geometry_symbol
-                attributes[:SourceNodeID] = node_id(source_internode)
+                attributes[:SourceNodeID] = node_id(source_organ)
                 test_position = _axis_test_position(
-                    source_internode,
+                    source_organ,
                     position - 1,
                 )
                 actual_from_end = actual_last_test_index - test_position
@@ -1365,12 +1436,12 @@ function _build_geometry_view(
                     actual_from_end,
                     "computed bending test distance cannot be negative",
                 ))
-                growth_unit = growth_unit_owner[source_internode]
+                growth_unit = growth_unit_owner[source_organ]
                 attributes[:BendingAxisID] = axis_id
                 attributes[:BendingInternodePosition] = position - 1
                 bending_result = _BendingResultCell(nothing)
                 attributes[:BendingResultCell] = bending_result
-                push!(bending_results, (source_internode, bending_result))
+                push!(bending_results, (source_organ, bending_result))
                 attributes[:BendingGrowthUnitInternodeCount] =
                     growth_unit_counts[growth_unit]
                 attributes[:BendingActualTestsFromEnd] = actual_from_end
@@ -1449,13 +1520,13 @@ function _build_geometry_view(
                     end
                 end
 
-                axis_index = _axis_internode_index(source_internode, position - 1)
+                axis_index = _axis_internode_index(source_organ, position - 1)
                 view_internode = Node(
                     view_parent,
                     NodeMTG(view_link, geometry_symbol, axis_index, 1),
                     attributes,
                 )
-                source_by_view[view_internode] = source_internode
+                source_by_view[view_internode] = source_organ
                 axis_key = (axis_id, axis_index)
                 haskey(view_by_bearer_position, axis_key) && throw(ArgumentError(
                     "axis $(axis_id) has duplicate internode index $(axis_index)",
@@ -1527,23 +1598,27 @@ end
                     rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
                     light_direction=nothing, organ_prototypes=nothing)
 
-Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
-The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
-creates a temporary organ-only MTG view, delegates placement and procedural
-tube construction to PlantGeom, then copies the resulting geometry objects
-back to the corresponding source internodes. Parameter-derived initialization
-internodes marked `RuntimeScaffold=true` retain their topology and truncated-node
-attributes but are excluded because the legacy AMAPSim seed contains no
-developed internode geometry.
+Build PlantGeom geometry for every realized AMAPSim woody internode and native
+leaf below `plant`. The simulation's multiscale botanical hierarchy is left
+unchanged. AMAPSim creates a temporary organ-only MTG view, delegates placement
+and mesh construction to PlantGeom, then copies each resulting geometry object
+to its botanical owner. A native `Leaf` owns its dimensions, lifecycle state,
+provenance, `OrganKind`, and geometry. Its owning developmental axis supplies
+the ordinary bearer, insertion, frame, and bending provenance used for
+placement. Parameter-derived
+initialization internodes marked `RuntimeScaffold=true` retain their topology
+and truncated-node attributes but are excluded because the legacy AMAPSim seed
+contains no developed internode geometry.
 
 Pass an `organ_prototypes` dictionary to opt into organ-specific geometry.
 The supported keys are `:Internode` and `:Leaf`. When a `:Leaf` prototype is
-provided, internodes belonging to nature-2 axes are represented as `:Leaf`
-organs in the temporary view and reconstructed from that prototype. A
-normalized PlantGeom `RefMeshPrototype` therefore lets every leaf share one
-reference mesh while PlantGeom applies an independent translation, rotation,
-and length/width/thickness scale to each instance. Omitting the dictionary
-preserves the historical tube-only reconstruction.
+provided, a native leaf is represented as `:Leaf` in the temporary view and
+reconstructed directly from that prototype. A normalized
+PlantGeom `RefMeshPrototype` therefore lets every leaf share one reference mesh
+while PlantGeom applies an independent translation, rotation, and
+length/width/thickness scale to each instance. Omitting the dictionary
+preserves the historical tube fallback while the native Leaf remains the
+geometry owner.
 
 The current validated slice applies length, top and basal diameter, branch
 insertion angle, phyllotaxy, and sympodial deviation in radians. Negative
@@ -1635,69 +1710,78 @@ function build_geometry!(
         resolved_light_direction,
         organ_prototypes,
     )
-    for (view_internode, source_internode) in source_by_view
+    for (view_organ, source_organ) in source_by_view
         geometry = get(
-            MultiScaleTreeGraph.node_attributes(view_internode),
+            MultiScaleTreeGraph.node_attributes(view_organ),
             :geometry,
             nothing,
         )
         isnothing(geometry) && throw(ArgumentError(
-            "PlantGeom did not reconstruct internode $(node_id(source_internode))",
+            "PlantGeom did not reconstruct geometry owner $(node_id(source_organ))",
         ))
-        source_internode[:geometry] = geometry
-        source_internode[:BaseDiameterRatio] = view_internode[:BaseDiameterRatio]
-        source_internode[:OrganKind] = view_internode[:OrganKind]
-        source_internode[:GeometryPrototype] = view_internode[:GeometryPrototype]
+        source_organ[:geometry] = geometry
+        source_organ[:BaseDiameterRatio] = view_organ[:BaseDiameterRatio]
+        source_organ[:OrganKind] = view_organ[:OrganKind]
+        source_organ[:GeometryPrototype] = view_organ[:GeometryPrototype]
+        source_organ[:SourceNodeID] = view_organ[:SourceNodeID]
         direction_sign = get(
-            MultiScaleTreeGraph.node_attributes(view_internode),
+            MultiScaleTreeGraph.node_attributes(view_organ),
             :SympodialDirectionSign,
             nothing,
         )
         if !isnothing(direction_sign)
-            source_internode[:SympodialDirectionSign] = direction_sign
+            source_organ[:SympodialDirectionSign] = direction_sign
         end
         if parameters !== nothing
-            source_attributes = MultiScaleTreeGraph.node_attributes(source_internode)
-            pop!(source_attributes, :GeometryInsertionAngle, nothing)
-            pop!(source_attributes, :GeometryPhyllotaxy, nothing)
-            pop!(source_attributes, :GeometryInsertionMode, nothing)
-            pop!(source_attributes, :GeometryPlagiotropy, nothing)
-            _clear_geometry_frame_attributes!(source_attributes)
-            _clear_geometry_light_direction_attributes!(source_attributes)
-            pop!(source_attributes, :GravityBendingAngle, nothing)
+            source_attributes = MultiScaleTreeGraph.node_attributes(source_organ)
+            for name in (
+                :GeometryInsertionAngle,
+                :GeometryPhyllotaxy,
+                :GeometryInsertionMode,
+                :GeometryPlagiotropy,
+                :GravityBendingAngle,
+            )
+                _clear_geometry_attribute_value!(source_attributes, name)
+            end
+            _clear_geometry_frame_attribute_values!(source_attributes)
+            _clear_geometry_light_direction_attribute_values!(source_attributes)
         end
     end
     if parameters !== nothing
-        for (source_internode, result) in bending_results
+        for (source_organ, result) in bending_results
             result.angle === nothing && continue
-            source_internode[:GravityBendingAngle] = result.angle
+            source_organ[:GravityBendingAngle] = result.angle
         end
-        for (source_internode, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
+        for (source_organ, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
             realized_insertion_results
-            source_internode[:GeometryInsertionAngle] = insertion_angle
-            source_internode[:GeometryPhyllotaxy] = phyllotaxy
-            source_internode[:GeometryInsertionMode] = insertion_mode
-            source_internode[:GeometryPlagiotropy] = plagiotropy
+            source_organ[:GeometryInsertionAngle] = insertion_angle
+            source_organ[:GeometryPhyllotaxy] = phyllotaxy
+            source_organ[:GeometryInsertionMode] = insertion_mode
+            source_organ[:GeometryPlagiotropy] = plagiotropy
         end
-        for (source_internode, result) in frame_results
+        for (source_organ, result) in frame_results
             result.frame === nothing && throw(ArgumentError(
                 "PlantGeom did not realize the requested insertion frame",
             ))
-            _store_geometry_frame!(source_internode, result.frame)
+            _store_geometry_frame!(source_organ, result.frame)
             if result.phyllotaxy !== nothing
-                source_internode[:GeometryPhyllotaxy] = result.phyllotaxy
+                source_organ[:GeometryPhyllotaxy] = result.phyllotaxy
             end
         end
-        for (source_internode, direction) in light_direction_results
+        for (source_organ, direction) in light_direction_results
             for (name, component) in zip(
                 _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES,
                 direction,
             )
-                source_internode[name] = component
+                source_organ[name] = component
             end
         end
     end
-    (!isempty(source_by_view) || cleared_scaffold_geometry || cleared_inactive_geometry) &&
+    (
+        !isempty(source_by_view) ||
+        cleared_scaffold_geometry ||
+        cleared_inactive_geometry
+    ) &&
         PlantGeom.bump_scene_version!(scope)
     return plant
 end

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="330" viewBox="0 0 1160 330" role="img" aria-labelledby="title description">
   <title id="title">Coffee observation to geometry workflow</title>
-  <desc id="description">Original diagram connecting botanical observations, version-2 parameters, AMAPSim events, MTG organ identity, PlantGeom prototypes, and validation.</desc>
+  <desc id="description">Original diagram connecting botanical observations, version-2 parameters, declared developmental programs, direct MTG organ identity, PlantGeom prototypes, and validation.</desc>
   <defs>
     <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#647064"/></marker>
   </defs>
@@ -32,8 +32,8 @@
   <g transform="translate(425 65)">
     <rect width="165" height="190" rx="15" class="box"/>
     <text x="82.5" y="34" text-anchor="middle" class="head">AMAPSim events</text>
-    <text x="18" y="72" class="body">buds and tests</text>
-    <text x="18" y="99" class="body">immediate + delayed</text>
+    <text x="18" y="72" class="body">buds + programs</text>
+    <text x="18" y="99" class="body">direct realization</text>
     <text x="18" y="126" class="body">sampled dormancy</text>
     <text x="18" y="153" class="body">birth times</text>
   </g>
@@ -41,9 +41,9 @@
   <g transform="translate(625 65)">
     <rect width="165" height="190" rx="15" class="box"/>
     <text x="82.5" y="34" text-anchor="middle" class="head">MTG identity</text>
-    <text x="18" y="72" class="body">bearer and rank</text>
-    <text x="18" y="99" class="body">whorl slot</text>
-    <text x="18" y="126" class="body">organ kind</text>
+    <text x="18" y="72" class="body">declared symbol</text>
+    <text x="18" y="99" class="body">Phytomer parent</text>
+    <text x="18" y="126" class="body">native Leaf node</text>
     <text x="18" y="153" class="body">realized traits</text>
   </g>
   <path d="M795 160H820" class="arrow"/>

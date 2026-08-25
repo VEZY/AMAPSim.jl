@@ -49,9 +49,13 @@
     docs_preferences = TOML.parsefile(
         joinpath(pkgdir(AMAPSim), "docs", "LocalPreferences.toml"),
     )
-    docs_assets = TOML.parsefile(joinpath(pkgdir(AMAPSim), "docs", "assets.toml"))
-    @test docs_assets["schema_version"] == 1
-    @test length(docs_assets["assets"]) == 9
+    docs_root = joinpath(pkgdir(AMAPSim), "docs")
+    docs_assets = TOML.parsefile(joinpath(docs_root, "assets.toml"))
+    include(joinpath(docs_root, "check_static_export.jl"))
+    @test docs_assets["schema_version"] == 2
+    @test docs_assets["asset_roots"] == ["src/assets", "src/coffee-assets"]
+    @test length(docs_assets["assets"]) == 30
+    @test Base.invokelatest(check_documentation_asset_ledger, docs_root) == 30
     documentation_asset = only(filter(
         asset -> asset["path"] == "src/assets/amapsim-architecture.svg",
         docs_assets["assets"],
@@ -69,6 +73,8 @@
         @test bytes2hex(sha256(read(documentation_asset_path))) == asset["sha256"]
         @test !isempty(asset["license"])
         @test !isempty(asset["media_type"])
+        @test !isempty(asset["provenance_kind"])
+        @test !isempty(asset["publication_status"])
         @test !isempty(asset["provenance"])
         @test !isempty(asset["redistribution"])
     end

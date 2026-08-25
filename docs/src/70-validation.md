@@ -4,16 +4,25 @@ AMAPSim separates ordinary package regression tests from historical executable
 evidence. This keeps `Pkg.test()` hermetic while preserving a reproducible path
 to compatibility claims.
 
-## Current evidence layers
+## Evidence layers
 
-| Layer | Current local result | What it establishes |
+The native-organ Phase A snapshot was captured with content hashes for 1,493
+execution inputs and repository identities for all seven local integration
+checkouts. Its complete partitioned result is reported below. Documentation is
+validated in a separate Phase B because recording the Phase A totals changes
+this page: the package-quality recheck, documentation build, and independent
+static export must therefore use the post-edit tree. Neither local phase
+replaces clean-checkout CI or a registered-installation release gate.
+
+| Layer | Latest completed result or current status | What it establishes |
 | --- | --- | --- |
-| Core package | A fresh Kaimon-controlled Julia 1.12.1 exhaustive partition passes 3,421/3,421 assertions across 198/198 unique testitems in 35 files, with zero failures, errors, or broken tests; the summed TestItemRunner time is 54m41.986s. The canonical reference-fixture gate also passes 457/457 assertions across its 13 testitems | The complete inventory covers parameter, stochastic-law, event, topology, PlantSimEngine lifecycle, botanical, public generation, explicit mode-8 light input, geometry, output, immutable synthetic reference evidence, metadata including branching-order, bearer-rank, physiological-age, branch-type, primary-axis, lateral-axis, and mesh manifests, benchmark-reporting, extension-boundary, the pinned user and implementer APIs, citation and documentation-asset provenance, and package-quality regressions. Kaimon's ten-minute silent-evaluation watchdog made the monolithic wrapper unobservable, so the inventory was hash-pinned and executed exactly once in ten disjoint batches |
-| Package quality | Included in the 3,421-assertion exhaustive gate; after synchronizing the edited botany SVG with `docs/assets.toml`, its dedicated item passes 110/110 | Aqua, the pinned two-tier public surface, citation and documentation-asset provenance, and release-metadata checks keep PlantMeteo transitive through PlantSimEngine while the selected local checkout remains developed in the resolved graph |
+| Core package — native-organ Phase A | The fresh Kaimon-controlled Julia 1.12.1 partition passed 6,426/6,426 assertions across 214/214 unique testitems in 35 files, with zero failures, errors, or broken tests; summed TestItemRunner time was 1h22m57.183s. The authoritative inventory SHA-256 is `6166d0db6eb12151ce847b66209293efef1f49fa9733bac9f542077febee5de3` | Parameter, stochastic-law, event, topology, generic declared-product development, PlantSimEngine lifecycle, native-Leaf geometry and secondary growth, output, reference-evidence, metadata, benchmark-reporting, extension-boundary, API, provenance, and quality regressions on one guarded snapshot |
+| Package quality — Phase A plus post-documentation recheck | The Phase A `Package quality checks` item passed 298/298 assertions. Because this page records those results, the final handoff additionally retains a post-edit Phase B rerun rather than treating the pre-edit item as documentation evidence | Aqua, the pinned two-tier public surface, citation and the exact 30-file documentation-asset ledger, coffee schema-3 provenance, and release metadata |
 | CairoMakie extension | 9 assertions pass in an isolated environment | Weak-dependency activation, headless figure creation, topology and generated-result visualization, and geometry keyword forwarding |
 | Command-line application | 42 assertions pass in the separate `app/` environment | Help and parsing, explicit legacy-boundary exclusions, stable exit codes, deterministic naming and seeds, MTG and OPF generation, manifests, overwrite behavior, failure handling, and the no-Makie core boundary |
-| Bonito/WGLMakie documentation | Complete Kaimon-controlled build and static-export gate pass | Complete site execution plus landing-page structure, local WGLMakie bundle, canvas, serialized Bonito state, and deterministic numerical fallback |
-| Benchmark smoke | The workflow-equivalent deterministic queue and minimal-topology run emits and validates a schema-1 report with the intended AMAPSim, PlantGeom, and PlantSimEngine source paths | The clean-checkout workflow can provision and execute the harness while archiving its resolved environment; this is not a performance baseline or acceptance threshold |
+| Bonito/WGLMakie documentation — post-edit Phase B | The final local handoff runs the documentation build and independent static-export checker on the tree containing these Phase A totals; any later documentation or asset edit invalidates that evidence | Complete site execution plus landing-page structure, local WGLMakie bundle, canvas, serialized Bonito state, deterministic numerical fallback, and the exact asset union |
+| Maintained ecophysiology example | The guarded H1 test passed 527/527 assertions. A separate refreshed H2 oracle passed with 182 native Leaves, exact topology/PlantSimEngine/report identity, current source-owner mapping, positive radiative area, valid photosynthesis, and carbon conservation | Native Leaves receive distributed ArchimedLight outputs through the declared PlantSimEngine writer contract; non-Leaves do not receive the Leaf light fields |
+| Benchmark smoke | The workflow-equivalent deterministic smoke validated six queue/topology/native-scene cases in a schema-1 report (`15da78a8fe01e4ef12035dfc2803c2d810a37e517b93f5e05c74d77950036f18`) with coffee workloads disabled | The current harness and resolved local source graph execute with workflow settings; this is not a causal performance result or release threshold |
 | Legacy harness support code | 79 offline Python tests pass | Case validation, output validation, raw comparison, deterministic timestamp-only MTG canonicalization, strict future-schema rejection at file and programmatic boundaries, strict promotion-proposal auditing, schema-5 MTG/OPF bearer-rank and physiological-age summaries with an explicit partial-age-capture boundary, read-only OPF mesh materialization, scaffold-, nature-2-, test-position-, branching-order-, bearer-rank-, physiological-age-, and optionally branch-type-aware structural comparison, opt-in geometry-envelope, indexed primary-axis, recursive lateral-axis, and mesh-bound tolerances, and predeclared ensemble and holdout evaluation without Docker or AMAPStudio |
 | External legacy capture | Two independent runs each for `mod_Rauh` and `Merisier` | The archived executable and pinned container produce validated LineTree, OPF, and MTG outputs for the recorded commands |
 | Plagiotropic frame capture | Two independent runs each for synthetic mode-2 and mode-5 `mod_Rauh`, age-6, seed-1 cases | With only `rgtypins` changed, both cases retain identical `B`, `U`, `Z`, and `E` counts but distinct geometry; compact OPF-hash regressions pin the transverse-frame sequence within `2e-4` without committing proprietary raw outputs |
@@ -570,10 +579,11 @@ missing `shapeBDD`, configurable coordinate scaling, and index round-trips.
 Both authentic captured OPFs parse through PlantGeom at scale one; this proves
 format readability, not scientific equivalence to a Julia simulation.
 
-[`geometry_table`](@ref) supplies the deterministic internode base, tip,
-direction, and length rows underlying the manifest summary. The current test
-suite validates its schema, stable ordering, multi-plant identity, missing-
-geometry policy, zero-length behavior, and invalid-measure errors. The envelope
+[`geometry_table`](@ref) supplies deterministic `Internode` and `Leaf` owner,
+placement, base, tip, direction, and length rows underlying the manifest
+summary. The current test suite validates its schema, stable ordering,
+multi-plant identity, native-Leaf ownership, missing-geometry policy,
+zero-length behavior, and invalid-measure errors. The envelope
 comparator is diagnostic infrastructure, not a legacy-geometry parity claim;
 that claim still requires a reviewed matched input, stage, tolerance policy,
 and, for stronger comparisons, explicit organ correspondence.

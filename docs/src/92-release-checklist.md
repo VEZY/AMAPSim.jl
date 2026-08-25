@@ -14,11 +14,13 @@ Status terms on this page have narrow meanings:
 - **blocked** means a prerequisite outside AMAPSim is not yet immutable.
 
 !!! warning "The first release is not ready yet"
-    The selected PlantSimEngine and PlantGeom commits are not contained in
-    immutable tags. The current scientific evidence also lacks approved
-    Merisier ensemble criteria, completed calibration and holdout runs, and
-    promoted authentic Rauh and Merisier fixtures. Do not tag or register
-    AMAPSim while either boundary remains open.
+    The revised Task 13 snapshot depends on development revisions of
+    PlantSimEngine, PlantGeom, and MultiScaleTreeGraph. Their containing tags
+    and remote reproducibility have not yet been recorded for a release
+    candidate. The current scientific evidence also lacks approved Merisier
+    ensemble criteria, completed calibration and holdout runs, and promoted
+    authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
+    either boundary remains open.
 
 ## Freeze the candidate
 
@@ -54,14 +56,15 @@ captures the current release boundary:
 
 | Package | Selected revision | AMAPSim contract | Immutable status |
 | --- | --- | --- | --- |
-| PlantSimEngine | `16822f2e96add547e9bf8441efb05a79420ded69` | Direct, `0.15` | **Blocked:** no exact or containing tag |
-| PlantGeom | `57408a7261b5488d13729d3c6fa87a0c7a940b9b` | Direct, `0.19.2` | **Blocked:** the repository has `v0.19.2`, but it does not contain this revision |
-| MultiScaleTreeGraph | `fe0c875c3d503c35219283188ad5eb60d2d0e4f5` | Direct, `0.15.5` | **Verified:** exact tag `v0.15.5` |
-| PlantMeteo | `b6bc3cfc257fa7806559e806b08223b2b1ea2b02` | Developed integration and docs dependency; transitive in the core graph | `v0.8.5` contains the revision; rerun the candidate graph against the tag |
+| PlantSimEngine | `c36b0b90d0f5f4c55d1f1fff0d7dcf58544f19ec` | Direct, `0.15` | Published on `distributed-output-targets`; **blocked:** record an immutable containing tag and prove release-candidate reproducibility |
+| PlantGeom | `44a44036c761d32ab4e9a3d5711fb4e6eee12feb` | Direct, `0.19.2` | **Blocked:** record an immutable containing tag and prove remote reproducibility for the candidate |
+| MultiScaleTreeGraph | `fd4edb5287649b91684b63377a89a36a6675925d` | Direct, `0.15.5` | **Blocked:** the revised development revision needs a containing tag and remote candidate proof |
+| PlantMeteo | `02abe1e018aa429fea9478ba4d2d471151a70500` | Developed integration and docs dependency; transitive in the core graph | **Verified:** exact tag `v0.8.5` |
 
-A read-only remote-tag refresh on 2026-08-08 found no tag pointing at either
-the selected PlantSimEngine or PlantGeom revision. Those two blockers are
-therefore current remote state, not merely stale local tag information.
+The earlier remote-tag audit covered different PlantSimEngine, PlantGeom, and
+MultiScaleTreeGraph revisions and is not evidence for this revised snapshot.
+Repeat the read-only tag and remote-availability audit after the candidate
+revisions are frozen, and attach its output to the release record.
 
 After immutable releases exist:
 
@@ -172,27 +175,26 @@ expectation is a separate provenance decision.
 
 ## Test and workflow matrix
 
-The canonical MTG v0.2 development checkpoint passes 3,421/3,421 core
-assertions across 198/198 unique testitems on Julia 1.12.1, with zero failures,
-errors, or broken tests, in a summed TestItemRunner time of 54m41.986s. The
-hash-pinned inventory was executed exactly once in ten disjoint
-Kaimon-controlled batches because the monolithic wrapper exceeds Kaimon's
-silent-evaluation watchdog. The canonical reference-fixture gate
-passes 457/457 assertions across its 13 testitems. This current tree has not
-yet been rerun locally on Julia 1.10; the preceding pre-canonical checkpoint's
-2,084/2,084 Julia 1.10.11 result is historical evidence only. The offline
-legacy support suite passes 79 tests, including strict
-future-schema rejection, canonicalization, and promotion-audit tamper checks.
-The checkpoint also passes
-the complete local Bonito build and static-export gate. These are
-development-graph results and must be repeated from the clean candidate.
-Every Julia validation workflow now writes the same versioned environment
-report with system information and complete manifest-mode package status. The
-core, extension, CLI, documentation, and benchmark-smoke jobs archive those
-reports; the stdlib-only Python job archives equivalent interpreter and
-platform metadata. The documentation integrity gate verifies all six
-evidence-producing workflows so this release record cannot silently regress
-to transient logs.
+The revised Task 13 native-organ Phase A snapshot passed 6,426/6,426
+assertions across 214/214 unique testitems in 35 files on Julia 1.12.1, with
+zero failures, errors, or broken tests. Its hash-pinned inventory is
+`6166d0db6eb12151ce847b66209293efef1f49fa9733bac9f542077febee5de3`.
+The same guarded source snapshot also passed the maintained ecophysiology H1
+test (527/527), a refreshed H2 oracle with 182 native Leaves, and the
+workflow-equivalent six-case benchmark smoke. These are local
+development-graph results, not clean-checkout or registered-installation
+release evidence. Recording them changes documentation, so package quality,
+the documentation build, and the independent static-export checker are rerun
+as a separate post-edit Phase B before handoff. Julia 1.10 and remote workflow
+coverage remain pending for the exact candidate commit.
+
+Every candidate Julia validation workflow must write the same versioned
+environment report with system information and complete manifest-mode package
+status. The core, extension, CLI, documentation, and benchmark-smoke jobs must
+archive those reports; the stdlib-only Python job must archive equivalent
+interpreter and platform metadata. The documentation integrity gate must then
+verify all six evidence-producing workflows so the release record cannot
+silently regress to transient logs.
 
 | Gate | Candidate command or workflow | Required evidence |
 | --- | --- | --- |
@@ -234,9 +236,14 @@ pull request and link it from the candidate evidence table.
 
 ## Metadata, licenses, and publication
 
-The versioned documentation-asset ledger currently contains nine repository
-assets: five original vector artworks and four original generated outputs from
-the yearly AMAPSim × ArchimedLight tutorial:
+The schema-2 documentation-asset ledger governs the exact union of
+`docs/src/assets` and `docs/src/coffee-assets`: 30 files, with no unregistered
+file permitted in either root. Every row records its SHA-256, media type, MIT
+redistribution basis, provenance kind, and publication status. The static gate
+also rejects absolute or escaping paths and follows resolved paths to prevent a
+symlink from bypassing either root.
+
+The nine previously published general assets remain unchanged:
 
 | Asset | SHA-256 | Origin and redistribution |
 | --- | --- | --- |
@@ -250,9 +257,74 @@ the yearly AMAPSim × ArchimedLight tutorial:
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-run.toml` | `b1c1864d8464e779ac3a4ea0893fbc762faf7e7fcc3176f00a90957d99cd1092` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
 
-The static-export gate rejects a missing, unregistered, unhashed, path-escaping,
-or license-incomplete documentation asset. Adding an asset therefore requires a
-reviewable `docs/assets.toml` entry rather than an unrecorded file copy.
+The 21 retained coffee assets were regenerated or reviewed for the direct
+developmental `Leaf` path. The 13 generated SVGs are byte-pinned by the
+schema-3 record; the two explanatory diagrams are authored artwork and are not
+presented as simulation renderings. Their ledger status is `reviewed`, not a
+claim that the still-dirty development tree is a frozen release candidate.
+
+| Asset | SHA-256 | Provenance kind |
+| --- | --- | --- |
+| `docs/src/coffee-assets/coffee-comparison-front.svg` | `9cb352150de160e2f7fb49316fe550231c19f34f4ba966683ec7ce3ed8385058` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `0bb338ce0bd9986ba2f441a13d2d0b0596519dc6de2f54637f5ccf9292a5d71a` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-side.svg` | `189d6a48f6aa799d4260234b1936b2736d0ee2e5116d0a4c6eaac755ad9bdc58` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-top.svg` | `2b7612f49374d1a08b8f8e9bf964e6debf7c9872525daa6afd2465a47a6e2e74` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-front.svg` | `3c7261767bc8b0428608b5db84b75cfe44b5f7765c714833e877d72f81f242e3` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-perspective.svg` | `95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-side.svg` | `fab9ddc382df0f434228abba349c0539971b1b4d89af77e6d234f85cefaaabb2` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-top.svg` | `12a9e3be427ddcaaf26aad45f5c4db9d2ceb1e0cf16c80ac97f7620cf02ad50d` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-1.svg` | `ed30b18f76697c5eb0ab1114344d39b4c31168dbbd0fe113badda8ce5f7bb066` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-2.svg` | `00671db1f2ccb40282fa419d84d2a2dbca10070396cf149b5c4069b3f00a5840` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-3.svg` | `95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1` | Generated vector; intentionally identical to the final perspective at horizon 3 |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` | `3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4` | Generated PlantGeom reference vector |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
+| `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
+| `docs/src/coffee-assets/coffee-parameter-curves.svg` | `a3c27388cad301ee6d27207e7e9166b679641ccdffac1468f76e5cc266746cfc` | Authored vector |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `0ac4d6712dc3cd6cb7e262fa2c0019d952b5a27803a534b3e9619c681069ee54` | Schema-3 generation record |
+
+The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
+dimensions, renderer, seed, horizon, and named camera coordinates. It also
+checks the effective developmental symbols `[Internode, Internode, Leaf]` and
+resolves the PlantGeom checkout from the package root manifest after the pinned
+development setup. Its live source evidence is:
+
+| Source | SHA-256 |
+| --- | --- |
+| `examples/coffee/run.jl` | `c759fcbd1190430b505f9f4d3f39a2c810648603c246557802adb82acd90a2aa` |
+| `examples/coffee/Project.toml` | `0600756fa942ef161ea228347290803a84427c61ecf98931c327cc2f16d3bf57` |
+| `examples/coffee/Manifest.toml` | `e3a584f11f27dd743d27f06cc64278c7ace0e7c8acea13118964abab09d38542` |
+| `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |
+| PlantGeom `test/files/coffee.opf` | `fed3516a8292a605f6b3f7cf801ea1cd2df1d8422ad7cf42ab100ea483547694` |
+
+Five reviewed PNGs are retained for consumers that do not display SVG. They
+were rasterized on macOS 26.5.2 with these five recorded invocations:
+
+```sh
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-comparison-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-comparison-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-final-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-plantgeom-reference-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-plantgeom-reference-perspective.svg
+```
+
+Quick Look created one 1600 × 1600 `<source>.svg.png` file per invocation;
+each reviewed output was promoted and renamed to the corresponding ledger PNG.
+Quick Look output is platform- and version-specific, so these PNGs are
+explicitly **not** claimed to be byte-reproducible. Their own hashes and the
+hashes of their registered SVG sources are nevertheless exact:
+
+| Derived PNG | SHA-256 | Registered SVG source |
+| --- | --- | --- |
+| `docs/src/coffee-assets/coffee-comparison-front.png` | `3aaeb0f84fc911eb09efc502e74a68cd1d6bc7a5a3946be5129c6a57bdf16330` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`9cb352150de160e2f7fb49316fe550231c19f34f4ba966683ec7ce3ed8385058`) |
+| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `888de39006ed0dd27a33eb135908312d13e7fe4df651df78986adcf1243d5910` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`0bb338ce0bd9986ba2f441a13d2d0b0596519dc6de2f54637f5ccf9292a5d71a`) |
+| `docs/src/coffee-assets/coffee-final-perspective.png` | `c738817157d1876a60d77143ae1bda3ccb75ce5f4b158d423912ce0707c32129` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1`) |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-front.png` | `0170436f77ef259b5a83a0fea1c25ab17d4142c5e199869a7a6781e99e70e527` | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` (`3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4`) |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.png` | `5edef5acf6fe06387e62298fa69eabb98dbca3b0401f3f31a5cffc34895d7137` | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` (`b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969`) |
+
+All 13 generated SVGs and all five derived PNGs were visually reviewed before
+promotion. The unreferenced `coffee-late-front` and
+`coffee-late-perspective` SVG/PNG pairs were superseded and are not retained in
+either governed root.
 
 - [x] `Project.toml` and `CITATION.cff` agree on AMAPSim 0.1.0, while
   `CITATION.cff` and `LICENSE` agree on MIT licensing;
@@ -262,9 +334,13 @@ reviewable `docs/assets.toml` entry rather than an unrecorded file copy.
   MIT repository redistribution metadata;
 - [x] Bonito, Makie, CLI, benchmark, and reference-harness dependencies remain
   outside the core dependency graph;
-- [x] audit every current documentation asset for provenance, license, and
-  redistribution permission, and require the same fields for every future
-  asset through the hashed ledger and static-export gate;
+- [x] audit every file governed under `docs/src/assets` and
+  `docs/src/coffee-assets` for provenance, license, and redistribution
+  permission, and require the same fields for future files through the hashed
+  ledger and static-export gate;
+- [x] regenerate and visually review the direct-Leaf coffee assets, remove the
+  four unreferenced superseded files, and extend the hashed ledger and
+  static-export gate to every retained file under `docs/src/coffee-assets`;
 - [ ] audit any future authentic fixture for ownership, license, storage, and
   redistribution permission before promotion;
 - [ ] update the changelog date and release comparison link;

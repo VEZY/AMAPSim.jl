@@ -46,9 +46,10 @@ const COMPARABLE_METADATA = [
     "queue_events",
     "seconds",
     "samples",
+    "coffee_leaf_enabled",
     "manifest_sha256",
 ]
-const DEPENDENCY_SOURCES = ["PlantGeom", "PlantSimEngine"]
+const DEPENDENCY_SOURCES = ["MultiScaleTreeGraph", "PlantGeom", "PlantSimEngine"]
 const BENCHMARK_MEASUREMENTS = Set(["time_ns", "memory_bytes", "allocations"])
 
 _is_schema_version(value, expected) =
@@ -187,8 +188,8 @@ function _validate_budget(budget)
     return budget
 end
 
-function _parameter_fingerprints(parameters, context::AbstractString)
-    fingerprints = Dict{String,String}()
+function _parameter_provenance(parameters, context::AbstractString)
+    provenance = Dict{String,Dict{String,Any}}()
     for (name, metadata) in parameters
         _require_table(metadata, "$context.parameters.$name")
         haskey(metadata, "sha256") ||
@@ -199,9 +200,15 @@ function _parameter_fingerprints(parameters, context::AbstractString)
                 "$context.parameters.$name.sha256 must be a lowercase SHA-256 digest",
             ),
         )
-        fingerprints[String(name)] = digest
+        portable_metadata = Dict{String,Any}()
+        for (key, value) in metadata
+            portable_key = String(key)
+            portable_key == "path" && continue
+            portable_metadata[portable_key] = value
+        end
+        provenance[String(name)] = portable_metadata
     end
-    return fingerprints
+    return provenance
 end
 
 function _source_signature(source, context::AbstractString)
@@ -249,11 +256,12 @@ function _require_comparable(baseline, candidate, require_clean_sources::Bool)
     _is_sha256(candidate["metadata"]["manifest_sha256"]) ||
         throw(ArgumentError("candidate.metadata.manifest_sha256 is not a SHA-256 digest"))
 
-    _parameter_fingerprints(baseline["parameters"], "baseline") ==
-    _parameter_fingerprints(candidate["parameters"], "candidate") ||
+    _parameter_provenance(baseline["parameters"], "baseline") ==
+    _parameter_provenance(candidate["parameters"], "candidate") ||
         throw(
             ArgumentError(
-                "reports are not comparable: parameter names or SHA-256 digests differ",
+                "reports are not comparable: parameter names, SHA-256 digests, " *
+                "or effective provenance differ",
             ),
         )
     baseline["workloads"] == candidate["workloads"] ||

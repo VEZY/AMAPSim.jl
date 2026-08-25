@@ -3,9 +3,33 @@
     using TOML
 
     include(joinpath(pkgdir(AMAPSim), "benchmark", "benchmarks.jl"))
+    default_config = withenv(
+        "AMAPSIM_BENCHMARK_COFFEE_LEAF" => nothing,
+    ) do
+        AMAPSimBenchmarks.benchmark_config()
+    end
+    @test !default_config.coffee_leaf
+    @test !AMAPSimBenchmarks._COFFEE_LEAF_FIXTURE_LOADED[]
+    @test withenv("AMAPSIM_BENCHMARK_COFFEE_LEAF" => "true") do
+        AMAPSimBenchmarks.benchmark_config().coffee_leaf
+    end
+    @test_throws ArgumentError withenv(
+        "AMAPSIM_BENCHMARK_COFFEE_LEAF" => "not-a-boolean",
+    ) do
+        AMAPSimBenchmarks.benchmark_config()
+    end
+    default_suite, default_parameter_metadata =
+        AMAPSimBenchmarks.benchmark_suite(default_config)
+    @test !haskey(default_suite, "coffee_leaf")
+    @test !haskey(default_parameter_metadata, "task13_coffee_leaf")
     config = merge(
-        AMAPSimBenchmarks.benchmark_config(),
-        (parameter_files=String[], seconds=0.01, samples=1),
+        default_config,
+        (
+            parameter_files=String[],
+            seconds=0.01,
+            samples=1,
+            coffee_leaf=false,
+        ),
     )
     suite, parameter_metadata = AMAPSimBenchmarks.benchmark_suite(config)
     results = AMAPSimBenchmarks.BenchmarkTools.run(
@@ -33,8 +57,15 @@
     @test report["schema_version"] == 1
     @test report["metadata"]["manifest_sha256"] isa String
     @test length(report["metadata"]["manifest_sha256"]) == 64
+    @test !report["metadata"]["coffee_leaf_enabled"]
+    @test report["metadata"]["coffee_leaf_benchmark_horizon"] == 3
+    @test report["metadata"]["coffee_leaf_benchmark_seed"] == 2026
+    @test report["metadata"]["coffee_leaf_profile_index"] == 3
+    @test report["metadata"]["coffee_leaf_profile_name"] ==
+          "Opposite leaf pairs"
     @test sort!(collect(keys(report["sources"]))) == [
         "AMAPSim",
+        "MultiScaleTreeGraph",
         "PlantGeom",
         "PlantSimEngine",
     ]
@@ -66,6 +97,8 @@
     @test branching_run["axis_count"] > branching_compile["axis_count"]
     @test branching_run["model_object_count"] > branching_compile["model_object_count"]
     @test branching_run["processed_event_count"] > 0
+    @test isempty(parameter_metadata)
+    @test !AMAPSimBenchmarks._COFFEE_LEAF_FIXTURE_LOADED[]
     @test haskey(report["benchmarks"], "event_queue/schedule_and_drain")
     @test haskey(report["benchmarks"], "topology/minimal_initialization")
     for name in (
@@ -76,10 +109,88 @@
     )
         @test haskey(report["benchmarks"], name)
     end
+    @test !any(
+        name -> startswith(name, "coffee_leaf/"),
+        keys(report["benchmarks"]),
+    )
+    @test !any(
+        name -> startswith(name, "coffee_leaf/"),
+        keys(report["workloads"]),
+    )
 
     serialized = sprint(io -> TOML.print(io, report; sorted=true))
     @test occursin("[workloads.\"event_queue/schedule_and_drain\"]", serialized)
     @test occursin("[workloads.\"topology/minimal_initialization\"]", serialized)
+    @test !occursin("[workloads.\"coffee_leaf/finalization\"]", serialized)
+end
+
+@testitem "Opt-in coffee benchmarks declare direct native Leaf workloads lazily" begin
+    using AMAPSim.Modeling
+
+    include(joinpath(pkgdir(AMAPSim), "benchmark", "benchmarks.jl"))
+    default_config = withenv(
+        "AMAPSIM_BENCHMARK_COFFEE_LEAF" => nothing,
+    ) do
+        AMAPSimBenchmarks.benchmark_config()
+    end
+    config = merge(
+        default_config,
+        (
+            parameter_files=String[],
+            seconds=0.01,
+            samples=1,
+            coffee_leaf=true,
+        ),
+    )
+
+    @test !AMAPSimBenchmarks._COFFEE_LEAF_FIXTURE_LOADED[]
+    suite, parameter_metadata = AMAPSimBenchmarks.benchmark_suite(config)
+    @test AMAPSimBenchmarks._COFFEE_LEAF_FIXTURE_LOADED[]
+    @test sort!(String.(collect(keys(suite["coffee_leaf"])))) == [
+        "finalization",
+        "geometry_construction",
+        "lifecycle_continuation",
+        "topology_growth",
+    ]
+    @test AMAPSimBenchmarks.COFFEE_LEAF_BENCHMARK_KEYS == (
+        "coffee_leaf/topology_growth",
+        "coffee_leaf/finalization",
+        "coffee_leaf/geometry_construction",
+        "coffee_leaf/lifecycle_continuation",
+    )
+
+    metadata = parameter_metadata["task13_coffee_leaf"]
+    @test metadata["path"] ==
+          AMAPSimBenchmarks._coffee_leaf_parameter_path()
+    @test metadata["sha256"] isa String
+    @test length(metadata["sha256"]) == 64
+    @test metadata["raw_program_count"] == 3
+    @test metadata["effective_program_count"] == 3
+    @test metadata["raw_organ_symbols"] == fill("Internode", 3)
+    @test metadata["effective_organ_symbols"] == [
+        "Internode",
+        "Internode",
+        "Leaf",
+    ]
+    @test metadata["mapped_profile_index"] == 3
+    @test metadata["mapped_profile_name"] == "Opposite leaf pairs"
+
+    @test AMAPSimBenchmarks._COFFEE_LEAF_DELTA_FIELDS == (
+        "development_time",
+        "leaf_program_axis_count",
+        "realized_leaf_program_axis_count",
+        "pending_leaf_program_axis_count",
+        "native_leaf_count",
+        "model_object_count",
+        "model_revision",
+        "registered_leaf_object_count",
+        "registered_leaf_identity_count",
+        "geometry_owner_count",
+        "native_leaf_geometry_owner_count",
+        "estimated_leaf_area_cm2",
+        "estimated_leaf_area_m2",
+        "pipe_supported_leaf_area_m2",
+    )
 end
 
 @testitem "Benchmark comparison enforces reviewed budgets and comparability" begin
@@ -90,7 +201,13 @@ end
     include(joinpath(pkgdir(AMAPSim), "benchmark", "compare_reports.jl"))
     comparison_module = AMAPSimBenchmarkComparison
 
-    function synthetic_report(; time_ns=100.0, memory_bytes=200, allocations=3)
+    function synthetic_report(
+        ;
+        time_ns=100.0,
+        memory_bytes=200,
+        allocations=3,
+        parameter_path="/private/synthetic.fpa",
+    )
         source(version, revision) = Dict(
             "version" => version,
             "path" => "/checkout/$version",
@@ -114,17 +231,27 @@ end
                 "queue_events" => 1_000,
                 "seconds" => 1.0,
                 "samples" => 3,
+                "coffee_leaf_enabled" => false,
                 "manifest_sha256" => repeat("a", 64),
             ),
             "sources" => Dict(
                 "AMAPSim" => source("0.1.0", repeat("1", 40)),
+                "MultiScaleTreeGraph" => source("0.15.5", repeat("4", 40)),
                 "PlantGeom" => source("0.19.2", repeat("2", 40)),
                 "PlantSimEngine" => source("0.15.0", repeat("3", 40)),
             ),
             "parameters" => Dict(
                 "synthetic" => Dict(
-                    "path" => "/private/synthetic.fpa",
+                    "path" => parameter_path,
                     "sha256" => repeat("b", 64),
+                    "raw_organ_symbols" => fill("Internode", 3),
+                    "effective_organ_symbols" => [
+                        "Internode",
+                        "Internode",
+                        "Leaf",
+                    ],
+                    "mapped_profile_index" => 3,
+                    "mapped_profile_name" => "Opposite leaf pairs",
                 ),
             ),
             "workloads" => Dict(
@@ -155,7 +282,12 @@ end
         open(candidate_path, "w") do io
             TOML.print(
                 io,
-                synthetic_report(time_ns=109, memory_bytes=210, allocations=3);
+                synthetic_report(
+                    time_ns=109,
+                    memory_bytes=210,
+                    allocations=3,
+                    parameter_path="/another/checkout/synthetic.fpa",
+                );
                 sorted=true,
             )
         end
@@ -210,6 +342,41 @@ end
         mismatched["workloads"]["single_plant/synthetic"]["node_count"] = 11
         open(candidate_path, "w") do io
             TOML.print(io, mismatched; sorted=true)
+        end
+        @test_throws ArgumentError comparison_module.compare_report_files(
+            baseline_path,
+            candidate_path,
+            budget_path,
+        )
+
+        mismatched_effective_provenance = synthetic_report()
+        mismatched_effective_provenance["parameters"]["synthetic"]["effective_organ_symbols"][3] =
+            "Flower"
+        open(candidate_path, "w") do io
+            TOML.print(io, mismatched_effective_provenance; sorted=true)
+        end
+        provenance_error = try
+            comparison_module.compare_report_files(
+                baseline_path,
+                candidate_path,
+                budget_path,
+            )
+            nothing
+        catch error
+            error
+        end
+        @test provenance_error isa ArgumentError
+        if provenance_error isa ArgumentError
+            @test provenance_error.msg ==
+                  "reports are not comparable: parameter names, SHA-256 digests, " *
+                  "or effective provenance differ"
+        end
+
+        mismatched_dependency = synthetic_report()
+        mismatched_dependency["sources"]["MultiScaleTreeGraph"]["revision"] =
+            repeat("9", 40)
+        open(candidate_path, "w") do io
+            TOML.print(io, mismatched_dependency; sorted=true)
         end
         @test_throws ArgumentError comparison_module.compare_report_files(
             baseline_path,

@@ -8,23 +8,32 @@ branch metamers, leaves, and leaf area. AMAPSim horizon 3 is tuned to those
 structural summaries but is not asserted to equal 352 days.
 
 The generated topology contains an orthotropic PA1 trunk, opposite pairs of
-immediate PA2 primary branches, proleptic PA3 secondary branches, and immediate
-nature-2 PA4 leaf axes. Basal primaries are longer because they complete more
-three-metamer growth units, not because their growth units or internodes are
-longer. Every PA2 branch uses the same emission rhythm and begins when its
-supporting trunk metamer is emitted. PA3 buds use AMAPSim's negative-binomial
-initial-dormancy law before they can extend. AMAPSim decides when and where
-every organ occurs. Complete primary pairs also receive one AMAPSim-owned
+immediate PA2 primary branches, proleptic PA3 secondary branches, and native
+`Leaf` organs. The raw FPA reader preserves `:Internode` as the compatibility
+default for all three lateral programs. The coffee profile explicitly maps only
+the validated third program to `organ_symbol=:Leaf`; its nature-2 PA4 axes
+remain developmental machinery and import provenance, not botanical identity
+or alternative geometry owners. Basal primaries are longer because they
+complete more three-metamer growth units, not because their growth units or
+internodes are longer. Every PA2 branch uses the same emission rhythm and
+begins when its supporting trunk metamer is emitted. PA3 buds use AMAPSim's
+negative-binomial initial-dormancy law before they can extend. AMAPSim decides
+when and where every organ occurs. Complete primary pairs also receive one
+AMAPSim-owned
 `Uniform(-5°, 5°)` opposition residual, applied symmetrically around their
 unchanged pair centre. PA2 and PA3 axes receive separate, replaceable
 AMAPSim distributions for their initial bearer-relative insertion and total
 upward reorientation. The latter is spread over the internodes after the
-attachment, so insertion and subsequent posture remain distinct. Each leaf
-receives an AMAPSim-owned lifespan and pitch; the pitch distribution gives the
-blade a slightly drooping median posture. Abscised
-leaves remain in the MTG provenance but are omitted from geometry. During
+attachment, so insertion and subsequent posture remain distinct. When a
+profile-3 developmental test succeeds, its ordinary apical event creates a
+`Phytomer` and one `Leaf` product through PlantSimEngine; a pending test creates
+neither. The Leaf keeps the owning program axis and explicit woody-bearer,
+whorl, timing, and production provenance without a later topology conversion.
+Each leaf receives an AMAPSim-owned lifespan and pitch; the pitch distribution
+gives the blade a slightly drooping median posture. Abscised leaves remain in
+the MTG provenance but are omitted from geometry. During
 geometry reconstruction, AMAPSim first applies irreversible pipe-model radial
-growth from the historical leaf area supported by each woody internode. The
+growth from the native leaf area supported by each woody internode. The
 realized diameters feed PlantGeom tubes while every active leaf instances the
 same normalized reference mesh. Leaves differ only by translation, rotation,
 and scale; the mesh is not tessellated separately for each leaf.

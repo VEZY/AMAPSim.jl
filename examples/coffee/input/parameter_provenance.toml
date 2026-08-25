@@ -11,13 +11,22 @@ angle_source_unit = "degree"
 angle_runtime_unit = "radian"
 development_time = "AMAPSim developmental horizon; no calendar mapping"
 
-[plantgeom_rubi_late_targets]
+[[organ_symbol_mappings]]
+lateral_production_index = 3
+lateral_production_name = "Opposite leaf pairs"
+raw_fpa_default = "Internode"
+effective_organ_symbol = "Leaf"
+scope = "coffee example only"
+evidence_class = "explicit species/example mapping"
+meaning = "The legacy FPA parser preserves its Internode compatibility default. The coffee example maps only the validated third developmental program to Leaf before simulation; no identity is inferred from Nature."
+
+[plantgeom_rubi_comparison_targets]
 source_id = "plantgeom_rubi_specimen"
-developmental_horizon = 8
-role = "independent late-structure audit; not a fitted population target"
+developmental_horizon = 5
+role = "independent structural comparison; not a fitted population target and distinct from the horizon-8 continuation audit"
 trunk_metamers = 40
 primary_branches = 66
-primary_metamers = 1181
+primary_metamers = 1182
 secondary_branches = 91
 secondary_metamers = 631
 woody_metamers = 1853
@@ -91,7 +100,7 @@ fpa_record = "rtmaxreiteration"
 value = "3"
 unit = "reiteration order"
 evidence_class = "implementation-derived"
-meaning = "Permits the dedicated PA4 leaf axes under the legacy reiteration classifier after PA3 secondary axes."
+meaning = "Permits the dedicated PA4 foliar-program axes under the legacy reiteration classifier after PA3 secondary axes. These axes schedule native Leaf products but are not themselves Leaves."
 
 [[parameters]]
 id = "axis.topology.maximum_immediate_branching_order"
@@ -107,7 +116,7 @@ fpa_record = "rtagelim"
 value = "PA1=1, PA2=64, PA3=64, PA4=1"
 unit = "growth unit per axis"
 evidence_class = "authored operational bound"
-meaning = "Keeps PA2 and PA3 apices non-limiting through the documented horizon-8 audit, while each PA4 leaf remains a one-organ axis. The PA1 trunk is represented by one 160-metamer continuous unit over the configured 20-horizon run. The value 64 is an explicit computational bound rather than a fitted terminal size; lateral-axis length remains an outcome of birth time and the shared PA-specific emission rhythm."
+meaning = "Keeps PA2 and PA3 apices non-limiting through the documented horizon-8 audit, while each PA4 foliar-program axis remains bounded to one growth unit. Its realized developmental test emits a native Leaf product; the axis remains scheduling machinery and provenance. The PA1 trunk is represented by one 160-metamer continuous unit over the configured 20-horizon run. The value 64 is an explicit computational bound rather than a fitted terminal size; lateral-axis length remains an outcome of birth time and the shared PA-specific emission rhythm."
 source_ids = ["perez_molina_2018"]
 
 [[parameters]]
@@ -116,7 +125,7 @@ fpa_record = "rtmaxetap"
 value = "4"
 unit = "physiological-age class"
 evidence_class = "derived"
-meaning = "PA1 trunk, PA2 primary branches, PA3 secondary branches, and PA4 simple leaf axes."
+meaning = "PA1 trunk, PA2 primary branches, PA3 secondary branches, and PA4 foliar-program axes whose realized products are native Leaves."
 
 [[parameters]]
 id = "axis.topology.survival_probability"
@@ -140,7 +149,7 @@ fpa_record = "rtrythme"
 value = "PA1=0.05, PA2=2.85, PA3=2.3, PA4=100"
 unit = "relative developmental rate"
 evidence_class = "tuned"
-meaning = "Emits eight trunk metamers per horizon from one continuous PA1 unit, reproduces the measured S3 primary metamer-position gradient through growth-unit count, continues all woody axes beyond the comparison horizon, and instantiates each one-organ leaf axis effectively immediately."
+meaning = "Emits eight trunk metamers per horizon from one continuous PA1 unit, reproduces the measured S3 primary metamer-position gradient through growth-unit count, continues all woody axes beyond the comparison horizon, and instantiates each one-organ foliar program effectively immediately."
 source_ids = ["perez_molina_2018", "plantgeom_rubi_specimen"]
 
 [[parameters]]
@@ -166,7 +175,7 @@ fpa_record = "rtprefn1"
 value = "PA1=160, PA2=3, PA3=3, PA4=1"
 unit = "tests per growth unit"
 evidence_class = "tuned"
-meaning = "Provides the PA1 trunk's 160-metamer operational capacity, three preformed metamers per woody lateral growth unit, and one simple organ on each PA4 leaf axis."
+meaning = "Provides the PA1 trunk's 160-metamer operational capacity, three preformed metamers per woody lateral growth unit, and one native Leaf from each PA4 foliar program."
 
 [[parameters]]
 id = "axis.growth.first_cycle_preformed_elongation_probability"
@@ -190,7 +199,7 @@ fpa_record = "rgtypins"
 value = "PA1=1, PA2=2, PA3=2, PA4=2"
 unit = "legacy insertion mode"
 evidence_class = "implementation-derived"
-meaning = "Uses normal mode 1 for the trunk and true-plagiotropic mode 2 for primary branches, secondary branches, and leaf midribs. The example adapter consumes AMAPSim-realized insertion, upturn, pitch, and roll attributes without drawing randomness."
+meaning = "Uses normal mode 1 for the trunk and true-plagiotropic mode 2 for primary branches, secondary branches, and leaf midribs. The coffee geometry pipeline consumes AMAPSim-realized insertion, upturn, pitch, and roll attributes without drawing randomness."
 
 [[parameters]]
 id = "axis.geometry.initial_organ_insertion_angle"
@@ -240,14 +249,14 @@ id = "example.leaf_mature_length_scale"
 value = "Truncated(Normal(0.93, 0.06), 0.80, 1.06)"
 unit = "ratio"
 evidence_class = "authored"
-meaning = "AMAPSim samples and stores one mature-length multiplier per leaf axis on the named coffee-leaf-traits stream."
+meaning = "AMAPSim samples one mature-length multiplier per foliar-program instance on the named coffee-leaf-traits stream and projects it to the emitted native Leaf."
 
 [[parameters]]
 id = "example.leaf_mature_width_scale"
 value = "Truncated(Normal(1, 0.05), 0.88, 1.12)"
 unit = "ratio"
 evidence_class = "authored"
-meaning = "AMAPSim samples and stores one mature-width multiplier per leaf axis."
+meaning = "AMAPSim samples one mature-width multiplier per foliar-program instance and projects it to the emitted native Leaf."
 
 [[parameters]]
 id = "example.leaf_curvature_scale"
@@ -261,7 +270,7 @@ id = "example.leaf_pitch_and_roll_offsets"
 value = "pitch=Truncated(Normal(30 degrees, 8 degrees), 10, 50); roll=Truncated(Normal(0, 6 degrees), -15, 15)"
 unit = "degree in ledger, radian at runtime"
 evidence_class = "specimen-informed authored distribution"
-meaning = "AMAPSim samples and stores the orientation offsets; the geometry adapter applies the realized radians without drawing randomness. Positive pitch lowers the blade midrib in the adapter convention. The distribution targets the shipped Rubi specimen's median leaf elevation of about -10.7 degrees rather than an exact leaf-by-leaf reconstruction."
+meaning = "AMAPSim samples and stores the orientation offsets; the geometry pipeline applies the realized radians without drawing randomness. Positive pitch lowers the blade midrib in the coffee transform convention. The distribution targets the shipped Rubi specimen's median leaf elevation of about -10.7 degrees rather than an exact leaf-by-leaf reconstruction."
 source_ids = ["plantgeom_rubi_specimen"]
 
 [[parameters]]
@@ -292,7 +301,7 @@ id = "example.leaf_lifespan"
 value = "Truncated(Normal(3.7, 0.45), 3.05, 5.0)"
 unit = "developmental horizon"
 evidence_class = "authored conversion pending calendar calibration"
-meaning = "AMAPSim samples one positive lifespan per leaf axis. At BirthTime plus Lifespan the leaf is retained in the MTG with state abscised, while PlantGeom omits its geometry. The distribution is a pedagogical horizon-scale translation of roughly annual observed leaf persistence, not a fitted calendar-time law."
+meaning = "AMAPSim samples one positive lifespan per foliar-program instance and stores it on the emitted native Leaf. At BirthTime plus Lifespan the Leaf is retained in the MTG with state abscised, while PlantGeom omits its geometry. The distribution is a pedagogical horizon-scale translation of roughly annual observed leaf persistence, not a fitted calendar-time law."
 source_ids = ["cavatte_2012"]
 
 [[parameters]]
@@ -344,7 +353,7 @@ fpa_records = ["rcsautramiant", "rcpbinitant", "rcpb_nbant"]
 value = "absolute PA4, initially branched, branched-state probability=1"
 unit = "legacy branching-state parameters"
 evidence_class = "implementation-derived"
-meaning = "Routes every realized leaf through AMAPSim's one-organ nature-2 path."
+meaning = "Declares Leaf as the botanical identity of every product emitted by validated profile 3. Nature remains raw compatibility data and does not define organ identity."
 
 [[parameters]]
 id = "example.rubi_leaf_area_allometry"
@@ -391,7 +400,7 @@ families = [
   "woody-axis mortality and progressive pruning",
 ]
 
-[geometry_adapter]
+[geometry_pipeline]
 leaf_roll = "After AMAPSim fixes each leaf midrib direction, project world +Z into the plane normal to that midrib and use it as the shared mesh normal."
 axis_posture = "After the first build persists insertion frames, distribute each AMAPSim-realized total upturn across all internodes after the insertion internode and rebuild from the stored frames. Positive bending is toward world +Z."
 secondary_growth = "AMAPSim writes primary diameter, supported demand, cross-sectional area, and realized diameter on every PA1-PA3 internode before geometry reconstruction."

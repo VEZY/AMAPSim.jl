@@ -1,12 +1,984 @@
+@testitem "Coffee maps only its validated foliar program to native Leaf" begin
+    using TOML
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    raw = read_parameters(PARAMETER_PATH)
+    @test all(
+        profile -> profile.organ_symbol === :Internode,
+        raw.lateral_productions,
+    )
+
+    mapped = coffee_parameters(raw)
+    @test mapped.source === raw.source
+    @test mapped.initialization === raw.initialization
+    @test mapped.axis === raw.axis
+    @test mapped.legacy === raw.legacy
+    @test mapped.lateral_productions !== raw.lateral_productions
+    @test mapped.lateral_productions[1] === raw.lateral_productions[1]
+    @test mapped.lateral_productions[2] === raw.lateral_productions[2]
+    @test mapped.lateral_productions[3].organ_symbol === :Leaf
+
+    raw_profile = raw.lateral_productions[COFFEE_LEAF_PRODUCTION_INDEX]
+    mapped_profile = mapped.lateral_productions[COFFEE_LEAF_PRODUCTION_INDEX]
+    @test mapped_profile.name == raw_profile.name == COFFEE_LEAF_PRODUCTION_NAME
+    @test mapped_profile.global_parameters === raw_profile.global_parameters
+    @test mapped_profile.branching_models === raw_profile.branching_models
+    @test mapped_profile.zones === raw_profile.zones
+    @test raw_profile.organ_symbol === :Internode
+
+    from_path = coffee_parameters()
+    @test getfield.(from_path.lateral_productions, :organ_symbol) ==
+          [:Internode, :Internode, :Leaf]
+    @test from_path.source.path == raw.source.path
+    @test from_path.source.sha256 == raw.source.sha256
+    @test mapped.source.sha256 == raw.source.sha256
+
+    provenance = TOML.parsefile(PROVENANCE_PATH)
+    mapping = only(provenance["organ_symbol_mappings"])
+    @test mapping["lateral_production_index"] == COFFEE_LEAF_PRODUCTION_INDEX
+    @test mapping["lateral_production_name"] == COFFEE_LEAF_PRODUCTION_NAME
+    @test mapping["raw_fpa_default"] == "Internode"
+    @test mapping["effective_organ_symbol"] == "Leaf"
+    @test mapping["scope"] == "coffee example only"
+
+    @test haskey(provenance, "plantgeom_rubi_comparison_targets")
+    comparison_targets = provenance["plantgeom_rubi_comparison_targets"]
+    @test comparison_targets["developmental_horizon"] ==
+          PLANTGEOM_COMPARISON_HORIZON
+    @test comparison_targets["primary_metamers"] ==
+          PLANTGEOM_RUBI_TARGETS.primary_metamers
+    @test occursin("horizon-8 continuation audit", comparison_targets["role"])
+
+    summary = parameter_summary(mapped)
+    symbol_row = only(filter(
+        row -> row.name == "effective lateral-production organ symbols",
+        summary,
+    ))
+    @test symbol_row.value == join(
+        [
+            "$(production_index):$(profile.name)=$(profile.organ_symbol)" for
+            (production_index, profile) in
+            enumerate(mapped.lateral_productions)
+        ],
+        " / ",
+    )
+    @test symbol_row.unit == "MTG symbols"
+
+    wrong_profiles = copy(raw.lateral_productions)
+    wrong_profile = raw_profile
+    wrong_profiles[COFFEE_LEAF_PRODUCTION_INDEX] =
+        AMAPSim.Modeling.LateralProductionParameters(
+            "Not the validated foliar production",
+            wrong_profile.global_parameters,
+            wrong_profile.branching_models,
+            wrong_profile.zones,
+        )
+    wrong = AMAPSimParameters(
+        raw.source,
+        raw.initialization,
+        raw.axis,
+        wrong_profiles,
+        raw.legacy,
+    )
+    @test_throws ArgumentError coffee_parameters(wrong)
+
+    incompatible_profiles = copy(raw.lateral_productions)
+    incompatible_profiles[COFFEE_LEAF_PRODUCTION_INDEX] =
+        AMAPSim.Modeling.LateralProductionParameters(
+            raw_profile.name,
+            raw_profile.global_parameters,
+            raw_profile.branching_models,
+            raw_profile.zones;
+            organ_symbol=:Flower,
+        )
+    incompatible = AMAPSimParameters(
+        raw.source,
+        raw.initialization,
+        raw.axis,
+        incompatible_profiles,
+        raw.legacy,
+    )
+    @test_throws ArgumentError coffee_parameters(incompatible)
+end
+
+@testitem "Coffee SVG provenance contract is deterministic and TOML-safe" begin
+    using TOML
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    @test COFFEE_EXAMPLE_RECORD_SCHEMA_VERSION == 3
+    @test COFFEE_SVG_DIMENSIONS == (width=820, height=900)
+    @test keys(COFFEE_SVG_CAMERAS) ==
+          (:stage, :front, :side, :top, :perspective)
+    @test COFFEE_SVG_CAMERAS.stage == COFFEE_SVG_CAMERAS.perspective
+    @test COFFEE_FINAL_SVG_VIEWS == (:front, :side, :top, :perspective)
+    @test COFFEE_REFERENCE_SVG_VIEWS == (:front, :perspective)
+    @test all(COFFEE_SVG_CAMERAS) do camera
+        isfinite(camera.azimuth) && isfinite(camera.elevation)
+    end
+
+    package_versions = _coffee_package_versions()
+    @test Set(keys(package_versions)) == Set([
+        "AMAPSim",
+        "Distributions",
+        "MultiScaleTreeGraph",
+        "PlantGeom",
+        "PlantSimEngine",
+        "Tables",
+    ])
+    @test all(version -> version isa String && !isempty(version), values(package_versions))
+
+    environment_files = _example_environment_file_records()
+    @test environment_files["Project.toml"]["relative_path"] == "Project.toml"
+    @test environment_files["Project.toml"]["sha256"] ==
+          file_sha256(joinpath(EXAMPLE_DIR, "Project.toml"))
+    @test !isabspath(environment_files["Project.toml"]["relative_path"])
+    manifest_path = joinpath(EXAMPLE_DIR, "Manifest.toml")
+    if isfile(manifest_path)
+        @test environment_files["Manifest.toml"]["relative_path"] ==
+              "Manifest.toml"
+        @test environment_files["Manifest.toml"]["sha256"] ==
+              file_sha256(manifest_path)
+    else
+        @test !haskey(environment_files, "Manifest.toml")
+    end
+
+    leaf_mesh_source = _relative_file_record(
+        COFFEE_LEAF_MESH_SOURCE_PATH,
+        EXAMPLE_DIR,
+    )
+    @test leaf_mesh_source["relative_path"] ==
+          joinpath("geometry", "coffee_leaf_reference.jl")
+    @test leaf_mesh_source["sha256"] == file_sha256(COFFEE_LEAF_MESH_SOURCE_PATH)
+    plantgeom_source = _relative_file_record(
+        PLANTGEOM_RUBI_OPF_PATH,
+        pkgdir(PlantGeom),
+    )
+    @test plantgeom_source["relative_path"] ==
+          joinpath("test", "files", "coffee.opf")
+    @test plantgeom_source["sha256"] == file_sha256(PLANTGEOM_RUBI_OPF_PATH)
+    @test !isabspath(leaf_mesh_source["relative_path"])
+    @test !isabspath(plantgeom_source["relative_path"])
+
+    lateral_productions = _effective_lateral_production_records(coffee_parameters())
+    @test getindex.(lateral_productions, "lateral_production_index") == [1, 2, 3]
+    @test getindex.(lateral_productions, "organ_symbol") ==
+          ["Internode", "Internode", "Leaf"]
+    @test lateral_productions[3]["name"] == COFFEE_LEAF_PRODUCTION_NAME
+
+    mktempdir() do directory
+        first_svg = joinpath(directory, "a-stage.svg")
+        second_svg = joinpath(directory, "b-reference.svg")
+        write(first_svg, "<svg width=\"820\" height=\"900\"></svg>\n")
+        write(second_svg, "<svg width=\"820\" height=\"900\"></svg>\n")
+        stage = _svg_rendering_descriptor(
+            first_svg;
+            seed=CANONICAL_SEED,
+            horizon=FINAL_HORIZON,
+            renderer=COFFEE_SVG_RENDERERS.snapshot,
+            camera_name=:stage,
+            camera=COFFEE_SVG_CAMERAS.stage,
+            source="minimal AMAPSim snapshot fixture",
+        )
+        reference = _svg_rendering_descriptor(
+            second_svg;
+            seed=nothing,
+            horizon=nothing,
+            renderer=COFFEE_SVG_RENDERERS.plantgeom_reference,
+            camera_name=:front,
+            camera=COFFEE_SVG_CAMERAS.front,
+            source="minimal static PlantGeom fixture",
+        )
+        svg_records = _svg_rendering_records(
+            [reference, stage],
+            [second_svg, first_svg],
+            directory,
+        )
+        @test getindex.(svg_records, "relative_path") ==
+              ["a-stage.svg", "b-reference.svg"]
+        @test svg_records[1]["seed"] == string(CANONICAL_SEED)
+        @test svg_records[1]["horizon"] == string(FINAL_HORIZON)
+        @test svg_records[2]["seed"] == "not_applicable"
+        @test svg_records[2]["horizon"] == "not_applicable"
+        @test svg_records[1]["renderer"] == COFFEE_SVG_RENDERERS.snapshot
+        @test svg_records[1]["camera"] == Dict(
+            "name" => "stage",
+            "azimuth_radians" => COFFEE_SVG_CAMERAS.stage.azimuth,
+            "elevation_radians" => COFFEE_SVG_CAMERAS.stage.elevation,
+        )
+        @test svg_records[1]["dimensions"] == Dict(
+            "width_px" => 820,
+            "height_px" => 900,
+        )
+        @test svg_records[1]["sha256"] == file_sha256(first_svg)
+        @test all(record -> !isabspath(record["relative_path"]), svg_records)
+        @test all(record -> record["format"] == "SVG vector", svg_records)
+        @test_throws ArgumentError _svg_rendering_records(
+            [stage],
+            [first_svg, second_svg],
+            directory,
+        )
+        @test_throws ArgumentError _svg_rendering_records(
+            [stage, stage],
+            [first_svg],
+            directory,
+        )
+
+        minimal_record = Dict(
+            "schema_version" => COFFEE_EXAMPLE_RECORD_SCHEMA_VERSION,
+            "effective_lateral_productions" => lateral_productions,
+            "environment" => Dict(
+                "package_versions" => package_versions,
+                "project_files" => environment_files,
+            ),
+            "leaf_reference_mesh" => Dict("source" => leaf_mesh_source),
+            "plantgeom_coffee_opf" => plantgeom_source,
+            "svg_renderings" => svg_records,
+        )
+        first_io = IOBuffer()
+        TOML.print(first_io, minimal_record; sorted=true)
+        first_serialization = String(take!(first_io))
+        second_io = IOBuffer()
+        TOML.print(second_io, minimal_record; sorted=true)
+        second_serialization = String(take!(second_io))
+        @test first_serialization == second_serialization
+        parsed = TOML.parse(first_serialization)
+        @test parsed["schema_version"] == COFFEE_EXAMPLE_RECORD_SCHEMA_VERSION
+        @test parsed["svg_renderings"][1]["relative_path"] == "a-stage.svg"
+        @test parsed["effective_lateral_productions"][3]["organ_symbol"] == "Leaf"
+    end
+end
+
+@testitem "Coffee foliar events emit native Leaves without changing H1 scheduling" begin
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+    using Random: rand
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    raw_parameters = read_parameters(PARAMETER_PATH)
+    direct_parameters = coffee_parameters(raw_parameters)
+    raw = generate_plant(raw_parameters; stage=1, seed=CANONICAL_SEED)
+    direct = generate_plant(direct_parameters; stage=1, seed=CANONICAL_SEED)
+
+    raw_axes = _coffee_leaf_program_axes(raw)
+    direct_axes = _coffee_leaf_program_axes(direct)
+    @test length(raw_axes) == length(direct_axes) == 20
+    @test getindex.(raw_axes, :WhorlSlot) == getindex.(direct_axes, :WhorlSlot)
+    @test all(axis -> axis[:WhorlSlot] in (1, 2), direct_axes)
+    @test all(axis -> axis[:WhorlSize] == 2, direct_axes)
+
+    raw_products = reduce(vcat, _axis_internodes.(raw_axes); init=Any[])
+    direct_leaves = _coffee_leaves(direct)
+    pending_axes = count(isempty ∘ _coffee_axis_direct_leaf_products, direct_axes)
+    @test length(raw_products) == length(direct_leaves) == 14
+    @test pending_axes == 6
+    @test node_id.(raw_products) == node_id.(direct_leaves)
+    @test all(isempty ∘ _axis_internodes, direct_axes)
+
+    direct_axis_by_id = Dict(node_id(axis) => axis for axis in direct_axes)
+    for leaf in direct_leaves
+        axis = _owning_axis(leaf)
+        @test axis === direct_axis_by_id[node_id(axis)]
+        @test parent(leaf) !== nothing && symbol(parent(leaf)) == :Phytomer
+        @test link(leaf) == :/
+        @test scale(leaf) == AMAPSim.AMAPSIM_MTG_SCALES.organ
+        @test index(leaf) == leaf[:OrganIndex] == 1
+        @test leaf[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX
+        @test leaf[:WhorlSlot] == axis[:WhorlSlot]
+        @test leaf[:WhorlSize] == axis[:WhorlSize] == 2
+        @test leaf[:BirthTime] == axis[:BirthTime]
+        @test leaf[:EmissionTime] == parent(leaf)[:BirthTime]
+    end
+
+    direct_objects = model_objects(direct.model; scale=:Leaf)
+    @test length(direct_objects) == 14
+    @test Set(object.status.node for object in direct_objects) == Set(direct_leaves)
+    @test all(direct_objects) do object
+        object.status.node[:plantsimengine_status] === object.status
+    end
+
+    raw_status = raw.topology.plant[:plantsimengine_status]
+    direct_status = direct.topology.plant[:plantsimengine_status]
+    @test rand(copy(direct_status.rng)) == rand(copy(raw_status.rng))
+    @test collect(values(direct_status.event_queue.events)) ==
+          collect(values(raw_status.event_queue.events))
+    @test length(direct_status.event_trace) == length(raw_status.event_trace)
+    for (raw_trace, direct_trace) in
+        zip(raw_status.event_trace, direct_status.event_trace)
+        @test propertynames(direct_trace) == propertynames(raw_trace)
+        for name in propertynames(raw_trace)
+            name in (:organ_symbol, :internode_id) && continue
+            @test isequal(getfield(direct_trace, name), getfield(raw_trace, name))
+        end
+    end
+
+    trait_names = getfield.(COFFEE_LEAF_TRAIT_DISTRIBUTIONS, :attribute)
+    traits_before_failed_projection = [
+        Tuple(get(_attributes(axis), name, nothing) for name in trait_names) for
+        axis in direct_axes
+    ]
+    detached_leaf = last(direct_leaves)
+    attached_status = detached_leaf[:plantsimengine_status]
+    scene_version_before_failed_projection =
+        PlantGeom.scene_version(direct.topology.scene)
+    detached_leaf[:plantsimengine_status] =
+        PlantSimEngine.Status(node=first(direct_leaves))
+    @test_throws ArgumentError realize_coffee_variability!(direct)
+    @test [
+        Tuple(get(_attributes(axis), name, nothing) for name in trait_names) for
+        axis in direct_axes
+    ] == traits_before_failed_projection
+    @test PlantGeom.scene_version(direct.topology.scene) ==
+          scene_version_before_failed_projection
+    detached_leaf[:plantsimengine_status] = attached_status
+
+    realize_coffee_variability!(raw)
+    realize_coffee_variability!(direct)
+    for (raw_axis, direct_axis) in zip(raw_axes, direct_axes)
+        @test node_id(raw_axis) == node_id(direct_axis)
+        for name in trait_names
+            @test isequal(raw_axis[name], direct_axis[name])
+        end
+        direct_products = _coffee_axis_direct_leaf_products(direct_axis)
+        isempty(direct_products) && continue
+        direct_leaf = only(direct_products)
+        for name in trait_names
+            @test isequal(direct_leaf[name], direct_axis[name])
+        end
+    end
+
+    derived_dimension_names = (
+        :MaturityScale,
+        :LeafBladeLength,
+        :EstimatedLeafAreaCm2,
+        :PetioleLength,
+        :Length,
+        :Width,
+        :Thickness,
+    )
+    validated_dimension_input_names = (
+        :BirthTime,
+        :MatureLengthScale,
+        :MatureWidthScale,
+        :LeafCurvatureScale,
+        :LeafPitchOffset,
+        :LeafRollOffset,
+    )
+    status_dimension_names = (:Length, :Width, :Thickness)
+    function status_dimension_snapshot(status, name)
+        present = hasproperty(status, name)
+        return (name, present, present ? getproperty(status, name) : nothing)
+    end
+    function dimension_transaction_snapshot(leaf)
+        attributes = _attributes(leaf)
+        status = get(
+            attributes,
+            :plantsimengine_status,
+            nothing,
+        )::PlantSimEngine.Status
+        return (
+            derived=Tuple(
+                (
+                    name,
+                    haskey(attributes, name),
+                    get(attributes, name, nothing),
+                ) for name in derived_dimension_names
+            ),
+            inputs=Tuple(
+                (
+                    name,
+                    haskey(attributes, name),
+                    get(attributes, name, nothing),
+                ) for name in validated_dimension_input_names
+            ),
+            lifespan=(
+                haskey(attributes, :Lifespan),
+                get(attributes, :Lifespan, nothing),
+            ),
+            status_type=typeof(status),
+            status_properties=propertynames(status),
+            status_node_id=node_id(status.node),
+            status_dimensions=Tuple(
+                status_dimension_snapshot(status, name) for
+                name in status_dimension_names
+            ),
+        )
+    end
+
+    model_revision_before = PlantSimEngine.Advanced.model_revision(direct.model)
+    binding_cache_before = direct.model.binding_cache
+    leaf_identities = copy(direct_leaves)
+    status_identities = getindex.(direct_leaves, :plantsimengine_status)
+    status_node_identities = getproperty.(status_identities, :node)
+    status_property_names = propertynames.(status_identities)
+    @test !PlantSimEngine.Advanced.bindings_dirty(direct.model)
+
+    # Both failures are placed on the final Leaf after making an earlier Leaf
+    # stale. The validation pass must reject the complete batch before changing
+    # any derived MTG value, concrete Status value, or scene version.
+    first_leaf = first(direct_leaves)
+    first_leaf[:MaturityScale] = -1.0
+    first_status = first(status_identities)
+    @test first_status.Length isa Float64
+    first_status.Length = -1.0
+    last_leaf = last(direct_leaves)
+    last_attributes = _attributes(last_leaf)
+    last_status = last(status_identities)
+    invalid_status = PlantSimEngine.Status(node=first_leaf)
+    last_attributes[:plantsimengine_status] = invalid_status
+    before_failed_status = dimension_transaction_snapshot.(direct_leaves)
+    scene_version_before_failed_status =
+        PlantGeom.scene_version(direct.topology.scene)
+    @test_throws ArgumentError apply_leaf_dimensions!(direct, 1)
+    @test isequal(
+        dimension_transaction_snapshot.(direct_leaves),
+        before_failed_status,
+    )
+    @test PlantGeom.scene_version(direct.topology.scene) ==
+          scene_version_before_failed_status
+    last_attributes[:plantsimengine_status] = last_status
+
+    valid_roll_offset = last_attributes[:LeafRollOffset]
+    for invalid_roll_offset in (true, missing)
+        last_attributes[:LeafRollOffset] = invalid_roll_offset
+        before_failed_numeric = dimension_transaction_snapshot.(direct_leaves)
+        scene_version_before_failed_numeric =
+            PlantGeom.scene_version(direct.topology.scene)
+        @test_throws ArgumentError apply_leaf_dimensions!(direct, 1)
+        @test isequal(
+            dimension_transaction_snapshot.(direct_leaves),
+            before_failed_numeric,
+        )
+        @test PlantGeom.scene_version(direct.topology.scene) ==
+              scene_version_before_failed_numeric
+        last_attributes[:LeafRollOffset] = valid_roll_offset
+    end
+
+    sampled_traits_before_dimensions = [
+        Tuple(get(_attributes(leaf), name, nothing) for name in trait_names) for
+        leaf in direct_leaves
+    ]
+    birth_times_before_dimensions = getindex.(direct_leaves, :BirthTime)
+    scene_version_before_dimensions = PlantGeom.scene_version(direct.topology.scene)
+    apply_leaf_dimensions!(direct, 1)
+    @test PlantGeom.scene_version(direct.topology.scene) ==
+          scene_version_before_dimensions + 1
+    after_first_dimensions = dimension_transaction_snapshot.(direct_leaves)
+    @test isequal(
+        [
+            Tuple(get(_attributes(leaf), name, nothing) for name in trait_names) for
+            leaf in direct_leaves
+        ],
+        sampled_traits_before_dimensions,
+    )
+    @test isequal(
+        getindex.(direct_leaves, :BirthTime),
+        birth_times_before_dimensions,
+    )
+
+    scene_version_before_second_dimensions =
+        PlantGeom.scene_version(direct.topology.scene)
+    apply_leaf_dimensions!(direct, 1)
+    @test PlantGeom.scene_version(direct.topology.scene) ==
+          scene_version_before_second_dimensions
+    @test isequal(
+        dimension_transaction_snapshot.(direct_leaves),
+        after_first_dimensions,
+    )
+
+    # Synchronizing an already-declared Status field is not an MTG geometry
+    # change and must not invalidate the scene cache.
+    first_status.Length = -1.0
+    derived_before_status_sync = [
+        snapshot.derived for snapshot in
+        dimension_transaction_snapshot.(direct_leaves)
+    ]
+    scene_version_before_status_sync =
+        PlantGeom.scene_version(direct.topology.scene)
+    apply_leaf_dimensions!(direct, 1)
+    @test first_status.Length == first_leaf[:Length]
+    @test [
+        snapshot.derived for snapshot in
+        dimension_transaction_snapshot.(direct_leaves)
+    ] == derived_before_status_sync
+    @test PlantGeom.scene_version(direct.topology.scene) ==
+          scene_version_before_status_sync
+
+    update_coffee_leaf_states!(direct, 1)
+    apply_coffee_secondary_growth!(direct)
+    @test PlantSimEngine.Advanced.model_revision(direct.model) ==
+          model_revision_before
+    @test direct.model.binding_cache === binding_cache_before
+    @test !PlantSimEngine.Advanced.bindings_dirty(direct.model)
+    current_leaves = _coffee_leaves(direct)
+    @test length(current_leaves) == length(leaf_identities)
+    @test all(eachindex(current_leaves)) do index
+        current_leaves[index] === leaf_identities[index] &&
+            current_leaves[index][:plantsimengine_status] ===
+            status_identities[index] &&
+            status_identities[index].node === status_node_identities[index] &&
+            status_node_identities[index] === leaf_identities[index] &&
+            propertynames(status_identities[index]) ==
+            status_property_names[index]
+    end
+    @test all(direct_leaves) do leaf
+        status = leaf[:plantsimengine_status]
+        @test status.Length == leaf[:Length]
+        @test status.Width == leaf[:Width]
+        @test status.Thickness == leaf[:Thickness]
+        @test !hasproperty(status, :Lifespan)
+        @test !hasproperty(status, :OrganState)
+        true
+    end
+
+    reconstruct_coffee_geometry!(
+        direct;
+        parameters=direct_parameters,
+        seed=CANONICAL_SEED,
+    )
+    @test all(direct_leaves) do leaf
+        leaf[:geometry].ref_mesh === COFFEE_LEAF_PROTOTYPE.ref_mesh &&
+            leaf[:OrganKind] === :leaf &&
+            leaf[:GeometryPrototype] === :Leaf &&
+            leaf[:SourceNodeID] == node_id(leaf)
+    end
+    direct_leaf_rows = filter(
+        row -> row.organ_symbol === :Leaf,
+        geometry_table(direct),
+    )
+    @test length(direct_leaf_rows) == length(direct_leaves)
+    @test all(row -> row.organ_kind === :leaf && row.organ_index == 1, direct_leaf_rows)
+end
+
+@testitem "Coffee H3 uses direct native Leaf products" begin
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    snapshot = grow_coffee(FINAL_HORIZON; reconstruct_geometry=false)
+    result = snapshot.result
+    profile = _coffee_leaf_profile(result)
+    leaf_program_view = _coffee_leaf_program_view(result)
+    leaf_program_axes = leaf_program_view.axes
+    leaves = leaf_program_view.leaves
+    pending_axes = count(
+        isempty ∘ _coffee_axis_direct_leaf_products,
+        leaf_program_axes,
+    )
+
+    @test getfield.(snapshot.parameters.lateral_productions, :organ_symbol) ==
+          [:Internode, :Internode, :Leaf]
+    @test profile.organ_symbol === :Leaf
+    node_type = typeof(result.topology.scene)
+    @test eltype(leaf_program_axes) === node_type
+    @test eltype(leaves) === node_type
+    @test eltype(leaf_program_view.realized) === NamedTuple{
+        (:axis, :leaf),
+        Tuple{node_type,node_type},
+    }
+    @test length(leaf_program_axes) == 652
+    @test length(leaves) == 643
+    @test pending_axes == 9
+    @test all(isempty ∘ _axis_internodes, leaf_program_axes)
+    @test all(leaf_program_axes) do axis
+        length(_coffee_axis_direct_leaf_products(axis)) <= 1
+    end
+    @test all(leaves) do leaf
+        axis = _owning_axis(leaf)
+        parent(leaf) !== nothing &&
+            symbol(parent(leaf)) == :Phytomer &&
+            link(leaf) == :/ &&
+            scale(leaf) == AMAPSim.AMAPSIM_MTG_SCALES.organ &&
+            index(leaf) == leaf[:OrganIndex] == 1 &&
+            leaf[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
+            leaf[:WhorlSlot] == axis[:WhorlSlot] &&
+            leaf[:WhorlSize] == axis[:WhorlSize] == 2
+    end
+
+    leaf_objects = model_objects(result.model; scale=:Leaf)
+    @test length(leaf_objects) == length(leaves)
+    @test Set(node_id(object.status.node) for object in leaf_objects) ==
+          Set(node_id.(leaves))
+    @test all(leaf_objects) do object
+        object.scale === :Leaf &&
+            object.status.node[:plantsimengine_status] === object.status
+    end
+
+    architecture = validate_architecture(snapshot)
+    radial = secondary_growth_metrics(snapshot)
+    @test architecture.leaf_program_axis_count == 652
+    @test architecture.active_leaf_program_axis_count == 652
+    @test architecture.pending_leaf_program_axis_count == 9
+    @test architecture.native_leaf_count == 643
+    @test architecture.active_leaf_count == 643
+    @test architecture.abscised_leaf_count == 0
+    @test all(leaves) do leaf
+        status = leaf[:plantsimengine_status]
+        leaf[:OrganState] === :active &&
+            AMAPSim.organ_is_active(leaf) &&
+            leaf[:EstimatedLeafAreaCm2] > 0 &&
+            status.Length == leaf[:Length] &&
+            status.Width == leaf[:Width] &&
+            status.Thickness == leaf[:Thickness]
+    end
+    @test architecture.estimated_leaf_area_m2 ≈ 1.4539297915681935
+    @test radial.trunk_supported_leaf_area_m2 ≈
+          architecture.estimated_leaf_area_m2
+
+    realized_axes = filter(
+        axis -> !isempty(_coffee_axis_direct_leaf_products(axis)),
+        leaf_program_axes,
+    )
+    outer_axis = first(realized_axes)
+    outer_leaf = only(_coffee_axis_direct_leaf_products(outer_axis))
+    nested_axis = AMAPSim._amapsim_node(
+        parent(outer_leaf),
+        :+,
+        :Axis,
+        99,
+        AMAPSim.AMAPSIM_MTG_SCALES.axis,
+    )
+    nested_phytomer = AMAPSim._amapsim_node(
+        nested_axis,
+        :/,
+        :Phytomer,
+        1,
+        AMAPSim.AMAPSIM_MTG_SCALES.phytomer,
+    )
+    AMAPSim._amapsim_node(
+        nested_phytomer,
+        :/,
+        :Flower,
+        1,
+        AMAPSim.AMAPSIM_MTG_SCALES.organ;
+        attributes=(OrganIndex=1,),
+    )
+    @test only(_coffee_axis_direct_leaf_products(outer_axis)) === outer_leaf
+    @test_throws ArgumentError _coffee_axis_direct_leaf_products(nested_axis)
+
+    rogue_specs = (
+        (:Internode, (OrganIndex=2, OrganState=:inactive)),
+        (
+            :Internode,
+            (OrganIndex=2, OrganState=:active, RuntimeScaffold=true),
+        ),
+        (:Flower, (OrganIndex=2, OrganState=:active)),
+    )
+    for (rogue_axis, (rogue_symbol, rogue_attributes)) in
+        zip(realized_axes, rogue_specs)
+        rogue_leaf = only(_coffee_axis_direct_leaf_products(rogue_axis))
+        AMAPSim._amapsim_node(
+            parent(rogue_leaf),
+            :/,
+            rogue_symbol,
+            2,
+            scale(rogue_leaf);
+            attributes=rogue_attributes,
+        )
+        @test_throws ArgumentError _coffee_axis_direct_leaf_products(rogue_axis)
+    end
+    @test_throws ArgumentError architecture_metrics(snapshot)
+    @test_throws ArgumentError validate_architecture(snapshot)
+end
+
+@testitem "Direct coffee continuation H1 to H3 matches a fresh H3" begin
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    function normalized_axis_key(result, axis)
+        attributes = _attributes(axis)
+        bearer_axis_id = get(attributes, :BearerAxisID, nothing)
+        bearer_axis_id === nothing && return (:root, index(axis))
+        bearer_axis = get_node(result.topology.scene, Int(bearer_axis_id))
+        bearer_axis === nothing && error("coffee axis has no bearer Axis")
+        return (
+            normalized_axis_key(result, bearer_axis),
+            _coffee_integral(
+                get(attributes, :LateralProductionIndex, nothing),
+                "coffee axis LateralProductionIndex",
+            ),
+            _coffee_integral(
+                get(attributes, :BearerAxisInternodeIndex, nothing),
+                "coffee axis BearerAxisInternodeIndex",
+            ),
+            _coffee_integral(
+                get(attributes, :WhorlSlot, nothing),
+                "coffee axis WhorlSlot",
+            ),
+        )
+    end
+
+    axis_signature_names = (
+        :Nature,
+        :PhysiologicalAge,
+        :BirthTime,
+        :Lifespan,
+        :MatureLengthScale,
+        :MatureWidthScale,
+        :LeafCurvatureScale,
+        :LeafPitchOffset,
+        :LeafRollOffset,
+        :Phyllotaxy,
+        :YInsertionAngle,
+        :InsertionPositionFromTip,
+        :WhorlSlot,
+        :WhorlSize,
+    )
+    function normalized_program_signatures(result)
+        signatures = Dict{Any,Any}()
+        for axis in _coffee_leaf_program_axes(result)
+            key = normalized_axis_key(result, axis)
+            haskey(signatures, key) && error("duplicate normalized coffee program key")
+            products = _coffee_axis_direct_leaf_products(axis)
+            signatures[key] = (
+                attributes=Tuple(
+                    get(_attributes(axis), name, nothing) for
+                    name in axis_signature_names
+                ),
+                realized=!isempty(products),
+            )
+        end
+        return signatures
+    end
+
+    leaf_signature_names = (
+        :LateralProductionIndex,
+        :OrganIndex,
+        :BearerAxisPhytomerIndex,
+        :BearerAxisInternodeIndex,
+        :WhorlSlot,
+        :WhorlSize,
+        :PhysiologicalAge,
+        :BirthTime,
+        :EmissionTime,
+        :Lifespan,
+        :OrganState,
+        :MaturityScale,
+        :MatureLengthScale,
+        :MatureWidthScale,
+        :LeafCurvatureScale,
+        :LeafPitchOffset,
+        :LeafRollOffset,
+        :LeafBladeLength,
+        :EstimatedLeafAreaCm2,
+        :PetioleLength,
+        :Length,
+        :Width,
+        :Thickness,
+        :Phyllotaxy,
+        :YInsertionAngle,
+        :InsertionPositionFromTip,
+    )
+    probe_points = (
+        (0.0, 0.0, 0.0),
+        (1.0, 0.0, 0.0),
+        (0.0, 1.0, 0.0),
+        (0.0, 0.0, 1.0),
+    )
+    function normalized_leaf_signatures(result)
+        signatures = Dict{Any,Any}()
+        for leaf in _coffee_leaves(result)
+            axis = _owning_axis(leaf)
+            only(_coffee_axis_direct_leaf_products(axis)) === leaf ||
+                error("coffee Leaf is not its Axis developmental product")
+            key = normalized_axis_key(result, axis)
+            haskey(signatures, key) && error("duplicate normalized coffee Leaf key")
+            geometry = leaf[:geometry]
+            signatures[key] = (
+                attributes=Tuple(
+                    get(_attributes(leaf), name, nothing) for
+                    name in leaf_signature_names
+                ),
+                product_index=index(leaf),
+                source_is_self=leaf[:SourceNodeID] == node_id(leaf),
+                geometry=Tuple(
+                    Tuple(PlantGeom.apply_transformation_to_point(
+                        geometry.transformation,
+                        point,
+                    )) for point in probe_points
+                ),
+            )
+        end
+        return signatures
+    end
+
+    continued = grow_coffee(1; reconstruct_geometry=false)
+    initial_leaves = _coffee_leaves(continued.result)
+    initial_ids = Dict(
+        normalized_axis_key(continued.result, _owning_axis(leaf)) => node_id(leaf) for
+        leaf in initial_leaves
+    )
+    @test length(initial_ids) == 14
+    initial_model_revision = PlantSimEngine.Advanced.model_revision(
+        continued.result.model,
+    )
+    @test !PlantSimEngine.Advanced.bindings_dirty(continued.result.model)
+
+    AMAPSim.advance_to!(continued.result.simulation, FINAL_HORIZON)
+    finalize_coffee!(continued.result, FINAL_HORIZON)
+    reconstruct_coffee_geometry!(
+        continued.result;
+        parameters=continued.parameters,
+        seed=continued.seed,
+    )
+    continued_snapshot = (;
+        continued...,
+        horizon=Float64(FINAL_HORIZON),
+    )
+
+    fresh = grow_coffee(FINAL_HORIZON)
+    continued_axes = _coffee_leaf_program_axes(continued.result)
+    continued_leaves = _coffee_leaves(continued.result)
+    @test length(continued_axes) == 652
+    @test length(continued_leaves) == 643
+    @test count(isempty ∘ _coffee_axis_direct_leaf_products, continued_axes) == 9
+    @test all(isempty ∘ _axis_internodes, continued_axes)
+    @test PlantSimEngine.Advanced.model_revision(continued.result.model) >
+          initial_model_revision
+    @test !PlantSimEngine.Advanced.bindings_dirty(continued.result.model)
+    @test length(model_objects(continued.result.model; scale=:Leaf)) == 643
+    @test all(initial_ids) do (key, leaf_id)
+        current_leaf = only(
+            _coffee_axis_direct_leaf_products(axis) for
+            axis in continued_axes if normalized_axis_key(continued.result, axis) == key
+        )
+        node_id(only(current_leaf)) == leaf_id
+    end
+    @test normalized_program_signatures(continued.result) ==
+          normalized_program_signatures(fresh.result)
+    @test normalized_leaf_signatures(continued.result) ==
+          normalized_leaf_signatures(fresh.result)
+    @test isequal(
+        architecture_metrics(continued_snapshot),
+        architecture_metrics(fresh),
+    )
+    @test continued.result.topology.plant[:plantsimengine_status].event_trace ==
+          fresh.result.topology.plant[:plantsimengine_status].event_trace
+end
+
+@testitem "Coffee direct Leaf OPF round-trip preserves native ownership" begin
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    snapshot = grow_coffee(1)
+    source_leaves = Dict(
+        node_id(leaf) => leaf for leaf in _coffee_leaves(snapshot.result)
+    )
+    comparison_names = (
+        :LateralProductionIndex,
+        :WhorlSlot,
+        :WhorlSize,
+        :BearerPhytomerID,
+        :BearerAxisID,
+        :BearerAxisPhytomerIndex,
+        :BearerAxisInternodeIndex,
+        :BearerInternodeID,
+        :BirthTime,
+        :EmissionTime,
+        :PhysiologicalAge,
+    )
+    probe_points = (
+        (0.0, 0.0, 0.0),
+        (1.0, 0.0, 0.0),
+        (0.0, 1.0, 0.0),
+        (0.0, 0.0, 1.0),
+    )
+
+    mktempdir() do directory
+        opf_path = joinpath(directory, "coffee-direct-leaves.opf")
+        @test write_plant(opf_path, snapshot.result) == abspath(opf_path)
+        restored = read_plant(opf_path)
+        restored_nodes = traverse(restored, identity)
+        restored_leaves = filter(node -> symbol(node) == :Leaf, restored_nodes)
+
+        @test length(restored_leaves) == length(source_leaves) == 14
+        @test Set(node_id.(restored_leaves)) == Set(keys(source_leaves))
+        @test all(
+            node -> get(_attributes(node), :plantsimengine_status, nothing) === nothing,
+            restored_nodes,
+        )
+        @test all(
+            leaf -> leaf[:plantsimengine_status] isa PlantSimEngine.Status,
+            values(source_leaves),
+        )
+        @test all(restored_leaves) do leaf
+            source_leaf = source_leaves[node_id(leaf)]
+            attributes = _attributes(leaf)
+            source_attributes = _attributes(source_leaf)
+            axis = _owning_axis(leaf)
+            source_axis = _owning_axis(source_leaf)
+            geometry = leaf[:geometry]
+            source_geometry = source_leaf[:geometry]
+            geometry_matches = all(probe_points) do point
+                isapprox(
+                    collect(PlantGeom.apply_transformation_to_point(
+                        geometry.transformation,
+                        point,
+                    )),
+                    collect(PlantGeom.apply_transformation_to_point(
+                        source_geometry.transformation,
+                        point,
+                    ));
+                    atol=1.0e-12,
+                    rtol=1.0e-12,
+                )
+            end
+            parent(leaf) !== nothing &&
+                symbol(parent(leaf)) == :Phytomer &&
+                link(leaf) == :/ &&
+                scale(leaf) == AMAPSim.AMAPSIM_MTG_SCALES.organ &&
+                index(leaf) == leaf[:OrganIndex] == 1 &&
+                leaf[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
+                leaf[:WhorlSlot] in (1, 2) &&
+                leaf[:WhorlSlot] == axis[:WhorlSlot] &&
+                leaf[:WhorlSize] == axis[:WhorlSize] == 2 &&
+                node_id(axis) == node_id(source_axis) &&
+                only(_coffee_axis_direct_leaf_products(axis)) === leaf &&
+                all(
+                    name -> isequal(attributes[name], source_attributes[name]),
+                    comparison_names,
+                ) &&
+                PlantGeom.has_geometry(leaf) &&
+                attributes[:OrganState] isa Symbol &&
+                attributes[:OrganKind] === :leaf &&
+                attributes[:GeometryPrototype] === :Leaf &&
+                AMAPSim.organ_is_active(leaf) &&
+                Int(attributes[:SourceNodeID]) == node_id(leaf) &&
+                !PlantGeom.has_geometry(axis) &&
+                get(_attributes(axis), :OrganKind, nothing) === nothing &&
+                geometry_matches
+        end
+    end
+end
+
 @testitem "Standalone coffee example preserves architecture and shared leaf geometry" begin
     using MultiScaleTreeGraph
     using PlantGeom
+    using PlantSimEngine
     using TOML
 
     example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
     include(joinpath(example_dir, "run.jl"))
 
     @test DEVELOPMENTAL_HORIZONS == (1, 2, 3)
+    @test COFFEE_LEAF_PRODUCTION_INDEX == 3
+    @test COFFEE_LEAF_PRODUCTION_NAME == "Opposite leaf pairs"
     @test PLANTGEOM_COMPARISON_HORIZON == 5
     @test CONTINUATION_AUDIT_HORIZON == 8
     @test ENSEMBLE_SEEDS == collect(2026:2045)
@@ -101,6 +1073,12 @@
     @test architecture.secondary_branch_metamer_count == 55
     @test architecture.leaf_axis_count == 652
     @test architecture.active_leaf_axis_count == 652
+    @test architecture.leaf_program_axis_count == 652
+    @test architecture.active_leaf_program_axis_count == 652
+    @test architecture.pending_leaf_program_axis_count == 9
+    @test architecture.native_leaf_count == 643
+    @test architecture.active_leaf_count == 643
+    @test architecture.abscised_leaf_count == 0
     @test architecture.developed_leaf_count == 643
     @test architecture.abscised_leaf_axis_count == 0
     @test architecture.leaves_on_secondary_branches_count > 0
@@ -129,14 +1107,94 @@
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 125.0
 
-    leaf_nodes = reduce(vcat, _axis_internodes.(_leaf_axes(snapshot.result)); init=Any[])
+    leaf_program_axes = sort(
+        _coffee_leaf_program_axes(snapshot.result);
+        by=MultiScaleTreeGraph.node_id,
+    )
+    leaf_nodes = _coffee_leaves(snapshot.result)
+    leaf_objects = PlantSimEngine.model_objects(snapshot.result.model; scale=:Leaf)
+    leaf_object_by_id = Dict(
+        MultiScaleTreeGraph.node_id(object.status.node) => object for
+        object in leaf_objects
+    )
+    @test length(leaf_program_axes) == 652
     @test length(leaf_nodes) == architecture.developed_leaf_count
+    @test length(leaf_objects) == length(leaf_nodes)
+    @test count(
+        isempty ∘ _coffee_axis_direct_leaf_products,
+        leaf_program_axes,
+    ) == 9
+    @test all(leaf_program_axes) do axis
+        attributes = _attributes(axis)
+        attributes[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
+            attributes[:Nature] == 2 &&
+            haskey(attributes, :MatureLengthScale) &&
+            haskey(attributes, :MatureWidthScale) &&
+            haskey(attributes, :LeafCurvatureScale) &&
+            haskey(attributes, :LeafPitchOffset) &&
+            haskey(attributes, :LeafRollOffset) &&
+            haskey(attributes, :Lifespan) &&
+            get(attributes, :OrganState, nothing) === nothing &&
+            get(attributes, :geometry, nothing) === nothing &&
+            get(attributes, :OrganKind, nothing) === nothing
+    end
+    axis_only_attributes = (
+        :State,
+        :Nature,
+        :Order,
+        :ReiterationOrder,
+        :AxisCategory,
+        :InitialPhysiologicalAge,
+        :BranchingType,
+        :InitializationBearerID,
+        :PhytomerCount,
+        :LegacyTestCount,
+    )
+    @test all(leaf_nodes) do leaf
+        attributes = _attributes(leaf)
+        axis = _owning_axis(leaf)
+        phytomer = MultiScaleTreeGraph.parent(leaf)
+        axis !== nothing && phytomer !== nothing &&
+            MultiScaleTreeGraph.symbol(axis) == :Axis &&
+            axis[:Nature] == 2 &&
+            axis[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
+            only(_coffee_axis_direct_leaf_products(axis)) === leaf &&
+            MultiScaleTreeGraph.symbol(phytomer) == :Phytomer &&
+            MultiScaleTreeGraph.link(leaf) == :/ &&
+            MultiScaleTreeGraph.scale(leaf) == AMAPSim.AMAPSIM_MTG_SCALES.organ &&
+            MultiScaleTreeGraph.index(leaf) == leaf[:OrganIndex] == 1 &&
+            leaf[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
+            leaf[:WhorlSlot] == axis[:WhorlSlot] &&
+            leaf[:WhorlSlot] in (1, 2) &&
+            leaf[:WhorlSize] == axis[:WhorlSize] == 2 &&
+            leaf[:PhysiologicalAge] == 4 &&
+            leaf[:BirthTime] == axis[:BirthTime] &&
+            leaf[:EmissionTime] == phytomer[:BirthTime] &&
+            leaf[:plantsimengine_status] ===
+                leaf_object_by_id[MultiScaleTreeGraph.node_id(leaf)].status &&
+            leaf_object_by_id[MultiScaleTreeGraph.node_id(leaf)].status.node === leaf &&
+            all(name -> get(attributes, name, nothing) === nothing, axis_only_attributes)
+    end
+    @test allunique(MultiScaleTreeGraph.node_id.(_owning_axis.(leaf_nodes)))
+    @test all(isempty ∘ _axis_internodes, leaf_program_axes)
     @test all(
         leaf -> leaf[:geometry].ref_mesh === COFFEE_LEAF_PROTOTYPE.ref_mesh,
         leaf_nodes,
     )
     @test all(leaf -> leaf[:DorsiventralRollApplied], leaf_nodes)
     @test all(leaf -> leaf[:EstimatedLeafAreaCm2] > 0, leaf_nodes)
+    geometry_rows = geometry_table(snapshot.result)
+    leaf_geometry_rows = filter(row -> row.organ_symbol == :Leaf, geometry_rows)
+    @test length(leaf_geometry_rows) == length(leaf_nodes)
+    @test Set(getfield.(leaf_geometry_rows, :organ_id)) ==
+          Set(MultiScaleTreeGraph.node_id.(leaf_nodes))
+    @test all(row -> isnothing(row.internode_id), leaf_geometry_rows)
+    @test all(row -> isnothing(row.axis_internode_index), leaf_geometry_rows)
+    @test all(row -> row.organ_index == 1, leaf_geometry_rows)
+    @test all(leaf_nodes) do leaf
+        leaf[:SourceNodeID] == MultiScaleTreeGraph.node_id(leaf)
+    end
+
     secondary_axes = _secondary_branch_axes(snapshot.result)
     @test count(axis -> !isempty(_axis_internodes(axis)), secondary_axes) ==
           architecture.secondary_branch_count
@@ -167,6 +1225,31 @@
         isapprox(residuals[1], residuals[2]; atol=1.0e-12) &&
             abs(residuals[1]) <= deg2rad(5.0) + 1.0e-12 &&
             isapprox(_angle_distance(centres[1], centres[2]), 0.0; atol=1.0e-12)
+    end
+    pair_attributes = (
+        :PairOppositionResidual,
+        :PairCentrePhyllotaxy,
+        :Phyllotaxy,
+    )
+    realized_paired_primaries = filter(paired_primaries) do pair
+        all(axis -> !isempty(_axis_internodes(axis)), pair)
+    end
+    @test !isempty(realized_paired_primaries)
+    pair_realizations_before = Dict(
+        MultiScaleTreeGraph.node_id(axis) => (
+            axis=Tuple(axis[attribute] for attribute in pair_attributes),
+            first_internode=Tuple(
+                first(_axis_internodes(axis))[attribute] for attribute in pair_attributes
+            ),
+        ) for pair in realized_paired_primaries for axis in pair
+    )
+    realize_coffee_variability!(snapshot.result)
+    @test all(axis for pair in realized_paired_primaries for axis in pair) do axis
+        before = pair_realizations_before[MultiScaleTreeGraph.node_id(axis)]
+        before.axis == Tuple(axis[attribute] for attribute in pair_attributes) &&
+            before.first_internode == Tuple(
+                first(_axis_internodes(axis))[attribute] for attribute in pair_attributes
+            )
     end
 
     reference = plantgeom_reference_metrics()
@@ -246,4 +1329,73 @@
     )
     @test Tables.rowtable(geometry_table(replay.result)) ==
           Tables.rowtable(geometry_table(snapshot.result))
+end
+
+@testitem "Coffee primary-pair variability is idempotent" begin
+    using AMAPSim
+    using Distributions
+    using MultiScaleTreeGraph
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    initial_slot_one = 0.4
+    axes = [
+        Node(
+            NodeMTG(:+, :Axis, slot, 2),
+            Dict{Symbol,Any}(
+                :BearerInternodeID => 17,
+                :WhorlSlot => slot,
+                :Phyllotaxy => mod(initial_slot_one + (slot - 1) * π, 2π),
+            ),
+        ) for slot in 1:2
+    ]
+    rules = coffee_primary_pair_distributions(
+        opposition_residual=Uniform(0.02, 0.03),
+    )
+    realize() = AMAPSim.realize_grouped_attributes!(
+        axes,
+        rules;
+        seed=2026,
+        stream=:coffee_primary_pairs,
+        overwrite=true,
+    )
+
+    realize()
+    first_realization = Tuple((
+        residual=axis[:PairOppositionResidual],
+        centre=axis[:PairCentrePhyllotaxy],
+        phyllotaxy=axis[:Phyllotaxy],
+    ) for axis in axes)
+    realize()
+    second_realization = Tuple((
+        residual=axis[:PairOppositionResidual],
+        centre=axis[:PairCentrePhyllotaxy],
+        phyllotaxy=axis[:Phyllotaxy],
+    ) for axis in axes)
+
+    @test second_realization == first_realization
+    @test first_realization[1].centre == first_realization[2].centre
+    @test isapprox(
+        first_realization[1].centre,
+        mod(initial_slot_one + π / 2, 2π);
+        atol=1.0e-15,
+    )
+    @test isapprox(
+        mod(
+            first_realization[2].phyllotaxy - first_realization[1].phyllotaxy,
+            2π,
+        ),
+        π + first_realization[1].residual;
+        atol=1.0e-15,
+    )
+
+    axes[2][:PairCentrePhyllotaxy] += 0.1
+    corrupted_before = Tuple(
+        Dict{Symbol,Any}(pairs(node_attributes(axis))) for axis in axes
+    )
+    @test_throws ArgumentError realize()
+    @test Tuple(
+        Dict{Symbol,Any}(pairs(node_attributes(axis))) for axis in axes
+    ) == corrupted_before
 end

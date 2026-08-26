@@ -41,12 +41,18 @@ does not modify it.
 - Every implementation commit must be atomic, include its directly related
   tests or documentation, and be entered below. No push, merge, rebase, amend,
   squash, release, or history rewrite is authorized by this goal.
+- The active PlantSimEngine initializer increment is deliberately uncommitted
+  while independent review covers scheduling, distributed-output ownership,
+  graph-editor round trips, temporal semantics, and allocation regressions.
+  Downstream results obtained against that changing working tree are evidence
+  for diagnosis only, not final acceptance gates.
 
 ## Increment ledger
 
 | Date | Package | Commit | Contract or cleanup | Focused validation | Downstream validation |
 |---|---|---|---|---|---|
 | 2026-08-26 | AMAPSim | `f545330` | Activate goal and establish protected baseline | Markdown diff and `git diff --check` | not applicable |
+| 2026-08-26 | AMAPSim | `5dc33a5`, `ee86948` | Record exact local commits, validation provenance, and unresolved gates without claiming publication or CI success | Markdown diff and scoped status inspection | not applicable |
 | 2026-08-26 | MultiScaleTreeGraph | `3dc6aa6` | Make columnar attribute mutation row-local while preserving typed storage | Focused multi-row presence/mutation probes and full `test/runtests.jl` passed | downstream gates pending |
 | 2026-08-26 | MultiScaleTreeGraph | `7c3bc54` | Isolate deprecated node constructors, `insert_node!`, and `type=` while removing accidental Base-name exports | compatibility entrypoints 12/12, export boundary 1/1, full suite 690/690 | PlantGeom row-presence and ownership gates passed; other downstream gates pending |
 | 2026-08-26 | PlantSimEngine | `cdcc82e7` | Keep runtime `Status` identity in the model registry and remove canonical MTG injection | unified model/object API 742/742; graph editor 108/108; object/status identity, initialization, and distributed-output focused gates passed | AMAPSim, PlantGeom, PlantBiophysics, ArchimedLight, and XPalm pending |
@@ -76,6 +82,10 @@ retaining a path.
 | ArchimedLight direct string `pixel_hit_stack_mode` | Historical YAML/options callers | `PixelHitStackPolicy` parsed once by `read_options` | public input deprecation | policy and option tests at `edd99a6` | accepted only through the 0.1 compatibility boundary | remove direct string construction in 0.2 | use the typed policy; historical YAML remains normalized by the reader |
 | MultiScaleTreeGraph named `Node` constructors, `insert_node!`, and `descendants`/`ancestors type=` | Pre-0.16 Julia callers | canonical positional constructors, `insert_parent!`/`insert_child!`, and inferred typed columns | public API deprecation | isolated compatibility tests 12/12 at `7c3bc54`; no maintained ecosystem callers | one warning at the outer entrypoint | remove in MultiScaleTreeGraph 0.17 | update construction/insertion calls and omit `type=` |
 | PlantBiophysics `Fvcb_net_assimiliation` | Historical misspelled public symbol | `Fvcb_net_assimilation` | public API deprecation | retained as the sole C4 shim at `faa2f36`; Julia validation pending | Julia deprecation warning | remove after the v0.20 compatibility cycle | rename calls to `Fvcb_net_assimilation` |
+| PlantMeteo weather metadata `use` | Historical ARCHIMED input files | Preserve the scalar or collection as raw provenance metadata; canonical forcing is resolved from actual columns | external-file provenance, not runtime behavior | workspace search found no maintained runtime consumer; ArchimedLight's former parser and validator form an orphaned call island | none; metadata is inert | retain raw metadata while the weather format preserves arbitrary metadata; do not recreate behavioral parsing | update files to explicit forcing columns; treat `use` as provenance only |
+| AMAPSim and PlantGeom serializer denylist for `plantsimengine_status` | Raw or externally supplied topologies that may still contain the obsolete runtime attribute | Registry-owned PlantSimEngine status plus `model_status` and `source_node` | archival contamination barrier | raw topology writers operate outside model compilation, so suppressing this key prevents accidental persistence; maintained runtime callers no longer read or write it | none; writer sanitization is explicit | retain while raw topology export remains supported | remove the attribute during import or regeneration; never use it for runtime identity |
+| ArchimedLight Java directions and regression fixtures | Historical Java ARCHIMED parity corpus | Canonical Julia light execution plus a separate parity configuration | executable scientific regression boundary | maintained release/parity fixtures exercise the Java oracle; ordinary `LightOptions` should not carry the parity-only fields | explicit parity-only API to be introduced | retain while parity is a release requirement | invoke the parity harness, not ordinary scientific workflows |
+| XPalm v0.6.1 trajectory reference | Published/released XPalm behavior | Current typed applications and explicit coupling contracts | permanent scientific regression oracle | exact 4160-step reference trajectory remains the required migration gate | none; named regression fixture | permanent unless a scientifically reviewed reference version supersedes it | run the reference regression after every lifecycle or coupling migration |
 
 ## Validation ledger
 
@@ -94,8 +104,32 @@ pass from compilation, a local commit, or another package's suite.
 | 2026-08-26 | PlantSimEngine | `e43da4c4` with local MultiScaleTreeGraph | full Documenter build | passed | doctests, cross-references, checks, indices, and HTML rendering passed; `/tmp/pse_docs_local_retry.log` |
 | 2026-08-26 | PlantGeom | `46b98db` | canonical and compatibility reader probes | passed | OPF 7 nodes, legacy `attr_type` 7 nodes, GWA 1 mesh, OPS 6 children, LegacyOPS 5 meshes; full suite pending |
 | 2026-08-26 | PlantGeom | `46b98db`, `173fa2a`, `bbbe805` | full package suite | passed | 1132/1132 in 124.9s, including the explicit legacy OPF writer boundary; exact new tutorial registry block separately passed identity/no-attribute probes |
-| 2026-08-26 | PlantGeom | `bbbe805` | full Documenter build | failed | build progressed normally for 6m50s, then reported `setup_block`, `missing_docs`, and `example_block`; page diagnostics were not retained, so causality remains unresolved |
+| 2026-08-26 | PlantGeom | `bbbe805` | full Documenter build | failed | retained Kaimon logs later identified missing `LegacyOPS` docstrings and PlotlyJS/WebIO loading against an incompatible JSON major; the original warm-session build is not a valid final gate, and a fresh build remains required after the scoped docs fix |
 | 2026-08-26 | ArchimedLight | `edd99a6`, `850c2fb`, pre-`cdcc82e7` PSE | clean package suite | failed | 1082 passed; 8 PSE-extension errors came from the then-unfixed empty-`Status` identity contract and one doctest hit the existing PlantGeom radiative-area 0.0 error; rerun against committed dependencies is required |
+| 2026-08-26 | AMAPSim | `ee86948` plus uncommitted A2 migration and changing local PSE | architecture, coffee, and all A2-touched test-file chunks | passed, provisional only | architecture 1638/1638, coffee 1678/1678, touched files 756/756; these runs used a changing dependency tree and therefore do not replace the required final 36-file union and docs gate |
+| 2026-08-26 | PlantSimEngine | `e43da4c4` plus uncommitted initializer candidate, local MTG `7c3bc54` | ordinary hard-call regression file | passed, provisional only | 92/92 through an ordinary-stdio Kaimon child; the captured-stdio path separately exposed only the known Kaimon redirect artifact; final focused/full/docs gates remain pending independent review |
+
+## Resolved boundary decisions
+
+- Runtime object identity belongs exclusively to the PlantSimEngine registry.
+  Explicit status accessors remain valid import inputs, but an MTG attribute is
+  neither a cache nor a second source of truth.
+- The obsolete `plantsimengine_status` key remains in raw-topology writer
+  deny-lists. This is archival sanitation, not runtime backward compatibility.
+- PlantMeteo preserves historical `use` metadata exactly as read. It must not
+  tokenize the value or rename tokens after column transforms. ArchimedLight's
+  former meteo-`use` parser and validator have no maintained runtime caller and
+  are deletion candidates; `InterceptionModel.use` is a separate model-library
+  selection boundary and is unaffected.
+- The first workflow/provenance vertical slice belongs inside the AMAPSim coffee
+  example. PlantSimEngine continues to own compilation, execution, and output
+  capture; package-specific builders remain with their scientific package. A
+  shared workflow package is deferred until at least XPalm and the
+  ArchimedLight–PlantBiophysics workflow prove the same interface.
+- PlantGeom documentation should expose `LegacyOPS` in API autodocs and replace
+  the PlotlyJS/WebIO backend with Plots' built-in `plotly()` backend. This keeps
+  interactive HTML while removing the JSON-version conflict with
+  PlantSimEngine 0.15. The change still requires a truly fresh docs build.
 
 ## Performance ledger
 
@@ -108,8 +142,14 @@ pass from compilation, a local commit, or another package's suite.
 
 ## Open decisions and blockers
 
-- Determine whether any supported persisted graph genuinely requires an
-  explicit legacy `plantsimengine_status` import adapter. Maintained runtime
-  callers do not by themselves justify retaining canonical MTG injection.
-- Decide the permanent owner of package-neutral scenario and provenance types
-  only after the workflow inventory and minimal vertical slice are validated.
+- Finish and independently re-review the PlantSimEngine scheduled-newborn
+  initializer semantic before committing it. Final acceptance must cover
+  distributed input ownership, prior-sample versus birth-value temporal
+  behavior, manual-consumer ordering, mounted templates, MTG identity, graph
+  reports/editor round trips, and many-addition allocation scaling.
+- Validate and commit the downstream AMAPSim, XPalm, PlantBiophysics, PlantGeom,
+  PlantMeteo, and ArchimedLight working-tree migrations only after the relevant
+  PlantSimEngine dependency revision is fixed.
+- A reusable package-neutral workflow owner remains deferred until the
+  example-local vertical slice and a second package workflow establish a common
+  contract.

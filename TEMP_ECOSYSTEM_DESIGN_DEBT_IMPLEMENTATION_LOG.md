@@ -41,11 +41,10 @@ does not modify it.
 - Every implementation commit must be atomic, include its directly related
   tests or documentation, and be entered below. No push, merge, rebase, amend,
   squash, release, or history rewrite is authorized by this goal.
-- The active PlantSimEngine initializer increment is deliberately uncommitted
-  while independent review covers scheduling, distributed-output ownership,
-  graph-editor round trips, temporal semantics, and allocation regressions.
-  Downstream results obtained against that changing working tree are evidence
-  for diagnosis only, not final acceptance gates.
+- PlantSimEngine's initializer increment is fixed at `5ccb49ac` after independent
+  review and focused, full, documentation, frontend, and allocation gates.
+  Downstream results obtained before that commit remain diagnostic evidence only;
+  final acceptance gates name the fixed dependency revision explicitly.
 
 ## Increment ledger
 
@@ -70,6 +69,7 @@ does not modify it.
 | 2026-08-26 | PlantBiophysics | `8f8d579` | Correct the maintained BeerShortwave documentation to provide `Ri_NIR_f` | Markdown diff reviewed; docs validation pending | not applicable |
 | 2026-08-26 | AMAPSim | `25294b5` | Add an explicit, source-preserving and format-preserving plant-file migration boundary | migration 25/25; exact public API contains 56 names; `git diff --check` passed | full AMAPSim gate remains pending with the status-ownership migration |
 | 2026-08-26 | AMAPSim | `c5c6355` | Require reviewed, exact source transitions in benchmark comparisons and bind provenance hashes to the parsed byte snapshots | benchmark harness 132/132; comparator transition cases 71/71 | comparative performance reports remain pending after downstream migrations |
+| 2026-08-26 | AMAPSim | `6eeb469` | Keep PlantSimEngine runtime status exclusively in the model registry, reject polluted MTG inputs, and migrate maintained identity callers to `model_status` and `source_node` | status ownership 20/20; exact union of 36 test files 6541/6541; fresh docs child rendered 41 pages and validated 43 Bonito states | validated against local PlantSimEngine `5ccb49ac` and MultiScaleTreeGraph `7c3bc54`; ecophysiology radiation-basis migration remains a separate downstream increment |
 
 ## Compatibility registry
 
@@ -116,6 +116,7 @@ pass from compilation, a local commit, or another package's suite.
 | 2026-08-26 | AMAPSim | `25294b5` with local PlantSimEngine `5ccb49ac` and MultiScaleTreeGraph `7c3bc54` | plant-file migration and public API | passed | migration 25/25; exact 56-name user API includes `migrate_plant` and excludes it from `Modeling`; OPF oracle checks embedded geometry and mesh bounds |
 | 2026-08-26 | AMAPSim | `25294b5` plus the unrelated dirty coffee workflow | full quality/docs wrappers | failed | quality reached 297 passes and Documenter rendered all 41 pages before both hit the already-stale coffee driver asset hash; this is not acceptance evidence for the broader dirty tree and is not caused by the migration increment |
 | 2026-08-26 | AMAPSim | `c5c6355` with local PlantSimEngine `5ccb49ac` and MultiScaleTreeGraph `7c3bc54` | benchmark report and comparison harness | passed | 132/132, including deterministic workload metadata 47/47, lazy coffee declarations 14/14, and reviewed transition/comparability checks 71/71 |
+| 2026-08-26 | AMAPSim | `6eeb469` with local PlantSimEngine `5ccb49ac` and MultiScaleTreeGraph `7c3bc54` | final status-ownership package union and fresh documentation build | passed | all 36 `test/test-*.jl` files passed 6541/6541 through Kaimon session `1ddf821f`; a fresh ordinary-stdio child rendered 41 pages and validated 43 Bonito states, with durable docs log `/private/tmp/amapsim_a2_docs_fresh.log` |
 
 ## Resolved boundary decisions
 
@@ -155,9 +156,10 @@ pass from compilation, a local commit, or another package's suite.
   independent review and focused/full/docs/frontend/performance gates. Migrate
   XPalm's duplicated maintenance-respiration initializer and rerun its exact
   v0.6.1 trajectory before treating the ecosystem lifecycle work as accepted.
-- Validate and commit the downstream AMAPSim, XPalm, PlantBiophysics, PlantGeom,
-  PlantMeteo, and ArchimedLight working-tree migrations only after the relevant
-  PlantSimEngine dependency revision is fixed.
+- Validate and commit the downstream XPalm, PlantBiophysics, PlantGeom,
+  PlantMeteo, and ArchimedLight working-tree migrations against their fixed
+  dependency revisions. AMAPSim's status-ownership migration is fixed at
+  `6eeb469`; its radiation-basis example remains a separate downstream gate.
 - A reusable package-neutral workflow owner remains deferred until the
   example-local vertical slice and a second package workflow establish a common
   contract.

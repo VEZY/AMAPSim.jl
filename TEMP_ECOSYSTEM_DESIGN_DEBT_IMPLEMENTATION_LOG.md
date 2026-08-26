@@ -59,6 +59,7 @@ does not modify it.
 | 2026-08-26 | PlantSimEngine | `b8fbfb21` | Expose allocation-free current execution-target identity through `object_id`, `model_object`, `model_status`, and `source_node` | registered-object identity 61/61 | AMAPSim and XPalm migration gates pending |
 | 2026-08-26 | PlantSimEngine | `e6aae3b9` | Validate lightweight unit, basis, temporal, aggregation, and extent contracts during compilation | contract tests 27/27; public API boundary 611/611 | PlantBiophysics, ArchimedLight, and XPalm contract declarations pending |
 | 2026-08-26 | PlantSimEngine | `e43da4c4` | Document the public `CallTarget` required by Documenter cross-references | full local-checkout docs build passed | not applicable |
+| 2026-08-26 | PlantSimEngine | `5ccb49ac` | Add an explicit initializer call mode for newly registered objects while keeping the target application scheduled and its outputs canonically owned | initializer 131/131; graph view 220/220; graph editor 119/119; API 611/611; ordinary hard calls 92/92; frontend tests 15/15 | full suite with local MultiScaleTreeGraph 3091/3091; XPalm migration pending |
 | 2026-08-26 | PlantGeom | `46b98db` | Isolate legacy reader compatibility and remove maintained `attr_type` plumbing | canonical/legacy OPF, GWA, OPS, and LegacyOPS focused probes passed | full PlantGeom and downstream gates pending |
 | 2026-08-26 | PlantGeom | `173fa2a` | Adapt scene-ownership fixtures to canonical MTG collision checks | focused ownership file 110/110 | included in full PlantGeom 1132/1132 |
 | 2026-08-26 | PlantGeom | `bbbe805` | Migrate PlantSimEngine growth, source-owner, tutorial, and archival-writer fixtures to registry-owned status | extension 54/54; simulation 54/54; source-owner map 139/139 | full PlantGeom 1132/1132 |
@@ -102,6 +103,7 @@ pass from compilation, a local commit, or another package's suite.
 | 2026-08-26 | PlantSimEngine | `cdcc82e7` | object/status identity, status initialization, and distributed-output declarations | passed | exact-status reverse lookup, distinct empty statuses, status replacement, lifecycle removal, initialization, and output declarations passed focused Kaimon gates |
 | 2026-08-26 | PlantSimEngine | `cdcc82e7`, `b8fbfb21`, `e6aae3b9` | full suite with local MultiScaleTreeGraph `3dc6aa6`, `7c3bc54` | passed | 2937/2937 in 14m53.9s through an ordinary-stdio Kaimon-controlled child; exact local dependency path recorded in `/tmp/pse_full_local_mtg.log` |
 | 2026-08-26 | PlantSimEngine | `e43da4c4` with local MultiScaleTreeGraph | full Documenter build | passed | doctests, cross-references, checks, indices, and HTML rendering passed; `/tmp/pse_docs_local_retry.log` |
+| 2026-08-26 | PlantSimEngine | `5ccb49ac` with local MultiScaleTreeGraph `7c3bc54` | focused initializer, graph, editor, API, hard-call, full package, frontend, and fresh docs gates | passed | initializer 131/131; graph 220/220; editor 119/119; API 611/611; hard calls 92/92; full 3091/3091 in 17m10.7s; frontend 15/15 plus typecheck/build; docs exit 0 in 3m42s; durable logs `/tmp/pse-initializer-{full-suite,docs-build,hard-calls-ordinary-stdio}.log` |
 | 2026-08-26 | PlantGeom | `46b98db` | canonical and compatibility reader probes | passed | OPF 7 nodes, legacy `attr_type` 7 nodes, GWA 1 mesh, OPS 6 children, LegacyOPS 5 meshes; full suite pending |
 | 2026-08-26 | PlantGeom | `46b98db`, `173fa2a`, `bbbe805` | full package suite | passed | 1132/1132 in 124.9s, including the explicit legacy OPF writer boundary; exact new tutorial registry block separately passed identity/no-attribute probes |
 | 2026-08-26 | PlantGeom | `bbbe805` | full Documenter build | failed | retained Kaimon logs later identified missing `LegacyOPS` docstrings and PlotlyJS/WebIO loading against an incompatible JSON major; the original warm-session build is not a valid final gate, and a fresh build remains required after the scoped docs fix |
@@ -137,16 +139,16 @@ pass from compilation, a local commit, or another package's suite.
 |---|---|---|---|---|---|
 | pending | MTG row mutation and topology growth | `fd4edb5` | — | — | not run |
 | 2026-08-26 | PlantSimEngine exact status lookup | `c36b0b90` | `cdcc82e7` | warmed reverse lookup: 0 allocations | passed allocation guard; comparative timing and organ-creation benchmark still pending |
+| 2026-08-26 | PlantSimEngine newborn initializer binding | `e43da4c4` | `5ccb49ac` | 32/256/1024 pending additions: 1.333/2.333/2.709 µs and 544/544/544 bytes; no cached callee object IDs or execution batches | allocation stayed constant; full model refresh and one-step runtime scaled with the legitimate scheduled object count; `/tmp/pse-initializer-scale-probe.log` |
 | pending | AMAPSim representative workflow | `38866f3` | — | — | not run |
 | pending | XPalm representative workflow | `bb41db7` | — | — | not run |
 
 ## Open decisions and blockers
 
-- Finish and independently re-review the PlantSimEngine scheduled-newborn
-  initializer semantic before committing it. Final acceptance must cover
-  distributed input ownership, prior-sample versus birth-value temporal
-  behavior, manual-consumer ordering, mounted templates, MTG identity, graph
-  reports/editor round trips, and many-addition allocation scaling.
+- PlantSimEngine's scheduled-newborn initializer is fixed at `5ccb49ac` after
+  independent review and focused/full/docs/frontend/performance gates. Migrate
+  XPalm's duplicated maintenance-respiration initializer and rerun its exact
+  v0.6.1 trajectory before treating the ecosystem lifecycle work as accepted.
 - Validate and commit the downstream AMAPSim, XPalm, PlantBiophysics, PlantGeom,
   PlantMeteo, and ArchimedLight working-tree migrations only after the relevant
   PlantSimEngine dependency revision is fixed.

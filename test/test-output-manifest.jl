@@ -119,10 +119,10 @@
         @test parsed["plants"][1]["legacy_mtg_bearer_ranks"] == bearer_ranks
         @test parsed["outputs"][1]["path"] == abspath(plant_path)
 
-        physiological_age = topology.axis[:PhysiologicalAge]
-        topology.axis[:PhysiologicalAge] = true
+        physiological_age = topology.axis[:InitialPhysiologicalAge]
+        topology.axis[:InitialPhysiologicalAge] = true
         @test_throws ArgumentError run_manifest(model)
-        topology.axis[:PhysiologicalAge] = physiological_age
+        topology.axis[:InitialPhysiologicalAge] = physiological_age
 
         @test_throws ArgumentError write_run_manifest(manifest_path, model)
         @test write_run_manifest(
@@ -390,7 +390,7 @@ end
     let current_scope = parent(bearer)
         while !isnothing(current_scope) && symbol(current_scope) != :Plant
             symbol(current_scope) in (:Axis, :GrowthUnit, :GrowthCycle, :Zone) &&
-                (current_scope[:LegacyTestCount] = 2)
+                (current_scope[:DevelopmentSiteCount] = 2)
             current_scope = parent(current_scope)
         end
     end

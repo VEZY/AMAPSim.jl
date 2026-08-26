@@ -740,7 +740,7 @@ end
 
     axis_signature_names = (
         :Nature,
-        :PhysiologicalAge,
+        :InitialPhysiologicalAge,
         :BirthTime,
         :Lifespan,
         :MatureLengthScale,
@@ -1174,7 +1174,7 @@ end
         :BranchingType,
         :InitializationBearerID,
         :PhytomerCount,
-        :LegacyTestCount,
+        :DevelopmentSiteCount,
     )
     @test all(leaf_nodes) do leaf
         attributes = _attributes(leaf)
@@ -1228,7 +1228,11 @@ end
     @test count(axis -> !isempty(_axis_internodes(axis)), secondary_axes) ==
           architecture.secondary_branch_count
     @test all(axis -> axis[:BranchingType] == "delayed_type_1", secondary_axes)
-    @test all(axis -> axis[:PhysiologicalAge] == 3, secondary_axes)
+    @test all(axis -> axis[:InitialPhysiologicalAge] == 3, secondary_axes)
+    @test all(
+        axis -> get(_attributes(axis), :PhysiologicalAge, nothing) === nothing,
+        secondary_axes,
+    )
     secondary_states = _axis_apical_bud_state.(Ref(snapshot.result), secondary_axes)
     sampled_dormancies = filter(
         !isnothing,

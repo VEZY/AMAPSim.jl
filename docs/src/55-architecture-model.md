@@ -85,7 +85,7 @@ initially parameterized maximum growth-unit count or maximum physiological age
 has been reached. The axis and bud MTG states then become `"ended"`.
 
 Each apical event maintains separate numerical-test and realized-phytomere
-counts within the zone, growth unit, cycle, and axis. `LegacyTestCount`
+counts within the zone, growth unit, cycle, and axis. `DevelopmentSiteCount`
 preserves failed and cycle-tail positions; `PhytomerCount` remains botanical.
 The configured counting base and unit select the zero-based position passed to
 the survival surface. A

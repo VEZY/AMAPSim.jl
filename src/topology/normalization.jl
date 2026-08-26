@@ -701,7 +701,14 @@ function _legacy_test_site_plan(root)
     return (; sites, convert, remove, scaffold)
 end
 
-function _preflight_topology_normalization(root, plan, aliases)
+function _preflight_topology_normalization(
+    root,
+    plan,
+    aliases;
+    source_version::AbstractString,
+    source_count_attribute::Symbol,
+    source_count_required::Bool,
+)
     _validate_optional_modular_hierarchy(
         root;
         context="legacy topology normalization",
@@ -775,11 +782,28 @@ function _preflight_topology_normalization(root, plan, aliases)
             AMAPSIM_MTG_SYMBOLS.zone,
         ) || continue
         attributes = MultiScaleTreeGraph.node_attributes(scope)
-        value = get(attributes, :LegacyTestCount, nothing)
-        _normalization_nonnegative_count(
+        value = get(attributes, source_count_attribute, nothing)
+        missing_source = value === nothing || ismissing(value)
+        source_count_required && missing_source && throw(ArgumentError(
+            "$(symbol(scope)) $(node_id(scope)) requires $source_count_attribute " *
+            "in source schema v$source_version",
+        ))
+        source_count = _normalization_nonnegative_count(
             value,
-            "$(symbol(scope)) $(node_id(scope)) LegacyTestCount",
+            "$(symbol(scope)) $(node_id(scope)) $source_count_attribute",
         )
+        source_count_attribute == :DevelopmentSiteCount && continue
+        canonical_value = get(attributes, :DevelopmentSiteCount, nothing)
+        (canonical_value === nothing || ismissing(canonical_value)) && continue
+        canonical_count = _normalization_nonnegative_count(
+            canonical_value,
+            "$(symbol(scope)) $(node_id(scope)) DevelopmentSiteCount",
+        )
+        missing_source || source_count == canonical_count || throw(ArgumentError(
+            "$(symbol(scope)) $(node_id(scope)) has conflicting " *
+            "$source_count_attribute=$source_count and " *
+            "DevelopmentSiteCount=$canonical_count in source schema v$source_version",
+        ))
     end
     return nothing
 end
@@ -1008,28 +1032,58 @@ function _normalization_scope_specification(scope_symbol::Symbol)
     return nothing
 end
 
-function _set_normalized_scope_counts!(root, phytomers, records)
+function _set_normalized_scope_counts!(
+    root,
+    phytomers,
+    records;
+    source_count_attribute::Symbol,
+)
     phytomer_statistics = _phytomer_scope_statistics(phytomers)
     record_statistics = _legacy_record_scope_statistics(records)
+    updates = NamedTuple[]
     for scope in traverse(root, identity)
         scope_symbol = symbol(scope)
         isnothing(_normalization_scope_specification(scope_symbol)) && continue
         key = (scope_symbol, node_id(scope))
         attributes = MultiScaleTreeGraph.node_attributes(scope)
-        existing = _normalization_nonnegative_count(
-            get(attributes, :LegacyTestCount, nothing),
-            "$(scope_symbol) $(node_id(scope)) LegacyTestCount",
+        source_value = get(attributes, source_count_attribute, nothing)
+        source_count = _normalization_nonnegative_count(
+            source_value,
+            "$(scope_symbol) $(node_id(scope)) $source_count_attribute",
+        )
+        canonical_count = _normalization_nonnegative_count(
+            get(attributes, :DevelopmentSiteCount, nothing),
+            "$(scope_symbol) $(node_id(scope)) DevelopmentSiteCount",
         )
         derived = max(
             get(record_statistics.counts, key, 0),
             get(record_statistics.rank_maxima, key, 0),
         )
-        scope[:LegacyTestCount] = max(
-            existing,
-            derived,
-            get(phytomer_statistics.legacy_rank_maxima, key, 0),
-        )
-        scope[:PhytomerCount] = get(phytomer_statistics.counts, key, 0)
+        push!(updates, (
+            scope=scope,
+            development_site_count=max(
+                source_count,
+                canonical_count,
+                derived,
+                get(phytomer_statistics.legacy_rank_maxima, key, 0),
+            ),
+            phytomer_count=get(phytomer_statistics.counts, key, 0),
+            remove_source_attribute=(
+                source_count_attribute != :DevelopmentSiteCount &&
+                !(source_value === nothing || ismissing(source_value))
+            ),
+        ))
+    end
+    for update in updates
+        scope = update.scope
+        scope[:DevelopmentSiteCount] = update.development_site_count
+        scope[:PhytomerCount] = update.phytomer_count
+        if update.remove_source_attribute
+            delete!(
+                MultiScaleTreeGraph.node_attributes(scope),
+                source_count_attribute,
+            )
+        end
     end
     return root
 end
@@ -1187,8 +1241,27 @@ function _remove_normalized_test_sites!(sites)
     return nothing
 end
 
-function _apply_topology_normalization!(root, plan, aliases; source_version)
-    _preflight_topology_normalization(root, plan, aliases)
+function _apply_topology_normalization!(
+    root,
+    plan,
+    aliases;
+    source_version,
+    source_count_attribute,
+    source_count_required,
+    allow_legacy_age,
+)
+    _preflight_topology_normalization(
+        root,
+        plan,
+        aliases;
+        source_version,
+        source_count_attribute,
+        source_count_required,
+    )
+    age_updates = _normalized_axis_meristem_ages(
+        root;
+        allow_legacy=allow_legacy_age,
+    )
     for site in plan.convert
         _copy_legacy_test_ranks!(site)
         MultiScaleTreeGraph.symbol!(site, AMAPSIM_MTG_SYMBOLS.phytomer)
@@ -1204,11 +1277,17 @@ function _apply_topology_normalization!(root, plan, aliases; source_version)
         record = _legacy_site_record(site, scaffold_ids)
         isnothing(record) || push!(records, record)
     end
-    _set_normalized_scope_counts!(root, phytomers, records)
+    _set_normalized_scope_counts!(
+        root,
+        phytomers,
+        records;
+        source_count_attribute,
+    )
     _set_normalized_bearers!(root)
     _remove_normalized_test_sites!(plan.remove)
-    MultiScaleTreeGraph.columnarize!(root)
     _drop_legacy_test_site_attributes!(phytomers)
+    _apply_normalized_axis_meristem_ages!(age_updates)
+    MultiScaleTreeGraph.columnarize!(root)
     root[:NormalizedFromSchemaVersion] = source_version
     isempty(aliases) || (root[:NormalizedMetamerAlias] = true)
     root[:SchemaVersion] = _AMAPSIM_MTG_SCHEMA_VERSION
@@ -1223,6 +1302,23 @@ function _normalize_legacy_mtg!(root)
         plan,
         aliases;
         source_version=_AMAPSIM_LEGACY_MTG_SCHEMA_VERSION,
+        source_count_attribute=:LegacyTestCount,
+        source_count_required=false,
+        allow_legacy_age=true,
+    )
+end
+
+function _normalize_previous_mtg!(root)
+    plan = (; sites=Any[], convert=Any[], remove=Any[], scaffold=Any[])
+    aliases = _metamer_aliases(root)
+    return _apply_topology_normalization!(
+        root,
+        plan,
+        aliases;
+        source_version=_AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION,
+        source_count_attribute=:LegacyTestCount,
+        source_count_required=true,
+        allow_legacy_age=true,
     )
 end
 
@@ -1234,6 +1330,9 @@ function _normalize_metamer_aliases!(root, aliases=_metamer_aliases(root))
         plan,
         aliases;
         source_version=_AMAPSIM_MTG_SCHEMA_VERSION,
+        source_count_attribute=:DevelopmentSiteCount,
+        source_count_required=true,
+        allow_legacy_age=false,
     )
 end
 
@@ -1517,6 +1616,7 @@ function _validate_canonical_mtg(
     isempty(validation.metamers) || throw(ArgumentError(
         "$context cannot emit Metamer aliases; normalize them to Phytomer first",
     ))
+    _validate_physiological_age_state(root; allow_legacy=false)
     phytomers = validation.phytomers
     for bud in validation.buds
         scale(bud) == AMAPSIM_MTG_SCALES.organ || throw(ArgumentError(
@@ -1663,17 +1763,26 @@ function _validate_canonical_mtg(
             "$(scope_symbol) $(node_id(scope)) PhytomerCount disagrees with its topology",
         ))
         legacy_count = get(attributes, :LegacyTestCount, nothing)
-        if legacy_count === nothing || ismissing(legacy_count)
+        if !(legacy_count === nothing || ismissing(legacy_count))
             throw(ArgumentError(
-                "$(scope_symbol) $(node_id(scope)) requires LegacyTestCount in canonical schema v$(_AMAPSIM_MTG_SCHEMA_VERSION)",
+                "$(scope_symbol) $(node_id(scope)) cannot retain LegacyTestCount " *
+                "in canonical schema v$(_AMAPSIM_MTG_SCHEMA_VERSION)",
+            ))
+        end
+        development_site_count = get(attributes, :DevelopmentSiteCount, nothing)
+        if development_site_count === nothing || ismissing(development_site_count)
+            throw(ArgumentError(
+                "$(scope_symbol) $(node_id(scope)) requires DevelopmentSiteCount " *
+                "in canonical schema v$(_AMAPSIM_MTG_SCHEMA_VERSION)",
             ))
         end
         _canonical_nonnegative_count(
-            legacy_count,
-            (scope_symbol, " ", node_id(scope), " LegacyTestCount"),
+            development_site_count,
+            (scope_symbol, " ", node_id(scope), " DevelopmentSiteCount"),
         ) >= get(phytomer_statistics.legacy_rank_maxima, key, 0) ||
             throw(ArgumentError(
-                "$(scope_symbol) $(node_id(scope)) LegacyTestCount is smaller than its phytomer legacy ranks",
+                "$(scope_symbol) $(node_id(scope)) DevelopmentSiteCount is " *
+                "smaller than its phytomer legacy ranks",
             ))
     end
     bearer_attribute_names = (

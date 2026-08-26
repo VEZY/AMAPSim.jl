@@ -80,10 +80,10 @@ end
             topology.growth_cycle,
             topology.zone,
         )
-            empty_scope[:LegacyTestCount] = 0
+            empty_scope[:DevelopmentSiteCount] = 0
             empty_scope[:PhytomerCount] = 0
         end
-        topology.axis[:LegacyTestCount] = 4
+        topology.axis[:DevelopmentSiteCount] = 4
         topology.axis[:PhytomerCount] = 1
         topology.axis[:State] = "ended"
         topology.phytomer[:LegacyAxisTestIndex] = 3
@@ -558,7 +558,10 @@ end
         imported_axis = only(filter(traverse(imported, identity)) do node
             symbol(node) == :Axis
         end)
-        @test imported_axis[:PhysiologicalAge] isa Float64
+        @test imported_axis[:InitialPhysiologicalAge] isa Real
+        @test imported_axis[:InitialPhysiologicalAge] ==
+              topology.axis[:InitialPhysiologicalAge]
+        @test get(node_attributes(imported_axis), :PhysiologicalAge, nothing) === nothing
         signature = topology_signature(imported)
         for name in (
             :TheoreticalGrowthUnitTestCount,

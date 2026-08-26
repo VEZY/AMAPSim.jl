@@ -395,21 +395,21 @@ function _summary_total_length(nodes)
     return total
 end
 
-function _legacy_zone_test_count(zone)
+function _zone_development_site_count(zone)
     symbol(zone) == AMAPSIM_MTG_SYMBOLS.zone || throw(ArgumentError(
-        "legacy developmental-test counts require a Zone node",
+        "developmental-site counts require a Zone node",
     ))
     value = get(
         MultiScaleTreeGraph.node_attributes(zone),
-        :LegacyTestCount,
+        :DevelopmentSiteCount,
         nothing,
     )
     value isa Integer || throw(ArgumentError(
-        "canonical Zone $(node_id(zone)) requires an integer LegacyTestCount",
+        "canonical Zone $(node_id(zone)) requires an integer DevelopmentSiteCount",
     ))
     return _validate_development_count(
         value,
-        "zone legacy developmental-test count",
+        "zone developmental-site count",
     )
 end
 
@@ -435,7 +435,7 @@ function _legacy_mtg_scope(nodes, axes, growth_units)
         for node in nodes if
         symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
         is_developed_descendant(node) &&
-        _legacy_zone_test_count(node) > 0
+        _zone_development_site_count(node) > 0
     )
     legacy_mtg_axis_visible(axis) = begin
         node_id(axis) in developed_test_axis_ids || return false
@@ -545,7 +545,7 @@ function _legacy_mtg_branch_order_summary(plant)
             row["growth_unit_count"] += 1
         else
             row["zone_count"] += 1
-            row["element_count"] += _legacy_zone_test_count(node)
+            row["element_count"] += _zone_development_site_count(node)
         end
     end
     return [rows_by_order[order] for order in sort!(collect(keys(rows_by_order)))]
@@ -595,17 +595,13 @@ function _legacy_mtg_axis_strata_summary(plant)
     primary_axis_count = 0
     for axis in visible_axes
         attributes = MultiScaleTreeGraph.node_attributes(axis)
-        physiological_age = get(attributes, :PhysiologicalAge, nothing)
-        physiological_age isa Real &&
-            !(physiological_age isa Bool) &&
-            isfinite(physiological_age) ||
-            throw(ArgumentError(
-                "legacy-visible axes require a finite real PhysiologicalAge " *
-                "for run-manifest stratification",
-            ))
+        physiological_age = _axis_initial_physiological_age(
+            axis;
+            allow_legacy=false,
+        )
         physiological_age >= 1 || throw(DomainError(
             physiological_age,
-            "axis PhysiologicalAge must be at least one for run-manifest stratification",
+            "axis InitialPhysiologicalAge must be at least one for run-manifest stratification",
         ))
         age = Float64(physiological_age)
         physiological_age_counts[age] =
@@ -801,7 +797,7 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                 nodes,
             ),
             legacy_mtg_element_count=sum(
-                _legacy_zone_test_count(node) for node in nodes if
+                _zone_development_site_count(node) for node in nodes if
                 symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
                 is_developed_descendant(node) &&
                 is_legacy_mtg_descendant(node);

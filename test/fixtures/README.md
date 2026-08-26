@@ -47,7 +47,7 @@ The first twelve bundles are deliberately small authored version-2 cases:
 Each bundle also checks structural counts and per-plant floating-point length
 of developed internodes only, explicitly excluding the parameter-derived runtime
 scaffold, with an unchanged explicit tolerance. Normalization version 3 retains the explicit `missing` and `nothing`
-representation and records canonical MTG v0.2 identities: realized units are
+representation and records canonical MTG v0.3 identities: realized units are
 `Phytomer` nodes, failed attempts remain private, and the compatibility
 `test_site_id` field is empty for canonical apical events. These are algorithmic
 regressions, not biological validation or evidence of legacy-executable

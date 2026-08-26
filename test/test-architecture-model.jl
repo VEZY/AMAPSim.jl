@@ -787,8 +787,13 @@ end
             :BearerAxisInternodeIndex,
             :BearerInternodeID,
         )
-            expected = name === :EmissionTime ? phytomer[:BirthTime] :
-                       owner_axis[name]
+            expected = if name === :EmissionTime
+                phytomer[:BirthTime]
+            elseif name === :PhysiologicalAge
+                owner_axis[:InitialPhysiologicalAge]
+            else
+                owner_axis[name]
+            end
             @test isequal(organ[name], expected)
             @test hasproperty(object.status, name)
             @test isequal(getproperty(object.status, name), expected)
@@ -1466,9 +1471,9 @@ end
     @test snapshots == [1.0, 2.0, 3.0]
     @test topology.axis[:AxisCategory] === :orthotropic
     @test topology.axis[:InitialPhysiologicalAge] == 1
-    @test topology.axis[:PhysiologicalAge] == 1
+    @test get(node_attributes(topology.axis), :PhysiologicalAge, nothing) === nothing
     @test bud[:CurrentPhysiologicalAge] == 4.0
-    @test bud[:PhysiologicalAge] == 4.0
+    @test get(node_attributes(bud), :PhysiologicalAge, nothing) === nothing
     @test AMAPSim._validate_physiological_age_state(
         topology.scene;
         categories=(category,),
@@ -1543,8 +1548,15 @@ end
     @test aging_trace.reference_age_before == 0.0
     @test aging_trace.reference_age_after == 2.0
     @test aging_topology.bud[:CurrentPhysiologicalAge] == 3.0
-    @test aging_topology.bud[:PhysiologicalAge] == 3.0
-    @test AMAPSim._meristem_current_physiological_age(aging_topology.bud) == 3.0
+    @test get(
+        node_attributes(aging_topology.bud),
+        :PhysiologicalAge,
+        nothing,
+    ) === nothing
+    @test AMAPSim._meristem_current_physiological_age(
+        aging_topology.bud;
+        allow_legacy=false,
+    ) == 3.0
 end
 
 @testitem "Initial test dormancy uses aggregate and aging schedules" setup=[BotanicalArchitectureFixtures] begin
@@ -1753,16 +1765,22 @@ end
     @test getindex.(branch_axes, :WhorlSlot) == [1, 2]
     @test getindex.(branch_axes, :WhorlSize) == [2, 2]
     @test getindex.(branch_axes, :Phyllotaxy) ≈ [0.0, π]
-    @test getindex.(branch_axes, :PhysiologicalAge) == [2.0, 2.0]
     @test getindex.(branch_axes, :InitialPhysiologicalAge) == [2.0, 2.0]
-    @test getindex.(branch_axes, :LegacyTestCount) == [0, 0]
+    @test all(
+        axis -> get(node_attributes(axis), :PhysiologicalAge, nothing) === nothing,
+        branch_axes,
+    )
+    @test getindex.(branch_axes, :DevelopmentSiteCount) == [0, 0]
     @test getindex.(branch_axes, :PhytomerCount) == [0, 0]
     branch_buds = filter(
         node -> symbol(node) == :Bud && node !== topology.bud,
         nodes,
     )
     @test getindex.(branch_buds, :CurrentPhysiologicalAge) == [2.0, 2.0]
-    @test getindex.(branch_buds, :PhysiologicalAge) == [2.0, 2.0]
+    @test all(
+        bud -> get(node_attributes(bud), :PhysiologicalAge, nothing) === nothing,
+        branch_buds,
+    )
     @test length(model_objects(model; scale=:Axis)) == 3
     @test length(model_objects(model; scale=:Bud)) == 3
     mktempdir() do directory
@@ -1869,7 +1887,10 @@ end
         :adult_lateral,
     ]
     @test getindex.(children, :InitialPhysiologicalAge) == [2, 3]
-    @test getindex.(children, :PhysiologicalAge) == [2, 3]
+    @test all(
+        axis -> get(node_attributes(axis), :PhysiologicalAge, nothing) === nothing,
+        children,
+    )
     @test first_child[:AxisCategory] === :juvenile_lateral
     @test first_child[:InitialPhysiologicalAge] == 2
     @test getfield.(contexts, :bearer_category) == [:orthotropic, :orthotropic]
@@ -2436,7 +2457,7 @@ end
         NodeMTG(:+, :Axis, 99, AMAPSim.AMAPSIM_MTG_SCALES.axis),
         Dict{Symbol,Any}(
             :BearerAxisID => node_id(branch_axis),
-            :PhysiologicalAge => 99.0,
+            :InitialPhysiologicalAge => 99.0,
         ),
     )
     nested_growth_unit = Node(
@@ -2471,7 +2492,7 @@ end
     scene_version_before = PlantGeom.scene_version(topology.scene)
     AMAPSim._update_axis_dimensions!(
         topology.axis,
-        topology.axis[:LegacyTestCount],
+        topology.axis[:DevelopmentSiteCount],
         parameters,
     )
 
@@ -2610,9 +2631,13 @@ end
         get(node_attributes(node), :BranchingType, nothing) == "delayed_type_1"
     end
     @test length(branch_axes) == 2
-    @test getindex.(branch_axes, :PhysiologicalAge) == [3.0, 3.0]
+    @test getindex.(branch_axes, :InitialPhysiologicalAge) == [3.0, 3.0]
+    @test all(
+        axis -> get(node_attributes(axis), :PhysiologicalAge, nothing) === nothing,
+        branch_axes,
+    )
     @test getindex.(branch_axes, :ReiterationOrder) == [0, 0]
-    @test getindex.(branch_axes, :LegacyTestCount) == [0, 0]
+    @test getindex.(branch_axes, :DevelopmentSiteCount) == [0, 0]
     @test getindex.(branch_axes, :PhytomerCount) == [0, 0]
     @test sort(getindex.(branch_axes, :BearerAxisInternodeIndex)) == [1, 2]
     delayed_phytomers = filter(nodes) do node
@@ -2911,7 +2936,8 @@ end
         symbol(node) == :Axis || return false
         get(node_attributes(node), :BranchingType, nothing) == "cycle_delayed"
     end)
-    @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:InitialPhysiologicalAge] == 4.0
+    @test get(node_attributes(branch_axis), :PhysiologicalAge, nothing) === nothing
     @test branch_axis[:ReiterationOrder] == 0
     @test branch_axis[:BearerAxisInternodeIndex] == 2
     @test branch_axis[:WhorlSlot] == 1
@@ -3021,7 +3047,8 @@ end
         symbol(node) == :Axis || return false
         get(node_attributes(node), :BranchingType, nothing) == "traumatic"
     end)
-    @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:InitialPhysiologicalAge] == 4.0
+    @test get(node_attributes(branch_axis), :PhysiologicalAge, nothing) === nothing
     @test branch_axis[:ReiterationOrder] == 0
     @test branch_axis[:BirthTime] == 0.0
     @test branch_axis[:BearerAxisInternodeIndex] == 1
@@ -3092,7 +3119,8 @@ end
         get(node_attributes(node), :BranchingType, nothing) == "traumatic"
     end)
     @test branch_axis[:BirthTime] == 0.0
-    @test branch_axis[:PhysiologicalAge] == 4.0
+    @test branch_axis[:InitialPhysiologicalAge] == 4.0
+    @test get(node_attributes(branch_axis), :PhysiologicalAge, nothing) === nothing
     @test branch_axis[:ReiterationOrder] == 0
     bearer_phytomer = parent(branch_axis)
     @test symbol(bearer_phytomer) == :Phytomer
@@ -3190,13 +3218,13 @@ end
     @test count(node -> symbol(node) == :TestSite, nodes) == 0
     @test count(node -> symbol(node) == :Internode, nodes) == 1
     @test parent(topology.bud) === topology.zone
-    @test topology.zone[:LegacyTestCount] == 0
+    @test topology.zone[:DevelopmentSiteCount] == 0
     @test topology.zone[:PhytomerCount] == 0
-    @test topology.axis[:LegacyTestCount] == 2
+    @test topology.axis[:DevelopmentSiteCount] == 2
     @test topology.axis[:PhytomerCount] == 0
     active_zone_id = first(plant.status.development_sites).zone_id
     active_zone = only(node for node in nodes if UInt64(node_id(node)) == active_zone_id)
-    @test active_zone[:LegacyTestCount] == 2
+    @test active_zone[:DevelopmentSiteCount] == 2
     @test active_zone[:PhytomerCount] == 0
     state = only(values(plant.status.bud_states))
     @test state.test_count_on_axis == 2
@@ -3271,7 +3299,7 @@ end
     nodes = traverse(topology.scene, identity)
     zones = filter(node -> symbol(node) == :Zone, nodes)
     @test count(node -> node[:ZoneKind] == "neoformed", zones) == 1
-    @test all(zone -> zone[:LegacyTestCount] isa Integer, zones)
+    @test all(zone -> zone[:DevelopmentSiteCount] isa Integer, zones)
     @test all(zone -> zone[:PhytomerCount] isa Integer, zones)
     @test only(summary_table(topology)).phytomer_count == 2
     @test count(node -> symbol(node) == :Phytomer, nodes) == 2
@@ -3566,8 +3594,8 @@ end
     @test length(pruning_trace) == 1
     @test only(pruning_trace).pruning_action == :remove_terminal_growth_unit
     @test topology.axis[:PhytomerCount] == length(phytomers)
-    @test topology.axis[:LegacyTestCount] ==
-          sum(zone[:LegacyTestCount] for zone in zones)
+    @test topology.axis[:DevelopmentSiteCount] ==
+          sum(zone[:DevelopmentSiteCount] for zone in zones)
 
     build_geometry!(topology; parameters)
     mktempdir() do directory

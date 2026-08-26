@@ -18,8 +18,9 @@ and this project adheres to [Semantic Versioning].
   required immutable initial physiological age, without built-in
   trunk/primary/secondary semantics.
 - Explicit `InitialPhysiologicalAge` axis state and
-  `CurrentPhysiologicalAge` apical-meristem state, while retaining the
-  scale-dependent `PhysiologicalAge` MTG attribute as a checked legacy alias.
+  `CurrentPhysiologicalAge` apical-meristem state. Historical axis and bud
+  `PhysiologicalAge` aliases are accepted and checked only during explicit
+  schema migration; GrowthUnit and product provenance remains unchanged.
 - Named `Apply` declarations and ownership-aware botanical selectors that
   lower directly to PlantSimEngine `ModelSpec` targets.
 - Reusable native `PlantTemplate` and `PlantInstance` definitions plus
@@ -213,6 +214,10 @@ and this project adheres to [Semantic Versioning].
 
 ### Changed
 
+- Canonical native MTG schema v0.3 renames the scope-level
+  `LegacyTestCount` field to `DevelopmentSiteCount` and stops writing the
+  scale-dependent `PhysiologicalAge` alias on Axis and Bud nodes. Explicit
+  v0.1 and v0.2 normalization produces v0.3 without changing source files.
 - Benchmark setup now provisions `benchmark/` explicitly and records its
   workspace-root-relative local source paths, preventing a stale ancestor
   manifest from silently selecting unrelated sibling checkouts.

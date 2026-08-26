@@ -77,21 +77,22 @@ attributes, but no mesh is built at this stage.
 
 Native axes store `AxisCategory` and `InitialPhysiologicalAge`; apical buds
 store `CurrentPhysiologicalAge`; growth units retain the age at which they were
-produced. The older scale-dependent `PhysiologicalAge` attribute remains as a
-compatibility alias on axes and buds during migration. See [Axis categories
-and physiological age](@ref axis-categories) for the ownership and evolution
-rules.
+produced. Canonical Axis and Bud nodes do not carry the older scale-dependent
+`PhysiologicalAge` alias; that name remains meaningful on GrowthUnit and
+product nodes. See [Axis categories and physiological age](@ref axis-categories)
+for the ownership and evolution rules.
 
 The graph round-trips structurally through [`write_plant`](@ref) and
 [`read_plant`](@ref).
-Native output uses AMAPSim MTG schema v0.2. Reading a v0.1 native MTG requires
-the explicit `normalize_legacy=true` boundary, which converts realized
+Native output uses AMAPSim MTG schema v0.3. Reading v0.1 or v0.2 requires the
+explicit `normalize_legacy=true` boundary. Version 0.1 converts realized
 `TestSite` nodes to `Phytomer`, removes failed placeholders, and preserves each
-realized site's numerical ranks as `Legacy*TestIndex` attributes. Failed and
-cycle-tail positions survive only in the aggregate `LegacyTestCount` values of
-their scopes; an MTG import does not reconstruct the private runtime
-developmental-site ledger. `Metamer` is accepted only as an importer alias and
-is normalized to `Phytomer`.
+realized site's numerical ranks as `Legacy*TestIndex` attributes. Version 0.2
+renames scope-level `LegacyTestCount` to `DevelopmentSiteCount` and normalizes
+Axis and Bud age ownership. Failed and cycle-tail positions survive in the
+aggregate `DevelopmentSiteCount` values of their scopes; an MTG import does
+not reconstruct the private runtime developmental-site ledger. `Metamer` is
+accepted only as an importer alias and is normalized to `Phytomer`.
 [`topology_signature`](@ref AMAPSim.topology_signature) provides a
 structural comparison containing node ID, parent ID, link, symbol, index, and
 scale. Those IDs are process-local: when a pruned or imported graph has sparse

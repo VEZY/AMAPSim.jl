@@ -6,25 +6,28 @@
 
     @test topology.axis[:AxisCategory] === :short_shoot
     @test topology.axis[:InitialPhysiologicalAge] == 4
-    @test topology.axis[:PhysiologicalAge] == 4
+    @test get(node_attributes(topology.axis), :PhysiologicalAge, nothing) === nothing
     @test topology.bud[:CurrentPhysiologicalAge] == 4
-    @test topology.bud[:PhysiologicalAge] == 4
+    @test get(node_attributes(topology.bud), :PhysiologicalAge, nothing) === nothing
     @test AMAPSim._validate_physiological_age_state(
         topology.scene;
         categories=(category,),
+        allow_legacy=false,
     )
 
     AMAPSim._set_meristem_current_physiological_age!(topology.bud, 6)
     topology.growth_unit[:PhysiologicalAge] = 4
+    topology.internode[:PhysiologicalAge] = 4
     @test topology.bud[:CurrentPhysiologicalAge] == 6
-    @test topology.bud[:PhysiologicalAge] == 6
+    @test get(node_attributes(topology.bud), :PhysiologicalAge, nothing) === nothing
     @test topology.axis[:AxisCategory] === :short_shoot
     @test topology.axis[:InitialPhysiologicalAge] == 4
-    @test topology.axis[:PhysiologicalAge] == 4
+    @test get(node_attributes(topology.axis), :PhysiologicalAge, nothing) === nothing
     @test topology.growth_unit[:PhysiologicalAge] == 4
     @test AMAPSim._validate_physiological_age_state(
         topology.scene;
         categories=(category,),
+        allow_legacy=false,
     )
 
     mktempdir() do directory
@@ -37,12 +40,25 @@
         restored_bud = only(
             node for node in traverse(restored, identity) if symbol(node) == :Bud
         )
+        restored_growth_unit = only(
+            node for node in traverse(restored, identity)
+            if symbol(node) == :GrowthUnit
+        )
+        restored_internode = only(
+            node for node in traverse(restored, identity)
+            if symbol(node) == :Internode
+        )
         @test Symbol(restored_axis[:AxisCategory]) === :short_shoot
         @test restored_axis[:InitialPhysiologicalAge] == 4
         @test restored_bud[:CurrentPhysiologicalAge] == 6
+        @test get(node_attributes(restored_axis), :PhysiologicalAge, nothing) === nothing
+        @test get(node_attributes(restored_bud), :PhysiologicalAge, nothing) === nothing
+        @test restored_growth_unit[:PhysiologicalAge] == 4
+        @test restored_internode[:PhysiologicalAge] == 4
         @test AMAPSim._validate_physiological_age_state(
             restored;
             categories=(category,),
+            allow_legacy=false,
         )
     end
 
@@ -58,6 +74,8 @@ end
     topology = build_initial_topology(physiological_age=3)
     axis_attributes = node_attributes(topology.axis)
     bud_attributes = node_attributes(topology.bud)
+    axis_attributes[:PhysiologicalAge] = 3
+    bud_attributes[:PhysiologicalAge] = 3
     pop!(axis_attributes, :InitialPhysiologicalAge)
     pop!(bud_attributes, :CurrentPhysiologicalAge)
 

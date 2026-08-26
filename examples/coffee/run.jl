@@ -161,7 +161,7 @@ function coffee_axis_posture_distributions(;
     ),
 )
     distribution_by_pa(primary, secondary) = axis -> begin
-        pa = get(_attributes(axis), :PhysiologicalAge, nothing)
+        pa = get(_attributes(axis), :InitialPhysiologicalAge, nothing)
         pa == 2 && return primary
         pa == 3 && return secondary
         throw(ArgumentError("coffee posture rules require a PA2 or PA3 axis"))
@@ -1537,7 +1537,7 @@ end
 
 function secondary_growth_metrics(snapshot)
     woody_axes = filter(_axes(snapshot.result)) do axis
-        pa = get(_attributes(axis), :PhysiologicalAge, nothing)
+        pa = get(_attributes(axis), :InitialPhysiologicalAge, nothing)
         pa in COFFEE_PIPE_MODEL.woody_physiological_ages &&
             !isempty(_axis_internodes(axis))
     end
@@ -1870,14 +1870,14 @@ function validate_architecture(snapshot)
 
     all(primary_branches) do axis
         attributes = _attributes(axis)
-        get(attributes, :PhysiologicalAge, nothing) == 2 &&
+        get(attributes, :InitialPhysiologicalAge, nothing) == 2 &&
             get(attributes, :Order, nothing) == 1
     end || error("Primary branches must be PA2 axes of branching order 1.")
 
     primary_ids = Set(MultiScaleTreeGraph.node_id.(primary_branches))
     all(secondary_branches) do axis
         attributes = _attributes(axis)
-        get(attributes, :PhysiologicalAge, nothing) == 3 &&
+        get(attributes, :InitialPhysiologicalAge, nothing) == 3 &&
             get(attributes, :Order, nothing) == 2 &&
             get(attributes, :BranchingType, nothing) == "delayed_type_1" &&
             get(attributes, :BearerAxisID, nothing) in primary_ids

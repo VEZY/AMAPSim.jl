@@ -1,6 +1,6 @@
 canonical_seed = 2026
 developmental_horizons = [1, 2, 3]
-driver_sha256 = "50cdb1cd8b5663dbacdf23d5f801abb325d459cdbd8786c3e599ddd529fb8727"
+driver_sha256 = "6c89f4e372eb22564fb0f747e50ccde5b829212868f9b4134bf7a9ec4e241030"
 ensemble_passed = true
 ensemble_seeds = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045]
 example = "Coffea arabica cv. Rubi, irrigated S3 structural example"
@@ -182,11 +182,11 @@ plantgeom_version = "0.19.2"
 
     [environment.project_files."Manifest.toml"]
     relative_path = "Manifest.toml"
-    sha256 = "e3a584f11f27dd743d27f06cc64278c7ace0e7c8acea13118964abab09d38542"
+    sha256 = "cd4696e68146acb85eb17d1bc8695ceffbac0cea9b1dd17f1da7dc124b8a696c"
 
     [environment.project_files."Project.toml"]
     relative_path = "Project.toml"
-    sha256 = "0600756fa942ef161ea228347290803a84427c61ecf98931c327cc2f16d3bf57"
+    sha256 = "10a81a74ae13be6499fc8b4a58b7c79ddf32329bf03f016a06c069b4dd6e4237"
 
 [final_architecture]
 abscised_leaf_axis_count = 0

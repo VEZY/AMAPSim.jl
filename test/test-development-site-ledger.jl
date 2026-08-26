@@ -118,13 +118,13 @@
     @test count(node -> symbol(node) == :Internode, tail_nodes) == 1
     @test tail_topology.internode[:RuntimeScaffold] === true
     @test parent(tail_topology.bud) === tail_topology.zone
-    @test tail_topology.axis[:LegacyTestCount] == 2
+    @test tail_topology.axis[:DevelopmentSiteCount] == 2
     @test tail_topology.axis[:PhytomerCount] == 0
-    @test tail_topology.growth_unit[:LegacyTestCount] == 0
+    @test tail_topology.growth_unit[:DevelopmentSiteCount] == 0
     @test tail_topology.growth_unit[:PhytomerCount] == 0
-    @test tail_topology.growth_cycle[:LegacyTestCount] == 0
+    @test tail_topology.growth_cycle[:DevelopmentSiteCount] == 0
     @test tail_topology.growth_cycle[:PhytomerCount] == 0
-    @test tail_topology.zone[:LegacyTestCount] == 0
+    @test tail_topology.zone[:DevelopmentSiteCount] == 0
     @test tail_topology.zone[:PhytomerCount] == 0
     tail_nodes_by_id = Dict(
         UInt64(node_id(node)) => node for node in tail_nodes
@@ -132,11 +132,11 @@
     active_growth_unit = tail_nodes_by_id[first(tail_records).growth_unit_id]
     active_cycle = tail_nodes_by_id[first(tail_records).cycle_id]
     active_zone = tail_nodes_by_id[first(tail_records).zone_id]
-    @test active_growth_unit[:LegacyTestCount] == 2
+    @test active_growth_unit[:DevelopmentSiteCount] == 2
     @test active_growth_unit[:PhytomerCount] == 0
-    @test active_cycle[:LegacyTestCount] == 2
+    @test active_cycle[:DevelopmentSiteCount] == 2
     @test active_cycle[:PhytomerCount] == 0
-    @test active_zone[:LegacyTestCount] == 2
+    @test active_zone[:DevelopmentSiteCount] == 2
     @test active_zone[:PhytomerCount] == 0
 end
 
@@ -416,7 +416,7 @@ end
         @test tail.axis_test_index == main.axis_test_index + 1
         @test isnothing(tail.realized_object_id)
         zone = nodes[main.zone_id]
-        @test zone[:LegacyTestCount] == 2
+        @test zone[:DevelopmentSiteCount] == 2
         @test zone[:PhytomerCount] == 1
     end
     topology_nodes = traverse(result.topology.scene, identity)
@@ -428,6 +428,6 @@ end
         topology_nodes,
     ) == 1
     @test !any(node -> symbol(node) == :TestSite, topology_nodes)
-    @test result.topology.axis[:LegacyTestCount] == 4
+    @test result.topology.axis[:DevelopmentSiteCount] == 4
     @test result.topology.axis[:PhytomerCount] == 2
 end

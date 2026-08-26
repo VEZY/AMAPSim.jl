@@ -55,7 +55,8 @@ function _unsupported_plant_schema(version::AbstractString, context::AbstractStr
     throw(ArgumentError(
         "$context uses unsupported AMAPSim MTG schema $version; supported input schemas are " *
         "$(_AMAPSIM_MTG_SCHEMA_VERSION) and explicit legacy normalization from " *
-        "$(_AMAPSIM_LEGACY_MTG_SCHEMA_VERSION)",
+        "$(_AMAPSIM_LEGACY_MTG_SCHEMA_VERSION) or " *
+        "$(_AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION)",
     ))
 end
 
@@ -99,6 +100,17 @@ function _canonical_imported_plant(root::Node; normalize_legacy::Bool)
         )
         aliases = _metamer_aliases(normalized_validation)
         _normalize_metamer_aliases!(normalized, aliases)
+        _normalize_imported_symbol_attributes!(normalized)
+        return _validate_canonical_mtg(normalized; context="read_plant")
+    elseif version == _AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION
+        normalize_legacy || throw(ArgumentError(
+            "read_plant found historical AMAPSim MTG schema " *
+            "$(_AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION); pass " *
+            "normalize_legacy=true to rename developmental-site counts and " *
+            "normalize axis and apical-meristem physiological-age fields",
+        ))
+        normalized = deepcopy(root)
+        _normalize_previous_mtg!(normalized)
         _normalize_imported_symbol_attributes!(normalized)
         return _validate_canonical_mtg(normalized; context="read_plant")
     elseif version == _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION
@@ -471,12 +483,14 @@ end
 Read a supported AMAPSim architectural output and return its ordinary
 MultiScaleTreeGraph root. Native MTG files preserve complete architectural
 state. OPF 2.0 files restore the embedded mesh geometry through PlantGeom and
-must contain the native AMAPSim `:Scene` hierarchy. Canonical schema v0.2 is
-accepted directly. Schema v0.1 is rejected unless `normalize_legacy=true`, in
-which case realized developmental sites are normalized to canonical
-`Phytomer` nodes while failed and cycle-tail sites remain absent from the
-returned topology. `Metamer` is accepted only as an input alias and is always
-normalized to the stable `Phytomer` spelling.
+must contain the native AMAPSim `:Scene` hierarchy. Canonical schema v0.3 is
+accepted directly. Schemas v0.1 and v0.2 are rejected unless
+`normalize_legacy=true`. Version 0.1 developmental `TestSite` nodes are
+normalized to canonical `Phytomer` topology; version 0.2 scope counts and
+scale-dependent axis/bud physiological-age aliases are normalized to their
+v0.3 fields. Failed and cycle-tail sites remain absent from the returned
+topology but survive in `DevelopmentSiteCount`. `Metamer` is accepted only as
+an input alias and is always normalized to the stable `Phytomer` spelling.
 """
 function read_plant(
     path::AbstractString;

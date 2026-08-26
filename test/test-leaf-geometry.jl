@@ -204,7 +204,7 @@ end
             AMAPSIM_MTG_SCALES.axis;
             attributes=(
                 Nature=2,
-                PhysiologicalAge=4,
+                InitialPhysiologicalAge=4,
                 LateralProductionIndex=3,
                 BearerAxisID=node_id(topology.axis),
                 BearerAxisPhytomerIndex=bearer[:AxisPhytomerIndex],

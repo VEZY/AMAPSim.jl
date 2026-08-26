@@ -174,7 +174,7 @@ end
 
     AMAPSim._update_axis_dimensions!(
         topology.axis,
-        Int(topology.axis[:LegacyTestCount]),
+        Int(topology.axis[:DevelopmentSiteCount]),
         parameters,
     )
 

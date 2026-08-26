@@ -511,7 +511,10 @@ function _initialize_apical_bud_state(
     bud,
     ::Type{T},
 ) where {T<:Real}
-    physiological_age = _meristem_current_physiological_age(bud)
+    physiological_age = _meristem_current_physiological_age(
+        bud;
+        allow_legacy=false,
+    )
     vigor = _legacy_initial_vigor(rng, parameters, physiological_age)
     return _build_apical_bud_state(
         parameters,
@@ -1395,7 +1398,7 @@ function _materialize_apical_test!(
             index=_next_child_index(annual_shoot, symbols.growth_unit),
             attributes=(
                 GrowthUnitIndex=state.growth_unit_index,
-                LegacyTestCount=0,
+                DevelopmentSiteCount=0,
                 PhytomerCount=0,
                 PhysiologicalAge=plan.reference_age + 1,
                 BirthTime=event.time,
@@ -1418,7 +1421,7 @@ function _materialize_apical_test!(
             index=state.cycle_index,
             attributes=(
                 CycleIndex=state.cycle_index,
-                LegacyTestCount=0,
+                DevelopmentSiteCount=0,
                 PhytomerCount=0,
                 BirthTime=event.time,
                 SympodialTransition=plan.cycle_sympody.deviates,
@@ -1434,7 +1437,7 @@ function _materialize_apical_test!(
             attributes=(
                 ZoneIndex=1,
                 ZoneKind="preformed",
-                LegacyTestCount=0,
+                DevelopmentSiteCount=0,
                 PhytomerCount=0,
             ),
         )
@@ -1458,7 +1461,7 @@ function _materialize_apical_test!(
             attributes=(
                 ZoneIndex=2,
                 ZoneKind="neoformed",
-                LegacyTestCount=0,
+                DevelopmentSiteCount=0,
                 PhytomerCount=0,
             ),
         )
@@ -1559,9 +1562,12 @@ function _materialize_apical_test!(
             :EmissionTime => event.time,
         )
         parent_axis_attributes = MultiScaleTreeGraph.node_attributes(parent_axis)
+        attributes[:PhysiologicalAge] = _axis_initial_physiological_age(
+            parent_axis;
+            allow_legacy=false,
+        )
         for name in (
             :BirthTime,
-            :PhysiologicalAge,
             :LateralProductionIndex,
             :WhorlSlot,
             :WhorlSize,
@@ -1623,13 +1629,13 @@ function _materialize_apical_test!(
             plan.theoretical_growth_unit_duration
         axis_node[:ProjectedTheoreticalTestCount] = state.test_count_on_axis
     end
-    axis_node[:LegacyTestCount] = state.test_count_on_axis
+    axis_node[:DevelopmentSiteCount] = state.test_count_on_axis
     axis_node[:PhytomerCount] = state.internode_count_on_axis
-    growth_unit_node[:LegacyTestCount] = state.test_index_within_growth_unit
+    growth_unit_node[:DevelopmentSiteCount] = state.test_index_within_growth_unit
     growth_unit_node[:PhytomerCount] = state.internode_count_within_growth_unit
-    cycle_node[:LegacyTestCount] = state.test_index_within_cycle
+    cycle_node[:DevelopmentSiteCount] = state.test_index_within_cycle
     cycle_node[:PhytomerCount] = state.internode_count_within_cycle
-    zone_node[:LegacyTestCount] = Base.Checked.checked_add(
+    zone_node[:DevelopmentSiteCount] = Base.Checked.checked_add(
         site_batch.base_zone_test_index,
         site_batch.tail_count,
     )
@@ -1811,7 +1817,7 @@ function _geometry_position_for_phytomer(
         scope_totals,
         (node_id(scope), effective_index_attribute, counts_tests),
     ) do
-        count_attribute = counts_tests ? :LegacyTestCount : :PhytomerCount
+        count_attribute = counts_tests ? :DevelopmentSiteCount : :PhytomerCount
         count_value = get(
             MultiScaleTreeGraph.node_attributes(scope),
             count_attribute,
@@ -2063,7 +2069,10 @@ function _branch_phyllotaxy(
     end
     sort!(previous_sites; by=node -> node[:AxisInternodeIndex])
     current_phyllotaxy = 0.0
-    fallback_physiological_age = _axis_initial_physiological_age(bearer_axis)
+    fallback_physiological_age = _axis_initial_physiological_age(
+        bearer_axis;
+        allow_legacy=false,
+    )
     for phytomer in previous_sites
         growth_unit = _normalization_scope(
             phytomer,
@@ -2446,7 +2455,7 @@ end
 function _axis_development_counts(axis, excluded_subtree=nothing)
     excluded_ids = isnothing(excluded_subtree) ? Set{Int}() :
                    Set(node_id(node) for node in traverse(excluded_subtree, identity))
-    legacy_test_count = 0
+    development_site_count = 0
     phytomer_count = 0
     for node in traverse(axis, identity)
         node === axis && continue
@@ -2458,26 +2467,26 @@ function _axis_development_counts(axis, excluded_subtree=nothing)
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.zone
             zone_count = get(
                 MultiScaleTreeGraph.node_attributes(node),
-                :LegacyTestCount,
+                :DevelopmentSiteCount,
                 nothing,
             )
             zone_count isa Integer || throw(ArgumentError(
-                "Zone $(node_id(node)) requires an integer LegacyTestCount before pruning",
+                "Zone $(node_id(node)) requires an integer DevelopmentSiteCount before pruning",
             ))
-            legacy_test_count = Base.Checked.checked_add(
-                legacy_test_count,
+            development_site_count = Base.Checked.checked_add(
+                development_site_count,
                 _validate_development_count(
                     zone_count,
-                    "zone legacy test count before pruning",
+                    "zone developmental-site count before pruning",
                 ),
             )
         end
     end
-    return (; legacy_test_count, phytomer_count)
+    return (; development_site_count, phytomer_count)
 end
 
 function _refresh_axis_development_counts!(axis, counts)
-    axis[:LegacyTestCount] = counts.legacy_test_count
+    axis[:DevelopmentSiteCount] = counts.development_site_count
     axis[:PhytomerCount] = counts.phytomer_count
     return axis
 end
@@ -2660,7 +2669,7 @@ end
 
 function _axis_initial_reference_age(parent_axis)
     initial_physiological_age = Float64(
-        _axis_initial_physiological_age(parent_axis),
+        _axis_initial_physiological_age(parent_axis; allow_legacy=false),
     )
     return max(initial_physiological_age - 1, 0.0)
 end
@@ -3396,7 +3405,7 @@ function _materialize_delayed_branches!(branch_plans, event, context, parameters
             attributes=merge((
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
-                LegacyTestCount=0,
+                DevelopmentSiteCount=0,
                 PhytomerCount=0,
                 InitialPhyllotaxyAngle=0.0,
                 Phyllotaxy=phyllotaxy,
@@ -3496,7 +3505,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             attributes=merge((
                 Order=branch.child_order,
                 ReiterationOrder=branch.reiteration_order,
-                LegacyTestCount=0,
+                DevelopmentSiteCount=0,
                 PhytomerCount=0,
                 InitialPhyllotaxyAngle=0.0,
                 Phyllotaxy=phyllotaxy,
@@ -3979,7 +3988,7 @@ function _process_apical_growth_event!(
             zone_kind=plan.zone_kind,
             phytomer_id=isnothing(nodes.phytomer) ? nothing : node_id(nodes.phytomer),
             # Retained as an explicit empty compatibility column for v0.1
-            # event consumers; canonical v0.2 never emits TestSite nodes.
+            # event consumers; canonical v0.3 never emits TestSite nodes.
             test_site_id=nothing,
             growth_unit_test_index=isnothing(main_site) ?
                                    nothing : main_site.growth_unit_test_index,

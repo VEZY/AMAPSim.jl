@@ -161,7 +161,7 @@ function _clear_inactive_geometry!(scope)
 end
 
 function _bending_axis_initial_reference_age(axis)
-    value = _axis_initial_physiological_age(axis)
+    value = _axis_initial_physiological_age(axis; allow_legacy=false)
     return Float64(value) - 1.0
 end
 
@@ -191,18 +191,18 @@ end
 function _axis_actual_last_test_index(axis, internodes)
     positions = Int[_axis_test_position(node, position - 1) for
                     (position, node) in enumerate(internodes)]
-    legacy_count = get(
+    development_site_count = get(
         MultiScaleTreeGraph.node_attributes(axis),
-        :LegacyTestCount,
+        :DevelopmentSiteCount,
         nothing,
     )
-    if !isnothing(legacy_count)
-        legacy_count isa Integer || throw(ArgumentError(
-            "axis LegacyTestCount must be an integer for bending",
+    if !isnothing(development_site_count)
+        development_site_count isa Integer || throw(ArgumentError(
+            "axis DevelopmentSiteCount must be an integer for bending",
         ))
         push!(positions, _validate_development_count(
-            legacy_count,
-            "axis legacy test count for bending",
+            development_site_count,
+            "axis developmental-site count for bending",
         ))
     end
     return isempty(positions) ? 0 : maximum(positions)
@@ -218,15 +218,15 @@ function _projection_axis_actual_test_count(axis)
 
     value = get(
         MultiScaleTreeGraph.node_attributes(axis),
-        :LegacyTestCount,
+        :DevelopmentSiteCount,
         nothing,
     )
     value isa Integer || throw(ArgumentError(
-        "axis LegacyTestCount must be an integer for projection synthesis",
+        "axis DevelopmentSiteCount must be an integer for projection synthesis",
     ))
     count = _validate_development_count(
         value,
-        "axis legacy test count for projection synthesis",
+        "axis developmental-site count for projection synthesis",
     )
     ranks = Set{Int}()
     for node in traverse(axis, identity)
@@ -250,7 +250,7 @@ function _projection_axis_actual_test_count(axis)
         ))
         rank <= count || throw(DomainError(
             rank,
-            "phytomer legacy axis test index cannot exceed axis LegacyTestCount",
+            "phytomer legacy axis test index cannot exceed axis DevelopmentSiteCount",
         ))
         rank in ranks && throw(ArgumentError(
             "axis $(node_id(axis)) has duplicate LegacyAxisTestIndex $rank",
@@ -428,8 +428,9 @@ end
 
 Opt an imported or hand-built ended AMAPSim axis into the same theoretical
 geometry-horizon projection used by a live simulation. The numerical
-developmental horizon is read from the axis `LegacyTestCount`; failed tests and
-cycle tails therefore remain represented without public placeholder nodes.
+developmental horizon is read from the axis `DevelopmentSiteCount`; failed
+tests and cycle tails therefore remain represented without public placeholder
+nodes.
 The other values must be supplied explicitly in one consistent internal
 development-clock convention; this function does not define or infer a public
 calendar, thermal-time, or botanical-stage meaning.

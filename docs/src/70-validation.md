@@ -36,7 +36,7 @@ equivalence result.
 
 The preceding pre-canonical checkpoint passed 2,084/2,084 on the declared
 Julia 1.10 line using Julia 1.10.11 and HTTP 2.6.3 in 3m05.1s. The canonical
-MTG v0.2 changes have not yet been rerun locally on Julia 1.10, so that older
+MTG v0.3 changes have not yet been rerun locally on Julia 1.10, so that older
 result is historical evidence rather than a compatibility claim for the
 current tree. Neither local result replaces the remote candidate workflows or
 a clean registered installation.
@@ -78,10 +78,11 @@ hierarchy and are represented as organ features on their bearer internodes.
 Newly created axes without a developed test position are absent too because the
 writer traverses a borne axis only after its geometry has at least one element.
 The legacy `E` scale represents those lowest-level numerical test positions,
-including positions whose internodes were unrealized. Schema v0.2 derives this
-metric from `LegacyTestCount` on retained zones rather than public placeholder
-nodes. The Julia manifest retains both its full native counts and separate
-`legacy_mtg_*` counts, and the comparator selects the latter when available.
+including positions whose internodes were unrealized. Schema v0.3 derives this
+metric from `DevelopmentSiteCount` on retained zones rather than public
+placeholder nodes. The Julia manifest retains both its full native counts and
+separate `legacy_mtg_*` counts, and the comparator selects the latter when
+available.
 
 The next event-level split localizes the large residual gap. On the primary
 axis, the realized Julia and legacy profiles agree exactly: Rauh has 14 growth
@@ -523,7 +524,7 @@ node identity from plant-local biological equivalence. The coupled case pins
 the event-level scene-observation boundary and the modifier's deterministic
 queue mutation. Normalization version 2 pins `missing` and `nothing` as
 distinct sentinels in heterogeneous dormancy and pruning rows. Version 3 adds
-the canonical MTG v0.2 identities: realized units are `Phytomer` nodes,
+the canonical MTG v0.3 identities: realized units are `Phytomer` nodes,
 failed tests and cycle tails remain private records, public `TestSite` counts
 are zero, and developed-length measurements exclude the runtime scaffold.
 

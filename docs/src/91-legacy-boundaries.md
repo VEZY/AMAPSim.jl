@@ -102,24 +102,30 @@ botanical names. In native MTG schema v0.1, one `TestSite` represented a
 realized, failed, or cycle-tail developmental attempt. Renaming every such node
 would make failed numerical attempts look like botanical units.
 
-During a live schema-v0.2 simulation, these attempts are recorded in a typed
+During a live schema-v0.3 simulation, these attempts are recorded in a typed
 plant-private ledger, and a `Phytomer` is created only when a declared
 botanical product is realized. The active program's `organ_symbol` selects that
 product-node symbol; failed and cycle-tail tests create no public node and do
 not move the apical bud.
-`Legacy*TestIndex` attributes on realized phytomeres and `LegacyTestCount` on
-their scopes preserve the numerical ranks, while `Phytomer*Index` and
-`PhytomerCount` remain contiguous botanical measures. A v0.1 native MTG is
-accepted only through `read_plant(...; normalize_legacy=true)`; `Metamer` is an
+`Legacy*TestIndex` attributes on realized phytomeres and
+`DevelopmentSiteCount` on their scopes preserve the numerical ranks, while
+`Phytomer*Index` and `PhytomerCount` remain contiguous botanical measures.
+A v0.1 native MTG is accepted only through
+`read_plant(...; normalize_legacy=true)`; `Metamer` is an
 input alias normalized to the stable `Phytomer` spelling. That import preserves
 the ranks of realized sites and aggregate test horizons, but it cannot rebuild
 the per-attempt runtime ledger rows that were never serialized.
+
+Schema v0.2 is also accepted only through that explicit boundary. Its
+scope-level `LegacyTestCount` fields become `DevelopmentSiteCount`; Axis and Bud
+`PhysiologicalAge` aliases are checked and removed. The same attribute remains
+untouched on GrowthUnit and product nodes, where it is production provenance.
 
 For a durable file migration, use
 `migrate_plant("plant-v0.1.mtg", "plant-current.mtg")`. It preserves the source,
 normalizes through the same explicit reader boundary, and publishes a separate
 canonical file transactionally. The v0.1 reader remains an external-format
-adapter; it is not used by live schema-v0.2 simulation code.
+adapter; it is not used by live schema-v0.3 simulation code.
 
 Immediate, delayed, cycle-delayed, and traumatic child axes are direct
 children of their bearer phytomere. They retain `BearerPhytomerID`,

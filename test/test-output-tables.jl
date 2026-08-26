@@ -122,7 +122,7 @@ end
         first_topology.growth_cycle,
         first_topology.zone,
     )
-        scope[:LegacyTestCount] = 3
+        scope[:DevelopmentSiteCount] = 3
     end
     visible = only(summary_table(first_topology))
     @test visible.legacy_mtg_axis_count == 1
@@ -152,7 +152,7 @@ end
         failed_only_topology.growth_cycle,
         failed_only_topology.zone,
     )
-        scope[:LegacyTestCount] = 2
+        scope[:DevelopmentSiteCount] = 2
     end
     failed_only = only(summary_table(failed_only_topology))
     @test failed_only.phytomer_count == 0
@@ -316,7 +316,7 @@ end
         AMAPSIM_MTG_SCALES.axis;
         attributes=(
             Nature=0,
-            PhysiologicalAge=4,
+            InitialPhysiologicalAge=4,
             BearerAxisID=node_id(first_topology.axis),
             BearerAxisPhytomerIndex=first_topology.phytomer[:AxisPhytomerIndex],
             BearerAxisInternodeIndex=1,
@@ -376,7 +376,7 @@ end
         AMAPSIM_MTG_SCALES.axis;
         attributes=(
             Nature=0,
-            PhysiologicalAge=2,
+            InitialPhysiologicalAge=2,
             BearerAxisID=node_id(first_topology.axis),
             BearerAxisInternodeIndex=1,
         ),

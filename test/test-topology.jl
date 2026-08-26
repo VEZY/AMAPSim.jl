@@ -30,9 +30,9 @@
 
     @test topology.plant[:Stage] == 4
     @test topology.plant[:X] == 1.0
-    @test topology.axis[:PhysiologicalAge] == 3
     @test topology.axis[:InitialPhysiologicalAge] == 3
-    @test topology.scene[:SchemaVersion] == "0.2"
+    @test get(node_attributes(topology.axis), :PhysiologicalAge, nothing) === nothing
+    @test topology.scene[:SchemaVersion] == "0.3"
     @test topology.phytomer[:AxisPhytomerIndex] == 1
     @test topology.phytomer[:GrowthUnitPhytomerIndex] == 1
     @test topology.phytomer[:CyclePhytomerIndex] == 1
@@ -41,17 +41,17 @@
     @test topology.phytomer[:LegacyGrowthUnitTestIndex] == 1
     @test topology.phytomer[:LegacyCycleTestIndex] == 1
     @test topology.phytomer[:LegacyZoneTestIndex] == 1
-    @test topology.axis[:LegacyTestCount] == topology.axis[:PhytomerCount] == 1
-    @test topology.growth_unit[:LegacyTestCount] ==
+    @test topology.axis[:DevelopmentSiteCount] == topology.axis[:PhytomerCount] == 1
+    @test topology.growth_unit[:DevelopmentSiteCount] ==
           topology.growth_unit[:PhytomerCount] == 1
-    @test topology.growth_cycle[:LegacyTestCount] ==
+    @test topology.growth_cycle[:DevelopmentSiteCount] ==
           topology.growth_cycle[:PhytomerCount] == 1
-    @test topology.zone[:LegacyTestCount] == topology.zone[:PhytomerCount] == 1
+    @test topology.zone[:DevelopmentSiteCount] == topology.zone[:PhytomerCount] == 1
     @test topology.internode[:Length] == 0.12
     @test topology.internode[:Width] == 0.01
     @test topology.bud[:State] == "active"
     @test topology.bud[:CurrentPhysiologicalAge] == 3
-    @test topology.bud[:PhysiologicalAge] == 3
+    @test get(node_attributes(topology.bud), :PhysiologicalAge, nothing) === nothing
     @test parent(topology.axis) === topology.plant
     @test parent(topology.internode) === topology.phytomer
     @test parent(topology.bud) === topology.phytomer
@@ -223,9 +223,9 @@ end
             symbol(node) => node for node in traverse(round_tripped, identity)
         )
         @test round_trip_nodes[:Plant][:Stage] == 0
-        @test round_tripped[:SchemaVersion] == "0.2"
-        @test round_trip_nodes[:Axis][:PhysiologicalAge] == 1
+        @test round_tripped[:SchemaVersion] == "0.3"
         @test round_trip_nodes[:Axis][:InitialPhysiologicalAge] == 1
+        @test get(node_attributes(round_trip_nodes[:Axis]), :PhysiologicalAge, nothing) === nothing
         @test round_trip_nodes[:Phytomer][:AxisPhytomerIndex] == 1
         @test round_trip_nodes[:Phytomer][:LegacyAxisTestIndex] == 1
         @test round_trip_nodes[:Internode][:Length] == 0.2
@@ -269,8 +269,8 @@ end
     )
 
     topology = build_initial_topology(parameters)
-    @test topology.axis[:PhysiologicalAge] == 3
     @test topology.axis[:InitialPhysiologicalAge] == 3
+    @test get(node_attributes(topology.axis), :PhysiologicalAge, nothing) === nothing
     @test topology.bud[:CurrentPhysiologicalAge] == 3
     @test topology.internode[:Length] == 0.25
     @test topology.internode[:Width] == 0.04
@@ -278,12 +278,12 @@ end
     @test topology.phytomer === nothing
     @test parent(topology.internode) === topology.zone
     @test parent(topology.bud) === topology.zone
-    @test topology.axis[:LegacyTestCount] == topology.axis[:PhytomerCount] == 0
-    @test topology.growth_unit[:LegacyTestCount] ==
+    @test topology.axis[:DevelopmentSiteCount] == topology.axis[:PhytomerCount] == 0
+    @test topology.growth_unit[:DevelopmentSiteCount] ==
           topology.growth_unit[:PhytomerCount] == 0
-    @test topology.growth_cycle[:LegacyTestCount] ==
+    @test topology.growth_cycle[:DevelopmentSiteCount] ==
           topology.growth_cycle[:PhytomerCount] == 0
-    @test topology.zone[:LegacyTestCount] == topology.zone[:PhytomerCount] == 0
+    @test topology.zone[:DevelopmentSiteCount] == topology.zone[:PhytomerCount] == 0
     @test !any(
         node -> symbol(node) in (:Phytomer, :TestSite),
         traverse(topology.scene, identity),
@@ -295,8 +295,8 @@ end
         plant_index=2,
         physiological_age=4,
     )
-    @test second.axis[:PhysiologicalAge] == 4
     @test second.axis[:InitialPhysiologicalAge] == 4
+    @test get(node_attributes(second.axis), :PhysiologicalAge, nothing) === nothing
     @test second.bud[:CurrentPhysiologicalAge] == 4
     @test second.internode[:Length] == 0.25
     @test second.internode[:RuntimeScaffold] === true

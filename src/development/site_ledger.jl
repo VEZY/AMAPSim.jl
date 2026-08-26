@@ -22,7 +22,7 @@ botanical hierarchy without assuming that every product is an Internode.
 Branching decisions are intentionally not copied into this immutable record:
 delayed and traumatic scans may decide them during a later event. Their latest
 live state belongs to the realized canonical Phytomer; emitted child axes are
-the structural authority. Canonical v0.2 records leave `legacy_test_site_id`
+the structural authority. Canonical v0.3 records leave `legacy_test_site_id`
 empty. Legacy MTG normalization does not reconstruct runtime ledger rows.
 
 The live developmental counters in `ApicalBudState` are the authority for

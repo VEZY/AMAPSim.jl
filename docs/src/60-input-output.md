@@ -72,6 +72,14 @@ publish a separate canonical file:
 migrate_plant("plant-v0.1.mtg", "plant-current.mtg")
 ```
 
+Canonical output is schema v0.3. Both v0.1 and v0.2 inputs require this
+explicit migration boundary (or `read_plant(...; normalize_legacy=true)`).
+Version 0.1 additionally converts developmental `TestSite` nodes. Version 0.2
+renames `LegacyTestCount` to `DevelopmentSiteCount` on Axis, GrowthUnit,
+GrowthCycle, and Zone nodes and removes the historical `PhysiologicalAge`
+alias only from Axis and Bud nodes. GrowthUnit and product physiological-age
+provenance is preserved.
+
 The source is never modified, and source and destination cannot identify the
 same file. The destination is protected unless `overwrite=true`, using the same
 transactional writer as [`write_plant`](@ref). Future or unsupported schemas
@@ -98,7 +106,7 @@ their deterministic union and fills non-applicable cells with `missing`, so a
 mixed apical-growth and pruning trace retains one concrete table schema.
 For an apical event, `phytomer_id` identifies the realized botanical result or
 is `nothing` when no phytomere was produced. `test_site_id` is retained only as
-an empty v0.1 compatibility column; it never identifies a canonical v0.2 node.
+an empty v0.1 compatibility column; it never identifies a canonical v0.3 node.
 `organ_id` and `organ_symbol` identify the product created below that phytomere.
 The retained `internode_id` compatibility alias equals `organ_id` only for an
 `:Internode` product and is empty for a `Leaf`, `Flower`, or another declared
@@ -114,7 +122,14 @@ link, symbol, index, and scale columns. MTG attributes are flattened with an
 ```julia
 rows = snapshot_table(
     topology;
-    attributes=(:State, :PhysiologicalAge, :Length, :Width),
+    attributes=(
+        :State,
+        :InitialPhysiologicalAge,
+        :CurrentPhysiologicalAge,
+        :PhysiologicalAge,
+        :Length,
+        :Width,
+    ),
 )
 ```
 
@@ -171,13 +186,13 @@ The parameter-derived hierarchy includes the initialized root growth unit,
 zone, and internode scaffold, but no false root phytomere. The corresponding
 `developed_*_count` fields exclude nodes below a growth unit without a
 physiological age. `phytomer_count` is strictly botanical, while the retained
-`test_site_count` compatibility column is always zero in schema v0.2.
+`test_site_count` compatibility column is always zero in schema v0.3.
 Reference comparison uses the more specific `legacy_mtg_*` fields when
 present. They exclude nature-2 axes and axes without a developed numerical
 position, reproducing the historical writer's visible hierarchy without
 putting placeholders back into the MTG. `legacy_mtg_element_count` sums
-per-zone `LegacyTestCount`, so failed and cycle-tail positions remain visible
-to the legacy `E` metric even though no `TestSite` node exists.
+per-zone `DevelopmentSiteCount`, so failed and cycle-tail positions remain
+visible to the legacy `E` metric even though no `TestSite` node exists.
 Canonical imports may omit every legacy modular container. In that case the
 ordinary botanical counts remain valid, while growth-unit/zone-dependent
 `legacy_mtg_*` strata are not synthesized and can be empty.

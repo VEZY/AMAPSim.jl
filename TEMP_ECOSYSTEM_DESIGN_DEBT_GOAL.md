@@ -162,7 +162,10 @@ Required result:
 - stop injecting runtime status into MTG attributes on the canonical path;
 - migrate XPalm, AMAPSim, PlantGeom, and tests away from direct
   `node[:plantsimengine_status]` access;
-- remove serializer knowledge of PlantSimEngine internals once no longer needed;
+- remove runtime readers and ordinary workflow knowledge of the obsolete MTG
+  attribute; retain a narrowly tested writer deny-list only where raw external
+  topologies can still carry it, and document that boundary as archival
+  contamination sanitation rather than runtime compatibility;
 - preserve an explicit opt-in adapter for persisted legacy graphs only if a real
   supported input requires it; and
 - test initial adaptation, newly created organs, removed organs, copied or
@@ -256,8 +259,10 @@ are external interchange formats; normalize them into one canonical scene.
 - delete the explicitly unused `transform_and_select.jl` implementation and its
   disabled test, unless a current caller and completed replacement plan are
   demonstrated;
-- move parsing of the unused historical metadata key `use` to the ArchimedLight
-  compatibility boundary;
+- preserve the unused historical weather metadata key `use` exactly as raw
+  provenance and delete behavioral parsing of it unless a maintained runtime
+  caller is demonstrated; do not confuse this weather metadata with the
+  behavioral `InterceptionModel.use` model-library selector;
 - make `Atmosphere` strict and predictable: do not combine unreachable percent
   conversion, warning-only invalid values, and earlier throwing defaults;
 - replace `Inf` as a generic marker for absent radiation with an explicit
@@ -289,8 +294,9 @@ are external interchange formats; normalize them into one canonical scene.
   scientific `LightOptions` surface;
 - replace string-valued internal choices such as `pixel_hit_stack_mode` with a
   typed internal policy;
-- parse historical `use`, named variants, arbitrary extras, and hidden
-  `__has_par`/`__has_nir` markers into canonical typed structures once at input;
+- parse the behavioral optical-model `InterceptionModel.use`, named variants,
+  arbitrary extras, and hidden `__has_par`/`__has_nir` markers into canonical
+  typed structures once at input; weather-file `use` remains inert provenance;
 - make the runtime depend only on canonical structures; and
 - separate scientific options, execution/backend options, and parity/debug
   options in both code and documentation.

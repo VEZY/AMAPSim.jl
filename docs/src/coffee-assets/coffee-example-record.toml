@@ -1,6 +1,6 @@
 canonical_seed = 2026
 developmental_horizons = [1, 2, 3]
-driver_sha256 = "3f0eaddedf7f4769cfe67c8c8415c7e1630d63213e579d846849207c3773bf70"
+driver_sha256 = "50cdb1cd8b5663dbacdf23d5f801abb325d459cdbd8786c3e599ddd529fb8727"
 ensemble_passed = true
 ensemble_seeds = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045]
 example = "Coffea arabica cv. Rubi, irrigated S3 structural example"

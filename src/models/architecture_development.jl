@@ -228,16 +228,12 @@ end
 
 function _registered_node(context, id::UInt64)
     model = PlantSimEngine.runtime_model(context)
-    object = try
-        PlantSimEngine.model_object(model, _checked_node_id(id))
+    return try
+        PlantSimEngine.source_node(model, _checked_node_id(id))
     catch error
         error isa ErrorException || rethrow()
         return nothing
     end
-    hasproperty(object.status, :node) || throw(ArgumentError(
-        "registered object $(id) has no MTG node in its status",
-    ))
-    return object.status.node
 end
 
 function _event_node(event::BudEvent, context)
@@ -1212,7 +1208,7 @@ function _add_hierarchy_node!(
     index,
     attributes,
 )
-    return PlantSimEngine.add_organ!(
+    status = PlantSimEngine.add_organ!(
         parent_node,
         context,
         link,
@@ -1227,7 +1223,9 @@ function _add_hierarchy_node!(
         # explicitly declared :Plant product to preserve that existing path.
         use_status_adapter=
             Symbol(node_symbol) === AMAPSIM_MTG_SYMBOLS.plant,
-    ).node
+    )
+    # add_organ! returns the canonical registry Status, not a kernel-local view.
+    return PlantSimEngine.source_node(context, status)
 end
 
 function _development_site_batch(state, plan)
@@ -1972,7 +1970,6 @@ end
 
 function _refresh_ended_axis_geometry!(status, output_time, context)
     hasproperty(status, :amapsim_parameters) || return false
-    hasproperty(status, :node) || return false
     hasproperty(status, :bud_states) || return false
     parameters = status.amapsim_parameters
     parameters isa AMAPSimParameters || return false
@@ -3655,7 +3652,7 @@ function _process_pruning_event!(
         removed_axis_ids = removed.removed_axis_ids
         removed_bud_ids = removed.bud_ids
         cancelled_event_count = removed.cancelled_event_count
-        PlantGeom.bump_scene_version!(status.node)
+        PlantGeom.bump_scene_version!(PlantSimEngine.source_node(context))
     end
 
     status.rng = candidate_rng
@@ -4071,13 +4068,15 @@ function PlantSimEngine.run!(
         runtime;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
     )
+    plant_ids = map(plants) do plant
+        node_id(PlantSimEngine.source_node(runtime, plant))
+    end
     length(status.development_increments) == length(plants) || throw(ArgumentError(
         "coordinator increment binding does not match the number of plants",
     ))
 
     targets = Dict{Int,T}()
-    for plant in plants
-        plant_id = node_id(plant.status.node)
+    for (plant, plant_id) in zip(plants, plant_ids)
         increment = _validate_development_increment(plant.status.development_increment)
         current_time = plant.status.development_time
         isfinite(current_time) || throw(ArgumentError("development time must be finite"))
@@ -4094,16 +4093,17 @@ function PlantSimEngine.run!(
 
     while true
         selected_plant = nothing
+        selected_plant_id = nothing
         selected_event = nothing
         selected_key = nothing
-        for plant in plants
-            plant_id = node_id(plant.status.node)
+        for (plant, plant_id) in zip(plants, plant_ids)
             event = peek_event(plant.status.event_queue)
             isnothing(event) && continue
             event.time <= targets[plant_id] || continue
             key = _coordinated_event_key(event, plant_id)
             if isnothing(selected_key) || key < selected_key
                 selected_plant = plant
+                selected_plant_id = plant_id
                 selected_event = event
                 selected_key = key
             end
@@ -4133,7 +4133,7 @@ function PlantSimEngine.run!(
             (
                 time=popped.time,
                 legacy_priority=popped.legacy_priority,
-                plant_id=node_id(selected_plant.status.node),
+                plant_id=selected_plant_id,
                 event_id=popped.id.value,
                 process=popped.process,
             ),
@@ -4144,8 +4144,8 @@ function PlantSimEngine.run!(
         end
     end
 
-    for plant in plants
-        target_time = targets[node_id(plant.status.node)]
+    for (plant, plant_id) in zip(plants, plant_ids)
+        target_time = targets[plant_id]
         plant.status.development_time = target_time
         _refresh_ended_axis_geometry!(plant.status, target_time, context)
     end
@@ -4317,9 +4317,9 @@ function _initial_model_status(
     axis_category_specification=nothing,
     category_initiation_specification=nothing,
 ) where {T<:Real}
+    _reject_mtg_runtime_status(node, "AMAPSim model status initialization")
     data = Dict{Symbol,Any}()
     for (key, value) in pairs(MultiScaleTreeGraph.node_attributes(node))
-        Symbol(key) == :plantsimengine_status && continue
         data[Symbol(key)] = value
     end
     data[:node] = node
@@ -4389,9 +4389,7 @@ function _initial_model_status(
         end
     end
 
-    status = PlantSimEngine.Status((; data...))
-    node[:plantsimengine_status] = status
-    return status
+    return PlantSimEngine.Status((; data...))
 end
 
 function _validate_initial_axis_categories!(scene, specification)

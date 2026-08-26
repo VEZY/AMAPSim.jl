@@ -325,7 +325,9 @@ end
 function leaf_results(model)
     rows = [
         (
-            organ_id=MultiScaleTreeGraph.node_id(leaf.status.node),
+            organ_id=MultiScaleTreeGraph.node_id(
+                PlantSimEngine.source_node(model, leaf),
+            ),
             radiative_mesh_area=Float64(leaf.status.radiative_mesh_area),
             aPPFD=Float64(leaf.status.aPPFD),
             A=Float64(leaf.status.A),

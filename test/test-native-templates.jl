@@ -146,11 +146,17 @@ end
         plants=(PlantInstance(:imported_1, imported; seed=42),),
     ))
     imported_plant = only(model_objects(imported_model; scale=:Plant))
+    imported_plant_node = source_node(imported_model, imported_plant)
     @test imported_plant.status.amapsim_parameters === parameters
+    @test model_status(imported_model, imported_plant_node) === imported_plant.status
+    @test all(
+        node -> !haskey(node_attributes(node), :plantsimengine_status),
+        traverse(imported_plant_node, identity),
+    )
     @test count(
         node -> symbol(node) == :Internode &&
                 get(node_attributes(node), :RuntimeScaffold, false) === true,
-        traverse(imported_plant.status.node, identity),
+        traverse(imported_plant_node, identity),
     ) == 1
 end
 
@@ -160,8 +166,8 @@ end
     using MultiScaleTreeGraph
     using PlantSimEngine
 
-    function instance_identifier(object)
-        node = object.status.node
+    function instance_identifier(model, object)
+        node = source_node(model, object)
         while MultiScaleTreeGraph.symbol(node) != :Plant
             node = parent(node)
         end
@@ -224,7 +230,7 @@ end
 
     simulation = run!(model; steps=1)
     axis_signals = Dict(
-        instance_identifier(axis) => axis.status.signal
+        instance_identifier(model, axis) => axis.status.signal
         for axis in model_objects(model; scale=:Axis)
     )
     @test axis_signals == Dict(
@@ -234,20 +240,25 @@ end
     )
 
     coffee_1_axis = only(filter(
-        axis -> instance_identifier(axis) == :coffee_1,
+        axis -> instance_identifier(model, axis) == :coffee_1,
         model_objects(model; scale=:Axis),
     ))
     leaf_status = add_organ!(
-        coffee_1_axis.status.node,
+        source_node(model, coffee_1_axis),
         simulation,
         :/,
         :Leaf,
         8;
         index=1,
     )
+    leaf_id = object_id(model, leaf_status)
+    leaf_node = source_node(model, leaf_status)
+    @test model_status(model, leaf_node) === leaf_status
     continue!(simulation; steps=1)
-    leaf_id = ObjectId(MultiScaleTreeGraph.node_id(leaf_status.node))
     leaf = model_object(model, leaf_id)
+    @test source_node(model, leaf) === leaf_node
+    @test model_status(model, leaf_node) === leaf.status
+    @test !haskey(node_attributes(leaf_node), :plantsimengine_status)
     @test leaf.kind === :orthotropic
     @test leaf.species === :coffea_arabica
     @test leaf.status.signal == 10.0
@@ -263,15 +274,15 @@ end
     fresh = compile_scene(definition)
     @test isempty(model_objects(fresh; scale=:Leaf))
     original_axis = only(filter(
-        axis -> instance_identifier(axis) == :coffee_1,
+        axis -> instance_identifier(model, axis) == :coffee_1,
         model_objects(model; scale=:Axis),
     ))
     fresh_axis = only(filter(
-        axis -> instance_identifier(axis) == :coffee_1,
+        axis -> instance_identifier(fresh, axis) == :coffee_1,
         model_objects(fresh; scale=:Axis),
     ))
     @test original_axis.status !== fresh_axis.status
-    @test original_axis.status.node !== fresh_axis.status.node
+    @test source_node(model, original_axis) !== source_node(fresh, fresh_axis)
 end
 
 @testitem "Native scene definitions reject ambiguous composition early" setup=[

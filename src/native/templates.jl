@@ -358,15 +358,13 @@ function _native_compilation_kind(node)
 end
 
 function _native_initial_status(node)
+    _reject_mtg_runtime_status(node, "native scene status initialization")
     data = Dict{Symbol,Any}()
     for (name, value) in pairs(MultiScaleTreeGraph.node_attributes(node))
-        Symbol(name) == :plantsimengine_status && continue
         data[Symbol(name)] = value
     end
     data[:node] = node
-    status = PlantSimEngine.Status((; data...))
-    node[:plantsimengine_status] = status
-    return status
+    return PlantSimEngine.Status((; data...))
 end
 
 function _native_amapsim_parameters(plant::PlantInstance)

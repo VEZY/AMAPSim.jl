@@ -242,8 +242,8 @@ end
     using MultiScaleTreeGraph
     using PlantSimEngine
 
-    function instance_identifier(object)
-        node = object.status.node
+    function instance_identifier(model, object)
+        node = source_node(model, object)
         while MultiScaleTreeGraph.symbol(node) != :Plant
             node = parent(node)
         end
@@ -260,7 +260,7 @@ end
     model = compile_scene(SceneDefinition(plants=(control, alternative)))
 
     alternative_axis = only(filter(
-        object -> instance_identifier(object) == :alternative,
+        object -> instance_identifier(model, object) == :alternative,
         model_objects(model; scale=:Axis),
     ))
     edited = replace_model(
@@ -285,26 +285,26 @@ end
     run!(edited; outputs=:none)
     run!(whole_plant_edited; outputs=:none)
     original_carbon = Dict(
-        instance_identifier(object) => object.status.carbon_pool
+        instance_identifier(model, object) => object.status.carbon_pool
         for object in model_objects(model; scale=:Plant)
     )
     edited_carbon = Dict(
-        instance_identifier(object) => object.status.carbon_pool
+        instance_identifier(edited, object) => object.status.carbon_pool
         for object in model_objects(edited; scale=:Plant)
     )
     @test original_carbon == Dict(:control => 1.0, :alternative => 3.0)
     @test edited_carbon == original_carbon
     @test Dict(
-        instance_identifier(object) => object.status.carbon_pool
+        instance_identifier(whole_plant_edited, object) => object.status.carbon_pool
         for object in model_objects(whole_plant_edited; scale=:Plant)
     ) == Dict(:control => 7.0, :alternative => 3.0)
 
     original_angles = Dict(
-        instance_identifier(object) => object.status.axis_angle
+        instance_identifier(model, object) => object.status.axis_angle
         for object in model_objects(model; scale=:Axis)
     )
     edited_angles = Dict(
-        instance_identifier(object) => object.status.axis_angle
+        instance_identifier(edited, object) => object.status.axis_angle
         for object in model_objects(edited; scale=:Axis)
     )
     @test original_angles == Dict(:control => 1.0, :alternative => 1.0)

@@ -28,10 +28,10 @@
     )
     run!(model; outputs=:none)
     run!(model; outputs=:none)
-    leaf = only(
-        object.status.node for object in model_objects(model; scale=:Leaf)
-    )
-    leaf_status = leaf[:plantsimengine_status]
+    leaf_object = only(model_objects(model; scale=:Leaf))
+    leaf = source_node(model, leaf_object)
+    leaf_status = model_status(model, leaf)
+    @test !haskey(node_attributes(leaf), :plantsimengine_status)
     leaf_axis = AMAPSim._ancestor_with_symbol(leaf, :Axis)
     @test leaf_axis[:Nature] == 0
     @test get(node_attributes(leaf), :PlacementAxisID, nothing) === nothing
@@ -107,7 +107,9 @@
         topology;
         organ_prototypes=Dict(:Leaf => leaf_prototype),
     ) === topology
-    @test leaf[:plantsimengine_status] === leaf_status
+    @test model_status(model, leaf) === leaf_status
+    @test source_node(model, leaf_status) === leaf
+    @test !haskey(node_attributes(leaf), :plantsimengine_status)
     @test leaf[:CustomGeometryAttribute] === custom_payload
     @test leaf[:BaseDiameterRatio] == 1.0
     @test leaf[:OrganKind] === :leaf
@@ -126,7 +128,8 @@
         organ_prototypes=Dict(:Leaf => leaf_prototype),
     ) === topology
     @test leaf[:geometry] !== first_geometry
-    @test leaf[:plantsimengine_status] === leaf_status
+    @test model_status(model, leaf) === leaf_status
+    @test !haskey(node_attributes(leaf), :plantsimengine_status)
     @test leaf[:CustomGeometryAttribute] === custom_payload
     @test leaf[:BaseDiameterRatio] == 1.0
     @test leaf[:OrganKind] === :leaf
@@ -152,11 +155,13 @@
     @test leaf[:OrganKind] === :leaf
     @test leaf[:GeometryPrototype] === :Leaf
     @test leaf[:SourceNodeID] == node_id(leaf)
-    @test leaf[:plantsimengine_status] === leaf_status
+    @test model_status(model, leaf) === leaf_status
+    @test !haskey(node_attributes(leaf), :plantsimengine_status)
     @test leaf[:CustomGeometryAttribute] === custom_payload
     leaf[:OrganState] = :active
     build_geometry!(topology)
-    @test leaf[:plantsimengine_status] === leaf_status
+    @test model_status(model, leaf) === leaf_status
+    @test !haskey(node_attributes(leaf), :plantsimengine_status)
     @test leaf[:CustomGeometryAttribute] === custom_payload
     @test leaf[:BaseDiameterRatio] == 1.0
     @test leaf[:OrganKind] === :leaf

@@ -56,8 +56,10 @@ end
     second = add_initial_plant!(first.scene; plant_index = 2)
     model =
         build_model([first, second]; development_increment = 0.25f0, time_type = Float32)
-    plants =
-        sort!(collect(model_objects(model; scale = :Plant)); by = x -> index(x.status.node))
+    plants = sort!(
+        collect(model_objects(model; scale = :Plant));
+        by = object -> index(source_node(model, object)),
+    )
     plants[1].status.development_time = 0.25f0
     plants[2].status.development_time = 0.75f0
     previous_increments =

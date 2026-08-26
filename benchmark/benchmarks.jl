@@ -169,7 +169,7 @@ function _single_plant(parameters, steps::Integer)
         seed=1,
     )
     PlantSimEngine.run!(model; steps, outputs=:none)
-    return topology
+    return (; topology, model)
 end
 
 function _coordinated_plants(parameters, steps::Integer, plant_count::Integer)
@@ -195,7 +195,7 @@ function _coordinated_plants(parameters, steps::Integer, plant_count::Integer)
         coordinate_plants=true,
     )
     PlantSimEngine.run!(model; steps, outputs=:none)
-    return first_topology.scene
+    return (; topology=first_topology, model)
 end
 
 function _native_small_definition()
@@ -233,24 +233,26 @@ end
 function _model_scene(model)
     plants = PlantSimEngine.model_objects(model; scale=:Plant)
     isempty(plants) && error("native benchmark model contains no Plant object")
-    scene = first(plants).status.node
+    scene = PlantSimEngine.source_node(model, first(plants))
     while parent(scene) !== nothing
         scene = parent(scene)
     end
     return scene
 end
 
-function _scene_workload(scene)
+function _scene_workload(scene; model=nothing)
     nodes = collect(traverse(scene, identity))
     plant_nodes = filter(
         node -> symbol(node) == :Plant,
         nodes,
     )
     processed_events = 0
-    for plant in plant_nodes
-        status = plant[:plantsimengine_status]
-        hasproperty(status, :processed_events) || continue
-        processed_events += status.processed_events
+    if !isnothing(model)
+        for plant in plant_nodes
+            status = PlantSimEngine.model_status(model, plant)
+            hasproperty(status, :processed_events) || continue
+            processed_events += status.processed_events
+        end
     end
     return Dict(
         "node_count" => length(nodes),
@@ -268,7 +270,7 @@ function _scene_workload(scene)
 end
 
 function _native_model_workload(model)
-    workload = _scene_workload(_model_scene(model))
+    workload = _scene_workload(_model_scene(model); model)
     workload["model_instance_count"] = length(model.instances)
     workload["model_object_count"] = length(PlantSimEngine.model_objects(model))
     return workload
@@ -353,8 +355,11 @@ function _continue_coffee_leaf_fixture!(result)
 end
 
 function _coffee_leaf_state(result)
-    scene_workload = _scene_workload(result.topology.scene)
-    plant_status = result.topology.plant[:plantsimengine_status]
+    scene_workload = _scene_workload(
+        result.topology.scene;
+        model=result.model,
+    )
+    plant_status = PlantSimEngine.model_status(result.model, result.topology.plant)
     program_axes =
         _coffee_leaf_fixture_call(:_coffee_leaf_program_axes, result)
     leaves = _coffee_leaf_fixture_call(:_coffee_leaves, result)
@@ -364,18 +369,14 @@ function _coffee_leaf_state(result)
         MultiScaleTreeGraph.node_id(leaf) => leaf for leaf in leaves
     )
     registered_identity_count = count(leaf_objects) do object
-        node = object.status.node
+        node = PlantSimEngine.source_node(result.model, object)
         leaf = get(
             leaves_by_id,
             MultiScaleTreeGraph.node_id(node),
             nothing,
         )
         leaf === node &&
-            get(
-                MultiScaleTreeGraph.node_attributes(node),
-                :plantsimengine_status,
-                nothing,
-            ) === object.status
+            PlantSimEngine.model_status(result.model, node) === object.status
     end
     geometry_owner_count = count(
         PlantGeom.has_geometry,
@@ -543,22 +544,28 @@ function benchmark_workloads(config=benchmark_config())
         workloads["model_construction/$case_name"] = _scene_workload(initial.scene)
 
         single = _single_plant(parameters, config.steps)
-        single_workload = _scene_workload(single.scene)
+        single_workload = _scene_workload(
+            single.topology.scene;
+            model=single.model,
+        )
         workloads["single_plant/$case_name"] = single_workload
         workloads["outputs/$case_name/snapshot"] = merge(
             copy(single_workload),
-            Dict("row_count" => length(snapshot_table(single))),
+            Dict("row_count" => length(snapshot_table(single.topology))),
         )
         workloads["outputs/$case_name/summary"] = merge(
             copy(single_workload),
-            Dict("row_count" => length(summary_table(single))),
+            Dict("row_count" => length(summary_table(single.topology))),
         )
 
-        build_geometry!(single)
+        build_geometry!(single.topology)
         workloads["geometry/$case_name"] = copy(single_workload)
 
         coordinated = _coordinated_plants(parameters, config.steps, config.plants)
-        workloads["coordinated_plants/$case_name"] = _scene_workload(coordinated)
+        workloads["coordinated_plants/$case_name"] = _scene_workload(
+            coordinated.topology.scene;
+            model=coordinated.model,
+        )
     end
     return workloads
 end
@@ -651,13 +658,13 @@ function benchmark_suite(config=benchmark_config())
             $(config.plants),
         ) evals = 1
         suite["geometry"][case_name] = @benchmarkable build_geometry!(topology) setup = (
-            topology = _single_plant($parameters, $(config.steps))
+            topology = _single_plant($parameters, $(config.steps)).topology
         ) evals = 1
         suite["outputs"]["$case_name/snapshot"] = @benchmarkable snapshot_table(topology) setup = (
-            topology = _single_plant($parameters, $(config.steps))
+            topology = _single_plant($parameters, $(config.steps)).topology
         ) evals = 1
         suite["outputs"]["$case_name/summary"] = @benchmarkable summary_table(topology) setup = (
-            topology = _single_plant($parameters, $(config.steps))
+            topology = _single_plant($parameters, $(config.steps)).topology
         ) evals = 1
     end
 

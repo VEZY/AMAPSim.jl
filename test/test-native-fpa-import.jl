@@ -112,7 +112,7 @@ end
         model = compile_scene(definition)
         advance_to!(model, stage; outputs=:none)
 
-        plant = only(model_objects(model; scale=:Plant)).status.node
+        plant = source_node(model, only(model_objects(model; scale=:Plant)))
         plant[:Stage] = stage
         imported_scene = NativeFpaImportSupport.scene_root(plant)
         @test event_table(model) == event_table(direct)

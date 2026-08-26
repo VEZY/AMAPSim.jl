@@ -33,7 +33,7 @@
         ))
         runtime = runtime_model(context)
         plants = Dict(
-            index(object.status.node) => object for
+            index(source_node(runtime, object)) => object for
             object in model_objects(runtime; scale=:Plant)
         )
         source = plants[modifier.source_plant_index]
@@ -50,7 +50,7 @@
                 legacy_priority=5,
             )
             status.injected_event_id = injected.value
-            status.injected_target_plant_id = node_id(target.status.node)
+            status.injected_target_plant_id = node_id(source_node(runtime, target))
         end
         coordinated = last(status.coordination_trace)
         push!(
@@ -65,11 +65,11 @@
                 target_processed_events=target.status.processed_events,
                 source_internode_count=count(
                     node -> symbol(node) == :Internode,
-                    traverse(source.status.node, identity),
+                    traverse(source_node(runtime, source), identity),
                 ),
                 target_internode_count=count(
                     node -> symbol(node) == :Internode,
-                    traverse(target.status.node, identity),
+                    traverse(source_node(runtime, target), identity),
                 ),
                 injected_event_id=Int(status.injected_event_id),
             ),
@@ -353,7 +353,7 @@ end
 
         plants = sort!(
             collect(model_objects(model; scale=:Plant));
-            by=object -> index(object.status.node),
+            by=object -> index(source_node(model, object)),
         )
         actual_seeds = Int.(getproperty.(getproperty.(plants, :status), :random_seed))
         @test actual_seeds == expected["plant_seeds"]
@@ -501,7 +501,7 @@ end
 
         plants = sort!(
             collect(model_objects(model; scale=:Plant));
-            by=object -> index(object.status.node),
+            by=object -> index(source_node(model, object)),
         )
         scene_status = only(model_objects(model; scale=:Scene)).status
         @test Int.(getproperty.(getproperty.(plants, :status), :random_seed)) ==

@@ -39,6 +39,19 @@ const AMAPSIM_MTG_SYMBOLS = (
 const _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION = "0.1"
 const _AMAPSIM_MTG_SCHEMA_VERSION = "0.2"
 
+function _reject_mtg_runtime_status(node, context::AbstractString)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    haskey(attributes, :plantsimengine_status) || return nothing
+    throw(ArgumentError(
+        "$context cannot initialize MTG node $(node_id(node)): " *
+        "attribute :plantsimengine_status is obsolete runtime state. " *
+        "Remove it from each affected node with " *
+        "delete!(node, :plantsimengine_status), or regenerate the persisted " *
+        "MTG/OPF with the current writer, " *
+        "and retrieve runtime state with PlantSimEngine.model_status(model, node).",
+    ))
+end
+
 """
     AMAPSimTopology
 

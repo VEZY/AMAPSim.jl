@@ -305,13 +305,16 @@ end
 
     direct_objects = model_objects(direct.model; scale=:Leaf)
     @test length(direct_objects) == 14
-    @test Set(object.status.node for object in direct_objects) == Set(direct_leaves)
+    @test Set(source_node(direct.model, object) for object in direct_objects) ==
+          Set(direct_leaves)
     @test all(direct_objects) do object
-        object.status.node[:plantsimengine_status] === object.status
+        node = source_node(direct.model, object)
+        model_status(direct.model, object) === object.status &&
+            !haskey(node_attributes(node), :plantsimengine_status)
     end
 
-    raw_status = raw.topology.plant[:plantsimengine_status]
-    direct_status = direct.topology.plant[:plantsimengine_status]
+    raw_status = model_status(raw.model, raw.topology.plant)
+    direct_status = model_status(direct.model, direct.topology.plant)
     @test rand(copy(direct_status.rng)) == rand(copy(raw_status.rng))
     @test collect(values(direct_status.event_queue.events)) ==
           collect(values(raw_status.event_queue.events))
@@ -330,20 +333,32 @@ end
         Tuple(get(_attributes(axis), name, nothing) for name in trait_names) for
         axis in direct_axes
     ]
-    detached_leaf = last(direct_leaves)
-    attached_status = detached_leaf[:plantsimengine_status]
+    direct_leaf_program_view = _coffee_leaf_program_view(direct)
+    # The compatibility Internode has the same raw MTG id as the native Leaf,
+    # but belongs to another model and must therefore fail identity lookup.
+    foreign_product = last(raw_products)
+    invalid_realized = copy(direct_leaf_program_view.realized)
+    invalid_realized[end] = (
+        axis=last(invalid_realized).axis,
+        leaf=foreign_product,
+    )
     scene_version_before_failed_projection =
         PlantGeom.scene_version(direct.topology.scene)
-    detached_leaf[:plantsimengine_status] =
-        PlantSimEngine.Status(node=first(direct_leaves))
-    @test_throws ArgumentError realize_coffee_variability!(direct)
+    @test_throws ArgumentError _realize_coffee_variability!(
+        direct,
+        COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
+        (
+            axes=direct_leaf_program_view.axes,
+            realized=invalid_realized,
+            leaves=direct_leaf_program_view.leaves,
+        ),
+    )
     @test [
         Tuple(get(_attributes(axis), name, nothing) for name in trait_names) for
         axis in direct_axes
     ] == traits_before_failed_projection
     @test PlantGeom.scene_version(direct.topology.scene) ==
           scene_version_before_failed_projection
-    detached_leaf[:plantsimengine_status] = attached_status
 
     realize_coffee_variability!(raw)
     realize_coffee_variability!(direct)
@@ -382,13 +397,9 @@ end
         present = hasproperty(status, name)
         return (name, present, present ? getproperty(status, name) : nothing)
     end
-    function dimension_transaction_snapshot(leaf)
+    function dimension_transaction_snapshot(result, leaf)
         attributes = _attributes(leaf)
-        status = get(
-            attributes,
-            :plantsimengine_status,
-            nothing,
-        )::PlantSimEngine.Status
+        status = model_status(result.model, leaf)::PlantSimEngine.Status
         return (
             derived=Tuple(
                 (
@@ -410,7 +421,7 @@ end
             ),
             status_type=typeof(status),
             status_properties=propertynames(status),
-            status_node_id=node_id(status.node),
+            status_node_id=node_id(source_node(result.model, status)),
             status_dimensions=Tuple(
                 status_dimension_snapshot(status, name) for
                 name in status_dimension_names
@@ -421,8 +432,8 @@ end
     model_revision_before = PlantSimEngine.Advanced.model_revision(direct.model)
     binding_cache_before = direct.model.binding_cache
     leaf_identities = copy(direct_leaves)
-    status_identities = getindex.(direct_leaves, :plantsimengine_status)
-    status_node_identities = getproperty.(status_identities, :node)
+    status_identities = model_status.(Ref(direct.model), direct_leaves)
+    status_node_identities = source_node.(Ref(direct.model), status_identities)
     status_property_names = propertynames.(status_identities)
     @test !PlantSimEngine.Advanced.bindings_dirty(direct.model)
 
@@ -436,30 +447,28 @@ end
     first_status.Length = -1.0
     last_leaf = last(direct_leaves)
     last_attributes = _attributes(last_leaf)
-    last_status = last(status_identities)
-    invalid_status = PlantSimEngine.Status(node=first_leaf)
-    last_attributes[:plantsimengine_status] = invalid_status
-    before_failed_status = dimension_transaction_snapshot.(direct_leaves)
+    invalid_leaves = copy(direct_leaves)
+    invalid_leaves[end] = foreign_product
+    before_failed_status = dimension_transaction_snapshot.(Ref(direct), direct_leaves)
     scene_version_before_failed_status =
         PlantGeom.scene_version(direct.topology.scene)
-    @test_throws ArgumentError apply_leaf_dimensions!(direct, 1)
+    @test_throws ArgumentError _apply_leaf_dimensions!(direct, 1, invalid_leaves)
     @test isequal(
-        dimension_transaction_snapshot.(direct_leaves),
+        dimension_transaction_snapshot.(Ref(direct), direct_leaves),
         before_failed_status,
     )
     @test PlantGeom.scene_version(direct.topology.scene) ==
           scene_version_before_failed_status
-    last_attributes[:plantsimengine_status] = last_status
-
     valid_roll_offset = last_attributes[:LeafRollOffset]
     for invalid_roll_offset in (true, missing)
         last_attributes[:LeafRollOffset] = invalid_roll_offset
-        before_failed_numeric = dimension_transaction_snapshot.(direct_leaves)
+        before_failed_numeric =
+            dimension_transaction_snapshot.(Ref(direct), direct_leaves)
         scene_version_before_failed_numeric =
             PlantGeom.scene_version(direct.topology.scene)
         @test_throws ArgumentError apply_leaf_dimensions!(direct, 1)
         @test isequal(
-            dimension_transaction_snapshot.(direct_leaves),
+            dimension_transaction_snapshot.(Ref(direct), direct_leaves),
             before_failed_numeric,
         )
         @test PlantGeom.scene_version(direct.topology.scene) ==
@@ -476,7 +485,8 @@ end
     apply_leaf_dimensions!(direct, 1)
     @test PlantGeom.scene_version(direct.topology.scene) ==
           scene_version_before_dimensions + 1
-    after_first_dimensions = dimension_transaction_snapshot.(direct_leaves)
+    after_first_dimensions =
+        dimension_transaction_snapshot.(Ref(direct), direct_leaves)
     @test isequal(
         [
             Tuple(get(_attributes(leaf), name, nothing) for name in trait_names) for
@@ -495,7 +505,7 @@ end
     @test PlantGeom.scene_version(direct.topology.scene) ==
           scene_version_before_second_dimensions
     @test isequal(
-        dimension_transaction_snapshot.(direct_leaves),
+        dimension_transaction_snapshot.(Ref(direct), direct_leaves),
         after_first_dimensions,
     )
 
@@ -504,7 +514,7 @@ end
     first_status.Length = -1.0
     derived_before_status_sync = [
         snapshot.derived for snapshot in
-        dimension_transaction_snapshot.(direct_leaves)
+        dimension_transaction_snapshot.(Ref(direct), direct_leaves)
     ]
     scene_version_before_status_sync =
         PlantGeom.scene_version(direct.topology.scene)
@@ -512,7 +522,7 @@ end
     @test first_status.Length == first_leaf[:Length]
     @test [
         snapshot.derived for snapshot in
-        dimension_transaction_snapshot.(direct_leaves)
+        dimension_transaction_snapshot.(Ref(direct), direct_leaves)
     ] == derived_before_status_sync
     @test PlantGeom.scene_version(direct.topology.scene) ==
           scene_version_before_status_sync
@@ -527,15 +537,14 @@ end
     @test length(current_leaves) == length(leaf_identities)
     @test all(eachindex(current_leaves)) do index
         current_leaves[index] === leaf_identities[index] &&
-            current_leaves[index][:plantsimengine_status] ===
+            model_status(direct.model, current_leaves[index]) ===
             status_identities[index] &&
-            status_identities[index].node === status_node_identities[index] &&
             status_node_identities[index] === leaf_identities[index] &&
             propertynames(status_identities[index]) ==
             status_property_names[index]
     end
     @test all(direct_leaves) do leaf
-        status = leaf[:plantsimengine_status]
+        status = model_status(direct.model, leaf)
         @test status.Length == leaf[:Length]
         @test status.Width == leaf[:Width]
         @test status.Thickness == leaf[:Thickness]
@@ -612,11 +621,13 @@ end
 
     leaf_objects = model_objects(result.model; scale=:Leaf)
     @test length(leaf_objects) == length(leaves)
-    @test Set(node_id(object.status.node) for object in leaf_objects) ==
+    @test Set(node_id(source_node(result.model, object)) for object in leaf_objects) ==
           Set(node_id.(leaves))
     @test all(leaf_objects) do object
+        node = source_node(result.model, object)
         object.scale === :Leaf &&
-            object.status.node[:plantsimengine_status] === object.status
+            model_status(result.model, object) === object.status &&
+            !haskey(node_attributes(node), :plantsimengine_status)
     end
 
     architecture = validate_architecture(snapshot)
@@ -628,7 +639,7 @@ end
     @test architecture.active_leaf_count == 643
     @test architecture.abscised_leaf_count == 0
     @test all(leaves) do leaf
-        status = leaf[:plantsimengine_status]
+        status = model_status(result.model, leaf)
         leaf[:OrganState] === :active &&
             AMAPSim.organ_is_active(leaf) &&
             leaf[:EstimatedLeafAreaCm2] > 0 &&
@@ -871,8 +882,13 @@ end
         architecture_metrics(continued_snapshot),
         architecture_metrics(fresh),
     )
-    @test continued.result.topology.plant[:plantsimengine_status].event_trace ==
-          fresh.result.topology.plant[:plantsimengine_status].event_trace
+    @test model_status(
+        continued.result.model,
+        continued.result.topology.plant,
+    ).event_trace == model_status(
+        fresh.result.model,
+        fresh.result.topology.plant,
+    ).event_trace
 end
 
 @testitem "Coffee direct Leaf OPF round-trip preserves native ownership" begin
@@ -917,11 +933,11 @@ end
         @test length(restored_leaves) == length(source_leaves) == 14
         @test Set(node_id.(restored_leaves)) == Set(keys(source_leaves))
         @test all(
-            node -> get(_attributes(node), :plantsimengine_status, nothing) === nothing,
+            node -> !haskey(_attributes(node), :plantsimengine_status),
             restored_nodes,
         )
         @test all(
-            leaf -> leaf[:plantsimengine_status] isa PlantSimEngine.Status,
+            leaf -> model_status(snapshot.result.model, leaf) isa PlantSimEngine.Status,
             values(source_leaves),
         )
         @test all(restored_leaves) do leaf
@@ -1122,7 +1138,9 @@ end
     leaf_nodes = _coffee_leaves(snapshot.result)
     leaf_objects = PlantSimEngine.model_objects(snapshot.result.model; scale=:Leaf)
     leaf_object_by_id = Dict(
-        MultiScaleTreeGraph.node_id(object.status.node) => object for
+        MultiScaleTreeGraph.node_id(
+            PlantSimEngine.source_node(snapshot.result.model, object),
+        ) => object for
         object in leaf_objects
     )
     @test length(leaf_program_axes) == 652
@@ -1178,9 +1196,12 @@ end
             leaf[:PhysiologicalAge] == 4 &&
             leaf[:BirthTime] == axis[:BirthTime] &&
             leaf[:EmissionTime] == phytomer[:BirthTime] &&
-            leaf[:plantsimengine_status] ===
+            model_status(snapshot.result.model, leaf) ===
                 leaf_object_by_id[MultiScaleTreeGraph.node_id(leaf)].status &&
-            leaf_object_by_id[MultiScaleTreeGraph.node_id(leaf)].status.node === leaf &&
+            source_node(
+                snapshot.result.model,
+                leaf_object_by_id[MultiScaleTreeGraph.node_id(leaf)],
+            ) === leaf &&
             all(name -> get(attributes, name, nothing) === nothing, axis_only_attributes)
     end
     @test allunique(MultiScaleTreeGraph.node_id.(_owning_axis.(leaf_nodes)))

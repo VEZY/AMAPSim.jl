@@ -43,11 +43,11 @@
         context=nothing,
     )
         status.lifecycle_epoch == 0 || return nothing
-        nodes = traverse(status.node, identity)
+        nodes = traverse(source_node(context), identity)
         zone = only(node for node in nodes if symbol(node) == :Zone)
         bud = only(node for node in nodes if symbol(node) == :Bud)
 
-        phytomer = PlantSimEngine.add_organ!(
+        phytomer_status = PlantSimEngine.add_organ!(
             zone,
             context,
             :/,
@@ -68,7 +68,8 @@
                 CycleInternodeIndex=2,
                 BranchingState="undifferentiated",
             ),
-        ).node
+        )
+        phytomer = source_node(context, phytomer_status)
 
         emit_internode!(
             phytomer,
@@ -751,10 +752,7 @@ end
         organ = nodes[trace.organ_id]
         phytomer = parent(organ)
         owner_axis = AMAPSim._ancestor_with_symbol(organ, :Axis)
-        object = only(
-            candidate for candidate in model_objects(model; scale=organ_symbol)
-            if candidate.status.node === organ
-        )
+        object = model_object(model, organ)
         record = only(
             candidate for candidate in plant.status.development_sites
             if candidate.trace_index == trace_index &&
@@ -801,10 +799,11 @@ end
             :PlacementInternodeID,
             nothing,
         ) === nothing
-        @test object.status.node === organ
+        @test source_node(model, object) === organ
         @test object.scale === organ_symbol
         @test object.id == object_id(model, organ)
-        @test organ[:plantsimengine_status] === object.status
+        @test model_status(model, organ) === object.status
+        @test !haskey(node_attributes(organ), :plantsimengine_status)
         @test record.realized_object_id == UInt64(node_id(organ))
         @test trace.organ_id == node_id(organ)
         @test trace.organ_symbol == organ_symbol
@@ -818,8 +817,7 @@ end
             phytomer_id=node_id(phytomer),
             attributes=Dict(
                 name => value for (name, value) in pairs(node_attributes(organ))
-                if name != :plantsimengine_status &&
-                   value !== nothing &&
+                if value !== nothing &&
                    !ismissing(value)
             ),
             child_state=deepcopy(plant.status.bud_states[child_bud_id]),
@@ -1012,7 +1010,7 @@ end
         development_increment=Dict(1 => 0.25, 2 => 0.75),
     )
     plants = model_objects(model; scale=:Plant)
-    by_index = Dict(index(object.status.node) => object for object in plants)
+    by_index = Dict(index(source_node(model, object)) => object for object in plants)
     schedule_event!(
         by_index[1].status.event_queue,
         node_id(first_plant.bud),
@@ -1047,7 +1045,7 @@ end
         coordinate_plants=true,
     )
     plants = model_objects(model; scale=:Plant)
-    by_index = Dict(index(object.status.node) => object for object in plants)
+    by_index = Dict(index(source_node(model, object)) => object for object in plants)
 
     first_late = schedule_event!(
         by_index[1].status.event_queue,
@@ -1123,7 +1121,7 @@ end
         after_event_calls=calls,
     )
     plants = model_objects(model; scale=:Plant)
-    by_index = Dict(index(object.status.node) => object for object in plants)
+    by_index = Dict(index(source_node(model, object)) => object for object in plants)
     schedule_event!(
         by_index[1].status.event_queue,
         node_id(first_plant.bud),
@@ -3341,7 +3339,7 @@ end
         coordinate_plants=true,
     )
     plants = model_objects(model; scale=:Plant)
-    by_index = Dict(index(plant.status.node) => plant for plant in plants)
+    by_index = Dict(index(source_node(model, plant)) => plant for plant in plants)
 
     run!(model; outputs=:none)
 

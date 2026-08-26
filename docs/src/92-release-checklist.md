@@ -280,7 +280,7 @@ claim that the still-dirty development tree is a frozen release candidate.
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `9c33147248db1ed9e4f166cc43be7599909c8e8eecc90cc87826c47f110b42c4` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `1267ccf111a817996aa732a29dd623e000a4fb3934e43796fc6bc1263309596c` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -290,7 +290,7 @@ development setup. Its live source evidence is:
 
 | Source | SHA-256 |
 | --- | --- |
-| `examples/coffee/run.jl` | `3f0eaddedf7f4769cfe67c8c8415c7e1630d63213e579d846849207c3773bf70` |
+| `examples/coffee/run.jl` | `50cdb1cd8b5663dbacdf23d5f801abb325d459cdbd8786c3e599ddd529fb8727` |
 | `examples/coffee/Project.toml` | `0600756fa942ef161ea228347290803a84427c61ecf98931c327cc2f16d3bf57` |
 | `examples/coffee/Manifest.toml` | `e3a584f11f27dd743d27f06cc64278c7ace0e7c8acea13118964abab09d38542` |
 | `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |

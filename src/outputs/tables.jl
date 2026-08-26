@@ -13,12 +13,13 @@ function event_table(model)
         model;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
     ))
-    sort!(plants; by=plant -> node_id(plant.status.node))
+    sort!(plants; by=plant -> node_id(PlantSimEngine.source_node(model, plant)))
     rows = NamedTuple[]
     for plant in plants
         hasproperty(plant.status, :event_trace) || continue
-        plant_id = node_id(plant.status.node)
-        plant_index = index(plant.status.node)
+        plant_node = PlantSimEngine.source_node(model, plant)
+        plant_id = node_id(plant_node)
+        plant_index = index(plant_node)
         for (event_index, event) in enumerate(plant.status.event_trace)
             push!(rows, merge((; plant_id, plant_index, event_index), event))
         end

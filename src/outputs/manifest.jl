@@ -386,24 +386,26 @@ function _manifest_geometry(
 end
 
 function _manifest_plant(
+    model,
     plant;
     include_geometry::Bool=false,
     include_lateral_geometry::Bool=false,
     include_mesh_summary::Bool=false,
 )
     status = plant.status
-    axis_strata = _legacy_mtg_axis_strata_summary(status.node)
+    plant_node = PlantSimEngine.source_node(model, plant)
+    axis_strata = _legacy_mtg_axis_strata_summary(plant_node)
     data = Dict{String,Any}(
-        "plant_id" => node_id(status.node),
-        "plant_index" => index(status.node),
+        "plant_id" => node_id(plant_node),
+        "plant_index" => index(plant_node),
         "development_increment" => status.development_increment,
         "development_time" => status.development_time,
         "processed_events" => status.processed_events,
         "last_event_id" => string(status.last_event_id),
         "event_trace_count" => length(status.event_trace),
-        "summary" => _manifest_summary(status.node),
+        "summary" => _manifest_summary(plant_node),
         "legacy_mtg_branch_orders" =>
-            _legacy_mtg_branch_order_summary(status.node),
+            _legacy_mtg_branch_order_summary(plant_node),
         "legacy_mtg_physiological_ages" => axis_strata.physiological_ages,
         "legacy_mtg_branch_types" => axis_strata.branch_types,
         "legacy_mtg_bearer_ranks" => axis_strata.bearer_ranks,
@@ -419,7 +421,7 @@ function _manifest_plant(
     end
     if include_geometry
         data["geometry"] = _manifest_geometry(
-            status.node;
+            plant_node;
             include_lateral_geometry,
             include_mesh_summary,
         )
@@ -509,7 +511,7 @@ function run_manifest(
         model;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
     ))
-    sort!(plants; by=plant -> node_id(plant.status.node))
+    sort!(plants; by=plant -> node_id(PlantSimEngine.source_node(model, plant)))
     output_paths = _manifest_output_paths(outputs)
     return Dict{String,Any}(
         "schema_version" => 1,
@@ -523,6 +525,7 @@ function run_manifest(
         ),
         "plants" => [
             _manifest_plant(
+                model,
                 plant;
                 include_geometry,
                 include_lateral_geometry,

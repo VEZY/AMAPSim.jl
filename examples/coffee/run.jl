@@ -569,21 +569,17 @@ function _coffee_leaf_lifecycle_state(target, horizon::Real)
     return age < 0 ? :not_emerged : age < lifespan ? :active : :abscised
 end
 
-function _coffee_leaf_status(leaf)
-    attributes = _attributes(leaf)
-    status = get(attributes, :plantsimengine_status, nothing)
+function _coffee_leaf_status(result, leaf)
+    status = PlantSimEngine.model_status(result.model, leaf)
     status isa PlantSimEngine.Status || throw(ArgumentError(
-        "coffee Leaf must carry a PlantSimEngine Status",
-    ))
-    status.node === leaf || throw(ArgumentError(
-        "coffee Leaf status must refer to the same topology node",
+        "coffee Leaf must have a PlantSimEngine Status registered by its model",
     ))
     return status
 end
 
-function _validate_coffee_leaf_dimension_inputs(leaf)
+function _validate_coffee_leaf_dimension_inputs(result, leaf)
     attributes = _attributes(leaf)
-    _coffee_leaf_status(leaf)
+    status = _coffee_leaf_status(result, leaf)
     _coffee_finite_real(
         get(attributes, :BirthTime, nothing),
         "coffee leaf BirthTime",
@@ -608,7 +604,7 @@ function _validate_coffee_leaf_dimension_inputs(leaf)
         get(attributes, :LeafRollOffset, nothing),
         "coffee leaf LeafRollOffset",
     )
-    return nothing
+    return status
 end
 
 @inline function _set_coffee_leaf_derived_field!(
@@ -821,7 +817,7 @@ function _axis_apical_bud(axis)
 end
 
 function _axis_apical_bud_state(result, axis)
-    plant_status = result.topology.plant[:plantsimengine_status]
+    plant_status = PlantSimEngine.model_status(result.model, result.topology.plant)
     bud_id = UInt64(MultiScaleTreeGraph.node_id(_axis_apical_bud(axis)))
     haskey(plant_status.bud_states, bud_id) ||
         error("Coffee axis apical bud has no AMAPSim developmental state.")
@@ -892,9 +888,12 @@ function _realize_coffee_variability!(
 )
     leaf_program_axes = leaf_program_view.axes
     trait_names = _coffee_leaf_trait_names(leaf_rules)
-    # Status identity is independent of sampling. Validate every realized Leaf
-    # before mutating the program Axes so a detached PSE object fails atomically.
-    foreach(pair -> _coffee_leaf_status(pair.leaf), leaf_program_view.realized)
+    # Model identity is independent of sampling. Validate every realized Leaf
+    # before mutating the program Axes so a foreign MTG node fails atomically.
+    foreach(
+        pair -> _coffee_leaf_status(result, pair.leaf),
+        leaf_program_view.realized,
+    )
     AMAPSim.realize_attributes!(
         leaf_program_axes,
         leaf_rules;
@@ -996,7 +995,7 @@ function apply_coffee_tropic_upturn!(result)
 end
 
 function _update_coffee_leaf_states!(result, horizon::Real, leaves)
-    foreach(_coffee_leaf_status, leaves)
+    foreach(leaf -> _coffee_leaf_status(result, leaf), leaves)
     previous_states = [
         get(_attributes(leaf), :OrganState, nothing) for leaf in leaves
     ]
@@ -1018,10 +1017,13 @@ end
 
 function _apply_leaf_dimensions!(result, horizon::Real, leaves)
     time = _coffee_finite_real(horizon, "coffee leaf horizon")
-    foreach(_validate_coffee_leaf_dimension_inputs, leaves)
+    statuses = map(
+        leaf -> _validate_coffee_leaf_dimension_inputs(result, leaf),
+        leaves,
+    )
 
     mtg_changed = false
-    for leaf in leaves
+    for (leaf, status) in zip(leaves, statuses)
         attributes = _attributes(leaf)
         birth_time = Float64(get(attributes, :BirthTime, nothing))
         mature_length_scale = Float64(get(
@@ -1091,11 +1093,6 @@ function _apply_leaf_dimensions!(result, horizon::Real, leaves)
             thickness,
         )
 
-        status = get(
-            attributes,
-            :plantsimengine_status,
-            nothing,
-        )::PlantSimEngine.Status
         _sync_existing_coffee_status_field!(
             status,
             Val(:Length),
@@ -1337,7 +1334,8 @@ function architecture_metrics(snapshot)
         1:max(length(ranked_primary_birth_times) - 1, 0),
     )
     primary_event_times = Dict{Int,Float64}()
-    for trace in result.topology.plant[:plantsimengine_status].event_trace
+    plant_status = PlantSimEngine.model_status(result.model, result.topology.plant)
+    for trace in plant_status.event_trace
         for axis_id in get(trace, :immediate_branch_axis_ids, Int[])
             primary_event_times[Int(axis_id)] = Float64(trace.time)
         end

@@ -119,8 +119,8 @@ After compilation, target an existing object through PlantSimEngine's
 transactional graph editor:
 
 ```@example model-replacement
-function owning_plant(object)
-    node = object.status.node
+function owning_plant(model, object)
+    node = PlantSimEngine.source_node(model, object)
     while MultiScaleTreeGraph.symbol(node) != :Plant
         node = parent(node)
     end
@@ -128,7 +128,7 @@ function owning_plant(object)
 end
 
 enriched_axis = only(filter(
-    object -> owning_plant(object) == :enriched,
+    object -> owning_plant(model, object) == :enriched,
     PlantSimEngine.model_objects(model; scale=:Axis),
 ))
 

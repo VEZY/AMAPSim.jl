@@ -1242,13 +1242,14 @@ end
 function grow_coffee(
     horizon::Real=FINAL_HORIZON;
     seed::Integer=CANONICAL_SEED,
+    parameters=coffee_parameters(),
     reconstruct_geometry::Bool=true,
     leaf_trait_distributions=COFFEE_LEAF_TRAIT_DISTRIBUTIONS,
     primary_pair_distributions=COFFEE_PRIMARY_PAIR_DISTRIBUTIONS,
     axis_posture_distributions=COFFEE_AXIS_POSTURE_DISTRIBUTIONS,
+    outputs=:none,
 )
-    parameters = coffee_parameters()
-    result = generate_plant(parameters; stage=horizon, seed)
+    result = generate_plant(parameters; stage=horizon, seed, outputs)
     finalize_coffee!(
         result,
         horizon;
@@ -2320,11 +2321,25 @@ end
 
 function ensemble_summary(
     seeds=ENSEMBLE_SEEDS;
+    horizon::Real=FINAL_HORIZON,
+    parameters=coffee_parameters(),
+    validate_individuals::Bool=true,
     validate_population::Bool=seeds == ENSEMBLE_SEEDS,
 )
     rows = map(seeds) do seed
-        snapshot = grow_coffee(FINAL_HORIZON; seed, reconstruct_geometry=false)
-        metrics = architecture_metrics(snapshot)
+        snapshot = grow_coffee(
+            horizon;
+            seed,
+            parameters=deepcopy(parameters),
+            reconstruct_geometry=false,
+        )
+        metrics = merge(
+            architecture_metrics(snapshot),
+            (
+                trunk_basal_area_cm2=
+                    secondary_growth_metrics(snapshot).trunk_basal_area_cm2,
+            ),
+        )
         passed = metrics.trunk_internode_count == 24 &&
                  20 <= metrics.primary_branch_count <= 34 &&
                  180 <= metrics.primary_branch_metamer_count <= 300 &&
@@ -2344,7 +2359,8 @@ function ensemble_summary(
                     metrics.apical_primary_branch_internode_count
         merge(metrics, (; passed))
     end
-    all(row -> row.passed, rows) || error("At least one predeclared ensemble seed failed.")
+    validate_individuals && !all(row -> row.passed, rows) &&
+        error("At least one predeclared ensemble seed failed.")
 
     if validate_population
         target_fields = (

@@ -98,6 +98,7 @@ const pages = [
         "Architecture topology" => "50-topology.md",
         "PlantSimEngine model" => "55-architecture-model.md",
         "Replacing and switching models" => "56-model-replacement.md",
+        "Scientific workflow boundary" => "57-scientific-workflows.md",
         "Yearly growth and daily light" => "58-yearly-light-coupling.md",
         "Leaf photosynthesis and allocation" => "59-leaf-photosynthesis-and-allocation.md",
         "Plant input and output" => "60-input-output.md",

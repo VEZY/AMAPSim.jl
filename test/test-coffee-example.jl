@@ -1350,6 +1350,18 @@ end
     @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 28.4
     @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 615.0
 
+    include(joinpath(example_dir, "workflow.jl"))
+    scientific_workflow = CoffeeScientificWorkflow.default_coffee_workflow()
+    rubi_evaluation = first(scientific_workflow.evaluations)
+    rubi_observation = first(scientific_workflow.observations)
+    rubi_result = CoffeeScientificWorkflow._evaluate_rubi_ensemble(
+        (; snapshot, ensemble),
+        (rubi_s3=rubi_observation.values,),
+        rubi_evaluation.criteria,
+    )
+    @test rubi_result["ensemble_size"] == length(ENSEMBLE_SEEDS)
+    @test rubi_result["ensemble_means"]["primary_branch_count"] ≈ 28.4
+
     replay = grow_coffee()
     @test architecture_metrics(replay) == architecture
     @test isequal(

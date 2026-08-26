@@ -547,8 +547,8 @@ function _check_coffee_asset_provenance(
         )
         expected_command =
             "/usr/bin/qlmanage -t -s 1600 -o " *
-            "/private/tmp/amapsim-task13-coffee-png-review.WNTNDh " *
-            "/private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/" *
+            "/private/tmp/amapsim-coffee-pa1-4-png-review " *
+            "/private/tmp/amapsim-coffee-pa1-4-direct-assets/" *
             basename(source_path)
         get(row, "rasterization_command", nothing) == expected_command || error(
             "$png_path must record the exact Quick Look invocation",

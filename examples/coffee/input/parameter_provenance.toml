@@ -221,10 +221,10 @@ meaning = "Adds readable woody taper to PA1-PA3; ignored visually for reference-
 [[parameters]]
 id = "axis.geometry.initial_organ_length"
 fpa_record = "lnginit"
-value = "PA1=5, PA2=3.3, PA3=2.2, PA4=13"
+value = "PA1=4, PA2=3.3, PA3=2.2, PA4=13"
 unit = "cm"
 evidence_class = "observed-specimen plus authored"
-meaning = "Five-centimetre trunk metamers, the shipped Rubi specimen's mean primary internode scale, an authored secondary internode, and a 12 cm blade plus 1 cm petiole."
+meaning = "Four-centimetre trunk metamers reproduce the shipped 40-metamer Rubi specimen's 160.47 cm height, the 3.3 cm PA2 value retains its mean primary-internode scale, the PA3 value is authored, and PA4 represents a 12 cm blade plus 1 cm petiole."
 source_ids = ["plantgeom_rubi_specimen", "kew", "wfo"]
 
 [[parameters]]

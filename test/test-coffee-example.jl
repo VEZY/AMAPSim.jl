@@ -52,6 +52,13 @@
     @test occursin("horizon-8 continuation audit", comparison_targets["role"])
 
     summary = parameter_summary(mapped)
+    length_row = only(filter(
+        row -> row.name == "trunk/primary/secondary/leaf organ length",
+        summary,
+    ))
+    @test length_row.value == "4 / 3.3 / 2.2 / 13"
+    @test valueat(mapped.axis.geometry.initial_organ_length, 0.0) == 4.0
+    @test valueat(mapped.axis.geometry.initial_organ_length, 1.0) == 3.3
     symbol_row = only(filter(
         row -> row.name == "effective lateral-production organ symbols",
         summary,
@@ -1103,7 +1110,8 @@ end
     @test 55.0 <= posture.secondary_insertion_angle_degrees_median <= 65.0
     @test 0.0 <= posture.secondary_upturn_degrees_median <= 4.0
     @test -20.0 <= posture.leaf_elevation_degrees_median <= 0.0
-    @test 110.0 <= geometry.height_cm <= 160.0
+    @test geometry.height_cm ≈ 96.0
+    @test 90.0 <= geometry.height_cm <= 110.0
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 125.0
 

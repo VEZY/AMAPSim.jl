@@ -1,29 +1,29 @@
 canonical_seed = 2026
 developmental_horizons = [1, 2, 3]
-driver_sha256 = "c759fcbd1190430b505f9f4d3f39a2c810648603c246557802adb82acd90a2aa"
+driver_sha256 = "3f0eaddedf7f4769cfe67c8c8415c7e1630d63213e579d846849207c3773bf70"
 ensemble_passed = true
 ensemble_seeds = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045]
 example = "Coffea arabica cv. Rubi, irrigated S3 structural example"
-parameter_sha256 = "cae7b50afcb592f312916c17292ee496353b3d6b427d33065bff69c1b4992120"
-provenance_sha256 = "1f2a7bf2eedb522fa889c81ae6d204bafa7fef973d20337e7a77f687bfc90567"
+parameter_sha256 = "7e8942d981ff375eb80ea16c5fe9036c435fe072af404f21923e68211926e604"
+provenance_sha256 = "d2b943edc463f3a92007920bed6535c97a68806df628832b0449fe86682edbff"
 schema_version = 3
 scope = "thesis-backed structural target; developmental time is not mapped to days after planting"
 
 [artifacts."coffee-comparison-front.svg"]
-bytes = 1563544
-sha256 = "9cb352150de160e2f7fb49316fe550231c19f34f4ba966683ec7ce3ed8385058"
+bytes = 1563896
+sha256 = "be022d6fbe9aba0deaa01803fe86ddffa6f5783b3326c6c36dcb95c8a3b3e789"
 
 [artifacts."coffee-comparison-perspective.svg"]
-bytes = 1563259
-sha256 = "0bb338ce0bd9986ba2f441a13d2d0b0596519dc6de2f54637f5ccf9292a5d71a"
+bytes = 1564034
+sha256 = "e01dbf02a5d8ab4dc80536217ed96d442467dd5d366708a587f90e76672f3284"
 
 [artifacts."coffee-comparison-side.svg"]
-bytes = 1564214
-sha256 = "189d6a48f6aa799d4260234b1936b2736d0ee2e5116d0a4c6eaac755ad9bdc58"
+bytes = 1564194
+sha256 = "62f7f6a5b98427577acf0e475477461a56c0ec95f1932465f0d0b36155077ecf"
 
 [artifacts."coffee-comparison-top.svg"]
-bytes = 1563586
-sha256 = "2b7612f49374d1a08b8f8e9bf964e6debf7c9872525daa6afd2465a47a6e2e74"
+bytes = 1563648
+sha256 = "c7d6a777981fbe6757c67220a6f0498ca590276c25cbee5f790d40827ba2dbc0"
 
 [artifacts."coffee-continuation-audit.csv"]
 bytes = 1823
@@ -34,56 +34,56 @@ bytes = 4938
 sha256 = "9ba2f88d81e8ab294d43640494b8b4bf02b51a1c25c8109fcfca431721272418"
 
 [artifacts."coffee-final-front.svg"]
-bytes = 356129
-sha256 = "3c7261767bc8b0428608b5db84b75cfe44b5f7765c714833e877d72f81f242e3"
+bytes = 356240
+sha256 = "50518ad09bfc3f633eff26c17b60b0eb3384f3eef4a28cb68f973fd57e27dbcf"
 
 [artifacts."coffee-final-organs.csv"]
-bytes = 275526
-sha256 = "3d6cafb3d4684c48feeaaa42fcc505f5bcc1a897a62323f8a114fa935420d182"
+bytes = 275560
+sha256 = "bbced4be49ae38ed5c54732c8f0cd8e42a822a4d645b97e53f0bb8a32f6a55a2"
 
 [artifacts."coffee-final-perspective.svg"]
-bytes = 355352
-sha256 = "95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1"
+bytes = 355754
+sha256 = "8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5"
 
 [artifacts."coffee-final-side.svg"]
-bytes = 356179
-sha256 = "fab9ddc382df0f434228abba349c0539971b1b4d89af77e6d234f85cefaaabb2"
+bytes = 356284
+sha256 = "f2bb8ff322905662c15155466acf0f161382824aeb2a88c5a0904f10f92cce8c"
 
 [artifacts."coffee-final-top.svg"]
-bytes = 356187
-sha256 = "12a9e3be427ddcaaf26aad45f5c4db9d2ceb1e0cf16c80ac97f7620cf02ad50d"
+bytes = 356220
+sha256 = "491b193f39c54d9065e5386069d7f4bf23293bf15fc44c78e6b2d0af500ce7bf"
 
 [artifacts."coffee-final.mtg"]
 bytes = 1505634
-sha256 = "778d87a43b2c0f13fb2a96e23e0ea3319ec7fc7a1056e87466010c341e8bafea"
+sha256 = "11ebca53f388a778eae27efe58063558f010abd99ce6c4adb59744f04fa2892c"
 
 [artifacts."coffee-final.opf"]
-bytes = 6186671
-sha256 = "847edeee176961438c7b9d47f2ea5133588435c35dc83f6b398dc46fefcb59cb"
+bytes = 6186563
+sha256 = "5f0d5207c9a2c0d81d32ddb210b976d287eeb11d1c02f3c2177e620c87dddb0f"
 
 [artifacts."coffee-geometry-summary.csv"]
-bytes = 755
-sha256 = "8325c5eada62c38d7eb45fe0e88c2c12d978615a40b50987b960db1d9c81a2b6"
+bytes = 750
+sha256 = "c4ec7be3a277336b2078c0d725e468d63827599e502e1896289b3921a741dc46"
 
 [artifacts."coffee-horizon-1.svg"]
-bytes = 8621
-sha256 = "ed30b18f76697c5eb0ab1114344d39b4c31168dbbd0fe113badda8ce5f7bb066"
+bytes = 8650
+sha256 = "9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8"
 
 [artifacts."coffee-horizon-2.svg"]
-bytes = 101315
-sha256 = "00671db1f2ccb40282fa419d84d2a2dbca10070396cf149b5c4069b3f00a5840"
+bytes = 101415
+sha256 = "e8686bc4139327b28b02f7cf2e450604bd3a72d7e9b6b19ff0675fcbe38176cd"
 
 [artifacts."coffee-horizon-3.svg"]
-bytes = 355352
-sha256 = "95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1"
+bytes = 355754
+sha256 = "8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5"
 
 [artifacts."coffee-parameter-summary.csv"]
-bytes = 2785
-sha256 = "5dfc68a08dbd530631bcbde98062268382c2072bfa76e62bf724c61ccaaa559a"
+bytes = 2792
+sha256 = "db2e208a8ec43976007f9c5c0ec1319ccb8a4c6f7d05331e1e0a344be29bfe00"
 
 [artifacts."coffee-plantgeom-comparison.csv"]
-bytes = 2118
-sha256 = "df898aee285c3fbf0cba85bc556b4097f6248d9eb283c05ac923abcdf6038adc"
+bytes = 2120
+sha256 = "972601c95308c1aa5c1399d056d0f626ee45916a7ef55ae9cefd817c4925a6d3"
 
 [artifacts."coffee-plantgeom-reference-front.svg"]
 bytes = 1251041
@@ -94,8 +94,8 @@ bytes = 1255182
 sha256 = "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
 
 [artifacts."coffee-run-manifest.toml"]
-bytes = 99851
-sha256 = "ceaddb87ba4bce963e5d4dfe8da7d20042c5bfe31e5b3db5b5e52f7562dbbfc1"
+bytes = 99675
+sha256 = "f16b771f9c07b8abedfe2a13175c2bc71713b1e72174d3dc79e74866176f43e3"
 
 [artifacts."coffee-topology-summary.csv"]
 bytes = 1715
@@ -235,22 +235,22 @@ trunk_internode_count = 24
 undeveloped_secondary_axis_count = 7
 
 [final_geometry]
-crown_width_x_cm = 81.19028792312018
+crown_width_x_cm = 81.1902879231202
 crown_width_y_cm = 103.6619598930208
-height_cm = 120.0
+height_cm = 96.0
 horizon = 3.0
 leaf_count = 643
 organ_count = 974
 seed = 2026
-surface_area_cm2 = 17512.438449882673
+surface_area_cm2 = 17395.201913787118
 triangle_count = 370672
 vertex_count = 211075
 wood_count = 331
 xmax = 37.145616962083686
-xmin = -44.044670961036495
+xmin = -44.04467096103651
 ymax = 55.95097136284305
 ymin = -47.71098853017776
-zmax = 120.0
+zmax = 96.0
 zmin = -6.826349307125032e-17
 
 [leaf_reference_mesh]
@@ -342,7 +342,7 @@ horizon = 5.0
     dormant_secondary_bud_count = 10
     estimated_leaf_area_m2 = 8.502593169886001
     first_primary_branch_rank = 7
-    height_cm = 200.0
+    height_cm = 160.0
     horizon = 5.0
     initiated_secondary_axis_count = 84
     last_primary_branch_rank = 40
@@ -378,7 +378,7 @@ horizon = 5.0
     primary_metamer_maximum = 35
     primary_metamer_median = 17.0
     primary_shared_time_per_test = true
-    primary_upturn_degrees_median = 7.123119960682345
+    primary_upturn_degrees_median = 7.123119960682416
     sampled_secondary_dormancy_count = 73
     secondary_basal_diameter_cm_median = 0.4624532228139069
     secondary_branch_count = 63
@@ -406,7 +406,7 @@ horizon = "5.0"
 relative_path = "coffee-comparison-front.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "9cb352150de160e2f7fb49316fe550231c19f34f4ba966683ec7ce3ed8385058"
+sha256 = "be022d6fbe9aba0deaa01803fe86ddffa6f5783b3326c6c36dcb95c8a3b3e789"
 source = "AMAPSim PlantGeom-comparison snapshot"
 
     [svg_renderings.camera]
@@ -423,7 +423,7 @@ horizon = "5.0"
 relative_path = "coffee-comparison-perspective.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "0bb338ce0bd9986ba2f441a13d2d0b0596519dc6de2f54637f5ccf9292a5d71a"
+sha256 = "e01dbf02a5d8ab4dc80536217ed96d442467dd5d366708a587f90e76672f3284"
 source = "AMAPSim PlantGeom-comparison snapshot"
 
     [svg_renderings.camera]
@@ -440,7 +440,7 @@ horizon = "5.0"
 relative_path = "coffee-comparison-side.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "189d6a48f6aa799d4260234b1936b2736d0ee2e5116d0a4c6eaac755ad9bdc58"
+sha256 = "62f7f6a5b98427577acf0e475477461a56c0ec95f1932465f0d0b36155077ecf"
 source = "AMAPSim PlantGeom-comparison snapshot"
 
     [svg_renderings.camera]
@@ -457,7 +457,7 @@ horizon = "5.0"
 relative_path = "coffee-comparison-top.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "2b7612f49374d1a08b8f8e9bf964e6debf7c9872525daa6afd2465a47a6e2e74"
+sha256 = "c7d6a777981fbe6757c67220a6f0498ca590276c25cbee5f790d40827ba2dbc0"
 source = "AMAPSim PlantGeom-comparison snapshot"
 
     [svg_renderings.camera]
@@ -474,7 +474,7 @@ horizon = "3.0"
 relative_path = "coffee-final-front.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "3c7261767bc8b0428608b5db84b75cfe44b5f7765c714833e877d72f81f242e3"
+sha256 = "50518ad09bfc3f633eff26c17b60b0eb3384f3eef4a28cb68f973fd57e27dbcf"
 source = "AMAPSim final developmental snapshot"
 
     [svg_renderings.camera]
@@ -491,7 +491,7 @@ horizon = "3.0"
 relative_path = "coffee-final-perspective.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1"
+sha256 = "8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5"
 source = "AMAPSim final developmental snapshot"
 
     [svg_renderings.camera]
@@ -508,7 +508,7 @@ horizon = "3.0"
 relative_path = "coffee-final-side.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "fab9ddc382df0f434228abba349c0539971b1b4d89af77e6d234f85cefaaabb2"
+sha256 = "f2bb8ff322905662c15155466acf0f161382824aeb2a88c5a0904f10f92cce8c"
 source = "AMAPSim final developmental snapshot"
 
     [svg_renderings.camera]
@@ -525,7 +525,7 @@ horizon = "3.0"
 relative_path = "coffee-final-top.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "12a9e3be427ddcaaf26aad45f5c4db9d2ceb1e0cf16c80ac97f7620cf02ad50d"
+sha256 = "491b193f39c54d9065e5386069d7f4bf23293bf15fc44c78e6b2d0af500ce7bf"
 source = "AMAPSim final developmental snapshot"
 
     [svg_renderings.camera]
@@ -542,7 +542,7 @@ horizon = "1.0"
 relative_path = "coffee-horizon-1.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "ed30b18f76697c5eb0ab1114344d39b4c31168dbbd0fe113badda8ce5f7bb066"
+sha256 = "9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8"
 source = "AMAPSim developmental snapshot"
 
     [svg_renderings.camera]
@@ -559,7 +559,7 @@ horizon = "2.0"
 relative_path = "coffee-horizon-2.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "00671db1f2ccb40282fa419d84d2a2dbca10070396cf149b5c4069b3f00a5840"
+sha256 = "e8686bc4139327b28b02f7cf2e450604bd3a72d7e9b6b19ff0675fcbe38176cd"
 source = "AMAPSim developmental snapshot"
 
     [svg_renderings.camera]
@@ -576,7 +576,7 @@ horizon = "3.0"
 relative_path = "coffee-horizon-3.svg"
 renderer = "render_snapshot/vector-svg-v1"
 seed = "2026"
-sha256 = "95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1"
+sha256 = "8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5"
 source = "AMAPSim developmental snapshot"
 
     [svg_renderings.camera]

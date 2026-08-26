@@ -265,22 +265,22 @@ claim that the still-dirty development tree is a frozen release candidate.
 
 | Asset | SHA-256 | Provenance kind |
 | --- | --- | --- |
-| `docs/src/coffee-assets/coffee-comparison-front.svg` | `9cb352150de160e2f7fb49316fe550231c19f34f4ba966683ec7ce3ed8385058` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `0bb338ce0bd9986ba2f441a13d2d0b0596519dc6de2f54637f5ccf9292a5d71a` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-side.svg` | `189d6a48f6aa799d4260234b1936b2736d0ee2e5116d0a4c6eaac755ad9bdc58` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-top.svg` | `2b7612f49374d1a08b8f8e9bf964e6debf7c9872525daa6afd2465a47a6e2e74` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-front.svg` | `3c7261767bc8b0428608b5db84b75cfe44b5f7765c714833e877d72f81f242e3` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-perspective.svg` | `95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-side.svg` | `fab9ddc382df0f434228abba349c0539971b1b4d89af77e6d234f85cefaaabb2` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-top.svg` | `12a9e3be427ddcaaf26aad45f5c4db9d2ceb1e0cf16c80ac97f7620cf02ad50d` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-1.svg` | `ed30b18f76697c5eb0ab1114344d39b4c31168dbbd0fe113badda8ce5f7bb066` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-2.svg` | `00671db1f2ccb40282fa419d84d2a2dbca10070396cf149b5c4069b3f00a5840` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-3.svg` | `95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1` | Generated vector; intentionally identical to the final perspective at horizon 3 |
+| `docs/src/coffee-assets/coffee-comparison-front.svg` | `be022d6fbe9aba0deaa01803fe86ddffa6f5783b3326c6c36dcb95c8a3b3e789` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `e01dbf02a5d8ab4dc80536217ed96d442467dd5d366708a587f90e76672f3284` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-side.svg` | `62f7f6a5b98427577acf0e475477461a56c0ec95f1932465f0d0b36155077ecf` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-top.svg` | `c7d6a777981fbe6757c67220a6f0498ca590276c25cbee5f790d40827ba2dbc0` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-front.svg` | `50518ad09bfc3f633eff26c17b60b0eb3384f3eef4a28cb68f973fd57e27dbcf` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-perspective.svg` | `8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-side.svg` | `f2bb8ff322905662c15155466acf0f161382824aeb2a88c5a0904f10f92cce8c` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-top.svg` | `491b193f39c54d9065e5386069d7f4bf23293bf15fc44c78e6b2d0af500ce7bf` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-1.svg` | `9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-2.svg` | `e8686bc4139327b28b02f7cf2e450604bd3a72d7e9b6b19ff0675fcbe38176cd` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-3.svg` | `8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5` | Generated vector; intentionally identical to the final perspective at horizon 3 |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` | `3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
-| `docs/src/coffee-assets/coffee-parameter-curves.svg` | `a3c27388cad301ee6d27207e7e9166b679641ccdffac1468f76e5cc266746cfc` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `0ac4d6712dc3cd6cb7e262fa2c0019d952b5a27803a534b3e9619c681069ee54` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `9c33147248db1ed9e4f166cc43be7599909c8e8eecc90cc87826c47f110b42c4` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -290,7 +290,7 @@ development setup. Its live source evidence is:
 
 | Source | SHA-256 |
 | --- | --- |
-| `examples/coffee/run.jl` | `c759fcbd1190430b505f9f4d3f39a2c810648603c246557802adb82acd90a2aa` |
+| `examples/coffee/run.jl` | `3f0eaddedf7f4769cfe67c8c8415c7e1630d63213e579d846849207c3773bf70` |
 | `examples/coffee/Project.toml` | `0600756fa942ef161ea228347290803a84427c61ecf98931c327cc2f16d3bf57` |
 | `examples/coffee/Manifest.toml` | `e3a584f11f27dd743d27f06cc64278c7ace0e7c8acea13118964abab09d38542` |
 | `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |
@@ -300,11 +300,11 @@ Five reviewed PNGs are retained for consumers that do not display SVG. They
 were rasterized on macOS 26.5.2 with these five recorded invocations:
 
 ```sh
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-comparison-front.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-comparison-perspective.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-final-perspective.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-plantgeom-reference-front.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-task13-coffee-png-review.WNTNDh /private/tmp/amapsim-task13-coffee-direct-assets-v1.SAmkEq/coffee-plantgeom-reference-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-comparison-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-comparison-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-final-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-perspective.svg
 ```
 
 Quick Look created one 1600 × 1600 `<source>.svg.png` file per invocation;
@@ -315,9 +315,9 @@ hashes of their registered SVG sources are nevertheless exact:
 
 | Derived PNG | SHA-256 | Registered SVG source |
 | --- | --- | --- |
-| `docs/src/coffee-assets/coffee-comparison-front.png` | `3aaeb0f84fc911eb09efc502e74a68cd1d6bc7a5a3946be5129c6a57bdf16330` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`9cb352150de160e2f7fb49316fe550231c19f34f4ba966683ec7ce3ed8385058`) |
-| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `888de39006ed0dd27a33eb135908312d13e7fe4df651df78986adcf1243d5910` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`0bb338ce0bd9986ba2f441a13d2d0b0596519dc6de2f54637f5ccf9292a5d71a`) |
-| `docs/src/coffee-assets/coffee-final-perspective.png` | `c738817157d1876a60d77143ae1bda3ccb75ce5f4b158d423912ce0707c32129` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`95a7016658389c65aaa26761b15c64afa860c5db6202a944d599abe7de4e2af1`) |
+| `docs/src/coffee-assets/coffee-comparison-front.png` | `e8f68dd7754c4f0a9a493c3eb047b1e61997be21d1f111535c36ccf01da74212` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`be022d6fbe9aba0deaa01803fe86ddffa6f5783b3326c6c36dcb95c8a3b3e789`) |
+| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `a0007924b95bacf7141cf5ab40ad7b70b5a11a41698b664c06763bb1b90bd32d` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`e01dbf02a5d8ab4dc80536217ed96d442467dd5d366708a587f90e76672f3284`) |
+| `docs/src/coffee-assets/coffee-final-perspective.png` | `720bd541f4d899c3a4cbf0c6675dc0e34c43b5477053cf25fb62104cbc80a40b` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5`) |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.png` | `0170436f77ef259b5a83a0fea1c25ab17d4142c5e199869a7a6781e99e70e527` | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` (`3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4`) |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.png` | `5edef5acf6fe06387e62298fa69eabb98dbca3b0401f3f31a5cffc34895d7137` | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` (`b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969`) |
 

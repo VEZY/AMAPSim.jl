@@ -34,11 +34,11 @@
     <rect width="320" height="310" rx="16" fill="#fff" stroke="#d8ddd3"/>
     <text x="160" y="30" text-anchor="middle" class="label">Product length (cm)</text>
     <line x1="45" y1="260" x2="285" y2="260" class="axis"/>
-    <rect x="50" y="183" width="40" height="77" rx="4" class="pa1"/>
+    <rect x="50" y="198" width="40" height="62" rx="4" class="pa1"/>
     <rect x="110" y="209" width="40" height="51" rx="4" class="pa2"/>
     <rect x="170" y="226" width="40" height="34" rx="4" class="pa3"/>
     <rect x="230" y="60" width="40" height="200" rx="4" class="pa4"/>
-    <text x="70" y="176" text-anchor="middle" class="label">5.0</text>
+    <text x="70" y="191" text-anchor="middle" class="label">4.0</text>
     <text x="130" y="202" text-anchor="middle" class="label">3.3</text>
     <text x="190" y="219" text-anchor="middle" class="label">2.2</text>
     <text x="250" y="53" text-anchor="middle" class="label">13.0</text>

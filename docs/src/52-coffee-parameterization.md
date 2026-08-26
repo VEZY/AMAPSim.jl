@@ -72,6 +72,10 @@ and [World Flora Online](https://www.worldfloraonline.org/taxon/wfo-0000910097).
 The `3.3 cm` PA2 internode is inside the genotype-specific range reported by
 [Rodrigues et al. (2016)](https://pubmed.ncbi.nlm.nih.gov/26909972/); it is not
 treated as a universal coffee constant.
+The PA1 value is `4.0 cm`: with 40 trunk metamers it gives a `160.0 cm`
+simulated height, compared with `160.47 cm` for the shipped PlantGeom Rubi
+specimen. Reducing only PA1 leaves primary-axis lengths and crown width
+unchanged while removing the previous `200 cm` vertical overshoot.
 
 ## Axis and lateral-production mapping
 

@@ -530,11 +530,12 @@ secondary axes and 467 secondary metamers versus 91 and 631; it therefore
 lacks inner crown fill. Conversely it has 2,823 developed leaf organs versus
 2,179, but their median dimensions are only `11.09 × 4.72 cm` versus
 `15.35 × 8.82 cm`. Total leaf area is consequently much closer (`8.50` versus
-`7.80 m²`) than either leaf count or individual size. The simulated plant is
-also `200.0 cm` high versus `160.5 cm`. The posture revision brings its X/Y
-crown widths to `164.4/199.1 cm`, close to the reference
-`168.7/208.2 cm`, although this bounding-box agreement does not prove that the
-internal crown volume and gap distribution are realistic.
+`7.80 m²`) than either leaf count or individual size. Reducing only the PA1
+internode target from `5.0` to `4.0 cm` brings the simulated height from
+`200.0` to `160.0 cm`, versus `160.5 cm` in the reference, without changing
+primary-axis lengths. Its X/Y crown widths remain `164.4/199.1 cm`, close to
+the reference `168.7/208.2 cm`, although this bounding-box agreement does not
+prove that the internal crown volume and gap distribution are realistic.
 
 Radial growth is no longer missing. At horizon `5`, AMAPSim's basal trunk
 diameter is `4.36 cm`, only `4.5%` above the PlantGeom value of `4.18 cm`.

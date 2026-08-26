@@ -2184,9 +2184,9 @@ function parameter_summary(parameters)
         ),
         (
             name="trunk/primary/secondary/leaf organ length",
-            value="5 / 3.3 / 2.2 / 13",
+            value="4 / 3.3 / 2.2 / 13",
             unit="cm",
-            evidence="observed specimen plus authored",
+            evidence="PlantGeom specimen scale plus authored",
         ),
         (
             name="trunk/primary/secondary/leaf width or diameter",

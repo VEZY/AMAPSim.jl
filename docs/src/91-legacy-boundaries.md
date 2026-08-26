@@ -115,6 +115,12 @@ input alias normalized to the stable `Phytomer` spelling. That import preserves
 the ranks of realized sites and aggregate test horizons, but it cannot rebuild
 the per-attempt runtime ledger rows that were never serialized.
 
+For a durable file migration, use
+`migrate_plant("plant-v0.1.mtg", "plant-current.mtg")`. It preserves the source,
+normalizes through the same explicit reader boundary, and publishes a separate
+canonical file transactionally. The v0.1 reader remains an external-format
+adapter; it is not used by live schema-v0.2 simulation code.
+
 Immediate, delayed, cycle-delayed, and traumatic child axes are direct
 children of their bearer phytomere. They retain `BearerPhytomerID`,
 `BearerAxisID`, the one-based `BearerAxisPhytomerIndex` and

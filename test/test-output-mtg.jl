@@ -639,6 +639,148 @@ end
     end
 end
 
+@testitem "Plant-file migration is explicit, transactional, and source preserving" begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantGeom
+
+    topology = build_initial_topology(runtime_scaffold=true)
+    topology.scene[:SchemaVersion] = "0.1"
+    legacy_site = AMAPSim._amapsim_node(
+        topology.zone,
+        :/,
+        :TestSite,
+        1,
+        AMAPSIM_MTG_SCALES.test_site;
+        attributes=(
+            TestSiteIndex=1,
+            GrowthUnitTestIndex=1,
+            CycleTestIndex=1,
+            AxisTestIndex=1,
+            RealizedInternode=true,
+        ),
+    )
+    MultiScaleTreeGraph.reparent!(topology.internode, legacy_site)
+    MultiScaleTreeGraph.reparent!(topology.bud, legacy_site)
+
+    mktempdir() do directory
+        source = joinpath(directory, "legacy.mtg")
+        destination = joinpath(directory, "canonical.mtg")
+        write_mtg(source, topology.scene)
+        source_bytes = read(source)
+
+        @test migrate_plant(
+            source,
+            destination;
+            input_format=:mtg,
+            output_format=:mtg,
+        ) == abspath(destination)
+        @test read(source) == source_bytes
+        @test read_plant(source; normalize_legacy=true)[:SchemaVersion] == "0.2"
+
+        migrated = read_plant(destination)
+        @test migrated[:SchemaVersion] == "0.2"
+        @test migrated[:NormalizedFromSchemaVersion] == "0.1"
+        @test !any(
+            node -> symbol(node) in (:TestSite, :Metamer),
+            traverse(migrated, identity),
+        )
+
+        @test_throws ArgumentError migrate_plant(source, source; overwrite=true)
+        source_link = joinpath(directory, "legacy-link.mtg")
+        symlink(source, source_link)
+        @test_throws ArgumentError migrate_plant(source_link, source; overwrite=true)
+        @test read(source) == source_bytes
+
+        sentinel = joinpath(directory, "sentinel.mtg")
+        write(sentinel, "preserve me")
+        @test_throws ArgumentError migrate_plant(source, sentinel)
+        @test read(sentinel, String) == "preserve me"
+        @test migrate_plant(source, sentinel; overwrite=true) == abspath(sentinel)
+        @test read_plant(sentinel)[:SchemaVersion] == "0.2"
+
+        extensionless_source = joinpath(directory, "legacy-without-extension")
+        write_mtg(extensionless_source, topology.scene)
+        explicit = joinpath(directory, "canonical-without-extension")
+        @test migrate_plant(
+            extensionless_source,
+            explicit;
+            input_format=:mtg,
+            output_format=:mtg,
+        ) == abspath(explicit)
+        @test read_plant(explicit; format=:mtg)[:SchemaVersion] == "0.2"
+
+        conflicting_suffix = joinpath(directory, "conflicting.opf")
+        @test_throws "output_format=:mtg conflicts" migrate_plant(
+            source,
+            conflicting_suffix;
+            output_format=:mtg,
+        )
+
+        future = build_initial_topology()
+        future.scene[:SchemaVersion] = "9.0"
+        future_path = joinpath(directory, "future.mtg")
+        write_mtg(future_path, future.scene)
+        rejected_destination = joinpath(directory, "future-migrated.mtg")
+        @test_throws "future AMAPSim MTG schema" migrate_plant(
+            future_path,
+            rejected_destination,
+        )
+        @test !ispath(rejected_destination)
+
+        geometric = build_initial_topology(
+            internode_length=0.2,
+            internode_width=0.02,
+        )
+        build_geometry!(geometric)
+        opf_source = joinpath(directory, "geometric-source.opf")
+        opf_destination = joinpath(directory, "geometric-current.opf")
+        write_plant(opf_source, geometric)
+        opf_source_bytes = read(opf_source)
+        @test migrate_plant(opf_source, opf_destination) ==
+              abspath(opf_destination)
+        @test read(opf_source) == opf_source_bytes
+        opf_source_round_trip = read_plant(opf_source)
+        opf_destination_round_trip = read_plant(opf_destination)
+        @test topology_signature(opf_destination_round_trip) ==
+              topology_signature(opf_source_round_trip)
+        source_internode = only(
+            node for node in traverse(opf_source_round_trip, identity)
+            if symbol(node) == :Internode
+        )
+        destination_internode = only(
+            node for node in traverse(opf_destination_round_trip, identity)
+            if symbol(node) == :Internode
+        )
+        @test PlantGeom.has_geometry(source_internode) &&
+              PlantGeom.has_geometry(destination_internode)
+        geometry_bounds(node) = (
+            PlantGeom.xmin(node),
+            PlantGeom.xmax(node),
+            PlantGeom.ymin(node),
+            PlantGeom.ymax(node),
+            PlantGeom.zmin(node),
+            PlantGeom.zmax(node),
+        )
+        @test collect(geometry_bounds(destination_internode)) ≈
+              collect(geometry_bounds(source_internode)) atol = 1.0e-12
+
+        unbuilt = build_initial_topology(
+            internode_length=0.2,
+            internode_width=0.02,
+        )
+        unbuilt_source = joinpath(directory, "unbuilt.mtg")
+        unbuilt_opf = joinpath(directory, "unbuilt.opf")
+        write_plant(unbuilt_source, unbuilt)
+        @test_throws "plant migration is format-preserving" migrate_plant(
+            unbuilt_source,
+            unbuilt_opf,
+        )
+        @test !ispath(unbuilt_opf)
+    end
+end
+
 @testitem "Legacy native MTG normalization is explicit and botanical" begin
     using AMAPSim
     using AMAPSim.Modeling

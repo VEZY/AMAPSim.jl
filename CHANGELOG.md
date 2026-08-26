@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
+- A source-preserving, format-preserving `migrate_plant` boundary that
+  normalizes supported native plant schemas into a separate canonical file
+  through the existing transactional MTG/OPF writer. Direct MTG-to-OPF
+  migration is rejected because native MTG omits materialized geometry; use an
+  explicit read, geometry reconstruction, and write workflow for conversion.
 - Native `AxisCategory` definitions with user-owned stable identifiers and a
   required immutable initial physiological age, without built-in
   trunk/primary/secondary semantics.

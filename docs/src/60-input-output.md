@@ -63,6 +63,27 @@ coordinate_scale=1.0)`, but they are not silently presented as native AMAPSim
 state. OPS scene bundles and multiple linked OPF files remain deferred until a
 concrete application requires them.
 
+## Migrate a supported historical plant file
+
+Use [`migrate_plant`](@ref) to normalize a supported historical schema and
+publish a separate canonical file:
+
+```julia
+migrate_plant("plant-v0.1.mtg", "plant-current.mtg")
+```
+
+The source is never modified, and source and destination cannot identify the
+same file. The destination is protected unless `overwrite=true`, using the same
+transactional writer as [`write_plant`](@ref). Future or unsupported schemas
+are rejected. This boundary migrates architectural state only; rebuild the
+PlantSimEngine model explicitly after import. Migration is format-preserving:
+MTG remains MTG, and OPF-to-OPF migration preserves embedded geometry. Native
+MTG intentionally omits materialized geometry, so direct MTG-to-OPF migration
+is rejected. For that conversion, call [`read_plant`](@ref), reconstruct
+geometry with [`build_geometry!`](@ref), then call [`write_plant`](@ref).
+Pass `input_format` or `output_format` for an extensionless path; when a
+recognized suffix is present, an explicit keyword must agree with it.
+
 ## Event tables
 
 [`event_table`](@ref) collects the normalized per-plant traces from a

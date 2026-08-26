@@ -144,6 +144,7 @@
         :geometry_table,
         :import_fpa,
         :load_editor_toml!,
+        :migrate_plant,
         :read_parameters,
         :read_native_scene,
         :read_plant,

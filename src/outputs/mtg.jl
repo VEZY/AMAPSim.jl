@@ -495,3 +495,91 @@ function read_plant(
         normalize_legacy,
     )
 end
+
+function _same_plant_file(source::AbstractString, destination::AbstractString)
+    source_path = abspath(source)
+    destination_path = abspath(destination)
+    source_path == destination_path && return true
+    ispath(source_path) && ispath(destination_path) || return false
+    return Base.samefile(source_path, destination_path)
+end
+
+function _migration_plant_io_format(
+    path::AbstractString,
+    format,
+    keyword::Symbol,
+)
+    resolved = _plant_io_format(path, format)
+    isnothing(format) && return resolved
+    isempty(splitext(path)[2]) && return resolved
+    inferred = _plant_io_format(path, nothing)
+    resolved == inferred || throw(ArgumentError(
+        "$keyword=:$resolved conflicts with the format inferred from " *
+        "$(abspath(path)): :$inferred",
+    ))
+    return resolved
+end
+
+"""
+    migrate_plant(source, destination;
+                  input_format=nothing,
+                  output_format=nothing,
+                  overwrite=false)
+
+Read a supported AMAPSim plant file, normalize every supported historical
+schema to the current canonical representation, and write a new file in the
+same format through the transactional [`write_plant`](@ref) boundary.
+
+The source is never modified. `source` and `destination` must identify
+different files, including through symbolic links. Existing destinations are
+preserved unless `overwrite=true`. Input and output formats are inferred from
+recognized suffixes. An explicit `input_format` or `output_format` is required
+for an extensionless path and must agree with a recognized suffix when one is
+present; the two resolved formats must then match. Native MTG intentionally omits
+materialized geometry, so direct MTG-to-OPF migration is rejected. For format
+conversion, call [`read_plant`](@ref), reconstruct geometry when needed with
+[`build_geometry!`](@ref), then call [`write_plant`](@ref). Future and
+unsupported schemas are rejected by `read_plant`.
+
+This function is the supported replacement for ad hoc
+`read_plant(...; normalize_legacy=true)` followed by `write_plant(...)` scripts.
+It migrates architectural files, not live PlantSimEngine runtime state.
+"""
+function migrate_plant(
+    source::AbstractString,
+    destination::AbstractString;
+    input_format=nothing,
+    output_format=nothing,
+    overwrite::Bool=false,
+)
+    resolved_input_format = _migration_plant_io_format(
+        source,
+        input_format,
+        :input_format,
+    )
+    resolved_output_format = _migration_plant_io_format(
+        destination,
+        output_format,
+        :output_format,
+    )
+    resolved_input_format == resolved_output_format || throw(ArgumentError(
+        "plant migration is format-preserving; resolved input format " *
+        ":$resolved_input_format differs from output format " *
+        ":$resolved_output_format; use read_plant, build_geometry! when " *
+        "needed, and write_plant for format conversion",
+    ))
+    _same_plant_file(source, destination) && throw(ArgumentError(
+        "plant migration source and destination must identify different files",
+    ))
+    root = read_plant(
+        source;
+        format=resolved_input_format,
+        normalize_legacy=true,
+    )
+    return write_plant(
+        destination,
+        root;
+        format=resolved_output_format,
+        overwrite,
+    )
+end

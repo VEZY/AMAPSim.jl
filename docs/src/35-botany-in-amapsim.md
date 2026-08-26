@@ -66,6 +66,14 @@ evaluated, including failed and cycle-tail tests. It also separates “the fifth
 potential position” from “the fourth visible phytomere” when one earlier test
 failed, without exposing a non-botanical placeholder in the MTG.
 
+The live counters owned by each apical-bud state are the single authority for
+the next developmental decision and its numerical ranks. After the topology
+mutation succeeds, AMAPSim copies that result into two derived views: an
+immutable ledger row for each attempted position and aggregate count attributes
+on the affected MTG scopes. Neither view is read back to advance the bud. This
+ordering keeps a failed or cycle-tail attempt auditable without allowing an
+output-oriented MTG field to compete with the event state.
+
 The active apical bud is a stable process target. As its axis grows, the bud is
 reparented under the latest realized `Phytomer` rather than replaced by an
 unrelated process. A failed test or theoretical cycle tail creates no public
@@ -79,14 +87,16 @@ When an apical event becomes due, the current implementation can:
 
 1. start a new growth unit or cycle when required;
 2. choose the preformed or neoformed zone;
-3. plan and record the next numerical developmental test;
+3. plan the next numerical developmental test from the bud's live counters;
 4. evaluate bud survival and whether a botanical product is realized;
 5. create a `Phytomer` only for a realized outcome, then create the declared
    product through PlantSimEngine and assign its symbol-independent dimensions,
    phyllotaxy, insertion state, and provenance;
 6. evaluate the appropriate immediate or delayed branching mechanisms;
 7. advance or end the cycle, growth unit, bud, or axis;
-8. schedule the next apical, dormancy, or pruning event.
+8. schedule the next apical, dormancy, or pruning event;
+9. append the immutable trace and developmental-site audit rows after the
+   topology and event-state changes succeed.
 
 Stochastic choices use an explicit random stream per plant. Markov branching
 states retain the current category; semi-Markov states also retain a residence

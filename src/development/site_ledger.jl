@@ -24,6 +24,13 @@ delayed and traumatic scans may decide them during a later event. Their latest
 live state belongs to the realized canonical Phytomer; emitted child axes are
 the structural authority. Canonical v0.2 records leave `legacy_test_site_id`
 empty. Legacy MTG normalization does not reconstruct runtime ledger rows.
+
+The live developmental counters in `ApicalBudState` are the authority for
+scheduling, ranks, and the next event. Records are appended only after the
+corresponding topology mutation succeeds; they are an immutable audit
+projection and are never read back to advance development. Scope-count MTG
+attributes are likewise committed snapshots of those counters, not a second
+source of developmental state.
 """
 struct DevelopmentSiteRecord{T<:Real}
     event_id::EventID

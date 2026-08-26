@@ -215,7 +215,7 @@ end
     @test trace.immediate_branch_count == 2
 end
 
-@testitem "Developmental-site batches are node-independent and ordered" begin
+@testitem "Bud counters author node-independent developmental-site batches" begin
     using AMAPSim
 
     state = (
@@ -236,6 +236,14 @@ end
         zone_test_index=2,
     )
     batch = AMAPSim._development_site_batch(state, plan)
+    # The append-only audit ledger is deliberately not an input to planning.
+    # A change of authority must therefore change this explicit contract.
+    @test !applicable(
+        AMAPSim._development_site_batch,
+        state,
+        plan,
+        AMAPSim.DevelopmentSiteRecord{Float64}[],
+    )
     main = AMAPSim._main_development_site(batch)
     tails = [
         AMAPSim._cycle_tail_development_site(batch, index)

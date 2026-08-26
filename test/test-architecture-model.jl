@@ -1542,7 +1542,9 @@ end
     aging_trace = only(aging_plant.status.event_trace)
     @test aging_trace.reference_age_before == 0.0
     @test aging_trace.reference_age_after == 2.0
+    @test aging_topology.bud[:CurrentPhysiologicalAge] == 3.0
     @test aging_topology.bud[:PhysiologicalAge] == 3.0
+    @test AMAPSim._meristem_current_physiological_age(aging_topology.bud) == 3.0
 end
 
 @testitem "Initial test dormancy uses aggregate and aging schedules" setup=[BotanicalArchitectureFixtures] begin

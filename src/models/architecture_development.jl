@@ -3722,7 +3722,10 @@ function _process_apical_growth_event!(
     )
     if dormancy.action != :continue
         initial_dormancy = candidate_state.initial_dormancy::InitialDormancy
-        bud_node[:PhysiologicalAge] = candidate_state.vigor.reference_age + 1
+        _set_meristem_current_physiological_age!(
+            bud_node,
+            candidate_state.vigor.reference_age + 1,
+        )
         next_process = nothing
         if dormancy.action == :dead
             bud_node[:State] = "dead"

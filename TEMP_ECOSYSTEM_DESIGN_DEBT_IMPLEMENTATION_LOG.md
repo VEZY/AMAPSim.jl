@@ -69,6 +69,7 @@ does not modify it.
 | 2026-08-26 | PlantBiophysics | `faa2f36` | Remove the dead ARCHIMED parser/copier/no-op light types and keep one bounded FvCB spelling deprecation | repository-wide live-caller inventory empty; Julia validation pending | ArchimedLight remains the canonical YAML/light-coupling owner |
 | 2026-08-26 | PlantBiophysics | `8f8d579` | Correct the maintained BeerShortwave documentation to provide `Ri_NIR_f` | Markdown diff reviewed; docs validation pending | not applicable |
 | 2026-08-26 | AMAPSim | `25294b5` | Add an explicit, source-preserving and format-preserving plant-file migration boundary | migration 25/25; exact public API contains 56 names; `git diff --check` passed | full AMAPSim gate remains pending with the status-ownership migration |
+| 2026-08-26 | AMAPSim | `c5c6355` | Require reviewed, exact source transitions in benchmark comparisons and bind provenance hashes to the parsed byte snapshots | benchmark harness 132/132; comparator transition cases 71/71 | comparative performance reports remain pending after downstream migrations |
 
 ## Compatibility registry
 
@@ -114,6 +115,7 @@ pass from compilation, a local commit, or another package's suite.
 | 2026-08-26 | PlantSimEngine | `e43da4c4` plus uncommitted initializer candidate, local MTG `7c3bc54` | ordinary hard-call regression file | passed, provisional only | 92/92 through an ordinary-stdio Kaimon child; the captured-stdio path separately exposed only the known Kaimon redirect artifact; final focused/full/docs gates remain pending independent review |
 | 2026-08-26 | AMAPSim | `25294b5` with local PlantSimEngine `5ccb49ac` and MultiScaleTreeGraph `7c3bc54` | plant-file migration and public API | passed | migration 25/25; exact 56-name user API includes `migrate_plant` and excludes it from `Modeling`; OPF oracle checks embedded geometry and mesh bounds |
 | 2026-08-26 | AMAPSim | `25294b5` plus the unrelated dirty coffee workflow | full quality/docs wrappers | failed | quality reached 297 passes and Documenter rendered all 41 pages before both hit the already-stale coffee driver asset hash; this is not acceptance evidence for the broader dirty tree and is not caused by the migration increment |
+| 2026-08-26 | AMAPSim | `c5c6355` with local PlantSimEngine `5ccb49ac` and MultiScaleTreeGraph `7c3bc54` | benchmark report and comparison harness | passed | 132/132, including deterministic workload metadata 47/47, lazy coffee declarations 14/14, and reviewed transition/comparability checks 71/71 |
 
 ## Resolved boundary decisions
 

@@ -1,6 +1,7 @@
 # Temporary goal: remove self-created design debt from the plant-model ecosystem
 
-Status: proposed cross-package implementation goal, not yet implemented or validated.
+Status: active cross-package implementation goal. Implementation and validation
+evidence is recorded in `TEMP_ECOSYSTEM_DESIGN_DEBT_IMPLEMENTATION_LOG.md`.
 
 This file is intentionally temporary. It should be used to drive a dedicated,
 evidence-based implementation effort across PlantSimEngine, AMAPSim,

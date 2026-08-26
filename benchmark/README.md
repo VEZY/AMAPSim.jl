@@ -94,19 +94,25 @@ performance gate: CI applies no timing, allocation, or memory threshold.
 ## Compare a candidate with a reviewed budget
 
 `compare_reports.jl` compares two schema-1 reports only after proving that the
-machine, sampling configuration, dependency manifest and source revisions,
-parameter hashes, deterministic workloads, and benchmark names are
-comparable. It never supplies a default tolerance. A budget must pin the exact
-baseline report hash, cite its review, state whether clean source trees are
-required, and name every enforced limit:
+machine, sampling configuration, dependency manifest, parameter hashes,
+deterministic workloads, and benchmark names are comparable. Source signatures
+must also be identical unless the schema-2 budget declares the exact baseline
+and candidate revisions. It never supplies a default tolerance. A budget must
+pin the exact baseline report hash, cite its review, state whether clean source
+trees are required, declare every source transition, and name every enforced
+limit:
 
 ```toml
-schema_version = 1
+schema_version = 2
 baseline_report_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 review_reference = "performance-budget-review-1"
 
 [comparability]
 require_clean_sources = true
+
+[comparability.source_transitions.PlantSimEngine]
+baseline_revision = "1111111111111111111111111111111111111111"
+candidate_revision = "2222222222222222222222222222222222222222"
 
 [benchmarks."single_plant/Merisier"]
 max_time_ratio = 1.10
@@ -115,10 +121,15 @@ max_allocations_ratio = 1.05
 ```
 
 The values above illustrate the schema only; they are not approved AMAPSim
-thresholds. Absolute `max_time_ns`, `max_memory_bytes`, and `max_allocations`
-limits are also supported. Unknown keys, a changed baseline hash, dirty source
-trees when cleanliness is required, or any provenance or workload mismatch
-are hard errors rather than failed performance checks.
+thresholds. Use `source_transitions = {}` under `[comparability]` when all four
+source signatures are identical. A transition may name `AMAPSim`,
+`MultiScaleTreeGraph`, `PlantGeom`, or `PlantSimEngine`. It changes only the Git
+revision: package version, source state, and manifest hash must remain equal,
+and both declared revisions must come from clean trees. Absolute
+`max_time_ns`, `max_memory_bytes`, and `max_allocations` limits are also
+supported. Unknown keys, a changed baseline hash, an undeclared or incorrectly
+pinned transition, dirty transition endpoints, or any provenance or workload
+mismatch are hard errors rather than failed performance checks.
 
 Run the comparison in the Kaimon-controlled benchmark session:
 
@@ -132,10 +143,22 @@ AMAPSimBenchmarkComparison.main([
 ])
 ```
 
+Only `main` and `compare_report_files` produce file-backed comparison evidence.
+They read each input once, then hash and parse that same in-memory byte
+snapshot. The lower-level `compare_reports` helper is internal: it trusts the
+three supplied SHA-256 values and therefore must not be used to claim that a
+dictionary came from particular file bytes.
+
 The return code is `0` only when every declared limit passes and `1` when the
-reports are comparable but at least one limit fails. Setting
-`require_clean_sources = false` is available for explicitly reviewed local
-diagnostics, but such a result is not release evidence.
+reports are comparable but at least one limit fails. The schema-2 comparison
+records the exact budget SHA-256 and the normalized baseline and candidate
+signatures for every declared transition. A normalized signature contains only
+`version`, `revision`, and `state`; checkout-local paths remain in the input
+reports and are deliberately excluded from transition evidence. Setting the
+`require_clean_sources` option to `false` is available for explicitly reviewed
+local diagnostics with otherwise identical source signatures. It does not
+authorize clean-to-dirty changes or dirty transition endpoints, and such a
+result is not release evidence.
 
 Do not approve a threshold until repeated baselines justify it, and never
 optimize by changing event ordering, random draws, topology, or retained

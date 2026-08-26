@@ -112,14 +112,28 @@ revisions and source state, the active manifest hash, workload sizes, and the
 path and SHA-256 digest of every parameter file. Treat each report as a
 machine-specific baseline rather than a portable expected result.
 
-`benchmark/compare_reports.jl` applies an explicit reviewed-budget TOML to a
-baseline and candidate report. The budget pins the baseline SHA-256, records a
-review reference, and declares only named relative or absolute limits. The
-comparator rejects changed machine or sampling metadata, dependency manifests
-or source revisions, parameter hashes, workload counts, and benchmark sets. It
-also rejects dirty sources when the budget requires clean checkouts. A
-provenance mismatch is therefore an invalid comparison, not a performance
-failure.
+`benchmark/compare_reports.jl` applies an explicit schema-2 reviewed-budget
+TOML to a baseline and candidate report. The budget pins the baseline SHA-256,
+records a review reference, declares only named relative or absolute limits,
+and lists every accepted source transition as an exact baseline/candidate Git
+revision pair. Undeclared revisions must remain identical for AMAPSim,
+MultiScaleTreeGraph, PlantGeom, and PlantSimEngine. A declared transition may
+change only the revision: its endpoints must be clean and its package version
+and dependency manifest must remain unchanged.
+
+The comparator continues to reject changed machine or sampling metadata,
+parameter hashes, workload counts, and benchmark sets. It also rejects dirty
+sources when the budget requires clean checkouts. The schema-2 result records
+the budget SHA-256 and normalized source-transition signatures, so the reviewed
+policy remains tied to the comparison artifact. Those normalized signatures
+contain `version`, `revision`, and `state`, but omit checkout-local paths.
+
+Only the file entry points `compare_report_files` and `main` are evidence
+boundaries: each input is read once, then hashed and parsed from the same byte
+snapshot. The lower-level `compare_reports` helper is internal and trusts its
+supplied hashes. A provenance mismatch is therefore an invalid comparison, not
+a performance failure. See `benchmark/README.md` for the complete TOML schema
+and the explicitly non-release boundary of same-signature dirty diagnostics.
 
 No threshold is built into the repository. Establish repeated baselines before
 approving a regression budget, then keep that budget fixed while evaluating the

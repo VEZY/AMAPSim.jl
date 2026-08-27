@@ -14,7 +14,19 @@ include(joinpath(@__DIR__, "..", "coffee", "run.jl"))
 const PAR_WATT_TO_MICROMOL = 4.57
 const CARBON_MOLAR_MASS_G_PER_MICROMOL = 12.0e-6
 const CENTIMETRES_TO_METRES = 0.01
+const SQUARE_CENTIMETRES_TO_SQUARE_METRES = 1.0e-4
 const COFFEE_LIGHT_PLANT_ID = 1
+const ECOPHYSIOLOGY_BOTANICAL_LEAF_AREA_CONTRACT =
+    PlantSimEngine.variable_contracts(
+        RadiativeMeshToLeafPPFD(),
+    ).botanical_leaf_area
+const _ORGAN_STEP_CARBON_GAIN_CONTRACT = PlantSimEngine.VariableContract(
+    unit=:gram_carbon,
+    basis=:organ,
+    temporal=:step,
+    aggregation=:total,
+    extent=:extensive,
+)
 
 PlantSimEngine.@process "leaf_carbon_gain" verbose = false
 PlantSimEngine.@process "fixed_fraction_allocation" verbose = false
@@ -26,9 +38,13 @@ struct LeafCarbonGain <: AbstractLeaf_Carbon_GainModel end
 
 PlantSimEngine.inputs_(::LeafCarbonGain) = (
     A=PlantSimEngine.Required(Real),
-    radiative_mesh_area=PlantSimEngine.Required(Real),
+    botanical_leaf_area=PlantSimEngine.Required(Real),
 )
 PlantSimEngine.outputs_(::LeafCarbonGain) = (carbon_gain_g=0.0,)
+PlantSimEngine.variable_contracts_(::LeafCarbonGain) = (
+    botanical_leaf_area=ECOPHYSIOLOGY_BOTANICAL_LEAF_AREA_CONTRACT,
+    carbon_gain_g=_ORGAN_STEP_CARBON_GAIN_CONTRACT,
+)
 
 function _duration_seconds(environment)
     Dates.value(Dates.Millisecond(environment.duration)) / 1000.0
@@ -42,7 +58,7 @@ function PlantSimEngine.run!(
     context=nothing,
 )
     status.carbon_gain_g =
-        status.A * status.radiative_mesh_area * _duration_seconds(environment) *
+        status.A * status.botanical_leaf_area * _duration_seconds(environment) *
         CARBON_MOLAR_MASS_G_PER_MICROMOL
     return nothing
 end
@@ -76,6 +92,9 @@ PlantSimEngine.outputs_(::FixedFractionAllocation) = (
     leaf_pool_g=0.0,
     wood_pool_g=0.0,
     reserve_pool_g=0.0,
+)
+PlantSimEngine.variable_contracts_(::FixedFractionAllocation) = (
+    leaf_carbon_g=_ORGAN_STEP_CARBON_GAIN_CONTRACT,
 )
 
 function PlantSimEngine.run!(
@@ -218,10 +237,22 @@ function initialize_leaf_physiology!(snapshot, atmosphere)
         is_coffee_leaf,
         MultiScaleTreeGraph.traverse(snapshot.result.topology.scene, identity),
     )
-    for leaf in all_leaf_nodes
+    initialized_leaves = map(all_leaf_nodes) do leaf
+        botanical_leaf_area =
+            Float64(leaf[:EstimatedLeafAreaCm2]) *
+            SQUARE_CENTIMETRES_TO_SQUARE_METRES
+        isfinite(botanical_leaf_area) && botanical_leaf_area > 0 || error(
+            "Leaf $(MultiScaleTreeGraph.node_id(leaf)) has invalid botanical area " *
+            "$(repr(botanical_leaf_area)) m²",
+        )
+        return (; leaf, botanical_leaf_area)
+    end
+    for initialized in initialized_leaves
+        leaf = initialized.leaf
         leaf[:Tₗ] = atmosphere.T
         leaf[:Cₛ] = atmosphere.Cₐ
         leaf[:Dₗ] = atmosphere.VPD
+        leaf[:botanical_leaf_area] = initialized.botanical_leaf_area
     end
     return nothing
 end
@@ -231,11 +262,25 @@ function physiology_applications(;
     conductance_model=Medlyn(0.03, 12.0),
     allocation_model=FixedFractionAllocation(0.30, 0.50, 0.20),
 )
+    radiative_source(variable) = One(
+        within=Self(),
+        application=:archimed_light,
+        var=variable,
+        policy=HoldLast(),
+    )
     return (
         ModelSpec(
             photosynthesis_model;
             name=:photosynthesis,
             on=Many(scale=:Leaf),
+            inputs=(
+                :aPPFD => One(
+                    within=Self(),
+                    application=:radiative_to_leaf_ppfd,
+                    var=:aPPFD_leaf_mean,
+                    policy=HoldLast(),
+                ),
+            ),
             calls=(
                 :stomatal_conductance => One(
                     within=Self(),
@@ -271,7 +316,17 @@ function physiology_applications(;
                     within=Subtree(),
                     application=:leaf_carbon_gain,
                     var=:carbon_gain_g,
+                    policy=HoldLast(),
                 ),
+            ),
+        ),
+        ModelSpec(
+            RadiativeMeshToLeafPPFD();
+            name=:radiative_to_leaf_ppfd,
+            on=Many(scale=:Leaf),
+            inputs=(
+                :aPPFD_radiative => radiative_source(:aPPFD),
+                :radiative_mesh_area => radiative_source(:radiative_mesh_area),
             ),
         ),
     )
@@ -322,14 +377,35 @@ function run_physiology_stage!(
     )
 end
 
-function leaf_results(model)
+function _last_published(simulation, application::Symbol, object_id, variable::Symbol)
+    key = (application, object_id, variable)
+    streams = PlantSimEngine.outputs(simulation)
+    haskey(streams, key) || error("No retained output stream for $(repr(key))")
+    history = streams[key]
+    isempty(history) && error("Retained output stream $(repr(key)) is empty")
+    return last(history)[2]
+end
+
+function leaf_results(model, simulation)
     rows = [
         (
             organ_id=MultiScaleTreeGraph.node_id(
                 PlantSimEngine.source_node(model, leaf),
             ),
-            radiative_mesh_area=Float64(leaf.status.radiative_mesh_area),
-            aPPFD=Float64(leaf.status.aPPFD),
+            radiative_mesh_area=Float64(_last_published(
+                simulation,
+                :archimed_light,
+                leaf.id,
+                :radiative_mesh_area,
+            )),
+            botanical_leaf_area=Float64(leaf.status.botanical_leaf_area),
+            aPPFD_radiative=Float64(_last_published(
+                simulation,
+                :archimed_light,
+                leaf.id,
+                :aPPFD,
+            )),
+            aPPFD_leaf_mean=Float64(leaf.status.aPPFD_leaf_mean),
             A=Float64(leaf.status.A),
             carbon_gain_g=Float64(leaf.status.carbon_gain_g),
         ) for leaf in model_objects(model; scale=:Leaf)
@@ -365,12 +441,27 @@ function run_example(;
     snapshot = grow_coffee(horizon; seed)
     light = prepare_light_stage(snapshot)
     physiology = run_physiology_stage!(snapshot, light; applications)
-    leaves = leaf_results(physiology.model)
+    leaves = leaf_results(physiology.model, physiology.simulation)
     plant = plant_result(physiology.model)
 
     isempty(leaves) && error("the selected coffee horizon produced no geometric leaves")
-    all(row -> row.radiative_mesh_area > 0 && row.aPPFD >= 0, leaves) ||
+    all(
+        row -> row.radiative_mesh_area > 0 &&
+               row.botanical_leaf_area > 0 &&
+               row.aPPFD_radiative >= 0 &&
+               row.aPPFD_leaf_mean >= 0,
+        leaves,
+    ) ||
         error("invalid leaf light or area values")
+    all(
+        row -> isapprox(
+            row.aPPFD_radiative * row.radiative_mesh_area,
+            row.aPPFD_leaf_mean * row.botanical_leaf_area;
+            atol=1.0e-10,
+            rtol=1.0e-10,
+        ),
+        leaves,
+    ) || error("radiative-to-botanical PPFD conversion does not conserve photons")
     isapprox(
         plant.assimilated_carbon_g,
         sum(row.carbon_gain_g for row in leaves);
@@ -391,8 +482,10 @@ function main()
     result = run_example()
     return (
         leaf_count=length(result.leaves),
-        mean_absorbed_ppfd=sum(row.aPPFD for row in result.leaves) /
-                           length(result.leaves),
+        mean_radiative_mesh_aPPFD=sum(row.aPPFD_radiative for row in result.leaves) /
+                                    length(result.leaves),
+        mean_leaf_aPPFD=sum(row.aPPFD_leaf_mean for row in result.leaves) /
+                         length(result.leaves),
         result.plant...,
     )
 end

@@ -5,10 +5,11 @@ CurrentModule = AMAPSim
 # From light to leaf photosynthesis and plant allocation
 
 This tutorial extends the [daily light coupling](58-yearly-light-coupling.md)
-with one scene-scale ArchimedLight distributed-output application, leaf-scale
-photosynthesis and carbon-conversion applications, and a plant-scale allocation
-application. ArchimedLight runs during the ordinary PlantSimEngine step and
-publishes identity-keyed outputs directly to native `Leaf` statuses.
+with one scene-scale ArchimedLight distributed-output application, an explicit
+radiative-mesh-to-botanical-leaf conversion, leaf-scale photosynthesis and
+carbon-conversion applications, and a plant-scale allocation application.
+ArchimedLight runs during the ordinary PlantSimEngine step and publishes
+identity-keyed raw outputs to native `Leaf` statuses.
 
 The complete executable example is under
 [`examples/ecophysiology`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/ecophysiology).
@@ -33,9 +34,10 @@ identity:
 
 | Producer | Exchanged value | Consumer |
 | --- | --- | --- |
-| AMAPSim + PlantGeom | native `Leaf` identity, geometry, and `SourceOwnerKey` provenance | scene-scale `ArchimedLightModel` |
-| `ArchimedLightModel` | `aPPFD`, `radiative_mesh_area`, and the coupling flux schema | `OutputTo(Many(scale=:Leaf, within=SceneScope()))` |
-| PlantBiophysics `Fvcb` | `A` per leaf | `LeafCarbonGain` |
+| AMAPSim + PlantGeom | native `Leaf` identity, geometry, `EstimatedLeafAreaCm2`, and `SourceOwnerKey` provenance | scene-scale `ArchimedLightModel` and leaf status |
+| `ArchimedLightModel` | raw `aPPFD` on `radiative_mesh_area` | `RadiativeMeshToLeafPPFD` |
+| `RadiativeMeshToLeafPPFD` | `aPPFD_leaf_mean` on `botanical_leaf_area` | PlantBiophysics `Fvcb` |
+| PlantBiophysics `Fvcb` + botanical leaf area | `A` per leaf and `botanical_leaf_area` | `LeafCarbonGain` |
 | every `LeafCarbonGain` | `carbon_gain_g` | plant allocation |
 
 The geometry-to-botany identity contract is the complete
@@ -63,10 +65,18 @@ first(result.leaves)
 result.plant
 ```
 
-`result.leaves` contains `organ_id`, `radiative_mesh_area`, `aPPFD`, `A`, and
+`result.leaves` contains `organ_id`, `radiative_mesh_area`,
+`botanical_leaf_area`, `aPPFD_radiative`, `aPPFD_leaf_mean`, `A`, and
 `carbon_gain_g` for every published native Leaf. `organ_id` is a reporting
 identifier after ownership has been resolved; it is not the radiative coupling
-key.
+key. Keeping both PPFD values and both areas visible makes the conversion
+auditable.
+
+PlantSimEngine statuses are shared by the applications attached to one Leaf.
+After the adapter and photosynthesis have run, `status.aPPFD` therefore contains
+the converted leaf-area value. The example reads the raw radiative value from
+the retained `:archimed_light` output stream when it builds `result.leaves`.
+
 `result.plant` contains the conserved total and the three allocated pools.
 
 ## 1. Grow native Leaves and prepare the scene writer
@@ -162,29 +172,46 @@ simulation = PlantSimEngine.run!(model; steps=1, outputs=:all)
 
 The light application is deliberately declared after its consumers here.
 PlantSimEngine schedules from producer-consumer dependencies, not tuple order:
-the scene writer precedes consumers of `aPPFD` and `radiative_mesh_area`;
-photosynthesis precedes `LeafCarbonGain`, which precedes allocation. Medlyn
-remains a manual same-Leaf hard-call target of FvCB.
+the scene writer precedes `RadiativeMeshToLeafPPFD`, the adapter precedes
+photosynthesis, and photosynthesis precedes `LeafCarbonGain`, which precedes
+allocation. Medlyn remains a manual same-Leaf hard-call target of FvCB.
 
-PlantBiophysics `Fvcb` expects absorbed PPFD in
-`μmol[quanta] m⁻² s⁻¹`, so the writer applies the explicit approximation
+The writer applies the explicit spectral approximation
 
 ```math
-aPPFD = 4.57\,Ra_{PAR}.
+aPPFD_{radiative} = 4.57\,Ra_{PAR}.
 ```
 
 The factor depends on the radiation spectrum; `4.57` is an assumption of this
-tutorial, not information inferred from the forcing. `Tₗ`, `Cₛ`, and `Dₗ` are
-initialized separately from the tutorial atmosphere.
+tutorial, not information inferred from the forcing. This raw value is still
+normalized by the radiative mesh area and must not be connected directly to
+`Fvcb`. The explicit boundary is
 
-!!! warning "Radiative area is not canonical botanical leaf area"
+```math
+aPPFD_{leaf} = aPPFD_{radiative}\frac{A_{radiative}}{A_{botanical}}.
+```
+
+The tutorial derives `A_botanical` from AMAPSim's leaf state as
+`EstimatedLeafAreaCm2 * 1e-4`. The adapter checks both areas and preserves the
+absorbed photon rate:
+
+```math
+aPPFD_{radiative} A_{radiative}
+= aPPFD_{leaf} A_{botanical}.
+```
+
+PlantSimEngine's variable contracts reject a direct `ArchimedLightModel.aPPFD`
+to `Fvcb.aPPFD` binding because their area bases differ. `Tₗ`, `Cₛ`, and `Dₗ`
+are initialized separately from the tutorial atmosphere.
+
+!!! warning "Radiative and botanical areas are not interchangeable"
 
     `radiative_mesh_area` is the summed surface area of the discretization used
     by the light solver for normalization. It is neither a canonical living
-    leaf-area state nor a projected area. `LeafCarbonGain` uses it to scale
-    assimilation only as an explicit tutorial assumption. A scientific model
-    should provide a validated botanical area or establish that the radiative
-    discretization has the required equivalence.
+    leaf-area state nor a projected area. This tutorial uses
+    `EstimatedLeafAreaCm2` as its botanical leaf-area state, converts it to m²,
+    and uses that botanical area for photosynthesis and carbon gain. The area
+    estimate remains a model output that requires validation for scientific use.
 
 !!! warning "This example has a static radiative scene"
 
@@ -197,15 +224,43 @@ initialized separately from the tutorial atmosphere.
 
 ## 2. Compute photosynthesis on every leaf
 
-PlantBiophysics models are ordinary PlantSimEngine models. The application
-targets every native coffee `Leaf`; the FvCB model explicitly owns a same-leaf
-hard call to the Medlyn conductance application.
+PlantBiophysics models are ordinary PlantSimEngine models. The area adapter and
+photosynthesis application target every native coffee `Leaf`; the FvCB model
+explicitly owns a same-leaf hard call to the Medlyn conductance application.
 
 ```julia
+ModelSpec(
+    RadiativeMeshToLeafPPFD();
+    name=:radiative_to_leaf_ppfd,
+    on=Many(scale=:Leaf),
+    inputs=(
+        :aPPFD_radiative => One(
+            within=Self(),
+            application=:archimed_light,
+            var=:aPPFD,
+            policy=HoldLast(),
+        ),
+        :radiative_mesh_area => One(
+            within=Self(),
+            application=:archimed_light,
+            var=:radiative_mesh_area,
+            policy=HoldLast(),
+        ),
+    ),
+)
+
 ModelSpec(
     Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0);
     name=:photosynthesis,
     on=Many(scale=:Leaf),
+    inputs=(
+        :aPPFD => One(
+            within=Self(),
+            application=:radiative_to_leaf_ppfd,
+            var=:aPPFD_leaf_mean,
+            policy=HoldLast(),
+        ),
+    ),
     calls=(
         :stomatal_conductance => One(
             within=Self(),
@@ -228,7 +283,7 @@ carbon during the environment timestep:
 ```julia
 PlantSimEngine.inputs_(::LeafCarbonGain) = (
     A=PlantSimEngine.Required(Real),
-    radiative_mesh_area=PlantSimEngine.Required(Real),
+    botanical_leaf_area=PlantSimEngine.Required(Real),
 )
 ```
 
@@ -254,12 +309,18 @@ it applies the duration itself. Omitting this policy would multiply by the
 timestep twice.
 
 ```math
-C_{leaf} = A \times S_{rad} \times \Delta t \times 12\,10^{-6}.
+C_{leaf} = A \times A_{botanical} \times \Delta t \times 12\,10^{-6}.
 ```
 
-Here `A` is in `μmol[CO₂] m⁻² s⁻¹`, `S_rad` is the tutorial's
-`radiative_mesh_area` in `m²`, and `Δt` is in seconds. The result
+Here `A` is in `μmol[CO₂] m[leaf]⁻² s⁻¹`, `A_botanical` is the
+leaf's `botanical_leaf_area` in `m²`, and `Δt` is in seconds. The result
 `carbon_gain_g` is in grams of carbon.
+
+`carbon_gain_g` and the allocation input share an explicit contract for grams
+of carbon per organ and timestep. PlantBiophysics does not yet declare a
+`VariableContract` for `Fvcb.A`; that upstream boundary is therefore kept
+explicit with `HoldLast()` and checked numerically here rather than being
+described as dimensionally compiler-validated.
 
 ## 3. Gather and allocate at plant scale
 
@@ -279,6 +340,7 @@ ModelSpec(
             within=Subtree(),
             application=:leaf_carbon_gain,
             var=:carbon_gain_g,
+            policy=HoldLast(),
         ),
     ),
 )
@@ -301,8 +363,8 @@ alternative = physiology_applications(
 alternative_result = run_example(applications=alternative)
 ```
 
-The same keyword boundary accepts another contract-compatible photosynthesis,
-conductance, or allocation model:
+The same keyword boundary accepts another model that satisfies the declared
+PlantSimEngine schemas, hard calls, and available variable contracts:
 
 ```julia
 applications = physiology_applications(

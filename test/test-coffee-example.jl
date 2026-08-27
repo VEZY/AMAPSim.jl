@@ -110,6 +110,131 @@
     @test_throws ArgumentError coffee_parameters(incompatible)
 end
 
+@testitem "Coffee source split keeps responsibilities explicit" begin
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    run_path = joinpath(example_dir, "run.jl")
+    include(run_path)
+
+    @test COFFEE_DRIVER_PATH == run_path
+    @test propertynames(COFFEE_SOURCE_PATHS) == (
+        :entrypoint,
+        :workflow,
+        :run,
+        :profile,
+        :traits_geometry,
+        :validation,
+        :report,
+    )
+    source_paths = collect(values(COFFEE_SOURCE_PATHS))
+    @test length(source_paths) == length(unique(abspath.(source_paths))) == 7
+    @test all(isfile, source_paths)
+    @test all(path -> dirname(path) == example_dir, source_paths)
+
+    responsibilities = (
+        profile=(
+            "function coffee_leaf_trait_distributions(",
+            "function coffee_parameters(",
+        ),
+        traits_geometry=(
+            "function realize_coffee_variability!(",
+            "function grow_coffee(",
+        ),
+        validation=(
+            "function architecture_metrics(",
+            "function validate_architecture(",
+            "function validate_geometry(",
+        ),
+        report=(
+            "function write_csv(",
+            "function render_snapshot(",
+            "function write_example_record(",
+        ),
+    )
+    for (responsibility, definitions) in pairs(responsibilities)
+        source = read(getproperty(COFFEE_SOURCE_PATHS, responsibility), String)
+        @test !isempty(strip(source))
+        @test all(definition -> occursin(definition, source), definitions)
+    end
+
+    run_source = read(COFFEE_DRIVER_PATH, String)
+    include_offsets = [
+        first(something(
+            findfirst("include(COFFEE_SOURCE_PATHS.$name)", run_source),
+            0:0,
+        )) for
+        name in (:profile, :traits_geometry, :validation, :report)
+    ]
+    @test all(>(0), include_offsets)
+    @test issorted(include_offsets)
+    @test occursin("function main(", run_source)
+    @test !occursin("function grow_coffee(", run_source)
+    @test !occursin("function validate_architecture(", run_source)
+    @test !occursin("function render_snapshot(", run_source)
+    @test length(readlines(COFFEE_SOURCE_PATHS.entrypoint)) == 10
+end
+
+@testitem "Coffee split main smoke records every source and artifact" begin
+    using TOML
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    mktempdir() do directory
+        result = main(smoke=true, render=true, output_dir=directory)
+        record_path = joinpath(directory, "coffee-example-record.toml")
+        @test result.output_dir == abspath(directory)
+        @test length(result.snapshots) == 2
+        @test isfile(record_path)
+        @test record_path in result.artifacts
+
+        record = TOML.parsefile(record_path)
+        @test record["schema_version"] == COFFEE_EXAMPLE_RECORD_SCHEMA_VERSION
+        @test record["driver_sha256"] == file_sha256(COFFEE_DRIVER_PATH)
+        @test Set(keys(record["source_files"])) ==
+              Set(string.(propertynames(COFFEE_SOURCE_PATHS)))
+        @test record["source_files"] == _coffee_source_file_records()
+
+        retained_paths = filter(!=(record_path), collect(result.artifacts))
+        recorded_artifacts = record["artifacts"]
+        @test Set(keys(recorded_artifacts)) == Set(basename.(retained_paths))
+        @test Set(basename.(result.artifacts)) == union(
+            Set(keys(recorded_artifacts)),
+            Set([basename(record_path)]),
+        )
+        @test all(retained_paths) do path
+            artifact = recorded_artifacts[basename(path)]
+            isfile(path) &&
+                artifact["sha256"] == file_sha256(path) &&
+                artifact["bytes"] == filesize(path)
+        end
+
+        svg_paths = filter(path -> endswith(path, ".svg"), retained_paths)
+        @test length(svg_paths) ==
+              length(result.snapshots) + length(COFFEE_FINAL_SVG_VIEWS)
+        @test Set(getindex.(record["svg_renderings"], "relative_path")) ==
+              Set(basename.(svg_paths))
+        for path in svg_paths
+            source = read(path, String)
+            @test filesize(path) > 500
+            @test startswith(source, "<svg ")
+            @test occursin("<metadata>", source)
+            @test endswith(strip(source), "</svg>")
+        end
+
+        reference_path = joinpath(directory, "coffee-reference-smoke.svg")
+        @test render_plantgeom_reference(
+            reference_path;
+            width=180,
+            height=200,
+        ) == reference_path
+        reference_source = read(reference_path, String)
+        @test filesize(reference_path) > 500
+        @test startswith(reference_source, "<svg ")
+        @test occursin("<metadata>", reference_source)
+        @test endswith(strip(reference_source), "</svg>")
+    end
+end
+
 @testitem "Coffee SVG provenance contract is deterministic and TOML-safe" begin
     using TOML
 
@@ -169,6 +294,14 @@ end
     @test plantgeom_source["sha256"] == file_sha256(PLANTGEOM_RUBI_OPF_PATH)
     @test !isabspath(leaf_mesh_source["relative_path"])
     @test !isabspath(plantgeom_source["relative_path"])
+
+    source_files = _coffee_source_file_records()
+    @test Set(keys(source_files)) == Set(string.(propertynames(COFFEE_SOURCE_PATHS)))
+    @test all(pairs(COFFEE_SOURCE_PATHS)) do (name, path)
+        record = source_files[string(name)]
+        record["relative_path"] == relpath(path, EXAMPLE_DIR) &&
+            record["sha256"] == file_sha256(path)
+    end
 
     lateral_productions = _effective_lateral_production_records(coffee_parameters())
     @test getindex.(lateral_productions, "lateral_production_index") == [1, 2, 3]
@@ -236,6 +369,8 @@ end
 
         minimal_record = Dict(
             "schema_version" => COFFEE_EXAMPLE_RECORD_SCHEMA_VERSION,
+            "driver_sha256" => file_sha256(COFFEE_DRIVER_PATH),
+            "source_files" => source_files,
             "effective_lateral_productions" => lateral_productions,
             "environment" => Dict(
                 "package_versions" => package_versions,

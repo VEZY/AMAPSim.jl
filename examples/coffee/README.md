@@ -111,8 +111,15 @@ explicit `output_dir` to preserve several runs independently.
 - `geometry/coffee_leaf_reference.jl` constructs the repository-owned original
   reference mesh once. Its petiole attaches at the origin, the midrib follows
   `+x`, blade width follows `y`, and the upper surface faces `+z`.
-- `run.jl` fixes the canonical seed, the 20-seed ensemble, acceptance checks,
-  thesis targets, AMAPSim-owned variability, exports, and artifact hashes.
+- `run.jl` is the stable aggregator and owns only imports, ordered source
+  loading, full-run orchestration, and the script entry-point guard.
+- `coffee_profile.jl` owns the canonical seed, thesis targets, parameter
+  mapping, and replaceable distributions.
+- `coffee_traits_geometry.jl` owns realized botanical traits, lifecycle state,
+  radial growth, posture, and geometry reconstruction.
+- `coffee_validation.jl` owns the scientific metrics, comparison targets, and
+  acceptance oracles without changing their formulas or thresholds.
+- `coffee_report.jl` owns CSV/SVG output and the schema-3 provenance record.
 - `Project.toml` and `Manifest.toml` define the example environment using the
   sibling development checkouts recorded in the source table.
 

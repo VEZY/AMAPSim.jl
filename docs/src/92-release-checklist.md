@@ -280,7 +280,7 @@ claim that the still-dirty development tree is a frozen release candidate.
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `0178875d2a589d2b91587900803c043df239f2cce6173ab2454ab0345b7d07a0` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `9a2aab61b7b217a33d5233313a91e608d6537044f2d75071a49c244711e1119b` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -290,7 +290,13 @@ development setup. Its live source evidence is:
 
 | Source | SHA-256 |
 | --- | --- |
-| `examples/coffee/run.jl` | `6c89f4e372eb22564fb0f747e50ccde5b829212868f9b4134bf7a9ec4e241030` |
+| `examples/coffee/driver.jl` | `7380fd623002b9d5f653f50ca6f344ac721416f557f56fb5ba9022aaf515a08a` |
+| `examples/coffee/workflow.jl` | `68bb5a39b55090d7d46e1c49db8e498aaa5125865d84c00a5598c6382d7390a3` |
+| `examples/coffee/run.jl` | `6ac2773f4012889520a14eacec2db505bcd3da9e9ab60499090498b3c8bd6a0e` |
+| `examples/coffee/coffee_profile.jl` | `33ce306c2ab7b75fa55d29acb469ac0fb2dcd6bb0e24a3d61ce27d4051077c7c` |
+| `examples/coffee/coffee_traits_geometry.jl` | `212d5e148af95a80cbf20a4303b3c2a153c63e5890101e8f58d08605e7e340d1` |
+| `examples/coffee/coffee_validation.jl` | `6df3c2821d5a05aa12c13a3bfe62bd93d972f002f4ffadd4675eec1703269393` |
+| `examples/coffee/coffee_report.jl` | `4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9` |
 | `examples/coffee/Project.toml` | `10a81a74ae13be6499fc8b4a58b7c79ddf32329bf03f016a06c069b4dd6e4237` |
 | `examples/coffee/Manifest.toml` | `cd4696e68146acb85eb17d1bc8695ceffbac0cea9b1dd17f1da7dc124b8a696c` |
 | `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |

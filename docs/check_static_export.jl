@@ -387,6 +387,39 @@ function _check_coffee_asset_provenance(
         "Release checklist does not record the live coffee driver hash",
     )
 
+    expected_source_files = Dict(
+        "entrypoint" => "driver.jl",
+        "workflow" => "workflow.jl",
+        "run" => "run.jl",
+        "profile" => "coffee_profile.jl",
+        "traits_geometry" => "coffee_traits_geometry.jl",
+        "validation" => "coffee_validation.jl",
+        "report" => "coffee_report.jl",
+    )
+    source_files = get(record, "source_files", nothing)
+    source_files isa Dict || error(
+        "Coffee generation record is missing split source-file evidence",
+    )
+    sort!(collect(keys(source_files))) == sort!(collect(keys(expected_source_files))) ||
+        error("Coffee generation record must contain exactly seven split source files")
+    for (name, relative_path) in expected_source_files
+        entry = get(source_files, name, nothing)
+        entry isa Dict || error(
+            "Coffee generation record is missing source-file evidence for $name",
+        )
+        get(entry, "relative_path", nothing) == relative_path || error(
+            "Coffee source-file evidence for $name has an unexpected relative path",
+        )
+        live_hash = _documentation_asset_sha256(joinpath(coffee_root, relative_path))
+        get(entry, "sha256", nothing) == live_hash || error(
+            "Coffee source-file hash for $relative_path does not match the live file",
+        )
+        release_row = "| `examples/coffee/$relative_path` | `$live_hash` |"
+        occursin(release_row, release_source) || error(
+            "Release checklist does not record the live coffee source $relative_path",
+        )
+    end
+
     project_files = record["environment"]["project_files"]
     for filename in ("Project.toml", "Manifest.toml")
         entry = get(project_files, filename, nothing)

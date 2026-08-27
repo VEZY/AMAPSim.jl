@@ -1,6 +1,6 @@
 canonical_seed = 2026
 developmental_horizons = [1, 2, 3]
-driver_sha256 = "6c89f4e372eb22564fb0f747e50ccde5b829212868f9b4134bf7a9ec4e241030"
+driver_sha256 = "6ac2773f4012889520a14eacec2db505bcd3da9e9ab60499090498b3c8bd6a0e"
 ensemble_passed = true
 ensemble_seeds = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045]
 example = "Coffea arabica cv. Rubi, irrigated S3 structural example"
@@ -8,6 +8,34 @@ parameter_sha256 = "7e8942d981ff375eb80ea16c5fe9036c435fe072af404f21923e68211926
 provenance_sha256 = "d2b943edc463f3a92007920bed6535c97a68806df628832b0449fe86682edbff"
 schema_version = 3
 scope = "thesis-backed structural target; developmental time is not mapped to days after planting"
+
+[source_files.entrypoint]
+relative_path = "driver.jl"
+sha256 = "7380fd623002b9d5f653f50ca6f344ac721416f557f56fb5ba9022aaf515a08a"
+
+[source_files.profile]
+relative_path = "coffee_profile.jl"
+sha256 = "33ce306c2ab7b75fa55d29acb469ac0fb2dcd6bb0e24a3d61ce27d4051077c7c"
+
+[source_files.report]
+relative_path = "coffee_report.jl"
+sha256 = "4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9"
+
+[source_files.run]
+relative_path = "run.jl"
+sha256 = "6ac2773f4012889520a14eacec2db505bcd3da9e9ab60499090498b3c8bd6a0e"
+
+[source_files.traits_geometry]
+relative_path = "coffee_traits_geometry.jl"
+sha256 = "212d5e148af95a80cbf20a4303b3c2a153c63e5890101e8f58d08605e7e340d1"
+
+[source_files.validation]
+relative_path = "coffee_validation.jl"
+sha256 = "6df3c2821d5a05aa12c13a3bfe62bd93d972f002f4ffadd4675eec1703269393"
+
+[source_files.workflow]
+relative_path = "workflow.jl"
+sha256 = "68bb5a39b55090d7d46e1c49db8e498aaa5125865d84c00a5598c6382d7390a3"
 
 [artifacts."coffee-comparison-front.svg"]
 bytes = 1563896

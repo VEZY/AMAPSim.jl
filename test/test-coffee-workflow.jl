@@ -21,6 +21,10 @@
         evaluation -> evaluation.name == :geometry_invariants,
         workflow.evaluations,
     ))
+    @test rubi_evaluation.criteria.canonical_validator.source ==
+          CoffeeScientificWorkflow._source_file_record(
+        CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.validation,
+    )
     integration_workflow = ScientificWorkflow(
         workflow.scenario,
         workflow.parameters,
@@ -299,6 +303,31 @@
         @test haskey(parsed["software"]["PlantSimEngine"], "working_tree_sha256")
         @test haskey(parsed["software"], "active_environment")
         @test haskey(parsed["software"], "example_environment")
+        code_records = parsed["software"]["code"]
+        @test Set(keys(code_records)) == Set([
+            "workflow",
+            "coffee_entrypoint",
+            "coffee_run",
+            "coffee_profile",
+            "coffee_traits_geometry",
+            "coffee_validation",
+            "coffee_report",
+        ])
+        code_paths = Dict(
+            "workflow" => CoffeeScientificWorkflow.WORKFLOW_SOURCE_PATH,
+            "coffee_entrypoint" =>
+                CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.entrypoint,
+            "coffee_run" => CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.run,
+            "coffee_profile" => CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.profile,
+            "coffee_traits_geometry" =>
+                CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.traits_geometry,
+            "coffee_validation" =>
+                CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.validation,
+            "coffee_report" => CoffeeScientificWorkflow.COFFEE_SOURCE_PATHS.report,
+        )
+        @test all(pairs(code_paths)) do (name, path)
+            code_records[name] == CoffeeScientificWorkflow._source_file_record(path)
+        end
         @test_throws ArgumentError CoffeeScientificWorkflow._toml_value(result.snapshot)
 
         smoke_runtime = (; snapshot=result.snapshot, ensemble=result.ensemble)

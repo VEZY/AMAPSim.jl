@@ -45,8 +45,8 @@ without changing the declaration is rejected.
 The observed `days_after_planting` is retained but explicitly excluded because
 AMAPSim developmental horizons have no calendar-time mapping. Existing detailed
 architecture and geometry invariants remain owned by named functions in
-`run.jl`; each criterion records that source file's hash rather than silently
-copying a second set of thresholds.
+`coffee_validation.jl`; each criterion records that source file's hash rather
+than silently copying a second set of thresholds.
 
 A three-seed smoke run is useful for exercising execution and persistence, but
 it is not the declared Rubi population evaluation. That evaluation rejects any
@@ -55,8 +55,14 @@ observed degrees of freedom or widening the empirical tolerance.
 
 ## Short driver
 
-The full coffee profile remains in `run.jl`. The maintained driver only declares
-and runs the workflow:
+`run.jl` remains the stable full-example entry point, but its implementation is
+split by responsibility: `coffee_profile.jl` declares targets and parameter
+distributions, `coffee_traits_geometry.jl` realizes traits and geometry,
+`coffee_validation.jl` owns metrics and scientific checks, and
+`coffee_report.jl` writes tables, SVGs, and provenance. `run.jl` loads those
+files in that order and orchestrates `main`; no model formula, seed, threshold,
+or execution order is changed. The maintained short driver only declares and
+runs the workflow:
 
 ```julia
 include("workflow.jl")
@@ -87,7 +93,10 @@ environment is not labelled reproducible merely because both files exist.
 
 This small record complements the full coffee record written by `run.jl`; it
 does not replace it. The full record remains the owner of rendered SVG/MTG/OPF
-artifacts, comparison horizons, and the complete publication example.
+artifacts, comparison horizons, and the complete publication example. Its
+schema-3 `driver_sha256` field remains the compatibility hash of `run.jl`, while
+`source_files` distinguishes the ten-line entry point, workflow, aggregator,
+profile, trait/geometry, validation, and report sources.
 
 ## Cross-package responsibility inventory
 
@@ -95,7 +104,7 @@ The boundary was compared with two maintained workflows before keeping it local:
 
 | Workflow | Scenario and parameters | Observations/evaluation | Engine outputs | Rendering and record state |
 |---|---|---|---|---|
-| AMAPSim coffee | `examples/coffee/run.jl`, `input/coffee_demo.fpa`, and `input/parameter_provenance.toml` | Rubi S3 targets and validation functions in `run.jl`; this page makes their names and tolerances explicit | PlantSimEngine `OutputRequest`, passed through `grow_coffee` to `generate_plant` | AMAPSim/PlantGeom rendering; the existing schema-3 coffee record plus this small workflow record |
+| AMAPSim coffee | `examples/coffee/coffee_profile.jl`, `input/coffee_demo.fpa`, and `input/parameter_provenance.toml`; `run.jl` remains the aggregator | Rubi S3 targets in the profile and validation functions in `coffee_validation.jl`; this page makes their names and tolerances explicit | PlantSimEngine `OutputRequest`, passed through `grow_coffee` to `generate_plant` | `coffee_report.jl` with AMAPSim/PlantGeom rendering; the existing schema-3 coffee record plus this small workflow record |
 | XPalm | Applications in `src/model_definition.jl`, scenario construction in `test/reference_regression_helpers.jl`, and the VPalm parameter loaders | The 4,160-step reference regression in `test/test-reference-regression.jl`; no reusable observation-set or run-record type | PlantSimEngine execution plus output construction in `src/run.jl` | No shared scientific `RunRecord` boundary yet; inventory checked after XPalm commits `e49c631` and `d76c168` |
 | ArchimedLight–PlantBiophysics leaf coupling | `PlantBiophysics/test/integration/test-archimedlight-scene-coupling.jl`; coupling schema in `ArchimedLight/ext/ArchimedLightPlantSimEngineExt.jl` | Executable parity/invariant assertions, but deliberately no empirical observations | PlantSimEngine retention currently requested as `outputs=:all`; ArchimedLight owns light outputs and PlantBiophysics owns physiology composition | PlantGeom/ArchimedLight own rendering primitives; no shared run record yet; inventory checked from PlantBiophysics `8f8d579` and ArchimedLight `850c2fb` before their pending radiation-contract increments |
 

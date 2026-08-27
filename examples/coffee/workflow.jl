@@ -426,7 +426,7 @@ end
 function _validator_record(name::Symbol)
     return (
         name=name,
-        source=_source_file_record(joinpath(EXAMPLE_DIR, "run.jl")),
+        source=_source_file_record(COFFEE_SOURCE_PATHS.validation),
     )
 end
 
@@ -434,8 +434,9 @@ function _verify_validator(record, expected_name::Symbol)
     record.name == expected_name || error(
         "evaluation expected validator $expected_name, got $(record.name)",
     )
-    record.source == _source_file_record(joinpath(EXAMPLE_DIR, "run.jl")) || error(
-        "the recorded validator source no longer matches examples/coffee/run.jl",
+    record.source == _source_file_record(COFFEE_SOURCE_PATHS.validation) || error(
+        "the recorded validator source no longer matches " *
+        "examples/coffee/coffee_validation.jl",
     )
     return nothing
 end
@@ -939,7 +940,13 @@ function _software_records()
         "example_environment" => _environment_file_records(EXAMPLE_DIR),
         "code" => Dict(
             "workflow" => _source_file_record(WORKFLOW_SOURCE_PATH),
-            "coffee_profile" => _source_file_record(joinpath(EXAMPLE_DIR, "run.jl")),
+            "coffee_entrypoint" => _source_file_record(COFFEE_SOURCE_PATHS.entrypoint),
+            "coffee_run" => _source_file_record(COFFEE_SOURCE_PATHS.run),
+            "coffee_profile" => _source_file_record(COFFEE_SOURCE_PATHS.profile),
+            "coffee_traits_geometry" =>
+                _source_file_record(COFFEE_SOURCE_PATHS.traits_geometry),
+            "coffee_validation" => _source_file_record(COFFEE_SOURCE_PATHS.validation),
+            "coffee_report" => _source_file_record(COFFEE_SOURCE_PATHS.report),
         ),
     )
 end

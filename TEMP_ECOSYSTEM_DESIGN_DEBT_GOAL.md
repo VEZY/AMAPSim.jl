@@ -1,7 +1,9 @@
 # Temporary goal: remove self-created design debt from the plant-model ecosystem
 
-Status: active cross-package implementation goal. Implementation and validation
-evidence is recorded in `TEMP_ECOSYSTEM_DESIGN_DEBT_IMPLEMENTATION_LOG.md`.
+Status: local implementation and validation accepted on 2026-08-27. No release,
+push, merge, or remote-CI claim is part of this closeout. Exact evidence is
+recorded in `TEMP_ECOSYSTEM_DESIGN_DEBT_IMPLEMENTATION_LOG.md`; archival or
+removal of these temporary files remains a separate cleanup action.
 
 This file is intentionally temporary. It should be used to drive a dedicated,
 evidence-based implementation effort across PlantSimEngine, AMAPSim,
@@ -18,6 +20,46 @@ dirty file before changing anything. Never change branch in a shared checkout or
 overwrite unrelated work; use isolated worktrees when changes cannot safely stay
 on the checkout already provided for the task.
 
+## User scope corrections — 2026-08-26
+
+The following decisions override any broader refactoring proposal elsewhere in
+this file and any conflicting design note in the implementation log:
+
+- **Model variable names remain independent of object scale across the
+  ecosystem.** In XPalm, PlantBiophysics, ArchimedLight, and other model packages,
+  a variable such as `aPPFD` keeps the same name on Ground, Scene, Plant, Leaf,
+  or another scale when it still represents the same scientific quantity. The
+  selected object and the dimensional contract carry the spatial meaning; do
+  not repeat `ground`, `plant`, `leaf`, or another scale in the variable name
+  merely to encode where it is stored. Distinct names remain necessary for
+  distinct quantities that coexist on the same object.
+- **XPalm keeps its YAML-backed parameter dictionaries.** They are the intended
+  user-facing and runtime interface because their nested organization is easy to
+  inspect and edit. Keep shared normalization and validation, but do not replace
+  the dictionaries with typed runtime parameter structs.
+- **AMAPSim's historical C++ implementation remains the semantic authority.**
+  Before removing, renaming, or merging botanical state, trace its role in the
+  C++ source and retained fixtures. In particular, do not assume that multiple
+  physiological-age fields are redundant merely because their names overlap.
+  Before reopening the already-created schema-v0.3 migration, determine from the
+  existing commit, tests, and implementation evidence whether this comparison
+  has already been completed. Explain in plain language what the schema changed
+  and do not repeat or extend the work without a demonstrated unresolved gap.
+- **ArchimedLight keeps its current public API, while the original correction
+  streams continue.** Cancel the proposed C5 structural redesign: do not regroup
+  `LightOptions`, move its fields, create a new public parity/options API, change
+  public names or constructors, or reorganize the user YAML format. This does not
+  cancel the already identified weather, radiation, PlantSimEngine-status,
+  dimensional-contract, or PlantGeom-compatibility corrections when they can be
+  made behind the existing API. Preserve the current dirty checkout.
+- **The AMAPSim coffee example may still be simplified**, provided the split is
+  organizational only and preserves the historical C++ behavior, numerical
+  results, botanical events, and validation evidence.
+- **The historical OPS scene rectangle is a plotting overlay, not scientific
+  plant geometry.** Keep it out of the MTG and construct it temporarily from the
+  scene extent only when visualization requests it. A real radiative soil remains
+  an explicit scientific `Ground` object.
+
 ## Goal
 
 Make the eight packages simpler to reason about and safer to compose by removing
@@ -32,7 +74,8 @@ The completed ecosystem should have these properties:
 2. PlantSimEngine owns runtime object and status identity without requiring
    serializable MTG attributes to contain runtime objects;
 3. model contracts declare every environmental input and enough dimensional
-   meaning to prevent incompatible variables from being connected by name alone;
+   meaning to prevent incompatible connections, while allowing the same variable
+   name to be reused naturally at different object scales;
 4. maintained package code, tests, documentation, and examples use the current
    APIs rather than exercising obsolete keywords for convenience;
 5. archival FPA, OPF, OPS, ARCHIMED YAML, and Java-parity support is converted
@@ -205,22 +248,32 @@ reviewable declarations and package-level contract tests.
 
 #### B2. Add dimensional and basis metadata to coupling contracts
 
-Current evidence: XPalm uses `aPPFD` for values expressed per soil area, per leaf
-area, and per plant, with both daily quantities and per-second fluxes appearing
-in documentation and comments. PlantSimEngine currently validates type and
-producer identity but cannot reject these dimensional mismatches.
+Current question to verify: XPalm computes light at scene or ground scale and a
+separate model converts or partitions it to plant scale, including the effect of
+plant density or scene area. Documentation and comments may mix daily quantities
+and per-second fluxes. This must be checked against the actual formulas, input
+data, and maintained regression before declaring a mismatch.
 
 Required result:
 
-- correct XPalm's current `aPPFD` documentation, formulas, tests, and variable
-  names so every stage has one unambiguous unit, spatial basis, and temporal
-  meaning;
+- preserve the name `aPPFD` across object scales; do not rename it to forms such
+  as `absorbed_par_ground` or `absorbed_par_plant` merely to repeat information
+  already carried by the selected Ground, Scene, or Plant object;
+- verify and document the exact unit, spatial basis, temporal meaning, and
+  density/area conversion at every stage of XPalm's Beer → scene/plant
+  partitioning → RUE/FTSW chain before changing a formula;
 - define lightweight contract metadata for unit, basis, and temporal semantics;
-- validate producer-consumer compatibility during PlantSimEngine compilation;
+- validate producer-consumer compatibility during PlantSimEngine compilation,
+  allowing two applications to use the same variable name with contracts suited
+  to their respective object scales;
 - keep runtime payloads numeric when desired; the solution must not require
   `Unitful` values in every hot-loop operation; and
 - cover PlantBiophysics and ArchimedLight light outputs as well as XPalm's scene,
   plant, and assimilation consumers.
+
+If the evidence shows that `aPPFD` itself is scientifically incorrect for all of
+these quantities, record that evidence and request a separate naming decision.
+Do not introduce a scale-suffixed naming scheme as an automatic fix.
 
 The metadata design must remain extensible to extensive versus intensive
 variables, accumulated quantities, rates, means, and per-object or per-ground
@@ -247,12 +300,30 @@ area values.
   then remove it at the declared version;
 - update the growth tutorial that still names the removed `ModelMapping` API;
 - replace error-only pseudo-deprecations such as `refmesh_to_mesh!` with a proper
-  deprecation or remove them; and
-- isolate historical OPS scene-boundary visualization materialization from the
-  canonical geometry-free `:Scene` container.
+  deprecation or remove them;
+- keep the canonical result of `read_ops(path)` free of a materialized scene
+  rectangle;
+- support an ordinary plotting option such as
+  `viz(scene; show_scene_boundary=true)` that derives a temporary boundary from
+  the scene extent without mutating `scene`; prefer an outline rather than a
+  filled rectangle when a scientific ground mesh may already be visible;
+- if exact historical appearance or custom plotting needs it, expose a pure
+  helper such as `scene_boundary_mesh(scene)` whose returned mesh exists only in
+  plotting memory;
+- guarantee with tests that the plotting overlay adds no MTG node or `:geometry`
+  attribute, does not change `scene_version`, is never serialized or consumed by
+  ArchimedLight, and cannot affect organ or surface counts;
+- use the current name `show_scene_boundary`, not a `legacy_*` option, because
+  displaying an extent remains useful even though the old storage mechanism was
+  historical; and
+- inventory maintained callers of `LegacyOPS.materialize_scene_boundary!`; if
+  none genuinely needs to mutate the MTG, remove that mutating helper and migrate
+  visualization callers to the pure plotting boundary.
 
 Do not remove OPF, GWA, or OPS support merely because the files are old. These
-are external interchange formats; normalize them into one canonical scene.
+are external interchange formats; normalize them into one canonical scene. A
+real radiative soil is separate from the visualization overlay and must be an
+explicit `Ground` geometry in the scientific scenario.
 
 #### C3. PlantMeteo
 
@@ -288,28 +359,46 @@ are external interchange formats; normalize them into one canonical scene.
 
 #### C5. ArchimedLight
 
-- keep the Java regression and parity harness because it is valuable validation;
-- move Java-only turtle directions, fault injection, detailed debug hooks,
-  historical `meteo_range`, and storage experimentation out of the ordinary
-  scientific `LightOptions` surface;
-- replace string-valued internal choices such as `pixel_hit_stack_mode` with a
-  typed internal policy;
-- parse the behavioral optical-model `InterceptionModel.use`, named variants,
-  arbitrary extras, and hidden `__has_par`/`__has_nir` markers into canonical
-  typed structures once at input; weather-file `use` remains inert provenance;
-- make the runtime depend only on canonical structures; and
-- separate scientific options, execution/backend options, and parity/debug
-  options in both code and documentation.
+- keep the current ArchimedLight public API, public names, constructors,
+  `LightOptions` organization, and YAML layout unchanged; the existing user
+  feedback and API stability take precedence over the proposed structural
+  cleanup;
+- continue the original backward-compatible correction streams: surface strict
+  PlantMeteo errors instead of hiding them behind a broad fallback; preserve
+  weather `use` only as inert provenance while leaving `InterceptionModel.use`
+  behavioral; make `Ra_SW_f` consistently mean PAR plus NIR; preserve correct
+  radiative-mesh-to-botanical-leaf area conversion in the PlantBiophysics
+  coupling; keep runtime status in PlantSimEngine rather than canonical MTG
+  attributes; and finish the obsolete PlantGeom-caller migration;
+- add or retain the unit, area-basis, coupling, regression, and documentation
+  checks needed to prove those corrections without requiring users to learn a
+  new API;
+- keep the Java regression and parity harness because it is valuable validation,
+  but do not introduce a new public `Parity.Options` interface as part of this
+  goal;
+- do not move Java, debug, meteo-selection, backend, or output fields into new
+  public option types, and do not add property-forwarding shims for a refactor
+  that is no longer requested;
+- preserve unrelated dirty work, especially untracked `tmp.jl`, and inspect each
+  existing ArchimedLight dirty stream before staging it as a backward-compatible
+  correction.
 
 #### C6. AMAPSim
 
+- treat the retained C++ AMAPSim source and its scientific fixtures as the
+  authority for developmental semantics, field meanings, update order, and
+  compatibility behavior;
 - decide and document whether the development site ledger or canonical semantic
   counters are the single authority for attempted, realized, failed, and
   cycle-tail sites;
-- replace `LegacyTestCount` in canonical runtime state with a scientifically
-  named concept or derive it from the ledger;
-- stop writing both explicit physiological-age fields and the scale-dependent
-  `PhysiologicalAge` alias on the canonical path;
+- review the existing `LegacyTestCount` and physiological-age changes against the
+  C++ source before any further removal or rename; overlapping age fields may
+  encode scale-specific, initial, current, or provenance meanings and must not be
+  treated as duplicates without evidence;
+- first inspect the existing schema-v0.3 commit, tests, and recorded review to
+  determine whether comparison with the C++ meanings has already been completed;
+  explain the result in plain language, do not repeat completed work, and do not
+  automatically revert or extend the migration without a demonstrated gap;
 - keep schema-v0.1 and FPA compatibility behind explicit normalization, following
   the existing `read_plant(...; normalize_legacy=true)` pattern;
 - provide a migration command or function that rewrites supported old native
@@ -328,17 +417,22 @@ their current field name contains `Legacy`.
 
 - remove machine-specific absolute `[sources]` paths from the package, test, and
   documentation projects;
-- replace nested `Dict{String,Any}` parameter access in the runtime with validated
-  typed parameter structures while keeping YAML as an input adapter;
+- retain the nested parameter dictionaries and YAML interface as the canonical
+  user-facing and runtime representation; keep their existing logical grouping;
+- centralize loading, normalization, unit checks, defaults, and validation so the
+  dictionaries remain predictable, without converting them to typed runtime
+  parameter structs;
 - migrate all direct `:plantsimengine_status` reads and writes to PlantSimEngine
   object/status APIs and declared model connections;
 - replace `_InitialMaintenanceRespiration`, which exists to reproduce v0.6.1
   scheduling for newly created organs, with one explicit and reusable lifecycle
   semantic for object creation/initialization;
-- resolve the duplicated Beer/light-partitioning semantics against
-  PlantBiophysics and the new dimensional contracts; and
+- verify Beer/light-partitioning units and density/area conversions against
+  PlantBiophysics and the new dimensional contracts while retaining the same
+  variable name at different object scales; and
 - simplify `model_applications` through validated builders or declarative groups
-  without hiding the resulting PlantSimEngine graph.
+  only where that improves readability without hiding or changing the resulting
+  PlantSimEngine graph.
 
 Do not remove a lifecycle distinction until old-release numerical behavior and
 the intended scientific creation-step semantics have both been recorded and
@@ -398,8 +492,9 @@ with real data may justify a reader, but the reader must normalize before runtim
 3. **Move PlantSimEngine status ownership.** Introduce the registry API and
    migrate packages incrementally, retaining a temporary explicit adapter only
    where required.
-4. **Complete environment and dimensional contracts.** Correct XPalm's light
-   units before adding compiler validation so the canonical meanings are known.
+4. **Complete environment and dimensional contracts.** Verify XPalm's light
+   units and scale conversions before adding compiler validation. Preserve shared
+   variable names across object scales and encode the meaning in contracts.
 5. **Remove cheap confirmed slop.** Delete dead files, absolute paths, duplicated
    exports, stale tutorial references, and maintained uses of ignored keywords.
 6. **Isolate historical adapters.** Move FPA/ARCHIMED/Java/OPS compatibility
@@ -423,8 +518,11 @@ a time.
 - new and removed organs preserve object identity, scheduling, temporal state,
   distributed outputs, and geometry ownership;
 - every retained model that reads the environment declares those fields;
-- PlantSimEngine rejects at least the known incompatible `aPPFD` basis/time
-  connections before execution; and
+- PlantSimEngine rejects incompatible `aPPFD` unit/basis/time connections before
+  execution while allowing the same `aPPFD` name on different object scales;
+- displaying an OPS scene boundary neither mutates nor versions the canonical
+  scene and cannot enter serialization, radiative computation, or scientific
+  surface and organ counts; and
 - canonical readers and writers round-trip accepted scientific state without
   runtime caches or cyclic references.
 

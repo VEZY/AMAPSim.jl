@@ -735,9 +735,9 @@ end
         (:axis, :leaf),
         Tuple{node_type,node_type},
     }
-    @test length(leaf_program_axes) == 652
-    @test length(leaves) == 643
-    @test pending_axes == 9
+    @test length(leaf_program_axes) == 613
+    @test length(leaves) == 601
+    @test pending_axes == 12
     @test all(isempty ∘ _axis_internodes, leaf_program_axes)
     @test all(leaf_program_axes) do axis
         length(_coffee_axis_direct_leaf_products(axis)) <= 1
@@ -767,11 +767,11 @@ end
 
     architecture = validate_architecture(snapshot)
     radial = secondary_growth_metrics(snapshot)
-    @test architecture.leaf_program_axis_count == 652
-    @test architecture.active_leaf_program_axis_count == 652
-    @test architecture.pending_leaf_program_axis_count == 9
-    @test architecture.native_leaf_count == 643
-    @test architecture.active_leaf_count == 643
+    @test architecture.leaf_program_axis_count == 613
+    @test architecture.active_leaf_program_axis_count == 613
+    @test architecture.pending_leaf_program_axis_count == 12
+    @test architecture.native_leaf_count == 601
+    @test architecture.active_leaf_count == 601
     @test architecture.abscised_leaf_count == 0
     @test all(leaves) do leaf
         status = model_status(result.model, leaf)
@@ -782,7 +782,7 @@ end
             status.Width == leaf[:Width] &&
             status.Thickness == leaf[:Thickness]
     end
-    @test architecture.estimated_leaf_area_m2 ≈ 1.4539297915681935
+    @test architecture.estimated_leaf_area_m2 ≈ 1.4031898180888744
     @test radial.trunk_supported_leaf_area_m2 ≈
           architecture.estimated_leaf_area_m2
 
@@ -994,14 +994,14 @@ end
     fresh = grow_coffee(FINAL_HORIZON)
     continued_axes = _coffee_leaf_program_axes(continued.result)
     continued_leaves = _coffee_leaves(continued.result)
-    @test length(continued_axes) == 652
-    @test length(continued_leaves) == 643
-    @test count(isempty ∘ _coffee_axis_direct_leaf_products, continued_axes) == 9
+    @test length(continued_axes) == 613
+    @test length(continued_leaves) == 601
+    @test count(isempty ∘ _coffee_axis_direct_leaf_products, continued_axes) == 12
     @test all(isempty ∘ _axis_internodes, continued_axes)
     @test PlantSimEngine.Advanced.model_revision(continued.result.model) >
           initial_model_revision
     @test !PlantSimEngine.Advanced.bindings_dirty(continued.result.model)
-    @test length(model_objects(continued.result.model; scale=:Leaf)) == 643
+    @test length(model_objects(continued.result.model; scale=:Leaf)) == 601
     @test all(initial_ids) do (key, leaf_id)
         current_leaf = only(
             _coffee_axis_direct_leaf_products(axis) for
@@ -1146,6 +1146,32 @@ end
     @test parameters.lateral_productions[1].name == "Primary branch pairs"
     @test parameters.lateral_productions[2].name == "Secondary proleptic branches"
     @test parameters.lateral_productions[3].name == "Opposite leaf pairs"
+    for zone in parameters.lateral_productions[1].zones
+        @test valueat(zone.branching.immediate_initial_probability, 0.0, 6.0) == 1.0
+        @test valueat(
+            zone.branching.immediate_unbranched_state_probability,
+            0.0,
+            6.0,
+        ) == 0.0
+        @test valueat(
+            zone.branching.immediate_branched_state_probability,
+            0.0,
+            6.0,
+        ) == 1.0
+    end
+    for zone in parameters.lateral_productions[2].zones
+        @test valueat(zone.branching.immediate_initial_probability, 1.0, 1.0) == 0.0
+        @test valueat(
+            zone.branching.immediate_unbranched_state_probability,
+            1.0,
+            1.0,
+        ) == 1.0
+        @test valueat(
+            zone.branching.immediate_branched_state_probability,
+            1.0,
+            1.0,
+        ) == 0.0
+    end
     @test valueat(parameters.axis.growth.test_dormancy_trial_count, 1.0) == 0
     @test valueat(parameters.axis.growth.test_dormancy_trial_count, 2.0) == -2
     @test valueat(parameters.axis.growth.test_dormancy_probability, 2.0) == 0.65
@@ -1216,31 +1242,31 @@ end
     posture = posture_metrics(snapshot)
 
     @test architecture.trunk_internode_count == 24
-    @test architecture.primary_branch_count == 30
-    @test architecture.primary_branch_metamer_count == 252
+    @test architecture.primary_branch_count == 29
+    @test architecture.primary_branch_metamer_count == 255
     @test architecture.primary_branch_pair_count == 12
-    @test architecture.primary_metamer_curve_rmse ≈ 0.6403722875536286
-    @test architecture.secondary_branch_count == 16
-    @test architecture.initiated_secondary_axis_count == 23
-    @test architecture.undeveloped_secondary_axis_count == 7
-    @test architecture.pending_secondary_bud_count == 4
-    @test architecture.dormant_secondary_bud_count == 3
-    @test architecture.sampled_secondary_dormancy_count == 19
-    @test architecture.mean_secondary_dormancy_test_delay ≈ 1.0
-    @test architecture.maximum_secondary_dormancy_test_delay == 5
-    @test architecture.secondary_branch_metamer_count == 55
-    @test architecture.leaf_axis_count == 652
-    @test architecture.active_leaf_axis_count == 652
-    @test architecture.leaf_program_axis_count == 652
-    @test architecture.active_leaf_program_axis_count == 652
-    @test architecture.pending_leaf_program_axis_count == 9
-    @test architecture.native_leaf_count == 643
-    @test architecture.active_leaf_count == 643
+    @test architecture.primary_metamer_curve_rmse ≈ 0.6322810374705445
+    @test architecture.secondary_branch_count == 11
+    @test architecture.initiated_secondary_axis_count == 20
+    @test architecture.undeveloped_secondary_axis_count == 9
+    @test architecture.pending_secondary_bud_count == 5
+    @test architecture.dormant_secondary_bud_count == 4
+    @test architecture.sampled_secondary_dormancy_count == 15
+    @test architecture.mean_secondary_dormancy_test_delay ≈ 1.0666666666666667
+    @test architecture.maximum_secondary_dormancy_test_delay == 2
+    @test architecture.secondary_branch_metamer_count == 32
+    @test architecture.leaf_axis_count == 613
+    @test architecture.active_leaf_axis_count == 613
+    @test architecture.leaf_program_axis_count == 613
+    @test architecture.active_leaf_program_axis_count == 613
+    @test architecture.pending_leaf_program_axis_count == 12
+    @test architecture.native_leaf_count == 601
+    @test architecture.active_leaf_count == 601
     @test architecture.abscised_leaf_count == 0
-    @test architecture.developed_leaf_count == 643
+    @test architecture.developed_leaf_count == 601
     @test architecture.abscised_leaf_axis_count == 0
     @test architecture.leaves_on_secondary_branches_count > 0
-    @test architecture.estimated_leaf_area_m2 ≈ 1.4539297915681935
+    @test architecture.estimated_leaf_area_m2 ≈ 1.4031898180888744
     @test architecture.basal_primary_branch_growth_unit_count == 6
     @test architecture.apical_primary_branch_growth_unit_count == 0
     @test architecture.basal_primary_branch_internode_count == 18
@@ -1249,8 +1275,8 @@ end
     @test architecture.primary_birth_chronology_consistent
     @test architecture.primary_birth_matches_emission_event
     @test architecture.primary_shared_time_per_test
-    @test radial.trunk_basal_diameter_cm ≈ 2.229654888863566
-    @test radial.trunk_basal_area_cm2 ≈ 3.9044977388502775
+    @test radial.trunk_basal_diameter_cm ≈ 2.202537615240426
+    @test radial.trunk_basal_area_cm2 ≈ 3.8101015371447953
     @test radial.trunk_supported_leaf_area_m2 ≈ architecture.estimated_leaf_area_m2
     @test radial.trunk_basal_diameter_cm > radial.trunk_apical_diameter_cm
     @test radial.allometry_applied
@@ -1278,13 +1304,13 @@ end
         ) => object for
         object in leaf_objects
     )
-    @test length(leaf_program_axes) == 652
+    @test length(leaf_program_axes) == 613
     @test length(leaf_nodes) == architecture.developed_leaf_count
     @test length(leaf_objects) == length(leaf_nodes)
     @test count(
         isempty ∘ _coffee_axis_direct_leaf_products,
         leaf_program_axes,
-    ) == 9
+    ) == 12
     @test all(leaf_program_axes) do axis
         attributes = _attributes(axis)
         attributes[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
@@ -1443,14 +1469,14 @@ end
     )
     comparison = validate_plantgeom_comparison(comparison_snapshot)
     @test comparison.trunk_internode_count == 40
-    @test comparison.primary_branch_count == 57
-    @test comparison.primary_branch_metamer_count == 961
-    @test comparison.secondary_branch_count == 63
-    @test comparison.secondary_branch_metamer_count == 467
-    @test comparison.woody_metamer_count == 1468
-    @test comparison.developed_leaf_count == 2823
+    @test comparison.primary_branch_count == 55
+    @test comparison.primary_branch_metamer_count == 936
+    @test comparison.secondary_branch_count == 52
+    @test comparison.secondary_branch_metamer_count == 380
+    @test comparison.woody_metamer_count == 1356
+    @test comparison.developed_leaf_count == 2599
     comparison_radial = secondary_growth_metrics(comparison_snapshot)
-    @test comparison_radial.trunk_basal_diameter_cm ≈ 4.36347911834884
+    @test comparison_radial.trunk_basal_diameter_cm ≈ 4.257030396270789
     @test isapprox(
         comparison_radial.trunk_basal_diameter_cm,
         reference.trunk_basal_diameter_cm;
@@ -1467,11 +1493,11 @@ end
         comparison_snapshot,
     )
     @test continuation.trunk_internode_count == 64
-    @test continuation.primary_branch_count == 98
-    @test continuation.primary_branch_metamer_count == 2900
-    @test continuation.secondary_branch_count == 217
-    @test continuation.secondary_branch_metamer_count == 2633
-    @test continuation.woody_metamer_count == 5597
+    @test continuation.primary_branch_count == 91
+    @test continuation.primary_branch_metamer_count == 2789
+    @test continuation.secondary_branch_count == 200
+    @test continuation.secondary_branch_metamer_count == 2354
+    @test continuation.woody_metamer_count == 5207
     @test continuation.basal_primary_branch_growth_unit_count == 20
     @test secondary_growth_metrics(continuation_snapshot).trunk_basal_diameter_cm >
           comparison_radial.trunk_basal_diameter_cm
@@ -1486,8 +1512,8 @@ end
     ensemble = ensemble_summary()
     @test length(ensemble) == length(ENSEMBLE_SEEDS)
     @test all(getfield.(ensemble, :passed))
-    @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 28.4
-    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 615.0
+    @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 28.3
+    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 605.4
 
     include(joinpath(example_dir, "workflow.jl"))
     scientific_workflow = CoffeeScientificWorkflow.default_coffee_workflow()
@@ -1499,7 +1525,7 @@ end
         rubi_evaluation.criteria,
     )
     @test rubi_result["ensemble_size"] == length(ENSEMBLE_SEEDS)
-    @test rubi_result["ensemble_means"]["primary_branch_count"] ≈ 28.4
+    @test rubi_result["ensemble_means"]["primary_branch_count"] ≈ 28.3
 
     replay = grow_coffee()
     @test architecture_metrics(replay) == architecture

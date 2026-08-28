@@ -315,11 +315,11 @@ source_ids = ["perez_molina_2018", "coffee_3d_2016"]
 
 [[parameters]]
 id = "lateral.primary_branch_initialization"
-fpa_records = ["rcsautramiant", "rcpbinitant", "rcpb_nbant"]
-value = "absolute PA2, initially branched, branched-state probability=1"
+fpa_records = ["rcsautramiant", "rcpbinitant", "rcpb_bant", "rcpb_nbant"]
+value = "absolute PA2, initially branched, unbranched-state probability=0, branched-state probability=1"
 unit = "legacy branching-state parameters"
 evidence_class = "implementation-derived"
-meaning = "Realizes a primary branch at every eligible slot without activating delayed or traumatic pathways."
+meaning = "Realizes a primary branch at every eligible slot after the C++-compatible first eligible site is coerced from undefined to unbranched, without activating delayed or traumatic pathways."
 
 [[parameters]]
 id = "lateral.primary_metamer_position_relationship"
@@ -337,6 +337,14 @@ unit = "mixed; see value"
 evidence_class = "observed pathway plus tuned frequency"
 meaning = "Creates proleptic PA3 secondary branches only after a primary growth unit completes; the ensemble frequency and total secondary metamers target Rubi irrigated S3 means."
 source_ids = ["perez_molina_2018", "snoeck_1993"]
+
+[[parameters]]
+id = "lateral.secondary_immediate_suppression"
+fpa_records = ["rcpbinitant", "rcpb_bant", "rcpb_nbant"]
+value = "initial probability=0, unbranched-state probability=1, branched-state probability=0"
+unit = "legacy branching-state parameters"
+evidence_class = "implementation-derived"
+meaning = "Keeps PA3 secondary axes purely proleptic when the C++-compatible shared state carries delayed type 1 into the next immediate scan."
 
 [[parameters]]
 id = "lateral.leaves"

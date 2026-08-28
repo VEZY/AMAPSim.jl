@@ -153,6 +153,8 @@ end
         test_dormancy_trial_count=0.0,
         test_dormancy_probability=0.0,
         test_dormancy_lag=0.0,
+        nondifferentiation_trial_count=0.0,
+        nondifferentiation_probability=0.5,
         nondifferentiation_shift=3.0,
         differentiation_state_1_physiological_age=0.0,
         pruning_lag_after_axis_end=9999.0,
@@ -164,6 +166,7 @@ end
         lateral_nature=10.0,
         axillary_count=1.0,
         axillary_probability=0.0,
+        production_start=1.0,
         production_end=99.0,
         branching_direction=0.0,
         bearing_axis_death_influence=0.0,
@@ -197,10 +200,12 @@ end
         delayed_state_1_to_0_probability=0.0,
         delayed_state_2_stay_probability=1.0,
         delayed_state_2_to_0_probability=0.0,
+        delayed_type_1_minimum_jump=-3.0,
         delayed_state_0_minimum_residence=0.0,
         delayed_state_1_minimum_residence=1.0,
         delayed_state_2_minimum_residence=0.0,
         maximum_branching_order=10.0,
+        maximum_immediate_branching_order=10.0,
         maximum_reiteration_order=10.0,
         geometry_counting_direction=0.0,
         initial_organ_length=0.1,
@@ -231,6 +236,7 @@ end
         straightening_angle=0.0,
         straightening_zone=0.0,
         organ_bending_angle=0.0,
+        bearing_axis_deviation_angle=0.0,
         geometric_randomness_ratio=0.0,
     )
         overrides = Dict{Symbol,Any}(
@@ -248,6 +254,8 @@ end
             :pruning_lag_after_axis_death => pruning_lag_after_axis_death,
             :progressive_pruning_coefficient => progressive_pruning_coefficient,
             :maximum_branching_order_nature_zero => maximum_branching_order,
+            :maximum_immediate_branching_order =>
+                maximum_immediate_branching_order,
             :maximum_reiteration_order => maximum_reiteration_order,
             :survival_probability => survival_probability,
             :topology_counting_base => topology_counting_base,
@@ -275,8 +283,10 @@ end
             :first_cycle_neoformed_maximum_test_count => 0.0,
             :first_cycle_neoformed_test_probability => 0.5,
             :first_cycle_neoformed_elongation_probability => 0.5,
-            :nondifferentiation_trial_count => 0.0,
-            :nondifferentiation_probability => 0.5,
+            :nondifferentiation_trial_count =>
+                nondifferentiation_trial_count,
+            :nondifferentiation_probability =>
+                nondifferentiation_probability,
             :nondifferentiation_shift => nondifferentiation_shift,
             :differentiation_state_count => 1.0,
             :differentiation_state_1_frequency => 1.0,
@@ -313,11 +323,12 @@ end
             :straightening_angle => straightening_angle,
             :straightening_zone => straightening_zone,
             :organ_bending_angle => organ_bending_angle,
+            :bearing_axis_deviation_angle => bearing_axis_deviation_angle,
             :geometric_randomness_ratio => geometric_randomness_ratio,
             :nature => lateral_nature,
             :axillary_count => axillary_count,
             :axillary_probability => axillary_probability,
-            :production_start => 1.0,
+            :production_start => production_start,
             :production_end => production_end,
             :delayed_branch_counting_direction => branching_direction,
             :bearing_axis_death_influence => bearing_axis_death_influence,
@@ -361,7 +372,7 @@ end
             :traumatic_branched_residence_trial_count => 0.0,
             :traumatic_branched_minimum_residence =>
                 traumatic_branched_minimum_residence,
-            :delayed_type_1_minimum_jump => -3.0,
+            :delayed_type_1_minimum_jump => delayed_type_1_minimum_jump,
             :delayed_type_1_jump_variation_count => 0.0,
             :delayed_type_1_jump_variation_probability => 0.0,
             :delayed_type_1_initial_rhythm => 1.0,
@@ -535,18 +546,18 @@ end
         first(initializations),
         :Leaf,
     )
-    legacy_values = ntuple(
+    current_layout_values = ntuple(
         index -> getfield(explicit_state, index),
         fieldcount(ApicalBudState{Float64}) - 1,
     )
-    legacy_state = ApicalBudState{Float64}(legacy_values...)
-    @test legacy_state.organ_symbol == :Internode
-    inferred_legacy_state = ApicalBudState(legacy_values...)
-    @test inferred_legacy_state isa ApicalBudState{Float64}
-    @test inferred_legacy_state.organ_symbol == :Internode
+    current_default_state = ApicalBudState{Float64}(current_layout_values...)
+    @test current_default_state.organ_symbol == :Internode
+    inferred_current_state = ApicalBudState(current_layout_values...)
+    @test inferred_current_state isa ApicalBudState{Float64}
+    @test inferred_current_state.organ_symbol == :Internode
     convertible_values = Base.setindex(
         Base.setindex(
-            Base.setindex(legacy_values, Int(explicit_state.bud_id), 1),
+            Base.setindex(current_layout_values, Int(explicit_state.bud_id), 1),
             Float32(explicit_state.rhythm),
             3,
         ),
@@ -559,15 +570,115 @@ end
     @test converted_legacy_state.time_per_test == explicit_state.time_per_test
     @test converted_legacy_state.organ_symbol == :Internode
     float32_values = Base.setindex(
-        legacy_values,
+        current_layout_values,
         Float32(explicit_state.time_per_test),
         17,
     )
     inferred_float32_state = ApicalBudState(float32_values...)
     @test inferred_float32_state isa ApicalBudState{Float32}
     @test inferred_float32_state.organ_symbol == :Internode
-    @test ApicalBudState{Float64}(legacy_values..., :Leaf).organ_symbol == :Leaf
-    @test ApicalBudState(legacy_values..., :Flower).organ_symbol == :Flower
+    @test ApicalBudState{Float64}(current_layout_values..., :Leaf).organ_symbol == :Leaf
+    @test ApicalBudState(current_layout_values..., :Flower).organ_symbol == :Flower
+    pre_ledger_layout_values = (
+        current_layout_values[1:27]...,
+        current_layout_values[29:end]...,
+    )
+    @test length(pre_ledger_layout_values) == 39
+    pre_ledger_states = (
+        ApicalBudState{Float64}(pre_ledger_layout_values...),
+        ApicalBudState(pre_ledger_layout_values...),
+        ApicalBudState{Float64}(pre_ledger_layout_values..., :Leaf),
+        ApicalBudState(pre_ledger_layout_values..., :Flower),
+    )
+    @test getfield.(pre_ledger_states, :organ_symbol) ==
+          (:Internode, :Internode, :Leaf, :Flower)
+    @test all(pre_ledger_states) do state
+        state.legacy_branching_states == explicit_state.legacy_branching_states
+    end
+
+    legacy_initial_probabilities = Union{Nothing,Float64}[
+        0.75 for _ in parameters.lateral_productions
+    ]
+    released_layout_values = (
+        explicit_state.bud_id,
+        explicit_state.vigor,
+        explicit_state.rhythm,
+        explicit_state.previous_polycyclic,
+        explicit_state.growth_unit_index,
+        explicit_state.maximum_growth_unit_count,
+        explicit_state.maximum_reference_age,
+        explicit_state.ended,
+        explicit_state.initial_dormancy,
+        explicit_state.dormancy_growth_unit_delay_remaining,
+        explicit_state.dormancy_test_delay_remaining,
+        explicit_state.dormancy_test_index_within_growth_unit,
+        explicit_state.dormancy_incremental_test_delay,
+        explicit_state.dormancy_complete,
+        explicit_state.pruning_reference_age,
+        explicit_state.growth_unit_test_count,
+        explicit_state.time_per_test,
+        explicit_state.planned_cycle_count,
+        explicit_state.cycle_index,
+        explicit_state.test_index_within_growth_unit,
+        explicit_state.test_index_within_cycle,
+        explicit_state.test_count_on_axis,
+        explicit_state.internode_count_within_growth_unit,
+        explicit_state.internode_count_within_cycle,
+        explicit_state.internode_count_on_axis,
+        explicit_state.phytomer_count_within_zone,
+        explicit_state.immediate_markov_states,
+        legacy_initial_probabilities,
+        explicit_state.immediate_semimarkov_states,
+        explicit_state.delayed_markov_states,
+        explicit_state.neoformed_zone_started,
+        explicit_state.neoformed_test_count,
+        explicit_state.growth_unit_node_id,
+        explicit_state.cycle_node_id,
+        explicit_state.zone_node_id,
+        explicit_state.cycle,
+    )
+    @test length(released_layout_values) == 36
+    released_states = (
+        ApicalBudState{Float64}(released_layout_values...),
+        ApicalBudState(released_layout_values...),
+        ApicalBudState{Float64}(released_layout_values..., :Leaf),
+        ApicalBudState(released_layout_values..., :Flower),
+    )
+    @test all(state -> state isa ApicalBudState{Float64}, released_states)
+    @test getfield.(released_states, :organ_symbol) ==
+          (:Internode, :Internode, :Leaf, :Flower)
+    @test all(state -> iszero(state.immediate_branching_order), released_states)
+    @test all(released_states) do state
+        state.immediate_markov_initial_probabilities ==
+        legacy_initial_probabilities
+    end
+    @test all(released_states) do state
+        all(isnothing, state.immediate_markov_previous_positions) &&
+            all(isnothing, state.immediate_markov_previous_zone_indices)
+    end
+    released_observer_states = Base.setindex(
+        released_layout_values,
+        Union{Nothing,Bool}[false, true],
+        27,
+    )
+    upgraded_observer_state = ApicalBudState(released_observer_states...)
+    @test upgraded_observer_state.immediate_markov_states == [false, true]
+    @test upgraded_observer_state.legacy_branching_states == [
+        AMAPSim.BranchingSiteImmediateUnbranched,
+        AMAPSim.BranchingSiteImmediate,
+    ]
+    mismatched_released_values = Base.setindex(
+        released_layout_values,
+        Union{Nothing,Float64}[],
+        28,
+    )
+    mismatched_released_state =
+        ApicalBudState{Float64}(mismatched_released_values...)
+    @test isempty(mismatched_released_state.immediate_markov_initial_probabilities)
+    @test length(mismatched_released_state.immediate_markov_previous_positions) ==
+          length(explicit_state.immediate_markov_states)
+    @test length(mismatched_released_state.immediate_markov_previous_zone_indices) ==
+          length(explicit_state.immediate_markov_states)
 
     scenarios = (
         (
@@ -630,6 +741,7 @@ end
                 survival_probability=0.0,
                 lateral_nature=0.0,
                 axillary_probability=1.0,
+                immediate_initial_probability=0.0,
                 bearing_axis_death_influence=1.0,
                 traumatic_initial_probability=1.0,
                 traumatic_minimum_jump=-4.0,
@@ -865,6 +977,264 @@ end
             end
         end
     end
+end
+
+@testitem "Legacy branching states keep mode-specific C++ meanings" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using Random: MersenneTwister, rand
+
+    S = AMAPSim
+    states = collect(instances(S.LegacyBranchingSiteState))
+
+    immediate_false = (
+        S.BranchingSiteUnbranched,
+        S.BranchingSiteImmediateUnbranched,
+        S.BranchingSiteCycleDelayedUnbranched,
+    )
+    immediate_true = (
+        S.BranchingSiteImmediate,
+        S.BranchingSiteDelayedType1,
+    )
+    for state in states
+        expected = state in immediate_false ? false :
+                   state in immediate_true ? true : nothing
+        @test S._immediate_state_from_branching_site(state) === expected
+    end
+    active_residence = S.ImmediateSemiMarkovState(true, 3)
+    @test S._immediate_semimarkov_input_state(
+        active_residence,
+        S.BranchingSiteImmediate,
+    ) === active_residence
+    @test S._immediate_semimarkov_input_state(
+        active_residence,
+        S.BranchingSiteUndefined,
+    ) == S.ImmediateSemiMarkovState()
+
+    cycle_false = (
+        S.BranchingSiteUnbranched,
+        S.BranchingSiteImmediateUnbranched,
+        S.BranchingSiteCycleDelayedUnbranched,
+    )
+    cycle_true = (
+        S.BranchingSiteImmediate,
+        S.BranchingSiteDelayedType1,
+        S.BranchingSiteCycleDelayed,
+    )
+    cycle_reset_false = (
+        S.BranchingSiteUnbranched,
+        S.BranchingSiteImmediateUnbranched,
+        S.BranchingSiteTraumaticUnbranched,
+    )
+    cycle_reset_true = (
+        S.BranchingSiteImmediate,
+        S.BranchingSiteTraumatic,
+        S.BranchingSiteCycleDelayed,
+    )
+    for state in states
+        expected_effect = state in cycle_false ? false :
+                          state in cycle_true ? true : nothing
+        expected_reset = state in cycle_reset_false ? false :
+                         state in cycle_reset_true ? true : nothing
+        @test S._cycle_delayed_state_from_branching_site(state) ===
+              expected_effect
+        @test S._cycle_delayed_reset_state(state) === expected_reset
+    end
+
+    traumatic_false = (
+        S.BranchingSiteUnbranched,
+        S.BranchingSiteImmediateUnbranched,
+        S.BranchingSiteCycleDelayedUnbranched,
+        S.BranchingSiteTraumaticUnbranched,
+    )
+    traumatic_true = (
+        S.BranchingSiteImmediate,
+        S.BranchingSiteDelayedType1,
+        S.BranchingSiteTraumatic,
+        S.BranchingSiteCycleDelayed,
+    )
+    traumatic_reset_true = (
+        S.BranchingSiteImmediate,
+        S.BranchingSiteTraumatic,
+        S.BranchingSiteCycleDelayed,
+    )
+    for state in states
+        expected_effect = state in traumatic_false ? false :
+                          state in traumatic_true ? true : nothing
+        expected_reset = state in traumatic_false ? false :
+                         state in traumatic_reset_true ? true : nothing
+        @test S._traumatic_state_from_branching_site(state) === expected_effect
+        @test S._traumatic_reset_state(state) === expected_reset
+    end
+
+    delayed_groups = (
+        (
+            (
+                S.BranchingSiteUnbranched,
+                S.BranchingSiteImmediateUnbranched,
+                S.BranchingSiteCycleDelayedUnbranched,
+                S.BranchingSiteTraumaticUnbranched,
+            ),
+            S.DelayedUnbranched,
+        ),
+        (
+            (
+                S.BranchingSiteImmediate,
+                S.BranchingSiteDelayedType1,
+                S.BranchingSiteTraumatic,
+                S.BranchingSiteCycleDelayed,
+            ),
+            S.DelayedType1,
+        ),
+        ((S.BranchingSiteDelayedType2,), S.DelayedType2),
+    )
+    for (group, sampled) in delayed_groups, state in group
+        @test S._delayed_state_from_branching_site(state) == sampled
+        @test S._delayed_markov_result_state(state, sampled) == state
+    end
+    @test S._delayed_markov_result_state(
+        S.BranchingSiteImmediate,
+        S.DelayedUnbranched,
+    ) == S.BranchingSiteUnbranched
+    @test S._delayed_markov_result_state(
+        S.BranchingSiteImmediateUnbranched,
+        S.DelayedType1,
+    ) == S.BranchingSiteDelayedType1
+
+    @test S._delayed_semimarkov_state_from_branching_site(
+        S.BranchingSiteUnbranched,
+    ) == S.DelayedUnbranched
+    @test S._delayed_semimarkov_state_from_branching_site(
+        S.BranchingSiteDelayedType1,
+    ) == S.DelayedType1
+    @test S._delayed_semimarkov_state_from_branching_site(
+        S.BranchingSiteDelayedType2,
+    ) == S.DelayedType2
+    @test all(
+        state -> isnothing(
+            S._delayed_semimarkov_state_from_branching_site(state),
+        ),
+        (
+            S.BranchingSiteImmediate,
+            S.BranchingSiteTraumatic,
+            S.BranchingSiteCycleDelayed,
+            S.BranchingSiteImmediateUnbranched,
+            S.BranchingSiteCycleDelayedUnbranched,
+            S.BranchingSiteTraumaticUnbranched,
+            S.BranchingSiteUndefined,
+        ),
+    )
+    @test S._traumatic_semimarkov_seed(S.BranchingSiteImmediate)
+    @test S._traumatic_semimarkov_seed(S.BranchingSiteTraumatic)
+    @test S._traumatic_semimarkov_seed(S.BranchingSiteCycleDelayed)
+    @test !S._traumatic_semimarkov_seed(S.BranchingSiteDelayedType1)
+
+    resumed_carrier = S._immediate_semimarkov_input_state(
+        S.ImmediateSemiMarkovState(),
+        S.BranchingSiteImmediate,
+    )
+    @test resumed_carrier == S.ImmediateSemiMarkovState(true, 0)
+    function resumed_transition(initial_probability)
+        resumed_parameters = BotanicalArchitectureFixtures.parameters(
+            immediate_initial_probability=initial_probability,
+            immediate_branching_model=1,
+        )
+        zone = only(resumed_parameters.lateral_productions).zones[1]
+        rng = MersenneTwister(116)
+        next_state = S.advance_immediate_semimarkov_state(
+            rng,
+            zone,
+            0.0,
+            0.0,
+            resumed_carrier,
+        )
+        return (; next_state, next_draw=rand(rng, UInt64))
+    end
+    resumed_from_zero = resumed_transition(0.0)
+    resumed_from_one = resumed_transition(1.0)
+    @test resumed_from_zero == resumed_from_one
+    @test resumed_from_zero.next_state.branched === false
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        delayed_initial_state_0_probability=0.8,
+        delayed_initial_state_1_probability=0.7,
+    )
+    branching = only(parameters.lateral_productions).zones[1].branching
+    @test S._delayed_initial_probability(
+        branching,
+        0.0,
+        0.0,
+        S.BranchingSiteDelayedType2,
+    ) ≈ -0.5
+end
+
+@testitem "Architecture whorl sampling interleaves child-state RNG" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using Random: rand
+    using StableRNGs: StableRNG
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0,
+        axillary_count=2.0,
+        axillary_probability=0.5,
+        nondifferentiation_trial_count=1.0,
+        nondifferentiation_probability=0.5,
+        nondifferentiation_shift=2.0,
+    )
+    lateral = only(parameters.lateral_productions)
+    initialization = AMAPSim.ImmediateBranchInitialization(
+        0.0,
+        1.0,
+        1.0,
+        false,
+    )
+
+    function initialize_child(rng)
+        return AMAPSim._initialize_lateral_bud_state(
+            rng,
+            parameters,
+            Float64,
+            initialization,
+        )
+    end
+
+    actual_rng = StableRNG(5)
+    actual_slots = Int[]
+    actual_vigors = AMAPSim.VigorState[]
+    AMAPSim._foreach_emitted_axillary_slot!(
+        actual_rng,
+        lateral,
+        0.0,
+    ) do slot, slot_count
+        @test slot_count == 2
+        push!(actual_slots, slot)
+        push!(actual_vigors, initialize_child(actual_rng).vigor)
+    end
+    actual_next = rand(actual_rng, UInt64)
+
+    expected_rng = StableRNG(5)
+    expected_slots = Int[]
+    expected_vigors = AMAPSim.VigorState[]
+    for slot in 1:2
+        AMAPSim.sample_bernoulli(expected_rng, 0.5) || continue
+        push!(expected_slots, slot)
+        push!(expected_vigors, initialize_child(expected_rng).vigor)
+    end
+    expected_next = rand(expected_rng, UInt64)
+    @test actual_slots == expected_slots
+    @test actual_vigors == expected_vigors
+    @test actual_next == expected_next
+
+    batched_rng = StableRNG(5)
+    batched_whorl = AMAPSim.sample_axillary_whorl(batched_rng, lateral, 0.0)
+    batched_vigors = [
+        initialize_child(batched_rng).vigor for _ in batched_whorl.emitted_slots
+    ]
+    batched_next = rand(batched_rng, UInt64)
+    @test (
+        batched_whorl.emitted_slots,
+        batched_vigors,
+        batched_next,
+    ) != (actual_slots, actual_vigors, actual_next)
 end
 
 @testitem "Internode-borne delayed planners reject non-Internode products explicitly" setup=[
@@ -1820,6 +2190,110 @@ end
     end
 end
 
+@testitem "Immediate depth limit stops the first over-limit child event" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=10.0,
+        maximum_immediate_branching_order=0.0,
+        maximum_reiteration_order=10.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=3.0,
+        parameters,
+        seed=62,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    states = collect(values(plant.status.bud_states))
+    sort!(states; by=state -> state.immediate_branching_order)
+    @test getfield.(states, :immediate_branching_order) == [0, 1, 2]
+    @test states[2].growth_unit_index == 1
+    @test states[3].growth_unit_index == 0
+    @test states[3].ended
+
+    nodes = traverse(topology.scene, identity)
+    over_limit_bud = only(
+        node for node in nodes if node_id(node) == states[3].bud_id
+    )
+    over_limit_axis = parent(parent(over_limit_bud))
+    @test symbol(over_limit_axis) == :Axis
+    @test over_limit_bud[:State] == "ended"
+    @test over_limit_axis[:State] == "ended"
+    @test count(
+        node -> symbol(node) == :GrowthUnit,
+        traverse(over_limit_axis, identity),
+    ) == 0
+    @test !any(
+        event -> event.bud_id == states[3].bud_id,
+        values(plant.status.event_queue.events),
+    )
+
+    limit_trace = only(filter(
+        trace -> get(trace, :immediate_branching_limit, false),
+        plant.status.event_trace,
+    ))
+    @test limit_trace.immediate_branching_order == 2
+    @test limit_trace.maximum_immediate_branching_order == 0
+    @test AMAPSim._immediate_branching_limit(states[3], parameters, 0).exceeded
+    @test !AMAPSim._immediate_branching_limit(states[3], parameters, 2).exceeded
+    already_checked_state = deepcopy(states[3])
+    already_checked_state.initial_dormancy = states[2].initial_dormancy
+    @test !AMAPSim._immediate_branching_limit(
+        already_checked_state,
+        parameters,
+        0,
+    ).exceeded
+
+    bypass_topology = build_initial_topology(parameters)
+    bypass_model = build_model(
+        bypass_topology;
+        development_increment=2.0,
+        parameters,
+        seed=62,
+    )
+    bypass_plant = only(model_objects(bypass_model; scale=:Plant))
+    run!(bypass_model; outputs=:none)
+    bypass_state = only(
+        state for state in values(bypass_plant.status.bud_states)
+        if state.immediate_branching_order == 2
+    )
+    bypass_bud = only(
+        node for node in traverse(bypass_topology.scene, identity)
+        if node_id(node) == bypass_state.bud_id
+    )
+    bypass_axis = parent(parent(bypass_bud))
+    bypass_axis[:Nature] = 2
+
+    run!(bypass_model; outputs=:none)
+
+    bypass_state = bypass_plant.status.bud_states[bypass_state.bud_id]
+    @test bypass_state.growth_unit_index == 1
+    @test count(
+        node -> symbol(node) == :GrowthUnit,
+        traverse(bypass_axis, identity),
+    ) == 1
+    @test !any(bypass_plant.status.event_trace) do trace
+        trace.bud_id == bypass_state.bud_id &&
+            get(trace, :immediate_branching_limit, false)
+    end
+end
+
 @testitem "Emitted child axes select one stable category from bearer context" setup=[
     BotanicalArchitectureFixtures,
 ] begin
@@ -1986,6 +2460,73 @@ end
     @test getindex.(simulated_internodes, :Length) == [20.0, 20.0]
 end
 
+@testitem "Nature-zero order limit stays fixed at the bearer initial age" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    maximum_order_curve = "0 2 1 1 2 0"
+    axillary_probability_curve = "0 2 1 0 2 1"
+
+    function run_branching_case(; delayed)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            maximum_test_count=1.0,
+            preformed_count=1.0,
+            maximum_growth_units=2.0,
+            nondifferentiation_shift=0.0,
+            differentiation_state_1_physiological_age=1.0,
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=axillary_probability_curve,
+            immediate_initial_probability=delayed ? 0.0 : 1.0,
+            immediate_branched_state_probability=0.0,
+            delayed_initial_state_0_probability=delayed ? 0.0 : 1.0,
+            delayed_initial_state_1_probability=delayed ? 1.0 : 0.0,
+            delayed_state_1_stay_probability=1.0,
+            delayed_state_1_to_0_probability=0.0,
+            maximum_branching_order=maximum_order_curve,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=2.0,
+            parameters,
+            seed=64,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        run!(model; outputs=:none)
+        parent_trace = filter(
+            trace -> trace.bud_id == UInt64(node_id(topology.bud)),
+            plant.status.event_trace,
+        )
+        return (; parameters, topology, parent_trace)
+    end
+
+    immediate = run_branching_case(delayed=false)
+    @test getfield.(immediate.parent_trace, :immediate_branch_count) == [0, 1]
+
+    delayed = run_branching_case(delayed=true)
+    @test getfield.(delayed.parent_trace, :delayed_branch_count) == [0, 1]
+
+    for result in (immediate, delayed)
+        limit = result.parameters.axis.topology.maximum_branching_order_nature_zero
+        @test valueat(limit, 0.0) == 1.0
+        @test valueat(limit, 1.0) == 0.0
+        growth_units = filter(traverse(result.topology.axis, identity)) do node
+            symbol(node) == :GrowthUnit &&
+                AMAPSim._ancestor_with_symbol(node, :Axis) === result.topology.axis &&
+                haskey(node_attributes(node), :PhysiologicalAge)
+        end
+        sort!(growth_units; by=node -> node[:GrowthUnitIndex])
+        @test getindex.(growth_units, :PhysiologicalAge) == [1.0, 2.0]
+        branch_axes = filter(traverse(result.topology.scene, identity)) do node
+            symbol(node) == :Axis && node !== result.topology.axis
+        end
+        @test only(branch_axes)[:Order] == 1
+    end
+end
+
 @testitem "Maximum reiteration order inhibits a qualifying immediate whorl" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
@@ -2150,6 +2691,8 @@ end
     parent_state = plant.status.bud_states[parent_bud_id]
     @test only(parent_state.immediate_markov_states) === true
     @test only(parent_state.immediate_markov_initial_probabilities) == 1.0
+    @test only(parent_state.immediate_markov_previous_positions) == 1.0
+    @test only(parent_state.immediate_markov_previous_zone_indices) == 1
     @test count(
         node -> symbol(node) == :Axis,
         traverse(topology.scene, identity),
@@ -2167,6 +2710,72 @@ end
         0.0,
     )
     @test branch_axis[:Phyllotaxy] == expected_phyllotaxy
+end
+
+@testitem "Immediate Markov previous site follows every realized internode" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    initial_probability_surface = "0 1 1 0 0 2 1 0 2 1"
+    parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        production_start=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=initial_probability_surface,
+        immediate_unbranched_state_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=74,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+    parent_bud_id = UInt64(node_id(topology.bud))
+
+    run!(model; outputs=:none)
+
+    parent_state = plant.status.bud_states[parent_bud_id]
+    @test only(parent_state.immediate_markov_states) === nothing
+    @test only(parent_state.immediate_markov_initial_probabilities) === nothing
+    @test only(parent_state.immediate_markov_previous_positions) == 0.0
+    @test only(parent_state.immediate_markov_previous_zone_indices) == 1
+    @test only(plant.status.event_trace).immediate_branch_count == 0
+
+    # Seed a prior automaton state to make the second-site reset observable.
+    # The first realized site was outside the production window but is still
+    # the C++ "previous internode" used to re-evaluate the initial surface.
+    parent_state.immediate_markov_states[1] = false
+    run!(model; outputs=:none)
+
+    parent_state = plant.status.bud_states[parent_bud_id]
+    @test last(plant.status.event_trace).immediate_branch_count == 1
+    @test only(parent_state.immediate_markov_initial_probabilities) == 1.0
+    @test only(parent_state.immediate_markov_previous_positions) == 1.0
+    @test only(parent_state.immediate_markov_previous_zone_indices) == 1
+
+    nature_two_topology = build_initial_topology(parameters)
+    nature_two_topology.axis[:Nature] = 2
+    nature_two_model = build_model(
+        nature_two_topology;
+        development_increment=0.5,
+        parameters,
+        seed=74,
+    )
+    nature_two_plant = only(model_objects(nature_two_model; scale=:Plant))
+    run!(nature_two_model; outputs=:none)
+    nature_two_state = nature_two_plant.status.bud_states[
+        UInt64(node_id(nature_two_topology.bud))
+    ]
+    @test only(nature_two_state.immediate_markov_previous_positions) == 0.0
+    @test only(nature_two_state.immediate_markov_previous_zone_indices) == 1
+    @test only(nature_two_plant.status.event_trace).immediate_branch_count == 0
 end
 
 @testitem "Immediate semi-Markov residence resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
@@ -2508,6 +3117,7 @@ end
 end
 
 @testitem "Floating apical windows prune branches and pending events" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -2572,11 +3182,70 @@ end
         get(attributes, :GrowthUnitPhytomerIndex, nothing) == 1
     end)
     @test removed_bearer_phytomer[:LegacyGrowthUnitTestIndex] == 1
-    @test removed_bearer_phytomer[:BranchingState] == "delayed_unbranched"
+    @test removed_bearer_phytomer[:BranchingState] == "undifferentiated"
+    @test plant.status.branching_site_states[
+        UInt64(node_id(removed_bearer_phytomer))
+    ] == [AMAPSim.BranchingSiteImmediate]
     @test !any(
         event -> event.bud_id in parent_trace[2].floating_branch_bud_ids,
         values(plant.status.event_queue.events),
     )
+end
+
+@testitem "Floating apical cleanup removes same-production delayed branches" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=2.0,
+        topology_counting_unit=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        production_end=1.0,
+        branching_direction=1.0,
+        immediate_initial_probability=0.0,
+        immediate_unbranched_state_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        delayed_state_1_stay_probability=0.0,
+        delayed_state_1_to_0_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=2.0,
+        parameters,
+        seed=117,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    parent_trace = filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    )
+    @test length(parent_trace) == 2
+    @test getfield.(parent_trace, :immediate_branch_count) == [0, 0]
+    @test getfield.(parent_trace, :delayed_branch_count) == [1, 0]
+    @test parent_trace[2].floating_branch_axis_ids ==
+          parent_trace[1].delayed_branch_axis_ids
+    @test parent_trace[2].floating_branch_bud_ids ==
+          parent_trace[1].delayed_branch_bud_ids
+    @test parent_trace[2].floating_cancelled_event_count == 1
+    @test all(parent_trace[1].delayed_branch_bud_ids) do bud_id
+        !haskey(plant.status.bud_states, UInt64(bud_id))
+    end
+    @test !any(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end
 end
 
 @testitem "Delayed Markov branching scans a completed growth unit" setup=[BotanicalArchitectureFixtures] begin
@@ -2622,6 +3291,9 @@ end
     @test plant.status.processed_events == 2
     @test length(plant.status.bud_states) == 3
     @test length(plant.status.event_queue) == 3
+    @test all(parent_trace[2].delayed_branch_bud_ids) do bud_id
+        plant.status.bud_states[UInt64(bud_id)].immediate_branching_order == 0
+    end
 
     parent_state = plant.status.bud_states[parent_bud_id]
     @test only(parent_state.delayed_markov_states) == DelayedType1
@@ -2676,6 +3348,301 @@ end
     ))
     @test pruning_event.bud_id == parent_bud_id
     @test pruning_event.time ≈ 10000.000002
+end
+
+@testitem "Basal scans preserve exact predecessor codes according to topology scope" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function run_case(topology_counting_unit)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            topology_counting_unit=topology_counting_unit,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=1.0,
+            parameters,
+            seed=80,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        parent_bud_id = UInt64(node_id(topology.bud))
+        state = deepcopy(plant.status.bud_states[parent_bud_id])
+        state.legacy_branching_states[1] = AMAPSim.BranchingSiteImmediate
+        previous_phytomer = Node(
+            topology.axis,
+            NodeMTG(:/, :Phytomer, 1, AMAPSim.AMAPSIM_MTG_SCALES.phytomer),
+            Dict{Symbol,Any}(
+                :AxisInternodeIndex => 1,
+                :LegacyGrowthUnitTestIndex => 1,
+                :LegacyCycleTestIndex => 1,
+                :LegacyAxisTestIndex => 1,
+            ),
+        )
+        current_phytomer = Node(
+            topology.axis,
+            NodeMTG(:/, :Phytomer, 2, AMAPSim.AMAPSIM_MTG_SCALES.phytomer),
+            Dict{Symbol,Any}(
+                :AxisInternodeIndex => 2,
+                :LegacyGrowthUnitTestIndex => 1,
+                :LegacyCycleTestIndex => 1,
+                :LegacyAxisTestIndex => 2,
+            ),
+        )
+        ledger = Dict{UInt64,Vector{AMAPSim.LegacyBranchingSiteState}}(
+            UInt64(node_id(previous_phytomer)) => [AMAPSim.BranchingSiteImmediate],
+        )
+        return AMAPSim._initial_markov_scan_state(
+            state,
+            parameters,
+            topology.axis,
+            current_phytomer,
+            0.0,
+            0,
+            ledger,
+            1,
+            1,
+        )
+    end
+
+    axis_scoped = run_case(2.0)
+    @test axis_scoped == AMAPSim.BranchingSiteImmediate
+    @test AMAPSim._delayed_markov_result_state(
+        axis_scoped,
+        AMAPSim.DelayedType1,
+    ) == AMAPSim.BranchingSiteImmediate
+    @test AMAPSim._immediate_state_from_branching_site(axis_scoped) === true
+    @test run_case(0.0) == AMAPSim.BranchingSiteUndefined
+end
+
+@testitem "Branching reset topology uses the one-based growth-unit age" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function run_case(topology_counting_unit)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            topology_counting_unit=topology_counting_unit,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=1.0,
+            parameters,
+            seed=112,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        parent_bud_id = UInt64(node_id(topology.bud))
+        state = deepcopy(plant.status.bud_states[parent_bud_id])
+        state.legacy_branching_states[1] = AMAPSim.BranchingSiteImmediate
+        previous_phytomer = Node(
+            topology.axis,
+            NodeMTG(:/, :Phytomer, 1, AMAPSim.AMAPSIM_MTG_SCALES.phytomer),
+            Dict{Symbol,Any}(
+                :AxisInternodeIndex => 1,
+                :LegacyGrowthUnitTestIndex => 1,
+                :LegacyCycleTestIndex => 1,
+                :LegacyAxisTestIndex => 1,
+            ),
+        )
+        current_phytomer = Node(
+            topology.axis,
+            NodeMTG(:/, :Phytomer, 2, AMAPSim.AMAPSIM_MTG_SCALES.phytomer),
+            Dict{Symbol,Any}(
+                :AxisInternodeIndex => 2,
+                :LegacyGrowthUnitTestIndex => 1,
+                :LegacyCycleTestIndex => 1,
+                :LegacyAxisTestIndex => 2,
+            ),
+        )
+        ledger = Dict{UInt64,Vector{AMAPSim.LegacyBranchingSiteState}}(
+            UInt64(node_id(previous_phytomer)) => [AMAPSim.BranchingSiteImmediate],
+        )
+        return (;
+            parameters,
+            seed=AMAPSim._initial_markov_scan_state(
+                state,
+                parameters,
+                topology.axis,
+                current_phytomer,
+                0.0,
+                0,
+                ledger,
+                1,
+                1,
+            ),
+        )
+    end
+
+    age_varying_unit = "0 2 1 2 2 0"
+    age_varying = run_case(age_varying_unit)
+    unit = age_varying.parameters.axis.topology.topology_counting_unit
+    @test valueat(unit, 0.0) == 2.0
+    @test valueat(unit, 1.0) == 0.0
+    @test age_varying.seed == AMAPSim.BranchingSiteUndefined
+    @test run_case(2.0).seed == AMAPSim.BranchingSiteImmediate
+end
+
+@testitem "Outer branching nature uses one-based age while child nature uses reference age" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        lateral_nature="0 2 1 2 2 0",
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=113,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    trace = only(filter(
+        event -> event.bud_id == UInt64(node_id(topology.bud)),
+        plant.status.event_trace,
+    ))
+    @test trace.immediate_branch_count == 1
+    child_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end)
+    @test child_axis[:Order] == 0
+    @test child_axis[:Nature] == 2
+
+    inhibited_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        lateral_nature="0 2 1 0 2 10",
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    inhibited_topology = build_initial_topology(inhibited_parameters)
+    inhibited_model = build_model(
+        inhibited_topology;
+        development_increment=1.0,
+        parameters=inhibited_parameters,
+        seed=113,
+    )
+    inhibited_plant = only(model_objects(inhibited_model; scale=:Plant))
+    run!(inhibited_model; outputs=:none)
+    @test only(inhibited_plant.status.event_trace).immediate_branch_count == 0
+end
+
+@testitem "Zero type-1 jump gives delayed Markov growth-unit coordinates" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function run_case(minimum_jump)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            maximum_test_count=1.0,
+            preformed_count=1.0,
+            maximum_growth_units=2.0,
+            topology_counting_unit=2.0,
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=1.0,
+            production_start=1.0,
+            production_end=1.0,
+            immediate_initial_probability=0.0,
+            immediate_unbranched_state_probability=1.0,
+            delayed_type_1_minimum_jump=minimum_jump,
+            delayed_initial_state_0_probability=0.0,
+            delayed_initial_state_1_probability=1.0,
+            delayed_state_1_stay_probability=1.0,
+            delayed_state_1_to_0_probability=0.0,
+            maximum_branching_order=1.0,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=1.0,
+            parameters,
+            seed=114,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        run!(model; outputs=:none)
+        run!(model; outputs=:none)
+        parent_trace = filter(
+            event -> event.bud_id == UInt64(node_id(topology.bud)),
+            plant.status.event_trace,
+        )
+        return getfield.(parent_trace, :delayed_branch_count)
+    end
+
+    @test run_case(0.0) == [1, 1]
+    @test run_case(-3.0) == [1, 0]
+end
+
+@testitem "Delayed Markov resets against an ineligible physical middle site" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    immediate_surface = "0 1 1 0 0 3 1 0 2 1 3 0"
+    delayed_initial_zero_surface = "0 1 1 0 0 3 1 1 2 0 3 1"
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=3.0,
+        preformed_count=3.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=2.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=immediate_surface,
+        delayed_initial_state_0_probability=delayed_initial_zero_surface,
+        delayed_initial_state_1_probability=0.0,
+        delayed_state_0_stay_probability=0.0,
+        delayed_state_0_to_1_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=82,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_trace = filter(
+        trace -> trace.bud_id == UInt64(node_id(topology.bud)),
+        plant.status.event_trace,
+    )
+    @test getfield.(parent_trace, :immediate_branch_count) == [0, 1, 0]
+    @test getfield.(parent_trace, :delayed_branch_count) == [0, 0, 0]
+    phytomers = sort!(filter(traverse(topology.axis, identity)) do node
+        symbol(node) == :Phytomer &&
+            AMAPSim._ancestor_with_symbol(node, :Axis) === topology.axis
+    end; by=node -> node[:AxisInternodeIndex])
+    @test [
+        only(plant.status.branching_site_states[UInt64(node_id(phytomer))])
+        for phytomer in phytomers
+    ] == [
+        AMAPSim.BranchingSiteUnbranched,
+        AMAPSim.BranchingSiteImmediate,
+        AMAPSim.BranchingSiteUnbranched,
+    ]
 end
 
 @testitem "Delayed branches start at the theoretical growth-unit end" setup=[BotanicalArchitectureFixtures] begin
@@ -2794,6 +3761,15 @@ end
     @test length(branches) == 4
     @test count(node -> node[:LateralProductionIndex] == 1, branches) == 2
     @test count(node -> node[:LateralProductionIndex] == 2, branches) == 2
+    second_event_branches = sort!(filter(branches) do axis
+        axis[:BirthTime] == 1.0
+    end; by=node_id)
+    @test getindex.(second_event_branches, :LateralProductionIndex) == [1, 1, 2]
+    @test getindex.(second_event_branches, :BranchingType) == [
+        "delayed_type_1",
+        "delayed_type_1",
+        "immediate",
+    ]
     simple_immediate_axes = filter(node -> node[:Nature] == 2, branches)
     @test length(simple_immediate_axes) == 2
     @test all(axis -> !AMAPSim._axis_allows_lateral_branching(axis), simple_immediate_axes)
@@ -2885,6 +3861,163 @@ end
     )
 end
 
+@testitem "Delayed semi-Markov scans zero-occurrence sites outside the emission window" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function run_case(production_start)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            preformed_count=2.0,
+            maximum_growth_units=1.0,
+            topology_counting_unit=0.0,
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=0.0,
+            production_start=production_start,
+            branching_direction=1.0,
+            immediate_initial_probability=0.0,
+            delayed_initial_state_0_probability=0.0,
+            delayed_initial_state_1_probability=1.0,
+            delayed_state_1_to_0_probability=1.0,
+            delayed_state_1_minimum_residence=0.0,
+            delayed_branching_model=1,
+            maximum_branching_order=1.0,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=1.0,
+            parameters,
+            seed=84,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+
+        run!(model; outputs=:none)
+
+        parent_bud_id = UInt64(node_id(topology.bud))
+        parent_state = plant.status.bud_states[parent_bud_id]
+        phytomers = filter(traverse(topology.scene, identity)) do node
+            symbol(node) == :Phytomer
+        end
+        return (;
+            parent_state,
+            plant,
+            phytomers,
+            next_draw=rand(copy(plant.status.rng)),
+        )
+    end
+
+    inside_window = run_case(1.0)
+    outside_window = run_case(99.0)
+    for result in (inside_window, outside_window)
+        @test only(result.parent_state.delayed_markov_states) == DelayedUnbranched
+        @test only(result.parent_state.legacy_branching_states) ==
+              AMAPSim.BranchingSiteUnbranched
+        @test getfield.(result.plant.status.event_trace, :delayed_branch_count) ==
+              [0, 0]
+        @test length(result.phytomers) == 2
+        @test all(result.phytomers) do phytomer
+            result.plant.status.branching_site_states[UInt64(node_id(phytomer))] == [
+                AMAPSim.BranchingSiteImmediateUnbranched,
+            ]
+        end
+    end
+    @test inside_window.next_draw == outside_window.next_draw
+end
+
+@testitem "Zero-occurrence Markov scans still reset the shared branching state" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_probability=0.0,
+        immediate_initial_probability=0.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=85,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_state = plant.status.bud_states[UInt64(node_id(topology.bud))]
+    @test only(parent_state.immediate_markov_states) === false
+    @test only(parent_state.legacy_branching_states) ==
+          AMAPSim.BranchingSiteUndefined
+    phytomer = only(node for node in traverse(topology.axis, identity) if
+        symbol(node) == :Phytomer)
+    @test only(plant.status.branching_site_states[UInt64(node_id(phytomer))]) ==
+          AMAPSim.BranchingSiteImmediateUnbranched
+    @test only(plant.status.event_trace).delayed_branch_count == 0
+end
+
+@testitem "Traumatic semi-Markov zero occurrence skips child initialization RNG" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    function run_case(production_start)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            maximum_test_count=1.0,
+            preformed_count=1.0,
+            maximum_growth_units=1.0,
+            survival_probability=0.0,
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=0.0,
+            production_start=production_start,
+            branching_direction=1.0,
+            immediate_initial_probability=0.0,
+            bearing_axis_death_influence="0 2 1 0 2 1",
+            delayed_branching_model=1,
+            delayed_initial_state_0_probability=1.0,
+            delayed_initial_state_1_probability=0.0,
+            maximum_branching_order=1.0,
+        )
+        topology = build_initial_topology(parameters)
+        model = build_model(
+            topology;
+            development_increment=1.0,
+            parameters,
+            seed=115,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        run!(model; outputs=:none)
+        trace = only(filter(
+            event -> event.bud_id == UInt64(node_id(topology.bud)),
+            plant.status.event_trace,
+        ))
+        return (;
+            trace,
+            next_draw=rand(copy(plant.status.rng)),
+        )
+    end
+
+    inside_window = run_case(1.0)
+    outside_window = run_case(99.0)
+    for result in (inside_window, outside_window)
+        @test result.trace.bud_died === true
+        @test result.trace.traumatic_branch_count == 0
+        @test result.trace.delayed_branch_count == 0
+    end
+    @test inside_window.next_draw == outside_window.next_draw
+end
+
 @testitem "Cycle-delayed branches materialize at an internal cycle boundary" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
@@ -2930,6 +4063,8 @@ end
     @test plant.status.processed_events == 2
     @test length(plant.status.bud_states) == 2
     @test length(plant.status.event_queue) == 2
+    cycle_delayed_bud_id = UInt64(only(parent_trace[2].cycle_delayed_branch_bud_ids))
+    @test plant.status.bud_states[cycle_delayed_bud_id].immediate_branching_order == 1
 
     nodes = traverse(topology.scene, identity)
     branch_axis = only(filter(nodes) do node
@@ -3001,6 +4136,104 @@ end
     end
 end
 
+@testitem "Immediate branching on a lethal site precedes traumatic branching" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        survival_probability=0.0,
+        lateral_nature=0.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        bearing_axis_death_influence=1.0,
+        traumatic_initial_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=110,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    parent_bud_id = UInt64(node_id(topology.bud))
+    trace = only(filter(
+        event -> event.bud_id == parent_bud_id,
+        plant.status.event_trace,
+    ))
+    @test trace.bud_died === true
+    @test trace.immediate_branch_count == 1
+    @test trace.traumatic_branch_count == 0
+    @test trace.delayed_branch_count == 0
+    @test length(trace.immediate_branch_axis_ids) == 1
+    @test isempty(trace.traumatic_branch_axis_ids)
+
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BranchingType, nothing) == "immediate"
+    end)
+    bearer_phytomer = parent(branch_axis)
+    @test bearer_phytomer[:BranchingState] == "immediate"
+    child_bud_id = UInt64(only(trace.immediate_branch_bud_ids))
+    @test plant.status.bud_states[child_bud_id].immediate_branching_order == 1
+end
+
+@testitem "An immediate Markov decision occupies a site without an axillary slot" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=1.0,
+        preformed_count=1.0,
+        maximum_growth_units=1.0,
+        survival_probability=0.0,
+        lateral_nature=0.0,
+        axillary_count=0.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        bearing_axis_death_influence=1.0,
+        traumatic_initial_probability=1.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        maximum_branching_order=1.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=1.0,
+        parameters,
+        seed=111,
+    )
+    plant = only(model_objects(model; scale=:Plant))
+
+    run!(model; outputs=:none)
+
+    trace = only(plant.status.event_trace)
+    @test trace.bud_died === true
+    @test trace.immediate_branch_count == 0
+    @test trace.traumatic_branch_count == 0
+    @test trace.delayed_branch_count == 0
+    phytomer = only(node for node in traverse(topology.scene, identity) if
+        symbol(node) == :Phytomer)
+    @test phytomer[:BranchingState] == "immediate"
+    @test plant.status.branching_site_states[UInt64(node_id(phytomer))] == [
+        AMAPSim.BranchingSiteImmediate,
+    ]
+    @test !any(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end
+end
+
 @testitem "Traumatic Markov branches use the previous event time" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
@@ -3010,7 +4243,8 @@ end
         survival_probability=0.0,
         lateral_nature=0.0,
         axillary_probability=1.0,
-        bearing_axis_death_influence=1.0,
+        immediate_initial_probability=0.0,
+        bearing_axis_death_influence="0 2 1 0 2 1",
         traumatic_initial_probability=1.0,
         traumatic_minimum_jump=-4.0,
         traumatic_initial_rhythm=0.5,
@@ -3041,6 +4275,8 @@ end
     @test length(plant.status.bud_states) == 2
     @test length(plant.status.event_queue) == 2
     @test plant.status.bud_states[parent_bud_id].ended === true
+    traumatic_bud_id = UInt64(only(trace.traumatic_branch_bud_ids))
+    @test plant.status.bud_states[traumatic_bud_id].immediate_branching_order == 0
 
     nodes = traverse(topology.scene, identity)
     branch_axis = only(filter(nodes) do node
@@ -3084,6 +4320,7 @@ end
         survival_probability=0.0,
         lateral_nature=0.0,
         axillary_probability=1.0,
+        immediate_initial_probability=0.0,
         bearing_axis_death_influence=1.0,
         delayed_branching_model=1,
         traumatic_initial_probability=0.0,
@@ -3124,7 +4361,7 @@ end
     @test branch_axis[:ReiterationOrder] == 0
     bearer_phytomer = parent(branch_axis)
     @test symbol(bearer_phytomer) == :Phytomer
-    @test bearer_phytomer[:BranchingState] == "traumatic"
+    @test bearer_phytomer[:BranchingState] == "delayed_unbranched"
     @test branch_axis[:BearerPhytomerID] == node_id(bearer_phytomer)
     @test branch_axis[:BearerAxisID] == node_id(topology.axis)
     @test branch_axis[:BearerAxisPhytomerIndex] ==

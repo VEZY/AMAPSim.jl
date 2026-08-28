@@ -13,7 +13,240 @@ const _GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST = (
     :OrganKind,
     :GeometryPrototype,
     :SourceNodeID,
+    :BearerDeviationRecordsV1,
 )
+
+const _BEARER_DEVIATION_RECORDS_V1_ATTRIBUTE = :BearerDeviationRecordsV1
+const _BEARER_DEVIATION_RECORDS_V1_PREFIX = "1|"
+
+mutable struct _BearerDeviationRecord
+    child_initial_physiological_age::Float64
+    lateral_production_index::Int
+    whorl_slot::Int
+    whorl_size::Int
+    angle::Union{Nothing,Float64}
+    random_draw::Union{Nothing,Float64}
+    rotation_axis::Union{Nothing,NTuple{3,Float64}}
+end
+
+function _encode_bearer_deviation_records(records)
+    encoded_records = String[]
+    sizehint!(encoded_records, length(records))
+    for record in records
+        draw = isnothing(record.random_draw) ? "_" : repr(record.random_draw)
+        axis = if isnothing(record.rotation_axis)
+            ("_", "_", "_")
+        else
+            repr.(record.rotation_axis)
+        end
+        push!(encoded_records, join((
+            repr(record.child_initial_physiological_age),
+            string(record.lateral_production_index),
+            string(record.whorl_slot),
+            string(record.whorl_size),
+            isnothing(record.angle) ? "_" : repr(record.angle),
+            draw,
+            axis...,
+        ), ','))
+    end
+    return _BEARER_DEVIATION_RECORDS_V1_PREFIX * join(encoded_records, ':')
+end
+
+function _parse_bearer_deviation_float(token, name; optional::Bool=false)
+    if token == "_"
+        optional && return nothing
+        throw(ArgumentError("serialized bearer deviation is missing $name"))
+    end
+    value = tryparse(Float64, token)
+    value !== nothing && isfinite(value) || throw(ArgumentError(
+        "serialized bearer-deviation $name must be a finite real number",
+    ))
+    return value
+end
+
+function _parse_bearer_deviation_integer(token, name)
+    value = tryparse(Int, token)
+    value !== nothing || throw(ArgumentError(
+        "serialized bearer-deviation $name must be an integer",
+    ))
+    return value
+end
+
+function _decode_bearer_deviation_records(value::AbstractString)
+    startswith(value, _BEARER_DEVIATION_RECORDS_V1_PREFIX) || throw(
+        ArgumentError(
+            "unsupported serialized bearer-deviation record version",
+        ),
+    )
+    serialized = String(value)
+    payload = SubString(
+        serialized,
+        length(_BEARER_DEVIATION_RECORDS_V1_PREFIX) + 1,
+    )
+    isempty(payload) && return _BearerDeviationRecord[]
+
+    records = _BearerDeviationRecord[]
+    for encoded_record in split(payload, ':'; keepempty=true)
+        fields = split(encoded_record, ','; keepempty=true)
+        length(fields) == 9 || throw(ArgumentError(
+            "serialized bearer-deviation records must contain nine fields",
+        ))
+        child_age = _validated_physiological_age(
+            _parse_bearer_deviation_float(
+                fields[1],
+                "child initial physiological age",
+            ),
+            "serialized borne-axis initial physiological age",
+        )
+        lateral_index = _parse_bearer_deviation_integer(
+            fields[2],
+            "lateral-production index",
+        )
+        lateral_index > 0 || throw(DomainError(
+            lateral_index,
+            "serialized lateral-production index must be one-based",
+        ))
+        slot = _parse_bearer_deviation_integer(fields[3], "whorl slot")
+        slot_count = _parse_bearer_deviation_integer(fields[4], "whorl size")
+        slot_count > 0 || throw(DomainError(
+            slot_count,
+            "serialized whorl size must be positive",
+        ))
+        1 <= slot <= slot_count || throw(DomainError(
+            slot,
+            "serialized whorl slot must lie between one and the whorl size",
+        ))
+        angle = _parse_bearer_deviation_float(
+            fields[5],
+            "angle";
+            optional=true,
+        )
+        draw = _parse_bearer_deviation_float(
+            fields[6],
+            "random draw";
+            optional=true,
+        )
+        if draw !== nothing
+            0 <= draw <= 1 || throw(DomainError(
+                draw,
+                "serialized bearer-deviation random draw must lie between zero and one",
+            ))
+        end
+        axis_components = map(fields[7:9]) do field
+            _parse_bearer_deviation_float(
+                field,
+                "rotation-axis component";
+                optional=true,
+            )
+        end
+        axis_present = .!isnothing.(axis_components)
+        all(axis_present) || !any(axis_present) || throw(ArgumentError(
+            "serialized bearer-deviation rotation axis must provide all three components",
+        ))
+        rotation_axis = if all(axis_present)
+            axis = Tuple(Float64(component) for component in axis_components)
+            sum(abs2, axis) > 0 || throw(DomainError(
+                axis,
+                "serialized bearer-deviation rotation axis cannot be zero",
+            ))
+            axis
+        else
+            nothing
+        end
+        push!(records, _BearerDeviationRecord(
+            Float64(child_age),
+            lateral_index,
+            slot,
+            slot_count,
+            angle,
+            draw,
+            rotation_axis,
+        ))
+    end
+    return records
+end
+
+function _sync_bearer_deviation_records!(node, records)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    attributes[_BEARER_DEVIATION_RECORDS_V1_ATTRIBUTE] =
+        _encode_bearer_deviation_records(records)
+    return records
+end
+
+function _record_bearer_deviation!(
+    bearer_internode,
+    parameters::AMAPSimParameters;
+    child_initial_physiological_age,
+    lateral_production_index,
+    whorl_slot,
+    whorl_size,
+)
+    child_age = _validated_physiological_age(
+        child_initial_physiological_age,
+        "borne-axis initial physiological age for bearer deviation",
+    )
+    lateral_production_index isa Integer &&
+        !(lateral_production_index isa Bool) || throw(ArgumentError(
+        "bearer-deviation lateral-production index must be an integer",
+    ))
+    lateral_index = Int(lateral_production_index)
+    1 <= lateral_index <= length(parameters.lateral_productions) || throw(
+        BoundsError(parameters.lateral_productions, lateral_index),
+    )
+    whorl_slot isa Integer && !(whorl_slot isa Bool) || throw(ArgumentError(
+        "bearer-deviation whorl slot must be an integer",
+    ))
+    whorl_size isa Integer && !(whorl_size isa Bool) || throw(ArgumentError(
+        "bearer-deviation whorl size must be an integer",
+    ))
+    slot = Int(whorl_slot)
+    slot_count = Int(whorl_size)
+    slot_count > 0 || throw(DomainError(
+        slot_count,
+        "bearer-deviation whorl size must be positive",
+    ))
+    1 <= slot <= slot_count || throw(DomainError(
+        slot,
+        "bearer-deviation whorl slot must lie between one and the whorl size",
+    ))
+    creation_angle = valueat(
+        parameters.axis.geometry.bearing_axis_deviation_angle,
+        Float64(Int(trunc(child_age)) - 1),
+    )
+    isfinite(creation_angle) || throw(ArgumentError(
+        "bearing-axis deviation angle must be finite",
+    ))
+    iszero(creation_angle) && return nothing
+
+    records = _bearer_deviation_records(bearer_internode)
+    record = _BearerDeviationRecord(
+        Float64(child_age),
+        lateral_index,
+        slot,
+        slot_count,
+        nothing,
+        nothing,
+        nothing,
+    )
+    push!(records, record)
+    _sync_bearer_deviation_records!(bearer_internode, records)
+    return record
+end
+
+function _bearer_deviation_records(node)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    serialized = get(
+        attributes,
+        _BEARER_DEVIATION_RECORDS_V1_ATTRIBUTE,
+        nothing,
+    )
+    (serialized === nothing || ismissing(serialized)) &&
+        return _BearerDeviationRecord[]
+    serialized isa AbstractString || throw(ArgumentError(
+        "BearerDeviationRecordsV1 must be a string",
+    ))
+    return _decode_bearer_deviation_records(serialized)
+end
 
 function _geometry_attribute_copy(node)
     source_attributes = MultiScaleTreeGraph.node_attributes(node)
@@ -717,7 +950,436 @@ function _transport_gravity_bending_frame(frame, angle::Real)
     )
 end
 
-function _source_frame_orientation_hook(frame_hook, bending_hook)
+function _bearer_deviation_random_draw(rng::AbstractRNG)
+    dedicated_rng = deepcopy(rng)
+    draw = 0.0
+    for _ in 1:4
+        draw = rand(dedicated_rng)
+    end
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "the dedicated bearer-deviation geometry draw must be finite and real",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "the dedicated bearer-deviation geometry draw must lie between zero and one",
+    ))
+    return Float64(draw)
+end
+
+function _resolve_bearer_deviation_random_draw!(scope, rng::AbstractRNG)
+    records_by_node = Tuple{Any,Vector{_BearerDeviationRecord}}[]
+    records = _BearerDeviationRecord[]
+    for node in traverse(scope, identity)
+        node_records = _bearer_deviation_records(node)
+        isempty(node_records) && continue
+        push!(records_by_node, (node, node_records))
+        append!(records, node_records)
+    end
+    isempty(records) && return nothing
+
+    stored_draws = unique(record.random_draw for record in records if
+                          record.random_draw !== nothing)
+    length(stored_draws) <= 1 || throw(ArgumentError(
+        "bearer-deviation records must share one dedicated geometry draw",
+    ))
+    draw = isempty(stored_draws) ? _bearer_deviation_random_draw(rng) :
+           only(stored_draws)
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "stored bearer-deviation geometry draw must be finite and real",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "stored bearer-deviation geometry draw must lie between zero and one",
+    ))
+    for record in records
+        record.random_draw = Float64(draw)
+    end
+    for (node, node_records) in records_by_node
+        _sync_bearer_deviation_records!(node, node_records)
+    end
+    return Float64(draw)
+end
+
+function _bearer_deviation_runtime_scaffold_growth_unit(
+    growth_unit,
+    bearer_axis,
+)
+    for node in traverse(growth_unit, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        _normalization_owner_axis(node) === bearer_axis || continue
+        _normalization_scope(
+            node,
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        ) === growth_unit || continue
+        _is_runtime_scaffold(node) && return true
+    end
+    return false
+end
+
+function _bearer_deviation_growth_unit_count(bearer_axis)
+    growth_units = traverse(
+        bearer_axis,
+        identity;
+        type=typeof(bearer_axis),
+        filter_fun=node -> begin
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
+            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
+                bearer_axis || return false
+            return !_bearer_deviation_runtime_scaffold_growth_unit(
+                node,
+                bearer_axis,
+            )
+        end,
+    )
+    realized_count = length(growth_units)
+    realized_count > 0 || throw(ArgumentError(
+        "a bearer-deviation successor must belong to an axis with a growth unit",
+    ))
+
+    attributes = MultiScaleTreeGraph.node_attributes(bearer_axis)
+    actual_test_count = get(attributes, :DevelopmentSiteCount, nothing)
+    projected_test_count = get(
+        attributes,
+        :ProjectedTheoreticalTestCount,
+        nothing,
+    )
+    growth_unit_test_count = get(
+        attributes,
+        :TheoreticalGrowthUnitTestCount,
+        nothing,
+    )
+    any(value -> value === nothing || ismissing(value), (
+        actual_test_count,
+        projected_test_count,
+        growth_unit_test_count,
+    )) && return realized_count
+
+    actual_count = _validate_development_count(
+        actual_test_count,
+        "actual bearer test count for deviation",
+    )
+    projected_count = _validate_development_count(
+        projected_test_count,
+        "projected bearer test count for deviation",
+    )
+    projected_count >= actual_count || throw(DomainError(
+        projected_count,
+        "projected bearer test count cannot be smaller than the actual count",
+    ))
+    additional_tests = projected_count - actual_count
+    iszero(additional_tests) && return realized_count
+
+    unit_test_count = _validate_development_count(
+        growth_unit_test_count,
+        "theoretical growth-unit test count for deviation",
+    )
+    unit_test_count > 0 || throw(DomainError(
+        unit_test_count,
+        "a projected bearer growth unit must contain at least one test",
+    ))
+    additional_units, remainder = divrem(additional_tests, unit_test_count)
+    iszero(remainder) || throw(ArgumentError(
+        "projected bearer tests must contain a whole number of growth units",
+    ))
+    return Base.Checked.checked_add(realized_count, additional_units)
+end
+
+function _bearer_deviation_position_from_tip(bearer_axis, successor_source)
+    growth_unit = _normalization_scope(
+        successor_source,
+        AMAPSIM_MTG_SYMBOLS.growth_unit,
+    )
+    symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit || throw(
+        ArgumentError(
+            "a bearer-deviation successor must belong to a GrowthUnit",
+        ),
+    )
+    growth_unit_index = _validate_development_count(
+        growth_unit[:GrowthUnitIndex],
+        "successor growth-unit index for bearer deviation",
+    )
+    growth_unit_index > 0 || throw(DomainError(
+        growth_unit_index,
+        "successor growth-unit index must be one-based",
+    ))
+    total_growth_units = _bearer_deviation_growth_unit_count(bearer_axis)
+    growth_unit_index <= total_growth_units || throw(DomainError(
+        growth_unit_index,
+        "successor growth-unit index cannot exceed the projected bearer count",
+    ))
+    return total_growth_units - (growth_unit_index - 1) - 2
+end
+
+function _bearer_deviation_virtual_phyllotaxy(
+    parameters,
+    bearer_axis,
+    successor_source,
+    record::_BearerDeviationRecord,
+)
+    successor_phytomer = parent(successor_source)
+    successor_phytomer !== nothing &&
+        symbol(successor_phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer || throw(
+        ArgumentError(
+            "a bearer-deviation successor must be owned by a Phytomer",
+        ),
+    )
+    # The C++ virtual branch is always assigned lpIndex=0. Julia's matching
+    # lateral production is therefore index 1, independently of which real
+    # lateral production emitted the (possibly self-pruned) branch.
+    return _branch_phyllotaxy(
+        parameters,
+        bearer_axis,
+        successor_phytomer,
+        1,
+        record.whorl_slot,
+        record.whorl_size,
+    )
+end
+
+function _resolve_bearer_deviation_angle!(
+    record::_BearerDeviationRecord,
+    parameters::AMAPSimParameters,
+)
+    record.angle === nothing || return record.angle
+    reference_age = Float64(
+        Int(trunc(record.child_initial_physiological_age)) - 1,
+    )
+    angle = valueat(
+        parameters.axis.geometry.bearing_axis_deviation_angle,
+        reference_age,
+    )
+    angle isa Real && isfinite(angle) || throw(ArgumentError(
+        "bearing-axis deviation angle must be finite at geometry reconstruction",
+    ))
+    record.angle = Float64(angle)
+    return record.angle
+end
+
+function _bearing_deviation_child_frame(
+    bearer_frame,
+    record::_BearerDeviationRecord,
+    parameters::AMAPSimParameters,
+    virtual_phyllotaxy::Real,
+    position_from_tip::Int,
+    light_direction,
+)
+    geometry = parameters.axis.geometry
+    reference_age = Float64(
+        Int(trunc(record.child_initial_physiological_age)) - 1,
+    )
+    insertion_type = valueat(geometry.insertion_type, reference_age)
+    insertion_type isa Real && isfinite(insertion_type) || throw(ArgumentError(
+        "insertion type must be finite for bearer-deviation reconstruction",
+    ))
+    insertion_type == trunc(insertion_type) || throw(DomainError(
+        insertion_type,
+        "insertion type must be integer-valued for bearer-deviation reconstruction",
+    ))
+    mode = Int(insertion_type)
+    mode in 1:8 || throw(ArgumentError(
+        "only legacy insertion types 1 through 8 support bearer deviation",
+    ))
+    randomness_ratio = valueat(
+        geometry.geometric_randomness_ratio,
+        reference_age,
+    )
+    randomness_ratio isa Real && isfinite(randomness_ratio) || throw(
+        ArgumentError(
+            "geometric randomness ratio must be finite for bearer deviation",
+        ),
+    )
+    insertion_angle = branch_insertion_angle(
+        geometry,
+        reference_age,
+        position_from_tip,
+    )
+    insertion_angle isa Real && isfinite(insertion_angle) || throw(
+        ArgumentError(
+            "matured insertion angle must be finite for bearer deviation",
+        ),
+    )
+    virtual_phyllotaxy isa Real && isfinite(virtual_phyllotaxy) || throw(
+        ArgumentError(
+            "LP-1 virtual phyllotaxy must be finite for bearer deviation",
+        ),
+    )
+    draw = record.random_draw
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "bearer-deviation record is missing its dedicated geometry draw",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "bearer-deviation geometry draw must lie between zero and one",
+    ))
+
+    bearer = _condition_bearer_frame(bearer_frame)
+    realized = if mode == 3
+        (insertion_angle=0.0, phyllotaxy=0.0)
+    elseif mode == 7
+        random_absolute_insertion_angles(draw)
+    elseif mode == 8
+        (
+            insertion_angle=Float64(insertion_angle),
+            phyllotaxy=0.0,
+        )
+    else
+        randomized_insertion_angles(
+            insertion_angle,
+            virtual_phyllotaxy,
+            randomness_ratio,
+            draw,
+        )
+    end
+    if mode == 5
+        realized = (
+            insertion_angle=realized.insertion_angle,
+            phyllotaxy=pseudo_plagiotropic_phyllotaxy(
+                realized.phyllotaxy,
+                clamp(Float64(bearer[3, 1]), -1.0, 1.0),
+            ),
+        )
+    end
+
+    if mode == 1
+        return normal_axis_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 2
+        return plagiotropic_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 3
+        return bearer
+    elseif mode == 4 || mode == 7
+        return _absolute_insertion_frame(
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 5
+        return pseudo_plagiotropic_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 6
+        return secondary_up_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    end
+    light_direction === nothing && throw(ArgumentError(
+        "insertion mode 8 bearer deviation requires build_geometry!'s light_direction keyword",
+    ))
+    return light_directed_insertion_frame(
+        bearer[:, 1],
+        realized.insertion_angle,
+        light_direction,
+    )
+end
+
+function _bearing_deviation_rotation_axis(child_frame, bearer_frame)
+    child = _geometry_frame3(child_frame, "virtual borne-axis frame")
+    bearer = _geometry_frame3(bearer_frame, "pre-deviation bearer frame")
+    axis = LinearAlgebra.cross(child[:, 1], bearer[:, 1])
+    magnitude = LinearAlgebra.norm(axis)
+    if iszero(magnitude)
+        return (0.0, 1.0, 0.0)
+    end
+    axis ./= magnitude
+    return Tuple(axis)
+end
+
+function _apply_bearer_deviation_records(frame, records, axes)
+    length(records) == length(axes) || throw(ArgumentError(
+        "bearer-deviation records and rotation axes must have equal lengths",
+    ))
+    realized = _geometry_frame3(frame, "pre-deviation bearer frame")
+    for (record, axis) in zip(records, axes)
+        angle = record.angle
+        angle isa Real && isfinite(angle) || throw(ArgumentError(
+            "bearer deviation has no persisted angle; rebuild once with parameters",
+        ))
+        realized = _rotate_geometry_frame(realized, collect(axis), angle)
+    end
+    return _geometry_frame3(realized, "borne-axis-deviated bearer frame")
+end
+
+function _dynamic_bearer_deviation_hook(
+    parameters,
+    contexts,
+    light_direction,
+)
+    return function (node, frame, realized_frames)
+        context = get(contexts, node, nothing)
+        context === nothing && return nothing
+        haskey(realized_frames, context.previous_view) || throw(ArgumentError(
+            "the previous bearer frame was not reconstructed before its deviation successor",
+        ))
+        previous_frame = realized_frames[context.previous_view]
+        position_from_tip = _bearer_deviation_position_from_tip(
+            context.bearer_axis,
+            context.successor_source,
+        )
+        axes = NTuple{3,Float64}[]
+        sizehint!(axes, length(context.records))
+        for record in context.records
+            _resolve_bearer_deviation_angle!(record, parameters)
+            virtual_phyllotaxy = _bearer_deviation_virtual_phyllotaxy(
+                parameters,
+                context.bearer_axis,
+                context.successor_source,
+                record,
+            )
+            child_frame = _bearing_deviation_child_frame(
+                previous_frame,
+                record,
+                parameters,
+                virtual_phyllotaxy,
+                position_from_tip,
+                light_direction,
+            )
+            axis = _bearing_deviation_rotation_axis(child_frame, frame)
+            record.rotation_axis = axis
+            push!(axes, axis)
+        end
+        _sync_bearer_deviation_records!(
+            context.record_source,
+            context.records,
+        )
+        return _apply_bearer_deviation_records(frame, context.records, axes)
+    end
+end
+
+function _stored_bearer_deviation_hook(contexts)
+    return function (node, frame, _realized_frames)
+        context = get(contexts, node, nothing)
+        context === nothing && return nothing
+        axes = NTuple{3,Float64}[]
+        sizehint!(axes, length(context.records))
+        for record in context.records
+            record.angle === nothing && throw(ArgumentError(
+                "bearer deviation has no persisted angle; rebuild once with parameters",
+            ))
+            record.rotation_axis === nothing && throw(ArgumentError(
+                "bearer deviation has no persisted rotation axis; rebuild once with parameters",
+            ))
+            push!(axes, record.rotation_axis)
+        end
+        return _apply_bearer_deviation_records(frame, context.records, axes)
+    end
+end
+
+function _source_frame_orientation_hook(
+    frame_hook,
+    bending_hook,
+    bearer_deviation_hook,
+)
+    realized_frames = IdDict{Any,Matrix{Float64}}()
     return function (node, rotation, length_axis)
         attributes = MultiScaleTreeGraph.node_attributes(node)
         primary_initial_value = get(
@@ -753,8 +1415,20 @@ function _source_frame_orientation_hook(frame_hook, bending_hook)
         direction = frame[:, 1]
         direction /= LinearAlgebra.norm(direction)
         angle = bending_hook(node, clamp(direction[3], -1.0, 1.0))
-        angle === nothing && return replacement
-        return _transport_gravity_bending_frame(frame, angle)
+        bent_frame = angle === nothing ? frame :
+                     _transport_gravity_bending_frame(frame, angle)
+        deviated_frame = bearer_deviation_hook(
+            node,
+            bent_frame,
+            realized_frames,
+        )
+        realized = deviated_frame === nothing ? bent_frame : deviated_frame
+        realized_frames[node] = realized
+        if replacement === nothing && angle === nothing &&
+           deviated_frame === nothing
+            return nothing
+        end
+        return realized
     end
 end
 
@@ -1182,6 +1856,7 @@ function _build_geometry_view(
     light_direction,
     organ_prototypes::Union{Nothing,AbstractDict},
 )
+    parameters === nothing || _resolve_bearer_deviation_random_draw!(scope, rng)
     view = Node(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
         (Schema="AMAPSim.jl geometry view",),
@@ -1202,6 +1877,7 @@ function _build_geometry_view(
         Tuple{Node,Float64,Float64,Int,Bool}[]
     light_direction_results = Tuple{Node,NTuple{3,Float64}}[]
     bending_specs = Dict{Int,Any}()
+    bearer_deviation_contexts = IdDict{Node,Any}()
 
     while !isempty(pending)
         progressed = false
@@ -1528,6 +2204,19 @@ function _build_geometry_view(
                     attributes,
                 )
                 source_by_view[view_internode] = source_organ
+                if !first_on_axis
+                    previous_source = source_by_view[previous_view]
+                    deviation_records = _bearer_deviation_records(previous_source)
+                    if !isempty(deviation_records)
+                        bearer_deviation_contexts[view_internode] = (
+                            previous_view=previous_view,
+                            records=deviation_records,
+                            record_source=previous_source,
+                            bearer_axis=axis,
+                            successor_source=source_organ,
+                        )
+                    end
+                end
                 axis_key = (axis_id, axis_index)
                 haskey(view_by_bearer_position, axis_key) && throw(ArgumentError(
                     "axis $(axis_id) has duplicate internode index $(axis_index)",
@@ -1561,9 +2250,19 @@ function _build_geometry_view(
     else
         _dynamic_frame_orientation_hook
     end
+    bearer_deviation_hook = if parameters === nothing
+        _stored_bearer_deviation_hook(bearer_deviation_contexts)
+    else
+        _dynamic_bearer_deviation_hook(
+            parameters,
+            bearer_deviation_contexts,
+            light_direction,
+        )
+    end
     frame_hook = _source_frame_orientation_hook(
         source_frame_hook,
         source_bending_hook,
+        bearer_deviation_hook,
     )
     # The composed frame hook applies bending to all three frame axes. Leaving
     # PlantGeom's bending stage disabled avoids its generic world-up rephasing.
@@ -1668,6 +2367,14 @@ directs the secondary axis toward world `+Z`. Its input vector and complete
 realized frame are persisted, so parameter-free rebuilding does not require an
 environment model. The untouched legacy runtime defaults this vector to
 `(0, 0, 100)`; AMAPSim requires the caller to make that choice explicit.
+
+Nonzero bearer-axis deviation is retained as a versioned scalar record on the
+internode that emitted the borne branch, including when that child later
+self-prunes. The first parameter-aware reconstruction resolves and persists
+both the deviation angle and the virtual-child rotation axis in that record.
+Parameter-free replay is then deterministic; calling without `parameters`
+before those values have been resolved raises an error instead of silently
+omitting the deviation.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};

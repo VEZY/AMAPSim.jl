@@ -131,7 +131,7 @@ function main(args=ARGS)
     end
 
     if "--benchmark" in args
-        develop_environment(BENCHMARK_ROOT, ["AMAPSim" => PACKAGE_ROOT])
+        develop_environment(BENCHMARK_ROOT, ["AMAPSim" => PACKAGE_ROOT; core])
     end
 
     if "--core-only" ∉ args

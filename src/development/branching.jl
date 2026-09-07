@@ -141,15 +141,15 @@ struct TraumaticSemiMarkovTransition
     next_state::TraumaticSemiMarkovState
 end
 
-function _surface_control_curves(surface::ParameterSurface, reference_age::Real)
+function _surface_control_curve(surface::ParameterSurface, reference_age::Real)
     ages = surface.physiological_ages
-    reference_age <= first(ages) && return (first(surface.curves),)
-    reference_age >= last(ages) && return (last(surface.curves),)
+    reference_age <= first(ages) && return first(surface.curves)
+    reference_age >= last(ages) && return last(surface.curves)
     upper = searchsortedfirst(ages, reference_age)
-    ages[upper] == reference_age && return (surface.curves[upper],)
+    ages[upper] == reference_age && return surface.curves[upper]
     lower = upper - 1
-    surface.interpolation == PreviousStep && return (surface.curves[lower],)
-    return (surface.curves[lower], surface.curves[upper])
+    surface.interpolation == PreviousStep && return surface.curves[lower]
+    return surface.curves[upper]
 end
 
 function _next_surface_control_position(
@@ -157,15 +157,10 @@ function _next_surface_control_position(
     reference_age::Real,
     position::Real,
 )
-    candidates = Float64[]
-    for curve in _surface_control_curves(surface, reference_age)
-        next_index = searchsortedlast(curve.positions, Float64(position)) + 1
-        next_index <= length(curve.positions) && push!(
-            candidates,
-            curve.positions[next_index],
-        )
-    end
-    return isempty(candidates) ? 9_999.0 : minimum(candidates)
+    curve = _surface_control_curve(surface, reference_age)
+    length(curve.positions) == 1 && return 9_999.0
+    next_index = searchsortedlast(curve.positions, Float64(position)) + 1
+    return next_index <= length(curve.positions) ? curve.positions[next_index] : 9_999.0
 end
 
 """
@@ -360,15 +355,21 @@ advance_traumatic_semimarkov_state(
 """
     sample_immediate_markov_state(
         rng, branching, reference_age, position, previous_branched=nothing;
-        previous_initial_probability=nothing, policy=StandardSampling(),
+        previous_branching=nothing, previous_position=nothing,
+        previous_initial_probability=nothing,
+        policy=StandardSampling(),
     )
 
 Advance the legacy immediate Markov process at one test position. The initial
 branch probability is used when no previous state is available. Otherwise an
 unbranched state uses one minus its stay probability, and a branched state uses
-its stay probability. When the initial-probability surface changed since the
-previous evaluated position, the old state is discarded before sampling, as in
-the reference implementation.
+its stay probability. When the initial-probability surface differs between the
+current and previous sites at the current physiological age, the old state is
+discarded before sampling, as in the reference implementation. The previous
+site therefore needs both its zone-specific branching parameters and position.
+The older `previous_initial_probability` keyword remains accepted for callers
+that already evaluated the previous site; it cannot be combined with the
+site-coordinate keywords.
 """
 function sample_immediate_markov_state(
     rng::AbstractRNG,
@@ -376,22 +377,41 @@ function sample_immediate_markov_state(
     reference_age::Real,
     position::Real,
     previous_branched::Union{Nothing,Bool}=nothing;
+    previous_branching::Union{Nothing,ParameterGroup}=nothing,
+    previous_position::Union{Nothing,Real}=nothing,
     previous_initial_probability::Union{Nothing,Real}=nothing,
     policy::AbstractSamplingPolicy=StandardSampling(),
 )
+    xor(isnothing(previous_branching), isnothing(previous_position)) && throw(
+        ArgumentError(
+            "previous branching parameters and position must be provided together",
+        ),
+    )
+    if !isnothing(previous_initial_probability) &&
+       (!isnothing(previous_branching) || !isnothing(previous_position))
+        throw(ArgumentError(
+            "previous_initial_probability cannot be combined with previous site coordinates",
+        ))
+    end
     initial_probability = _validate_probability(valueat(
         branching.immediate_initial_probability,
         reference_age,
         position,
     ))
-    validated_previous_initial_probability = if isnothing(previous_initial_probability)
+    resolved_previous_initial_probability = if !isnothing(previous_initial_probability)
+        _validate_probability(previous_initial_probability::Real)
+    elseif isnothing(previous_branching)
         nothing
     else
-        _validate_probability(previous_initial_probability)
+        _validate_probability(valueat(
+            previous_branching.immediate_initial_probability,
+            reference_age,
+            previous_position::Real,
+        ))
     end
     state_reset = !isnothing(previous_branched) &&
-                  !isnothing(validated_previous_initial_probability) &&
-                  initial_probability != validated_previous_initial_probability
+                  !isnothing(resolved_previous_initial_probability) &&
+                  initial_probability != resolved_previous_initial_probability
     effective_previous_branched = state_reset ? nothing : previous_branched
     probability = if isnothing(effective_previous_branched)
         initial_probability
@@ -1380,8 +1400,11 @@ function is_outside_apical_production_window(
         production_end,
         "apical production-window end",
     )
-    tip_distance = Base.Checked.checked_sub(axis_count, bearer_index)
-    return tip_distance <= scope_count && tip_distance > window_end
+    legacy_distance = Base.Checked.checked_add(
+        Base.Checked.checked_sub(axis_count, bearer_index),
+        1,
+    )
+    return legacy_distance <= scope_count && legacy_distance > window_end
 end
 
 """Sampled axillary slots for one immediate-branching whorl."""

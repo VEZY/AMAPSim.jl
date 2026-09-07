@@ -14,11 +14,13 @@ Status terms on this page have narrow meanings:
 - **blocked** means a prerequisite outside AMAPSim is not yet immutable.
 
 !!! warning "The first release is not ready yet"
-    The selected PlantSimEngine and PlantGeom commits are not contained in
-    immutable tags. The current scientific evidence also lacks approved
-    Merisier ensemble criteria, completed calibration and holdout runs, and
-    promoted authentic Rauh and Merisier fixtures. Do not tag or register
-    AMAPSim while either boundary remains open.
+    The revised Task 13 snapshot depends on development revisions of
+    PlantSimEngine, PlantGeom, and MultiScaleTreeGraph. Their containing tags
+    and remote reproducibility have not yet been recorded for a release
+    candidate. The current scientific evidence also lacks approved Merisier
+    ensemble criteria, completed calibration and holdout runs, and promoted
+    authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
+    either boundary remains open.
 
 ## Freeze the candidate
 
@@ -54,10 +56,15 @@ captures the current release boundary:
 
 | Package | Selected revision | AMAPSim contract | Immutable status |
 | --- | --- | --- | --- |
-| PlantSimEngine | `16822f2e96add547e9bf8441efb05a79420ded69` | Direct, `0.15` | **Blocked:** no exact or containing tag |
-| PlantGeom | `57408a7261b5488d13729d3c6fa87a0c7a940b9b` | Direct, `0.19.2` | **Blocked:** the repository has `v0.19.2`, but it does not contain this revision |
-| MultiScaleTreeGraph | `fe0c875c3d503c35219283188ad5eb60d2d0e4f5` | Direct, `0.15.5` | **Verified:** exact tag `v0.15.5` |
-| PlantMeteo | `b6bc3cfc257fa7806559e806b08223b2b1ea2b02` | Developed integration and docs dependency; transitive in the core graph | `v0.8.5` contains the revision; rerun the candidate graph against the tag |
+| PlantSimEngine | `c36b0b90d0f5f4c55d1f1fff0d7dcf58544f19ec` | Direct, `0.15` | Published on `distributed-output-targets`; **blocked:** record an immutable containing tag and prove release-candidate reproducibility |
+| PlantGeom | `44a44036c761d32ab4e9a3d5711fb4e6eee12feb` | Direct, `0.19.2` | **Blocked:** record an immutable containing tag and prove remote reproducibility for the candidate |
+| MultiScaleTreeGraph | `fd4edb5287649b91684b63377a89a36a6675925d` | Direct, `0.15.5` | **Blocked:** the revised development revision needs a containing tag and remote candidate proof |
+| PlantMeteo | `02abe1e018aa429fea9478ba4d2d471151a70500` | Developed integration and docs dependency; transitive in the core graph | **Verified:** exact tag `v0.8.5` |
+
+The earlier remote-tag audit covered different PlantSimEngine, PlantGeom, and
+MultiScaleTreeGraph revisions and is not evidence for this revised snapshot.
+Repeat the read-only tag and remote-availability audit after the candidate
+revisions are frozen, and attach its output to the release record.
 
 After immutable releases exist:
 
@@ -87,32 +94,49 @@ patch release. Apply that rule to more than exported Julia names:
 | Fixture manifests and expected normalization | Add a separately hashed fixture using the existing contract | Increment fixture or normalization schema, review every affected expectation, and update all hashes |
 | CLI arguments, filenames, and exit codes | Add an optional flag with unchanged defaults | Rename or remove syntax, change default output, or change an exit code; require a minor release |
 
-- [ ] review the exported symbol list and keep the common high-level API small;
-- [ ] compare generated API documentation with the intended public surface;
-- [ ] record every deliberate deprecation or breaking change in the changelog;
-- [ ] verify that readers reject unsupported future schema versions rather than
-  silently interpreting them as the current schema.
+- [x] review the exported symbol list and keep the common high-level API small:
+  `using AMAPSim` is pinned to 25 workflow names, while 126 expert bindings
+  require the explicit `AMAPSim.Modeling` namespace;
+- [x] compare generated API documentation with the intended public surface:
+  the reference page lists the complete user tier, explains the implementer
+  tier, and passes the Bonito cross-reference and static-export gates;
+- [x] record every deliberate deprecation or breaking change in the changelog:
+  the unreleased section records the two-tier export change and the corrected
+  complete-frame geometry behavior; no deprecation shim is introduced before
+  the first release;
+- [x] verify that readers reject unsupported future schema versions rather than
+  silently interpreting them as the current schema: the Julia parameter,
+  benchmark-report, and benchmark-budget readers and the offline capture-manifest,
+  mesh, structure, ensemble-criterion, ensemble-index, and promotion-proposal
+  boundaries all have explicit future-version regressions.
 
 ## Package fixture ledger
 
 The current package-fixture registry has SHA-256
-`4a8e88e5eb0475cdc4f426083831c7840d416af1643ed004f2aeed011d3e1b94`.
+`4df980bb9abf55490a268e59a38faa60053d4d346e150449677b9cfc5fa80776`.
 It pins these authored, synthetic, non-calibrated bundles:
 
 | Case | Manifest SHA-256 | Parameter SHA-256 | Expected SHA-256 |
 | --- | --- | --- | --- |
-| `synthetic_unbranched_stage1` | `63ab9036a13877794fefb67cb834129a0097b90d585d2026da62e3e460d91978` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `50b050b950b6a7d4221442dc7105e48193a58fb09256d4109b3c26d6ecf1d1f5` |
-| `synthetic_immediate_stage1` | `3dbc6bf9c4c49db5f12c2f068c9734b1c25e836e21f9835b43bdaaa81e5da736` | `64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c` | `309b20dbdcf9bad1236abbce889eb9faef6a362838b23141f64a898e6e299dd1` |
-| `synthetic_delayed_stage1` | `b19ebe51a9b11097357d5622599f83ac3fcd6abe9881b581f01ca9cb3218111e` | `f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388` | `9f745a82966303a371f38dbb036b635ab2cf75e417b8163606b09458af12acfc` |
-| `synthetic_cycle_delayed_stage1` | `41b7d99cce75ddb903b347777472d9ed46b13b71378e2bdf07a375c7fde60a62` | `e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33` | `5b7b4324d8012f6941629bf53f662fd065b84309996be9b662823cbf6f0355fe` |
-| `synthetic_traumatic_stage1` | `60ce3824c6d9252c44526a0b5efdd863b04bafc118b2f422f793c12c630a3e0b` | `6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525` | `2e547a9e2ac94d68408d9d90fa51c467e0c0cd16459604ecb358d12e0df31f4c` |
-| `synthetic_dormancy_stage3` | `38a6c7824560b68fdbd133fe7857575782d750cb566fef38d24b95f37ee68c74` | `0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a` | `ad94246bf3a1abd1e15315797934136ec9b04a77d8c7c91f614be6e48b276758` |
-| `synthetic_immediate_semimarkov_stage1` | `375b5b3cde918e3b5aa880d0f1c26efe51f1c8018fe4c6cac95e8e6d5b089d91` | `43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505` | `8eef277e5add1eead69ca5a6d9adfaea2633d66ed2913b6230d6a00a511d2546` |
-| `synthetic_progressive_pruning_stage5` | `0c500af1b9fd33cfe110268ff04b2699e8809085cdb224661ea01bc0bcacf09b` | `12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928` | `a44d709462e5584b67d91ac8b67c3cf9dca18dcdaa1047c656bc86fc72275b0e` |
-| `synthetic_failed_test_stage1` | `25c9ddfaa08a7f20037131da0bd4dd20b07ff67398a92327644ab92f3bfa2266` | `f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9` | `9da37acc8526841432e912249c7f7e8c1cf5dfea21745609e05a8162815397f4` |
-| `synthetic_death_total_pruning_stage1` | `9bc7022ff302f73fd6bb0cd4f604e1959907bcd65f5d631c800b15c95cf5632f` | `2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e` | `70259c86eafad42d1363613f8bb0cf8b91b685960667eb0553ba33f533f954b3` |
-| `synthetic_independent_two_plant_stage1` | `7584ae5e0355e583c10c159c584fac62fe98a48a7125b8eeaef6c35a6dba51c9` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `528b8b4d1f59d76b80400f02f89f0b67c9b9e925abf36a9c6596899625a0f5f6` |
-| `synthetic_coupled_two_plant_stage1` | `eab5ee75725d6ff1832f7da0f13c50bc475aaae37bba9c375ce1bfaec3cf4f36` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `20c977e4c00e4c65dc9a94c2f033373a2af28edd90be6681c29a267916349a7e` |
+| `synthetic_unbranched_stage1` | `85bf5bd0ed7de27baa5bf102f6a96cace9651e843db926b0f66256500557a6af` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `0b77c7dfbeab78114b07384e296c16f6a75b644f6fc8be39de5b5c3a0459ffc8` |
+| `synthetic_immediate_stage1` | `6743a22026330dbe7090eb5543e82f831f30a05328c35a0f83d145bb7e99bc7d` | `64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c` | `4bc48d1f4fd6e7472d89a14c063a194c76cc9b6a401382b22bd7ccaa1b3b26ac` |
+| `synthetic_delayed_stage1` | `a8248f141f45076a9f00c90a8e9721285f0c09d6690a110dee6f4e293cd529eb` | `f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388` | `f70b0e8cef81e3793e48127d8ef7f4f9af2a8b8d974e511405c134c43fff62d6` |
+| `synthetic_cycle_delayed_stage1` | `7dfd43abcb9d6939d70c2056738ebd31e6ae7c382f6d8baf5531a2cc653b204c` | `e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33` | `966a94054cbf8547c80815dcce05812465e93a80d8f5da271e7979c5755d5485` |
+| `synthetic_traumatic_stage1` | `b660fbd35b6754c2e336de9840e40001c7959585d68414848a2feec17d309871` | `6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525` | `bbbbf73911c9d1c4336da3add0069e2c155e0211fe8a8ef3350bdf6052e90ba8` |
+| `synthetic_dormancy_stage3` | `176290a8c4d4fcd1092de33b71725c27b92d849cc419f1f9fac84d062fe0573f` | `0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a` | `3dd754351586e2c212f95f6583653b415f898be12f0a2d5b59fd61ed8c703347` |
+| `synthetic_immediate_semimarkov_stage1` | `66df35138114f5683bb24765b15281840219d19f1f08860d5f47b6d4e461baf1` | `43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505` | `4bc48d1f4fd6e7472d89a14c063a194c76cc9b6a401382b22bd7ccaa1b3b26ac` |
+| `synthetic_progressive_pruning_stage5` | `78f978e12a450facfacdf3f067e48389e64f4aac135a6f229d20147968b74e8f` | `12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928` | `835406c59b57fbbbacd43f7d3c9a1b1211d48c4debbb44f270122abf17964136` |
+| `synthetic_failed_test_stage1` | `815ec78052f6792422493bf3f33e44a48875e3c36468929b153db165142ec72d` | `f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9` | `0e45b1d889b618e6425abb68fef02128d760012c1b906c86f86c67cd622b7aa7` |
+| `synthetic_death_total_pruning_stage1` | `6bfe857b6a2fd0eec11794d03f8bcc9da967e99908dce27825b71ede80625cf5` | `2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e` | `6bb69770448641846949eb05713ff70a33963ab1de782875f4cb89af04d4086e` |
+| `synthetic_independent_two_plant_stage1` | `b3302bf847a7d641ce5dfaa7c21a5a5928caaf31a572fad25b8f4f021c928c2a` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `b846d2d3d34590b40144bcab4c7ecfa606e746895de0a401420cbd8abf517b15` |
+| `synthetic_coupled_two_plant_stage1` | `11598466d5da25b70d7274d0a06176f09dbf4c921f09c96e45919da11f04834e` | `ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3` | `eeae359792559ace417f33291f67e5f40a0dc4fae7be625db6d630e71d0e7b3e` |
+
+The reusable Julia-version jobs run the stdlib-only fixture-integrity command
+before and after `Pkg.test()`. It validates all 38 files, rejects unregistered
+reference content and inconsistent synthetic provenance, and uploads the
+complete pre-test SHA-256 snapshot together with Julia system information and
+the resolved manifest status. This makes the candidate checks below repeatable,
+but does not check them for a still-dirty development worktree.
 
 For the release candidate:
 
@@ -151,23 +175,38 @@ expectation is a separate provenance decision.
 
 ## Test and workflow matrix
 
-The current development checkpoint passes 2,008 core assertions, including
-430 package-fixture assertions, 108 manifest assertions, and 35 package-quality
-assertions. The offline legacy support suite passes 74 tests, including strict
-canonicalization and promotion-audit tamper checks. The checkpoint also passes
-the complete local Bonito build and static-export gate. These are
-development-graph results and must be repeated from the clean candidate.
+The revised Task 13 native-organ Phase A snapshot passed 6,426/6,426
+assertions across 214/214 unique testitems in 35 files on Julia 1.12.1, with
+zero failures, errors, or broken tests. Its hash-pinned inventory is
+`6166d0db6eb12151ce847b66209293efef1f49fa9733bac9f542077febee5de3`.
+The same guarded source snapshot also passed the maintained ecophysiology H1
+test (527/527), a refreshed H2 oracle with 182 native Leaves, and the
+workflow-equivalent six-case benchmark smoke. These are local
+development-graph results, not clean-checkout or registered-installation
+release evidence. Recording them changes documentation, so package quality,
+the documentation build, and the independent static-export checker are rerun
+as a separate post-edit Phase B before handoff. Julia 1.10 and remote workflow
+coverage remain pending for the exact candidate commit.
+
+Every candidate Julia validation workflow must write the same versioned
+environment report with system information and complete manifest-mode package
+status. The core, extension, CLI, documentation, and benchmark-smoke jobs must
+archive those reports; the stdlib-only Python job must archive equivalent
+interpreter and platform metadata. The documentation integrity gate must then
+verify all six evidence-producing workflows so the release record cannot
+silently regress to transient logs.
 
 | Gate | Candidate command or workflow | Required evidence |
 | --- | --- | --- |
 | Core, minimum Julia | `Test.yml`, Julia 1.10 | Green workflow URL and manifest |
 | Core, current Julia | `Test.yml`, Julia current stable | Green workflow URL, manifest, and coverage artifact |
 | Package quality | Included in `Pkg.test()` | Aqua and metadata assertions in the core log |
-| Makie extension | `ReusableExtensionTest.yml` | Green headless CairoMakie log |
-| CLI | `ReusableCLITest.yml` | Green application test log and stable exit-code checks |
-| Legacy support tools | `ReusableReferenceHarnessTest.yml` | Green Python 3.11 canonicalization, comparison, promotion-audit, and summary unit log; no Docker or AMAPStudio execution |
-| Documentation | `Docs.yml`, Julia 1.11 | Doctest, Bonito build, static-export log, and deployed URL |
-| Benchmarks | Kaimon-controlled `benchmark/` run and strict report comparator | Two comparable runs per selected case, reviewed budget, report hashes, and passing comparison artifact |
+| Makie extension | `ReusableExtensionTest.yml` | Green headless CairoMakie log and archived extension manifest |
+| CLI | `ReusableCLITest.yml` | Green application test log, stable exit-code checks, and archived application manifest |
+| Legacy support tools | `ReusableReferenceHarnessTest.yml` | Green Python 3.11 canonicalization, comparison, promotion-audit, and summary unit log plus archived interpreter metadata; no Docker or AMAPStudio execution |
+| Documentation | `Docs.yml`, Julia 1.11 | Doctest, Bonito build, static-export log, archived documentation manifest, and deployed URL |
+| Benchmark smoke | `ReusableBenchmarkTest.yml` | Green deterministic queue/topology run, validated schema-1 report, and archived benchmark environment; no acceptance threshold |
+| Candidate performance | Kaimon-controlled `benchmark/` runs and strict report comparator | Two comparable runs per selected case, reviewed budget, report hashes, and passing comparison artifact |
 | Registered installation | Fresh depot, no path development | Successful instantiate, load, smoke generation, MTG round trip, and OPF round trip |
 
 - [ ] run all jobs for the exact candidate commit;
@@ -197,6 +236,102 @@ pull request and link it from the candidate evidence table.
 
 ## Metadata, licenses, and publication
 
+The schema-2 documentation-asset ledger governs the exact union of
+`docs/src/assets` and `docs/src/coffee-assets`: 30 files, with no unregistered
+file permitted in either root. Every row records its SHA-256, media type, MIT
+redistribution basis, provenance kind, and publication status. The static gate
+also rejects absolute or escaping paths and follows resolved paths to prevent a
+symlink from bypassing either root.
+
+The nine previously published general assets remain unchanged:
+
+| Asset | SHA-256 | Origin and redistribution |
+| --- | --- | --- |
+| `docs/src/assets/amapsim-architecture.svg` | `73d7b37c4a59402a51d0fcb7c368838f5476562ca7a61fc7fe6e6da4dae5fd05` | Original vector artwork created for AMAPSim.jl in commit `474220f`; included under the repository MIT license |
+| `docs/src/assets/botanical-building-blocks.svg` | `9e52a31a2011590cf1736740830bbb7a783b0563783d743aa024812370b15b0e` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/growth-and-branching.svg` | `540582f48510c6bbc54a7975caf61b212335d2286895f12684f4eb97e5c0623d` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/architecture-ontogeny.svg` | `7cfa71896a5c3b3165316ddc04ecb7ddcebab9f9a0006b4c75367e1137425412` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/amapsim-botany-map.svg` | `3475be21081c7b83272e9646f1196a6158fd74b1a18900498744e5ec966fbf3a` | Original vector artwork generated for the AMAPSim.jl botanical foundations; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year-daily.csv` | `7c7e2d4b68e088f4f8a78487ae5236262fd2083fed7940a110cfb42824f84fcc` | Original 365-day synthetic coupling output generated by the reviewed example; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year-poster.png` | `d4973067414f5b32fc406491fd92459802a0ae0ff5b7a9a60b858a6bf0967b22` | Original poster rendered from the validated yearly coupling run; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year.mp4` | `5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
+| `docs/src/assets/amapsim-archimedlight-year-run.toml` | `b1c1864d8464e779ac3a4ea0893fbc762faf7e7fcc3176f00a90957d99cd1092` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
+
+The 21 retained coffee assets were regenerated or reviewed for the direct
+developmental `Leaf` path. The 13 generated SVGs are byte-pinned by the
+schema-3 record; the two explanatory diagrams are authored artwork and are not
+presented as simulation renderings. Their ledger status is `reviewed`, not a
+claim that the still-dirty development tree is a frozen release candidate.
+
+| Asset | SHA-256 | Provenance kind |
+| --- | --- | --- |
+| `docs/src/coffee-assets/coffee-comparison-front.svg` | `be022d6fbe9aba0deaa01803fe86ddffa6f5783b3326c6c36dcb95c8a3b3e789` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `e01dbf02a5d8ab4dc80536217ed96d442467dd5d366708a587f90e76672f3284` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-side.svg` | `62f7f6a5b98427577acf0e475477461a56c0ec95f1932465f0d0b36155077ecf` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-top.svg` | `c7d6a777981fbe6757c67220a6f0498ca590276c25cbee5f790d40827ba2dbc0` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-front.svg` | `50518ad09bfc3f633eff26c17b60b0eb3384f3eef4a28cb68f973fd57e27dbcf` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-perspective.svg` | `8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-side.svg` | `f2bb8ff322905662c15155466acf0f161382824aeb2a88c5a0904f10f92cce8c` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-top.svg` | `491b193f39c54d9065e5386069d7f4bf23293bf15fc44c78e6b2d0af500ce7bf` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-1.svg` | `9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-2.svg` | `e8686bc4139327b28b02f7cf2e450604bd3a72d7e9b6b19ff0675fcbe38176cd` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-3.svg` | `8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5` | Generated vector; intentionally identical to the final perspective at horizon 3 |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` | `3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4` | Generated PlantGeom reference vector |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
+| `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
+| `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `9a2aab61b7b217a33d5233313a91e608d6537044f2d75071a49c244711e1119b` | Schema-3 generation record |
+
+The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
+dimensions, renderer, seed, horizon, and named camera coordinates. It also
+checks the effective developmental symbols `[Internode, Internode, Leaf]` and
+resolves the PlantGeom checkout from the package root manifest after the pinned
+development setup. Its live source evidence is:
+
+| Source | SHA-256 |
+| --- | --- |
+| `examples/coffee/driver.jl` | `7380fd623002b9d5f653f50ca6f344ac721416f557f56fb5ba9022aaf515a08a` |
+| `examples/coffee/workflow.jl` | `68bb5a39b55090d7d46e1c49db8e498aaa5125865d84c00a5598c6382d7390a3` |
+| `examples/coffee/run.jl` | `6ac2773f4012889520a14eacec2db505bcd3da9e9ab60499090498b3c8bd6a0e` |
+| `examples/coffee/coffee_profile.jl` | `33ce306c2ab7b75fa55d29acb469ac0fb2dcd6bb0e24a3d61ce27d4051077c7c` |
+| `examples/coffee/coffee_traits_geometry.jl` | `212d5e148af95a80cbf20a4303b3c2a153c63e5890101e8f58d08605e7e340d1` |
+| `examples/coffee/coffee_validation.jl` | `6df3c2821d5a05aa12c13a3bfe62bd93d972f002f4ffadd4675eec1703269393` |
+| `examples/coffee/coffee_report.jl` | `4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9` |
+| `examples/coffee/Project.toml` | `10a81a74ae13be6499fc8b4a58b7c79ddf32329bf03f016a06c069b4dd6e4237` |
+| `examples/coffee/Manifest.toml` | `cd4696e68146acb85eb17d1bc8695ceffbac0cea9b1dd17f1da7dc124b8a696c` |
+| `examples/coffee/geometry/coffee_leaf_reference.jl` | `bfecbb6dff9d544e4fd78bdc71722dff24dd15e4ee0c44c9ad3d02ba7d858b80` |
+| PlantGeom `test/files/coffee.opf` | `fed3516a8292a605f6b3f7cf801ea1cd2df1d8422ad7cf42ab100ea483547694` |
+
+Five reviewed PNGs are retained for consumers that do not display SVG. They
+were rasterized on macOS 26.5.2 with these five recorded invocations:
+
+```sh
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-comparison-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-comparison-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-final-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-perspective.svg
+```
+
+Quick Look created one 1600 × 1600 `<source>.svg.png` file per invocation;
+each reviewed output was promoted and renamed to the corresponding ledger PNG.
+Quick Look output is platform- and version-specific, so these PNGs are
+explicitly **not** claimed to be byte-reproducible. Their own hashes and the
+hashes of their registered SVG sources are nevertheless exact:
+
+| Derived PNG | SHA-256 | Registered SVG source |
+| --- | --- | --- |
+| `docs/src/coffee-assets/coffee-comparison-front.png` | `e8f68dd7754c4f0a9a493c3eb047b1e61997be21d1f111535c36ccf01da74212` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`be022d6fbe9aba0deaa01803fe86ddffa6f5783b3326c6c36dcb95c8a3b3e789`) |
+| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `a0007924b95bacf7141cf5ab40ad7b70b5a11a41698b664c06763bb1b90bd32d` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`e01dbf02a5d8ab4dc80536217ed96d442467dd5d366708a587f90e76672f3284`) |
+| `docs/src/coffee-assets/coffee-final-perspective.png` | `720bd541f4d899c3a4cbf0c6675dc0e34c43b5477053cf25fb62104cbc80a40b` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`8ca7aa9ba0367c704be5fa1d7b41519336516b413a102e5096a641ddcafd6bd5`) |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-front.png` | `0170436f77ef259b5a83a0fea1c25ab17d4142c5e199869a7a6781e99e70e527` | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` (`3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4`) |
+| `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.png` | `5edef5acf6fe06387e62298fa69eabb98dbca3b0401f3f31a5cffc34895d7137` | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` (`b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969`) |
+
+All 13 generated SVGs and all five derived PNGs were visually reviewed before
+promotion. The unreferenced `coffee-late-front` and
+`coffee-late-perspective` SVG/PNG pairs were superseded and are not retained in
+either governed root.
+
 - [x] `Project.toml` and `CITATION.cff` agree on AMAPSim 0.1.0, while
   `CITATION.cff` and `LICENSE` agree on MIT licensing;
 - [x] the selected direct and weak runtime dependencies use MIT-compatible
@@ -205,15 +340,27 @@ pull request and link it from the candidate evidence table.
   MIT repository redistribution metadata;
 - [x] Bonito, Makie, CLI, benchmark, and reference-harness dependencies remain
   outside the core dependency graph;
-- [ ] audit every new documentation asset and any future authentic fixture for
-  ownership, license, and redistribution permission;
+- [x] audit every file governed under `docs/src/assets` and
+  `docs/src/coffee-assets` for provenance, license, and redistribution
+  permission, and require the same fields for future files through the hashed
+  ledger and static-export gate;
+- [x] regenerate and visually review the direct-Leaf coffee assets, remove the
+  four unreferenced superseded files, and extend the hashed ledger and
+  static-export gate to every retained file under `docs/src/coffee-assets`;
+- [ ] audit any future authentic fixture for ownership, license, storage, and
+  redistribution permission before promotion;
 - [ ] update the changelog date and release comparison link;
-- [ ] verify repository URLs, DOI metadata, authors, and the original AMAPSim
-  article in `CITATION.cff`;
-- [ ] compare the release notes and CLI help with [Legacy command-line and
-  plugin boundaries](@ref legacy-boundaries), including unsupported dynamic
-  modules and output writers, deferred OPS output, same-seed RNG compatibility,
-  physical-time coupling, and known numerical differences;
+- [x] verify repository URLs, DOI metadata, authors, and the original AMAPSim
+  article in `CITATION.cff`: the local `origin` is
+  `https://github.com/VEZY/AMAPSim.jl.git`, and the publisher and PubMed records
+  confirm the seven authors, *Annals of Botany* 101(8), 1125–1138 (2008), and
+  DOI `10.1093/aob/mcm194`;
+- [x] compare the release notes and CLI help with [Legacy command-line and
+  plugin boundaries](@ref legacy-boundaries): the tested help names only MTG
+  and standalone embedded OPF 2.0, rejects physical-time interpretations, and
+  states that linked OPS, legacy output modules, and compiled plugins are not
+  supported; the CLI guide and unreleased notes separately record same-seed RNG
+  and known numerical boundaries;
 - [ ] create the tag only after all earlier gates are checked;
 - [ ] verify registration, TagBot, release notes, and documentation deployment
   from their resulting URLs.

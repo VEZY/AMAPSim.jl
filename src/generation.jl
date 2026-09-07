@@ -36,7 +36,7 @@ function _development_objects(runtime)
     plants = collect(PlantSimEngine.model_objects(model; scale = AMAPSIM_MTG_SYMBOLS.plant))
     isempty(plants) &&
         throw(ArgumentError("AMAPSim advancement requires at least one plant object"))
-    sort!(plants; by = plant -> node_id(plant.status.node))
+    sort!(plants; by = plant -> node_id(PlantSimEngine.source_node(model, plant)))
     return plants
 end
 
@@ -86,7 +86,7 @@ function _prepare_development_targets(runtime, target)
             DomainError(
                 target,
                 "development target cannot precede the current value $current " *
-                "for plant index $(index(status.node))",
+                "for plant index $(index(PlantSimEngine.source_node(runtime, status)))",
             ),
         )
         (; status, increment = converted_target - current)

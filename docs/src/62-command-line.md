@@ -20,9 +20,18 @@ amapsim PARAMETER_FILE STAGE [options]
 developmental coordinate. It is not calendar time, thermal time, physiological
 age, or calibrated phenology.
 
+!!! compat "This is not the historical `gaspp` interface"
+    The application writes only native MTG and standalone embedded OPF 2.0.
+    It does not expose linked OPS packages, LineTree, NatFX, compiled module or
+    output-plugin loading, or the historical output-step flags. A repeated Julia
+    seed is deterministic within AMAPSim.jl but does not promise the same random
+    stream as the archived C++ generator. See [Legacy command-line and plugin
+    boundaries](@ref legacy-boundaries) for the complete mapping and known
+    numerical differences.
+
 ## MTG and OPF examples
 
-Write the complete restart-oriented architecture and a deterministic manifest:
+Write the complete architectural reconstruction state and a deterministic manifest:
 
 ```sh
 julia --project=app app/amapsim.jl species.fpa 20 \
@@ -67,9 +76,10 @@ visible caller choice. `--cap-ends` requests capped internode meshes.
 Without `--output`, the application writes
 `<parameter>_<stage>_<seed>.<format>` in the current directory. Output and
 manifest destinations are checked before generation, must use existing parent
-directories, and must be different paths. Publication retains the atomic
-per-file behavior and overwrite protection of [`write_plant`](@ref) and
-[`write_run_manifest`](@ref).
+directories, and must be different paths. Publication retains the
+same-directory temporary-file behavior and overwrite protection of
+[`write_plant`](@ref) and [`write_run_manifest`](@ref); it does not coordinate
+concurrent writers.
 
 ## Exit codes and architecture boundary
 
@@ -84,4 +94,6 @@ The application calls [`generate_plant`](@ref), [`build_geometry!`](@ref),
 loop or botanical simulation logic. Its tests cover help, parsing, stable exit
 codes, deterministic naming and seeds, MTG and OPF end-to-end generation,
 manifests, overwrite behavior, failures, and the absence of Makie from the
-loaded core graph. Relocatable standalone packaging remains a later decision.
+loaded core graph. The help text also pins the physical-time, output-format,
+linked-OPS, legacy-writer, and compiled-plugin boundaries above. Relocatable
+standalone packaging remains a later decision.

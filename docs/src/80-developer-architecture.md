@@ -23,9 +23,10 @@ scheduling, geometry, tables, and visualization mechanisms.
 [`ArchitectureDevelopment`](@ref) runs on each `Plant`. Its model object is
 immutable; mutable state belongs to the PlantSimEngine status:
 
-- one concrete-typed [`BudEventQueue`](@ref);
+- one concrete-typed [`BudEventQueue`](@ref AMAPSim.BudEventQueue);
 - one RNG and recorded seed;
-- one [`ApicalBudState`](@ref) per live or pruning bud;
+- one [`ApicalBudState`](@ref AMAPSim.ApicalBudState) per live or
+  pruning bud;
 - internal development time and processed-event counters;
 - normalized event trace rows;
 - the parameter set used by that plant.
@@ -56,14 +57,16 @@ or bud state remains after removal.
 
 ## Dynamic topology
 
-All botanical nodes use stable MTG IDs. New organs are registered through
+All botanical nodes use stable process-local MTG IDs. New phytomeres and organs are registered through
 `PlantSimEngine.add_organ!`; reparenting is mirrored through
 `reparent_object!` and `MultiScaleTreeGraph.reparent!`; recursive removal uses
 `remove_object!` before `MultiScaleTreeGraph.prune!`. A bud ID remains stable as
-the bud moves to its newest test site.
+the bud moves to its newest realized phytomere. Failed and cycle-tail tests are
+private ledger rows and do not move it.
 
-Child axes record their physical bearer test site, bearer axis and internode
-IDs, production mode, lateral-production index, whorl identity, order, and
+Child axes are direct children of their physical bearer phytomere and record
+the bearer phytomere, bearer axis and internode IDs, canonical bearer rank,
+production mode, lateral-production index, whorl identity, order, and
 reiteration order. These attributes allow delayed geometry reconstruction and
 auditable output without inventing additional MTG scales.
 
@@ -96,9 +99,14 @@ per-internode result cells and ordered source references so concurrent
 PlantGeom work cannot lose results. Modes 1 and 6 use AMAPSim-owned complete
 frames: both apply insertion around the bearer normal before phyllotaxy around
 its direction, and mode 6 then levels the secondary axis toward world up. The
-bridge also restores the source's post-bending world-`+X` fallback for a nearly
-vertical bearer and conditions only machine-scale transform drift before the
-strict frame kernels run. Mode 3 preserves the bearer direction. Modes 4 and 7
+bridge initializes the primary axis with the source's world-up phase, then
+applies each bending angle to the complete inherited frame rather than
+rebuilding its transverse axes from world up. This parallel-transports the
+bearer's roll for later child insertion while retaining PlantGeom's validated
+gravity-bend plane for the main direction. The primary phase keeps the source's
+world-`+X` fallback for a nearly vertical direction, and the bridge conditions
+only machine-scale transform drift before the strict frame kernels run. Mode 3
+preserves the bearer direction. Modes 4 and 7
 use PlantGeom's validated generic frame-orientation hook, while AMAPSim owns
 the absolute-frame equations, source draw order, and persisted direction,
 secondary, and normal
@@ -118,15 +126,24 @@ raw outputs part of the package test environment.
 
 ## Output boundary
 
-MTG is the complete architectural and restart-oriented file format. Standalone
+MTG is the complete architectural reconstruction format. It is not an exact
+runtime checkpoint: event queues, RNG state, private bud state, and the private
+development-site ledger are not serialized, their prior contents cannot be
+recovered from MTG, and a new run must initialize them explicitly. Standalone
 OPF 2.0 is the embedded-mesh interchange format and delegates to PlantGeom with
 `coordinate_scale=1.0` because AMAPSim geometry is already expressed in legacy
-centimetres. The OPF bridge validates complete internode geometry and native
+centimetres. The OPF bridge validates complete developed-internode geometry and native
 `:Scene` topology, including several `:Plant` subtrees in one file; OPS bundles
 remain outside the public contract. Event,
 snapshot, and summary APIs return Tables-compatible row tables, and run
 manifests use deterministic TOML with hashes. Output functions protect existing
-paths and publish atomically.
+paths and publish through temporary files in the destination directory; this is
+not a concurrent-writer coordination guarantee.
+
+The generic MTG writer stores a dense preorder node-ID namespace. A sparse
+live tree is copied privately for serialization; topology-local initialization,
+bearer, and bending references are remapped while `SourceNodeID` and `EventID`
+retain their own provenance namespaces. The live tree is never renumbered.
 
 ## Adding a model behavior
 

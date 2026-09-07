@@ -42,7 +42,7 @@ legacy spellings as silent aliases.
 | `-gl[step]` OPF output | **Supported replacement** | `--format opf` writes one final, standalone embedded OPF 2.0 through PlantGeom. It is not the linked legacy package and does not copy a `.headeropf` resource. |
 | `-a[step]` MTG output | **Supported replacement** | `--format mtg` writes one final native `Scene/Plant/Axis/...` MTG. It is not the historical `P/B/U/Z/E` dialect. |
 | `-n[step]` NatFX output | **Unsupported** | No NatFX writer is provided. |
-| `-oOutputFileName` | **Supported replacement** | Use `--output PATH`; publication is atomic and refuses replacement unless `--overwrite` is explicit. |
+| `-oOutputFileName` | **Supported replacement** | Use `--output PATH`; publication uses a same-directory temporary file and refuses replacement unless `--overwrite` is explicit. It does not coordinate concurrent writers. |
 | `-cModule` and `-eModuleData` | **Unsupported** | Compiled external modules and their private configuration-file ABI are not loaded. Use typed PlantSimEngine composition where an equivalent process is scientifically defined. |
 | `-foCustomOutputFormat` and `-fsstep` | **Unsupported** | There is no dynamic output-plugin loader. Use [`write_plant`](@ref), the Tables-compatible views, or an ordinary downstream Julia serializer. |
 | `-swap` | **Unsupported** | Byte-order switching belonged to legacy binary output; the supported MTG and OPF writers expose no equivalent flag. |
@@ -95,10 +95,98 @@ The external `gaspp` capture testbed may invoke the archived output modules to
 preserve reference evidence. It mounts the installation read-only and never
 makes those binaries a package, documentation, or CI dependency.
 
+## Developmental tests and nature-2 productions
+
+`TestSite` and `Nature == 2` are legacy developmental concepts, not canonical
+botanical names. In native MTG schema v0.1, one `TestSite` represented a
+realized, failed, or cycle-tail developmental attempt. Renaming every such node
+would make failed numerical attempts look like botanical units.
+
+During a live schema-v0.3 simulation, these attempts are recorded in a typed
+plant-private ledger, and a `Phytomer` is created only when a declared
+botanical product is realized. The active program's `organ_symbol` selects that
+product-node symbol; failed and cycle-tail tests create no public node and do
+not move the apical bud.
+`Legacy*TestIndex` attributes on realized phytomeres and
+`DevelopmentSiteCount` on their scopes preserve the numerical ranks, while
+`Phytomer*Index` and `PhytomerCount` remain contiguous botanical measures.
+A v0.1 native MTG is accepted only through
+`read_plant(...; normalize_legacy=true)`; `Metamer` is an
+input alias normalized to the stable `Phytomer` spelling. That import preserves
+the ranks of realized sites and aggregate test horizons, but it cannot rebuild
+the per-attempt runtime ledger rows that were never serialized.
+
+Schema v0.2 is also accepted only through that explicit boundary. Its
+scope-level `LegacyTestCount` fields become `DevelopmentSiteCount`; Axis and Bud
+`PhysiologicalAge` aliases are checked and removed. The same attribute remains
+untouched on GrowthUnit and product nodes, where it is production provenance.
+
+For a durable file migration, use
+`migrate_plant("plant-v0.1.mtg", "plant-current.mtg")`. It preserves the source,
+normalizes through the same explicit reader boundary, and publishes a separate
+canonical file transactionally. The v0.1 reader remains an external-format
+adapter; it is not used by live schema-v0.3 simulation code.
+
+Immediate, delayed, cycle-delayed, and traumatic child axes are direct
+children of their bearer phytomere. They retain `BearerPhytomerID`,
+`BearerAxisID`, the one-based `BearerAxisPhytomerIndex` and
+`BearerAxisInternodeIndex`, and `BearerInternodeID`. Their birth time, whorl
+slot, phyllotaxy, insertion angle, and `InsertionPositionFromTip` preserve event
+order and geometry reconstruction. The hermetic synthetic fixtures exercise
+all three developmental outcomes and branching mechanisms; they characterize
+the Julia algorithm and are not biological calibrations or legacy-executable
+captures.
+
+The archived C++ source audit gives the following narrower facts. These paths
+refer to the read-only `thevitisnew` reference tree used during the audit; the
+package and its tests do not require that tree to exist.
+
+| Observation | Archived evidence | Scope |
+| --- | --- | --- |
+| numeric nature 2 is `SimpleImmediateOrgan` | `src/VitisModels/AmapSimMod/Include/BrancAMAP.h` and `src/VitisModels/AmapSimMod/BrancAMAP.cpp` | Historical enum and serialization identity only; it does not say “one leaf”. |
+| a nature-2 axis does not ramify | `src/VitisModels/AmapSimMod/RamifEngineAMAP.cpp` returns before ramification for `SimpleImmediateOrgan` | Safe structural invariant for the legacy axis. |
+| zero realized internodes is a valid transient state | `src/AmapSimPlugins/F/F.cpp` handles newly born buds whose branch test count is zero | Evidence for a pending production, not for an absent botanical organ. |
+| several internodes are possible | `src/VitisModels/AmapSimMod/GeomBrancAMAP.cpp` explicitly applies bending to a nature-2 branch when `branchTotalEntnNumber > 1`; `src/VitisModels/AmapSimMod/GrowthEngineAMAP.cpp` obtains the growth-unit test count from the ordinary `rtnben` parameter | Refutes a universal one-production/one-leaf conversion. It does not identify what a particular multi-internode production represents. |
+| some outputs treat the production as foliage | `src/VitisPlugins/OutputForestry/OutputForestry.cpp` counts `SimpleImmediateOrgan` geometry as leaf number and surface | Output convention, not a canonical topology definition. |
+| legacy MTG is lossy for this identity | `src/VitisPlugins/OutputMtgAmapsim/MtgAmapsimFormat.cpp` skips `SimpleImmediateOrgan` axes | An MTG/OPF pair can support geometry and physiological-age audits, but cannot by itself prove a one-to-one leaf mapping for skipped axes. |
+
+The coffee example is an explicitly narrower profile. Its third FPA lateral
+production selects nature 2 for bearers PA1–PA3, routes the child to PA4, and
+sets PA4 to at most one test per growth unit. When the raw file is exercised
+without a species mapping, every program retains the compatible `:Internode`
+product: at stage 1 with seed 2026, 6 of 20 nature-2 axes are pending, 14 own one
+source internode, and none has a child axis. Raising both PA4 test-count limits
+to three, deliberately outside that profile, instead gives 2 axes with zero, 4
+with two, and 14 with three source internodes. These compatibility results show
+why nature alone cannot define botanical identity.
+
+Before the documented coffee simulation, the example maps only this validated
+third program to `organ_symbol=:Leaf` while preserving the raw source and its
+hash. The symbol travels with the child developmental state. When its test is
+realized, the ordinary apical event creates a `Phytomer` and one native `Leaf`
+below it through the same PlantSimEngine transaction used by compatible
+Internode products. The nature-2 PA4 axis remains scheduling and import
+provenance; it contains no substitute Internode and defines no auxiliary
+geometry-owner contract. A pending test creates neither phytomere nor Leaf.
+This is an explicit species/example mapping, not a global interpretation of
+`Nature == 2`.
+
+Therefore:
+
+- a failed or cycle-tail developmental test must not become a `Phytomer`;
+- an unknown nature-2 production must retain the compatible product and remain
+  botanically unclassified until an importer or species profile supplies
+  evidence;
+- no converter may create one leaf per historical internode merely from the
+  numeric nature; and
+- any topology migration must retain event-to-object identity, bearer
+  identity, ordering, and the geometry inputs listed above.
+
 ## Known differences that remain intentional
 
-- Version-2 `.fpa` is the only supported parameter dialect. Comments and
-  original formatting are not preserved by the canonical writer.
+- Version-2 `.fpa` is the only supported parameter dialect and is read-only.
+  AMAPSim.jl provides no public FPA writer and makes no formatting or
+  historical-executable round-trip promise.
 - The default stochastic policy uses Julia's documented random stream. A
   numeric seed is reproducible within the recorded Julia environment but does
   not claim same-seed identity with the historical generator.

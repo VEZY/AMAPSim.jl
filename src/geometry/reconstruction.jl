@@ -6,12 +6,257 @@ function _geometry_scope(node::Node)
     return node
 end
 
+const _GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST = (
+    :geometry,
+    :plantsimengine_status,
+    :BaseDiameterRatio,
+    :OrganKind,
+    :GeometryPrototype,
+    :SourceNodeID,
+    :BearerDeviationRecordsV1,
+)
+
+const _BEARER_DEVIATION_RECORDS_V1_ATTRIBUTE = :BearerDeviationRecordsV1
+const _BEARER_DEVIATION_RECORDS_V1_PREFIX = "1|"
+
+mutable struct _BearerDeviationRecord
+    child_initial_physiological_age::Float64
+    lateral_production_index::Int
+    whorl_slot::Int
+    whorl_size::Int
+    angle::Union{Nothing,Float64}
+    random_draw::Union{Nothing,Float64}
+    rotation_axis::Union{Nothing,NTuple{3,Float64}}
+end
+
+function _encode_bearer_deviation_records(records)
+    encoded_records = String[]
+    sizehint!(encoded_records, length(records))
+    for record in records
+        draw = isnothing(record.random_draw) ? "_" : repr(record.random_draw)
+        axis = if isnothing(record.rotation_axis)
+            ("_", "_", "_")
+        else
+            repr.(record.rotation_axis)
+        end
+        push!(encoded_records, join((
+            repr(record.child_initial_physiological_age),
+            string(record.lateral_production_index),
+            string(record.whorl_slot),
+            string(record.whorl_size),
+            isnothing(record.angle) ? "_" : repr(record.angle),
+            draw,
+            axis...,
+        ), ','))
+    end
+    return _BEARER_DEVIATION_RECORDS_V1_PREFIX * join(encoded_records, ':')
+end
+
+function _parse_bearer_deviation_float(token, name; optional::Bool=false)
+    if token == "_"
+        optional && return nothing
+        throw(ArgumentError("serialized bearer deviation is missing $name"))
+    end
+    value = tryparse(Float64, token)
+    value !== nothing && isfinite(value) || throw(ArgumentError(
+        "serialized bearer-deviation $name must be a finite real number",
+    ))
+    return value
+end
+
+function _parse_bearer_deviation_integer(token, name)
+    value = tryparse(Int, token)
+    value !== nothing || throw(ArgumentError(
+        "serialized bearer-deviation $name must be an integer",
+    ))
+    return value
+end
+
+function _decode_bearer_deviation_records(value::AbstractString)
+    startswith(value, _BEARER_DEVIATION_RECORDS_V1_PREFIX) || throw(
+        ArgumentError(
+            "unsupported serialized bearer-deviation record version",
+        ),
+    )
+    serialized = String(value)
+    payload = SubString(
+        serialized,
+        length(_BEARER_DEVIATION_RECORDS_V1_PREFIX) + 1,
+    )
+    isempty(payload) && return _BearerDeviationRecord[]
+
+    records = _BearerDeviationRecord[]
+    for encoded_record in split(payload, ':'; keepempty=true)
+        fields = split(encoded_record, ','; keepempty=true)
+        length(fields) == 9 || throw(ArgumentError(
+            "serialized bearer-deviation records must contain nine fields",
+        ))
+        child_age = _validated_physiological_age(
+            _parse_bearer_deviation_float(
+                fields[1],
+                "child initial physiological age",
+            ),
+            "serialized borne-axis initial physiological age",
+        )
+        lateral_index = _parse_bearer_deviation_integer(
+            fields[2],
+            "lateral-production index",
+        )
+        lateral_index > 0 || throw(DomainError(
+            lateral_index,
+            "serialized lateral-production index must be one-based",
+        ))
+        slot = _parse_bearer_deviation_integer(fields[3], "whorl slot")
+        slot_count = _parse_bearer_deviation_integer(fields[4], "whorl size")
+        slot_count > 0 || throw(DomainError(
+            slot_count,
+            "serialized whorl size must be positive",
+        ))
+        1 <= slot <= slot_count || throw(DomainError(
+            slot,
+            "serialized whorl slot must lie between one and the whorl size",
+        ))
+        angle = _parse_bearer_deviation_float(
+            fields[5],
+            "angle";
+            optional=true,
+        )
+        draw = _parse_bearer_deviation_float(
+            fields[6],
+            "random draw";
+            optional=true,
+        )
+        if draw !== nothing
+            0 <= draw <= 1 || throw(DomainError(
+                draw,
+                "serialized bearer-deviation random draw must lie between zero and one",
+            ))
+        end
+        axis_components = map(fields[7:9]) do field
+            _parse_bearer_deviation_float(
+                field,
+                "rotation-axis component";
+                optional=true,
+            )
+        end
+        axis_present = .!isnothing.(axis_components)
+        all(axis_present) || !any(axis_present) || throw(ArgumentError(
+            "serialized bearer-deviation rotation axis must provide all three components",
+        ))
+        rotation_axis = if all(axis_present)
+            axis = Tuple(Float64(component) for component in axis_components)
+            sum(abs2, axis) > 0 || throw(DomainError(
+                axis,
+                "serialized bearer-deviation rotation axis cannot be zero",
+            ))
+            axis
+        else
+            nothing
+        end
+        push!(records, _BearerDeviationRecord(
+            Float64(child_age),
+            lateral_index,
+            slot,
+            slot_count,
+            angle,
+            draw,
+            rotation_axis,
+        ))
+    end
+    return records
+end
+
+function _sync_bearer_deviation_records!(node, records)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    attributes[_BEARER_DEVIATION_RECORDS_V1_ATTRIBUTE] =
+        _encode_bearer_deviation_records(records)
+    return records
+end
+
+function _record_bearer_deviation!(
+    bearer_internode,
+    parameters::AMAPSimParameters;
+    child_initial_physiological_age,
+    lateral_production_index,
+    whorl_slot,
+    whorl_size,
+)
+    child_age = _validated_physiological_age(
+        child_initial_physiological_age,
+        "borne-axis initial physiological age for bearer deviation",
+    )
+    lateral_production_index isa Integer &&
+        !(lateral_production_index isa Bool) || throw(ArgumentError(
+        "bearer-deviation lateral-production index must be an integer",
+    ))
+    lateral_index = Int(lateral_production_index)
+    1 <= lateral_index <= length(parameters.lateral_productions) || throw(
+        BoundsError(parameters.lateral_productions, lateral_index),
+    )
+    whorl_slot isa Integer && !(whorl_slot isa Bool) || throw(ArgumentError(
+        "bearer-deviation whorl slot must be an integer",
+    ))
+    whorl_size isa Integer && !(whorl_size isa Bool) || throw(ArgumentError(
+        "bearer-deviation whorl size must be an integer",
+    ))
+    slot = Int(whorl_slot)
+    slot_count = Int(whorl_size)
+    slot_count > 0 || throw(DomainError(
+        slot_count,
+        "bearer-deviation whorl size must be positive",
+    ))
+    1 <= slot <= slot_count || throw(DomainError(
+        slot,
+        "bearer-deviation whorl slot must lie between one and the whorl size",
+    ))
+    creation_angle = valueat(
+        parameters.axis.geometry.bearing_axis_deviation_angle,
+        Float64(Int(trunc(child_age)) - 1),
+    )
+    isfinite(creation_angle) || throw(ArgumentError(
+        "bearing-axis deviation angle must be finite",
+    ))
+    iszero(creation_angle) && return nothing
+
+    records = _bearer_deviation_records(bearer_internode)
+    record = _BearerDeviationRecord(
+        Float64(child_age),
+        lateral_index,
+        slot,
+        slot_count,
+        nothing,
+        nothing,
+        nothing,
+    )
+    push!(records, record)
+    _sync_bearer_deviation_records!(bearer_internode, records)
+    return record
+end
+
+function _bearer_deviation_records(node)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    serialized = get(
+        attributes,
+        _BEARER_DEVIATION_RECORDS_V1_ATTRIBUTE,
+        nothing,
+    )
+    (serialized === nothing || ismissing(serialized)) &&
+        return _BearerDeviationRecord[]
+    serialized isa AbstractString || throw(ArgumentError(
+        "BearerDeviationRecordsV1 must be a string",
+    ))
+    return _decode_bearer_deviation_records(serialized)
+end
+
 function _geometry_attribute_copy(node)
+    source_attributes = MultiScaleTreeGraph.node_attributes(node)
     copied = Dict{Symbol,Any}()
-    for (name, value) in pairs(MultiScaleTreeGraph.node_attributes(node))
+    sizehint!(copied, length(source_attributes))
+    for (name, value) in pairs(source_attributes)
         value === nothing && continue
-        name === :geometry && continue
-        copied[Symbol(name)] = value
+        attribute = Symbol(name)
+        attribute in _GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST && continue
+        copied[attribute] = value
     end
     return copied
 end
@@ -29,27 +274,85 @@ function _internode_axis_index_value(node)
     return nothing
 end
 
-function _axis_geometry_internodes(axis)
-    internodes = filter(traverse(axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || return false
-        return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
+function _axis_geometry_products(axis)
+    organ_is_active(axis) || return Node[]
+    products = filter(traverse(axis, identity)) do node
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || return false
+        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || return false
+        return organ_is_active(node)
     end
-    scaffold_count = count(_is_runtime_scaffold, internodes)
+    scaffold_count = count(products) do node
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode &&
+            _is_runtime_scaffold(node)
+    end
     scaffold_count <= 1 || throw(ArgumentError(
         "an axis may have at most one runtime scaffold internode",
     ))
-    filter!(node -> !_is_runtime_scaffold(node), internodes)
-    sort!(internodes; by=node -> begin
+    filter!(products) do node
+        symbol(node) != AMAPSIM_MTG_SYMBOLS.internode ||
+            !_is_runtime_scaffold(node)
+    end
+    sort!(products; by=node -> begin
         axis_index = _internode_axis_index_value(node)
         (axis_index isa Integer ? Int(axis_index) : 0, node_id(node))
     end)
-    missing_indices = count(internodes) do node
+    missing_indices = count(products) do node
         _internode_axis_index_value(node) === nothing
     end
     missing_indices <= 1 || throw(ArgumentError(
-        "an axis may have at most one initial internode without AxisInternodeIndex",
+        "an axis may have at most one initial product without AxisInternodeIndex",
     ))
-    return internodes
+    return products
+end
+
+function _geometry_owner_contract(geometry_owner, organ_prototypes)
+    owner_symbol = symbol(geometry_owner)
+    organ_kind = if owner_symbol == AMAPSIM_MTG_SYMBOLS.internode
+        :wood
+    elseif owner_symbol == AMAPSIM_MTG_SYMBOLS.leaf
+        :leaf
+    else
+        throw(ArgumentError(
+            "geometry owner $(node_id(geometry_owner)) must be an Internode or Leaf",
+        ))
+    end
+    geometry_symbol = if owner_symbol == AMAPSIM_MTG_SYMBOLS.leaf &&
+                         organ_prototypes !== nothing &&
+                         haskey(organ_prototypes, AMAPSIM_MTG_SYMBOLS.leaf)
+        AMAPSIM_MTG_SYMBOLS.leaf
+    else
+        AMAPSIM_MTG_SYMBOLS.internode
+    end
+    return (; organ_kind, geometry_symbol)
+end
+
+function _geometry_prototypes(
+    internode_sides::Int,
+    cap_ends::Bool,
+    organ_prototypes::Union{Nothing,AbstractDict},
+)
+    prototypes = Dict{Symbol,PlantGeom.AbstractMeshPrototype}(
+        :Internode => _internode_extrusion_prototype(internode_sides, cap_ends),
+    )
+    organ_prototypes === nothing && return prototypes
+
+    for (organ_symbol, prototype) in pairs(organ_prototypes)
+        organ_symbol isa Symbol || throw(ArgumentError(
+            "organ prototype keys must be symbols",
+        ))
+        organ_symbol in (:Internode, :Leaf) || throw(ArgumentError(
+            "organ prototype key $organ_symbol is unsupported; use :Internode or :Leaf",
+        ))
+        prototype isa PlantGeom.AbstractMeshPrototype || throw(ArgumentError(
+            "prototype for $organ_symbol must be a PlantGeom.AbstractMeshPrototype",
+        ))
+        prototypes[organ_symbol] = prototype
+    end
+    return prototypes
 end
 
 function _clear_runtime_scaffold_geometry!(scope)
@@ -59,8 +362,31 @@ function _clear_runtime_scaffold_geometry!(scope)
         _is_runtime_scaffold(node) || continue
         attributes = MultiScaleTreeGraph.node_attributes(node)
         for name in (:geometry, :BaseDiameterRatio)
-            haskey(attributes, name) || continue
-            pop!(attributes, name)
+            value = get(attributes, name, nothing)
+            (value === nothing || ismissing(value)) && continue
+            attributes[name] = nothing
+            changed = true
+        end
+    end
+    return changed
+end
+
+function _clear_inactive_geometry!(scope)
+    changed = false
+    for node in traverse(scope, identity)
+        symbol(node) in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || continue
+        axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
+        active = organ_is_active(node) &&
+                 (axis === nothing || organ_is_active(axis))
+        active && continue
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        for name in (:geometry, :BaseDiameterRatio)
+            value = get(attributes, name, nothing)
+            (value === nothing || ismissing(value)) && continue
+            attributes[name] = nothing
             changed = true
         end
     end
@@ -68,58 +394,29 @@ function _clear_runtime_scaffold_geometry!(scope)
 end
 
 function _bending_axis_initial_reference_age(axis)
-    value = get(
-        MultiScaleTreeGraph.node_attributes(axis),
-        :PhysiologicalAge,
-        nothing,
-    )
-    value isa Real && isfinite(value) || throw(ArgumentError(
-        "an axis must have a finite real PhysiologicalAge for bending",
-    ))
-    value >= 1 || throw(DomainError(
-        value,
-        "axis PhysiologicalAge must be at least one for bending",
-    ))
+    value = _axis_initial_physiological_age(axis; allow_legacy=false)
     return Float64(value) - 1.0
 end
 
 function _internode_reference_age(internode, fallback::Float64)
-    growth_unit = _ancestor_with_symbol(
-        internode,
-        AMAPSIM_MTG_SYMBOLS.growth_unit,
-    )
-    growth_unit === nothing && return fallback
-    value = get(
-        MultiScaleTreeGraph.node_attributes(growth_unit),
-        :PhysiologicalAge,
-        nothing,
-    )
-    value === nothing && return fallback
-    value isa Real && isfinite(value) || throw(ArgumentError(
-        "growth-unit PhysiologicalAge must be a finite real number for bending",
-    ))
-    value >= 1 || throw(DomainError(
-        value,
-        "growth-unit PhysiologicalAge must be at least one for bending",
-    ))
-    return Float64(value) - 1.0
+    return _geometry_reference_age(internode, fallback)
 end
 
 function _axis_test_position(internode, fallback::Int)
-    test_site = parent(internode)
-    test_site === nothing && return fallback
+    phytomer = parent(internode)
+    phytomer === nothing && return fallback
     value = get(
-        MultiScaleTreeGraph.node_attributes(test_site),
-        :AxisTestIndex,
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :LegacyAxisTestIndex,
         nothing,
     )
     value === nothing && return fallback
     value isa Integer || throw(ArgumentError(
-        "AxisTestIndex must be an integer for bending",
+        "LegacyAxisTestIndex must be an integer for bending",
     ))
     value >= 0 || throw(DomainError(
         value,
-        "AxisTestIndex cannot be negative for bending",
+        "LegacyAxisTestIndex cannot be negative for bending",
     ))
     return Int(value)
 end
@@ -127,23 +424,19 @@ end
 function _axis_actual_last_test_index(axis, internodes)
     positions = Int[_axis_test_position(node, position - 1) for
                     (position, node) in enumerate(internodes)]
-    for node in traverse(axis, identity)
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || continue
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
-        value = get(
-            MultiScaleTreeGraph.node_attributes(node),
-            :AxisTestIndex,
-            nothing,
-        )
-        value === nothing && continue
-        value isa Integer || throw(ArgumentError(
-            "AxisTestIndex must be an integer for bending",
+    development_site_count = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :DevelopmentSiteCount,
+        nothing,
+    )
+    if !isnothing(development_site_count)
+        development_site_count isa Integer || throw(ArgumentError(
+            "axis DevelopmentSiteCount must be an integer for bending",
         ))
-        value >= 0 || throw(DomainError(
-            value,
-            "AxisTestIndex cannot be negative for bending",
+        push!(positions, _validate_development_count(
+            development_site_count,
+            "axis developmental-site count for bending",
         ))
-        push!(positions, Int(value))
     end
     return isempty(positions) ? 0 : maximum(positions)
 end
@@ -156,50 +449,65 @@ function _projection_axis_actual_test_count(axis)
         "an AMAPSim projection axis must use the axis MTG scale",
     ))
 
-    indices = Int[]
+    value = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :DevelopmentSiteCount,
+        nothing,
+    )
+    value isa Integer || throw(ArgumentError(
+        "axis DevelopmentSiteCount must be an integer for projection synthesis",
+    ))
+    count = _validate_development_count(
+        value,
+        "axis developmental-site count for projection synthesis",
+    )
+    ranks = Set{Int}()
     for node in traverse(axis, identity)
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site || continue
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || continue
         _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || continue
-        value = get(
+        rank = get(
             MultiScaleTreeGraph.node_attributes(node),
-            :AxisTestIndex,
+            :LegacyAxisTestIndex,
             nothing,
         )
-        value === nothing && continue
-        value isa Integer || throw(ArgumentError(
-            "axis test site $(node_id(node)) must have an integer AxisTestIndex for projection synthesis",
+        rank isa Integer || throw(ArgumentError(
+            "Phytomer $(node_id(node)) LegacyAxisTestIndex must be an integer for projection synthesis",
         ))
-        index_value = _validate_development_count(
-            value,
-            "axis test index for projection synthesis",
+        rank = _validate_development_count(
+            rank,
+            "phytomer legacy axis test index for projection synthesis",
         )
-        index_value > 0 || throw(DomainError(
-            index_value,
-            "AxisTestIndex must be one-based for projection synthesis",
+        rank > 0 || throw(DomainError(
+            rank,
+            "phytomer legacy axis test index must be one-based for projection synthesis",
         ))
-        push!(indices, index_value)
+        rank <= count || throw(DomainError(
+            rank,
+            "phytomer legacy axis test index cannot exceed axis DevelopmentSiteCount",
+        ))
+        rank in ranks && throw(ArgumentError(
+            "axis $(node_id(axis)) has duplicate LegacyAxisTestIndex $rank",
+        ))
+        push!(ranks, rank)
     end
-    isempty(indices) && return 0
-    sort!(indices)
-    indices == collect(1:last(indices)) || throw(ArgumentError(
-        "AxisTestIndex values must form one unique contiguous sequence for projection synthesis",
-    ))
-    return last(indices)
+    return count
 end
 
 function _growth_unit_internode_counts(internodes)
     counts = IdDict{Any,Int}()
     owners = IdDict{Any,Any}()
     for internode in internodes
-        growth_unit = _ancestor_with_symbol(
-            internode,
-            AMAPSIM_MTG_SYMBOLS.growth_unit,
-        )
-        growth_unit === nothing && throw(ArgumentError(
-            "every bent internode must belong to a growth unit",
+        scope = internode
+        while !isnothing(scope) &&
+              symbol(scope) != AMAPSIM_MTG_SYMBOLS.growth_unit &&
+              symbol(scope) != AMAPSIM_MTG_SYMBOLS.axis
+            scope = parent(scope)
+        end
+        isnothing(scope) && throw(ArgumentError(
+            "every bent internode must belong to an Axis",
         ))
-        owners[internode] = growth_unit
-        counts[growth_unit] = get(counts, growth_unit, 0) + 1
+        owners[internode] = scope
+        counts[scope] = get(counts, scope, 0) + 1
     end
     return owners, counts
 end
@@ -352,8 +660,10 @@ end
         growth_unit_duration, output_time, epsilon=1.0e-6)
 
 Opt an imported or hand-built ended AMAPSim axis into the same theoretical
-geometry-horizon projection used by a live simulation. The realized axis test
-count is inferred from a unique contiguous one-based `AxisTestIndex` sequence.
+geometry-horizon projection used by a live simulation. The numerical
+developmental horizon is read from the axis `DevelopmentSiteCount`; failed
+tests and cycle tails therefore remain represented without public placeholder
+nodes.
 The other values must be supplied explicitly in one consistent internal
 development-clock convention; this function does not define or infer a public
 calendar, thermal-time, or botanical-stage meaning.
@@ -443,6 +753,33 @@ end
 function _clear_geometry_light_direction_attributes!(attributes)
     for name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES
         pop!(attributes, name, nothing)
+    end
+    return attributes
+end
+
+@inline function _clear_geometry_attribute_value!(attributes, name::Symbol)
+    if attributes isa MultiScaleTreeGraph.ColumnarAttrs
+        value = get(attributes, name, nothing)
+        (value === nothing || ismissing(value)) && return attributes
+        attributes[name] = nothing
+    else
+        pop!(attributes, name, nothing)
+    end
+    return attributes
+end
+
+function _clear_geometry_frame_attribute_values!(attributes)
+    for column in _GEOMETRY_FRAME_ATTRIBUTE_COLUMNS
+        for name in column
+            _clear_geometry_attribute_value!(attributes, name)
+        end
+    end
+    return attributes
+end
+
+function _clear_geometry_light_direction_attribute_values!(attributes)
+    for name in _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES
+        _clear_geometry_attribute_value!(attributes, name)
     end
     return attributes
 end
@@ -577,13 +914,522 @@ function _condition_bearer_frame(frame)
     return _geometry_frame3(hcat(main, secondary, normal), "bearer frame")
 end
 
-function _normal_axis_bearer_frame(frame, source_bending_applied::Bool)
-    conditioned = _condition_bearer_frame(frame)
-    source_bending_applied || return conditioned
-    return _plagiotropic_reference_frame(
-        conditioned[:, 1],
-        (0.0, 0.0, 1.0),
+function _gravity_bending_secondary(main)
+    # Keep PlantGeom's validated gravity-bend plane so the main direction is
+    # unchanged; AMAPSim differs only by retaining the rotated transverse axes.
+    up = [0.0, 0.0, 1.0]
+    secondary = up - LinearAlgebra.dot(up, main) * main
+    magnitude = LinearAlgebra.norm(secondary)
+    if magnitude <= 1.0e-12
+        fallback = [1.0, 0.0, 0.0]
+        secondary = fallback - LinearAlgebra.dot(fallback, main) * main
+        magnitude = LinearAlgebra.norm(secondary)
+        if magnitude <= 1.0e-12
+            fallback = [0.0, 1.0, 0.0]
+            secondary = fallback - LinearAlgebra.dot(fallback, main) * main
+            magnitude = LinearAlgebra.norm(secondary)
+        end
+    end
+    return secondary / magnitude
+end
+
+function _transport_gravity_bending_frame(frame, angle::Real)
+    isfinite(angle) || throw(ArgumentError(
+        "gravity bending angle must be finite",
+    ))
+    realized = _geometry_frame3(frame, "pre-bending frame")
+    iszero(angle) && return realized
+
+    main = realized[:, 1]
+    secondary = _gravity_bending_secondary(main)
+    bend_axis = LinearAlgebra.cross(main, secondary)
+    bend_axis /= LinearAlgebra.norm(bend_axis)
+    return _geometry_frame3(
+        _rotate_geometry_frame(realized, bend_axis, Float64(angle)),
+        "transported bending frame",
     )
+end
+
+function _bearer_deviation_random_draw(rng::AbstractRNG)
+    dedicated_rng = deepcopy(rng)
+    draw = 0.0
+    for _ in 1:4
+        draw = rand(dedicated_rng)
+    end
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "the dedicated bearer-deviation geometry draw must be finite and real",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "the dedicated bearer-deviation geometry draw must lie between zero and one",
+    ))
+    return Float64(draw)
+end
+
+function _resolve_bearer_deviation_random_draw!(scope, rng::AbstractRNG)
+    records_by_node = Tuple{Any,Vector{_BearerDeviationRecord}}[]
+    records = _BearerDeviationRecord[]
+    for node in traverse(scope, identity)
+        node_records = _bearer_deviation_records(node)
+        isempty(node_records) && continue
+        push!(records_by_node, (node, node_records))
+        append!(records, node_records)
+    end
+    isempty(records) && return nothing
+
+    stored_draws = unique(record.random_draw for record in records if
+                          record.random_draw !== nothing)
+    length(stored_draws) <= 1 || throw(ArgumentError(
+        "bearer-deviation records must share one dedicated geometry draw",
+    ))
+    draw = isempty(stored_draws) ? _bearer_deviation_random_draw(rng) :
+           only(stored_draws)
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "stored bearer-deviation geometry draw must be finite and real",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "stored bearer-deviation geometry draw must lie between zero and one",
+    ))
+    for record in records
+        record.random_draw = Float64(draw)
+    end
+    for (node, node_records) in records_by_node
+        _sync_bearer_deviation_records!(node, node_records)
+    end
+    return Float64(draw)
+end
+
+function _bearer_deviation_runtime_scaffold_growth_unit(
+    growth_unit,
+    bearer_axis,
+)
+    for node in traverse(growth_unit, identity)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        _normalization_owner_axis(node) === bearer_axis || continue
+        _normalization_scope(
+            node,
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+        ) === growth_unit || continue
+        _is_runtime_scaffold(node) && return true
+    end
+    return false
+end
+
+function _bearer_deviation_growth_unit_count(bearer_axis)
+    growth_units = traverse(
+        bearer_axis,
+        identity;
+        type=typeof(bearer_axis),
+        filter_fun=node -> begin
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
+            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
+                bearer_axis || return false
+            return !_bearer_deviation_runtime_scaffold_growth_unit(
+                node,
+                bearer_axis,
+            )
+        end,
+    )
+    realized_count = length(growth_units)
+    realized_count > 0 || throw(ArgumentError(
+        "a bearer-deviation successor must belong to an axis with a growth unit",
+    ))
+
+    attributes = MultiScaleTreeGraph.node_attributes(bearer_axis)
+    actual_test_count = get(attributes, :DevelopmentSiteCount, nothing)
+    projected_test_count = get(
+        attributes,
+        :ProjectedTheoreticalTestCount,
+        nothing,
+    )
+    growth_unit_test_count = get(
+        attributes,
+        :TheoreticalGrowthUnitTestCount,
+        nothing,
+    )
+    any(value -> value === nothing || ismissing(value), (
+        actual_test_count,
+        projected_test_count,
+        growth_unit_test_count,
+    )) && return realized_count
+
+    actual_count = _validate_development_count(
+        actual_test_count,
+        "actual bearer test count for deviation",
+    )
+    projected_count = _validate_development_count(
+        projected_test_count,
+        "projected bearer test count for deviation",
+    )
+    projected_count >= actual_count || throw(DomainError(
+        projected_count,
+        "projected bearer test count cannot be smaller than the actual count",
+    ))
+    additional_tests = projected_count - actual_count
+    iszero(additional_tests) && return realized_count
+
+    unit_test_count = _validate_development_count(
+        growth_unit_test_count,
+        "theoretical growth-unit test count for deviation",
+    )
+    unit_test_count > 0 || throw(DomainError(
+        unit_test_count,
+        "a projected bearer growth unit must contain at least one test",
+    ))
+    additional_units, remainder = divrem(additional_tests, unit_test_count)
+    iszero(remainder) || throw(ArgumentError(
+        "projected bearer tests must contain a whole number of growth units",
+    ))
+    return Base.Checked.checked_add(realized_count, additional_units)
+end
+
+function _bearer_deviation_position_from_tip(bearer_axis, successor_source)
+    growth_unit = _normalization_scope(
+        successor_source,
+        AMAPSIM_MTG_SYMBOLS.growth_unit,
+    )
+    symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit || throw(
+        ArgumentError(
+            "a bearer-deviation successor must belong to a GrowthUnit",
+        ),
+    )
+    growth_unit_index = _validate_development_count(
+        growth_unit[:GrowthUnitIndex],
+        "successor growth-unit index for bearer deviation",
+    )
+    growth_unit_index > 0 || throw(DomainError(
+        growth_unit_index,
+        "successor growth-unit index must be one-based",
+    ))
+    total_growth_units = _bearer_deviation_growth_unit_count(bearer_axis)
+    growth_unit_index <= total_growth_units || throw(DomainError(
+        growth_unit_index,
+        "successor growth-unit index cannot exceed the projected bearer count",
+    ))
+    return total_growth_units - (growth_unit_index - 1) - 2
+end
+
+function _bearer_deviation_virtual_phyllotaxy(
+    parameters,
+    bearer_axis,
+    successor_source,
+    record::_BearerDeviationRecord,
+)
+    successor_phytomer = parent(successor_source)
+    successor_phytomer !== nothing &&
+        symbol(successor_phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer || throw(
+        ArgumentError(
+            "a bearer-deviation successor must be owned by a Phytomer",
+        ),
+    )
+    # The C++ virtual branch is always assigned lpIndex=0. Julia's matching
+    # lateral production is therefore index 1, independently of which real
+    # lateral production emitted the (possibly self-pruned) branch.
+    return _branch_phyllotaxy(
+        parameters,
+        bearer_axis,
+        successor_phytomer,
+        1,
+        record.whorl_slot,
+        record.whorl_size,
+    )
+end
+
+function _resolve_bearer_deviation_angle!(
+    record::_BearerDeviationRecord,
+    parameters::AMAPSimParameters,
+)
+    record.angle === nothing || return record.angle
+    reference_age = Float64(
+        Int(trunc(record.child_initial_physiological_age)) - 1,
+    )
+    angle = valueat(
+        parameters.axis.geometry.bearing_axis_deviation_angle,
+        reference_age,
+    )
+    angle isa Real && isfinite(angle) || throw(ArgumentError(
+        "bearing-axis deviation angle must be finite at geometry reconstruction",
+    ))
+    record.angle = Float64(angle)
+    return record.angle
+end
+
+function _bearing_deviation_child_frame(
+    bearer_frame,
+    record::_BearerDeviationRecord,
+    parameters::AMAPSimParameters,
+    virtual_phyllotaxy::Real,
+    position_from_tip::Int,
+    light_direction,
+)
+    geometry = parameters.axis.geometry
+    reference_age = Float64(
+        Int(trunc(record.child_initial_physiological_age)) - 1,
+    )
+    insertion_type = valueat(geometry.insertion_type, reference_age)
+    insertion_type isa Real && isfinite(insertion_type) || throw(ArgumentError(
+        "insertion type must be finite for bearer-deviation reconstruction",
+    ))
+    insertion_type == trunc(insertion_type) || throw(DomainError(
+        insertion_type,
+        "insertion type must be integer-valued for bearer-deviation reconstruction",
+    ))
+    mode = Int(insertion_type)
+    mode in 1:8 || throw(ArgumentError(
+        "only legacy insertion types 1 through 8 support bearer deviation",
+    ))
+    randomness_ratio = valueat(
+        geometry.geometric_randomness_ratio,
+        reference_age,
+    )
+    randomness_ratio isa Real && isfinite(randomness_ratio) || throw(
+        ArgumentError(
+            "geometric randomness ratio must be finite for bearer deviation",
+        ),
+    )
+    insertion_angle = branch_insertion_angle(
+        geometry,
+        reference_age,
+        position_from_tip,
+    )
+    insertion_angle isa Real && isfinite(insertion_angle) || throw(
+        ArgumentError(
+            "matured insertion angle must be finite for bearer deviation",
+        ),
+    )
+    virtual_phyllotaxy isa Real && isfinite(virtual_phyllotaxy) || throw(
+        ArgumentError(
+            "LP-1 virtual phyllotaxy must be finite for bearer deviation",
+        ),
+    )
+    draw = record.random_draw
+    draw isa Real && isfinite(draw) || throw(ArgumentError(
+        "bearer-deviation record is missing its dedicated geometry draw",
+    ))
+    0 <= draw <= 1 || throw(DomainError(
+        draw,
+        "bearer-deviation geometry draw must lie between zero and one",
+    ))
+
+    bearer = _condition_bearer_frame(bearer_frame)
+    realized = if mode == 3
+        (insertion_angle=0.0, phyllotaxy=0.0)
+    elseif mode == 7
+        random_absolute_insertion_angles(draw)
+    elseif mode == 8
+        (
+            insertion_angle=Float64(insertion_angle),
+            phyllotaxy=0.0,
+        )
+    else
+        randomized_insertion_angles(
+            insertion_angle,
+            virtual_phyllotaxy,
+            randomness_ratio,
+            draw,
+        )
+    end
+    if mode == 5
+        realized = (
+            insertion_angle=realized.insertion_angle,
+            phyllotaxy=pseudo_plagiotropic_phyllotaxy(
+                realized.phyllotaxy,
+                clamp(Float64(bearer[3, 1]), -1.0, 1.0),
+            ),
+        )
+    end
+
+    if mode == 1
+        return normal_axis_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 2
+        return plagiotropic_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 3
+        return bearer
+    elseif mode == 4 || mode == 7
+        return _absolute_insertion_frame(
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 5
+        return pseudo_plagiotropic_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    elseif mode == 6
+        return secondary_up_insertion_frame(
+            bearer,
+            realized.insertion_angle,
+            realized.phyllotaxy,
+        )
+    end
+    light_direction === nothing && throw(ArgumentError(
+        "insertion mode 8 bearer deviation requires build_geometry!'s light_direction keyword",
+    ))
+    return light_directed_insertion_frame(
+        bearer[:, 1],
+        realized.insertion_angle,
+        light_direction,
+    )
+end
+
+function _bearing_deviation_rotation_axis(child_frame, bearer_frame)
+    child = _geometry_frame3(child_frame, "virtual borne-axis frame")
+    bearer = _geometry_frame3(bearer_frame, "pre-deviation bearer frame")
+    axis = LinearAlgebra.cross(child[:, 1], bearer[:, 1])
+    magnitude = LinearAlgebra.norm(axis)
+    if iszero(magnitude)
+        return (0.0, 1.0, 0.0)
+    end
+    axis ./= magnitude
+    return Tuple(axis)
+end
+
+function _apply_bearer_deviation_records(frame, records, axes)
+    length(records) == length(axes) || throw(ArgumentError(
+        "bearer-deviation records and rotation axes must have equal lengths",
+    ))
+    realized = _geometry_frame3(frame, "pre-deviation bearer frame")
+    for (record, axis) in zip(records, axes)
+        angle = record.angle
+        angle isa Real && isfinite(angle) || throw(ArgumentError(
+            "bearer deviation has no persisted angle; rebuild once with parameters",
+        ))
+        realized = _rotate_geometry_frame(realized, collect(axis), angle)
+    end
+    return _geometry_frame3(realized, "borne-axis-deviated bearer frame")
+end
+
+function _dynamic_bearer_deviation_hook(
+    parameters,
+    contexts,
+    light_direction,
+)
+    return function (node, frame, realized_frames)
+        context = get(contexts, node, nothing)
+        context === nothing && return nothing
+        haskey(realized_frames, context.previous_view) || throw(ArgumentError(
+            "the previous bearer frame was not reconstructed before its deviation successor",
+        ))
+        previous_frame = realized_frames[context.previous_view]
+        position_from_tip = _bearer_deviation_position_from_tip(
+            context.bearer_axis,
+            context.successor_source,
+        )
+        axes = NTuple{3,Float64}[]
+        sizehint!(axes, length(context.records))
+        for record in context.records
+            _resolve_bearer_deviation_angle!(record, parameters)
+            virtual_phyllotaxy = _bearer_deviation_virtual_phyllotaxy(
+                parameters,
+                context.bearer_axis,
+                context.successor_source,
+                record,
+            )
+            child_frame = _bearing_deviation_child_frame(
+                previous_frame,
+                record,
+                parameters,
+                virtual_phyllotaxy,
+                position_from_tip,
+                light_direction,
+            )
+            axis = _bearing_deviation_rotation_axis(child_frame, frame)
+            record.rotation_axis = axis
+            push!(axes, axis)
+        end
+        _sync_bearer_deviation_records!(
+            context.record_source,
+            context.records,
+        )
+        return _apply_bearer_deviation_records(frame, context.records, axes)
+    end
+end
+
+function _stored_bearer_deviation_hook(contexts)
+    return function (node, frame, _realized_frames)
+        context = get(contexts, node, nothing)
+        context === nothing && return nothing
+        axes = NTuple{3,Float64}[]
+        sizehint!(axes, length(context.records))
+        for record in context.records
+            record.angle === nothing && throw(ArgumentError(
+                "bearer deviation has no persisted angle; rebuild once with parameters",
+            ))
+            record.rotation_axis === nothing && throw(ArgumentError(
+                "bearer deviation has no persisted rotation axis; rebuild once with parameters",
+            ))
+            push!(axes, record.rotation_axis)
+        end
+        return _apply_bearer_deviation_records(frame, context.records, axes)
+    end
+end
+
+function _source_frame_orientation_hook(
+    frame_hook,
+    bending_hook,
+    bearer_deviation_hook,
+)
+    realized_frames = IdDict{Any,Matrix{Float64}}()
+    return function (node, rotation, length_axis)
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        primary_initial_value = get(
+            attributes,
+            :GeometryPrimaryInitialFrame,
+            false,
+        )
+        primary_initial = if primary_initial_value isa Bool
+            primary_initial_value
+        elseif primary_initial_value === nothing ||
+               ismissing(primary_initial_value)
+            false
+        else
+            throw(ArgumentError(
+                "GeometryPrimaryInitialFrame must be a boolean",
+            ))
+        end
+        # PlantGeom's root-alignment frame uses a different transverse phase
+        # than the legacy default frame. Establish the source phase once; all
+        # later bending rotations then parallel-transport that complete frame.
+        replacement = if primary_initial
+            _plagiotropic_reference_frame(
+                rotation[:, 1],
+                (0.0, 0.0, 1.0),
+            )
+        else
+            frame_hook(node, rotation, length_axis)
+        end
+        frame = replacement === nothing ? rotation : replacement
+        length_axis == :x || throw(ArgumentError(
+            "AMAPSim source bending requires PlantGeom's local +X length axis",
+        ))
+        direction = frame[:, 1]
+        direction /= LinearAlgebra.norm(direction)
+        angle = bending_hook(node, clamp(direction[3], -1.0, 1.0))
+        bent_frame = angle === nothing ? frame :
+                     _transport_gravity_bending_frame(frame, angle)
+        deviated_frame = bearer_deviation_hook(
+            node,
+            bent_frame,
+            realized_frames,
+        )
+        realized = deviated_frame === nothing ? bent_frame : deviated_frame
+        realized_frames[node] = realized
+        if replacement === nothing && angle === nothing &&
+           deviated_frame === nothing
+            return nothing
+        end
+        return realized
+    end
 end
 
 function _record_absolute_frame!(
@@ -621,17 +1467,7 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
     ))
     insertion = get(attributes, :GeometryInsertionAngle, nothing)
     phyllotaxy = get(attributes, :GeometryPhyllotaxy, nothing)
-    bearer_frame = if mode in (1, 6)
-        bearer = MultiScaleTreeGraph.parent(node)
-        bending_angle = isnothing(bearer) ? nothing : get(
-            MultiScaleTreeGraph.node_attributes(bearer),
-            :GravityBendingAngle,
-            nothing,
-        )
-        source_bending_applied =
-            bending_angle !== nothing && !ismissing(bending_angle)
-        _normal_axis_bearer_frame(_rotation, source_bending_applied)
-    elseif mode in (2, 5)
+    bearer_frame = if mode in (1, 2, 5, 6)
         _condition_bearer_frame(_rotation)
     else
         _rotation
@@ -810,13 +1646,74 @@ function _dynamic_gravity_bending_hook(specs)
     end
 end
 
+function _validated_axis_bearer_phytomer(axis)
+    phytomer = parent(axis)
+    !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer ||
+        throw(ArgumentError(
+            "lateral axis $(node_id(axis)) must be a direct child of a Phytomer",
+        ))
+    attributes = MultiScaleTreeGraph.node_attributes(axis)
+    bearer_phytomer_id = get(attributes, :BearerPhytomerID, nothing)
+    bearer_phytomer_id isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerPhytomerID",
+    ))
+    bearer_phytomer_id == node_id(phytomer) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) BearerPhytomerID disagrees with its MTG parent",
+    ))
+    bearer_axis = _normalization_owner_axis(phytomer)
+    bearer_axis_id = get(attributes, :BearerAxisID, nothing)
+    bearer_axis_id isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerAxisID",
+    ))
+    bearer_axis_id == node_id(bearer_axis) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) BearerAxisID disagrees with its bearer Phytomer owner",
+    ))
+    bearer_phytomer_index = get(
+        attributes,
+        :BearerAxisPhytomerIndex,
+        nothing,
+    )
+    bearer_phytomer_index isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerAxisPhytomerIndex",
+    ))
+    bearer_phytomer_index > 0 || throw(DomainError(
+        bearer_phytomer_index,
+        "BearerAxisPhytomerIndex must be positive",
+    ))
+    bearer_phytomer_index == get(
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :AxisPhytomerIndex,
+        nothing,
+    ) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) bearer phytomer rank disagrees with its MTG parent",
+    ))
+    bearer_internode_id = get(attributes, :BearerInternodeID, nothing)
+    bearer_internode_id isa Integer || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) requires an integer BearerInternodeID",
+    ))
+    any(MultiScaleTreeGraph.children(phytomer)) do child
+        symbol(child) == AMAPSIM_MTG_SYMBOLS.internode &&
+            node_id(child) == bearer_internode_id
+    end || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) bearer Internode is not a child of its Phytomer",
+    ))
+    return phytomer
+end
+
 function _axis_bearer_id(axis)
     bearer_id = get(
         MultiScaleTreeGraph.node_attributes(axis),
         :BearerAxisID,
         nothing,
     )
-    bearer_id === nothing && return nothing
+    if bearer_id === nothing
+        axis_parent = parent(axis)
+        !isnothing(axis_parent) &&
+            symbol(axis_parent) == AMAPSIM_MTG_SYMBOLS.phytomer &&
+            _validated_axis_bearer_phytomer(axis)
+        return nothing
+    end
+    _validated_axis_bearer_phytomer(axis)
     bearer_id isa Integer || throw(ArgumentError(
         "BearerAxisID must be an integer MTG node identifier",
     ))
@@ -824,6 +1721,7 @@ function _axis_bearer_id(axis)
 end
 
 function _axis_bearer_internode_index(axis)
+    phytomer = _validated_axis_bearer_phytomer(axis)
     bearer_index = get(
         MultiScaleTreeGraph.node_attributes(axis),
         :BearerAxisInternodeIndex,
@@ -835,6 +1733,13 @@ function _axis_bearer_internode_index(axis)
     bearer_index > 0 || throw(DomainError(
         bearer_index,
         "BearerAxisInternodeIndex must be positive",
+    ))
+    bearer_index == get(
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :AxisInternodeIndex,
+        nothing,
+    ) || throw(ArgumentError(
+        "lateral axis $(node_id(axis)) bearer rank disagrees with its Phytomer",
     ))
     return Int(bearer_index)
 end
@@ -949,7 +1854,9 @@ function _build_geometry_view(
     policy::AbstractSamplingPolicy,
     parameters::Union{Nothing,AMAPSimParameters},
     light_direction,
+    organ_prototypes::Union{Nothing,AbstractDict},
 )
+    parameters === nothing || _resolve_bearer_deviation_random_draw!(scope, rng)
     view = Node(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
         (Schema="AMAPSim.jl geometry view",),
@@ -970,6 +1877,7 @@ function _build_geometry_view(
         Tuple{Node,Float64,Float64,Int,Bool}[]
     light_direction_results = Tuple{Node,NTuple{3,Float64}}[]
     bending_specs = Dict{Int,Any}()
+    bearer_deviation_contexts = IdDict{Node,Any}()
 
     while !isempty(pending)
         progressed = false
@@ -984,8 +1892,8 @@ function _build_geometry_view(
             end
             branching_order_by_axis[axis_id] = branching_order
 
-            source_internodes = _axis_geometry_internodes(axis)
-            if isempty(source_internodes)
+            source_products = _axis_geometry_products(axis)
+            if isempty(source_products)
                 push!(processed_axes, axis_id)
                 filter!(candidate -> candidate !== axis, pending)
                 progressed = true
@@ -993,14 +1901,14 @@ function _build_geometry_view(
             end
             actual_last_test_index = _axis_actual_last_test_index(
                 axis,
-                source_internodes,
+                source_products,
             )
             growth_unit_owner, growth_unit_counts =
-                _growth_unit_internode_counts(source_internodes)
+                _growth_unit_internode_counts(source_products)
             if parameters !== nothing
                 bending_specs[axis_id] = _axis_bending_spec(
                     axis,
-                    source_internodes,
+                    source_products,
                     parameters,
                     bearer_id,
                     rng,
@@ -1008,8 +1916,17 @@ function _build_geometry_view(
             end
             previous_view = nothing
             previous_width = nothing
-            for (position, source_internode) in enumerate(source_internodes)
-                attributes = _geometry_attribute_copy(source_internode)
+            for (position, source_organ) in enumerate(source_products)
+                owner_contract = _geometry_owner_contract(
+                    source_organ,
+                    organ_prototypes,
+                )
+                organ_kind = owner_contract.organ_kind
+                geometry_symbol = owner_contract.geometry_symbol
+                attributes = _geometry_attribute_copy(source_organ)
+                if position == 1 && bearer_id === nothing
+                    attributes[:GeometryPrimaryInitialFrame] = true
+                end
                 parameters === nothing || pop!(
                     attributes,
                     :GravityBendingAngle,
@@ -1067,7 +1984,7 @@ function _build_geometry_view(
                             attributes[:GeometryPlagiotropy] = false
                             push!(
                                 realized_insertion_results,
-                                (source_internode, 0.0, 0.0, 3, false),
+                                (source_organ, 0.0, 0.0, 3, false),
                             )
                         else
                             insertion_angle = get(
@@ -1141,7 +2058,7 @@ function _build_geometry_view(
                                 attributes[:FrameResultCell] = frame_result
                                 push!(
                                     frame_results,
-                                    (source_internode, frame_result),
+                                    (source_organ, frame_result),
                                 )
                             end
                             if spec.insertion_type == 8
@@ -1156,13 +2073,13 @@ function _build_geometry_view(
                                 end
                                 push!(
                                     light_direction_results,
-                                    (source_internode, Tuple(light_direction)),
+                                    (source_organ, Tuple(light_direction)),
                                 )
                             end
                             push!(
                                 realized_insertion_results,
                                 (
-                                    source_internode,
+                                    source_organ,
                                     realized.insertion_angle,
                                     realized.phyllotaxy,
                                     spec.insertion_type,
@@ -1177,17 +2094,18 @@ function _build_geometry_view(
                     rng,
                     policy,
                 )
-                current_width = _geometry_width(source_internode)
+                current_width = _geometry_width(source_organ)
                 base_width = isnothing(previous_width) ? current_width : previous_width
                 base_ratio = iszero(current_width) ? 1.0 : base_width / current_width
                 isfinite(base_ratio) || throw(ArgumentError(
                     "computed internode base-diameter ratio must be finite",
                 ))
                 attributes[:BaseDiameterRatio] = base_ratio
-                attributes[:GeometryPrototype] = :Internode
-                attributes[:SourceNodeID] = node_id(source_internode)
+                attributes[:OrganKind] = organ_kind
+                attributes[:GeometryPrototype] = geometry_symbol
+                attributes[:SourceNodeID] = node_id(source_organ)
                 test_position = _axis_test_position(
-                    source_internode,
+                    source_organ,
                     position - 1,
                 )
                 actual_from_end = actual_last_test_index - test_position
@@ -1195,12 +2113,12 @@ function _build_geometry_view(
                     actual_from_end,
                     "computed bending test distance cannot be negative",
                 ))
-                growth_unit = growth_unit_owner[source_internode]
+                growth_unit = growth_unit_owner[source_organ]
                 attributes[:BendingAxisID] = axis_id
                 attributes[:BendingInternodePosition] = position - 1
                 bending_result = _BendingResultCell(nothing)
                 attributes[:BendingResultCell] = bending_result
-                push!(bending_results, (source_internode, bending_result))
+                push!(bending_results, (source_organ, bending_result))
                 attributes[:BendingGrowthUnitInternodeCount] =
                     growth_unit_counts[growth_unit]
                 attributes[:BendingActualTestsFromEnd] = actual_from_end
@@ -1279,13 +2197,26 @@ function _build_geometry_view(
                     end
                 end
 
-                axis_index = _axis_internode_index(source_internode, position - 1)
+                axis_index = _axis_internode_index(source_organ, position - 1)
                 view_internode = Node(
                     view_parent,
-                    NodeMTG(view_link, AMAPSIM_MTG_SYMBOLS.internode, axis_index, 1),
+                    NodeMTG(view_link, geometry_symbol, axis_index, 1),
                     attributes,
                 )
-                source_by_view[view_internode] = source_internode
+                source_by_view[view_internode] = source_organ
+                if !first_on_axis
+                    previous_source = source_by_view[previous_view]
+                    deviation_records = _bearer_deviation_records(previous_source)
+                    if !isempty(deviation_records)
+                        bearer_deviation_contexts[view_internode] = (
+                            previous_view=previous_view,
+                            records=deviation_records,
+                            record_source=previous_source,
+                            bearer_axis=axis,
+                            successor_source=source_organ,
+                        )
+                    end
+                end
                 axis_key = (axis_id, axis_index)
                 haskey(view_by_bearer_position, axis_key) && throw(ArgumentError(
                     "axis $(axis_id) has duplicate internode index $(axis_index)",
@@ -1304,27 +2235,47 @@ function _build_geometry_view(
         ))
     end
 
-    prototype = _internode_extrusion_prototype(internode_sides, cap_ends)
-    bending_hook = if parameters === nothing
+    prototypes = _geometry_prototypes(
+        internode_sides,
+        cap_ends,
+        organ_prototypes,
+    )
+    source_bending_hook = if parameters === nothing
         _stored_gravity_bending_hook
     else
         _dynamic_gravity_bending_hook(bending_specs)
     end
-    frame_hook = if parameters === nothing
+    source_frame_hook = if parameters === nothing
         _stored_frame_orientation_hook
     else
         _dynamic_frame_orientation_hook
     end
+    bearer_deviation_hook = if parameters === nothing
+        _stored_bearer_deviation_hook(bearer_deviation_contexts)
+    else
+        _dynamic_bearer_deviation_hook(
+            parameters,
+            bearer_deviation_contexts,
+            light_direction,
+        )
+    end
+    frame_hook = _source_frame_orientation_hook(
+        source_frame_hook,
+        source_bending_hook,
+        bearer_deviation_hook,
+    )
+    # The composed frame hook applies bending to all three frame axes. Leaving
+    # PlantGeom's bending stage disabled avoids its generic world-up rephasing.
     PlantGeom.rebuild_geometry!(
         view,
-        Dict(:Internode => prototype);
+        prototypes;
         convention=PlantGeom.default_amap_geometry_convention(angle_unit=:rad),
         verticil_mode=:none,
         amap_options=PlantGeom.AmapReconstructionOptions(
             verticil_mode=:none,
             world_axis_angle_unit=:rad,
             frame_orientation_hook=frame_hook,
-            gravity_bending_hook=bending_hook,
+            gravity_bending_hook=nothing,
             allometry_enabled=false,
             auto_compute_branching_order=false,
         ),
@@ -1345,16 +2296,29 @@ end
 """
     build_geometry!(plant; internode_sides=8, cap_ends=false,
                     rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
-                    light_direction=nothing)
+                    light_direction=nothing, organ_prototypes=nothing)
 
-Build PlantGeom geometry for every realized AMAPSim internode below `plant`.
-The simulation's multiscale botanical hierarchy is left unchanged. AMAPSim
-creates a temporary organ-only MTG view, delegates placement and procedural
-tube construction to PlantGeom, then copies the resulting geometry objects
-back to the corresponding source internodes. Parameter-derived initialization
-internodes marked `RuntimeScaffold=true` retain their topology and truncated-node
-attributes but are excluded because the legacy AMAPSim seed contains no
-developed internode geometry.
+Build PlantGeom geometry for every realized AMAPSim woody internode and native
+leaf below `plant`. The simulation's multiscale botanical hierarchy is left
+unchanged. AMAPSim creates a temporary organ-only MTG view, delegates placement
+and mesh construction to PlantGeom, then copies each resulting geometry object
+to its botanical owner. A native `Leaf` owns its dimensions, lifecycle state,
+provenance, `OrganKind`, and geometry. Its owning developmental axis supplies
+the ordinary bearer, insertion, frame, and bending provenance used for
+placement. Parameter-derived
+initialization internodes marked `RuntimeScaffold=true` retain their topology
+and truncated-node attributes but are excluded because the legacy AMAPSim seed
+contains no developed internode geometry.
+
+Pass an `organ_prototypes` dictionary to opt into organ-specific geometry.
+The supported keys are `:Internode` and `:Leaf`. When a `:Leaf` prototype is
+provided, a native leaf is represented as `:Leaf` in the temporary view and
+reconstructed directly from that prototype. A normalized
+PlantGeom `RefMeshPrototype` therefore lets every leaf share one reference mesh
+while PlantGeom applies an independent translation, rotation, and
+length/width/thickness scale to each instance. Omitting the dictionary
+preserves the historical tube fallback while the native Leaf remains the
+geometry owner.
 
 The current validated slice applies length, top and basal diameter, branch
 insertion angle, phyllotaxy, and sympodial deviation in radians. Negative
@@ -1371,9 +2335,12 @@ legacy insertion modes 1 through 8 have live computation paths in this slice.
 Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
-applied before sympodial orientation. The realized radian angle is persisted as
-`GravityBendingAngle`, so a later call without `parameters` reconstructs the
-same bent frames from MTG attributes alone. For insertion modes 1 through 8,
+applied before sympodial orientation. The primary axis starts from the source's
+world-up phase; each realized angle then rotates the complete inherited frame,
+preserving its transported roll for later child insertion. The radian angle is
+persisted as `GravityBendingAngle`, so a later call without
+`parameters` reconstructs the same bent frames from MTG attributes alone. For
+insertion modes 1 through 8,
 the source's shared geometry-and-bending draw is persisted as
 `GeometryRandomDraw`
 on each randomized lateral axis. The realized `GeometryInsertionAngle` and
@@ -1400,6 +2367,14 @@ directs the secondary axis toward world `+Z`. Its input vector and complete
 realized frame are persisted, so parameter-free rebuilding does not require an
 environment model. The untouched legacy runtime defaults this vector to
 `(0, 0, 100)`; AMAPSim requires the caller to make that choice explicit.
+
+Nonzero bearer-axis deviation is retained as a versioned scalar record on the
+internode that emitted the borne branch, including when that child later
+self-prunes. The first parameter-aware reconstruction resolves and persists
+both the deviation angle and the virtual-child rotation axis in that record.
+Parameter-free replay is then deterministic; calling without `parameters`
+before those values have been resolved raises an error instead of silently
+omitting the deviation.
 """
 function build_geometry!(
     plant::Union{AMAPSimTopology,Node};
@@ -1409,6 +2384,7 @@ function build_geometry!(
     policy::AbstractSamplingPolicy=StandardSampling(),
     parameters::Union{Nothing,AMAPSimParameters}=nothing,
     light_direction=nothing,
+    organ_prototypes::Union{Nothing,AbstractDict}=nothing,
 )
     internode_sides >= 3 || throw(DomainError(
         internode_sides,
@@ -1424,6 +2400,7 @@ function build_geometry!(
     end
     scope = _geometry_scope(plant)
     cleared_scaffold_geometry = _clear_runtime_scaffold_geometry!(scope)
+    cleared_inactive_geometry = _clear_inactive_geometry!(scope)
     (
         _,
         source_by_view,
@@ -1439,68 +2416,80 @@ function build_geometry!(
         policy,
         parameters,
         resolved_light_direction,
+        organ_prototypes,
     )
-    for (view_internode, source_internode) in source_by_view
+    for (view_organ, source_organ) in source_by_view
         geometry = get(
-            MultiScaleTreeGraph.node_attributes(view_internode),
+            MultiScaleTreeGraph.node_attributes(view_organ),
             :geometry,
             nothing,
         )
         isnothing(geometry) && throw(ArgumentError(
-            "PlantGeom did not reconstruct internode $(node_id(source_internode))",
+            "PlantGeom did not reconstruct geometry owner $(node_id(source_organ))",
         ))
-        source_internode[:geometry] = geometry
-        source_internode[:BaseDiameterRatio] = view_internode[:BaseDiameterRatio]
+        source_organ[:geometry] = geometry
+        source_organ[:BaseDiameterRatio] = view_organ[:BaseDiameterRatio]
+        source_organ[:OrganKind] = view_organ[:OrganKind]
+        source_organ[:GeometryPrototype] = view_organ[:GeometryPrototype]
+        source_organ[:SourceNodeID] = view_organ[:SourceNodeID]
         direction_sign = get(
-            MultiScaleTreeGraph.node_attributes(view_internode),
+            MultiScaleTreeGraph.node_attributes(view_organ),
             :SympodialDirectionSign,
             nothing,
         )
         if !isnothing(direction_sign)
-            source_internode[:SympodialDirectionSign] = direction_sign
+            source_organ[:SympodialDirectionSign] = direction_sign
         end
         if parameters !== nothing
-            source_attributes = MultiScaleTreeGraph.node_attributes(source_internode)
-            pop!(source_attributes, :GeometryInsertionAngle, nothing)
-            pop!(source_attributes, :GeometryPhyllotaxy, nothing)
-            pop!(source_attributes, :GeometryInsertionMode, nothing)
-            pop!(source_attributes, :GeometryPlagiotropy, nothing)
-            _clear_geometry_frame_attributes!(source_attributes)
-            _clear_geometry_light_direction_attributes!(source_attributes)
-            pop!(source_attributes, :GravityBendingAngle, nothing)
+            source_attributes = MultiScaleTreeGraph.node_attributes(source_organ)
+            for name in (
+                :GeometryInsertionAngle,
+                :GeometryPhyllotaxy,
+                :GeometryInsertionMode,
+                :GeometryPlagiotropy,
+                :GravityBendingAngle,
+            )
+                _clear_geometry_attribute_value!(source_attributes, name)
+            end
+            _clear_geometry_frame_attribute_values!(source_attributes)
+            _clear_geometry_light_direction_attribute_values!(source_attributes)
         end
     end
     if parameters !== nothing
-        for (source_internode, result) in bending_results
+        for (source_organ, result) in bending_results
             result.angle === nothing && continue
-            source_internode[:GravityBendingAngle] = result.angle
+            source_organ[:GravityBendingAngle] = result.angle
         end
-        for (source_internode, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
+        for (source_organ, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
             realized_insertion_results
-            source_internode[:GeometryInsertionAngle] = insertion_angle
-            source_internode[:GeometryPhyllotaxy] = phyllotaxy
-            source_internode[:GeometryInsertionMode] = insertion_mode
-            source_internode[:GeometryPlagiotropy] = plagiotropy
+            source_organ[:GeometryInsertionAngle] = insertion_angle
+            source_organ[:GeometryPhyllotaxy] = phyllotaxy
+            source_organ[:GeometryInsertionMode] = insertion_mode
+            source_organ[:GeometryPlagiotropy] = plagiotropy
         end
-        for (source_internode, result) in frame_results
+        for (source_organ, result) in frame_results
             result.frame === nothing && throw(ArgumentError(
                 "PlantGeom did not realize the requested insertion frame",
             ))
-            _store_geometry_frame!(source_internode, result.frame)
+            _store_geometry_frame!(source_organ, result.frame)
             if result.phyllotaxy !== nothing
-                source_internode[:GeometryPhyllotaxy] = result.phyllotaxy
+                source_organ[:GeometryPhyllotaxy] = result.phyllotaxy
             end
         end
-        for (source_internode, direction) in light_direction_results
+        for (source_organ, direction) in light_direction_results
             for (name, component) in zip(
                 _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES,
                 direction,
             )
-                source_internode[name] = component
+                source_organ[name] = component
             end
         end
     end
-    (!isempty(source_by_view) || cleared_scaffold_geometry) &&
+    (
+        !isempty(source_by_view) ||
+        cleared_scaffold_geometry ||
+        cleared_inactive_geometry
+    ) &&
         PlantGeom.bump_scene_version!(scope)
     return plant
 end

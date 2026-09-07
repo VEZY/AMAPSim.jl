@@ -13,7 +13,10 @@ function cli_settings()
     settings = ArgParse.ArgParseSettings(
         prog = "amapsim",
         description = "Generate an AMAPSim plant at a legacy developmental horizon.",
-        epilog = "STAGE is not calendar time, thermal time, physiological age, or calibrated phenology.",
+        epilog = "STAGE is not calendar time, thermal time, physiological age, " *
+                 "or calibrated phenology. Only native MTG and standalone embedded " *
+                 "OPF 2.0 are written; linked OPS, legacy output modules, and " *
+                 "compiled plugins are not supported.",
         exc_handler = ArgParse.debug_handler,
         exit_after_help = false,
     )
@@ -32,7 +35,7 @@ function cli_settings()
         arg_type = Int
         default = 1
         "--format"
-        help = "architectural output format"
+        help = "architectural output format: mtg or standalone embedded opf"
         arg_type = String
         default = "mtg"
         range_tester = value -> value in ("mtg", "opf")

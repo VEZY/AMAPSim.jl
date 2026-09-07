@@ -6,12 +6,14 @@ on:
       - main
     paths:
       - ".github/workflows/ReusableCLITest.yml"
+      - ".github/workflows/ReusableBenchmarkTest.yml"
       - ".github/workflows/ReusableExtensionTest.yml"
       - ".github/workflows/ReusableReferenceHarnessTest.yml"
       - ".github/workflows/ReusableTest.yml"
       - ".github/workflows/Test.yml"
       - ".github/workflows/TestOnPRs.yml"
       - "app/**"
+      - "benchmark/**"
       - "dev/**"
       - "ext/**"
       - "reference/legacy/**"
@@ -47,6 +49,13 @@ jobs:
 
   cli:
     uses: ./.github/workflows/ReusableCLITest.yml
+    with:
+      version: "1"
+      os: ubuntu-latest
+      arch: x64
+
+  benchmark:
+    uses: ./.github/workflows/ReusableBenchmarkTest.yml
     with:
       version: "1"
       os: ubuntu-latest

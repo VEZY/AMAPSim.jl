@@ -42,10 +42,12 @@ Use named groups during analysis:
 
 Each lateral production retains its `name`, global parameters, branching-model
 selection, and two production `zones`. Use
-[`parameter_by_legacy_index`](@ref) only when tracing a result back to the C++
+[`parameter_by_legacy_index`](@ref AMAPSim.parameter_by_legacy_index)
+only when tracing a result back to the C++
 reader, an old parameter document, or a precise source record.
 
-Every retained curve and surface includes [`ParameterProvenance`](@ref): source
+Every retained curve and surface includes
+[`ParameterProvenance`](@ref AMAPSim.ParameterProvenance): source
 file, line, legacy index and name, scientific unit when known, conversion, and
 raw line. Preserve that information in diagnostics instead of reporting only a
 floating-point value. Review [Units and numerical conventions](@ref
@@ -59,6 +61,7 @@ The same public curve API can be used for a small reproducible diagnostic:
 
 ```@example parameterization-workflow
 using AMAPSim
+using AMAPSim.Modeling
 
 rhythm = ParameterCurve(
     [0, 2, 4],
@@ -94,27 +97,27 @@ state, residence stock, reset positions, draw order, and event priority are
 part of the legacy compatibility contract. A generic Markov-chain dependency
 would not remove that model-specific logic.
 
-Use the exported pure sampling and transition functions to test boundary cases
-before a whole-plant run. Pass an explicit RNG or seed, and keep the seed with
-the parameter-file hash. Do not calibrate against one lucky realization. Use
-replicated ensembles for stochastic criteria and reserve independent plants or
-conditions for validation.
+Use the pure sampling and transition functions in [`AMAPSim.Modeling`](@ref)
+to test boundary cases before a whole-plant run. Pass an explicit RNG or seed,
+and keep the seed with the parameter-file hash. Do not calibrate against one
+lucky realization. Use replicated ensembles for stochastic criteria and
+reserve independent plants or conditions for validation.
 
-## Round-trip and review a revision
+## Review a legacy revision
 
-After a source file parses, write its canonical representation and parse it
-again:
+Treat the source FPA file as an immutable imported artifact:
 
 ```julia
 original = read_parameters("my_species.fpa")
-write_parameters("my_species.canonical.fpa", original)
-canonical = read_parameters("my_species.canonical.fpa")
+original.source.sha256
+template = import_fpa(original; id=:my_species)
 ```
 
-Compare normalized named parameters and provenance-aware diagnostics. The
-canonical writer is not a formatting-preserving editor, so whitespace and
-comments are not scientific equality criteria. Keep the hand-edited source and
-the canonical diagnostic separate when comments carry useful provenance.
+Compare normalized named parameters and provenance-aware diagnostics between
+source revisions. AMAPSim.jl does not expose an FPA writer or promise
+round-trip compatibility with historical software. Keep the source file and
+its hash with the run record. For a new editable definition, migrate the
+botanical meaning to the [native TOML format](@ref native-toml-exchange).
 
 For every revision, record:
 
@@ -141,9 +144,12 @@ Report the requested stage and any explicit `development_increment` values as
 legacy-coordinate settings, not as calendar, thermal, physiological-age, or
 calibrated phenological values.
 
-Use MTG as the complete calibration and restart deliverable. Standalone OPF
-2.0 is available after geometry reconstruction when a materialized visual or
+Use MTG as the complete calibration and architectural-reconstruction
+deliverable. It does not retain the event queue, RNG, private bud state, or
+development-site ledger required to resume an identical live trajectory;
+initialize those explicitly for a new run. Standalone OPF 2.0 is available
+after geometry reconstruction when a materialized visual or
 geometry-interchange artifact is useful; record its output hash and keep the
 matching MTG. OPS scene bundles remain deferred, and an OPF mesh should not be
-treated as a substitute for the numeric [`geometry_table`](@ref) or a
-passing same-horizon legacy comparison.
+treated as a substitute for the numeric [`geometry_table`](@ref) or a passing
+same-horizon legacy comparison.

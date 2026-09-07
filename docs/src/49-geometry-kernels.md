@@ -1,10 +1,22 @@
 # [Geometry kernels](@id geometry-kernels)
 
+```@meta
+CurrentModule = AMAPSim
+```
+
 AMAPSim keeps its botanical dimension laws separate from scene construction.
 [`internode_dimensions`](@ref) ports the reference length and top-diameter
 equations as a pure function over normalized parameter coordinates. It returns
 an [`InternodeDimensions`](@ref) value that can be tested before PlantGeom
 creates or updates any geometry.
+
+These lower-level functions are exposed through the explicit implementer
+namespace:
+
+```julia
+using AMAPSim
+using AMAPSim.Modeling
+```
 
 The kernel combines three effects:
 
@@ -58,7 +70,8 @@ application is intentional and matches the inspected source ordering.
 shortcut used by one-internode axes.
 
 The kernels remain independently testable, and parameter-aware
-[`build_geometry!`](@ref) now composes them during PlantGeom reconstruction.
+[`build_geometry!`](@ref AMAPSim.build_geometry!) now composes them during
+PlantGeom reconstruction.
 Each axis is initialized from its inherited frame, then every non-initial
 internode uses the direction produced by its predecessor. Ordinary flexion and
 reversal are evaluated before the source-ordered terminal correction, and the
@@ -242,14 +255,15 @@ world-axis-angle stage. None of these modes consumes the bud-development RNG.
 
 ## PlantGeom reconstruction
 
-[`build_geometry!`](@ref) turns the validated AMAPSim attributes into concrete
+[`build_geometry!`](@ref AMAPSim.build_geometry!) turns the validated AMAPSim attributes into concrete
 PlantGeom geometry without changing the botanical MTG hierarchy. Internodes in
-that hierarchy are components of test sites, growth cycles, and axes rather
-than one flat organ chain. The bridge therefore creates a temporary organ-only
-MTG view: successor internodes use `:<`, and the first internode of a lateral
-axis uses `:+` from its bearer internode. PlantGeom performs the placement in
-radians and returns procedural `ExtrudedTubeGeometry` objects, which are copied
-back onto the original internodes.
+that hierarchy are components of phytomeres and axes; optional modular
+containers such as growth cycles may occur between them. They are not one flat
+organ chain. The bridge therefore creates a temporary organ-only MTG view:
+successor internodes use `:<`, and the first internode of a lateral axis uses
+`:+` from its bearer internode. PlantGeom performs the placement in radians and
+returns procedural `ExtrudedTubeGeometry` objects, which are copied back onto
+the original internodes.
 
 ```julia
 topology = build_initial_topology(
@@ -295,7 +309,7 @@ figure, axis, plot = visualize(
 )
 ```
 
-[`visualize`](@ref) rebuilds the AMAPSim geometry by default, then delegates
+[`visualize`](@ref AMAPSim.visualize) rebuilds the AMAPSim geometry by default, then delegates
 the actual rendering to `PlantGeom.plantviz`. Pass
 `reconstruct_geometry=false` when the MTG already contains the geometry that
 should be rendered. Makie and concrete backends remain outside AMAPSim's core

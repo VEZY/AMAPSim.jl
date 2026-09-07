@@ -4,8 +4,8 @@ using SHA
 using TOML
 
 const REPORT_SCHEMA_VERSION = 1
-const BUDGET_SCHEMA_VERSION = 1
-const COMPARISON_SCHEMA_VERSION = 1
+const BUDGET_SCHEMA_VERSION = 2
+const COMPARISON_SCHEMA_VERSION = 2
 
 const REPORT_KEYS = Set([
     "schema_version",
@@ -22,7 +22,8 @@ const BUDGET_KEYS = Set([
     "comparability",
     "benchmarks",
 ])
-const COMPARABILITY_KEYS = Set(["require_clean_sources"])
+const COMPARABILITY_KEYS = Set(["require_clean_sources", "source_transitions"])
+const SOURCE_TRANSITION_KEYS = Set(["baseline_revision", "candidate_revision"])
 const LIMITS = Dict(
     "max_time_ratio" => (metric="time_ns", kind=:ratio),
     "max_memory_ratio" => (metric="memory_bytes", kind=:ratio),
@@ -46,9 +47,15 @@ const COMPARABLE_METADATA = [
     "queue_events",
     "seconds",
     "samples",
+    "coffee_leaf_enabled",
     "manifest_sha256",
 ]
-const DEPENDENCY_SOURCES = ["PlantGeom", "PlantSimEngine"]
+const SOURCE_NAMES = (
+    "AMAPSim",
+    "MultiScaleTreeGraph",
+    "PlantGeom",
+    "PlantSimEngine",
+)
 const BENCHMARK_MEASUREMENTS = Set(["time_ns", "memory_bytes", "allocations"])
 
 _is_schema_version(value, expected) =
@@ -58,6 +65,9 @@ _is_finite_real(value) = value isa Real && !(value isa Bool) && isfinite(value)
 
 _is_sha256(value) =
     value isa AbstractString && occursin(r"^[0-9a-f]{64}$", value)
+
+_is_git_revision(value) =
+    value isa AbstractString && occursin(r"^[0-9a-f]{40}$", value)
 
 function _require_table(value, context::AbstractString)
     value isa AbstractDict || throw(ArgumentError("$context must be a table"))
@@ -75,19 +85,25 @@ function _require_exact_keys(table, expected, context::AbstractString)
     return table
 end
 
-function _sha256_file(path::AbstractString)
-    isfile(path) || throw(ArgumentError("file does not exist: $(abspath(path))"))
-    return bytes2hex(open(SHA.sha256, path))
-end
-
-function _read_toml(path::AbstractString, context::AbstractString)
-    isfile(path) || throw(ArgumentError("$context does not exist: $(abspath(path))"))
+function _parse_toml_snapshot(bytes::Vector{UInt8}, context::AbstractString)
+    sha256 = bytes2hex(SHA.sha256(bytes))
     try
-        return TOML.parsefile(path)
+        return (document=TOML.parse(String(bytes)), sha256=sha256)
     catch error
         message = sprint(showerror, error)
-        throw(ArgumentError("could not parse $context $(abspath(path)): $message"))
+        throw(ArgumentError("could not parse $context: $message"))
     end
+end
+
+function _read_toml_snapshot(path::AbstractString, context::AbstractString)
+    isfile(path) || throw(ArgumentError("$context does not exist: $(abspath(path))"))
+    bytes = try
+        read(path)
+    catch error
+        message = sprint(showerror, error)
+        throw(ArgumentError("could not read $context $(abspath(path)): $message"))
+    end
+    return _parse_toml_snapshot(bytes, "$context $(abspath(path))")
 end
 
 function _validate_report(report, context::AbstractString)
@@ -153,6 +169,35 @@ function _validate_budget(budget)
     comparability["require_clean_sources"] isa Bool || throw(
         ArgumentError("budget.comparability.require_clean_sources must be true or false"),
     )
+    source_transitions = _require_table(
+        comparability["source_transitions"],
+        "budget.comparability.source_transitions",
+    )
+    unknown_sources = sort!(collect(
+        setdiff(Set(String.(keys(source_transitions))), Set(SOURCE_NAMES)),
+    ))
+    isempty(unknown_sources) || throw(
+        ArgumentError(
+            "budget.comparability.source_transitions has unknown sources: " *
+            join(unknown_sources, ", "),
+        ),
+    )
+    for (package, transition) in source_transitions
+        context = "budget.comparability.source_transitions.$package"
+        _require_table(transition, context)
+        _require_exact_keys(transition, SOURCE_TRANSITION_KEYS, context)
+        baseline_revision = transition["baseline_revision"]
+        candidate_revision = transition["candidate_revision"]
+        _is_git_revision(baseline_revision) || throw(
+            ArgumentError("$context.baseline_revision must be a lowercase Git hash"),
+        )
+        _is_git_revision(candidate_revision) || throw(
+            ArgumentError("$context.candidate_revision must be a lowercase Git hash"),
+        )
+        baseline_revision != candidate_revision || throw(
+            ArgumentError("$context must declare two different revisions"),
+        )
+    end
 
     benchmarks = _require_table(budget["benchmarks"], "budget.benchmarks")
     isempty(benchmarks) && throw(ArgumentError("budget.benchmarks must not be empty"))
@@ -187,8 +232,8 @@ function _validate_budget(budget)
     return budget
 end
 
-function _parameter_fingerprints(parameters, context::AbstractString)
-    fingerprints = Dict{String,String}()
+function _parameter_provenance(parameters, context::AbstractString)
+    provenance = Dict{String,Dict{String,Any}}()
     for (name, metadata) in parameters
         _require_table(metadata, "$context.parameters.$name")
         haskey(metadata, "sha256") ||
@@ -199,9 +244,15 @@ function _parameter_fingerprints(parameters, context::AbstractString)
                 "$context.parameters.$name.sha256 must be a lowercase SHA-256 digest",
             ),
         )
-        fingerprints[String(name)] = digest
+        portable_metadata = Dict{String,Any}()
+        for (key, value) in metadata
+            portable_key = String(key)
+            portable_key == "path" && continue
+            portable_metadata[portable_key] = value
+        end
+        provenance[String(name)] = portable_metadata
     end
-    return fingerprints
+    return provenance
 end
 
 function _source_signature(source, context::AbstractString)
@@ -223,14 +274,14 @@ function _source_signature(source, context::AbstractString)
             ArgumentError("$context unavailable state requires an unavailable revision"),
         )
     else
-        occursin(r"^[0-9a-f]{40}$", signature["revision"]) || throw(
+        _is_git_revision(signature["revision"]) || throw(
             ArgumentError("$context revision must be a lowercase 40-character Git hash"),
         )
     end
     return signature
 end
 
-function _require_comparable(baseline, candidate, require_clean_sources::Bool)
+function _require_comparable(baseline, candidate, comparability)
     for key in COMPARABLE_METADATA
         haskey(baseline["metadata"], key) ||
             throw(ArgumentError("baseline.metadata is missing $key"))
@@ -249,11 +300,12 @@ function _require_comparable(baseline, candidate, require_clean_sources::Bool)
     _is_sha256(candidate["metadata"]["manifest_sha256"]) ||
         throw(ArgumentError("candidate.metadata.manifest_sha256 is not a SHA-256 digest"))
 
-    _parameter_fingerprints(baseline["parameters"], "baseline") ==
-    _parameter_fingerprints(candidate["parameters"], "candidate") ||
+    _parameter_provenance(baseline["parameters"], "baseline") ==
+    _parameter_provenance(candidate["parameters"], "candidate") ||
         throw(
             ArgumentError(
-                "reports are not comparable: parameter names or SHA-256 digests differ",
+                "reports are not comparable: parameter names, SHA-256 digests, " *
+                "or effective provenance differ",
             ),
         )
     baseline["workloads"] == candidate["workloads"] ||
@@ -261,25 +313,65 @@ function _require_comparable(baseline, candidate, require_clean_sources::Bool)
     Set(keys(baseline["benchmarks"])) == Set(keys(candidate["benchmarks"])) ||
         throw(ArgumentError("reports are not comparable: benchmark names differ"))
 
-    for package in DEPENDENCY_SOURCES
+    source_transitions = comparability["source_transitions"]
+    transition_evidence = Dict{String,Any}()
+    signatures = Dict{String,Any}()
+    for package in SOURCE_NAMES
         haskey(baseline["sources"], package) ||
             throw(ArgumentError("baseline.sources is missing $package"))
         haskey(candidate["sources"], package) ||
             throw(ArgumentError("candidate.sources is missing $package"))
-        _source_signature(baseline["sources"][package], "baseline.sources.$package") ==
-        _source_signature(candidate["sources"][package], "candidate.sources.$package") ||
-            throw(ArgumentError("reports are not comparable: $package source state differs"))
+        baseline_signature =
+            _source_signature(baseline["sources"][package], "baseline.sources.$package")
+        candidate_signature =
+            _source_signature(candidate["sources"][package], "candidate.sources.$package")
+        signatures[package] = (baseline_signature, candidate_signature)
+
+        if !haskey(source_transitions, package)
+            baseline_signature == candidate_signature || throw(
+                ArgumentError(
+                    "reports are not comparable: undeclared $package source transition",
+                ),
+            )
+            continue
+        end
+
+        transition = source_transitions[package]
+        baseline_signature["version"] == candidate_signature["version"] || throw(
+            ArgumentError(
+                "reports are not comparable: declared $package source transition " *
+                "changes package version",
+            ),
+        )
+        transition_sources_are_clean =
+            baseline_signature["state"] == "clean" &&
+            candidate_signature["state"] == "clean"
+        transition_sources_are_clean || throw(
+            ArgumentError(
+                "reports are not comparable: declared $package source transition " *
+                "requires clean baseline and candidate sources",
+            ),
+        )
+        baseline_signature["revision"] == transition["baseline_revision"] || throw(
+            ArgumentError(
+                "baseline.sources.$package.revision does not match the reviewed transition",
+            ),
+        )
+        candidate_signature["revision"] == transition["candidate_revision"] || throw(
+            ArgumentError(
+                "candidate.sources.$package.revision does not match the reviewed transition",
+            ),
+        )
+        transition_evidence[package] = Dict(
+            "baseline" => baseline_signature,
+            "candidate" => candidate_signature,
+        )
     end
 
-    if require_clean_sources
-        for (label, report) in (("baseline", baseline), ("candidate", candidate))
-            for package in ("AMAPSim", DEPENDENCY_SOURCES...)
-                haskey(report["sources"], package) ||
-                    throw(ArgumentError("$label.sources is missing $package"))
-                signature = _source_signature(
-                    report["sources"][package],
-                    "$label.sources.$package",
-                )
+    if comparability["require_clean_sources"]
+        for (label, signature_index) in (("baseline", 1), ("candidate", 2))
+            for package in SOURCE_NAMES
+                signature = signatures[package][signature_index]
                 signature["state"] == "clean" || throw(
                     ArgumentError(
                         "$label.sources.$package must be clean, got $(repr(signature["state"]))",
@@ -288,7 +380,7 @@ function _require_comparable(baseline, candidate, require_clean_sources::Bool)
             end
         end
     end
-    return nothing
+    return transition_evidence
 end
 
 function _limit_result(limit_name, limit, baseline_measurements, candidate_measurements)
@@ -310,7 +402,23 @@ function _limit_result(limit_name, limit, baseline_measurements, candidate_measu
     return result
 end
 
-function compare_reports(baseline, candidate, budget; baseline_sha256, candidate_sha256)
+"""
+    compare_reports(baseline, candidate, budget; baseline_sha256,
+                    candidate_sha256, budget_sha256)
+
+Internal helper for already parsed documents and trusted SHA-256 metadata. It
+does not bind those digests to the supplied dictionaries. Use
+`compare_report_files` or `main` when producing comparison evidence from files;
+those entry points hash and parse one in-memory snapshot of each input.
+"""
+function compare_reports(
+    baseline,
+    candidate,
+    budget;
+    baseline_sha256,
+    candidate_sha256,
+    budget_sha256,
+)
     _validate_report(baseline, "baseline")
     _validate_report(candidate, "candidate")
     _validate_budget(budget)
@@ -319,10 +427,14 @@ function compare_reports(baseline, candidate, budget; baseline_sha256, candidate
             "baseline report SHA-256 does not match the reviewed budget: $baseline_sha256",
         ),
     )
-    _require_comparable(
+    _is_sha256(candidate_sha256) ||
+        throw(ArgumentError("candidate report SHA-256 is not a lowercase digest"))
+    _is_sha256(budget_sha256) ||
+        throw(ArgumentError("budget SHA-256 is not a lowercase digest"))
+    source_transitions = _require_comparable(
         baseline,
         candidate,
-        budget["comparability"]["require_clean_sources"],
+        budget["comparability"],
     )
 
     benchmark_results = Dict{String,Any}()
@@ -355,27 +467,35 @@ function compare_reports(baseline, candidate, budget; baseline_sha256, candidate
         "review_reference" => budget["review_reference"],
         "baseline_report_sha256" => baseline_sha256,
         "candidate_report_sha256" => candidate_sha256,
+        "budget_sha256" => budget_sha256,
         "require_clean_sources" => budget["comparability"]["require_clean_sources"],
+        "source_transitions" => source_transitions,
         "benchmarks" => benchmark_results,
     )
 end
 
+"""
+    compare_report_files(baseline_path, candidate_path, budget_path)
+
+Read each input file once, then compute its SHA-256 and parse its TOML from that
+same byte snapshot. This is the file-backed comparison entry point for durable
+evidence.
+"""
 function compare_report_files(
     baseline_path::AbstractString,
     candidate_path::AbstractString,
     budget_path::AbstractString,
 )
-    baseline_sha256 = _sha256_file(baseline_path)
-    candidate_sha256 = _sha256_file(candidate_path)
-    baseline = _read_toml(baseline_path, "baseline report")
-    candidate = _read_toml(candidate_path, "candidate report")
-    budget = _read_toml(budget_path, "budget")
+    baseline = _read_toml_snapshot(baseline_path, "baseline report")
+    candidate = _read_toml_snapshot(candidate_path, "candidate report")
+    budget = _read_toml_snapshot(budget_path, "budget")
     return compare_reports(
-        baseline,
-        candidate,
-        budget;
-        baseline_sha256,
-        candidate_sha256,
+        baseline.document,
+        candidate.document,
+        budget.document;
+        baseline_sha256=baseline.sha256,
+        candidate_sha256=candidate.sha256,
+        budget_sha256=budget.sha256,
     )
 end
 

@@ -1,11 +1,25 @@
 # AMAPSim benchmarks
 
 This workspace measures performance without adding BenchmarkTools to the
-AMAPSim package. Run it through a Kaimon session connected to `benchmark/`.
-The suite always covers the event queue and minimal topology construction.
-Pass one or more version-2 `.fpa` paths to add parameter parsing, model
-construction, architecture execution, geometry reconstruction, and output
-materialization for realistic cases:
+AMAPSim package. Provision its exact local dependency graph once from the
+package root, then run it through a Kaimon session connected to `benchmark/`:
+
+```sh
+julia --project=. dev/setup.jl --core-only --benchmark
+```
+
+The repository declares `benchmark/` as a Julia workspace project, so it uses
+the root workspace manifest. Its `[sources]` paths are therefore relative to
+the package root rather than to `benchmark/Project.toml`. Re-run the setup
+command after changing sibling checkouts; starting the benchmark project
+without provisioning can otherwise reuse a stale ancestor manifest.
+
+The suite always covers the event queue, minimal topology construction, native
+two-plant scene compilation/execution, and compilation/execution of a
+deterministic synthetic scene that emits two branches. Pass one or more
+version-2 `.fpa` paths to add parameter parsing, model construction,
+architecture execution, geometry reconstruction, and output materialization
+for realistic cases:
 
 ```julia
 include("benchmarks.jl")
@@ -14,6 +28,33 @@ AMAPSimBenchmarks.main([
     "/path/to/merisier.fpa",
 ])
 ```
+
+The Task 13 coffee-Leaf cases are deliberately opt-in so their horizon-3
+fixtures do not expand the ordinary benchmark smoke. In the Kaimon-controlled
+`benchmark/` session, enable them before reading the configuration:
+
+```julia
+ENV["AMAPSIM_BENCHMARK_COFFEE_LEAF"] = "true"
+include("benchmarks.jl")
+AMAPSimBenchmarks.main()
+```
+
+This adds four named workloads:
+
+- `coffee_leaf/topology_growth` grows the deterministic horizon-3 topology while
+  the declared foliar program emits native Leaves through ordinary development;
+- `coffee_leaf/finalization` applies deterministic coffee traits, dimensions,
+  lifecycle state, and secondary growth to those existing Leaves;
+- `coffee_leaf/geometry_construction` reconstructs the complete coffee geometry
+  with native Leaves as geometry owners; and
+- `coffee_leaf/lifecycle_continuation` advances a fresh horizon-1 simulation to
+  horizon 3 through the ordinary PlantSimEngine lifecycle.
+
+The flag is `false` by default, including in the reusable CI smoke. The coffee
+report records its horizon, seed, validated raw/effective organ-symbol mapping,
+program-axis counts, native-Leaf/PSE identity, geometry-owner counts, lifecycle
+deltas, and binding state so a faster but different workload cannot pass as a
+performance improvement.
 
 The following environment variables control the run:
 
@@ -24,6 +65,7 @@ The following environment variables control the run:
 | `AMAPSIM_BENCHMARK_QUEUE_EVENTS` | `1000` | Events scheduled and drained in the queue case |
 | `AMAPSIM_BENCHMARK_SECONDS` | `1.0` | Maximum sampling time per benchmark |
 | `AMAPSIM_BENCHMARK_SAMPLES` | `3` | Maximum samples per benchmark |
+| `AMAPSIM_BENCHMARK_COFFEE_LEAF` | `false` | Enable the four deterministic Task 13 coffee-Leaf workloads |
 | `AMAPSIM_BENCHMARK_OUTPUT` | unset | Optional TOML destination; otherwise print to standard output |
 
 The schema-1 TOML report records Julia, platform, thread, package,
@@ -33,22 +75,44 @@ counts, and deterministic node and processed-event counts for each applicable
 workload. It is a machine-specific baseline, not a scientific regression
 fixture.
 
+The `native_scene/compile_*` cases isolate native definition lowering to
+PlantSimEngine. Their `native_scene/run_*` counterparts construct a fresh
+compiled model during benchmark setup, then measure only execution. The
+branching case uses the repository's hashed immediate-branching fixture and
+records the resulting axes, objects, and processed events so a faster but
+botanically different workload cannot be mistaken for a performance gain.
+
+## Continuous-integration smoke evidence
+
+`ReusableBenchmarkTest.yml` provisions the benchmark graph, records the full
+resolved environment, runs the deterministic event-queue, minimal-topology,
+and native-scene cases, validates the report schema and provenance, and
+archives both files. This proves that the benchmark harness is runnable from a
+clean checkout. The smoke report is neither an approved baseline nor a
+performance gate: CI applies no timing, allocation, or memory threshold.
+
 ## Compare a candidate with a reviewed budget
 
 `compare_reports.jl` compares two schema-1 reports only after proving that the
-machine, sampling configuration, dependency manifest and source revisions,
-parameter hashes, deterministic workloads, and benchmark names are
-comparable. It never supplies a default tolerance. A budget must pin the exact
-baseline report hash, cite its review, state whether clean source trees are
-required, and name every enforced limit:
+machine, sampling configuration, dependency manifest, parameter hashes,
+deterministic workloads, and benchmark names are comparable. Source signatures
+must also be identical unless the schema-2 budget declares the exact baseline
+and candidate revisions. It never supplies a default tolerance. A budget must
+pin the exact baseline report hash, cite its review, state whether clean source
+trees are required, declare every source transition, and name every enforced
+limit:
 
 ```toml
-schema_version = 1
+schema_version = 2
 baseline_report_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 review_reference = "performance-budget-review-1"
 
 [comparability]
 require_clean_sources = true
+
+[comparability.source_transitions.PlantSimEngine]
+baseline_revision = "1111111111111111111111111111111111111111"
+candidate_revision = "2222222222222222222222222222222222222222"
 
 [benchmarks."single_plant/Merisier"]
 max_time_ratio = 1.10
@@ -57,10 +121,15 @@ max_allocations_ratio = 1.05
 ```
 
 The values above illustrate the schema only; they are not approved AMAPSim
-thresholds. Absolute `max_time_ns`, `max_memory_bytes`, and `max_allocations`
-limits are also supported. Unknown keys, a changed baseline hash, dirty source
-trees when cleanliness is required, or any provenance or workload mismatch
-are hard errors rather than failed performance checks.
+thresholds. Use `source_transitions = {}` under `[comparability]` when all four
+source signatures are identical. A transition may name `AMAPSim`,
+`MultiScaleTreeGraph`, `PlantGeom`, or `PlantSimEngine`. It changes only the Git
+revision: package version, source state, and manifest hash must remain equal,
+and both declared revisions must come from clean trees. Absolute
+`max_time_ns`, `max_memory_bytes`, and `max_allocations` limits are also
+supported. Unknown keys, a changed baseline hash, an undeclared or incorrectly
+pinned transition, dirty transition endpoints, or any provenance or workload
+mismatch are hard errors rather than failed performance checks.
 
 Run the comparison in the Kaimon-controlled benchmark session:
 
@@ -74,11 +143,42 @@ AMAPSimBenchmarkComparison.main([
 ])
 ```
 
+Only `main` and `compare_report_files` produce file-backed comparison evidence.
+They read each input once, then hash and parse that same in-memory byte
+snapshot. The lower-level `compare_reports` helper is internal: it trusts the
+three supplied SHA-256 values and therefore must not be used to claim that a
+dictionary came from particular file bytes.
+
 The return code is `0` only when every declared limit passes and `1` when the
-reports are comparable but at least one limit fails. Setting
-`require_clean_sources = false` is available for explicitly reviewed local
-diagnostics, but such a result is not release evidence.
+reports are comparable but at least one limit fails. The schema-2 comparison
+records the exact budget SHA-256 and the normalized baseline and candidate
+signatures for every declared transition. A normalized signature contains only
+`version`, `revision`, and `state`; checkout-local paths remain in the input
+reports and are deliberately excluded from transition evidence. Setting the
+`require_clean_sources` option to `false` is available for explicitly reviewed
+local diagnostics with otherwise identical source signatures. It does not
+authorize clean-to-dirty changes or dirty transition endpoints, and such a
+result is not release evidence.
 
 Do not approve a threshold until repeated baselines justify it, and never
 optimize by changing event ordering, random draws, topology, or retained
 outputs.
+
+## Accepted Task 13 v3 diagnostic boundary
+
+The Task 13 review accepts candidate v3 based on the comparable local A/v3
+measurements. Relative to candidate A, geometry construction used 653 more
+allocations (`+0.034%`) and `3.67%` more allocated bytes, while finalization's
+median runtime was `6.27%` higher. These bounded microbenchmark differences are
+accepted compromises.
+
+Across the complete pipeline, v3 was approximately `18.15%` faster, performed
+1,029,759 fewer allocations (about 1.03 million), and allocated `0.12%` more
+bytes than A. This complete-pipeline signal takes precedence over forcing
+microbenchmark parity. No production change is required solely to remove the
+accepted microbenchmark differences.
+
+These figures are directional single-machine diagnostics, not replicated
+statistical estimates or causal evidence. They are not general regression
+thresholds. Reopen Task 13 performance only if evidence reveals a leak or a
+material complete-pipeline regression.

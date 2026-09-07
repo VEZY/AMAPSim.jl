@@ -139,12 +139,77 @@ struct LateralProductionZone{T<:ParameterGroup}
     branching::T
 end
 
-"""One named lateral-production definition and its two production zones."""
+function _normalized_organ_symbol(value)
+    value isa Union{Symbol,AbstractString} || throw(ArgumentError(
+        "organ_symbol must be a Symbol or string",
+    ))
+    spelling = strip(String(value))
+    isempty(spelling) && throw(ArgumentError("organ_symbol cannot be empty"))
+    return Symbol(spelling)
+end
+
+"""
+One named lateral-production definition and its two production zones.
+
+`organ_symbol` declares only the botanical identity of the product realized by
+the child developmental program. Existing and legacy programs default to
+`:Internode`; the declaration does not select geometry, lifecycle, physiology,
+arrangement, or multiplicity.
+"""
 struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
     name::String
     global_parameters::G
     branching_models::NTuple{4,BranchingModelKind}
     zones::Z
+    organ_symbol::Symbol
+
+    function LateralProductionParameters{G,Z}(
+        name::String,
+        global_parameters::G,
+        branching_models::NTuple{4,BranchingModelKind},
+        zones::Z,
+        organ_symbol::Symbol=:Internode,
+    ) where {G<:ParameterGroup,Z<:Tuple}
+        return new{G,Z}(
+            name,
+            global_parameters,
+            branching_models,
+            zones,
+            _normalized_organ_symbol(organ_symbol),
+        )
+    end
+end
+
+function LateralProductionParameters(
+    name::AbstractString,
+    global_parameters::G,
+    branching_models::NTuple{4,BranchingModelKind},
+    zones::Z;
+    organ_symbol=:Internode,
+) where {G<:ParameterGroup,Z<:Tuple}
+    return LateralProductionParameters{G,Z}(
+        String(name),
+        global_parameters,
+        branching_models,
+        zones,
+        _normalized_organ_symbol(organ_symbol),
+    )
+end
+
+function LateralProductionParameters(
+    name::AbstractString,
+    global_parameters::G,
+    branching_models::NTuple{4,BranchingModelKind},
+    zones::Z,
+    organ_symbol,
+) where {G<:ParameterGroup,Z<:Tuple}
+    return LateralProductionParameters(
+        name,
+        global_parameters,
+        branching_models,
+        zones;
+        organ_symbol,
+    )
 end
 
 """Source identity and content digest for a parameter set."""

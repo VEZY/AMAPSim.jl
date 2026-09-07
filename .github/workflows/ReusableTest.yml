@@ -48,7 +48,23 @@ jobs:
       - name: Provision pinned development dependencies
         run: julia --project=. dev/setup.jl --clone-missing --core-only
       - uses: julia-actions/julia-buildpkg@v1
+      - name: Snapshot immutable package fixtures
+        run: julia --project=test test/fixture_integrity.jl snapshot "${{ runner.temp }}/amapsim-fixture-snapshot.toml"
+      - name: Record resolved core environment
+        run: julia --project=. dev/record_environment.jl "${{ runner.temp }}/amapsim-environment.txt"
       - uses: julia-actions/julia-runtest@v1
+      - name: Verify package tests did not rewrite fixtures
+        if: ${{ always() }}
+        run: julia --project=test test/fixture_integrity.jl verify "${{ runner.temp }}/amapsim-fixture-snapshot.toml"
+      - name: Archive core environment and fixture evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-evidence-julia-${{ inputs.version }}-${{ inputs.os }}-${{ inputs.arch }}
+          path: |
+            ${{ runner.temp }}/amapsim-environment.txt
+            ${{ runner.temp }}/amapsim-fixture-snapshot.toml
+          if-no-files-found: error
       - uses: julia-actions/julia-processcoverage@v1
         if: ${{ inputs.run_codecov }}
       - uses: codecov/codecov-action@v4

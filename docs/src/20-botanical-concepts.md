@@ -1,113 +1,116 @@
-# [Botanical concepts](@id botanical-concepts)
+# [Reading a plant: the botanical building blocks](@id botanical-concepts)
 
-AMAPSim represents plant architecture as the history of growing buds. Each bud
-has a vigor state, traditionally called physiological age, that selects the
-parameter surfaces used for apical growth, branching, aging, mortality, and
-geometry. Physiological age is therefore a model state, not elapsed time and
-not the chronological age of the whole plant.
+Plant architecture is not only the final silhouette of a plant. It describes
+**what the plant is made of, how those parts are connected, and how that
+organization changes during development**. This dynamic, multiscale view is
+the foundation of architectural botany and of AMAPSim.
 
-## Physiological age and vigor
+This page starts at the smallest visible shoot units. The next pages move from
+these units to [growth and branching](@ref growth-and-branching), then to the
+[whole-plant architectural programme](@ref architecture-and-ontogeny). The
+final page in the sequence explains [how AMAPSim represents each concept](@ref
+botany-in-amapsim).
 
-The legacy parameter files present physiological ages with one-based labels.
-AMAPSim normalizes parameter coordinates and internal reference ages to
-zero-based values, while MTG attributes intended for botanical inspection keep
-the legacy-facing physiological-age label. Conversion is explicit at the
-boundary; model equations do not mix both conventions silently.
+## A stem is a succession of nodes and internodes
 
-[`VigorState`](@ref) stores the current reference age, the candidate age for a
-later growth unit, and the remaining residence stock. A transition can retain
-the current age or move toward an older reference axis. The model does not
-allow spontaneous rejuvenation. Reiteration is recorded separately, because a
-reiterated axis can repeat an architectural organization without changing the
-meaning of its vigor state.
+![A stem segment labelled with its apical meristem, terminal bud, nodes, internodes, leaves, and axillary buds.](assets/botanical-building-blocks.svg)
 
-## Botanical hierarchy
+*Figure 1. The elementary shoot building blocks. Original vector artwork
+generated for this manual.*
 
-The MTG keeps the following levels explicit:
+A **node** is the short region of a stem where one or more leaves are attached.
+An axillary meristem or bud is normally associated with each leaf axil. A
+botanical node is therefore a region carrying organs, not merely a mathematical
+point.
 
-```text
-Scene / Plant / Axis / AnnualShoot / GrowthUnit / GrowthCycle / Zone / TestSite
-                                                                    / Internode
-                                                                    / Bud
-```
+An **internode** is the portion of stem between two successive nodes. Its
+length and orientation contribute directly to the visible geometry of an axis.
+Short internodes make leaves or branches appear clustered; long internodes
+spread them apart.
 
-- An **axis** is one continuous botanical axis with one active or terminated
-  apical bud.
-- An **annual shoot** is the current container for growth units. The name is
-  inherited from the reference hierarchy and does not by itself assign a
-  calendar year.
-- A **growth unit** is a flush produced during one growth episode.
-- A **growth cycle** is one preformed, or preformed-plus-neoformed, component
-  of a growth unit.
-- A **zone** distinguishes preformed and neoformed tests.
-- A **test site** records every developmental test, including tests that do not
-  realize an internode.
-- An **internode** is the realized geometric organ for a successful test.
-- A **bud** is the stable scheduled process target and is reparented as its
-  axis grows.
+A **metamer**, often called a **phytomer**, is the repeated shoot unit built
+around a node: an internode, its node, one or more leaves, and their axillary
+meristems. Exact boundary conventions differ between authors—for example,
+whether the internode is assigned below or above its node—so a data model must
+state its convention explicitly. The biological idea is stable: shoot axes are
+constructed by repeating homologous units.
 
-Keeping unrealized test sites is important: mortality, branching, and geometry
-may count test positions rather than only visible internodes.
+!!! warning "A node has two meanings in this manual"
+    In botany, a *node* is the stem region where leaves and axillary buds are
+    inserted. In a graph or Julia API, a *node* is a data record representing
+    any entity: a plant, axis, growth unit, internode, or bud. When the meaning
+    could be ambiguous, this manual says **botanical node** or **MTG node**.
 
-When parameters initialize a plant, AMAPSim also retains the historical
-truncated-node length and diameter on one internal internode marked
-`RuntimeScaffold=true`. This node supports process initialization and preserves
-parameter provenance, but it is not a developed internode: the legacy seed
-contains a branch and bud, and its first `E` element appears only after the
-first successful developmental test. Geometry reconstruction, coordinate
-tables, geometry manifests, and the OPF geometry requirement therefore omit
-the runtime scaffold. The parameter-free teaching constructor instead creates
-an ordinary geometric seed internode.
+## Meristems make organs; buds package meristems
 
-## Apical development
+A **meristem** is a population of dividing, incompletely differentiated cells.
+At a shoot apex, the apical meristem initiates successive organs and stem
+tissues. An **axillary meristem** forms in a leaf axil and may remain dormant or
+develop into a lateral axis.
 
-At the start of a growth unit, AMAPSim selects the number of cycles, the
-preformed test counts, and whether a neoformed zone is possible. Each due
-apical event then advances one test outcome. A test may realize an internode,
-remain unrealized, end its cycle without creating a site in the source-defined
-neoformed entry case, or kill the bud through the survival law.
+A **bud** is the meristem together with its young, often preformed organs and
+protective tissues. The distinction matters in a simulation: a meristem is a
+biological tissue, whereas a bud is a practical architectural entity whose
+future can be scheduled—grow, branch, remain dormant, flower, or die.
 
-Growth-unit completion advances vigor and checks the configured growth-unit
-and maximum-physiological-age limits. A dead or normally ended axis no longer
-schedules apical growth; it enters the natural-pruning process on the same
-private event queue.
+- The **terminal** or **apical bud** occupies the end of a shoot and normally
+  continues its extension.
+- An **axillary** or **lateral bud** occurs beside a leaf and is a potential
+  branch origin.
+- A **latent bud** remains externally inactive, sometimes for years, but may
+  reactivate after a change in resources or damage.
 
-## Lateral production
+AMAPSim adopts the bud as its active developmental unit: plant architecture
+emerges from the changing state and activity of many virtual buds. This is a
+model abstraction, not a claim that all meristem biology is represented.
 
-Lateral productions are parameterized independently and can activate several
-source modes:
+## From metamers to axes
 
-- **immediate** branches are tested as bearer internodes are realized;
-- **delayed** branches are scanned over a completed growth unit;
-- **cycle-delayed** branches are scanned at internal cycle boundaries;
-- **traumatic** branches are evaluated after bearer death;
-- **reiterative** behavior is represented through the child physiological age,
-  nature, order, and persisted reiteration order.
+An **axis** is a succession of shoot units produced by the same apical meristem,
+or by a succession of meristems that collectively continues the same apparent
+axis in sympodial growth. A trunk, branch, twig, stolon, or rhizome can each be
+an axis. “Axis” describes botanical continuity and role; “stem” often refers
+more narrowly to the material organ.
 
-Markov modes retain only the current categorical state. Semi-Markov modes also
-retain a residence stock. Branch occurrence, the number of axillary positions,
-child vigor, and initial rhythm are separate draws, which is why AMAPSim keeps
-an explicit RNG and draw order per plant.
+Repeated metamers are grouped into larger observable units:
 
-## Natural pruning
+| Entity | Botanical meaning | How to recognize it |
+| --- | --- | --- |
+| Metamer / phytomer | One repeated node–internode–leaf–bud unit | Repetition of homologous insertion sites |
+| Growth unit | The portion of an axis elongated during one uninterrupted growth flush | A rest mark, bud-scale scar, abrupt change in internode length, or other growth boundary |
+| Annual shoot | All growth units produced by an axis during one year | Calendar boundary plus morphological markers; it may contain one or several growth units |
+| Axis | The ordered succession produced along one botanical line of growth | Continuous or relayed extension with a defined direction and function |
+| Branched system | A bearer axis together with its lateral axes | Topological attachment plus branching order |
+| Whole plant | The integrated hierarchy of axes and organs | The architecture observed through ontogeny, not one isolated snapshot |
 
-After death or normal completion, the first realized growth unit's reference
-age selects the pruning lags and coefficient. Total pruning removes the whole
-axis after the applicable lag. Progressive pruning visits the axis at unit
-clock intervals: the coefficient's fractional part is the probability of
-switching to total pruning; otherwise the terminal growth unit and every branch
-borne within it are removed. Once no realized growth unit remains, the whole
-axis is removed without another random draw.
+An annual shoot and a growth unit are not synonyms. In a temperate species
+with one flush per year they may coincide. In a polycyclic species, one annual
+shoot contains several growth units. In continuously growing plants, a yearly
+boundary may be convenient for measurement without corresponding to a visible
+growth-unit boundary.
 
-Pruning removes the PlantSimEngine runtime objects, queued descendant events,
-bud states, and MTG subtree together. These events use AMAPSim's legacy virtual
-developmental coordinate; that coordinate is not a calendar, thermal-time,
-physiological-age, or calibrated phenological unit.
+## Architecture is multiscale
 
-## Topology and geometry remain separate
+The same plant can be described at several useful scales. A botanist may ask
+which bud produced a branch, how metamers are distributed within a growth
+unit, how growth units form an axis, or how axis categories build the crown.
+None of these scales replaces the others.
 
-Botanical development first creates and annotates the MTG. PlantGeom then
-reconstructs procedural internode geometry from length, diameter, phyllotaxy,
-insertion, and supported sympodial attributes. This separation lets structural
-simulation, validation, and MTG output remain available without Makie or a mesh
-backend.
+This is why AMAPSim stores a hierarchy instead of a flat list of cylinders.
+At one scale, an internode has a length and diameter. At another, it belongs to
+a growth unit of a particular physiological age. At a larger scale, that
+growth unit belongs to an axis with a branching order and architectural role.
+
+!!! tip "Read structure before shape"
+    Two plants can have similar silhouettes but different topologies, for
+    example after pruning or convergent crown development. Conversely, the same
+    topology can produce different shapes when internode lengths, insertion
+    angles, or bending change. Architectural analysis therefore separates
+    **topology**—what is connected to what—from **geometry**—where those parts
+    are and what dimensions they have.
+
+## Continue the botanical path
+
+Now that the repeated entities are named, continue with [How plants extend and
+branch](@ref growth-and-branching). It explains how meristems turn these units
+into rhythmic growth, lateral axes, and sympodial or monopodial systems.

@@ -12,26 +12,27 @@ private reference, and records the comparison contract and provenance.
 The first twelve bundles are deliberately small authored version-2 cases:
 
 - `synthetic_unbranched_stage1` pins two apical events and a complete
-  17-row scene topology without lateral production;
+  16-row scene topology without lateral production;
 - `synthetic_immediate_stage1` forces one two-axis immediate whorl in its
-  single parent event and pins the complete 21-row scene topology;
+  single parent event and pins the complete 20-row scene topology;
 - `synthetic_delayed_stage1` forbids immediate branching, then forces two
-  delayed axes at parent growth-unit completion and pins the complete 23-row
+  delayed axes at parent growth-unit completion and pins the complete 22-row
   scene topology;
 - `synthetic_cycle_delayed_stage1` forces one axis at an internal cycle
-  boundary in a three-event parent trace and pins the complete 25-row scene
+  boundary in a three-event parent trace and pins the complete 24-row scene
   topology;
 - `synthetic_traumatic_stage1` forces one axis during a fatal parent event
-  and pins the complete 18-row scene topology;
+  and pins the complete 17-row scene topology;
 - `synthetic_dormancy_stage3` pins a two-unit initial growth-unit dormancy,
-  wake-up, two apical events, and the resulting 17-row scene topology;
+  wake-up, two apical events, and the resulting 16-row scene topology;
 - `synthetic_immediate_semimarkov_stage1` selects the immediate semi-Markov
-  law, forces one two-axis whorl, and pins the complete 21-row scene topology;
+  law, forces one two-axis whorl, and pins the complete 20-row scene topology;
 - `synthetic_progressive_pruning_stage5` pins two growth-unit completions,
   two terminal growth-unit removals, total axis removal, and the final
   two-row scene/plant topology;
-- `synthetic_failed_test_stage1` pins one unrealized test site with no
-  corresponding internode and the bud retained on that site;
+- `synthetic_failed_test_stage1` pins one unrealized private developmental
+  test without a public phytomere or internode; the bud remains on the scaffold
+  zone;
 - `synthetic_death_total_pruning_stage1` pins deterministic apical mortality,
   a same-time total-pruning event, and complete removal of the dead axis;
 - `synthetic_independent_two_plant_stage1` pins a complete two-plant shared
@@ -44,9 +45,11 @@ The first twelve bundles are deliberately small authored version-2 cases:
   before the coordinator selects the next event.
 
 Each bundle also checks structural counts and per-plant floating-point length
-with an explicit tolerance. Normalization version 2 represents `missing` and
-`nothing` explicitly so heterogeneous dormancy and pruning event rows can be
-pinned without conflating absence with zero. These are algorithmic
+of developed internodes only, explicitly excluding the parameter-derived runtime
+scaffold, with an unchanged explicit tolerance. Normalization version 3 retains the explicit `missing` and `nothing`
+representation and records canonical MTG v0.3 identities: realized units are
+`Phytomer` nodes, failed attempts remain private, and the compatibility
+`test_site_id` field is empty for canonical apical events. These are algorithmic
 regressions, not biological validation or evidence of legacy-executable
 parity. Every parameter file is a standalone copy so its bundle remains
 self-contained; the hash in `fixture.toml` owns that copy independently of
@@ -64,3 +67,16 @@ read them. To add or change a fixture:
 Never update an expected file merely to make a failure pass. A changed
 expectation needs an explained scientific or implementation reason and a new
 review of every affected hash.
+
+Run the standalone ledger check without loading AMAPSim:
+
+```sh
+julia --project=test test/fixture_integrity.jl check
+```
+
+The reusable core workflow writes a complete SHA-256 snapshot before
+`Pkg.test()`, verifies the same snapshot afterward, and uploads it together
+with the resolved manifest status as a CI artifact for each Julia-version job.
+The snapshot must live outside
+`test/fixtures/`; the verifier refuses to publish generated evidence inside
+the immutable fixture tree.

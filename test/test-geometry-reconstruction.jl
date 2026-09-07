@@ -1,6 +1,7 @@
 @testitem "PlantGeom reconstruction preserves AMAPSim topology and placement" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantGeom
@@ -57,7 +58,786 @@
     ) === nothing
 end
 
+@testitem "Borne branches deviate the next bearer internode after pruning" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using LinearAlgebra: I, norm
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using StableRNGs: StableRNG
+
+    function owning_axis(node)
+        current = parent(node)
+        while current !== nothing && symbol(current) != :Axis
+            current = parent(current)
+        end
+        return current
+    end
+
+    function segment(node)
+        geometry = node[:geometry]
+        base = collect(geometry.transformation(first(geometry.path)))
+        tip = collect(geometry.transformation(last(geometry.path)))
+        return (; base, tip, direction=(tip - base) / norm(tip - base))
+    end
+
+    function primary_axis(root)
+        return only(filter(traverse(root, identity)) do node
+            symbol(node) == :Axis || return false
+            bearer_id = get(node_attributes(node), :BearerAxisID, nothing)
+            return bearer_id === nothing || ismissing(bearer_id)
+        end)
+    end
+
+    function main_internodes(root, axis)
+        return sort!(filter(traverse(root, identity)) do node
+            symbol(node) == :Internode || return false
+            owning_axis(node) === axis || return false
+            get(node_attributes(node), :RuntimeScaffold, false) !== true
+        end; by=node -> begin
+            rank = get(
+                node_attributes(parent(node)),
+                :AxisInternodeIndex,
+                nothing,
+            )
+            rank isa Integer ? Int(rank) : 0
+        end)
+    end
+
+    function fixture(
+        deviation_degrees;
+        axillary_count=1.0,
+        insertion_type=1.0,
+        insertion_angle_variation_ratio=1.0,
+        insertion_angle_variation_zone=1.0,
+        insertion_angle_variation_lag=0.0,
+        geometric_randomness_ratio=0.0,
+        lp1_probability=1.0,
+        lp1_phase_angle=0.0,
+        lp1_phyllotaxy_angle=0.0,
+        second_lateral=nothing,
+        bearer_order=0,
+    )
+        parameters = BotanicalArchitectureFixtures.parameters(
+            preformed_count=2.0,
+            maximum_growth_units=1.0,
+            topology_counting_unit=0.0,
+            lateral_nature=0.0,
+            axillary_count=axillary_count,
+            axillary_probability=lp1_probability,
+            production_end=0.0,
+            branching_direction=1.0,
+            maximum_branching_order=Float64(max(1, bearer_order + 1)),
+            initial_organ_length=1.0,
+            initial_organ_insertion_angle=60.0,
+            insertion_type=insertion_type,
+            insertion_angle_variation_ratio=
+                insertion_angle_variation_ratio,
+            insertion_angle_variation_zone=insertion_angle_variation_zone,
+            insertion_angle_variation_lag=insertion_angle_variation_lag,
+            geometric_randomness_ratio=geometric_randomness_ratio,
+            axillary_phase_angle=lp1_phase_angle,
+            phyllotaxy_angle=lp1_phyllotaxy_angle,
+            bearing_axis_deviation_angle=deviation_degrees,
+        )
+        if second_lateral !== nothing
+            second_parameters = BotanicalArchitectureFixtures.parameters(
+                lateral_nature=0.0,
+                axillary_count=axillary_count,
+                axillary_probability=second_lateral.probability,
+                production_end=0.0,
+                branching_direction=1.0,
+                axillary_phase_angle=second_lateral.phase_angle,
+                phyllotaxy_angle=second_lateral.phyllotaxy_angle,
+            )
+            push!(
+                parameters.lateral_productions,
+                only(second_parameters.lateral_productions),
+            )
+        end
+        topology = build_initial_topology(parameters)
+        topology.axis[:Order] = bearer_order
+        model = build_model(
+            topology;
+            development_increment=1.0,
+            parameters,
+            seed=75,
+        )
+        plant = only(model_objects(model; scale=:Plant))
+        run!(model; outputs=:none)
+        parent_trace = filter(
+            row -> row.bud_id == UInt64(node_id(topology.bud)),
+            plant.status.event_trace,
+        )
+        @test length(parent_trace) == 2
+        @test parent_trace[2].floating_cancelled_event_count == Int(axillary_count)
+        removed_axis_ids = Set(parent_trace[2].floating_branch_axis_ids)
+        @test length(removed_axis_ids) == Int(axillary_count)
+
+        nodes = traverse(topology.scene, identity)
+        @test all(node -> node_id(node) ∉ removed_axis_ids, nodes)
+        surviving_branches = filter(nodes) do node
+            symbol(node) == :Axis || return false
+            get(node_attributes(node), :BearerAxisID, nothing) ==
+                node_id(topology.axis)
+        end
+        @test length(surviving_branches) == Int(axillary_count)
+        @test all(
+            axis -> axis[:BearerAxisInternodeIndex] == 2,
+            surviving_branches,
+        )
+
+        internodes = main_internodes(topology.scene, topology.axis)
+        @test length(internodes) == 2
+        @test all(surviving_branches) do axis
+            axis[:BearerInternodeID] == node_id(last(internodes))
+        end
+        return (;
+            topology,
+            parameters,
+            internodes,
+            removed_axis_ids,
+            surviving_branches,
+        )
+    end
+
+    zero = fixture(0.0)
+    @test isempty(AMAPSim._bearer_deviation_records(first(zero.internodes)))
+    build_geometry!(zero.topology; parameters=zero.parameters, rng=StableRNG(1741))
+    zero_segments = segment.(zero.internodes)
+
+    single = fixture(30.0)
+    single_records = AMAPSim._bearer_deviation_records(first(single.internodes))
+    @test length(single_records) == 1
+    single_record = only(single_records)
+    @test single_record.whorl_slot == 1
+    @test single_record.whorl_size == 1
+    @test single_record.lateral_production_index == 1
+    @test single_record.child_initial_physiological_age >= 1.0
+    @test single_record.angle === nothing
+    @test !any(traverse(single.topology.scene, identity)) do node
+        symbol(node) == :Axis || return false
+        get(node_attributes(node), :BearerInternodeID, nothing) ==
+            node_id(first(single.internodes))
+    end
+    @test_throws ArgumentError build_geometry!(single.topology)
+    build_geometry!(
+        single.topology;
+        parameters=single.parameters,
+        rng=StableRNG(1741),
+    )
+    single_segments = segment.(single.internodes)
+    @test single_segments[1].tip ≈ zero_segments[1].tip atol=1.0e-12
+    @test single_segments[2].base ≈ zero_segments[2].base atol=1.0e-12
+    @test !isapprox(
+        single_segments[2].tip,
+        zero_segments[2].tip;
+        atol=1.0e-8,
+    )
+    single_record = only(AMAPSim._bearer_deviation_records(
+        first(single.internodes),
+    ))
+    @test single_record.rotation_axis !== nothing
+
+    persisted_tip = single_segments[2].tip
+    build_geometry!(single.topology)
+    @test segment(last(single.internodes)).tip ≈ persisted_tip atol=1.0e-12
+
+    deferred_angle = fixture(30.0)
+    @test only(AMAPSim._bearer_deviation_records(
+        first(deferred_angle.internodes),
+    )).angle === nothing
+    function reconstruction_parameters(deviation_degrees)
+        return BotanicalArchitectureFixtures.parameters(
+            preformed_count=2.0,
+            maximum_growth_units=1.0,
+            topology_counting_unit=0.0,
+            lateral_nature=0.0,
+            axillary_count=1.0,
+            axillary_probability=1.0,
+            production_end=0.0,
+            branching_direction=1.0,
+            maximum_branching_order=1.0,
+            initial_organ_length=1.0,
+            initial_organ_insertion_angle=60.0,
+            insertion_type=1.0,
+            geometric_randomness_ratio=0.0,
+            bearing_axis_deviation_angle=deviation_degrees,
+        )
+    end
+    first_geometry_parameters = reconstruction_parameters(10.0)
+    build_geometry!(
+        deferred_angle.topology;
+        parameters=first_geometry_parameters,
+        rng=StableRNG(1741),
+    )
+    resolved_record = only(AMAPSim._bearer_deviation_records(
+        first(deferred_angle.internodes),
+    ))
+    resolved_angle = resolved_record.angle
+    @test resolved_angle !== nothing
+    child_reference_age = Float64(
+        Int(trunc(resolved_record.child_initial_physiological_age)) - 1,
+    )
+    @test resolved_angle ≈ valueat(
+        first_geometry_parameters.axis.geometry.bearing_axis_deviation_angle,
+        child_reference_age,
+    ) atol=1.0e-12
+    @test !isapprox(
+        resolved_angle,
+        valueat(
+            deferred_angle.parameters.axis.geometry.bearing_axis_deviation_angle,
+            child_reference_age,
+        );
+        atol=1.0e-12,
+    )
+    first_resolved_tip = segment(last(deferred_angle.internodes)).tip
+    build_geometry!(
+        deferred_angle.topology;
+        parameters=reconstruction_parameters(70.0),
+        rng=StableRNG(1741),
+    )
+    @test only(AMAPSim._bearer_deviation_records(
+        first(deferred_angle.internodes),
+    )).angle == resolved_angle
+    @test segment(last(deferred_angle.internodes)).tip ≈
+          first_resolved_tip atol=1.0e-12
+
+    multiple = fixture(30.0; axillary_count=2.0)
+    records_before = AMAPSim._bearer_deviation_records(first(multiple.internodes))
+    @test length(records_before) == 2
+    @test getfield.(records_before, :whorl_slot) == [1, 2]
+    @test getfield.(records_before, :whorl_size) == [2, 2]
+    build_geometry!(
+        multiple.topology;
+        parameters=multiple.parameters,
+        rng=StableRNG(1741),
+    )
+    multiple_segments = segment.(multiple.internodes)
+    records = AMAPSim._bearer_deviation_records(first(multiple.internodes))
+    @test all(record -> record.rotation_axis !== nothing, records)
+    @test records[1].rotation_axis != records[2].rotation_axis
+    expected_second_direction = reduce(
+        (direction, record) -> AMAPSim._rotate_around_axis(
+            direction,
+            collect(record.rotation_axis),
+            record.angle,
+        ),
+        records;
+        init=zero_segments[2].direction,
+    )
+    @test multiple_segments[2].direction ≈ expected_second_direction atol=1.0e-12
+
+    # C++ visits every branching mode for one lateral production before moving
+    # to the next production. Records emitted on an older bearer by later
+    # events stay after its earlier records, so the two bearer sites have
+    # deliberately different natural orders here.
+    mixed_parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        topology_counting_unit=0.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=0.0,
+        delayed_initial_state_0_probability=0.0,
+        delayed_initial_state_1_probability=1.0,
+        delayed_state_1_stay_probability=1.0,
+        delayed_state_1_to_0_probability=0.0,
+        maximum_branching_order=1.0,
+        bearing_axis_deviation_angle=30.0,
+    )
+    mixed_immediate_parameters = BotanicalArchitectureFixtures.parameters(
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=2.0,
+        axillary_count=3.0,
+        axillary_probability=1.0,
+        immediate_initial_probability=1.0,
+        immediate_branched_state_probability=1.0,
+        immediate_initial_rhythm=100.0,
+        delayed_initial_state_0_probability=1.0,
+        delayed_initial_state_1_probability=0.0,
+    )
+    push!(
+        mixed_parameters.lateral_productions,
+        only(mixed_immediate_parameters.lateral_productions),
+    )
+    mixed_topology = build_initial_topology(mixed_parameters)
+    mixed_model = build_model(
+        mixed_topology;
+        development_increment=1.0,
+        parameters=mixed_parameters,
+        seed=81,
+    )
+    run!(mixed_model; outputs=:none)
+    mixed_internodes = main_internodes(
+        mixed_topology.scene,
+        mixed_topology.axis,
+    )
+    @test length(mixed_internodes) == 2
+    older_records = AMAPSim._bearer_deviation_records(first(mixed_internodes))
+    current_records = AMAPSim._bearer_deviation_records(last(mixed_internodes))
+    @test getfield.(older_records, :lateral_production_index) == [2, 2, 2, 1]
+    @test getfield.(older_records, :whorl_slot) == [1, 2, 3, 1]
+    @test getfield.(older_records, :whorl_size) == [3, 3, 3, 1]
+    @test getfield.(current_records, :lateral_production_index) == [1, 2, 2, 2]
+    @test getfield.(current_records, :whorl_slot) == [1, 1, 2, 3]
+    @test getfield.(current_records, :whorl_size) == [1, 3, 3, 3]
+
+    immature = fixture(
+        30.0;
+        insertion_angle_variation_ratio=0.2,
+        insertion_angle_variation_zone=4.0,
+        insertion_angle_variation_lag=0.0,
+    )
+    mature = fixture(
+        30.0;
+        insertion_angle_variation_ratio=0.2,
+        insertion_angle_variation_zone=4.0,
+        insertion_angle_variation_lag=0.0,
+    )
+    unit_test_count = mature.topology.axis[:TheoreticalGrowthUnitTestCount]
+    mature.topology.axis[:ProjectedTheoreticalTestCount] =
+        mature.topology.axis[:DevelopmentSiteCount] + 3 * unit_test_count
+    position_from_tip = AMAPSim._bearer_deviation_position_from_tip(
+        mature.topology.axis,
+        last(mature.internodes),
+    )
+    @test position_from_tip == 2
+    build_geometry!(
+        immature.topology;
+        parameters=immature.parameters,
+        rng=StableRNG(1741),
+    )
+    build_geometry!(
+        mature.topology;
+        parameters=mature.parameters,
+        rng=StableRNG(1741),
+    )
+    immature_record = only(AMAPSim._bearer_deviation_records(
+        first(immature.internodes),
+    ))
+    mature_record = only(AMAPSim._bearer_deviation_records(
+        first(mature.internodes),
+    ))
+    child_reference_age =
+        Float64(Int(trunc(mature_record.child_initial_physiological_age)) - 1)
+    matured_angle = branch_insertion_angle(
+        mature.parameters,
+        child_reference_age,
+        position_from_tip,
+    )
+    initial_angle = valueat(
+        mature.parameters.axis.geometry.initial_organ_insertion_angle,
+        child_reference_age,
+    )
+    @test !isapprox(matured_angle, initial_angle; atol=1.0e-12)
+    virtual_phyllotaxy = AMAPSim._bearer_deviation_virtual_phyllotaxy(
+        mature.parameters,
+        mature.topology.axis,
+        last(mature.internodes),
+        mature_record,
+    )
+    identity_frame = Matrix{Float64}(I, 3, 3)
+    matured_frame = AMAPSim._bearing_deviation_child_frame(
+        identity_frame,
+        mature_record,
+        mature.parameters,
+        virtual_phyllotaxy,
+        position_from_tip,
+        nothing,
+    )
+    expected_matured_frame = normal_axis_insertion_frame(
+        identity_frame,
+        matured_angle,
+        virtual_phyllotaxy,
+    )
+    @test matured_frame ≈ expected_matured_frame atol=1.0e-12
+    initial_frame = normal_axis_insertion_frame(
+        identity_frame,
+        initial_angle,
+        virtual_phyllotaxy,
+    )
+    @test !isapprox(matured_frame, initial_frame; atol=1.0e-12)
+
+    mode_two = fixture(
+        30.0;
+        insertion_type=2.0,
+        geometric_randomness_ratio=0.4,
+        lp1_probability=0.0,
+        lp1_phase_angle=15.0,
+        lp1_phyllotaxy_angle=35.0,
+        second_lateral=(;
+            probability=1.0,
+            phase_angle=145.0,
+            phyllotaxy_angle=110.0,
+        ),
+        bearer_order=2,
+    )
+    @test only(mode_two.surviving_branches)[:Order] == 3
+    mode_two_record = only(AMAPSim._bearer_deviation_records(
+        first(mode_two.internodes),
+    ))
+    @test mode_two_record.lateral_production_index == 2
+    @test !hasfield(typeof(mode_two_record), :branching_order)
+    build_geometry!(
+        mode_two.topology;
+        parameters=mode_two.parameters,
+        rng=StableRNG(1741),
+    )
+    mode_two_record = only(AMAPSim._bearer_deviation_records(
+        first(mode_two.internodes),
+    ))
+    virtual_lp1_phyllotaxy = AMAPSim._bearer_deviation_virtual_phyllotaxy(
+        mode_two.parameters,
+        mode_two.topology.axis,
+        last(mode_two.internodes),
+        mode_two_record,
+    )
+    emitted_lp2_phyllotaxy = AMAPSim._branch_phyllotaxy(
+        mode_two.parameters,
+        mode_two.topology.axis,
+        parent(last(mode_two.internodes)),
+        2,
+        mode_two_record.whorl_slot,
+        mode_two_record.whorl_size,
+    )
+    @test !isapprox(
+        virtual_lp1_phyllotaxy,
+        emitted_lp2_phyllotaxy;
+        atol=1.0e-12,
+    )
+    mode_two_position = AMAPSim._bearer_deviation_position_from_tip(
+        mode_two.topology.axis,
+        last(mode_two.internodes),
+    )
+    mode_two_angle = branch_insertion_angle(
+        mode_two.parameters,
+        Float64(Int(trunc(mode_two_record.child_initial_physiological_age)) - 1),
+        mode_two_position,
+    )
+    mode_two_randomness = valueat(
+        mode_two.parameters.axis.geometry.geometric_randomness_ratio,
+        Float64(Int(trunc(mode_two_record.child_initial_physiological_age)) - 1),
+    )
+    ordinary_angles = randomized_insertion_angles(
+        mode_two_angle,
+        virtual_lp1_phyllotaxy,
+        mode_two_randomness,
+        mode_two_record.random_draw,
+    )
+    mode_two_frame = AMAPSim._bearing_deviation_child_frame(
+        identity_frame,
+        mode_two_record,
+        mode_two.parameters,
+        virtual_lp1_phyllotaxy,
+        mode_two_position,
+        nothing,
+    )
+    @test mode_two_frame ≈ plagiotropic_insertion_frame(
+        identity_frame,
+        ordinary_angles.insertion_angle,
+        ordinary_angles.phyllotaxy,
+    ) atol=1.0e-12
+    wrong_lp_angles = randomized_insertion_angles(
+        mode_two_angle,
+        emitted_lp2_phyllotaxy,
+        mode_two_randomness,
+        mode_two_record.random_draw,
+    )
+    @test !isapprox(
+        mode_two_frame,
+        plagiotropic_insertion_frame(
+            identity_frame,
+            wrong_lp_angles.insertion_angle,
+            wrong_lp_angles.phyllotaxy,
+        );
+        atol=1.0e-8,
+    )
+    wrong_order_phyllotaxy = plagiotropic_phyllotaxy(
+        virtual_lp1_phyllotaxy,
+        3,
+        1,
+        mode_two_randomness,
+        mode_two_record.random_draw,
+    )
+    @test !isapprox(
+        mode_two_frame,
+        plagiotropic_insertion_frame(
+            identity_frame,
+            ordinary_angles.insertion_angle,
+            wrong_order_phyllotaxy,
+        );
+        atol=1.0e-8,
+    )
+
+    mktempdir() do directory
+        before_geometry = fixture(30.0; axillary_count=2.0)
+        path = joinpath(directory, "bearer-deviation-before-geometry.mtg")
+        write_plant(path, before_geometry.topology)
+        restored = read_plant(path)
+        restored_axis = primary_axis(restored)
+        restored_internodes = main_internodes(restored, restored_axis)
+        @test length(AMAPSim._bearer_deviation_records(
+            first(restored_internodes),
+        )) == 2
+        build_geometry!(
+            before_geometry.topology;
+            parameters=before_geometry.parameters,
+            rng=StableRNG(1741),
+        )
+        build_geometry!(
+            restored;
+            parameters=before_geometry.parameters,
+            rng=StableRNG(1741),
+        )
+        @test segment(last(restored_internodes)).tip ≈
+              segment(last(before_geometry.internodes)).tip atol=1.0e-12
+
+        cached = fixture(30.0)
+        build_geometry!(
+            cached.topology;
+            parameters=cached.parameters,
+            rng=StableRNG(1741),
+        )
+        cached_tip = segment(last(cached.internodes)).tip
+        cached_path = joinpath(directory, "bearer-deviation-cached.mtg")
+        write_plant(cached_path, cached.topology)
+        restored_cached = read_plant(cached_path)
+        restored_cached_axis = primary_axis(restored_cached)
+        restored_cached_internodes = main_internodes(
+            restored_cached,
+            restored_cached_axis,
+        )
+        restored_cached_record = only(AMAPSim._bearer_deviation_records(
+            first(restored_cached_internodes),
+        ))
+        @test restored_cached_record.angle !== nothing
+        @test restored_cached_record.rotation_axis !== nothing
+        build_geometry!(restored_cached)
+        @test segment(last(restored_cached_internodes)).tip ≈ cached_tip atol=1.0e-12
+
+        opf_path = joinpath(directory, "bearer-deviation-cached.opf")
+        write_plant(opf_path, cached.topology)
+        restored_opf = read_plant(opf_path)
+        restored_opf_axis = primary_axis(restored_opf)
+        restored_opf_internodes = main_internodes(
+            restored_opf,
+            restored_opf_axis,
+        )
+        restored_opf_record = only(AMAPSim._bearer_deviation_records(
+            first(restored_opf_internodes),
+        ))
+        @test restored_opf_record.angle !== nothing
+        @test restored_opf_record.rotation_axis !== nothing
+        build_geometry!(restored_opf)
+        @test segment(last(restored_opf_internodes)).tip ≈ cached_tip atol=1.0e-12
+    end
+
+    @test !AMAPSim._skip_native_mtg_attribute(:BearerDeviationRecordsV1)
+end
+
+@testitem "Parameterized geometry supports omitted modular containers" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using PlantSimEngine
+    using StableRNGs
+
+    function direct_axis_fixture(counting_base, counting_unit)
+        parameters = BotanicalArchitectureFixtures.parameters(
+            topology_counting_base=counting_base,
+            topology_counting_unit=counting_unit,
+            initial_organ_length=2.0,
+            initial_organ_diameter=0.2,
+        )
+        topology = build_initial_topology()
+        reparent!(topology.phytomer, topology.axis)
+        for empty_scope in (
+            topology.growth_unit,
+            topology.growth_cycle,
+            topology.zone,
+        )
+            empty_scope[:DevelopmentSiteCount] = 0
+            empty_scope[:PhytomerCount] = 0
+        end
+        topology.axis[:DevelopmentSiteCount] = 4
+        topology.axis[:PhytomerCount] = 1
+        topology.axis[:State] = "ended"
+        topology.phytomer[:LegacyAxisTestIndex] = 3
+        topology.phytomer[:LegacyGrowthUnitTestIndex] = 1
+        topology.phytomer[:LegacyCycleTestIndex] = 1
+        topology.phytomer[:AxisInternodeIndex] = 1
+        topology.phytomer[:GrowthUnitInternodeIndex] = 4
+        topology.phytomer[:CycleInternodeIndex] = 4
+        return (; topology, parameters)
+    end
+
+    ordinary = build_initial_topology()
+    ordinary_parameters = BotanicalArchitectureFixtures.parameters(
+        topology_counting_base=1.0,
+        topology_counting_unit=0.0,
+    )
+    @test build_geometry!(
+        ordinary;
+        parameters=ordinary_parameters,
+        rng=StableRNG(1699),
+    ) === ordinary
+    @test PlantGeom.has_geometry(ordinary.internode)
+
+    for (case_index, counting_base, counting_unit) in (
+        (1, 0.0, 0.0),
+        (2, 0.0, 1.0),
+        (3, 1.0, 0.0),
+        (4, 1.0, 1.0),
+    )
+        fixture = direct_axis_fixture(counting_base, counting_unit)
+        topology = fixture.topology
+        parameters = fixture.parameters
+        @test synthesize_projection_metadata!(
+            topology.axis,
+            parameters;
+            growth_unit_test_count=4,
+            growth_unit_end_time=1.0,
+            growth_unit_duration=1.0,
+            output_time=1.0,
+        ) === topology.axis
+        @test topology.internode[:GeometryPosition] ==
+              (iszero(counting_base) ? 2 : 0)
+        @test build_geometry!(
+            topology;
+            parameters,
+            rng=StableRNG(1700 + case_index),
+        ) === topology
+        @test PlantGeom.has_geometry(topology.internode)
+        summary = only(summary_table(topology))
+        @test summary.phytomer_count == 1
+        @test summary.developed_phytomer_count == 0
+        strata = AMAPSim._legacy_mtg_axis_strata_summary(topology.plant)
+        @test isempty(strata.physiological_ages)
+        @test isempty(strata.branch_types)
+        @test isempty(strata.bearer_ranks)
+        @test isempty(AMAPSim._manifest_axis_internodes(
+            topology.plant,
+            geometry_table(topology),
+        ))
+    end
+
+    branch_parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        insertion_type=2.0,
+        topology_counting_base=1.0,
+        topology_counting_unit=0.0,
+    )
+    branched = build_initial_topology(branch_parameters)
+    branch_model = build_model(
+        branched;
+        development_increment=0.5,
+        parameters=branch_parameters,
+        seed=1710,
+    )
+    run!(branch_model; outputs=:none)
+    run!(branch_model; outputs=:none)
+    branch_axis = only(filter(traverse(branched.scene, identity)) do node
+        symbol(node) == :Axis && node !== branched.axis
+    end)
+    bearer_phytomer = parent(branch_axis)
+    reparent!(bearer_phytomer, branched.axis)
+    @test isfinite(AMAPSim._branch_phyllotaxy(
+        branch_parameters,
+        branched.axis,
+        bearer_phytomer,
+        1,
+        1,
+        1,
+    ))
+    @test synthesize_projection_metadata!(
+        branched.axis,
+        branch_parameters;
+        growth_unit_test_count=2,
+        growth_unit_end_time=1.0,
+        growth_unit_duration=1.0,
+        output_time=1.0,
+    ) === branched.axis
+    @test branch_axis[:InsertionPositionFromTip] == 0
+    @test build_geometry!(
+        branched;
+        parameters=branch_parameters,
+        rng=StableRNG(1711),
+    ) === branched
+end
+
+@testitem "Geometry rejects inconsistent lateral bearer identities" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    using StableRNGs
+
+    parameters = BotanicalArchitectureFixtures.parameters(
+        maximum_test_count=2.0,
+        preformed_count=2.0,
+        maximum_growth_units=1.0,
+        lateral_nature=0.0,
+        axillary_count=1.0,
+        axillary_probability=1.0,
+        immediate_branched_state_probability=0.0,
+        maximum_branching_order=1.0,
+        insertion_type=2.0,
+    )
+    topology = build_initial_topology(parameters)
+    model = build_model(
+        topology;
+        development_increment=0.5,
+        parameters,
+        seed=991,
+    )
+    run!(model; outputs=:none)
+    run!(model; outputs=:none)
+    branch_axis = only(filter(traverse(topology.scene, identity)) do node
+        symbol(node) == :Axis && node !== topology.axis
+    end)
+
+    bearer_axis_id = branch_axis[:BearerAxisID]
+    branch_axis[:BearerAxisID] = node_id(branch_axis)
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(992),
+    )
+    branch_axis[:BearerAxisID] = bearer_axis_id
+
+    bearer_phytomer_index = branch_axis[:BearerAxisPhytomerIndex]
+    branch_axis[:BearerAxisPhytomerIndex] = bearer_phytomer_index + 1
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(993),
+    )
+    branch_axis[:BearerAxisPhytomerIndex] = bearer_phytomer_index
+
+    delete!(node_attributes(branch_axis), :BearerAxisID)
+    @test_throws ArgumentError build_geometry!(
+        topology;
+        parameters,
+        rng=StableRNG(994),
+    )
+    branch_axis[:BearerAxisID] = bearer_axis_id
+
+    build_geometry!(topology; parameters, rng=StableRNG(995))
+end
+
 @testitem "Insertion modes two and five use and persist source plagiotropic frames" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -68,6 +848,7 @@ end
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
     end
+
     secondary_direction(node) = let geometry = node[:geometry]
         local_base = first(geometry.path)
         local_secondary = typeof(local_base)(
@@ -319,6 +1100,7 @@ end
 end
 
 @testitem "Imported ended axes synthesize explicit projection metadata" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantGeom
     using PlantSimEngine
@@ -356,7 +1138,10 @@ end
         imported_axis = only(filter(traverse(imported, identity)) do node
             symbol(node) == :Axis
         end)
-        @test imported_axis[:PhysiologicalAge] isa Float64
+        @test imported_axis[:InitialPhysiologicalAge] isa Real
+        @test imported_axis[:InitialPhysiologicalAge] ==
+              topology.axis[:InitialPhysiologicalAge]
+        @test get(node_attributes(imported_axis), :PhysiologicalAge, nothing) === nothing
         signature = topology_signature(imported)
         for name in (
             :TheoreticalGrowthUnitTestCount,
@@ -368,8 +1153,12 @@ end
         end
         simulated_internodes = sort!(filter(traverse(imported_axis, identity)) do node
             symbol(node) == :Internode || return false
-            get(node_attributes(parent(node)), :AxisTestIndex, nothing) isa Integer
-        end; by=node -> parent(node)[:AxisTestIndex])
+            get(
+                node_attributes(parent(node)),
+                :LegacyAxisTestIndex,
+                nothing,
+            ) isa Integer
+        end; by=node -> parent(node)[:LegacyAxisTestIndex])
 
         @test getindex.(simulated_internodes, :IndexFromTheoreticalEnd) == [1, 0]
         @test synthesize_projection_metadata!(
@@ -391,9 +1180,9 @@ end
         @test build_geometry!(imported; parameters) === imported
         @test all(PlantGeom.has_geometry, simulated_internodes)
 
-        first_test_site = parent(first(simulated_internodes))
-        first_test_index = first_test_site[:AxisTestIndex]
-        first_test_site[:AxisTestIndex] = 2
+        first_phytomer = parent(first(simulated_internodes))
+        first_test_index = first_phytomer[:LegacyAxisTestIndex]
+        first_phytomer[:LegacyAxisTestIndex] = 2
         @test_throws ArgumentError synthesize_projection_metadata!(
             imported_axis,
             parameters;
@@ -402,7 +1191,7 @@ end
             growth_unit_duration=1.0,
             output_time=2.0,
         )
-        first_test_site[:AxisTestIndex] = first_test_index
+        first_phytomer[:LegacyAxisTestIndex] = first_test_index
     end
 
     active = build_initial_topology(parameters)
@@ -426,6 +1215,7 @@ end
 end
 
 @testitem "Insertion mode eight uses and persists an explicit light direction" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -548,7 +1338,8 @@ end
     @test branch_internode[:GeometryLightDirectionZ] == 100.0
 end
 
-@testitem "Mechanical bending is applied sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Mechanical bending transports frames sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -566,6 +1357,36 @@ end
         tip = geometry.transformation(last(geometry.path))
         (tip - base) / norm(tip - base)
     end
+
+    secondary_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_secondary = typeof(local_base)(
+            local_base[1],
+            local_base[2] + 1,
+            local_base[3],
+        )
+        base = geometry.transformation(local_base)
+        secondary = geometry.transformation(local_secondary) - base
+        secondary / norm(secondary)
+    end
+
+    normal_direction(node) = let geometry = node[:geometry]
+        local_base = first(geometry.path)
+        local_normal = typeof(local_base)(
+            local_base[1],
+            local_base[2],
+            local_base[3] + 1,
+        )
+        base = geometry.transformation(local_base)
+        normal = geometry.transformation(local_normal) - base
+        normal / norm(normal)
+    end
+
+    frame(node) = hcat(
+        collect(direction(node)),
+        collect(secondary_direction(node)),
+        collect(normal_direction(node)),
+    )
 
     function gravity_rotate(vector, angle)
         up = [0.0, 0.0, 1.0]
@@ -652,20 +1473,37 @@ end
         push!(expected_directions, gravity_rotate(previous_direction, angle))
     end
 
+    expected_frames = [frame(first(internodes))]
+    expected_primary_secondary = AMAPSim._projected_secondary(
+        expected_frames[1][:, 1],
+        [0.0, 0.0, 1.0],
+    )
+    @test expected_frames[1][:, 2] ≈ expected_primary_secondary atol=1.0e-12
+    for angle in expected_angles
+        push!(
+            expected_frames,
+            AMAPSim._transport_gravity_bending_frame(last(expected_frames), angle),
+        )
+    end
+
     for (position, internode) in enumerate(internodes)
         @test collect(direction(internode)) ≈ expected_directions[position] atol=1.0e-12
+        @test frame(internode) ≈ expected_frames[position] atol=1.0e-12
         if position > 1
             @test internode[:GravityBendingAngle] ≈ expected_angles[position - 1]
         end
     end
 
     persisted_directions = collect.(direction.(internodes))
+    persisted_frames = frame.(internodes)
     build_geometry!(topology)
     @test topology_signature(topology.scene) == signature
     @test collect.(direction.(internodes)) ≈ persisted_directions atol=1.0e-12
+    @test frame.(internodes) ≈ persisted_frames atol=1.0e-12
 end
 
 @testitem "Nature-two one-internode bending uses the signed shortcut" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: cross, dot, norm
 
     direction(node) = let geometry = node[:geometry]
@@ -707,6 +1545,7 @@ end
 end
 
 @testitem "Planar and spatial sympodial reconstruction persist direction draws" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: cross, dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -802,6 +1641,7 @@ end
 end
 
 @testitem "Insertion modes one, three, four, six, and seven persist reconstructable frames" setup=[BotanicalArchitectureFixtures] begin
+    using AMAPSim.Modeling
     using LinearAlgebra: dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -913,10 +1753,7 @@ end
     @test branch_internode[:GeometryInsertionMode] == 1
     @test branch_internode[:GeometryPlagiotropy] === false
     randomized_frame = frame(branch_internode)
-    expected_bearer_frame = AMAPSim._normal_axis_bearer_frame(
-        frame(bearer_internode),
-        get(node_attributes(bearer_internode), :GravityBendingAngle, nothing) !== nothing,
-    )
+    expected_bearer_frame = AMAPSim._condition_bearer_frame(frame(bearer_internode))
     @test randomized_frame ≈ normal_axis_insertion_frame(
         expected_bearer_frame,
         expected.insertion_angle,
@@ -1041,14 +1878,8 @@ end
     @test plagiotropic_internode[:GeometryPhyllotaxy] ≈ expected.phyllotaxy
     @test plagiotropic_internode[:GeometryInsertionMode] == 6
     @test plagiotropic_internode[:GeometryPlagiotropy] === true
-    expected_plagiotropic_bearer = AMAPSim._normal_axis_bearer_frame(
-        frame(plagiotropic_bearer),
-        get(
-            node_attributes(plagiotropic_bearer),
-            :GravityBendingAngle,
-            nothing,
-        ) !== nothing,
-    )
+    expected_plagiotropic_bearer =
+        AMAPSim._condition_bearer_frame(frame(plagiotropic_bearer))
     @test frame(plagiotropic_internode) ≈ secondary_up_insertion_frame(
         expected_plagiotropic_bearer,
         expected.insertion_angle,

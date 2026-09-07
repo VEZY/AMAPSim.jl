@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 650" role="img" aria-labelledby="title desc">
+  <title id="title">Architectural development and physiological age</title>
+  <desc id="desc">Three successive plant stages show establishment, axis differentiation, and reiteration. A lower panel distinguishes calendar, ontogenetic, and physiological age.</desc>
+  <defs>
+    <style>
+      .head{font:700 24px system-ui,-apple-system,sans-serif;fill:#172554}
+      .label{font:600 18px system-ui,-apple-system,sans-serif;fill:#1e293b}
+      .small{font:500 16px system-ui,-apple-system,sans-serif;fill:#475569}
+      .trunk{fill:none;stroke:#166534;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+      .cat2{fill:none;stroke:#2563eb;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+      .cat3{fill:none;stroke:#d97706;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+      .bud{fill:#4ade80;stroke:#166534;stroke-width:3}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1080" height="650" rx="24" fill="#f8fafc"/>
+  <rect x="25" y="25" width="1030" height="400" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+  <text class="head" x="50" y="66">Ontogeny builds and repeats an architectural unit</text>
+
+  <g transform="translate(90 100)">
+    <text class="label" x="2" y="0">1 · Establishment</text>
+    <path class="trunk" d="M95 260 C92 207 100 148 97 60"/>
+    <path class="cat2" d="M96 164 L42 119 M97 126 L146 86"/>
+    <circle class="bud" cx="97" cy="52" r="10"/>
+    <text class="small" x="7" y="292">main axis + first laterals</text>
+  </g>
+
+  <path d="M322 220 H375" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g transform="translate(392 100)">
+    <text class="label" x="0" y="0">2 · Differentiation</text>
+    <path class="trunk" d="M111 260 C105 199 114 131 108 48"/>
+    <path class="cat2" d="M108 184 C68 170 37 144 17 111 M109 150 C148 135 176 108 193 77 M108 111 C77 94 58 73 48 48"/>
+    <path class="cat3" d="M53 148 L18 169 M77 160 L55 198 M159 119 L193 145 M71 87 L43 95"/>
+    <circle class="bud" cx="108" cy="40" r="10"/>
+    <text class="small" x="35" y="292">distinct axis categories</text>
+  </g>
+
+  <path d="M626 220 H678" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g transform="translate(698 100)">
+    <text class="label" x="0" y="0">3 · Reiteration</text>
+    <path class="trunk" d="M112 260 C106 199 115 130 109 48"/>
+    <path class="cat2" d="M109 186 C69 171 34 142 14 106 M110 151 C150 135 180 109 201 74 M109 111 C78 94 58 72 48 48"/>
+    <path class="cat3" d="M54 148 L16 171 M77 161 L52 202 M165 117 L203 146 M72 87 L42 96"/>
+    <g transform="translate(18 107) scale(.56)">
+      <path class="trunk" d="M0 0 C-8 -43 -2 -82 -8 -124"/>
+      <path class="cat2" d="M-6 -55 L-55 -91 M-7 -82 L36 -116"/>
+      <path class="cat3" d="M-35 -76 L-64 -59 M16 -101 L42 -84"/>
+      <circle class="bud" cx="-8" cy="-132" r="10"/>
+    </g>
+    <path d="M-8 88 C-43 73 -58 49 -61 24" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="6 5"/>
+    <text class="small" x="28" y="292">architectural unit repeated</text>
+  </g>
+
+  <rect x="25" y="448" width="1030" height="177" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+  <text class="head" x="50" y="486">Do not collapse three different ages</text>
+  <g transform="translate(55 515)">
+    <rect x="0" y="0" width="285" height="78" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text class="label" x="18" y="29">Calendar age</text><text class="small" x="18" y="56">when the entity formed</text>
+    <rect x="330" y="0" width="285" height="78" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text class="label" x="348" y="29">Ontogenetic age</text><text class="small" x="348" y="56">progress of the whole plant</text>
+    <rect x="660" y="0" width="285" height="78" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text class="label" x="678" y="29">Physiological age</text><text class="small" x="678" y="56">meristem differentiation state</text>
+  </g>
+</svg>

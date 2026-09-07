@@ -13,12 +13,13 @@ function event_table(model)
         model;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
     ))
-    sort!(plants; by=plant -> node_id(plant.status.node))
+    sort!(plants; by=plant -> node_id(PlantSimEngine.source_node(model, plant)))
     rows = NamedTuple[]
     for plant in plants
         hasproperty(plant.status, :event_trace) || continue
-        plant_id = node_id(plant.status.node)
-        plant_index = index(plant.status.node)
+        plant_node = PlantSimEngine.source_node(model, plant)
+        plant_id = node_id(plant_node)
+        plant_index = index(plant_node)
         for (event_index, event) in enumerate(plant.status.event_trace)
             push!(rows, merge((; plant_id, plant_index, event_index), event))
         end
@@ -73,7 +74,7 @@ function _snapshot_attribute_names(nodes, attributes, include_geometry::Bool)
     names = if attributes === :all
         collected = Set{Symbol}()
         for node in nodes
-            union!(collected, Symbol.(keys(MultiScaleTreeGraph.node_attributes(node))))
+            union!(collected, keys(MultiScaleTreeGraph.node_attributes(node)))
         end
         sort!(collect(collected); by=String)
     elseif attributes isa Symbol || attributes isa AbstractString
@@ -95,6 +96,31 @@ function _snapshot_attribute_columns(attribute_names)
     return columns
 end
 
+function _snapshot_row(
+    node,
+    ::Val{attribute_names},
+    ::Val{row_names},
+) where {attribute_names,row_names}
+    plant = _snapshot_plant(node)
+    node_parent = parent(node)
+    node_attributes = MultiScaleTreeGraph.node_attributes(node)
+    values = (
+        isnothing(plant) ? nothing : node_id(plant),
+        isnothing(plant) ? nothing : index(plant),
+        node_id(node),
+        isnothing(node_parent) ? nothing : node_id(node_parent),
+        link(node),
+        symbol(node),
+        index(node),
+        scale(node),
+        ntuple(
+            position -> get(node_attributes, attribute_names[position], nothing),
+            Val(length(attribute_names)),
+        )...,
+    )
+    return NamedTuple{row_names}(values)
+end
+
 """
     snapshot_table(source; attributes=:all, include_geometry=false)
 
@@ -113,67 +139,51 @@ function snapshot_table(
     attributes=:all,
     include_geometry::Bool=false,
 )
-    nodes = collect(traverse(_snapshot_scope(source), identity))
+    scope = _snapshot_scope(source)
+    nodes = traverse(scope, identity; type=typeof(scope))
     sort!(nodes; by=node_id)
-    attribute_names = _snapshot_attribute_names(nodes, attributes, include_geometry)
+    attribute_names = Tuple(_snapshot_attribute_names(nodes, attributes, include_geometry))
     attribute_columns = _snapshot_attribute_columns(attribute_names)
     row_names = (_SNAPSHOT_STRUCTURAL_COLUMNS..., attribute_columns...)
-
-    rows = map(nodes) do node
-        plant = _snapshot_plant(node)
-        node_parent = parent(node)
-        structural_values = (
-            isnothing(plant) ? nothing : node_id(plant),
-            isnothing(plant) ? nothing : index(plant),
-            node_id(node),
-            isnothing(node_parent) ? nothing : node_id(node_parent),
-            link(node),
-            symbol(node),
-            index(node),
-            scale(node),
-        )
-        node_attributes = MultiScaleTreeGraph.node_attributes(node)
-        attribute_values = map(attribute_names) do name
-            get(node_attributes, name, nothing)
-        end
-        NamedTuple{row_names}((structural_values..., attribute_values...))
-    end
+    attribute_schema = Val(attribute_names)
+    row_schema = Val(row_names)
+    rows = map(node -> _snapshot_row(node, attribute_schema, row_schema), nodes)
     return Tables.rowtable(rows)
 end
 
-function _geometry_endpoint(point, name::AbstractString, internode_id::Int)
+function _geometry_endpoint(point, name::AbstractString, organ_id::Int)
     length(point) == 3 || throw(ArgumentError(
-        "$name for internode $internode_id must have three coordinates",
+        "$name for organ $organ_id must have three coordinates",
     ))
     return ntuple(3) do coordinate
         value = point[coordinate]
         value isa Real && isfinite(value) || throw(ArgumentError(
-            "$name for internode $internode_id must contain finite real coordinates",
+            "$name for organ $organ_id must contain finite real coordinates",
         ))
         Float64(value)
     end
 end
 
-function _geometry_measure(attributes, name::Symbol, internode_id::Int)
+function _geometry_measure(attributes, name::Symbol, organ_id::Int)
     value = get(attributes, name, nothing)
     value === nothing && return nothing
     value isa Real && isfinite(value) || throw(ArgumentError(
-        "$name for internode $internode_id must be a finite real number",
+        "$name for organ $organ_id must be a finite real number",
     ))
     value >= 0 || throw(DomainError(
         value,
-        "$name for internode $internode_id cannot be negative",
+        "$name for organ $organ_id cannot be negative",
     ))
     return Float64(value)
 end
 
 function _geometry_coordinates(node, require_geometry::Bool)
-    internode_id = node_id(node)
+    organ_id = node_id(node)
     attributes = MultiScaleTreeGraph.node_attributes(node)
     geometry = get(attributes, :geometry, nothing)
     if geometry === nothing
         require_geometry && throw(ArgumentError(
-            "internode $internode_id has no reconstructed geometry",
+            "organ $organ_id has no reconstructed geometry",
         ))
         return (
             base=(missing, missing, missing),
@@ -182,24 +192,30 @@ function _geometry_coordinates(node, require_geometry::Bool)
             geometric_length=missing,
         )
     end
-    hasproperty(geometry, :path) || throw(ArgumentError(
-        "geometry for internode $internode_id has no path",
-    ))
     hasproperty(geometry, :transformation) || throw(ArgumentError(
-        "geometry for internode $internode_id has no transformation",
+        "geometry for organ $organ_id has no transformation",
     ))
-    isempty(geometry.path) && throw(ArgumentError(
-        "geometry path for internode $internode_id cannot be empty",
-    ))
+    local_base, local_tip = if hasproperty(geometry, :path)
+        isempty(geometry.path) && throw(ArgumentError(
+            "geometry path for organ $organ_id cannot be empty",
+        ))
+        (first(geometry.path), last(geometry.path))
+    elseif hasproperty(geometry, :ref_mesh)
+        ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0))
+    else
+        throw(ArgumentError(
+            "geometry for organ $organ_id has neither a path nor a reference mesh",
+        ))
+    end
     base = _geometry_endpoint(
-        geometry.transformation(first(geometry.path)),
+        PlantGeom.apply_transformation_to_point(geometry.transformation, local_base),
         "geometry base",
-        internode_id,
+        organ_id,
     )
     tip = _geometry_endpoint(
-        geometry.transformation(last(geometry.path)),
+        PlantGeom.apply_transformation_to_point(geometry.transformation, local_tip),
         "geometry tip",
-        internode_id,
+        organ_id,
     )
     delta = collect(tip) - collect(base)
     geometric_length = LinearAlgebra.norm(delta)
@@ -211,48 +227,99 @@ function _geometry_coordinates(node, require_geometry::Bool)
     return (; base, tip, direction, geometric_length)
 end
 
-"""
-    geometry_table(source; require_geometry=true)
+function _geometry_organ_kind(node)
+    node_symbol = symbol(node)
+    node_symbol == AMAPSIM_MTG_SYMBOLS.leaf && return :leaf
+    node_symbol == AMAPSIM_MTG_SYMBOLS.internode && return :wood
+    throw(ArgumentError(
+        "geometry organ $(node_id(node)) must be an Internode or Leaf",
+    ))
+end
 
-Return one deterministic Tables.jl-compatible row per developed AMAPSim
-internode with
-plant, axis, and internode identity; model length and diameters; and the
+function _geometry_axis_bearer_internode_index(axis)
+    value = get(
+        MultiScaleTreeGraph.node_attributes(axis),
+        :BearerAxisInternodeIndex,
+        nothing,
+    )
+    (value === nothing || ismissing(value)) && return nothing
+    value isa Integer && !(value isa Bool) || throw(ArgumentError(
+        "Axis $(node_id(axis)) BearerAxisInternodeIndex must be an integer",
+    ))
+    value > 0 || throw(DomainError(
+        value,
+        "BearerAxisInternodeIndex must be positive",
+    ))
+    return Int(value)
+end
+
+"""
+    geometry_table(source; require_geometry=true, include_inactive=false)
+
+Return one deterministic Tables.jl-compatible row per developed geometric
+AMAPSim organ with plant, owning-axis, organ-owner, and bearer provenance;
+stable `:wood` or `:leaf` organ kind; model length and diameters; and the
 reconstructed base, tip, direction, and geometric length. Rows are ordered by
 stable MTG node ID and never contain the in-memory geometry object itself.
 Parameter-derived runtime scaffolds are internal initialization nodes and are
-omitted.
+omitted. Native leaves own their geometry and dimensions directly.
 
-By default, every selected internode must already have geometry, for example
-after [`build_geometry!`](@ref). Set `require_geometry=false` to retain
-internodes without geometry and fill their derived coordinate fields with
-`missing`. A zero-length geometry has finite coincident endpoints and a missing
-direction because no unit direction is defined.
+By default, inactive organs and organs belonging to inactive axes are omitted,
+and every selected organ must already have geometry, for example
+after [`build_geometry!`](@ref). Set `include_inactive=true` and
+`require_geometry=false` to retain abscised or otherwise inactive organs with
+`missing` coordinate fields. A zero-length geometry has finite coincident
+endpoints and a missing direction because no unit direction is defined.
+
+Reference-mesh geometry follows PlantGeom's normalized prototype convention:
+the reported base and tip are transformed local `(0, 0, 0)` and `(1, 0, 0)`
+points, respectively.
 """
 function geometry_table(
     source::Union{AMAPSimTopology,Node};
     require_geometry::Bool=true,
+    include_inactive::Bool=false,
 )
-    nodes = filter(traverse(_snapshot_scope(source), identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.internode && !_is_runtime_scaffold(node)
+    scope = _snapshot_scope(source)
+    scope_nodes = collect(traverse(scope, identity))
+    nodes = filter(scope_nodes) do node
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.internode,
+            AMAPSIM_MTG_SYMBOLS.leaf,
+        ) || return false
+        if node_symbol == AMAPSIM_MTG_SYMBOLS.internode &&
+           _is_runtime_scaffold(node)
+            return false
+        end
+        include_inactive && return true
+        axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
+        return organ_is_active(node) &&
+               (axis === nothing || organ_is_active(axis))
     end
     sort!(nodes; by=node_id)
     rows = map(nodes) do node
         plant = _snapshot_plant(node)
         plant === nothing && throw(ArgumentError(
-            "internode $(node_id(node)) does not belong to a plant",
+            "organ $(node_id(node)) does not belong to a plant",
         ))
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         axis === nothing && throw(ArgumentError(
-            "internode $(node_id(node)) does not belong to an axis",
+            "organ $(node_id(node)) does not belong to an axis",
         ))
         coordinates = _geometry_coordinates(node, require_geometry)
         attributes = MultiScaleTreeGraph.node_attributes(node)
-        model_length = _geometry_measure(attributes, :Length, node_id(node))
-        top_width = _geometry_measure(attributes, :Width, node_id(node))
+        organ_id = node_id(node)
+        organ_symbol = symbol(node)
+        is_leaf = organ_symbol == AMAPSIM_MTG_SYMBOLS.leaf
+        axis_internode_index = is_leaf ? nothing : _internode_axis_index_value(node)
+        bearer_axis_internode_index = _geometry_axis_bearer_internode_index(axis)
+        model_length = _geometry_measure(attributes, :Length, organ_id)
+        top_width = _geometry_measure(attributes, :Width, organ_id)
         base_ratio = _geometry_measure(
             attributes,
             :BaseDiameterRatio,
-            node_id(node),
+            organ_id,
         )
         base_width = if top_width === nothing || base_ratio === nothing
             nothing
@@ -264,8 +331,13 @@ function geometry_table(
             plant_index=index(plant),
             axis_id=node_id(axis),
             axis_index=index(axis),
-            internode_id=node_id(node),
-            axis_internode_index=_internode_axis_index_value(node),
+            organ_id,
+            organ_symbol,
+            organ_index=index(node),
+            internode_id=is_leaf ? nothing : organ_id,
+            axis_internode_index,
+            bearer_axis_internode_index,
+            organ_kind=_geometry_organ_kind(node),
             model_length,
             top_width,
             base_width,
@@ -304,6 +376,7 @@ function _summary_total_length(nodes)
     total = 0.0
     for node in nodes
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode || continue
+        _is_runtime_scaffold(node) && continue
         length_value = get(
             MultiScaleTreeGraph.node_attributes(node),
             :Length,
@@ -322,6 +395,24 @@ function _summary_total_length(nodes)
     return total
 end
 
+function _zone_development_site_count(zone)
+    symbol(zone) == AMAPSIM_MTG_SYMBOLS.zone || throw(ArgumentError(
+        "developmental-site counts require a Zone node",
+    ))
+    value = get(
+        MultiScaleTreeGraph.node_attributes(zone),
+        :DevelopmentSiteCount,
+        nothing,
+    )
+    value isa Integer || throw(ArgumentError(
+        "canonical Zone $(node_id(zone)) requires an integer DevelopmentSiteCount",
+    ))
+    return _validate_development_count(
+        value,
+        "zone developmental-site count",
+    )
+end
+
 function _legacy_mtg_scope(nodes, axes, growth_units)
     developed_growth_unit_ids = Set(
         node_id(node) for node in growth_units if
@@ -332,18 +423,19 @@ function _legacy_mtg_scope(nodes, axes, growth_units)
         ) isa Real
     )
     is_developed_descendant(node) = begin
-        growth_unit = _ancestor_with_symbol(
+        growth_unit = _normalization_scope(
             node,
             AMAPSIM_MTG_SYMBOLS.growth_unit,
         )
-        !isnothing(growth_unit) &&
+        symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit &&
             node_id(growth_unit) in developed_growth_unit_ids
     end
     developed_test_axis_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis))
         for node in nodes if
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site &&
-        is_developed_descendant(node)
+        symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
+        is_developed_descendant(node) &&
+        _zone_development_site_count(node) > 0
     )
     legacy_mtg_axis_visible(axis) = begin
         node_id(axis) in developed_test_axis_ids || return false
@@ -439,22 +531,45 @@ function _legacy_mtg_branch_order_summary(plant)
         row[state_field] += 1
     end
     for node in nodes
-        count_field = if symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit
-            "growth_unit_count"
-        elseif symbol(node) == AMAPSIM_MTG_SYMBOLS.zone
-            "zone_count"
-        elseif symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site
-            "element_count"
-        else
-            continue
-        end
+        node_symbol = symbol(node)
+        node_symbol in (
+            AMAPSIM_MTG_SYMBOLS.growth_unit,
+            AMAPSIM_MTG_SYMBOLS.zone,
+        ) || continue
         scope.is_developed_descendant(node) || continue
         scope.is_legacy_mtg_descendant(node) || continue
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         order = axis_order[node_id(axis)]
-        row_for_order(order)[count_field] += 1
+        row = row_for_order(order)
+        if node_symbol == AMAPSIM_MTG_SYMBOLS.growth_unit
+            row["growth_unit_count"] += 1
+        else
+            row["zone_count"] += 1
+            row["element_count"] += _zone_development_site_count(node)
+        end
     end
     return [rows_by_order[order] for order in sort!(collect(keys(rows_by_order)))]
+end
+
+function _legacy_bearer_test_rank(axis)
+    phytomer = parent(axis)
+    !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer ||
+        throw(ArgumentError(
+            "legacy-visible lateral axis $(node_id(axis)) must be a direct child of its bearer Phytomer",
+        ))
+    value = get(
+        MultiScaleTreeGraph.node_attributes(phytomer),
+        :LegacyAxisTestIndex,
+        nothing,
+    )
+    value isa Integer && !(value isa Bool) || throw(ArgumentError(
+        "legacy-visible lateral axis $(node_id(axis)) requires an integer LegacyAxisTestIndex on its bearer Phytomer",
+    ))
+    value > 0 || throw(DomainError(
+        value,
+        "bearer Phytomer LegacyAxisTestIndex must be positive for legacy correspondence",
+    ))
+    return Int(value)
 end
 
 function _legacy_mtg_axis_strata_summary(plant)
@@ -469,23 +584,24 @@ function _legacy_mtg_axis_strata_summary(plant)
         axis -> node_id(axis) in scope.legacy_mtg_axis_ids,
         axes,
     )
+    isempty(visible_axes) && return (;
+        physiological_ages=Dict{String,Any}[],
+        branch_types=Dict{String,Any}[],
+        bearer_ranks=Dict{String,Any}[],
+    )
     physiological_age_counts = Dict{Float64,Int}()
     branch_type_counts = Dict{String,Int}()
     bearer_rank_counts = Dict{Int,Int}()
     primary_axis_count = 0
     for axis in visible_axes
         attributes = MultiScaleTreeGraph.node_attributes(axis)
-        physiological_age = get(attributes, :PhysiologicalAge, nothing)
-        physiological_age isa Real &&
-            !(physiological_age isa Bool) &&
-            isfinite(physiological_age) ||
-            throw(ArgumentError(
-                "legacy-visible axes require a finite real PhysiologicalAge " *
-                "for run-manifest stratification",
-            ))
+        physiological_age = _axis_initial_physiological_age(
+            axis;
+            allow_legacy=false,
+        )
         physiological_age >= 1 || throw(DomainError(
             physiological_age,
-            "axis PhysiologicalAge must be at least one for run-manifest stratification",
+            "axis InitialPhysiologicalAge must be at least one for run-manifest stratification",
         ))
         age = Float64(physiological_age)
         physiological_age_counts[age] =
@@ -496,17 +612,7 @@ function _legacy_mtg_axis_strata_summary(plant)
             primary_axis_count += 1
             "primary"
         else
-            bearer_rank = get(attributes, :BearerAxisInternodeIndex, nothing)
-            bearer_rank isa Integer && !(bearer_rank isa Bool) ||
-                throw(ArgumentError(
-                    "legacy-visible lateral axes require an integer " *
-                    "BearerAxisInternodeIndex for run-manifest stratification",
-                ))
-            bearer_rank > 0 || throw(DomainError(
-                bearer_rank,
-                "BearerAxisInternodeIndex must be positive for run-manifest stratification",
-            ))
-            rank = Int(bearer_rank)
+            rank = _legacy_bearer_test_rank(axis)
             bearer_rank_counts[rank] = get(bearer_rank_counts, rank, 0) + 1
 
             raw_branch_type = get(attributes, :BranchingType, nothing)
@@ -566,7 +672,8 @@ Return one deterministic Tables.jl-compatible summary row per plant in
 `source`. Rows report the plant and stage identifiers, total node count,
 botanical hierarchy counts, developed hierarchy counts that exclude the
 initialized root scaffold, axis-state counts, and the sum of realized internode
-`Length` attributes. The summary is structural and deliberately does not assign
+`Length` attributes. Native leaf totals are reported separately from active
+and inactive lifecycle counts. The summary is structural and deliberately does not assign
 a public meaning to AMAPSim development time. The `legacy_mtg_*` counts match
 the historical `OutputMtgAmapsim` export scope, which omits nature-2 axes and
 their descendants as well as axes without a developed test position. The
@@ -653,15 +760,19 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                         is_legacy_mtg_descendant(node),
                 nodes,
             ),
-            test_site_count=count(
-                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site,
+            phytomer_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer,
                 nodes,
             ),
-            developed_test_site_count=count(
-                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site &&
+            developed_phytomer_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer &&
                         is_developed_descendant(node),
                 nodes,
             ),
+            # Compatibility columns make removal of public TestSite nodes
+            # explicit instead of silently changing the table schema.
+            test_site_count=0,
+            developed_test_site_count=0,
             internode_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.internode,
                 nodes,
@@ -671,11 +782,26 @@ function summary_table(source::Union{AMAPSimTopology,Node})
                         is_developed_descendant(node),
                 nodes,
             ),
-            legacy_mtg_element_count=count(
-                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.test_site &&
-                        is_developed_descendant(node) &&
-                        is_legacy_mtg_descendant(node),
+            leaf_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.leaf,
                 nodes,
+            ),
+            active_leaf_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.leaf &&
+                        organ_is_active(node),
+                nodes,
+            ),
+            inactive_leaf_count=count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.leaf &&
+                        !organ_is_active(node),
+                nodes,
+            ),
+            legacy_mtg_element_count=sum(
+                _zone_development_site_count(node) for node in nodes if
+                symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
+                is_developed_descendant(node) &&
+                is_legacy_mtg_descendant(node);
+                init=0,
             ),
             bud_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.bud,

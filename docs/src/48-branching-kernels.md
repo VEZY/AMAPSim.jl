@@ -1,4 +1,12 @@
-# Branching kernels
+# [Branching kernels](@id branching-kernels)
+
+```@meta
+CurrentModule = AMAPSim
+```
+
+The branching state machines are part of the explicit model-implementer
+surface. Import them with `using AMAPSim.Modeling`; ordinary plant generation
+needs only `using AMAPSim`.
 
 AMAPSim implements its short branching processes directly rather than adding a
 general Markov-chain dependency. The transition probabilities depend on the

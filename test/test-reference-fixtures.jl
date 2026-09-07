@@ -1,4 +1,5 @@
 @testmodule CoupledFixtureModel begin
+    using AMAPSim.Modeling
     using AMAPSim
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -32,7 +33,7 @@
         ))
         runtime = runtime_model(context)
         plants = Dict(
-            index(object.status.node) => object for
+            index(source_node(runtime, object)) => object for
             object in model_objects(runtime; scale=:Plant)
         )
         source = plants[modifier.source_plant_index]
@@ -49,7 +50,7 @@
                 legacy_priority=5,
             )
             status.injected_event_id = injected.value
-            status.injected_target_plant_id = node_id(target.status.node)
+            status.injected_target_plant_id = node_id(source_node(runtime, target))
         end
         coordinated = last(status.coordination_trace)
         push!(
@@ -64,11 +65,11 @@
                 target_processed_events=target.status.processed_events,
                 source_internode_count=count(
                     node -> symbol(node) == :Internode,
-                    traverse(source.status.node, identity),
+                    traverse(source_node(runtime, source), identity),
                 ),
                 target_internode_count=count(
                     node -> symbol(node) == :Internode,
-                    traverse(target.status.node, identity),
+                    traverse(source_node(runtime, target), identity),
                 ),
                 injected_event_id=Int(status.injected_event_id),
             ),
@@ -79,6 +80,7 @@
 end
 
 @testmodule ReferenceFixtureSupport begin
+    using AMAPSim.Modeling
     using AMAPSim
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -87,6 +89,7 @@ end
     using TOML
 
     const FIXTURE_ROOT = joinpath(pkgdir(AMAPSim), "test", "fixtures")
+    const MEASUREMENT_CONTRACT = "developed_internodes_excluding_runtime_scaffold"
 
     const BASE_EVENT_FIELDS = (
         "plant_id",
@@ -97,6 +100,7 @@ end
         "growth_unit_index",
         "cycle_index",
         "zone_kind",
+        "phytomer_id",
         "test_site_id",
         "growth_unit_test_index",
         "realized",
@@ -131,6 +135,17 @@ end
     )
 
     file_sha256(path) = bytes2hex(SHA.sha256(read(path)))
+
+    function assert_measurement_contract(expected)
+        measurements = expected["measurements"]
+        rows = measurements isa AbstractDict ? (measurements,) : measurements
+        @test expected["normalization_version"] == 3
+        @test all(
+            get(measurement, "contract", nothing) == MEASUREMENT_CONTRACT for
+            measurement in rows
+        )
+        return nothing
+    end
 
     function normalize_event_value(field::AbstractString, value)
         ismissing(value) && return "<missing>"
@@ -217,6 +232,7 @@ end
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
         expected = TOML.parsefile(expected_path)
+        assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
         @test fixture["classification"] == "synthetic"
@@ -281,6 +297,7 @@ end
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
         expected = TOML.parsefile(expected_path)
+        assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
         @test fixture["classification"] == "synthetic"
@@ -336,7 +353,7 @@ end
 
         plants = sort!(
             collect(model_objects(model; scale=:Plant));
-            by=object -> index(object.status.node),
+            by=object -> index(source_node(model, object)),
         )
         actual_seeds = Int.(getproperty.(getproperty.(plants, :status), :random_seed))
         @test actual_seeds == expected["plant_seeds"]
@@ -412,6 +429,7 @@ end
         parameter_hash_before = file_sha256(parameter_path)
         expected_hash_before = file_sha256(expected_path)
         expected = TOML.parsefile(expected_path)
+        assert_measurement_contract(expected)
 
         @test fixture["case_name"] == case_name
         @test fixture["classification"] == "synthetic"
@@ -483,7 +501,7 @@ end
 
         plants = sort!(
             collect(model_objects(model; scale=:Plant));
-            by=object -> index(object.status.node),
+            by=object -> index(source_node(model, object)),
         )
         scene_status = only(model_objects(model; scale=:Scene)).status
         @test Int.(getproperty.(getproperty.(plants, :status), :random_seed)) ==
@@ -541,6 +559,7 @@ end
 end
 
 @testitem "Reference fixture index pins self-contained immutable bundles" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     using TOML
 
     index_path = joinpath(ReferenceFixtureSupport.FIXTURE_ROOT, "index.toml")
@@ -586,6 +605,7 @@ end
 end
 
 @testitem "Synthetic unbranched fixture preserves exact trace and topology" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_unbranched_stage1",
     )
@@ -596,6 +616,7 @@ end
 end
 
 @testitem "Synthetic immediate fixture preserves exact whorl trace and topology" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_immediate_stage1",
     )
@@ -606,6 +627,7 @@ end
 end
 
 @testitem "Synthetic delayed fixture branches only at growth-unit completion" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_delayed_stage1",
     )
@@ -616,6 +638,7 @@ end
 end
 
 @testitem "Synthetic cycle-delayed fixture branches at an internal cycle boundary" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_cycle_delayed_stage1",
     )
@@ -629,6 +652,7 @@ end
 end
 
 @testitem "Synthetic traumatic fixture branches in a fatal parent event" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_traumatic_stage1",
     )
@@ -645,6 +669,7 @@ end
 end
 
 @testitem "Synthetic dormancy fixture delays and resumes apical growth" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_dormancy_stage3",
     )
@@ -658,6 +683,7 @@ end
 end
 
 @testitem "Synthetic semi-Markov fixture pins the selected branching model" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_immediate_semimarkov_stage1",
     )
@@ -670,6 +696,7 @@ end
 end
 
 @testitem "Synthetic progressive-pruning fixture removes growth units then the axis" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_progressive_pruning_stage5",
     )
@@ -681,28 +708,33 @@ end
         :remove_terminal_growth_unit,
         :total_axis_pruning,
     ]
-    @test getproperty.(events[3:4], :pruned_growth_unit_id) == [16, 11]
+    @test getproperty.(events[3:4], :pruned_growth_unit_id) == [15, 10]
     @test events[5].pruned_axis_id == 3
     @test summary.axis_count == 0
     @test summary.bud_count == 0
 end
 
-@testitem "Synthetic failed-test fixture retains the site without an internode" setup=[ReferenceFixtureSupport] begin
+@testitem "Synthetic failed-test fixture keeps a private attempt without a phytomer" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_failed_test_stage1",
     )
     event = only(event_table(result.model))
     summary = only(summary_table(result))
     @test event.realized === false
-    @test event.test_site_id == 14
+    @test event.phytomer_id === nothing
+    @test event.test_site_id === nothing
     @test event.internode_id === nothing
     @test event.growth_unit_ended === true
-    @test summary.test_site_count == 2
-    @test summary.developed_test_site_count == 1
+    @test summary.phytomer_count == 0
+    @test summary.developed_phytomer_count == 0
+    @test summary.test_site_count == 0
+    @test summary.developed_test_site_count == 0
     @test summary.developed_internode_count == 0
 end
 
 @testitem "Synthetic mortality fixture prunes the dead axis at the same time" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_death_total_pruning_stage1",
     )
@@ -721,6 +753,7 @@ end
 end
 
 @testitem "Synthetic two-plant fixture preserves independent streams and results" setup=[ReferenceFixtureSupport] begin
+    using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_independent_multi_plant_fixture(
         "synthetic_independent_two_plant_stage1",
     )
@@ -735,6 +768,7 @@ end
     ReferenceFixtureSupport,
     CoupledFixtureModel,
 ] begin
+    using AMAPSim.Modeling
     modifier = CoupledFixtureModel.SyntheticCrossPlantModifier(1, 2, 0.75)
     result = ReferenceFixtureSupport.assert_coupled_multi_plant_fixture(
         "synthetic_coupled_two_plant_stage1",
@@ -749,6 +783,6 @@ end
         :apical_growth,
         :apical_growth,
     ]
-    @test getproperty.(trace, :plant_id) == [2, 11, 11, 2, 11]
+    @test getproperty.(trace, :plant_id) == [2, 10, 10, 2, 10]
     @test result.scene_status.modifier_call_count == 5
 end

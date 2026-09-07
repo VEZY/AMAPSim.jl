@@ -12,6 +12,13 @@ const FIXTURE = joinpath(@__DIR__, "fixtures", "synthetic.fpa")
         help = String(take!(stdout))
         @test occursin("usage: amapsim", help)
         @test occursin("legacy developmental horizon", help)
+        @test occursin(r"mtg or standalone\s+embedded opf", lowercase(help))
+        @test occursin("not calendar time", help)
+        @test occursin("linked OPS", help)
+        @test occursin("legacy output modules", help)
+        @test occursin("compiled plugins", help)
+        @test !occursin("-cModule", help)
+        @test !occursin("LineTree", help)
         @test isempty(String(take!(stderr)))
 
         @test AMAPSimApp.main(String[]; stdout, stderr) == 2

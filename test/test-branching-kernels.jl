@@ -1,4 +1,5 @@
 @testitem "Immediate Markov branching preserves state probabilities" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -62,16 +63,77 @@
         0.0,
         1,
         false;
-        previous_initial_probability=0.0,
+        previous_branching=reset_branching,
+        previous_position=0,
     )
     @test reset.state_reset === true
     @test reset.previous_branched === nothing
     @test reset.initial_probability == 1.0
     @test reset.branch_probability == 1.0
     @test reset.branched === true
+
+    compatibility_reset = sample_immediate_markov_state(
+        StableRNG(1),
+        branching(initial=1.0, unbranched_stay=1.0, branched_stay=0.0),
+        0.0,
+        0,
+        false;
+        previous_initial_probability=0.0,
+    )
+    @test compatibility_reset.state_reset === true
+    @test compatibility_reset.previous_branched === nothing
+    @test compatibility_reset.branched === true
+    @test_throws ArgumentError sample_immediate_markov_state(
+        StableRNG(1),
+        reset_branching,
+        0.0,
+        1,
+        false;
+        previous_branching=reset_branching,
+        previous_position=0,
+        previous_initial_probability=0.0,
+    )
+
+    age_surface = ParameterSurface(
+        [0.0, 1.0],
+        AMAPSim.AbstractParameterCurve{Float64}[
+            ParameterCurve([0.0], [0.0]),
+            ParameterCurve([0.0], [1.0]),
+        ];
+        interpolation=PreviousStep,
+    )
+    age_branching = ParameterGroup((;
+        immediate_initial_probability=age_surface,
+        immediate_unbranched_state_probability=surface(1.0),
+        immediate_branched_state_probability=surface(0.0),
+    ))
+    preserved_across_age_change = sample_immediate_markov_state(
+        StableRNG(1),
+        age_branching,
+        1.0,
+        1,
+        false;
+        previous_branching=age_branching,
+        previous_position=0,
+    )
+    @test preserved_across_age_change.initial_probability == 1.0
+    @test preserved_across_age_change.state_reset === false
+    @test preserved_across_age_change.previous_branched === false
+    @test preserved_across_age_change.branch_probability == 0.0
+    @test preserved_across_age_change.branched === false
+
+    @test_throws ArgumentError sample_immediate_markov_state(
+        StableRNG(1),
+        age_branching,
+        1.0,
+        1,
+        false;
+        previous_position=0,
+    )
 end
 
 @testitem "Immediate semi-Markov branching tracks and caps residence" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -153,11 +215,68 @@ end
     @test capped.branched === true
     @test capped.remaining_positions == 1
 
+    single_control_curve = ParameterCurve([4.0], [1.0])
+    single_control_branching = ParameterGroup(merge(
+        branching(initial=1.0, branched_minimum=10.0).values,
+        (
+            immediate_unbranched_state_probability=ParameterSurface(
+                [0.0],
+                AMAPSim.AbstractParameterCurve{Float64}[single_control_curve],
+            ),
+        ),
+    ))
+    single_control = advance_immediate_semimarkov_state(
+        StableRNG(1),
+        single_control_branching,
+        0.0,
+        0,
+    )
+    @test single_control.branched === true
+    @test single_control.remaining_positions == 10
+
+    lower_control_curve = ParameterCurve([0.0, 1.0], [1.0, 1.0])
+    upper_control_curve = ParameterCurve([0.0, 10.0], [1.0, 1.0])
+    ragged_linear_stay = ParameterSurface(
+        [0.0, 2.0],
+        AMAPSim.AbstractParameterCurve{Float64}[
+            lower_control_curve,
+            upper_control_curve,
+        ];
+        interpolation=LinearInterpolation,
+    )
+    ragged_linear_branching = ParameterGroup(merge(
+        branching(initial=1.0, branched_minimum=5.0).values,
+        (immediate_unbranched_state_probability=ragged_linear_stay,),
+    ))
+    ragged_linear = advance_immediate_semimarkov_state(
+        StableRNG(1),
+        ragged_linear_branching,
+        1.0,
+        0,
+    )
+    @test ragged_linear.branched === true
+    @test ragged_linear.remaining_positions == 5
+
+    ragged_previous_stay = ParameterSurface(
+        [0.0, 2.0],
+        AMAPSim.AbstractParameterCurve{Float64}[
+            lower_control_curve,
+            upper_control_curve,
+        ];
+        interpolation=PreviousStep,
+    )
+    @test AMAPSim._next_surface_control_position(
+        ragged_previous_stay,
+        1.0,
+        0.0,
+    ) == 1.0
+
     @test_throws ArgumentError ImmediateSemiMarkovState(nothing, 1)
     @test_throws DomainError ImmediateSemiMarkovState(false, -1)
 end
 
 @testitem "Delayed Markov branching preserves three-state transition rows" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -284,6 +403,7 @@ end
 end
 
 @testitem "Cycle-delayed Markov branching uses its dedicated surfaces" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -345,6 +465,7 @@ end
 end
 
 @testitem "Traumatic Markov branching uses its dedicated surfaces" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -406,6 +527,7 @@ end
 end
 
 @testitem "Traumatic semi-Markov branching preserves the source stock behavior" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -481,6 +603,7 @@ end
 end
 
 @testitem "Cycle-delayed branch initialization uses its dedicated vigor law" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     curve(value) = ParameterCurve([0.0], [value])
@@ -545,6 +668,7 @@ end
 end
 
 @testitem "Traumatic branch initialization uses its dedicated vigor law" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     curve(value) = ParameterCurve([0.0], [value])
@@ -617,6 +741,7 @@ end
 end
 
 @testitem "Reiteration classification uses child vigor and parent order" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     topology(maximum) = ParameterGroup((;
         maximum_reiteration_order=curve(maximum),
@@ -631,6 +756,7 @@ end
 end
 
 @testitem "Delayed branch initialization preserves type-specific vigor laws" begin
+    using AMAPSim.Modeling
     using StableRNGs: StableRNG
 
     curve(value) = ParameterCurve([0.0], [value])
@@ -726,6 +852,7 @@ end
 end
 
 @testitem "Delayed semi-Markov branching tracks three-state residence" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -815,6 +942,7 @@ end
 end
 
 @testitem "Immediate production windows retain legacy position offsets" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     global_parameters(direction) = ParameterGroup((;
         delayed_branch_counting_direction=curve(direction),
@@ -839,6 +967,7 @@ end
 end
 
 @testitem "Immediate branching state resets on the configured topology unit" begin
+    using AMAPSim.Modeling
     curve(value) = ParameterCurve([0.0], [value])
     topology(unit) = ParameterGroup((; topology_counting_unit=curve(unit)))
 
@@ -880,10 +1009,12 @@ end
 end
 
 @testitem "Floating apical windows expire only current-scope branches" begin
-    @test !is_outside_apical_production_window(3, 3, 2, 1)
+    using AMAPSim.Modeling
+    @test is_outside_apical_production_window(3, 3, 2, 1)
     @test is_outside_apical_production_window(3, 3, 1, 1)
     @test !is_outside_apical_production_window(6, 2, 3, 1)
-    @test is_outside_apical_production_window(6, 3, 3, 1)
+    @test !is_outside_apical_production_window(6, 3, 3, 1)
+    @test is_outside_apical_production_window(6, 4, 3, 1)
     @test is_outside_apical_production_window(2, 2, 2, -1)
     @test_throws DomainError is_outside_apical_production_window(2, 2, 0, 1)
     @test_throws DomainError is_outside_apical_production_window(2, 2, 3, 1)
@@ -891,6 +1022,7 @@ end
 end
 
 @testitem "Axillary whorls retain independently sampled slot identities" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 
@@ -921,6 +1053,7 @@ end
 end
 
 @testitem "Immediate child initialization preserves signed vigor jumps" begin
+    using AMAPSim.Modeling
     using Random: rand
     using StableRNGs: StableRNG
 

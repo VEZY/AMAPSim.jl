@@ -13,6 +13,8 @@ const AMAPSIM_MTG_SCALES = (
     growth_unit=4,
     growth_cycle=5,
     zone=6,
+    phytomer=7,
+    # Legacy v0.1 input only. Canonical v0.3 scenes never emit TestSite.
     test_site=7,
     organ=8,
 )
@@ -26,11 +28,30 @@ const AMAPSIM_MTG_SYMBOLS = (
     growth_unit=:GrowthUnit,
     growth_cycle=:GrowthCycle,
     zone=:Zone,
+    phytomer=:Phytomer,
+    # Legacy v0.1 input only. Canonical v0.3 scenes never emit TestSite.
     test_site=:TestSite,
     internode=:Internode,
     bud=:Bud,
     leaf=:Leaf,
 )
+
+const _AMAPSIM_LEGACY_MTG_SCHEMA_VERSION = "0.1"
+const _AMAPSIM_PREVIOUS_MTG_SCHEMA_VERSION = "0.2"
+const _AMAPSIM_MTG_SCHEMA_VERSION = "0.3"
+
+function _reject_mtg_runtime_status(node, context::AbstractString)
+    attributes = MultiScaleTreeGraph.node_attributes(node)
+    haskey(attributes, :plantsimengine_status) || return nothing
+    throw(ArgumentError(
+        "$context cannot initialize MTG node $(node_id(node)): " *
+        "attribute :plantsimengine_status is obsolete runtime state. " *
+        "Remove it from each affected node with " *
+        "delete!(node, :plantsimengine_status), or regenerate the persisted " *
+        "MTG/OPF with the current writer, " *
+        "and retrieve runtime state with PlantSimEngine.model_status(model, node).",
+    ))
+end
 
 """
     AMAPSimTopology
@@ -46,7 +67,7 @@ struct AMAPSimTopology{N}
     growth_unit::N
     growth_cycle::N
     zone::N
-    test_site::N
+    phytomer::Union{Nothing,N}
     internode::N
     bud::N
 end
@@ -82,7 +103,7 @@ function _new_amapsim_scene()
     symbols = AMAPSIM_MTG_SYMBOLS
     return Node(
         NodeMTG(:/, symbols.scene, 1, scales.scene),
-        (Schema="AMAPSim.jl", SchemaVersion="0.1"),
+        (Schema="AMAPSim.jl", SchemaVersion=_AMAPSIM_MTG_SCHEMA_VERSION),
     )
 end
 
@@ -90,9 +111,10 @@ end
     build_initial_topology(; kwargs...) -> AMAPSimTopology
 
 Build a minimal AMAPSim scene containing one plant, main axis, annual shoot,
-growth unit, growth cycle, zone, test site, realized internode, and apical bud.
-This is the topology seed used before the developmental kernels add further
-sites or lateral axes.
+growth unit, growth cycle, zone, internode, and apical bud. A deliberately
+botanical seed (`runtime_scaffold=false`) places the organs below a real
+`Phytomer`; the parameter-derived runtime scaffold deliberately has no
+phytomer because it is not a developed botanical unit.
 
 `stage` is retained as the nonnegative integer legacy developmental horizon
 associated with the architecture. It is not a calendar, thermal, physiological
@@ -119,17 +141,24 @@ function build_initial_topology(
     parameters::AMAPSimParameters;
     plant_index::Integer=1,
     stage::Integer=0,
-    physiological_age::Integer=parameters.initialization.initial_physiological_age,
+    axis_category::Union{Nothing,AxisCategory}=nothing,
+    physiological_age::Union{Nothing,Integer}=nothing,
     position=(0.0, 0.0, 0.0),
     internode_length::Real=parameters.initialization.initial_truncated_internode_length,
     internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
     runtime_scaffold::Bool=true,
 )
+    resolved_age = _resolved_initial_physiological_age(
+        axis_category,
+        physiological_age,
+        parameters.initialization.initial_physiological_age,
+    )
     return build_initial_topology(
         ;
         plant_index,
         stage,
-        physiological_age,
+        axis_category,
+        physiological_age=resolved_age,
         position,
         internode_length,
         internode_width,
@@ -142,13 +171,17 @@ end
 
 Add one minimally initialized plant below an existing AMAPSim scene. Plant
 indices must be unique within the scene; graph node IDs remain monotonic across
-all plants.
+all plants. When `axis_category` is supplied, its initial physiological age is
+used unless the same value is given explicitly through `physiological_age`.
+The new axis and apical bud receive only their scale-specific age attributes.
+Legacy aliases are accepted only through explicit plant-file normalization.
 """
 function add_initial_plant!(
     scene::Node;
     plant_index::Integer=1,
     stage::Integer=0,
-    physiological_age::Integer=1,
+    axis_category::Union{Nothing,AxisCategory}=nothing,
+    physiological_age::Union{Nothing,Integer}=nothing,
     position=(0.0, 0.0, 0.0),
     internode_length::Real=0.0,
     internode_width::Real=0.0,
@@ -166,9 +199,21 @@ function add_initial_plant!(
     )
     duplicate_index && throw(ArgumentError("plant index $plant_index already exists"))
     stage = _validate_topology_count(stage, "stage"; allow_zero=true)
+    physiological_age = _resolved_initial_physiological_age(
+        axis_category,
+        physiological_age,
+        1,
+    )
+    physiological_age isa Integer || throw(ArgumentError(
+        "initial topology physiological age must be an integer",
+    ))
     physiological_age = _validate_topology_count(
         physiological_age,
-        "physiological age",
+        "initial topology physiological age",
+    )
+    age_attributes = _axis_meristem_initialization_attributes(
+        physiological_age;
+        category=axis_category,
     )
     x, y, z = _validate_position(position)
     internode_length = _validate_topology_measure(internode_length, "internode length")
@@ -176,6 +221,9 @@ function add_initial_plant!(
 
     scales = AMAPSIM_MTG_SCALES
     symbols = AMAPSIM_MTG_SYMBOLS
+    scope_counts = runtime_scaffold ?
+                   (DevelopmentSiteCount=0, PhytomerCount=0) :
+                   (DevelopmentSiteCount=1, PhytomerCount=1)
 
     plant = _amapsim_node(
         scene,
@@ -191,13 +239,16 @@ function add_initial_plant!(
         symbols.axis,
         1,
         scales.axis;
-        attributes=(
-            Order=0,
-            ReiterationOrder=0,
-            InitialPhyllotaxyAngle=0.0,
-            Nature=0,
-            PhysiologicalAge=physiological_age,
-            State="active",
+        attributes=merge(
+            (
+                Order=0,
+                ReiterationOrder=0,
+                InitialPhyllotaxyAngle=0.0,
+                Nature=0,
+                State="active",
+            ),
+            scope_counts,
+            age_attributes.axis,
         ),
     )
     annual_shoot = _amapsim_node(
@@ -208,13 +259,14 @@ function add_initial_plant!(
         scales.annual_shoot;
         attributes=(AnnualShootIndex=1,),
     )
+    axis[:InitializationBearerID] = node_id(annual_shoot)
     growth_unit = _amapsim_node(
         annual_shoot,
         :/,
         symbols.growth_unit,
         1,
         scales.growth_unit;
-        attributes=(GrowthUnitIndex=1,),
+        attributes=merge((GrowthUnitIndex=1,), scope_counts),
     )
     growth_cycle = _amapsim_node(
         growth_unit,
@@ -222,7 +274,7 @@ function add_initial_plant!(
         symbols.growth_cycle,
         1,
         scales.growth_cycle;
-        attributes=(CycleIndex=1,),
+        attributes=merge((CycleIndex=1,), scope_counts),
     )
     zone = _amapsim_node(
         growth_cycle,
@@ -230,22 +282,32 @@ function add_initial_plant!(
         symbols.zone,
         1,
         scales.zone;
-        attributes=(ZoneIndex=1, ZoneKind="preformed"),
+        attributes=merge((ZoneIndex=1, ZoneKind="preformed"), scope_counts),
     )
-    test_site = _amapsim_node(
+    phytomer = runtime_scaffold ? nothing : _amapsim_node(
         zone,
         :/,
-        symbols.test_site,
+        symbols.phytomer,
         1,
-        scales.test_site;
+        scales.phytomer;
         attributes=(
-            TestSiteIndex=1,
-            RealizedInternode=true,
+            AxisPhytomerIndex=1,
+            GrowthUnitPhytomerIndex=1,
+            CyclePhytomerIndex=1,
+            ZonePhytomerIndex=1,
+            LegacyAxisTestIndex=1,
+            LegacyGrowthUnitTestIndex=1,
+            LegacyCycleTestIndex=1,
+            LegacyZoneTestIndex=1,
+            AxisInternodeIndex=1,
+            GrowthUnitInternodeIndex=1,
+            CycleInternodeIndex=1,
             BranchingState="undifferentiated",
         ),
     )
+    organ_parent = isnothing(phytomer) ? zone : phytomer
     internode = emit_internode!(
-        test_site;
+        organ_parent;
         index=1,
         scale=scales.organ,
         link=:/,
@@ -256,12 +318,12 @@ function add_initial_plant!(
         bump_scene=false,
     )
     bud = _amapsim_node(
-        test_site,
+        organ_parent,
         :/,
         symbols.bud,
         1,
         scales.organ;
-        attributes=(PhysiologicalAge=physiological_age, State="active"),
+        attributes=merge((State="active",), age_attributes.meristem),
     )
 
     return AMAPSimTopology(
@@ -272,7 +334,7 @@ function add_initial_plant!(
         growth_unit,
         growth_cycle,
         zone,
-        test_site,
+        phytomer,
         internode,
         bud,
     )
@@ -291,17 +353,24 @@ function add_initial_plant!(
     parameters::AMAPSimParameters;
     plant_index::Integer=1,
     stage::Integer=0,
-    physiological_age::Integer=parameters.initialization.initial_physiological_age,
+    axis_category::Union{Nothing,AxisCategory}=nothing,
+    physiological_age::Union{Nothing,Integer}=nothing,
     position=(0.0, 0.0, 0.0),
     internode_length::Real=parameters.initialization.initial_truncated_internode_length,
     internode_width::Real=parameters.initialization.initial_truncated_internode_diameter,
     runtime_scaffold::Bool=true,
 )
+    resolved_age = _resolved_initial_physiological_age(
+        axis_category,
+        physiological_age,
+        parameters.initialization.initial_physiological_age,
+    )
     return add_initial_plant!(
         scene;
         plant_index,
         stage,
-        physiological_age,
+        axis_category,
+        physiological_age=resolved_age,
         position,
         internode_length,
         internode_width,

@@ -1,4 +1,5 @@
 @testitem "Snapshot tables flatten deterministic multi-plant MTG rows" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using Tables
 
@@ -21,6 +22,8 @@
         attributes=(:State, :Length, :CustomMeasurement),
     )
     @test Tables.istable(rows)
+    schema = Tables.schema(rows)
+    @test isnothing(schema)
     @test getfield.(rows, :node_id) ==
           sort!(node_id.(traverse(first_topology.scene, identity)))
     @test propertynames(first(rows)) == (
@@ -53,9 +56,23 @@
     @test second_internode_row.plant_id == node_id(second_topology.plant)
     @test second_internode_row.plant_index == 2
     @test second_internode_row.attr_CustomMeasurement === nothing
+
+    all_rows = snapshot_table(first_topology.scene)
+    all_schema = Tables.schema(all_rows)
+    @test isnothing(all_schema)
+    @test :attr_CustomMeasurement in propertynames(first(all_rows))
+    all_first_internode = only(filter(all_rows) do row
+        row.node_id == node_id(first_topology.internode)
+    end)
+    all_second_internode = only(filter(all_rows) do row
+        row.node_id == node_id(second_topology.internode)
+    end)
+    @test all_first_internode.attr_CustomMeasurement == 12.5
+    @test all_second_internode.attr_CustomMeasurement === nothing
 end
 
 @testitem "Plant summaries report fixed structural and state metrics" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph: node_id, prune!
     using Tables
 
@@ -83,9 +100,15 @@ end
     @test getfield.(rows, :developed_growth_unit_count) == [0, 0]
     @test getfield.(rows, :zone_count) == [1, 1]
     @test getfield.(rows, :developed_zone_count) == [0, 0]
+    @test getfield.(rows, :phytomer_count) == [1, 1]
+    @test getfield.(rows, :developed_phytomer_count) == [0, 0]
+    @test getfield.(rows, :test_site_count) == [0, 0]
     @test getfield.(rows, :developed_test_site_count) == [0, 0]
     @test getfield.(rows, :internode_count) == [1, 1]
     @test getfield.(rows, :developed_internode_count) == [0, 0]
+    @test getfield.(rows, :leaf_count) == [0, 0]
+    @test getfield.(rows, :active_leaf_count) == [0, 0]
+    @test getfield.(rows, :inactive_leaf_count) == [0, 0]
     @test getfield.(rows, :bud_count) == [1, 1]
     @test getfield.(rows, :dead_axis_count) == [1, 0]
     @test getfield.(rows, :active_axis_count) == [0, 1]
@@ -93,20 +116,50 @@ end
     @test getfield.(rows, :total_internode_length) == [1.25, 0.75]
 
     first_topology.growth_unit[:PhysiologicalAge] = 1.0
+    for scope in (
+        first_topology.axis,
+        first_topology.growth_unit,
+        first_topology.growth_cycle,
+        first_topology.zone,
+    )
+        scope[:DevelopmentSiteCount] = 3
+    end
     visible = only(summary_table(first_topology))
     @test visible.legacy_mtg_axis_count == 1
     @test visible.legacy_mtg_dead_axis_count == 1
     @test visible.legacy_mtg_developed_growth_unit_count == 1
     @test visible.legacy_mtg_developed_zone_count == 1
-    @test visible.legacy_mtg_element_count == 1
+    @test visible.phytomer_count == 1
+    @test visible.developed_phytomer_count == 1
+    @test visible.test_site_count == 0
+    @test visible.legacy_mtg_element_count == 3
 
     test_only_topology = build_initial_topology()
     test_only_topology.growth_unit[:PhysiologicalAge] = 1.0
     prune!(test_only_topology.internode)
     test_only = only(summary_table(test_only_topology))
     @test test_only.developed_internode_count == 0
+    @test test_only.phytomer_count == 1
+    @test test_only.developed_phytomer_count == 1
     @test test_only.legacy_mtg_axis_count == 1
     @test test_only.legacy_mtg_element_count == 1
+
+    failed_only_topology = build_initial_topology(runtime_scaffold=true)
+    failed_only_topology.growth_unit[:PhysiologicalAge] = 1.0
+    for scope in (
+        failed_only_topology.axis,
+        failed_only_topology.growth_unit,
+        failed_only_topology.growth_cycle,
+        failed_only_topology.zone,
+    )
+        scope[:DevelopmentSiteCount] = 2
+    end
+    failed_only = only(summary_table(failed_only_topology))
+    @test failed_only.phytomer_count == 0
+    @test failed_only.test_site_count == 0
+    @test failed_only.total_internode_length == 0.0
+    @test failed_only.legacy_mtg_axis_count == 1
+    @test failed_only.legacy_mtg_element_count == 2
 
     second_topology.axis[:Nature] = 2
     second_topology.growth_unit[:PhysiologicalAge] = 1.0
@@ -114,6 +167,8 @@ end
     @test filtered.axis_count == 1
     @test filtered.developed_growth_unit_count == 1
     @test filtered.developed_zone_count == 1
+    @test filtered.phytomer_count == 1
+    @test filtered.developed_phytomer_count == 1
     @test filtered.developed_internode_count == 1
     @test filtered.legacy_mtg_axis_count == 0
     @test filtered.legacy_mtg_active_axis_count == 0
@@ -130,6 +185,7 @@ end
 end
 
 @testitem "Snapshot geometry inclusion is explicit" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph: node_id
     using PlantGeom
 
@@ -155,6 +211,8 @@ end
 end
 
 @testitem "Geometry tables expose deterministic coordinates without objects" begin
+    using AMAPSim
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph: node_id
     using Tables
 
@@ -191,8 +249,13 @@ end
         :plant_index,
         :axis_id,
         :axis_index,
+        :organ_id,
+        :organ_symbol,
+        :organ_index,
         :internode_id,
         :axis_internode_index,
+        :bearer_axis_internode_index,
+        :organ_kind,
         :model_length,
         :top_width,
         :base_width,
@@ -211,7 +274,12 @@ end
     first_row = only(filter(row -> row.plant_index == 1, rows))
     @test first_row.plant_id == node_id(first_topology.plant)
     @test first_row.axis_id == node_id(first_topology.axis)
-    @test first_row.axis_internode_index === nothing
+    @test first_row.organ_id == node_id(first_topology.internode)
+    @test first_row.organ_symbol == :Internode
+    @test first_row.organ_index == 1
+    @test first_row.internode_id == node_id(first_topology.internode)
+    @test first_row.axis_internode_index == 1
+    @test first_row.bearer_axis_internode_index === nothing
     @test first_row.model_length == 1.0
     @test first_row.top_width == 0.2
     @test first_row.base_width == 0.2
@@ -237,4 +305,112 @@ end
 
     first_topology.internode[:Width] = -0.1
     @test_throws DomainError geometry_table(first_topology)
+    first_topology.internode[:Width] = 0.2
+
+    leaf_geometry = first_topology.internode[:geometry]
+    leaf_axis = AMAPSim._amapsim_node(
+        first_topology.phytomer,
+        :+,
+        :Axis,
+        2,
+        AMAPSIM_MTG_SCALES.axis;
+        attributes=(
+            Nature=0,
+            InitialPhysiologicalAge=4,
+            BearerAxisID=node_id(first_topology.axis),
+            BearerAxisPhytomerIndex=first_topology.phytomer[:AxisPhytomerIndex],
+            BearerAxisInternodeIndex=1,
+            BearerInternodeID=node_id(first_topology.internode),
+            BearerPhytomerID=node_id(first_topology.phytomer),
+        ),
+    )
+    leaf_phytomer = AMAPSim._amapsim_node(
+        leaf_axis,
+        :/,
+        :Phytomer,
+        1,
+        AMAPSIM_MTG_SCALES.phytomer;
+        attributes=(
+            AxisPhytomerIndex=1,
+            AxisInternodeIndex=1,
+        ),
+    )
+    native_leaf = AMAPSim._amapsim_node(
+        leaf_phytomer,
+        :/,
+        :Leaf,
+        1,
+        AMAPSIM_MTG_SCALES.organ;
+        attributes=(
+            OrganIndex=1,
+            WhorlSlot=1,
+            PhysiologicalAge=4.0,
+            BirthTime=0.0,
+            Lifespan=10.0,
+            OrganState=:active,
+            Length=1.0,
+            Width=0.2,
+            Thickness=0.01,
+            geometry=leaf_geometry,
+        ),
+    )
+    native_rows = geometry_table(first_topology.scene)
+    @test length(native_rows) == 3
+    leaf_row = only(filter(row -> row.organ_symbol == :Leaf, native_rows))
+    @test leaf_row.organ_id == node_id(native_leaf)
+    @test leaf_row.organ_index == 1
+    @test leaf_row.internode_id === nothing
+    @test :placement_axis_id ∉ propertynames(leaf_row)
+    @test :placement_internode_id ∉ propertynames(leaf_row)
+    @test leaf_row.axis_id == node_id(leaf_axis)
+    @test leaf_row.axis_internode_index === nothing
+    @test leaf_row.bearer_axis_internode_index == 1
+    @test leaf_row.organ_kind == :leaf
+    @test leaf_row.geometric_length ≈ 1.0
+
+    lateral_axis = AMAPSim._amapsim_node(
+        first_topology.phytomer,
+        :+,
+        :Axis,
+        3,
+        AMAPSIM_MTG_SCALES.axis;
+        attributes=(
+            Nature=0,
+            InitialPhysiologicalAge=2,
+            BearerAxisID=node_id(first_topology.axis),
+            BearerAxisInternodeIndex=1,
+        ),
+    )
+    lateral_phytomer = AMAPSim._amapsim_node(
+        lateral_axis,
+        :/,
+        :Phytomer,
+        1,
+        AMAPSIM_MTG_SCALES.phytomer;
+        attributes=(
+            AxisPhytomerIndex=2,
+            AxisInternodeIndex=2,
+        ),
+    )
+    lateral_internode = AMAPSim._amapsim_node(
+        lateral_phytomer,
+        :/,
+        :Internode,
+        1,
+        AMAPSIM_MTG_SCALES.organ;
+        attributes=(
+            OrganIndex=1,
+            AxisInternodeIndex=2,
+            Length=1.0,
+            Width=0.2,
+            Thickness=0.01,
+            geometry=leaf_geometry,
+        ),
+    )
+    lateral_row = only(filter(
+        row -> row.organ_id == node_id(lateral_internode),
+        geometry_table(first_topology.scene),
+    ))
+    @test lateral_row.axis_internode_index == 2
+    @test lateral_row.bearer_axis_internode_index == 1
 end

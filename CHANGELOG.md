@@ -9,8 +9,58 @@ and this project adheres to [Semantic Versioning].
 
 ### Added
 
-- Complete reader, validator, provenance model, and canonical writer for
-  version-2 AMAPSim `.fpa` parameter files.
+- A source-preserving, format-preserving `migrate_plant` boundary that
+  normalizes supported native plant schemas into a separate canonical file
+  through the existing transactional MTG/OPF writer. Direct MTG-to-OPF
+  migration is rejected because native MTG omits materialized geometry; use an
+  explicit read, geometry reconstruction, and write workflow for conversion.
+- Native `AxisCategory` definitions with user-owned stable identifiers and a
+  required immutable initial physiological age, without built-in
+  trunk/primary/secondary semantics.
+- Explicit `InitialPhysiologicalAge` axis state and
+  `CurrentPhysiologicalAge` apical-meristem state. Historical axis and bud
+  `PhysiologicalAge` aliases are accepted and checked only during explicit
+  schema migration; GrowthUnit and product provenance remains unchanged.
+- Named `Apply` declarations and ownership-aware botanical selectors that
+  lower directly to PlantSimEngine `ModelSpec` targets.
+- Reusable native `PlantTemplate` and `PlantInstance` definitions plus
+  heterogeneous `SceneDefinition` compilation to one PlantSimEngine
+  `CompositeModel`, with fresh instance-local state, scoped overrides, and
+  lifecycle-aware category labels.
+- Reusable child-axis category-initiation models with explicit bearer,
+  growth-unit, position, branching, time, environment, and RNG context;
+  emitted axes receive one stable category and derive consistent axis and
+  meristem initial physiological ages from it.
+- A safe versioned model registry and deterministic native TOML scene format
+  for templates, categories, selectors, registered applications, parameters,
+  instance-local stochastic seeds, and instance overrides, with strict
+  validation and no Julia source evaluation while loading.
+- A one-way `import_fpa` adapter that turns legacy numeric physiological ages
+  into explicit neutral axis categories (or a complete user mapping), retains
+  all source provenance, and compiles through the same native PlantSimEngine
+  scene path.
+- Immutable `replace_model` operations for template defaults, plant-instance
+  overrides, and exceptional objects, with eager PlantSimEngine contract
+  checks and transactional compiled-definition edits.
+- A contract-checked `SwitchingModel` and extensible selection rule for
+  predeclared biological algorithm changes without rebuilding the compiled
+  application graph or pretending to migrate arbitrary live state.
+- An optional Bonito v5 native-scene editor with guided category, template,
+  application, selector, model-parameter, plant, and instance-override edits;
+  model choices come from `ModelRegistry`, invalid candidates leave the last
+  valid scene unchanged, and native TOML can be loaded or downloaded.
+- A reusable clean-checkout benchmark smoke workflow that provisions the
+  workspace graph, validates deterministic queue, topology, native two-plant,
+  and synthetic branching workloads, and archives compilation, runtime,
+  allocation, and full environment evidence without imposing an unreviewed
+  performance budget.
+- A hashed documentation-asset ledger with explicit origin, media type,
+  license, and redistribution fields; the static-export and package-quality
+  gates reject unregistered or modified assets. The landing page now links the
+  publisher-verified original AMAPSim article recorded in `CITATION.cff`.
+- Complete read-only reader, validator, and provenance model for version-2
+  AMAPSim `.fpa` parameter files. FPA output and historical-software
+  round-trip compatibility are deliberately not part of the public API.
 - Explicit stochastic kernels and stable per-plant bud event queues.
 - PlantSimEngine-backed initial proleptic dormancy, apical development,
   mortality, all source-activated lateral-production modes, reiteration order,
@@ -58,6 +108,15 @@ and this project adheres to [Semantic Versioning].
   developmental coordinate, plus `generate_plant` and a transparent
   `GeneratedPlant` result exposing its ordinary topology, model, and
   simulation.
+- A reviewed two-tier public surface: `using AMAPSim` imports 55 ordinary
+  composition, generation, inspection, geometry, and exchange names, while
+  `using AMAPSim.Modeling` explicitly imports the parameter, stochastic,
+  event, developmental, topology, and geometry kernels used by model
+  implementers.
+- Strict unsupported-future-version rejection for parameter files, benchmark
+  reports and budgets, legacy capture manifests, mesh and structure
+  comparisons, ensemble criteria and indexes, and fixture-promotion proposals,
+  including direct programmatic comparison calls that bypass file loaders.
 - A separate ArgParse command-line application with deterministic output
   naming, MTG and OPF generation, optional manifests, stable exit codes, a
   synthetic end-to-end fixture, pinned dependency setup, and an isolated CI
@@ -67,6 +126,16 @@ and this project adheres to [Semantic Versioning].
 - Hermetic package tests and an opt-in, provenance-preserving legacy reference
   capture testbed with structural and tolerance-based geometry-envelope
   comparison.
+- A stdlib-only fixture-ledger verifier that validates every registered hash,
+  rejects unregistered or misclassified reference content, snapshots all
+  fixture bytes before the package suite, verifies them afterward, and uploads
+  the immutable snapshot and resolved environment status from each core
+  Julia-version workflow job.
+- Versioned environment-evidence reports for the core, Makie extension, CLI,
+  Bonito documentation, and benchmark-smoke Julia graphs, plus equivalent
+  interpreter metadata for the stdlib-only Python reference-harness job. Every
+  workflow archives its report as a required artifact for release-candidate
+  review.
 - Schema-5 legacy summaries and opt-in primary- and lateral-axis per-internode
   geometry comparison. Primary rows pair source-ordered order-0 `E` elements
   with Julia's contiguous `AxisInternodeIndex` while excluding the unindexed
@@ -145,9 +214,21 @@ and this project adheres to [Semantic Versioning].
 
 ### Changed
 
+- Canonical native MTG schema v0.3 renames the scope-level
+  `LegacyTestCount` field to `DevelopmentSiteCount` and stops writing the
+  scale-dependent `PhysiologicalAge` alias on Axis and Bud nodes. Explicit
+  v0.1 and v0.2 normalization produces v0.3 without changing source files.
+- Benchmark setup now provisions `benchmark/` explicitly and records its
+  workspace-root-relative local source paths, preventing a stale ancestor
+  manifest from silently selecting unrelated sibling checkouts.
+- Clarify the optional CLI help and guide: only native MTG and standalone
+  embedded OPF 2.0 are written, the stage argument has no physical-time
+  interpretation, and linked OPS, legacy output modules, compiled plugins, and
+  same-seed C++ compatibility are not claimed.
+
 - Refresh the developed PlantMeteo snapshot to commit `b6bc3cfc257f`; the
-  AMAPSim environment now resolves HTTP 2.6.2 and Reseau 1.3.4 while Bonito
-  remains isolated to the documentation project.
+  AMAPSim environment now resolves HTTP 2.6.3 and Reseau 1.3.4 while Bonito
+  remains optional through the editor extension and documentation project.
 - Keep CI precompilation reproducible after Reseau 1.3.4's bundled TLS
   certificate expired by selecting all of its non-TLS precompile workloads;
   runtime TLS behavior and AMAPSim tests are not disabled.
@@ -166,9 +247,13 @@ and this project adheres to [Semantic Versioning].
 ### Fixed
 
 - Apply source insertion modes 1 and 6 around the bearer normal rather than
-  PlantGeom's generic secondary axis, restore the source's post-bending
-  near-vertical frame phase, and condition only machine-scale inherited frame
-  drift before the strict orientation hook.
+  PlantGeom's generic secondary axis, initialize the primary axis with the
+  source's world-up phase, parallel-transport the complete bearer frame through
+  mechanical bending instead of rebuilding its transverse axes from world up,
+  retain PlantGeom's validated gravity-bend plane for the main direction and
+  the source's near-vertical world-`+X` fallback for the primary phase, and
+  condition only machine-scale inherited frame drift before the strict
+  orientation hook.
 - Retain the parameter-derived truncated internode as a runtime-only scaffold
   while excluding it from developed-axis reconstruction, coordinate tables,
   geometry manifests, and OPF geometry validation. This restores the legacy
@@ -220,11 +305,13 @@ and this project adheres to [Semantic Versioning].
   standalone OPF 2.0 is supported for embedded materialized geometry, including
   several plants in one native scene. OPS scene bundles and linked multi-file
   OPF packages remain deferred.
-- Documentation uses Bonito 5.1.1 through `Bonito.DocumenterBonito()` in the
-  docs environment only. The refreshed full docs build uses HTTP 2.6.2 with
-  the recorded PlantSimEngine and PlantMeteo `main` revisions;
-  the first interactive WGLMakie scene and its deterministic numerical fallback
-  are included in the maintained documentation.
+- Bonito v5 remains optional: it activates the native-scene editor through a
+  package extension and renders the maintained documentation through
+  `Bonito.DocumenterBonito()`. The recorded documentation environment resolves
+  Bonito 5.1.1 and HTTP 2.6.3; the isolated editor suite also validates against
+  Bonito 5.2.0. The first interactive WGLMakie scene, its deterministic
+  numerical fallback, and a read-only native-editor export are included in the
+  maintained documentation.
 
 <!-- Links -->
 

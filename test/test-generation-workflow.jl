@@ -1,4 +1,5 @@
 @testitem "Public advancement validates and reaches exact horizons" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -47,6 +48,7 @@
 end
 
 @testitem "Public advancement validates every plant before mutation" begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -54,8 +56,10 @@ end
     second = add_initial_plant!(first.scene; plant_index = 2)
     model =
         build_model([first, second]; development_increment = 0.25f0, time_type = Float32)
-    plants =
-        sort!(collect(model_objects(model; scale = :Plant)); by = x -> index(x.status.node))
+    plants = sort!(
+        collect(model_objects(model; scale = :Plant));
+        by = object -> index(source_node(model, object)),
+    )
     plants[1].status.development_time = 0.25f0
     plants[2].status.development_time = 0.75f0
     previous_increments =
@@ -78,6 +82,7 @@ end
 @testitem "Stage generation exposes reproducible ordinary runtime state" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -131,13 +136,14 @@ end
 @testitem "Generated plants delegate parameter, geometry, and output workflows" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantGeom
 
     parameters = BotanicalArchitectureFixtures.parameters(maximum_growth_units = 3.0)
     mktempdir() do directory
         parameter_path = joinpath(directory, "synthetic.fpa")
-        AMAPSim.write_parameters(parameter_path, parameters)
+        AMAPSim._write_legacy_parameters(parameter_path, parameters)
         result = generate_plant(parameter_path; stage = 2, seed = 7)
 
         @test result.parameters.source.path == abspath(parameter_path)
@@ -182,6 +188,7 @@ end
 @testitem "Generated plants keep mode-8 light direction explicit" setup=[
     BotanicalArchitectureFixtures,
 ] begin
+    using AMAPSim.Modeling
     using MultiScaleTreeGraph
 
     parameters = BotanicalArchitectureFixtures.parameters(

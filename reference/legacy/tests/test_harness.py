@@ -110,6 +110,16 @@ class OutputValidationTests(unittest.TestCase):
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_future_capture_manifest_schema_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "manifest.json").write_text(
+                json.dumps({"schema_version": 2}),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(compare_runs.ComparisonError, "unsupported"):
+                compare_runs.load_manifest(root)
+
     def test_timestamp_only_mtg_difference_is_identified_without_rewriting(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -694,6 +704,14 @@ class MeshComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(compare_meshes.ComparisonError, "units differ"):
             compare_meshes.compare_meshes(legacy, julia, 0.0)
 
+    def test_future_mesh_summary_schema_is_rejected(self):
+        future = self.mesh_summary()
+        future["schema_version"] = 2
+        with self.assertRaisesRegex(compare_meshes.ComparisonError, "unsupported"):
+            compare_meshes.compare_meshes(future, self.mesh_summary(), 0.0)
+        with self.assertRaisesRegex(compare_meshes.ComparisonError, "unsupported"):
+            compare_meshes.compare_meshes(self.mesh_summary(), future, 0.0)
+
 
 class StructureComparisonTests(unittest.TestCase):
     def legacy_summary(self) -> dict:
@@ -779,6 +797,25 @@ class StructureComparisonTests(unittest.TestCase):
                     self.julia_axis_geometry()
                 )
         return manifest
+
+    def test_future_structure_summary_and_manifest_schemas_are_rejected(self):
+        legacy = self.legacy_summary()
+        legacy["schema_version"] = max(
+            compare_structures.SUPPORTED_LEGACY_SUMMARY_VERSIONS
+        ) + 1
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "unsupported",
+        ):
+            compare_structures.compare_structures(legacy, self.julia_manifest())
+
+        manifest = self.julia_manifest()
+        manifest["schema_version"] = 2
+        with self.assertRaisesRegex(
+            compare_structures.ComparisonError,
+            "schema",
+        ):
+            compare_structures.compare_structures(self.legacy_summary(), manifest)
 
     def legacy_primary_axis_geometry(self) -> dict:
         legacy = self.legacy_summary()

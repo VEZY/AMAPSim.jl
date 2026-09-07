@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">Contrasting modes of shoot growth and branching</title>
+  <desc id="desc">Four panels compare continuous and rhythmic growth, preformed and neoformed zones, monopodial and sympodial extension, and immediate and delayed branching.</desc>
+  <defs>
+    <style>
+      .head{font:700 24px system-ui,-apple-system,sans-serif;fill:#172554}
+      .label{font:600 19px system-ui,-apple-system,sans-serif;fill:#1e293b}
+      .small{font:500 16px system-ui,-apple-system,sans-serif;fill:#475569}
+      .stem{fill:none;stroke:#166534;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+      .young{fill:none;stroke:#65a30d;stroke-width:10;stroke-linecap:round}
+      .node{fill:#dcfce7;stroke:#15803d;stroke-width:3}
+      .bud{fill:#fbbf24;stroke:#92400e;stroke-width:3}
+      .rest{fill:none;stroke:#2563eb;stroke-width:4;stroke-dasharray:8 6}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1120" height="650" rx="24" fill="#f8fafc"/>
+
+  <g transform="translate(25 25)">
+    <rect width="520" height="280" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+    <text class="head" x="24" y="38">Extension rhythm</text>
+    <text class="label" x="82" y="78">Continuous</text>
+    <path class="stem" d="M130 244 C126 190 135 137 132 90"/>
+    <g class="node"><circle cx="130" cy="218" r="8"/><circle cx="130" cy="188" r="8"/><circle cx="132" cy="158" r="8"/><circle cx="132" cy="128" r="8"/><circle cx="132" cy="98" r="8"/></g>
+    <path class="young" d="M132 90 L132 79"/>
+    <text class="small" x="64" y="267">no expressed rest boundary</text>
+
+    <text class="label" x="335" y="78">Rhythmic</text>
+    <path class="stem" d="M387 244 C383 191 394 139 389 91"/>
+    <g class="node"><circle cx="386" cy="220" r="8"/><circle cx="386" cy="194" r="8"/><circle cx="389" cy="143" r="8"/><circle cx="389" cy="117" r="8"/></g>
+    <path class="rest" d="M350 169 L425 169"/>
+    <text class="small" x="300" y="267">units separated by rest</text>
+  </g>
+
+  <g transform="translate(575 25)">
+    <rect width="520" height="280" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+    <text class="head" x="24" y="38">Inside one growth unit</text>
+    <path d="M65 164 H455" fill="none" stroke="#166534" stroke-width="13" stroke-linecap="round"/>
+    <g class="node"><circle cx="90" cy="164" r="8"/><circle cx="140" cy="164" r="8"/><circle cx="190" cy="164" r="8"/><circle cx="260" cy="164" r="8"/><circle cx="330" cy="164" r="8"/><circle cx="405" cy="164" r="8"/></g>
+    <rect x="65" y="92" width="160" height="38" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text class="label" x="78" y="118">Preformed</text>
+    <rect x="235" y="92" width="220" height="38" rx="12" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+    <text class="label" x="286" y="118">Neoformed</text>
+    <path d="M145 136 V151 M345 136 V151" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text class="small" x="69" y="210">initiated before the flush</text>
+    <text class="small" x="282" y="210">initiated during it</text>
+    <text class="small" x="75" y="253">A growth unit may contain one or both zones.</text>
+  </g>
+
+  <g transform="translate(25 335)">
+    <rect width="520" height="290" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+    <text class="head" x="24" y="38">Who continues the axis?</text>
+    <text class="label" x="70" y="78">Monopodial</text>
+    <path class="stem" d="M135 250 L135 95 M135 176 L83 128 M135 150 L184 111"/>
+    <circle class="bud" cx="135" cy="87" r="11"/>
+    <text class="small" x="49" y="274">same apex continues</text>
+
+    <text class="label" x="336" y="78">Sympodial</text>
+    <path class="stem" d="M383 250 L383 178 M383 178 L421 136 M421 136 L453 93"/>
+    <path d="M373 180 L394 180 M411 139 L430 146" stroke="#be123c" stroke-width="6"/>
+    <circle cx="383" cy="171" r="10" fill="#fff1f2" stroke="#be123c" stroke-width="3"/>
+    <circle class="bud" cx="455" cy="86" r="11"/>
+    <text class="small" x="310" y="274">a lateral bud relays the apex</text>
+  </g>
+
+  <g transform="translate(575 335)">
+    <rect width="520" height="290" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+    <text class="head" x="24" y="38">When does a lateral bud grow?</text>
+    <text class="label" x="68" y="78">Immediate</text>
+    <path class="stem" d="M134 247 L134 105 M134 168 L80 123"/>
+    <circle class="node" cx="134" cy="168" r="9"/>
+    <path d="M153 153 C184 131 204 112 219 86" fill="none" stroke="#65a30d" stroke-width="9" stroke-linecap="round"/>
+    <text class="small" x="58" y="273">same growth episode</text>
+
+    <text class="label" x="345" y="78">Delayed</text>
+    <path class="stem" d="M392 247 L392 105 M392 168 L338 123"/>
+    <circle class="node" cx="392" cy="168" r="9"/>
+    <circle class="bud" cx="411" cy="155" r="10"/>
+    <path d="M420 146 C443 129 461 108 471 86" fill="none" stroke="#65a30d" stroke-width="9" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <text class="small" x="332" y="273">after rest / dormancy</text>
+  </g>
+</svg>

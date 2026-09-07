@@ -1,7 +1,8 @@
 # [Parameters and legacy files](@id parameters)
 
-AMAPSim version-2 parameter files are positional: the meaning of a record is
-defined by where it occurs in the file. AMAPSim.jl parses the complete layout
+AMAPSim version-2 parameter files are a read-only legacy input boundary. Each
+record's meaning is defined by where it occurs in the file. AMAPSim.jl parses
+the complete layout
 into named botanical groups while retaining the original C++ index, source
 line, raw values, coordinate convention, conversion factor, and source-file
 hash.
@@ -52,6 +53,13 @@ Legacy `.fpa` coordinates are one-based and are converted with the same
 truncate-then-subtract behavior as the reference C++ reader. The normalized
 Julia positions and physiological ages are zero-based.
 
+Programmatic construction and positional compatibility helpers belong to the
+model-implementer namespace:
+
+```julia
+using AMAPSim.Modeling
+```
+
 `PreviousStep` returns the value at an exact knot and the preceding value
 between knots. `LinearInterpolation` interpolates between irregularly spaced
 knots. Both modes clamp below the first and above the last knot. A
@@ -80,16 +88,46 @@ parameters.source.sha256
 in each production zone. Lateral indices follow the historical block formula
 documented in the returned schema.
 
-## Round-trip validation
+## Import into the native API
 
-`write_parameters` writes a canonical version-2 representation from the
-retained raw coordinates and values:
+`import_fpa` adapts the parsed legacy parameters to a native `PlantTemplate`:
 
 ```julia
-write_parameters("canonical.fpa", parameters)
+legacy_coffee = import_fpa(
+    "coffee.fpa";
+    id=:legacy_coffee,
+)
+
+scene = SceneDefinition(plants=(
+    PlantInstance(:coffee_1, legacy_coffee; seed=42),
+,))
+model = compile_scene(scene)
 ```
 
-This writer exists to test and inspect parameter migrations. It does not imply
-that formatting, comments, or unused text from an original file are preserved
-byte for byte. Compare the normalized parsed representation, not textual
-whitespace, for round-trip validation.
+FPA files contain numeric physiological ages, but no stable user-defined axis
+category names. The default adapter therefore creates neutral categories such
+as `:fpa_pa_1` and `:fpa_pa_2`. If the botanical meaning is known, provide an
+explicit complete mapping:
+
+```julia
+mapped = import_fpa(
+    "coffee.fpa";
+    id=:coffee,
+    category_mapping=Dict(
+        1 => AxisCategory(:orthotropic; initial_physiological_age=1),
+        2 => AxisCategory(:plagiotropic; initial_physiological_age=2),
+        # Continue for every physiological age required by this file.
+    ),
+)
+```
+
+The mapping changes names, not the legacy numerical architecture algorithm.
+The parsed `AMAPSimParameters` remains available as `mapped.parameters`, with
+its source path, SHA-256 digest, raw records, units, and line provenance.
+Legacy order, nature, bearer rank, and branching mechanism remain explicit
+runtime axis attributes; they are not silently equated with a category.
+
+AMAPSim.jl deliberately provides no public FPA writer. It cannot guarantee
+round-trip compatibility with RAP or historical AMAPSim executables. Use the
+[native TOML format](@ref native-toml-exchange) for new, editable, shareable
+models.

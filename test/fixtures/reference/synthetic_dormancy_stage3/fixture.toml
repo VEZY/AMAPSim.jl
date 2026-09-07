@@ -10,10 +10,10 @@ parameter_format_version = 2
 parameter_sha256 = "0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a"
 
 expected_file = "expected/expected.toml"
-expected_sha256 = "ad94246bf3a1abd1e15315797934136ec9b04a77d8c7c91f614be6e48b276758"
+expected_sha256 = "3dd754351586e2c212f95f6583653b415f898be12f0a2d5b59fd61ed8c703347"
 comparison_mode = "exact_event_trace_and_topology"
 normalization_tool = "test/test-reference-fixtures.jl"
-normalization_version = 2
+normalization_version = 3
 
 stage = 3
 seed = 14

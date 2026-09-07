@@ -573,15 +573,8 @@ function _write_parameter(io, parameter::AbstractAMAPParameter)
     throw(ArgumentError("cannot write parameter record of type $(typeof(parameter))"))
 end
 
-"""
-    write_parameters(io, parameters)
-    write_parameters(path, parameters)
-
-Write a canonical version-2 `.fpa` representation using the retained raw
-legacy coordinates and values. This is intended for round-trip validation;
-AMAPSim's primary programmatic API remains the normalized named representation.
-"""
-function write_parameters(io::IO, parameters::AMAPSimParameters)
+"""Internal serializer used only to validate the lossless legacy reader."""
+function _write_legacy_parameters(io::IO, parameters::AMAPSimParameters)
     println(io, "#AMAPSIM parameter file Version 2")
     println(io, parameters.source.plant_name)
     for spec in LEGACY_SCALAR_SPECS
@@ -611,9 +604,12 @@ function write_parameters(io::IO, parameters::AMAPSimParameters)
     return io
 end
 
-function write_parameters(path::AbstractString, parameters::AMAPSimParameters)
+function _write_legacy_parameters(
+    path::AbstractString,
+    parameters::AMAPSimParameters,
+)
     open(path, "w") do io
-        write_parameters(io, parameters)
+        _write_legacy_parameters(io, parameters)
     end
     return abspath(path)
 end

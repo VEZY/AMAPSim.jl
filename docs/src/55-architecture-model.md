@@ -5,12 +5,14 @@ AMAPSim. The ordinary uncoupled path runs once per `Plant` object and owns no
 mutable simulation state. Each plant status instead contains:
 
 - a required `development_increment`;
-- its own typed [`BudEventQueue`](@ref);
+- its own typed [`BudEventQueue`](@ref AMAPSim.BudEventQueue);
 - the current internal `development_time`;
 - processed-event counters.
 
 When a parameter set is supplied, the status also owns an independent random
-stream, a registry of [`ApicalBudState`](@ref) values, and an event trace. No
+stream, a registry of
+[`ApicalBudState`](@ref AMAPSim.ApicalBudState) values, and an event
+trace. No
 mutable botanical state is stored in the model object itself.
 
 The increment is required because it explicitly advances AMAPSim's legacy
@@ -19,6 +21,7 @@ select a calendar or thermal duration:
 
 ```@example architecture-model
 using AMAPSim
+using AMAPSim.Modeling: topology_signature
 
 topology = build_initial_topology()
 model = build_model(topology; development_increment=0.25)
@@ -59,41 +62,48 @@ model = build_model(
 
 This path initializes the main bud's legacy vigor residence state, derives its
 growth-unit timing, and schedules the first `:apical_growth` event. Each due
-event creates hierarchy nodes through PlantSimEngine, creates realized
-internodes through PlantGeom, and reparents the same stable bud node to the new
-test site. The initial seed hierarchy remains the collar/truncation container;
-the first event creates the first simulated growth unit.
+event creates hierarchy nodes through PlantSimEngine, records its numerical
+developmental attempt privately, and creates a `Phytomer` plus one product only
+for a realized outcome. The product symbol comes from the active developmental
+program's `organ_symbol` and defaults compatibly to `:Internode`; it is created
+and registered through PlantSimEngine in the same event transaction. The same
+stable bud is then reparented to that phytomere. The initial seed hierarchy
+remains the collar/truncation container; the first event creates the first
+simulated growth unit.
 
 The current vertical slice supports deterministic and stochastic preformed and
 neoformed cycles. It advances tests, creates the second zone on successful
-neoformation entry, represents unrealized tests without an internode, closes
-cycles and growth units, updates vigor, schedules continuation, and records one
-normalized trace row per processed event. The reference entry case that ends a
-neoformed cycle without creating a test site is represented explicitly and
-leaves the bud on its preceding site. Invalid negative realized preformation
-counts are rejected before graph mutation. At a growth-unit boundary, the
+neoformation entry, represents unrealized tests only in the private ledger,
+closes cycles and growth units, updates vigor, schedules continuation, and
+records one normalized trace row per processed event. The reference entry case
+that ends a neoformed cycle without realizing a phytomere is represented
+explicitly and leaves the bud on its preceding botanical bearer. Invalid
+negative realized preformation counts are rejected before graph mutation. At a
+growth-unit boundary, the
 handler advances vigor and ends the axis without rescheduling when either its
 initially parameterized maximum growth-unit count or maximum physiological age
 has been reached. The axis and bud MTG states then become `"ended"`.
 
-Each apical event also maintains completed test-site and realized-internode
-counts within the growth unit, cycle, and axis. The configured counting base
-and unit select the zero-based position passed to the survival surface. A
+Each apical event maintains separate numerical-test and realized-phytomere
+counts within the zone, growth unit, cycle, and axis. `DevelopmentSiteCount`
+preserves failed and cycle-tail positions; `PhytomerCount` remains botanical.
+The configured counting base and unit select the zero-based position passed to
+the survival surface. A
 failed survival draw ends the current growth unit, stops scheduling that bud,
 and marks the axis and bud states `"dead"`; the trace distinguishes this path
 with `mortality_position`, `mortality_death_position`, `survived`, and
-`bud_died`. When a cycle closes and mortality uses test-site positions, the
-handler also creates every remaining theoretical test site as unrealized,
-samples survival only through the first death, reparents the bud to the end of
-the completed stack, and records the filled and sampled tail counts.
+`bud_died`. When a cycle closes and mortality uses developmental-test
+positions, the handler records every remaining theoretical tail privately and
+samples survival only through the first death. No false phytomere is created
+and the bud is not moved by those unrealized tails.
 
 A scalar seed creates independent plant streams by adding `plant_index - 1`.
 A function or dictionary supplies explicit per-plant seeds instead. The seed,
 RNG state, queues, and bud states remain private to each plant even when a
 scene-level coordinator is used.
 
-Immediate lateral production supports Markov and semi-Markov
-branching on realized internodes. It applies the configured production window,
+Immediate lateral production supports Markov and semi-Markov branching on
+realized phytomeres. It applies the configured production window,
 advances one state per lateral-production type, and retains the semi-Markov
 residence stock between positions. Both state forms restart at the first test
 of the configured topology-counting unit; the Markov form also restarts when
@@ -109,8 +119,8 @@ distance, recursively unregisters their PlantSimEngine objects, cancels pending
 bud events, and removes their bud states.
 
 Ordinary delayed production runs the three-state Markov process when a growth unit
-ends. It scans realized bearer sites in the configured basal or apical order,
-does not overwrite sites that already produced an immediate branch, applies
+ends. It scans realized bearer phytomeres in the configured basal or apical order,
+does not overwrite phytomeres that already produced an immediate branch, applies
 the delayed type-specific vigor and rhythm laws, and creates and schedules the
 resulting child whorls through the same PlantSimEngine lifecycle. Delayed
 semi-Markov uses the same scan and carries its state-specific residence stock

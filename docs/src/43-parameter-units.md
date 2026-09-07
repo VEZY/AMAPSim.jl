@@ -7,7 +7,8 @@ whose interpretation is still unresolved.
 ## Normalized unit tags
 
 Every parsed parameter retains a unit tag and conversion factor in its
-[`ParameterProvenance`](@ref). The version-2 schema currently uses these tags:
+[`ParameterProvenance`](@ref AMAPSim.ParameterProvenance). The
+version-2 schema currently uses these tags:
 
 | Unit tag | Normalized interpretation |
 | --- | --- |
@@ -23,7 +24,9 @@ Every parsed parameter retains a unit tag and conversion factor in its
 | `:category`, `:direction`, `:identifier` | encoded discrete choices |
 | `:unresolved` | no defensible unit has yet been established from the source contract |
 
-Use [`parameter_by_legacy_index`](@ref) when auditing one record:
+Use
+[`parameter_by_legacy_index`](@ref AMAPSim.parameter_by_legacy_index)
+when auditing one record:
 
 ```julia
 record = parameter_by_legacy_index(parameters, 11)

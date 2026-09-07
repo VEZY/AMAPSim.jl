@@ -1,4 +1,5 @@
 @testitem "Bud events use deterministic time, priority, and insertion ordering" begin
+    using AMAPSim.Modeling
     queue = BudEventQueue{Float64}()
 
     later = schedule_event!(queue, 1, 2.0, :growth; legacy_priority=0)
@@ -22,6 +23,7 @@
 end
 
 @testitem "Bud event cancellation and rescheduling are explicit" begin
+    using AMAPSim.Modeling
     queue = BudEventQueue{Float32}()
     first_id = schedule_event!(queue, 10, 1.0f0, :growth; legacy_priority=2)
     cancelled_id = schedule_event!(queue, 11, 2.0f0, :branching; legacy_priority=1)
@@ -44,6 +46,7 @@ end
 end
 
 @testitem "Bud event queues validate inputs and keep independent counters" begin
+    using AMAPSim.Modeling
     first_queue = BudEventQueue{Rational{Int}}()
     second_queue = BudEventQueue{Rational{Int}}()
 

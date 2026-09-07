@@ -16,6 +16,34 @@ AMAPSim dependency.
 """
 function visualize end
 
+"""
+    scene_editor(scene; registry=ModelRegistry(), readonly=false)
+
+Create the optional Bonito native-scene editor. A method is installed when
+Bonito v5 is loaded; Bonito remains outside AMAPSim's core dependencies.
+"""
+function scene_editor end
+
+"""Return the last valid [`SceneDefinition`](@ref) held by a scene editor."""
+function editor_scene end
+
+"""
+    editor_toml(editor; draft=false)
+
+Return the canonical TOML for the last valid editor scene. With `draft=true`,
+return the possibly invalid unsaved text retained by the editor.
+"""
+function editor_toml end
+
+"""
+    load_editor_toml!(editor, source) -> Bool
+
+Try to load native TOML into an editor transactionally. Return `true` on
+success. Invalid input remains visible as a draft and leaves the current valid
+scene unchanged.
+"""
+function load_editor_toml! end
+
 using DataStructures: PriorityQueue
 using Distributions: Bernoulli, Binomial, Categorical, Geometric, NegativeBinomial
 using Interpolations: Constant, Flat, Gridded, Linear, Previous, extrapolate, interpolate
@@ -35,168 +63,88 @@ include("parameters/types.jl")
 include("parameters/interpolation.jl")
 include("parameters/legacy_schema.jl")
 include("parameters/legacy_fpa.jl")
+include("native/categories.jl")
+include("native/physiological_age.jl")
+include("native/initiation.jl")
+include("native/applications.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
+include("development/site_ledger.jl")
 include("development/kernels.jl")
 include("development/branching.jl")
 include("development/geometry.jl")
 include("topology/schema.jl")
+include("topology/normalization.jl")
+include("native/templates.jl")
+include("native/replacement.jl")
+include("native/switching.jl")
+include("native/registry.jl")
+include("native/toml_exchange.jl")
 include("models/architecture_development.jl")
+include("native/fpa_import.jl")
 include("geometry/reconstruction.jl")
 include("outputs/mtg.jl")
 include("outputs/tables.jl")
 include("outputs/manifest.jl")
 include("generation.jl")
+include("geometry/secondary_growth.jl")
+include("modeling.jl")
 
-export AbstractSamplingPolicy,
-    AMAPSIM_MTG_SCALES,
-    AMAPSIM_MTG_SYMBOLS,
-    AMAPSimParameters,
+export AMAPSimParameters,
     AMAPSimTopology,
-    ApicalBudState,
     ArchitectureCoordinator,
     ArchitectureDevelopment,
-    AxisBendingInitialization,
-    AxisParameters,
-    AxillaryWhorlResult,
-    BranchingModelKind,
-    BudEvent,
-    BudEventQueue,
-    CycleInitialization,
-    CycleDelayedBranchInitialization,
-    CycleDelayedMarkovTransition,
-    CycleTailMortalityResult,
-    DelayedBranchInitialization,
-    DelayedBranchState,
-    DelayedMarkovTransition,
-    DelayedSemiMarkovState,
-    DelayedSemiMarkovTransition,
-    DelayedType1,
-    DelayedType2,
-    DelayedUnbranched,
-    EventID,
-    GrowthUnitTiming,
+    AbstractAxisCategoryInitiationModel,
+    ApicalMeristems,
+    Apply,
+    AxisInitiationContext,
+    AxisCategory,
+    Axes,
     GeneratedPlant,
-    InitialDormancy,
-    ImmediateBranchInitialization,
-    ImmediateMarkovTransition,
-    ImmediateSemiMarkovState,
-    InternodeDimensions,
-    InterpolationMode,
-    LegacyLinearInterpolation,
+    GrowthUnits,
+    CategoryInitiationModel,
     LegacyParameterError,
-    LegacyParameterIndex,
-    LinearInterpolation,
-    LateralProductionParameters,
-    LateralProductionZone,
-    MarkovModel,
-    NeoformedTestResult,
-    ParameterCurve,
-    ParameterGroup,
-    ParameterProvenance,
-    ParameterSource,
-    ParameterSurface,
-    PlantInitialization,
-    PolycyclismResult,
-    ProgressivePruningResult,
-    PreviousStep,
-    PruningAction,
-    RemoveTerminalGrowthUnit,
-    SemiMarkovModel,
-    StandardSampling,
-    SympodialTransition,
-    TerminalStraighteningState,
-    TerminalStraighteningStep,
-    TotalAxisPruning,
-    TraumaticBranchInitialization,
-    TraumaticMarkovTransition,
-    TraumaticSemiMarkovState,
-    TraumaticSemiMarkovTransition,
-    VigorState,
-    advance_phyllotaxy,
+    Leaves,
+    Modeling,
+    ModelParameterSpec,
+    ModelRegistry,
+    Plant,
+    PlantInstance,
+    PlantTemplate,
+    PhysiologicalAgeInitiation,
+    SceneDefinition,
+    SwitchingModel,
     advance_by!,
     advance_to!,
-    apply_terminal_straightening,
-    axis_bending_increment,
-    advance_delayed_semimarkov_state,
-    advance_vigor,
-    advance_immediate_semimarkov_state,
-    advance_traumatic_semimarkov_state,
     add_initial_plant!,
     build_model,
     build_initial_topology,
-    branch_azimuth,
-    branch_insertion_angle,
     build_geometry!,
-    cancel_event!,
-    event_priority,
+    compile_plant_template,
+    compile_scene,
     event_table,
+    editor_scene,
+    editor_toml,
     geometry_table,
     generate_plant,
-    growth_unit_timing,
-    initial_vigor_state,
-    initialize_cycle,
-    initialize_axis_bending,
-    initialize_terminal_straightening,
-    interpolation_mode,
-    internode_dimensions,
-    is_immediate_production_position,
-    is_immediate_state_reset_position,
-    is_outside_apical_production_window,
-    legacy_parameter_schema,
-    light_directed_insertion_frame,
-    mortality_position,
-    normal_axis_insertion_frame,
-    parameter_by_legacy_index,
-    parameter_value,
-    peek_event,
-    pop_event!,
-    projected_axis_test_count,
-    pseudo_plagiotropic_insertion_frame,
-    pseudo_plagiotropic_phyllotaxy,
-    plagiotropic_insertion_frame,
-    plagiotropic_phyllotaxy,
-    random_absolute_insertion_angles,
+    import_fpa,
+    load_editor_toml!,
+    migrate_plant,
     read_parameters,
+    read_native_scene,
     read_plant,
-    randomized_insertion_angles,
-    reiteration_order,
-    secondary_up_insertion_frame,
+    register_model!,
+    registered_models,
+    replace_model,
     run_manifest,
-    reschedule_event!,
-    sample_bernoulli,
-    sample_binomial,
-    sample_categorical,
-    sample_cycle_delayed_branch_initialization,
-    sample_cycle_delayed_markov_state,
-    sample_delayed_branch_initialization,
-    sample_delayed_markov_state,
-    sample_negative_binomial,
-    sample_neoformed_test,
-    sample_initial_dormancy,
-    sample_immediate_branch_initialization,
-    sample_immediate_markov_state,
-    sample_polycyclism,
-    sample_progressive_pruning_step,
-    sample_axillary_whorl,
-    sample_bud_survival,
-    sample_cycle_tail_mortality,
-    sample_shifted_count,
-    sample_sympodial_direction_sign,
-    sample_sympodial_transition,
-    sample_traumatic_branch_initialization,
-    sample_traumatic_markov_state,
-    schedule_event!,
-    single_internode_bending_angle,
+    scene_editor,
+    select_axis_category,
+    select_model_variant,
     snapshot_table,
     summary_table,
-    synthesize_projection_metadata!,
-    sympodial_angle,
-    topology_signature,
-    valueat,
     visualize,
+    write_native_scene,
     write_plant,
-    write_run_manifest,
-    write_parameters
+    write_run_manifest
 
 end

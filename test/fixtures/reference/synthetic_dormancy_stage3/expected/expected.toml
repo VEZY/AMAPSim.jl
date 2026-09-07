@@ -1,10 +1,10 @@
-normalization_version = 2
+normalization_version = 3
 schema_version = 1
 
 [[events]]
 axis_ended = "<missing>"
 bud_died = false
-bud_id = "10"
+bud_id = "9"
 cycle_delayed_branch_count = "<missing>"
 cycle_ended = "<missing>"
 cycle_index = "<missing>"
@@ -23,6 +23,7 @@ immediate_branch_count = "<missing>"
 internode_id = "<missing>"
 next_dormancy_process = "initial_dormancy"
 next_dormancy_time = 2.5
+phytomer_id = "<missing>"
 plant_id = 2
 plant_index = 1
 realized = "<missing>"
@@ -36,7 +37,7 @@ zone_kind = "<missing>"
 [[events]]
 axis_ended = false
 bud_died = false
-bud_id = "10"
+bud_id = "9"
 cycle_delayed_branch_count = 0
 cycle_ended = false
 cycle_index = 1
@@ -52,23 +53,24 @@ growth_unit_ended = false
 growth_unit_index = 1
 growth_unit_test_index = 1
 immediate_branch_count = 0
-internode_id = 15
+internode_id = 14
 next_dormancy_process = "<missing>"
 next_dormancy_time = "<missing>"
+phytomer_id = 13
 plant_id = 2
 plant_index = 1
 realized = true
 reference_age_after = "<missing>"
 reference_age_before = "<missing>"
 survived = true
-test_site_id = 14
+test_site_id = "<nothing>"
 time = 2.5
 traumatic_branch_count = 0
 zone_kind = "preformed"
 [[events]]
 axis_ended = false
 bud_died = false
-bud_id = "10"
+bud_id = "9"
 cycle_delayed_branch_count = 0
 cycle_ended = true
 cycle_index = 1
@@ -84,23 +86,25 @@ growth_unit_ended = true
 growth_unit_index = 1
 growth_unit_test_index = 2
 immediate_branch_count = 0
-internode_id = 17
+internode_id = 16
 next_dormancy_process = "<missing>"
 next_dormancy_time = "<missing>"
+phytomer_id = 15
 plant_id = 2
 plant_index = 1
 realized = true
 reference_age_after = "<missing>"
 reference_age_before = "<missing>"
 survived = true
-test_site_id = 16
+test_site_id = "<nothing>"
 time = 3.0
 traumatic_branch_count = 0
 zone_kind = "preformed"
 
 [measurements]
 absolute_tolerance = 1.0e-15
-total_internode_length = 0.44999999999999996
+contract = "developed_internodes_excluding_runtime_scaffold"
+total_internode_length = 0.2
 
 [summary]
 active_axis_count = 1
@@ -110,7 +114,8 @@ bud_count = 1
 dead_axis_count = 0
 developed_growth_unit_count = 1
 developed_internode_count = 2
-developed_test_site_count = 2
+developed_phytomer_count = 2
+developed_test_site_count = 0
 developed_zone_count = 1
 ended_axis_count = 0
 growth_cycle_count = 2
@@ -120,13 +125,14 @@ legacy_mtg_axis_count = 1
 legacy_mtg_developed_growth_unit_count = 1
 legacy_mtg_developed_zone_count = 1
 legacy_mtg_element_count = 2
-node_count = 16
+node_count = 15
 other_axis_state_count = 0
+phytomer_count = 2
 plant_id = 2
 plant_index = 1
 pruned_axis_count = 0
 stage = 3
-test_site_count = 3
+test_site_count = 0
 zone_count = 2
 
 [[topology]]
@@ -183,69 +189,61 @@ index = 1
 link = "/"
 node_id = 8
 parent_id = 7
-scale = 7
-symbol = "TestSite"
-[[topology]]
-index = 1
-link = "/"
-node_id = 9
-parent_id = 8
 scale = 8
 symbol = "Internode"
 [[topology]]
 index = 1
 link = "/"
-node_id = 10
-parent_id = 16
+node_id = 9
+parent_id = 15
 scale = 8
 symbol = "Bud"
 [[topology]]
 index = 2
 link = "/"
-node_id = 11
+node_id = 10
 parent_id = 4
 scale = 4
 symbol = "GrowthUnit"
 [[topology]]
 index = 1
 link = "/"
-node_id = 12
-parent_id = 11
+node_id = 11
+parent_id = 10
 scale = 5
 symbol = "GrowthCycle"
 [[topology]]
 index = 1
 link = "/"
-node_id = 13
-parent_id = 12
+node_id = 12
+parent_id = 11
 scale = 6
 symbol = "Zone"
 [[topology]]
 index = 1
 link = "/"
-node_id = 14
-parent_id = 13
+node_id = 13
+parent_id = 12
 scale = 7
-symbol = "TestSite"
+symbol = "Phytomer"
 [[topology]]
 index = 1
 link = "/"
-node_id = 15
-parent_id = 14
+node_id = 14
+parent_id = 13
 scale = 8
 symbol = "Internode"
 [[topology]]
 index = 2
+link = "/"
+node_id = 15
+parent_id = 12
+scale = 7
+symbol = "Phytomer"
+[[topology]]
+index = 1
 link = "/"
 node_id = 16
-parent_id = 13
-scale = 7
-symbol = "TestSite"
-[[topology]]
-index = 2
-link = "/"
-node_id = 17
-parent_id = 16
+parent_id = 15
 scale = 8
 symbol = "Internode"
-

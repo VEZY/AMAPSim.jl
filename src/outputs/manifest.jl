@@ -11,6 +11,14 @@ function _manifest_parameter_source(parameters::AMAPSimParameters)
         "format" => string(source.format),
         "version" => source.version,
         "plant_name" => source.plant_name,
+        "effective_lateral_productions" => [
+            Dict{String,Any}(
+                "lateral_production_index" => lateral_production_index,
+                "name" => production.name,
+                "organ_symbol" => string(production.organ_symbol),
+            ) for (lateral_production_index, production) in
+            enumerate(parameters.lateral_productions)
+        ],
     )
 end
 
@@ -48,10 +56,9 @@ function _manifest_geometry_range(rows, field::Symbol)
 end
 
 function _manifest_mesh_summary(plant_node)
-    geometry_nodes = filter(
-        PlantGeom.has_geometry,
-        traverse(plant_node, identity),
-    )
+    geometry_nodes = filter(traverse(plant_node, identity)) do node
+        PlantGeom.has_geometry(node) && !_is_runtime_scaffold(node)
+    end
     vertex_count = 0
     triangle_count = 0
     bounds = Dict(
@@ -168,6 +175,7 @@ end
 
 function _manifest_axis_internodes(plant_node, rows)
     axes = _manifest_legacy_visible_axes(plant_node)
+    isempty(axes) && return Dict{String,Any}[]
     axis_by_id = Dict(node_id(axis) => axis for axis in axes)
     primary_axes = filter(axis -> _axis_branching_order(axis) == 0, axes)
     length(primary_axes) == 1 || throw(ArgumentError(
@@ -185,6 +193,18 @@ function _manifest_axis_internodes(plant_node, rows)
     for axis in axes
         axis === primary_axis && continue
         attributes = MultiScaleTreeGraph.node_attributes(axis)
+        phytomer = parent(axis)
+        !isnothing(phytomer) && symbol(phytomer) == AMAPSIM_MTG_SYMBOLS.phytomer ||
+            throw(ArgumentError(
+                "lateral axis $(node_id(axis)) must be a direct child of its bearer Phytomer",
+            ))
+        bearer_phytomer_id = get(attributes, :BearerPhytomerID, nothing)
+        bearer_phytomer_id isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerPhytomerID",
+        ))
+        bearer_phytomer_id == node_id(phytomer) || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) BearerPhytomerID disagrees with its MTG parent",
+        ))
         bearer_axis_id = get(attributes, :BearerAxisID, nothing)
         bearer_axis_id isa Integer || throw(ArgumentError(
             "lateral axis $(node_id(axis)) requires an integer BearerAxisID",
@@ -200,13 +220,55 @@ function _manifest_axis_internodes(plant_node, rows)
             throw(ArgumentError(
                 "lateral axis $(node_id(axis)) BearerAxisID disagrees with its MTG ancestry",
             ))
-        bearer_index = get(attributes, :BearerAxisInternodeIndex, nothing)
-        bearer_index isa Integer || throw(ArgumentError(
+        canonical_bearer_index = get(
+            attributes,
+            :BearerAxisInternodeIndex,
+            nothing,
+        )
+        canonical_bearer_index isa Integer || throw(ArgumentError(
             "lateral axis $(node_id(axis)) requires an integer BearerAxisInternodeIndex",
         ))
-        bearer_index > 0 || throw(DomainError(
-            bearer_index,
+        canonical_bearer_index > 0 || throw(DomainError(
+            canonical_bearer_index,
             "BearerAxisInternodeIndex must be positive for lateral-axis correspondence",
+        ))
+        phytomer_index = get(
+            MultiScaleTreeGraph.node_attributes(phytomer),
+            :AxisInternodeIndex,
+            nothing,
+        )
+        phytomer_index == canonical_bearer_index || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) bearer rank disagrees with its Phytomer",
+        ))
+        bearer_index = _legacy_bearer_test_rank(axis)
+        bearer_phytomer_index = get(
+            attributes,
+            :BearerAxisPhytomerIndex,
+            nothing,
+        )
+        bearer_phytomer_index isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerAxisPhytomerIndex",
+        ))
+        bearer_phytomer_index > 0 || throw(DomainError(
+            bearer_phytomer_index,
+            "BearerAxisPhytomerIndex must be positive for lateral-axis correspondence",
+        ))
+        bearer_phytomer_index == get(
+            MultiScaleTreeGraph.node_attributes(phytomer),
+            :AxisPhytomerIndex,
+            nothing,
+        ) || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) bearer phytomer rank disagrees with its MTG parent",
+        ))
+        bearer_internode_id = get(attributes, :BearerInternodeID, nothing)
+        bearer_internode_id isa Integer || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) requires an integer BearerInternodeID",
+        ))
+        any(MultiScaleTreeGraph.children(phytomer)) do child
+            symbol(child) == AMAPSIM_MTG_SYMBOLS.internode &&
+                node_id(child) == bearer_internode_id
+        end || throw(ArgumentError(
+            "lateral axis $(node_id(axis)) bearer Internode is not a child of its Phytomer",
         ))
         push!(
             get!(child_groups, (bearer_axis_id, bearer_index), Node[]),
@@ -288,6 +350,14 @@ function _manifest_geometry(
     include_mesh_summary::Bool=false,
 )
     rows = geometry_table(plant_node)
+    internode_rows = filter(
+        row -> row.organ_symbol == AMAPSIM_MTG_SYMBOLS.internode,
+        rows,
+    )
+    leaf_rows = filter(
+        row -> row.organ_symbol == AMAPSIM_MTG_SYMBOLS.leaf,
+        rows,
+    )
     ranges = Dict{String,Any}()
     if !isempty(rows)
         for (legacy_name, field) in _MANIFEST_GEOMETRY_FIELDS
@@ -295,16 +365,18 @@ function _manifest_geometry(
         end
     end
     geometry = Dict{String,Any}(
-        "complete_internode_rows" => length(rows),
+        "complete_internode_rows" => length(internode_rows),
         "incomplete_internode_rows" => 0,
+        "complete_leaf_rows" => length(leaf_rows),
+        "incomplete_leaf_rows" => 0,
         "primary_axis_internodes" =>
-            _manifest_primary_axis_internodes(plant_node, rows),
+            _manifest_primary_axis_internodes(plant_node, internode_rows),
         "ranges" => ranges,
     )
     if include_lateral_geometry
         geometry["axis_internodes"] = _manifest_axis_internodes(
             plant_node,
-            rows,
+            internode_rows,
         )
     end
     if include_mesh_summary
@@ -314,24 +386,26 @@ function _manifest_geometry(
 end
 
 function _manifest_plant(
+    model,
     plant;
     include_geometry::Bool=false,
     include_lateral_geometry::Bool=false,
     include_mesh_summary::Bool=false,
 )
     status = plant.status
-    axis_strata = _legacy_mtg_axis_strata_summary(status.node)
+    plant_node = PlantSimEngine.source_node(model, plant)
+    axis_strata = _legacy_mtg_axis_strata_summary(plant_node)
     data = Dict{String,Any}(
-        "plant_id" => node_id(status.node),
-        "plant_index" => index(status.node),
+        "plant_id" => node_id(plant_node),
+        "plant_index" => index(plant_node),
         "development_increment" => status.development_increment,
         "development_time" => status.development_time,
         "processed_events" => status.processed_events,
         "last_event_id" => string(status.last_event_id),
         "event_trace_count" => length(status.event_trace),
-        "summary" => _manifest_summary(status.node),
+        "summary" => _manifest_summary(plant_node),
         "legacy_mtg_branch_orders" =>
-            _legacy_mtg_branch_order_summary(status.node),
+            _legacy_mtg_branch_order_summary(plant_node),
         "legacy_mtg_physiological_ages" => axis_strata.physiological_ages,
         "legacy_mtg_branch_types" => axis_strata.branch_types,
         "legacy_mtg_bearer_ranks" => axis_strata.bearer_ranks,
@@ -347,7 +421,7 @@ function _manifest_plant(
     end
     if include_geometry
         data["geometry"] = _manifest_geometry(
-            status.node;
+            plant_node;
             include_lateral_geometry,
             include_mesh_summary,
         )
@@ -386,25 +460,30 @@ end
 
 Build a deterministic, TOML-compatible provenance dictionary for an AMAPSim
 PlantSimEngine model. It records Julia and package versions, per-plant seeds,
-RNG and parameter identity, the current internal development values, event
-counts, structural summaries, legacy-export-compatible counts by global
-branching order, complete legacy-visible axis counts by initialization
+RNG and parameter identity, the ordered effective lateral-production names and
+declared botanical product symbols, the current internal development values,
+event counts, structural summaries, legacy-export-compatible counts by
+global branching order, complete legacy-visible axis counts by initialization
 physiological age, recorded branching type, and immediate bearer-axis
-internode rank, and optional hashes of already-written outputs. The unique
-order-0 axis is classified as `primary`; a lateral axis without branching
-metadata is retained as `unclassified`. Bearer rank is the one-based local
+historical test-position rank, and optional hashes of already-written outputs.
+The unique order-0 axis is classified as `primary`; a lateral axis without
+branching metadata is retained as `unclassified`. Bearer rank is the one-based local
 test-position rank on each lateral axis's immediate bearer, not a geometric
 height or a whole-plant primary-axis rank.
-Set `include_geometry=true` to additionally summarize the legacy-compatible
-internode tip-coordinate and top-diameter ranges and emit developed primary-axis
-internodes in contiguous `AxisInternodeIndex` order. The initialized scaffold
-internode has no such index and is excluded from that correspondence. Geometry
-must already have been reconstructed for every internode in that case. Set
+Set `include_geometry=true` to additionally summarize complete native
+`Internode` and `Leaf` geometry rows, their shared tip-coordinate and
+top-width ranges, and developed primary-axis internodes in contiguous
+`AxisInternodeIndex` order. Native leaves contribute to the whole-organ ranges
+and mesh summary but never enter the internode sequence. The initialized
+scaffold internode has no such index and is excluded from that correspondence.
+Geometry must already have been reconstructed for every developed geometric
+organ in that case. Set
 `include_lateral_geometry=true` together with `include_geometry=true` to emit
 every legacy-MTG-visible axis. Each axis uses a recursive botanical path of
-`BearerAxisInternodeIndex, bearer-child-rank` pairs and contains its contiguous
-developed internode rows. This deliberately excludes process-local MTG node IDs
-from cross-implementation identity. Set `include_mesh_summary=true` together
+`LegacyAxisTestIndex, bearer-child-rank` pairs from its bearer phytomeres and
+contains its contiguous developed internode rows. This deliberately excludes
+process-local MTG node IDs from cross-implementation identity. Set
+`include_mesh_summary=true` together
 with `include_geometry=true` to materialize each geometry-bearing node and
 record whole-plant geometry, vertex, and triangle counts plus XYZ mesh bounds.
 This avoids serializing a large diagnostic OPF merely to compare mesh envelopes
@@ -432,7 +511,7 @@ function run_manifest(
         model;
         scale=AMAPSIM_MTG_SYMBOLS.plant,
     ))
-    sort!(plants; by=plant -> node_id(plant.status.node))
+    sort!(plants; by=plant -> node_id(PlantSimEngine.source_node(model, plant)))
     output_paths = _manifest_output_paths(outputs)
     return Dict{String,Any}(
         "schema_version" => 1,
@@ -446,6 +525,7 @@ function run_manifest(
         ),
         "plants" => [
             _manifest_plant(
+                model,
                 plant;
                 include_geometry,
                 include_lateral_geometry,
@@ -468,8 +548,9 @@ end
         overwrite=false,
     )
 
-Write [`run_manifest`](@ref) as TOML using atomic publication in the existing
-destination directory. Existing files are preserved unless `overwrite=true`.
+Write [`run_manifest`](@ref) as TOML through a same-directory temporary file.
+Existing files are preserved unless `overwrite=true`; this does not coordinate
+concurrent writers.
 """
 function write_run_manifest(
     path::AbstractString,

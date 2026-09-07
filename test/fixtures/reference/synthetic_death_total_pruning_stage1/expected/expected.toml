@@ -1,10 +1,10 @@
-normalization_version = 2
+normalization_version = 3
 schema_version = 1
 
 [[events]]
 axis_ended = false
 bud_died = true
-bud_id = "10"
+bud_id = "9"
 cycle_delayed_branch_count = 0
 cycle_ended = true
 cycle_index = 1
@@ -14,10 +14,11 @@ growth_unit_ended = true
 growth_unit_index = 1
 growth_unit_test_index = 1
 immediate_branch_count = 0
-internode_id = 15
+internode_id = 14
 mortality_death_position = 0
 mortality_position = 0
 next_pruning_time = "<missing>"
+phytomer_id = 13
 plant_id = 2
 plant_index = 1
 pruned_axis_id = "<missing>"
@@ -33,7 +34,7 @@ realized = true
 removed_axis_ids = "<missing>"
 removed_bud_ids = "<missing>"
 survived = false
-test_site_id = 14
+test_site_id = "<nothing>"
 time = 1.0
 total_pruning_probability = "<missing>"
 traumatic_branch_count = 0
@@ -41,7 +42,7 @@ zone_kind = "preformed"
 [[events]]
 axis_ended = "<missing>"
 bud_died = "<missing>"
-bud_id = "10"
+bud_id = "9"
 cycle_delayed_branch_count = "<missing>"
 cycle_ended = "<missing>"
 cycle_index = "<missing>"
@@ -55,6 +56,7 @@ internode_id = "<missing>"
 mortality_death_position = "<missing>"
 mortality_position = "<missing>"
 next_pruning_time = "<nothing>"
+phytomer_id = "<missing>"
 plant_id = 2
 plant_index = 1
 pruned_axis_id = 3
@@ -68,7 +70,7 @@ pruning_reference_age = 0.0
 pruning_time = "<missing>"
 realized = "<missing>"
 removed_axis_ids = [3]
-removed_bud_ids = [10]
+removed_bud_ids = [9]
 survived = "<missing>"
 test_site_id = "<missing>"
 time = 1.0
@@ -78,6 +80,7 @@ zone_kind = "<missing>"
 
 [measurements]
 absolute_tolerance = 1.0e-15
+contract = "developed_internodes_excluding_runtime_scaffold"
 total_internode_length = 0.0
 
 [summary]
@@ -88,6 +91,7 @@ bud_count = 0
 dead_axis_count = 0
 developed_growth_unit_count = 0
 developed_internode_count = 0
+developed_phytomer_count = 0
 developed_test_site_count = 0
 developed_zone_count = 0
 ended_axis_count = 0
@@ -100,6 +104,7 @@ legacy_mtg_developed_zone_count = 0
 legacy_mtg_element_count = 0
 node_count = 1
 other_axis_state_count = 0
+phytomer_count = 0
 plant_id = 2
 plant_index = 1
 pruned_axis_count = 0

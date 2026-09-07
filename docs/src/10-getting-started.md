@@ -181,8 +181,11 @@ direction, and geometric-length columns. It does not serialize geometry
 objects, so it is suitable for diagnostics and future reference-coordinate
 comparisons.
 
-`write_plant` publishes atomically and refuses accidental overwrite. MTG is the
-complete architecture and restart-oriented output. OPF 2.0 materializes the
+`write_plant` publishes through a same-directory temporary file and refuses
+accidental overwrite. MTG is the
+complete architectural reconstruction output, not an exact checkpoint of
+event queues, RNG, private bud state, or the private development-site ledger.
+OPF 2.0 materializes the
 current PlantGeom geometry into a standalone file with embedded meshes for
 exchange and visualization. The run manifest records parameter, RNG,
 plant-state, and output provenance without a wall-clock timestamp. See

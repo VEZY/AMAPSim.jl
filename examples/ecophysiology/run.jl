@@ -336,7 +336,6 @@ function distributed_light_application(light)
     kernel = ArchimedLightModel(
         light.simulation;
         output_schema=:coupling,
-        output_group=:organs,
         source_roots=light.source_roots,
         par_energy_to_photon=PAR_WATT_TO_MICROMOL,
     )
@@ -345,9 +344,8 @@ function distributed_light_application(light)
         name=:archimed_light,
         on=One(scale=:Scene),
         outputs_to=(
-            organs=OutputTo(
+            OutputTo(
                 Many(scale=:Leaf, within=SceneScope());
-                vars=archimed_light_outputs(:coupling),
                 coverage=:exact,
             ),
         ),

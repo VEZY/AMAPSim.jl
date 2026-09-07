@@ -12,6 +12,11 @@
 
     struct IncompatibleCarbon <: AbstractNative_Replacement_CarbonModel end
 
+    struct DistributedCarbonAllocation{D} <: AbstractNative_Replacement_CarbonModel
+        declaration::D
+        value::Float64
+    end
+
     struct LeafGrowth <: AbstractNative_Replacement_Leaf_GrowthModel
         value::Float64
     end
@@ -28,6 +33,21 @@
     PlantSimEngine.outputs_(::CarbonAllocation) = (carbon_pool=0.0,)
     PlantSimEngine.inputs_(::IncompatibleCarbon) = NamedTuple()
     PlantSimEngine.outputs_(::IncompatibleCarbon) = (wrong_output=0.0,)
+    PlantSimEngine.outputs_(model::DistributedCarbonAllocation) = (
+        carbon_pool=PlantSimEngine.Distributed(model.declaration),
+    )
+
+    function PlantSimEngine.run!(
+        model::DistributedCarbonAllocation,
+        status,
+        environment,
+        constants,
+        context,
+    )
+        targets = PlantSimEngine.output_targets(context, (:carbon_pool,))
+        targets.columns.carbon_pool .= model.value
+        return nothing
+    end
     PlantSimEngine.inputs_(::LeafGrowth) = NamedTuple()
     PlantSimEngine.outputs_(::LeafGrowth) = (leaf_size=0.0,)
     PlantSimEngine.inputs_(::AxisOrientation) = NamedTuple()
@@ -317,4 +337,56 @@ end
         :axis_orientation,
         NativeReplacementFixtures.AxisOrientation(5.0),
     )
+end
+
+@testitem "Model replacement preserves distributed output declarations" setup=[
+    NativeReplacementFixtures,
+] begin
+    using PlantSimEngine
+
+    distributed(value; declaration=Default(0.0)) =
+        NativeReplacementFixtures.DistributedCarbonAllocation(declaration, value)
+    local_model = NativeReplacementFixtures.CarbonAllocation(1.0)
+    template = NativeReplacementFixtures.template()
+
+    # An identical variable name cannot move between the execution object and
+    # destination objects behind a precompiled application or switching model.
+    @test_throws ArgumentError replace_model(
+        template, :carbon_allocation, distributed(1.0),
+    )
+    for alternative in (
+        local_model,
+        distributed(2.0; declaration=Required(Float64)),
+        distributed(2.0; declaration=Default(0.0f0)),
+    )
+        @test_throws ArgumentError SwitchingModel(
+            first=distributed(1.0),
+            second=alternative,
+            select=context -> :first,
+        )
+    end
+
+    # Distributed defaults may depend on model parameters. Equal payload types
+    # keep the binding compatible even when the initial values differ.
+    switch = SwitchingModel(
+        first=distributed(1.0),
+        second=distributed(2.0; declaration=Default(10.0)),
+        select=context -> :second,
+    )
+    @test PlantSimEngine.outputs_(switch).carbon_pool isa Distributed
+    model = CompositeModel(
+        Object(:scene; scale=:Scene),
+        Object(:leaf_1; parent=:scene, scale=:Leaf),
+        Object(:leaf_2; parent=:scene, scale=:Leaf);
+        applications=(ModelSpec(
+            switch;
+            name=:carbon_allocation,
+            on=One(scale=:Scene),
+            outputs_to=(OutputTo(Many(scale=:Leaf, within=SceneScope())),),
+        ),),
+    )
+    run!(model; steps=1, outputs=:none)
+    @test !hasproperty(only(model_objects(model; scale=:Scene)).status, :carbon_pool)
+    @test [object.status.carbon_pool for object in model_objects(model; scale=:Leaf)] ==
+          [2.0, 2.0]
 end

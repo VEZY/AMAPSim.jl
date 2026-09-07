@@ -1,43 +1,11 @@
-function _replacement_model_schema(model, accessor, label, context)
-    schema = accessor(model)
-    schema isa NamedTuple || throw(ArgumentError(
-        "$context model $(typeof(model)) $label schema must be a NamedTuple",
-    ))
-    return Tuple(Symbol.(keys(schema)))
-end
-
 function _replacement_model_contract(model, context)
     model isa PlantSimEngine.AbstractModel || throw(ArgumentError(
         "$context replacement must be a PlantSimEngine AbstractModel, got " *
         "$(typeof(model))",
     ))
-    return (
-        process=PlantSimEngine.process(model),
-        inputs=_replacement_model_schema(
-            model,
-            PlantSimEngine.inputs_,
-            "input",
-            context,
-        ),
-        outputs=_replacement_model_schema(
-            model,
-            PlantSimEngine.outputs_,
-            "output",
-            context,
-        ),
-        environment_inputs=_replacement_model_schema(
-            model,
-            PlantSimEngine.environment_inputs_,
-            "environment-input",
-            context,
-        ),
-        environment_outputs=_replacement_model_schema(
-            model,
-            PlantSimEngine.environment_outputs_,
-            "environment-output",
-            context,
-        ),
-    )
+    # Delegate semantic equality to PlantSimEngine, including output location,
+    # declaration kind/type, contracts, and parameter-dependent defaults.
+    return PlantSimEngine.Authoring.model_interface(model)
 end
 
 function _validate_replacement_contract(base, replacement, context)
@@ -46,7 +14,7 @@ function _validate_replacement_contract(base, replacement, context)
     expected == actual || throw(ArgumentError(
         "$context has an incompatible model contract; expected $expected, got " *
         "$actual. Replacements may change parameters or implementation, but " *
-        "not process or declared variables",
+        "not the declared PlantSimEngine interface",
     ))
     return replacement
 end

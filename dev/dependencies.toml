@@ -1,27 +1,27 @@
 schema_version = 1
-recorded_at = "2026-08-25"
+recorded_at = "2026-09-07"
 
 [packages.PlantSimEngine]
 uuid = "9a576370-710b-4269-adf9-4f603a9c6423"
 url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git"
-branch = "distributed-output-targets"
-commit = "c36b0b90d0f5f4c55d1f1fff0d7dcf58544f19ec"
+branch = "codex/bonito-docs-logo"
+commit = "bb3ceea306fb0bc0fb3a569f36c0d96aa929327c"
 relative_path = "PlantSimEngine"
 environment = "core"
 
 [packages.PlantGeom]
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
 url = "https://github.com/VEZY/PlantGeom.jl.git"
-branch = "source-owner-identity"
-commit = "44a44036c761d32ab4e9a3d5711fb4e6eee12feb"
+branch = "main"
+commit = "dc8df0e30b80d68dec876c752575386ffa324b8d"
 relative_path = "PlantGeom"
 environment = "core"
 
 [packages.MultiScaleTreeGraph]
 uuid = "dd4a991b-8a45-4075-bede-262ee62d5583"
 url = "https://github.com/VEZY/MultiScaleTreeGraph.jl.git"
-branch = "streaming-mtg-write"
-commit = "fd4edb5287649b91684b63377a89a36a6675925d"
+branch = "master"
+commit = "2213282d4fd7f65823a802527556260b3cf49d61"
 relative_path = "MultiScaleTreeGraph"
 environment = "core"
 
@@ -29,6 +29,6 @@ environment = "core"
 uuid = "4630fe09-e0fb-4da5-a846-781cb73437b6"
 url = "https://github.com/PalmStudio/PlantMeteo.jl.git"
 branch = "main"
-commit = "02abe1e018aa429fea9478ba4d2d471151a70500"
+commit = "5e246c0697303987abf1ec11b2095b2939bd8637"
 relative_path = "PlantMeteo"
 environment = "core"

@@ -760,7 +760,7 @@ function _project_manifest_consistency(
     try
         manifest = TOML.parsefile(manifest_path)
         recorded_hash = string(get(manifest, "project_hash", "unavailable"))
-        resolved_hash, matches = if isdefined(Pkg, :is_manifest_current)
+        resolved_hash, matches = if isdefined(Pkg.Types, :workspace_resolve_hash)
             current = Pkg.is_manifest_current(dirname(project_path))
             env = Pkg.Types.EnvCache(project_path)
             hash = string(Pkg.Types.workspace_resolve_hash(env))

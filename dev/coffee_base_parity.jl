@@ -8,10 +8,20 @@ realpath(Base.active_project()) == realpath(joinpath(example, "Project.toml")) |
 snapshot = TOML.parsefile(joinpath(base, "dev", "dependencies.toml"))
 mkpath(evidence)
 if mode == "resolve"
-    specs = [Pkg.PackageSpec(name=name, path=joinpath(source_root, metadata["relative_path"]))
+    project_path = joinpath(example, "Project.toml")
+    original_project = read(project_path, String)
+    specs = [Pkg.PackageSpec(name=name,
+                path=relpath(joinpath(source_root, metadata["relative_path"]), example))
              for (name, metadata) in snapshot["packages"]]
-    Pkg.develop(specs)
-    Pkg.rm("PlantMeteo") # Keep the base's transitive dependency transitive, as dev/setup.jl does.
+    cd(example) do
+        Pkg.develop(specs)
+        Pkg.rm("PlantMeteo") # Keep the declared transitive dependency transitive.
+    end
+    # Pkg sorts TOML entries while adding/removing the transitive pin. Restore
+    # exact original bytes only after proving every parsed declaration unchanged.
+    TOML.parsefile(project_path) == TOML.parse(original_project) ||
+        error("Resolution changed the base Project declarations")
+    write(project_path, original_project)
     Pkg.resolve()
     Pkg.instantiate()
 end

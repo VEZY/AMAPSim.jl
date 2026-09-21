@@ -569,14 +569,25 @@ function _check_coffee_asset_provenance(
         get(row, "reproducible", nothing) === false || error(
             "$png_path must explicitly reject byte-reproducibility",
         )
-        get(row, "rasterization_platform", nothing) == "macOS 26.5.2" || error(
+        # The two unchanged PlantGeom previews retain their original provenance.
+        refreshed = basename(png_path) in (
+            "coffee-comparison-front.png",
+            "coffee-comparison-perspective.png",
+            "coffee-final-perspective.png",
+        )
+        platform = refreshed ? "macOS 26.6.2" : "macOS 26.5.2"
+        review_directory = refreshed ?
+            "/private/tmp/pse015-migration/amapsim-coffee-png-review" :
+            "/private/tmp/amapsim-coffee-pa1-4-png-review"
+        source_directory = refreshed ?
+            "/private/tmp/pse015-migration/amap-coffee-generated-35581762091/" *
+            "amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1/generated" :
+            "/private/tmp/amapsim-coffee-pa1-4-direct-assets"
+        get(row, "rasterization_platform", nothing) == platform || error(
             "$png_path must record the reviewed macOS rasterization platform",
         )
-        expected_command =
-            "/usr/bin/qlmanage -t -s 1600 -o " *
-            "/private/tmp/amapsim-coffee-pa1-4-png-review " *
-            "/private/tmp/amapsim-coffee-pa1-4-direct-assets/" *
-            basename(source_path)
+        expected_command = "/usr/bin/qlmanage -t -s 1600 -o " *
+            review_directory * " " * source_directory * "/" * basename(source_path)
         get(row, "rasterization_command", nothing) == expected_command || error(
             "$png_path must record the exact Quick Look invocation",
         )

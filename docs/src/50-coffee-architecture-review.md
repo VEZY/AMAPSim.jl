@@ -488,19 +488,21 @@ The quantitative geometry audit is less favourable:
 
 | Quantity | Current seed 2026 | Rubi irrigated S3 | Assessment |
 |---|---:|---:|---|
-| height | `1.20 m` | `0.75 ± 0.023 m` | about `60%` too tall; trunk internodes are too long |
-| trunk basal diameter | `2.23 cm` after supported-leaf-area allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | close; realized basal area is `3.90 cm²` |
-| summed primary length | about `8.32 m` (`252 × 3.3 cm`) | `7.60 ± 0.38 m` | somewhat high in the canonical seed |
-| summed secondary length | about `1.21 m` (`55 × 2.2 cm`) | `1.37 ± 0.29 m` | slightly low but within the reported interval |
-| leaf area | about `1.45 m²` | `1.56 ± 0.10 m²` | close in aggregate |
+| height | `0.96 m` | `0.75 ± 0.023 m` | about `28%` above the S3 mean; calendar-age calibration remains unresolved |
+| trunk basal diameter | `2.20 cm` after supported-leaf-area allometry | about `2.29 cm`, derived from `4.1 ± 0.35 cm²` basal area | close; realized basal area is `3.81 cm²` |
+| summed primary length | about `8.42 m` (`255 × 3.3 cm`) | `7.60 ± 0.38 m` | somewhat high in the canonical seed |
+| summed secondary length | about `0.70 m` (`32 × 2.2 cm`) | `1.37 ± 0.29 m` | low in this realization; acceptance uses the fixed ensemble |
+| leaf area | about `1.40 m²` | `1.56 ± 0.10 m²` | close in aggregate |
 
 The model can therefore have the right amount of branch and leaf material but
 the wrong silhouette. In the revised render:
 
-- PA2 insertion has a `51.7°` median for seed 2026, against `50.0°` in the
-  shipped Rubi specimen, and PA3 insertion is `59.9°` against `60.0°`;
-- the direction rises after insertion by `5.5°` in median on PA2 and `1.5°` on
-  PA3, close to the specimen medians of `6.6°` and `1.1°`;
+- at comparison horizon 5, PA2 insertion has a `51.44°` median for seed
+  2026, against `50.00°` in the shipped Rubi specimen, and PA3 insertion is
+  `60.07°` against `60.00°`;
+- at the same horizon, the direction rises after insertion by `7.15°` in
+  median on PA2 and `1.77°` on PA3, compared with specimen medians of `6.61°`
+  and `1.08°`;
 - the axes remain smoother and less mechanically heterogeneous than the
   reference because the current upturn is a distributed angle, not a load-
   dependent solution;
@@ -509,8 +511,9 @@ the wrong silhouette. In the revised render:
   thicker than the `0.50 cm` tip of the shipped PlantGeom specimen;
 - the young S3 plant remains fully foliated, while sampled lifespan removes
   leaves from old zones during continued growth;
-- leaf pitch gives a median elevation of `-9.7°`, close to `-10.7°` in the
-  specimen, but is not yet conditioned on axis order, stratum, age, or light;
+- leaf pitch gives a median elevation of `-11.91°` at horizon 5, compared
+  with `-10.67°` in the specimen, but is not yet conditioned on axis order,
+  stratum, age, or light;
 - torsion, collision response, asymmetric light response, and mechanical load
   remain absent; and
 - crown width, branch insertion and upturn, diameter profile, and median leaf
@@ -519,33 +522,33 @@ the wrong silhouette. In the revised render:
 
 The revised model now uses the same chronological process beyond S3 instead of
 plateauing on the young plant. Comparison with PlantGeom is made at horizon
-`5`, when both plants have 40 trunk metamers. AMAPSim has 57 primary axes and
-961 primary metamers, compared with 66 and 1,182 in PlantGeom. More
+`5`, when both plants have 40 trunk metamers. AMAPSim has 55 primary axes and
+936 primary metamers, compared with 66 and 1,182 in PlantGeom. More
 importantly, the median primary length is `56.1 cm` versus `56.0 cm`, and the
 maximum is `115.5 cm` versus `119.9 cm`. This is strong evidence that shared
 growth-unit size plus chronological accumulation is the right minimal rule.
 
-The remaining differences explain the visual mismatch. AMAPSim has 63
-secondary axes and 467 secondary metamers versus 91 and 631; it therefore
-lacks inner crown fill. Conversely it has 2,823 developed leaf organs versus
-2,179, but their median dimensions are only `11.09 × 4.72 cm` versus
-`15.35 × 8.82 cm`. Total leaf area is consequently much closer (`8.50` versus
-`7.80 m²`) than either leaf count or individual size. Reducing only the PA1
-internode target from `5.0` to `4.0 cm` brings the simulated height from
-`200.0` to `160.0 cm`, versus `160.5 cm` in the reference, without changing
-primary-axis lengths. Its X/Y crown widths remain `164.4/199.1 cm`, close to
+The remaining differences explain the visual mismatch. AMAPSim has 52
+secondary axes and 380 secondary metamers versus 91 and 631; it therefore
+lacks inner crown fill. Conversely it has 2,599 developed leaf organs versus
+2,179, but their median dimensions are only `11.24 × 4.74 cm` versus
+`15.35 × 8.82 cm`. Total leaf area is consequently much closer (`7.97` versus
+`7.80 m²`) than either leaf count or individual size. The existing `4.0 cm`
+PA1 internode target gives a simulated height of `160.0 cm`, versus `160.5 cm`
+in the reference, without changing primary-axis lengths. Its X/Y crown widths
+are `168.6/199.0 cm`, close to
 the reference `168.7/208.2 cm`, although this bounding-box agreement does not
 prove that the internal crown volume and gap distribution are realistic.
 
 Radial growth is no longer missing. At horizon `5`, AMAPSim's basal trunk
-diameter is `4.36 cm`, only `4.5%` above the PlantGeom value of `4.18 cm`.
-Median basal diameters are `0.88 cm` versus `0.67 cm` on primary axes and
-`0.46 cm` versus `0.39 cm` on secondary axes. The remaining radial mismatch is
+diameter is `4.26 cm`, only `1.9%` above the PlantGeom value of `4.18 cm`.
+Median basal diameters are `0.83 cm` versus `0.67 cm` on primary axes and
+`0.52 cm` versus `0.39 cm` on secondary axes. The remaining radial mismatch is
 therefore chiefly the overly large `0.90 cm` trunk tip and somewhat thick
 primary branches, not the absence of cambial growth.
 
 Horizon `8` is now a continuation test rather than a visual target. The same
-seed reaches 64 trunk metamers, 98 primaries, 217 secondaries, and 5,597 woody
+seed reaches 64 trunk metamers, 91 primaries, 200 developed secondaries, and 5,207 woody
 metamers; no PA1, PA2, or PA3 apex is ended. Horizon `9` increases all three
 axis systems again. These totals are not adult calibration targets: they prove
 that the earlier stop was operational, while exposing the need for future

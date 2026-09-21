@@ -19,7 +19,7 @@ jobs:
         version: ["1.10", "1.12.1", "1"]
     env:
       RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
-      AMAP_CANDIDATE: 06cda17e48108c00c1df86e146d755333bbefe42
+      AMAP_CANDIDATE: e8239784900b35910d99e74ac44e698c14b24220
     steps:
       - uses: actions/checkout@v6
         with:

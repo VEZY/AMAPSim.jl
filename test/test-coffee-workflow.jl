@@ -1,5 +1,6 @@
 @testitem "Coffee scientific workflow keeps declarations separate from runtime" begin
     using PlantSimEngine
+    using Pkg
     using SHA
     using TOML
 
@@ -86,24 +87,48 @@
 
     example_project = joinpath(example_dir, "Project.toml")
     example_manifest = joinpath(example_dir, "Manifest.toml")
-    environment_consistency = CoffeeScientificWorkflow._project_manifest_consistency(
-        example_project,
-        example_manifest,
-    )
-    @test environment_consistency["matches_project"]
+    # Pkg's project-hash format changes across Julia releases. The retained
+    # coffee Manifest is checked with its generating Julia minor version;
+    # every test version also checks a genuinely resolved temporary environment.
+    recorded_julia = VersionNumber(TOML.parsefile(example_manifest)["julia_version"])
+    if (VERSION.major, VERSION.minor) == (recorded_julia.major, recorded_julia.minor)
+        @test CoffeeScientificWorkflow._project_manifest_consistency(
+            example_project,
+            example_manifest,
+        )["matches_project"]
+    end
     mktempdir() do environment_directory
-        stale_project = joinpath(environment_directory, "Project.toml")
-        stale_manifest = joinpath(environment_directory, "Manifest.toml")
-        project_document = TOML.parsefile(example_project)
-        project_document["compat"]["Pkg"] = "999"
-        open(stale_project, "w") do io
+        project_path = joinpath(environment_directory, "Project.toml")
+        manifest_path = joinpath(environment_directory, "Manifest.toml")
+        project_document = Dict(
+            "deps" => Dict("Dates" => "ade2ca70-3891-5945-98fb-dc099432e06a"),
+            "compat" => Dict("Dates" => "1"),
+        )
+        open(project_path, "w") do io
             TOML.print(io, project_document; sorted=true)
         end
-        write(stale_manifest, read(example_manifest))
-        @test !CoffeeScientificWorkflow._project_manifest_consistency(
-            stale_project,
-            stale_manifest,
+        active_project = Base.active_project()
+        Pkg.resolve(Pkg.Types.Context(; env=Pkg.Types.EnvCache(project_path), io=devnull))
+        @test Base.active_project() == active_project
+        @test CoffeeScientificWorkflow._project_manifest_consistency(
+            project_path,
+            manifest_path,
         )["matches_project"]
+
+        # Widen a valid compat without resolving again. This remains a valid
+        # stdlib requirement, but the previously recorded hash must be rejected.
+        project_document["compat"]["Dates"] = "1, 2"
+        open(project_path, "w") do io
+            TOML.print(io, project_document; sorted=true)
+        end
+        stale_consistency = CoffeeScientificWorkflow._project_manifest_consistency(
+            project_path,
+            manifest_path,
+        )
+        @test !stale_consistency["matches_project"]
+        @test stale_consistency["resolved_project_hash"] != "unavailable"
+        @test stale_consistency["recorded_project_hash"] !=
+              stale_consistency["resolved_project_hash"]
     end
 
     parameters = workflow.parameters

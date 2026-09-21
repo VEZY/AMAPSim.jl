@@ -13,16 +13,17 @@ become a dependency of AMAPSim itself. The benchmark suite always measures:
 - scheduling and draining a deterministic event queue;
 - construction of the minimal AMAPSim topology.
 
-Provision the benchmark graph from the package root before opening its Kaimon
-session:
+Resolve the benchmark environment from the package root before opening its
+Kaimon session:
 
 ```sh
-julia --project=. dev/setup.jl --core-only --benchmark
+julia --project=benchmark -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
 ```
 
-The benchmark project shares the root workspace manifest. Its local source
-paths are consequently resolved from the package root, and the setup command
-refreshes those pins after a sibling checkout changes.
+Recent Julia versions share the root workspace manifest. AMAPSim itself is
+the only local source; the normal benchmark uses registered dependencies.
+The optional `dev/setup.jl --core-only --benchmark` workflow is reserved for
+comparisons involving reviewed sibling checkouts.
 
 ## Native coffee-Leaf development
 

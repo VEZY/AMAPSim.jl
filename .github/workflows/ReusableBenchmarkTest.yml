@@ -31,8 +31,8 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v2
-      - name: Provision pinned benchmark dependencies
-        run: julia --project=. dev/setup.jl --clone-missing --core-only --benchmark
+      - name: Instantiate registered dependencies
+        run: julia --project=benchmark -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Record resolved benchmark environment
         run: julia --project=benchmark dev/record_environment.jl "${{ runner.temp }}/amapsim-benchmark-environment.txt"
       - name: Generate deterministic benchmark smoke report

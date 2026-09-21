@@ -14,10 +14,9 @@ Status terms on this page have narrow meanings:
 - **blocked** means a prerequisite outside AMAPSim is not yet immutable.
 
 !!! warning "The first release is not ready yet"
-    The revised Task 13 snapshot depends on development revisions of
-    PlantSimEngine, PlantGeom, and MultiScaleTreeGraph. Their containing tags
-    and remote reproducibility have not yet been recorded for a release
-    candidate. The current scientific evidence also lacks approved Merisier
+    The dependency migration requires fresh acceptance against registered
+    PlantSimEngine 0.15 and PlantGeom 0.20; a compatibility entry alone does not
+    establish that validation. The current scientific evidence also lacks approved Merisier
     ensemble criteria, completed calibration and holdout runs, and promoted
     authentic Rauh and Merisier fixtures. Do not tag or register AMAPSim while
     either boundary remains open.
@@ -28,8 +27,8 @@ Before running any release command:
 
 - [ ] choose the AMAPSim version, commit, and proposed tag;
 - [ ] require a clean AMAPSim worktree and record `git status --short`;
-- [ ] check out every integration dependency at the exact revision declared in
-  `dev/dependencies.toml`, with no uncommitted sibling changes;
+- [ ] resolve registered runtime dependencies in fresh environments and record
+  their exact versions and Git tree hashes; keep sibling experiments separate;
 - [ ] make `Project.toml`, `CITATION.cff`, the changelog heading, and the
   proposed tag agree on the version;
 - [ ] archive the complete `Pkg.status(mode=PKGMODE_MANIFEST)` output for each
@@ -51,29 +50,24 @@ The release pull request should contain a compact evidence table:
 
 ## Immutable dependency gate
 
-The integration snapshot is recorded in `dev/dependencies.toml`. This table
-captures the current release boundary:
+The normal dependency contracts use registered versions. The optional
+`dev/dependencies.toml` snapshot supports experiments with reviewed checkouts;
+it does not establish release acceptance for these environments.
 
-| Package | Selected revision | AMAPSim contract | Immutable status |
-| --- | --- | --- | --- |
-| PlantSimEngine | `c36b0b90d0f5f4c55d1f1fff0d7dcf58544f19ec` | Direct, `0.15` | Published on `distributed-output-targets`; **blocked:** record an immutable containing tag and prove release-candidate reproducibility |
-| PlantGeom | `44a44036c761d32ab4e9a3d5711fb4e6eee12feb` | Direct, `0.19.2` | **Blocked:** record an immutable containing tag and prove remote reproducibility for the candidate |
-| MultiScaleTreeGraph | `fd4edb5287649b91684b63377a89a36a6675925d` | Direct, `0.15.5` | **Blocked:** the revised development revision needs a containing tag and remote candidate proof |
-| PlantMeteo | `02abe1e018aa429fea9478ba4d2d471151a70500` | Developed integration and docs dependency; transitive in the core graph | **Verified:** exact tag `v0.8.5` |
+| Package | AMAPSim contract | Candidate acceptance |
+| --- | --- | --- |
+| PlantSimEngine | Direct, `0.15` | Version 0.15.0 is registered; record fresh AMAPSim test and documentation results |
+| PlantGeom | Direct, `0.20` | Complete registration and fresh AMAPSim acceptance for the compatible release |
+| MultiScaleTreeGraph | Direct, `0.16` | Version 0.16.0 is registered; record the resolved tree hash |
+| PlantMeteo | Integration and docs, `0.9`; transitive in the core graph | Version 0.9.0 is registered; record the resolved tree hash |
 
-The earlier remote-tag audit covered different PlantSimEngine, PlantGeom, and
-MultiScaleTreeGraph revisions and is not evidence for this revised snapshot.
-Repeat the read-only tag and remote-availability audit after the candidate
-revisions are frozen, and attach its output to the release record.
+Before accepting the candidate:
 
-After immutable releases exist:
-
-- [ ] replace development-path resolution with ordinary registered resolution
-  in a fresh depot;
-- [ ] verify that no manifest contains `path =` entries for AMAPSim or its
-  runtime dependencies;
+- [ ] resolve ordinary registered dependencies in a fresh depot;
+- [ ] verify that runtime dependencies have no sibling `path =` overrides;
+  local AMAPSim itself remains the source under test;
 - [ ] run the complete core suite on Julia 1.10 and current stable Julia;
-- [ ] build the docs graph on Julia 1.11 or newer with the intended immutable
+- [ ] build the docs graph on Julia 1.11 or newer with the recorded immutable
   dependency versions;
 - [ ] confirm that Bonito, WGLMakie, CairoMakie, BenchmarkTools, ArgParse, and
   reference-harness dependencies remain outside the core dependency graph.
@@ -285,8 +279,8 @@ claim that the still-dirty development tree is a frozen release candidate.
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
 checks the effective developmental symbols `[Internode, Internode, Leaf]` and
-resolves the PlantGeom checkout from the package root manifest after the pinned
-development setup. Its live source evidence is:
+resolves PlantGeom from the active environment and checks the installed OPF
+against its recorded content hash. Its live source evidence is:
 
 | Source | SHA-256 |
 | --- | --- |

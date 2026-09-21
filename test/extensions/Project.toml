@@ -14,12 +14,12 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 AMAPSim = {path = "../.."}
-MultiScaleTreeGraph = {path = "../../../../MultiScaleTreeGraph"}
-PlantGeom = {path = "../../../../PlantGeom"}
-PlantMeteo = {path = "../../../../PlantMeteo"}
-PlantSimEngine = {path = "../../../../PlantSimEngine"}
 
 [compat]
+MultiScaleTreeGraph = "0.16"
+PlantGeom = "0.20"
+PlantMeteo = "0.9"
+PlantSimEngine = "0.15"
 Bonito = "5"
 CairoMakie = "0.15"
 julia = "1.10"

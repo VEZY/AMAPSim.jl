@@ -1,52 +1,43 @@
 # [Contributing](@id contributing)
 
-AMAPSim is developed together with current branches of PlantSimEngine,
-PlantGeom, MultiScaleTreeGraph, and PlantMeteo. The selected repositories,
-branches, and reviewed commits are recorded in `dev/dependencies.toml`.
+Normal package, test, documentation, and benchmark environments resolve
+registered dependencies. The local AMAPSim checkout is the only source override
+needed to work on this repository.
 
 ## Local development setup
 
-Place the sibling repositories under one development root, then run:
+From the repository root, instantiate and test the package:
 
 ```sh
-julia --project=. dev/setup.jl
+julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 ```
 
-The setup validates package names, UUIDs, and recorded commits before putting
-the siblings in development mode. It never clones, pulls, switches, or rewrites
-an existing checkout. Set `AMAPSIM_DEV_ROOT` or a package-specific variable such
-as `AMAPSIM_PLANTSIMENGINE_PATH` when the default layout does not apply.
-
-`--clone-missing` is intended for clean CI runners. It clones only absent
-targets and checks out the recorded commit in detached state; it refuses every
-existing target. `AMAPSIM_ALLOW_UNPINNED_DEV=true` is for an intentional local
-experiment and is not acceptable release or CI evidence.
+To deliberately work on sibling packages, use `dev/setup.jl`. It validates
+package names, UUIDs, and the reviewed commits in `dev/dependencies.toml` before
+putting those checkouts in development mode. Set `AMAPSIM_DEV_ROOT` or a
+package-specific variable such as `AMAPSIM_PLANTSIMENGINE_PATH` when needed.
+The optional `--clone-missing` flag permits cloning only absent targets;
+existing checkouts are never pulled, switched, or overwritten.
+`AMAPSIM_ALLOW_UNPINNED_DEV=true` permits a diagnostic local experiment, whose
+results must not be presented as registry-only CI or release evidence.
 
 Codex-driven Julia work must use a Kaimon-controlled project session. The shell
-commands on this page document the equivalent ordinary human workflow and are
-not a Kaimon bypass.
+commands on this page document the equivalent ordinary human workflow.
 
 ## Test environments
 
-Run the hermetic package suite from the package project:
+The package suite must not invoke Docker, `gaspp`, AMAPStudio, a private host
+path, or the network. CairoMakie and Bonito are isolated in the extension tests:
 
 ```sh
-julia --project=. -e 'using Pkg; Pkg.test()'
-```
-
-It must not invoke Docker, `gaspp`, AMAPStudio, a private host path, or the
-network. CairoMakie is isolated from the core package test path:
-
-```sh
-julia --project=test/extensions -e 'using Pkg; Pkg.instantiate()'
+julia --project=test/extensions -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
 julia --project=test/extensions test/extensions/runtests.jl
 ```
 
 ArgParse and the command-line tests are isolated in `app/`:
 
 ```sh
-julia --project=. dev/setup.jl --core-only --app
-julia --project=app -e 'using Pkg; Pkg.test()'
+julia --project=app -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate(); Pkg.test()'
 ```
 
 The application must delegate to the public AMAPSim workflow and must not grow
@@ -55,26 +46,22 @@ a second event loop, geometry implementation, or output writer.
 Build documentation from its own environment:
 
 ```sh
-julia --project=. dev/setup.jl --core-only --docs
+julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
 julia --project=docs docs/make.jl
 julia --project=docs docs/check_static_export.jl
 ```
 
-`--docs` uses `Pkg.develop` to put the exact recorded PlantSimEngine,
-PlantMeteo `main`, PlantGeom, and MultiScaleTreeGraph revisions into the docs
-environment. The clean 2026-08-06 compatibility spike resolved Bonito 5.1.1,
-Documenter 1.17.0, and HTTP 2.6.3, loaded AMAPSim with those local siblings,
-and completed a minimal `Bonito.DocumenterBonito()` build. Bonito 5.1.1's
-optional PrecompileTools workload still reads HTTP's removed `serve_task`
-field, so the tracked docs preferences disable the Bonito and WGLMakie
-workloads that exercise that server path; the clean documentation test still
-loads both packages and executes the complete interactive build. Bonito
-therefore lives only in `docs/Project.toml`; it is absent from the package
-project, weak dependencies, and extension triggers.
-Reseau 1.3.4's bundled TLS precompile certificate has also expired. CI sets
-`RESEAU_PRECOMPILE_ONLY` to retain its event-loop, polling, socket, TCP, and
-resolver workloads while omitting only that invalid TLS fixture; runtime TLS
-and the package tests remain enabled.
+Only AMAPSim itself is developed by these commands. PlantSimEngine 0.15,
+PlantGeom 0.20, MultiScaleTreeGraph 0.16, and PlantMeteo 0.9 resolve from General.
+Use fresh manifests when checking registered resolution after a sibling
+experiment.
+
+The tracked docs preferences disable the optional Bonito and WGLMakie
+precompile workloads affected by Bonito 5.1.1's stale HTTP server-field access.
+The documentation tests still load both packages and execute the complete
+interactive build. CI also omits only Reseau 1.3.4's expired bundled TLS
+precompile fixture; runtime TLS remains enabled.
+
 The CI docs job uses Julia 1.11, builds the Bonito site, and checks that every
 page uses a static session with local serialized state and resolvable local
 assets. Future WGLMakie examples must follow the first deterministic scene on

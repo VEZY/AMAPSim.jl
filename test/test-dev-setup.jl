@@ -16,9 +16,8 @@
         "Project.toml",
     ))
     @test benchmark_project["sources"]["AMAPSim"]["path"] == "."
-    @test benchmark_project["sources"]["PlantGeom"]["path"] == "../../PlantGeom"
-    @test benchmark_project["sources"]["PlantSimEngine"]["path"] ==
-          "../../PlantSimEngine"
+    @test !haskey(benchmark_project["sources"], "PlantGeom")
+    @test !haskey(benchmark_project["sources"], "PlantSimEngine")
 
     mktempdir() do directory
         source = joinpath(directory, "FixturePackage-source")

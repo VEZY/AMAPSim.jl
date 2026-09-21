@@ -17,22 +17,16 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 AMAPSim = {path = "../.."}
-ArchimedLight = {path = "../../../../ArchimedLight"}
-MultiScaleTreeGraph = {path = "../../../../MultiScaleTreeGraph"}
-PlantBiophysics = {path = "../../../../PlantBiophysics"}
-PlantGeom = {path = "../../../../PlantGeom"}
-PlantMeteo = {path = "../../../../PlantMeteo"}
-PlantSimEngine = {path = "../../../../PlantSimEngine"}
 
 [compat]
 AMAPSim = "0.1"
-ArchimedLight = "0.1.3"
+ArchimedLight = "0.2"
 Dates = "1"
 Distributions = "0.25"
 LinearAlgebra = "1"
 MultiScaleTreeGraph = "0.16"
 PlantBiophysics = "0.18"
-PlantGeom = "0.19.2"
+PlantGeom = "0.20"
 PlantMeteo = "0.9"
 PlantSimEngine = "0.15"
 Random = "1"

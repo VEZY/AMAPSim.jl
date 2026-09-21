@@ -120,8 +120,9 @@ explicit `output_dir` to preserve several runs independently.
 - `coffee_validation.jl` owns the scientific metrics, comparison targets, and
   acceptance oracles without changing their formulas or thresholds.
 - `coffee_report.jl` owns CSV/SVG output and the schema-3 provenance record.
-- `Project.toml` and `Manifest.toml` define the example environment using the
-  sibling development checkouts recorded in the source table.
+- `Project.toml` and `Manifest.toml` define the example environment with the
+  local AMAPSim checkout and registered dependencies. The generation record
+  identifies the exact resolved package sources and environment files.
 
 Lengths at the AMAPSim and PlantGeom boundary are centimetres. The integer
 developmental stages are abstract AMAPSim horizons and have no calendar-time

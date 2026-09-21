@@ -7,6 +7,7 @@ import MultiScaleTreeGraph
 using MultiScaleTreeGraph: parent, symbol, traverse
 import PlantGeom
 import PlantSimEngine
+using Pkg
 using SHA
 using TOML
 
@@ -70,6 +71,17 @@ end
 
 function _source_metadata(package::Module)
     path = pkgdir(package)
+    dependency = get(Pkg.dependencies(), Base.PkgId(package).uuid, nothing)
+    if !isnothing(dependency) && dependency.is_tracking_registry &&
+       !isnothing(dependency.tree_hash)
+        realpath(dependency.source) == realpath(path) || error(
+            "Resolved package source differs from the loaded $(nameof(package)) source",
+        )
+        return merge(
+            Dict("version" => string(pkgversion(package)), "path" => path),
+            _registry_tree_metadata(path, dependency.tree_hash),
+        )
+    end
     revision = try
         _git_output(path, "rev-parse", "HEAD")
     catch
@@ -89,7 +101,21 @@ function _source_metadata(package::Module)
         "version" => string(pkgversion(package)),
         "path" => path,
         "revision" => revision,
+        "revision_kind" => "git-commit",
         "state" => state,
+    )
+end
+
+function _registry_tree_metadata(path::AbstractString, expected_hash::AbstractString)
+    occursin(r"^[0-9a-f]{40}$", expected_hash) || throw(ArgumentError(
+        "Registered source must have a lowercase Git tree hash",
+    ))
+    actual_hash = bytes2hex(Pkg.GitTools.tree_hash(path))
+    return Dict(
+        "revision" => String(expected_hash),
+        "revision_kind" => "git-tree-sha1",
+        "observed_tree_hash" => actual_hash,
+        "state" => actual_hash == expected_hash ? "clean" : "dirty",
     )
 end
 

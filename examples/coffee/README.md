@@ -93,9 +93,10 @@ include("driver.jl")
 `workflow.jl` keeps the declared scenario, ledger-backed parameters,
 observations, explicit evaluation criteria, PlantSimEngine output request, and
 portable run record separate from the live plant and runtime registry. The
-driver writes retained rows to a hashed sibling TOML artifact. It refuses dirty
-or unidentified package checkouts by default; diagnostic runs must opt in and
-are marked non-reproducible with the reason. The workflow types remain local to
+driver writes retained rows to a hashed sibling TOML artifact. It checks local
+Git revisions and verifies installed registry packages against their Git tree
+hashes. Changed or unidentified sources are refused by default; diagnostic
+runs must opt in and are marked non-reproducible with the reason. The workflow types remain local to
 this example until another maintained package proves the same boundary.
 
 Generated files are written to `output/`, which is ignored by Git. Pass an

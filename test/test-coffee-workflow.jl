@@ -7,6 +7,25 @@
     include(joinpath(example_dir, "workflow.jl"))
     using .CoffeeScientificWorkflow
 
+    mktempdir() do directory
+        source_path = joinpath(directory, "source.jl")
+        write(source_path, "value = 1\n")
+        expected_hash = bytes2hex(CoffeeScientificWorkflow.Pkg.GitTools.tree_hash(directory))
+        source = CoffeeScientificWorkflow._registry_tree_record(directory, expected_hash)
+        @test source["revision_kind"] == "git-tree-sha1"
+        @test source["revision"] == source["observed_tree_hash"] == expected_hash
+        @test source["state"] == "clean"
+        @test source["reproducible"]
+        write(source_path, "value = 2\n")
+        changed = CoffeeScientificWorkflow._registry_tree_record(directory, expected_hash)
+        @test changed["state"] == "dirty"
+        @test !changed["reproducible"]
+        @test changed["working_tree_sha256"] != source["working_tree_sha256"]
+        @test_throws ArgumentError CoffeeScientificWorkflow._registry_tree_record(
+            directory, "unknown",
+        )
+    end
+
     workflow = default_coffee_workflow(
         horizon=3,
         seed=2026,

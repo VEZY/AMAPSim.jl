@@ -14,6 +14,11 @@ local source; PlantSimEngine 0.15 and PlantGeom 0.20 resolve from General.
 Use `dev/setup.jl --core-only --benchmark` only when intentionally testing
 reviewed sibling checkouts, and retain their resolved revisions in the report.
 
+Source records identify local Git commits or registered Git tree hashes with
+`revision_kind`. Registered sources count as clean only when hashing their
+installed files reproduces the expected tree hash; modified installations are
+recorded as dirty and fail comparisons requiring clean sources.
+
 The suite always covers the event queue, minimal topology construction, native
 two-plant scene compilation/execution, and compilation/execution of a
 deterministic synthetic scene that emits two branches. Pass one or more

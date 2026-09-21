@@ -481,8 +481,9 @@ already controlled by topology and chronology:
   sampled by AMAPSim from replaceable distributions fitted to the shipped
   Rubi geometry;
 - leaf lifespan and abscission are explicit AMAPSim states, not geometry noise;
-- canonical leaf count and area, and aggregate branch lengths, are close to
-  Rubi S3 observations.
+- canonical primary length, leaf count, and leaf area are reasonably close to
+  Rubi S3 observations, while secondary length is about `49%` below the S3
+  mean in this realization. Scientific acceptance uses the fixed ensemble.
 
 The quantitative geometry audit is less favourable:
 
@@ -617,10 +618,12 @@ The first revision deliberately adds seven reusable mechanisms:
 
 The next evidence-driven priorities are:
 
-1. **Correct trunk height and the remaining diameter profile.** Refit PA1
-   internode length and primary-growth tip diameter while retaining the
-   supported-load allometry, whose basal diameter already matches both scale
-   targets closely.
+1. **Calibrate distal diameter and resolve the S3 age mapping.** Retain the
+   current PA1 internode law at comparison horizon 5: its `160.0 cm` height
+   is within `0.3%` of the specimen. Calibrate primary-growth tip diameter
+   while retaining the supported-load allometry. The horizon-3 height is
+   `28%` above the S3 mean; resolve its calendar-age correspondence before
+   inferring that the PA1 length law needs changing across stages.
 2. **Calibrate leaf size and survival jointly.** The comparison needs fewer
    but substantially broader and longer leaves. Preserve opposite pairs, then
    condition size, lifespan, inclination, and petiole torsion on PA, organ age,

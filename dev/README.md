@@ -29,7 +29,7 @@ the core dependency graph.
 ## Optional sibling development
 
 Use `dev/setup.jl` only when deliberately testing changes in several packages.
-The selected sibling branches and reviewed commits are recorded in
+The selected sibling release tags and reviewed commits are recorded in
 `dependencies.toml`. The script validates names, UUIDs, and commits, then
 develops the existing checkouts. It never pulls or switches an existing checkout:
 

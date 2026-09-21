@@ -1,0 +1,71 @@
+name: Coffee migration parity against declared base
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      JULIA_NUM_THREADS: "2"
+      RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
+      BASE_REVISION: 08eac7b55b181d74428f3bfaca5964ba8896cf03
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Prepare immutable source checkouts and candidate evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/coffee-parity/base/AMAPSim" "$RUNNER_TEMP/coffee-parity/evidence"
+          git worktree add --detach "$RUNNER_TEMP/coffee-parity/base/AMAPSim/AMAPSim.jl" "$BASE_REVISION"
+          python3 dev/coffee_base_checkouts.py "$RUNNER_TEMP/coffee-parity/base"
+          gh run download 35581762091 --repo VEZY/AMAPSim.jl --name amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1 --dir "$RUNNER_TEMP/coffee-parity/evidence/candidate"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.12.1"
+      - uses: julia-actions/cache@v2
+      - name: Resolve the base's declared development dependencies
+        timeout-minutes: 20
+        run: julia --project="$RUNNER_TEMP/coffee-parity/base/AMAPSim/AMAPSim.jl/examples/coffee" dev/coffee_base_parity.jl resolve "$RUNNER_TEMP/coffee-parity/base" "$RUNNER_TEMP/coffee-parity/evidence/base"
+      - name: Commit only the genuine resolver Manifest as a clean checkpoint
+        run: |
+          baseline="$RUNNER_TEMP/coffee-parity/base/AMAPSim/AMAPSim.jl"
+          git -C "$baseline" diff --exit-code "$BASE_REVISION" -- . ':!examples/coffee/Manifest.toml'
+          git -C "$baseline" diff -- examples/coffee/Manifest.toml > "$RUNNER_TEMP/coffee-parity/evidence/base/resolver-only.patch"
+          git -C "$baseline" add examples/coffee/Manifest.toml
+          git -C "$baseline" -c user.name='Coffee CI evidence' -c user.email='noreply@github.com' commit --allow-empty -m 'Record resolved declared base environment for parity evidence'
+          git -C "$baseline" rev-parse HEAD > "$RUNNER_TEMP/coffee-parity/evidence/base/resolved-checkpoint.txt"
+          test -z "$(git -C "$baseline" status --porcelain)"
+      - name: Generate the full base scenario with strict reproducibility checks
+        timeout-minutes: 40
+        run: julia --project="$RUNNER_TEMP/coffee-parity/base/AMAPSim/AMAPSim.jl/examples/coffee" dev/coffee_base_parity.jl generate "$RUNNER_TEMP/coffee-parity/base" "$RUNNER_TEMP/coffee-parity/evidence/base"
+      - name: Compare complete base and candidate science and SVGs
+        run: >-
+          python3 dev/compare_coffee_assets.py
+          "$RUNNER_TEMP/coffee-parity/evidence/base/generated"
+          "$RUNNER_TEMP/coffee-parity/evidence/candidate/generated"
+          "$RUNNER_TEMP/coffee-parity/evidence/base-vs-candidate.json"
+      - name: Verify scientific sources remain the exact base
+        if: ${{ always() }}
+        run: |
+          baseline="$RUNNER_TEMP/coffee-parity/base/AMAPSim/AMAPSim.jl"
+          git -C "$baseline" diff --exit-code "$BASE_REVISION" -- . ':!examples/coffee/Manifest.toml'
+          test -z "$(git -C "$baseline" status --porcelain)"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Preserve exact base and migration comparison evidence
+        if: ${{ always() }}
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: amapsim-coffee-base-parity-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/coffee-parity/evidence
+          retention-days: 90
+          if-no-files-found: error

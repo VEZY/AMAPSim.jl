@@ -10,7 +10,7 @@ on:
       mode:
         description: Run tests, resolve a coffee Manifest, or validate coffee assets
         type: choice
-        options: [tests, resolve-coffee, coffee-assets]
+        options: [tests, resolve-coffee, coffee-assets, coffee-base-parity]
         default: tests
 
 jobs:
@@ -68,9 +68,16 @@ jobs:
     uses: ./.github/workflows/ReusableReferenceHarnessTest.yml
 
   coffee:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'tests' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'resolve-coffee' || inputs.mode == 'coffee-assets') }}
     uses: ./.github/workflows/CoffeeAssets.yml
     with:
       mode: ${{ inputs.mode }}
     permissions:
       contents: read
+
+  coffee-base-parity:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'coffee-base-parity' }}
+    uses: ./.github/workflows/CoffeeBaseParity.yml
+    permissions:
+      contents: read
+      actions: read

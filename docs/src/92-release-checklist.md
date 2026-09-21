@@ -257,7 +257,27 @@ already accepted in commit `67d8671f90368a730154dab3e4d6dfeb597ab0ff`
 pre-change inputs and images; refreshing it does not change the model,
 scenario, seeds, or acceptance criteria.
 
-The complete generation used clean candidate
+The current schema-3 record was regenerated from clean source checkpoint
+`e8239784900b35910d99e74ac44e698c14b24220` in
+[run 35596109686](https://github.com/VEZY/AMAPSim.jl/actions/runs/35596109686),
+after correcting the Pkg API capability check for Julia 1.10. The coffee
+Project and Manifest remain byte-identical. The full twenty-seed scenario
+and all original numerical and source-cleanliness checks were retained.
+Against the predeclared original base `08eac7b`, the unchanged strict
+scientific comparator passes: all seven CSVs, thirteen SVGs, the MTG and the
+OPF are byte-identical (22 outputs). The run manifest differs only in eight
+filesystem paths and the recorded PlantGeom version. Existing SVGs and PNGs
+retain their actual bytes and rendering provenance.
+
+The strict comparison against the intermediate `d7b035d` generation still
+fails on the reverse of the two small geometry differences described below;
+that result is preserved separately from the final original-base pass.
+No generated number was rounded or edited, and no tolerance was widened.
+The exact runtime cause of the intermediate differences remains unresolved.
+The final strict report, file hashes and run-manifest differences are retained
+alongside the earlier evidence in `dev/evidence/coffee-pse015/`.
+
+The first migration generation used clean candidate
 `d7b035d6cdd6ef13df520b0200ae44c29db65d8e`, Julia 1.12.1 on Linux, and the
 registered dependencies recorded below. Its provenance and the original
 stale-document comparison are retained in
@@ -306,7 +326,7 @@ explanatory diagrams remain authored artwork. Their ledger status is
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `0ecc1a24ce6e70624c1490bddf6d473217caf952f137f4813bc43bf040c56107` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `0e8fe210b5c527e7b619b861d2e8bd86037a0a91de6e9a74c3013e734e76bb91` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -317,7 +337,7 @@ against its recorded content hash. Its live source evidence is:
 | Source | SHA-256 |
 | --- | --- |
 | `examples/coffee/driver.jl` | `7380fd623002b9d5f653f50ca6f344ac721416f557f56fb5ba9022aaf515a08a` |
-| `examples/coffee/workflow.jl` | `1e209a534783f022d22b68a6543e329252803ed95100b71a5bd455fc34fefcfa` |
+| `examples/coffee/workflow.jl` | `692846683fbee7fe1a35da2568101e07b021c442cbe0de7ec40e442f793ec36e` |
 | `examples/coffee/run.jl` | `6ac2773f4012889520a14eacec2db505bcd3da9e9ab60499090498b3c8bd6a0e` |
 | `examples/coffee/coffee_profile.jl` | `33ce306c2ab7b75fa55d29acb469ac0fb2dcd6bb0e24a3d61ce27d4051077c7c` |
 | `examples/coffee/coffee_traits_geometry.jl` | `212d5e148af95a80cbf20a4303b3c2a153c63e5890101e8f58d08605e7e340d1` |

@@ -48,3 +48,36 @@ python3 dev/evidence/coffee-pse015/compare_roundoff.py \
 This deliberately expects the two audited strict differences. It is an evidence
 reproduction script for this migration, not a replacement for the general strict
 asset comparator or a policy for accepting future numerical changes.
+
+
+## Final regeneration after the Pkg 1.10 provenance fix
+
+A real clean generation from `e8239784900b35910d99e74ac44e698c14b24220` in
+[run 35596109686](https://github.com/VEZY/AMAPSim.jl/actions/runs/35596109686)
+updates the record after a one-condition Pkg API capability fix. The Project,
+Manifest, scientific models, scenario, seeds and numerical tests are unchanged.
+The corrected complete-file tests pass on Julia 1.10.12 (320 assertions),
+1.12.1 (321, including the actual pinned coffee Manifest) and 1.13.0 (320).
+
+The final candidate matches the original pre-migration base generation exactly:
+all seven CSVs, thirteen SVGs, MTG and OPF are byte-identical. The unchanged
+strict scientific comparator passes against that original base. The full run
+manifest differs only in seven output paths, the parameter-file path, and the
+recorded PlantGeom version (`0.19.2` to `0.20.0`). All remaining payload is exact.
+
+The strict comparison against intermediate `d7b035d` still fails on the reverse
+of the two previously recorded Float64 geometry values. That failure is retained
+as `intermediate-to-final-strict-comparison.json`; it is not relabeled as a pass.
+The source of the intermediate runtime variation remains unresolved. No new
+tolerance was introduced, no output was rounded, and the original comparison
+and precision supplement above remain historical evidence.
+
+- `final-original-base-strict-comparison.json`: unmodified strict comparator pass.
+- `final-original-base-file-identity.json`: actual SHA256 equality of all 22 outputs.
+- `final-original-base-run-manifest-differences.json`: all nine provenance differences.
+- `intermediate-to-final-strict-comparison.json`: unmodified strict failure against d7.
+
+The promoted record is copied byte for byte from the new generation. Its every
+artifact hash and byte count, source hashes, unchanged environment and clean
+source commit were checked before promotion. All retained SVG and PNG bytes are
+unchanged, so their original rendering and visual-review evidence still applies.

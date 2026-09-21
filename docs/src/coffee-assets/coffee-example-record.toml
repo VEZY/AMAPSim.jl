@@ -38,8 +38,8 @@ bytes = 333187
 sha256 = "a73234608e2499ef6df52486f8418e034d4168979751bd0c1fb3bed4d95f4323"
 
 [artifacts."coffee-final-organs.csv"]
-bytes = 257985
-sha256 = "4b88ba0250608034a16ce0988ffe88d1175f819983fb75f8ad6613e2c8d87ee4"
+bytes = 257981
+sha256 = "3244398f4509cf0815de0f3d97442ba8293b26d0f5f3dc8352efbd298a101c99"
 
 [artifacts."coffee-final-perspective.svg"]
 bytes = 332820
@@ -54,16 +54,16 @@ bytes = 333198
 sha256 = "5846cfdb32e17ca321d02619f1e2d23ce9d3a04b36b1db1bed9b645f1197a678"
 
 [artifacts."coffee-final.mtg"]
-bytes = 1404167
-sha256 = "f4398b4a079b6eed7a19acdce6680dc7935a6b6f535a9cbdddddd8dfc4e0dcef"
+bytes = 1404176
+sha256 = "8de1ed7d1b1a2a067e047fa9e2665f43bb93bcce4ebc4edce2c38c595d0563db"
 
 [artifacts."coffee-final.opf"]
-bytes = 5772781
-sha256 = "64b13aebe0115377e9f58eafe9dec1231dad47435c1322dc46867e72287f5cee"
+bytes = 5772814
+sha256 = "02921152e86675eb02412565bc4171d6e3cda56dd539b68f0d2ce8f4e90bc245"
 
 [artifacts."coffee-geometry-summary.csv"]
-bytes = 749
-sha256 = "c90da86a0c7151dfa3a1080c5902e8faf4ddb9cafaaf23dde9ec1c68ef670f03"
+bytes = 751
+sha256 = "09f2b7477494cfbb6c96fab07443fa6339e10e4df167113e68207c8d39545e13"
 
 [artifacts."coffee-horizon-1.svg"]
 bytes = 8650
@@ -82,8 +82,8 @@ bytes = 2792
 sha256 = "db2e208a8ec43976007f9c5c0ec1319ccb8a4c6f7d05331e1e0a344be29bfe00"
 
 [artifacts."coffee-plantgeom-comparison.csv"]
-bytes = 2104
-sha256 = "caf9b70ed03e9e7646d2d414ae8af8ec80ea5f6d9b66fbb670ff7cfaa04aafad"
+bytes = 2105
+sha256 = "411a44dfa8352932030df2e3782ba7e6cffae3fc644271ed298abad3a6aded6e"
 
 [artifacts."coffee-plantgeom-reference-front.svg"]
 bytes = 1251041
@@ -94,8 +94,8 @@ bytes = 1255182
 sha256 = "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
 
 [artifacts."coffee-run-manifest.toml"]
-bytes = 93858
-sha256 = "e6aa595e023815213113289fe5fc8c3a20675f6d647aa537dc04fdf6c3c2e90b"
+bytes = 93859
+sha256 = "18be5b378423193463241e832b4e1ffde833f7217a86aaac3510de36f50cdc8f"
 
 [artifacts."coffee-topology-summary.csv"]
 bytes = 1745
@@ -242,7 +242,7 @@ horizon = 3.0
 leaf_count = 601
 organ_count = 912
 seed = 2026
-surface_area_cm2 = 16715.18498490264
+surface_area_cm2 = 16715.184984902644
 triangle_count = 346512
 vertex_count = 197317
 wood_count = 311
@@ -347,7 +347,7 @@ horizon = 5.0
     initiated_secondary_axis_count = 62
     last_primary_branch_rank = 40
     leaf_axis_count = 2666
-    leaf_elevation_degrees_median = -11.914767002386604
+    leaf_elevation_degrees_median = -11.914767002386595
     leaf_length_cm_median = 11.238017593110683
     leaf_program_axis_count = 2666
     leaf_width_cm_median = 4.738652621950472
@@ -426,7 +426,7 @@ sha256 = "9e70f2f8776a4495109a55c86904951dec91c845042fbc6d714db1ce4058437f"
 
 [source_files.workflow]
 relative_path = "workflow.jl"
-sha256 = "1e209a534783f022d22b68a6543e329252803ed95100b71a5bd455fc34fefcfa"
+sha256 = "692846683fbee7fe1a35da2568101e07b021c442cbe0de7ec40e442f793ec36e"
 
 [[svg_renderings]]
 format = "SVG vector"

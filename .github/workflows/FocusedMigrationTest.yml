@@ -42,6 +42,7 @@ jobs:
           git diff --exit-code "$AMAP_CANDIDATE" -- src test/test-branching-kernels.jl test/test-coffee-workflow.jl test/fixtures examples/coffee docs/src/coffee-assets
       - name: Run every test item in both changed complete files
         timeout-minutes: 30
+        shell: bash
         run: |
           julia --project=test dev/focused_migration_tests.jl tests "$RUNNER_TEMP/amapsim-focused" 2>&1 | tee "$RUNNER_TEMP/amapsim-focused/tests.log"
       - name: Verify immutable fixtures and candidate scientific files

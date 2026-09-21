@@ -1,0 +1,56 @@
+name: Temporary migration test harness validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.10", "1.12.1", "1"]
+    env:
+      RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
+      AMAP_CANDIDATE: 06cda17e48108c00c1df86e146d755333bbefe42
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v2
+      - name: Resolve the registered test environment with this AMAPSim checkout
+        timeout-minutes: 20
+        run: >-
+          julia --project=test -e
+          'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+      - name: Verify registered stack and record exact test environment
+        run: |
+          mkdir -p "$RUNNER_TEMP/amapsim-focused"
+          julia --project=test dev/focused_migration_tests.jl environment "$RUNNER_TEMP/amapsim-focused"
+          julia --project=test dev/record_environment.jl "$RUNNER_TEMP/amapsim-focused/environment.txt"
+          julia --project=test test/fixture_integrity.jl snapshot "$RUNNER_TEMP/amapsim-focused/fixtures.toml"
+          git diff --exit-code "$AMAP_CANDIDATE" -- src test/test-branching-kernels.jl test/test-coffee-workflow.jl test/fixtures examples/coffee docs/src/coffee-assets
+      - name: Run every test item in both changed complete files
+        timeout-minutes: 30
+        run: |
+          julia --project=test dev/focused_migration_tests.jl tests "$RUNNER_TEMP/amapsim-focused" 2>&1 | tee "$RUNNER_TEMP/amapsim-focused/tests.log"
+      - name: Verify immutable fixtures and candidate scientific files
+        if: ${{ always() }}
+        run: |
+          julia --project=test test/fixture_integrity.jl verify "$RUNNER_TEMP/amapsim-focused/fixtures.toml"
+          git diff --exit-code "$AMAP_CANDIDATE" -- src test/test-branching-kernels.jl test/test-coffee-workflow.jl test/fixtures examples/coffee docs/src/coffee-assets
+      - name: Preserve focused test evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-julia-${{ matrix.version }}-${{ github.sha }}
+          path: ${{ runner.temp }}/amapsim-focused
+          if-no-files-found: error
+          retention-days: 90

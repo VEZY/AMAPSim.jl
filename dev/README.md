@@ -53,6 +53,31 @@ Codex-driven Julia sessions are started through Kaimon. The shell commands
 above document the ordinary human setup path and are not a workaround for the
 Kaimon workflow.
 
+## Coffee environment and asset evidence in CI
+
+The manual **Test** workflow accepts `mode=resolve-coffee` and
+`mode=coffee-assets`; its default remains `tests`. The coffee modes also have
+a dedicated **Coffee environment and asset evidence** workflow after merge.
+Both run on Julia 1.12.1 and retain their evidence for 90 days.
+
+Run `resolve-coffee` first when the committed coffee Manifest needs updating.
+It resolves registered dependencies in an ephemeral checkout and uploads the
+actual Project, Manifest and package tree hashes. Review and commit that
+Manifest and the final development snapshot before selecting `coffee-assets`.
+The resolver job never generates documentation assets.
+
+Asset generation requires a clean committed environment and explicitly checks
+the existing workflow source-reproducibility contract. It runs the complete
+twenty-seed coffee scenario, the PlantGeom comparison and continuing-growth
+audit, then compares the preserved scientific records and all thirteen SVG
+hashes with the retained documentation baseline. Differences fail the job and
+remain available for review; no expected result is rewritten automatically.
+
+Download successful evidence before updating documentation records and their
+hash ledger in a separate commit. Reuse retained PNGs only when their source
+SVGs are unchanged. This Linux workflow does not recreate the historical
+macOS Quick Look PNGs or deploy documentation.
+
 ## Documentation precompilation
 
 The tracked docs preferences disable only the optional Bonito and WGLMakie

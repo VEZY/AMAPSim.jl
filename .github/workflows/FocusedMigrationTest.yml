@@ -2,6 +2,9 @@ name: Temporary migration test harness validation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/coffee-test-harness-validation
 
 permissions:
   contents: read

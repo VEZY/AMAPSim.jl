@@ -129,8 +129,11 @@ release-candidate evidence table.
   and fixture changes in reviewable commits.
 - Include behavioral tests in the same commit as the implementation.
 - Run `git diff --check`, inspect the staged diff, and stage explicit paths.
-- Keep `TEMP_IMPLEMENTATION_PLAN.md`, generated docs, manifests, local traces,
-  and operating-system files out of commits.
+- Maintain the repository-root `ROADMAP.md` as the single active plan. The
+  superseded temporary plans and logs have been consolidated into it and
+  removed from the repository; do not recreate parallel task lists.
+- Keep generated docs, local manifests, scratch plans, local traces, and
+  operating-system files out of commits.
 - Commit sibling-package changes in their own repositories and run their test
   suites before updating AMAPSim's recorded integration commit.
 - Do not claim remote CI, reference parity, or documentation deployment from a

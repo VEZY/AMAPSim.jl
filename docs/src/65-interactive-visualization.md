@@ -2,9 +2,10 @@
 
 AMAPSim delegates plant rendering to PlantGeom through its optional Makie
 extension. The documentation environment uses WGLMakie so the scene below can
-be rotated, panned, and zoomed directly in the browser. WGLMakie and Bonito are
-documentation dependencies only; neither is loaded by the AMAPSim core
-package.
+be rotated, panned, and zoomed directly in the browser. WGLMakie is installed in
+the documentation environment; Bonito also activates the optional
+[Native scene editor](@ref native-scene-editor). Neither is loaded by the
+AMAPSim core package.
 
 Bonito requires one page context before a documentation page displays an
 interactive application:

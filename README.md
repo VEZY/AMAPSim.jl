@@ -3,6 +3,10 @@
 AMAPSim.jl is a Julia implementation of the AMAPSim plant architecture model,
 built around PlantSimEngine, MultiScaleTreeGraph, and PlantGeom.
 
+The [project roadmap](ROADMAP.md) distinguishes implemented features from the
+remaining legacy-parity, performance, interface, and coupling work. It replaces
+the superseded temporary plans, which have been removed from the repository.
+
 The package is under active implementation. Its current API reads and validates
 version-2 AMAPSim parameter files while preserving their legacy positional
 indices, source values, and file hash:

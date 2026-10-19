@@ -314,6 +314,17 @@ a complete or mixed index is rejected before any sample is read. The analogous
 reports only whether the selected partition's thresholds pass. The default
 `--partition all` requires both partitions and evaluates global acceptance.
 
+For archived executable evidence, first run
+`docker/audit_ensemble_provenance.py --help` and authenticate the legacy index
+against its capture manifests and original input bundle. This separate
+preflight requires explicit FPA, bundle, executable, container-image and runtime
+library pins. It checks raw outputs and logs, independently reconstructs each
+schema-5 summary from its MTG/OPF, and verifies the declared repeats. Its new
+output directory contains byte-identical summaries, a standard index and a
+provenance receipt. Use that index in the comparison; the preflight itself
+does not evaluate scientific acceptance. Pin digests use SHA-256 of the compact,
+sorted JSON object mapping inventory paths to their SHA-256 strings.
+
 The criterion schema is TOML. These values illustrate the format only and are
 not accepted Merisier thresholds:
 

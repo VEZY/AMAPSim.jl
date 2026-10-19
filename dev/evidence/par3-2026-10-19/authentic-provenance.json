@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "authenticated_index": "authenticated/mod_rauh_age14_seed1/index.toml",
+      "authenticated_index_sha256": "aa8afc57d29a119317652a61346bc58948d60999a651b7bfb158a1ef934030c2",
+      "canonical_matches_2026_08_04": true,
+      "canonical_mtg_sha256": "d92fc676cf1c6ded5160e38cce562a6548d1764a2ab1c8175cfe11da0f37cd52",
+      "capture_count": 2,
+      "capture_manifest_sha256": [
+        "17da9df3ac1455588771024b3128ab87f9c3f563d0a3f47497681a64813dcef2",
+        "faa443278b2f1bd89c0dbe768aab1d65c422f553c05d38ceeeb3b0bf24fb5ce0"
+      ],
+      "case_name": "mod_rauh_age14_seed1",
+      "current_mounted_runtime_artifacts_match_captures": true,
+      "historical_binary_image_pins_match": true,
+      "historical_canonical_mtg_sha256": "d92fc676cf1c6ded5160e38cce562a6548d1764a2ab1c8175cfe11da0f37cd52",
+      "pin_authority": {
+        "bundle_runtime": "measured hash-chain verification of fresh captures; not predeclared scientific thresholds",
+        "fpa_binary_image": "prospective par3-contract.toml"
+      },
+      "pins": {
+        "bundle_sha256": "afda28bbe6ebadc43fc97ed1f6b0c5ace76d9f92d9b5deed9ad8a511d0d5f939",
+        "fpa_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+        "gaspp_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+        "image_sha256": "cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+        "runtime_sha256": "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+      },
+      "protocol_sha256": "773019ad0262a3c8232b32be0618643117e97d0e416b4538c7c2ba8dac21d8be",
+      "provenance_receipt": "authenticated/mod_rauh_age14_seed1/provenance.json",
+      "provenance_receipt_sha256": "330933b244772d2944be35da6e21cdedf9957a83f44570e9cf3695ed74ca2ac6",
+      "raw_logs_and_source_inputs_unchanged_by_audit": true,
+      "sample_count": 1,
+      "status": "validated",
+      "summary_sha256": "0e7a616e62eaa3c8cdb81cdaeba69cac2a49a3aa60e413eb3be9d0e3ca3cc39e"
+    },
+    {
+      "authenticated_index": "authenticated/merisier_age20_seed1/index.toml",
+      "authenticated_index_sha256": "acb42bd1c5622b3129941ee0ae23ccba84fa9f6408b53e45ee2f702a164cadaf",
+      "canonical_matches_2026_08_04": true,
+      "canonical_mtg_sha256": "b4c771001fc4e3677fb62c54e5f859c1299ad48c89c4972e8a425cab4ed4aac5",
+      "capture_count": 2,
+      "capture_manifest_sha256": [
+        "e649650b0ada18b761036b79bd152909ccac1ef2ca3d10135fce570a23eae6f4",
+        "65a39cc498cea86c1a9f91e930cd8640286797f2673470190357c4a9f0992ab3"
+      ],
+      "case_name": "merisier_age20_seed1",
+      "current_mounted_runtime_artifacts_match_captures": true,
+      "historical_binary_image_pins_match": true,
+      "historical_canonical_mtg_sha256": "b4c771001fc4e3677fb62c54e5f859c1299ad48c89c4972e8a425cab4ed4aac5",
+      "pin_authority": {
+        "bundle_runtime": "measured hash-chain verification of fresh captures; not predeclared scientific thresholds",
+        "fpa_binary_image": "prospective par3-contract.toml"
+      },
+      "pins": {
+        "bundle_sha256": "9d0b9b772c705f67f40e822df92d41d86300708ea9f3c9b55376b5681ffd0901",
+        "fpa_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+        "gaspp_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+        "image_sha256": "cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+        "runtime_sha256": "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+      },
+      "protocol_sha256": "773019ad0262a3c8232b32be0618643117e97d0e416b4538c7c2ba8dac21d8be",
+      "provenance_receipt": "authenticated/merisier_age20_seed1/provenance.json",
+      "provenance_receipt_sha256": "8843eb2168af4f1633ad63c8c3de8952c27507936ef69549887e565dc89c6854",
+      "raw_logs_and_source_inputs_unchanged_by_audit": true,
+      "sample_count": 1,
+      "status": "validated",
+      "summary_sha256": "57ec53352302a247c384ba85e6cdd6e981b774bbf85898f8a9b888c4a9e394a3"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "authentic diagnostic seed1 provenance only; no ensemble or holdout acceptance",
+  "status": "validated",
+  "tool_sha256": "41ee97ab9405175339a4d42212fb4cbb99bb4ca5d615931a67919ac20a015927"
+}

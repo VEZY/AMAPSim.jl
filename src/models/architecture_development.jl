@@ -978,6 +978,44 @@ function _selected_lateral_production_indices(parameters, lateral_index)
     return (index,)
 end
 
+# Event-local staging touches only sites consulted by the current branching
+# scans. Values are flat vectors of enums, so a shallow vector copy isolates
+# their mutations without copying every site accumulated by the plant.
+struct _BranchingSiteLedgerPatch
+    base::Dict{UInt64,Vector{LegacyBranchingSiteState}}
+    updates::Dict{UInt64,Vector{LegacyBranchingSiteState}}
+    deleted::Set{UInt64}
+end
+
+_BranchingSiteLedgerPatch(base::Dict{UInt64,Vector{LegacyBranchingSiteState}}) =
+    _BranchingSiteLedgerPatch(base, empty(base), Set{UInt64}())
+
+function Base.get!(default::F, patch::_BranchingSiteLedgerPatch, key::UInt64) where {F}
+    return get!(patch.updates, key) do
+        if !(key in patch.deleted) && haskey(patch.base, key)
+            copy(patch.base[key])
+        else
+            default()
+        end
+    end
+end
+
+function Base.delete!(patch::_BranchingSiteLedgerPatch, key::UInt64)
+    delete!(patch.updates, key)
+    push!(patch.deleted, key)
+    return patch
+end
+
+function _commit_branching_site_states!(patch::_BranchingSiteLedgerPatch)
+    # Floating cleanup also removes live entries during graph removal. Keep
+    # tombstones even for those keys so a staged value cannot resurrect them.
+    for key in patch.deleted
+        delete!(patch.base, key)
+    end
+    merge!(patch.base, patch.updates)
+    return patch.base
+end
+
 function _branching_site_states!(ledger, phytomer, lateral_count::Integer)
     lateral_count = _validate_development_count(
         lateral_count,
@@ -4973,7 +5011,6 @@ function _process_apical_growth_event!(
     lateral_branching_enabled = _axis_allows_lateral_branching(parent_axis)
     reiteration_context = _axis_reiteration_context(parent_axis)
     candidate_state = deepcopy(status.bud_states[event.bud_id])
-    candidate_branching_site_states = deepcopy(status.branching_site_states)
     candidate_rng = copy(status.rng)
     immediate_branching_limit = _immediate_branching_limit(
         candidate_state,
@@ -5107,6 +5144,7 @@ function _process_apical_growth_event!(
     candidate_state.pruning_reference_age = isnothing(pruning_plan) ?
                                             nothing :
                                             pruning_plan.reference_age
+    candidate_branching_site_states = _BranchingSiteLedgerPatch(status.branching_site_states)
     lateral_branching = _materialize_lateral_branching_event!(
         candidate_state,
         candidate_rng,
@@ -5189,7 +5227,7 @@ function _process_apical_growth_event!(
         status.bud_states[child_bud_id] = branch.state
     end
     status.bud_states[event.bud_id] = candidate_state
-    status.branching_site_states = candidate_branching_site_states
+    status.branching_site_states = _commit_branching_site_states!(candidate_branching_site_states)
     status.rng = candidate_rng
     main_site = _main_development_site(site_batch)
     push!(

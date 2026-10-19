@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "case_definition_path": "cases/mixed_preformation_active_stage2_seed1.toml",
+      "case_definition_sha256": "8970f82ca5d0c7b74f03420dc73fb9e4981b7c1307148ecc92082cca4400835b",
+      "case_name": "mixed_preformation_active_stage2_seed1",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "seed": 1,
+      "stage": 2
+    },
+    {
+      "case_definition_path": "cases/mixed_preformation_active_stage2_seed2.toml",
+      "case_definition_sha256": "8b50e5681fb8323d31b1e1e924c5c020d6cf50e7945ae881d70fd6c6d6041fb9",
+      "case_name": "mixed_preformation_active_stage2_seed2",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "seed": 2,
+      "stage": 2
+    },
+    {
+      "case_definition_path": "cases/mixed_preformation_active_stage3_seed1.toml",
+      "case_definition_sha256": "b83edcbc103f33127e20fc4fb9ad1da01fce02234270ea8ac4d1ca33a0576e31",
+      "case_name": "mixed_preformation_active_stage3_seed1",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "seed": 1,
+      "stage": 3
+    },
+    {
+      "case_definition_path": "cases/mixed_preformation_active_stage3_seed2.toml",
+      "case_definition_sha256": "2390970514f2aa6c8a2ea50b6a91ae32f91e2da3b752562474bc3ea0004fab3b",
+      "case_name": "mixed_preformation_active_stage3_seed2",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "seed": 2,
+      "stage": 3
+    }
+  ],
+  "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+  "preparation_sha256": "df9927d9a7da5e2e24866017c74305494834d458ee87212e80c4d85ce42b8081",
+  "schema_version": 1
+}

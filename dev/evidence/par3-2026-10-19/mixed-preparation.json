@@ -1,0 +1,62 @@
+{
+  "amendment_id": "mixed-preformation-before-axis-end-v1",
+  "base_input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_unbranched_stage1/input.fpa",
+  "base_input_sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3",
+  "definition": "One guaranteed preformed internode plus Binomial(8,0.5) realized internodes per monocyclic growth unit; nine numerical test positions per GU; retained maxGU4, survival1, no lateral emission. The shift avoids a wholly empty tree without selecting seeds after results.",
+  "expected_axis_status": "normal maximum-GU4 termination is beyond stages2/3; observe actual rawDEATH without forcing result",
+  "export_modes": [
+    "mtg"
+  ],
+  "failed_or_uninformative_control_policy": "Preserve both repeats and report explicitly; no seed replacement, parameter retuning, or hidden sample exclusion.",
+  "input_path": "mixed_preformation_active.fpa",
+  "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+  "no_cross_engine_seed_identity": true,
+  "patches": [
+    {
+      "after": "0 1 1 9",
+      "before": "0 1 1 2",
+      "legacy_index": 32,
+      "legacy_name": "rtnben",
+      "physical_line_one_based": 46,
+      "semantic_name": "maximum_test_count"
+    },
+    {
+      "after": "0 1 1 8",
+      "before": "0 1 1 2",
+      "legacy_index": 45,
+      "legacy_name": "rtprefn1",
+      "physical_line_one_based": 55,
+      "semantic_name": "first_cycle_preformed_test_count"
+    },
+    {
+      "after": "0 1 1 0.5",
+      "before": "0 1 1 1",
+      "legacy_index": 46,
+      "legacy_name": "rtprefp1",
+      "physical_line_one_based": 56,
+      "semantic_name": "first_cycle_preformed_elongation_probability"
+    },
+    {
+      "after": "0 1 1 1",
+      "before": "0 1 1 0",
+      "legacy_index": 111,
+      "legacy_name": "rtprefd1",
+      "physical_line_one_based": 63,
+      "semantic_name": "first_cycle_preformed_distribution_shift"
+    }
+  ],
+  "protocol_id": "par3-observation-contract-2026-10-19-v1",
+  "reference_binary_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+  "reference_image_id": "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+  "repeats": 2,
+  "schema_version": 1,
+  "seeds": [
+    1,
+    2
+  ],
+  "stages": [
+    2,
+    3
+  ],
+  "status": "prepared_before_execution_awaiting_protocol_amendment_and_GO"
+}

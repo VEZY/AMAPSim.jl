@@ -1,0 +1,92 @@
+schema_version = 1
+amendment_id = "compressed-cz-and-filtered-scan-controls-v1"
+parent_protocol = "par3-contract.toml"
+status = "frozen_before_capture"
+frozen_before_execution = true
+purpose = "Check global C/Z masks and whether a matched filtered-child GU contrast changes the primary U projection."
+reference_engine = "archived-linux-amd64-gaspp"
+reference_source_revision = "unknown; source-built PAR2 oracle is separate"
+reference_binary_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+reference_image_id = "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+reference_runtime_sha256 = "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+producer_sha256 = "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758"
+wrapper_sha256 = "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2"
+topology_simplification = 0
+geometry_simplification = 0
+simulation_repeats = 2
+stage = 3
+seed = 1
+output_modes = ["linetree", "opf", "mtg"]
+parameter_fitting_allowed = false
+threshold_changes_allowed = false
+holdout_generated = false
+cross_engine_seed_identity_required = false
+comparison_axis_state_contract = "raw_only"
+preparation = "../../dev/evidence/par3-projection-2026-10-19/preparation.json"
+preparation_sha256 = "3713c334639d7858ad8f08efc87c855e884f233a3d49ff5ed13ef249f67a88a5"
+scan_hypothesis = "Global U/C/Z decisions use maximum immediate child-container counts before excluding Nature2 and containers without own realizedE. Native AnnualShoot and runtime scaffold are absent from source decomposition."
+validity_policy = "Preserve every run and raw exit/harness/wrapper statuses. Require the per-case unique order0 primary, directly observed child/attachment and ownE contracts below. Unexpected structure invalidates the discriminator, with no post-observation input/horizon changes."
+filtered_pair_policy = "Compare the two zero-realization-child inputs as a matched parameter contrast. Require identical exported primary ownE1/order0 and no childB/E in both; observe only whether raw U appears. Hidden child GU count is a source prediction unless directly recorded in OPF; no missing-GU inference or proof of binary-source identity."
+repeatability = "Two fresh runs per case; only documented MTG timestamp canonicalization is allowed. Raw data remain unchanged."
+summary_policy = "Use explicit global-class observations for U/C/Z. Report a general summarizer limitation separately from capture validity, never fabricate rows for absent classes."
+scientific_boundary = "These deterministic controls test the archived writer contract, not full architectural parity, geometry, stochastic distribution equivalence or held-out validation. Nature2 qualification requires the fifth archived control and its observable OPF child-geometry gate; missing hidden GU records remain unavailable."
+
+[[cases]]
+case_name = "projection_cycles_two_active_stage3_seed1"
+definition = "cases/projection_cycles_two_active_stage3_seed1.toml"
+definition_sha256 = "c5f0a83f76883ad9f1d37cae133ac79a94910f0b35b6ad3009c2c2d8c5b7fd61"
+fpa = "cases/authored/compressed-level-projection/cycles_two_active.fpa"
+fpa_sha256 = "2bf1921c39bc889310cd157deb1a69e745c624d837f63da04d9164636a26a9c2"
+base_fpa = "reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa"
+base_fpa_sha256 = "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943"
+bundle_sha256 = "bbe52f896c4b31ef4c514c9f2dfdf8f113589f7f4968fe128548f90eab20ef64"
+validity_and_observation_gate = "Unique primary order0 ownE1, child order1 at primaryE1 ownE2; C rows primary1/child2; no U/Z declared. Child cycle split must be directly present in rawC rows, no missing-row inference."
+expected_raw_counts = { P = 1, B = 2, C = 3, E = 3 }
+
+[[cases]]
+case_name = "projection_zones_empty_preformed_stage3_seed1"
+definition = "cases/projection_zones_empty_preformed_stage3_seed1.toml"
+definition_sha256 = "195dcf2d2a1e02bf236c9d6438cd5c2afbee78b0b6f5401f5f552ed61aa2520b"
+fpa = "cases/authored/compressed-level-projection/zones_empty_preformed.fpa"
+fpa_sha256 = "08633b387ab8fca36c5a071081a8e477750185c811c8591c179227a1b5a7ad03"
+base_fpa = "reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa"
+base_fpa_sha256 = "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943"
+bundle_sha256 = "dbbfb21a40bda7b22be1747a61be0f65f5c6f1972ffb56e574f3bf6ab8e2a10f"
+validity_and_observation_gate = "Unique primary order0 ownE1, child order1 at primaryE1 ownE2. Child first-zone preformation0, neoformation shift2 with n0/p1 and realization1. Raw globalZ present; primary ownZ1, child one emitted Z with twoE; empty preformed Zone is a source-predicted container, never called directly observed if absent from output. No U/C declared."
+expected_raw_counts = { P = 1, B = 2, Z = 2, E = 3 }
+
+[[cases]]
+case_name = "projection_excluded_empty_one_gu_stage3_seed1"
+definition = "cases/projection_excluded_empty_one_gu_stage3_seed1.toml"
+definition_sha256 = "13160c49a8ef818e239b5ebfc312870a1bbb435d05aaa9cffffc80f9ea463102"
+fpa = "cases/authored/compressed-level-projection/excluded_empty_one_gu.fpa"
+fpa_sha256 = "f7ae901ee87cd503a68802041d1ee2b39d4644b56721a27adca335d0bc5952f7"
+base_fpa = "reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa"
+base_fpa_sha256 = "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943"
+bundle_sha256 = "72d945f5651a5cd6e2cbbfb33610da3821d1dbfdd919e84abb1545bb69ff938b"
+validity_and_observation_gate = "Unique exported primary order0 ownE1 and no child B/E. No U/C/Z declared. Child structural state remains unobserved if absent from OPF. Interpret jointly with matched two-GU case only."
+expected_raw_counts = { P = 1, B = 1, E = 1 }
+
+[[cases]]
+case_name = "projection_excluded_empty_two_gu_stage3_seed1"
+definition = "cases/projection_excluded_empty_two_gu_stage3_seed1.toml"
+definition_sha256 = "8be23029a413202f7a2819c3e314fe7b64ee2d53bb9bd3842124cba8be77e534"
+fpa = "cases/authored/compressed-level-projection/excluded_empty_two_gu.fpa"
+fpa_sha256 = "1c70d120953e1c0ddb00bab33ffb781bb46e4c22f9990ee405c616b079ea259e"
+base_fpa = "reference/legacy/cases/authored/global-level-mask/child_two_gu.fpa"
+base_fpa_sha256 = "de9c9608cdf62c6881ddda622caa47478ba024d828f2b451eff491e0f1f9df11"
+bundle_sha256 = "5daa01214b68474e804bec8458f721e6e27403c1b3667a6ed3b4f496d0defcf4"
+validity_and_observation_gate = "Unique exported primary order0 ownE1 and no child B/E. Global U declared and primary ownU1 despite filtered child. No C/Z declared. Hidden child GU count is source-predicted, never directly observed without explicit OPF rows."
+expected_raw_counts = { P = 1, B = 1, U = 1, E = 1 }
+
+[[cases]]
+case_name = "projection_excluded_nature_two_stage3_seed1"
+definition = "cases/projection_excluded_nature_two_stage3_seed1.toml"
+definition_sha256 = "e00f45c2f7a90b3030f5322b204e73f3ef4a40019adcda01ec393ef7b61c7726"
+fpa = "cases/authored/compressed-level-projection/excluded_nature_two.fpa"
+fpa_sha256 = "30962bcbad14d85282f4ef770f018e58a4593ac788be208385b2041fe34af1ba"
+base_fpa = "reference/legacy/cases/authored/global-level-mask/child_two_gu.fpa"
+base_fpa_sha256 = "de9c9608cdf62c6881ddda622caa47478ba024d828f2b451eff491e0f1f9df11"
+bundle_sha256 = "ee758396eb1e4b81163d2d3e37497e1bf20be49fcb23961ad66ed93eb11bb048"
+validity_and_observation_gate = "Unique exported primary order0 ownE1, no Nature2 childB/E in MTG, primary U1 declared. Require a directly observed own geometry-element count2 on the Nature2 child in companion OPF if present; preserve any absent or unsupported OPF observation explicitly and leave this discriminator unqualified rather than infer missing GU rows. Never call hidden GU2 directly observed without recorded GU rows."
+expected_raw_counts = { P = 1, B = 1, U = 1, E = 1 }

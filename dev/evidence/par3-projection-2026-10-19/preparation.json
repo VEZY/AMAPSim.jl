@@ -1,0 +1,461 @@
+{
+  "active_probability_policy": "Only0/1 active laws. Remaining0.5 slots inherited from authored base are unused or binomial n0; geometry randomness0.",
+  "controls": [
+    {
+      "base_fpa_repo_path": "reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa",
+      "base_fpa_sha256": "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943",
+      "bundle_files": {
+        "cycles_two_active.dta": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+        "cycles_two_active.fpa": "2bf1921c39bc889310cd157deb1a69e745c624d837f63da04d9164636a26a9c2",
+        "cycles_two_active.headeropf": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+        "entn105.smb": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+        "feulit2.smb": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+        "fleu101.smb": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6"
+      },
+      "bundle_sha256": "bbe52f896c4b31ef4c514c9f2dfdf8f113589f7f4968fe128548f90eab20ef64",
+      "case_name": "projection_cycles_two_active_stage3_seed1",
+      "changes_from_base": [
+        {
+          "after": "Authored deterministic compressed MTG-level control",
+          "before": "Authored deterministic global U-level mask control",
+          "physical_line_one_based": 2,
+          "semantic_parameter": "title"
+        },
+        {
+          "after": "0 2 1 1 2 2",
+          "before": "0 1 1 1",
+          "physical_line_one_based": 46,
+          "semantic_parameter": "rtnben: parent1/child2 tests per GU"
+        },
+        {
+          "after": "0 2 1 1 2 0",
+          "before": "0 1 1 1",
+          "physical_line_one_based": 47,
+          "semantic_parameter": "rtpolyini: parent monocyclic/child polycyclic"
+        },
+        {
+          "after": "0 1 1 0",
+          "before": "0 1 1 0.5",
+          "physical_line_one_based": 66,
+          "semantic_parameter": "rtneocyc2: second cycle one zone"
+        },
+        {
+          "after": "0 1 1 1",
+          "before": "0 1 1 0.5",
+          "physical_line_one_based": 67,
+          "semantic_parameter": "rtprefn2: one second-cycle test"
+        },
+        {
+          "after": "0 1 1 1",
+          "before": "0 1 1 0.5",
+          "physical_line_one_based": 68,
+          "semantic_parameter": "rtprefp2: second-cycle realization1"
+        },
+        {
+          "after": "0 1 1 0",
+          "before": "0 1 1 0.5",
+          "physical_line_one_based": 75,
+          "semantic_parameter": "rtprefd2: no second-cycle shift"
+        }
+      ],
+      "definition": {
+        "path": "reference/legacy/cases/projection_cycles_two_active_stage3_seed1.toml",
+        "sha256": "c5f0a83f76883ad9f1d37cae133ac79a94910f0b35b6ad3009c2c2d8c5b7fd61",
+        "size_bytes": 551
+      },
+      "fpa": {
+        "path": "reference/legacy/cases/authored/compressed-level-projection/cycles_two_active.fpa",
+        "sha256": "2bf1921c39bc889310cd157deb1a69e745c624d837f63da04d9164636a26a9c2",
+        "size_bytes": 3000
+      },
+      "predicted_raw_symbol_counts": {
+        "B": 2,
+        "C": 3,
+        "E": 3,
+        "P": 1
+      },
+      "private_resource_metadata": [
+        {
+          "prior_staging_source_name": "child_one_gu.dta",
+          "sha256": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+          "size_bytes": 827,
+          "staged_name": "cycles_two_active.dta"
+        },
+        {
+          "prior_staging_source_name": "child_one_gu.headeropf",
+          "sha256": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+          "size_bytes": 5363,
+          "staged_name": "cycles_two_active.headeropf"
+        },
+        {
+          "prior_staging_source_name": "entn105.smb",
+          "sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+          "size_bytes": 680,
+          "staged_name": "entn105.smb"
+        },
+        {
+          "prior_staging_source_name": "fleu101.smb",
+          "sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+          "size_bytes": 1208,
+          "staged_name": "fleu101.smb"
+        },
+        {
+          "prior_staging_source_name": "feulit2.smb",
+          "sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+          "size_bytes": 368,
+          "staged_name": "feulit2.smb"
+        }
+      ],
+      "validity_and_observation_gate": "Unique primary order0 ownE1, child order1 at primaryE1 ownE2; C rows primary1/child2; no U/Z declared. Child cycle split must be directly present in rawC rows, no missing-row inference."
+    },
+    {
+      "base_fpa_repo_path": "reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa",
+      "base_fpa_sha256": "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943",
+      "bundle_files": {
+        "entn105.smb": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+        "feulit2.smb": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+        "fleu101.smb": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+        "zones_empty_preformed.dta": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+        "zones_empty_preformed.fpa": "08633b387ab8fca36c5a071081a8e477750185c811c8591c179227a1b5a7ad03",
+        "zones_empty_preformed.headeropf": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4"
+      },
+      "bundle_sha256": "dbbfb21a40bda7b22be1747a61be0f65f5c6f1972ffb56e574f3bf6ab8e2a10f",
+      "case_name": "projection_zones_empty_preformed_stage3_seed1",
+      "changes_from_base": [
+        {
+          "after": "Authored deterministic compressed MTG-level control",
+          "before": "Authored deterministic global U-level mask control",
+          "physical_line_one_based": 2,
+          "semantic_parameter": "title"
+        },
+        {
+          "after": "0 2 1 1 2 2",
+          "before": "0 1 1 1",
+          "physical_line_one_based": 46,
+          "semantic_parameter": "rtnben: parent1/child2 tests per GU"
+        },
+        {
+          "after": "0 2 1 0 2 1",
+          "before": "0 1 1 0",
+          "physical_line_one_based": 54,
+          "semantic_parameter": "rtneocyc1: child two-zone law"
+        },
+        {
+          "after": "0 1 1 1",
+          "before": "0 1 1 0.5",
+          "physical_line_one_based": 59,
+          "semantic_parameter": "rtneop1: degenerate binomial p1 with n0"
+        },
+        {
+          "after": "0 1 1 1",
+          "before": "0 1 1 0.5",
+          "physical_line_one_based": 60,
+          "semantic_parameter": "rtneob1: realization1; shift2 fixed"
+        }
+      ],
+      "definition": {
+        "path": "reference/legacy/cases/projection_zones_empty_preformed_stage3_seed1.toml",
+        "sha256": "195dcf2d2a1e02bf236c9d6438cd5c2afbee78b0b6f5401f5f552ed61aa2520b",
+        "size_bytes": 579
+      },
+      "fpa": {
+        "path": "reference/legacy/cases/authored/compressed-level-projection/zones_empty_preformed.fpa",
+        "sha256": "08633b387ab8fca36c5a071081a8e477750185c811c8591c179227a1b5a7ad03",
+        "size_bytes": 3004
+      },
+      "predicted_raw_symbol_counts": {
+        "B": 2,
+        "E": 3,
+        "P": 1,
+        "Z": 2
+      },
+      "private_resource_metadata": [
+        {
+          "prior_staging_source_name": "child_one_gu.dta",
+          "sha256": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+          "size_bytes": 827,
+          "staged_name": "zones_empty_preformed.dta"
+        },
+        {
+          "prior_staging_source_name": "child_one_gu.headeropf",
+          "sha256": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+          "size_bytes": 5363,
+          "staged_name": "zones_empty_preformed.headeropf"
+        },
+        {
+          "prior_staging_source_name": "entn105.smb",
+          "sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+          "size_bytes": 680,
+          "staged_name": "entn105.smb"
+        },
+        {
+          "prior_staging_source_name": "fleu101.smb",
+          "sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+          "size_bytes": 1208,
+          "staged_name": "fleu101.smb"
+        },
+        {
+          "prior_staging_source_name": "feulit2.smb",
+          "sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+          "size_bytes": 368,
+          "staged_name": "feulit2.smb"
+        }
+      ],
+      "validity_and_observation_gate": "Unique primary order0 ownE1, child order1 at primaryE1 ownE2. Child first-zone preformation0, neoformation shift2 with n0/p1 and realization1. Raw globalZ present; primary ownZ1, child one emitted Z with twoE; empty preformed Zone is a source-predicted container, never called directly observed if absent from output. No U/C declared."
+    },
+    {
+      "base_fpa_repo_path": "reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa",
+      "base_fpa_sha256": "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943",
+      "bundle_files": {
+        "entn105.smb": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+        "excluded_empty_one_gu.dta": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+        "excluded_empty_one_gu.fpa": "f7ae901ee87cd503a68802041d1ee2b39d4644b56721a27adca335d0bc5952f7",
+        "excluded_empty_one_gu.headeropf": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+        "feulit2.smb": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+        "fleu101.smb": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6"
+      },
+      "bundle_sha256": "72d945f5651a5cd6e2cbbfb33610da3821d1dbfdd919e84abb1545bb69ff938b",
+      "case_name": "projection_excluded_empty_one_gu_stage3_seed1",
+      "changes_from_base": [
+        {
+          "after": "Authored deterministic compressed MTG-level control",
+          "before": "Authored deterministic global U-level mask control",
+          "physical_line_one_based": 2,
+          "semantic_parameter": "title"
+        },
+        {
+          "after": "0 2 1 1 2 0",
+          "before": "0 1 1 1",
+          "physical_line_one_based": 56,
+          "semantic_parameter": "rtprefp1: primary1/child0 realization"
+        }
+      ],
+      "definition": {
+        "path": "reference/legacy/cases/projection_excluded_empty_one_gu_stage3_seed1.toml",
+        "sha256": "13160c49a8ef818e239b5ebfc312870a1bbb435d05aaa9cffffc80f9ea463102",
+        "size_bytes": 579
+      },
+      "fpa": {
+        "path": "reference/legacy/cases/authored/compressed-level-projection/excluded_empty_one_gu.fpa",
+        "sha256": "f7ae901ee87cd503a68802041d1ee2b39d4644b56721a27adca335d0bc5952f7",
+        "size_bytes": 3004
+      },
+      "predicted_raw_symbol_counts": {
+        "B": 1,
+        "E": 1,
+        "P": 1
+      },
+      "private_resource_metadata": [
+        {
+          "prior_staging_source_name": "child_one_gu.dta",
+          "sha256": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+          "size_bytes": 827,
+          "staged_name": "excluded_empty_one_gu.dta"
+        },
+        {
+          "prior_staging_source_name": "child_one_gu.headeropf",
+          "sha256": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+          "size_bytes": 5363,
+          "staged_name": "excluded_empty_one_gu.headeropf"
+        },
+        {
+          "prior_staging_source_name": "entn105.smb",
+          "sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+          "size_bytes": 680,
+          "staged_name": "entn105.smb"
+        },
+        {
+          "prior_staging_source_name": "fleu101.smb",
+          "sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+          "size_bytes": 1208,
+          "staged_name": "fleu101.smb"
+        },
+        {
+          "prior_staging_source_name": "feulit2.smb",
+          "sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+          "size_bytes": 368,
+          "staged_name": "feulit2.smb"
+        }
+      ],
+      "validity_and_observation_gate": "Unique exported primary order0 ownE1 and no child B/E. No U/C/Z declared. Child structural state remains unobserved if absent from OPF. Interpret jointly with matched two-GU case only."
+    },
+    {
+      "base_fpa_repo_path": "reference/legacy/cases/authored/global-level-mask/child_two_gu.fpa",
+      "base_fpa_sha256": "de9c9608cdf62c6881ddda622caa47478ba024d828f2b451eff491e0f1f9df11",
+      "bundle_files": {
+        "entn105.smb": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+        "excluded_empty_two_gu.dta": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+        "excluded_empty_two_gu.fpa": "1c70d120953e1c0ddb00bab33ffb781bb46e4c22f9990ee405c616b079ea259e",
+        "excluded_empty_two_gu.headeropf": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+        "feulit2.smb": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+        "fleu101.smb": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6"
+      },
+      "bundle_sha256": "5daa01214b68474e804bec8458f721e6e27403c1b3667a6ed3b4f496d0defcf4",
+      "case_name": "projection_excluded_empty_two_gu_stage3_seed1",
+      "changes_from_base": [
+        {
+          "after": "Authored deterministic compressed MTG-level control",
+          "before": "Authored deterministic global U-level mask control",
+          "physical_line_one_based": 2,
+          "semantic_parameter": "title"
+        },
+        {
+          "after": "0 2 1 1 2 0",
+          "before": "0 1 1 1",
+          "physical_line_one_based": 56,
+          "semantic_parameter": "rtprefp1: primary1/child0 realization"
+        }
+      ],
+      "definition": {
+        "path": "reference/legacy/cases/projection_excluded_empty_two_gu_stage3_seed1.toml",
+        "sha256": "8be23029a413202f7a2819c3e314fe7b64ee2d53bb9bd3842124cba8be77e534",
+        "size_bytes": 579
+      },
+      "fpa": {
+        "path": "reference/legacy/cases/authored/compressed-level-projection/excluded_empty_two_gu.fpa",
+        "sha256": "1c70d120953e1c0ddb00bab33ffb781bb46e4c22f9990ee405c616b079ea259e",
+        "size_bytes": 3004
+      },
+      "predicted_raw_symbol_counts": {
+        "B": 1,
+        "E": 1,
+        "P": 1,
+        "U": 1
+      },
+      "private_resource_metadata": [
+        {
+          "prior_staging_source_name": "child_one_gu.dta",
+          "sha256": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+          "size_bytes": 827,
+          "staged_name": "excluded_empty_two_gu.dta"
+        },
+        {
+          "prior_staging_source_name": "child_one_gu.headeropf",
+          "sha256": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+          "size_bytes": 5363,
+          "staged_name": "excluded_empty_two_gu.headeropf"
+        },
+        {
+          "prior_staging_source_name": "entn105.smb",
+          "sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+          "size_bytes": 680,
+          "staged_name": "entn105.smb"
+        },
+        {
+          "prior_staging_source_name": "fleu101.smb",
+          "sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+          "size_bytes": 1208,
+          "staged_name": "fleu101.smb"
+        },
+        {
+          "prior_staging_source_name": "feulit2.smb",
+          "sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+          "size_bytes": 368,
+          "staged_name": "feulit2.smb"
+        }
+      ],
+      "validity_and_observation_gate": "Unique exported primary order0 ownE1 and no child B/E. Global U declared and primary ownU1 despite filtered child. No C/Z declared. Hidden child GU count is source-predicted, never directly observed without explicit OPF rows."
+    },
+    {
+      "base_fpa_repo_path": "reference/legacy/cases/authored/global-level-mask/child_two_gu.fpa",
+      "base_fpa_sha256": "de9c9608cdf62c6881ddda622caa47478ba024d828f2b451eff491e0f1f9df11",
+      "bundle_files": {
+        "entn105.smb": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+        "excluded_nature_two.dta": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+        "excluded_nature_two.fpa": "30962bcbad14d85282f4ef770f018e58a4593ac788be208385b2041fe34af1ba",
+        "excluded_nature_two.headeropf": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+        "feulit2.smb": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+        "fleu101.smb": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6"
+      },
+      "bundle_sha256": "ee758396eb1e4b81163d2d3e37497e1bf20be49fcb23961ad66ed93eb11bb048",
+      "case_name": "projection_excluded_nature_two_stage3_seed1",
+      "changes_from_base": [
+        {
+          "after": "Authored deterministic compressed MTG-level control",
+          "before": "Authored deterministic global U-level mask control",
+          "physical_line_one_based": 2,
+          "semantic_parameter": "title"
+        },
+        {
+          "after": "0 1 1 2",
+          "before": "0 1 1 0",
+          "physical_line_one_based": 117,
+          "semantic_parameter": "retype: lateral Nature2 while primary remains Nature0"
+        }
+      ],
+      "definition": {
+        "path": "reference/legacy/cases/projection_excluded_nature_two_stage3_seed1.toml",
+        "sha256": "e00f45c2f7a90b3030f5322b204e73f3ef4a40019adcda01ec393ef7b61c7726",
+        "size_bytes": 565
+      },
+      "fpa": {
+        "path": "reference/legacy/cases/authored/compressed-level-projection/excluded_nature_two.fpa",
+        "sha256": "30962bcbad14d85282f4ef770f018e58a4593ac788be208385b2041fe34af1ba",
+        "size_bytes": 3000
+      },
+      "predicted_raw_symbol_counts": {
+        "B": 1,
+        "E": 1,
+        "P": 1,
+        "U": 1
+      },
+      "private_resource_metadata": [
+        {
+          "prior_staging_source_name": "child_one_gu.dta",
+          "sha256": "206e2774e8ecd490d4d6efa53c08f378f1452199e6304b78b58380644cf806d5",
+          "size_bytes": 827,
+          "staged_name": "excluded_nature_two.dta"
+        },
+        {
+          "prior_staging_source_name": "child_one_gu.headeropf",
+          "sha256": "43717d5c11e5dfe84195102cba748a04cdf461260f426fe92e1ac694432b29b4",
+          "size_bytes": 5363,
+          "staged_name": "excluded_nature_two.headeropf"
+        },
+        {
+          "prior_staging_source_name": "entn105.smb",
+          "sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+          "size_bytes": 680,
+          "staged_name": "entn105.smb"
+        },
+        {
+          "prior_staging_source_name": "fleu101.smb",
+          "sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+          "size_bytes": 1208,
+          "staged_name": "fleu101.smb"
+        },
+        {
+          "prior_staging_source_name": "feulit2.smb",
+          "sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+          "size_bytes": 368,
+          "staged_name": "feulit2.smb"
+        }
+      ],
+      "validity_and_observation_gate": "Unique exported primary order0 ownE1, no Nature2 childB/E in MTG, primary U1 declared. Require a directly observed own geometry-element count2 on the Nature2 child in companion OPF if present; preserve any absent or unsupported OPF observation explicitly and leave this discriminator unqualified rather than infer missing GU rows. Never call hidden GU2 directly observed without recorded GU rows."
+    }
+  ],
+  "filtered_pair_only_difference": "FPA line13 rtagelim at initial child age2: maxGU1\u21922; all other bytes equal.",
+  "geometry_simplification": 0,
+  "nature_two_contrast": "Relative to the frozen child-two-GU authored U input, only lateral Nature is changed0\u21922 (plus cosmetic title). Verify visible primary mask plus directly observed OPF child geometry when available; no missing-GU inference.",
+  "origin": "Authored input clones of the two committed global-U controls; no expectation fitted to a new run.",
+  "output_modes": [
+    "linetree",
+    "opf",
+    "mtg"
+  ],
+  "producer_sha256": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+  "reference_binary_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+  "reference_image_id": "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+  "reference_runtime_sha256": "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d",
+  "repeats": 2,
+  "resources_policy": "Only metadata and authored FPA/TOML public. Exact companion DTA/header/SMB bytes reused from the previously authenticated private U staging, DTA/header filename changed only.",
+  "schema_version": 1,
+  "scope": "Five deterministic archived writer controls, not a distribution ensemble or geometry parity validation.",
+  "seed": 1,
+  "source_context": "Source tree30459 describes scanDecomp before skipObject and supports predictions; archived binary source revision remains unknown.",
+  "stage": 3,
+  "status": "prospective_preparation_not_executed",
+  "timing": "Primary t1; child dt1/2 in C/Z profiles reaches two events at1.5/2; child dt1 in empty profiles reaches GU1/2 at2/3 inclusive source horizon. No post-observation horizon changes.",
+  "topology_simplification": 0,
+  "wrapper_sha256": "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2"
+}

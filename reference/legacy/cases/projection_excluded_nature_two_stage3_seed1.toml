@@ -1,0 +1,11 @@
+# Authored prospective writer control; companions staged privately.
+case_name = "projection_excluded_nature_two_stage3_seed1"
+source_bundle = "jeeb/trunk/samples/amapsim/authored_projection_excluded_nature_two"
+fpa = "excluded_nature_two.fpa"
+age = 3
+seed = 1
+topology_simplification = 0
+geometry_simplification = 0
+output_modes = ["linetree", "opf", "mtg"]
+output_prefix = "projection_excluded_nature_two_reference"
+bundle_files = ["excluded_nature_two.fpa", "excluded_nature_two.dta", "excluded_nature_two.headeropf", "entn105.smb", "fleu101.smb", "feulit2.smb"]

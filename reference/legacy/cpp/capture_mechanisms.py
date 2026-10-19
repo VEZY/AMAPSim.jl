@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and observe the external historical C++ engine without copying it here.
 
-The three observer edits are pinned to exact source hashes. No developmental
+The four observer edits are pinned to exact source hashes. No developmental
 equation, random draw, scheduler rule, or source default is changed. Explicit
 CLI options disable the legacy default topology simplification. Docker is only
 used for an opt-in local oracle; ordinary package tests consume frozen captures.
@@ -19,12 +19,13 @@ import struct
 import subprocess
 import sys
 
-VERSION = 5
+VERSION = 6
 IMAGE = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
 SOURCE_HASHES = {
     "gaspp.cpp": "d936738ed0d5013ca327bfbff1d841a4d37c72be1db29869c9e52aac673f8477",
     "VitisModels/AmapSimMod/Bud.cpp": "ab57d16280e33e2c385084c1b8befad1364a8c42cafffbe5a38307b8ce8b00d8",
     "VitisModels/AmapSimMod/RamifEngineAMAP.cpp": "e133e033a114544555b8e23535172899375bac11cb444c024bd2d6c63428326f",
+    "VitisModels/AmapSimMod/GrowthEngineAMAP.cpp": "7d196c6986fe3648eeb9358e8a59114a30800401d82dbbaea18aa455de094260",
 }
 COMPATIBILITY_HASHES = {
     "VitisModels/AmapSimMod/PlantAMAP.cpp": "2f5cc661f53c5d7b3cab5e79f06fcd86dbe6ca924fdb08816a86a6f6776f276d",
@@ -63,6 +64,7 @@ def observe_bud(text: str) -> str:
     marker = "void Bud::process_event (EventData * )"
     begin = r'''
     const long oracle_event_index=oracle_next_event();
+    oracle_reset_growth_observation();
     const long oracle_axis=oracle_axis_id(brancAMAP);
     const long oracle_parent=brancAMAP->getBearer()==brancAMAP ? 0 : oracle_axis_id(brancAMAP->getBearer());
     const int oracle_realized_before=brancAMAP->getCurrentEntnNumberWithinBranch();
@@ -72,7 +74,7 @@ def observe_bud(text: str) -> str:
     text = replace_once(text, anchor, anchor + begin)
     end = r'''
     const bool oracle_has_gu=brancAMAP->getGuNumber()>0;
-    oracle_write("bud_event_end",",\"event_index\":%ld,\"time\":%.17g,\"axis_id\":%ld,\"parent_axis_id\":%ld,\"death_after_growth\":%d,\"end_unit_after_growth\":%d,\"realized_before\":%d,\"realized_after\":%d,\"growth_unit_index_zero_based\":%d,\"cycle_index_zero_based\":%d,\"growth_unit_test_index_zero_based\":%d,\"axis_test_count\":%d,\"next_time\":%.17g",oracle_event_index,Scheduler::instance()->getTopClock(),oracle_axis,oracle_parent,int(death),int(endUnit),oracle_realized_before,brancAMAP->getCurrentEntnNumberWithinBranch(),oracle_has_gu?brancAMAP->getCurrentGuIndex():-1,oracle_has_gu?int(brancAMAP->getCurrentCycleIndexWithinGu()):-1,oracle_has_gu?brancAMAP->getTestIndexWithinGu():-1,brancAMAP->getTestNumberWithinBranch(),nextTime);
+    oracle_write("bud_event_end",",\"event_index\":%ld,\"time\":%.17g,\"axis_id\":%ld,\"parent_axis_id\":%ld,\"death_after_growth\":%d,\"end_unit_after_growth\":%d,\"realized_before\":%d,\"realized_after\":%d,\"growth_unit_index_zero_based\":%d,\"cycle_index_zero_based\":%d,\"growth_unit_test_index_zero_based\":%d,\"axis_test_count\":%d,\"intrinsic_cycle_ended\":%d,\"main_test_created\":%d,\"main_growth_unit_test_index_zero_based\":%d,\"completed_growth_unit_test_count\":%d,\"next_time\":%.17g",oracle_event_index,Scheduler::instance()->getTopClock(),oracle_axis,oracle_parent,int(death),int(endUnit),oracle_realized_before,brancAMAP->getCurrentEntnNumberWithinBranch(),oracle_has_gu?brancAMAP->getCurrentGuIndex():-1,oracle_has_gu?int(brancAMAP->getCurrentCycleIndexWithinGu()):-1,oracle_has_gu?brancAMAP->getTestIndexWithinGu():-1,brancAMAP->getTestNumberWithinBranch(),oracle_has_gu?int(static_cast<CycleAMAP *>(brancAMAP->getCurrentElementOfSubLevel(GROWTHCYCLE))->end):-1,oracle_growth_observation().main_test_created,oracle_growth_observation().main_growth_unit_test_index_zero_based,oracle_has_gu?brancAMAP->getTestNumberWithinGu():-1,nextTime);
 '''
     marker = "/* if bud is dead or at end of reference axis, sets the self pruning eventData */"
     text = replace_once(text, marker, end + marker)
@@ -95,6 +97,15 @@ def observe_branch(text: str) -> str:
     return replace_once(text, old, old + r'''
             oracle_new_axis_id(bVert);
             oracle_write("branch_created",",\"time\":%.17g,\"birth_time\":%.17g,\"axis_id\":%ld,\"parent_axis_id\":%ld,\"mechanism_source_code\":%d,\"lateral_production_index_zero_based\":%d,\"whorl_slot_one_based\":%d,\"whorl_size\":%d,\"next_event_time\":%.17g,\"bearer_axis_test_count\":%d,\"bearer_axis_test_index_zero_based\":%d",Scheduler::instance()->getTopClock(),instant,oracle_axis_id(bVert),oracle_axis_id(theBranc),type,lpIndex,i+1,nbre,nextInstant,theBranc->getTestNumberWithinBranch(),theBranc->getTestIndexWithinBranch());
+''')
+
+
+def observe_growth(text: str) -> str:
+    anchor = "CycleAMAP *c = setupNewCycle(); //ajout cycle ,entrenoeud , test"
+    return replace_once(text, anchor, r'''const int oracle_tests_before_setup=theBranc->getTestNumberWithinBranch();
+        ''' + anchor + r'''
+        oracle_growth_observation().main_test_created=theBranc->getTestNumberWithinBranch()>oracle_tests_before_setup;
+        oracle_growth_observation().main_growth_unit_test_index_zero_based=oracle_growth_observation().main_test_created?theBranc->getTestIndexWithinGu():-1;
 ''')
 
 
@@ -138,7 +149,7 @@ def observe_final(text: str) -> str:
 
 def instrument(source: Path, target: Path) -> list[dict[str, str]]:
     edits = []
-    for name, transform in (("gaspp.cpp", observe_final), ("VitisModels/AmapSimMod/Bud.cpp", observe_bud), ("VitisModels/AmapSimMod/RamifEngineAMAP.cpp", observe_branch)):
+    for name, transform in (("gaspp.cpp", observe_final), ("VitisModels/AmapSimMod/Bud.cpp", observe_bud), ("VitisModels/AmapSimMod/RamifEngineAMAP.cpp", observe_branch), ("VitisModels/AmapSimMod/GrowthEngineAMAP.cpp", observe_growth)):
         raw = (source / name).read_bytes()
         if digest(raw) != SOURCE_HASHES[name]:
             raise ValueError(f"unreviewed historical source revision: {name}")

@@ -26,6 +26,18 @@ inline long oracle_axis_id(const void *p) {
     return oracle_new_axis_id(p);
 }
 inline long oracle_next_event() { static long n=0; return ++n; }
+struct OracleGrowthObservation {
+    int main_test_created;
+    int main_growth_unit_test_index_zero_based;
+    OracleGrowthObservation() : main_test_created(0), main_growth_unit_test_index_zero_based(-1) {}
+};
+inline OracleGrowthObservation &oracle_growth_observation() {
+    static OracleGrowthObservation observation;
+    return observation;
+}
+inline void oracle_reset_growth_observation() {
+    oracle_growth_observation()=OracleGrowthObservation();
+}
 inline void oracle_write(const char *kind,const char *format,...) {
     std::FILE *out=oracle_stream(); if(!out) return;
     std::fprintf(out,"{\"schema_version\":1,\"record_kind\":\"%s\"",kind);

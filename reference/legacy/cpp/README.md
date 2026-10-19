@@ -30,7 +30,7 @@ files, their content hashes, compiler and image identity, compilation command,
 and binary hash. Capture rejects a changed producer, header, binary, or retained
 observed source tree.
 
-Three exact-source-hash-pinned observer edits record:
+Four exact-source-hash-pinned observer edits record:
 
 - bud operations after the original empty-hierarchy guard and current-hierarchy
   selection, with a separate post-growth observation;
@@ -49,6 +49,14 @@ the raw growth-unit, cycle, and test indices are `-1`. Other source indices are
 explicitly zero-based. Observer-local axis IDs identify creation order and
 never expose process-local addresses. The producer passes `-S0 -s0` explicitly:
 the historical source otherwise defaults to topology simplification level 3.
+
+Producer version 6 also records the actual `CycleAMAP::end` flag, separately
+from the bud's end-unit bit mask. It snapshots whether `setupNewCycle` created
+a main test and its growth-unit test index immediately after that existing
+call, before mortality can append unrealized tail tests. A separate completed
+growth-unit test count is read after growth. Missing cycles or main tests use
+`-1`; a dispatch without a main test reports `main_test_created = 0`. This
+keeps event-site indices distinct from post-event counts.
 
 Two separately recorded ABI compatibility edits preserve intended numeric
 values at historical variadic call sites. The existing

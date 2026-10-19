@@ -41,6 +41,23 @@ class CaptureProvenanceGuards(unittest.TestCase):
             self.assertEqual((source / "gaspp.cpp").read_bytes(), original)
             self.assertEqual(list(target.iterdir()), [])
 
+    def test_main_test_observation_stays_before_mortality_tail_tests(self):
+        original = "CycleAMAP *c = setupNewCycle(); //ajout cycle ,entrenoeud , test\n\nbudDeath=testBudDeath(c);"
+        observed = capture.observe_growth(original)
+        before = observed.index("const int oracle_tests_before_setup=")
+        setup = observed.index("CycleAMAP *c = setupNewCycle();")
+        snapshot = observed.index("main_growth_unit_test_index_zero_based=")
+        mortality = observed.index("budDeath=testBudDeath(c);")
+        self.assertLess(before, setup)
+        self.assertLess(setup, snapshot)
+        self.assertLess(snapshot, mortality)
+        self.assertIn("main_test_created?theBranc->getTestIndexWithinGu():-1", observed)
+
+    def test_main_test_observation_rejects_an_ambiguous_anchor(self):
+        anchor = "CycleAMAP *c = setupNewCycle(); //ajout cycle ,entrenoeud , test"
+        with self.assertRaisesRegex(ValueError, "not unique"):
+            capture.observe_growth(anchor + "\n" + anchor)
+
     def test_capture_refuses_a_modified_binary_before_starting_docker(self):
         with tempfile.TemporaryDirectory() as folder:
             build = Path(folder) / "build"

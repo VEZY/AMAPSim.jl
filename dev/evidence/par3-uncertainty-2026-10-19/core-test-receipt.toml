@@ -1,0 +1,24 @@
+schema_version = 1
+completed = true
+status = "passed"
+kaimon_session = "865815a6"
+kaimon_eval_id = "268d0432"
+child_pid = 85249
+julia_version = "1.13.1"
+exitcode = 0
+termsignal = 0
+assertions_passed = 285
+assertions_failed = 0
+command = "Kaimon-controlled child: julia --startup-file=no --compile=min -O0 --project=test; TestItemRunner filter=test-distribution-uncertainty.jl"
+loaded_package_source = "src/AMAPSim.jl"
+files_unchanged_through_run = true
+log_path = "dev/evidence/par3-uncertainty-2026-10-19/core-tests.log"
+log_sha256 = "cf070f6797bdae71fe9ff262cf2f94d8c724c41b1b0ca0c2381cb56d3842becb"
+kind = "kaimon_uncertainty_core_tests"
+sampling = "analytic and synthetic unit tests only; no model ensembles"
+[files]
+"dev/distribution_uncertainty.jl" = "8d446e2f38dee40eda3669df78139a8fefaa61f4cb28d4859f56f9867959ca1a"
+"test/test-distribution-uncertainty.jl" = "08e8af8d2ebc0e4aa501c2566c13f28f26946d1ed59e7767128ce76508ea1b75"
+"test/fixtures/distribution_uncertainty/oracles.toml" = "6f17bc62ad9ac9f2ef3847d4791aeacc50d1a632ee2623278235c6fbc21b8d00"
+"Project.toml" = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+"test/Project.toml" = "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"

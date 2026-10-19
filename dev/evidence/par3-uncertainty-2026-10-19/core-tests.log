@@ -1,0 +1,11 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+Test Summary:                                                                                | Pass  Total  Time
+AMAPSim                                                                                      |  285    285  4.0s
+  test/test-distribution-uncertainty.jl                                                      |  285    285  4.0s
+    Welch ratio contrasts match independent coefficient-specific R oracles                   |   45     45  0.1s
+    Welch inference is invariant to common positive scale and observation order              |   36     36  0.0s
+    Empirical CDF handles ties symmetrically and DKW has known finite-N radii                |   34     34  0.7s
+    Quantile bands use the left empirical inverse with honest support and tail bounds        |   49     49  0.0s
+    Quantile ratio bounds retain discrete uncertainty and reject zero reference denominators |   18     18  0.3s
+    Uncertainty decisions require declared assumptions and every gate                        |   36     36  2.8s
+    Uncertainty inputs cannot drop invalid samples or accept invalid criteria                |   67     67  0.0s

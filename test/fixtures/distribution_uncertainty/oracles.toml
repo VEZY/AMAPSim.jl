@@ -1,0 +1,99 @@
+# Fixed synthetic vectors, evaluated independently in R; no AMAPSim/Julia output.
+schema_version = 1
+producer = "R version 4.4.2 (2024-10-31), stats::t.test and stats::quantile"
+welch_method = "t.test(julia, coefficient * cpp, alternative = greater for .95 and less for 1.05, var.equal = FALSE)"
+quantile_method = "stats::quantile(..., type = 1, names = FALSE)"
+dkw_method = "Analytic marginal radius sqrt(log(4/alpha)/(2*n)), alpha=.05; joint penalty is the sum of two radii."
+generator_sha256 = "f63e5fbaa29985882eb17498b521d64299f38803282ef767197b519b93ab93e6"
+raw_oracle_output_sha256 = "59437863200250aff2bc557a3ca07adf5b8b9a0db300ed44988fb713a99c40d7"
+welch_source = "https://svn.r-project.org/R/trunk/src/library/stats/R/t.test.R"
+quantile_source = "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"
+dkw_source = "https://doi.org/10.1214/aop/1176990746"
+
+[[welch]]
+name = "asymmetric"
+cpp = [3, 4, 9, 20]
+julia = [4, 5, 6, 8, 12]
+mean_cpp = 9.0
+mean_julia = 7.0
+point_ratio = 0.77777777777777779
+equivalent = false
+lower_test = { contrast = -1.5499999999999989, t = -0.39133533293877221, df = 3.8786290374142833, pvalue = 0.64195376917267155, standard_error = 3.9607974786230451 }
+upper_test = { contrast = -2.4500000000000011, t = -0.56623754579623786, df = 3.7206470443898798, pvalue = 0.30181363583035914, standard_error = 4.3268059813215567 }
+
+[[welch]]
+name = "near_equal"
+cpp = [99, 100, 101, 100, 99, 101]
+julia = [99, 100, 101, 100, 99, 101]
+mean_cpp = 100.0
+mean_julia = 100.0
+point_ratio = 1.0
+equivalent = true
+lower_test = { contrast = 5.0, t = 9.9274635989532491, df = 9.9738048573819995, pvalue = 8.6716834258764041e-7, standard_error = 0.50365331992022611 }
+upper_test = { contrast = -5.0, t = -9.4434923707787064, df = 9.9762892792561484, pvalue = 1.3635902638571011e-6, standard_error = 0.52946513892166169 }
+
+[[welch]]
+name = "one_constant"
+cpp = [10, 10, 10, 10, 10]
+julia = [8, 9, 10, 11, 12]
+mean_cpp = 10.0
+mean_julia = 10.0
+point_ratio = 1.0
+equivalent = false
+lower_test = { contrast = 0.5, t = 0.70710678118654746, df = 4.0, pvalue = 0.25925925925925913, standard_error = 0.70710678118654757 }
+upper_test = { contrast = -0.5, t = -0.70710678118654746, df = 4.0, pvalue = 0.25925925925925913, standard_error = 0.70710678118654757 }
+
+[[dkw]]
+n = 128
+epsilon = 0.13083306746268256
+joint_penalty = 0.26166613492536511
+equivalent_at_distance_zero = false
+
+[[dkw]]
+n = 256
+epsilon = 0.092512949206299891
+joint_penalty = 0.18502589841259978
+equivalent_at_distance_zero = true
+
+[[dkw]]
+n = 512
+epsilon = 0.065416533731341278
+joint_penalty = 0.13083306746268256
+equivalent_at_distance_zero = true
+
+[[dkw]]
+n = 1024
+epsilon = 0.046256474603149945
+joint_penalty = 0.092512949206299891
+equivalent_at_distance_zero = true
+
+[type1]
+values = [1, 2, 7, 9]
+probabilities = [0.1, 0.25, 0.250001, 0.5, 0.75, 0.9]
+points = [1, 1, 2, 2, 7, 9]
+
+[[bands_n100]]
+probability = 0.1
+epsilon = 0.14802071873007983
+point = 10
+lower = 0
+upper = 25
+lower_support_bound = true
+upper_unbounded = false
+
+[[bands_n100]]
+probability = 0.5
+epsilon = 0.14802071873007983
+point = 50
+lower = 36
+upper = 65
+lower_support_bound = false
+upper_unbounded = false
+
+[[bands_n100]]
+probability = 0.9
+epsilon = 0.14802071873007983
+point = 90
+lower = 76
+lower_support_bound = false
+upper_unbounded = true

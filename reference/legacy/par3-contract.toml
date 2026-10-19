@@ -1,0 +1,54 @@
+schema_version = 1
+protocol_id = "par3-observation-contract-2026-10-19-v1"
+phase = "observation-contract-and-baseline-refresh"
+frozen_before_execution = true
+production_revision = "77cb0246f95df9852faae2bc93ad350a580b17c2"
+reference_engine = "archived-linux-amd64-gaspp"
+reference_binary_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+reference_image_id = "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+reference_source_revision = "unknown; source-built PAR-2 oracle is a separate engine"
+raw_output_policy = "external captures; commit compact derived evidence and hashes"
+historical_output_policy = "previous reports are historical, not current measurements"
+
+[design]
+diagnostic_seeds = [1, 2]
+holdout_generated = false
+cross_engine_seed_identity_required = false
+parameter_fitting_allowed = false
+threshold_changes_after_results_allowed = false
+simulation_repeats = 2
+stop_rule = "Do not open a distribution holdout until observation contracts are established. Unresolved contracts and failed controls remain explicit; no missing sample may be silently excluded."
+distribution_gate = "A separate prospective protocol must freeze sample counts, disjoint seed lists, metrics, engineering margins and uncertainty criteria before generating calibration or holdout ensembles. This diagnostic phase cannot claim distribution equivalence."
+
+[authored_controls]
+selection = "existing PAR-2 forced failed-test, cycle-tail, normal termination, mortality and pruning profiles; immutable input FPA bytes"
+export = "MTG only; resource staging may add export companions without changing FPA bytes"
+required_observations = ["raw B/U/Z/E counts", "raw DEATH states", "visible bearer rank", "empty/pruned export behavior"]
+count_tolerance = 0
+state_tolerance = 0
+acceptance = "Determine whether archived exports count tests or realized internodes, how hidden axes/empty exports behave, and whether DEATH distinguishes normal end and physiological death. Source inspection alone is not evidence about the archived binary."
+
+[[authentic_baselines]]
+case_name = "mod_rauh_age14_seed1"
+case_definition = "cases/mod_rauh_age14_seed1.toml"
+fpa_sha256 = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+stage = 14
+seed = 1
+role = "previously examined deterministic structural control; diagnostic only"
+outputs = ["linetree", "opf", "mtg"]
+
+[[authentic_baselines]]
+case_name = "merisier_age20_seed1"
+case_definition = "cases/merisier_age20_seed1.toml"
+fpa_sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+stage = 20
+seed = 1
+role = "previously examined stochastic residual; diagnostic only"
+outputs = ["linetree", "opf", "mtg"]
+
+[baseline_criteria]
+repeatability = "all MTG bytes equal after removing only the documented timestamp line; other output bytes exact"
+provenance = "capture manifest, input/resource hashes, raw output hashes, archived binary and image identity verified"
+structure = "report B/U/Z/E, branching-order counts and bearer-rank counts with zero tolerance; failures do not imply distribution inequivalence"
+unobservable = "retain unavailable fields; do not infer branching mechanism or initial physiological age from first-GU exports"
+geometry = "outside PAR-3; retain PAR-2 and PAR-4 residuals without relaxing their criteria"

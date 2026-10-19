@@ -119,3 +119,13 @@
 "case_name" = "synthetic_unbranched_stage1-second-seed"
 "manifest" = "synthetic_unbranched_stage1-second-seed/fixture.toml"
 "manifest_sha256" = "7aa1493db0da072dedcc2dd3e9f813215cbdadb59b75b59da92a638e06a076e5"
+
+[["fixtures"]]
+"case_name" = "traumatic-tail-mortality-stage1"
+"manifest" = "traumatic-tail-mortality-stage1/fixture.toml"
+"manifest_sha256" = "5ac562c75efffdd792fb0d1179abf5da078c5c71b4c8f329a8234117f2c58f62"
+
+[["fixtures"]]
+"case_name" = "traumatic-tail-mortality-stage1-second-seed"
+"manifest" = "traumatic-tail-mortality-stage1-second-seed/fixture.toml"
+"manifest_sha256" = "b3fe72554d4ccb1be0788a212be3579b1c4130a57b28522d584ee312ff5d54bb"

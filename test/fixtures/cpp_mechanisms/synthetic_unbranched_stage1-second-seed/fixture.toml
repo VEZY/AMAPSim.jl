@@ -24,6 +24,22 @@
 "sanitizer_status" = "not_run"
 "sha256" = "f312943498d3f28eef1940e032048df5d825e8b9bfcacd5565bbb3684c9f08ea"
 
+["comparison"]
+
+[["comparison"."known_geometry_differences"]]
+"max_absolute_difference" = 1.0100000000000002e-05
+"min_absolute_difference" = 9.9e-06
+"path" = "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
+"tracking" = "PAR-4"
+
+[["comparison"."known_geometry_differences"]]
+"max_absolute_difference" = 1.0100000000000002e-05
+"min_absolute_difference" = 9.9e-06
+"path" = "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
+"tracking" = "PAR-4"
+
 ["expected"]
 "path" = "expected.toml"
 "schema_version" = 1

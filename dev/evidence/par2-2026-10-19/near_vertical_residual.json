@@ -1,0 +1,98 @@
+{
+  "analysis_script_sha256": "7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc",
+  "analysis_version": 1,
+  "float32_tips_xz": [
+    [
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      9.999999747378752e-06,
+      0.20000000298023224
+    ],
+    [
+      0.0008926535374484956,
+      0.29999610781669617
+    ],
+    [
+      0.0017753071151673794,
+      0.3999922275543213
+    ]
+  ],
+  "leading_z_cross_coupling": 1.745307847651976e-07,
+  "predicted_z4_absolute_difference": 1.5705198547211197e-07,
+  "proper_tips_xz": [
+    [
+      0.0,
+      0.1
+    ],
+    [
+      0.0,
+      0.2
+    ],
+    [
+      0.000872653923825988,
+      0.2999961923031534
+    ],
+    [
+      0.001745307847651976,
+      0.39999238460630676
+    ]
+  ],
+  "remaining_float32_difference": -1.7478799293085635e-08,
+  "schema_version": 1,
+  "scope": "four-primary-internode forced-cycle profiles with .1 length and .5-degree sympodial turn",
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "units": "native legacy model length units; no physical conversion inferred",
+  "verified_captures": [
+    {
+      "all_predicted_coordinates_equal_raw": true,
+      "geometry_rows": 4,
+      "path": "test/fixtures/cpp_mechanisms/cycle-delayed-forced/run-1.jsonl",
+      "sha256": "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2"
+    },
+    {
+      "all_predicted_coordinates_equal_raw": true,
+      "geometry_rows": 4,
+      "path": "test/fixtures/cpp_mechanisms/cycle-delayed-forced/run-2.jsonl",
+      "sha256": "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2"
+    },
+    {
+      "all_predicted_coordinates_equal_raw": true,
+      "geometry_rows": 4,
+      "path": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-second-seed/run-1.jsonl",
+      "sha256": "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2"
+    },
+    {
+      "all_predicted_coordinates_equal_raw": true,
+      "geometry_rows": 4,
+      "path": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-second-seed/run-2.jsonl",
+      "sha256": "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2"
+    }
+  ],
+  "xx_bound_basis": "(ordinal-1)*epsilon*length, with fixed float/protocol envelope; no observed-residual fit",
+  "xx_bounds": [
+    {
+      "internode_ordinal": 2,
+      "max_absolute_difference": 1.0100000000000002e-05,
+      "min_absolute_difference": 9.9e-06,
+      "nominal_absolute_difference": 1e-05
+    },
+    {
+      "internode_ordinal": 3,
+      "max_absolute_difference": 2.01e-05,
+      "min_absolute_difference": 1.9900000000000003e-05,
+      "nominal_absolute_difference": 2e-05
+    },
+    {
+      "internode_ordinal": 4,
+      "max_absolute_difference": 3.0100000000000007e-05,
+      "min_absolute_difference": 2.990000000000001e-05,
+      "nominal_absolute_difference": 3.0000000000000008e-05
+    }
+  ],
+  "xx_half_width": 1e-07,
+  "z4_max_absolute_difference": 2.043331071528929e-07,
+  "z4_min_absolute_difference": 1.447284623775023e-07,
+  "z_rounding_budget": 2.9802322387695312e-08
+}

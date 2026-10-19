@@ -254,7 +254,7 @@ end
         support.refresh!(state)
         @test support.validate(state).fixture_count == 1
         comparison = Dict{String,Any}(
-            "geometry_absolute_tolerance_cm" => 1.0e-7,
+            "geometry_absolute_tolerance" => 1.0e-7,
             "geometry_relative_tolerance" => 1.0e-12,
             "all_equal" => false,
             "mismatches" => [Dict{String,Any}(
@@ -268,7 +268,7 @@ end
             @test_throws ArgumentError integrity.validate_comparison(changed, state.fixture, state.expected)
         end
         changed = deepcopy(comparison)
-        changed["geometry_absolute_tolerance_cm"] = 0.01
+        changed["geometry_absolute_tolerance"] = 0.01
         @test_throws ArgumentError integrity.validate_comparison(changed, state.fixture, state.expected)
         changed = deepcopy(comparison)
         changed["mismatches"][1]["path"] = "events[1].time"

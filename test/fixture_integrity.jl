@@ -38,7 +38,13 @@ end
 
 function fixture_files(root::AbstractString=FIXTURE_ROOT)
     files = String[]
-    for (directory, _, names) in walkdir(root)
+    for (directory, directories, names) in walkdir(root)
+        # The original schema owns the historical synthetic cohort. The
+        # independently captured cohort has its own strict inventory and
+        # provenance checks in cpp_fixture_integrity.jl.
+        if normpath(directory) == normpath(root)
+            filter!(name -> name != "cpp_mechanisms", directories)
+        end
         for name in names
             path = joinpath(directory, name)
             isfile(path) && push!(files, path)

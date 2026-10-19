@@ -214,7 +214,7 @@ function validate_comparison(report, fixture, expected)
     known = known_geometry_differences(fixture, expected)
     differences = get(report, "mismatches", nothing)
     differences isa AbstractVector || throw(ArgumentError("comparison report must contain mismatches"))
-    get(report, "geometry_absolute_tolerance_cm", nothing) == GEOMETRY_ATOL &&
+    get(report, "geometry_absolute_tolerance", nothing) == GEOMETRY_ATOL &&
         get(report, "geometry_relative_tolerance", nothing) == GEOMETRY_RTOL ||
         throw(ArgumentError("comparison must use the fixed geometry protocol tolerances"))
     observed_paths = String[]

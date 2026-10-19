@@ -152,8 +152,22 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Les limites géométriques et du mode primaire 6 restent dans PAR-4.
   Voir le [rapport et les reçus](dev/evidence/par2-2026-10-19/README.md).
 - [ ] **PAR-3 — valider la topologie et les distributions (P0 ; après PAR-2).**
-  Analyser le résidu latéral Merisier et conserver la concordance structurelle
-  Rauh. Fixer métriques, seuils et partitions calibration/holdout avant les
+  Réévaluer Rauh et le résidu latéral Merisier avec des observables concordants.
+  Le premier jalon a corrigé la confusion entre tests et Internodes réalisés,
+  la visibilité des conteneurs vides et le rang réalisé du porteur ; les états
+  `DEATH` ambigus et les âges de définitions différentes restent indisponibles.
+  Les nouvelles références authentiques reproduisent les hashes historiques,
+  avec chaîne de provenance vérifiée. Les 28 microcaptures conservent leurs
+  six échecs explicites. Quatre captures supplémentaires avec `-S0 -s0`
+  montrent que la simplification historique partage des topologies et change
+  les effectifs : le déficit Rauh de 606 devient un excédent Julia de 77 sur
+  ce seed ; cela n'établit aucune équivalence de distributions. Définir
+  explicitement le mode de référence avant les ensembles et distinguer les
+  réalisations indépendantes du comportement simplifié partagé.
+  Aucun holdout n'est généré. Voir les
+  [contrats et preuves](dev/evidence/par3-2026-10-19/README.md).
+  Terminer la projection des niveaux compressés et les métriques d'attachement
+  conjointes, puis fixer métriques, seuils et partitions calibration/holdout avant les
   ensembles ; promouvoir les références authentiques avec leur provenance.
   **Acceptation :** critères passés séparément sur chaque partition, ou écarts
   et limites annoncés explicitement. L'identité à seed C++/Julia identique n'est
@@ -195,7 +209,13 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
 - [ ] **PERF-2 — optimiser les coûts mesurés (P1/P2 ; après PERF-1).** Étudier
   la reconstruction des seuls organes modifiés, les mises à jour groupées du
   cycle de vie, la réutilisation des maillages, les sorties demandées et les
-  caches bornés. Ce sont des pistes, pas des goulots déjà démontrés.
+  caches bornés. Une copie intégrale du registre de ramification par événement
+  a été localisée pendant PAR-3 et remplacée par la préparation des seules clés
+  consultées. Pour une mise à jour chaude d'un site, les allocations mesurées
+  passent de 2 732 896 à 592 octets sur un registre de 10 000 sites ; ce chiffre
+  concerne cette opération, pas le run complet. Les autres pistes restent à
+  mesurer. Une seconde prise de profil montre du travail dans la mise à jour
+  des dimensions des phytomères ; elle ne donne pas encore sa part du coût total.
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

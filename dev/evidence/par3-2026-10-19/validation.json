@@ -1,0 +1,690 @@
+{
+  "assembled_at_utc": "2026-10-19T17:54:47.694927+00:00",
+  "external_archive_relative_to_package": "../archive/validation/par3-2026-10-19",
+  "frozen_sources_and_fixtures": {
+    "all_scopes_match_head": true,
+    "checked_against": "HEAD",
+    "git_revision": "f5993e94e212761deb6beaa2b8ed5f4744659073",
+    "mutable_work_in_progress_excluded": [
+      "ROADMAP.md",
+      "dev/evidence/par3-2026-10-19/README.md"
+    ],
+    "note": "this checks tracked package sources and frozen fixture bytes; it does not claim the entire working tree is clean",
+    "original_fixture_changes_since_protocol_baseline": [],
+    "original_fixture_file_count": 38,
+    "original_fixture_protocol_baseline": "28a0385",
+    "original_fixtures_unchanged": true,
+    "scopes": [
+      {
+        "changed_paths": [],
+        "git_tree_sha1": "f4dd1327ccb4b4b8c6abaf60fa82291236be97a6",
+        "path": "src",
+        "tracked_file_count": 31,
+        "untracked_paths": [],
+        "working_tree_matches_head": true
+      },
+      {
+        "changed_paths": [],
+        "git_tree_sha1": "9dd872d9658a0911bfecf5dd383bc34fbb3c9081",
+        "path": "test/fixtures/reference",
+        "tracked_file_count": 36,
+        "untracked_paths": [],
+        "working_tree_matches_head": true
+      },
+      {
+        "changed_paths": [],
+        "git_tree_sha1": "464a2d8817dcd45ff77404ba9b0876b6ff5b6495",
+        "path": "test/fixtures/cpp_mechanisms",
+        "tracked_file_count": 157,
+        "untracked_paths": [],
+        "working_tree_matches_head": true
+      }
+    ]
+  },
+  "git_revision": "11701adaf709e0a86f5ec324e1895ab763e61fb4",
+  "limitations": [
+    "Both complete-suite runs are active at this receipt; no passing full regression gate is claimed.",
+    "The initial focused run retains its one failed obsolete expectation; the corrected reference-fixture file separately passes 449/449.",
+    "Default and explicit 0/0 structural comparisons remain nonexact. No distribution holdout was generated.",
+    "The explicit control changes both flags jointly and cannot isolate their separate causal effects.",
+    "Allocation measurements and concurrent single-run durations do not establish whole-simulation speedup or real-time readiness."
+  ],
+  "retained_evidence_inventory": {
+    "all_retained_proofs_are_utf8_text_without_raw_assets": true,
+    "extensions": [
+      ".jl",
+      ".json",
+      ".py",
+      ".toml"
+    ],
+    "file_count_excluding_readme_and_this_report": 40,
+    "largest_file_bytes": 49485,
+    "non_utf8_files": [],
+    "raw_original_binary_mesh_image_asset_paths": [],
+    "scope": "counts, hashes, compact derived observations, authored case definitions and source drivers; proprietary raw outputs/resources remain in the external archive",
+    "total_bytes": 436308
+  },
+  "schema_version": 1,
+  "scope": "bounded PAR-3 observation/output and ledger-staging validation; no distribution equivalence, biological calibration, global geometry parity, or real-time claim",
+  "status": "partial_validation_full_suite_pending",
+  "validations": {
+    "architecture": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "architecture-receipt.toml",
+          "sha256": "55b6965d9cf63eb6f8ee9494eb9e30c13c342c93f62d2034a641123647ed525c",
+          "size_bytes": 7684
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "architecture.log",
+          "sha256": "7294a0c18f8f10401bcfa2c44e046f62b3169ac221cddcc94962987090adaa72",
+          "size_bytes": 8132
+        },
+        {
+          "location": "external_temporary",
+          "path": "/private/tmp/amapsim-par3-architecture.jl",
+          "sha256": "af02bed0bf02e39b994ca4809b7b6f9a8c9d0b6c05a75a129b34dce9ea51eb59",
+          "size_bytes": 1146
+        }
+      ],
+      "completed": true,
+      "completion_marker": "PAR3_ARCHITECTURE_OK",
+      "errors": 0,
+      "failed": 0,
+      "files": [
+        "test-architecture-model.jl",
+        "test-developmental-site-characterization.jl"
+      ],
+      "passed": 2091,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "processes-final.json",
+          "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+          "size_bytes": 808
+        },
+        "termsignal": 0
+      },
+      "scope": "architecture and developmental-site characterization only",
+      "selected_testitems": 68,
+      "source_check": {
+        "all_recorded_sources_match_current": true,
+        "mismatches": [],
+        "recorded_file_count": 31
+      },
+      "status": "passed"
+    },
+    "baselines": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/julia-receipt.toml",
+          "sha256": "40c7eaa6e32af6fb3e25e01605c1d0fa19e1cfbe11ea0e89321f2ba409dc34a7",
+          "size_bytes": 4913
+        },
+        {
+          "location": "repository",
+          "path": "dev/refresh_legacy_baselines.jl",
+          "sha256": "f66f16f86477b3e673edbb287fd80952cfd76832b119bc26652c247bb5da7c6c",
+          "size_bytes": 4075
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "julia-baselines.log",
+          "sha256": "8b6aa93d8b4d2a6140fcafd8edd0f5dbd7665fe90de2d55df67a07b4d79af7c7",
+          "size_bytes": 9667
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/authentic-provenance.json",
+          "sha256": "920cefd1e67096d0d6de7d028997f5a13b31fd0c4a210892f648ecd95a34f260",
+          "size_bytes": 4259
+        }
+      ],
+      "cases": [
+        {
+          "all_equal": false,
+          "artifacts": [
+            {
+              "location": "repository",
+              "path": "dev/evidence/par3-2026-10-19/julia-mod_rauh_age14_seed1.toml",
+              "sha256": "190238618b1889c10a0c3d18cb642b5909532dbabdbde2dba7b1a010cbbc9acf",
+              "size_bytes": 19878
+            },
+            {
+              "location": "repository",
+              "path": "dev/evidence/par3-2026-10-19/rauh-structure.json",
+              "sha256": "17c37ee9964a0a05e559e372f1a69dc595ad43dc9b70ec076bd841bd01f5165d",
+              "size_bytes": 30281
+            }
+          ],
+          "axis_state_contract": "raw_only",
+          "case_name": "mod_rauh_age14_seed1",
+          "counts": {
+            "axis_count": {
+              "difference": -606,
+              "julia": 9007,
+              "legacy": 9613
+            },
+            "element_count": {
+              "difference": -606,
+              "julia": 46444,
+              "legacy": 47050
+            },
+            "growth_unit_count": {
+              "difference": -606,
+              "julia": 11693,
+              "legacy": 12299
+            },
+            "zone_count": {
+              "difference": -606,
+              "julia": 17377,
+              "legacy": 17983
+            }
+          },
+          "generation_completed": true,
+          "generation_elapsed_seconds": 375.129354334,
+          "generation_timing_note": "single run including compilation and concurrent work; no benchmark ratio",
+          "metric_count": 182,
+          "seed": 1,
+          "stage": 14,
+          "structural_comparison_status": "failed_zero_count_tolerance",
+          "unequal_metric_count": 31
+        },
+        {
+          "all_equal": false,
+          "artifacts": [
+            {
+              "location": "repository",
+              "path": "dev/evidence/par3-2026-10-19/julia-merisier_age20_seed1.toml",
+              "sha256": "3d386f476d29e2079a3cda5ff89af86ba110c4dc6b40bbd2d53a005c0153fff0",
+              "size_bytes": 31694
+            },
+            {
+              "location": "repository",
+              "path": "dev/evidence/par3-2026-10-19/merisier-structure.json",
+              "sha256": "6be02fa9ad978aa2206e881839f6319190103b9160b78fe73ae9856a7947662c",
+              "size_bytes": 49182
+            }
+          ],
+          "axis_state_contract": "raw_only",
+          "case_name": "merisier_age20_seed1",
+          "counts": {
+            "axis_count": {
+              "difference": -37,
+              "julia": 1338,
+              "legacy": 1375
+            },
+            "element_count": {
+              "difference": -3552,
+              "julia": 63486,
+              "legacy": 67038
+            },
+            "growth_unit_count": {
+              "difference": 122,
+              "julia": 5032,
+              "legacy": 4910
+            },
+            "zone_count": {
+              "difference": -350,
+              "julia": 7302,
+              "legacy": 7652
+            }
+          },
+          "generation_completed": true,
+          "generation_elapsed_seconds": 414.776336292,
+          "generation_timing_note": "single run including compilation and concurrent work; no benchmark ratio",
+          "metric_count": 317,
+          "seed": 1,
+          "stage": 20,
+          "structural_comparison_status": "failed_zero_count_tolerance",
+          "unequal_metric_count": 282
+        }
+      ],
+      "completed": true,
+      "driver_sha256_matches_receipt": true,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "processes-final.json",
+          "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+          "size_bytes": 808
+        },
+        "termsignal": 0
+      },
+      "scope": "already examined authentic seed-1 baselines, without explicit -S/-s and without mesh reconstruction; not holdout or distribution acceptance",
+      "source_check": {
+        "all_recorded_sources_match_current": true,
+        "mismatches": [],
+        "recorded_file_count": 31
+      },
+      "status": "completed_diagnostic"
+    },
+    "docs": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "docs-reviewed.log",
+          "sha256": "11a4b6888576a0f02a842da7182795114179ee05f242299695975b338b76b131",
+          "size_bytes": 867
+        },
+        {
+          "location": "repository",
+          "path": "docs/make.jl",
+          "sha256": "9424985723c597a3dd0267ece28f539a0cbfa680dbfa5ee22e5b8b7b72749c50",
+          "size_bytes": 6126
+        },
+        {
+          "location": "repository",
+          "path": "docs/src/70-validation.md",
+          "sha256": "9c6e181ded12ad7cd549258b6c17304447a334eb14b5fcb29d402320b6934f75",
+          "size_bytes": 45239
+        }
+      ],
+      "bonito_states": 44,
+      "html_pages": 42,
+      "licensed_documentation_assets": 30,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "native-status-1.toml",
+          "sha256": "12d29bf0539b73a7913ce35a8203888519f795b9b6902bab2d8ee3b2695e4b0f",
+          "size_bytes": 304
+        },
+        "termsignal": 0
+      },
+      "scope": "local documentation build and built-site validation; no deployment",
+      "status": "passed"
+    },
+    "focused_corrected": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "focused-corrected.log",
+          "sha256": "301874f7049ac882c94fed3425b4a27d2c020b7eb776f14b6c551e4d08764f87",
+          "size_bytes": 1623
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "focused-corrected-receipt.toml",
+          "sha256": "8863d4288604f97a1efa5fcd8b453dae1d4a3ca0e27b5f0f276416161c04400c",
+          "size_bytes": 4180
+        }
+      ],
+      "completed": true,
+      "errors": 0,
+      "failed": 0,
+      "passed": 449,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "native-status-1.toml",
+          "sha256": "12d29bf0539b73a7913ce35a8203888519f795b9b6902bab2d8ee3b2695e4b0f",
+          "size_bytes": 304
+        },
+        "termsignal": 0
+      },
+      "scope": "entire reference-fixture file after correcting the obsolete Zone-count observation expectation; frozen fixture bytes unchanged",
+      "status": "passed",
+      "total": 449
+    },
+    "focused_initial": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "focused-receipt.toml",
+          "sha256": "b37833f7dbca0b79bf664577c560d2705cf15df1e6c92eb3c7b62e25941f0798",
+          "size_bytes": 3465
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "focused.log",
+          "sha256": "661b6288529acc617d59cefe1c8481f53024a0db41a920b29d20bd866ed1916b",
+          "size_bytes": 10326
+        },
+        {
+          "location": "external_temporary",
+          "path": "/private/tmp/amapsim-par3-focused.jl",
+          "sha256": "f0db1cf19cebba182f5179bcdf6c36d3b6bc61d897faed7445a04a5ac546b28a",
+          "size_bytes": 1358
+        }
+      ],
+      "completed": false,
+      "errors": 0,
+      "failed": 1,
+      "failure": "test-reference-fixtures.jl:280, synthetic cycle-delayed summary included an empty Zone in the earlier expectation",
+      "failure_resolution": "test assertion corrected separately; frozen expected files unchanged; full-suite result remains pending",
+      "files": [
+        "test-branching-ledger.jl",
+        "test-cpp-fixture-integrity.jl",
+        "test-cpp-mechanism-regressions.jl",
+        "test-cpp-mechanisms.jl",
+        "test-generation-workflow.jl",
+        "test-output-manifest.jl",
+        "test-output-tables.jl",
+        "test-reference-fixtures.jl"
+      ],
+      "passed": 1063,
+      "process": {
+        "exitcode": 1,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "processes-final.json",
+          "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+          "size_bytes": 808
+        },
+        "termsignal": 0
+      },
+      "scope": "eight focused test files, before the corrected empty-Zone assertion; not a passing rerun",
+      "source_check": {
+        "all_recorded_sources_match_current": true,
+        "mismatches": [],
+        "recorded_file_count": 31
+      },
+      "status": "failed_before_test_expectation_correction"
+    },
+    "full_suite": {
+      "active_artifacts": [
+        {
+          "hash_deferred_until_completion": true,
+          "location": "external_validation_archive",
+          "path": "full.log",
+          "sha256": null
+        },
+        {
+          "hash_deferred_until_completion": true,
+          "location": "external_validation_archive",
+          "path": "full-receipt.toml",
+          "sha256": null
+        }
+      ],
+      "completed": false,
+      "errors": null,
+      "exitcode": null,
+      "failed": null,
+      "native_run": {
+        "exitcode": null,
+        "status": "running",
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "native-status-1.toml",
+          "sha256": "12d29bf0539b73a7913ce35a8203888519f795b9b6902bab2d8ee3b2695e4b0f",
+          "size_bytes": 304
+        },
+        "termsignal": null
+      },
+      "note": "running-process sentinel exitcode/termsignal values are not real termination results; active artifacts were neither read nor hashed by this consolidation",
+      "passed": null,
+      "process_status_receipt": {
+        "location": "external_validation_archive",
+        "path": "processes-final.json",
+        "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+        "size_bytes": 808
+      },
+      "scope": "interpreted full suite (--compile=min -O0); still active at this receipt",
+      "status": "running",
+      "termsignal": null
+    },
+    "interrupted_initial_baseline": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/before-optimization-status.json",
+          "sha256": "52cefcba277b653d6e3d371434fc5bebe68ebee567ff559add1f83fcbfe3d630",
+          "size_bytes": 530
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "before-process-receipt.json",
+          "sha256": "7eca68fb55dc1b29b1aeddb782fc06079608341f295dbbca06cca41e4ebf368f",
+          "size_bytes": 253
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "julia-before-optimization-incomplete.log",
+          "sha256": "d5a32424a60bf1d5cf1f3afdb09ddf6a0619c4f3fe0b346f306b4b1bc6c6cb40",
+          "size_bytes": 11969
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "julia-before-optimization-incomplete/receipt.toml",
+          "sha256": "7a6d126ea0f47525f354c1e51e8701a7df9aafcea682aa913963eb5a828e8f74",
+          "size_bytes": 3680
+        }
+      ],
+      "completed": false,
+      "exitcode": 0,
+      "performance_ratio_claimed": false,
+      "scope": "incomplete run before ledger optimization; exitcode zero with signal 15 is not success",
+      "status": "interrupted",
+      "successful_baseline_results": 0,
+      "termsignal": 15
+    },
+    "ledger_allocations": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/ledger-allocations-receipt.json",
+          "sha256": "b678e57e1c1818c13605cbd5493953c088df3be7dbc70ab0deaa3a9696b6d8a1",
+          "size_bytes": 238
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/ledger-allocations-comparison.json",
+          "sha256": "abe4f75bccc4155de38056864ec7f02c1623d608f207310ba079a43b9538cb09",
+          "size_bytes": 235
+        },
+        {
+          "location": "external_temporary",
+          "path": "/private/tmp/amapsim-par3-allocations.json",
+          "sha256": "a1f858a6df8da00023160386b0281277b5b1c2ed798bce60cea86f1a91fe2d7d",
+          "size_bytes": 839
+        },
+        {
+          "location": "external_temporary",
+          "path": "/private/tmp/amapsim-par3-allocations-comparison.json",
+          "sha256": "0e6f2f473fd9cf178544fc48509ef6c36011ca5ddf0c169f7fec18aa2857c8c4",
+          "size_bytes": 561
+        }
+      ],
+      "deepcopy_allocated_bytes": [
+        1152,
+        2732896
+      ],
+      "eval_ids": [
+        "94fadbee",
+        "36474380"
+      ],
+      "exitcode": null,
+      "julia_version": "1.13.1",
+      "measurement_repeats": 5,
+      "overlay_allocated_bytes": [
+        592,
+        592
+      ],
+      "process_note": "direct Kaimon evaluations, not standalone child processes",
+      "scope": "warmed local one-site staging/update/commit allocations, not whole-simulation timings or real-time readiness",
+      "site_counts": [
+        4,
+        10000
+      ],
+      "status": "measured",
+      "summary": "minimum of five warmed allocations per size; live dictionaries prepared outside the measured operation",
+      "termsignal": null
+    },
+    "ledger_equivalence": {
+      "all_equal": true,
+      "all_trajectories_qualified": true,
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/ledger-equivalence.toml",
+          "sha256": "3a7209916f090631ca87e07e1cdf68017e52ecf1ca4f9b3f0f9c2a572ebeeae6",
+          "size_bytes": 34440
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/compare_ledger_staging.jl",
+          "sha256": "a6dc5eab5360f3d33776976d9dd862fd4f7ca9d6ccf4fa73166912dff5db219c",
+          "size_bytes": 17444
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "ledger-equivalence-driver.jl",
+          "sha256": "a6dc5eab5360f3d33776976d9dd862fd4f7ca9d6ccf4fa73166912dff5db219c",
+          "size_bytes": 17444
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "equivalence.log",
+          "sha256": "9ae8de87aa403aa913118a0291809991ed9dcf858958d48d2a19467911adf87f",
+          "size_bytes": 2955
+        }
+      ],
+      "captures": 24,
+      "constructor_restored": true,
+      "observed_components_per_trajectory": 8,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "processes-final.json",
+          "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+          "size_bytes": 808
+        },
+        "termsignal": 0
+      },
+      "scope": "same Julia code with deepcopy versus local overlay; exact whole-event observations, not an independent C++ oracle or a speed measurement",
+      "source_check": {
+        "all_recorded_sources_match_current": true,
+        "mismatches": [],
+        "recorded_file_count": 14
+      },
+      "status": "passed",
+      "trajectories": 12
+    },
+    "mixed_after": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/mixed-julia-after.toml",
+          "sha256": "54ca78463001b82e9064cf9ef5c16cd0c717f7a8e459ee8e74ad1981b5913344",
+          "size_bytes": 23247
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "observation-after.log",
+          "sha256": "afd47f0830fac3f8fc894a857fe2af3112dd7e52b9a52b5f3a55bf76ab5c173b",
+          "size_bytes": 29
+        },
+        {
+          "location": "repository",
+          "path": "dev/capture_observation_contract.jl",
+          "sha256": "72fd188bde104b6b7e210395feaaafbcfe113d45287010e62ba956cfa9b073f6",
+          "size_bytes": 2288
+        }
+      ],
+      "completion_marker": "PAR3_OBSERVATION_CONTRACT_OK",
+      "driver_sha256_matches_receipt": true,
+      "growth_unit_test_budgets_unchanged": true,
+      "native_realized_internode_counts_unchanged": true,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "processes-final.json",
+          "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+          "size_bytes": 808
+        },
+        "termsignal": 0
+      },
+      "rows": 4,
+      "scope": "same authored mixed matrix after output-contract correction; native growth unchanged, legacy observation changes intentionally",
+      "source_check": {
+        "all_recorded_sources_match_current": true,
+        "mismatches": [],
+        "recorded_file_count": 31
+      },
+      "status": "completed_diagnostic"
+    },
+    "mixed_before": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/mixed-julia-before.toml",
+          "sha256": "7fbf74fb906a63587824e0f8cc695ccdf4a1404c1f9f7e91dbd7ce122982edec",
+          "size_bytes": 5249
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "mixed-julia.log",
+          "sha256": "1adad1ffbddd7ae77dbf1929d1226b465cc5ed265ead92cd2af1250df60f413b",
+          "size_bytes": 14
+        },
+        {
+          "location": "external_temporary",
+          "path": "/private/tmp/amapsim-par3-mixed.jl",
+          "sha256": "10d700bfc309cbef3951eec64c2b15c70923d017cc4335947e88477cb32574b7",
+          "size_bytes": 1268
+        }
+      ],
+      "completion_marker": "PAR3_MIXED_OK",
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "processes-final.json",
+          "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
+          "size_bytes": 808
+        },
+        "termsignal": 0
+      },
+      "rows": 4,
+      "scope": "authored mixed-preformation matrix before output-contract correction; observations are not a parity oracle",
+      "status": "completed_diagnostic"
+    },
+    "unsimplified_controls": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/unsimplified-provenance.json",
+          "sha256": "80f9914374d136dc51c51660cd02bc317582a8b3672f7f2d84eb6a1d02db0d6a",
+          "size_bytes": 9701
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/unsimplified-rauh-topology-sharing.json",
+          "sha256": "c904688245d0c2fe78481e84c1f023d5f731be0bb0b2b661f86e2e4c4fbce292",
+          "size_bytes": 2937
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/unsimplified-merisier-topology-sharing.json",
+          "sha256": "3bc0e810454fb5b0b6d9a9c4d5ec16eb200430ff7aec0765bec06d5e3bd3578a",
+          "size_bytes": 3396
+        }
+      ],
+      "captures": 4,
+      "distinct_seeds_per_profile": 1,
+      "geometry_simplification": 0,
+      "holdout_generated": false,
+      "note": "technical repeats and joint flag intervention; no distribution equivalence",
+      "status": "provenance_validated_structural_comparisons_nonexact",
+      "topology_simplification": 0
+    }
+  }
+}

@@ -37,6 +37,17 @@ acceptance. Earlier whole-plant comparisons below precede these observation
 corrections and must be read as historical evidence. Current receipts are kept
 in the repository under `dev/evidence/par3-2026-10-19/`.
 
+Four additional authenticated captures explicitly disable topology and geometry
+simplification (`-S0 -s0`). Rauh's 5,932 `inflo` branches then have 5,932 distinct
+OPF topology IDs, versus five shared IDs for 6,615 terminal axes by default.
+Its Julia-minus-reference B/U/Z/E residual changes from -606 to +77. The
+terminal preformation is stochastic, correcting its earlier description as
+deterministic. Merisier also changes under this invocation and retains
+structural residuals. Both flags change jointly, so their separate effects
+remain unisolated. Future ensembles must declare the reference mode before
+execution; these single-seed controls establish neither distribution nor
+geometry acceptance.
+
 ## Evidence layers
 
 The native-organ Phase A snapshot was captured with content hashes for 1,493
@@ -211,12 +222,13 @@ nature-2 axes and their descendants are absent from the historical `B/U/Z/E`
 hierarchy and are represented as organ features on their bearer internodes.
 Newly created axes without a developed test position are absent too because the
 writer traverses a borne axis only after its geometry has at least one element.
-The legacy `E` scale represents those lowest-level numerical test positions,
-including positions whose internodes were unrealized. Schema v0.3 derives this
-metric from `DevelopmentSiteCount` on retained zones rather than public
-placeholder nodes. The Julia manifest retains both its full native counts and
-separate `legacy_mtg_*` counts, and the comparator selects the latter when
-available.
+That historical comparison treated legacy `E` as numerical test positions,
+including unrealized tests, and derived it from `DevelopmentSiteCount` on
+retained zones. The PAR-3 controls above invalidate that interpretation:
+archived `E` rows observe realized organs. Current manifests retain native
+developmental counters separately and declare the corrected `legacy_mtg_*`
+observation contract. The historical numbers below are preserved as evidence
+of the earlier comparison, not current acceptance.
 
 The next event-level split localizes the large residual gap. On the primary
 axis, the realized Julia and legacy profiles agree exactly: Rauh has 14 growth
@@ -240,8 +252,9 @@ orders 3 and 4 toward orders 1 and 2:
 | 3 | 3,756 / 3,756 | 19,596 / 19,596 | 415 / 213 | 21,451 / 9,908 |
 | 4 | 4,800 / 4,800 | 4,800 / 4,800 | 52 / 22 | 948 / 294 |
 
-The Rauh result remains structural parity at one selected horizon, not exact
-event, RNG, geometry, or mesh parity. For Merisier, 30 of the 49 metrics differ
+The historical Rauh result was described as structural parity at one selected
+horizon. PAR-3 supersedes that claim because its test-position observable and
+axis-state interpretation were not established. For Merisier, 30 of the 49 metrics differ
 at seed 1, including the active/ended split inside the higher orders. Because
 AMAPSim.jl intentionally uses its documented Julia random stream rather than
 the historical generator, the next scientific gate is an agreed ensemble

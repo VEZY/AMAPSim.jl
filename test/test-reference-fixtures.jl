@@ -651,10 +651,25 @@ end
     @test all(row -> row.traumatic_branch_count == 0, events)
 end
 
-@testitem "Synthetic traumatic fixture branches in a fatal parent event" setup=[ReferenceFixtureSupport] begin
+@testitem "Historical traumatic input branches with corrected source timing" setup=[ReferenceFixtureSupport] begin
     using AMAPSim.Modeling
-    result = ReferenceFixtureSupport.assert_exact_fixture(
-        "synthetic_traumatic_stage1",
+    using TOML
+    # Preserve the original synthetic expectation bytes as historical
+    # diagnostics. Their BirthTime=0 claim predates independent C++ capture;
+    # endGu()/previousInstant establishes BirthTime=1 for this input instead.
+    # The independent cpp_mechanisms fixtures exercise the source contract.
+    fixture_path = ReferenceFixtureSupport.resolve_within(
+        ReferenceFixtureSupport.FIXTURE_ROOT,
+        joinpath("reference", "synthetic_traumatic_stage1", "fixture.toml"),
+    )
+    fixture = TOML.parsefile(fixture_path)
+    case_root = dirname(fixture_path)
+    parameter_path = ReferenceFixtureSupport.resolve_within(case_root, fixture["parameter_file"])
+    expected_path = ReferenceFixtureSupport.resolve_within(case_root, fixture["expected_file"])
+    @test ReferenceFixtureSupport.file_sha256(parameter_path) == fixture["parameter_sha256"]
+    @test ReferenceFixtureSupport.file_sha256(expected_path) == fixture["expected_sha256"]
+    result = generate_plant(
+        parameter_path; stage=fixture["stage"], seed=fixture["seed"],
     )
     event = only(event_table(result.model))
     summary = only(summary_table(result))

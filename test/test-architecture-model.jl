@@ -4234,7 +4234,7 @@ end
     end
 end
 
-@testitem "Traumatic Markov branches use the previous event time" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Traumatic Markov branches use the theoretical growth-unit end" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
     using MultiScaleTreeGraph
     using PlantSimEngine
@@ -4286,7 +4286,7 @@ end
     @test branch_axis[:InitialPhysiologicalAge] == 4.0
     @test get(node_attributes(branch_axis), :PhysiologicalAge, nothing) === nothing
     @test branch_axis[:ReiterationOrder] == 0
-    @test branch_axis[:BirthTime] == 0.0
+    @test branch_axis[:BirthTime] == 1.0
     @test branch_axis[:BearerAxisInternodeIndex] == 1
     bearer_phytomer = parent(branch_axis)
     @test symbol(bearer_phytomer) == :Phytomer
@@ -4301,13 +4301,13 @@ end
     @test branch_axis[:BearerInternodeID] == node_id(bearer_internode)
     child_bud = only(node for node in nodes if
         symbol(node) == :Bud && node_id(node) != Int(parent_bud_id))
-    @test child_bud[:BirthTime] == 0.0
+    @test child_bud[:BirthTime] == 1.0
     child_event = only(filter(
         event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
     ))
     @test child_event.bud_id == UInt64(node_id(child_bud))
-    @test child_event.time == 1.0
+    @test child_event.time == 2.0
     @test child_event.legacy_priority == 21
 end
 
@@ -4355,7 +4355,7 @@ end
         symbol(node) == :Axis || return false
         get(node_attributes(node), :BranchingType, nothing) == "traumatic"
     end)
-    @test branch_axis[:BirthTime] == 0.0
+    @test branch_axis[:BirthTime] == 1.0
     @test branch_axis[:InitialPhysiologicalAge] == 4.0
     @test get(node_attributes(branch_axis), :PhysiologicalAge, nothing) === nothing
     @test branch_axis[:ReiterationOrder] == 0
@@ -4374,7 +4374,7 @@ end
         event -> event.process == :initial_dormancy,
         collect(values(plant.status.event_queue.events)),
     ))
-    @test child_event.time == 1.0
+    @test child_event.time == 2.0
     @test child_event.legacy_priority == 21
 end
 

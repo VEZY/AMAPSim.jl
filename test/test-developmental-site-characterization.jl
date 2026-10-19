@@ -271,7 +271,7 @@ end
             mechanism=:traumatic,
             branching_type="traumatic",
             expected_count=1,
-            birth=:previous_event,
+            birth=:theoretical_growth_unit_end,
         ),
     )
 
@@ -324,8 +324,10 @@ end
             @test all(axis -> axis[:BirthTime] == event.time, branches.axes)
         else
             @test event.bud_died === true
-            @test all(axis -> axis[:BirthTime] < event.time, branches.axes)
-            @test all(axis -> axis[:BirthTime] == 0.0, branches.axes)
+            # This one-test GU ends at the lethal event. The historical
+            # source anchors traumatic children at its theoretical end.
+            @test all(axis -> axis[:BirthTime] == event.time, branches.axes)
+            @test all(axis -> axis[:BirthTime] == 1.0, branches.axes)
         end
     end
 

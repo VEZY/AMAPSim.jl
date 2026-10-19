@@ -830,7 +830,10 @@ function _prepare_cycle!(state, rng, parameters)
         state.vigor.reference_age,
         state.cycle_index,
         state.growth_unit_test_count;
-        completed_test_count=state.test_index_within_growth_unit,
+        # CycleAMAP::init subtracts the zero-based last test index from the
+        # GU budget. Adapt that legacy convention here; initialize_cycle's
+        # public completed_test_count keyword retains its count semantics.
+        completed_test_count=max(0, state.test_index_within_growth_unit - 1),
     )
     cycle_sympody = sample_sympodial_transition(
         rng,
@@ -1435,6 +1438,7 @@ function _plan_apical_test!(
     status,
     parent_axis,
     environment,
+    growth_unit_first_dispatch_time,
 )
     reference_age = state.vigor.reference_age
     starts_cycle = isnothing(state.cycle)
@@ -1568,12 +1572,12 @@ function _plan_apical_test!(
     bud_died = !survived
 
     theoretical_growth_unit_test_count = state.test_index_within_growth_unit
-    remaining_growth_unit_tests = max(
-        state.growth_unit_test_count - theoretical_growth_unit_test_count,
-        0,
-    )
+    # limitGuTime() fixes the GU clock at its first dispatch. Cycle-tail
+    # tests consume counters without advancing time, including tails completed
+    # in earlier cycles, so their count cannot reconstruct the scheduled end.
     theoretical_growth_unit_end_time =
-        event_time + remaining_growth_unit_tests * state.time_per_test
+        growth_unit_first_dispatch_time - state.time_per_test +
+        state.growth_unit_test_count * state.time_per_test
     isfinite(theoretical_growth_unit_end_time) || throw(ArgumentError(
         "theoretical growth-unit end time must be finite",
     ))
@@ -4634,7 +4638,6 @@ function _materialize_lateral_branching_event!(
     parent_reiteration_order,
     axis_initial_reference_age,
     lateral_branching_enabled,
-    previous_event_time,
 )
     parameters = status.amapsim_parameters
     lateral_count = length(parameters.lateral_productions)
@@ -4755,7 +4758,10 @@ function _materialize_lateral_branching_event!(
             parent_axis,
             plan,
             parent_order,
-            previous_event_time,
+            # Historical endGu() stores the theoretical GU end in
+            # previousInstant before the traumatic scan runs. This may be
+            # later than the lethal event when mortality ends a GU early.
+            plan.theoretical_growth_unit_end_time,
             status,
             environment,
             branching_site_states;
@@ -5052,7 +5058,22 @@ function _process_apical_growth_event!(
         return nothing
     end
     bud_node[:State] == "dormant" && (bud_node[:State] = "active")
-    previous_event_time = event.time - candidate_state.time_per_test
+    growth_unit_first_dispatch_time = if iszero(candidate_state.growth_unit_node_id)
+        event.time
+    else
+        active_growth_unit = _registered_node(context, candidate_state.growth_unit_node_id)
+        isnothing(active_growth_unit) && throw(ArgumentError(
+            "active growth unit is absent from the MTG",
+        ))
+        first_dispatch = get(
+            MultiScaleTreeGraph.node_attributes(active_growth_unit),
+            :BirthTime,
+            nothing,
+        )
+        first_dispatch isa Real && isfinite(first_dispatch) && first_dispatch <= event.time ||
+            throw(ArgumentError("active growth unit requires a valid first-dispatch BirthTime"))
+        first_dispatch
+    end
     plan = _plan_apical_test!(
         candidate_state,
         candidate_rng,
@@ -5065,6 +5086,7 @@ function _process_apical_growth_event!(
         status,
         parent_axis,
         environment,
+        growth_unit_first_dispatch_time,
     )
     site_batch = _development_site_batch(candidate_state, plan)
     nodes = _materialize_apical_test!(
@@ -5100,7 +5122,6 @@ function _process_apical_growth_event!(
         reiteration_context.parent_order,
         reiteration_context.initial_reference_age,
         lateral_branching_enabled,
-        previous_event_time,
     )
     floating_cleanup = lateral_branching.floating_cleanup
     immediate_branches = lateral_branching.immediate_branches
@@ -5185,6 +5206,8 @@ function _process_apical_growth_event!(
             test_site_id=nothing,
             growth_unit_test_index=isnothing(main_site) ?
                                    nothing : main_site.growth_unit_test_index,
+            completed_growth_unit_test_count=plan.theoretical_growth_unit_test_count,
+            axis_test_count=candidate_state.test_count_on_axis,
             realized=plan.realized,
             growth_unit_ended=plan.growth_unit_ended,
             axis_ended=plan.axis_ended,
@@ -5250,11 +5273,13 @@ function _process_apical_growth_event!(
 end
 
 function _coordinated_event_key(event::BudEvent, plant_id::Int)
+    time, priority, process_rank, sequence = _event_queue_priority(event)
     return (
-        event.time,
-        event.legacy_priority,
+        time,
+        priority,
         plant_id,
-        event.sequence,
+        process_rank,
+        sequence,
     )
 end
 
@@ -5329,7 +5354,11 @@ function PlantSimEngine.run!(
             context,
             environment,
         )
-        popped = pop_event!(selected_plant.status.event_queue)
+        # Processing can enqueue an earlier-ranked action at this same time
+        # (notably zero-lag pruning). Consume the action actually executed,
+        # retaining the current event until processing succeeds.
+        cancel_event!(selected_plant.status.event_queue, selected_event.id)
+        popped = selected_event
         selected_plant.status.processed_events += 1
         selected_plant.status.last_event_id = popped.id.value
         status.coordinated_events += 1
@@ -5384,8 +5413,8 @@ function PlantSimEngine.run!(
         isnothing(event) && break
         event.time <= target_time || break
         _process_architecture_event!(model, event, status, context, environment)
-        popped = pop_event!(queue)
-        last_event_id = popped.id.value
+        cancel_event!(queue, event.id)
+        last_event_id = event.id.value
         processed += 1
     end
 
@@ -5536,7 +5565,7 @@ function _initial_model_status(
         ))
         _validate_development_increment(increment)
         data[:development_increment] = convert(T, increment)
-        data[:event_queue] = BudEventQueue{T}()
+        data[:event_queue] = BudEventQueue{T}(ordering=:legacy)
         data[:development_time] = zero(T)
         data[:processed_events] = 0
         data[:last_event_id] = UInt64(0)

@@ -1885,7 +1885,16 @@ end
         expected.insertion_angle,
         expected.phyllotaxy,
     ) atol=1.0e-12
-    @test plagiotropic_direction ≈ randomized_frame[:, 1] atol=1.0e-12
+    # Source INSER6 applies the ordinary insertion rotations to its own
+    # bearer, then levels the secondary axis without changing the direction.
+    # Separate mode-1 and mode-6 trees need not share a primary-axis frame.
+    ci, si = cos(expected.insertion_angle), sin(expected.insertion_angle)
+    cp, sp = cos(expected.phyllotaxy), sin(expected.phyllotaxy)
+    expected_plagiotropic_direction =
+        ci * expected_plagiotropic_bearer[:, 1] -
+        si * cp * expected_plagiotropic_bearer[:, 2] -
+        si * sp * expected_plagiotropic_bearer[:, 3]
+    @test plagiotropic_direction ≈ expected_plagiotropic_direction atol=1.0e-12
     @test plagiotropic_secondary ≈ expected_secondary atol=1.0e-12
 
     build_geometry!(plagiotropic_topology)

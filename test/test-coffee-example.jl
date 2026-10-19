@@ -420,7 +420,17 @@ end
     pending_axes = count(isempty ∘ _coffee_axis_direct_leaf_products, direct_axes)
     @test length(raw_products) == length(direct_leaves) == 14
     @test pending_axes == 6
-    @test node_id.(raw_products) == node_id.(direct_leaves)
+    # Raw products follow axis-ID order; the Leaf helper promises product-ID
+    # order. Legacy sibling dispatch reverses product allocation within pairs,
+    # so compare exact product identities on each bearer axis instead.
+    raw_products_by_axis = Dict(
+        node_id(axis) => node_id.(_axis_internodes(axis)) for axis in raw_axes
+    )
+    direct_products_by_axis = Dict(
+        node_id(axis) => node_id.(_coffee_axis_direct_leaf_products(axis)) for axis in direct_axes
+    )
+    @test raw_products_by_axis == direct_products_by_axis
+    @test issorted(node_id.(direct_leaves))
     @test all(isempty ∘ _axis_internodes, direct_axes)
 
     direct_axis_by_id = Dict(node_id(axis) => axis for axis in direct_axes)

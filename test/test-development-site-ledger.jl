@@ -382,7 +382,9 @@ end
         current
     end
 
-    result = generate_plant(parameters; stage=1, seed=1)
+    # Tail fills keep GU2's first dispatch at 1.5 and GU3's at 2.5;
+    # integer horizon 2 therefore includes exactly two main/tail pairs.
+    result = generate_plant(parameters; stage=2, seed=1)
     plant = only(model_objects(result.model; scale=:Plant))
     records = plant.status.development_sites
     @test getfield.(records, :outcome) == [

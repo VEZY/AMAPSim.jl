@@ -194,7 +194,9 @@ end
             2.0,
         ),
     )
-    cycle_tail = generate_plant(cycle_tail_parameters; stage=1, seed=711)
+    # Tail fills keep GU2's first dispatch at 1.5 and GU3's at 2.5;
+    # integer horizon 2 therefore includes exactly two main/tail pairs.
+    cycle_tail = generate_plant(cycle_tail_parameters; stage=2, seed=711)
     tail_events = AMAPSim.event_table(cycle_tail.model)
     site_records =
         DevelopmentalSiteCharacterization.plant_status(cycle_tail).development_sites

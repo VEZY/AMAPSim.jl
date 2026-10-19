@@ -220,7 +220,7 @@ end
         return candidate
     end
 
-    function assert_exact_fixture(case_name)
+    function assert_exact_fixture(case_name; historical_export_scope::Bool=false)
         manifest_path = resolve_within(
             FIXTURE_ROOT,
             joinpath("reference", case_name, "fixture.toml"),
@@ -260,7 +260,43 @@ end
             field => getproperty(summary, Symbol(field)) for
             field in keys(expected["summary"])
         )
-        @test actual_summary == expected["summary"]
+        expected_summary = copy(expected["summary"])
+        if historical_export_scope
+            case_name in (
+                "synthetic_failed_test_stage1",
+                "synthetic_cycle_delayed_stage1",
+            ) || throw(ArgumentError("no historical export-scope diagnostic for $case_name"))
+            # Preserve the frozen bytes and all native/event/topology claims.
+            # Only the explicitly identified observation fields differ.
+            if case_name == "synthetic_failed_test_stage1"
+                # A failed test supplies no realized E or own container.
+                for field in (
+                    "legacy_mtg_axis_count",
+                    "legacy_mtg_developed_growth_unit_count",
+                    "legacy_mtg_developed_zone_count",
+                    "legacy_mtg_element_count",
+                )
+                    @test expected_summary[field] == 1
+                    expected_summary[field] = 0
+                end
+            else
+                # The frozen topology has realized internodes only in Zones
+                # 12 and 22. Zone 21 is the empty second-cycle preformed zone.
+                by_id = Dict(row["node_id"] => row for row in expected["topology"])
+                realized_zone_ids = Set(
+                    by_id[by_id[event["internode_id"]]["parent_id"]]["parent_id"]
+                    for event in expected["events"] if event["realized"]
+                )
+                @test realized_zone_ids == Set([12, 22])
+                @test all(id -> by_id[id]["symbol"] == "Zone", realized_zone_ids)
+                @test by_id[21]["symbol"] == "Zone"
+                @test !any(row -> row["parent_id"] == 21, expected["topology"])
+                @test expected_summary["legacy_mtg_developed_zone_count"] == 3
+                expected_summary["legacy_mtg_developed_zone_count"] =
+                    length(realized_zone_ids)
+            end
+        end
+        @test actual_summary == expected_summary
         @test summary.total_internode_length ≈
               expected["measurements"]["total_internode_length"] atol =
                   expected["measurements"]["absolute_tolerance"] rtol = 0.0
@@ -641,6 +677,7 @@ end
     using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_cycle_delayed_stage1",
+        historical_export_scope=true,
     )
     events = event_table(result.model)
     @test getproperty.(events, :cycle_ended) == [false, true, true]
@@ -733,6 +770,7 @@ end
     using AMAPSim.Modeling
     result = ReferenceFixtureSupport.assert_exact_fixture(
         "synthetic_failed_test_stage1",
+        historical_export_scope=true,
     )
     event = only(event_table(result.model))
     summary = only(summary_table(result))

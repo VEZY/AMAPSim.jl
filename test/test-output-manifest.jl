@@ -352,6 +352,11 @@ end
     ]
     @test sum(row["axis_count"] for row in bearer_ranks) ==
           plant["summary"]["legacy_mtg_axis_count"] - 1
+    observation_contract = plant["legacy_mtg_observation_contract"]
+    @test observation_contract["element_count"] == "own_realized_developed_internodes"
+    @test observation_contract["growth_unit_zone_counts"] ==
+          "candidate_containers_before_global_writer_level_compression"
+    @test observation_contract["bearer_rank"] == "realized_axis_internode_ordinal"
 
 
     build_geometry!(topology; parameters)
@@ -368,10 +373,9 @@ end
     @test getindex.(axes[2:3], "bearer_child_index") == [1, 2]
     @test all(axis -> !haskey(axis, "axis_id"), axes)
 
-    # A failed developmental test before a realized bearer separates the
-    # historical E position from the contiguous botanical internode rank.
-    # Legacy correspondence must follow the former without changing the
-    # canonical bearer attributes used by geometry and lifecycle code.
+    # A failed test before this bearer changes the test rank, but not its
+    # realized E ordinal. Preserve the separately declared geometry convention
+    # used by the frozen source-oracle comparisons.
     lateral_axes = filter(traverse(topology.axis, identity)) do node
         symbol(node) == :Axis && parent(node) !== nothing &&
             symbol(parent(node)) == :Phytomer
@@ -402,11 +406,32 @@ end
     )["plants"])
     @test shifted["legacy_mtg_bearer_ranks"] == [
         Dict{String,Any}(
-            "bearer_axis_internode_index" => 2,
+            "bearer_axis_internode_index" => 1,
             "axis_count" => 2,
         ),
     ]
     shifted_axes = shifted["geometry"]["axis_internodes"]
+    @test shifted["geometry"]["axis_path_contract"] == "historical_test_rank_geometry_view"
     @test getindex.(shifted_axes, "axis_path") == [Int[], [2, 1], [2, 2]]
     @test getindex.(shifted_axes[2:3], "bearer_axis_internode_index") == [2, 2]
+
+    # A realized ordinal is valid only when the recorded bearer identifies
+    # that Phytomer's own Internode, with no contradictory product rank.
+    bearer_internode = only(filter(MultiScaleTreeGraph.children(bearer)) do node
+        symbol(node) == :Internode
+    end)
+    bearer_attributes = MultiScaleTreeGraph.node_attributes(bearer_internode)
+    original_rank = get(bearer_attributes, :AxisInternodeIndex, nothing)
+    bearer_internode[:AxisInternodeIndex] = 2
+    @test_throws ArgumentError run_manifest(model)
+    if isnothing(original_rank)
+        delete!(bearer_attributes, :AxisInternodeIndex)
+    else
+        bearer_internode[:AxisInternodeIndex] = original_rank
+    end
+    lateral_axis = first(lateral_axes)
+    original_bearer_id = lateral_axis[:BearerInternodeID]
+    lateral_axis[:BearerInternodeID] = -1
+    @test_throws ArgumentError run_manifest(model)
+    lateral_axis[:BearerInternodeID] = original_bearer_id
 end

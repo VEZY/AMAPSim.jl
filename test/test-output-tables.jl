@@ -132,7 +132,7 @@ end
     @test visible.phytomer_count == 1
     @test visible.developed_phytomer_count == 1
     @test visible.test_site_count == 0
-    @test visible.legacy_mtg_element_count == 3
+    @test visible.legacy_mtg_element_count == 1
 
     test_only_topology = build_initial_topology()
     test_only_topology.growth_unit[:PhysiologicalAge] = 1.0
@@ -141,8 +141,8 @@ end
     @test test_only.developed_internode_count == 0
     @test test_only.phytomer_count == 1
     @test test_only.developed_phytomer_count == 1
-    @test test_only.legacy_mtg_axis_count == 1
-    @test test_only.legacy_mtg_element_count == 1
+    @test test_only.legacy_mtg_axis_count == 0
+    @test test_only.legacy_mtg_element_count == 0
 
     failed_only_topology = build_initial_topology(runtime_scaffold=true)
     failed_only_topology.growth_unit[:PhysiologicalAge] = 1.0
@@ -158,8 +158,8 @@ end
     @test failed_only.phytomer_count == 0
     @test failed_only.test_site_count == 0
     @test failed_only.total_internode_length == 0.0
-    @test failed_only.legacy_mtg_axis_count == 1
-    @test failed_only.legacy_mtg_element_count == 2
+    @test failed_only.legacy_mtg_axis_count == 0
+    @test failed_only.legacy_mtg_element_count == 0
 
     second_topology.axis[:Nature] = 2
     second_topology.growth_unit[:PhysiologicalAge] = 1.0
@@ -182,6 +182,38 @@ end
 
     second_topology.internode[:Length] = NaN
     @test_throws ArgumentError summary_table(second_topology)
+end
+
+@testitem "Legacy MTG candidates exclude empty own growth units and zones" begin
+    using AMAPSim.Modeling
+
+    topology = build_initial_topology()
+    topology.growth_unit[:PhysiologicalAge] = 1
+    topology.zone[:DevelopmentSiteCount] = 5
+    scales = AMAPSim.AMAPSIM_MTG_SCALES
+    AMAPSim._amapsim_node(
+        topology.growth_cycle, :+, :Zone, 2, scales.zone;
+        attributes=(DevelopmentSiteCount=7,),
+    )
+    empty_gu = AMAPSim._amapsim_node(
+        topology.annual_shoot, :+, :GrowthUnit, 2, scales.growth_unit;
+        attributes=(PhysiologicalAge=2, DevelopmentSiteCount=9,),
+    )
+    empty_cycle = AMAPSim._amapsim_node(
+        empty_gu, :/, :GrowthCycle, 1, scales.growth_cycle;
+        attributes=(DevelopmentSiteCount=9,),
+    )
+    AMAPSim._amapsim_node(
+        empty_cycle, :/, :Zone, 1, scales.zone;
+        attributes=(DevelopmentSiteCount=9,),
+    )
+    summary = only(summary_table(topology))
+    @test summary.developed_growth_unit_count == 2
+    @test summary.developed_zone_count == 3
+    @test summary.legacy_mtg_axis_count == 1
+    @test summary.legacy_mtg_developed_growth_unit_count == 1
+    @test summary.legacy_mtg_developed_zone_count == 1
+    @test summary.legacy_mtg_element_count == 1
 end
 
 @testitem "Snapshot geometry inclusion is explicit" begin

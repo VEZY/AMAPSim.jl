@@ -4,6 +4,39 @@ AMAPSim separates ordinary package regression tests from historical executable
 evidence. This keeps `Pkg.test()` hermetic while preserving a reproducible path
 to compatibility claims.
 
+## PAR-3 observation contracts
+
+The PAR-3 controls distinguish realized organs from developmental tests before
+comparing whole-plant distributions. Archived exports from a forced cycle-tail
+case contain two `E` rows; the separate source oracle records two realized
+internodes and five tests on the same authored input. A second, prospectively
+declared mixed-preformation matrix exercises active axes. Julia's legacy
+summary now counts realized own Internodes and excludes empty own containers.
+Native developmental-site counters retain the attempted tests separately.
+
+The archived writer can suppress a globally unique decomposition level, so
+Julia's growth-unit and zone candidates are not guaranteed raw `U`/`Z` row
+counts. Local bearer-rank strata use realized internode ordinals. The optional
+geometry view retains its explicitly declared historical test-rank paths and
+empty-primary convention for the frozen source-oracle tests; archived path
+homology remains a separate gate.
+
+Normal termination and physiological mortality both produce raw `DEATH=1` in
+controlled archived exports. New comparisons use `raw_only`, retain those
+histograms and exclude semantic axis-state metrics. Likewise, an axis's initial
+physiological age is distinct from the first exported own growth-unit age;
+those strata are unavailable for comparison until matching observables exist.
+Completely empty or pruned archived exports can crash: failed captures remain
+explicit and are never converted into validated zero-organ plants.
+
+Two new captures each of Rauh and Merisier reproduce the historical canonical
+MTG hashes exactly. Their complete provenance chain is checked through inputs,
+resources, executable, runtime libraries, container, raw outputs and rebuilt
+summaries. These seed-1 diagnostics are neither a holdout nor distribution
+acceptance. Earlier whole-plant comparisons below precede these observation
+corrections and must be read as historical evidence. Current receipts are kept
+in the repository under `dev/evidence/par3-2026-10-19/`.
+
 ## Evidence layers
 
 The native-organ Phase A snapshot was captured with content hashes for 1,493

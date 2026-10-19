@@ -151,7 +151,9 @@ function _manifest_legacy_visible_axes(plant_node)
         node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit,
         nodes,
     )
-    scope = _legacy_mtg_scope(nodes, axes, growth_units)
+    # Keep the source-oracle geometry convention, including its empty primary
+    # axis. Archived MTG counts/strata use the realized-only scope separately.
+    scope = _legacy_mtg_scope(nodes, axes, growth_units; require_realized=false)
     return filter(axes) do axis
         node_id(axis) in scope.legacy_mtg_axis_ids
     end
@@ -374,6 +376,7 @@ function _manifest_geometry(
         "ranges" => ranges,
     )
     if include_lateral_geometry
+        geometry["axis_path_contract"] = "historical_test_rank_geometry_view"
         geometry["axis_internodes"] = _manifest_axis_internodes(
             plant_node,
             internode_rows,
@@ -404,6 +407,13 @@ function _manifest_plant(
         "last_event_id" => string(status.last_event_id),
         "event_trace_count" => length(status.event_trace),
         "summary" => _manifest_summary(plant_node),
+        "legacy_mtg_observation_contract" => Dict{String,Any}(
+            "element_count" => "own_realized_developed_internodes",
+            "axis_visibility" => "own_realized_internodes_excluding_nature_2_subtrees",
+            "growth_unit_zone_counts" => "candidate_containers_before_global_writer_level_compression",
+            "bearer_rank" => "realized_axis_internode_ordinal",
+            "physiological_age" => "axis_initial_age_not_archived_first_exported_growth_unit_age",
+        ),
         "legacy_mtg_branch_orders" =>
             _legacy_mtg_branch_order_summary(plant_node),
         "legacy_mtg_physiological_ages" => axis_strata.physiological_ages,
@@ -462,14 +472,17 @@ Build a deterministic, TOML-compatible provenance dictionary for an AMAPSim
 PlantSimEngine model. It records Julia and package versions, per-plant seeds,
 RNG and parameter identity, the ordered effective lateral-production names and
 declared botanical product symbols, the current internal development values,
-event counts, structural summaries, legacy-export-compatible counts by
+event counts, structural summaries, realized legacy-observation candidates by
 global branching order, complete legacy-visible axis counts by initialization
 physiological age, recorded branching type, and immediate bearer-axis
-historical test-position rank, and optional hashes of already-written outputs.
+realized internode rank, and optional hashes of already-written outputs.
 The unique order-0 axis is classified as `primary`; a lateral axis without
 branching metadata is retained as `unclassified`. Bearer rank is the one-based local
-test-position rank on each lateral axis's immediate bearer, not a geometric
-height or a whole-plant primary-axis rank.
+realized-internode ordinal on each lateral axis's immediate bearer, not a test
+counter, geometric height, or whole-plant primary-axis rank. Growth-unit and
+zone candidates precede the archived writer's global level compression; their
+counts are not guaranteed raw `U`/`Z` row counts. The manifest records this
+observation contract explicitly.
 Set `include_geometry=true` to additionally summarize complete native
 `Internode` and `Leaf` geometry rows, their shared tip-coordinate and
 top-width ranges, and developed primary-axis internodes in contiguous
@@ -479,8 +492,11 @@ scaffold internode has no such index and is excluded from that correspondence.
 Geometry must already have been reconstructed for every developed geometric
 organ in that case. Set
 `include_lateral_geometry=true` together with `include_geometry=true` to emit
-every legacy-MTG-visible axis. Each axis uses a recursive botanical path of
-`LegacyAxisTestIndex, bearer-child-rank` pairs from its bearer phytomeres and
+every axis in the historical geometry view. This view explicitly retains its
+`LegacyAxisTestIndex, bearer-child-rank` paths and empty primary-axis convention
+for source-oracle comparisons; it is separate from the realized-ordinal
+`legacy_mtg_bearer_ranks` stratum and does not establish archived-writer path
+equivalence. The manifest declares this geometry contract separately. Each axis
 contains its contiguous developed internode rows. This deliberately excludes
 process-local MTG node IDs from cross-implementation identity. Set
 `include_mesh_summary=true` together

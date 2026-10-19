@@ -1,0 +1,55 @@
+schema_version = 1
+amendment_id = "global-u-level-mask-authored-controls-v1"
+parent_protocol = "par3-contract.toml"
+frozen_before_execution = true
+purpose = "Discriminate global MTG U-level suppression from logical growth-unit absence using a deterministic heterogeneous two-axis tree."
+status = "frozen_before_capture"
+reference_engine = "archived-linux-amd64-gaspp"
+reference_source_revision = "unknown; source-built PAR-2 oracle is a separate engine"
+reference_binary_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+reference_image_id = "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+reference_runtime_sha256 = "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+producer_sha256 = "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758"
+wrapper_sha256 = "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2"
+base_input = "test/fixtures/cpp_mechanisms/synthetic_delayed_stage1/input.fpa"
+base_input_sha256 = "f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388"
+topology_simplification = 0
+geometry_simplification = 0
+simulation_repeats = 2
+stage = 3
+seed = 1
+output_modes = ["linetree", "opf", "mtg"]
+parameter_fitting_allowed = false
+threshold_changes_allowed = false
+holdout_generated = false
+cross_engine_seed_identity_required = false
+comparison_axis_state_contract = "raw_only"
+contrast = "Two authored FPA files differ solely in maximum GU count at initial physiological age2: 1 versus2. The primary initial physiological age1 remains capped at1GU."
+deterministic_design = "Nature0, maximum Nature0 branching order1, forced delayed type1 target absolute age2, one test and one realized preformed Internode per GU, axillary probability1 at age1 and0 at age2, no active stochastic alternative. Symbol1 references privately staged legal export resources."
+source_timing_prediction = "Primary event t=1; delayed child born at t=1; first dispatch t=2; variant second GU at t=3. Source scheduler includes horizon3 (break only above hotStop+1e-6); this is a prediction, not binary identity evidence."
+validity_gate = "Both repeats must yield a unique order0 primary with one own E and a unique order1 child attached at bearer E1. The child must have one own E in the control and two in the variant. Otherwise preserve and mark the discriminator invalid without editing input/horizon or interpreting U suppression. Compare own U counts and STEP only when directly observable; never infer missing OPF GU records or merely sort axis counts."
+observation_gate = "Inspect and retain raw MTG classes, rows, scales, attachments, bearer ranks and OPF structure; report whether U is globally absent for all-single-GU trees and present for BOTH primary and child when only child has2GU. Implementation changes are outside this bounded capture protocol."
+repeatability = "Retain two fresh captures per case. Permit only the documented MTG timestamp canonicalization; do not alter raw rows/values or OPF topology IDs."
+status_policy = "Retain raw gaspp exit status separately from harness validation and wrapper comparison status; historical gaspp may exit1 with complete exports."
+resources_policy = "Only authored FPA files and case TOML are public; unchanged companion DTA/header/SMB resources are private, origin-hashed, selected explicitly by bundle_files."
+scientific_boundary = "This small deterministic writer-contract control establishes neither whole-engine parity, geometry parity, stochastic distribution equivalence nor calibration/holdout success. The inspected local source is background and is not presumed to be the archived binary revision."
+
+[[cases]]
+case_name = "global_u_child_one_gu_stage3_seed1"
+definition = "cases/global_u_child_one_gu_stage3_seed1.toml"
+definition_sha256 = "318ceae0794de92ac68b30107dbaed44b6717205894ae1e68c80367edeb00925"
+fpa = "cases/authored/global-level-mask/child_one_gu.fpa"
+fpa_sha256 = "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943"
+bundle_sha256 = "729e5fcc23480645597eb2df6f701a69caf48c37e96586e9e2991095171ac27a"
+expected_child_growth_units = 1
+expected_own_realized_internodes = 2
+
+[[cases]]
+case_name = "global_u_child_two_gu_stage3_seed1"
+definition = "cases/global_u_child_two_gu_stage3_seed1.toml"
+definition_sha256 = "f84ce79423be73d2e6e7feec434704d3b92b2fbc641e76e225f29bce677942dd"
+fpa = "cases/authored/global-level-mask/child_two_gu.fpa"
+fpa_sha256 = "de9c9608cdf62c6881ddda622caa47478ba024d828f2b451eff491e0f1f9df11"
+bundle_sha256 = "1beb695b7ea73690731e3d16872de120a6a7351b7ce33a8fa2fa7c0ab9e460d5"
+expected_child_growth_units = 2
+expected_own_realized_internodes = 3

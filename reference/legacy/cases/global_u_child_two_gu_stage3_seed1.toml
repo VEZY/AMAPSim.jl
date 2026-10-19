@@ -1,0 +1,11 @@
+# Authored deterministic control; companion assets are staged privately, never redistributed here.
+case_name = "global_u_child_two_gu_stage3_seed1"
+source_bundle = "jeeb/trunk/samples/amapsim/authored_global_level_mask_two_gu"
+fpa = "child_two_gu.fpa"
+age = 3
+seed = 1
+topology_simplification = 0
+geometry_simplification = 0
+output_modes = ["linetree", "opf", "mtg"]
+output_prefix = "global_u_child_two_gu_reference"
+bundle_files = ["child_two_gu.fpa", "child_two_gu.dta", "child_two_gu.headeropf", "entn105.smb", "fleu101.smb", "feulit2.smb"]

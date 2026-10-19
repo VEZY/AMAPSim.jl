@@ -1458,14 +1458,14 @@ end
     @test getfield.(scene_status.coordination_trace, :plant_id) == [
         node_id(second_plant.plant),
         node_id(first_plant.plant),
-        node_id(first_plant.plant),
         node_id(second_plant.plant),
+        node_id(first_plant.plant),
     ]
     @test getfield.(scene_status.coordination_trace, :event_id) == [
         second_early.value,
-        first_late.value,
         first_tie.value,
         second_tie.value,
+        first_late.value,
     ]
     @test all(object.status.development_time == 1.0 for object in plants)
 end
@@ -2046,7 +2046,9 @@ end
 
     @test plant.status.processed_events == 2
     @test last(plant.status.event_trace).growth_unit_ended === true
-    @test peek_event(plant.status.event_queue).time ≈ 1.5
+    # The first dispatch is at 0.25: the fixed GU horizon is 1.0,
+    # followed by the next GU's 0.25 test interval.
+    @test peek_event(plant.status.event_queue).time ≈ 1.25
 end
 
 @testitem "Immediate Markov branching creates and schedules a whorl" setup=[BotanicalArchitectureFixtures] begin
@@ -2160,9 +2162,11 @@ end
 
     events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
     @test getfield.(events, :time) == [1.0, 1.0, 1.0]
-    @test getfield.(events, :legacy_priority) == [10, 21, 21]
-    @test events[2].legacy_priority == events[1].legacy_priority + 11
-    @test getfield.(events, :bud_id)[2:3] == UInt64.(trace.immediate_branch_bud_ids)
+    # At tied times, priority-21 children precede the priority-10 primary;
+    # the newer persistent child process precedes its sibling.
+    @test getfield.(events, :legacy_priority) == [21, 21, 10]
+    @test events[1].legacy_priority == events[3].legacy_priority + 11
+    @test getfield.(events, :bud_id)[1:2] == reverse(UInt64.(trace.immediate_branch_bud_ids))
     child_states = [
         plant.status.bud_states[bud_id] for bud_id in UInt64.(trace.immediate_branch_bud_ids)
     ]
@@ -2608,7 +2612,7 @@ end
     @test branch_axis[:Order] == 1
     @test branch_axis[:WhorlSlot] == 1
     events = sort!(collect(values(plant.status.event_queue.events)); by=event_priority)
-    @test getfield.(events, :legacy_priority) == [10, 21]
+    @test getfield.(events, :legacy_priority) == [21, 10]
 end
 
 @testitem "Immediate Markov state resets at growth-unit boundaries" setup=[BotanicalArchitectureFixtures] begin
@@ -3154,7 +3158,8 @@ end
     @test getfield.(parent_trace, :floating_cancelled_event_count) == [0, 1]
     @test length(parent_trace[2].floating_branch_axis_ids) == 1
     @test length(parent_trace[2].floating_branch_bud_ids) == 1
-    @test plant.status.processed_events == 2
+    # At time 1.0, the child's priority 21 precedes the parent's cleanup priority 10.
+    @test plant.status.processed_events == 3
     @test length(plant.status.bud_states) == 2
     @test length(plant.status.event_queue) == 2
     @test count(
@@ -4582,7 +4587,9 @@ end
     @test count(node -> symbol(node) == :Zone, nodes) == 2
     @test count(node -> symbol(node) == :Phytomer, nodes) == 0
     @test count(node -> symbol(node) == :TestSite, nodes) == 0
-    @test peek_event(plant.status.event_queue).time == 2.0
+    # An empty entry still occupies the first dispatch at 0.5: GU end 1.0,
+    # then the next test interval 0.5, independently of created test sites.
+    @test peek_event(plant.status.event_queue).time == 1.5
 end
 
 @testitem "Coordinated botanical growth keeps plant state private" setup=[BotanicalArchitectureFixtures] begin

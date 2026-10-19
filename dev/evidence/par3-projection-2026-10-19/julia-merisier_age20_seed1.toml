@@ -1,0 +1,1095 @@
+generator = "AMAPSim.jl"
+julia_version = "1.13.1"
+outputs = []
+schema_version = 1
+
+[packages]
+AMAPSim = "0.1.0"
+MultiScaleTreeGraph = "0.16.0"
+PlantGeom = "0.20.0"
+PlantSimEngine = "0.15.1"
+
+[[plants]]
+development_increment = 20.0
+development_time = 20.0
+event_trace_count = 226547
+last_event_id = "241643"
+plant_id = 2
+plant_index = 1
+processed_events = 226547
+random_seed = "1"
+rng_type = "Random.Xoshiro"
+
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 13
+    bearer_axis_internode_index = 1
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 2
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 3
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 4
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 18
+    bearer_axis_internode_index = 5
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 23
+    bearer_axis_internode_index = 6
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 17
+    bearer_axis_internode_index = 7
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 27
+    bearer_axis_internode_index = 8
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 15
+    bearer_axis_internode_index = 9
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 21
+    bearer_axis_internode_index = 10
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 23
+    bearer_axis_internode_index = 11
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 19
+    bearer_axis_internode_index = 12
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 16
+    bearer_axis_internode_index = 13
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 28
+    bearer_axis_internode_index = 14
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 13
+    bearer_axis_internode_index = 15
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 27
+    bearer_axis_internode_index = 16
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 17
+    bearer_axis_internode_index = 17
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 29
+    bearer_axis_internode_index = 18
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 19
+    bearer_axis_internode_index = 19
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 20
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 21
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 22
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 23
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 24
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 25
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 26
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 12
+    bearer_axis_internode_index = 27
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 15
+    bearer_axis_internode_index = 28
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 29
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 30
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 31
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 32
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 12
+    bearer_axis_internode_index = 33
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 34
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 35
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 14
+    bearer_axis_internode_index = 36
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 15
+    bearer_axis_internode_index = 37
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 10
+    bearer_axis_internode_index = 38
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 10
+    bearer_axis_internode_index = 39
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 40
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 12
+    bearer_axis_internode_index = 41
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 42
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 43
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 13
+    bearer_axis_internode_index = 44
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 45
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 46
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 47
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 48
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 49
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 50
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 51
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 15
+    bearer_axis_internode_index = 52
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 53
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 54
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 55
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 10
+    bearer_axis_internode_index = 56
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 57
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 58
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 59
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 60
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 61
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 62
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 63
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 64
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 65
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 66
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 68
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 69
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 70
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 71
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 10
+    bearer_axis_internode_index = 72
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 73
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 74
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 75
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 76
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 77
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 78
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 79
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 80
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 12
+    bearer_axis_internode_index = 81
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 82
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 83
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 84
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 85
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 86
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 87
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 88
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 89
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 90
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 91
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 92
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 93
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 10
+    bearer_axis_internode_index = 94
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 95
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 96
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 97
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 98
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 99
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 100
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 101
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 102
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 103
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 104
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 105
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 106
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 107
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 108
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 109
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 110
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 111
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 112
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 11
+    bearer_axis_internode_index = 113
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 114
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 115
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 116
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 117
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 118
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 119
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 120
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 121
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 9
+    bearer_axis_internode_index = 122
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 123
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 124
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 125
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 126
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 127
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 128
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 129
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 130
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 131
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 132
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 133
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 134
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 135
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 136
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 5
+    bearer_axis_internode_index = 137
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 138
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 139
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 140
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 141
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 142
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 8
+    bearer_axis_internode_index = 143
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 144
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 145
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 146
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 147
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 7
+    bearer_axis_internode_index = 148
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 149
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 150
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 151
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 152
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 153
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 154
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 155
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 156
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 157
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 12
+    bearer_axis_internode_index = 158
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 6
+    bearer_axis_internode_index = 159
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 160
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 161
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 162
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 163
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 165
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 166
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 167
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 168
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 169
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 171
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 172
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 173
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 174
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 175
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 177
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 178
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 179
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 180
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 181
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 182
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 183
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 184
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 186
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 187
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 4
+    bearer_axis_internode_index = 189
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 191
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 193
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 195
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 197
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 199
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 200
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 201
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 203
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 204
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 205
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 206
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 209
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 211
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 212
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 213
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 215
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 217
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 219
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 222
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 223
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 3
+    bearer_axis_internode_index = 225
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 2
+    bearer_axis_internode_index = 226
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 227
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 229
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 233
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 235
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 236
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 237
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 248
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 258
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 260
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 276
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 278
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 280
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 282
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 286
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 288
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 295
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 296
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 313
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 317
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 321
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 323
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 330
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 331
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 336
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 340
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 350
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 352
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 358
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 360
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 364
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 372
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 374
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 376
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 380
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 384
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 386
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 398
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 407
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 409
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 413
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 415
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 425
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 434
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 439
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 447
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 449
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 451
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 457
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 459
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 463
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 465
+    [[plants.legacy_mtg_bearer_ranks]]
+    axis_count = 1
+    bearer_axis_internode_index = 473
+
+    [[plants.legacy_mtg_branch_orders]]
+    active_axis_count = 1
+    axis_count = 1
+    branching_order = 0
+    dead_axis_count = 0
+    element_count = 505
+    ended_axis_count = 0
+    growth_unit_count = 20
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 40
+    [[plants.legacy_mtg_branch_orders]]
+    active_axis_count = 73
+    axis_count = 74
+    branching_order = 1
+    dead_axis_count = 0
+    element_count = 9014
+    ended_axis_count = 1
+    growth_unit_count = 441
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 843
+    [[plants.legacy_mtg_branch_orders]]
+    active_axis_count = 888
+    axis_count = 904
+    branching_order = 2
+    dead_axis_count = 0
+    element_count = 40587
+    ended_axis_count = 16
+    growth_unit_count = 3670
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 4827
+    [[plants.legacy_mtg_branch_orders]]
+    active_axis_count = 282
+    axis_count = 322
+    branching_order = 3
+    dead_axis_count = 0
+    element_count = 12975
+    ended_axis_count = 40
+    growth_unit_count = 864
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 1532
+    [[plants.legacy_mtg_branch_orders]]
+    active_axis_count = 23
+    axis_count = 37
+    branching_order = 4
+    dead_axis_count = 0
+    element_count = 405
+    ended_axis_count = 14
+    growth_unit_count = 37
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 60
+
+    [[plants.legacy_mtg_branch_types]]
+    axis_count = 1266
+    branch_type = "delayed_type_1"
+    [[plants.legacy_mtg_branch_types]]
+    axis_count = 71
+    branch_type = "immediate"
+    [[plants.legacy_mtg_branch_types]]
+    axis_count = 1
+    branch_type = "primary"
+
+    [[plants.legacy_mtg_export_branch_orders]]
+    active_axis_count = 1
+    axis_count = 1
+    branching_order = 0
+    dead_axis_count = 0
+    element_count = 505
+    ended_axis_count = 0
+    growth_cycle_count = 0
+    growth_unit_count = 20
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 40
+    [[plants.legacy_mtg_export_branch_orders]]
+    active_axis_count = 73
+    axis_count = 74
+    branching_order = 1
+    dead_axis_count = 0
+    element_count = 9014
+    ended_axis_count = 1
+    growth_cycle_count = 0
+    growth_unit_count = 441
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 843
+    [[plants.legacy_mtg_export_branch_orders]]
+    active_axis_count = 888
+    axis_count = 904
+    branching_order = 2
+    dead_axis_count = 0
+    element_count = 40587
+    ended_axis_count = 16
+    growth_cycle_count = 0
+    growth_unit_count = 3670
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 4827
+    [[plants.legacy_mtg_export_branch_orders]]
+    active_axis_count = 282
+    axis_count = 322
+    branching_order = 3
+    dead_axis_count = 0
+    element_count = 12975
+    ended_axis_count = 40
+    growth_cycle_count = 0
+    growth_unit_count = 864
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 1532
+    [[plants.legacy_mtg_export_branch_orders]]
+    active_axis_count = 23
+    axis_count = 37
+    branching_order = 4
+    dead_axis_count = 0
+    element_count = 405
+    ended_axis_count = 14
+    growth_cycle_count = 0
+    growth_unit_count = 37
+    other_axis_state_count = 0
+    pruned_axis_count = 0
+    zone_count = 60
+
+    [plants.legacy_mtg_export_levels.growth_cycle]
+    exported = false
+    maximum_children = 1
+    symbol = "C"
+
+    [plants.legacy_mtg_export_levels.growth_unit]
+    exported = true
+    maximum_children = 20
+    symbol = "U"
+
+    [plants.legacy_mtg_export_levels.zone]
+    exported = true
+    maximum_children = 2
+    symbol = "Z"
+
+    [plants.legacy_mtg_observation_contract]
+    axis_visibility = "own_realized_internodes_excluding_nature_2_subtrees"
+    bearer_rank = "realized_axis_internode_ordinal"
+    element_count = "own_realized_developed_internodes"
+    export_level_projection = "global_max_children_before_visibility_filter"
+    export_projection_scope = "unsimplified_topology"
+    growth_unit_zone_counts = "candidate_containers_before_global_writer_level_compression"
+    physiological_age = "axis_initial_age_not_archived_first_exported_growth_unit_age"
+
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 1
+    physiological_age = 1
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 4
+    physiological_age = 213
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 1
+    physiological_age = 214
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 1
+    physiological_age = 215
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 3
+    physiological_age = 217
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 2
+    physiological_age = 218
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 3
+    physiological_age = 219
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 2
+    physiological_age = 221
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 5
+    physiological_age = 222
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 2
+    physiological_age = 223
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 1
+    physiological_age = 225
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 3
+    physiological_age = 226
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 2
+    physiological_age = 227
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 22
+    physiological_age = 235
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 16
+    physiological_age = 236
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 3
+    physiological_age = 309
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 6
+    physiological_age = 310
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 22
+    physiological_age = 311
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 42
+    physiological_age = 312
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 55
+    physiological_age = 313
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 83
+    physiological_age = 314
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 118
+    physiological_age = 315
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 146
+    physiological_age = 316
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 156
+    physiological_age = 317
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 28
+    physiological_age = 318
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 24
+    physiological_age = 319
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 325
+    physiological_age = 322
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 140
+    physiological_age = 414
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 51
+    physiological_age = 418
+    [[plants.legacy_mtg_physiological_ages]]
+    axis_count = 71
+    physiological_age = 701
+
+    [plants.parameters]
+    format = "legacy_fpa"
+    path = "/Users/rvezy/Documents/dev/AMAPSTUDIO/AMAPSTUDIO-source/jeeb/trunk/samples/amapsim/Merisier/merisier.fpa"
+    plant_name = "merisier"
+    sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+    version = 2
+
+        [[plants.parameters.effective_lateral_productions]]
+        lateral_production_index = 1
+        name = "rameaux_courts_et_fleurs"
+        organ_symbol = "Internode"
+        [[plants.parameters.effective_lateral_productions]]
+        lateral_production_index = 2
+        name = "feuilles"
+        organ_symbol = "Internode"
+
+    [plants.summary]
+    active_axis_count = 1583
+    active_leaf_count = 0
+    annual_shoot_count = 12071
+    axis_count = 12071
+    bud_count = 12071
+    dead_axis_count = 0
+    developed_growth_unit_count = 15449
+    developed_internode_count = 73903
+    developed_phytomer_count = 73903
+    developed_test_site_count = 0
+    developed_zone_count = 17719
+    ended_axis_count = 10488
+    growth_cycle_count = 15450
+    growth_unit_count = 15450
+    inactive_leaf_count = 0
+    internode_count = 73904
+    leaf_count = 0
+    legacy_mtg_active_axis_count = 1267
+    legacy_mtg_axis_count = 1338
+    legacy_mtg_dead_axis_count = 0
+    legacy_mtg_developed_growth_unit_count = 5032
+    legacy_mtg_developed_zone_count = 7302
+    legacy_mtg_element_count = 63486
+    legacy_mtg_ended_axis_count = 71
+    legacy_mtg_export_growth_cycle_count = 0
+    legacy_mtg_export_growth_unit_count = 5032
+    legacy_mtg_export_zone_count = 7302
+    legacy_mtg_exports_growth_cycles = false
+    legacy_mtg_exports_growth_units = true
+    legacy_mtg_exports_zones = true
+    legacy_mtg_other_axis_state_count = 0
+    legacy_mtg_pruned_axis_count = 0
+    node_count = 232641
+    other_axis_state_count = 0
+    phytomer_count = 73903
+    plant_id = 2
+    plant_index = 1
+    pruned_axis_count = 0
+    stage = 20
+    test_site_count = 0
+    total_internode_length = 270299.47099425894
+    zone_count = 17720

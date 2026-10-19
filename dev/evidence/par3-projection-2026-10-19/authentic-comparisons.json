@@ -1,0 +1,122 @@
+{
+  "cases": [
+    {
+      "all_equal": false,
+      "case_name": "mod_rauh_age14_seed1",
+      "cohort": "explicit_unsimplified_0_0",
+      "comparison": "rauh-unsimplified-projected-structure.json",
+      "comparison_argv": [
+        "python3",
+        "reference/legacy/docker/compare_structures.py",
+        "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/mod_rauh_age14_seed1_unsimplified/seed-1.json",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/julia-mod_rauh_age14_seed1.toml",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/rauh-unsimplified-projected-structure.json",
+        "--axis-state-contract",
+        "raw_only"
+      ],
+      "comparison_exitcode": 1,
+      "comparison_sha256": "96c7edfaf4926eed7b4eec3f19dbcb4a644eba3de71b60774e1bc237e683eeba",
+      "counts": {
+        "axis_count": {
+          "difference": 77,
+          "julia": 9007,
+          "legacy": 8930
+        },
+        "element_count": {
+          "difference": 77,
+          "julia": 46444,
+          "legacy": 46367
+        },
+        "growth_cycle_count": {
+          "difference": 0,
+          "julia": 0,
+          "legacy": 0
+        },
+        "growth_unit_count": {
+          "difference": 77,
+          "julia": 11693,
+          "legacy": 11616
+        },
+        "zone_count": {
+          "difference": 77,
+          "julia": 17377,
+          "legacy": 17300
+        }
+      },
+      "distinct_seeds": 1,
+      "julia_manifest": "julia-mod_rauh_age14_seed1.toml",
+      "julia_manifest_sha256": "a8e110ea3c38cc248e32242785fd85a9c2ca391599b696cc405997b3934d2a64",
+      "legacy_summary_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/mod_rauh_age14_seed1_unsimplified/seed-1.json",
+      "legacy_summary_sha256": "aa6db6c7b63f13607e74fc83634baa75279b85bafba2d71475755fa818c586dd",
+      "metric_count": 183,
+      "native_and_candidate_counters_unchanged": true,
+      "seed": 1,
+      "stage": 14,
+      "unequal_metrics": 29
+    },
+    {
+      "all_equal": false,
+      "case_name": "merisier_age20_seed1",
+      "cohort": "explicit_unsimplified_0_0",
+      "comparison": "merisier-unsimplified-projected-structure.json",
+      "comparison_argv": [
+        "python3",
+        "reference/legacy/docker/compare_structures.py",
+        "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/merisier_age20_seed1_unsimplified/seed-1.json",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/julia-merisier_age20_seed1.toml",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/merisier-unsimplified-projected-structure.json",
+        "--axis-state-contract",
+        "raw_only"
+      ],
+      "comparison_exitcode": 1,
+      "comparison_sha256": "521b4711458c74b0a5a660939e966f6da7e8176d2285d0c2e232b71cdb003f13",
+      "counts": {
+        "axis_count": {
+          "difference": -9,
+          "julia": 1338,
+          "legacy": 1347
+        },
+        "element_count": {
+          "difference": 2466,
+          "julia": 63486,
+          "legacy": 61020
+        },
+        "growth_cycle_count": {
+          "difference": 0,
+          "julia": 0,
+          "legacy": 0
+        },
+        "growth_unit_count": {
+          "difference": 519,
+          "julia": 5032,
+          "legacy": 4513
+        },
+        "zone_count": {
+          "difference": 339,
+          "julia": 7302,
+          "legacy": 6963
+        }
+      },
+      "distinct_seeds": 1,
+      "julia_manifest": "julia-merisier_age20_seed1.toml",
+      "julia_manifest_sha256": "6667e633e47c8aa3b9edaf621fe5a81b9e23a741ad620c45ecc3caebd5ecfb53",
+      "legacy_summary_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/merisier_age20_seed1_unsimplified/seed-1.json",
+      "legacy_summary_sha256": "386394d78b48b1b064a9f67eeb1212216422f9dc006a2cc91647dc1bd5891766",
+      "metric_count": 320,
+      "native_and_candidate_counters_unchanged": true,
+      "seed": 1,
+      "stage": 20,
+      "unequal_metrics": 266
+    }
+  ],
+  "comparator_sha256": "01dd7fdb2cfd99ed71dc8b4c1549d1a7b11e99332d0f76b75441e7c4cf3dbbd7",
+  "generation_receipt_sha256": "dbd02733256b98e5eba99fa25bccc18caca9a9eeb4c0fbc633f5a2735709c5b4",
+  "holdout_generated": false,
+  "note": "Previously examined seed-1 diagnostics on final projection source. Timings include compilation and concurrency; no benchmark. Generic schema-5 legacy summary does not provide C by order.",
+  "performance_claimed": false,
+  "protocol_sha256": "0643127a3b07b7dc3c9a08a251a91ecd53872befc4e6d41881ff1b343db28049",
+  "schema_version": 1,
+  "source_hashes_match_current": true,
+  "status": "completed_diagnostic_not_distribution_acceptance",
+  "stochastic_equivalence_claimed": false
+}

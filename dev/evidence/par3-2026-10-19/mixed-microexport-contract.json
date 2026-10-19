@@ -1,0 +1,579 @@
+{
+  "analysis_script_sha256": "81bd013ce5dac07effe0235a2a68cfb113dcd126e206c0d2c875a6bdee0101ce",
+  "analysis_version": 1,
+  "cases": [
+    {
+      "capture_status": "complete_validated",
+      "case_definition_path": "cases/mixed_preformation_active_stage2_seed1.toml",
+      "case_definition_sha256": "8970f82ca5d0c7b74f03420dc73fb9e4981b7c1307148ecc92082cca4400835b",
+      "case_name": "mixed_preformation_active_stage2_seed1",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "observation": {
+        "axes": [
+          {
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "raw_DEATH": "0",
+            "source_code": "^/B1"
+          }
+        ],
+        "entity_code_rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "raw_DEATH": "0"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E6",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<U2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "C": 0,
+          "E": 10,
+          "P": 1,
+          "T": 0,
+          "U": 2,
+          "Z": 0
+        }
+      },
+      "repeat_artifact_identical_after_timestamp_only_if_present": true,
+      "runs": [
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:34 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage2_seed1/run-1/manifest.json",
+          "manifest_sha256": "58ea5f759502b0b4b1b02f9baffc5be22eea42b7038ce971572c9905d2442ad0",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage2_seed1/run-1/raw/contract_2_1.mtg",
+          "raw_mtg_sha256": "2a055a789a53ac8d9870957d8f6d75e7f6956fc5a44cbbdf484d5641a13bc9a2",
+          "raw_mtg_size_bytes": 1176,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 1,
+          "timestamp_only_canonical_sha256": "21cdac50da6c799c08e213438cf3805cba73ec3acc5509181a3cef1ee799d250"
+        },
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:35 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage2_seed1/run-2/manifest.json",
+          "manifest_sha256": "8cafc05229f73ac123e7ccce78fa1c29150079f839ddd6efd4fdfa3b27cbcd70",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage2_seed1/run-2/raw/contract_2_1.mtg",
+          "raw_mtg_sha256": "d482f4ced11b66a79ffe20f453152318c1a0797741c0b0f9559cf21278c54e6b",
+          "raw_mtg_size_bytes": 1176,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 2,
+          "timestamp_only_canonical_sha256": "21cdac50da6c799c08e213438cf3805cba73ec3acc5509181a3cef1ee799d250"
+        }
+      ],
+      "seed": 1,
+      "stage": 2
+    },
+    {
+      "capture_status": "complete_validated",
+      "case_definition_path": "cases/mixed_preformation_active_stage2_seed2.toml",
+      "case_definition_sha256": "8b50e5681fb8323d31b1e1e924c5c020d6cf50e7945ae881d70fd6c6d6041fb9",
+      "case_name": "mixed_preformation_active_stage2_seed2",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "observation": {
+        "axes": [
+          {
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "raw_DEATH": "0",
+            "source_code": "^/B1"
+          }
+        ],
+        "entity_code_rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "raw_DEATH": "0"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E6",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<U2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E6",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E7",
+            "code_column_zero_based": 0
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "C": 0,
+          "E": 13,
+          "P": 1,
+          "T": 0,
+          "U": 2,
+          "Z": 0
+        }
+      },
+      "repeat_artifact_identical_after_timestamp_only_if_present": true,
+      "runs": [
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:37 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage2_seed2/run-1/manifest.json",
+          "manifest_sha256": "2353f5c62f18a0ccb13858726387a96cf71c287ccf0e7b757d3562548da45220",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage2_seed2/run-1/raw/contract_2_2.mtg",
+          "raw_mtg_sha256": "84bf816dd5ea92be61f34d82099919a2d5e585bae3ef24c290a0be7cf2765e09",
+          "raw_mtg_size_bytes": 1256,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 1,
+          "timestamp_only_canonical_sha256": "17ae77a383c346fd99b9dc9fc9a2f310808325f7a818794708be03fd729d048b"
+        },
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:38 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage2_seed2/run-2/manifest.json",
+          "manifest_sha256": "7cab0a198208f48b1a5dc812d86438125a6faf0f02e9fe642c8703be89c78b01",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage2_seed2/run-2/raw/contract_2_2.mtg",
+          "raw_mtg_sha256": "a1c189bddf5a1a05d18c4b55055f7b7748d815354c47f264d1277840b0def4f8",
+          "raw_mtg_size_bytes": 1256,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 2,
+          "timestamp_only_canonical_sha256": "17ae77a383c346fd99b9dc9fc9a2f310808325f7a818794708be03fd729d048b"
+        }
+      ],
+      "seed": 2,
+      "stage": 2
+    },
+    {
+      "capture_status": "complete_validated",
+      "case_definition_path": "cases/mixed_preformation_active_stage3_seed1.toml",
+      "case_definition_sha256": "b83edcbc103f33127e20fc4fb9ad1da01fce02234270ea8ac4d1ca33a0576e31",
+      "case_name": "mixed_preformation_active_stage3_seed1",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "observation": {
+        "axes": [
+          {
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "raw_DEATH": "0",
+            "source_code": "^/B1"
+          }
+        ],
+        "entity_code_rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "raw_DEATH": "0"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E6",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<U2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<U3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "C": 0,
+          "E": 15,
+          "P": 1,
+          "T": 0,
+          "U": 3,
+          "Z": 0
+        }
+      },
+      "repeat_artifact_identical_after_timestamp_only_if_present": true,
+      "runs": [
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:39 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage3_seed1/run-1/manifest.json",
+          "manifest_sha256": "d2c9a67d1cdeaa80fb14c373e9db783a1909608b158a4a3ad643d8f4b1057512",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage3_seed1/run-1/raw/contract_3_1.mtg",
+          "raw_mtg_sha256": "26de1b5e1c5acc5bfbe0cdefa5843dc267077333f3ea78b650dd1615cc4064a8",
+          "raw_mtg_size_bytes": 1334,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 1,
+          "timestamp_only_canonical_sha256": "4b8d665be1ae23be20a2b5e8108fc2ceb6f280f77308205ecf9d0bbb2f913a2b"
+        },
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:40 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage3_seed1/run-2/manifest.json",
+          "manifest_sha256": "72ed9c9e44b41f34ae3b5d1f491f5b0804c00da555385cca687117e580f657e3",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage3_seed1/run-2/raw/contract_3_1.mtg",
+          "raw_mtg_sha256": "d26482e79b86a0b1b70719247f4b0ca8b4a8d196ca4e3e5ddb62c86a86f51f75",
+          "raw_mtg_size_bytes": 1334,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 2,
+          "timestamp_only_canonical_sha256": "4b8d665be1ae23be20a2b5e8108fc2ceb6f280f77308205ecf9d0bbb2f913a2b"
+        }
+      ],
+      "seed": 1,
+      "stage": 3
+    },
+    {
+      "capture_status": "complete_validated",
+      "case_definition_path": "cases/mixed_preformation_active_stage3_seed2.toml",
+      "case_definition_sha256": "2390970514f2aa6c8a2ea50b6a91ae32f91e2da3b752562474bc3ea0004fab3b",
+      "case_name": "mixed_preformation_active_stage3_seed2",
+      "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+      "observation": {
+        "axes": [
+          {
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "raw_DEATH": "0",
+            "source_code": "^/B1"
+          }
+        ],
+        "entity_code_rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "raw_DEATH": "0"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E6",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<U2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E4",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E5",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E6",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E7",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<U3",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 0
+          },
+          {
+            "code": "^<E3",
+            "code_column_zero_based": 0
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "C": 0,
+          "E": 16,
+          "P": 1,
+          "T": 0,
+          "U": 3,
+          "Z": 0
+        }
+      },
+      "repeat_artifact_identical_after_timestamp_only_if_present": true,
+      "runs": [
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:42 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage3_seed2/run-1/manifest.json",
+          "manifest_sha256": "59e7d3c1ddf76e6278624b9c9df92424c688311f1c984d155a646b131ca59200",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage3_seed2/run-1/raw/contract_3_2.mtg",
+          "raw_mtg_sha256": "e33bb15af289c1e723e099e107d7b40dbfba327076fc96082d282cf426bbf9b5",
+          "raw_mtg_size_bytes": 1361,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 1,
+          "timestamp_only_canonical_sha256": "58a1017af8142d5b6d4111b0d434fdb932e4676f1759aac589845ccf4c058705"
+        },
+        {
+          "classification": "success_with_validated_status_1",
+          "excluded_timestamp": "#Mon Oct 19 16:48:43 2026",
+          "gaspp_exit_status": 1,
+          "harness_exit_status": 0,
+          "manifest_path": "outputs/mixed_preformation_active_stage3_seed2/run-2/manifest.json",
+          "manifest_sha256": "752264379ce997316dd002500a7ec45cfaec8d3a9d684229a501182c046a63d0",
+          "raw_mtg_path": "outputs/mixed_preformation_active_stage3_seed2/run-2/raw/contract_3_2.mtg",
+          "raw_mtg_sha256": "a162bf57737436226dc177aace6c4b73eaf2a8fc95d9d399e06add0601f0c6b1",
+          "raw_mtg_size_bytes": 1361,
+          "readonly_inputs_verified": true,
+          "repeatability_kind": "timestamp_only",
+          "run_id": 2,
+          "timestamp_only_canonical_sha256": "58a1017af8142d5b6d4111b0d434fdb932e4676f1759aac589845ccf4c058705"
+        }
+      ],
+      "seed": 2,
+      "stage": 3
+    }
+  ],
+  "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+  "limitations": [
+    "Authored stochastic diagnostic only; no holdout, distribution equivalence or biological validation.",
+    "A seed is an engine-local input and does not establish cross-engine draw identity.",
+    "Internal archived test counters are unavailable; report raw exported E, U/C/Z and DEATH separately from Julia/native counters.",
+    "The designed preformation law is one guaranteed internode plus Binomial(8,0.5), with nominal nine test positions per GU and maximum four GUs. Report actual export status rather than forcing the expected active label.",
+    "No lateral branches are requested, so bearer identity downstream of failed tests remains unobserved.",
+    "Only documented line-1 generation timestamp removed in memory for repeatability; failed or uninformative controls retained; raw artifacts untouched."
+  ],
+  "normalization_tool_repo_path": "reference/legacy/docker/canonicalize_mtg.py",
+  "normalization_tool_sha256": "8806d0bacc298892799b3c95fb18aefcf6cd5717695b4be04b4975fcef70d978",
+  "parser_sha256": "26ead54e20f3fa0fcaa41ea9c257ee15548c6eee90e56ecf700467ecad5e3620",
+  "protocol_amendment": {
+    "case_matrix_sha256": "5430e0714cf89c484e935a072b26063667794586a067f5d4786c47a1e3820b3e",
+    "input_commit": "f5c217f",
+    "input_repo_path": "reference/legacy/cases/observation_contract/mixed_preformation_active.fpa",
+    "input_sha256": "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1",
+    "protocol_freeze_commit": "b1f03a0",
+    "protocol_repo_path": "reference/legacy/par3-contract-amendment1.toml",
+    "protocol_sha256": "b6f864dc75b90fe3be32f4dbe6ccdcd752d02832cb5f8d107e082f8735f0160a",
+    "repo_head_before_capture": "f5c217fa16dbf60f3b3ac4c14186e8d4e122fe3f",
+    "schema_version": 1
+  },
+  "reference_binary_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+  "reference_image_id": "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+  "reference_source_revision": "unknown; not claimed identical to instrumented PAR2 source",
+  "run_count": 8,
+  "schema_version": 1,
+  "validated_run_count": 8
+}

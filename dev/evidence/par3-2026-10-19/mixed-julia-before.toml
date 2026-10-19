@@ -1,0 +1,203 @@
+input_sha256 = "af7c945da961c5373cb228d6432d8ab01d6fa878ac41bd4f5d6f8ee66171e2a1"
+julia_version = "1.13.1"
+package_root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+schema_version = 1
+
+[[rows]]
+seed = 1
+stage = 2
+
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+
+    [rows.summary]
+    active_axis_count = 1
+    active_leaf_count = 0
+    annual_shoot_count = 1
+    axis_count = 1
+    bud_count = 1
+    dead_axis_count = 0
+    developed_growth_unit_count = 2
+    developed_internode_count = 8
+    developed_phytomer_count = 8
+    developed_test_site_count = 0
+    developed_zone_count = 2
+    ended_axis_count = 0
+    growth_cycle_count = 3
+    growth_unit_count = 3
+    inactive_leaf_count = 0
+    internode_count = 9
+    leaf_count = 0
+    legacy_mtg_active_axis_count = 1
+    legacy_mtg_axis_count = 1
+    legacy_mtg_dead_axis_count = 0
+    legacy_mtg_developed_growth_unit_count = 2
+    legacy_mtg_developed_zone_count = 2
+    legacy_mtg_element_count = 18
+    legacy_mtg_ended_axis_count = 0
+    legacy_mtg_other_axis_state_count = 0
+    legacy_mtg_pruned_axis_count = 0
+    node_count = 30
+    other_axis_state_count = 0
+    phytomer_count = 8
+    plant_id = 2
+    plant_index = 1
+    pruned_axis_count = 0
+    stage = 2
+    test_site_count = 0
+    total_internode_length = 0.7999999999999999
+    zone_count = 3
+[[rows]]
+seed = 2
+stage = 2
+
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+
+    [rows.summary]
+    active_axis_count = 1
+    active_leaf_count = 0
+    annual_shoot_count = 1
+    axis_count = 1
+    bud_count = 1
+    dead_axis_count = 0
+    developed_growth_unit_count = 2
+    developed_internode_count = 7
+    developed_phytomer_count = 7
+    developed_test_site_count = 0
+    developed_zone_count = 2
+    ended_axis_count = 0
+    growth_cycle_count = 3
+    growth_unit_count = 3
+    inactive_leaf_count = 0
+    internode_count = 8
+    leaf_count = 0
+    legacy_mtg_active_axis_count = 1
+    legacy_mtg_axis_count = 1
+    legacy_mtg_dead_axis_count = 0
+    legacy_mtg_developed_growth_unit_count = 2
+    legacy_mtg_developed_zone_count = 2
+    legacy_mtg_element_count = 18
+    legacy_mtg_ended_axis_count = 0
+    legacy_mtg_other_axis_state_count = 0
+    legacy_mtg_pruned_axis_count = 0
+    node_count = 28
+    other_axis_state_count = 0
+    phytomer_count = 7
+    plant_id = 2
+    plant_index = 1
+    pruned_axis_count = 0
+    stage = 2
+    test_site_count = 0
+    total_internode_length = 0.7
+    zone_count = 3
+[[rows]]
+seed = 1
+stage = 3
+
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+
+    [rows.summary]
+    active_axis_count = 1
+    active_leaf_count = 0
+    annual_shoot_count = 1
+    axis_count = 1
+    bud_count = 1
+    dead_axis_count = 0
+    developed_growth_unit_count = 3
+    developed_internode_count = 15
+    developed_phytomer_count = 15
+    developed_test_site_count = 0
+    developed_zone_count = 3
+    ended_axis_count = 0
+    growth_cycle_count = 4
+    growth_unit_count = 4
+    inactive_leaf_count = 0
+    internode_count = 16
+    leaf_count = 0
+    legacy_mtg_active_axis_count = 1
+    legacy_mtg_axis_count = 1
+    legacy_mtg_dead_axis_count = 0
+    legacy_mtg_developed_growth_unit_count = 3
+    legacy_mtg_developed_zone_count = 3
+    legacy_mtg_element_count = 27
+    legacy_mtg_ended_axis_count = 0
+    legacy_mtg_other_axis_state_count = 0
+    legacy_mtg_pruned_axis_count = 0
+    node_count = 47
+    other_axis_state_count = 0
+    phytomer_count = 15
+    plant_id = 2
+    plant_index = 1
+    pruned_axis_count = 0
+    stage = 3
+    test_site_count = 0
+    total_internode_length = 1.5000000000000002
+    zone_count = 4
+[[rows]]
+seed = 2
+stage = 3
+
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+    [[rows.growth_units]]
+    physiological_age = 1.0
+    test_count = 9
+
+    [rows.summary]
+    active_axis_count = 1
+    active_leaf_count = 0
+    annual_shoot_count = 1
+    axis_count = 1
+    bud_count = 1
+    dead_axis_count = 0
+    developed_growth_unit_count = 3
+    developed_internode_count = 11
+    developed_phytomer_count = 11
+    developed_test_site_count = 0
+    developed_zone_count = 3
+    ended_axis_count = 0
+    growth_cycle_count = 4
+    growth_unit_count = 4
+    inactive_leaf_count = 0
+    internode_count = 12
+    leaf_count = 0
+    legacy_mtg_active_axis_count = 1
+    legacy_mtg_axis_count = 1
+    legacy_mtg_dead_axis_count = 0
+    legacy_mtg_developed_growth_unit_count = 3
+    legacy_mtg_developed_zone_count = 3
+    legacy_mtg_element_count = 27
+    legacy_mtg_ended_axis_count = 0
+    legacy_mtg_other_axis_state_count = 0
+    legacy_mtg_pruned_axis_count = 0
+    node_count = 39
+    other_axis_state_count = 0
+    phytomer_count = 11
+    plant_id = 2
+    plant_index = 1
+    pruned_axis_count = 0
+    stage = 3
+    test_site_count = 0
+    total_internode_length = 1.0999999999999999
+    zone_count = 4

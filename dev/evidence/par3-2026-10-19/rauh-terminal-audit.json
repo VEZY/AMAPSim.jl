@@ -1,0 +1,170 @@
+{
+  "analysis_script": {
+    "filename": "audit_rauh_terminal_axes.py",
+    "sha256": "450d483e250777b66e697d913a520c14881e3719e0f3d6e5dd7a3cbf95e74fe6",
+    "size_bytes": 7107
+  },
+  "analysis_version": 1,
+  "arithmetic_context": {
+    "raw_inflo_count_matches_raw_terminal_subset_size": true,
+    "raw_terminal_axis_count_minus_Julia_visible_initial_age78": 606
+  },
+  "inputs": {
+    "julia_direct": {
+      "filename": "mod_rauh_age14_seed1-direct.toml",
+      "sha256": "5c86f02489714791ea020b323213b9ea984a961927fa527beb294aab0998b472",
+      "size_bytes": 198
+    },
+    "julia_manifest": {
+      "filename": "mod_rauh_age14_seed1.toml",
+      "sha256": "190238618b1889c10a0c3d18cb642b5909532dbabdbde2dba7b1a010cbbc9acf",
+      "size_bytes": 19878
+    },
+    "raw_mtg": {
+      "filename": "mod_rauh_reference_14_1.mtg",
+      "sha256": "2ec44d708122c056af05148b1d021c75e02ae9fa50dc0bd8a4615610ed83b172",
+      "size_bytes": 3148269
+    },
+    "raw_opf": {
+      "filename": "mod_rauh_reference_14_1.opf",
+      "sha256": "0323e93adc061d73895f1bd0c549fc0ea9891e929e5c82a90011efc66b47b2d2",
+      "size_bytes": 27076720
+    }
+  },
+  "julia_observations": {
+    "developed_realized_internodes": 50548,
+    "development_sites_minus_realized_internodes": 606,
+    "legacy_visible_axis_count": 9007,
+    "legacy_visible_element_count": 46444,
+    "total_development_sites": 51154,
+    "visible_axes_with_InitialPhysiologicalAge78": 6009
+  },
+  "limits": [
+    "This is a read-only artifact audit, not a new simulation.",
+    "OPF classinflo and MTG STEP78 groups have matching counts; this alone does not establish individual cross-file homology.",
+    "Repeated raw topoId values are directly observed. Their shared-topology interpretation relies on separately reviewed source; archived source revision remains unknown.",
+    "Julia InitialPhysiologicalAge and raw MTG U.STEP are reported separately rather than asserted identical.",
+    "No topology simplification setting is inferred as confirmed from the archived invocation, which omitted explicit -S/-s.",
+    "No empty stub is inferred from absent OPF phyAge. No RNG identity, distributions, biological validation or geometry parity is claimed."
+  ],
+  "opf_scale2_branches_by_raw_class": {
+    "branches": {
+      "branch_count": 2998,
+      "distinct_topoId_count": 36,
+      "topoId_multiplicities": {
+        "107": 3,
+        "1201": 3,
+        "1783": 3,
+        "2": 1,
+        "2390": 30,
+        "2439": 3,
+        "2440": 3,
+        "3112": 36,
+        "3163": 3,
+        "3164": 3,
+        "345": 3,
+        "3896": 42,
+        "3949": 3,
+        "3950": 3,
+        "4726": 48,
+        "4781": 3,
+        "4782": 3,
+        "5586": 54,
+        "5643": 3,
+        "5644": 3,
+        "6476": 60,
+        "6535": 3,
+        "6536": 3,
+        "714": 3,
+        "7224": 960,
+        "7251": 252,
+        "7390": 60,
+        "7449": 3,
+        "7450": 3,
+        "7451": 6,
+        "8158": 1056,
+        "8185": 264,
+        "8326": 60,
+        "8385": 3,
+        "8386": 3,
+        "8387": 6
+      }
+    },
+    "feuille": {
+      "branch_count": 4104,
+      "distinct_topoId_count": 25,
+      "topoId_multiplicities": {
+        "8855": 2016,
+        "8868": 876,
+        "8901": 72,
+        "8974": 1,
+        "8982": 282,
+        "8998": 54,
+        "9040": 1,
+        "9048": 282,
+        "9064": 54,
+        "9106": 1,
+        "9115": 282,
+        "9132": 54,
+        "9174": 1,
+        "9182": 30,
+        "9208": 1,
+        "9216": 30,
+        "9242": 1,
+        "9250": 30,
+        "9276": 1,
+        "9285": 30,
+        "9311": 1,
+        "9319": 1,
+        "9327": 1,
+        "9335": 1,
+        "9346": 1
+      }
+    },
+    "inflo": {
+      "branch_count": 6615,
+      "distinct_topoId_count": 5,
+      "topoId_multiplicities": {
+        "7003": 150,
+        "7037": 15,
+        "7905": 4800,
+        "7930": 1590,
+        "7961": 60
+      }
+    }
+  },
+  "raw_columns": [
+    "ENTITY-CODE",
+    "STEP",
+    "DEATH",
+    "XX",
+    "YY",
+    "ZZ",
+    "Dia"
+  ],
+  "raw_mtg_symbol_counts": {
+    "B": 9613,
+    "E": 47050,
+    "P": 1,
+    "U": 12299,
+    "Z": 17983
+  },
+  "schema_version": 1,
+  "terminal_subset": {
+    "axis_count": 6615,
+    "both_tip_equal_and_Dia_zero": 0,
+    "child_E_Dia_equal_to_zero": 0,
+    "child_E_Dia_positive": 6615,
+    "child_E_tip_equal_to_preceding_bearer_E_tip": 0,
+    "counts_by_global_branching_order": {
+      "2": 75,
+      "3": 1740,
+      "4": 4800
+    },
+    "definition": "Nonprimary raw MTG axis with exactly one E, one U, and sole U.STEP equal to literal78; no inferred OPF physiological age.",
+    "numeric_scope": "Exact equality of parsed printed MTG coordinates; no tolerance or geometry acceptance claim.",
+    "raw_DEATH_counts": {
+      "1": 6615
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "interrupted",
+  "completed": false,
+  "reason": "Profile located whole branching-site-ledger deepcopy in every apical event; stopped through Kaimon to implement and validate a local transaction before restarting.",
+  "termsignal": 15,
+  "exitcode": 0,
+  "successful_baseline_results": 0,
+  "source_receipt": "julia-before-optimization-incomplete/receipt.toml",
+  "profile_log_sha256": "d5a32424a60bf1d5cf1f3afdb09ddf6a0619c4f3fe0b346f306b4b1bc6c6cb40",
+  "performance_ratio_claimed": false
+}

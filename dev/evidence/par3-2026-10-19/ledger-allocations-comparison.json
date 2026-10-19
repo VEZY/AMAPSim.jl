@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(sites = [4, 10000], old_bytes = [1152, 2732896], new_bytes = [592, 592])",
+        "type": "text"
+      }
+    ],
+    "eval_id": "36474380"
+  }
+}

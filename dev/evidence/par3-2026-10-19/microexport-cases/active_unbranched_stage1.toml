@@ -1,0 +1,8 @@
+case_name = "active_unbranched_stage1"
+source_bundle = "jeeb/trunk/samples/amapsim/active_unbranched_stage1"
+fpa = "input.fpa"
+age = 1
+seed = 1
+output_modes = ["mtg"]
+output_prefix = "contract"
+bundle_files = ["input.fpa"]

@@ -1,0 +1,8 @@
+case_name = "cycle_tail_cap_stage2"
+source_bundle = "jeeb/trunk/samples/amapsim/cycle_tail_cap_stage2"
+fpa = "input.fpa"
+age = 2
+seed = 1
+output_modes = ["mtg"]
+output_prefix = "contract"
+bundle_files = ["input.fpa"]

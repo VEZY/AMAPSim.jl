@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(small_sites = 4, small_bytes = 592, large_sites = 10000, large_bytes = 592)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "94fadbee"
+  }
+}

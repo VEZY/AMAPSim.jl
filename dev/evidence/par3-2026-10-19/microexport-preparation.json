@@ -1,0 +1,142 @@
+{
+  "controls": [
+    {
+      "case_definition_path": "cases/active_unbranched_stage1.toml",
+      "case_definition_sha256": "9b809f2533624170fd802002f40dbed8e55f40fe82b2ac78678d8caee837b5bc",
+      "case_name": "active_unbranched_stage1",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_unbranched_stage1/input.fpa",
+      "input_sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3",
+      "purpose": "active live primary reference",
+      "seed": 1,
+      "stage": 1
+    },
+    {
+      "case_definition_path": "cases/all_failed_stage1.toml",
+      "case_definition_sha256": "37cfaaa706d2d614e463f09418ad88e880f823cbbd5918864c7e70d35253a213",
+      "case_name": "all_failed_stage1",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_failed_test_stage1/input.fpa",
+      "input_sha256": "f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9",
+      "purpose": "failed main test; distinguish test from realized E and empty export",
+      "seed": 1,
+      "stage": 1
+    },
+    {
+      "case_definition_path": "cases/cycle_tail_cap_stage1.toml",
+      "case_definition_sha256": "306411214fe8f5d3d8dc91072f6c1322e75166fe41ea10d7d07e8dbff46a0c8a",
+      "case_name": "cycle_tail_cap_stage1",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-cap/input.fpa",
+      "input_sha256": "f4825bb6961eacd083bf5568a86bf962f8230e5ec2277e059d543e058abfad5f",
+      "purpose": "two realized versus five total tests with failed cycle tail",
+      "seed": 1,
+      "stage": 1
+    },
+    {
+      "case_definition_path": "cases/cycle_tail_cap_stage2.toml",
+      "case_definition_sha256": "525a70dc6bd9adeef698125b87e5533e0608bddc558ec2a562a973593b9c5cc8",
+      "case_name": "cycle_tail_cap_stage2",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-cap/input.fpa",
+      "input_sha256": "f4825bb6961eacd083bf5568a86bf962f8230e5ec2277e059d543e058abfad5f",
+      "purpose": "same bytes later horizon; observe visible child bearer rank",
+      "seed": 1,
+      "stage": 2
+    },
+    {
+      "case_definition_path": "cases/mortality_tail_stage1.toml",
+      "case_definition_sha256": "89709abddc7649f6911ea5d601b94d4898ee1785bdd8e64aa534679c4d02237f",
+      "case_name": "mortality_tail_stage1",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/traumatic-tail-mortality-stage1/input.fpa",
+      "input_sha256": "b6e63b01c47d5005755ab7ee03b2d67fdcaa3b72ff0066ff1a7c0df9a463ea6e",
+      "purpose": "physiological mortality before delayed total pruning",
+      "seed": 1,
+      "stage": 1
+    },
+    {
+      "case_definition_path": "cases/total_pruning_stage1.toml",
+      "case_definition_sha256": "d3dafea852adf7825fc28b483896bd5e900ce9cef2a6b391908b7faadba4e4cb",
+      "case_name": "total_pruning_stage1",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_death_total_pruning_stage1/input.fpa",
+      "input_sha256": "2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e",
+      "purpose": "physiological mortality followed by total pruning at horizon",
+      "seed": 1,
+      "stage": 1
+    },
+    {
+      "case_definition_path": "cases/normal_end_stage2.toml",
+      "case_definition_sha256": "5d4ffd56824b178febbb69df42090345b6af565a87e6e175c8857dfac4855fab",
+      "case_name": "normal_end_stage2",
+      "fixture_stage": 5,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_progressive_pruning_stage5/input.fpa",
+      "input_sha256": "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928",
+      "purpose": "normal max-GU termination before first progressive pruning",
+      "seed": 1,
+      "stage": 2
+    },
+    {
+      "case_definition_path": "cases/progressive_pruning_stage3.toml",
+      "case_definition_sha256": "2af8ba5b7e4d173dddf5a3ce5fcac324c83a09e205257e5983d6d0166d6a137e",
+      "case_name": "progressive_pruning_stage3",
+      "fixture_stage": 5,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_progressive_pruning_stage5/input.fpa",
+      "input_sha256": "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928",
+      "purpose": "first progressive pruning observation",
+      "seed": 1,
+      "stage": 3
+    },
+    {
+      "case_definition_path": "cases/progressive_pruning_stage5.toml",
+      "case_definition_sha256": "875138b4cbed5edab0c476c22df79fe2fe9766f2a0a4ec6d69ce242f93a0dfc5",
+      "case_name": "progressive_pruning_stage5",
+      "fixture_stage": 5,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_progressive_pruning_stage5/input.fpa",
+      "input_sha256": "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928",
+      "purpose": "completed progressive then total pruning",
+      "seed": 1,
+      "stage": 5
+    },
+    {
+      "case_definition_path": "cases/immediate_ending_stage1.toml",
+      "case_definition_sha256": "bc9b5fcc53c92c613b4061f02a6e5d0b183c88343f0876fe0307ff893b0ff710",
+      "case_name": "immediate_ending_stage1",
+      "fixture_stage": 1,
+      "input_origin": "authored_synthetic_reused_without_change",
+      "input_repo_path": "test/fixtures/cpp_mechanisms/synthetic_immediate_stage1/input.fpa",
+      "input_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+      "purpose": "normal termination with newly born undeveloped child axes",
+      "seed": 1,
+      "stage": 1
+    }
+  ],
+  "gaspp_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+  "harness_success_status": 0,
+  "image_id": "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+  "input_policy": "FPA bytes immutable; no derived variant or companion resource added",
+  "installation_mount": "readonly; temporary parent contains symlink to installation; copied authored inputs mounted readonly",
+  "normalization": "Only documented MTG timestamp line may be excluded for repeatability; all raw artifacts retained.",
+  "protocol_freeze_commit": "305969f",
+  "protocol_id": "par3-observation-contract-2026-10-19-v1",
+  "protocol_repo_path": "reference/legacy/par3-contract.toml",
+  "protocol_sha256": "773019ad0262a3c8232b32be0618643117e97d0e416b4538c7c2ba8dac21d8be",
+  "raw_gaspp_success_status": 1,
+  "repo_head": "305969f498e03e63f3980cbdde581ef9c6e71401",
+  "run_count": 2,
+  "schema_version": 1,
+  "unavailable_controls": [
+    "No retained PAR2 nature-2 input: no authored mutation authorized by this frozen selection.",
+    "No retained control creates a visible child downstream of a failed bearer test: contiguous realized versus test-gap bearer identity remains unresolved by these inputs."
+  ]
+}

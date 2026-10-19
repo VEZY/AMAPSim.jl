@@ -224,6 +224,12 @@ checks ensure the requested mechanisms, mortality and cleanup actually occur.
 The temporary constructor replacement is confined to that child process and
 restored in `finally`; production source hashes remain unchanged.
 
+After restricting the private `get!` default to `F<:Function` to remove method
+ambiguities, a [fresh final-source comparison](ledger-equivalence-final.toml)
+repeats all 24 captures and again matches all eight components on all 12
+qualified trajectories. Earlier authentic baselines retain their original
+source hashes and were not regenerated after this dispatch-only correction.
+
 A separate warmed one-site update, including commit, allocated 592 bytes for
 both 4-site and 10,000-site ledgers. Deep-copy staging allocated 1,152 and
 2,732,896 bytes respectively. These are local allocation measurements on this
@@ -236,9 +242,22 @@ and developmental-characterization subset passes 2,091 assertions. The initial
 eight-file focused run had 1,063 passes and one obsolete synthetic Zone-count
 expectation failure. That expectation was corrected from the unchanged frozen
 topology; a separate rerun of the full reference-fixture file passes 449/449.
-The original failed run remains recorded. Documentation builds check 42 pages,
-44 Bonito states and 30 licensed assets. The complete package suite is tracked
-separately and must finish before claiming a passing full regression gate.
+The original failed run remains recorded. The complete native suite then
+finished with 7,687 passes and one Aqua ambiguity failure (7,688 assertions,
+35m10.6s). Its [receipt](full-native-receipt.toml) remains `completed=false`
+because the driver stops on that failure. Restricting the staged-ledger
+default to `F<:Function` resolves all 14 ambiguous method pairs. A fresh
+nine-file replay, including Aqua and all eight original focused files, passes
+**1,366/1,366** on the [final source snapshot](focused-final-receipt.toml).
+This is a complete run followed by a targeted repair/replay; a single passing
+complete post-fix run is not claimed. The slower interpreted full attempt was
+terminated through Kaimon after the native failure and remains incomplete.
+
+Documentation builds check 42 pages, 44 Bonito states and 30 licensed assets.
+The offline reference harness passes 142 tests and reproduces eight earlier
+summaries byte for byte. All 38 original fixture files (36 under `reference`
+plus the fixture README/index) and all 157 C++ fixture files remain identical
+to the PAR-2 revision `77cb0246`.
 The [runtime diagnostic](full-validation-runtime.json) retains one-second
 samples of the interpreted and normally compiled validation processes. The
 latter includes LLVM optimization work; neither snapshot measures whole-run

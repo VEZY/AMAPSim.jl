@@ -1,0 +1,833 @@
+all_equal = true
+completed_capture_count = 24
+constructor_restored = true
+expected_case_count = 12
+failures = []
+julia_version = "1.13.1"
+kind = "Julia_ledger_staging_equivalence"
+loaded_module_path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+package_root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+schema_version = 1
+scope = "same Julia events with deepcopy staging versus private overlay; no C++ oracle or performance claim"
+sources_unchanged = true
+
+[identity]
+events = "observer semantic creation ordinals"
+ledger = "axis traversal ordinal and own-phytomer traversal ordinal plus local test ranks"
+queue = "actual scheduler order, process/time/priority and actor creation ordinal"
+rng = "64 UInt64 samples from a copied final RNG, lossless hexadecimal"
+topology = "complete traversal adjacency with node IDs replaced by traversal ordinals"
+
+[observed_constructor_types]
+new = "AMAPSim._BranchingSiteLedgerPatch"
+old = "Dict{UInt64, Vector{AMAPSim.LegacyBranchingSiteState}}"
+
+[[profiles]]
+input_kind = "historical_synthetic_input_only"
+input_path = "test/fixtures/reference/synthetic_immediate_stage1/input/synthetic.fpa"
+name = "immediate"
+seeds = [1, 2]
+stage = 1
+
+    [profiles.overrides]
+[[profiles]]
+input_kind = "historical_synthetic_input_only"
+input_path = "test/fixtures/reference/synthetic_delayed_stage1/input/synthetic.fpa"
+name = "delayed"
+seeds = [1, 2]
+stage = 1
+
+    [profiles.overrides]
+[[profiles]]
+input_kind = "historical_synthetic_input_only"
+input_path = "test/fixtures/reference/synthetic_cycle_delayed_stage1/input/synthetic.fpa"
+name = "cycle_delayed"
+seeds = [1, 2]
+stage = 1
+
+    [profiles.overrides]
+[[profiles]]
+input_kind = "historical_synthetic_input_only"
+input_path = "test/fixtures/reference/synthetic_traumatic_stage1/input/synthetic.fpa"
+name = "traumatic"
+seeds = [1, 2]
+stage = 1
+
+    [profiles.overrides]
+[[profiles]]
+input_kind = "existing_authored_test_factory"
+input_path = "test/test-architecture-model.jl:BotanicalArchitectureFixtures"
+name = "floating_cleanup"
+seeds = [1, 2]
+stage = 1
+
+    [profiles.overrides]
+    axillary_count = 1.0
+    axillary_probability = 1.0
+    branching_direction = 1.0
+    lateral_nature = 0.0
+    maximum_branching_order = 1.0
+    maximum_growth_units = 1.0
+    preformed_count = 2.0
+    production_end = 0.0
+    topology_counting_unit = 0.0
+[[profiles]]
+input_kind = "existing_authored_test_factory"
+input_path = "test/test-architecture-model.jl:BotanicalArchitectureFixtures"
+name = "traumatic_early_death"
+seeds = [1, 2]
+stage = 1
+
+    [profiles.overrides]
+    axillary_probability = 1.0
+    bearing_axis_death_influence = 1.0
+    immediate_initial_probability = 0.0
+    lateral_nature = 0.0
+    maximum_branching_order = 1.0
+    maximum_growth_units = 1.0
+    maximum_test_count = 4.0
+    preformed_count = 4.0
+    survival_probability = 0.0
+    traumatic_initial_probability = 1.0
+    traumatic_initial_rhythm = 0.5
+    traumatic_minimum_jump = -4.0
+
+[[results]]
+all_equal = true
+case_name = "immediate"
+covered = true
+seed = 1
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "7125746225978b43f92123ff897a240dc953634a8c78954232e80836882f3833"
+    branching_ledger = "8cf014a64f725a183bfb3c2b703b93b96c4714163955bcaf86d4f7bc2973cdcc"
+    events = "1a2f86468a1f553e53c199627dc1d89fd6e9077de02ec3ff8fd393db57fc769d"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "5d5e43f185a38b076b8d6996535f1f46a3666294c78c83cdf8a2aa95c56ba9ac"
+    pending_events = "2f17bfc7d35a4c68d29f3a0ee36e806c45c571cf15eb4dcaa1c76acd75d9268b"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "f5f1e72f229ac986d064ee6f8abca700ca0935b0fad96fc8af3c87895a470697"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/immediate-seed1-new.toml"
+    sha256 = "fbb5dba411ee0e7c5cd7b919b3cf4b7526deadad541c91af7679705c6a507e3c"
+
+    [results.new_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "immediate"
+
+    [results.old_component_sha256]
+    branches = "7125746225978b43f92123ff897a240dc953634a8c78954232e80836882f3833"
+    branching_ledger = "8cf014a64f725a183bfb3c2b703b93b96c4714163955bcaf86d4f7bc2973cdcc"
+    events = "1a2f86468a1f553e53c199627dc1d89fd6e9077de02ec3ff8fd393db57fc769d"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "5d5e43f185a38b076b8d6996535f1f46a3666294c78c83cdf8a2aa95c56ba9ac"
+    pending_events = "2f17bfc7d35a4c68d29f3a0ee36e806c45c571cf15eb4dcaa1c76acd75d9268b"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "f5f1e72f229ac986d064ee6f8abca700ca0935b0fad96fc8af3c87895a470697"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/immediate-seed1-old.toml"
+    sha256 = "fbb5dba411ee0e7c5cd7b919b3cf4b7526deadad541c91af7679705c6a507e3c"
+
+    [results.old_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "immediate"
+[[results]]
+all_equal = true
+case_name = "immediate"
+covered = true
+seed = 2
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "7125746225978b43f92123ff897a240dc953634a8c78954232e80836882f3833"
+    branching_ledger = "8cf014a64f725a183bfb3c2b703b93b96c4714163955bcaf86d4f7bc2973cdcc"
+    events = "1a2f86468a1f553e53c199627dc1d89fd6e9077de02ec3ff8fd393db57fc769d"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "e87154bcf7dcbee63c97f7b34fdaaaa1d24415ab93ef78b030a6325f8ed7188f"
+    pending_events = "2f17bfc7d35a4c68d29f3a0ee36e806c45c571cf15eb4dcaa1c76acd75d9268b"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "f5f1e72f229ac986d064ee6f8abca700ca0935b0fad96fc8af3c87895a470697"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/immediate-seed2-new.toml"
+    sha256 = "d93fa4d302d85987c7bfb3c4554e79bf1b7c73f957b1c5eaf047ee945510d4ff"
+
+    [results.new_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "immediate"
+
+    [results.old_component_sha256]
+    branches = "7125746225978b43f92123ff897a240dc953634a8c78954232e80836882f3833"
+    branching_ledger = "8cf014a64f725a183bfb3c2b703b93b96c4714163955bcaf86d4f7bc2973cdcc"
+    events = "1a2f86468a1f553e53c199627dc1d89fd6e9077de02ec3ff8fd393db57fc769d"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "e87154bcf7dcbee63c97f7b34fdaaaa1d24415ab93ef78b030a6325f8ed7188f"
+    pending_events = "2f17bfc7d35a4c68d29f3a0ee36e806c45c571cf15eb4dcaa1c76acd75d9268b"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "f5f1e72f229ac986d064ee6f8abca700ca0935b0fad96fc8af3c87895a470697"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/immediate-seed2-old.toml"
+    sha256 = "d93fa4d302d85987c7bfb3c4554e79bf1b7c73f957b1c5eaf047ee945510d4ff"
+
+    [results.old_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "immediate"
+[[results]]
+all_equal = true
+case_name = "delayed"
+covered = true
+seed = 1
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "46ffa246c3e1db407ec72e9c1c0e6fb3334f9556fcf8bdad6de3270c155087cc"
+    branching_ledger = "e30971e5a759f2c6ab0ebf1837edb3908c821b2eead3bc89d9064bbe4908cd7f"
+    events = "e7df7567b7c0712e5e1e2fb81f32e98d041dc9687bb15c3bc2e7cd1dd19b555c"
+    floating_cleanup = "d3b8f52c9ec75311217a5f607dc2e7da7ded732ba8af3fe89e0813a00017b453"
+    manifest = "81b0d44c5d0e160bdda63554049b95d7cda8bf8bd64889a66dee6a8f9324a092"
+    pending_events = "a660ef847d9b3840d96a114b5879968102a7c3f89c646ee98a55e4da611193fa"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "a9896c9c56b358ada00954850824e3042114a3af9bdabc2138d40dee53bd1609"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/delayed-seed1-new.toml"
+    sha256 = "e7dfccec2a5745dab5cc7a96b4d982beedb392c462237d2203d75ed15dff705d"
+
+    [results.new_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "delayed"
+
+    [results.old_component_sha256]
+    branches = "46ffa246c3e1db407ec72e9c1c0e6fb3334f9556fcf8bdad6de3270c155087cc"
+    branching_ledger = "e30971e5a759f2c6ab0ebf1837edb3908c821b2eead3bc89d9064bbe4908cd7f"
+    events = "e7df7567b7c0712e5e1e2fb81f32e98d041dc9687bb15c3bc2e7cd1dd19b555c"
+    floating_cleanup = "d3b8f52c9ec75311217a5f607dc2e7da7ded732ba8af3fe89e0813a00017b453"
+    manifest = "81b0d44c5d0e160bdda63554049b95d7cda8bf8bd64889a66dee6a8f9324a092"
+    pending_events = "a660ef847d9b3840d96a114b5879968102a7c3f89c646ee98a55e4da611193fa"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "a9896c9c56b358ada00954850824e3042114a3af9bdabc2138d40dee53bd1609"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/delayed-seed1-old.toml"
+    sha256 = "e7dfccec2a5745dab5cc7a96b4d982beedb392c462237d2203d75ed15dff705d"
+
+    [results.old_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "delayed"
+[[results]]
+all_equal = true
+case_name = "delayed"
+covered = true
+seed = 2
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "46ffa246c3e1db407ec72e9c1c0e6fb3334f9556fcf8bdad6de3270c155087cc"
+    branching_ledger = "e30971e5a759f2c6ab0ebf1837edb3908c821b2eead3bc89d9064bbe4908cd7f"
+    events = "e7df7567b7c0712e5e1e2fb81f32e98d041dc9687bb15c3bc2e7cd1dd19b555c"
+    floating_cleanup = "d3b8f52c9ec75311217a5f607dc2e7da7ded732ba8af3fe89e0813a00017b453"
+    manifest = "be91f960f40ce661f37e62904c9d87a4032102323ac0461709bba8f10720b124"
+    pending_events = "a660ef847d9b3840d96a114b5879968102a7c3f89c646ee98a55e4da611193fa"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "a9896c9c56b358ada00954850824e3042114a3af9bdabc2138d40dee53bd1609"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/delayed-seed2-new.toml"
+    sha256 = "aa20e7b5d5c221b8e01320bc6a18f0f97a05630f5689d322b375a2d063f7adca"
+
+    [results.new_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "delayed"
+
+    [results.old_component_sha256]
+    branches = "46ffa246c3e1db407ec72e9c1c0e6fb3334f9556fcf8bdad6de3270c155087cc"
+    branching_ledger = "e30971e5a759f2c6ab0ebf1837edb3908c821b2eead3bc89d9064bbe4908cd7f"
+    events = "e7df7567b7c0712e5e1e2fb81f32e98d041dc9687bb15c3bc2e7cd1dd19b555c"
+    floating_cleanup = "d3b8f52c9ec75311217a5f607dc2e7da7ded732ba8af3fe89e0813a00017b453"
+    manifest = "be91f960f40ce661f37e62904c9d87a4032102323ac0461709bba8f10720b124"
+    pending_events = "a660ef847d9b3840d96a114b5879968102a7c3f89c646ee98a55e4da611193fa"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "a9896c9c56b358ada00954850824e3042114a3af9bdabc2138d40dee53bd1609"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/delayed-seed2-old.toml"
+    sha256 = "aa20e7b5d5c221b8e01320bc6a18f0f97a05630f5689d322b375a2d063f7adca"
+
+    [results.old_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "delayed"
+[[results]]
+all_equal = true
+case_name = "cycle_delayed"
+covered = true
+seed = 1
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "a4364a5093c3d60fbb5c2b80427f0464b4cd457140707fc6bea073e752ac7882"
+    branching_ledger = "4b76b31ed3eac976d9e73659bc3d77faeaf8d04daea3f8e54bf70626062a7190"
+    events = "23f94828891abe0219362800f8b0cd372531475bc62b67a86b9a57c11713f901"
+    floating_cleanup = "ed3124bf9958f3f2f0402c5be5cfcaf989df586ecc66f47fc925750269947c61"
+    manifest = "fd9b2d95e4710615d83fa56afb95ccc3287f4eadc7f9bbd6bd5adea57bd34193"
+    pending_events = "0cc28a4263b416dae02a3283de594233188197033a5ac3445a8bd8d110887b8a"
+    rng_uint64_hex = "cbf1784f65d67e29fe96cd485a9c37bcdc1d5c9483c0645081a53feb9626107f"
+    topology = "d9e6fa9f0e0b1f6dfb09a07308a2097da6e1a212df347be2535ea4bbd0fc3084"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/cycle_delayed-seed1-new.toml"
+    sha256 = "eb0bef06013ad675307070f2006a8fd92f07a94638b82e5bbb4ca0fff84a9899"
+
+    [results.new_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "cycle_delayed"
+
+    [results.old_component_sha256]
+    branches = "a4364a5093c3d60fbb5c2b80427f0464b4cd457140707fc6bea073e752ac7882"
+    branching_ledger = "4b76b31ed3eac976d9e73659bc3d77faeaf8d04daea3f8e54bf70626062a7190"
+    events = "23f94828891abe0219362800f8b0cd372531475bc62b67a86b9a57c11713f901"
+    floating_cleanup = "ed3124bf9958f3f2f0402c5be5cfcaf989df586ecc66f47fc925750269947c61"
+    manifest = "fd9b2d95e4710615d83fa56afb95ccc3287f4eadc7f9bbd6bd5adea57bd34193"
+    pending_events = "0cc28a4263b416dae02a3283de594233188197033a5ac3445a8bd8d110887b8a"
+    rng_uint64_hex = "cbf1784f65d67e29fe96cd485a9c37bcdc1d5c9483c0645081a53feb9626107f"
+    topology = "d9e6fa9f0e0b1f6dfb09a07308a2097da6e1a212df347be2535ea4bbd0fc3084"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/cycle_delayed-seed1-old.toml"
+    sha256 = "eb0bef06013ad675307070f2006a8fd92f07a94638b82e5bbb4ca0fff84a9899"
+
+    [results.old_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "cycle_delayed"
+[[results]]
+all_equal = true
+case_name = "cycle_delayed"
+covered = true
+seed = 2
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "a4364a5093c3d60fbb5c2b80427f0464b4cd457140707fc6bea073e752ac7882"
+    branching_ledger = "4b76b31ed3eac976d9e73659bc3d77faeaf8d04daea3f8e54bf70626062a7190"
+    events = "23f94828891abe0219362800f8b0cd372531475bc62b67a86b9a57c11713f901"
+    floating_cleanup = "ed3124bf9958f3f2f0402c5be5cfcaf989df586ecc66f47fc925750269947c61"
+    manifest = "73651d233423ec283bf2dea9a576d27d0cf7684496de56490d5b634323d03c80"
+    pending_events = "0cc28a4263b416dae02a3283de594233188197033a5ac3445a8bd8d110887b8a"
+    rng_uint64_hex = "8ada1d90fb61bc1679d04fed7a3b2503c21de4420978ded24cafa70c0ae057ba"
+    topology = "d9e6fa9f0e0b1f6dfb09a07308a2097da6e1a212df347be2535ea4bbd0fc3084"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/cycle_delayed-seed2-new.toml"
+    sha256 = "7af29bd43814d69c5a55d28625070feb3bd713c3ca03d8642ac5702b8dbb203c"
+
+    [results.new_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "cycle_delayed"
+
+    [results.old_component_sha256]
+    branches = "a4364a5093c3d60fbb5c2b80427f0464b4cd457140707fc6bea073e752ac7882"
+    branching_ledger = "4b76b31ed3eac976d9e73659bc3d77faeaf8d04daea3f8e54bf70626062a7190"
+    events = "23f94828891abe0219362800f8b0cd372531475bc62b67a86b9a57c11713f901"
+    floating_cleanup = "ed3124bf9958f3f2f0402c5be5cfcaf989df586ecc66f47fc925750269947c61"
+    manifest = "73651d233423ec283bf2dea9a576d27d0cf7684496de56490d5b634323d03c80"
+    pending_events = "0cc28a4263b416dae02a3283de594233188197033a5ac3445a8bd8d110887b8a"
+    rng_uint64_hex = "8ada1d90fb61bc1679d04fed7a3b2503c21de4420978ded24cafa70c0ae057ba"
+    topology = "d9e6fa9f0e0b1f6dfb09a07308a2097da6e1a212df347be2535ea4bbd0fc3084"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/cycle_delayed-seed2-old.toml"
+    sha256 = "7af29bd43814d69c5a55d28625070feb3bd713c3ca03d8642ac5702b8dbb203c"
+
+    [results.old_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 0
+    required_mechanism = "cycle_delayed"
+[[results]]
+all_equal = true
+case_name = "traumatic"
+covered = true
+seed = 1
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "6c6fede2d593554443723cd03047cb8e6557423dd43beb70f7d441c60fb606bd"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "f1ca1e7acfa2347a0f0a4e7b1470d57d6663010d2ace4ebf9fd802454a57de7e"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "2473477f01339c5d22241aedbaab90abe3a37c046e9fa94065a328436fa3c262"
+    pending_events = "538489ee3e7a419f9ab65f108ccd835ec940f0ab6195cefb7cde0584fd68610d"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/traumatic-seed1-new.toml"
+    sha256 = "fd10419f5c6f0af713c34f764bc49538aefd2db43d2430963ebb8baf6541fd74"
+
+    [results.new_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+
+    [results.old_component_sha256]
+    branches = "6c6fede2d593554443723cd03047cb8e6557423dd43beb70f7d441c60fb606bd"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "f1ca1e7acfa2347a0f0a4e7b1470d57d6663010d2ace4ebf9fd802454a57de7e"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "2473477f01339c5d22241aedbaab90abe3a37c046e9fa94065a328436fa3c262"
+    pending_events = "538489ee3e7a419f9ab65f108ccd835ec940f0ab6195cefb7cde0584fd68610d"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/traumatic-seed1-old.toml"
+    sha256 = "fd10419f5c6f0af713c34f764bc49538aefd2db43d2430963ebb8baf6541fd74"
+
+    [results.old_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+[[results]]
+all_equal = true
+case_name = "traumatic"
+covered = true
+seed = 2
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "6c6fede2d593554443723cd03047cb8e6557423dd43beb70f7d441c60fb606bd"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "f1ca1e7acfa2347a0f0a4e7b1470d57d6663010d2ace4ebf9fd802454a57de7e"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "361284e5df9ad2aec4f97f06c81182a1111095317e80839f8969730081f7fb00"
+    pending_events = "538489ee3e7a419f9ab65f108ccd835ec940f0ab6195cefb7cde0584fd68610d"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/traumatic-seed2-new.toml"
+    sha256 = "3307d8b979eccf1749ca7614af3b7689d88112a0461b9cdb5a23961f16eb9616"
+
+    [results.new_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+
+    [results.old_component_sha256]
+    branches = "6c6fede2d593554443723cd03047cb8e6557423dd43beb70f7d441c60fb606bd"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "f1ca1e7acfa2347a0f0a4e7b1470d57d6663010d2ace4ebf9fd802454a57de7e"
+    floating_cleanup = "f01af5cd2e54c91d558bc9e82020a259045030d961fffd499a3e3c6a9202ebe0"
+    manifest = "361284e5df9ad2aec4f97f06c81182a1111095317e80839f8969730081f7fb00"
+    pending_events = "538489ee3e7a419f9ab65f108ccd835ec940f0ab6195cefb7cde0584fd68610d"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/traumatic-seed2-old.toml"
+    sha256 = "3307d8b979eccf1749ca7614af3b7689d88112a0461b9cdb5a23961f16eb9616"
+
+    [results.old_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+[[results]]
+all_equal = true
+case_name = "floating_cleanup"
+covered = true
+seed = 1
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "4263312e0389d49a6361972ced7edcbb0f32cc405739a5f4383568b6670a200f"
+    branching_ledger = "5454fa078be304b3b9bc013fdb5b5cc37752df67eeaef71706eb8b918516db61"
+    events = "81dd15315552609172ba8a53327ac7a4e902af75a1c08bbd3785053bf8c15160"
+    floating_cleanup = "3e7c0a334c2aee4346e082eda50833bf5931ea374479e4c8ff2441b361c6e6c0"
+    manifest = "e7361de0623f418ac96888bf6e34bd9f497f46f66ae3f42e50ef0620cd8a894a"
+    pending_events = "c6b81d5d44b6fc41c483a1f68c109b912bd0feec5f554cb0250b9e5e95e6aefa"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "94ec421910bdeef47c31be1d8bafd13794d61fca803e7aab3bb7407a98272116"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/floating_cleanup-seed1-new.toml"
+    sha256 = "38e64be82a2bf7970d520cbc4cf8ca9a87bb96cd73d86c6f574d61ea0a200817"
+
+    [results.new_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 1
+    required_mechanism = "immediate"
+
+    [results.old_component_sha256]
+    branches = "4263312e0389d49a6361972ced7edcbb0f32cc405739a5f4383568b6670a200f"
+    branching_ledger = "5454fa078be304b3b9bc013fdb5b5cc37752df67eeaef71706eb8b918516db61"
+    events = "81dd15315552609172ba8a53327ac7a4e902af75a1c08bbd3785053bf8c15160"
+    floating_cleanup = "3e7c0a334c2aee4346e082eda50833bf5931ea374479e4c8ff2441b361c6e6c0"
+    manifest = "e7361de0623f418ac96888bf6e34bd9f497f46f66ae3f42e50ef0620cd8a894a"
+    pending_events = "c6b81d5d44b6fc41c483a1f68c109b912bd0feec5f554cb0250b9e5e95e6aefa"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "94ec421910bdeef47c31be1d8bafd13794d61fca803e7aab3bb7407a98272116"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/floating_cleanup-seed1-old.toml"
+    sha256 = "38e64be82a2bf7970d520cbc4cf8ca9a87bb96cd73d86c6f574d61ea0a200817"
+
+    [results.old_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 1
+    required_mechanism = "immediate"
+[[results]]
+all_equal = true
+case_name = "floating_cleanup"
+covered = true
+seed = 2
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "4263312e0389d49a6361972ced7edcbb0f32cc405739a5f4383568b6670a200f"
+    branching_ledger = "5454fa078be304b3b9bc013fdb5b5cc37752df67eeaef71706eb8b918516db61"
+    events = "81dd15315552609172ba8a53327ac7a4e902af75a1c08bbd3785053bf8c15160"
+    floating_cleanup = "3e7c0a334c2aee4346e082eda50833bf5931ea374479e4c8ff2441b361c6e6c0"
+    manifest = "41987d18c5df92303f3dd957d863adb9530a860589a68afd6f3a2ba81ac7fca0"
+    pending_events = "c6b81d5d44b6fc41c483a1f68c109b912bd0feec5f554cb0250b9e5e95e6aefa"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "94ec421910bdeef47c31be1d8bafd13794d61fca803e7aab3bb7407a98272116"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/floating_cleanup-seed2-new.toml"
+    sha256 = "e23f061ca4f8a2b68cc7553a8498d4dd7acbd0a2ac2cd1dbed453d67f2a0a3f5"
+
+    [results.new_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 1
+    required_mechanism = "immediate"
+
+    [results.old_component_sha256]
+    branches = "4263312e0389d49a6361972ced7edcbb0f32cc405739a5f4383568b6670a200f"
+    branching_ledger = "5454fa078be304b3b9bc013fdb5b5cc37752df67eeaef71706eb8b918516db61"
+    events = "81dd15315552609172ba8a53327ac7a4e902af75a1c08bbd3785053bf8c15160"
+    floating_cleanup = "3e7c0a334c2aee4346e082eda50833bf5931ea374479e4c8ff2441b361c6e6c0"
+    manifest = "41987d18c5df92303f3dd957d863adb9530a860589a68afd6f3a2ba81ac7fca0"
+    pending_events = "c6b81d5d44b6fc41c483a1f68c109b912bd0feec5f554cb0250b9e5e95e6aefa"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "94ec421910bdeef47c31be1d8bafd13794d61fca803e7aab3bb7407a98272116"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/floating_cleanup-seed2-old.toml"
+    sha256 = "e23f061ca4f8a2b68cc7553a8498d4dd7acbd0a2ac2cd1dbed453d67f2a0a3f5"
+
+    [results.old_qualification]
+    branch_count = 2
+    covered = true
+    death_event_count = 0
+    floating_cancelled_event_count = 1
+    required_mechanism = "immediate"
+[[results]]
+all_equal = true
+case_name = "traumatic_early_death"
+covered = true
+seed = 1
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "6a14a5f1810514b85c1091ec80df78f18d9a9f7f32a332fdc67fc71515bfa135"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "7e58f46880553991b1a95e37ae36b9882bf3a1e223e9753f77cae22e2a9b6dc1"
+    floating_cleanup = "c6f81af67129eed3b4a2fad0db004f313915802a9b0f44fe891540def5821e81"
+    manifest = "377ffa058e6cddecc18b75c1555b1c87e2390d9eae31082eedde4ad28dcb8e31"
+    pending_events = "a55474b4d368d098db0eea4b637a3a8d1a18757726a3ac6f35c7bbebd8860fa7"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/traumatic_early_death-seed1-new.toml"
+    sha256 = "80d65e880c452ade25d8bb7b387973d1e5438b928cbcf61eee61cfa765ec6fe5"
+
+    [results.new_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+
+    [results.old_component_sha256]
+    branches = "6a14a5f1810514b85c1091ec80df78f18d9a9f7f32a332fdc67fc71515bfa135"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "7e58f46880553991b1a95e37ae36b9882bf3a1e223e9753f77cae22e2a9b6dc1"
+    floating_cleanup = "c6f81af67129eed3b4a2fad0db004f313915802a9b0f44fe891540def5821e81"
+    manifest = "377ffa058e6cddecc18b75c1555b1c87e2390d9eae31082eedde4ad28dcb8e31"
+    pending_events = "a55474b4d368d098db0eea4b637a3a8d1a18757726a3ac6f35c7bbebd8860fa7"
+    rng_uint64_hex = "091fc5c1004f79cd7412c083efdd58cf4238da46b0398cd6b60b0c3ef750b1ae"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/traumatic_early_death-seed1-old.toml"
+    sha256 = "80d65e880c452ade25d8bb7b387973d1e5438b928cbcf61eee61cfa765ec6fe5"
+
+    [results.old_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+[[results]]
+all_equal = true
+case_name = "traumatic_early_death"
+covered = true
+seed = 2
+stage = 1
+
+    [results.component_equal]
+    branches = true
+    branching_ledger = true
+    events = true
+    floating_cleanup = true
+    manifest = true
+    pending_events = true
+    rng_uint64_hex = true
+    topology = true
+
+    [results.new_component_sha256]
+    branches = "6a14a5f1810514b85c1091ec80df78f18d9a9f7f32a332fdc67fc71515bfa135"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "7e58f46880553991b1a95e37ae36b9882bf3a1e223e9753f77cae22e2a9b6dc1"
+    floating_cleanup = "c6f81af67129eed3b4a2fad0db004f313915802a9b0f44fe891540def5821e81"
+    manifest = "f130cec1f553da53b56caffaf5f451111bd583dcee6174e33d7882ca5bdf7185"
+    pending_events = "a55474b4d368d098db0eea4b637a3a8d1a18757726a3ac6f35c7bbebd8860fa7"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.new_observation]
+    path = "ledger-equivalence-final-observations/traumatic_early_death-seed2-new.toml"
+    sha256 = "e89c8478f3df034fb06921887219045ed2c6eaf62723f7e4d7893ba4e4ad5235"
+
+    [results.new_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+
+    [results.old_component_sha256]
+    branches = "6a14a5f1810514b85c1091ec80df78f18d9a9f7f32a332fdc67fc71515bfa135"
+    branching_ledger = "eef76ffe7e06ef3096721ca11d9f22262f3525ef28c758ea83db252f4b1f9210"
+    events = "7e58f46880553991b1a95e37ae36b9882bf3a1e223e9753f77cae22e2a9b6dc1"
+    floating_cleanup = "c6f81af67129eed3b4a2fad0db004f313915802a9b0f44fe891540def5821e81"
+    manifest = "f130cec1f553da53b56caffaf5f451111bd583dcee6174e33d7882ca5bdf7185"
+    pending_events = "a55474b4d368d098db0eea4b637a3a8d1a18757726a3ac6f35c7bbebd8860fa7"
+    rng_uint64_hex = "c4e318f40b1738a42204ba2d7f6583b52b07d3eabeacdcfeb51e089b0b6ed14e"
+    topology = "dae8dfe9c84fd43ad61aa135b4db0193a096f546d6b46a6fef73775d95e69d62"
+
+    [results.old_observation]
+    path = "ledger-equivalence-final-observations/traumatic_early_death-seed2-old.toml"
+    sha256 = "e89c8478f3df034fb06921887219045ed2c6eaf62723f7e4d7893ba4e4ad5235"
+
+    [results.old_qualification]
+    branch_count = 1
+    covered = true
+    death_event_count = 1
+    floating_cancelled_event_count = 0
+    required_mechanism = "traumatic"
+
+[[sources]]
+path = "Manifest.toml"
+sha256 = "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342"
+[[sources]]
+path = "Project.toml"
+sha256 = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+[[sources]]
+path = "dev/compare_legacy_mechanisms.jl"
+sha256 = "b6909de5791166a71a87008fdab678ea7d26b3aa66bb0e664615221231d59d33"
+[[sources]]
+path = "dev/evidence/par3-2026-10-19/compare_ledger_staging.jl"
+sha256 = "a6dc5eab5360f3d33776976d9dd862fd4f7ca9d6ccf4fa73166912dff5db219c"
+[[sources]]
+path = "src/development/event_queue.jl"
+sha256 = "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+[[sources]]
+path = "src/generation.jl"
+sha256 = "3b0d8ebfdad0a7810459121dccf77b72b92a3f25e2a05d6cd9abf8518d295e31"
+[[sources]]
+path = "src/models/architecture_development.jl"
+sha256 = "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9"
+[[sources]]
+path = "src/outputs/manifest.jl"
+sha256 = "0d097bf8a1b65498620d126b1838fccb7c203e4318cf907af4735b58f586b97f"
+[[sources]]
+path = "src/outputs/tables.jl"
+sha256 = "da04367d7b9faaa0563f3589e5e32aeb0087cc653b674b8ad00143c85c1ba764"
+[[sources]]
+path = "test/fixtures/reference/synthetic_cycle_delayed_stage1/input/synthetic.fpa"
+sha256 = "e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33"
+[[sources]]
+path = "test/fixtures/reference/synthetic_delayed_stage1/input/synthetic.fpa"
+sha256 = "f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388"
+[[sources]]
+path = "test/fixtures/reference/synthetic_immediate_stage1/input/synthetic.fpa"
+sha256 = "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c"
+[[sources]]
+path = "test/fixtures/reference/synthetic_traumatic_stage1/input/synthetic.fpa"
+sha256 = "6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525"
+[[sources]]
+path = "test/test-architecture-model.jl"
+sha256 = "3fd820dcbf1fb870cd091c9980051f39a25395eb12cbae1089216ff1c8b335d7"

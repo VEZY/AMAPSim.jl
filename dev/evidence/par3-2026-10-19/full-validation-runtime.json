@@ -10,7 +10,7 @@
   "limitations": [
     "Snapshots cannot establish whole-run proportions, a speedup ratio or a model-runtime bottleneck.",
     "Separate compilation latency from warmed model execution in a prospective performance benchmark.",
-    "Complete-suite success is recorded independently after process termination."
+    "The complete native run had one Aqua failure, repaired by a final-source focused replay; see validation.json. The interpreted run was stopped and is incomplete."
   ],
   "method": {
     "duration_seconds": 1,

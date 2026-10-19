@@ -1,53 +1,44 @@
 {
-  "assembled_at_utc": "2026-10-19T17:54:47.694927+00:00",
+  "assembled_at_utc": "2026-10-19T18:34:48.787021+00:00",
   "external_archive_relative_to_package": "../archive/validation/par3-2026-10-19",
   "frozen_sources_and_fixtures": {
-    "all_scopes_match_head": true,
-    "checked_against": "HEAD",
-    "git_revision": "f5993e94e212761deb6beaa2b8ed5f4744659073",
-    "mutable_work_in_progress_excluded": [
-      "ROADMAP.md",
-      "dev/evidence/par3-2026-10-19/README.md"
+    "checked_against": "77cb0246f95df9852faae2bc93ad350a580b17c2",
+    "cpp_mechanism_fixture_file_count": 157,
+    "cpp_mechanism_fixtures_unchanged": true,
+    "final_source_delta_from_full_suite": [
+      {
+        "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+        "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+        "path": "src/models/architecture_development.jl"
+      }
     ],
-    "note": "this checks tracked package sources and frozen fixture bytes; it does not claim the entire working tree is clean",
-    "original_fixture_changes_since_protocol_baseline": [],
+    "note": "All pinned fixture bytes retained. Production changed by exactly the function-bound line after the full run; final focused and whole-event checks pass on its new hash.",
     "original_fixture_file_count": 38,
-    "original_fixture_protocol_baseline": "28a0385",
+    "original_fixture_scope": "36 files under test/fixtures/reference plus test/fixtures/README.md and test/fixtures/index.toml",
     "original_fixtures_unchanged": true,
     "scopes": [
       {
-        "changed_paths": [],
-        "git_tree_sha1": "f4dd1327ccb4b4b8c6abaf60fa82291236be97a6",
-        "path": "src",
-        "tracked_file_count": 31,
-        "untracked_paths": [],
-        "working_tree_matches_head": true
-      },
-      {
-        "changed_paths": [],
-        "git_tree_sha1": "9dd872d9658a0911bfecf5dd383bc34fbb3c9081",
+        "byte_identical": true,
         "path": "test/fixtures/reference",
-        "tracked_file_count": 36,
-        "untracked_paths": [],
-        "working_tree_matches_head": true
+        "tracked_file_count": 36
       },
       {
-        "changed_paths": [],
-        "git_tree_sha1": "464a2d8817dcd45ff77404ba9b0876b6ff5b6495",
+        "byte_identical": true,
         "path": "test/fixtures/cpp_mechanisms",
-        "tracked_file_count": 157,
-        "untracked_paths": [],
-        "working_tree_matches_head": true
+        "tracked_file_count": 157
       }
     ]
   },
-  "git_revision": "11701adaf709e0a86f5ec324e1895ab763e61fb4",
+  "git_revision": "ca3b66ab55bb29f244a83375e924048553d749b7",
   "limitations": [
-    "Both complete-suite runs are active at this receipt; no passing full regression gate is claimed.",
-    "The initial focused run retains its one failed obsolete expectation; the corrected reference-fixture file separately passes 449/449.",
-    "Default and explicit 0/0 structural comparisons remain nonexact. No distribution holdout was generated.",
-    "The explicit control changes both flags jointly and cannot isolate their separate causal effects.",
-    "Allocation measurements and concurrent single-run durations do not establish whole-simulation speedup or real-time readiness."
+    "The complete native suite had 7687 passes and one Aqua failure. The one-line correction passes a fresh quality and eight-file focused replay; no single passing complete post-fix run is claimed.",
+    "The slow interpreted full run was terminated through Kaimon and remains explicitly incomplete.",
+    "Earlier authentic baseline source hashes precede the one-line callable bound; those baselines were not regenerated after the dispatch-only correction.",
+    "Both default and explicit unsimplified zero-tolerance structural comparisons remain nonexact; neither examined seed-1 cohort establishes distribution equivalence.",
+    "The 0/0 intervention changes topology and geometry flags jointly and cannot isolate their separate causal effects.",
+    "The deterministic global-U control qualifies only its observed pair; C/Z, hidden-object scope and native global writer compression projection remain open.",
+    "First-own-GU age, joint attachment metrics and prospectively frozen calibration/holdout ensembles remain open. No holdout generated.",
+    "Local allocation measurements and concurrent single-run durations establish neither whole-simulation speedup nor real-time readiness."
   ],
   "retained_evidence_inventory": {
     "all_retained_proofs_are_utf8_text_without_raw_assets": true,
@@ -57,16 +48,16 @@
       ".py",
       ".toml"
     ],
-    "file_count_excluding_readme_and_this_report": 40,
+    "file_count_excluding_readme_and_this_report": 48,
     "largest_file_bytes": 49485,
     "non_utf8_files": [],
     "raw_original_binary_mesh_image_asset_paths": [],
     "scope": "counts, hashes, compact derived observations, authored case definitions and source drivers; proprietary raw outputs/resources remain in the external archive",
-    "total_bytes": 436308
+    "total_bytes": 533609
   },
   "schema_version": 1,
   "scope": "bounded PAR-3 observation/output and ledger-staging validation; no distribution equivalence, biological calibration, global geometry parity, or real-time claim",
-  "status": "partial_validation_full_suite_pending",
+  "status": "partitioned_regression_validated_par3_scientific_gates_open",
   "validations": {
     "architecture": {
       "artifacts": [
@@ -112,8 +103,15 @@
       "scope": "architecture and developmental-site characterization only",
       "selected_testitems": 68,
       "source_check": {
-        "all_recorded_sources_match_current": true,
-        "mismatches": [],
+        "all_recorded_sources_match_current": false,
+        "later_change_note": "The final one-line get! function bound postdates this capture. Authentic baselines were not regenerated; focused tests and whole-event ledger equivalence were rerun on final sources.",
+        "mismatches": [
+          {
+            "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+            "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+            "path": "src/models/architecture_development.jl"
+          }
+        ],
         "recorded_file_count": 31
       },
       "status": "passed"
@@ -260,8 +258,15 @@
       },
       "scope": "already examined authentic seed-1 baselines, without explicit -S/-s and without mesh reconstruction; not holdout or distribution acceptance",
       "source_check": {
-        "all_recorded_sources_match_current": true,
-        "mismatches": [],
+        "all_recorded_sources_match_current": false,
+        "later_change_note": "The final one-line get! function bound postdates this capture. Authentic baselines were not regenerated; focused tests and whole-event ledger equivalence were rerun on final sources.",
+        "mismatches": [
+          {
+            "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+            "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+            "path": "src/models/architecture_development.jl"
+          }
+        ],
         "recorded_file_count": 31
       },
       "status": "completed_diagnostic"
@@ -295,9 +300,9 @@
         "running": false,
         "status_receipt": {
           "location": "external_validation_archive",
-          "path": "native-status-1.toml",
-          "sha256": "12d29bf0539b73a7913ce35a8203888519f795b9b6902bab2d8ee3b2695e4b0f",
-          "size_bytes": 304
+          "path": "final-process-status.toml",
+          "sha256": "e8a88d5190e2752ab17ecb5c0464cfe99e9a68788be7c179df3f870201b745c4",
+          "size_bytes": 310
         },
         "termsignal": 0
       },
@@ -338,6 +343,56 @@
       "status": "passed",
       "total": 449
     },
+    "focused_final": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "focused-final.log",
+          "sha256": "09ea0b2dc4b16653b710225071a3923efc0c5b4e72cf16fab461cc3125ceee1d",
+          "size_bytes": 9754
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "focused-final-receipt.toml",
+          "sha256": "b414ead35ca2bad2d65b388306d0f95d51690d9e5bfdd87e493a74a38b46db1d",
+          "size_bytes": 6415
+        }
+      ],
+      "completed": true,
+      "errors": 0,
+      "failed": 0,
+      "files": [
+        "test-branching-ledger.jl",
+        "test-cpp-fixture-integrity.jl",
+        "test-cpp-mechanism-regressions.jl",
+        "test-cpp-mechanisms.jl",
+        "test-generation-workflow.jl",
+        "test-output-manifest.jl",
+        "test-output-tables.jl",
+        "test-quality.jl",
+        "test-reference-fixtures.jl"
+      ],
+      "passed": 1366,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "final-process-status.toml",
+          "sha256": "e8a88d5190e2752ab17ecb5c0464cfe99e9a68788be7c179df3f870201b745c4",
+          "size_bytes": 310
+        },
+        "termsignal": 0
+      },
+      "scope": "fresh Kaimon-controlled child on final sources: Aqua/package quality plus all eight original focused files",
+      "source_check": {
+        "all_recorded_sources_match_current": true,
+        "mismatches": [],
+        "recorded_file_count": 31
+      },
+      "status": "passed",
+      "total": 1366
+    },
     "focused_initial": {
       "artifacts": [
         {
@@ -363,7 +418,7 @@
       "errors": 0,
       "failed": 1,
       "failure": "test-reference-fixtures.jl:280, synthetic cycle-delayed summary included an empty Zone in the earlier expectation",
-      "failure_resolution": "test assertion corrected separately; frozen expected files unchanged; full-suite result remains pending",
+      "failure_resolution": "Obsolete empty-Zone assertion corrected from unchanged fixture topology; corrected full reference-fixture file and final nine-file subset both pass. Original failed run retained.",
       "files": [
         "test-branching-ledger.jl",
         "test-cpp-fixture-integrity.jl",
@@ -388,53 +443,135 @@
       },
       "scope": "eight focused test files, before the corrected empty-Zone assertion; not a passing rerun",
       "source_check": {
-        "all_recorded_sources_match_current": true,
-        "mismatches": [],
+        "all_recorded_sources_match_current": false,
+        "later_change_note": "The final one-line get! function bound postdates this capture. Authentic baselines were not regenerated; focused tests and whole-event ledger equivalence were rerun on final sources.",
+        "mismatches": [
+          {
+            "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+            "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+            "path": "src/models/architecture_development.jl"
+          }
+        ],
         "recorded_file_count": 31
       },
       "status": "failed_before_test_expectation_correction"
     },
     "full_suite": {
-      "active_artifacts": [
+      "artifacts": [
         {
-          "hash_deferred_until_completion": true,
           "location": "external_validation_archive",
-          "path": "full.log",
-          "sha256": null
+          "path": "full-native.log",
+          "sha256": "be2a4a106b1b026410a7c76e7d049730f9372eb26a882bce71749146d260db85",
+          "size_bytes": 163027
         },
         {
-          "hash_deferred_until_completion": true,
+          "location": "external_validation_archive",
+          "path": "full-native-receipt.toml",
+          "sha256": "99d97bd98a82033e9afd2f7b6b9e2a91993c818a7230b4bef30b5a0b8f6001e5",
+          "size_bytes": 8698
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "final-process-status.toml",
+          "sha256": "e8a88d5190e2752ab17ecb5c0464cfe99e9a68788be7c179df3f870201b745c4",
+          "size_bytes": 310
+        }
+      ],
+      "compile_enabled": 1,
+      "driver_completed": false,
+      "elapsed_seconds": 2110.6,
+      "errors": 0,
+      "exitcode": 1,
+      "failed": 1,
+      "opt_level": 2,
+      "passed": 7687,
+      "repair": "Restrict the private default callable to F<:Function; all production and test callers are functions",
+      "repaired_by": "focused_final",
+      "run_completed": true,
+      "scope": "complete native TestItemRunner suite before the one-line get! dispatch bound; no complete post-fix rerun is claimed",
+      "sole_failure": "Aqua Method ambiguity: 14 ambiguous pairs from the unbounded default::F get! method",
+      "source_check": {
+        "all_recorded_sources_match_current": false,
+        "mismatches": [
+          {
+            "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+            "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+            "path": "src/models/architecture_development.jl"
+          }
+        ],
+        "recorded_file_count": 84
+      },
+      "status": "failed_once_sole_quality_failure_repaired_by_focused_replay",
+      "termsignal": 0,
+      "total": 7688,
+      "tracked_source_snapshot_matches_revision": "bca2983",
+      "untracked_environment_snapshot_note": "test/Manifest-v1.13.toml is ignored; its current SHA matches the captured pre-run receipt"
+    },
+    "global_u_mask_control": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/global-u-mask-observations.json",
+          "sha256": "e422272a36dfbd9480a3020e011587a5fb4e9c6851a2d8ae703db01e06e83a39",
+          "size_bytes": 17208
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/global-u-mask-provenance.json",
+          "sha256": "572e8d995847b9961c9f2c87cb6eec981d6d1945c6e6b80437aad725f1c69426",
+          "size_bytes": 3060
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-2026-10-19/global-u-mask-prior-summary-replay.json",
+          "sha256": "dfe82143b7164b1b15ac2ed2ea2bedb317ff5e4f76b4435dc77f93aebf03f58f",
+          "size_bytes": 4258
+        }
+      ],
+      "captures": 4,
+      "distinct_deterministic_profiles": 2,
+      "global_U_mask_supported_in_this_control": true,
+      "holdout_generated": false,
+      "native_projection_completed": false,
+      "scope": "one primary E held fixed, lateral one versus two E/GU; raw export gains U globally; no internal timestamp, C/Z or hidden-object inference",
+      "status": "authenticated_targeted_contract_supported",
+      "technical_repeats_per_profile": 2
+    },
+    "interpreted_full_diagnostic": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "full.log",
+          "sha256": "ad3c753154b759f64b6665065c7e11971e16f9adcd98a1d8cc77b2205070a6b2",
+          "size_bytes": 60372
+        },
+        {
           "location": "external_validation_archive",
           "path": "full-receipt.toml",
-          "sha256": null
+          "sha256": "91d353a127c1c9fa5790a237c46d4f708fc15793ec176aa10858d510b286e751",
+          "size_bytes": 8698
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "stop-interpreted-after-quality-failure.json",
+          "sha256": "8c1f6bdf308f20422e3a3579146a4025d0bea9c5dc25c3e8421daf748bafe58a",
+          "size_bytes": 286
         }
       ],
       "completed": false,
-      "errors": null,
-      "exitcode": null,
-      "failed": null,
-      "native_run": {
-        "exitcode": null,
-        "status": "running",
+      "process": {
+        "exitcode": 0,
+        "running": false,
         "status_receipt": {
           "location": "external_validation_archive",
-          "path": "native-status-1.toml",
-          "sha256": "12d29bf0539b73a7913ce35a8203888519f795b9b6902bab2d8ee3b2695e4b0f",
-          "size_bytes": 304
+          "path": "final-process-status.toml",
+          "sha256": "e8a88d5190e2752ab17ecb5c0464cfe99e9a68788be7c179df3f870201b745c4",
+          "size_bytes": 310
         },
-        "termsignal": null
+        "termsignal": 15
       },
-      "note": "running-process sentinel exitcode/termsignal values are not real termination results; active artifacts were neither read nor hashed by this consolidation",
-      "passed": null,
-      "process_status_receipt": {
-        "location": "external_validation_archive",
-        "path": "processes-final.json",
-        "sha256": "fc46ce49c53313e856cbce62c7b3b3051e46ac77fb6eeff03c4948a401a624d8",
-        "size_bytes": 808
-      },
-      "scope": "interpreted full suite (--compile=min -O0); still active at this receipt",
-      "status": "running",
-      "termsignal": null
+      "scope": "--compile=min -O0 full-suite attempt stopped through Kaimon after the native suite exposed the quality failure; not a success or speed comparison",
+      "status": "interrupted_incomplete"
     },
     "interrupted_initial_baseline": {
       "artifacts": [
@@ -568,6 +705,52 @@
       },
       "scope": "same Julia code with deepcopy versus local overlay; exact whole-event observations, not an independent C++ oracle or a speed measurement",
       "source_check": {
+        "all_recorded_sources_match_current": false,
+        "mismatches": [
+          {
+            "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+            "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+            "path": "src/models/architecture_development.jl"
+          }
+        ],
+        "recorded_file_count": 14
+      },
+      "status": "passed",
+      "trajectories": 12
+    },
+    "ledger_equivalence_final": {
+      "all_equal": true,
+      "all_trajectories_qualified": true,
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "ledger-equivalence-final.toml",
+          "sha256": "973eb84ab23cd57f0ed09d6476eff94b16b566e8da659052c74f180553ea3b14",
+          "size_bytes": 34591
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "equivalence-final.log",
+          "sha256": "46e36ec859b510a794a2b755e2c4693a440168869751e4552709b82fcb3a3f9b",
+          "size_bytes": 2961
+        }
+      ],
+      "captures": 24,
+      "constructor_restored": true,
+      "observed_components_per_trajectory": 8,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "status_receipt": {
+          "location": "external_validation_archive",
+          "path": "final-process-status.toml",
+          "sha256": "e8a88d5190e2752ab17ecb5c0464cfe99e9a68788be7c179df3f870201b745c4",
+          "size_bytes": 310
+        },
+        "termsignal": 0
+      },
+      "scope": "fresh final-source rerun of six profiles and two seeds, deepcopy versus overlay; exact events, branches, manifest, topology, final RNG samples, ledger, queue and cleanup",
+      "source_check": {
         "all_recorded_sources_match_current": true,
         "mismatches": [],
         "recorded_file_count": 14
@@ -614,8 +797,15 @@
       "rows": 4,
       "scope": "same authored mixed matrix after output-contract correction; native growth unchanged, legacy observation changes intentionally",
       "source_check": {
-        "all_recorded_sources_match_current": true,
-        "mismatches": [],
+        "all_recorded_sources_match_current": false,
+        "later_change_note": "The final one-line get! function bound postdates this capture. Authentic baselines were not regenerated; focused tests and whole-event ledger equivalence were rerun on final sources.",
+        "mismatches": [
+          {
+            "captured_sha256": "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51",
+            "current_sha256": "51a0020e627a1c44f9c1552255893bf77135702a98d7e8cd2e92fc726b378bf9",
+            "path": "src/models/architecture_development.jl"
+          }
+        ],
         "recorded_file_count": 31
       },
       "status": "completed_diagnostic"
@@ -656,6 +846,22 @@
       "rows": 4,
       "scope": "authored mixed-preformation matrix before output-contract correction; observations are not a parity oracle",
       "status": "completed_diagnostic"
+    },
+    "reference_harness": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "global-u-mask-python-tests.json",
+          "sha256": "6dc463ce4bb8be004770f6b5c20f1a8aa2ec9bfa53ca3d6fd30b88bc2da8d034",
+          "size_bytes": 3336
+        }
+      ],
+      "exitcode": 0,
+      "hash_scope": "Current source/test inventory after observed run; these files were not edited by this agent between the passing run and this receipt. Not a simultaneous in-process snapshot.",
+      "prior_summaries_replayed_byte_identically": 8,
+      "scope": "offline Python reference/capture/audit support tooling, separate from the Julia simulation suite",
+      "status": "passed",
+      "tests": 142
     },
     "unsimplified_controls": {
       "artifacts": [

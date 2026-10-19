@@ -169,6 +169,13 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Une paire déterministe supplémentaire confirme le masque global U sur son
   contraste ciblé ; le lecteur accepte désormais les niveaux U/Z omis dans
   `CLASSES`, avec zéros de lignes exportées sans inférence d'organes logiques.
+  Validation Kaimon : suite native terminée avec 7 687 réussites et un échec
+  Aqua, corrigé par une borne de signature ; le rejeu ciblé incluant Aqua
+  passe 1 366 assertions et les 12 trajectoires avant/après optimisation
+  concordent encore. Il ne s'agit pas d'une nouvelle suite complète verte.
+  Les 142 tests de l'outillage de référence passent ; les fixtures figées
+  restent inchangées. Les [reçus](dev/evidence/par3-2026-10-19/validation.json)
+  conservent les échecs et interruptions antérieurs.
   Terminer la projection des niveaux compressés et les métriques d'attachement
   conjointes, puis fixer métriques, seuils et partitions calibration/holdout avant les
   ensembles ; promouvoir les références authentiques avec leur provenance.

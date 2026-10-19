@@ -151,7 +151,7 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   inchangé. La documentation et les 96 tests Python passent également.
   Les limites géométriques et du mode primaire 6 restent dans PAR-4.
   Voir le [rapport et les reçus](dev/evidence/par2-2026-10-19/README.md).
-- [ ] **PAR-3 — valider la topologie et les distributions (P0 ; après PAR-2).**
+- [ ] **PAR-3 — valider la topologie par comparaisons déterministes (P0 ; après PAR-2).**
   Réévaluer Rauh et le résidu latéral Merisier avec des observables concordants.
   Le premier jalon a corrigé la confusion entre tests et Internodes réalisés,
   la visibilité des conteneurs vides et le rang réalisé du porteur ; les états
@@ -189,9 +189,8 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Aucun nouveau passage de la suite complète n'est revendiqué. Les diagnostics
   Rauh/Merisier régénérés conservent les compteurs natifs et les écarts connus.
   Voir le [rapport du lot](dev/evidence/par3-projection-2026-10-19/README.md).
-  Le [protocole proposé](reference/legacy/distributions/proposed-v1/README.md)
-  et son planificateur hors ligne séparent calibration/holdout et moteurs,
-  réservent les graines antérieures et chiffrent les répétitions techniques.
+  Les protocoles de distributions et leur planificateur restent des propositions
+  historiques ; ils ne définissent plus la prochaine étape de PAR-3.
   **Évaluateur d'incertitude implémenté :** contrastes de Welch propres à chaque
   borne du rapport des moyennes, bandes DKW marginales avec borne d'union et
   rapports de quantiles obtenus par inversion de CDF. Le noyau passe 285
@@ -203,25 +202,41 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   vertes, soit 424 assertions ciblées pour ce lot, sans nouvelle suite complète.
   Les preuves et le résultat du contrôle d'admission sont dans le
   [rapport d'incertitude](dev/evidence/par3-uncertainty-2026-10-19/README.md).
-  La [proposition finale à revoir](reference/legacy/distributions/final-proposal-v1/README.md)
-  conserve 32 plantes de calibration et 512 de holdout par profil et moteur,
-  soit 3 272 invocations avec répétitions. Le budget distingue les phases :
-  environ 5,25 Go bruts C++ pour la calibration, puis 83,98 Go pour le holdout ;
-  les réservations proposées sont 12 Go pour la calibration et 200 Go pour la
-  campagne complète. Les durées extrapolées des
-  mesures historiques restent à recalibrer sur le pipeline réel.
-  Le gel et toute exécution restent interdits dans cette proposition. Restent
-  les extracteurs d'observations réelles et leur producteur de reçus, la
-  justification des hypothèses RNG/échantillonnage, l'attestation des expositions
-  de graines hors inventaire et la revue des marges/budgets. L'inventaire borné
-  de 218 métadonnées externes ne trouve aucune graine prévue déjà observée.
-  Aucun ensemble n'est généré ; une autorisation de calibration puis une
-  décision distincte avant holdout sont prévues.
+  **Réorientation demandée :** la campagne 32/512 et ses 3 272 invocations sont
+  retirées du plan courant, car leur coût est disproportionné pour diagnostiquer
+  la parité. La [proposition chiffrée](reference/legacy/distributions/final-proposal-v1/README.md)
+  reste conservée comme preuve de cette option écartée ; ses fichiers et reçus
+  figés ne sont pas réécrits. L'évaluateur d'incertitude n'est pas un prérequis
+  de la validation déterministe. Aucun ensemble n'a été généré.
+  **Prochaine étape :** exploiter les petits cas et traces C++ de PAR-2 pour
+  comparer les mécanismes avec des tirages contrôlés. Une graine fixe permet
+  de reproduire chaque moteur ; elle ne suffit pas à aligner leurs tirages.
+  L'audit confirme `Xoshiro` et Distributions.jl côté Julia, avec des algorithmes
+  de lois différents de ceux du C++. Les traces PAR-2 ne contiennent pas encore
+  les tirages. L'injection doit intervenir avant l'initialisation du bourgeon,
+  et la politique d'échantillonnage doit être propagée par le runtime.
+  Commencer par un seul petit cas probabiliste et une seule graine, puis un
+  journal compact des tirages avec mécanisme, paramètres et position de
+  consommation. Le rejeu doit refuser un appel inattendu ou une fin de flux,
+  et signaler la première divergence sans continuer ni remplacer des valeurs.
+  Vérifier séparément les transformations des lois et les règles d'architecture :
+  forcer un résultat tiré ne prouve pas que la loi qui le produit est correcte.
+  L'oracle C++ recompilé et le binaire historique restent deux références
+  distinctes ; un rejeu instrumenté du premier ne valide pas le second.
+  Prévoir un prototype borné à quelques minutes, sans géométrie ni exports
+  volumineux ; ce plafond est une limite d'expérience, pas une durée mesurée.
+  Les coûts historiques Julia incluent parsing, construction et croissance
+  sous `--compile=yes -O0`, sans mesure d'un débit stabilisé ; les exports sont
+  hors de ce timer. Mesurer le coût d'une exécution Julia optimisée avant
+  toute extrapolation. Revenir à Rauh/Merisier sur des stades courts et arrêter
+  à la première différence, plutôt que comparer seulement les effectifs finaux.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
-  **Acceptation :** critères passés séparément sur chaque partition, ou écarts
-  et limites annoncés explicitement. L'identité à seed C++/Julia identique n'est
-  pas promise par défaut ; un besoin d'identité exacte ouvrirait un lot distinct.
+  **Acceptation :** lois testées sur des entrées contrôlées et événements,
+  états, attachements et comptes comparés sur les cas déterministes ; tout
+  écart restant est localisé et décrit. Un rejeu conditionné par des tirages
+  imposés établit une parité bornée des mécanismes, sans prétendre à lui seul
+  démontrer l'équivalence globale des distributions de plantes.
 - [ ] **PAR-4 — terminer la comparaison géométrique globale (P0 ; peut avancer
   avec PAR-2/PAR-3).** Expliquer les 627 positions Rauh sans géométrie Julia,
   l'écart d'enveloppe atteignant 70,807 cm et les différences de maillage.

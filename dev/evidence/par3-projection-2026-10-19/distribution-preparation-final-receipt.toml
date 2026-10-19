@@ -1,0 +1,14 @@
+completed = true
+julia_version = "1.13.1"
+package_root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+plan_sha256 = "05128b957008938c9a2aec8c38f6dc77f26eb149f86e7332459363fc8a6c2e28"
+
+[file_sha256]
+"Project.toml" = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+"dev/evidence/par3-projection-2026-10-19/controls-julia-receipt.toml" = "703ddef76991fc79b573ffc0d1a8ada0a5f978ce1e5acce7006a95deb3a04f42"
+"dev/prepare_distribution_validation.jl" = "83957a77ba94882d14a95ce5eadab4d96596e13e074c2e9df1cd2505d1cb1a83"
+"reference/legacy/distributions/proposed-v1/README.md" = "d3d6b153a310899520413333960fc69ec707424fc6a8f0ea88f0a1fe015e41ed"
+"reference/legacy/distributions/proposed-v1/protocol.toml" = "68409d5753ce388c5dac0a2b15c96ab86bf19cfc00b20c2afbbc0b7626cd62ec"
+"test/Manifest-v1.13.toml" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"test/Project.toml" = "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"
+"test/test-distribution-preparation.jl" = "0c6a1600c5ac50913bf9c0b32751e45b3ce3d10be9a017296bd610e53d003408"

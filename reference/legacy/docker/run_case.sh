@@ -47,6 +47,8 @@ absolute_existing_dir() {
     (cd "$input" && pwd -P)
 }
 
+runner_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+producer_path="$(absolute_existing_file "$runner_directory/run_case.py")"
 case_path="$(absolute_existing_file "$case_input")"
 amapstudio_parent="$(absolute_existing_dir "$AMAPSTUDIO_ROOT")"
 install_root="$amapstudio_parent/AMAPSTUDIO"
@@ -100,6 +102,7 @@ while [[ "$run_number" -le "$run_count" ]]; do
         --tmpfs /work:rw,noexec,nosuid,nodev,size=512m,mode=1777 \
         --mount "type=bind,src=$install_root,dst=/amapstudio,readonly" \
         --mount "type=bind,src=$source_root,dst=/amapstudio-source,readonly" \
+        --mount "type=bind,src=$producer_path,dst=/opt/amapsim-reference/run_case.py,readonly" \
         --mount "type=bind,src=$case_path,dst=/case.toml,readonly" \
         --mount "type=bind,src=$run_dir,dst=/outputs" \
         --env LD_LIBRARY_PATH=/amapstudio/ext/linux64 \

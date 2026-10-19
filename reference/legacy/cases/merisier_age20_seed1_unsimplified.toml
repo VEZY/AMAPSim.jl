@@ -1,0 +1,12 @@
+case_name = "merisier_age20_seed1_unsimplified"
+source_bundle = "jeeb/trunk/samples/amapsim/Merisier"
+fpa = "merisier.fpa"
+age = 20
+seed = 1
+topology_simplification = 0
+geometry_simplification = 0
+output_modes = ["linetree", "opf", "mtg"]
+output_prefix = "merisier_reference_unsimplified"
+
+# With no bundle_files list, every regular file in the self-contained Merisier
+# directory is staged and hashed.

@@ -23,7 +23,7 @@ import summarize_mtg
 
 
 AuditError = audit.PromotionAuditError
-VERSION = 1
+VERSION = 2
 MODE_FLAGS = {"linetree": "-g", "opf": "-gl", "mtg": "-a"}
 MODE_PLUGINS = {"linetree": "libOutputLineTreeAmapsim.so", "opf": "libOutputOpf.so",
                 "mtg": "libOutputMtgAmapsim.so"}
@@ -98,13 +98,23 @@ def verify_record(root: Path, entry: dict[str, Any], verified: dict[str, str]) -
 def audit_ensemble(index_path: Path, manifest_paths: list[Path], input_root: Path, *,
                    parameter_file: str, age: int, fpa_sha256: str, bundle_sha256: str,
                    gaspp_sha256: str, image_sha256: str, runtime_sha256: str,
-                   output_modes: list[str], runs_per_seed: int = 1) -> tuple[dict[str, Any], dict[str, bytes]]:
+                   output_modes: list[str], runs_per_seed: int = 1,
+                   topology_simplification: int | None = None,
+                   geometry_simplification: int | None = None,
+                   producer_sha256: str | None = None) -> tuple[dict[str, Any], dict[str, bytes]]:
     """Read and validate all evidence; return receipt and immutable export bytes."""
     pins = {"fpa_sha256": fpa_sha256, "bundle_sha256": bundle_sha256,
             "gaspp_sha256": gaspp_sha256, "image_sha256": image_sha256.removeprefix("sha256:"),
             "runtime_sha256": runtime_sha256}
+    if producer_sha256 is not None:
+        pins["producer_sha256"] = producer_sha256
     for name, value in pins.items():
         audit.require_sha256(value, name)
+    simplification = {"topology_simplification": topology_simplification,
+                      "geometry_simplification": geometry_simplification}
+    for name, value in simplification.items():
+        require(value is None or type(value) is int and 0 <= value <= 3,
+                f"{name} must be an integer in 0..3 or None")
     require(type(age) is int and age > 0 and type(runs_per_seed) is int and runs_per_seed > 0,
             "age and runs_per_seed must be positive integers")
     require(bool(output_modes) and len(set(output_modes)) == len(output_modes)
@@ -159,6 +169,14 @@ def audit_ensemble(index_path: Path, manifest_paths: list[Path], input_root: Pat
         require(case.get("fpa") == parameter_file and type(case.get("age")) is int and case["age"] == age,
                 "capture parameter filename or age differs from caller declaration")
         require(case.get("output_modes") == output_modes, "capture output modes differ from declaration")
+        for name, value in simplification.items():
+            recorded = case.get(name)
+            require(recorded is None if value is None else
+                    type(recorded) is int and recorded == value,
+                    f"capture {name} differs from explicit declaration")
+        if producer_sha256 is not None:
+            require(manifest.get("harness", {}).get("producer_sha256") == producer_sha256,
+                    "capture producer differs from explicit pin")
         execution, validation = manifest.get("execution", {}), manifest.get("validation", {})
         status = execution.get("raw_exit_status")
         expected_class = {0: "success", 1: "success_with_validated_status_1"}
@@ -173,6 +191,8 @@ def audit_ensemble(index_path: Path, manifest_paths: list[Path], input_root: Pat
         require(runtime_digest(manifest) == pins["runtime_sha256"], "runtime closure differs from explicit pin")
         expected_command = [manifest["binary"]["gaspp"]["path"], "/work/case/" + parameter_file,
                             str(age), str(seed), *(MODE_FLAGS[mode] for mode in output_modes),
+                            *([] if topology_simplification is None else [f"-S{topology_simplification}"]),
+                            *([] if geometry_simplification is None else [f"-s{geometry_simplification}"]),
                             "-o/outputs/raw/" + str(case.get("output_prefix"))]
         require(execution.get("command_argv") == expected_command and execution.get("working_directory") == "/work/case",
                 "execution command differs from capture declaration")
@@ -251,6 +271,7 @@ def audit_ensemble(index_path: Path, manifest_paths: list[Path], input_root: Pat
     report = {"schema_version": 1, "status": "validated", "scope": "archived executable provenance preflight; no scientific acceptance",
               "case_name": index["case_name"], "age": age, "parameter_file": parameter_file,
               "pins": pins, "runs_per_seed": runs_per_seed, "output_modes": output_modes,
+              **{name: value for name, value in simplification.items() if value is not None},
               "input_index": str(index_path), "input_index_sha256": verified[str(index_path)],
               "samples": rows, "protected_roots": sorted(protected), "verified_file_sha256": verified,
               "tool_sha256": {str(tool.resolve()): audit.sha256_file(tool) for tool in tools},
@@ -291,6 +312,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--age', type=int, required=True)
     parser.add_argument('--runs-per-seed', type=int, default=1)
     parser.add_argument('--output-modes', nargs='+', choices=tuple(MODE_FLAGS), required=True)
+    parser.add_argument('--topology-simplification', type=int, choices=range(4))
+    parser.add_argument('--geometry-simplification', type=int, choices=range(4))
+    parser.add_argument('--producer-sha256')
     for pin in ('fpa', 'bundle', 'gaspp', 'image', 'runtime'):
         parser.add_argument(f'--{pin}-sha256', required=True)
     args = parser.parse_args(argv)
@@ -299,7 +323,10 @@ def main(argv: list[str] | None = None) -> int:
             parameter_file=args.parameter_file, age=args.age, fpa_sha256=args.fpa_sha256,
             bundle_sha256=args.bundle_sha256, gaspp_sha256=args.gaspp_sha256,
             image_sha256=args.image_sha256, runtime_sha256=args.runtime_sha256,
-            output_modes=args.output_modes, runs_per_seed=args.runs_per_seed)
+            output_modes=args.output_modes, runs_per_seed=args.runs_per_seed,
+            topology_simplification=args.topology_simplification,
+            geometry_simplification=args.geometry_simplification,
+            producer_sha256=args.producer_sha256)
         export_index(report, samples, args.output_directory)
     except (AuditError, OSError, ValueError, TypeError, KeyError) as error:
         print(f'ensemble provenance audit failed: {error}', file=sys.stderr)

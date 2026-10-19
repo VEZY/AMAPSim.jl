@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
+import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from contextlib import ExitStack, redirect_stdout
 from unittest.mock import patch
 
 
@@ -83,6 +88,132 @@ class CaseValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(run_case.HarnessError, "seed must be non-negative"):
                 run_case.load_case(self.write_case(Path(directory), invalid))
+
+    def test_simplification_levels_are_optional_strict_integers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            unchanged = run_case.load_case(self.write_case(root, VALID_CASE))
+            self.assertNotIn("topology_simplification", unchanged)
+            self.assertNotIn("geometry_simplification", unchanged)
+            for field in run_case.SIMPLIFICATION_FLAGS:
+                for level in range(4):
+                    with self.subTest(field=field, level=level):
+                        loaded = run_case.load_case(self.write_case(root, VALID_CASE + f"{field} = {level}\n"))
+                        self.assertEqual(loaded[field], level)
+                for invalid in ("true", "false", "0.0", "3.0", "-1", "4", '"0"', "nan"):
+                    with self.subTest(field=field, invalid=invalid):
+                        with self.assertRaisesRegex(run_case.HarnessError, "integer from 0 to 3"):
+                            run_case.load_case(self.write_case(root, VALID_CASE + f"{field} = {invalid}\n"))
+
+    def test_unknown_case_keys_and_simplification_typo_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for key in ("topology_simplfication", "geometry_simplfication", "unknown_option"):
+                with self.subTest(key=key):
+                    with self.assertRaisesRegex(run_case.HarnessError, f"unknown case fields: {key}"):
+                        run_case.load_case(self.write_case(Path(directory), VALID_CASE + f"{key} = 0\n"))
+
+
+class RunnerCommandTests(unittest.TestCase):
+    def test_absent_simplification_preserves_exact_legacy_command(self):
+        case = {"age": 10, "seed": 2, "output_modes": ["linetree", "opf", "mtg"]}
+        self.assertEqual(run_case.build_command(case, Path("/work/case/example.fpa"), Path("/outputs/raw/tree")), [
+            "/amapstudio/ext/linux64/gaspp", "/work/case/example.fpa", "10", "2",
+            "-g", "-gl", "-a", "-o/outputs/raw/tree",
+        ])
+        case.update(topology_simplification=0, geometry_simplification=3)
+        command = run_case.build_command(case, Path("/work/case/example.fpa"), Path("/outputs/raw/tree"))
+        self.assertEqual(command[-3:], ["-S0", "-s3", "-o/outputs/raw/tree"])
+        self.assertEqual(command[:-3], [
+            "/amapstudio/ext/linux64/gaspp", "/work/case/example.fpa", "10", "2", "-g", "-gl", "-a",
+        ])
+        del case["topology_simplification"]
+        self.assertEqual(run_case.build_command(case, Path("a.fpa"), Path("tree"))[-2:], ["-s3", "-otree"])
+        del case["geometry_simplification"]
+        case["topology_simplification"] = 2
+        self.assertEqual(run_case.build_command(case, Path("a.fpa"), Path("tree"))[-2:], ["-S2", "-otree"])
+
+    def test_capture_manifest_records_executed_producer_and_optional_flags(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            case_path, output, runtime = root / "case.toml", root / "output", root / "runtime"
+            output.mkdir()
+            runtime.mkdir()
+            (runtime / "gaspp").write_bytes(b"test executable placeholder; never executed")
+            case_path.write_text(VALID_CASE + "topology_simplification = 0\ngeometry_simplification = 0\n", encoding="utf-8")
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(sys, "argv", ["run_case.py", str(case_path), str(output)]))
+                stack.enter_context(patch.object(run_case, "RUNTIME_ROOT", runtime))
+                stack.enter_context(patch.object(run_case, "stage_case", return_value=[]))
+                stack.enter_context(patch.object(Path, "mkdir")) # Suppress the container-only /work/home.
+                stack.enter_context(patch.object(run_case, "inspect_binaries", return_value={"missing_libraries": []}))
+                for name, value in (("package_inventory", []), ("read_os_release", {}), ("security_runtime", {})):
+                    stack.enter_context(patch.object(run_case, name, return_value=value))
+                stack.enter_context(patch.object(run_case, "run_text", return_value={"stdout": "", "stderr": "", "exit_status": 0}))
+                process = stack.enter_context(patch.object(run_case.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)))
+                stack.enter_context(patch.object(run_case, "validate_outputs", return_value={"all_passed": True, "modes": {}}))
+                stack.enter_context(redirect_stdout(io.StringIO()))
+                self.assertEqual(run_case.main(), 0)
+            manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+            expected_hash = hashlib.sha256(Path(run_case.__file__).read_bytes()).hexdigest()
+            self.assertEqual(manifest["harness"], {"producer_filename": "run_case.py", "producer_sha256": expected_hash})
+            self.assertEqual(manifest["case"]["topology_simplification"], 0)
+            self.assertEqual(manifest["case"]["geometry_simplification"], 0)
+            self.assertEqual(manifest["execution"]["command_argv"][-3:-1], ["-S0", "-s0"])
+            self.assertEqual(process.call_args.args[0], manifest["execution"]["command_argv"])
+
+    def test_wrapper_mounts_current_producer_readonly_without_changing_runtime_security(self):
+        # Exercise the shell argument construction with a local Docker stub.
+        # No Docker daemon, image, proprietary runtime, or simulation is used.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tools, parent = root / "fake tools", root / "private inputs"
+            tools.mkdir()
+            runtime = parent / "AMAPSTUDIO" / "ext" / "linux64"
+            runtime.mkdir(parents=True)
+            gaspp = runtime / "gaspp"
+            gaspp.write_bytes(b"not executed")
+            gaspp.chmod(0o755)
+            (parent / "AMAPSTUDIO-source" / "jeeb" / "trunk" / "samples" / "amapsim").mkdir(parents=True)
+            log = root / "docker-arguments.jsonl"
+            stub = tools / "docker"
+            stub.write_text('''#!/usr/bin/env python3
+import json, os, sys
+args = sys.argv[1:]
+with open(os.environ["AMAPSIM_FAKE_DOCKER_LOG"], "a") as stream:
+    stream.write(json.dumps(args) + "\\n")
+if args[:2] == ["image", "inspect"]:
+    if "Architecture" in args[2]: print("amd64")
+    elif "RepoDigests" in args[2]: print("[]")
+    else: print("sha256:" + "a" * 64)
+elif args[0] == "version": print("{}")
+elif args[0] != "run": sys.exit(99)
+''', encoding="utf-8")
+            stub.chmod(0o755)
+            case = root / "case.toml"
+            case.write_text(VALID_CASE, encoding="utf-8")
+            wrapper = DOCKER_DIR / "run_case.sh"
+            environment = os.environ.copy()
+            environment.update({
+                "PATH": str(tools) + os.pathsep + environment.get("PATH", os.defpath),
+                "AMAPSTUDIO_ROOT": str(parent), "AMAPSIM_FAKE_DOCKER_LOG": str(log),
+                "AMAPSIM_REFERENCE_IMAGE": "sha256:" + "a" * 64,
+            })
+            result = subprocess.run(["bash", str(wrapper), str(case), str(root / "output space"), "1"],
+                                    env=environment, capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            calls = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+            runs = [call for call in calls if call[0] == "run"]
+            self.assertEqual(len(runs), 1)
+            command = runs[0]
+            producer = (DOCKER_DIR / "run_case.py").resolve()
+            self.assertIn(f"type=bind,src={producer},dst=/opt/amapsim-reference/run_case.py,readonly", command)
+            for flag in ("--platform=linux/amd64", "--network=none", "--read-only", "--cap-drop=ALL",
+                         "--security-opt=no-new-privileges", "--pids-limit=256", f"--user={os.getuid()}:{os.getgid()}"):
+                self.assertIn(flag, command)
+            self.assertIn("/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777", command)
+            self.assertIn("/work:rw,noexec,nosuid,nodev,size=512m,mode=1777", command)
+            self.assertEqual(command[-3:], [environment["AMAPSIM_REFERENCE_IMAGE"], "/case.toml", "/outputs"])
+            self.assertFalse(any(call[0] == "build" for call in calls))
 
 
 class OutputValidationTests(unittest.TestCase):

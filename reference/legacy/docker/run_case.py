@@ -30,6 +30,10 @@ REQUIRED_PLUGINS = {
     "mtg": "libOutputMtgAmapsim.so",
 }
 MODE_FLAGS = {"linetree": "-g", "opf": "-gl", "mtg": "-a"}
+SIMPLIFICATION_FLAGS = {
+    "topology_simplification": "-S",
+    "geometry_simplification": "-s",
+}
 FATAL_LOG_PATTERNS = (
     "segmentation fault",
     "undefined symbol",
@@ -63,6 +67,31 @@ def file_record(path: Path, relative_to: Path | None = None) -> dict[str, Any]:
     }
 
 
+def harness_record() -> dict[str, str]:
+    producer = Path(__file__).resolve(strict=True)
+    return {"producer_filename": producer.name, "producer_sha256": sha256_file(producer)}
+
+
+def simplification_flags(case: dict[str, Any]) -> list[str]:
+    flags = []
+    for key, flag in SIMPLIFICATION_FLAGS.items():
+        if key not in case:
+            continue
+        value = case[key]
+        if type(value) is not int or not 0 <= value <= 3:
+            raise HarnessError(f"case field {key!r} must be an integer from 0 to 3")
+        flags.append(f"{flag}{value}")
+    return flags
+
+
+def build_command(case: dict[str, Any], fpa_path: Path, output_prefix: Path) -> list[str]:
+    command = [str(RUNTIME_ROOT / "gaspp"), str(fpa_path), str(case["age"]), str(case["seed"])]
+    command.extend(MODE_FLAGS[mode] for mode in case["output_modes"])
+    command.extend(simplification_flags(case))
+    command.append(f"-o{output_prefix}")
+    return command
+
+
 def run_text(command: list[str], env: dict[str, str] | None = None) -> dict[str, Any]:
     result = subprocess.run(command, text=True, capture_output=True, env=env, check=False)
     return {
@@ -93,6 +122,9 @@ def load_case(path: Path) -> dict[str, Any]:
         "output_modes": list,
         "output_prefix": str,
     }
+    unknown_fields = sorted(set(case) - (set(required) | {"bundle_files"} | set(SIMPLIFICATION_FLAGS)))
+    if unknown_fields:
+        raise HarnessError(f"unknown case fields: {', '.join(unknown_fields)}")
     for key, expected_type in required.items():
         if key not in case or not isinstance(case[key], expected_type):
             raise HarnessError(f"case field {key!r} must be {expected_type.__name__}")
@@ -124,6 +156,8 @@ def load_case(path: Path) -> dict[str, Any]:
             raise HarnessError("bundle_files must be a non-empty string array when provided")
         for item in files:
             safe_relative(item, "bundle_files entry")
+
+    simplification_flags(case)
 
     return case
 
@@ -263,7 +297,10 @@ def read_os_release() -> dict[str, str]:
 
 
 def selected_mounts() -> list[dict[str, Any]]:
-    selected = {"/", "/amapstudio", "/amapstudio-source", "/outputs", "/tmp", "/work"}
+    selected = {
+        "/", "/amapstudio", "/amapstudio-source", "/outputs", "/tmp", "/work",
+        "/opt/amapsim-reference/run_case.py",
+    }
     records: list[dict[str, Any]] = []
     for line in Path("/proc/self/mountinfo").read_text(encoding="utf-8").splitlines():
         left, separator, right = line.partition(" - ")
@@ -373,6 +410,8 @@ def main() -> int:
         print(f"usage: {sys.argv[0]} CASE.toml OUTPUT_DIR", file=sys.stderr)
         return 64
 
+    producer = harness_record()
+
     case_path = Path(sys.argv[1]).resolve(strict=True)
     output_root = Path(sys.argv[2]).resolve(strict=True)
     if any(output_root.iterdir()):
@@ -394,9 +433,7 @@ def main() -> int:
     inspection = inspect_binaries(case["output_modes"], runtime_env)
     fpa_path = WORK_ROOT.joinpath(*safe_relative(case["fpa"], "fpa").parts)
     output_prefix = raw_root / case["output_prefix"]
-    command = [str(RUNTIME_ROOT / "gaspp"), str(fpa_path), str(case["age"]), str(case["seed"])]
-    command.extend(MODE_FLAGS[mode] for mode in case["output_modes"])
-    command.append(f"-o{output_prefix}")
+    command = build_command(case, fpa_path, output_prefix)
 
     stdout_path = output_root / "stdout.log"
     stderr_path = output_root / "stderr.log"
@@ -449,8 +486,11 @@ def main() -> int:
     uname = run_text(["uname", "-a"])
     libc_name, libc_version = platform.libc_ver()
     image_id = os.environ.get("AMAPSIM_IMAGE_ID", "unknown")
+    if harness_record() != producer:
+        raise HarnessError("reference producer changed during capture")
     manifest = {
         "schema_version": SCHEMA_VERSION,
+        "harness": producer,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "classification": classification,
         "case": {

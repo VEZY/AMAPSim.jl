@@ -101,6 +101,22 @@ class EnsembleProvenanceTests(unittest.TestCase):
         change(value)
         write_json(path, value)
 
+    def declare_simplification(self, topology=None, geometry=None):
+        self.arguments.update(topology_simplification=topology, geometry_simplification=geometry)
+        for path in self.manifests:
+            manifest = json.loads(path.read_text())
+            for name, value in (('topology_simplification', topology), ('geometry_simplification', geometry)):
+                if value is None:
+                    manifest['case'].pop(name, None)
+                else:
+                    manifest['case'][name] = value
+            manifest['execution']['command_argv'] = [
+                manifest['binary']['gaspp']['path'], '/work/case/example.fpa', '12',
+                str(manifest['case']['seed']), '-a',
+                *([] if topology is None else [f'-S{topology}']),
+                *([] if geometry is None else [f'-s{geometry}']), '-o/outputs/raw/plant']
+            write_json(path, manifest)
+
     def test_complete_chain_exports_existing_index_schema_and_exact_summary_bytes(self):
         report, samples = self.audit()
         destination = self.root / 'validated'
@@ -118,6 +134,65 @@ class EnsembleProvenanceTests(unittest.TestCase):
         for name in ('fpa_sha256', 'bundle_sha256', 'gaspp_sha256', 'image_sha256', 'runtime_sha256'):
             with self.subTest(pin=name), self.assertRaises(preflight.AuditError):
                 self.audit(**{name: 'e' * 64})
+
+    def test_explicit_simplification_flags_are_independent_and_recorded(self):
+        for topology, geometry in ((0, 3), (2, None), (None, 0), (None, None)):
+            with self.subTest(topology=topology, geometry=geometry):
+                self.declare_simplification(topology, geometry)
+                report, _ = self.audit()
+                for name, expected in (('topology_simplification', topology), ('geometry_simplification', geometry)):
+                    if expected is None:
+                        self.assertNotIn(name, report)
+                    else:
+                        self.assertEqual(report[name], expected)
+
+    def test_invalid_simplification_declarations_are_rejected(self):
+        for name in ('topology_simplification', 'geometry_simplification'):
+            for value in (-1, 4, True, False, 0.0, '0'):
+                with self.subTest(name=name, value=value), self.assertRaisesRegex(preflight.AuditError, 'integer in 0..3'):
+                    self.audit(**{name: value})
+
+    def test_simplification_manifest_values_and_commands_must_match_declarations(self):
+        self.declare_simplification(0, 2)
+        path = self.manifests[0]
+        original = path.read_bytes()
+        for name in ('topology_simplification', 'geometry_simplification'):
+            for value in (None, 3, True, False, 0.0, '0'):
+                with self.subTest(name=name, value=value):
+                    self.change_manifest(lambda m: m['case'].update({name: value}))
+                    with self.assertRaisesRegex(preflight.AuditError, 'differs from explicit declaration'):
+                        self.audit()
+                    path.write_bytes(original)
+        for argv in (
+            ['-S1', '-s2'], ['-S0'], ['-s2', '-S0'], ['-S0', '-s2', '-s2'],
+        ):
+            with self.subTest(argv=argv):
+                self.change_manifest(lambda m: m['execution'].update(command_argv=
+                    m['execution']['command_argv'][:5] + argv + m['execution']['command_argv'][-1:]))
+                with self.assertRaisesRegex(preflight.AuditError, 'execution command'):
+                    self.audit()
+                path.write_bytes(original)
+
+    def test_undeclared_manifest_flags_do_not_silently_enable_simplification(self):
+        self.change_manifest(lambda m: m['case'].update(topology_simplification=0))
+        with self.assertRaisesRegex(preflight.AuditError, 'topology_simplification'):
+            self.audit()
+
+    def test_optional_producer_pin_accepts_historical_mode_and_requires_all_new_captures(self):
+        self.audit()
+        producer = 'e' * 64
+        with self.assertRaisesRegex(preflight.AuditError, 'producer differs'):
+            self.audit(producer_sha256=producer)
+        for number in range(len(self.manifests)):
+            self.change_manifest(lambda m: m.update(harness={
+                'producer_filename': 'run_case.py', 'producer_sha256': producer}), number)
+        report, _ = self.audit(producer_sha256=producer)
+        self.assertEqual(report['pins']['producer_sha256'], producer)
+        self.change_manifest(lambda m: m['harness'].update(producer_sha256='f' * 64), number=1)
+        with self.assertRaisesRegex(preflight.AuditError, 'producer differs'):
+            self.audit(producer_sha256=producer)
+        with self.assertRaises(preflight.AuditError):
+            self.audit(producer_sha256='invalid')
 
     def test_changed_model_library_cannot_hide_behind_unchanged_gaspp(self):
         def change_model(manifest):
@@ -283,6 +358,26 @@ class EnsembleProvenanceTests(unittest.TestCase):
             arguments += ['--' + name.replace('_', '-'), self.arguments[name]]
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(preflight.main(arguments), 0)
+
+    def test_cli_exports_explicit_simplification_and_producer_pin(self):
+        self.declare_simplification(0, 1)
+        producer = 'e' * 64
+        for number in range(len(self.manifests)):
+            self.change_manifest(lambda m: m.update(harness={
+                'producer_filename': 'run_case.py', 'producer_sha256': producer}), number)
+        arguments = [str(self.index), str(self.root / 'cli-output'), '--input-root', str(self.inputs),
+                     '--parameter-file', 'example.fpa', '--age', '12', '--runs-per-seed', '2', '--output-modes', 'mtg',
+                     '--topology-simplification', '0', '--geometry-simplification', '1', '--producer-sha256', producer]
+        for path in self.manifests:
+            arguments += ['--capture-manifest', str(path)]
+        for name in ('fpa_sha256', 'bundle_sha256', 'gaspp_sha256', 'image_sha256', 'runtime_sha256'):
+            arguments += ['--' + name.replace('_', '-'), self.arguments[name]]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(preflight.main(arguments), 0)
+        receipt = json.loads((self.root / 'cli-output/provenance.json').read_text())
+        self.assertEqual(receipt['topology_simplification'], 0)
+        self.assertEqual(receipt['geometry_simplification'], 1)
+        self.assertEqual(receipt['pins']['producer_sha256'], producer)
 
 
 if __name__ == '__main__':

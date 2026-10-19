@@ -1112,6 +1112,16 @@ class StructureComparisonTests(unittest.TestCase):
 
         self.assertTrue(result["all_equal"])
         self.assertIn("nature-2 axes", result["julia"]["hierarchy_count_basis"])
+        self.assertIn("including unrealized internodes", result["julia"]["hierarchy_count_basis"])
+        manifest["plants"][0]["legacy_mtg_observation_contract"] = {
+            "element_count": "own_realized_developed_internodes",
+        }
+        realized_result = compare_structures.compare_structures(self.legacy_summary(), manifest)
+        basis = realized_result["julia"]["hierarchy_count_basis"]
+        self.assertIn("own realized developed Internodes", basis)
+        self.assertIn("before global writer-level compression", basis)
+        self.assertNotIn("including unrealized internodes", basis)
+        self.assertEqual(realized_result["metrics"], result["metrics"])
 
     def test_branching_order_metrics_are_compared_when_both_inputs_supply_them(self):
         legacy = self.legacy_summary()

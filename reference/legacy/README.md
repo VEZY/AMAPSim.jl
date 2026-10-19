@@ -17,7 +17,11 @@ Python 3.11 or newer but does not use Docker, AMAPStudio, or the network:
 python3 -m unittest discover -s reference/legacy/tests -v
 ```
 
-The current suite passes 74 tests.
+The current suite passes 138 tests.
+
+The [PAR-3 observation report](../../dev/evidence/par3-2026-10-19/README.md)
+records the current realized-organ contract and refreshed diagnostics. Earlier
+numerical reports below are historical snapshots, not current acceptance.
 
 CI runs only this support-code suite. Building the image and executing `gaspp`
 remain explicit local reference-capture operations.
@@ -133,11 +137,14 @@ summary fields:
 these exclude nature-2 axes and their descendants because the historical
 `OutputMtgAmapsim` writer skips those axes and records them as organ features
 on bearer internodes instead. They also exclude initialized scaffolds and
-newly created axes without a developed test position because the historical
+newly created axes without an own realized internode because the historical
 writer enters a borne branch only when its geometry contains at least one
-element. The legacy `E` scale is that lowest-level test-position scale: it
-includes positions whose internode was not realized, so it maps to
-`legacy_mtg_element_count` rather than Julia's realized-internode count.
+element. Controlled archived exports establish that legacy `E` counts realized
+internodes. Current `legacy_mtg_element_count` follows that contract; older
+manifests counted attempted tests, including unrealized positions. The manifest
+records the definition under `legacy_mtg_observation_contract`. Own GU/Zone
+containers are candidates before global writer-level compression, which remains
+an open observation gate.
 Older manifests without these fields remain readable, but their unfiltered
 axis metrics are not suitable for cases containing nature-2 or untested
 axes. The report explicitly excludes stage/clock interpretation, random-draw
@@ -160,16 +167,23 @@ global legacy-visible axis total. Bearer-rank metrics use names such as
 are zero-filled. Physiological-age metrics use names such as
 `physiological_age.61.axis_count`. A partial legacy OPF capture compares only
 ages explicitly present in that capture; an absent age is unknown, not zero.
+Current Julia manifests describe initial axis age, so the comparator reports
+it unavailable against the archived first-own-GU age. Use
+`--axis-state-contract raw_only` to retain raw `DEATH` histograms without
+assigning active/ended/dead semantics: controlled exports show both normal end
+and physiological death with code 1. The older `historical_012` mode remains
+available as an explicitly unverified assumption.
 Branch-type metrics such as `branch_type.delayed_type_1.axis_count` are
 schema-ready, but are included only when both summaries contain directly
 recorded branch-type rows. Current uninstrumented legacy captures therefore
 report branch-type comparison as unavailable.
 
-For the authentic same-horizon cases, Rauh has 9,612 lateral axes on both
-sides and all 157 zero-filled union-rank metrics match. Merisier has 1,374
-legacy and 1,305 Julia lateral axes; 27 of 301 union-rank metrics match and the
+In the historical 2026-08-04 same-horizon comparison, Rauh had 9,612 lateral axes on both
+sides and all 157 zero-filled union-rank metrics matched. Merisier had 1,374
+legacy and 1,305 Julia lateral axes; 27 of 301 union-rank metrics matched and the
 maximum absolute count difference is 41. These are single-seed structural
-diagnostics, not accepted ensemble thresholds.
+diagnostics using the earlier observation contract, not current parity or
+accepted ensemble thresholds. See the PAR-3 report for refreshed values.
 
 After reconstructing every Julia internode, opt into the legacy-compatible
 geometry summary when writing the run manifest:
@@ -639,3 +653,16 @@ For a self-contained directory, omit `bundle_files` and every regular file is
 staged. For a bundle sharing a directory with unrelated samples, add an exact
 `bundle_files = [...]` list. Paths must be normalized relative paths, symlinks
 are rejected, and the `.fpa` must be among the staged files.
+
+Optional integer fields `topology_simplification` and
+`geometry_simplification` accept values 0 through 3 and emit explicit `-S…`
+and `-s…` flags. Omitting them preserves the archived executable's defaults;
+unknown fields are rejected to catch misspellings. The default topology mode
+can share stochastic topology between branches, so comparisons must state the
+selected mode. The explicit `*_unsimplified` diagnostic cases use both values
+0 under the prospectively committed PAR-3 amendment.
+
+The wrapper mounts the host `run_case.py` read-only over the pinned image's
+entry point. Captures record its SHA256 and reject a producer changed during
+execution. Authenticate that hash along with the image, binary and runtime
+closure; image identity alone does not pin the mounted producer.

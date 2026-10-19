@@ -1360,6 +1360,15 @@ def compare_structures(
             "random_seed": plant.get("random_seed"),
             "parameters": plant.get("parameters"),
             "hierarchy_count_basis": (
+                "own realized developed Internodes; nature-2 axis subtrees, "
+                "axes without own realized Internodes, and the initialized "
+                "scaffold are excluded; GU/Zone counts are own realized "
+                "container candidates before global writer-level compression"
+                if uses_legacy_mtg_counts
+                and isinstance(plant.get("legacy_mtg_observation_contract"), dict)
+                and plant["legacy_mtg_observation_contract"].get("element_count")
+                == "own_realized_developed_internodes"
+                else (
                 "nodes visible in legacy OutputMtgAmapsim; nature-2 axes, axes "
                 "without a developed test position, their descendants, and "
                 "the initialized scaffold are excluded; legacy E elements "
@@ -1369,6 +1378,7 @@ def compare_structures(
                     "developed hierarchy nodes when provided; initialized scaffold excluded"
                     if uses_developed_counts
                     else "total hierarchy nodes; manifest has no complete developed-count set"
+                )
                 )
             ),
         },

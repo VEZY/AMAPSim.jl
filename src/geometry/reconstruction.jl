@@ -1401,10 +1401,12 @@ function _source_frame_orientation_hook(
         # than the legacy default frame. Establish the source phase once; all
         # later bending rotations then parallel-transport that complete frame.
         replacement = if primary_initial
-            _plagiotropic_reference_frame(
+            source_frame = _plagiotropic_reference_frame(
                 rotation[:, 1],
                 (0.0, 0.0, 1.0),
             )
+            inserted = frame_hook(node, source_frame, length_axis)
+            inserted === nothing ? source_frame : inserted
         else
             frame_hook(node, rotation, length_axis)
         end
@@ -1939,6 +1941,40 @@ function _build_geometry_view(
                     pop!(attributes, :GeometryPlagiotropy, nothing)
                     _clear_geometry_frame_attributes!(attributes)
                     _clear_geometry_light_direction_attributes!(attributes)
+                end
+                if position == 1 && bearer_id === nothing &&
+                   parameters !== nothing &&
+                   bending_specs[axis_id].insertion_type == 1
+                    # GeomBrancAMAP::initGeomtry applies ordinary insertion to
+                    # the primary axis as well as laterals. computeBranc
+                    # counts empty and projected GUs (source lines 617-629),
+                    # then computeInsertAngle subtracts the first organ's
+                    # current GU index (line 541), not its realized rank.
+                    # A hierarchy omitting GU containers keeps the existing
+                    # single-scope fallback. Primary phyllotaxy starts at zero.
+                    insertion_position = if symbol(growth_unit_owner[source_organ]) ==
+                                            AMAPSIM_MTG_SYMBOLS.growth_unit
+                        _bearer_deviation_position_from_tip(axis, source_organ)
+                    else
+                        length(growth_unit_counts) - 2
+                    end
+                    insertion_angle = branch_insertion_angle(
+                        parameters,
+                        _bending_axis_initial_reference_age(axis),
+                        insertion_position,
+                    )
+                    attributes[:Phyllotaxy] = 0.0
+                    attributes[:GeometryInsertionAngle] = insertion_angle
+                    attributes[:GeometryPhyllotaxy] = 0.0
+                    attributes[:GeometryInsertionMode] = 1
+                    attributes[:GeometryPlagiotropy] = false
+                    frame_result = _FrameResultCell(nothing)
+                    attributes[:FrameResultCell] = frame_result
+                    push!(frame_results, (source_organ, frame_result))
+                    push!(
+                        realized_insertion_results,
+                        (source_organ, insertion_angle, 0.0, 1, false),
+                    )
                 end
                 if position == 1 && bearer_id !== nothing
                     if parameters === nothing

@@ -66,10 +66,19 @@ CRITERION_FIELDS = {
     "metrics",
 }
 INDEX_FIELDS = {"schema_version", "case_name", "kind", "files", "plant_index"}
+PARTITIONS = ("calibration", "holdout")
 
 
 class EnsembleError(RuntimeError):
     pass
+
+
+def _selected_partitions(partition: str) -> tuple[str, ...]:
+    if partition == "all":
+        return PARTITIONS
+    if partition not in PARTITIONS:
+        raise EnsembleError("partition must be calibration, holdout, or all")
+    return (partition,)
 
 
 def _integer(value: Any, context: str) -> int:
@@ -263,6 +272,8 @@ def load_index(
     path: Path,
     expected_kind: str,
     expected_case_name: str,
+    *,
+    expected_sample_count: int | None = None,
 ) -> dict[str, Any]:
     value = _load_toml(path, f"{expected_kind} ensemble index")
     if value.get("schema_version") != SCHEMA_VERSION:
@@ -282,6 +293,13 @@ def load_index(
     raw_files = value.get("files")
     if not isinstance(raw_files, list) or not raw_files:
         raise EnsembleError(f"{expected_kind} index files must be a non-empty array")
+    # Index entries have no seed metadata. A partial comparison therefore needs
+    # a dedicated index; reject mixed indexes before touching any sample file.
+    if expected_sample_count is not None and len(raw_files) != expected_sample_count:
+        raise EnsembleError(
+            f"{expected_kind} index must contain exactly {expected_sample_count} "
+            f"files for the selected partition; got {len(raw_files)}"
+        )
     index_directory = path.parent.resolve()
     files: list[dict[str, Any]] = []
     resolved_paths: set[Path] = set()
@@ -513,9 +531,17 @@ def compare_ensembles(
     legacy_samples: dict[int, dict[str, Any]],
     julia_samples: dict[int, dict[str, Any]],
     plant_index: int | None = None,
+    *,
+    partition: str = "all",
 ) -> dict[str, Any]:
+    """Evaluate selected seeds; global ``accepted`` is None for partial runs."""
     criterion = validate_criterion(criterion_value)
-    expected_seeds = set(criterion["calibration_seeds"] + criterion["holdout_seeds"])
+    selected_partitions = _selected_partitions(partition)
+    expected_seeds = {
+        seed
+        for name in selected_partitions
+        for seed in criterion[f"{name}_seeds"]
+    }
     _check_seed_set(legacy_samples, expected_seeds, "legacy ensemble")
     _check_seed_set(julia_samples, expected_seeds, "Julia ensemble")
 
@@ -573,10 +599,8 @@ def compare_ensembles(
             values[metric_name]["julia"][seed] = julia_value
 
     partitions: dict[str, Any] = {}
-    for partition_name, seeds in (
-        ("calibration", criterion["calibration_seeds"]),
-        ("holdout", criterion["holdout_seeds"]),
-    ):
+    for partition_name in selected_partitions:
+        seeds = criterion[f"{partition_name}_seeds"]
         metric_results = []
         for thresholds in criterion["metrics"]:
             name = thresholds["name"]
@@ -599,8 +623,14 @@ def compare_ensembles(
     return {
         "schema_version": SCHEMA_VERSION,
         "criterion": criterion,
+        "partition": partition,
         "partitions": partitions,
-        "accepted": all(partition["accepted"] for partition in partitions.values()),
+        "global_acceptance_evaluated": partition == "all",
+        "accepted": (
+            all(result["accepted"] for result in partitions.values())
+            if partition == "all"
+            else None
+        ),
         "excluded": [
             "pairwise same-seed random-draw or event correspondence",
             "structural or stratified metrics not named by the reviewed criterion",
@@ -662,17 +692,27 @@ def compare_ensemble_files(
     criterion_path: Path,
     legacy_index_path: Path,
     julia_index_path: Path,
+    *,
+    partition: str = "all",
 ) -> tuple[dict[str, Any], tuple[Path, ...]]:
     criterion = load_criterion(criterion_path)
+    selected_partitions = _selected_partitions(partition)
+    expected_sample_count = (
+        sum(len(criterion[f"{name}_seeds"]) for name in selected_partitions)
+        if partition != "all"
+        else None
+    )
     legacy_index = load_index(
         legacy_index_path,
         "legacy",
         criterion["case_name"],
+        expected_sample_count=expected_sample_count,
     )
     julia_index = load_index(
         julia_index_path,
         "julia",
         criterion["case_name"],
+        expected_sample_count=expected_sample_count,
     )
     legacy_samples, legacy_provenance = _load_legacy_samples(
         legacy_index,
@@ -687,11 +727,17 @@ def compare_ensemble_files(
         legacy_samples,
         julia_samples,
         julia_index["plant_index"],
+        partition=partition,
     )
     result["methodology"] = {
         "acceptance": (
             "every declared threshold must pass independently in both the "
             "calibration and holdout partitions"
+            if partition == "all"
+            else (
+                f"only the {partition} partition is evaluated; "
+                "global acceptance is not evaluated"
+            )
         ),
         "confidence_interval": "normal approximation for each sample mean",
         "distribution_distance": (
@@ -752,6 +798,16 @@ def main() -> int:
     parser.add_argument("legacy_index", type=Path)
     parser.add_argument("julia_index", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--partition",
+        choices=(*PARTITIONS, "all"),
+        default="all",
+        help=(
+            "partition to evaluate (default: all); partial modes require indexes "
+            "containing only the selected samples and never declare global "
+            "acceptance; exit status reflects the selected partition's thresholds"
+        ),
+    )
     args = parser.parse_args()
 
     try:
@@ -762,11 +818,12 @@ def main() -> int:
             criterion_path,
             legacy_index_path,
             julia_index_path,
+            partition=args.partition,
         )
         write_comparison(result, args.output, inputs)
     except (OSError, EnsembleError, StructureComparisonError) as error:
         parser.error(str(error))
-    return 0 if result["accepted"] else 1
+    return 0 if all(item["accepted"] for item in result["partitions"].values()) else 1
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 DOCKER_DIR = Path(__file__).resolve().parents[1] / "docker"
@@ -212,6 +213,104 @@ def add_bearer_rank_summaries(
 
 
 
+def write_file_inputs(root: Path, seeds=(1, 2, 3, 4)):
+    """Write only the selected sample files, with a complete predeclared criterion."""
+    legacy_directory = root / "legacy"
+    julia_directory = root / "julia"
+    legacy_directory.mkdir()
+    julia_directory.mkdir()
+    legacy_files = []
+    julia_files = []
+    legacy_counts = {1: 100, 2: 110, 3: 105, 4: 95}
+    julia_counts = {1: 101, 2: 109, 3: 106, 4: 96}
+    for seed in seeds:
+        legacy_axes = legacy_counts[seed]
+        julia_axes = julia_counts[seed]
+        legacy_path = legacy_directory / f"seed-{seed}.json"
+        legacy_path.write_text(
+            json.dumps(legacy_summary(seed, legacy_axes)),
+            encoding="utf-8",
+        )
+        legacy_files.append(f"legacy/{legacy_path.name}")
+
+        julia_path = julia_directory / f"seed-{seed}.toml"
+        julia_path.write_text(
+            f'''schema_version = 1
+generator = "AMAPSim.jl"
+
+[[plants]]
+plant_id = 10
+plant_index = 1
+random_seed = "{seed}"
+development_time = 20.0
+
+[plants.parameters]
+sha256 = "{PARAMETER_SHA256}"
+
+[plants.summary]
+axis_count = {julia_axes}
+active_axis_count = {julia_axes}
+ended_axis_count = 0
+dead_axis_count = 0
+pruned_axis_count = 0
+other_axis_state_count = 0
+growth_unit_count = 5
+zone_count = 8
+internode_count = 13
+''',
+            encoding="utf-8",
+        )
+        julia_files.append(f"julia/{julia_path.name}")
+
+    criterion_path = root / "criterion.toml"
+    criterion_path.write_text(
+        f'''schema_version = 1
+case_name = "synthetic_age20"
+legacy_parameter_file = "example.fpa"
+legacy_age = 20
+julia_parameter_sha256 = "{PARAMETER_SHA256}"
+julia_development_time = 20.0
+calibration_seeds = [1, 2]
+holdout_seeds = [3, 4]
+confidence_level = 0.95
+quantiles = [0.1, 0.5, 0.9]
+
+[[metrics]]
+name = "axis_count"
+max_absolute_mean_difference = 2.0
+max_symmetric_relative_mean_difference = 0.05
+max_ecdf_distance = 1.0
+max_quantile_symmetric_relative_difference = 0.05
+''',
+        encoding="utf-8",
+    )
+    legacy_index_path = root / "legacy-index.toml"
+    legacy_index_path.write_text(
+        "schema_version = 1\n"
+        'case_name = "synthetic_age20"\n'
+        'kind = "legacy"\n'
+        f"files = {json.dumps(legacy_files)}\n",
+        encoding="utf-8",
+    )
+    julia_index_path = root / "julia-index.toml"
+    julia_index_path.write_text(
+        "schema_version = 1\n"
+        'case_name = "synthetic_age20"\n'
+        'kind = "julia"\n'
+        "plant_index = 1\n"
+        f"files = {json.dumps(julia_files)}\n",
+        encoding="utf-8",
+    )
+    input_paths = (
+        criterion_path,
+        legacy_index_path,
+        julia_index_path,
+        *(root / path for path in legacy_files),
+        *(root / path for path in julia_files),
+    )
+    return (criterion_path, legacy_index_path, julia_index_path), input_paths
+
+
 class EnsembleComparisonTests(unittest.TestCase):
     def test_future_criterion_and_index_schemas_are_rejected(self):
         future_criterion = criterion()
@@ -237,6 +336,12 @@ class EnsembleComparisonTests(unittest.TestCase):
         result = compare_ensembles.compare_ensembles(criterion(), legacy, julia)
 
         self.assertTrue(result["accepted"])
+        self.assertEqual(result["partition"], "all")
+        self.assertTrue(result["global_acceptance_evaluated"])
+        self.assertEqual(
+            result,
+            compare_ensembles.compare_ensembles(criterion(), legacy, julia, partition="all"),
+        )
         self.assertTrue(result["partitions"]["calibration"]["accepted"])
         self.assertTrue(result["partitions"]["holdout"]["accepted"])
         calibration = result["partitions"]["calibration"]["metrics"][0]
@@ -265,6 +370,129 @@ class EnsembleComparisonTests(unittest.TestCase):
         self.assertTrue(result["partitions"]["calibration"]["accepted"])
         self.assertFalse(result["partitions"]["holdout"]["accepted"])
         self.assertFalse(result["accepted"])
+
+    def test_partial_comparisons_never_declare_global_acceptance(self):
+        legacy, julia = sample_maps(
+            [100, 110, 105, 95],
+            [101, 109, 106, 96],
+        )
+        for partition, seeds in (("calibration", (1, 2)), ("holdout", (3, 4))):
+            with self.subTest(partition=partition):
+                result = compare_ensembles.compare_ensembles(
+                    criterion(),
+                    {seed: legacy[seed] for seed in seeds},
+                    {seed: julia[seed] for seed in seeds},
+                    partition=partition,
+                )
+                self.assertEqual(result["partition"], partition)
+                self.assertEqual(set(result["partitions"]), {partition})
+                self.assertTrue(result["partitions"][partition]["accepted"])
+                self.assertFalse(result["global_acceptance_evaluated"])
+                self.assertIsNone(result["accepted"])
+
+    def test_partial_failure_and_missing_or_extra_seeds_remain_explicit(self):
+        legacy = {seed: legacy_summary(seed, 100) for seed in (1, 2)}
+        julia = {seed: julia_manifest(seed, 110) for seed in (1, 2)}
+        result = compare_ensembles.compare_ensembles(
+            criterion(), legacy, julia, partition="calibration"
+        )
+        self.assertFalse(result["partitions"]["calibration"]["accepted"])
+        self.assertIsNone(result["accepted"])
+
+        del julia[2]
+        with self.assertRaisesRegex(compare_ensembles.EnsembleError, r"missing=\[2\]"):
+            compare_ensembles.compare_ensembles(
+                criterion(), legacy, julia, partition="calibration"
+            )
+        julia[2] = julia_manifest(2, 100)
+        julia[3] = julia_manifest(3, 100)
+        with self.assertRaisesRegex(compare_ensembles.EnsembleError, r"unexpected=\[3\]"):
+            compare_ensembles.compare_ensembles(
+                criterion(), legacy, julia, partition="calibration"
+            )
+        with self.assertRaisesRegex(compare_ensembles.EnsembleError, "partition must be"):
+            compare_ensembles.compare_ensembles(
+                criterion(), legacy, julia, partition="calibraton"
+            )
+
+    def test_calibration_file_comparison_does_not_read_holdout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths, input_paths = write_file_inputs(root, seeds=(1, 2))
+            # Holdout is unopened: one invalid file and three absent files.
+            holdout = root / "legacy" / "seed-3.json"
+            holdout.write_text("not valid JSON", encoding="utf-8")
+            original_open = Path.open
+            opened = set()
+
+            def selected_only(path, *args, **kwargs):
+                opened.add(path.resolve())
+                if path.name in ("seed-3.json", "seed-4.json", "seed-3.toml", "seed-4.toml"):
+                    raise AssertionError(f"holdout file accessed: {path}")
+                return original_open(path, *args, **kwargs)
+
+            with patch.object(Path, "open", selected_only):
+                result, resolved_inputs = compare_ensembles.compare_ensemble_files(
+                    *paths, partition="calibration"
+                )
+
+            self.assertTrue(result["partitions"]["calibration"]["accepted"])
+            self.assertIsNone(result["accepted"])
+            self.assertFalse(result["global_acceptance_evaluated"])
+            self.assertEqual(
+                {path.resolve() for path in resolved_inputs},
+                {path.resolve() for path in input_paths},
+            )
+            self.assertNotIn(holdout.resolve(), opened)
+            for kind in ("legacy", "julia"):
+                self.assertEqual(
+                    [item["seed"] for item in result["inputs"][f"{kind}_index"]["samples"]],
+                    [1, 2],
+                )
+            # The default remains a complete comparison, with explicit missing seeds.
+            with self.assertRaisesRegex(compare_ensembles.EnsembleError, r"missing=\[3, 4\]"):
+                compare_ensembles.compare_ensemble_files(*paths)
+            (root / "julia" / "seed-2.toml").unlink()
+            with self.assertRaises(FileNotFoundError):
+                compare_ensembles.compare_ensemble_files(*paths, partition="calibration")
+
+    def test_partial_index_rejects_mixed_sample_list_before_reading_samples(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths, input_paths = write_file_inputs(root)
+            # Even missing sample paths must not be resolved or opened when the
+            # index is visibly a full-cohort index rather than a partial index.
+            for path in input_paths[3:]:
+                path.unlink()
+            with patch.object(
+                compare_ensembles, "sha256_file", side_effect=AssertionError("sample hash read")
+            ):
+                with self.assertRaisesRegex(
+                    compare_ensembles.EnsembleError, "exactly 2 files.*got 4"
+                ):
+                    compare_ensembles.compare_ensemble_files(*paths, partition="calibration")
+
+    def test_partial_cli_exit_status_reports_selected_thresholds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths, _ = write_file_inputs(root, seeds=(1, 2))
+            output = root / "calibration.json"
+            arguments = ["compare_ensembles", *(str(path) for path in paths), str(output),
+                         "--partition", "calibration"]
+            with patch.object(sys, "argv", arguments):
+                self.assertEqual(compare_ensembles.main(), 0)
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertIsNone(report["accepted"])
+            self.assertTrue(report["partitions"]["calibration"]["accepted"])
+
+            legacy_path = root / "legacy" / "seed-1.json"
+            legacy_path.write_text(json.dumps(legacy_summary(1, 200)), encoding="utf-8")
+            arguments[4] = str(root / "calibration-failed.json")
+            with patch.object(sys, "argv", arguments):
+                self.assertEqual(compare_ensembles.main(), 1)
+            failed = json.loads(Path(arguments[4]).read_text(encoding="utf-8"))
+            self.assertFalse(failed["partitions"]["calibration"]["accepted"])
+            self.assertIsNone(failed["accepted"])
 
     def test_branching_order_metrics_can_define_an_ensemble_criterion(self):
         legacy, julia = sample_maps(
@@ -440,100 +668,8 @@ class EnsembleComparisonTests(unittest.TestCase):
     def test_file_indexes_record_hashes_and_inputs_remain_immutable(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            legacy_directory = root / "legacy"
-            julia_directory = root / "julia"
-            legacy_directory.mkdir()
-            julia_directory.mkdir()
-            legacy_files = []
-            julia_files = []
-            for seed, legacy_axes, julia_axes in zip(
-                (1, 2, 3, 4),
-                (100, 110, 105, 95),
-                (101, 109, 106, 96),
-                strict=True,
-            ):
-                legacy_path = legacy_directory / f"seed-{seed}.json"
-                legacy_path.write_text(
-                    json.dumps(legacy_summary(seed, legacy_axes)),
-                    encoding="utf-8",
-                )
-                legacy_files.append(f"legacy/{legacy_path.name}")
-
-                julia_path = julia_directory / f"seed-{seed}.toml"
-                julia_path.write_text(
-                    f'''schema_version = 1
-generator = "AMAPSim.jl"
-
-[[plants]]
-plant_id = 10
-plant_index = 1
-random_seed = "{seed}"
-development_time = 20.0
-
-[plants.parameters]
-sha256 = "{PARAMETER_SHA256}"
-
-[plants.summary]
-axis_count = {julia_axes}
-active_axis_count = {julia_axes}
-ended_axis_count = 0
-dead_axis_count = 0
-pruned_axis_count = 0
-other_axis_state_count = 0
-growth_unit_count = 5
-zone_count = 8
-internode_count = 13
-''',
-                    encoding="utf-8",
-                )
-                julia_files.append(f"julia/{julia_path.name}")
-
-            criterion_path = root / "criterion.toml"
-            criterion_path.write_text(
-                f'''schema_version = 1
-case_name = "synthetic_age20"
-legacy_parameter_file = "example.fpa"
-legacy_age = 20
-julia_parameter_sha256 = "{PARAMETER_SHA256}"
-julia_development_time = 20.0
-calibration_seeds = [1, 2]
-holdout_seeds = [3, 4]
-confidence_level = 0.95
-quantiles = [0.1, 0.5, 0.9]
-
-[[metrics]]
-name = "axis_count"
-max_absolute_mean_difference = 2.0
-max_symmetric_relative_mean_difference = 0.05
-max_ecdf_distance = 1.0
-max_quantile_symmetric_relative_difference = 0.05
-''',
-                encoding="utf-8",
-            )
-            legacy_index_path = root / "legacy-index.toml"
-            legacy_index_path.write_text(
-                "schema_version = 1\n"
-                'case_name = "synthetic_age20"\n'
-                'kind = "legacy"\n'
-                f"files = {json.dumps(legacy_files)}\n",
-                encoding="utf-8",
-            )
-            julia_index_path = root / "julia-index.toml"
-            julia_index_path.write_text(
-                "schema_version = 1\n"
-                'case_name = "synthetic_age20"\n'
-                'kind = "julia"\n'
-                "plant_index = 1\n"
-                f"files = {json.dumps(julia_files)}\n",
-                encoding="utf-8",
-            )
-            input_paths = (
-                criterion_path,
-                legacy_index_path,
-                julia_index_path,
-                *(root / path for path in legacy_files),
-                *(root / path for path in julia_files),
-            )
+            paths, input_paths = write_file_inputs(root)
+            criterion_path, legacy_index_path, julia_index_path = paths
             before = {path: path.read_bytes() for path in input_paths}
 
             result, resolved_inputs = compare_ensembles.compare_ensemble_files(

@@ -304,7 +304,15 @@ one index of Julia run manifests. Every indexed path must be normalized,
 relative to its index, and remain below that index directory. The tool hashes
 the criterion, both indexes, and every sample; verifies the embedded parameter,
 horizon, and seed provenance; and requires both sample sets to contain exactly
-the declared calibration and holdout seeds.
+the declared calibration and holdout seeds by default.
+
+Use `--partition calibration` to evaluate calibration before generating or
+opening a holdout. Both indexes must then contain only calibration samples;
+a complete or mixed index is rejected before any sample is read. The analogous
+`--partition holdout` evaluates a dedicated holdout index. Partial reports set
+`accepted = null` and `global_acceptance_evaluated = false`; their command status
+reports only whether the selected partition's thresholds pass. The default
+`--partition all` requires both partitions and evaluates global acceptance.
 
 The criterion schema is TOML. These values illustrate the format only and are
 not accepted Merisier thresholds:

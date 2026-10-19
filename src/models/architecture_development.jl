@@ -990,7 +990,7 @@ end
 _BranchingSiteLedgerPatch(base::Dict{UInt64,Vector{LegacyBranchingSiteState}}) =
     _BranchingSiteLedgerPatch(base, empty(base), Set{UInt64}())
 
-function Base.get!(default::F, patch::_BranchingSiteLedgerPatch, key::UInt64) where {F}
+function Base.get!(default::F, patch::_BranchingSiteLedgerPatch, key::UInt64) where {F<:Function}
     return get!(patch.updates, key) do
         if !(key in patch.deleted) && haskey(patch.base, key)
             copy(patch.base[key])

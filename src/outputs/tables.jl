@@ -443,6 +443,10 @@ function _legacy_mtg_scope(nodes, axes, growth_units; require_realized::Bool=tru
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.growth_unit))
         for node in realized_internodes
     )
+    realized_cycle_ids = Set(
+        node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.growth_cycle))
+        for node in realized_internodes
+    )
     realized_zone_ids = Set(
         node_id(_ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.zone))
         for node in realized_internodes
@@ -486,10 +490,43 @@ function _legacy_mtg_scope(nodes, axes, growth_units; require_realized::Bool=tru
         developed_growth_unit_ids,
         realized_internode_ids,
         realized_growth_unit_ids,
+        realized_cycle_ids,
         realized_zone_ids,
         legacy_mtg_axis_ids,
         is_developed_descendant,
         is_legacy_mtg_descendant,
+    )
+end
+
+function _legacy_mtg_export_levels(growth_units, scope)
+    # Mapped to the unsimplified historical hierarchy: AnnualShoot is flattened,
+    # then Axis -> GrowthUnit -> GrowthCycle -> Zone. The writer scans BEFORE
+    # filtering empty containers or nature-2 subtrees. In particular, the empty
+    # preformed Zone of a developed cycle is a real scanned container.
+    units_per_axis = Dict{UInt64,Int}()
+    maximum_cycles = 0
+    maximum_zones = 0
+    for unit in growth_units
+        node_id(unit) in scope.developed_growth_unit_ids || continue
+        axis_id = UInt64(node_id(_ancestor_with_symbol(unit, AMAPSIM_MTG_SYMBOLS.axis)))
+        units_per_axis[axis_id] = get(units_per_axis, axis_id, 0) + 1
+        cycles = filter(MultiScaleTreeGraph.children(unit)) do node
+            symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_cycle
+        end
+        maximum_cycles = max(maximum_cycles, length(cycles))
+        for cycle in cycles
+            zone_count = count(MultiScaleTreeGraph.children(cycle)) do node
+                symbol(node) == AMAPSIM_MTG_SYMBOLS.zone
+            end
+            maximum_zones = max(maximum_zones, zone_count)
+        end
+    end
+    maximum_units = maximum(values(units_per_axis); init=0)
+    level(symbol, maximum_children) = (; symbol, maximum_children, exported=maximum_children > 1)
+    return (;
+        growth_unit=level("U", maximum_units),
+        growth_cycle=level("C", maximum_cycles),
+        zone=level("Z", maximum_zones),
     )
 end
 
@@ -508,7 +545,7 @@ function _axis_branching_order(axis)
     return order
 end
 
-function _legacy_mtg_branch_order_summary(plant)
+function _legacy_mtg_branch_order_summary(plant; export_levels=nothing)
     nodes = collect(traverse(plant, identity))
     axes = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.axis, nodes)
     growth_units = filter(
@@ -525,7 +562,7 @@ function _legacy_mtg_branch_order_summary(plant)
     )
     rows_by_order = Dict{Int,Dict{String,Any}}()
     row_for_order(order) = get!(rows_by_order, order) do
-        Dict{String,Any}(
+        row = Dict{String,Any}(
             "branching_order" => order,
             "axis_count" => 0,
             "active_axis_count" => 0,
@@ -537,6 +574,8 @@ function _legacy_mtg_branch_order_summary(plant)
             "zone_count" => 0,
             "element_count" => 0,
         )
+        isnothing(export_levels) || (row["growth_cycle_count"] = 0)
+        row
     end
     for axis in visible_axes
         row = row_for_order(axis_order[node_id(axis)])
@@ -559,23 +598,38 @@ function _legacy_mtg_branch_order_summary(plant)
         node_symbol = symbol(node)
         node_symbol in (
             AMAPSIM_MTG_SYMBOLS.growth_unit,
+            AMAPSIM_MTG_SYMBOLS.growth_cycle,
             AMAPSIM_MTG_SYMBOLS.zone,
             AMAPSIM_MTG_SYMBOLS.internode,
         ) || continue
+        node_symbol == AMAPSIM_MTG_SYMBOLS.growth_cycle && isnothing(export_levels) && continue
         scope.is_developed_descendant(node) || continue
         scope.is_legacy_mtg_descendant(node) || continue
         axis = _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis)
         order = axis_order[node_id(axis)]
         row = row_for_order(order)
         if node_symbol == AMAPSIM_MTG_SYMBOLS.growth_unit
-            node_id(node) in scope.realized_growth_unit_ids && (row["growth_unit_count"] += 1)
+            enabled = isnothing(export_levels) || export_levels.growth_unit.exported
+            enabled && node_id(node) in scope.realized_growth_unit_ids && (row["growth_unit_count"] += 1)
+        elseif node_symbol == AMAPSIM_MTG_SYMBOLS.growth_cycle
+            export_levels.growth_cycle.exported && node_id(node) in scope.realized_cycle_ids &&
+                (row["growth_cycle_count"] += 1)
         elseif node_symbol == AMAPSIM_MTG_SYMBOLS.zone
-            node_id(node) in scope.realized_zone_ids && (row["zone_count"] += 1)
+            enabled = isnothing(export_levels) || export_levels.zone.exported
+            enabled && node_id(node) in scope.realized_zone_ids && (row["zone_count"] += 1)
         elseif node_id(node) in scope.realized_internode_ids
             row["element_count"] += 1
         end
     end
     return [rows_by_order[order] for order in sort!(collect(keys(rows_by_order)))]
+end
+
+function _legacy_mtg_export_projection(plant)
+    nodes = collect(traverse(plant, identity))
+    axes = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.axis, nodes)
+    units = filter(node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit, nodes)
+    levels = _legacy_mtg_export_levels(units, _legacy_mtg_scope(nodes, axes, units))
+    return (; levels, branch_orders=_legacy_mtg_branch_order_summary(plant; export_levels=levels))
 end
 
 function _legacy_bearer_test_rank(axis)
@@ -736,7 +790,13 @@ runtime scaffolds, and axes without an own developed Internode are excluded.
 `legacy_mtg_element_count` counts realized Internodes. The legacy growth-unit
 and zone counts are candidate containers with own realized internodes before
 the writer's global level compression; they are not guaranteed raw `U`/`Z`
-row counts. Native developmental-site counters remain separate.
+row counts. The separate `legacy_mtg_export_*_count` columns project raw `U`,
+`C`, and `Z` rows for an unsimplified historical tree. Their global level mask
+scans every developed container, including empty containers and nature-2 axes,
+before applying visibility filters; a level is exported only if some parent
+has more than one child at that level. The `legacy_mtg_exports_*` flags
+distinguish a suppressed level from a retained level with zero visible rows.
+Native developmental-site counters remain separate.
 """
 function summary_table(source::Union{AMAPSimTopology,Node})
     rows = map(_summary_plants(source)) do plant
@@ -747,6 +807,7 @@ function summary_table(source::Union{AMAPSimTopology,Node})
             nodes,
         )
         scope = _legacy_mtg_scope(nodes, axes, growth_units)
+        export_levels = _legacy_mtg_export_levels(growth_units, scope)
         developed_growth_unit_ids = scope.developed_growth_unit_ids
         legacy_mtg_axis_ids = scope.legacy_mtg_axis_ids
         is_developed_descendant = scope.is_developed_descendant
@@ -784,6 +845,26 @@ function summary_table(source::Union{AMAPSimTopology,Node})
             legacy_mtg_pruned_axis_count=legacy_mtg_state_count("pruned"),
             legacy_mtg_other_axis_state_count=
                 length(legacy_mtg_axis_ids) - legacy_mtg_known_state_count,
+            legacy_mtg_exports_growth_units=export_levels.growth_unit.exported,
+            legacy_mtg_exports_growth_cycles=export_levels.growth_cycle.exported,
+            legacy_mtg_exports_zones=export_levels.zone.exported,
+            legacy_mtg_export_growth_unit_count=export_levels.growth_unit.exported ? count(
+                node -> node_id(node) in scope.realized_growth_unit_ids &&
+                        is_legacy_mtg_descendant(node),
+                growth_units,
+            ) : 0,
+            legacy_mtg_export_growth_cycle_count=export_levels.growth_cycle.exported ? count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_cycle &&
+                        node_id(node) in scope.realized_cycle_ids &&
+                        is_legacy_mtg_descendant(node),
+                nodes,
+            ) : 0,
+            legacy_mtg_export_zone_count=export_levels.zone.exported ? count(
+                node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.zone &&
+                        node_id(node) in scope.realized_zone_ids &&
+                        is_legacy_mtg_descendant(node),
+                nodes,
+            ) : 0,
             annual_shoot_count=count(
                 node -> symbol(node) == AMAPSIM_MTG_SYMBOLS.annual_shoot,
                 nodes,

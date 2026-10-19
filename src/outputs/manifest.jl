@@ -398,6 +398,7 @@ function _manifest_plant(
     status = plant.status
     plant_node = PlantSimEngine.source_node(model, plant)
     axis_strata = _legacy_mtg_axis_strata_summary(plant_node)
+    export_projection = _legacy_mtg_export_projection(plant_node)
     data = Dict{String,Any}(
         "plant_id" => node_id(plant_node),
         "plant_index" => index(plant_node),
@@ -413,7 +414,14 @@ function _manifest_plant(
             "growth_unit_zone_counts" => "candidate_containers_before_global_writer_level_compression",
             "bearer_rank" => "realized_axis_internode_ordinal",
             "physiological_age" => "axis_initial_age_not_archived_first_exported_growth_unit_age",
+            "export_level_projection" => "global_max_children_before_visibility_filter",
+            "export_projection_scope" => "unsimplified_topology",
         ),
+        "legacy_mtg_export_levels" => Dict{String,Any}(
+            string(name) => Dict{String,Any}(string(key) => value for (key, value) in pairs(level))
+            for (name, level) in pairs(export_projection.levels)
+        ),
+        "legacy_mtg_export_branch_orders" => export_projection.branch_orders,
         "legacy_mtg_branch_orders" =>
             _legacy_mtg_branch_order_summary(plant_node),
         "legacy_mtg_physiological_ages" => axis_strata.physiological_ages,

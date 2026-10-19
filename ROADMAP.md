@@ -98,6 +98,7 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 | 5 | P1/P2 | UI-2, UI-3, PERF-2, PERF-3 | Édition botanique, comparaison de candidats et optimisations justifiées par le prototype. |
 | 6 | P2 | PAR-5, COUP-4, COUP-5, UI-4, EXT-1 | Imports historiques, contexte environnemental, échange des couplages, sélection 3D et organes composés. |
 | 7 | P2/P3 | EXT-2, EXT-3 | Évaluation/calibration et fonctionnalités supplémentaires selon les besoins. |
+| 8 | P3 | EXT-4 | Générateur foliaire paramétrique texturé dans PlantGeom, puis intégration AMAPSim et démonstrateur visuel validé. Chantier différé. |
 
 ### Base et documentation
 
@@ -300,6 +301,78 @@ dépendance implicite sur un organe pas encore enregistré.
   organes reproducteurs, tropismes et biomécanique supplémentaires.
   **Acceptation :** un besoin concret, un propriétaire et des critères propres
   avant d'ouvrir chaque chantier. Aucun n'est un prérequis implicite au MVP.
+- [ ] **EXT-4 — feuilles paramétriques texturées et réalisme visuel (P3 ;
+  différé, vers la fin du programme).** Développer d'abord le générateur
+  générique dans PlantGeom, puis l'utiliser dans AMAPSim. Inspiration :
+  [prototypes d'organes Helios](https://plantsimulationlab.github.io/Helios/_plant_architecture_doc.html#PlantArchOrgans)
+  et [générateur foliaire de référence](https://github.com/PlantSimulationLab/Helios/blob/e9dccdd19961d287f310c1d94f685416d7a15fc1/plugins/plantarchitecture/src/Assets.cpp#L437-L595).
+  Ce lot reste indépendant des critères de parité et ne conditionne pas le MVP.
+
+    1. **PlantGeom — consolider le générateur de limbes.** Réutiliser
+       `lamina_refmesh`, les déformations `LaminaMidribMap`,
+       `LaminaTwistRollMap` et `LaminaAnticlasticWaveMap`, ainsi que
+       `PointMapPrototype`. Compléter ce socle par une description cohérente du
+       contour, du rapport largeur/longueur, du pli médian, des courbures,
+       de la torsion, des ondulations et de la résolution. Fixer le repère local,
+       la normalisation, les unités et l'ordre forme intrinsèque → dimensions
+       → déformation physique éventuelle → pose, en conservant le pipeline
+       existant. Distinguer longueur nominale, longueur de la nervure et aire
+       après déformation. Fournir des prototypes partageables et des variantes bornées ;
+       la réalisation consomme des paramètres explicites.
+       **Acceptation :** géométrie finie, normales cohérentes, dimensions et aire
+       vérifiées sur des formes simples puis convergence avec la tessellation ;
+       aucune mutation d'un prototype partagé lors de la déformation d'une feuille.
+
+    2. **PlantGeom — compléter la chaîne de texture.** Produire les UV du
+       limbe et introduire un contrat de matériau avec image, ressources et
+       transparence, compatible avec les matériaux existants. Les UV sont déjà
+       stockables dans `RefMesh` et échangeables en OPF ; leur présence ne vaut
+       pas support du rendu texturé. Les transmettre avec l'image aux recettes
+       Makie, préserver leur association aux sommets pendant les déformations
+       et documenter éclairage, recto/verso et ressources exportées.
+       Adapter matérialisation, fusion de scène et caches aux groupes de
+       matériaux/textures en conservant la correspondance faces/organes.
+       Pour le premier chemin scientifique, retenir une silhouette maillée
+       conforme au contour physique ; un masque alpha qui modifie la surface
+       occultante exige un support explicite du moteur de rayonnement.
+       L'alpha d'affichage reste distinct de la transmissivité physique.
+       **Acceptation :** motif UV de contrôle correctement posé et déformé,
+       contour visible cohérent avec la géométrie, export/relecture vérifié sur
+       le format retenu et limitation explicite des formats sans textures.
+       Distinguer aire botanique, aire du maillage et aire occultante ; vérifier
+       que le rendu des deux faces ne double pas la surface scientifique.
+
+    3. **AMAPSim — brancher les prototypes sur les feuilles natives.**
+       Après les étapes PlantGeom, utiliser le point d'entrée
+       `build_geometry!(...; organ_prototypes=...)` et adapter la transmission
+       des attributs de forme si nécessaire. AMAPSim conserve dimensions,
+       développement, pose botanique, expansion et abscission ; PlantGeom
+       réalise la géométrie et le matériau. Tirer les variantes une fois dans
+       des sous-flux géométriques dédiés, dérivés de la graine et d'une identité
+       persistante, puis conserver les réalisations pour reconstruire sans
+       rééchantillonnage. Partager les ressources et borner les caches.
+       **Acceptation :** rejeu identique, topologie, événements et RNG botanique
+       inchangés ; propriétaires préservés et aucune feuille résiduelle après
+       abscission. L'intégration dynamique réutilise COUP-3 ; EXT-1 n'est requis
+       que pour une extension ultérieure aux feuilles composées.
+
+    4. **Démonstration et mesures — comparer à architecture égale.** Partir
+       du caféier existant et ajouter un limbe rubané pour exercer deux formes.
+       Fournir textures et variantes avec provenance/licence, paramètres et
+       seeds, puis comparer géométrie actuelle et version texturée sur la même
+       architecture, avec éclairage et caméra contrôlés. Mesurer construction,
+       reconstruction, triangles, mémoire et rendu sur au moins deux résolutions,
+       selon PERF-1 ; fixer les budgets à partir de ces mesures. Vérifier la
+       cohérence aire/rayonnement avec ArchimedLight sur un cas borné et intégrer
+       ensuite les réglages utiles dans l'éditeur, après UI-3.
+       **Acceptation :** exemple reproductible, comparaison visuelle documentée,
+       quantités scientifiques cohérentes selon des tolérances déclarées et coût
+       mesuré. Le réglage esthétique reste distinct de la calibration EXT-2.
+
+  La flexion sous poids propre et le vieillissement mécanique pourront utiliser
+  ultérieurement le point d'extension de déformation physique. Ils restent des
+  modèles optionnels à valider dans EXT-3, avec leurs propres paramètres et
+  unités ; ils ne sont pas nécessaires à cette première amélioration visuelle.
 
 ## Règles de validation et de mise à jour
 

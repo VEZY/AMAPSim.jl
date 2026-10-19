@@ -651,6 +651,73 @@ class EnsembleComparisonTests(unittest.TestCase):
         ):
             compare_ensembles.validate_criterion(noncanonical_age)
 
+    def test_raw_only_criteria_reject_all_semantic_states_before_sample_access(self):
+        for name in compare_ensembles.AXIS_STATE_METRICS:
+            for metric_name in (name, f"branching_order.0.{name}", f"branching_order.999.{name}"):
+                with self.subTest(metric=metric_name):
+                    invalid = criterion()
+                    invalid["axis_state_contract"] = "raw_only"
+                    invalid["metrics"] = [{"name": metric_name, "max_absolute_mean_difference": 0}]
+                    with self.assertRaisesRegex(compare_ensembles.EnsembleError, "unavailable.*raw_only"):
+                        compare_ensembles.compare_ensembles(invalid, {}, {})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths, _ = write_file_inputs(root, seeds=(1, 2))
+            text = paths[0].read_text(encoding="utf-8").replace(
+                'name = "axis_count"', 'name = "branching_order.999.dead_axis_count"',
+            )
+            paths[0].write_text('axis_state_contract = "raw_only"\n' + text, encoding="utf-8")
+            with patch.object(compare_ensembles, "load_index", side_effect=AssertionError("index accessed")):
+                with self.assertRaisesRegex(compare_ensembles.EnsembleError, "unavailable.*raw_only"):
+                    compare_ensembles.compare_ensemble_files(*paths, partition="calibration")
+
+    def test_raw_only_ensemble_retains_reference_codes_and_structural_strata(self):
+        legacy, julia = sample_maps([100, 110, 105, 95], [100, 110, 105, 95])
+        add_branch_order_summaries(legacy, julia)
+        add_bearer_rank_summaries(legacy, julia)
+        for seed in legacy:
+            axes = legacy[seed]["structure"]["symbol_counts"]["B"]
+            legacy[seed]["structure"]["axis_death_counts"] = {"1": axes}
+            for row in legacy[seed]["structure"]["branching_orders"]:
+                row["axis_death_counts"] = {"1": row["symbol_counts"]["B"]}
+            plant = julia[seed]["plants"][0]
+            for row in (plant["summary"], *plant["legacy_mtg_branch_orders"]):
+                for name in (*compare_ensembles.AXIS_STATE_METRICS,
+                             "pruned_axis_count", "other_axis_state_count"):
+                    row.pop(name, None)
+        raw_criterion = criterion()
+        raw_criterion["axis_state_contract"] = "raw_only"
+        raw_criterion["metrics"] = [
+            {"name": name, "max_absolute_mean_difference": 0}
+            for name in ("axis_count", "growth_unit_count", "zone_count", "element_count",
+                         "branching_order.1.axis_count", "bearer_rank.2.axis_count")
+        ]
+        result = compare_ensembles.compare_ensembles(raw_criterion, legacy, julia)
+        self.assertTrue(result["accepted"])
+        self.assertEqual(result["criterion"]["axis_state_contract"], "raw_only")
+        self.assertEqual(result["axis_state_comparison"], "not available")
+        self.assertIsNone(result["axis_state_assumption"])
+        self.assertEqual(result["legacy_axis_state_references"][0], {
+            "seed": 1, "axis_death_counts": {"1": 100},
+            "branching_order_axis_death_counts": [
+                {"branching_order": 0, "axis_death_counts": {"1": 1}},
+                {"branching_order": 1, "axis_death_counts": {"1": 99}},
+            ],
+        })
+        julia[4]["plants"][0]["summary"]["internode_count"] = 12
+        julia[4]["plants"][0]["legacy_mtg_branch_orders"][1]["element_count"] = 8
+        failed = compare_ensembles.compare_ensembles(raw_criterion, legacy, julia)
+        self.assertFalse(failed["partitions"]["holdout"]["accepted"])
+        self.assertFalse(failed["accepted"])
+
+    def test_axis_state_criterion_default_is_explicit_and_unknown_contract_rejected(self):
+        normalized = compare_ensembles.validate_criterion(criterion())
+        self.assertEqual(normalized["axis_state_contract"], "historical_012")
+        invalid = criterion()
+        invalid["axis_state_contract"] = "raw_onyl"
+        with self.assertRaisesRegex(compare_ensembles.EnsembleError, "axis_state_contract"):
+            compare_ensembles.compare_ensembles(invalid, {}, {})
+
     def test_parameter_and_horizon_provenance_are_enforced(self):
         legacy, julia = sample_maps(
             [100, 110, 105, 95],

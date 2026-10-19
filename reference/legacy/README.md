@@ -401,6 +401,15 @@ Missing categories are zero only for a complete stratum. They remain
 unavailable for a partial legacy physiological-age capture, and current raw
 legacy MTG/OPF files do not expose branch type. The tool also excludes pairwise
 same-seed random-draw identity, per-internode geometry, and meshes.
+The `axis_state_contract` criterion field defaults to `"historical_012"` for
+compatibility with earlier reports, but that interpretation of `DEATH` is
+explicitly unverified. New archived-binary PAR-3 comparisons use
+`axis_state_contract = "raw_only"`: raw global and branching-order histograms
+remain in the report, while semantic active/ended/dead/other metrics are
+unavailable. Naming one of those metrics in a `raw_only` criterion is an error,
+including on a missing branching-order category. For a single structural
+comparison, pass `--axis-state-contract raw_only`. Controlled archived exports
+produce `DEATH=1` after both normal termination and physiological mortality.
 Consequently, it is ready for a reviewed criterion but does not by itself close
 Merisier ensemble acceptance. The seed partitions and biologically meaningful
 thresholds still need to be agreed before the holdout cases are run.

@@ -41,6 +41,13 @@ LEGACY_AXIS_STATES = {
     "ended_axis_count": "1",
     "dead_axis_count": "2",
 }
+AXIS_STATE_CONTRACTS = ("historical_012", "raw_only")
+AXIS_STATE_METRICS = (*LEGACY_AXIS_STATES, "unclassified_axis_state_count")
+HISTORICAL_AXIS_STATE_ASSUMPTION = (
+    "Unverified historical assumption: DEATH 0 is active, 1 is ended, 2 is dead; "
+    "other codes are compared with Julia pruned/other states. This mapping is "
+    "not established for the archived executable."
+)
 GEOMETRY_FIELDS = ("XX", "YY", "ZZ", "Dia")
 BRANCH_ORDER_COUNT_FIELDS = {
     "axis_count": "B",
@@ -187,6 +194,12 @@ def integer_field(mapping: dict[str, Any], key: str, context: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise ComparisonError(f"{context}.{key} must be a non-negative integer")
     return value
+
+
+def raw_axis_death_counts(value: Any, context: str) -> dict[str, int]:
+    if not isinstance(value, dict):
+        raise ComparisonError(f"{context} must be an object")
+    return {key: integer_field(value, key, context) for key in value}
 
 
 def numeric_field(mapping: dict[str, Any], key: str, context: str) -> float:
@@ -741,6 +754,8 @@ def _branch_order_map(rows: Any, context: str) -> dict[int, dict[str, Any]]:
 def branch_order_metrics(
     legacy_rows: list[dict[str, Any]],
     julia_rows: list[dict[str, Any]],
+    *,
+    compare_axis_states: bool = True,
 ) -> list[dict[str, Any]]:
     legacy_by_order = _branch_order_map(legacy_rows, "legacy")
     julia_by_order = _branch_order_map(julia_rows, "Julia")
@@ -781,6 +796,9 @@ def branch_order_metrics(
                     julia_value,
                 )
             )
+
+        if not compare_axis_states:
+            continue
 
         for julia_name, legacy_state in LEGACY_AXIS_STATES.items():
             legacy_value = (
@@ -846,13 +864,13 @@ def branch_order_metrics(
 def validate_branch_order_totals(
     order_metrics: list[dict[str, Any]],
     global_metrics: list[dict[str, Any]],
+    *,
+    compare_axis_states: bool = True,
 ) -> None:
     global_by_name = {item["metric"]: item for item in global_metrics}
-    names = (
-        *BRANCH_ORDER_COUNT_FIELDS,
-        *LEGACY_AXIS_STATES,
-        "unclassified_axis_state_count",
-    )
+    names = tuple(BRANCH_ORDER_COUNT_FIELDS)
+    if compare_axis_states:
+        names += AXIS_STATE_METRICS
     for name in names:
         global_metric = global_by_name[name]
         rows = [
@@ -1115,7 +1133,12 @@ def compare_structures(
     geometry_absolute_tolerance: float | None = None,
     primary_axis_geometry_absolute_tolerance: float | None = None,
     lateral_axis_geometry_absolute_tolerance: float | None = None,
+    *,
+    axis_state_contract: str = "historical_012",
 ) -> dict[str, Any]:
+    if axis_state_contract not in AXIS_STATE_CONTRACTS:
+        raise ComparisonError("axis_state_contract must be historical_012 or raw_only")
+    compare_axis_states = axis_state_contract == "historical_012"
     legacy_summary = validate_legacy_schema_version(legacy_summary)
     julia_manifest = validate_julia_schema_version(julia_manifest)
     structure = legacy_summary["structure"]
@@ -1163,40 +1186,41 @@ def compare_structures(
                 integer_field(julia_summary, julia_field, "Julia summary"),
             )
         )
-    uses_legacy_mtg_states = uses_legacy_mtg_counts and all(
-        f"legacy_mtg_{name}" in julia_summary for name in LEGACY_AXIS_STATES
-    )
-    for julia_name, legacy_state in LEGACY_AXIS_STATES.items():
-        julia_field = f"legacy_mtg_{julia_name}" if uses_legacy_mtg_states else julia_name
-        metrics.append(
-            metric(
-                julia_name,
-                integer_field(death_counts, legacy_state, "legacy axis_death_counts")
-                if legacy_state in death_counts
-                else 0,
-                integer_field(julia_summary, julia_field, "Julia summary"),
-            )
+    if compare_axis_states:
+        uses_legacy_mtg_states = uses_legacy_mtg_counts and all(
+            f"legacy_mtg_{name}" in julia_summary for name in LEGACY_AXIS_STATES
         )
+        for julia_name, legacy_state in LEGACY_AXIS_STATES.items():
+            julia_field = f"legacy_mtg_{julia_name}" if uses_legacy_mtg_states else julia_name
+            metrics.append(
+                metric(
+                    julia_name,
+                    integer_field(death_counts, legacy_state, "legacy axis_death_counts")
+                    if legacy_state in death_counts
+                    else 0,
+                    integer_field(julia_summary, julia_field, "Julia summary"),
+                )
+            )
 
-    known_legacy_states = set(LEGACY_AXIS_STATES.values())
-    legacy_unclassified = sum(
-        integer_field(death_counts, key, "legacy axis_death_counts")
-        for key in death_counts
-        if key not in known_legacy_states
-    )
-    state_prefix = "legacy_mtg_" if uses_legacy_mtg_states else ""
-    julia_unclassified = integer_field(
-        julia_summary,
-        f"{state_prefix}pruned_axis_count",
-        "Julia summary",
-    ) + integer_field(
-        julia_summary,
-        f"{state_prefix}other_axis_state_count",
-        "Julia summary",
-    )
-    metrics.append(
-        metric("unclassified_axis_state_count", legacy_unclassified, julia_unclassified)
-    )
+        known_legacy_states = set(LEGACY_AXIS_STATES.values())
+        legacy_unclassified = sum(
+            integer_field(death_counts, key, "legacy axis_death_counts")
+            for key in death_counts
+            if key not in known_legacy_states
+        )
+        state_prefix = "legacy_mtg_" if uses_legacy_mtg_states else ""
+        julia_unclassified = integer_field(
+            julia_summary,
+            f"{state_prefix}pruned_axis_count",
+            "Julia summary",
+        ) + integer_field(
+            julia_summary,
+            f"{state_prefix}other_axis_state_count",
+            "Julia summary",
+        )
+        metrics.append(
+            metric("unclassified_axis_state_count", legacy_unclassified, julia_unclassified)
+        )
 
     if geometry_absolute_tolerance is not None:
         metrics.extend(
@@ -1232,8 +1256,13 @@ def compare_structures(
         and isinstance(julia_branch_orders, list)
     )
     if branching_order_available:
-        order_metrics = branch_order_metrics(legacy_branch_orders, julia_branch_orders)
-        validate_branch_order_totals(order_metrics, metrics)
+        order_metrics = branch_order_metrics(
+            legacy_branch_orders, julia_branch_orders,
+            compare_axis_states=compare_axis_states,
+        )
+        validate_branch_order_totals(
+            order_metrics, metrics, compare_axis_states=compare_axis_states,
+        )
         metrics.extend(order_metrics)
 
     age_metrics, physiological_age_comparison, physiological_age_details = (
@@ -1258,6 +1287,11 @@ def compare_structures(
         "exact event and random-draw parity",
         "growth cycles, annual shoots, test sites, and buds absent from the legacy MTG scale set",
     ]
+    if not compare_axis_states:
+        excluded.append(
+            "global and branching-order semantic axis states: raw DEATH codes "
+            "have no verified mapping to active, ended, dead, or other states"
+        )
     if geometry_absolute_tolerance is None:
         excluded.append("whole-plant geometry-envelope comparison")
     if primary_axis_geometry_absolute_tolerance is None:
@@ -1295,6 +1329,22 @@ def compare_structures(
             "companion_opf": legacy_summary.get("companion_opf"),
             "legacy_run": legacy_summary.get("legacy_run"),
             "structural_sha256": legacy_summary.get("structural_sha256"),
+            "axis_death_counts": raw_axis_death_counts(
+                death_counts, "legacy axis_death_counts",
+            ),
+            "branching_order_axis_death_counts": [
+                {
+                    "branching_order": order,
+                    "axis_death_counts": raw_axis_death_counts(
+                        row.get("axis_death_counts"),
+                        f"legacy branching order {order} axis_death_counts",
+                    ),
+                }
+                for order, row in sorted(
+                    _branch_order_map(legacy_branch_orders, "legacy").items()
+                    if isinstance(legacy_branch_orders, list) else []
+                )
+            ],
         },
         "julia": {
             "plant_id": plant.get("plant_id"),
@@ -1316,6 +1366,12 @@ def compare_structures(
         },
         "metrics": metrics,
         "all_equal": all(item["equal"] for item in metrics),
+        "axis_state_contract": axis_state_contract,
+        "axis_state_comparison": "included" if compare_axis_states else "not available",
+        "axis_state_semantics_verified": False,
+        "axis_state_assumption": (
+            HISTORICAL_AXIS_STATE_ASSUMPTION if compare_axis_states else None
+        ),
         "branching_order_comparison": (
             "included" if branching_order_available else "not available"
         ),
@@ -1360,6 +1416,15 @@ def main() -> int:
     parser.add_argument("output", type=Path)
     parser.add_argument("--plant-index", type=int)
     parser.add_argument(
+        "--axis-state-contract",
+        choices=AXIS_STATE_CONTRACTS,
+        default="historical_012",
+        help=(
+            "historical_012 preserves the unverified historical DEATH mapping "
+            "(default); raw_only retains codes without comparing semantic axis states"
+        ),
+    )
+    parser.add_argument(
         "--geometry-absolute-tolerance",
         type=float,
         help=(
@@ -1401,6 +1466,7 @@ def main() -> int:
             args.geometry_absolute_tolerance,
             args.primary_axis_geometry_absolute_tolerance,
             args.lateral_axis_geometry_absolute_tolerance,
+            axis_state_contract=args.axis_state_contract,
         )
         result["legacy_summary_sha256"] = sha256_file(legacy_path)
         result["julia_manifest_sha256"] = sha256_file(julia_path)

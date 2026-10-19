@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 DOCKER_DIR = Path(__file__).resolve().parents[1] / "docker"
@@ -1198,6 +1200,95 @@ class StructureComparisonTests(unittest.TestCase):
         self.assertEqual(unclassified["legacy"], 1)
         self.assertFalse(result["all_equal"])
 
+    def test_axis_state_default_preserves_explicit_unverified_historical_contract(self):
+        default = compare_structures.compare_structures(
+            self.legacy_summary(), self.julia_manifest(),
+        )
+        explicit = compare_structures.compare_structures(
+            self.legacy_summary(), self.julia_manifest(),
+            axis_state_contract="historical_012",
+        )
+        self.assertEqual(default, explicit)
+        self.assertTrue(default["all_equal"])
+        self.assertEqual(default["axis_state_comparison"], "included")
+        self.assertFalse(default["axis_state_semantics_verified"])
+        self.assertIn("Unverified historical assumption", default["axis_state_assumption"])
+
+    def test_raw_death_one_cannot_distinguish_normal_end_from_mortality(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["axis_death_counts"] = {"1": 3}
+        historical_results = []
+        for ended, dead in ((3, 0), (0, 3)):
+            with self.subTest(ended=ended, dead=dead):
+                manifest = self.julia_manifest()
+                manifest["plants"][0]["summary"].update(
+                    active_axis_count=0, ended_axis_count=ended, dead_axis_count=dead,
+                )
+                historical_results.append(compare_structures.compare_structures(
+                    legacy, manifest,
+                )["all_equal"])
+                raw = compare_structures.compare_structures(
+                    legacy, manifest, axis_state_contract="raw_only",
+                )
+                self.assertTrue(raw["all_equal"])
+                self.assertEqual(raw["legacy"]["axis_death_counts"], {"1": 3})
+                self.assertEqual(raw["axis_state_comparison"], "not available")
+                self.assertIsNone(raw["axis_state_assumption"])
+                self.assertTrue(set(compare_structures.AXIS_STATE_METRICS).isdisjoint(
+                    item["metric"] for item in raw["metrics"]
+                ))
+        self.assertEqual(historical_results, [True, False])
+
+    def test_raw_only_keeps_codes_and_counts_without_semantic_state_fields(self):
+        legacy = self.legacy_summary()
+        legacy["schema_version"] = 2
+        legacy["structure"]["axis_death_counts"] = {"1": 1, "42": 1, "missing": 1}
+        legacy["structure"]["branching_orders"] = [
+            {"branching_order": 0, "symbol_counts": {"B": 1, "U": 2, "Z": 3, "E": 4},
+             "axis_death_counts": {"1": 1}},
+            {"branching_order": 1, "symbol_counts": {"B": 2, "U": 3, "Z": 5, "E": 9},
+             "axis_death_counts": {"42": 1, "missing": 1}},
+        ]
+        manifest = self.julia_manifest()
+        summary = manifest["plants"][0]["summary"]
+        for name in (*compare_structures.LEGACY_AXIS_STATES,
+                     "pruned_axis_count", "other_axis_state_count"):
+            del summary[name]
+        orders = [
+            {"branching_order": 0, "axis_count": 1, "growth_unit_count": 2,
+             "zone_count": 3, "element_count": 4},
+            {"branching_order": 1, "axis_count": 2, "growth_unit_count": 3,
+             "zone_count": 5, "element_count": 9},
+        ]
+        manifest["plants"][0]["legacy_mtg_branch_orders"] = orders
+        raw = compare_structures.compare_structures(
+            legacy, manifest, axis_state_contract="raw_only",
+        )
+        self.assertTrue(raw["all_equal"])
+        self.assertEqual(raw["legacy"]["axis_death_counts"],
+                         {"1": 1, "42": 1, "missing": 1})
+        self.assertEqual(raw["legacy"]["branching_order_axis_death_counts"], [
+            {"branching_order": 0, "axis_death_counts": {"1": 1}},
+            {"branching_order": 1, "axis_death_counts": {"42": 1, "missing": 1}},
+        ])
+        self.assertTrue(all(not item["metric"].endswith(compare_structures.AXIS_STATE_METRICS)
+                            for item in raw["metrics"]))
+        orders[1]["element_count"] = 8
+        summary["internode_count"] = 12
+        mismatch = compare_structures.compare_structures(
+            legacy, manifest, axis_state_contract="raw_only",
+        )
+        self.assertFalse(mismatch["all_equal"])
+        self.assertEqual(next(item for item in mismatch["metrics"]
+                              if item["metric"] == "branching_order.1.element_count")["difference"], -1)
+        orders[1]["axis_count"] = 1
+        with self.assertRaisesRegex(compare_structures.ComparisonError, "axis_count total"):
+            compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+
+    def test_unknown_axis_state_contract_is_rejected_before_inputs(self):
+        with self.assertRaisesRegex(compare_structures.ComparisonError, "axis_state_contract"):
+            compare_structures.compare_structures({}, {}, axis_state_contract="raw_onyl")
+
     def test_geometry_envelopes_pass_with_explicit_tolerance(self):
         result = compare_structures.compare_structures(
             self.legacy_summary(),
@@ -1500,6 +1591,17 @@ internode_count = 13
                 (legacy_path, julia_path),
             )
             after = (legacy_path.read_bytes(), julia_path.read_bytes())
+
+            cli_output = root / "raw-comparison.json"
+            with patch.object(sys, "argv", [
+                "compare_structures", str(legacy_path), str(julia_path), str(cli_output),
+                "--axis-state-contract", "raw_only",
+            ]):
+                self.assertEqual(compare_structures.main(), 0)
+            self.assertEqual(
+                json.loads(cli_output.read_text(encoding="utf-8"))["axis_state_contract"],
+                "raw_only",
+            )
 
             self.assertTrue(json.loads(output_path.read_text(encoding="utf-8"))["all_equal"])
             with self.assertRaisesRegex(compare_structures.ComparisonError, "already exists"):

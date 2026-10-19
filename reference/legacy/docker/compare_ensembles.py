@@ -13,6 +13,9 @@ from statistics import NormalDist
 from typing import Any
 
 from compare_structures import (
+    AXIS_STATE_CONTRACTS,
+    AXIS_STATE_METRICS,
+    HISTORICAL_AXIS_STATE_ASSUMPTION,
     ComparisonError as StructureComparisonError,
     compare_structures,
     load_julia_manifest,
@@ -64,6 +67,7 @@ CRITERION_FIELDS = {
     "confidence_level",
     "quantiles",
     "metrics",
+    "axis_state_contract",
 }
 INDEX_FIELDS = {"schema_version", "case_name", "kind", "files", "plant_index"}
 PARTITIONS = ("calibration", "holdout")
@@ -144,6 +148,10 @@ def validate_criterion(value: dict[str, Any]) -> dict[str, Any]:
             f"unknown ensemble criterion fields: {', '.join(unknown_fields)}"
         )
 
+    axis_state_contract = value.get("axis_state_contract", "historical_012")
+    if axis_state_contract not in AXIS_STATE_CONTRACTS:
+        raise EnsembleError("axis_state_contract must be historical_012 or raw_only")
+
     calibration = _seed_partition(value.get("calibration_seeds"), "calibration_seeds")
     holdout = _seed_partition(value.get("holdout_seeds"), "holdout_seeds")
     overlap = sorted(set(calibration) & set(holdout))
@@ -194,6 +202,17 @@ def validate_criterion(value: dict[str, Any]) -> dict[str, Any]:
                 f"unsupported ensemble metric {name!r}; expected a common metric "
                 "or a branching_order, physiological_age, branch_type, or "
                 "bearer_rank axis stratum"
+            )
+        if axis_state_contract == "raw_only" and (
+            name in AXIS_STATE_METRICS
+            or (
+                (order_match := BRANCH_ORDER_METRIC.fullmatch(name)) is not None
+                and order_match.group(2) in AXIS_STATE_METRICS
+            )
+        ):
+            raise EnsembleError(
+                f"ensemble metric {name!r} is unavailable with axis_state_contract=raw_only; "
+                "raw DEATH codes have no verified semantic mapping"
             )
         age_match = PHYSIOLOGICAL_AGE_METRIC.fullmatch(name)
         if (
@@ -252,6 +271,7 @@ def validate_criterion(value: dict[str, Any]) -> dict[str, Any]:
         "confidence_level": confidence_level,
         "quantiles": quantiles,
         "metrics": metrics,
+        "axis_state_contract": axis_state_contract,
     }
 
 
@@ -549,6 +569,7 @@ def compare_ensembles(
         metric["name"]: {"legacy": {}, "julia": {}}
         for metric in criterion["metrics"]
     }
+    legacy_axis_state_references = []
     for seed in sorted(expected_seeds):
         embedded_legacy_seed = _validate_legacy_sample(legacy_samples[seed], criterion)
         embedded_julia_seed, _ = _validate_julia_sample(
@@ -568,7 +589,15 @@ def compare_ensembles(
             legacy_samples[seed],
             julia_samples[seed],
             plant_index,
+            axis_state_contract=criterion["axis_state_contract"],
         )
+        legacy_axis_state_references.append({
+            "seed": seed,
+            "axis_death_counts": common["legacy"]["axis_death_counts"],
+            "branching_order_axis_death_counts": (
+                common["legacy"]["branching_order_axis_death_counts"]
+            ),
+        })
         common_metrics = {item["metric"]: item for item in common["metrics"]}
         for metric_name in values:
             item = common_metrics.get(metric_name)
@@ -626,6 +655,17 @@ def compare_ensembles(
         "partition": partition,
         "partitions": partitions,
         "global_acceptance_evaluated": partition == "all",
+        "axis_state_contract": criterion["axis_state_contract"],
+        "axis_state_comparison": (
+            "included" if criterion["axis_state_contract"] == "historical_012"
+            else "not available"
+        ),
+        "axis_state_semantics_verified": False,
+        "axis_state_assumption": (
+            HISTORICAL_AXIS_STATE_ASSUMPTION
+            if criterion["axis_state_contract"] == "historical_012" else None
+        ),
+        "legacy_axis_state_references": legacy_axis_state_references,
         "accepted": (
             all(result["accepted"] for result in partitions.values())
             if partition == "all"
@@ -638,6 +678,11 @@ def compare_ensembles(
             "physiological-age categories absent from a partial legacy OPF capture",
             "bearer-rank criteria when either input predates complete local-rank summaries",
             "per-internode geometry and mesh correspondence",
+            *(
+                ["global and branching-order semantic axis states: raw DEATH codes "
+                 "have no verified semantic mapping"]
+                if criterion["axis_state_contract"] == "raw_only" else []
+            ),
         ],
     }
 

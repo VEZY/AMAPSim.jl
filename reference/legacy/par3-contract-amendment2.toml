@@ -1,0 +1,16 @@
+schema_version = 1
+amendment_id = "realized-observations-and-local-ledger-v1"
+parent_protocol = "par3-contract.toml"
+purpose = "Refresh the same seed-1 baselines after correcting observation definitions and replacing a profiled global ledger copy with event-local staging."
+parameter_fitting_allowed = false
+threshold_changes_allowed = false
+holdout_generated = false
+comparison_axis_state_contract = "raw_only"
+physiological_age_comparison = "unavailable: axis initial age differs from first exported own growth-unit age"
+geometry_contract = "historical test-rank view retained separately; no new geometry acceptance"
+interrupted_baseline = "The initial 77cb024 run was stopped with signal15 after profiling; it is not a successful baseline or a speedup measurement."
+
+[candidate_source_sha256]
+"src/models/architecture_development.jl" = "6236d5be4eb70357e5cf9b41db97b36cec258e542b6c714e60710d2f619e7c51"
+"src/outputs/tables.jl" = "da04367d7b9faaa0563f3589e5e32aeb0087cc653b674b8ad00143c85c1ba764"
+"src/outputs/manifest.jl" = "0d097bf8a1b65498620d126b1838fccb7c203e4318cf907af4735b58f586b97f"

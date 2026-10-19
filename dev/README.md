@@ -1,5 +1,32 @@
 # AMAPSim development environments
 
+## Historical FPA corpus audit
+
+`audit_legacy_fpa.jl` reads an external parameter corpus without simulating or
+modifying it. In a Kaimon session for this package, run:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "dev", "audit_legacy_fpa.jl"))
+report = AMAPSimLegacyCorpusAudit.main([
+    "/path/to/AmapSimTestFiles",
+    "--output", "/path/outside/the/corpus/corpus-audit.toml",
+])
+report["summary"]
+```
+
+The deterministic TOML report records per-file hashes, parse failures with
+source locations, legacy encoding fallback, and the `ParamFilesList` cases.
+Several cases may legitimately reuse one FPA at different ages or seeds.
+Resources are hashed inventory only; their content and references are not
+validated by this tool. Reports use relative paths, refuse replacement unless
+`--force` is explicit, and must be written outside the source corpus.
+
+The [BASE-1/PAR-1 evidence](evidence/base1-par1-2026-10-19/README.md) records
+the integrated dependency baseline and the first complete historical audit.
+
+## Environment ownership
+
 AMAPSim uses separate dependency contracts:
 
 - the package environment contains AMAPSim's direct dependencies;

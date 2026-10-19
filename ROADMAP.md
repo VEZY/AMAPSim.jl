@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour : **14 octobre 2026**. Ce document est l'unique feuille de route
+Mise à jour : **19 octobre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -27,22 +27,28 @@ des modèles ou options explicites, avec leurs propres validations.
 
 ## État de référence et sens des statuts
 
-Le checkout audité est `canonical-botanical-mtg`, commit
-`f178132a4a7b4c652113874e13d1c4fd7aa13690`. La migration vers les dépendances
-enregistrées existe sur `codex/registered-pse-015`, commit
-`c4de32de5edd8150c82c4812cb262d4a111ebacb`, dans la [PR #10](https://github.com/VEZY/AMAPSim.jl/pull/10),
-encore ouverte en brouillon lors de l'audit. Elle ne modifie pas le moteur
-architectural ni le calcul physiologique de l'exemple.
+La base locale est `canonical-botanical-mtg`, fusion `415922a`, qui réunit
+le nettoyage et la feuille de route (`ba7e3b4`) avec la migration des dépendances
+enregistrées (`c4de32d`, issue de la [PR #10](https://github.com/VEZY/AMAPSim.jl/pull/10)).
+Cette intégration ne modifie ni le moteur architectural ni les fixtures
+historiques. Elle est locale ; aucun état distant de PR n'est affirmé ici.
 
-Les résultats distants ont été vérifiés le 14 octobre 2026 :
-[matrice Julia 1.10/version courante, CLI, extensions, outils de référence et benchmark de contrôle](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599669279),
-[tests automatiques de la PR](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599666532)
-et [documentation](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599666262)
-réussissent. Le job optionnel de génération coffee est ignoré dans la matrice ;
-sa provenance et ses comparaisons ont des preuves séparées dans la PR.
-Localement, les 79 tests Python des outils de référence ont réussi lors de
-l'audit. Aucun test, build ou benchmark Julia n'a été réexécuté localement :
-les outils Kaimon n'étaient pas disponibles.
+Le 19 octobre 2026, les environnements ont été résolus puis validés via Kaimon
+2.9.0 sous Julia 1.13.1 : PlantSimEngine 0.15.1, PlantGeom 0.20.0,
+MultiScaleTreeGraph 0.16.0 et PlantMeteo 0.9.1 proviennent des registres,
+sans dépendance par chemin vers un sibling. Les manifestes résolus, rapports
+d’environnement et résultats datés sont conservés hors du package ; les hashes et
+limites figurent dans les [preuves BASE-1/PAR-1](dev/evidence/base1-par1-2026-10-19/README.md).
+La lecture en lot couvre 298/298 FPA et les 303 cas déclarés, sans modifier les
+entrées. Les résultats de simulation et la parité C++ restent à établir dans
+PAR-2 à PAR-4.
+
+Les validations distantes du 14 octobre restent des preuves historiques :
+[matrice Julia, CLI, extensions, outils de référence et benchmark de contrôle](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599669279),
+[tests de PR](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599666532)
+et [documentation](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599666262).
+Les validations locales du 19 octobre sont consignées séparément dans les
+preuves datées ci-dessus ; elles ne constituent pas une nouvelle CI distante.
 
 - **Fait** : implémentation présente ; la preuve citée précise sa portée.
 - **Partiel** : chemin utilisable, avec un besoin ou une validation encore ouvert.
@@ -57,7 +63,7 @@ validation de performance, fusion, publication ou parité historique complète.
 
 | Domaine | Statut | Acquis et limite |
 | --- | --- | --- |
-| Lecture FPA | Fait | Parseur version 2, validation, indices historiques, courbes/surfaces et provenance. La lecture exhaustive du corpus reste à vérifier. |
+| Lecture FPA | Fait | Parseur version 2, validation, indices historiques, courbes/surfaces et provenance. Lecture vérifiée des 298 FPA version 2 et des 303 cas déclarés (PAR-1) ; parité des simulations encore ouverte. |
 | Développement architectural | Fait | Files d'événements, dormance, croissance préformée/néoformée, mortalité, ramifications et réitération, élagage et coordination multi-plantes. La parité authentique complète reste ouverte. |
 | Topologie et organes | Fait | Schéma natif v0.3, phytomères réalisés, registre privé des tentatives, Leaves natives créées par le développement ; ajout, suppression et réorganisation via PlantSimEngine. |
 | API native | Fait | Catégories d'axes, sélecteurs botaniques, applications nommées, templates, scènes hétérogènes, overrides par instance et par objet, remplacement et switching. Les contrats scientifiques des wrappers restent à vérifier (COUP-6). |
@@ -69,7 +75,7 @@ validation de performance, fusion, publication ou parité historique complète.
 | Interface | Partiel | Éditeur Bonito de composition de scène et rendu Makie. Éditeur botanique, simulation progressive et comparaison interactive restent à développer. |
 | Validation et performance | Partiel | Douze fixtures synthétiques hachées, captures/comparateurs historiques, tests, CI, documentation et benchmarks avec provenance. Critères authentiques et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
-| Dépendances enregistrées | À intégrer | PR #10 validée avec PlantSimEngine 0.15, PlantGeom 0.20 et exemples adaptés ; consolidation de la base encore nécessaire. |
+| Dépendances enregistrées | Fait | Migration intégrée localement (`415922a`), environnements résolus sans siblings et validations Kaimon conservées dans les preuves BASE-1. |
 
 Références maintenues : [fonctionnalités](docs/src/90-supported-features.md),
 [validation](docs/src/70-validation.md), [API native](docs/src/12-native-quickstart.md),
@@ -95,12 +101,15 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 
 ### Base et documentation
 
-- [ ] **BASE-1 — choisir et consolider la base validée (P0).** Utiliser les
-  travaux existants de la PR #10 plutôt que refaire la migration. Retenir un
-  commit, ses dépendances et les environnements résolus. Une éventuelle fusion
-  est une action distincte de cette consolidation documentaire.
-  **Acceptation :** installation sans chemins privés vers des siblings,
-  environnement enregistré, fixtures inchangées et validations du commit retenu.
+- [x] **BASE-1 — choisir et consolider la base validée (P0).** Fusion locale
+  `415922a` de la migration existante, nettoyage et feuille de route préservés.
+  Dépendances enregistrées et environnements résolus conservés ; voir les
+  [preuves du 19 octobre](dev/evidence/base1-par1-2026-10-19/README.md).
+  **Acceptation satisfaite :** sources enregistrées sans chemins vers des
+  siblings, manifestes conservés, 12 fixtures / 38 fichiers hachés inchangés,
+  suite complète 7 313/7 313, CLI 42/42, extensions 40/40, documentation et six
+  cas de benchmark de contrôle validés via Kaimon ; 79/79 tests Python passés
+  séparément. Aucun seuil de performance n'est revendiqué.
 - [ ] **DOC-1 — réconcilier les bilans maintenus (P0).** Actualiser les anciens
   inventaires de dépendances, totaux de tests et blocages de release à partir du
   candidat retenu. Distinguer cette feuille de route, les frontières publiques
@@ -110,12 +119,15 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 
 ### Parité AMAPsim
 
-- [ ] **PAR-1 — couvrir le corpus historique (P0 ; après BASE-1).** Inventorier
-  les 298 FPA version 2 observés et les ressources associées ; expliquer les
-  différences avec la liste historique de cas. Lire le corpus en lot, conserver
-  noms, hashes, familles de mécanismes et erreurs.
-  **Acceptation :** chaque entrée a un résultat explicite ; les adaptations
-  nécessaires sont testées sans modifier les valeurs sources.
+- [x] **PAR-1 — couvrir le corpus historique (P0 ; après BASE-1).** Audit
+  reproductible : 298/298 FPA version 2 lus, 303/303 cas déclarés expliqués,
+  13 familles et 435 ressources hachées. Les cinq cas supplémentaires réutilisent
+  cinq FPA SPG aux horizons 3 et 4. Le fallback d'encodage existant suffit pour
+  cinq fichiers ; aucune correction du parseur ni valeur source modifiée.
+  **Acceptation satisfaite :** résultat explicite par entrée, hashes et
+  provenance, rejeu identique dans une session Kaimon fraîche et tests ciblés
+  55/55. Les ressources sont inventoriées ; leur résolution et les simulations
+  ne sont pas validées. Voir le [rapport et ses limites](dev/evidence/base1-par1-2026-10-19/README.md).
 - [ ] **PAR-2 — comparer les mécanismes indépendamment (P0 ; après PAR-1).**
   Capturer de petits cas déterministes de dormance, ramifications, mortalité,
   élagage et géométrie, avec oracle C++ indépendant des attentes Julia.
@@ -320,6 +332,7 @@ La dette de conception est clôturée ; ses responsabilités restent celles
 d'EXT-2. Le plan interactif est repris dans UI-1 à UI-4 et PERF-1/PERF-3.
 
 Les huit documents auparavant suivis restent récupérables dans l'historique Git
-du commit de référence ci-dessus. Une sauvegarde compacte des neuf originaux,
+du commit historique `f178132a4a7b4c652113874e13d1c4fd7aa13690`. Une sauvegarde
+compacte des neuf originaux,
 y compris le plan interactif auparavant non suivi, est conservée hors du
 repository AMAPSim.jl ; elle ne constitue pas une seconde feuille de route.

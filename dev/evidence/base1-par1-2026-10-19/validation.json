@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-19",
+  "scope": "local_dependency_integration_and_historical_input_readability",
+  "git": {
+    "branch": "canonical-botanical-mtg",
+    "integration_commit": "415922aa6bf39dec850d6f10d322cab285fa55f4",
+    "cleanup_commit": "ba7e3b4021493a5d955868e28282a9a453ec8352",
+    "dependency_migration_commit": "c4de32de5edd8150c82c4812cb262d4a111ebacb",
+    "remote_actions": []
+  },
+  "runtime": {
+    "julia": "1.13.1",
+    "kaimon": "2.9.0",
+    "platform": "macOS arm64",
+    "sessions": {
+      "core": "9206b511",
+      "docs": "935dd385",
+      "benchmark": "865815a6"
+    }
+  },
+  "registered_dependencies": {
+    "PlantSimEngine": {
+      "uuid": "9a576370-710b-4269-adf9-4f603a9c6423",
+      "version": "0.15.1",
+      "git-tree-sha1": "0c8145de2523dede1ff9c21746173afae62d1677"
+    },
+    "PlantGeom": {
+      "uuid": "5edaa67e-25db-4eb9-bf81-05d793b2238d",
+      "version": "0.20.0",
+      "git-tree-sha1": "b0530e2c65a9d04df263417f89a23627fc34259a"
+    },
+    "MultiScaleTreeGraph": {
+      "uuid": "dd4a991b-8a45-4075-bede-262ee62d5583",
+      "version": "0.16.0",
+      "git-tree-sha1": "e0a59af35ec574c4c0221a29e70d33e051692e12"
+    },
+    "PlantMeteo": {
+      "uuid": "4630fe09-e0fb-4da5-a846-781cb73437b6",
+      "version": "0.9.1",
+      "git-tree-sha1": "e25df08f8148f3161773761caef1d0d851f1afcc"
+    }
+  },
+  "environment": {
+    "no_sibling_path_dependencies": true,
+    "only_local_source": "AMAPSim",
+    "manifests_retained": "external raw evidence directory",
+    "cli_and_extensions_manifest": "Kaimon temporary environments; full manifests not retained",
+    "core_manifest_sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+    "docs_manifest_sha256": "f9b49efe5cd65d7d369892281d3278eca729abfc5567aa94a70a2bff73ba2d0a",
+    "test_runner_project_normalization": "Kaimon/Pkg normalized the AMAPSim source path while activating the test environment; the tracked test/Project.toml was restored byte-for-byte after the run."
+  },
+  "gates": {
+    "full_package_suite": {
+      "status": "passed",
+      "kaimon_run_id": 1,
+      "assertions": 7313,
+      "failures": 0,
+      "errors": 0,
+      "duration_seconds": 2159.7,
+      "counter": "final top-level aggregate; interim nested testsets must not be summed"
+    },
+    "focused_audit_tests": {
+      "status": "passed",
+      "assertions": 55,
+      "testitems": 2,
+      "exitcode": 0
+    },
+    "cli": {
+      "status": "passed",
+      "assertions": 42,
+      "kaimon_run_id": 3
+    },
+    "extensions": {
+      "status": "passed",
+      "assertions": 40,
+      "kaimon_run_id": 2
+    },
+    "python_reference": {
+      "status": "passed",
+      "tests": 79
+    },
+    "benchmark_smoke": {
+      "status": "passed",
+      "cases": 6,
+      "queue_size": 1000,
+      "samples": 2,
+      "seconds": 0.25,
+      "coffee": false,
+      "timing_threshold": null
+    },
+    "documentation": {
+      "status": "passed",
+      "html_pages": 42,
+      "bonito_states": 44,
+      "governed_assets": 30,
+      "exitcode": 0,
+      "deployment": false
+    },
+    "corpus_replay": {
+      "status": "passed",
+      "fresh_session": true,
+      "retained_report_equal": true
+    },
+    "fixture_integrity": {
+      "status": "passed",
+      "fixture_count": 12,
+      "hashed_files": 38,
+      "post_suite": true
+    }
+  },
+  "corpus_summary": {
+    "case_count": 303,
+    "duplicate_case_count": 0,
+    "fallback_decoding_file_count": 5,
+    "invalid_case_list_line_count": 0,
+    "listed_parameter_file_count": 298,
+    "missing_listed_file_count": 0,
+    "parameter_file_count": 298,
+    "parse_error_file_count": 0,
+    "parsed_case_count": 303,
+    "parsed_file_count": 298,
+    "repeated_file_reference_count": 5,
+    "resource_file_count": 435,
+    "unique_case_count": 303,
+    "unlisted_file_count": 0,
+    "unread_file_count": 0
+  },
+  "artifacts": {
+    "dev/evidence/base1-par1-2026-10-19/corpus-audit.toml": "317518e99e96f28bffedfcd92da6938723a821b1a0f5908a0f31b50b160700fa",
+    "dev/evidence/base1-par1-2026-10-19/corpus-inventory.json": "20ccc655184e59624255e5f2a0056844613893f0c3f1b90108b249629532fecf",
+    "dev/audit_legacy_fpa.jl": "d5c2d05a473b233245ac960fc2cabda8a5cd2e314803113b92433e897e638f39",
+    "test/test-legacy-corpus-audit.jl": "77e2ec1d7e78b5a901be075cb5eab0a4ca8538388b2ed720ee18c65d626f6f2c"
+  },
+  "raw_evidence_location": "../archive/validation/base1-par1-2026-10-19",
+  "limitations": [
+    "No simulations or C++ scientific parity claimed for the historical corpus.",
+    "Ancillary resources are inventoried, not resolved or interpreted by the Julia audit.",
+    "Benchmark smoke has no performance budget or speedup claim.",
+    "Only Julia 1.13.1 was validated locally; older supported versions retain separately dated CI evidence.",
+    "No current remote PR, CI or release state was queried or changed.",
+    "Standalone ecosystem demo environments were not separately resolved or run in this local validation."
+  ],
+  "integrity": {
+    "corpus_input_hashes_verified": 734,
+    "independent_inventory_hashes_verified": 1022,
+    "parser_source_hashes_verified": 4,
+    "audit_script_hash_verified": true,
+    "scientific_source_and_fixtures_unchanged": true,
+    "no_TEMP_files": true
+  },
+  "raw_evidence_sha256": {
+    "audit-tests-result.json": "6334793933e6cbbf23e835ab769dfa2e684e2c8988d57e2d830411bc19586f50",
+    "audit-tests.log": "cb89177f3d5647420e332a69c6e2c640ff1196ac8b2e0024165b677b92f1fc9e",
+    "benchmark-environment.txt": "e70b1b70004bcc04cc522d40535ea2970c56e1e322e8e19410bf1423376da77a",
+    "benchmark-result.json": "fecf08a72fc46f49397b7619522b232b1c087a0adb92fdefe48ec92df1ab6686",
+    "benchmark-smoke.toml": "d377e98f1a8366ac0660602a774ed1c3465e71885ed7009cb53144e742ce2782",
+    "cli-result.json": "dc1ee1d4684fa35e4e6eaf56fae3ec372c1f659b608a260744c7f10fc5b2f7c7",
+    "core-Manifest.toml": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+    "core-environment.txt": "aa2492ead6b01298d8f7bffb04eb402eb75f7eb955d564fd4a03d11aec438e3b",
+    "corpus-replay-result.json": "b23a145e8e6c9795e2f7c4921bd89c15818d5a83f115d17c9a9f4778474328c1",
+    "docs-Manifest.toml": "f9b49efe5cd65d7d369892281d3278eca729abfc5567aa94a70a2bff73ba2d0a",
+    "docs-build.log": "033b30dae8df6f6bbd8d6d9cc5f12080ba7e5745b7a0995304e60ad83d4dc3e2",
+    "docs-environment.txt": "a4566dedebb31cf3bada617a3bf581daf1af3486343014efe1b15363e0231c72",
+    "docs-ordinary-stdio.log": "76d75432c6f275d06f0e93cb4518ab8b68557387432c5ed88593f84d6d4b1312",
+    "documentation-result.json": "0730edffb4c78744db578eddede31abec335eaa506f915e0844e9fa2e23d3718",
+    "extensions-result.json": "f08a0bb17431a520beb0fafdf0b99248615a23c965b4b9f8a6dc65eabfb3c16e",
+    "final-fixture-result.json": "306049ef99cd7e4ddc00df367d777bb693230ecf2a592cf33aa733e0702a2025",
+    "final-input-integrity.json": "80d93981bd1c19918d24467a4a30cfb39a1370a612e9f0747038ad25209bb7e2",
+    "fixture-snapshot.toml": "d9ac66f6dbb7bdf2e10cc2e954e7ffbbff294082d09f42bc84860dfb30daf629",
+    "full-package-result.json": "07b24acaf4f754d9e8255293babd96e5bef87ed74c216b641933c3ef0873790e",
+    "test-project-kaimon-normalized.toml": "fa3a48871b4199894942d0166e05ed69ea6a9b90842ae6280475ce509b42de48"
+  }
+}

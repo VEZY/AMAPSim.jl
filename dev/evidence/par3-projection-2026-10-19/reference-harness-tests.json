@@ -1,0 +1,177 @@
+{
+  "assembled_at_utc": "2026-10-19T19:12:29.723015+00:00",
+  "inventory": {
+    "captured_after_run": true,
+    "modified_files": [
+      {
+        "path": "reference/legacy/README.md",
+        "sha256": "c1b415eb5d45efd07bfefaea31795854d8c721d887065da05e20f209f74960b4",
+        "size_bytes": 33280
+      },
+      {
+        "path": "reference/legacy/docker/compare_structures.py",
+        "sha256": "01dd7fdb2cfd99ed71dc8b4c1549d1a7b11e99332d0f76b75441e7c4cf3dbbd7",
+        "size_bytes": 63838
+      },
+      {
+        "path": "reference/legacy/docker/compare_ensembles.py",
+        "sha256": "0f7fc17e287921c0e9f43bcd1b07eb4062d9148fff7ac18b8f8f150370b9381d",
+        "size_bytes": 33621
+      },
+      {
+        "path": "reference/legacy/tests/test_harness.py",
+        "sha256": "4bf38bfcafc06a60a4e550e1d71ace5e967119e643d55a27765f0cfb76999b23",
+        "size_bytes": 90951
+      },
+      {
+        "path": "reference/legacy/tests/test_ensemble_comparison.py",
+        "sha256": "d5c69d0a07769308c28e3871af5bf788120b657a7ea3f89312e5a88277dc43ff",
+        "size_bytes": 34720
+      }
+    ],
+    "note": "Current on-disk source inventory assembled after the passing run, not a simultaneous in-process snapshot. No test rerun was made for this receipt. The producing agent made no changes to these five modified files between the observed run and this inventory.",
+    "prior_post_run_comparator_hashes_match": true,
+    "python_version_at_inventory": "3.14.0",
+    "support_files": [
+      {
+        "path": "reference/legacy/cpp/capture_mechanisms.py",
+        "sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b",
+        "size_bytes": 27887
+      },
+      {
+        "path": "reference/legacy/cpp/extract_mechanisms.py",
+        "sha256": "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b",
+        "size_bytes": 20914
+      },
+      {
+        "path": "reference/legacy/cpp/oracle_trace.hpp",
+        "sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55",
+        "size_bytes": 1739
+      },
+      {
+        "path": "reference/legacy/docker/Dockerfile",
+        "sha256": "05c6b85c0bf57834268dbee8e00269b7d8555839d1c1cd9eed5d81867fdb278d",
+        "size_bytes": 884
+      },
+      {
+        "path": "reference/legacy/docker/audit_ensemble_provenance.py",
+        "sha256": "e49f15ef1478bfaab8cecd418e6995e1a02bf8edaf3470772e38080ff7a8d401",
+        "size_bytes": 20802
+      },
+      {
+        "path": "reference/legacy/docker/audit_promotion.py",
+        "sha256": "523051a85cde302fc86270ae02635866b64ecc5fbc52b424a9fc8607f05fc783",
+        "size_bytes": 27336
+      },
+      {
+        "path": "reference/legacy/docker/build_image.sh",
+        "sha256": "9a2e427bc0883c4dc627dd7e401198c0b9a00083f3e1d17438d777be77365c6e",
+        "size_bytes": 413
+      },
+      {
+        "path": "reference/legacy/docker/canonicalize_mtg.py",
+        "sha256": "8806d0bacc298892799b3c95fb18aefcf6cd5717695b4be04b4975fcef70d978",
+        "size_bytes": 4688
+      },
+      {
+        "path": "reference/legacy/docker/compare_ensembles.py",
+        "sha256": "0f7fc17e287921c0e9f43bcd1b07eb4062d9148fff7ac18b8f8f150370b9381d",
+        "size_bytes": 33621
+      },
+      {
+        "path": "reference/legacy/docker/compare_meshes.py",
+        "sha256": "42e99831c28cdb358b96c355be267120ada4eca02fe15677488375201456e200",
+        "size_bytes": 10387
+      },
+      {
+        "path": "reference/legacy/docker/compare_runs.py",
+        "sha256": "38db85ec8cca21f75c56dd66a590aecf341769cfb063cb00ea01528be8763421",
+        "size_bytes": 7567
+      },
+      {
+        "path": "reference/legacy/docker/compare_structures.py",
+        "sha256": "01dd7fdb2cfd99ed71dc8b4c1549d1a7b11e99332d0f76b75441e7c4cf3dbbd7",
+        "size_bytes": 63838
+      },
+      {
+        "path": "reference/legacy/docker/run_case.py",
+        "sha256": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+        "size_bytes": 22681
+      },
+      {
+        "path": "reference/legacy/docker/run_case.sh",
+        "sha256": "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2",
+        "size_bytes": 5095
+      },
+      {
+        "path": "reference/legacy/docker/summarize_mtg.py",
+        "sha256": "69ff549ecb248a16ab371ffedc6dab46e57169a0403596ef92fed5e69551e1e3",
+        "size_bytes": 24784
+      },
+      {
+        "path": "reference/legacy/docker/summarize_opf.py",
+        "sha256": "c56d2d7fb0ebe26a28c0746b3a2bb7ab6d732f3657ebe8bc58fd45b01e7fb7d5",
+        "size_bytes": 13561
+      }
+    ],
+    "test_files": [
+      {
+        "path": "reference/legacy/tests/test_audit_ensemble_provenance.py",
+        "sha256": "30e0b65a5128dd26b654fda630b15ae4f441c5752d23d24b16c195bd1cd7e93c",
+        "size_bytes": 21311
+      },
+      {
+        "path": "reference/legacy/tests/test_cpp_capture.py",
+        "sha256": "ece791805fd3ab94a454a839b41e102b6950e15b622fc34d17e67e275ca8cd29",
+        "size_bytes": 4628
+      },
+      {
+        "path": "reference/legacy/tests/test_ensemble_comparison.py",
+        "sha256": "d5c69d0a07769308c28e3871af5bf788120b657a7ea3f89312e5a88277dc43ff",
+        "size_bytes": 34720
+      },
+      {
+        "path": "reference/legacy/tests/test_harness.py",
+        "sha256": "4bf38bfcafc06a60a4e550e1d71ace5e967119e643d55a27765f0cfb76999b23",
+        "size_bytes": 90951
+      },
+      {
+        "path": "reference/legacy/tests/test_mechanism_extraction.py",
+        "sha256": "f510cb97b3b8ca3d4d65044abbb911b418ee17ceea29ea60da497843dade5aa0",
+        "size_bytes": 14372
+      },
+      {
+        "path": "reference/legacy/tests/test_promotion_audit.py",
+        "sha256": "a4a4e287ffab0336f2f015824b5e2c9d15d17193875f48264f2e95454a1228f3",
+        "size_bytes": 12732
+      }
+    ]
+  },
+  "limitations": [
+    "The 151 tests include the unchanged 142 historical tests and nine added tests; this is support-tool validation, not distribution equivalence or Julia model validation.",
+    "Projected C counts are compared globally only. Existing legacy summaries do not capture C strata by branching order; Julia cycle strata are checked for internal consistency."
+  ],
+  "observation": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "reference/legacy/tests"
+    ],
+    "errors": 0,
+    "exitcode": 0,
+    "failed": 0,
+    "output_excerpt": "Ran 151 tests in 0.883s\n\nOK\n",
+    "output_record_kind": "excerpt transcribed from the already observed tool result; no separate log file was retained",
+    "passed": 151,
+    "rerun_for_receipt": false,
+    "tests_run": 151,
+    "tool_output_chunk_id": "b72b46",
+    "unittest_elapsed_seconds": 0.883,
+    "working_directory": "repository_root"
+  },
+  "schema_version": 1,
+  "scope": "offline Python reference-support tests, including structural and ensemble projection contracts; no simulator, C++ engine, Docker or Julia execution by this run"
+}

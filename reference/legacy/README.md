@@ -165,6 +165,37 @@ totals must reproduce the corresponding global `legacy_mtg_*` fields. A schema-
 1 legacy summary or older Julia manifest remains accepted for global comparison
 and names branching-order comparison as unavailable.
 
+The comparator also supports an explicitly declared projection of the global
+writer mask for unsimplified topology. Under
+`legacy_mtg_observation_contract`, the manifest must declare
+`export_level_projection = "global_max_children_before_visibility_filter"` and
+`export_projection_scope = "unsimplified_topology"`. The plant table must supply
+all three `legacy_mtg_export_levels` entries, named `growth_unit`,
+`growth_cycle`, and `zone`. Each entry has its exact `symbol` (`U`, `C`, or `Z`),
+a nonnegative integer `maximum_children`, and a boolean `exported` equal to
+`maximum_children > 1`.
+
+This view requires all three summary fields
+`legacy_mtg_export_growth_unit_count`, `legacy_mtg_export_growth_cycle_count`,
+and `legacy_mtg_export_zone_count`, plus `legacy_mtg_export_branch_orders`.
+Order rows keep the ordinary count keys and additionally require
+`growth_cycle_count`. B/E retain `legacy_mtg_axis_count` and
+`legacy_mtg_element_count`; candidate GU/Zone counts remain intact. Projected
+order totals must equal their global values, and a suppressed level must have
+zero exported rows globally and in every order. Partial or orphan projection
+data are rejected, without falling back to candidates. Manifests without any
+projection declaration or data retain the historical comparison path.
+
+In that explicit view, `growth_cycle_count` compares global raw C rows; a
+missing global C key in the raw summary means zero exported C rows. It does
+not reconstruct hidden cycles. C by branching order remains explicitly
+unavailable because the existing legacy summarizer does not capture those
+strata; Julia's projected cycle strata are checked for internal consistency
+only. An ensemble must use one projection rule and scope throughout the
+selected cohort. Candidate/projected mixtures are rejected, while the realized
+maxima and exported masks may differ between seeds. A projected ensemble
+report records the rule and scope under `legacy_mtg_export_projection`.
+
 Current Julia manifests also provide `legacy_mtg_bearer_ranks`,
 `legacy_mtg_physiological_ages`, and `legacy_mtg_branch_types`. Bearer-rank
 rows exclude the unique primary axis, so their total must equal

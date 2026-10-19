@@ -36,6 +36,13 @@ COUNT_FIELDS = {
         "internode_count",
     ),
 }
+EXPORT_LEVEL_PROJECTION = "global_max_children_before_visibility_filter"
+EXPORT_PROJECTION_SCOPE = "unsimplified_topology"
+EXPORT_LEVEL_FIELDS = {
+    "growth_unit": ("U", "legacy_mtg_export_growth_unit_count", "growth_unit_count"),
+    "growth_cycle": ("C", "legacy_mtg_export_growth_cycle_count", "growth_cycle_count"),
+    "zone": ("Z", "legacy_mtg_export_zone_count", "zone_count"),
+}
 LEGACY_AXIS_STATES = {
     "active_axis_count": "0",
     "ended_axis_count": "1",
@@ -194,6 +201,81 @@ def integer_field(mapping: dict[str, Any], key: str, context: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise ComparisonError(f"{context}.{key} must be a non-negative integer")
     return value
+
+
+def julia_export_projection(
+    plant: dict[str, Any],
+    summary: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Validate the complete, explicitly declared unsimplified export view.
+
+    Candidate container counts retain their historical meaning. A projection
+    must never silently fall back to those candidates or to their order rows.
+    """
+    contract = plant.get("legacy_mtg_observation_contract")
+    has_contract_marker = isinstance(contract, dict) and any(
+        isinstance(key, str) and key.startswith("export_") for key in contract
+    )
+    has_projected_data = any(
+        isinstance(key, str) and key.startswith("legacy_mtg_export_")
+        for mapping in (plant, summary)
+        for key in mapping
+    )
+    if not has_contract_marker and not has_projected_data:
+        return None
+    if not isinstance(contract, dict) or (
+        contract.get("export_level_projection") != EXPORT_LEVEL_PROJECTION
+        or contract.get("export_projection_scope") != EXPORT_PROJECTION_SCOPE
+    ):
+        raise ComparisonError(
+            "Julia export projection requires the explicit unsimplified global "
+            "max-children-before-visibility-filter contract"
+        )
+    # Require the old candidate view too: B/E retain that view's existing
+    # identity, while the new U/C/Z fields describe exported rows only.
+    for _, legacy_name, _, _ in COUNT_FIELDS.values():
+        integer_field(summary, legacy_name, "Julia summary")
+
+    levels = plant.get("legacy_mtg_export_levels")
+    if not isinstance(levels, dict) or set(levels) != set(EXPORT_LEVEL_FIELDS):
+        raise ComparisonError("Julia legacy_mtg_export_levels must contain growth_unit, growth_cycle, and zone")
+    for name, (symbol, count_field, _) in EXPORT_LEVEL_FIELDS.items():
+        level = levels[name]
+        context = f"Julia legacy_mtg_export_levels.{name}"
+        if not isinstance(level, dict) or set(level) != {"symbol", "maximum_children", "exported"}:
+            raise ComparisonError(f"{context} requires symbol, maximum_children, and exported")
+        if level["symbol"] != symbol:
+            raise ComparisonError(f"{context}.symbol must be {symbol}")
+        maximum = integer_field(level, "maximum_children", context)
+        if not isinstance(level["exported"], bool) or level["exported"] != (maximum > 1):
+            raise ComparisonError(f"{context}.exported must be a boolean equal to maximum_children > 1")
+        count = integer_field(summary, count_field, "Julia summary")
+        if not level["exported"] and count != 0:
+            raise ComparisonError(f"Julia summary.{count_field} must be zero for a suppressed export level")
+
+    rows = _branch_order_map(
+        plant.get("legacy_mtg_export_branch_orders"),
+        "Julia projected export",
+    )
+    global_fields = {
+        "axis_count": "legacy_mtg_axis_count",
+        "element_count": "legacy_mtg_element_count",
+        **{row_field: count_field for _, count_field, row_field in EXPORT_LEVEL_FIELDS.values()},
+    }
+    for row_field, global_field in global_fields.items():
+        total = sum(
+            integer_field(row, row_field, f"Julia projected export branching order {order}")
+            for order, row in rows.items()
+        )
+        if total != summary[global_field]:
+            raise ComparisonError(
+                f"Julia projected export branching-order {row_field} total {total} "
+                f"does not match global value {summary[global_field]}"
+            )
+    for name, (_, _, row_field) in EXPORT_LEVEL_FIELDS.items():
+        if not levels[name]["exported"] and any(row[row_field] != 0 for row in rows.values()):
+            raise ComparisonError(f"Julia projected export {row_field} must be zero in every order for a suppressed level")
+    return levels
 
 
 def raw_axis_death_counts(value: Any, context: str) -> dict[str, int]:
@@ -1158,6 +1240,8 @@ def compare_structures(
     julia_summary = plant.get("summary")
     if not isinstance(julia_summary, dict):
         raise ComparisonError("selected Julia plant has no summary table")
+    export_levels = julia_export_projection(plant, julia_summary)
+    uses_export_projection = export_levels is not None
 
     metrics: list[dict[str, Any]] = []
     legacy_plant_count = integer_field(symbol_counts, "P", "legacy symbol_counts")
@@ -1180,7 +1264,12 @@ def compare_structures(
         developed_name,
         total_name,
     ) in COUNT_FIELDS.items():
-        if uses_legacy_mtg_counts:
+        if uses_export_projection:
+            julia_field = {
+                "growth_unit_count": "legacy_mtg_export_growth_unit_count",
+                "zone_count": "legacy_mtg_export_zone_count",
+            }.get(metric_name, legacy_mtg_name)
+        elif uses_legacy_mtg_counts:
             julia_field = legacy_mtg_name
         elif uses_developed_counts:
             julia_field = developed_name
@@ -1193,6 +1282,15 @@ def compare_structures(
                 integer_field(julia_summary, julia_field, "Julia summary"),
             )
         )
+    if uses_export_projection:
+        # All summary versions count every raw symbol globally. An absent C
+        # key means no exported C rows, not absence of logical growth cycles.
+        legacy_cycles = integer_field(symbol_counts, "C", "legacy symbol_counts") if "C" in symbol_counts else 0
+        metrics.append(metric(
+            "growth_cycle_count",
+            legacy_cycles,
+            integer_field(julia_summary, "legacy_mtg_export_growth_cycle_count", "Julia summary"),
+        ))
     if compare_axis_states:
         uses_legacy_mtg_states = uses_legacy_mtg_counts and all(
             f"legacy_mtg_{name}" in julia_summary for name in LEGACY_AXIS_STATES
@@ -1257,7 +1355,9 @@ def compare_structures(
         metrics.extend(lateral_metrics)
 
     legacy_branch_orders = structure.get("branching_orders")
-    julia_branch_orders = plant.get("legacy_mtg_branch_orders")
+    julia_branch_orders = plant.get(
+        "legacy_mtg_export_branch_orders" if uses_export_projection else "legacy_mtg_branch_orders"
+    )
     branching_order_available = (
         isinstance(legacy_branch_orders, list)
         and isinstance(julia_branch_orders, list)
@@ -1292,8 +1392,17 @@ def compare_structures(
     excluded = [
         "public stage, development time, and STEP interpretation",
         "exact event and random-draw parity",
-        "growth cycles, annual shoots, test sites, and buds absent from the legacy MTG scale set",
+        (
+            "annual shoots, test sites, and buds absent from the legacy MTG scale set"
+            if uses_export_projection else
+            "growth cycles, annual shoots, test sites, and buds absent from the legacy MTG scale set"
+        ),
     ]
+    if uses_export_projection:
+        excluded.append(
+            "growth cycles by branching order: legacy summaries do not capture C strata; "
+            "Julia projected cycle counts are validated internally only"
+        )
     if not compare_axis_states:
         excluded.append(
             "global and branching-order semantic axis states: raw DEATH codes "
@@ -1408,6 +1517,15 @@ def compare_structures(
         result["primary_axis_geometry"] = primary_axis_geometry
     if lateral_axis_geometry is not None:
         result["lateral_axis_geometry"] = lateral_axis_geometry
+    if uses_export_projection:
+        result["julia"]["legacy_mtg_export_levels"] = export_levels
+        result["julia"]["hierarchy_count_basis"] = (
+            "raw exported rows under the explicit unsimplified global maximum "
+            "of direct child counts before visibility filtering; suppressed "
+            "intermediate levels contribute zero exported rows, not zero logical containers"
+        )
+        result["growth_cycle_comparison"] = "included"
+        result["branching_order_growth_cycle_comparison"] = "not available"
     return result
 
 

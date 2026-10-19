@@ -161,6 +161,39 @@ def add_branch_order_summaries(
         ]
 
 
+def add_export_projection(legacy: dict, julia: dict, seed: int, *, exported: bool) -> None:
+    plant = julia[seed]["plants"][0]
+    summary = plant["summary"]
+    summary.update(
+        legacy_mtg_axis_count=summary["axis_count"],
+        legacy_mtg_developed_growth_unit_count=5,
+        legacy_mtg_developed_zone_count=8,
+        legacy_mtg_element_count=13,
+        legacy_mtg_export_growth_unit_count=5 if exported else 0,
+        legacy_mtg_export_growth_cycle_count=0,
+        legacy_mtg_export_zone_count=8 if exported else 0,
+    )
+    plant["legacy_mtg_observation_contract"] = {
+        "export_level_projection": "global_max_children_before_visibility_filter",
+        "export_projection_scope": "unsimplified_topology",
+    }
+    plant["legacy_mtg_export_levels"] = {
+        name: {"symbol": symbol, "maximum_children": 2 if enabled else 1, "exported": enabled}
+        for name, symbol, enabled in (
+            ("growth_unit", "U", exported), ("growth_cycle", "C", False), ("zone", "Z", exported),
+        )
+    }
+    plant["legacy_mtg_export_branch_orders"] = [
+        {**row, "growth_unit_count": row["growth_unit_count"] if exported else 0,
+         "zone_count": row["zone_count"] if exported else 0, "growth_cycle_count": 0}
+        for row in plant["legacy_mtg_branch_orders"]
+    ]
+    if not exported:
+        legacy[seed]["structure"]["symbol_counts"].update(U=0, Z=0)
+        for row in legacy[seed]["structure"]["branching_orders"]:
+            row["symbol_counts"].update(U=0, Z=0)
+
+
 def add_complete_axis_strata(
     legacy: dict[int, dict],
     julia: dict[int, dict],
@@ -709,6 +742,57 @@ class EnsembleComparisonTests(unittest.TestCase):
         failed = compare_ensembles.compare_ensembles(raw_criterion, legacy, julia)
         self.assertFalse(failed["partitions"]["holdout"]["accepted"])
         self.assertFalse(failed["accepted"])
+
+    def test_projected_ensemble_accepts_realization_specific_export_masks(self):
+        legacy, julia = sample_maps([3] * 4, [3] * 4)
+        add_branch_order_summaries(legacy, julia)
+        for seed in legacy:
+            add_export_projection(legacy, julia, seed, exported=(seed % 2 == 0))
+        reviewed = criterion()
+        reviewed["axis_state_contract"] = "raw_only"
+        reviewed["metrics"] = [
+            {"name": name, "max_absolute_mean_difference": 0, "max_ecdf_distance": 0}
+            for name in ("growth_unit_count", "zone_count", "branching_order.1.growth_unit_count")
+        ]
+        result = compare_ensembles.compare_ensembles(reviewed, legacy, julia)
+        self.assertTrue(result["accepted"])
+        self.assertEqual(result["legacy_mtg_export_projection"], {
+            "export_level_projection": "global_max_children_before_visibility_filter",
+            "export_projection_scope": "unsimplified_topology",
+        })
+        self.assertNotEqual(julia[1]["plants"][0]["legacy_mtg_export_levels"],
+                            julia[2]["plants"][0]["legacy_mtg_export_levels"])
+        partial = compare_ensembles.compare_ensembles(
+            reviewed, {seed: legacy[seed] for seed in (1, 2)},
+            {seed: julia[seed] for seed in (1, 2)}, partition="calibration",
+        )
+        self.assertIsNone(partial["accepted"])
+        self.assertTrue(partial["partitions"]["calibration"]["accepted"])
+
+    def test_ensemble_rejects_mixing_candidate_and_projected_count_contracts(self):
+        legacy, julia = sample_maps([3] * 4, [3] * 4)
+        add_branch_order_summaries(legacy, julia)
+        # The actual observed counts match, so only the incompatible contract
+        # catches this mixture; it cannot hide behind a numerical threshold.
+        add_export_projection(legacy, julia, 1, exported=True)
+        reviewed = criterion()
+        reviewed["axis_state_contract"] = "raw_only"
+        with self.assertRaisesRegex(compare_ensembles.EnsembleError, "mixes candidate and projected"):
+            compare_ensembles.compare_ensembles(reviewed, legacy, julia)
+
+    def test_projected_ensemble_rejects_inconsistent_scope_or_rule(self):
+        for field, invalid in (("export_projection_scope", "simplified_topology"),
+                               ("export_level_projection", "visible_children_only")):
+            with self.subTest(field=field):
+                legacy, julia = sample_maps([3] * 4, [3] * 4)
+                add_branch_order_summaries(legacy, julia)
+                for seed in legacy:
+                    add_export_projection(legacy, julia, seed, exported=True)
+                julia[2]["plants"][0]["legacy_mtg_observation_contract"][field] = invalid
+                reviewed = criterion()
+                reviewed["axis_state_contract"] = "raw_only"
+                with self.assertRaisesRegex(compare_ensembles.StructureComparisonError, "explicit unsimplified"):
+                    compare_ensembles.compare_ensembles(reviewed, legacy, julia)
 
     def test_axis_state_criterion_default_is_explicit_and_unknown_contract_rejected(self):
         normalized = compare_ensembles.validate_criterion(criterion())

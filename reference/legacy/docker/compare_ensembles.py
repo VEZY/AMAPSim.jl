@@ -570,6 +570,7 @@ def compare_ensembles(
         for metric in criterion["metrics"]
     }
     legacy_axis_state_references = []
+    projection_contracts: set[tuple[str, ...]] = set()
     for seed in sorted(expected_seeds):
         embedded_legacy_seed = _validate_legacy_sample(legacy_samples[seed], criterion)
         embedded_julia_seed, _ = _validate_julia_sample(
@@ -591,6 +592,20 @@ def compare_ensembles(
             plant_index,
             axis_state_contract=criterion["axis_state_contract"],
         )
+        observation_contract = common["julia"]["legacy_mtg_observation_contract"]
+        projection_contract = (
+            (
+                observation_contract["export_level_projection"],
+                observation_contract["export_projection_scope"],
+            )
+            if "legacy_mtg_export_levels" in common["julia"] else ()
+        )
+        projection_contracts.add(projection_contract)
+        if len(projection_contracts) != 1:
+            raise EnsembleError(
+                "Julia ensemble mixes candidate and projected export observation "
+                "contracts or incompatible projection rules/scopes"
+            )
         legacy_axis_state_references.append({
             "seed": seed,
             "axis_death_counts": common["legacy"]["axis_death_counts"],
@@ -649,7 +664,7 @@ def compare_ensembles(
             "accepted": all(metric["accepted"] for metric in metric_results),
         }
 
-    return {
+    result = {
         "schema_version": SCHEMA_VERSION,
         "criterion": criterion,
         "partition": partition,
@@ -685,6 +700,14 @@ def compare_ensembles(
             ),
         ],
     }
+    # The rule and scope define the cohort's observable. Realized maxima and
+    # exported-level masks may legitimately differ between independent plants.
+    if projection_contract:
+        result["legacy_mtg_export_projection"] = {
+            "export_level_projection": projection_contract[0],
+            "export_projection_scope": projection_contract[1],
+        }
+    return result
 
 
 def _load_legacy_samples(

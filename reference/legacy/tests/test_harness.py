@@ -990,6 +990,175 @@ class StructureComparisonTests(unittest.TestCase):
                 )
         return manifest
 
+    def projected_export_inputs(self, *, exported: bool = False) -> tuple[dict, dict]:
+        legacy = self.legacy_summary()
+        legacy["schema_version"] = 2
+        manifest = self.julia_manifest()
+        plant = manifest["plants"][0]
+        summary = plant["summary"]
+        summary.update(
+            legacy_mtg_axis_count=3,
+            legacy_mtg_developed_growth_unit_count=5,
+            legacy_mtg_developed_zone_count=8,
+            legacy_mtg_element_count=13,
+            legacy_mtg_export_growth_unit_count=5 if exported else 0,
+            legacy_mtg_export_growth_cycle_count=4 if exported else 0,
+            legacy_mtg_export_zone_count=8 if exported else 0,
+        )
+        candidate_rows = [
+            {"branching_order": 0, "axis_count": 1, "growth_unit_count": 2,
+             "zone_count": 3, "element_count": 4, "active_axis_count": 1,
+             "ended_axis_count": 0, "dead_axis_count": 0,
+             "pruned_axis_count": 0, "other_axis_state_count": 0},
+            {"branching_order": 1, "axis_count": 2, "growth_unit_count": 3,
+             "zone_count": 5, "element_count": 9, "active_axis_count": 0,
+             "ended_axis_count": 1, "dead_axis_count": 1,
+             "pruned_axis_count": 0, "other_axis_state_count": 0},
+        ]
+        plant["legacy_mtg_branch_orders"] = candidate_rows
+        plant["legacy_mtg_export_branch_orders"] = [
+            {**row, "growth_unit_count": row["growth_unit_count"] if exported else 0,
+             "zone_count": row["zone_count"] if exported else 0,
+             "growth_cycle_count": (1 if index == 0 else 3) if exported else 0}
+            for index, row in enumerate(candidate_rows)
+        ]
+        plant["legacy_mtg_observation_contract"] = {
+            "element_count": "own_realized_developed_internodes",
+            "growth_unit_zone_counts": "own_realized_container_candidates",
+            "export_level_projection": "global_max_children_before_visibility_filter",
+            "export_projection_scope": "unsimplified_topology",
+        }
+        plant["legacy_mtg_export_levels"] = {
+            name: {"symbol": symbol, "maximum_children": 2 if exported else 1,
+                   "exported": exported}
+            for name, symbol in (("growth_unit", "U"), ("growth_cycle", "C"), ("zone", "Z"))
+        }
+        legacy["structure"]["symbol_counts"].update(
+            U=5 if exported else 0, Z=8 if exported else 0,
+        )
+        if exported:
+            legacy["structure"]["symbol_counts"]["C"] = 4
+        legacy["structure"]["branching_orders"] = [
+            {"branching_order": row["branching_order"],
+             "symbol_counts": {"B": row["axis_count"], "U": row["growth_unit_count"],
+                               "Z": row["zone_count"], "E": row["element_count"]},
+             "axis_death_counts": {"0": 1} if index == 0 else {"1": 1, "2": 1}}
+            for index, row in enumerate(plant["legacy_mtg_export_branch_orders"])
+        ]
+        return legacy, manifest
+
+    def test_explicit_projection_selects_exported_counts_and_order_rows_together(self):
+        legacy, manifest = self.projected_export_inputs()
+        for state_contract in ("historical_012", "raw_only"):
+            with self.subTest(axis_state_contract=state_contract):
+                result = compare_structures.compare_structures(
+                    legacy, manifest, axis_state_contract=state_contract,
+                )
+                self.assertTrue(result["all_equal"])
+                values = {item["metric"]: item["julia"] for item in result["metrics"]}
+                self.assertEqual(values["growth_unit_count"], 0)
+                self.assertEqual(values["zone_count"], 0)
+                self.assertEqual(values["branching_order.1.growth_unit_count"], 0)
+                self.assertEqual(values["branching_order.1.zone_count"], 0)
+                self.assertEqual(values["growth_cycle_count"], 0)
+                self.assertEqual(result["growth_cycle_comparison"], "included")
+                self.assertEqual(result["branching_order_growth_cycle_comparison"], "not available")
+                self.assertIn("zero exported rows, not zero logical containers",
+                              result["julia"]["hierarchy_count_basis"])
+                self.assertEqual(result["julia"]["legacy_mtg_export_levels"],
+                                 manifest["plants"][0]["legacy_mtg_export_levels"])
+        # The candidate view is retained, not rewritten into the export view.
+        plant = manifest["plants"][0]
+        self.assertEqual(plant["summary"]["legacy_mtg_developed_growth_unit_count"], 5)
+        self.assertEqual(plant["legacy_mtg_branch_orders"][1]["growth_unit_count"], 3)
+
+    def test_projected_cycles_are_compared_globally_without_fabricating_legacy_strata(self):
+        legacy, manifest = self.projected_export_inputs(exported=True)
+        result = compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+        self.assertTrue(result["all_equal"])
+        self.assertEqual(next(item for item in result["metrics"]
+                              if item["metric"] == "growth_cycle_count")["legacy"], 4)
+        self.assertFalse(any(item["metric"].startswith("branching_order.")
+                             and item["metric"].endswith(".growth_cycle_count")
+                             for item in result["metrics"]))
+        self.assertTrue(any("legacy summaries do not capture C strata" in item
+                            for item in result["excluded"]))
+        legacy["structure"]["symbol_counts"]["C"] = 3
+        mismatch = compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+        self.assertFalse(mismatch["all_equal"])
+        self.assertEqual(next(item for item in mismatch["metrics"]
+                              if item["metric"] == "growth_cycle_count")["difference"], 1)
+
+    def test_projection_requires_complete_metadata_and_both_count_views(self):
+        removals = [
+            ("contract", lambda p: p.pop("legacy_mtg_observation_contract")),
+            ("projection declaration", lambda p: p["legacy_mtg_observation_contract"].pop("export_level_projection")),
+            ("scope declaration", lambda p: p["legacy_mtg_observation_contract"].pop("export_projection_scope")),
+            ("level table", lambda p: p.pop("legacy_mtg_export_levels")),
+            ("level entry", lambda p: p["legacy_mtg_export_levels"].pop("growth_cycle")),
+            ("level field", lambda p: p["legacy_mtg_export_levels"]["zone"].pop("maximum_children")),
+            ("projected orders", lambda p: p.pop("legacy_mtg_export_branch_orders")),
+            ("candidate count", lambda p: p["summary"].pop("legacy_mtg_developed_growth_unit_count")),
+            ("projected count", lambda p: p["summary"].pop("legacy_mtg_export_growth_cycle_count")),
+            ("projected order count", lambda p: p["legacy_mtg_export_branch_orders"][0].pop("growth_cycle_count")),
+        ]
+        for label, remove in removals:
+            with self.subTest(missing=label):
+                legacy, manifest = self.projected_export_inputs()
+                remove(manifest["plants"][0])
+                with self.assertRaises(compare_structures.ComparisonError):
+                    compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+
+    def test_orphan_projection_metadata_cannot_silently_use_historical_counts(self):
+        for field in ("legacy_mtg_export_levels", "legacy_mtg_export_branch_orders",
+                      "legacy_mtg_export_growth_unit_count"):
+            with self.subTest(field=field):
+                legacy, projected = self.projected_export_inputs()
+                manifest = self.julia_manifest()
+                target = manifest["plants"][0]
+                source = projected["plants"][0]
+                if field in source:
+                    target[field] = source[field]
+                else:
+                    target["summary"][field] = source["summary"][field]
+                with self.assertRaisesRegex(compare_structures.ComparisonError, "explicit unsimplified"):
+                    compare_structures.compare_structures(legacy, manifest)
+
+    def test_projection_rejects_invalid_scope_level_types_and_threshold(self):
+        mutations = [
+            ("scope", lambda p: p["legacy_mtg_observation_contract"].update(export_projection_scope="simplified_topology")),
+            ("method", lambda p: p["legacy_mtg_observation_contract"].update(export_level_projection="visible_child_maximum")),
+            ("symbol", lambda p: p["legacy_mtg_export_levels"]["zone"].update(symbol="U")),
+            ("boolean maximum", lambda p: p["legacy_mtg_export_levels"]["zone"].update(maximum_children=True)),
+            ("negative maximum", lambda p: p["legacy_mtg_export_levels"]["zone"].update(maximum_children=-1)),
+            ("floating maximum", lambda p: p["legacy_mtg_export_levels"]["zone"].update(maximum_children=1.0)),
+            ("integer flag", lambda p: p["legacy_mtg_export_levels"]["zone"].update(exported=0)),
+            ("wrong flag", lambda p: p["legacy_mtg_export_levels"]["zone"].update(exported=True)),
+            ("extra level", lambda p: p["legacy_mtg_export_levels"].update(axis={})),
+            ("negative count", lambda p: p["summary"].update(legacy_mtg_export_zone_count=-1)),
+            ("boolean count", lambda p: p["summary"].update(legacy_mtg_export_zone_count=False)),
+            ("positive suppressed count", lambda p: p["summary"].update(legacy_mtg_export_zone_count=1)),
+        ]
+        for label, mutate in mutations:
+            with self.subTest(invalid=label):
+                legacy, manifest = self.projected_export_inputs()
+                mutate(manifest["plants"][0])
+                with self.assertRaises(compare_structures.ComparisonError):
+                    compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+
+    def test_projection_validates_every_order_and_global_total_including_uncompared_cycles(self):
+        for field in ("axis_count", "element_count", "growth_unit_count", "growth_cycle_count", "zone_count"):
+            for value in (-1, True, 100):
+                with self.subTest(field=field, value=value):
+                    legacy, manifest = self.projected_export_inputs(exported=True)
+                    manifest["plants"][0]["legacy_mtg_export_branch_orders"][0][field] = value
+                    with self.assertRaises(compare_structures.ComparisonError):
+                        compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+        legacy, manifest = self.projected_export_inputs(exported=True)
+        manifest["plants"][0]["legacy_mtg_export_branch_orders"][1]["branching_order"] = 0
+        with self.assertRaisesRegex(compare_structures.ComparisonError, "twice"):
+            compare_structures.compare_structures(legacy, manifest, axis_state_contract="raw_only")
+
     def test_future_structure_summary_and_manifest_schemas_are_rejected(self):
         legacy = self.legacy_summary()
         legacy["schema_version"] = max(

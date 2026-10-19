@@ -255,6 +255,11 @@ function validate_expected(expected, fixture)
     provenance = expected["provenance"]
     provenance isa AbstractDict && get(provenance, "expected_data_origin", nothing) == "independent_cpp_observation" ||
         throw(ArgumentError("expected data must declare an independent C++ origin"))
+    get(provenance, "capture_manifest_sha256", nothing) == fixture["producer_capture"]["sha256"] ||
+        throw(ArgumentError("expected data does not identify the retained producer capture manifest"))
+    raw_digest = get(provenance, "raw_capture_sha256", nothing)
+    all(capture -> raw_digest == capture["sha256"], fixture["captures"]) ||
+        throw(ArgumentError("expected data must identify both byte-identical raw captures"))
     observables = require_keys(fixture["observables"], ("event_fields", "branch_fields", "manifest_fields"), (), "observables")
     event_fields = string_set(observables["event_fields"], "observables.event_fields")
     branch_fields = string_set(observables["branch_fields"], "observables.branch_fields")
@@ -277,7 +282,7 @@ function validate_fixture(manifest_path, expected_case_name; repository_root=REP
     fixture = TOML.parsefile(manifest_path)
     require_keys(fixture, (
         "schema_version", "case_name", "input_kind", "oracle_kind", "scope",
-        "input", "expected", "producer", "extractor", "provenance", "captures", "observables",
+        "input", "expected", "producer", "extractor", "producer_capture", "provenance", "captures", "observables",
     ), ("comparison",), "fixture")
     require_version(fixture["schema_version"], "fixture.schema_version")
     fixture["case_name"] == expected_case_name || throw(ArgumentError("fixture case name differs from index"))
@@ -293,6 +298,9 @@ function validate_fixture(manifest_path, expected_case_name; repository_root=REP
     expected_record = require_keys(fixture["expected"], ("path", "sha256", "schema_version"), (), "expected file")
     require_version(expected_record["schema_version"], "expected file.schema_version")
     expected_path = verified_file(case_root, Dict("path" => expected_record["path"], "sha256" => expected_record["sha256"]), "expected file")
+    # Retain the producer's exact JSON bytes for offline extractor replay. This
+    # validator treats its recorded commands and original paths as opaque data.
+    capture_manifest_path = verified_file(case_root, fixture["producer_capture"], "producer capture manifest")
     producer_path = verified_tool(repository_root, fixture["producer"], "producer")
     extractor_path = verified_tool(repository_root, fixture["extractor"], "extractor")
     producer_path != extractor_path || throw(ArgumentError("producer and independent extractor must be different files"))
@@ -322,10 +330,12 @@ function validate_fixture(manifest_path, expected_case_name; repository_root=REP
         push!(captured_paths, verified_file(case_root, Dict("path" => capture["path"], "sha256" => capture["sha256"]), context))
     end
     length(unique(captured_paths)) == 2 || throw(ArgumentError("repeat captures must name distinct raw files"))
-    length(unique((input_path, expected_path, captured_paths...))) == 4 ||
-        throw(ArgumentError("input, expectation, and raw captures must be distinct files"))
+    captures[1]["sha256"] == captures[2]["sha256"] ||
+        throw(ArgumentError("repeat raw captures must be byte-identical"))
+    length(unique((input_path, expected_path, capture_manifest_path, captured_paths...))) == 5 ||
+        throw(ArgumentError("input, expectation, producer manifest, and raw captures must be distinct files"))
     validate_expected(TOML.parsefile(expected_path), fixture)
-    return (; case_name=expected_case_name, files=[manifest_path, input_path, expected_path, captured_paths...])
+    return (; case_name=expected_case_name, files=[manifest_path, input_path, expected_path, capture_manifest_path, captured_paths...])
 end
 
 """

@@ -50,6 +50,8 @@
         raw = "{\"record_kind\":\"bud_event\",\"event_index\":1,\"time\":0.5,\"axis_id\":1}\n"
         raw_paths = [joinpath(case_root, "run-$run.jsonl") for run in 1:2]
         foreach(path -> write(path, raw), raw_paths)
+        producer_capture_path = joinpath(case_root, "capture-manifest.json")
+        write(producer_capture_path, "{\"schema_version\":1,\"purpose\":\"mock validator metadata only\"}\n")
         digest = CppFixtureIntegrity.file_sha256
         expected = Dict{String,Any}(
             "schema_version" => 1,
@@ -62,7 +64,11 @@
             )],
             "branches" => Dict{String,Any}[],
             "manifest" => Dict("plants" => [Dict("summary" => Dict("legacy_mtg_axis_count" => 1))]),
-            "provenance" => Dict("expected_data_origin" => "independent_cpp_observation"),
+            "provenance" => Dict(
+                "expected_data_origin" => "independent_cpp_observation",
+                "capture_manifest_sha256" => digest(producer_capture_path),
+                "raw_capture_sha256" => digest(raw_paths[1]),
+            ),
         )
         fixture = Dict{String,Any}(
             "schema_version" => 1,
@@ -74,6 +80,7 @@
             "expected" => Dict("path" => "expected.toml", "sha256" => repeat("a", 64), "schema_version" => 1),
             "producer" => Dict("path" => "dev/producer.py", "sha256" => digest(producer_path), "version" => "1"),
             "extractor" => Dict("path" => "dev/extractor.py", "sha256" => digest(extractor_path), "version" => "1"),
+            "producer_capture" => Dict("path" => "capture-manifest.json", "sha256" => digest(producer_capture_path)),
             "provenance" => Dict{String,Any}(
                 "source_tree_sha256" => repeat("a", 64),
                 "instrumented_source_tree_sha256" => repeat("b", 64),
@@ -98,7 +105,7 @@
             ),
         )
         state = (;
-            repository_root, root, case_root, input_path, producer_path, extractor_path,
+            repository_root, root, case_root, input_path, producer_path, extractor_path, producer_capture_path,
             expected_path=joinpath(case_root, "expected.toml"),
             manifest_path=joinpath(case_root, "fixture.toml"), fixture, expected,
         )
@@ -115,12 +122,12 @@ end
     mktempdir() do directory
         state = support.make_fixture(directory)
         before = Dict(path => bytes2hex(sha256(read(path))) for path in (
-            state.input_path, state.expected_path, state.manifest_path,
+            state.input_path, state.expected_path, state.manifest_path, state.producer_capture_path,
             joinpath(state.root, "index.toml"),
         ))
         result = support.validate(state)
         @test result.fixture_count == 1
-        @test result.file_count == 6
+        @test result.file_count == 7
         @test all(path -> bytes2hex(sha256(read(path))) == before[path], keys(before))
         @test TOML.parsefile(state.manifest_path)["captures"][1]["gaspp_exit_status"] == 1
         @test TOML.parsefile(state.manifest_path)["captures"][1]["harness_exit_status"] == 0
@@ -129,7 +136,7 @@ end
 
 @testitem "Independent C++ fixture ledger rejects changed bytes and incomplete evidence" setup=[CppFixtureIntegritySupport] begin
     support = CppFixtureIntegritySupport
-    for field in (:input_path, :expected_path, :producer_path, :extractor_path)
+    for field in (:input_path, :expected_path, :producer_path, :extractor_path, :producer_capture_path)
         mktempdir() do directory
             state = support.make_fixture(directory)
             open(getproperty(state, field), "a") do io
@@ -139,6 +146,7 @@ end
         end
     end
     for mutation in (
+        state -> pop!(state.fixture, "producer_capture"),
         state -> pop!(state.fixture["captures"]),
         state -> (state.fixture["captures"][2]["run_id"] = 1),
         state -> (state.fixture["captures"][2]["path"] = "run-1.jsonl"),
@@ -171,6 +179,14 @@ end
         write(joinpath(state.case_root, "run-1.jsonl"), "altered trace\n")
         @test_throws ArgumentError support.validate(state)
     end
+    mktempdir() do directory
+        state = support.make_fixture(directory)
+        raw_path = joinpath(state.case_root, "run-2.jsonl")
+        write(raw_path, "different but individually hash-verified trace\n")
+        state.fixture["captures"][2]["sha256"] = support.CppFixtureIntegrity.file_sha256(raw_path)
+        support.refresh!(state)
+        @test_throws ArgumentError support.validate(state)
+    end
 end
 
 @testitem "Independent C++ fixture ledger rejects circular or undeclared expectations" setup=[CppFixtureIntegritySupport] begin
@@ -178,6 +194,8 @@ end
     for mutation in (
         state -> (state.expected["provenance"]["expected_data_origin"] = "Julia_observation_not_a_legacy_oracle"),
         state -> (state.expected["case"]["parameter_sha256"] = repeat("f", 64)),
+        state -> (state.expected["provenance"]["capture_manifest_sha256"] = repeat("f", 64)),
+        state -> (state.expected["provenance"]["raw_capture_sha256"] = repeat("f", 64)),
         state -> (state.expected["events"][1]["undeclared_observable"] = 42),
         state -> push!(state.expected["events"][1]["unavailable_fields"], "realized"),
         state -> push!(state.expected["events"][1]["not_applicable_fields"], "cycle_index"),
@@ -195,7 +213,7 @@ end
 
 @testitem "Independent C++ fixture ledger confines fixture and tool paths" setup=[CppFixtureIntegritySupport] begin
     support = CppFixtureIntegritySupport
-    for field in ("producer", "extractor")
+    for field in ("producer", "extractor", "producer_capture")
         mktempdir() do directory
             state = support.make_fixture(directory)
             state.fixture[field]["path"] = "../outside.py"

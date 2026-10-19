@@ -19,7 +19,7 @@ import struct
 import subprocess
 import sys
 
-VERSION = 4
+VERSION = 5
 IMAGE = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
 SOURCE_HASHES = {
     "gaspp.cpp": "d936738ed0d5013ca327bfbff1d841a4d37c72be1db29869c9e52aac673f8477",
@@ -106,7 +106,7 @@ def observe_final(text: str) -> str:
     for (std::size_t pi=0; pi<oracle_plants.size(); ++pi) {
         Plant *plant=oracle_plants[pi]; long axis_count=0;
         oracle_write("configuration",",\"topology_simplification\":%d,\"geometry_simplification\":%d,\"horizon\":%.17g",int(plant->getConfigData().cfg_topoSimp),int(plant->getConfigData().cfg_geoSimp),Scheduler::instance()->getHotStop());
-        if (plant->getTopology().getTrunc()!=NULL) {
+        if (plant->getTopology().nbBranc>0 && plant->getTopology().getTrunc()!=NULL) {
             for (Branc *raw=plant->getTopology().seekTree(TopoManager::RESET);raw;raw=plant->getTopology().seekTree(TopoManager::NEXT)) {
                 BrancAMAP *axis=static_cast<BrancAMAP *>(raw); Bud *bud=axis->getBud(); ++axis_count;
                 const long parent=axis->getBearer()==axis ? 0 : oracle_axis_id(axis->getBearer());
@@ -115,7 +115,7 @@ def observe_final(text: str) -> str:
         }
         const char *geometry=std::getenv("AMAPSIM_ORACLE_GEOMETRY");
         long geometry_count=0;
-        if (geometry && std::strcmp(geometry,"1")==0) {
+        if (geometry && std::strcmp(geometry,"1")==0 && plant->getTopology().nbBranc>0) {
             plant->computeGeometry(true);
             const std::vector<GeomBranc *> &axes=plant->getGeometry().getGeomBrancStack();
             for (std::size_t ai=0;ai<axes.size();++ai) {

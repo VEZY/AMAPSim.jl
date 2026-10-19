@@ -672,6 +672,65 @@ class LegacyMtgSummaryTests(unittest.TestCase):
             with self.assertRaisesRegex(summarize_mtg.SummaryError, "contains no nodes"):
                 summarize_mtg.summarize_mtg(path)
 
+    def compressed_mtg(self, omitted=("U", "Z")):
+        raw = self.legacy_mtg("Tue Aug  4 08:03:27 2026").decode("latin-1")
+        rows = [line for line in raw.splitlines() if not any(line.startswith(f"^/{symbol}") for symbol in omitted)]
+        symbols = ["P", "B", *[symbol for symbol in ("U", "Z") if symbol not in omitted], "E"]
+        classes = "CLASSES:\nSYMBOL SCALE DECOMPOSITION INDEXATION DEFINITION\n" + "".join(
+            f"{symbol} {scale} LINEAR FREE EXPLICIT\n" for scale, symbol in enumerate(symbols, start=1))
+        return ("\n".join(rows).replace("MTG:\n", classes + "\nDESCRIPTION:\n\nMTG:\n") + "\n").encode("latin-1")
+
+    def test_declared_compressed_levels_have_zero_raw_rows_without_logical_gu_reconstruction(self):
+        for omitted in (("U", "Z"), ("Z",)):
+            with self.subTest(omitted=omitted), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "compressed.mtg"
+                raw = self.compressed_mtg(omitted)
+                path.write_bytes(raw)
+                summary = summarize_mtg.summarize_mtg(path)
+                structure = summary["structure"]
+                self.assertEqual(structure["export_level_compression"]["omitted_intermediate_symbols"], list(omitted))
+                self.assertEqual(structure["export_level_compression"]["count_basis"],
+                                 "raw_exported_rows_no_logical_container_reconstruction")
+                for symbol in omitted:
+                    self.assertEqual(structure["symbol_counts"][symbol], 0)
+                    self.assertEqual(structure["branching_orders"][0]["symbol_counts"][symbol], 0)
+                self.assertEqual(structure["symbol_counts"]["E"], 2)
+                self.assertEqual(structure["growth_unit_step"]["observed_count"], 0 if "U" in omitted else 1)
+                self.assertEqual(path.read_bytes(), raw)
+
+    def test_compression_never_permits_missing_primary_plant_axis_or_elements(self):
+        raw = self.compressed_mtg()
+        for symbol, changed in (
+            ("P", raw.replace(b"/P1\n", b"")),
+            ("B", b"\n".join(line for line in raw.split(b"\n") if not line.startswith(b"^/B"))),
+            ("E", b"\n".join(line for line in raw.split(b"\n") if not line.startswith((b"^/E", b"^<E")))),
+        ):
+            with self.subTest(symbol=symbol), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "invalid.mtg"
+                path.write_bytes(changed)
+                with self.assertRaises(summarize_mtg.SummaryError):
+                    summarize_mtg.summarize_mtg(path)
+
+    def test_declared_but_empty_intermediate_level_is_not_silently_called_compressed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invalid.mtg"
+            path.write_bytes(self.compressed_mtg().replace(b"E 3 LINEAR FREE EXPLICIT", b"E 4 LINEAR FREE EXPLICIT")
+                             .replace(b"B 2 LINEAR FREE EXPLICIT\n", b"B 2 LINEAR FREE EXPLICIT\nU 3 LINEAR FREE EXPLICIT\n"))
+            with self.assertRaisesRegex(summarize_mtg.SummaryError, "not explained"):
+                summarize_mtg.summarize_mtg(path)
+
+    def test_compressed_class_table_cannot_omit_present_symbols_or_duplicate_classes(self):
+        for changed in (
+            self.compressed_mtg(("Z",)).replace(b"U 3 LINEAR FREE EXPLICIT\n", b""),
+            self.compressed_mtg().replace(b"B 2 LINEAR FREE EXPLICIT\n", b"B 2 LINEAR FREE EXPLICIT\nB 2 LINEAR FREE EXPLICIT\n"),
+            self.compressed_mtg().replace(b"B 2 LINEAR FREE EXPLICIT\n", b"B 2 LINEAR FREE EXPLICIT\nZ invalid LINEAR FREE EXPLICIT\n"),
+        ):
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "invalid.mtg"
+                path.write_bytes(changed)
+                with self.assertRaises(summarize_mtg.SummaryError):
+                    summarize_mtg.summarize_mtg(path)
+
     def test_summary_writer_never_replaces_raw_input(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "legacy.mtg"

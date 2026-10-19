@@ -16,6 +16,7 @@ from typing import Any
 SCHEMA_VERSION = 5
 ENTITY_CODE = re.compile(r"[\^/+<]*([A-Za-z$]+)([0-9]+)")
 EXPECTED_SYMBOLS = ("P", "B", "U", "Z", "E")
+REQUIRED_SYMBOLS = ("P", "B", "E")
 
 
 class SummaryError(RuntimeError):
@@ -190,6 +191,41 @@ def update_range(ranges: dict[str, list[float]], field: str, value: float) -> No
     current = ranges.setdefault(field, [value, value])
     current[0] = min(current[0], value)
     current[1] = max(current[1], value)
+
+
+def compressed_export_levels(lines: list[str], counts: dict[str, int]) -> dict[str, Any] | None:
+    """Accept absent U/Z rows only when the raw CLASSES table omits them too."""
+    missing = [symbol for symbol in EXPECTED_SYMBOLS if counts.get(symbol, 0) == 0]
+    if not missing:
+        return None
+    required = [symbol for symbol in REQUIRED_SYMBOLS if symbol in missing]
+    if required:
+        raise SummaryError(f"legacy MTG contains no nodes for expected symbols: {', '.join(required)}")
+    starts = [i for i, line in enumerate(lines) if line.strip() == "CLASSES:"]
+    if len(starts) != 1:
+        raise SummaryError("legacy MTG contains no nodes for expected symbols without a unique CLASSES table")
+    ends = [i for i in range(starts[0] + 1, len(lines)) if lines[i].strip().startswith("DESCRIPTION")]
+    if not ends:
+        raise SummaryError("compressed levels require a complete CLASSES table")
+    classes = []
+    for line in lines[starts[0] + 1:ends[0]]:
+        fields = line.split()
+        if not fields or fields[0] == "SYMBOL" or line.lstrip().startswith("#"):
+            continue
+        if len(fields) != 5 or not re.fullmatch(r"[A-Za-z$]+", fields[0]) or not fields[1].isdigit():
+            raise SummaryError("compressed levels require a valid CLASSES table")
+        classes.append({"symbol": fields[0], "scale": int(fields[1])})
+    declared = [row["symbol"] for row in classes]
+    scales = [row["scale"] for row in classes]
+    if len(declared) != len(set(declared)) or len(scales) != len(set(scales)) or not set(REQUIRED_SYMBOLS).issubset(declared):
+        raise SummaryError("compressed levels require unique declared P/B/E classes")
+    if not set(counts).issubset(declared) or any(symbol in declared for symbol in missing):
+        raise SummaryError("missing U/Z rows are not explained by the declared compressed classes")
+    return {
+        "omitted_intermediate_symbols": missing,
+        "declared_classes": classes,
+        "count_basis": "raw_exported_rows_no_logical_container_reconstruction",
+    }
 
 
 def summarize_mtg(path: Path, opf_path: Path | None = None) -> dict[str, Any]:
@@ -370,11 +406,12 @@ def summarize_mtg(path: Path, opf_path: Path | None = None) -> dict[str, Any]:
             )
             axis_records[axis_path]["internodes"].append(axis_row)
 
-    missing_symbols = [symbol for symbol in EXPECTED_SYMBOLS if counts.get(symbol, 0) == 0]
-    if missing_symbols:
-        raise SummaryError(
-            f"legacy MTG contains no nodes for expected symbols: {', '.join(missing_symbols)}"
-        )
+    compression = compressed_export_levels(lines, counts)
+    if compression is not None:
+        for symbol in compression["omitted_intermediate_symbols"]:
+            counts[symbol] = 0
+            for order_counts in branch_order_symbol_counts.values():
+                order_counts[symbol] = 0
     if counts.get("P") != 1:
         raise SummaryError(f"legacy MTG must contain exactly one P node, got {counts.get('P', 0)}")
     primary_axis_count = branch_order_symbol_counts.get(0, {}).get("B", 0)
@@ -470,6 +507,8 @@ def summarize_mtg(path: Path, opf_path: Path | None = None) -> dict[str, Any]:
             ),
         },
     }
+    if compression is not None:
+        structure["export_level_compression"] = compression
     companion_opf = None
     if opf_path is not None:
         if path.resolve().stem != opf_path.resolve(strict=True).stem:

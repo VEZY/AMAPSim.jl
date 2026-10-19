@@ -17,7 +17,7 @@ Python 3.11 or newer but does not use Docker, AMAPStudio, or the network:
 python3 -m unittest discover -s reference/legacy/tests -v
 ```
 
-The current suite passes 138 tests.
+The current suite passes 142 tests.
 
 The [PAR-3 observation report](../../dev/evidence/par3-2026-10-19/README.md)
 records the current realized-organ contract and refreshed diagnostics. Earlier
@@ -109,6 +109,13 @@ retained only as provenance. The summary deliberately does not convert the
 hierarchy into the richer Julia MTG schema. Promotion of any generated summary
 still requires the same provenance and redistribution review as every other
 derived reference artifact.
+
+The reader accepts omitted `U`/`Z` levels when a consistent `CLASSES` table
+explicitly omits those symbols. It records zero exported rows and
+`export_level_compression` metadata, without reconstructing logical growth
+units or zones. `P/B/E` remain required; a declared level with missing rows is
+still rejected. The deterministic global-U control in the PAR-3 report
+demonstrates why an absent exported level cannot be read as an absent organ.
 
 When a companion OPF is supplied, schema 5 also counts axes by the raw
 `<phyAge>` value on their first own growth unit. Descendant `<branch>` elements

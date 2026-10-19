@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "all_compared_counts_equal": false,
+      "authenticated_index": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/mod_rauh_age14_seed1_unsimplified/index.toml",
+      "authenticated_index_sha256": "1ab6bb5bb74a680a5311777c5e1a96ffb954b9eda42fc9b7a464557ff8617260",
+      "capture_count": 2,
+      "capture_manifest_sha256": [
+        "11e22900bc52a39500ab02d0568563df61b12ffafff3d85258960caf925f8b1a",
+        "32be8a9fa2ecbb8140393cc0dbac3f2ff7f7f97f7aade33bbba8381a8b34bc78"
+      ],
+      "case_name": "mod_rauh_age14_seed1_unsimplified",
+      "comparison": "unsimplified-rauh-structure.json",
+      "comparison_sha256": "5e7136a8d1aac27dc41d533997f151368a806f1391df1d57e85d3fd713bf2d66",
+      "derived_summary_sha256": [
+        "aa6db6c7b63f13607e74fc83634baa75279b85bafba2d71475755fa818c586dd",
+        "880f934fa425dac135ba8d67cc8ef1cc13333a0fc66a1d6bfcd5a757b206025e"
+      ],
+      "geometry_simplification": 0,
+      "global_counts": [
+        {
+          "difference": 77,
+          "equal": false,
+          "julia": 9007,
+          "legacy": 8930,
+          "metric": "axis_count"
+        },
+        {
+          "difference": 77,
+          "equal": false,
+          "julia": 11693,
+          "legacy": 11616,
+          "metric": "growth_unit_count"
+        },
+        {
+          "difference": 77,
+          "equal": false,
+          "julia": 17377,
+          "legacy": 17300,
+          "metric": "zone_count"
+        },
+        {
+          "difference": 77,
+          "equal": false,
+          "julia": 46444,
+          "legacy": 46367,
+          "metric": "element_count"
+        }
+      ],
+      "julia_manifest_sha256": "190238618b1889c10a0c3d18cb642b5909532dbabdbde2dba7b1a010cbbc9acf",
+      "metric_count": 182,
+      "pins": {
+        "bundle_sha256": "afda28bbe6ebadc43fc97ed1f6b0c5ace76d9f92d9b5deed9ad8a511d0d5f939",
+        "fpa_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+        "gaspp_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+        "image_sha256": "cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+        "producer_sha256": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+        "runtime_sha256": "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+      },
+      "provenance_receipt": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/mod_rauh_age14_seed1_unsimplified/provenance.json",
+      "provenance_receipt_sha256": "dbf3f6ccf88b8389ec09194a598fafa9903c3cfad6c3b97b987caa6fbaeeb4a0",
+      "sample_count": 1,
+      "seed": 1,
+      "status": "authenticated_diagnostic_complete",
+      "topology_simplification": 0,
+      "unequal_metric_count": 29
+    },
+    {
+      "all_compared_counts_equal": false,
+      "authenticated_index": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/merisier_age20_seed1_unsimplified/index.toml",
+      "authenticated_index_sha256": "cca5cfcf85d8cb7ac98c590c907800026839d6322685dfe13d45596cc0184b01",
+      "capture_count": 2,
+      "capture_manifest_sha256": [
+        "e437df26a817d682d5c7519bf42cdd890f2dfb76af512eef0b9dbb12543cc09f",
+        "380f13da153460309e2f58a9fff9941df960d091082c73e4303f762ebc469d1c"
+      ],
+      "case_name": "merisier_age20_seed1_unsimplified",
+      "comparison": "unsimplified-merisier-structure.json",
+      "comparison_sha256": "a4624fed58ed5a4741f6f83c19eddd5ac0be057471b7b1fbe5d30390ce92b59b",
+      "derived_summary_sha256": [
+        "386394d78b48b1b064a9f67eeb1212216422f9dc006a2cc91647dc1bd5891766",
+        "ecc15dc061ad521fbcd7ae6951b9f6ae6652a0d7a5aea5debfda8e8e93685d60"
+      ],
+      "geometry_simplification": 0,
+      "global_counts": [
+        {
+          "difference": -9,
+          "equal": false,
+          "julia": 1338,
+          "legacy": 1347,
+          "metric": "axis_count"
+        },
+        {
+          "difference": 519,
+          "equal": false,
+          "julia": 5032,
+          "legacy": 4513,
+          "metric": "growth_unit_count"
+        },
+        {
+          "difference": 339,
+          "equal": false,
+          "julia": 7302,
+          "legacy": 6963,
+          "metric": "zone_count"
+        },
+        {
+          "difference": 2466,
+          "equal": false,
+          "julia": 63486,
+          "legacy": 61020,
+          "metric": "element_count"
+        }
+      ],
+      "julia_manifest_sha256": "3d386f476d29e2079a3cda5ff89af86ba110c4dc6b40bbd2d53a005c0153fff0",
+      "metric_count": 319,
+      "pins": {
+        "bundle_sha256": "9d0b9b772c705f67f40e822df92d41d86300708ea9f3c9b55376b5681ffd0901",
+        "fpa_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+        "gaspp_sha256": "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603",
+        "image_sha256": "cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc",
+        "producer_sha256": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+        "runtime_sha256": "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+      },
+      "provenance_receipt": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/merisier_age20_seed1_unsimplified/provenance.json",
+      "provenance_receipt_sha256": "e7e4d5b3d429827ceb37ad9f9d01286b776a21c5ecefec93f07d311e4717627d",
+      "sample_count": 1,
+      "seed": 1,
+      "status": "authenticated_diagnostic_complete",
+      "topology_simplification": 0,
+      "unequal_metric_count": 266
+    }
+  ],
+  "current_julia_source_matches_existing_baseline": true,
+  "guard_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-2026-10-19/audit_unsimplified.py": "6af81e2e8f27befbbe47c3d8bfec7eff8057e557be89bbe5d422ede86b2fcc80",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cases/merisier_age20_seed1_unsimplified.toml": "805b0bfb08982ba1540c3c5d1921d170af3e692d64bcf93c2c1b6d0d576f00ef",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cases/mod_rauh_age14_seed1_unsimplified.toml": "3110e279e8fd4df309229838f79e984fda27869e027bc2f86161bfe7314e4f97",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/audit_ensemble_provenance.py": "e49f15ef1478bfaab8cecd418e6995e1a02bf8edaf3470772e38080ff7a8d401",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/compare_structures.py": "ae58e7b9bbb321d788f5c7fd585dbc853fe7992be4316901f23b5989c456816c",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/run_case.py": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/run_case.sh": "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/par3-contract-amendment3.toml": "0643127a3b07b7dc3c9a08a251a91ecd53872befc4e6d41881ff1b343db28049",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/julia/receipt.toml": "40c7eaa6e32af6fb3e25e01605c1d0fa19e1cfbe11ea0e89321f2ba409dc34a7"
+  },
+  "input_parameters_adjusted": false,
+  "interpretation_limits": [
+    "Already examined diagnostic seed 1 only; two repeats test reproducibility, not an ensemble.",
+    "Default and explicit -S0 -s0 cohorts remain separate; cross-engine seed streams are not paired.",
+    "GU/Zone candidates precede global writer-level compression; raw row equality is diagnostic.",
+    "Raw DEATH codes do not distinguish termination from physiological death.",
+    "Initial axis age is not the archived first-own-GU age; branching mechanisms are unavailable.",
+    "No fitting, distribution equivalence, holdout, fixture promotion or geometry acceptance.",
+    "Archived executable source revision is unknown and differs from the PAR-2 source-built engine."
+  ],
+  "julia_receipt_sha256": "40c7eaa6e32af6fb3e25e01605c1d0fa19e1cfbe11ea0e89321f2ba409dc34a7",
+  "no_simulations_launched": true,
+  "protocol_sha256": "0643127a3b07b7dc3c9a08a251a91ecd53872befc4e6d41881ff1b343db28049",
+  "raw_logs_outputs_derived_summaries_and_source_inputs_unchanged": true,
+  "reproduce_argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-2026-10-19/audit_unsimplified.py",
+    "--capture-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy-unsimplified",
+    "--input-root",
+    "/Users/rvezy/Documents/dev/AMAPSTUDIO/AMAPSTUDIO-source",
+    "--julia-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/julia",
+    "--default-authenticated-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/authenticated",
+    "--output-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit",
+    "--evidence-directory",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-2026-10-19",
+    "--protocol-sha256",
+    "0643127a3b07b7dc3c9a08a251a91ecd53872befc4e6d41881ff1b343db28049",
+    "--comparator-sha256",
+    "ae58e7b9bbb321d788f5c7fd585dbc853fe7992be4316901f23b5989c456816c",
+    "--auditor-sha256",
+    "e49f15ef1478bfaab8cecd418e6995e1a02bf8edaf3470772e38080ff7a8d401",
+    "--julia-receipt-sha256",
+    "40c7eaa6e32af6fb3e25e01605c1d0fa19e1cfbe11ea0e89321f2ba409dc34a7"
+  ],
+  "schema_version": 1,
+  "scientific_acceptance": "not_claimed",
+  "status": "authenticated_diagnostic_complete"
+}

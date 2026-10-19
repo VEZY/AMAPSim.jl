@@ -1,0 +1,106 @@
+{
+  "analysis_script": {
+    "filename": "audit_opf_topology_sharing.py",
+    "sha256": "b54b039ac7bd0bd88e034c7433c4ae90ed07b6fb3201158f7d39e70b3c0045b3",
+    "size_bytes": 2500
+  },
+  "default": {
+    "classes": {
+      "branches": {
+        "distinct_topoId_count": 36,
+        "maximum_topoId_multiplicity": 1056,
+        "scale2_branch_count": 2998,
+        "topoId_multiplicity_histogram": {
+          "1": 1,
+          "1056": 1,
+          "252": 1,
+          "264": 1,
+          "3": 21,
+          "30": 1,
+          "36": 1,
+          "42": 1,
+          "48": 1,
+          "54": 1,
+          "6": 2,
+          "60": 3,
+          "960": 1
+        }
+      },
+      "feuille": {
+        "distinct_topoId_count": 25,
+        "maximum_topoId_multiplicity": 2016,
+        "scale2_branch_count": 4104,
+        "topoId_multiplicity_histogram": {
+          "1": 12,
+          "2016": 1,
+          "282": 3,
+          "30": 4,
+          "54": 3,
+          "72": 1,
+          "876": 1
+        }
+      },
+      "inflo": {
+        "distinct_topoId_count": 5,
+        "maximum_topoId_multiplicity": 4800,
+        "scale2_branch_count": 6615,
+        "topoId_multiplicity_histogram": {
+          "15": 1,
+          "150": 1,
+          "1590": 1,
+          "4800": 1,
+          "60": 1
+        }
+      }
+    },
+    "source": {
+      "filename": "mod_rauh_reference_14_1.opf",
+      "sha256": "0323e93adc061d73895f1bd0c549fc0ea9891e929e5c82a90011efc66b47b2d2",
+      "size_bytes": 27076720
+    }
+  },
+  "explicit_unsimplified": {
+    "classes": {
+      "branches": {
+        "distinct_topoId_count": 2998,
+        "maximum_topoId_multiplicity": 1,
+        "scale2_branch_count": 2998,
+        "topoId_multiplicity_histogram": {
+          "1": 2998
+        }
+      },
+      "feuille": {
+        "distinct_topoId_count": 4104,
+        "maximum_topoId_multiplicity": 1,
+        "scale2_branch_count": 4104,
+        "topoId_multiplicity_histogram": {
+          "1": 4104
+        }
+      },
+      "inflo": {
+        "distinct_topoId_count": 5932,
+        "maximum_topoId_multiplicity": 1,
+        "scale2_branch_count": 5932,
+        "topoId_multiplicity_histogram": {
+          "1": 5932
+        }
+      }
+    },
+    "source": {
+      "filename": "mod_rauh_reference_unsimplified_14_1.opf",
+      "sha256": "a90c9060ddb458618fffcbab0be7f885654d928433b4795accdfcf562bf83e82",
+      "size_bytes": 26773693
+    }
+  },
+  "limits": [
+    "Read-only observation of emitted OPF IDs; no source-to-archived-binary revision identity asserted.",
+    "The default invocation omitted -S/-s; its numeric setting is not inferred from source defaults. The new invocation is separately authenticated as -S0 -s0.",
+    "Differences between cohort counts are diagnostic at one fixed seed, not distribution equivalence or same-seed draw correspondence."
+  ],
+  "raw_columns": [
+    "branch/@scale",
+    "branch/@class",
+    "branch/topoId"
+  ],
+  "schema_version": 1
+}

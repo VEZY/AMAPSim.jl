@@ -1,0 +1,1405 @@
+{
+  "all_equal": false,
+  "axis_state_assumption": null,
+  "axis_state_comparison": "not available",
+  "axis_state_contract": "raw_only",
+  "axis_state_semantics_verified": false,
+  "bearer_rank_comparison": "included",
+  "branch_type_comparison": "not available",
+  "branching_order_comparison": "included",
+  "excluded": [
+    "public stage, development time, and STEP interpretation",
+    "exact event and random-draw parity",
+    "growth cycles, annual shoots, test sites, and buds absent from the legacy MTG scale set",
+    "global and branching-order semantic axis states: raw DEATH codes have no verified mapping to active, ended, dead, or other states",
+    "whole-plant geometry-envelope comparison",
+    "primary-axis per-internode coordinate pairing",
+    "lateral-axis per-internode coordinate pairing",
+    "mesh comparison",
+    "physiological-age stratification unavailable in one or both inputs",
+    "branch-type stratification unavailable because the raw legacy MTG/OPF does not expose ramification mechanism"
+  ],
+  "julia": {
+    "hierarchy_count_basis": "own realized developed Internodes; nature-2 axis subtrees, axes without own realized Internodes, and the initialized scaffold are excluded; GU/Zone counts are own realized container candidates before global writer-level compression",
+    "legacy_mtg_observation_contract": {
+      "axis_visibility": "own_realized_internodes_excluding_nature_2_subtrees",
+      "bearer_rank": "realized_axis_internode_ordinal",
+      "element_count": "own_realized_developed_internodes",
+      "growth_unit_zone_counts": "candidate_containers_before_global_writer_level_compression",
+      "physiological_age": "axis_initial_age_not_archived_first_exported_growth_unit_age"
+    },
+    "parameters": {
+      "effective_lateral_productions": [
+        {
+          "lateral_production_index": 1,
+          "name": "branches",
+          "organ_symbol": "Internode"
+        },
+        {
+          "lateral_production_index": 2,
+          "name": "inflo",
+          "organ_symbol": "Internode"
+        },
+        {
+          "lateral_production_index": 3,
+          "name": "feuille",
+          "organ_symbol": "Internode"
+        }
+      ],
+      "format": "legacy_fpa",
+      "path": "/Users/rvezy/Documents/dev/AMAPSTUDIO/AMAPSTUDIO-source/jeeb/trunk/samples/amapsim/mod_Rauh.fpa",
+      "plant_name": "rauh",
+      "sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+      "version": 2
+    },
+    "plant_id": 2,
+    "plant_index": 1,
+    "random_seed": "1"
+  },
+  "julia_manifest_sha256": "190238618b1889c10a0c3d18cb642b5909532dbabdbde2dba7b1a010cbbc9acf",
+  "legacy": {
+    "axis_death_counts": {
+      "0": 1708,
+      "1": 7222
+    },
+    "branching_order_axis_death_counts": [
+      {
+        "axis_death_counts": {
+          "0": 1
+        },
+        "branching_order": 0
+      },
+      {
+        "axis_death_counts": {
+          "0": 63,
+          "1": 12
+        },
+        "branching_order": 1
+      },
+      {
+        "axis_death_counts": {
+          "0": 588,
+          "1": 389
+        },
+        "branching_order": 2
+      },
+      {
+        "axis_death_counts": {
+          "0": 1056,
+          "1": 2518
+        },
+        "branching_order": 3
+      },
+      {
+        "axis_death_counts": {
+          "1": 4303
+        },
+        "branching_order": 4
+      }
+    ],
+    "companion_opf": {
+      "filename": "mod_rauh_reference_unsimplified_14_1.opf",
+      "sha256": "a90c9060ddb458618fffcbab0be7f885654d928433b4795accdfcf562bf83e82",
+      "size_bytes": 26773693
+    },
+    "legacy_run": {
+      "age": 14,
+      "parameter_file": "mod_Rauh.fpa",
+      "seed": 1
+    },
+    "source": {
+      "filename": "mod_rauh_reference_unsimplified_14_1.mtg",
+      "sha256": "fefa7440bbede2151fa646ac3e22caacf5230780bfad3c8dae37bbbe5d9ab061",
+      "size_bytes": 3056424
+    },
+    "structural_sha256": "62d07dd6166c4d3992790c86ce898abc17010af3ba55fcbb9dd80dfae0f0f80c"
+  },
+  "legacy_branch_type_capture": {
+    "reason": "the legacy MTG and OPF do not expose the simulator's ramification mechanism, and no category is inferred",
+    "status": "not available"
+  },
+  "legacy_summary_sha256": "aa6db6c7b63f13607e74fc83634baa75279b85bafba2d71475755fa818c586dd",
+  "metrics": [
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "plant_count"
+    },
+    {
+      "difference": 77,
+      "equal": false,
+      "julia": 9007,
+      "legacy": 8930,
+      "metric": "axis_count"
+    },
+    {
+      "difference": 77,
+      "equal": false,
+      "julia": 11693,
+      "legacy": 11616,
+      "metric": "growth_unit_count"
+    },
+    {
+      "difference": 77,
+      "equal": false,
+      "julia": 17377,
+      "legacy": 17300,
+      "metric": "zone_count"
+    },
+    {
+      "difference": 77,
+      "equal": false,
+      "julia": 46444,
+      "legacy": 46367,
+      "metric": "element_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "branching_order.0.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 14,
+      "legacy": 14,
+      "metric": "branching_order.0.growth_unit_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 28,
+      "legacy": 28,
+      "metric": "branching_order.0.zone_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 238,
+      "legacy": 238,
+      "metric": "branching_order.0.element_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 75,
+      "legacy": 75,
+      "metric": "branching_order.1.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 396,
+      "legacy": 396,
+      "metric": "branching_order.1.growth_unit_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 792,
+      "legacy": 792,
+      "metric": "branching_order.1.zone_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 4485,
+      "legacy": 4485,
+      "metric": "branching_order.1.element_count"
+    },
+    {
+      "difference": -8,
+      "equal": false,
+      "julia": 969,
+      "legacy": 977,
+      "metric": "branching_order.2.axis_count"
+    },
+    {
+      "difference": -8,
+      "equal": false,
+      "julia": 2361,
+      "legacy": 2369,
+      "metric": "branching_order.2.growth_unit_count"
+    },
+    {
+      "difference": -8,
+      "equal": false,
+      "julia": 4659,
+      "legacy": 4667,
+      "metric": "branching_order.2.zone_count"
+    },
+    {
+      "difference": -8,
+      "equal": false,
+      "julia": 17919,
+      "legacy": 17927,
+      "metric": "branching_order.2.element_count"
+    },
+    {
+      "difference": 32,
+      "equal": false,
+      "julia": 3606,
+      "legacy": 3574,
+      "metric": "branching_order.3.axis_count"
+    },
+    {
+      "difference": 32,
+      "equal": false,
+      "julia": 4566,
+      "legacy": 4534,
+      "metric": "branching_order.3.growth_unit_count"
+    },
+    {
+      "difference": 32,
+      "equal": false,
+      "julia": 7542,
+      "legacy": 7510,
+      "metric": "branching_order.3.zone_count"
+    },
+    {
+      "difference": 32,
+      "equal": false,
+      "julia": 19446,
+      "legacy": 19414,
+      "metric": "branching_order.3.element_count"
+    },
+    {
+      "difference": 53,
+      "equal": false,
+      "julia": 4356,
+      "legacy": 4303,
+      "metric": "branching_order.4.axis_count"
+    },
+    {
+      "difference": 53,
+      "equal": false,
+      "julia": 4356,
+      "legacy": 4303,
+      "metric": "branching_order.4.growth_unit_count"
+    },
+    {
+      "difference": 53,
+      "equal": false,
+      "julia": 4356,
+      "legacy": 4303,
+      "metric": "branching_order.4.zone_count"
+    },
+    {
+      "difference": 53,
+      "equal": false,
+      "julia": 4356,
+      "legacy": 4303,
+      "metric": "branching_order.4.element_count"
+    },
+    {
+      "difference": -11,
+      "equal": false,
+      "julia": 1104,
+      "legacy": 1115,
+      "metric": "bearer_rank.1.axis_count"
+    },
+    {
+      "difference": 15,
+      "equal": false,
+      "julia": 1096,
+      "legacy": 1081,
+      "metric": "bearer_rank.2.axis_count"
+    },
+    {
+      "difference": 28,
+      "equal": false,
+      "julia": 1126,
+      "legacy": 1098,
+      "metric": "bearer_rank.3.axis_count"
+    },
+    {
+      "difference": 8,
+      "equal": false,
+      "julia": 1106,
+      "legacy": 1098,
+      "metric": "bearer_rank.4.axis_count"
+    },
+    {
+      "difference": 20,
+      "equal": false,
+      "julia": 1089,
+      "legacy": 1069,
+      "metric": "bearer_rank.5.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 132,
+      "legacy": 132,
+      "metric": "bearer_rank.6.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 132,
+      "legacy": 132,
+      "metric": "bearer_rank.7.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 132,
+      "legacy": 132,
+      "metric": "bearer_rank.8.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 132,
+      "legacy": 132,
+      "metric": "bearer_rank.9.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.10.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.11.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 24,
+      "legacy": 24,
+      "metric": "bearer_rank.12.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 24,
+      "legacy": 24,
+      "metric": "bearer_rank.13.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 121,
+      "legacy": 121,
+      "metric": "bearer_rank.15.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 121,
+      "legacy": 121,
+      "metric": "bearer_rank.16.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 121,
+      "legacy": 121,
+      "metric": "bearer_rank.17.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 120,
+      "legacy": 120,
+      "metric": "bearer_rank.18.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.19.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.20.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.21.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.22.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.23.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 114,
+      "legacy": 114,
+      "metric": "bearer_rank.24.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 132,
+      "legacy": 132,
+      "metric": "bearer_rank.25.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 132,
+      "legacy": 132,
+      "metric": "bearer_rank.26.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 108,
+      "legacy": 108,
+      "metric": "bearer_rank.27.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.32.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 103,
+      "legacy": 103,
+      "metric": "bearer_rank.33.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 103,
+      "legacy": 103,
+      "metric": "bearer_rank.34.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 102,
+      "legacy": 102,
+      "metric": "bearer_rank.35.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 102,
+      "legacy": 102,
+      "metric": "bearer_rank.36.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.37.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 24,
+      "legacy": 24,
+      "metric": "bearer_rank.38.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 24,
+      "legacy": 24,
+      "metric": "bearer_rank.39.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 84,
+      "legacy": 84,
+      "metric": "bearer_rank.42.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 84,
+      "legacy": 84,
+      "metric": "bearer_rank.43.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 84,
+      "legacy": 84,
+      "metric": "bearer_rank.44.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 90,
+      "legacy": 90,
+      "metric": "bearer_rank.45.axis_count"
+    },
+    {
+      "difference": 4,
+      "equal": false,
+      "julia": 75,
+      "legacy": 71,
+      "metric": "bearer_rank.46.axis_count"
+    },
+    {
+      "difference": 6,
+      "equal": false,
+      "julia": 74,
+      "legacy": 68,
+      "metric": "bearer_rank.47.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 68,
+      "legacy": 68,
+      "metric": "bearer_rank.48.axis_count"
+    },
+    {
+      "difference": 4,
+      "equal": false,
+      "julia": 78,
+      "legacy": 74,
+      "metric": "bearer_rank.49.axis_count"
+    },
+    {
+      "difference": -3,
+      "equal": false,
+      "julia": 70,
+      "legacy": 73,
+      "metric": "bearer_rank.50.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 25,
+      "legacy": 25,
+      "metric": "bearer_rank.51.axis_count"
+    },
+    {
+      "difference": -1,
+      "equal": false,
+      "julia": 55,
+      "legacy": 56,
+      "metric": "bearer_rank.52.axis_count"
+    },
+    {
+      "difference": 3,
+      "equal": false,
+      "julia": 31,
+      "legacy": 28,
+      "metric": "bearer_rank.53.axis_count"
+    },
+    {
+      "difference": 2,
+      "equal": false,
+      "julia": 31,
+      "legacy": 29,
+      "metric": "bearer_rank.54.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 30,
+      "legacy": 30,
+      "metric": "bearer_rank.55.axis_count"
+    },
+    {
+      "difference": 2,
+      "equal": false,
+      "julia": 32,
+      "legacy": 30,
+      "metric": "bearer_rank.56.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.58.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.59.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.60.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.61.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.62.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.63.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 24,
+      "legacy": 24,
+      "metric": "bearer_rank.64.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 24,
+      "legacy": 24,
+      "metric": "bearer_rank.65.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.66.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.67.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.68.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.71.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.72.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.73.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.74.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.75.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.76.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 21,
+      "legacy": 21,
+      "metric": "bearer_rank.77.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 21,
+      "legacy": 21,
+      "metric": "bearer_rank.78.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.83.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.84.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.85.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.86.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.87.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.88.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.89.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 18,
+      "legacy": 18,
+      "metric": "bearer_rank.90.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 18,
+      "legacy": 18,
+      "metric": "bearer_rank.91.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.97.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.98.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.99.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.100.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.101.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.102.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 15,
+      "legacy": 15,
+      "metric": "bearer_rank.103.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 15,
+      "legacy": 15,
+      "metric": "bearer_rank.104.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.110.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.111.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.112.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.113.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.114.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.115.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 13,
+      "legacy": 13,
+      "metric": "bearer_rank.116.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 13,
+      "legacy": 13,
+      "metric": "bearer_rank.117.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.118.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.119.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.123.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.124.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.125.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.126.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.127.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.128.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 9,
+      "legacy": 9,
+      "metric": "bearer_rank.129.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 9,
+      "legacy": 9,
+      "metric": "bearer_rank.130.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.131.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.132.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.133.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.134.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.135.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 7,
+      "legacy": 7,
+      "metric": "bearer_rank.136.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.137.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.138.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 6,
+      "legacy": 6,
+      "metric": "bearer_rank.139.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 3,
+      "legacy": 3,
+      "metric": "bearer_rank.145.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 3,
+      "legacy": 3,
+      "metric": "bearer_rank.146.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 3,
+      "legacy": 3,
+      "metric": "bearer_rank.147.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 4,
+      "legacy": 4,
+      "metric": "bearer_rank.148.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.149.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.150.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.151.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.152.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.153.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.165.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.166.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.167.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.168.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.169.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.170.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.182.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.183.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.184.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.185.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.186.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.187.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.193.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.194.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.195.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.196.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.197.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.198.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.199.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.200.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.201.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.202.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.203.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.204.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.210.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.211.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.212.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.213.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.214.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.215.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.216.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.217.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.218.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.219.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.220.axis_count"
+    },
+    {
+      "difference": 0,
+      "equal": true,
+      "julia": 1,
+      "legacy": 1,
+      "metric": "bearer_rank.221.axis_count"
+    }
+  ],
+  "physiological_age_capture": {
+    "julia_value_definition": "axis_initial_age_not_archived_first_exported_growth_unit_age",
+    "legacy_value_definition": "first own growth-unit phyAge in each scale-2 OPF branch; nested branches are excluded",
+    "reason": "axis initial age and the first exported own growth-unit age are different observables"
+  },
+  "physiological_age_comparison": "not available",
+  "schema_version": 1
+}

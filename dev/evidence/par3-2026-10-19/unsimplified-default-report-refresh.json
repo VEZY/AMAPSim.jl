@@ -1,0 +1,21 @@
+{
+  "comparator_sha256": "ae58e7b9bbb321d788f5c7fd585dbc853fe7992be4316901f23b5989c456816c",
+  "metrics_unchanged": true,
+  "reports": [
+    {
+      "metrics_unchanged": true,
+      "only_changed_field": "julia.hierarchy_count_basis",
+      "previous_sha256": "c349a8228b6b6374ea4174d17b39feaa57b691de95e158507f3dd72e1c399ab1",
+      "refreshed_sha256": "17c37ee9964a0a05e559e372f1a69dc595ad43dc9b70ec076bd841bd01f5165d",
+      "report": "rauh-structure.json"
+    },
+    {
+      "metrics_unchanged": true,
+      "only_changed_field": "julia.hierarchy_count_basis",
+      "previous_sha256": "690625cc5eead8da368ca8b20a2390d1a5ac824c65fa15a59c87bd6a88cceb71",
+      "refreshed_sha256": "6be02fa9ad978aa2206e881839f6319190103b9160b78fe73ae9856a7947662c",
+      "report": "merisier-structure.json"
+    }
+  ],
+  "schema_version": 1
+}

@@ -137,6 +137,8 @@ makedocs(;
 include(joinpath(@__DIR__, "check_static_export.jl"))
 check_static_export()
 
-if get(ENV, "CI", "false") == "true"
+# Manual branch validation builds and checks the complete site without publishing.
+if get(ENV, "CI", "false") == "true" &&
+   get(ENV, "GITHUB_EVENT_NAME", "") != "workflow_dispatch"
     deploydocs(; repo = "github.com/VEZY/AMAPSim.jl")
 end

@@ -57,6 +57,7 @@
     leaf[:OrganKind] = :stale_kind
     leaf[:GeometryPrototype] = :StalePrototype
     leaf[:SourceNodeID] = -1
+    leaf[:BearerDeviationRecordsV1] = (:stale_bearer_deviation,)
 
     denied_source_attributes = (
         :geometry,
@@ -65,6 +66,7 @@
         :OrganKind,
         :GeometryPrototype,
         :SourceNodeID,
+        :BearerDeviationRecordsV1,
     )
     @test AMAPSim._GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST ==
           denied_source_attributes

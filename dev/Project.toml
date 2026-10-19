@@ -4,7 +4,6 @@ PlantMeteo = "4630fe09-e0fb-4da5-a846-781cb73437b6"
 
 [sources]
 AMAPSim = {path = "."}
-PlantMeteo = {path = "../../PlantMeteo"}
 
 [compat]
 PlantMeteo = "0.9"

@@ -11,6 +11,17 @@ path](49-coffee-tutorial.md): it checks that the executable model still matches
 the modelling brief instead of judging only whether the rendered plant looks
 plausible.
 
+!!! note "Numerical provenance"
+
+    The values below now reflect the native-organ implementation accepted in
+    [`67d8671`](https://github.com/VEZY/AMAPSim.jl/commit/67d8671), using the
+    same coffee parameters and fixed seeds. An independent full generation
+    from the pre-migration source and its declared dependency revisions
+    produced identical topology, ensemble rows, and all 13 SVGs. Derived
+    geometry values differ only within the existing `1e-12` geometry-test
+    precision. The [release checklist](92-release-checklist.md) records the
+    original strict comparison failure, supplemental audit, and provenance.
+
 ## Deterministic replay and the fixed ensemble
 
 The canonical seed and the ensemble are public constants:
@@ -27,7 +38,7 @@ ensemble = ensemble_summary()
 ```
 
 Across the 20 reviewed seeds, every plant retained 24 trunk internodes and
-reached primary branching at rank 23 or 24. The `0.78` primary probability,
+reached primary branching at rank 24. The `0.78` primary probability,
 `0.13` delayed-secondary probability, and PA3 dormancy law are evaluated as an ensemble against
 the irrigated Rubi S3 means for primary axes and metamers, secondary axes and
 metamers, leaves, and leaf area. Failures are reported; seeds are never
@@ -36,12 +47,12 @@ filtered to select an attractive plant.
 | Thesis quantity | Rubi irrigated S3 mean (SE) | AMAPSim 20-seed mean |
 |---|---:|---:|
 | trunk metamers | 22.8 (0.6) | 24.0 |
-| primary axes | 27.8 (0.7) | 28.40 |
-| primary metamers | 242.4 (10.1) | 246.05 |
-| developed secondary axes | 16.7 (3.3) | 13.20 |
-| secondary metamers | 53.8 (5.6) | 47.65 |
-| leaves | 638.0 (34.4) | 615.0 |
-| leaf area | 1.56 m² (0.10) | 1.40 m² |
+| primary axes | 27.8 (0.7) | 28.30 |
+| primary metamers | 242.4 (10.1) | 244.70 |
+| developed secondary axes | 16.7 (3.3) | 12.70 |
+| secondary metamers | 53.8 (5.6) | 44.10 |
+| leaves | 638.0 (34.4) | 605.4 |
+| leaf area | 1.56 m² (0.10) | 1.38 m² |
 
 All ensemble means fall inside the corresponding two-sided 95% confidence
 envelope computed from the thesis SE and `n = 10`. These are population-level
@@ -55,15 +66,15 @@ uses the same metamer interval and at-most-three-metamers-per-growth-unit law.
 Canonical basal primaries contain six growth units and 18 total metamers; the
 youngest apical primary has been initiated but has not emitted a metamer.
 Every PA2 internode is still computed from the same `3.3 cm` parameter law. The resulting
-primary profile has an RMSE of about `0.64` metamer against the thesis
+primary profile has an RMSE of about `0.63` metamer against the thesis
 relationship, which is checked only after simulation.
 
 The S3 agreement is not extrapolated as an adult calibration. Horizon 5 is the
 direct structural and geometric comparison with the shipped PlantGeom Rubi
 specimen because both plants have 40 trunk metamers. Horizon 8 is used only to
-audit continuation: seed `2026` then has 64 trunk metamers, 98 primary axes,
-217 secondary axes, and `5,597` woody metamers. All PA1, PA2, and PA3 apices
-remain open. Horizon 9 reaches 72 trunk metamers and increases the primary and
+audit continuation: seed `2026` then has 64 trunk metamers, 91 primary axes,
+200 developed secondary axes, and `5,207` woody metamers. All PA1, PA2, and PA3
+apices remain open. Horizon 9 reaches 72 trunk metamers and increases the primary and
 secondary metamer totals again, so horizon 8 is no longer an artificial
 plateau.
 
@@ -78,8 +89,8 @@ separately from the operational growth bounds.
 Secondary axes are created only through delayed type-1 branching after a
 primary growth unit completes. Each PA3 bud then samples an additional
 `NegativeBinomial(2, 0.65)` dormancy from AMAPSim before extension. For seed
-`2026`, 23 secondary axes are initiated, 16 have developed at least one
-metamer by the final horizon, three sampled buds are still dormant, and four
+`2026`, 20 secondary axes are initiated, 11 have developed at least one
+metamer by the final horizon, four sampled buds are still dormant, and five
 newer buds have not yet reached their first scheduled dormancy event. They are
 therefore proleptic PA3 axes, not decorative twigs attached after simulation.
 
@@ -119,11 +130,11 @@ It is constructed once from control points with:
 - blade width along local `y`; and
 - the upper surface toward local `+z`.
 
-Every one of the 643 developed leaves in the canonical final plant references
+Every one of the 601 developed leaves in the canonical final plant references
 the same `RefMesh` object. Each leaf owns only its affine transformation and
 therefore differs by position,
 orientation, length, width, curvature depth, and maturity scale. This is both
-simpler and more efficient than tessellating 643 nearly identical meshes.
+simpler and more efficient than tessellating 601 nearly identical meshes.
 
 ## Variability belongs to AMAPSim
 
@@ -268,13 +279,13 @@ The final canonical geometry has:
 
 | Metric | Reviewed value |
 |---|---:|
-| woody organs | 331 |
-| leaf organs | 643 |
-| merged vertices | 211,075 |
-| merged triangles | 370,672 |
+| woody organs | 311 |
+| leaf organs | 601 |
+| merged vertices | 197,317 |
+| merged triangles | 346,512 |
 | height | 96.0 cm |
-| crown width X / Y | 81.2 / 103.7 cm |
-| merged surface area | 17,395.2 cm² |
+| crown width X / Y | 83.0 / 103.5 cm |
+| merged surface area | 16,715.2 cm² |
 
 The merged counts describe expanded scene geometry for validation and export;
 they do not mean the canonical leaf was tessellated again during construction.
@@ -310,28 +321,28 @@ and the measured comparison CSV are generated by the example.
 | Metric | AMAPSim | PlantGeom | Difference |
 |---|---:|---:|---:|
 | trunk metamers | 40 | 40 | 0% |
-| primary axes | 57 | 66 | -13.6% |
-| primary metamers | 961 | 1,182 | -18.7% |
+| primary axes | 55 | 66 | -16.7% |
+| primary metamers | 936 | 1,182 | -20.8% |
 | median primary metamers per axis | 17 | 18 | -5.6% |
 | median primary length | 56.1 cm | 56.0 cm | +0.2% |
 | maximum primary length | 115.5 cm | 119.9 cm | -3.7% |
-| median primary basal diameter | 0.88 cm | 0.67 cm | +30.8% |
-| median PA2 insertion | 50.33° | 50.00° | +0.33° |
-| median PA2 upturn | 7.12° | 6.61° | +0.51° |
-| secondary axes | 63 | 91 | -30.8% |
-| secondary metamers | 467 | 631 | -26.0% |
-| median secondary basal diameter | 0.46 cm | 0.39 cm | +18.6% |
-| median PA3 insertion | 60.16° | 60.00° | +0.16° |
-| median PA3 upturn | 1.74° | 1.08° | +0.66° |
-| developed leaf organs | 2,823 | 2,179 | +29.6% |
-| total leaf area | 8.50 m² | 7.80 m² | +9.1% |
-| median leaf length | 11.09 cm | 15.35 cm | -27.7% |
-| median leaf width | 4.72 cm | 8.82 cm | -46.5% |
-| median leaf elevation | -12.61° | -10.67° | -1.94° |
-| trunk basal diameter | 4.36 cm | 4.18 cm | +4.5% |
+| median primary basal diameter | 0.83 cm | 0.67 cm | +23.8% |
+| median PA2 insertion | 51.44° | 50.00° | +1.44° |
+| median PA2 upturn | 7.15° | 6.61° | +0.53° |
+| secondary axes | 52 | 91 | -42.9% |
+| secondary metamers | 380 | 631 | -39.8% |
+| median secondary basal diameter | 0.52 cm | 0.39 cm | +33.3% |
+| median PA3 insertion | 60.07° | 60.00° | +0.07° |
+| median PA3 upturn | 1.77° | 1.08° | +0.69° |
+| developed leaf organs | 2,599 | 2,179 | +19.3% |
+| total leaf area | 7.97 m² | 7.80 m² | +2.3% |
+| median leaf length | 11.24 cm | 15.35 cm | -26.8% |
+| median leaf width | 4.74 cm | 8.82 cm | -46.3% |
+| median leaf elevation | -11.91° | -10.67° | -1.25° |
+| trunk basal diameter | 4.26 cm | 4.18 cm | +1.9% |
 | trunk apical diameter | 0.90 cm | 0.50 cm | +80.0% |
 | height | 160.0 cm | 160.5 cm | -0.3% |
-| crown width X / Y | 164.4 / 199.1 cm | 168.7 / 208.2 cm | -2.5% / -4.4% |
+| crown width X / Y | 168.6 / 199.0 cm | 168.7 / 208.2 cm | -0.1% / -4.4% |
 
 The strongest result is the primary-axis chronology. Median and maximum
 primary lengths are already close without assigning longer growth units to
@@ -339,25 +350,27 @@ basal branches. Their size emerges from earlier birth and more completed
 three-metamer units. The visual reconstruction is nevertheless not yet
 field-realistic. Its conical crown, youngest trunk portion, and primary axes
 remain somewhat too thick, while its leaves are too numerous but markedly
-too small and narrow, and it lacks about one quarter of the secondary
-branching that fills the PlantGeom crown. Sampled insertion and a modest
+too small and narrow. Total leaf area is only `2.3%` above the reference,
+but there are `42.9%` fewer secondary axes and `39.8%` fewer secondary
+metamers to fill the PlantGeom crown. Sampled insertion and a modest
 upward turn now break the formerly rigid horizontal tiers, but they do not
 replace load-dependent bending, torsion, or collision response.
 
 The next changes should be made in this order:
 
-1. **Correct height and distal diameter.** Shorten the PA1 internode law for
-   the compared stage and calibrate the primary-growth tip diameter. The new
+1. **Calibrate distal diameter while retaining the current height.** The
+   current PA1 internode law gives a height within `0.3%` of the reference;
+   retain it and calibrate the primary-growth tip diameter. The
    supported-leaf-area allometry already brings basal trunk diameter within
-   `4.5%` of PlantGeom and must be retained.
+   `1.9%` of PlantGeom and should be retained.
 2. **Calibrate leaf size and survival together.** Broaden and lengthen the
    shared leaf mesh through AMAPSim-owned size distributions, while increasing
    abscission or reducing realization so total leaf number and area remain
-   coherent. Scaling the existing 2,823 leaves alone would strongly overshoot
+   coherent. Scaling the existing 2,599 leaves alone would strongly overshoot
    leaf area.
 3. **Add later secondary activation.** Preserve the S3 branching probability,
-   which is population-calibrated, but test an ontogenetic activation or
-   dormancy response that supplies more PA3 axes after S3. A single larger
+   which is validated against the S3 population means, but test an ontogenetic
+   activation or dormancy response that supplies more PA3 axes after S3. A single larger
    constant probability would damage the young-plant fit.
 4. **Couple biomechanics for posture.** Keep the AMAPSim-owned insertion and
    upward tropic proxy explicit, then let length, taper, gravity, foliage, and

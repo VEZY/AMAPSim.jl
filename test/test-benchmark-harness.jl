@@ -3,6 +3,22 @@
     using TOML
 
     include(joinpath(pkgdir(AMAPSim), "benchmark", "benchmarks.jl"))
+    mktempdir() do directory
+        source_path = joinpath(directory, "source.jl")
+        write(source_path, "value = 1\n")
+        expected_hash = bytes2hex(AMAPSimBenchmarks.Pkg.GitTools.tree_hash(directory))
+        source = AMAPSimBenchmarks._registry_tree_metadata(directory, expected_hash)
+        @test source["revision_kind"] == "git-tree-sha1"
+        @test source["revision"] == source["observed_tree_hash"] == expected_hash
+        @test source["state"] == "clean"
+        write(source_path, "value = 2\n")
+        changed = AMAPSimBenchmarks._registry_tree_metadata(directory, expected_hash)
+        @test changed["state"] == "dirty"
+        @test changed["observed_tree_hash"] != expected_hash
+        @test_throws ArgumentError AMAPSimBenchmarks._registry_tree_metadata(
+            directory, "unknown",
+        )
+    end
     default_config = withenv(
         "AMAPSIM_BENCHMARK_COFFEE_LEAF" => nothing,
     ) do
@@ -70,7 +86,11 @@
         "PlantSimEngine",
     ]
     for source in values(report["sources"])
-        @test sort!(collect(keys(source))) == ["path", "revision", "state", "version"]
+        @test source["revision_kind"] in ("git-commit", "git-tree-sha1")
+        expected_keys = ["path", "revision", "revision_kind", "state", "version"]
+        source["revision_kind"] == "git-tree-sha1" &&
+            push!(expected_keys, "observed_tree_hash")
+        @test sort!(collect(keys(source))) == sort!(expected_keys)
         @test source["state"] in ("clean", "dirty", "unavailable")
     end
     @test workloads["event_queue/schedule_and_drain"] == Dict(

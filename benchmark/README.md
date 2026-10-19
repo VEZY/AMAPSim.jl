@@ -1,18 +1,23 @@
 # AMAPSim benchmarks
 
 This workspace measures performance without adding BenchmarkTools to the
-AMAPSim package. Provision its exact local dependency graph once from the
-package root, then run it through a Kaimon session connected to `benchmark/`:
+AMAPSim package. Resolve registered dependencies once from the package root,
+then run it through a Kaimon session connected to `benchmark/`:
 
 ```sh
-julia --project=. dev/setup.jl --core-only --benchmark
+julia --project=benchmark -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
 ```
 
-The repository declares `benchmark/` as a Julia workspace project, so it uses
-the root workspace manifest. Its `[sources]` paths are therefore relative to
-the package root rather than to `benchmark/Project.toml`. Re-run the setup
-command after changing sibling checkouts; starting the benchmark project
-without provisioning can otherwise reuse a stale ancestor manifest.
+The repository declares `benchmark/` as a Julia workspace project, so recent
+Julia versions use the root workspace manifest. AMAPSim itself is the only
+local source; PlantSimEngine 0.15 and PlantGeom 0.20 resolve from General.
+Use `dev/setup.jl --core-only --benchmark` only when intentionally testing
+reviewed sibling checkouts, and retain their resolved revisions in the report.
+
+Source records identify local Git commits or registered Git tree hashes with
+`revision_kind`. Registered sources count as clean only when hashing their
+installed files reproduces the expected tree hash; modified installations are
+recorded as dirty and fail comparisons requiring clean sources.
 
 The suite always covers the event queue, minimal topology construction, native
 two-plant scene compilation/execution, and compilation/execution of a

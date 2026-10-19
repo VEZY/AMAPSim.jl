@@ -10,6 +10,10 @@ PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
 WGLMakie = "276b4fcb-3e11-5398-bf8b-a0c2d153d008"
 
 [compat]
+MultiScaleTreeGraph = "0.16"
+PlantGeom = "0.20"
+PlantMeteo = "0.9"
+PlantSimEngine = "0.15"
 Bonito = "5"
 Documenter = "1"
 WGLMakie = "0.13"
@@ -17,7 +21,3 @@ julia = "1.11"
 
 [sources]
 AMAPSim = {path = ".."}
-MultiScaleTreeGraph = {path = "../../../MultiScaleTreeGraph"}
-PlantGeom = {path = "../../../PlantGeom"}
-PlantMeteo = {path = "../../../PlantMeteo"}
-PlantSimEngine = {path = "../../../PlantSimEngine"}

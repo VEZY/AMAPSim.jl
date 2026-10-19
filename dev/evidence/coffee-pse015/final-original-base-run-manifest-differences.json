@@ -1,0 +1,47 @@
+[
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-continuation-audit.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-continuation-audit.csv",
+    "field": "outputs[0].path"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-ensemble-summary.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-ensemble-summary.csv",
+    "field": "outputs[1].path"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-final-organs.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-final-organs.csv",
+    "field": "outputs[2].path"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-geometry-summary.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-geometry-summary.csv",
+    "field": "outputs[3].path"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-parameter-summary.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-parameter-summary.csv",
+    "field": "outputs[4].path"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-plantgeom-comparison.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-plantgeom-comparison.csv",
+    "field": "outputs[5].path"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/evidence/base/generated/coffee-topology-summary.csv",
+    "candidate": "/home/runner/work/_temp/amapsim-coffee/generated/coffee-topology-summary.csv",
+    "field": "outputs[6].path"
+  },
+  {
+    "base": "0.19.2",
+    "candidate": "0.20.0",
+    "field": "packages.PlantGeom"
+  },
+  {
+    "base": "/home/runner/work/_temp/coffee-parity/base/AMAPSim/AMAPSim.jl/examples/coffee/input/coffee_demo.fpa",
+    "candidate": "/home/runner/work/AMAPSim.jl/AMAPSim.jl/examples/coffee/input/coffee_demo.fpa",
+    "field": "plants[0].parameters.path"
+  }
+]

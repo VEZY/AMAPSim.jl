@@ -11,10 +11,11 @@ mapping from calendar day to AMAPSim's virtual developmental coordinate is
 deliberately pedagogical. Neither the architecture nor the weather forcing is
 a calibrated species or site simulation.
 
-The example project uses the sibling development checkouts of AMAPSim,
-ArchimedLight, MultiScaleTreeGraph, and PlantGeom recorded in `Project.toml`
-and `Manifest.toml`. Start a Kaimon-controlled Julia session with this directory
-as its project, then run:
+The example project uses the local AMAPSim checkout with registered
+ArchimedLight, MultiScaleTreeGraph, and PlantGeom versions. The committed
+assets retain their original run record; rerunning the example produces new
+evidence for the resolved environment. Start a Kaimon-controlled Julia session
+with this directory as its project, then run:
 
 ```julia
 include("run.jl")

@@ -760,7 +760,7 @@ function _project_manifest_consistency(
     try
         manifest = TOML.parsefile(manifest_path)
         recorded_hash = string(get(manifest, "project_hash", "unavailable"))
-        resolved_hash, matches = if isdefined(Pkg, :is_manifest_current)
+        resolved_hash, matches = if isdefined(Pkg.Types, :workspace_resolve_hash)
             current = Pkg.is_manifest_current(dirname(project_path))
             env = Pkg.Types.EnvCache(project_path)
             hash = string(Pkg.Types.workspace_resolve_hash(env))
@@ -873,6 +873,7 @@ function _working_tree_record(path::AbstractString)
         state = isempty(diff) && isempty(untracked) ? "clean" : "dirty"
         return Dict(
             "revision" => revision,
+            "revision_kind" => "git-commit",
             "state" => state,
             "reproducible" => state == "clean",
             "reason" => state == "clean" ?
@@ -909,18 +910,49 @@ function _software_record(package::Module)
         "project_files" => Dict{String,Any}(),
     )
     project_files = _environment_file_records(path)
+    dependency = get(Pkg.dependencies(), Base.PkgId(package).uuid, nothing)
+    source_record = if !isnothing(dependency) && dependency.is_tracking_registry &&
+                       !isnothing(dependency.tree_hash)
+        realpath(dependency.source) == realpath(path) || error(
+            "Resolved package source differs from the loaded $(nameof(package)) source",
+        )
+        _registry_tree_record(path, dependency.tree_hash)
+    else
+        _working_tree_record(path)
+    end
     record = merge(
         Dict(
             "version" => string(pkgversion(package)),
             "project_files" => project_files,
         ),
-        _working_tree_record(path),
+        source_record,
     )
     if !project_files["Project.toml"]["present"]
         record["reproducible"] = false
         record["reason"] = "package Project.toml is unavailable"
     end
     return record
+end
+
+function _registry_tree_record(path::AbstractString, expected_hash::AbstractString)
+    occursin(r"^[0-9a-f]{40}$", expected_hash) || throw(ArgumentError(
+        "Registered source must have a lowercase Git tree hash",
+    ))
+    actual_hash = bytes2hex(Pkg.GitTools.tree_hash(path))
+    matches = actual_hash == expected_hash
+    return Dict(
+        "revision" => String(expected_hash),
+        "revision_kind" => "git-tree-sha1",
+        "observed_tree_hash" => actual_hash,
+        "state" => matches ? "clean" : "dirty",
+        "reproducible" => matches,
+        "reason" => matches ? "installed source matches its registered Git tree" :
+                    "installed source differs from its registered Git tree",
+        "working_tree_sha256" => _toml_sha256((
+            expected_tree_hash=String(expected_hash),
+            observed_tree_hash=actual_hash,
+        )),
+    )
 end
 
 function _software_records()
@@ -1206,7 +1238,7 @@ function run_coffee_workflow(
     artifacts, output_path = _persist_outputs(outputs, record_path)
     reproducible = isempty(problems)
     reproducibility_reason = reproducible ?
-        "all package checkouts are exact clean revisions and retained outputs were persisted" :
+        "all package sources match clean Git revisions or registered trees and retained outputs were persisted" :
         join(problems, "; ")
     record = _run_record(
         workflow,

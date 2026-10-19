@@ -45,8 +45,8 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v2
-      - name: Provision pinned development dependencies
-        run: julia --project=. dev/setup.jl --clone-missing --core-only
+      - name: Instantiate registered dependencies
+        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
       - uses: julia-actions/julia-buildpkg@v1
       - name: Snapshot immutable package fixtures
         run: julia --project=test test/fixture_integrity.jl snapshot "${{ runner.temp }}/amapsim-fixture-snapshot.toml"

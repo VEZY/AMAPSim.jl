@@ -1,0 +1,73 @@
+{
+  "differences": [],
+  "passed": true,
+  "scientific_fields": [
+    "canonical_seed",
+    "developmental_horizons",
+    "ensemble_seeds",
+    "ensemble_passed",
+    "parameter_sha256",
+    "provenance_sha256",
+    "effective_lateral_productions",
+    "leaf_reference_mesh",
+    "plantgeom_coffee_opf",
+    "final_architecture",
+    "final_geometry",
+    "plantgeom_comparison",
+    "continuation_audit"
+  ],
+  "svg_sha256": {
+    "coffee-comparison-front.svg": {
+      "baseline": "c5952a4cb556736402beef4bcc110ccd83dce6d866560541f12e9aee943f6383",
+      "generated": "c5952a4cb556736402beef4bcc110ccd83dce6d866560541f12e9aee943f6383"
+    },
+    "coffee-comparison-perspective.svg": {
+      "baseline": "0e572cbe5329d462d691cc65fe58b83904258a2c1f62efe66e6a3f46e07f0284",
+      "generated": "0e572cbe5329d462d691cc65fe58b83904258a2c1f62efe66e6a3f46e07f0284"
+    },
+    "coffee-comparison-side.svg": {
+      "baseline": "5c3d75e6db0bb7a260cc3032044dfa0d7309b3d8a60b164c4346180ea0eb0e69",
+      "generated": "5c3d75e6db0bb7a260cc3032044dfa0d7309b3d8a60b164c4346180ea0eb0e69"
+    },
+    "coffee-comparison-top.svg": {
+      "baseline": "f4b5d7ceaf91f48f8158779f27f6c728bc4f185e13f0d39ad889181ba5dca827",
+      "generated": "f4b5d7ceaf91f48f8158779f27f6c728bc4f185e13f0d39ad889181ba5dca827"
+    },
+    "coffee-final-front.svg": {
+      "baseline": "a73234608e2499ef6df52486f8418e034d4168979751bd0c1fb3bed4d95f4323",
+      "generated": "a73234608e2499ef6df52486f8418e034d4168979751bd0c1fb3bed4d95f4323"
+    },
+    "coffee-final-perspective.svg": {
+      "baseline": "e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c",
+      "generated": "e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c"
+    },
+    "coffee-final-side.svg": {
+      "baseline": "da5851a1b67658721522b0b8757b7fab0fbe800dca25db327a77d193f4c0d327",
+      "generated": "da5851a1b67658721522b0b8757b7fab0fbe800dca25db327a77d193f4c0d327"
+    },
+    "coffee-final-top.svg": {
+      "baseline": "5846cfdb32e17ca321d02619f1e2d23ce9d3a04b36b1db1bed9b645f1197a678",
+      "generated": "5846cfdb32e17ca321d02619f1e2d23ce9d3a04b36b1db1bed9b645f1197a678"
+    },
+    "coffee-horizon-1.svg": {
+      "baseline": "9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8",
+      "generated": "9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8"
+    },
+    "coffee-horizon-2.svg": {
+      "baseline": "fd7835b55ffa175c0d68fcdc7645b1e3b0562a2f30a211ece87f0050c85e590a",
+      "generated": "fd7835b55ffa175c0d68fcdc7645b1e3b0562a2f30a211ece87f0050c85e590a"
+    },
+    "coffee-horizon-3.svg": {
+      "baseline": "e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c",
+      "generated": "e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c"
+    },
+    "coffee-plantgeom-reference-front.svg": {
+      "baseline": "3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4",
+      "generated": "3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4"
+    },
+    "coffee-plantgeom-reference-perspective.svg": {
+      "baseline": "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969",
+      "generated": "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969"
+    }
+  }
+}

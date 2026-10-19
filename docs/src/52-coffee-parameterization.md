@@ -138,7 +138,7 @@ earlier and complete more growth units before the requested horizon—not becaus
 their growth units or internodes are stretched. In the canonical realization,
 basal primaries have six growth units and 18 metamers, while the youngest
 primary tier has been initiated but has not yet emitted a metamer. Against the
-thesis equation, the per-axis metamer profile has an RMSE of about `0.64`
+thesis equation, the per-axis metamer profile has an RMSE of about `0.63`
 metamer.
 
 The values `160` for PA1 test capacity and primary-production end, and `64`

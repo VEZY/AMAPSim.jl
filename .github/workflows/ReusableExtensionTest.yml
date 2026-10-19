@@ -32,10 +32,8 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v2
-      - name: Provision pinned development dependencies
-        run: julia --project=. dev/setup.jl --clone-missing --core-only
       - name: Instantiate extension test environment
-        run: julia --project=test/extensions -e 'using Pkg; Pkg.instantiate()'
+        run: julia --project=test/extensions -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Record resolved extension environment
         run: julia --project=test/extensions dev/record_environment.jl "${{ runner.temp }}/amapsim-extension-environment.txt"
       - name: Run headless extension tests

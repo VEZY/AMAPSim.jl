@@ -338,18 +338,12 @@ function _png_dimensions(path::AbstractString)
     return (width=width, height=height)
 end
 
-function _developed_package_root(package_root::AbstractString, package_name::String)
-    manifest = TOML.parsefile(joinpath(package_root, "Manifest.toml"))
-    entries = get(get(manifest, "deps", Dict{String,Any}()), package_name, nothing)
-    entries isa Vector && length(entries) == 1 || error(
-        "Root Manifest.toml must contain exactly one $package_name entry",
+function _installed_package_root(package_name::String)
+    source_path = Base.find_package(package_name)
+    isnothing(source_path) && error(
+        "The active environment must resolve $package_name to validate its assets",
     )
-    source_path = get(only(entries), "path", nothing)
-    source_path isa AbstractString && !isempty(source_path) || error(
-        "Root Manifest.toml must resolve $package_name through a developed path",
-    )
-    isabspath(source_path) && return normpath(source_path)
-    return normpath(joinpath(package_root, source_path))
+    return dirname(dirname(source_path))
 end
 
 function _check_coffee_asset_provenance(
@@ -457,12 +451,12 @@ function _check_coffee_asset_provenance(
     plantgeom_relative_path == "test/files/coffee.opf" || error(
         "Coffee generation record has an unexpected PlantGeom OPF path",
     )
-    plantgeom_root = _developed_package_root(package_root, "PlantGeom")
+    plantgeom_root = _installed_package_root("PlantGeom")
     plantgeom_opf = joinpath(plantgeom_root, plantgeom_relative_path)
     isfile(plantgeom_opf) || error("Pinned PlantGeom coffee OPF is missing: $plantgeom_opf")
     live_plantgeom_hash = _documentation_asset_sha256(plantgeom_opf)
     get(plantgeom_record, "sha256", nothing) == live_plantgeom_hash || error(
-        "Coffee generation record PlantGeom OPF hash does not match the developed source",
+        "Coffee generation record PlantGeom OPF hash does not match the installed source",
     )
     occursin(live_plantgeom_hash, release_source) || error(
         "Release checklist does not record the live PlantGeom coffee OPF hash",
@@ -575,14 +569,25 @@ function _check_coffee_asset_provenance(
         get(row, "reproducible", nothing) === false || error(
             "$png_path must explicitly reject byte-reproducibility",
         )
-        get(row, "rasterization_platform", nothing) == "macOS 26.5.2" || error(
+        # The two unchanged PlantGeom previews retain their original provenance.
+        refreshed = basename(png_path) in (
+            "coffee-comparison-front.png",
+            "coffee-comparison-perspective.png",
+            "coffee-final-perspective.png",
+        )
+        platform = refreshed ? "macOS 26.6.2" : "macOS 26.5.2"
+        review_directory = refreshed ?
+            "/private/tmp/pse015-migration/amapsim-coffee-png-review" :
+            "/private/tmp/amapsim-coffee-pa1-4-png-review"
+        source_directory = refreshed ?
+            "/private/tmp/pse015-migration/amap-coffee-generated-35581762091/" *
+            "amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1/generated" :
+            "/private/tmp/amapsim-coffee-pa1-4-direct-assets"
+        get(row, "rasterization_platform", nothing) == platform || error(
             "$png_path must record the reviewed macOS rasterization platform",
         )
-        expected_command =
-            "/usr/bin/qlmanage -t -s 1600 -o " *
-            "/private/tmp/amapsim-coffee-pa1-4-png-review " *
-            "/private/tmp/amapsim-coffee-pa1-4-direct-assets/" *
-            basename(source_path)
+        expected_command = "/usr/bin/qlmanage -t -s 1600 -o " *
+            review_directory * " " * source_directory * "/" * basename(source_path)
         get(row, "rasterization_command", nothing) == expected_command || error(
             "$png_path must record the exact Quick Look invocation",
         )

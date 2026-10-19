@@ -2,11 +2,11 @@
 
 AMAPSim includes an optional command-line application for one-plant generation.
 ArgParse belongs only to `app/Project.toml`; it is not a core AMAPSim
-dependency. From a repository checkout, provision the pinned development graph
+dependency. From the repository root, install the application environment
 and inspect the help:
 
 ```sh
-julia --project=. dev/setup.jl --core-only --app
+julia --project=app -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
 julia --project=app app/amapsim.jl --help
 ```
 

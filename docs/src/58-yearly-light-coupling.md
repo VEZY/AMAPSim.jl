@@ -194,9 +194,10 @@ coupling.
 ## Reproduce the reviewed assets
 
 The complete environment and driver are under `examples/yearly_light`. They
-use sibling development checkouts of AMAPSim, ArchimedLight,
-MultiScaleTreeGraph, and PlantGeom. Start a Kaimon Julia session with that
-directory as its project, then run:
+use the local AMAPSim checkout and registered dependencies. The reviewed
+assets above retain their original provenance; a new run records the versions
+actually resolved. Start a Kaimon Julia session with that directory as its
+project, then run:
 
 ```julia
 include("run.jl")

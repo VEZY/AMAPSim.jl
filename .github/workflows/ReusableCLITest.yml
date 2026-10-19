@@ -32,8 +32,8 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v2
-      - name: Provision pinned application dependencies
-        run: julia --project=. dev/setup.jl --clone-missing --core-only --app
+      - name: Instantiate registered dependencies
+        run: julia --project=app -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Record resolved application environment
         run: julia --project=app dev/record_environment.jl "${{ runner.temp }}/amapsim-cli-environment.txt"
       - name: Test command-line application

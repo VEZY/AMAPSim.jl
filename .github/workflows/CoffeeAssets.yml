@@ -1,0 +1,72 @@
+name: Coffee environment and asset evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Resolve a candidate Manifest, or validate assets from a clean committed environment
+        type: choice
+        options: [resolve-coffee, coffee-assets]
+        required: true
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  coffee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      JULIA_NUM_THREADS: "2"
+      RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare evidence directory and validate mode
+        env:
+          COFFEE_MODE: ${{ inputs.mode }}
+        run: |
+          case "$COFFEE_MODE" in
+            resolve-coffee|coffee-assets) ;;
+            *) exit 1 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/amapsim-coffee"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.12.1"
+      - uses: julia-actions/cache@v2
+      - name: Remove stale Manifest only in the resolver job
+        if: ${{ inputs.mode == 'resolve-coffee' }}
+        run: rm examples/coffee/Manifest.toml
+      - name: Resolve and record the registered coffee environment
+        timeout-minutes: 20
+        run: julia --project=examples/coffee dev/coffee_ci.jl resolve "$RUNNER_TEMP/amapsim-coffee"
+      - name: Generate complete coffee scenario from the clean candidate
+        if: ${{ inputs.mode == 'coffee-assets' }}
+        timeout-minutes: 40
+        run: julia --project=examples/coffee dev/coffee_ci.jl generate "$RUNNER_TEMP/amapsim-coffee"
+      - name: Compare scientific records and all thirteen SVGs
+        if: ${{ inputs.mode == 'coffee-assets' }}
+        run: >-
+          python3 dev/compare_coffee_assets.py
+          docs/src/coffee-assets
+          "$RUNNER_TEMP/amapsim-coffee/generated"
+          "$RUNNER_TEMP/amapsim-coffee/comparison.json"
+      - name: Verify generation did not change sources or fixtures
+        if: ${{ always() && inputs.mode == 'coffee-assets' }}
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Preserve resolver or generation evidence
+        if: ${{ always() }}
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: amapsim-${{ inputs.mode }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/amapsim-coffee
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,73 @@
+{
+  "authenticated_cases": [
+    {
+      "authenticated_index": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_cycles_two_active_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "8f401f1324d2650c228a2a351673ba40569ce02c9f58bd1edb8401c283d8c786",
+      "case_name": "projection_cycles_two_active_stage3_seed1",
+      "provenance": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_cycles_two_active_stage3_seed1/provenance.json",
+      "provenance_sha256": "db5d6f3f4a179881fd5adeec9a171a7bd3eb38912baa89fa215484f3f9fe6e51"
+    },
+    {
+      "authenticated_index": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_zones_empty_preformed_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "547f01a4d1ae8c8123b7363025eff823e4b5ac4eb80724d27dfd08064c17f376",
+      "case_name": "projection_zones_empty_preformed_stage3_seed1",
+      "provenance": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_zones_empty_preformed_stage3_seed1/provenance.json",
+      "provenance_sha256": "3c235b02efc3232c32bcac07e7beba42987c5ec5bf5ba3a82dee2d5c527ccc94"
+    },
+    {
+      "authenticated_index": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_excluded_empty_one_gu_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "cc3a338e904d5edd4d4ac063de87212f101a5f37229740327fd98c4dfcbdcc44",
+      "case_name": "projection_excluded_empty_one_gu_stage3_seed1",
+      "provenance": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_excluded_empty_one_gu_stage3_seed1/provenance.json",
+      "provenance_sha256": "cdfdd5565db65029d2abf23851aab118605ac1d3d6cdca3b3e06379e3fcb26b1"
+    },
+    {
+      "authenticated_index": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_excluded_empty_two_gu_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "05530161d2b2113fed408033d2297b50a089ea799e598ea04f301dae9012278d",
+      "case_name": "projection_excluded_empty_two_gu_stage3_seed1",
+      "provenance": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_excluded_empty_two_gu_stage3_seed1/provenance.json",
+      "provenance_sha256": "d5d2ede7510b9478953c8fb9be61656ad59b9366fc33666351db23d09ea26e3b"
+    },
+    {
+      "authenticated_index": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_excluded_nature_two_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "ac9670a9fd6255af1682e0e1278186e3b039e09ff1d70486db47fc410f67a3a5",
+      "case_name": "projection_excluded_nature_two_stage3_seed1",
+      "provenance": "archive/validation/par3-projection-2026-10-19/audit/authenticated/projection_excluded_nature_two_stage3_seed1/provenance.json",
+      "provenance_sha256": "723f411d6e802fc7dea876a09708d018f1dbd0792c0ccdb7354d10c91f321755"
+    }
+  ],
+  "captured_files_verified_before_and_after": 150,
+  "observations_sha256": "3f51f950f66ec1b1e958c909e8e49658f2ad87efc1b832608b0de223200e9b5d",
+  "protected_input_files_verified_before_and_after": 45,
+  "protocol_freeze_commit": "503fd0d",
+  "protocol_sha256": "8ffce42ecbd219386aabbce9c8c46c313c622914b1189bfcec301f3bcadfe4f6",
+  "raw_logs_outputs_source_inputs_unchanged": true,
+  "reproduce_argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/audit_projection_controls.py",
+    "--protocol",
+    "reference/legacy/par3-contract-amendment5.toml",
+    "--capture-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-projection-2026-10-19/legacy",
+    "--input-root",
+    "/private/tmp/amapsim-par3-projection-2026-10-19/staged-parent/AMAPSTUDIO-source",
+    "--audit-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-projection-2026-10-19/audit",
+    "--evidence-dir",
+    "dev/evidence/par3-projection-2026-10-19"
+  ],
+  "schema_version": 1,
+  "simulators_launched_by_auditor": false,
+  "source_bundles_immutable": true,
+  "status": "authenticated",
+  "tool_sha256": {
+    "dev/evidence/par3-2026-10-19/global-u-mask-audit.py": "213588207d96a340b68f4b16fa84e31591c26a732cec81730b41d17e9d264324",
+    "dev/evidence/par3-projection-2026-10-19/audit_projection_controls.py": "5638ac8c7d7d76b60d11d8b42e45f09b1160cbb7953e35da791e9a26a5d31f77",
+    "reference/legacy/docker/audit_ensemble_provenance.py": "e49f15ef1478bfaab8cecd418e6995e1a02bf8edaf3470772e38080ff7a8d401",
+    "reference/legacy/docker/audit_promotion.py": "523051a85cde302fc86270ae02635866b64ecc5fbc52b424a9fc8607f05fc783",
+    "reference/legacy/docker/canonicalize_mtg.py": "8806d0bacc298892799b3c95fb18aefcf6cd5717695b4be04b4975fcef70d978",
+    "reference/legacy/docker/run_case.py": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+    "reference/legacy/docker/run_case.sh": "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2",
+    "reference/legacy/docker/summarize_mtg.py": "69ff549ecb248a16ab371ffedc6dab46e57169a0403596ef92fed5e69551e1e3"
+  }
+}

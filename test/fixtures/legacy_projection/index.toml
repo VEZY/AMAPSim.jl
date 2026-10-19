@@ -1,0 +1,171 @@
+# Independent archived-C++ observations. No Julia output is used.
+schema_version = 1
+kind = "archived_cpp_legacy_projection"
+input_origin = "authored_synthetic"
+expected_origin = "independent_archived_cpp_capture"
+count_basis = "raw_exported_rows_zero_means_absent_rows"
+
+[protocol]
+path = "reference/legacy/par3-contract-amendment5.toml"
+sha256 = "8ffce42ecbd219386aabbce9c8c46c313c622914b1189bfcec301f3bcadfe4f6"
+freeze_commit = "503fd0d"
+
+[observations]
+path = "dev/evidence/par3-projection-2026-10-19/projection-controls-observations.json"
+sha256 = "3f51f950f66ec1b1e958c909e8e49658f2ad87efc1b832608b0de223200e9b5d"
+
+[provenance]
+path = "dev/evidence/par3-projection-2026-10-19/projection-controls-provenance.json"
+sha256 = "7d1f098c8b0e3c1634779a082962abbfa72cfc9768510f28a8c12dcc54019543"
+
+[engine]
+name = "archived-linux-amd64-gaspp"
+source_revision = "unknown"
+reference_binary_sha256 = "8d768744edbd4677f96d27c723e34d4b104be81fb001797fa49bb0fe3c4c6603"
+reference_image_id = "sha256:cae1ecaf847ab713472dc02d00414163ccec8a31b469465793f3748818d072cc"
+reference_runtime_sha256 = "275e5051dcd47d33b35b1dd4f26d8dca5d10ccb9d3fe9a71996ba95c6200d24d"
+producer_sha256 = "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758"
+wrapper_sha256 = "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2"
+
+[[cases]]
+case_name = "projection_cycles_two_active_stage3_seed1"
+fpa = "reference/legacy/cases/authored/compressed-level-projection/cycles_two_active.fpa"
+fpa_sha256 = "2bf1921c39bc889310cd157deb1a69e745c624d837f63da04d9164636a26a9c2"
+stage = 3
+seed = 1
+gate_status = "qualified"
+gate_checks = { own_C_primary1_child2 = true, raw_counts_match_frozen_prediction = true, unique_child_at_primary_E1_with_own_E2 = true, unique_primary_with_own_E1 = true }
+global_counts = { P = 1, B = 2, U = 0, C = 3, Z = 0, E = 3 }
+declared_classes = [{ scale = 0, symbol = "$" }, { scale = 1, symbol = "P" }, { scale = 2, symbol = "B" }, { scale = 3, symbol = "C" }, { scale = 4, symbol = "E" }]
+
+[[cases.branch_orders]]
+branching_order = 0
+counts = { B = 1, U = 0, C = 1, Z = 0, E = 1 }
+
+[[cases.branch_orders]]
+branching_order = 1
+counts = { B = 1, U = 0, C = 2, Z = 0, E = 2 }
+
+[[cases.captures]]
+repeat = 1
+raw_mtg_sha256 = "7d66b153cd752b08b7ce84e324706dc2a69a8cd1050db652be28281c72216b63"
+canonical_mtg_sha256 = "869a73ccdedaf1d2255949713a1f89811f946dc36d664f2c35e37f8ad240b3c4"
+manifest_sha256 = "ab10874c5d4bf05f2af5c39d07cfe7f51ad38d92e98ed6d8f9463fffd1d94f87"
+
+[[cases.captures]]
+repeat = 2
+raw_mtg_sha256 = "db601952ab4492387d697f1855453129367d7ac8e3a83b727ba007a351fd254d"
+canonical_mtg_sha256 = "869a73ccdedaf1d2255949713a1f89811f946dc36d664f2c35e37f8ad240b3c4"
+manifest_sha256 = "883e21064b8b69cc6018c25ff4f56a4e3cb031fbf6312c98cb85229da4ffcbc6"
+
+[[cases]]
+case_name = "projection_zones_empty_preformed_stage3_seed1"
+fpa = "reference/legacy/cases/authored/compressed-level-projection/zones_empty_preformed.fpa"
+fpa_sha256 = "08633b387ab8fca36c5a071081a8e477750185c811c8591c179227a1b5a7ad03"
+stage = 3
+seed = 1
+gate_status = "qualified"
+gate_checks = { own_Z_primary1_child1 = true, raw_counts_match_frozen_prediction = true, unique_child_at_primary_E1_with_own_E2 = true, unique_primary_with_own_E1 = true }
+global_counts = { P = 1, B = 2, U = 0, C = 0, Z = 2, E = 3 }
+declared_classes = [{ scale = 0, symbol = "$" }, { scale = 1, symbol = "P" }, { scale = 2, symbol = "B" }, { scale = 3, symbol = "Z" }, { scale = 4, symbol = "E" }]
+
+[[cases.branch_orders]]
+branching_order = 0
+counts = { B = 1, U = 0, C = 0, Z = 1, E = 1 }
+
+[[cases.branch_orders]]
+branching_order = 1
+counts = { B = 1, U = 0, C = 0, Z = 1, E = 2 }
+
+[[cases.captures]]
+repeat = 1
+raw_mtg_sha256 = "94fb376d53d9f0f291cb4c997d0804aad7c3fd5477d7cb89ea1fe63a8ec7c80c"
+canonical_mtg_sha256 = "34ebc952975f25387bddf2bbccf748fb5b91396f64870e1272afb3e0c5f34f4c"
+manifest_sha256 = "4b64d9c3f6febc614c17f488c0844ceb9f6373625bfafc9e6742de2856603f9f"
+
+[[cases.captures]]
+repeat = 2
+raw_mtg_sha256 = "ffaf87543cd8ffe6f268a63717c97132ab8be41294ded5e6063682aed981e85a"
+canonical_mtg_sha256 = "34ebc952975f25387bddf2bbccf748fb5b91396f64870e1272afb3e0c5f34f4c"
+manifest_sha256 = "11d53d109edf4220c1127242d7d6668034a04d62e05f8354ce65eab171c87aa3"
+
+[[cases]]
+case_name = "projection_excluded_empty_one_gu_stage3_seed1"
+fpa = "reference/legacy/cases/authored/compressed-level-projection/excluded_empty_one_gu.fpa"
+fpa_sha256 = "f7ae901ee87cd503a68802041d1ee2b39d4644b56721a27adca335d0bc5952f7"
+stage = 3
+seed = 1
+gate_status = "qualified"
+gate_checks = { no_exported_child_B_or_E = true, raw_counts_match_frozen_prediction = true, unique_primary_with_own_E1 = true }
+global_counts = { P = 1, B = 1, U = 0, C = 0, Z = 0, E = 1 }
+declared_classes = [{ scale = 0, symbol = "$" }, { scale = 1, symbol = "P" }, { scale = 2, symbol = "B" }, { scale = 3, symbol = "E" }]
+
+[[cases.branch_orders]]
+branching_order = 0
+counts = { B = 1, U = 0, C = 0, Z = 0, E = 1 }
+
+[[cases.captures]]
+repeat = 1
+raw_mtg_sha256 = "4fdf55ca61e1e12c886e71abff4e06c6650be52b7ac8794e8d94cb725189a9dd"
+canonical_mtg_sha256 = "74c52aafd2a967e856b945cfc3f593ff15694a600f9743c74df0a3901f3a20bc"
+manifest_sha256 = "5cf27f39bee846e96b500aeac031ab57f3d78200eebfb0b072c04ffb385d66b5"
+
+[[cases.captures]]
+repeat = 2
+raw_mtg_sha256 = "d67f0b4e8f76b4835f41cdb7ddb0a44b3bbc6ca26720a9258b7fb48a8b052e61"
+canonical_mtg_sha256 = "74c52aafd2a967e856b945cfc3f593ff15694a600f9743c74df0a3901f3a20bc"
+manifest_sha256 = "3c4dcdb2e90b4f92e3ddf2d33ce2b0cf6dafc27c92d6b7dca8745f426e252b52"
+
+[[cases]]
+case_name = "projection_excluded_empty_two_gu_stage3_seed1"
+fpa = "reference/legacy/cases/authored/compressed-level-projection/excluded_empty_two_gu.fpa"
+fpa_sha256 = "1c70d120953e1c0ddb00bab33ffb781bb46e4c22f9990ee405c616b079ea259e"
+stage = 3
+seed = 1
+gate_status = "qualified"
+gate_checks = { no_exported_child_B_or_E = true, raw_counts_match_frozen_prediction = true, unique_primary_with_own_E1 = true }
+global_counts = { P = 1, B = 1, U = 1, C = 0, Z = 0, E = 1 }
+declared_classes = [{ scale = 0, symbol = "$" }, { scale = 1, symbol = "P" }, { scale = 2, symbol = "B" }, { scale = 3, symbol = "U" }, { scale = 4, symbol = "E" }]
+
+[[cases.branch_orders]]
+branching_order = 0
+counts = { B = 1, U = 1, C = 0, Z = 0, E = 1 }
+
+[[cases.captures]]
+repeat = 1
+raw_mtg_sha256 = "860017a8712f0c0f6c822fa0a93a8deaf51c41f1985945f351462ea6b928acea"
+canonical_mtg_sha256 = "3ec26870ef1fd9f934567762c15c291aea8178f963800c49ec9d86b20f1470b5"
+manifest_sha256 = "a5bf15749c258b229126de7537c4f13878f0057e646eae42e2c15febb0e7ddac"
+
+[[cases.captures]]
+repeat = 2
+raw_mtg_sha256 = "723c355cdc7b8504a8c1250a5e913bdbd50a8aedf7935f6438c447752a183593"
+canonical_mtg_sha256 = "3ec26870ef1fd9f934567762c15c291aea8178f963800c49ec9d86b20f1470b5"
+manifest_sha256 = "15dfc6fe3e3862178fd36fc6be8b92159b1ecaf124fa99cc602d3654748f9202"
+
+[[cases]]
+case_name = "projection_excluded_nature_two_stage3_seed1"
+fpa = "reference/legacy/cases/authored/compressed-level-projection/excluded_nature_two.fpa"
+fpa_sha256 = "30962bcbad14d85282f4ef770f018e58a4593ac788be208385b2041fe34af1ba"
+stage = 3
+seed = 1
+gate_status = "qualified"
+gate_checks = { OPF_primary_own_geometry1_child_own_geometry2 = true, no_exported_child_B_or_E = true, raw_counts_match_frozen_prediction = true, unique_primary_with_own_E1 = true }
+global_counts = { P = 1, B = 1, U = 1, C = 0, Z = 0, E = 1 }
+declared_classes = [{ scale = 0, symbol = "$" }, { scale = 1, symbol = "P" }, { scale = 2, symbol = "B" }, { scale = 3, symbol = "U" }, { scale = 4, symbol = "E" }]
+
+[[cases.branch_orders]]
+branching_order = 0
+counts = { B = 1, U = 1, C = 0, Z = 0, E = 1 }
+
+[[cases.captures]]
+repeat = 1
+raw_mtg_sha256 = "bc2d2f8b6465e600e6170ad9d92f627ac6d1469315af0c8aefcaf0eed58c3de9"
+canonical_mtg_sha256 = "48c06ee1de5c87f456a8834d8b53d1d5f9e68870c8016d1ba438fde6b834cc55"
+manifest_sha256 = "0d0ef361066e453460a2b8dc619199e7c12844c5d7ff16da9118a34d6c9708f0"
+
+[[cases.captures]]
+repeat = 2
+raw_mtg_sha256 = "9f256d4b368550101edea9082e83c788f6e7a3a4bd5f828f1fdbe3f1728d9b72"
+canonical_mtg_sha256 = "48c06ee1de5c87f456a8834d8b53d1d5f9e68870c8016d1ba438fde6b834cc55"
+manifest_sha256 = "6a293b7f87597ff73a2dfd098ad7cc6c845f56c14fd9c40580c2c0d365af97fa"

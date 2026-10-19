@@ -1,0 +1,1235 @@
+{
+  "capture_count": 10,
+  "cases": [
+    {
+      "case_name": "projection_cycles_two_active_stage3_seed1",
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [
+              {
+                "code": "^/C1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "C"
+              }
+            ],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          },
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [
+              1,
+              1
+            ],
+            "bearer_preceding_E_ordinal": 1,
+            "branching_order": 1,
+            "own_C_rows": [
+              {
+                "code": "^/C1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "C"
+              },
+              {
+                "code": "^<C2",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "C"
+              }
+            ],
+            "own_E_count": 2,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "1e-05",
+                  "YY": "0",
+                  "ZZ": "0.2"
+                },
+                "symbol": "E"
+              },
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "2e-05",
+                  "YY": "0",
+                  "ZZ": "0.3"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [],
+            "parent_axis_path": [],
+            "raw_DEATH": "1",
+            "source_code": "+B2"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "C"
+          },
+          {
+            "scale": 4,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 2,
+          "C": 3,
+          "E": 3,
+          "P": 1
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/C1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "C"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "+B2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/C1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "C"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.2"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "^<C2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "C"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "2e-05",
+              "YY": "0",
+              "ZZ": "0.3"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "GU_observation": "not_exported_no_GU_inference",
+            "axis_ordinal": 1,
+            "branching_order": 0,
+            "own_GU_records": [],
+            "own_geometry_element_count": 1,
+            "own_geometry_indexes": [
+              "0"
+            ],
+            "parent_axis_ordinal": null,
+            "raw_class": "Synthetic lateral production"
+          },
+          {
+            "GU_observation": "direct_records",
+            "axis_ordinal": 2,
+            "branching_order": 1,
+            "own_GU_records": [
+              {
+                "phyAge": "2",
+                "raw_class": "GU ",
+                "raw_tag": "decomp"
+              }
+            ],
+            "own_geometry_element_count": 2,
+            "own_geometry_indexes": [
+              "0",
+              "0"
+            ],
+            "parent_axis_ordinal": 1,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "scope": "Own OPF scale7 objects containing geometry are counted literally; scale3 records are literal and never inferred when omitted."
+      },
+      "permitted_repeat_difference": "documented MTG line1 timestamp only",
+      "qualification": {
+        "checks": {
+          "own_C_primary1_child2": true,
+          "raw_counts_match_frozen_prediction": true,
+          "unique_child_at_primary_E1_with_own_E2": true,
+          "unique_primary_with_own_E1": true
+        },
+        "gate": "Unique primary order0 ownE1, child order1 at primaryE1 ownE2; C rows primary1/child2; no U/Z declared. Child cycle split must be directly present in rawC rows, no missing-row inference.",
+        "status": "qualified"
+      },
+      "repeat_raw_non_mtg_outputs_identical": true,
+      "runs": [
+        {
+          "canonical_mtg_sha256": "869a73ccdedaf1d2255949713a1f89811f946dc36d664f2c35e37f8ad240b3c4",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_cycles_two_active_stage3_seed1/run-1/manifest.json",
+          "manifest_sha256": "ab10874c5d4bf05f2af5c39d07cfe7f51ad38d92e98ed6d8f9463fffd1d94f87",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "7d66b153cd752b08b7ce84e324706dc2a69a8cd1050db652be28281c72216b63",
+          "raw_opf_sha256": "83efc4f6ccc1159c74fdc4e77106af3b499540240da8eea574fc2f2cca62f52b",
+          "repeat": 1,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_cycles_two_active_stage3_seed1/run-1/summary.json",
+          "summary_sha256": "b3ace966dd5c26ec34755a1db07d9be6411c7fcc37d7202df5cbdd8fc2442e01"
+        },
+        {
+          "canonical_mtg_sha256": "869a73ccdedaf1d2255949713a1f89811f946dc36d664f2c35e37f8ad240b3c4",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_cycles_two_active_stage3_seed1/run-2/manifest.json",
+          "manifest_sha256": "883e21064b8b69cc6018c25ff4f56a4e3cb031fbf6312c98cb85229da4ffcbc6",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "db601952ab4492387d697f1855453129367d7ac8e3a83b727ba007a351fd254d",
+          "raw_opf_sha256": "83efc4f6ccc1159c74fdc4e77106af3b499540240da8eea574fc2f2cca62f52b",
+          "repeat": 2,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_cycles_two_active_stage3_seed1/run-2/summary.json",
+          "summary_sha256": "611af74b6e24b5cabc40e32b6d737c0a7e53b520122cd76ecd819d451185e7c8"
+        }
+      ],
+      "wrapper_exit_status": 1
+    },
+    {
+      "case_name": "projection_zones_empty_preformed_stage3_seed1",
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [
+              {
+                "code": "^/Z1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "Z"
+              }
+            ],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          },
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [
+              1,
+              1
+            ],
+            "bearer_preceding_E_ordinal": 1,
+            "branching_order": 1,
+            "own_C_rows": [],
+            "own_E_count": 2,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "1e-05",
+                  "YY": "0",
+                  "ZZ": "0.2"
+                },
+                "symbol": "E"
+              },
+              {
+                "code": "^<E2",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "2e-05",
+                  "YY": "0",
+                  "ZZ": "0.3"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [
+              {
+                "code": "^<Z2",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "Z"
+              }
+            ],
+            "parent_axis_path": [],
+            "raw_DEATH": "1",
+            "source_code": "+B2"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "Z"
+          },
+          {
+            "scale": 4,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 2,
+          "E": 3,
+          "P": 1,
+          "Z": 2
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/Z1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "Z"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "+B2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^<Z2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "Z"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.2"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "^<E2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "2e-05",
+              "YY": "0",
+              "ZZ": "0.3"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "GU_observation": "not_exported_no_GU_inference",
+            "axis_ordinal": 1,
+            "branching_order": 0,
+            "own_GU_records": [],
+            "own_geometry_element_count": 1,
+            "own_geometry_indexes": [
+              "0"
+            ],
+            "parent_axis_ordinal": null,
+            "raw_class": "Synthetic lateral production"
+          },
+          {
+            "GU_observation": "direct_records",
+            "axis_ordinal": 2,
+            "branching_order": 1,
+            "own_GU_records": [
+              {
+                "phyAge": "2",
+                "raw_class": "GU ",
+                "raw_tag": "decomp"
+              }
+            ],
+            "own_geometry_element_count": 2,
+            "own_geometry_indexes": [
+              "0",
+              "1"
+            ],
+            "parent_axis_ordinal": 1,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "scope": "Own OPF scale7 objects containing geometry are counted literally; scale3 records are literal and never inferred when omitted."
+      },
+      "permitted_repeat_difference": "documented MTG line1 timestamp only",
+      "qualification": {
+        "checks": {
+          "own_Z_primary1_child1": true,
+          "raw_counts_match_frozen_prediction": true,
+          "unique_child_at_primary_E1_with_own_E2": true,
+          "unique_primary_with_own_E1": true
+        },
+        "gate": "Unique primary order0 ownE1, child order1 at primaryE1 ownE2. Child first-zone preformation0, neoformation shift2 with n0/p1 and realization1. Raw globalZ present; primary ownZ1, child one emitted Z with twoE; empty preformed Zone is a source-predicted container, never called directly observed if absent from output. No U/C declared.",
+        "status": "qualified"
+      },
+      "repeat_raw_non_mtg_outputs_identical": true,
+      "runs": [
+        {
+          "canonical_mtg_sha256": "34ebc952975f25387bddf2bbccf748fb5b91396f64870e1272afb3e0c5f34f4c",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_zones_empty_preformed_stage3_seed1/run-1/manifest.json",
+          "manifest_sha256": "4b64d9c3f6febc614c17f488c0844ceb9f6373625bfafc9e6742de2856603f9f",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "94fb376d53d9f0f291cb4c997d0804aad7c3fd5477d7cb89ea1fe63a8ec7c80c",
+          "raw_opf_sha256": "ccfe7ccd167b4e91199065fa703baade3fc53b9e5ebc4e8ac147d1b14bc8d219",
+          "repeat": 1,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_zones_empty_preformed_stage3_seed1/run-1/summary.json",
+          "summary_sha256": "55e789305c800b21d4f1556bf2cd76ab49c47c84324f5b1a0adb8380feebf8d5"
+        },
+        {
+          "canonical_mtg_sha256": "34ebc952975f25387bddf2bbccf748fb5b91396f64870e1272afb3e0c5f34f4c",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_zones_empty_preformed_stage3_seed1/run-2/manifest.json",
+          "manifest_sha256": "11d53d109edf4220c1127242d7d6668034a04d62e05f8354ce65eab171c87aa3",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "ffaf87543cd8ffe6f268a63717c97132ab8be41294ded5e6063682aed981e85a",
+          "raw_opf_sha256": "ccfe7ccd167b4e91199065fa703baade3fc53b9e5ebc4e8ac147d1b14bc8d219",
+          "repeat": 2,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_zones_empty_preformed_stage3_seed1/run-2/summary.json",
+          "summary_sha256": "f7d6b8c3b43bcf7be546cbe0e41905c0df87105ab00825860ea8a7abe64a365b"
+        }
+      ],
+      "wrapper_exit_status": 1
+    },
+    {
+      "case_name": "projection_excluded_empty_one_gu_stage3_seed1",
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "E": 1,
+          "P": 1
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "GU_observation": "not_exported_no_GU_inference",
+            "axis_ordinal": 1,
+            "branching_order": 0,
+            "own_GU_records": [],
+            "own_geometry_element_count": 1,
+            "own_geometry_indexes": [
+              "0"
+            ],
+            "parent_axis_ordinal": null,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "scope": "Own OPF scale7 objects containing geometry are counted literally; scale3 records are literal and never inferred when omitted."
+      },
+      "permitted_repeat_difference": "documented MTG line1 timestamp only",
+      "qualification": {
+        "checks": {
+          "no_exported_child_B_or_E": true,
+          "raw_counts_match_frozen_prediction": true,
+          "unique_primary_with_own_E1": true
+        },
+        "gate": "Unique exported primary order0 ownE1 and no child B/E. No U/C/Z declared. Child structural state remains unobserved if absent from OPF. Interpret jointly with matched two-GU case only.",
+        "status": "qualified"
+      },
+      "repeat_raw_non_mtg_outputs_identical": true,
+      "runs": [
+        {
+          "canonical_mtg_sha256": "74c52aafd2a967e856b945cfc3f593ff15694a600f9743c74df0a3901f3a20bc",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_excluded_empty_one_gu_stage3_seed1/run-1/manifest.json",
+          "manifest_sha256": "5cf27f39bee846e96b500aeac031ab57f3d78200eebfb0b072c04ffb385d66b5",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "4fdf55ca61e1e12c886e71abff4e06c6650be52b7ac8794e8d94cb725189a9dd",
+          "raw_opf_sha256": "47a55338d53b254d2414a12ae8ab0eac31053800f8181b396b6cb9eaf36b3a3c",
+          "repeat": 1,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_excluded_empty_one_gu_stage3_seed1/run-1/summary.json",
+          "summary_sha256": "8af1852a0ef4bb0c7ac5fb6826ba9dd3f2948c465c980fe2b7e67c2a22a56102"
+        },
+        {
+          "canonical_mtg_sha256": "74c52aafd2a967e856b945cfc3f593ff15694a600f9743c74df0a3901f3a20bc",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_excluded_empty_one_gu_stage3_seed1/run-2/manifest.json",
+          "manifest_sha256": "3c4dcdb2e90b4f92e3ddf2d33ce2b0cf6dafc27c92d6b7dca8745f426e252b52",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "d67f0b4e8f76b4835f41cdb7ddb0a44b3bbc6ca26720a9258b7fb48a8b052e61",
+          "raw_opf_sha256": "47a55338d53b254d2414a12ae8ab0eac31053800f8181b396b6cb9eaf36b3a3c",
+          "repeat": 2,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_excluded_empty_one_gu_stage3_seed1/run-2/summary.json",
+          "summary_sha256": "af519a3615dae42d14db88e9b411db268b1c25029dd7cb06257f4afa433316d5"
+        }
+      ],
+      "wrapper_exit_status": 1
+    },
+    {
+      "case_name": "projection_excluded_empty_two_gu_stage3_seed1",
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "exported_rows",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 1,
+            "own_U_rows": [
+              {
+                "code": "^/U1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "1",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "U"
+              }
+            ],
+            "own_Z_rows": [],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "U"
+          },
+          {
+            "scale": 4,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "E": 1,
+          "P": 1,
+          "U": 1
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "1",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "U"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "GU_observation": "not_exported_no_GU_inference",
+            "axis_ordinal": 1,
+            "branching_order": 0,
+            "own_GU_records": [],
+            "own_geometry_element_count": 1,
+            "own_geometry_indexes": [
+              "0"
+            ],
+            "parent_axis_ordinal": null,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "scope": "Own OPF scale7 objects containing geometry are counted literally; scale3 records are literal and never inferred when omitted."
+      },
+      "permitted_repeat_difference": "documented MTG line1 timestamp only",
+      "qualification": {
+        "checks": {
+          "no_exported_child_B_or_E": true,
+          "raw_counts_match_frozen_prediction": true,
+          "unique_primary_with_own_E1": true
+        },
+        "gate": "Unique exported primary order0 ownE1 and no child B/E. Global U declared and primary ownU1 despite filtered child. No C/Z declared. Hidden child GU count is source-predicted, never directly observed without explicit OPF rows.",
+        "status": "qualified"
+      },
+      "repeat_raw_non_mtg_outputs_identical": true,
+      "runs": [
+        {
+          "canonical_mtg_sha256": "3ec26870ef1fd9f934567762c15c291aea8178f963800c49ec9d86b20f1470b5",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_excluded_empty_two_gu_stage3_seed1/run-1/manifest.json",
+          "manifest_sha256": "a5bf15749c258b229126de7537c4f13878f0057e646eae42e2c15febb0e7ddac",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "860017a8712f0c0f6c822fa0a93a8deaf51c41f1985945f351462ea6b928acea",
+          "raw_opf_sha256": "ed132a5459ac953aa2f04821b1f82524ae2262c40a36a2338c9528e2bce173ab",
+          "repeat": 1,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_excluded_empty_two_gu_stage3_seed1/run-1/summary.json",
+          "summary_sha256": "510f0a369faedb6b50158856272bfd2491931b397c3c42db5d432bad3bee9425"
+        },
+        {
+          "canonical_mtg_sha256": "3ec26870ef1fd9f934567762c15c291aea8178f963800c49ec9d86b20f1470b5",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_excluded_empty_two_gu_stage3_seed1/run-2/manifest.json",
+          "manifest_sha256": "15dfc6fe3e3862178fd36fc6be8b92159b1ecaf124fa99cc602d3654748f9202",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "723c355cdc7b8504a8c1250a5e913bdbd50a8aedf7935f6438c447752a183593",
+          "raw_opf_sha256": "ed132a5459ac953aa2f04821b1f82524ae2262c40a36a2338c9528e2bce173ab",
+          "repeat": 2,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_excluded_empty_two_gu_stage3_seed1/run-2/summary.json",
+          "summary_sha256": "3fb11330c7c89e641de4bf871b57ed04abaa1b380d0690bb79a4377409765bd7"
+        }
+      ],
+      "wrapper_exit_status": 1
+    },
+    {
+      "case_name": "projection_excluded_nature_two_stage3_seed1",
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "exported_rows",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 1,
+            "own_U_rows": [
+              {
+                "code": "^/U1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "1",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "U"
+              }
+            ],
+            "own_Z_rows": [],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "U"
+          },
+          {
+            "scale": 4,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 1,
+          "E": 1,
+          "P": 1,
+          "U": 1
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "1",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "U"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "GU_observation": "not_exported_no_GU_inference",
+            "axis_ordinal": 1,
+            "branching_order": 0,
+            "own_GU_records": [],
+            "own_geometry_element_count": 1,
+            "own_geometry_indexes": [
+              "0"
+            ],
+            "parent_axis_ordinal": null,
+            "raw_class": "Synthetic lateral production"
+          },
+          {
+            "GU_observation": "not_exported_no_GU_inference",
+            "axis_ordinal": 2,
+            "branching_order": 1,
+            "own_GU_records": [],
+            "own_geometry_element_count": 2,
+            "own_geometry_indexes": [
+              "0",
+              "1"
+            ],
+            "parent_axis_ordinal": 1,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "scope": "Own OPF scale7 objects containing geometry are counted literally; scale3 records are literal and never inferred when omitted."
+      },
+      "permitted_repeat_difference": "documented MTG line1 timestamp only",
+      "qualification": {
+        "checks": {
+          "OPF_primary_own_geometry1_child_own_geometry2": true,
+          "no_exported_child_B_or_E": true,
+          "raw_counts_match_frozen_prediction": true,
+          "unique_primary_with_own_E1": true
+        },
+        "gate": "Unique exported primary order0 ownE1, no Nature2 childB/E in MTG, primary U1 declared. Require a directly observed own geometry-element count2 on the Nature2 child in companion OPF if present; preserve any absent or unsupported OPF observation explicitly and leave this discriminator unqualified rather than infer missing GU rows. Never call hidden GU2 directly observed without recorded GU rows.",
+        "status": "qualified"
+      },
+      "repeat_raw_non_mtg_outputs_identical": true,
+      "runs": [
+        {
+          "canonical_mtg_sha256": "48c06ee1de5c87f456a8834d8b53d1d5f9e68870c8016d1ba438fde6b834cc55",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_excluded_nature_two_stage3_seed1/run-1/manifest.json",
+          "manifest_sha256": "0d0ef361066e453460a2b8dc619199e7c12844c5d7ff16da9118a34d6c9708f0",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "bc2d2f8b6465e600e6170ad9d92f627ac6d1469315af0c8aefcaf0eed58c3de9",
+          "raw_opf_sha256": "0ed8fe3ec34b78a379f7bda78e69e2a08d83da7323a9d0086dcedf6a7773aecc",
+          "repeat": 1,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_excluded_nature_two_stage3_seed1/run-1/summary.json",
+          "summary_sha256": "abecc4de92182c21b8da7bbfeed616c8b1b4411983c888f0da264fdf678e025a"
+        },
+        {
+          "canonical_mtg_sha256": "48c06ee1de5c87f456a8834d8b53d1d5f9e68870c8016d1ba438fde6b834cc55",
+          "harness_exit_status": 0,
+          "manifest": "archive/validation/par3-projection-2026-10-19/legacy/projection_excluded_nature_two_stage3_seed1/run-2/manifest.json",
+          "manifest_sha256": "6a293b7f87597ff73a2dfd098ad7cc6c845f56c14fd9c40580c2c0d365af97fa",
+          "raw_exit_status": 1,
+          "raw_mtg_sha256": "9f256d4b368550101edea9082e83c788f6e7a3a4bd5f828f1fdbe3f1728d9b72",
+          "raw_opf_sha256": "0ed8fe3ec34b78a379f7bda78e69e2a08d83da7323a9d0086dcedf6a7773aecc",
+          "repeat": 2,
+          "summary": "archive/validation/par3-projection-2026-10-19/audit/derived/projection_excluded_nature_two_stage3_seed1/run-2/summary.json",
+          "summary_sha256": "1aca0858da0ddb3a72147a6b4b5f6eb855d805f4a5eddd4c4ac3b01c90913d1e"
+        }
+      ],
+      "wrapper_exit_status": 1
+    }
+  ],
+  "filtered_child_pair": {
+    "U_declared": [
+      false,
+      true
+    ],
+    "both_primary_only_E1": true,
+    "interpretation": "Matched authored-cap contrast observed on exported primary; hidden child GU records remain unobserved when omitted from OPF.",
+    "only_authored_parameter_difference": "rtagelim initial physiological age2 maxGU1 versus2; FPA physical line13",
+    "primary_own_E_rows_identical": true,
+    "primary_own_U_rows": [
+      0,
+      1
+    ]
+  },
+  "limits": [
+    "Archived engine source revision unknown; local source is background only.",
+    "OPF missing GU/Cycle/Zone records are unavailable, not reconstructed.",
+    "Empty preformed Zone is source-predicted; only emitted Z rows are observed.",
+    "The Nature2 child own geometry elements are observed directly; its missing GU records remain unavailable.",
+    "These five deterministic controls are not geometry parity, whole-engine parity, distribution equivalence, fitting or holdout validation.",
+    "No Julia result was used by this audit."
+  ],
+  "protocol_sha256": "8ffce42ecbd219386aabbce9c8c46c313c622914b1189bfcec301f3bcadfe4f6",
+  "schema_version": 1,
+  "status": "all_frozen_gates_qualified"
+}

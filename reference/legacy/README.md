@@ -410,6 +410,14 @@ unavailable. Naming one of those metrics in a `raw_only` criterion is an error,
 including on a missing branching-order category. For a single structural
 comparison, pass `--axis-state-contract raw_only`. Controlled archived exports
 produce `DEATH=1` after both normal termination and physiological mortality.
+Current Julia manifests also declare that their physiological-age stratum is
+the axis's initial age. This differs from the archived OPF's first own
+growth-unit age, so the structural comparator reports that stratum as
+unavailable instead of comparing the two definitions. The realized-element
+scope excludes empty own axes, growth units and zones; raw writer level
+compression remains separate. Historical geometry paths retain their declared
+test-rank convention for source-oracle regressions and do not establish
+archived-writer path equivalence.
 Consequently, it is ready for a reviewed criterion but does not by itself close
 Merisier ensemble acceptance. The seed partitions and biologically meaningful
 thresholds still need to be agreed before the holdout cases are run.

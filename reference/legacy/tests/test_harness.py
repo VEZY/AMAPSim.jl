@@ -1157,6 +1157,25 @@ class StructureComparisonTests(unittest.TestCase):
         self.assertIn("bearer_rank.1.axis_count", metric_names)
         self.assertIn("bearer_rank.2.axis_count", metric_names)
 
+    def test_initial_and_first_exported_growth_unit_ages_are_not_compared(self):
+        legacy = self.legacy_summary()
+        legacy["structure"]["physiological_ages"] = [{"physiological_age": 2, "axis_count": 3}]
+        legacy["structure"]["physiological_age_capture"] = {
+            "status": "complete", "observed_axis_count": 3, "unobserved_axis_count": 0,
+            "value_definition": "first own exported growth-unit age",
+        }
+        manifest = self.julia_manifest()
+        manifest["plants"][0]["legacy_mtg_physiological_ages"] = [
+            {"physiological_age": 1, "axis_count": 3},
+        ]
+        contract = {"physiological_age": "axis_initial_age_not_archived_first_exported_growth_unit_age"}
+        manifest["plants"][0]["legacy_mtg_observation_contract"] = contract
+        result = compare_structures.compare_structures(legacy, manifest)
+        self.assertEqual(result["physiological_age_comparison"], "not available")
+        self.assertFalse(any(row["metric"].startswith("physiological_age.") for row in result["metrics"]))
+        self.assertIn("different observables", result["physiological_age_capture"]["reason"])
+        self.assertEqual(result["julia"]["legacy_mtg_observation_contract"], contract)
+
     def test_bearer_rank_totals_must_match_global_lateral_axis_count(self):
         legacy = self.legacy_summary()
         legacy["structure"]["bearer_ranks"] = [

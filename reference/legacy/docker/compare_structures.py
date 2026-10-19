@@ -936,6 +936,13 @@ def physiological_age_metrics(
         raise ComparisonError(
             "Julia physiological-age rows do not match global axis_count"
         )
+    contract = julia_plant.get("legacy_mtg_observation_contract", {})
+    if contract.get("physiological_age") == "axis_initial_age_not_archived_first_exported_growth_unit_age":
+        return [], "not available", {
+            "reason": "axis initial age and the first exported own growth-unit age are different observables",
+            "julia_value_definition": contract["physiological_age"],
+            "legacy_value_definition": capture.get("value_definition") if isinstance(capture, dict) else None,
+        }
     if (
         not isinstance(legacy_rows, list)
         or not isinstance(capture, dict)
@@ -1347,6 +1354,7 @@ def compare_structures(
             ],
         },
         "julia": {
+            "legacy_mtg_observation_contract": plant.get("legacy_mtg_observation_contract"),
             "plant_id": plant.get("plant_id"),
             "plant_index": plant.get("plant_index"),
             "random_seed": plant.get("random_seed"),

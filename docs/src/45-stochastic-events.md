@@ -43,7 +43,15 @@ if reference validation establishes a need for same-seed C++ trace parity.
 [`BudEventQueue`](@ref) uses DataStructures.jl for heap mechanics and AMAPSim
 for event semantics. Events are ordered by
 `(time, legacy_priority, sequence)`, so equal-time ties never depend on the
-container's undocumented stability.
+container's undocumented stability. This is the default public
+`ordering=:insertion` policy.
+
+Generated architecture models use `BudEventQueue{T}(ordering=:legacy)`. This
+policy follows the historical C++ scheduler: increasing time, decreasing
+numeric priority, then decreasing persistent bud process ID. A process keeps
+its ID when its bud changes action or schedules another event. Equal keys for
+the same process use the newest insertion first. Bud node IDs do not determine
+process order; the process ID is allocated when a bud is first scheduled.
 
 ```@example stochastic
 queue = BudEventQueue{Float64}()
@@ -66,7 +74,9 @@ processed = pop_event!(queue)
 Scheduling returns an [`EventID`](@ref) that remains stable across
 rescheduling. Cancellation is idempotent and returns `nothing` for an unknown
 or already removed ID. Rescheduling preserves the event identity and process,
-but gives the event a new sequence number so it joins the end of a new tie.
+but gives the event a new sequence number. Insertion queues put it at the end
+of a tie; legacy queues preserve process precedence before considering that
+sequence number.
 
 The queue's time type is deliberately explicit and generic over `Real`. This is
 the representation of AMAPSim's legacy virtual developmental coordinate, not a

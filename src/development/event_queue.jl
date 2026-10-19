@@ -8,8 +8,8 @@ Base.show(io::IO, id::EventID) = print(io, "EventID(", id.value, ')')
 """
     BudEvent
 
-A scheduled action for one bud. `sequence` records insertion order and makes
-ties deterministic without relying on the queue implementation's stability.
+A scheduled action for one bud. `sequence` records insertion order;
+`process_id` persists across actions of the same bud in a legacy queue.
 """
 struct BudEvent{T<:Real}
     id::EventID
@@ -18,35 +18,64 @@ struct BudEvent{T<:Real}
     legacy_priority::Int
     sequence::UInt64
     process::Symbol
+    process_id::UInt64
+    legacy_order::Bool
 end
+
+BudEvent(id, bud_id, time::T, priority, sequence, process) where {T<:Real} =
+    BudEvent{T}(id, bud_id, time, priority, sequence, process, UInt64(0), false)
+BudEvent{T}(id, bud_id, time, priority, sequence, process) where {T<:Real} =
+    BudEvent{T}(id, bud_id, time, priority, sequence, process, UInt64(0), false)
 
 """
     event_priority(event)
 
-Return the complete ordering key `(time, legacy_priority, sequence)`.
+Return the queue ordering key. Insertion queues use
+`(time, legacy_priority, sequence)`. Legacy queues use increasing time,
+decreasing priority, decreasing persistent process ID, then decreasing sequence.
 """
-event_priority(event::BudEvent) =
-    (event.time, event.legacy_priority, event.sequence)
+function event_priority(event::BudEvent)
+    event.legacy_order && return _event_queue_priority(event)
+    return (event.time, event.legacy_priority, event.sequence)
+end
+
+function _event_queue_priority(event::BudEvent)
+    event.legacy_order && return (
+        event.time, ~event.legacy_priority, ~event.process_id, ~event.sequence,
+    )
+    return (event.time, event.legacy_priority, UInt64(0), event.sequence)
+end
 
 """
-    BudEventQueue{T}()
+    BudEventQueue{T}(; ordering=:insertion)
 
 Create an empty event queue whose event times have concrete real type `T`.
 The type is explicit because AMAPSim's final time representation is deferred.
+`ordering=:legacy` reproduces the historical scheduler's persistent bud process
+order. The default preserves the public insertion-order queue contract.
 """
 mutable struct BudEventQueue{T<:Real}
-    priorities::PriorityQueue{EventID,Tuple{T,Int,UInt64}}
+    priorities::PriorityQueue{EventID,Tuple{T,Int,UInt64,UInt64}}
     events::Dict{EventID,BudEvent{T}}
     next_event_id::UInt64
     next_sequence::UInt64
+    process_ids::Dict{UInt64,UInt64}
+    next_process_id::UInt64
+    legacy_order::Bool
 end
 
-function BudEventQueue{T}() where {T<:Real}
+function BudEventQueue{T}(; ordering::Symbol=:insertion) where {T<:Real}
+    ordering in (:insertion, :legacy) || throw(ArgumentError(
+        "event ordering must be :insertion or :legacy",
+    ))
     return BudEventQueue{T}(
-        PriorityQueue{EventID,Tuple{T,Int,UInt64}}(),
+        PriorityQueue{EventID,Tuple{T,Int,UInt64,UInt64}}(),
         Dict{EventID,BudEvent{T}}(),
         UInt64(1),
         UInt64(1),
+        Dict{UInt64,UInt64}(),
+        UInt64(1),
+        ordering === :legacy,
     )
 end
 
@@ -89,7 +118,8 @@ end
     schedule_event!(queue, bud_id, time, process; legacy_priority=0)
 
 Schedule an event and return its stable `EventID`. Equal time and priority ties
-are resolved in scheduling order.
+use the queue's ordering policy. A legacy bud keeps its process identity even
+after popping or cancelling an event and scheduling a different action.
 """
 function schedule_event!(
     queue::BudEventQueue{T},
@@ -105,9 +135,15 @@ function schedule_event!(
 
     id = EventID(_take_counter!(queue, :next_event_id))
     sequence = _take_counter!(queue, :next_sequence)
-    event = BudEvent(id, normalized_bud_id, time, normalized_priority, sequence, process)
+    process_id = get!(queue.process_ids, normalized_bud_id) do
+        _take_counter!(queue, :next_process_id)
+    end
+    event = BudEvent(
+        id, normalized_bud_id, time, normalized_priority, sequence, process,
+        process_id, queue.legacy_order,
+    )
     queue.events[id] = event
-    queue.priorities[id] = event_priority(event)
+    queue.priorities[id] = _event_queue_priority(event)
     return id
 end
 
@@ -135,8 +171,8 @@ end
 """
     reschedule_event!(queue, id, time; legacy_priority=nothing)
 
-Move an existing event while preserving its ID. Rescheduling allocates a new
-sequence number, so a moved event joins the end of a new ordering tie.
+Move an existing event while preserving its ID and persistent process identity.
+Rescheduling allocates a new sequence number; the queue's policy resolves ties.
 """
 function reschedule_event!(
     queue::BudEventQueue{T},
@@ -158,8 +194,10 @@ function reschedule_event!(
         priority,
         sequence,
         previous.process,
+        previous.process_id,
+        previous.legacy_order,
     )
     queue.events[id] = event
-    queue.priorities[id] = event_priority(event)
+    queue.priorities[id] = _event_queue_priority(event)
     return event
 end

@@ -22,6 +22,39 @@
     @test peek_event(queue) === nothing
 end
 
+@testitem "Legacy scheduler retains process order across bud actions" begin
+    using AMAPSim.Modeling
+    queue = BudEventQueue{Float64}(ordering=:legacy)
+    # Deliberately use decreasing bud IDs: process creation, not the bud ID,
+    # determines which equally timed process executes first.
+    old = schedule_event!(queue, 900, 0.0, :growth; legacy_priority=10)
+    @test pop_event!(queue).id == old
+    newer = schedule_event!(queue, 4, 2.0, :growth; legacy_priority=10)
+    old_again = schedule_event!(queue, 900, 2.0, :wake_up; legacy_priority=10)
+    @test queue[old_again].process_id == UInt64(1)
+    @test queue[newer].process_id == UInt64(2)
+    @test pop_event!(queue).id == newer
+    @test pop_event!(queue).id == old_again
+
+    low = schedule_event!(queue, 900, 3.0, :growth; legacy_priority=10)
+    high = schedule_event!(queue, 4, 3.0, :growth; legacy_priority=21)
+    @test pop_event!(queue).id == high
+    @test pop_event!(queue).id == low
+
+    first_action = schedule_event!(queue, 900, 5.0, :growth)
+    second_action = schedule_event!(queue, 4, 5.0, :growth)
+    moved = reschedule_event!(queue, first_action, 5.0)
+    @test moved.process_id == UInt64(1)
+    @test pop_event!(queue).id == second_action
+    @test pop_event!(queue).id == first_action
+
+    before = schedule_event!(queue, 4, 6.0, :growth)
+    after = schedule_event!(queue, 4, 6.0, :wake_up)
+    @test pop_event!(queue).id == after
+    @test pop_event!(queue).id == before
+    @test_throws ArgumentError BudEventQueue{Float64}(ordering=:unknown)
+end
+
 @testitem "Bud event cancellation and rescheduling are explicit" begin
     using AMAPSim.Modeling
     queue = BudEventQueue{Float32}()

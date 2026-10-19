@@ -1,0 +1,33 @@
+schema_version = 1
+completed = true
+status = "passed"
+kaimon_session = "865815a6"
+kaimon_eval_id = "62b99043"
+child_pid = 88588
+julia_version = "1.13.1"
+distributions_version = "0.25.132"
+test_item_runner_version = "1.3.2"
+exitcode = 0
+termsignal = 0
+assertions_passed = 139
+cohort_assertions_passed = 58
+preparation_assertions_passed = 81
+assertions_failed = 0
+command = "Kaimon-controlled child: julia --startup-file=no --compile=min -O0 --project=test; TestItemRunner filters=test-distribution-evaluation.jl,test-distribution-preparation.jl"
+loaded_package_source = "src/AMAPSim.jl"
+files_unchanged_through_run = true
+log_path = "dev/evidence/par3-uncertainty-2026-10-19/cohort-tests.log"
+log_sha256 = "b3a10039c9a0dcaa7c5b32694b3818aa28953a98a00677828aac8d3a01ea8c48"
+kind = "kaimon_uncertainty_cohort_and_preparation_tests"
+sampling = "synthetic unit tests and offline preparation regression only; no model ensembles"
+[files]
+"dev/distribution_uncertainty.jl" = "8d446e2f38dee40eda3669df78139a8fefaa61f4cb28d4859f56f9867959ca1a"
+"dev/evaluate_distribution_validation.jl" = "49ebf6466b01ca7b01c50a2a8394853997f443195c1b6509315c6d1db2b20b63"
+"dev/prepare_distribution_validation.jl" = "83957a77ba94882d14a95ce5eadab4d96596e13e074c2e9df1cd2505d1cb1a83"
+"test/test-distribution-evaluation.jl" = "c1f7ca246a00b0ef5fcb5731d6922193651ce7701a54b04c371f842081509ecf"
+"test/test-distribution-preparation.jl" = "0c6a1600c5ac50913bf9c0b32751e45b3ce3d10be9a017296bd610e53d003408"
+"test/fixtures/distribution_uncertainty/oracles.toml" = "6f17bc62ad9ac9f2ef3847d4791aeacc50d1a632ee2623278235c6fbc21b8d00"
+"Project.toml" = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+"test/Project.toml" = "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"
+"reference/legacy/distributions/proposed-v1/README.md" = "908499a7187d0f550e47330bfe396a834ac36f61c5e14df6254cb1e00a0f15f7"
+"reference/legacy/distributions/proposed-v1/protocol.toml" = "68409d5753ce388c5dac0a2b15c96ab86bf19cfc00b20c2afbbc0b7626cd62ec"

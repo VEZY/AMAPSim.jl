@@ -1,0 +1,15 @@
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":1,"time":1,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":0,"end_unit_before":2,"pruning_mode_before":0,"realized_before":0}
+{"schema_version":1,"record_kind":"bud_event_end","event_index":1,"time":1,"axis_id":1,"parent_axis_id":0,"death_after_growth":0,"end_unit_after_growth":6,"realized_before":0,"realized_after":1,"growth_unit_index_zero_based":0,"cycle_index_zero_based":0,"growth_unit_test_index_zero_based":0,"axis_test_count":1,"intrinsic_cycle_ended":1,"main_test_created":1,"main_growth_unit_test_index_zero_based":0,"completed_growth_unit_test_count":1,"next_time":2}
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":2,"time":2,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":0,"end_unit_before":6,"pruning_mode_before":0,"realized_before":1}
+{"schema_version":1,"record_kind":"bud_event_end","event_index":2,"time":2,"axis_id":1,"parent_axis_id":0,"death_after_growth":0,"end_unit_after_growth":7,"realized_before":1,"realized_after":2,"growth_unit_index_zero_based":1,"cycle_index_zero_based":0,"growth_unit_test_index_zero_based":0,"axis_test_count":2,"intrinsic_cycle_ended":1,"main_test_created":1,"main_growth_unit_test_index_zero_based":0,"completed_growth_unit_test_count":1,"next_time":2}
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":3,"time":3,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":1,"end_unit_before":7,"pruning_mode_before":2,"realized_before":2}
+{"schema_version":1,"record_kind":"pruning_begin","time":3,"axis_id":1,"mode":2,"growth_unit_count_before":2,"realized_count_before":2}
+{"schema_version":1,"record_kind":"pruning_progressive","time":3,"axis_id":1,"growth_unit_count_after":1}
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":4,"time":4,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":1,"end_unit_before":7,"pruning_mode_before":2,"realized_before":1}
+{"schema_version":1,"record_kind":"pruning_begin","time":4,"axis_id":1,"mode":2,"growth_unit_count_before":1,"realized_count_before":1}
+{"schema_version":1,"record_kind":"pruning_progressive","time":4,"axis_id":1,"growth_unit_count_after":0}
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":5,"time":5,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":1,"end_unit_before":7,"pruning_mode_before":2,"realized_before":0}
+{"schema_version":1,"record_kind":"pruning_begin","time":5,"axis_id":1,"mode":2,"growth_unit_count_before":0,"realized_count_before":0}
+{"schema_version":1,"record_kind":"pruning_total","time":5,"axis_id":1}
+{"schema_version":1,"record_kind":"configuration","topology_simplification":0,"geometry_simplification":0,"horizon":5}
+{"schema_version":1,"record_kind":"oracle_complete","axis_count":0,"geometry_count":0,"horizon":5}

@@ -1,0 +1,70 @@
+"branches" = []
+"schema_version" = 1
+
+["case"]
+"parameter_sha256" = "2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e"
+"seed" = 713
+"stage" = 1.0
+
+[["events"]]
+"axis_ended" = false
+"axis_id" = 1
+"axis_test_count" = 1
+"bud_died" = true
+"completed_growth_unit_test_count" = 1
+"cycle_delayed_branch_count" = 0
+"cycle_ended" = true
+"cycle_index" = 1
+"delayed_branch_count" = 0
+"event_index" = 1
+"growth_unit_ended" = true
+"growth_unit_index" = 1
+"growth_unit_test_index" = 1
+"immediate_branch_count" = 0
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"realized" = true
+"record_kind" = "bud_event"
+"survived" = false
+"time" = 1.0
+"traumatic_branch_count" = 0
+"unavailable_fields" = ["next_dormancy_time", "pruning_action", "pruning_event"]
+
+[["events"]]
+"axis_id" = 1
+"event_index" = 2
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"pruning_action" = "total_axis_pruning"
+"pruning_event" = "total_pruning"
+"record_kind" = "bud_event"
+"time" = 1.0
+"unavailable_fields" = ["axis_ended", "axis_test_count", "bud_died", "completed_growth_unit_test_count", "cycle_delayed_branch_count", "cycle_ended", "cycle_index", "delayed_branch_count", "growth_unit_ended", "growth_unit_index", "growth_unit_test_index", "immediate_branch_count", "next_dormancy_time", "realized", "survived", "traumatic_branch_count"]
+
+["manifest"]
+
+[["manifest"."plants"]]
+"development_time" = 1.0
+"plant_index" = 1
+
+["manifest"."plants"."geometry"]
+"axis_internodes" = []
+"complete_internode_rows" = 0
+"incomplete_internode_rows" = 0
+"primary_axis_internodes" = []
+
+["manifest"."plants"."summary"]
+"axis_count" = 0
+"developed_growth_unit_count" = 0
+"developed_internode_count" = 0
+
+["provenance"]
+"capture_manifest_sha256" = "74b493ea404c8b33e90f0b066ad1f3a2a467708f8e186befc9f31280c7196ccb"
+"counter_contract" = "source_main_test_before_tail_zero_based_plus_one; completed_counts_after_tail; intrinsic_cycle_end_not_dispatch_ENDCYCLE; pending_minus_one_unavailable"
+"expected_data_origin" = "independent_cpp_observation"
+"extractor_sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+"extractor_version" = 2
+"input_classification_authority" = "caller_review_not_inferred_from_parameter_values"
+"input_kind" = "authored_synthetic"
+"raw_capture_sha256" = "e5a93fca74c76b9868809bdb0b9de3fe9243849e91f738f8ccadf6309f1c371d"
+"scope" = "declared common observations; raw source counters and unprojected geometry retained in captures"

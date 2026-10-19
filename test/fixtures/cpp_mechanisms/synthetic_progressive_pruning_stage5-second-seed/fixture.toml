@@ -1,0 +1,65 @@
+"case_name" = "synthetic_progressive_pruning_stage5-second-seed"
+"input_kind" = "authored_synthetic"
+"oracle_kind" = "native_cpp_instrumented_source"
+"schema_version" = 1
+"scope" = "Authored synthetic FPA; independent historical C++ source observations of ordered mechanism events, final live-axis counts and topology, and native float geometry. This is distinct from the archived executable and does not establish biological calibration or global AMAPsim parity."
+
+[["captures"]]
+"classification" = "success_with_validated_status_1"
+"gaspp_exit_status" = 1
+"harness_exit_status" = 0
+"normalized_sha256" = "83e87d6434be4fae8c79605c85a6acf937e5dedd0c758c0b218117d17ff26fe2"
+"path" = "run-1.jsonl"
+"run_id" = 1
+"sanitizer_status" = "not_run"
+"sha256" = "9b2d5b01235ad89624df2e29af8a577bb0e02d1e16f1efc940a913d1feca83ad"
+
+[["captures"]]
+"classification" = "success_with_validated_status_1"
+"gaspp_exit_status" = 1
+"harness_exit_status" = 0
+"normalized_sha256" = "83e87d6434be4fae8c79605c85a6acf937e5dedd0c758c0b218117d17ff26fe2"
+"path" = "run-2.jsonl"
+"run_id" = 2
+"sanitizer_status" = "not_run"
+"sha256" = "9b2d5b01235ad89624df2e29af8a577bb0e02d1e16f1efc940a913d1feca83ad"
+
+["expected"]
+"path" = "expected.toml"
+"schema_version" = 1
+"sha256" = "83e87d6434be4fae8c79605c85a6acf937e5dedd0c758c0b218117d17ff26fe2"
+
+["extractor"]
+"path" = "reference/legacy/cpp/extract_mechanisms.py"
+"sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+"version" = "2"
+
+["input"]
+"format_version" = 2
+"path" = "input.fpa"
+"sha256" = "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928"
+
+["observables"]
+"branch_fields" = []
+"event_fields" = ["axis_ended", "axis_id", "axis_test_count", "bud_died", "completed_growth_unit_test_count", "cycle_delayed_branch_count", "cycle_ended", "cycle_index", "delayed_branch_count", "event_index", "growth_unit_ended", "growth_unit_index", "growth_unit_test_index", "immediate_branch_count", "parent_axis_id", "pruning_action", "pruning_event", "realized", "record_kind", "survived", "time", "traumatic_branch_count"]
+"manifest_fields" = ["plants[1].development_time", "plants[1].geometry.axis_internodes", "plants[1].geometry.complete_internode_rows", "plants[1].geometry.incomplete_internode_rows", "plants[1].geometry.primary_axis_internodes", "plants[1].plant_index", "plants[1].summary.axis_count", "plants[1].summary.developed_growth_unit_count", "plants[1].summary.developed_internode_count"]
+
+["producer"]
+"path" = "reference/legacy/cpp/capture_mechanisms.py"
+"sha256" = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+"version" = "6"
+
+["producer_capture"]
+"path" = "capture-manifest.json"
+"sha256" = "6dcfa36f4286d1275b9535e36fdc4d2f98590174461c8f191e04affe826dbc3c"
+
+["provenance"]
+"binary_sha256" = "2450760ad0fc3c5ca3ec8d5e9c31df1734ee23c7a6f040cb98b649dbd8d818d0"
+"build_manifest_sha256" = "b8c5c2313cecfb2d48f3cf658c693d36b10bbbe8f8fedc9d308349360ad784e7"
+"compiler" = "g++ (GCC) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+"image_sha256" = "7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+"instrumentation_sha256" = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+"instrumented_source_tree_sha256" = "cecb7465ba100a7380516992fc5fc0de662d6e030cd2438b7a5ccfd06c2bc8d2"
+"platform" = "linux/arm64"
+"source_revision" = "external_working_tree_identified_by_content_hashes"
+"source_tree_sha256" = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"

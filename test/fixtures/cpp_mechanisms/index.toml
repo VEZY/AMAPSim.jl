@@ -1,0 +1,121 @@
+"schema_version" = 1
+
+[["fixtures"]]
+"case_name" = "cycle-delayed-forced"
+"manifest" = "cycle-delayed-forced/fixture.toml"
+"manifest_sha256" = "22f37d8b8165b9b31d671123da09014ac5fb7075d674472e6dbfeab9ac8d0275"
+
+[["fixtures"]]
+"case_name" = "cycle-delayed-forced-cap"
+"manifest" = "cycle-delayed-forced-cap/fixture.toml"
+"manifest_sha256" = "d104374923ef351bc20f68d2c97ffbb9717fd770bdaedf6b4384f65c3fffe840"
+
+[["fixtures"]]
+"case_name" = "cycle-delayed-forced-cap-second-seed"
+"manifest" = "cycle-delayed-forced-cap-second-seed/fixture.toml"
+"manifest_sha256" = "4c9ad0cc4c7f108917e57ceb5b2462321ce606ec5101a88adcccae8eb7236d0f"
+
+[["fixtures"]]
+"case_name" = "cycle-delayed-forced-second-seed"
+"manifest" = "cycle-delayed-forced-second-seed/fixture.toml"
+"manifest_sha256" = "cd042712fe55aee907e54fbfd10f99d0c0e4e0d5c9d7e04e4e39290cd679544d"
+
+[["fixtures"]]
+"case_name" = "geometry-lateral45"
+"manifest" = "geometry-lateral45/fixture.toml"
+"manifest_sha256" = "6d43e8249ef2cdf51c60ce5f4b4b8a6f455989c3e759224399284584e2dce1c7"
+
+[["fixtures"]]
+"case_name" = "geometry-lateral45-second-seed"
+"manifest" = "geometry-lateral45-second-seed/fixture.toml"
+"manifest_sha256" = "ec2aefda27a98cd864aa7c143177f7e755deed2e565aa8c163d790fd57f45eff"
+
+[["fixtures"]]
+"case_name" = "synthetic_death_total_pruning_stage1"
+"manifest" = "synthetic_death_total_pruning_stage1/fixture.toml"
+"manifest_sha256" = "51b2511b841100de97c66e4fd8aaa42385ea30bcfeb6f530573c4e6a7d1ce4a0"
+
+[["fixtures"]]
+"case_name" = "synthetic_death_total_pruning_stage1-second-seed"
+"manifest" = "synthetic_death_total_pruning_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "beacf1fe933bda487162e91c7d135c0eface06af81d5c6cbcb19432e7397eb09"
+
+[["fixtures"]]
+"case_name" = "synthetic_delayed_stage1"
+"manifest" = "synthetic_delayed_stage1/fixture.toml"
+"manifest_sha256" = "6e82ec7cb25e213c617f88ab6a36f92e85b4b5b5566e6ceb473117afe529ffe4"
+
+[["fixtures"]]
+"case_name" = "synthetic_delayed_stage1-second-seed"
+"manifest" = "synthetic_delayed_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "ba60afdf3f0cb099ec6f66a72ee185f2dd306aeee68ecd6a8dfd5bf0ff707d11"
+
+[["fixtures"]]
+"case_name" = "synthetic_dormancy_stage3"
+"manifest" = "synthetic_dormancy_stage3/fixture.toml"
+"manifest_sha256" = "1136dcafc15edb315886025417f4778db3df1aedcedc4febad7b8f9752d826ed"
+
+[["fixtures"]]
+"case_name" = "synthetic_dormancy_stage3-second-seed"
+"manifest" = "synthetic_dormancy_stage3-second-seed/fixture.toml"
+"manifest_sha256" = "10bdad79d4f8df41a1d454033e744c40ba8a9b412ed10a3a5f0447f282df1844"
+
+[["fixtures"]]
+"case_name" = "synthetic_failed_test_stage1"
+"manifest" = "synthetic_failed_test_stage1/fixture.toml"
+"manifest_sha256" = "9c182678d01c8003db3f444d2fb3338f4c21aa4bb94e74d1f71479206c088aa1"
+
+[["fixtures"]]
+"case_name" = "synthetic_failed_test_stage1-second-seed"
+"manifest" = "synthetic_failed_test_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "6414634f382caa149c2c219770cd0f2202f5cb68bac62114d7d80b338d903e74"
+
+[["fixtures"]]
+"case_name" = "synthetic_immediate_semimarkov_stage1"
+"manifest" = "synthetic_immediate_semimarkov_stage1/fixture.toml"
+"manifest_sha256" = "3f5a64bbfb6231508457e4910fb83110ca22c16f576ce88279d79cca7f005eda"
+
+[["fixtures"]]
+"case_name" = "synthetic_immediate_semimarkov_stage1-second-seed"
+"manifest" = "synthetic_immediate_semimarkov_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "4204e95f23aa899129b695d1b3e3d1f8c0cbe9d01baa6b8b9cbd4a5cb39e5836"
+
+[["fixtures"]]
+"case_name" = "synthetic_immediate_stage1"
+"manifest" = "synthetic_immediate_stage1/fixture.toml"
+"manifest_sha256" = "c8483c1edb708ccdcfe5ad16fb94f48877145730592c4ffc57b76846b6334daf"
+
+[["fixtures"]]
+"case_name" = "synthetic_immediate_stage1-second-seed"
+"manifest" = "synthetic_immediate_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "358e5659ce47a5938c6f12045ffc82814072f300d8c58ecbf23526c623b2615d"
+
+[["fixtures"]]
+"case_name" = "synthetic_progressive_pruning_stage5"
+"manifest" = "synthetic_progressive_pruning_stage5/fixture.toml"
+"manifest_sha256" = "3dd7b66f90bdcd10901a671e57d7a41e582ea419cb7048fc3fb2ef99527af658"
+
+[["fixtures"]]
+"case_name" = "synthetic_progressive_pruning_stage5-second-seed"
+"manifest" = "synthetic_progressive_pruning_stage5-second-seed/fixture.toml"
+"manifest_sha256" = "884d0be77b9ed8028a0880cbefa1cca1e159ea67fecdd04b940e477c08e0e6a8"
+
+[["fixtures"]]
+"case_name" = "synthetic_traumatic_stage1"
+"manifest" = "synthetic_traumatic_stage1/fixture.toml"
+"manifest_sha256" = "6b7fc6fb6f6b0073729f5242b881c49be3b88879694cf2890e52f85b31bc22d4"
+
+[["fixtures"]]
+"case_name" = "synthetic_traumatic_stage1-second-seed"
+"manifest" = "synthetic_traumatic_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "37096f1b52d99cf94e7a645672ecafa56bb2ce44ae8ed6339be37cf205c6ba4e"
+
+[["fixtures"]]
+"case_name" = "synthetic_unbranched_stage1"
+"manifest" = "synthetic_unbranched_stage1/fixture.toml"
+"manifest_sha256" = "b5bd5cb5fc90e881e0ae3d1c64bc2549ae8ba2bdbf445aac54c1db5014e46f63"
+
+[["fixtures"]]
+"case_name" = "synthetic_unbranched_stage1-second-seed"
+"manifest" = "synthetic_unbranched_stage1-second-seed/fixture.toml"
+"manifest_sha256" = "7aa1493db0da072dedcc2dd3e9f813215cbdadb59b75b59da92a638e06a076e5"

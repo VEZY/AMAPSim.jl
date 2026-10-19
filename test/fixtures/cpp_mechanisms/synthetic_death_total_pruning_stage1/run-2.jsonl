@@ -1,0 +1,7 @@
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":1,"time":1,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":0,"end_unit_before":2,"pruning_mode_before":0,"realized_before":0}
+{"schema_version":1,"record_kind":"bud_event_end","event_index":1,"time":1,"axis_id":1,"parent_axis_id":0,"death_after_growth":1,"end_unit_after_growth":2,"realized_before":0,"realized_after":1,"growth_unit_index_zero_based":0,"cycle_index_zero_based":0,"growth_unit_test_index_zero_based":0,"axis_test_count":1,"intrinsic_cycle_ended":1,"main_test_created":1,"main_growth_unit_test_index_zero_based":0,"completed_growth_unit_test_count":1,"next_time":1}
+{"schema_version":1,"record_kind":"bud_event_begin","event_index":2,"time":1,"priority":10,"axis_id":1,"parent_axis_id":0,"death_before":1,"end_unit_before":2,"pruning_mode_before":1,"realized_before":1}
+{"schema_version":1,"record_kind":"pruning_begin","time":1,"axis_id":1,"mode":1,"growth_unit_count_before":1,"realized_count_before":1}
+{"schema_version":1,"record_kind":"pruning_total","time":1,"axis_id":1}
+{"schema_version":1,"record_kind":"configuration","topology_simplification":0,"geometry_simplification":0,"horizon":1}
+{"schema_version":1,"record_kind":"oracle_complete","axis_count":0,"geometry_count":0,"horizon":1}

@@ -1,0 +1,89 @@
+"schema_version" = 1
+
+[["branches"]]
+"axis_id" = 2
+"bearer_test_index" = 1
+"birth_time" = 1.0
+"event_index" = 1
+"lateral_production_index" = 1
+"mechanism" = "traumatic"
+"not_applicable_fields" = []
+"parent_axis_id" = 1
+"record_kind" = "branch_created"
+"time" = 1.0
+"unavailable_fields" = []
+"whorl_size" = 1
+"whorl_slot" = 1
+
+["case"]
+"parameter_sha256" = "6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525"
+"seed" = 1109
+"stage" = 1.0
+
+[["events"]]
+"axis_ended" = true
+"axis_id" = 1
+"axis_test_count" = 1
+"bud_died" = true
+"completed_growth_unit_test_count" = 1
+"cycle_delayed_branch_count" = 0
+"cycle_ended" = true
+"cycle_index" = 1
+"delayed_branch_count" = 0
+"event_index" = 1
+"growth_unit_ended" = true
+"growth_unit_index" = 1
+"growth_unit_test_index" = 1
+"immediate_branch_count" = 0
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"realized" = true
+"record_kind" = "bud_event"
+"survived" = false
+"time" = 1.0
+"traumatic_branch_count" = 1
+"unavailable_fields" = ["next_dormancy_time", "pruning_action", "pruning_event"]
+
+["manifest"]
+
+[["manifest"."plants"]]
+"development_time" = 1.0
+"plant_index" = 1
+
+["manifest"."plants"."geometry"]
+"complete_internode_rows" = 1
+"incomplete_internode_rows" = 0
+
+[["manifest"."plants"."geometry"."axis_internodes"]]
+"axis_path" = []
+"branching_order" = 0
+
+[["manifest"."plants"."geometry"."axis_internodes"."internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0
+"YY" = 0.0
+"ZZ" = 0.10000000149011612
+"axis_internode_index" = 1
+
+[["manifest"."plants"."geometry"."primary_axis_internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0
+"YY" = 0.0
+"ZZ" = 0.10000000149011612
+"axis_internode_index" = 1
+
+["manifest"."plants"."summary"]
+"axis_count" = 2
+"developed_growth_unit_count" = 1
+"developed_internode_count" = 1
+
+["provenance"]
+"capture_manifest_sha256" = "2737b011b7bbc32bd93e3cfc79041724db3de033f3a954aa55e52a0e9911acaa"
+"counter_contract" = "source_main_test_before_tail_zero_based_plus_one; completed_counts_after_tail; intrinsic_cycle_end_not_dispatch_ENDCYCLE; pending_minus_one_unavailable"
+"expected_data_origin" = "independent_cpp_observation"
+"extractor_sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+"extractor_version" = 2
+"input_classification_authority" = "caller_review_not_inferred_from_parameter_values"
+"input_kind" = "authored_synthetic"
+"raw_capture_sha256" = "814461d808261821e81fd7210d15a99c3dd2ed55d37decd92b037136b52eb8f6"
+"scope" = "declared common observations; raw source counters and unprojected geometry retained in captures"

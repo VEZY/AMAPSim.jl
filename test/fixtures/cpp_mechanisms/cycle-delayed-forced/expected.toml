@@ -1,0 +1,203 @@
+"schema_version" = 1
+
+[["branches"]]
+"axis_id" = 2
+"bearer_test_index" = 2
+"birth_time" = 0.5
+"event_index" = 2
+"lateral_production_index" = 1
+"mechanism" = "cycle_delayed"
+"not_applicable_fields" = []
+"parent_axis_id" = 1
+"record_kind" = "branch_created"
+"time" = 0.5
+"unavailable_fields" = []
+"whorl_size" = 1
+"whorl_slot" = 1
+
+["case"]
+"parameter_sha256" = "56b3b2d27207a8c378d2c2d823ac6730b66c356ce17e818ad0468fed966b5807"
+"seed" = 89
+"stage" = 1.0
+
+[["events"]]
+"axis_ended" = false
+"axis_id" = 1
+"axis_test_count" = 1
+"bud_died" = false
+"completed_growth_unit_test_count" = 1
+"cycle_delayed_branch_count" = 0
+"cycle_ended" = false
+"cycle_index" = 1
+"delayed_branch_count" = 0
+"event_index" = 1
+"growth_unit_ended" = false
+"growth_unit_index" = 1
+"growth_unit_test_index" = 1
+"immediate_branch_count" = 0
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"realized" = true
+"record_kind" = "bud_event"
+"survived" = true
+"time" = 0.25
+"traumatic_branch_count" = 0
+"unavailable_fields" = ["next_dormancy_time", "pruning_action", "pruning_event"]
+
+[["events"]]
+"axis_ended" = false
+"axis_id" = 1
+"axis_test_count" = 2
+"bud_died" = false
+"completed_growth_unit_test_count" = 2
+"cycle_delayed_branch_count" = 1
+"cycle_ended" = true
+"cycle_index" = 1
+"delayed_branch_count" = 0
+"event_index" = 2
+"growth_unit_ended" = false
+"growth_unit_index" = 1
+"growth_unit_test_index" = 2
+"immediate_branch_count" = 0
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"realized" = true
+"record_kind" = "bud_event"
+"survived" = true
+"time" = 0.5
+"traumatic_branch_count" = 0
+"unavailable_fields" = ["next_dormancy_time", "pruning_action", "pruning_event"]
+
+[["events"]]
+"axis_ended" = false
+"axis_id" = 1
+"axis_test_count" = 3
+"bud_died" = false
+"completed_growth_unit_test_count" = 3
+"cycle_delayed_branch_count" = 0
+"cycle_ended" = false
+"cycle_index" = 2
+"delayed_branch_count" = 0
+"event_index" = 3
+"growth_unit_ended" = false
+"growth_unit_index" = 1
+"growth_unit_test_index" = 3
+"immediate_branch_count" = 0
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"realized" = true
+"record_kind" = "bud_event"
+"survived" = true
+"time" = 0.75
+"traumatic_branch_count" = 0
+"unavailable_fields" = ["next_dormancy_time", "pruning_action", "pruning_event"]
+
+[["events"]]
+"axis_ended" = true
+"axis_id" = 1
+"axis_test_count" = 4
+"bud_died" = false
+"completed_growth_unit_test_count" = 4
+"cycle_delayed_branch_count" = 0
+"cycle_ended" = true
+"cycle_index" = 2
+"delayed_branch_count" = 0
+"event_index" = 4
+"growth_unit_ended" = true
+"growth_unit_index" = 1
+"growth_unit_test_index" = 4
+"immediate_branch_count" = 0
+"not_applicable_fields" = []
+"parent_axis_id" = 0
+"realized" = true
+"record_kind" = "bud_event"
+"survived" = true
+"time" = 1.0
+"traumatic_branch_count" = 0
+"unavailable_fields" = ["next_dormancy_time", "pruning_action", "pruning_event"]
+
+["manifest"]
+
+[["manifest"."plants"]]
+"development_time" = 1.0
+"plant_index" = 1
+
+["manifest"."plants"."geometry"]
+"complete_internode_rows" = 4
+"incomplete_internode_rows" = 0
+
+[["manifest"."plants"."geometry"."axis_internodes"]]
+"axis_path" = []
+"branching_order" = 0
+
+[["manifest"."plants"."geometry"."axis_internodes"."internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0
+"YY" = 0.0
+"ZZ" = 0.10000000149011612
+"axis_internode_index" = 1
+
+[["manifest"."plants"."geometry"."axis_internodes"."internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 9.999999747378752e-06
+"YY" = 0.0
+"ZZ" = 0.20000000298023224
+"axis_internode_index" = 2
+
+[["manifest"."plants"."geometry"."axis_internodes"."internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0008926535374484956
+"YY" = 0.0
+"ZZ" = 0.29999610781669617
+"axis_internode_index" = 3
+
+[["manifest"."plants"."geometry"."axis_internodes"."internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0017753071151673794
+"YY" = 0.0
+"ZZ" = 0.3999922275543213
+"axis_internode_index" = 4
+
+[["manifest"."plants"."geometry"."primary_axis_internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0
+"YY" = 0.0
+"ZZ" = 0.10000000149011612
+"axis_internode_index" = 1
+
+[["manifest"."plants"."geometry"."primary_axis_internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 9.999999747378752e-06
+"YY" = 0.0
+"ZZ" = 0.20000000298023224
+"axis_internode_index" = 2
+
+[["manifest"."plants"."geometry"."primary_axis_internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0008926535374484956
+"YY" = 0.0
+"ZZ" = 0.29999610781669617
+"axis_internode_index" = 3
+
+[["manifest"."plants"."geometry"."primary_axis_internodes"]]
+"Dia" = 0.009999999776482582
+"XX" = 0.0017753071151673794
+"YY" = 0.0
+"ZZ" = 0.3999922275543213
+"axis_internode_index" = 4
+
+["manifest"."plants"."summary"]
+"axis_count" = 2
+"developed_growth_unit_count" = 1
+"developed_internode_count" = 4
+
+["provenance"]
+"capture_manifest_sha256" = "da94d169a46be3df3783dc7c5a949dcb22a4fc39881c6f5c6dc7951c70f56c30"
+"counter_contract" = "source_main_test_before_tail_zero_based_plus_one; completed_counts_after_tail; intrinsic_cycle_end_not_dispatch_ENDCYCLE; pending_minus_one_unavailable"
+"expected_data_origin" = "independent_cpp_observation"
+"extractor_sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+"extractor_version" = 2
+"input_classification_authority" = "caller_review_not_inferred_from_parameter_values"
+"input_kind" = "authored_synthetic"
+"raw_capture_sha256" = "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2"
+"scope" = "declared common observations; raw source counters and unprojected geometry retained in captures"

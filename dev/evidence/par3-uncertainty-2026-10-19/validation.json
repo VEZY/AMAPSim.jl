@@ -1,0 +1,44 @@
+{
+  "status": "final_static_checks_passed",
+  "assertions_passed": 424,
+  "core_assertions": 285,
+  "cohort_assertions": 58,
+  "preparation_assertions": 81,
+  "full_package_suite_rerun": false,
+  "new_plant_ensembles_generated": 0,
+  "historical_reference_files_unchanged": 38,
+  "cpp_mechanism_files_unchanged": 157,
+  "previous_preparation_and_package_sources_unchanged": true,
+  "external_metadata_hashes_verified": 218,
+  "julia_source_files_match_projection_commit": 32,
+  "protocol_still_requires_review_and_execution_is_forbidden": true,
+  "holdout_opening_refused_under_current_proposal": true,
+  "development_attempts": [
+    {
+      "kind": "core",
+      "validated": false,
+      "reason": "Superseded during review before final source stabilization; fresh passing final run retained."
+    },
+    {
+      "kind": "cohort",
+      "validated": false,
+      "reason": "Interrupted owned process before holdout-admission correction; fresh passing final run retained."
+    }
+  ],
+  "proposal_file_sha256": {
+    "README.md": "70286bfe67b852642b26ab514ced8aa6b89679b9f488af1d014ba2a65a6b5f65",
+    "budget.toml": "9ba0b727a1c2c0fdcee4c02454f3a70fb9ca7eb587c11334638ad61c949f7987",
+    "julia-source-inventory.toml": "633ceea91959da9beee8389756edbdca42eb518325ee1f73d819624a7199dd70",
+    "protocol.toml": "a1359da6ad4e64f9840c0725d10322e1259a1a36fa1c2dbff72bab864e51a88a",
+    "seed-exposure-inventory.toml": "c7ca926fe462a906de82d427ec2f517a3176aabf03b1eaf42c576dac450da865"
+  },
+  "evidence_file_sha256": {
+    "README.md": "7496e7979dd3dafc6bd71d462f22c2b7fbb13dbe621264579770e9989b7f2d14",
+    "adapter-schema.md": "2f575849014dbc8ac37eb28783f415b0009b34d46c5d3be1126c306a7f545fc9",
+    "cohort-test-receipt.toml": "9a3a298d736b24a463576e9b576dee8dc935f61d60b064abb129ec79bd68c078",
+    "cohort-tests.log": "b3a10039c9a0dcaa7c5b32694b3818aa28953a98a00677828aac8d3a01ea8c48",
+    "core-test-receipt.toml": "24bb3ddb230385fa953e3a95706d36d897b210777b458b4544a16f5f5c06125f",
+    "core-tests.log": "cf070f6797bdae71fe9ff262cf2f94d8c724c41b1b0ca0c2381cb56d3842becb",
+    "proposal-schema-receipt.json": "93cfb466506d7b0ff0f074341466b48d5ae87cd73521a2ec9a5d5008347c81ff"
+  }
+}

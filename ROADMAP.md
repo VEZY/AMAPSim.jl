@@ -192,8 +192,31 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Le [protocole proposé](reference/legacy/distributions/proposed-v1/README.md)
   et son planificateur hors ligne séparent calibration/holdout et moteurs,
   réservent les graines antérieures et chiffrent les répétitions techniques.
-  Le gel reste à préparer : évaluateur d'incertitude validé, revue des
-  expositions externes et des marges/budgets. Aucun ensemble n'est généré.
+  **Évaluateur d'incertitude implémenté :** contrastes de Welch propres à chaque
+  borne du rapport des moyennes, bandes DKW marginales avec borne d'union et
+  rapports de quantiles obtenus par inversion de CDF. Le noyau passe 285
+  assertions via Kaimon, dont des oracles R indépendants et des cas adverses
+  d'arrondi, de variance nulle et de queues non bornées. L'adaptateur hors ligne
+  impose les ensembles de graines prévus, les identités et les reçus hachés,
+  sans compter les répétitions techniques comme des plantes supplémentaires.
+  L'admission passe 58 assertions et les 81 régressions de préparation restent
+  vertes, soit 424 assertions ciblées pour ce lot, sans nouvelle suite complète.
+  Les preuves et le résultat du contrôle d'admission sont dans le
+  [rapport d'incertitude](dev/evidence/par3-uncertainty-2026-10-19/README.md).
+  La [proposition finale à revoir](reference/legacy/distributions/final-proposal-v1/README.md)
+  conserve 32 plantes de calibration et 512 de holdout par profil et moteur,
+  soit 3 272 invocations avec répétitions. Le budget distingue les phases :
+  environ 5,25 Go bruts C++ pour la calibration, puis 83,98 Go pour le holdout ;
+  les réservations proposées sont 12 Go pour la calibration et 200 Go pour la
+  campagne complète. Les durées extrapolées des
+  mesures historiques restent à recalibrer sur le pipeline réel.
+  Le gel et toute exécution restent interdits dans cette proposition. Restent
+  les extracteurs d'observations réelles et leur producteur de reçus, la
+  justification des hypothèses RNG/échantillonnage, l'attestation des expositions
+  de graines hors inventaire et la revue des marges/budgets. L'inventaire borné
+  de 218 métadonnées externes ne trouve aucune graine prévue déjà observée.
+  Aucun ensemble n'est généré ; une autorisation de calibration puis une
+  décision distincte avant holdout sont prévues.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** critères passés séparément sur chaque partition, ou écarts

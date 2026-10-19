@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "schema_validated_execution_forbidden",
+  "kaimon_session": "865815a6",
+  "kaimon_eval_id": "18dcadb2",
+  "protocol_path": "reference/legacy/distributions/final-proposal-v1/protocol.toml",
+  "protocol_sha256": "a1359da6ad4e64f9840c0725d10322e1259a1a36fa1c2dbff72bab864e51a88a",
+  "adapter_path": "dev/evaluate_distribution_validation.jl",
+  "adapter_sha256": "49ebf6466b01ca7b01c50a2a8394853997f443195c1b6509315c6d1db2b20b63",
+  "profiles": 2,
+  "iid_samples": false,
+  "execution_allowed": false,
+  "freeze_allowed": false,
+  "holdout_refused_before_index": true,
+  "refusal": "ArgumentError: pending proposal cannot open holdout observations or index",
+  "model_invocations": 0
+}

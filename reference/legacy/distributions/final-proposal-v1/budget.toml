@@ -1,0 +1,154 @@
+schema_version = 1
+status = "proposed_resource_budget_not_approved"
+human_approved = false
+new_simulations_executed = false
+cost_basis = "Extrapolation from existing seed-1 elapsed wall durations and output-size metadata. C++ times include its capture command; Julia times cover generate_plant only under --compile=yes -O0. Not CPU time, a full-campaign runtime estimate, a power calculation, a worst-case bound or a production/cold/warm forecast."
+units = "bytes; decimal GB=1e9 bytes; GiB=2^30 bytes; seconds of elapsed wall time; serial hours=sum elapsed seconds/3600"
+profile_count = 2
+legacy_output_modes = ["linetree", "opf", "mtg"]
+legacy_topology_simplification = 0
+legacy_geometry_simplification = 0
+retention = "Keep all planned raw captures and failure attempts. Compression savings, deduplication and deletion are not assumed. No private raw data are published in the repository."
+
+[totals]
+logical_plants_per_engine = 1088
+logical_plants_both_engines = 2176
+cpp_invocations = 2176
+julia_invocations = 1096
+julia_technical_repeat_invocations = 8
+all_invocations = 3272
+raw_cpp_bytes_seed1_extrapolation = 89233249152
+raw_cpp_gb_seed1_extrapolation = 89.233249152
+raw_cpp_gib_seed1_extrapolation = 83.1049393415451
+serial_elapsed_hours_seed1_extrapolation = 120.50744063408777
+
+[reservation_proposal]
+factor_on_raw_cpp_extrapolation = 2.0
+full_raw_cpp_times_two_bytes = 178466498304
+calibration_first = "Discuss calibration only first: about 5.25 GB raw, about 10.50 GB at factor 2 before other artifacts. Holdout adds about 83.98 GB raw, about 167.97 GB at factor 2."
+full_campaign_discussion_target_gb = 200
+calibration_discussion_target_gb = 12
+policy = "Proposed disk reservations, not guarantees or authorization. Factor 2 allows one additional raw-sized reserve; logs, derived summaries, staged inputs, backups, seed variability and retries remain unbounded. Confirm actual free space and retention before each phase."
+
+[unknowns]
+items = ["Peak resident memory and safe worker count", "Seed-to-seed output-size/runtime variability", "Process startup/compilation effects and wall-clock contention", "Input staging duplication and filesystem overhead", "Logs, derived summaries, cohort receipts and backups", "Transient failures/retries and partial output retention", "Costs of Julia manifest generation/writing, provenance authentication and uncertainty evaluation", "Compression/deduplication gains are not budgeted"]
+parallelism = "Use a separately approved worker limit after calibration resource measurements. Dividing serial totals by workers is an ideal lower scenario, not a promised wall time."
+
+[historical_julia_cost_receipt]
+archive_relative_path = "par3-projection-2026-10-19/authentic-julia/receipt.toml"
+sha256 = "dbd02733256b98e5eba99fa25bccc18caca9a9eeb4c0fbc633f5a2735709c5b4"
+context = "One already generated seed-1 plant per profile under Julia 1.13.1 --compile=yes -O0. The separately running focused tests used --compile=min -O0; those test timings are not extrapolated here. No production or cold/warm inference."
+timed_scope = "dev/refresh_legacy_baselines.jl:58 measures @elapsed generate_plant only. Package loading, run_manifest, writing outputs, independent direct observations, between-case GC and evaluation are outside this timer. In-call compilation/GC are not separated."
+driver_path = "dev/refresh_legacy_baselines.jl"
+driver_sha256 = "f66f16f86477b3e673edbb287fd80952cfd76832b119bc26652c247bb5da7c6c"
+launch_metadata_archive_relative_path = "par3-projection-2026-10-19/owned-process-detail.json"
+launch_metadata_sha256 = "3a02b8ef37dfdcfb75b25532888c31498ad9a1903ad0a6a61903e43d334f0b21"
+recalibration_policy = "After separately authorizing calibration, measure the actual intended execution mode, complete pipeline, peak memory, raw/derived storage and worker contention before reviewing any holdout budget."
+
+[[phases]]
+id = "calibration"
+statistical_plants_per_profile_per_engine = 32
+cpp_invocations = 128
+julia_primary_invocations = 64
+julia_extra_repeat_invocations = 4
+all_invocations = 196
+raw_cpp_bytes_seed1_extrapolation = 5249014656
+raw_cpp_gb_seed1_extrapolation = 5.249014656
+cpp_serial_elapsed_hours_seed1_extrapolation = 1.139825007928889
+julia_serial_elapsed_hours_seed1_extrapolation = 6.274514830248333
+serial_elapsed_hours_seed1_extrapolation = 7.414339838177222
+authorized = false
+
+[[phases]]
+id = "holdout"
+statistical_plants_per_profile_per_engine = 512
+cpp_invocations = 2048
+julia_primary_invocations = 1024
+julia_extra_repeat_invocations = 4
+all_invocations = 3076
+raw_cpp_bytes_seed1_extrapolation = 83984234496
+raw_cpp_gb_seed1_extrapolation = 83.984234496
+cpp_serial_elapsed_hours_seed1_extrapolation = 18.237200126862223
+julia_serial_elapsed_hours_seed1_extrapolation = 94.85590066904832
+serial_elapsed_hours_seed1_extrapolation = 113.09310079591054
+authorized = false
+
+[[historical_cpp_cost_observations]]
+profile = "rauh_age14"
+run = 1
+path = "par3-2026-10-19/legacy-unsimplified/mod_rauh_age14_seed1_unsimplified/run-1/manifest.json"
+sha256 = "11e22900bc52a39500ab02d0568563df61b12ffafff3d85258960caf925f8b1a"
+raw_bytes = 34967825
+elapsed_seconds = 28.51631843
+
+[[historical_cpp_cost_observations]]
+profile = "rauh_age14"
+run = 2
+path = "par3-2026-10-19/legacy-unsimplified/mod_rauh_age14_seed1_unsimplified/run-2/manifest.json"
+sha256 = "32be8a9fa2ecbb8140393cc0dbac3f2ff7f7f97f7aade33bbba8381a8b34bc78"
+raw_bytes = 34967825
+elapsed_seconds = 27.151621471
+
+[[historical_cpp_cost_observations]]
+profile = "merisier_age20"
+run = 1
+path = "par3-2026-10-19/legacy-unsimplified/merisier_age20_seed1_unsimplified/run-1/manifest.json"
+sha256 = "e437df26a817d682d5c7519bf42cdd890f2dfb76af512eef0b9dbb12543cc09f"
+raw_bytes = 47048029
+elapsed_seconds = 30.865901472
+
+[[historical_cpp_cost_observations]]
+profile = "merisier_age20"
+run = 2
+path = "par3-2026-10-19/legacy-unsimplified/merisier_age20_seed1_unsimplified/run-2/manifest.json"
+sha256 = "380f13da153460309e2f58a9fff9941df960d091082c73e4303f762ebc469d1c"
+raw_bytes = 47048029
+elapsed_seconds = 41.696472019
+
+[[historical_julia_cost_observations]]
+profile = "rauh_age14"
+seed = 1
+elapsed_seconds = 310.38551225
+manifest_size_bytes = 22247
+
+[[historical_julia_cost_observations]]
+profile = "merisier_age20"
+seed = 1
+elapsed_seconds = 353.974881541
+manifest_size_bytes = 34046
+
+
+[effectif_rationale]
+status = "proposed_design_arithmetic_not_power_or_acceptance"
+alpha_per_metric = 0.05
+calibration_n_per_profile_per_engine = 32
+calibration_dkw_radius_per_engine = 0.2616661349253651
+calibration_two_engine_cdf_penalty = 0.5233322698507302
+calibration_role = "Diagnostic only: the CDF penalty exceeds 0.2 even at empirical distance 0; p 0.1/0.9 DKW quantile intervals extend outside finite empirical probabilities. No confirmatory calibration equivalence claim."
+holdout_n_per_profile_per_engine = 512
+holdout_dkw_radius_per_engine = 0.06541653373134128
+holdout_two_engine_cdf_penalty = 0.13083306746268256
+holdout_max_empirical_cdf_distance_for_margin_0_2 = 0.06916693253731745
+holdout_tail_quantile_probabilities = [0.1, 0.9]
+holdout_tail_interval_rationale = "Per-engine radius about 0.0654165 is below 0.1, so p±epsilon stays strictly inside (0,1) at p 0.1 and 0.9; empirical inverse bounds are finite for finite observed samples. This does not guarantee narrow or passing ratio bounds."
+policy = "No biological power guarantee, no new result-based margin selection, no post-hoc reduction/top-up of N for cost or acceptance. All assumptions and engineering margins require review."
+
+[workspace_capacity_snapshot]
+observation_date = "2026-10-19"
+source = "Parent-reported df -k observation of the shared workspace during proposal preparation"
+filesystem = "/dev/disk3s5"
+reported_total_kib = 971350180
+reported_used_kib = 832000000
+reported_available_kib = 88000000
+reported_use_percent = 91
+available_bytes = 90112000000
+available_decimal_gb = 90.112
+calibration_target_12gb_fits_this_snapshot = true
+full_campaign_target_200gb_fits_this_snapshot = false
+interpretation = "A dated observation of a shared changing disk, not reserved capacity or a guarantee of availability. Reported available KiB is used directly, not inferred by subtracting APFS total/used values."
+
+[storage_decision]
+status = "review_other_volume_or_separately_authorized_space_recovery_before_holdout"
+human_approved = false
+additional_cleanup_authorized = false
+policy = "The current snapshot is insufficient for the proposed 200 GB campaign reservation. The proposed 12 GB calibration reservation fits only this snapshot; recheck free capacity before any separately authorized phase. Discuss another volume or separately authorized space recovery before holdout."

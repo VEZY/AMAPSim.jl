@@ -176,9 +176,26 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Les 142 tests de l'outillage de référence passent ; les fixtures figées
   restent inchangées. Les [reçus](dev/evidence/par3-2026-10-19/validation.json)
   conservent les échecs et interruptions antérieurs.
-  Terminer la projection des niveaux compressés et les métriques d'attachement
-  conjointes, puis fixer métriques, seuils et partitions calibration/holdout avant les
-  ensembles ; promouvoir les références authentiques avec leur provenance.
+  **Projection des niveaux compressés terminée pour la topologie non
+  simplifiée :** masque global U/C/Z calculé avant filtrage des conteneurs
+  vides et des sous-arbres Nature 2, comptes d'export distincts des candidats,
+  et contrat explicite utilisé par les comparateurs. Cinq contrôles C++ gelés
+  avant capture donnent dix captures authentifiées ; le rejeu Julia concorde
+  sur les comptes, classes/échelles compressées et ordres. Les résumés génériques
+  ne capturent toujours pas C par ordre et le signalent indisponible ; le
+  fixture ciblé le conserve directement depuis les lignes brutes.
+  Validation Kaimon du lot : 1 432 assertions ciblées, 56 de rejeu indépendant
+  et 81 de préparation des distributions ; 151 tests d'outillage passent.
+  Aucun nouveau passage de la suite complète n'est revendiqué. Les diagnostics
+  Rauh/Merisier régénérés conservent les compteurs natifs et les écarts connus.
+  Voir le [rapport du lot](dev/evidence/par3-projection-2026-10-19/README.md).
+  Le [protocole proposé](reference/legacy/distributions/proposed-v1/README.md)
+  et son planificateur hors ligne séparent calibration/holdout et moteurs,
+  réservent les graines antérieures et chiffrent les répétitions techniques.
+  Le gel reste à préparer : évaluateur d'incertitude validé, revue des
+  expositions externes et des marges/budgets. Aucun ensemble n'est généré.
+  Terminer également les métriques d'attachement conjointes et promouvoir les
+  références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** critères passés séparément sur chaque partition, ou écarts
   et limites annoncés explicitement. L'identité à seed C++/Julia identique n'est
   pas promise par défaut ; un besoin d'identité exacte ouvrirait un lot distinct.

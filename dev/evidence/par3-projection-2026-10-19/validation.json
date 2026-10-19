@@ -1,0 +1,509 @@
+{
+  "assembled_at_utc": "2026-10-19T19:30:34.186563+00:00",
+  "control_protocol_freeze_commit": "503fd0d",
+  "external_archive_relative_to_package": "../archive/validation/par3-projection-2026-10-19",
+  "frozen_fixtures": {
+    "all_byte_identical": true,
+    "cpp_fixture_file_count": 157,
+    "new_independent_fixture": "test/fixtures/legacy_projection/index.toml",
+    "original_reference_file_count": 38,
+    "original_reference_scope": "36 files under test/fixtures/reference plus fixture README/index",
+    "revision": "77cb0246f95df9852faae2bc93ad350a580b17c2",
+    "scopes": [
+      {
+        "byte_identical": true,
+        "file_count": 36,
+        "path": "test/fixtures/reference"
+      },
+      {
+        "byte_identical": true,
+        "file_count": 157,
+        "path": "test/fixtures/cpp_mechanisms"
+      }
+    ]
+  },
+  "git_revision_before_evidence_commit": "e9aa9a54ca2fbcd4ac09cdaeeba747e452b0adcc",
+  "kaimon": {
+    "execution": "Fresh child processes created through Kaimon; test environment pinned in run receipts.",
+    "julia_version": "1.13.1",
+    "package_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+    "session": "865815a6"
+  },
+  "limitations": [
+    "No new complete package-suite run is claimed; focused tests, independent controls and authentic diagnostics are reported separately.",
+    "Projection is for unsimplified topology only. Default topology-sharing behavior is a separate compatibility contract.",
+    "Generic schema-5 summaries lack C-by-order observations; the general comparator marks them unavailable, while the dedicated raw-C fixture validates the targeted C strata.",
+    "Two technical archived repeats per deterministic control do not increase the number of independent plants.",
+    "Rauh/Merisier seed-1 structural comparisons remain nonexact; no distribution equivalence, biological calibration or geometry parity is claimed.",
+    "The proposed distribution margins/sample counts require review, a validated uncertainty evaluator and external seed-exposure audit before a future frozen run.",
+    "No calibration ensemble or holdout was generated; the planner cannot execute or freeze a study.",
+    "Diagnostic generation durations include compilation and concurrency and are not performance measurements."
+  ],
+  "process_status_artifact": {
+    "location": "external_validation_archive",
+    "path": "process-status-final.toml",
+    "sha256": "c810e0d6efc3a49bd66e0fa10318701623dec1eb4241556ce6ccda353cefe097",
+    "size_bytes": 414
+  },
+  "retained_evidence_inventory": {
+    "all_utf8": true,
+    "artifacts": [
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/audit_projection_controls.py",
+        "sha256": "5638ac8c7d7d76b60d11d8b42e45f09b1160cbb7953e35da791e9a26a5d31f77",
+        "size_bytes": 14236
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/authentic-comparisons.json",
+        "sha256": "5e22ca5b6d65b931c37a7c1c3052324d2ce45910da19f44c797d38ad201077e1",
+        "size_bytes": 5003
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/authentic-julia-receipt.toml",
+        "sha256": "dbd02733256b98e5eba99fa25bccc18caca9a9eeb4c0fbc633f5a2735709c5b4",
+        "size_bytes": 4912
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/controls-julia-receipt.toml",
+        "sha256": "703ddef76991fc79b573ffc0d1a8ada0a5f978ce1e5acce7006a95deb3a04f42",
+        "size_bytes": 4082
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/distribution-plan-portable-summary.toml",
+        "sha256": "84ef953177106c6f335bf53b8e17d5e5915250778779bbf70ff3d086124e6c4c",
+        "size_bytes": 26013
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/distribution-preparation-final-receipt.toml",
+        "sha256": "1d34879741c73ff511cdc98004df7d34a2860cd5ef7ea6fd1c6edd4d4131bdca",
+        "size_bytes": 1080
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/focused-corrected-receipt.toml",
+        "sha256": "2ad427158e2f062d0bafa1816fe704e13010dc893108ceac7dbc05f239b7bd18",
+        "size_bytes": 6663
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/julia-merisier_age20_seed1.toml",
+        "sha256": "6667e633e47c8aa3b9edaf621fe5a81b9e23a741ad620c45ecc3caebd5ecfb53",
+        "size_bytes": 34046
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/julia-mod_rauh_age14_seed1.toml",
+        "sha256": "a8e110ea3c38cc248e32242785fd85a9c2ca391599b696cc405997b3934d2a64",
+        "size_bytes": 22247
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/merisier-unsimplified-projected-structure.json",
+        "sha256": "521b4711458c74b0a5a660939e966f6da7e8176d2285d0c2e232b71cdb003f13",
+        "size_bytes": 50329
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/preparation.json",
+        "sha256": "3713c334639d7858ad8f08efc87c855e884f233a3d49ff5ed13ef249f67a88a5",
+        "size_bytes": 21658
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/projection-controls-observations.json",
+        "sha256": "3f51f950f66ec1b1e958c909e8e49658f2ad87efc1b832608b0de223200e9b5d",
+        "size_bytes": 39981
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/projection-controls-provenance.json",
+        "sha256": "7d1f098c8b0e3c1634779a082962abbfa72cfc9768510f28a8c12dcc54019543",
+        "size_bytes": 5094
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/rauh-unsimplified-projected-structure.json",
+        "sha256": "96c7edfaf4926eed7b4eec3f19dbcb4a644eba3de71b60774e1bc237e683eeba",
+        "size_bytes": 31103
+      },
+      {
+        "location": "repository",
+        "path": "dev/evidence/par3-projection-2026-10-19/reference-harness-tests.json",
+        "sha256": "55e1ab9be77662eb142a85a18aa3476c15d94e0accb1b1ca828a2e1931a9617e",
+        "size_bytes": 6928
+      }
+    ],
+    "file_count": 15,
+    "raw_assets_retained": false,
+    "total_bytes": 273375
+  },
+  "schema_version": 1,
+  "source_projection_commit": "c092a63aa5fa9f82f0a04be39ff9ebecf350386a",
+  "status": "compressed_projection_validated_distribution_preparation_validated_no_ensemble_generated",
+  "validations": {
+    "archived_controls": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-projection-2026-10-19/projection-controls-observations.json",
+          "sha256": "3f51f950f66ec1b1e958c909e8e49658f2ad87efc1b832608b0de223200e9b5d",
+          "size_bytes": 39981
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-projection-2026-10-19/projection-controls-provenance.json",
+          "sha256": "7d1f098c8b0e3c1634779a082962abbfa72cfc9768510f28a8c12dcc54019543",
+          "size_bytes": 5094
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "audit/audit-receipt.json",
+          "sha256": "6b76bffe6a458672cbc7f529de57d721a0443766f19ce76ef0a45290b1adb84a",
+          "size_bytes": 45037
+        }
+      ],
+      "captures": 10,
+      "cases": 5,
+      "independent_of_julia": true,
+      "source_revision_of_archived_binary": "unknown",
+      "status": "authenticated_all_prespecified_gates_qualified"
+    },
+    "authentic_baselines": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "authentic-julia/receipt.toml",
+          "sha256": "dbd02733256b98e5eba99fa25bccc18caca9a9eeb4c0fbc633f5a2735709c5b4",
+          "size_bytes": 4912
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "authentic-baselines.log",
+          "sha256": "fdfd65a02761c2c2827ac4a22a817352c6072c1e50416c6eb993050dbb2774bd",
+          "size_bytes": 646
+        },
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-projection-2026-10-19/authentic-comparisons.json",
+          "sha256": "5e22ca5b6d65b931c37a7c1c3052324d2ce45910da19f44c797d38ad201077e1",
+          "size_bytes": 5003
+        }
+      ],
+      "cases": [
+        {
+          "all_equal": false,
+          "case_name": "mod_rauh_age14_seed1",
+          "cohort": "explicit_unsimplified_0_0",
+          "comparison": "rauh-unsimplified-projected-structure.json",
+          "comparison_argv": [
+            "python3",
+            "reference/legacy/docker/compare_structures.py",
+            "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/mod_rauh_age14_seed1_unsimplified/seed-1.json",
+            "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/julia-mod_rauh_age14_seed1.toml",
+            "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/rauh-unsimplified-projected-structure.json",
+            "--axis-state-contract",
+            "raw_only"
+          ],
+          "comparison_exitcode": 1,
+          "comparison_sha256": "96c7edfaf4926eed7b4eec3f19dbcb4a644eba3de71b60774e1bc237e683eeba",
+          "counts": {
+            "axis_count": {
+              "difference": 77,
+              "julia": 9007,
+              "legacy": 8930
+            },
+            "element_count": {
+              "difference": 77,
+              "julia": 46444,
+              "legacy": 46367
+            },
+            "growth_cycle_count": {
+              "difference": 0,
+              "julia": 0,
+              "legacy": 0
+            },
+            "growth_unit_count": {
+              "difference": 77,
+              "julia": 11693,
+              "legacy": 11616
+            },
+            "zone_count": {
+              "difference": 77,
+              "julia": 17377,
+              "legacy": 17300
+            }
+          },
+          "distinct_seeds": 1,
+          "julia_manifest": "julia-mod_rauh_age14_seed1.toml",
+          "julia_manifest_sha256": "a8e110ea3c38cc248e32242785fd85a9c2ca391599b696cc405997b3934d2a64",
+          "legacy_summary_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/mod_rauh_age14_seed1_unsimplified/seed-1.json",
+          "legacy_summary_sha256": "aa6db6c7b63f13607e74fc83634baa75279b85bafba2d71475755fa818c586dd",
+          "metric_count": 183,
+          "native_and_candidate_counters_unchanged": true,
+          "seed": 1,
+          "stage": 14,
+          "unequal_metrics": 29
+        },
+        {
+          "all_equal": false,
+          "case_name": "merisier_age20_seed1",
+          "cohort": "explicit_unsimplified_0_0",
+          "comparison": "merisier-unsimplified-projected-structure.json",
+          "comparison_argv": [
+            "python3",
+            "reference/legacy/docker/compare_structures.py",
+            "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/merisier_age20_seed1_unsimplified/seed-1.json",
+            "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/julia-merisier_age20_seed1.toml",
+            "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-projection-2026-10-19/merisier-unsimplified-projected-structure.json",
+            "--axis-state-contract",
+            "raw_only"
+          ],
+          "comparison_exitcode": 1,
+          "comparison_sha256": "521b4711458c74b0a5a660939e966f6da7e8176d2285d0c2e232b71cdb003f13",
+          "counts": {
+            "axis_count": {
+              "difference": -9,
+              "julia": 1338,
+              "legacy": 1347
+            },
+            "element_count": {
+              "difference": 2466,
+              "julia": 63486,
+              "legacy": 61020
+            },
+            "growth_cycle_count": {
+              "difference": 0,
+              "julia": 0,
+              "legacy": 0
+            },
+            "growth_unit_count": {
+              "difference": 519,
+              "julia": 5032,
+              "legacy": 4513
+            },
+            "zone_count": {
+              "difference": 339,
+              "julia": 7302,
+              "legacy": 6963
+            }
+          },
+          "distinct_seeds": 1,
+          "julia_manifest": "julia-merisier_age20_seed1.toml",
+          "julia_manifest_sha256": "6667e633e47c8aa3b9edaf621fe5a81b9e23a741ad620c45ecc3caebd5ecfb53",
+          "legacy_summary_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/unsimplified-audit/authenticated/merisier_age20_seed1_unsimplified/seed-1.json",
+          "legacy_summary_sha256": "386394d78b48b1b064a9f67eeb1212216422f9dc006a2cc91647dc1bd5891766",
+          "metric_count": 320,
+          "native_and_candidate_counters_unchanged": true,
+          "seed": 1,
+          "stage": 20,
+          "unequal_metrics": 266
+        }
+      ],
+      "holdout_generated": false,
+      "native_and_candidate_counters_unchanged": true,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0
+      },
+      "scope": "Fresh seed-1 diagnostics on the final projection source, compared only with the authenticated explicit -S0 -s0 cohort. Not ensemble/distribution acceptance or a performance benchmark.",
+      "source_hashes_match": true,
+      "status": "completed_nonexact_diagnostic"
+    },
+    "controls_julia": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "controls-julia-receipt.toml",
+          "sha256": "703ddef76991fc79b573ffc0d1a8ada0a5f978ce1e5acce7006a95deb3a04f42",
+          "size_bytes": 4082
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "controls-julia.log",
+          "sha256": "d72a3f560a91d13ae62051f51848b1d25f37d5a6f6804770e313e93f21206b7f",
+          "size_bytes": 408
+        }
+      ],
+      "completed": true,
+      "documentation_change_note": null,
+      "documentation_changes_after_run": [],
+      "errors": 0,
+      "failed": 0,
+      "passed": 56,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0
+      },
+      "source_and_input_hashes_match": true,
+      "status": "passed",
+      "tested_code_and_protocol_hashes_match": true,
+      "total": 56
+    },
+    "distribution_preparation_final": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "distribution-preparation-final-receipt.toml",
+          "sha256": "1d34879741c73ff511cdc98004df7d34a2860cd5ef7ea6fd1c6edd4d4131bdca",
+          "size_bytes": 1080
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "distribution-preparation-final.log",
+          "sha256": "f95e466d0ae8b275a360d07ee4b04c6b21f8fe2ddebc451286d88d6875bd1b0f",
+          "size_bytes": 841
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "distribution-plan-portable.toml",
+          "sha256": "05128b957008938c9a2aec8c38f6dc77f26eb149f86e7332459363fc8a6c2e28",
+          "size_bytes": 320183
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "distribution-plan-portable-summary.toml",
+          "sha256": "84ef953177106c6f335bf53b8e17d5e5915250778779bbf70ff3d086124e6c4c",
+          "size_bytes": 26013
+        }
+      ],
+      "blockers": [
+        "external_prior_seed_exposure_reviewed",
+        "margins_and_budget_reviewed",
+        "uncertainty_evaluator_implemented_validated_pinned"
+      ],
+      "completed": true,
+      "documentation_change_note": "The distribution README later clarified C++ seed-1 technical repeats versus Julia seeds 1/2 and the ignored historical manifest exception. No code, protocol or fixture changed.",
+      "documentation_changes_after_run": [
+        {
+          "captured_sha256": "d3d6b153a310899520413333960fc69ec707424fc6a8f0ea88f0a1fe015e41ed",
+          "current_sha256": "908499a7187d0f550e47330bfe396a834ac36f61c5e14df6254cb1e00a0f15f7",
+          "path": "reference/legacy/distributions/proposed-v1/README.md"
+        }
+      ],
+      "errors": 0,
+      "failed": 0,
+      "historical_environment_note": "The ignored test/Manifest-v1.13.toml is immutable run context, not a mandatory local file. Portable mirror test verifies absent/different local manifests and rejects missing mandatory source/Project files.",
+      "invocation_count": 3272,
+      "job_count": 2176,
+      "passed": 81,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0
+      },
+      "proposal_status": "proposed_not_frozen",
+      "results_evaluated": false,
+      "source_and_input_hashes_match": false,
+      "source_projection_gate_resolved": true,
+      "status": "passed",
+      "tested_code_and_protocol_hashes_match": true,
+      "total": 81
+    },
+    "distribution_preparation_initial": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "distribution-preparation.log",
+          "sha256": "cbd847b9dd6077c477cc660b691023559d641d27758c63147f960107241619ae",
+          "size_bytes": 733
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "distribution-preparation-receipt.toml",
+          "sha256": "c8a8a1586ffb89c13ddedb5c3ae623962e1acf14b419e920ddc8307a5639efb2",
+          "size_bytes": 1080
+        }
+      ],
+      "note": "Initial planner required an ignored local Julia manifest; final replay additionally checks a fresh-checkout mirror without it. No source-model change or extra simulation.",
+      "passed": 70,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0
+      },
+      "status": "passed_then_superseded_by_portability_fix",
+      "total": 70
+    },
+    "focused_corrected": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "focused-corrected-receipt.toml",
+          "sha256": "2ad427158e2f062d0bafa1816fe704e13010dc893108ceac7dbc05f239b7bd18",
+          "size_bytes": 6663
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "focused-corrected.log",
+          "sha256": "c2fd1a344e41f58ceb29a71429d56502488cd26d0409aedbd085c5ce587fcbf5",
+          "size_bytes": 10378
+        }
+      ],
+      "completed": true,
+      "documentation_change_note": null,
+      "documentation_changes_after_run": [],
+      "errors": 0,
+      "failed": 0,
+      "passed": 1432,
+      "process": {
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0
+      },
+      "source_and_input_hashes_match": true,
+      "status": "passed",
+      "tested_code_and_protocol_hashes_match": true,
+      "total": 1432
+    },
+    "focused_initial": {
+      "artifacts": [
+        {
+          "location": "external_validation_archive",
+          "path": "focused-initial.log",
+          "sha256": "c21badb3190364cffbaf1d33be59f7163a21ba782952c3b2fe714a89ee83ea3d",
+          "size_bytes": 15440
+        },
+        {
+          "location": "external_validation_archive",
+          "path": "focused-initial-receipt.toml",
+          "sha256": "d92a2ef33294199af11594dad0b25fb11b15b969ee0f2094ebb402a5875eec76",
+          "size_bytes": 3513
+        }
+      ],
+      "errors": 1,
+      "failed": 0,
+      "passed": 1419,
+      "process": {
+        "exitcode": 1,
+        "running": false,
+        "termsignal": 0
+      },
+      "repair": "The new test now passes topology.scene to topology_signature; production source unchanged by repair.",
+      "status": "failed_test_argument_then_repaired",
+      "total": 1420
+    },
+    "reference_harness": {
+      "artifacts": [
+        {
+          "location": "repository",
+          "path": "dev/evidence/par3-projection-2026-10-19/reference-harness-tests.json",
+          "sha256": "55e1ab9be77662eb142a85a18aa3476c15d94e0accb1b1ca828a2e1931a9617e",
+          "size_bytes": 6928
+        }
+      ],
+      "hash_scope": "Post-run inventory and observed completed test result; no rerun solely to make a receipt.",
+      "historical_tests_unchanged": 142,
+      "new_tests": 9,
+      "status": "passed",
+      "tests": 151
+    }
+  }
+}

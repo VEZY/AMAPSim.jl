@@ -1,0 +1,140 @@
+all_cases_accepted = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 32
+case_count = 26
+file_count = 157
+geometry_atol_native = 1.0e-7
+geometry_rtol = 1.0e-12
+index_sha256 = "433e8781e0db38248565bbdec8502fae38547a3c0fcc3235cf629d5b2d912ecc"
+schema_version = 1
+
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 8
+case = "cycle-delayed-forced"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "cycle-delayed-forced-cap"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "cycle-delayed-forced-cap-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 8
+case = "cycle-delayed-forced-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "geometry-lateral45"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "geometry-lateral45-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_death_total_pruning_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_death_total_pruning_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "synthetic_delayed_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "synthetic_delayed_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "synthetic_dormancy_stage3"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "synthetic_dormancy_stage3-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_failed_test_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_failed_test_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_immediate_semimarkov_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_immediate_semimarkov_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_immediate_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_immediate_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_progressive_pruning_stage5"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_progressive_pruning_stage5-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_traumatic_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "synthetic_traumatic_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "synthetic_unbranched_stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 2
+case = "synthetic_unbranched_stage1-second-seed"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "traumatic-tail-mortality-stage1"
+[[cases]]
+acceptance_passed = true
+all_discrete_equal = true
+bounded_known_geometry_paths = 0
+case = "traumatic-tail-mortality-stage1-second-seed"

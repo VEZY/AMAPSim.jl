@@ -40,8 +40,12 @@ sans dépendance par chemin vers un sibling. Les manifestes résolus, rapports
 d’environnement et résultats datés sont conservés hors du package ; les hashes et
 limites figurent dans les [preuves BASE-1/PAR-1](dev/evidence/base1-par1-2026-10-19/README.md).
 La lecture en lot couvre 298/298 FPA et les 303 cas déclarés, sans modifier les
-entrées. Les résultats de simulation et la parité C++ restent à établir dans
-PAR-2 à PAR-4.
+entrées. PAR-2 apporte désormais 26 comparaisons mécanistes déterministes avec
+un moteur C++ indépendant : événements, états et comptes observés concordent
+exactement ; les 32 écarts de coordonnées déclarés restent bornés et suivis dans
+PAR-4. Les preuves et leurs limites sont dans le
+[rapport PAR-2](dev/evidence/par2-2026-10-19/README.md). La parité globale de
+topologie, de distributions et de géométrie reste à établir dans PAR-3/PAR-4.
 
 Les validations distantes du 14 octobre restent des preuves historiques :
 [matrice Julia, CLI, extensions, outils de référence et benchmark de contrôle](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599669279),
@@ -73,7 +77,7 @@ validation de performance, fusion, publication ou parité historique complète.
 | Lumière dynamique | Partiel | Exemple de croissance avec actualisation géométrique et lumineuse ; correspondance propriétaire botanique/rendu. Couplage à sens unique avec calendrier exploratoire. |
 | Photosynthèse et allocation | Partiel | ArchimedLight → conversion explicite d'aire → FvCB/Medlyn → gain de carbone → allocation par fractions. Une heure sur une architecture figée ; aucune rétroaction sur sa croissance. |
 | Interface | Partiel | Éditeur Bonito de composition de scène et rendu Makie. Éditeur botanique, simulation progressive et comparaison interactive restent à développer. |
-| Validation et performance | Partiel | Douze fixtures synthétiques hachées, captures/comparateurs historiques, tests, CI, documentation et benchmarks avec provenance. Critères authentiques et budgets temps réel restent ouverts. |
+| Validation et performance | Partiel | Douze fixtures synthétiques préservées et 26 cas mécanistes C++ indépendants, hachés et rejouables hors ligne ; tests, CI, documentation et benchmarks avec provenance. Parité globale et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
 | Dépendances enregistrées | Fait | Migration intégrée localement (`415922a`), environnements résolus sans siblings et validations Kaimon conservées dans les preuves BASE-1. |
 
@@ -129,11 +133,24 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   provenance, rejeu identique dans une session Kaimon fraîche et tests ciblés
   55/55. Les ressources sont inventoriées ; leur résolution et les simulations
   ne sont pas validées. Voir le [rapport et ses limites](dev/evidence/base1-par1-2026-10-19/README.md).
-- [ ] **PAR-2 — comparer les mécanismes indépendamment (P0 ; après PAR-1).**
-  Capturer de petits cas déterministes de dormance, ramifications, mortalité,
-  élagage et géométrie, avec oracle C++ indépendant des attentes Julia.
-  **Acceptation :** traces, événements et topologie concordent sur le périmètre
-  déclaré ; fixtures compactes, hachées et utilisables sans exécutable historique.
+- [x] **PAR-2 — comparer les mécanismes indépendamment (P0 ; après PAR-1).**
+  26 cas de 13 profils déterministes : dormance, ramifications, tests non
+  réalisés, fins de cycle, mortalité, élagage et insertion géométrique. Deux
+  seeds par profil et deux processus C++ frais par cas donnent 52 captures
+  reproductibles ; les attentes sont extraites uniquement de leurs traces.
+  Ordonnancement, calendrier et compte des tests, insertion primaire et
+  consommation des événements ont été corrigés selon ces observations.
+  **Acceptation mécaniste satisfaite via Kaimon :** traces, événements, états,
+  ramifications et comptes topologiques observés concordent exactement. Les
+  32 écarts géométriques bornés sur 10 cas restent explicitement dans PAR-4,
+  sans élargir la tolérance générale. Les 157 fichiers du nouveau registre
+  sont vérifiés et rejouables sans moteur historique ; les 38 fichiers du
+  registre synthétique original restent inchangés. La validation Kaimon
+  combine une suite complète et le rejeu des quatre tests ajustés :
+  7633 assertions couvertes sans échec restant, à code de production
+  inchangé. La documentation et les 96 tests Python passent également.
+  Les limites géométriques et du mode primaire 6 restent dans PAR-4.
+  Voir le [rapport et les reçus](dev/evidence/par2-2026-10-19/README.md).
 - [ ] **PAR-3 — valider la topologie et les distributions (P0 ; après PAR-2).**
   Analyser le résidu latéral Merisier et conserver la concordance structurelle
   Rauh. Fixer métriques, seuils et partitions calibration/holdout avant les
@@ -147,6 +164,15 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   **Acceptation :** causes localisées ; correspondance des organes, coordonnées,
   enveloppes et tessellation évaluées séparément selon des critères justifiés.
   Une tolérance ne doit pas masquer une position ou un organe manquant.
+  Les petits cas PAR-2 ajoutent un résidu distinct : la perturbation historique
+  du repère presque vertical produit 32 chemins de coordonnées connus sur
+  10 cas, vues dupliquées incluses, en unités natives du modèle. Leur cause et
+  leurs bornes sont démontrées ; la reconstruction Julia conserve des repères
+  orthonormaux. Ce choix et son effet global restent à évaluer ici.
+  Le nouveau cas C++ d'insertion valide le mode ordinaire 1, angle primaire
+  inclus. Les autres modes primaires restent hors de ce contrat ; le mode 6
+  n'applique pas encore cet angle. Son test local vérifie la rotation sur son
+  propre porteur, sans établir sa parité C++ complète.
 - [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
   un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
   utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.

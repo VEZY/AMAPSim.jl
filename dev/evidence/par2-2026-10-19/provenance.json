@@ -1,0 +1,1512 @@
+{
+  "authored_variant_recipes": {
+    "forced_cycles": {
+      "base_input": "test/fixtures/reference/synthetic_cycle_delayed_stage1/input/synthetic.fpa",
+      "base_input_sha256": "e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33",
+      "pre_capture_protocol_sha256": "55bf8030b24457f2aa16be4a1d2ff9e8c76fc7395620a8247e00c6fc888f163c",
+      "profiles": [
+        {
+          "case": "cycle-delayed-forced",
+          "edits": [
+            {
+              "line_one_based": 19,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprogress"
+            },
+            {
+              "line_one_based": 23,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "pbremain"
+            },
+            {
+              "line_one_based": 53,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtsleepcyc1"
+            },
+            {
+              "line_one_based": 57,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 2",
+              "parameter": "rtneod1"
+            },
+            {
+              "line_one_based": 59,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneop1"
+            },
+            {
+              "line_one_based": 60,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneob1"
+            },
+            {
+              "line_one_based": 62,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 1",
+              "parameter": "rtneopp1"
+            },
+            {
+              "line_one_based": 65,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtsleepcyc2"
+            },
+            {
+              "line_one_based": 66,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneocyc2"
+            },
+            {
+              "line_one_based": 68,
+              "new_record": "0 1 1 1",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefp2"
+            },
+            {
+              "line_one_based": 69,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneod2"
+            },
+            {
+              "line_one_based": 70,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneon2"
+            },
+            {
+              "line_one_based": 71,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneop2"
+            },
+            {
+              "line_one_based": 72,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneob2"
+            },
+            {
+              "line_one_based": 73,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopn2"
+            },
+            {
+              "line_one_based": 74,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopp2"
+            },
+            {
+              "line_one_based": 75,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefd2"
+            },
+            {
+              "line_one_based": 76,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopd2"
+            },
+            {
+              "line_one_based": 77,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtsleepcyca"
+            },
+            {
+              "line_one_based": 78,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneocyca"
+            },
+            {
+              "line_one_based": 79,
+              "new_record": "0 1 1 2",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefna"
+            },
+            {
+              "line_one_based": 80,
+              "new_record": "0 1 1 1",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefpa"
+            },
+            {
+              "line_one_based": 81,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneoda"
+            },
+            {
+              "line_one_based": 82,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneona"
+            },
+            {
+              "line_one_based": 83,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopa"
+            },
+            {
+              "line_one_based": 84,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneoba"
+            },
+            {
+              "line_one_based": 85,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopna"
+            },
+            {
+              "line_one_based": 86,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneoppa"
+            },
+            {
+              "line_one_based": 87,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefda"
+            },
+            {
+              "line_one_based": 88,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopda"
+            },
+            {
+              "line_one_based": 158,
+              "new_record": "0 1 1 0 0 1 1 0",
+              "old_record": "0 1 1 0 0 1 1 0.5",
+              "parameter": "rcpbinittrau"
+            },
+            {
+              "line_one_based": 213,
+              "new_record": "0 1 1 0 0 1 1 0",
+              "old_record": "0 1 1 0 0 1 1 0.5",
+              "parameter": "rcpbinittrau"
+            }
+          ],
+          "input_sha256": "56b3b2d27207a8c378d2c2d823ac6730b66c356ce17e818ad0468fed966b5807",
+          "intent": "two forced preformed cycles with preserved existing cycle-delayed branch law",
+          "seeds": [
+            89,
+            1089
+          ],
+          "stage": 1
+        },
+        {
+          "case": "cycle-delayed-forced-cap",
+          "edits": [
+            {
+              "line_one_based": 19,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprogress"
+            },
+            {
+              "line_one_based": 23,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "pbremain"
+            },
+            {
+              "line_one_based": 53,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtsleepcyc1"
+            },
+            {
+              "line_one_based": 57,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 2",
+              "parameter": "rtneod1"
+            },
+            {
+              "line_one_based": 59,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneop1"
+            },
+            {
+              "line_one_based": 60,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneob1"
+            },
+            {
+              "line_one_based": 62,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 1",
+              "parameter": "rtneopp1"
+            },
+            {
+              "line_one_based": 65,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtsleepcyc2"
+            },
+            {
+              "line_one_based": 66,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneocyc2"
+            },
+            {
+              "line_one_based": 67,
+              "new_record": "0 1 1 4",
+              "old_record": "0 1 1 2",
+              "parameter": "rtprefn2"
+            },
+            {
+              "line_one_based": 68,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefp2"
+            },
+            {
+              "line_one_based": 69,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneod2"
+            },
+            {
+              "line_one_based": 70,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneon2"
+            },
+            {
+              "line_one_based": 71,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneop2"
+            },
+            {
+              "line_one_based": 72,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneob2"
+            },
+            {
+              "line_one_based": 73,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopn2"
+            },
+            {
+              "line_one_based": 74,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopp2"
+            },
+            {
+              "line_one_based": 75,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefd2"
+            },
+            {
+              "line_one_based": 76,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopd2"
+            },
+            {
+              "line_one_based": 77,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtsleepcyca"
+            },
+            {
+              "line_one_based": 78,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneocyca"
+            },
+            {
+              "line_one_based": 79,
+              "new_record": "0 1 1 2",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefna"
+            },
+            {
+              "line_one_based": 80,
+              "new_record": "0 1 1 1",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefpa"
+            },
+            {
+              "line_one_based": 81,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneoda"
+            },
+            {
+              "line_one_based": 82,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneona"
+            },
+            {
+              "line_one_based": 83,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopa"
+            },
+            {
+              "line_one_based": 84,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneoba"
+            },
+            {
+              "line_one_based": 85,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopna"
+            },
+            {
+              "line_one_based": 86,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneoppa"
+            },
+            {
+              "line_one_based": 87,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtprefda"
+            },
+            {
+              "line_one_based": 88,
+              "new_record": "0 1 1 0",
+              "old_record": "0 1 1 0.5",
+              "parameter": "rtneopda"
+            },
+            {
+              "line_one_based": 158,
+              "new_record": "0 1 1 0 0 1 1 0",
+              "old_record": "0 1 1 0 0 1 1 0.5",
+              "parameter": "rcpbinittrau"
+            },
+            {
+              "line_one_based": 213,
+              "new_record": "0 1 1 0 0 1 1 0",
+              "old_record": "0 1 1 0 0 1 1 0.5",
+              "parameter": "rcpbinittrau"
+            }
+          ],
+          "input_sha256": "f4825bb6961eacd083bf5568a86bf962f8230e5ec2277e059d543e058abfad5f",
+          "intent": "cap boundary: second cycle nominal four preformed tests, elongation probability zero; source tail completion must expose its zero-based remaining-cap rule",
+          "seeds": [
+            89,
+            1089
+          ],
+          "stage": 1
+        }
+      ],
+      "rules": [
+        "all probability ordinates are exactly 0 or 1",
+        "all alternate neoformation counts, lags and shifts zeroed",
+        "first and second preformed cycles remain explicit",
+        "original cap remains maximum_test_count=4",
+        "no existing input or expected fixture modified"
+      ]
+    },
+    "geometry_lateral45": {
+      "base_input": "test/fixtures/reference/synthetic_immediate_stage1/input/synthetic.fpa",
+      "base_input_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+      "edits": [
+        {
+          "line_one_based": 90,
+          "new": "0 1 1 45",
+          "old": "0 1 1 0",
+          "parameter": "anginsinit"
+        }
+      ],
+      "meaning": "active initial-organ insertion angle45 legacy degrees; other input bytes preserved",
+      "seeds": [
+        61,
+        1061
+      ],
+      "stage": 2,
+      "variant_input_sha256": "e7798bff9712e434e4b335a94852e0c777bdde35d278e3230b4ae326b2db9791"
+    },
+    "traumatic_tail_mortality": {
+      "base_input_sha256": "56b3b2d27207a8c378d2c2d823ac6730b66c356ce17e818ad0468fed966b5807",
+      "base_profile": "cycle-delayed-forced",
+      "edits": [
+        {
+          "line_one_based": 17,
+          "meaning": "one physiological-age control at reference age0; step positions0,1,2 have survival probabilities1,1,0; encoded positions are one-based",
+          "new": "0 1 1 0 0 3 1 1 2 1 3 0",
+          "old": "0 1 1 0 0 1 1 1",
+          "parameter": "rtpbvie"
+        },
+        {
+          "line_one_based": 42,
+          "new": "0 1 1 0",
+          "old": "0 1 1 0.5",
+          "parameter": "rtbasecompt"
+        },
+        {
+          "line_one_based": 55,
+          "new": "0 1 1 1",
+          "old": "0 1 1 2",
+          "parameter": "rtprefn1"
+        },
+        {
+          "line_one_based": 68,
+          "new": "0 1 1 0",
+          "old": "0 1 1 1",
+          "parameter": "rtprefp2"
+        },
+        {
+          "line_one_based": 126,
+          "new": "0 1 1 1",
+          "old": "0 1 1 0",
+          "parameter": "reDeathInfluence"
+        },
+        {
+          "line_one_based": 155,
+          "new": "0 1 1 0 0 1 1 0",
+          "old": "0 1 1 0 0 1 1 1",
+          "parameter": "rcpbinitretcyc"
+        },
+        {
+          "line_one_based": 158,
+          "new": "0 1 1 0 0 1 1 1",
+          "old": "0 1 1 0 0 1 1 0",
+          "parameter": "rcpbinittrau"
+        },
+        {
+          "line_one_based": 161,
+          "new": "0 1 1 0 0 1 1 -4",
+          "old": "0 1 1 0 0 1 1 -3",
+          "parameter": "rcsautramitrau"
+        },
+        {
+          "line_one_based": 164,
+          "new": "0 1 1 0 0 1 1 0.5",
+          "old": "0 1 1 0 0 1 1 1",
+          "parameter": "rcrythminittrau"
+        },
+        {
+          "line_one_based": 210,
+          "new": "0 1 1 0 0 1 1 0",
+          "old": "0 1 1 0 0 1 1 1",
+          "parameter": "rcpbinitretcyc"
+        },
+        {
+          "line_one_based": 213,
+          "new": "0 1 1 0 0 1 1 1",
+          "old": "0 1 1 0 0 1 1 0",
+          "parameter": "rcpbinittrau"
+        },
+        {
+          "line_one_based": 216,
+          "new": "0 1 1 0 0 1 1 -4",
+          "old": "0 1 1 0 0 1 1 -3",
+          "parameter": "rcsautramitrau"
+        },
+        {
+          "line_one_based": 219,
+          "new": "0 1 1 0 0 1 1 0.5",
+          "old": "0 1 1 0 0 1 1 1",
+          "parameter": "rcrythminittrau"
+        }
+      ],
+      "observed": "lethal dispatch0.5; main test rank2; post-GU count3; traumatic child birth1; next event1.5",
+      "pre_capture_protocol_sha256": "e356da41732179f21e5887a653392bd0fd57862cd19168ac09b52bc6ac7a8ba6",
+      "seeds": [
+        109,
+        1109
+      ],
+      "stage": 1,
+      "variant_input_sha256": "b6e63b01c47d5005755ab7ee03b2d67fdcaa3b72ff0066ff1a7c0df9a463ea6e"
+    }
+  },
+  "comparison_contract": {
+    "exact_observables": "event order/time/identity, mechanism/state flags, branches, test and topology counts where observed",
+    "geometry_absolute_tolerance": 1e-07,
+    "geometry_relative_tolerance": 1e-12,
+    "geometry_units": "native legacy model length units; no physical conversion inferred",
+    "known_geometry_residual": {
+      "analysis_path": "dev/evidence/par2-2026-10-19/near_vertical_residual.py",
+      "analysis_result_path": "dev/evidence/par2-2026-10-19/near_vertical_residual.json",
+      "analysis_result_sha256": "8c3c94f4e11cc77d4107a566bccc37560871605c6a7cfa8b292952f35bae9aeb",
+      "analysis_sha256": "7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc",
+      "analytical_basis": "X accumulation(ordinal-1)*epsilon*length with fixed1e-7 envelope; fourth-tip Z cross coupling bounded by one Float32 ULP; four retained forced-cycle traces reproduced bit for bit",
+      "case_count": 10,
+      "cases": [
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 2.01e-05,
+              "min_absolute_difference": 1.9900000000000003e-05,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[3].XX"
+            },
+            {
+              "max_absolute_difference": 3.0100000000000007e-05,
+              "min_absolute_difference": 2.990000000000001e-05,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[4].XX"
+            },
+            {
+              "max_absolute_difference": 2.043331071528929e-07,
+              "min_absolute_difference": 1.447284623775023e-07,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[4].ZZ"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 2.01e-05,
+              "min_absolute_difference": 1.9900000000000003e-05,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[3].XX"
+            },
+            {
+              "max_absolute_difference": 3.0100000000000007e-05,
+              "min_absolute_difference": 2.990000000000001e-05,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[4].XX"
+            },
+            {
+              "max_absolute_difference": 2.043331071528929e-07,
+              "min_absolute_difference": 1.447284623775023e-07,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[4].ZZ"
+            }
+          ],
+          "case_name": "cycle-delayed-forced"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "cycle-delayed-forced-cap"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "cycle-delayed-forced-cap-second-seed"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 2.01e-05,
+              "min_absolute_difference": 1.9900000000000003e-05,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[3].XX"
+            },
+            {
+              "max_absolute_difference": 3.0100000000000007e-05,
+              "min_absolute_difference": 2.990000000000001e-05,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[4].XX"
+            },
+            {
+              "max_absolute_difference": 2.043331071528929e-07,
+              "min_absolute_difference": 1.447284623775023e-07,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[4].ZZ"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 2.01e-05,
+              "min_absolute_difference": 1.9900000000000003e-05,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[3].XX"
+            },
+            {
+              "max_absolute_difference": 3.0100000000000007e-05,
+              "min_absolute_difference": 2.990000000000001e-05,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[4].XX"
+            },
+            {
+              "max_absolute_difference": 2.043331071528929e-07,
+              "min_absolute_difference": 1.447284623775023e-07,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[4].ZZ"
+            }
+          ],
+          "case_name": "cycle-delayed-forced-second-seed"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "synthetic_delayed_stage1"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "synthetic_delayed_stage1-second-seed"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "synthetic_dormancy_stage3"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "synthetic_dormancy_stage3-second-seed"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "synthetic_unbranched_stage1"
+        },
+        {
+          "bounds": [
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
+            },
+            {
+              "max_absolute_difference": 1.0100000000000002e-05,
+              "min_absolute_difference": 9.9e-06,
+              "path": "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
+            }
+          ],
+          "case_name": "synthetic_unbranched_stage1-second-seed"
+        }
+      ],
+      "declared_path_count": 32,
+      "note": "Paths include duplicated primary-axis and recursive-axis views of the same coordinates; this is not 32 independent physical organs. Exact observed mismatch path set and bounded magnitudes required.",
+      "source_cause": "near-vertical main-X epsilon perturbation in GeomBrancAMAP.cpp325-329 retained by flexionAtNode789; source Float32 arithmetic",
+      "tracking": "PAR-4"
+    },
+    "protocol_path": "dev/evidence/par2-2026-10-19/protocol.md",
+    "protocol_sha256": "a483cd7f43e897016bbf5d55e72358429f7f8761d876f2acf89a7b891d8bd8a4",
+    "unavailable_and_not_applicable_fields": "explicit separate declarations, never fabricated values"
+  },
+  "date": "2026-10-19",
+  "external_evidence": {
+    "diagnostics_not_promoted": [
+      "cpp-build-v6/ and cpp-captures-v6/: different outer source-tree hash 6ee1ab7c69ee1256196a5233d8c6257bb6fdf0687a9ea8a6ca0f93f2c2de38ed",
+      "original stochastic cycle-delayed profile; active probabilities 0.5",
+      "initial-angle45 scalar trial: inactive historical glangins control in this source revision"
+    ],
+    "retained": [
+      "cpp-build-v6-pinned/",
+      "cpp-captures-v6-pinned/",
+      "cpp-v6-pinned-evidence-inventory.json",
+      "tailmortality-v6-pinned/",
+      "scheduler-source-probe/",
+      "probe-unbranched/",
+      "probe-immediate/",
+      "probe-delayed/",
+      "probe-dormancy/",
+      "final-comparison-acceptance-kaimon.json",
+      "docs-par2.log"
+    ],
+    "root_relation": "archive/validation/par2-2026-10-19 under the package parent workspace; not required for ordinary tests"
+  },
+  "final_validation_status": "passed_after_focused_recheck",
+  "implementation_corrections": [
+    {
+      "contract": "ascending time, descending priority and persistent process identity; exact-key insertion LIFO; default public queue remains insertion/FIFO",
+      "name": "persistent_process_ordering",
+      "scope": "architecture event queues"
+    },
+    {
+      "contract": "supply the historical zero-based last-test index while preserving public completed-count semantics",
+      "name": "later_cycle_budget_adapter",
+      "scope": "architecture adapter to initialize_cycle"
+    },
+    {
+      "contract": "anchor the GU end to first dispatch, interval and original budget; counter-only tail tests do not advance that deadline",
+      "name": "fixed_theoretical_GU_end",
+      "scope": "traumatic/delayed birth timing and cycle-tail completion"
+    },
+    {
+      "contract": "apply the source primary angle with empty/projected GU positions while retaining proper rotation frames",
+      "name": "primary_ordinary_insertion",
+      "scope": "geometry insertion mode1"
+    },
+    {
+      "contract": "hold the selected BudEvent, process it, then cancel its exact ID and record that held event; do not pop a changed queue head",
+      "failure_boundary": "handler exceptions occur before selected-ID consumption and successful-event accounting; no stronger full-state rollback claim",
+      "name": "consume_exact_selected_event_ID",
+      "regression": "coordinator callback guard fails after four successful callbacks, then both loops must observe exactly the growth/pruning pair at one time",
+      "scope": "ordinary and coordinated architecture loops",
+      "trigger": "zero-lag pruning queued during growth outranks the current action under legacy ordering; popping the new head leaves old growth pending",
+      "validation_gate": "validation.kaimon_full_package_suite"
+    }
+  ],
+  "ledger": {
+    "case_count": 26,
+    "cases": [
+      {
+        "case_name": "cycle-delayed-forced",
+        "expected_sha256": "31549220e4ae36fa73354a577dfed59d1d539d8c704cbe500ccd8b64e35366ac",
+        "input_sha256": "56b3b2d27207a8c378d2c2d823ac6730b66c356ce17e818ad0468fed966b5807",
+        "manifest": "test/fixtures/cpp_mechanisms/cycle-delayed-forced/fixture.toml",
+        "manifest_sha256": "983c6cd94352b7d6a71a78f2d7244d4338cd34f4c580e26b98f6b820c6a363a6",
+        "profile": "cycle-delayed-forced",
+        "raw_capture_sha256": "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2",
+        "raw_repeat_count": 2,
+        "seed": 89,
+        "stage": 1.0
+      },
+      {
+        "case_name": "cycle-delayed-forced-cap",
+        "expected_sha256": "b52c9938c7e75a527cf4f21e45f27a4c58888137b6838dedfd8e11f711d46688",
+        "input_sha256": "f4825bb6961eacd083bf5568a86bf962f8230e5ec2277e059d543e058abfad5f",
+        "manifest": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-cap/fixture.toml",
+        "manifest_sha256": "c32288cb876908e15e1623af177199e6275067085505fbfbaad864f861cfffee",
+        "profile": "cycle-delayed-forced-cap",
+        "raw_capture_sha256": "d4bd51d6d2af684cbb3b886cb07b20c516706ba42d59f00b1845808648a85be3",
+        "raw_repeat_count": 2,
+        "seed": 89,
+        "stage": 1.0
+      },
+      {
+        "case_name": "cycle-delayed-forced-cap-second-seed",
+        "expected_sha256": "4c1bdea505d31e3646c1c96c92fdf3516d529b5b9cb702be962d655e8294bc25",
+        "input_sha256": "f4825bb6961eacd083bf5568a86bf962f8230e5ec2277e059d543e058abfad5f",
+        "manifest": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-cap-second-seed/fixture.toml",
+        "manifest_sha256": "3614ef98d91d923bd7541b5c26b681d6dbf8ec1735fd7a0749eb2ea52c47d602",
+        "profile": "cycle-delayed-forced-cap",
+        "raw_capture_sha256": "d4bd51d6d2af684cbb3b886cb07b20c516706ba42d59f00b1845808648a85be3",
+        "raw_repeat_count": 2,
+        "seed": 1089,
+        "stage": 1.0
+      },
+      {
+        "case_name": "cycle-delayed-forced-second-seed",
+        "expected_sha256": "44c9ce08e0462f58e98faf26c4bb741cf7532187d0a381cfd2629436ed580efb",
+        "input_sha256": "56b3b2d27207a8c378d2c2d823ac6730b66c356ce17e818ad0468fed966b5807",
+        "manifest": "test/fixtures/cpp_mechanisms/cycle-delayed-forced-second-seed/fixture.toml",
+        "manifest_sha256": "e5ff2293367ec992d1a008ab7b403b2a026b7334565e8fdc82994772c407f45b",
+        "profile": "cycle-delayed-forced",
+        "raw_capture_sha256": "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2",
+        "raw_repeat_count": 2,
+        "seed": 1089,
+        "stage": 1.0
+      },
+      {
+        "case_name": "geometry-lateral45",
+        "expected_sha256": "2a48668fdb8ce4947a90753f9e56784f6b478a0bc30a4a2ad7d09d68f7b08d2e",
+        "input_sha256": "e7798bff9712e434e4b335a94852e0c777bdde35d278e3230b4ae326b2db9791",
+        "manifest": "test/fixtures/cpp_mechanisms/geometry-lateral45/fixture.toml",
+        "manifest_sha256": "6d43e8249ef2cdf51c60ce5f4b4b8a6f455989c3e759224399284584e2dce1c7",
+        "profile": "geometry-lateral45",
+        "raw_capture_sha256": "32dbe119970b932200cbad7a55a923537edfe1ca052ed10cc9bdaed0fa284445",
+        "raw_repeat_count": 2,
+        "seed": 61,
+        "stage": 2.0
+      },
+      {
+        "case_name": "geometry-lateral45-second-seed",
+        "expected_sha256": "ca0641589cbaabc20bfcf52123fc8ad93f466a4c7aaed1fb812c59d16282f690",
+        "input_sha256": "e7798bff9712e434e4b335a94852e0c777bdde35d278e3230b4ae326b2db9791",
+        "manifest": "test/fixtures/cpp_mechanisms/geometry-lateral45-second-seed/fixture.toml",
+        "manifest_sha256": "ec2aefda27a98cd864aa7c143177f7e755deed2e565aa8c163d790fd57f45eff",
+        "profile": "geometry-lateral45",
+        "raw_capture_sha256": "32dbe119970b932200cbad7a55a923537edfe1ca052ed10cc9bdaed0fa284445",
+        "raw_repeat_count": 2,
+        "seed": 1061,
+        "stage": 2.0
+      },
+      {
+        "case_name": "synthetic_death_total_pruning_stage1",
+        "expected_sha256": "3da86380e08b2d700db3ffa00989808fa7f79ba135b363364947702a0cb51730",
+        "input_sha256": "2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_death_total_pruning_stage1/fixture.toml",
+        "manifest_sha256": "51b2511b841100de97c66e4fd8aaa42385ea30bcfeb6f530573c4e6a7d1ce4a0",
+        "profile": "synthetic_death_total_pruning_stage1",
+        "raw_capture_sha256": "e5a93fca74c76b9868809bdb0b9de3fe9243849e91f738f8ccadf6309f1c371d",
+        "raw_repeat_count": 2,
+        "seed": 713,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_death_total_pruning_stage1-second-seed",
+        "expected_sha256": "169c9f621e748c28ab7883891285e1ef7dd7be9bb633903fc96f2ac2b9958276",
+        "input_sha256": "2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_death_total_pruning_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "beacf1fe933bda487162e91c7d135c0eface06af81d5c6cbcb19432e7397eb09",
+        "profile": "synthetic_death_total_pruning_stage1",
+        "raw_capture_sha256": "e5a93fca74c76b9868809bdb0b9de3fe9243849e91f738f8ccadf6309f1c371d",
+        "raw_repeat_count": 2,
+        "seed": 1713,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_delayed_stage1",
+        "expected_sha256": "88e51f3e04f8f2d4425da964a5432967bbb132ce8cf9bd3a21989f25aa30b836",
+        "input_sha256": "f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_delayed_stage1/fixture.toml",
+        "manifest_sha256": "d28e62197b6a412e19eca8bc79c35c45842cccb78bcfa149c93fd13e986d84d2",
+        "profile": "synthetic_delayed_stage1",
+        "raw_capture_sha256": "c0d7547ae4874e0917bc9ba0953acee902acfc790b54785bc2dd008811568eee",
+        "raw_repeat_count": 2,
+        "seed": 79,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_delayed_stage1-second-seed",
+        "expected_sha256": "be46eb8dc5514ee0b1fdbc741f1737236d982df0783b9c7f8783aea67001c45a",
+        "input_sha256": "f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_delayed_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "d0920a6bd6384e523d19e811d74011453f649ef4a065cdff69c813fe629578c6",
+        "profile": "synthetic_delayed_stage1",
+        "raw_capture_sha256": "c0d7547ae4874e0917bc9ba0953acee902acfc790b54785bc2dd008811568eee",
+        "raw_repeat_count": 2,
+        "seed": 1079,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_dormancy_stage3",
+        "expected_sha256": "9153d94681fd403f34e1ff877c1b4ed031382311af7ecf83f121d79209e36966",
+        "input_sha256": "0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_dormancy_stage3/fixture.toml",
+        "manifest_sha256": "2359cf96fb59dd01075809e9a07317637321e450a5bbac5930427ced5997a9a9",
+        "profile": "synthetic_dormancy_stage3",
+        "raw_capture_sha256": "7fc72759d97b5f475b31255b6983ba529c846b1625599e47cd45b2d97c20d8b2",
+        "raw_repeat_count": 2,
+        "seed": 14,
+        "stage": 3.0
+      },
+      {
+        "case_name": "synthetic_dormancy_stage3-second-seed",
+        "expected_sha256": "77f905142060ea737dc783c6e6cb8865e40a461a4cdb9c380528f7a25f7f7d78",
+        "input_sha256": "0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_dormancy_stage3-second-seed/fixture.toml",
+        "manifest_sha256": "37bc5d29ee804e6814868f61d2c08424259203dca844172dbebea4fd676bf309",
+        "profile": "synthetic_dormancy_stage3",
+        "raw_capture_sha256": "7fc72759d97b5f475b31255b6983ba529c846b1625599e47cd45b2d97c20d8b2",
+        "raw_repeat_count": 2,
+        "seed": 1014,
+        "stage": 3.0
+      },
+      {
+        "case_name": "synthetic_failed_test_stage1",
+        "expected_sha256": "45398b5a8a700271799e99feac24ca455aeb6a289e8778baa4dca528774d2719",
+        "input_sha256": "f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_failed_test_stage1/fixture.toml",
+        "manifest_sha256": "9c182678d01c8003db3f444d2fb3338f4c21aa4bb94e74d1f71479206c088aa1",
+        "profile": "synthetic_failed_test_stage1",
+        "raw_capture_sha256": "e10cddab0db804e0e9820983e09306354af0156e02188a24bb50de9ce237de28",
+        "raw_repeat_count": 2,
+        "seed": 711,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_failed_test_stage1-second-seed",
+        "expected_sha256": "ae2c66638f2b9f0148db1b0dc7fe491dba73eb3e5b82fe951f5d5fac6a0a92cb",
+        "input_sha256": "f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_failed_test_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "6414634f382caa149c2c219770cd0f2202f5cb68bac62114d7d80b338d903e74",
+        "profile": "synthetic_failed_test_stage1",
+        "raw_capture_sha256": "e10cddab0db804e0e9820983e09306354af0156e02188a24bb50de9ce237de28",
+        "raw_repeat_count": 2,
+        "seed": 1711,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_immediate_semimarkov_stage1",
+        "expected_sha256": "70188690aeb36ee53960c100f2403dea6de010360e112e058941b1250143784a",
+        "input_sha256": "43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_immediate_semimarkov_stage1/fixture.toml",
+        "manifest_sha256": "3f5a64bbfb6231508457e4910fb83110ca22c16f576ce88279d79cca7f005eda",
+        "profile": "synthetic_immediate_semimarkov_stage1",
+        "raw_capture_sha256": "1f7f504418a631c592ccf2da51753814e4e7fae8e6da5f7c5f3f01e54506233a",
+        "raw_repeat_count": 2,
+        "seed": 67,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_immediate_semimarkov_stage1-second-seed",
+        "expected_sha256": "036aa1d0684b06e5f642d15e5e83641f10a33364549d44f791b8d76fe0fb16a1",
+        "input_sha256": "43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_immediate_semimarkov_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "4204e95f23aa899129b695d1b3e3d1f8c0cbe9d01baa6b8b9cbd4a5cb39e5836",
+        "profile": "synthetic_immediate_semimarkov_stage1",
+        "raw_capture_sha256": "1f7f504418a631c592ccf2da51753814e4e7fae8e6da5f7c5f3f01e54506233a",
+        "raw_repeat_count": 2,
+        "seed": 1067,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_immediate_stage1",
+        "expected_sha256": "e2199725822db84b28f818f60430c87d19dcad2f365328c143cd6ae7e39710da",
+        "input_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_immediate_stage1/fixture.toml",
+        "manifest_sha256": "c8483c1edb708ccdcfe5ad16fb94f48877145730592c4ffc57b76846b6334daf",
+        "profile": "synthetic_immediate_stage1",
+        "raw_capture_sha256": "1f7f504418a631c592ccf2da51753814e4e7fae8e6da5f7c5f3f01e54506233a",
+        "raw_repeat_count": 2,
+        "seed": 61,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_immediate_stage1-second-seed",
+        "expected_sha256": "0f730a15154286ceb73447d47f04d6b3617c5cf39e3033b03a88fbb04ee4ae5d",
+        "input_sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_immediate_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "358e5659ce47a5938c6f12045ffc82814072f300d8c58ecbf23526c623b2615d",
+        "profile": "synthetic_immediate_stage1",
+        "raw_capture_sha256": "1f7f504418a631c592ccf2da51753814e4e7fae8e6da5f7c5f3f01e54506233a",
+        "raw_repeat_count": 2,
+        "seed": 1061,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_progressive_pruning_stage5",
+        "expected_sha256": "8121418ee18b15d2c7c7c75530fbb110154eab931ac8ba5e9760587a7d186c1e",
+        "input_sha256": "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_progressive_pruning_stage5/fixture.toml",
+        "manifest_sha256": "3dd7b66f90bdcd10901a671e57d7a41e582ea419cb7048fc3fb2ef99527af658",
+        "profile": "synthetic_progressive_pruning_stage5",
+        "raw_capture_sha256": "9b2d5b01235ad89624df2e29af8a577bb0e02d1e16f1efc940a913d1feca83ad",
+        "raw_repeat_count": 2,
+        "seed": 709,
+        "stage": 5.0
+      },
+      {
+        "case_name": "synthetic_progressive_pruning_stage5-second-seed",
+        "expected_sha256": "83e87d6434be4fae8c79605c85a6acf937e5dedd0c758c0b218117d17ff26fe2",
+        "input_sha256": "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_progressive_pruning_stage5-second-seed/fixture.toml",
+        "manifest_sha256": "884d0be77b9ed8028a0880cbefa1cca1e159ea67fecdd04b940e477c08e0e6a8",
+        "profile": "synthetic_progressive_pruning_stage5",
+        "raw_capture_sha256": "9b2d5b01235ad89624df2e29af8a577bb0e02d1e16f1efc940a913d1feca83ad",
+        "raw_repeat_count": 2,
+        "seed": 1709,
+        "stage": 5.0
+      },
+      {
+        "case_name": "synthetic_traumatic_stage1",
+        "expected_sha256": "1cac1322aa6e95808d5987119cf20c6ba9f05690f362642000d0b7898a2cf082",
+        "input_sha256": "6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_traumatic_stage1/fixture.toml",
+        "manifest_sha256": "6b7fc6fb6f6b0073729f5242b881c49be3b88879694cf2890e52f85b31bc22d4",
+        "profile": "synthetic_traumatic_stage1",
+        "raw_capture_sha256": "814461d808261821e81fd7210d15a99c3dd2ed55d37decd92b037136b52eb8f6",
+        "raw_repeat_count": 2,
+        "seed": 109,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_traumatic_stage1-second-seed",
+        "expected_sha256": "eab66ed0069e379c1f27590baf3bbfb1047cf59755611911213d63c8487242bb",
+        "input_sha256": "6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_traumatic_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "37096f1b52d99cf94e7a645672ecafa56bb2ce44ae8ed6339be37cf205c6ba4e",
+        "profile": "synthetic_traumatic_stage1",
+        "raw_capture_sha256": "814461d808261821e81fd7210d15a99c3dd2ed55d37decd92b037136b52eb8f6",
+        "raw_repeat_count": 2,
+        "seed": 1109,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_unbranched_stage1",
+        "expected_sha256": "301526a5ec1f069134cff7b6f45f509140add1c2ae3bc0ed2bc3b56e10ac014e",
+        "input_sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_unbranched_stage1/fixture.toml",
+        "manifest_sha256": "de15e8382273e0bb2316df97ce0b914aa47e8470b4190176ad48c28530f1de84",
+        "profile": "synthetic_unbranched_stage1",
+        "raw_capture_sha256": "f312943498d3f28eef1940e032048df5d825e8b9bfcacd5565bbb3684c9f08ea",
+        "raw_repeat_count": 2,
+        "seed": 7,
+        "stage": 1.0
+      },
+      {
+        "case_name": "synthetic_unbranched_stage1-second-seed",
+        "expected_sha256": "ecd4f8c1e0d3e7081adbfdf59d25ba6ab8cdd7e31ca2028f4cc3608f301132a9",
+        "input_sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3",
+        "manifest": "test/fixtures/cpp_mechanisms/synthetic_unbranched_stage1-second-seed/fixture.toml",
+        "manifest_sha256": "9332e55a2f8a14ad3166279d7ac0327aa9fb987c5fee76e7bed913a027ffe981",
+        "profile": "synthetic_unbranched_stage1",
+        "raw_capture_sha256": "f312943498d3f28eef1940e032048df5d825e8b9bfcacd5565bbb3684c9f08ea",
+        "raw_repeat_count": 2,
+        "seed": 1007,
+        "stage": 1.0
+      },
+      {
+        "case_name": "traumatic-tail-mortality-stage1",
+        "expected_sha256": "1eb794143a78426b4304b761c152fa3d43ef8530bfb4ab08c85e5017b41fa4fd",
+        "input_sha256": "b6e63b01c47d5005755ab7ee03b2d67fdcaa3b72ff0066ff1a7c0df9a463ea6e",
+        "manifest": "test/fixtures/cpp_mechanisms/traumatic-tail-mortality-stage1/fixture.toml",
+        "manifest_sha256": "5ac562c75efffdd792fb0d1179abf5da078c5c71b4c8f329a8234117f2c58f62",
+        "profile": "traumatic-tail-mortality-stage1",
+        "raw_capture_sha256": "5b99838bcf4eb9180aaea5f330eb33d81fa56a4087bca5efed147075f2c50124",
+        "raw_repeat_count": 2,
+        "seed": 109,
+        "stage": 1.0
+      },
+      {
+        "case_name": "traumatic-tail-mortality-stage1-second-seed",
+        "expected_sha256": "87f73fd5917f6f9844b6a880b9a61a71df29e3f486d61238db89297c104dccd0",
+        "input_sha256": "b6e63b01c47d5005755ab7ee03b2d67fdcaa3b72ff0066ff1a7c0df9a463ea6e",
+        "manifest": "test/fixtures/cpp_mechanisms/traumatic-tail-mortality-stage1-second-seed/fixture.toml",
+        "manifest_sha256": "b3fe72554d4ccb1be0788a212be3579b1c4130a57b28522d584ee312ff5d54bb",
+        "profile": "traumatic-tail-mortality-stage1",
+        "raw_capture_sha256": "5b99838bcf4eb9180aaea5f330eb33d81fa56a4087bca5efed147075f2c50124",
+        "raw_repeat_count": 2,
+        "seed": 1109,
+        "stage": 1.0
+      }
+    ],
+    "path": "test/fixtures/cpp_mechanisms/index.toml",
+    "profile_count": 13,
+    "registered_file_count": 157,
+    "sha256": "433e8781e0db38248565bbdec8502fae38547a3c0fcc3235cf629d5b2d912ecc"
+  },
+  "limitations": [
+    "No biological/species calibration or global parity claim.",
+    "No identical Julia/C++ stochastic random-stream claim; all promoted active choices are forced.",
+    "No performance or real-time suitability conclusion.",
+    "No full runtime checkpoint or RNG draw trace.",
+    "Source sanitizers were not run; diagnostic native builds are not accepted sanitizer evidence.",
+    "The C++ and archived executable may differ; original proprietary/reference source, binary, resources and large compiler logs are not redistributed in this evidence directory.",
+    "Expected data came only from raw C++ captures; no Julia observations or comparison reports were inputs to generation.",
+    "Independent insertion geometry validates deterministic ordinary mode1 including the primary initial angle. Other primary modes are outside scope; mode6 does not yet apply the primary initial angle. Its existing local bearer/secondary-up regression does not establish full C++ primary-mode6 parity (PAR-4)."
+  ],
+  "oracle": {
+    "archived_binary_relation": "independent reference; matching source revision unknown; no source-built/archived-binary identity claim",
+    "binary_sha256": "2450760ad0fc3c5ca3ec8d5e9c31df1734ee23c7a6f040cb98b649dbd8d818d0",
+    "build_manifest_sha256": "b8c5c2313cecfb2d48f3cf658c693d36b10bbbe8f8fedc9d308349360ad784e7",
+    "compiler": "g++ (GCC) 15.2.0",
+    "geometry_simplification": 0,
+    "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+    "instrumentation_sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55",
+    "instrumented_source_tree_sha256": "cecb7465ba100a7380516992fc5fc0de662d6e030cd2438b7a5ccfd06c2bc8d2",
+    "kind": "native_cpp_instrumented_source",
+    "observer_patches": [
+      {
+        "observed_sha256": "dbeab48914286760927156eeaab57d9d78ea034f748bc8b3264c481bf31d60ea",
+        "original_sha256": "d936738ed0d5013ca327bfbff1d841a4d37c72be1db29869c9e52aac673f8477",
+        "path": "gaspp.cpp"
+      },
+      {
+        "observed_sha256": "f0f74385aee47b20806bdb141ec26299eeb82ac2814fa80c3510e069cdf2eccd",
+        "original_sha256": "ab57d16280e33e2c385084c1b8befad1364a8c42cafffbe5a38307b8ce8b00d8",
+        "path": "VitisModels/AmapSimMod/Bud.cpp"
+      },
+      {
+        "observed_sha256": "ff46d21aae883dcdbf1c7404104cf043f6b16c22921d32981897384c20483e16",
+        "original_sha256": "e133e033a114544555b8e23535172899375bac11cb444c024bd2d6c63428326f",
+        "path": "VitisModels/AmapSimMod/RamifEngineAMAP.cpp"
+      },
+      {
+        "observed_sha256": "ab8146c97ad2bd4e9eaca60de8cc7945a28632f1c5a343d01cb70a26ea7644fe",
+        "original_sha256": "7d196c6986fe3648eeb9358e8a59114a30800401d82dbbaea18aa455de094260",
+        "path": "VitisModels/AmapSimMod/GrowthEngineAMAP.cpp"
+      }
+    ],
+    "platform": "linux/arm64",
+    "source_compatibility_patches": [
+      {
+        "compatible_sha256": "2361de5e24697ad2d39578bbb8f61763283714deaa02596e6f76fbb0940852e2",
+        "kind": "variadic_numeric_argument_types",
+        "original_sha256": "2f5cc661f53c5d7b3cab5e79f06fcd86dbe6ca924fdb08816a86a6f6776f276d",
+        "path": "VitisModels/AmapSimMod/PlantAMAP.cpp",
+        "reason": "va_arg expects double time and rhythm; preserve intended values zero and one"
+      },
+      {
+        "compatible_sha256": "bc65d979ac6245b25a506d129d8c2c0b3e97e65ef233c044d8d7c918faec58f6",
+        "kind": "variadic_numeric_argument_types",
+        "original_sha256": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66",
+        "path": "VitisModels/AmapSimMod/GeomBrancAMAP.cpp",
+        "reason": "va_arg expects double physiological age and rhythm; preserve integer age value and one"
+      }
+    ],
+    "source_revision": "external_working_tree_identified_by_content_hashes",
+    "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+    "topology_simplification": 0
+  },
+  "preserved_original_fixtures": {
+    "comparison_baseline_commit": "28a0385",
+    "file_count": 38,
+    "files": [
+      {
+        "path": "test/fixtures/README.md",
+        "sha256": "e7416b512b19edecc7c02d848e07628de361b4a229f61def2255c829ef40a875"
+      },
+      {
+        "path": "test/fixtures/index.toml",
+        "sha256": "4df980bb9abf55490a268e59a38faa60053d4d346e150449677b9cfc5fa80776"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_coupled_two_plant_stage1/expected/expected.toml",
+        "sha256": "eeae359792559ace417f33291f67e5f40a0dc4fae7be625db6d630e71d0e7b3e"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_coupled_two_plant_stage1/fixture.toml",
+        "sha256": "11598466d5da25b70d7274d0a06176f09dbf4c921f09c96e45919da11f04834e"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_coupled_two_plant_stage1/input/synthetic.fpa",
+        "sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_cycle_delayed_stage1/expected/expected.toml",
+        "sha256": "966a94054cbf8547c80815dcce05812465e93a80d8f5da271e7979c5755d5485"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_cycle_delayed_stage1/fixture.toml",
+        "sha256": "7dfd43abcb9d6939d70c2056738ebd31e6ae7c382f6d8baf5531a2cc653b204c"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_cycle_delayed_stage1/input/synthetic.fpa",
+        "sha256": "e615d493946966804e2cf7e4eff2fa9429eefc3630aef6127f7ea6832b7afb33"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_death_total_pruning_stage1/expected/expected.toml",
+        "sha256": "6bb69770448641846949eb05713ff70a33963ab1de782875f4cb89af04d4086e"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_death_total_pruning_stage1/fixture.toml",
+        "sha256": "6bfe857b6a2fd0eec11794d03f8bcc9da967e99908dce27825b71ede80625cf5"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_death_total_pruning_stage1/input/synthetic.fpa",
+        "sha256": "2011c686c362ede0a5c06e0744adfdab59407b19fceb1dbc0728073336e68c3e"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_delayed_stage1/expected/expected.toml",
+        "sha256": "f70b0e8cef81e3793e48127d8ef7f4f9af2a8b8d974e511405c134c43fff62d6"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_delayed_stage1/fixture.toml",
+        "sha256": "a8248f141f45076a9f00c90a8e9721285f0c09d6690a110dee6f4e293cd529eb"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_delayed_stage1/input/synthetic.fpa",
+        "sha256": "f0a06815f2508115f3300384e88a915ccef41f30ae850bf74b2a4caf912f0388"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_dormancy_stage3/expected/expected.toml",
+        "sha256": "3dd754351586e2c212f95f6583653b415f898be12f0a2d5b59fd61ed8c703347"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_dormancy_stage3/fixture.toml",
+        "sha256": "176290a8c4d4fcd1092de33b71725c27b92d849cc419f1f9fac84d062fe0573f"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_dormancy_stage3/input/synthetic.fpa",
+        "sha256": "0cad8d2fff66d2414b5a8aa1881b4943ca36ceaa90dd4d9574892423455dbe8a"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_failed_test_stage1/expected/expected.toml",
+        "sha256": "0e45b1d889b618e6425abb68fef02128d760012c1b906c86f86c67cd622b7aa7"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_failed_test_stage1/fixture.toml",
+        "sha256": "815ec78052f6792422493bf3f33e44a48875e3c36468929b153db165142ec72d"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_failed_test_stage1/input/synthetic.fpa",
+        "sha256": "f2876124451e0fa29625e0fa23ddea5f293e0232b8823bf7e918932162f457b9"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_immediate_semimarkov_stage1/expected/expected.toml",
+        "sha256": "4bc48d1f4fd6e7472d89a14c063a194c76cc9b6a401382b22bd7ccaa1b3b26ac"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_immediate_semimarkov_stage1/fixture.toml",
+        "sha256": "66df35138114f5683bb24765b15281840219d19f1f08860d5f47b6d4e461baf1"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_immediate_semimarkov_stage1/input/synthetic.fpa",
+        "sha256": "43e463d83be4709e23db8f42181bec1b83041602309416e088f93d7eb1368505"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_immediate_stage1/expected/expected.toml",
+        "sha256": "4bc48d1f4fd6e7472d89a14c063a194c76cc9b6a401382b22bd7ccaa1b3b26ac"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_immediate_stage1/fixture.toml",
+        "sha256": "6743a22026330dbe7090eb5543e82f831f30a05328c35a0f83d145bb7e99bc7d"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_immediate_stage1/input/synthetic.fpa",
+        "sha256": "64f93ae38e7d7785dc90b8981ab62eef59c5726233aafee4a6ada697a263445c"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_independent_two_plant_stage1/expected/expected.toml",
+        "sha256": "b846d2d3d34590b40144bcab4c7ecfa606e746895de0a401420cbd8abf517b15"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_independent_two_plant_stage1/fixture.toml",
+        "sha256": "b3302bf847a7d641ce5dfaa7c21a5a5928caaf31a572fad25b8f4f021c928c2a"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_independent_two_plant_stage1/input/synthetic.fpa",
+        "sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_progressive_pruning_stage5/expected/expected.toml",
+        "sha256": "835406c59b57fbbbacd43f7d3c9a1b1211d48c4debbb44f270122abf17964136"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_progressive_pruning_stage5/fixture.toml",
+        "sha256": "78f978e12a450facfacdf3f067e48389e64f4aac135a6f229d20147968b74e8f"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_progressive_pruning_stage5/input/synthetic.fpa",
+        "sha256": "12c8b2bdd9702f40850e3da698362a0d1970c013e0fe5a0769bcb54b2694b928"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_traumatic_stage1/expected/expected.toml",
+        "sha256": "bbbbf73911c9d1c4336da3add0069e2c155e0211fe8a8ef3350bdf6052e90ba8"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_traumatic_stage1/fixture.toml",
+        "sha256": "b660fbd35b6754c2e336de9840e40001c7959585d68414848a2feec17d309871"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_traumatic_stage1/input/synthetic.fpa",
+        "sha256": "6376ef29bf83fcb1c3cdc0fbdac8fdd9342188ccccb7dc5f87c789ef4e84e525"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_unbranched_stage1/expected/expected.toml",
+        "sha256": "0b77c7dfbeab78114b07384e296c16f6a75b644f6fc8be39de5b5c3a0459ffc8"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_unbranched_stage1/fixture.toml",
+        "sha256": "85bf5bd0ed7de27baa5bf102f6a96cace9651e843db926b0f66256500557a6af"
+      },
+      {
+        "path": "test/fixtures/reference/synthetic_unbranched_stage1/input/synthetic.fpa",
+        "sha256": "ef6e4929a301372c0f855c9f4344334d6b7c5c6e0cac522aee285dd2c783e8e3"
+      }
+    ],
+    "git_diff_status": "unchanged",
+    "old_expectations_status": "historical synthetic diagnostics, not independent C++ expectations; older traumatic birth-time golden is not the current oracle",
+    "scope": "test/fixtures excluding cpp_mechanisms;36 case files plus original README and index"
+  },
+  "schema_version": 1,
+  "scope": "PAR-2 authored mechanism evidence, distinct from global/species geometry acceptance",
+  "tools": {
+    "extractor": {
+      "path": "reference/legacy/cpp/extract_mechanisms.py",
+      "sha256": "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b",
+      "version": 2
+    },
+    "producer": {
+      "path": "reference/legacy/cpp/capture_mechanisms.py",
+      "sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b",
+      "version": 6
+    },
+    "publisher": {
+      "path": "dev/publish_cpp_mechanism_fixtures.py",
+      "sha256": "a855a839bc4e4b4b4d1bccd3a1494cbe4cd4bb8bb24d0a1e97504a73bd0ad832",
+      "version": 1
+    }
+  },
+  "validation": {
+    "documentation": {
+      "bonito_state_files": 44,
+      "child_exit_status": 0,
+      "exit_status": 0,
+      "html_pages": 42,
+      "kaimon_exit_check_eval_id": "d393c3d9",
+      "kaimon_launch_eval_id": "add04a5b",
+      "licensed_assets": 30,
+      "log": {
+        "archive_relative_path": "docs-par2-final.log",
+        "sha256": "11a4b6888576a0f02a842da7182795114179ee05f242299695975b338b76b131"
+      },
+      "receipt": {
+        "archive_relative_path": "docs-par2-final-receipt.json",
+        "sha256": "79fefebbcf382014ddfc5478e67e8a6936eefa58605fc9c229eb1120248cd832"
+      },
+      "scope": "Local documentation build/doctests and static export validation for the recorded documentation source.",
+      "status": "passed",
+      "validation_page": "docs/src/70-validation.md",
+      "validation_page_sha256": "86769358fe05154d9100291ccc64a6c2adf9b1a6b5599dfc4de3e0c05575feb1"
+    },
+    "independent_cpp_capture": {
+      "case_count": 26,
+      "fresh_process_captures_per_case": 2,
+      "gaspp_exit_status": 1,
+      "harness_exit_status": 0,
+      "profile_count": 13,
+      "raw_process_capture_count": 52,
+      "raw_repeats_byte_identical": true,
+      "sanitizer_status": "not_run",
+      "second_seed_raw_byte_identical_for_all_promoted_profiles": true,
+      "seeds_per_profile": 2,
+      "status": "passed"
+    },
+    "kaimon_cpp_comparison": {
+      "accepted": true,
+      "case_count": 26,
+      "cases_with_no_mismatches_under_fixed_protocol": 16,
+      "cases_with_only_declared_geometry_differences": 10,
+      "eval_id": "b5f93ddf",
+      "exact_discrete_case_count": 26,
+      "geometry_absolute_tolerance": 1e-07,
+      "geometry_relative_tolerance": 1e-12,
+      "geometry_units": "native legacy model length units; no centimetre conversion inferred",
+      "known_geometry_path_count": 32,
+      "ledger_index_sha256": "433e8781e0db38248565bbdec8502fae38547a3c0fcc3235cf629d5b2d912ecc",
+      "public_records": [
+        {
+          "path": "dev/evidence/par2-2026-10-19/comparison-acceptance.toml",
+          "sha256": "90e56880c5c2693f70b968309d7788f261f1220165dd1a266d44871897cae611"
+        },
+        {
+          "path": "dev/evidence/par2-2026-10-19/comparison-summary.toml",
+          "sha256": "9afddfc5f4211ba85a86f2df93cd2fe28bf95fac643fd6ee69899f0f370f07d6"
+        },
+        {
+          "path": "dev/evidence/par2-2026-10-19/comparison-receipt.json",
+          "sha256": "5164568e3db87a4d93858614b5849dc8903358e0c4ab37a572feb70e2a5b1526"
+        }
+      ],
+      "receipt": {
+        "archive_relative_path": "final-comparison-acceptance-kaimon.json",
+        "sha256": "3cd02899f1797f35bd100e3257366a0a11f3e1d39d43073160afec193a11348c"
+      },
+      "registered_file_count": 157,
+      "scope": "Bounded independent C++ mechanism acceptance; cumulative full-suite plus targeted-recheck validation recorded separately.",
+      "status": "passed"
+    },
+    "kaimon_full_package_suite": {
+      "counts": {
+        "Broken": 0,
+        "Error": 0,
+        "Fail": 0,
+        "Pass": 7633,
+        "Total": 7633
+      },
+      "focused_recheck_counts": {
+        "Broken": 0,
+        "Error": 0,
+        "Fail": 0,
+        "Pass": 1576,
+        "Total": 1576
+      },
+      "initial_full_suite_counts": {
+        "Broken": 0,
+        "Error": 1,
+        "Fail": 14,
+        "Pass": 7593,
+        "Total": 7608
+      },
+      "receipt": {
+        "path": "dev/evidence/par2-2026-10-19/full-suite-receipt.json",
+        "sha256": "764ae74e6c4390d5615d4b2ee71df6a308029a63fa4ddd9d885caff6a80b59f8"
+      },
+      "scope": "Completed full package suite plus four corrected testitem rechecks; production/helper/fixture bytes unchanged.",
+      "single_fresh_green_full_suite": false,
+      "status": "passed_after_focused_recheck",
+      "strategy": "full_suite_then_4_testitem_rechecks",
+      "unaffected_full_suite_counts": {
+        "Broken": 0,
+        "Error": 0,
+        "Fail": 0,
+        "Pass": 6057,
+        "Total": 6057
+      }
+    },
+    "offline_python": {
+      "command": "python3 -m unittest discover -s reference/legacy/tests -p 'test_*.py'",
+      "errors": 0,
+      "failures": 0,
+      "python_version": "3.14.0",
+      "skipped": 0,
+      "status": "passed",
+      "test_count": 96
+    }
+  }
+}

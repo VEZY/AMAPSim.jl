@@ -41,6 +41,107 @@ result is historical evidence rather than a compatibility claim for the
 current tree. Neither local result replaces the remote candidate workflows or
 a clean registered installation.
 
+## Independent C++ mechanism contract (PAR-2)
+
+The PAR-2 ledger under `test/fixtures/cpp_mechanisms/` contains 26 authored
+algorithmic fixtures: 13 parameter profiles, each evaluated at two declared
+seeds, with two fresh C++ process captures per case. The profiles isolate
+unbranched growth, immediate Markov and semi-Markov branching, delayed and
+cycle-delayed branching, dormancy, failed tests, mortality, traumatic branching,
+total and progressive pruning, mortality during a later cycle's completion
+tail, and a nonvertical insertion-mode-1 geometry case. The earlier
+cycle-delayed input with active `0.5` probabilities remains
+a stochastic diagnostic and is excluded from this deterministic ledger.
+
+These captures come from an instrumented historical C++ source build. They are
+separate from the archived `gaspp` executable discussed below, whose source
+revision remains unknown. The retained source-tree digest is
+`30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`;
+each fixture also pins the instrumented tree, build manifest, compiler,
+container image, binary, instrumentation, producer, extractor, input, and raw
+capture hashes. The producer manifest records two explicit numeric varargs
+compatibility patches needed by the contemporary compiler. Ordinary tests do
+not rebuild or run this C++ program.
+
+`reference/legacy/cpp/extract_mechanisms.py` reads only a raw JSONL capture and
+its producer manifest to create the expected TOML. It never reads Julia
+observations. Both retained raw repeats must independently reproduce exactly
+the same expected bytes. The Julia fixture validator verifies the immutable
+file ledger and the hash chain; the offline Python replay additionally runs
+the pinned extractor. Producer-manifest paths and commands are retained as
+provenance data and are not followed or executed by these tests.
+
+The shared observations distinguish the main test's rank before cycle-tail
+completion from the number of completed tests after that completion. They
+also observe intrinsic cycle completion directly: the C++ `ENDCYCLE`
+dispatch bit alone is insufficient because mortality can short-circuit the
+function that sets it. Missing observations and nonapplicable fields have
+separate declarations. Axes use local creation ordinals and events retain
+processing order; process-local node addresses are absent from comparisons.
+
+The source checks motivated four narrowly scoped corrections: traumatic
+children use the bearer's theoretical growth-unit end as their birth time;
+the architecture adapter supplies the historical zero-based last-test rank
+when calculating a later cycle's available budget; generated architecture
+queues preserve historical process ordering at tied event times; and primary
+geometry applies the observed insertion-mode-1 initial angle. The public
+`initialize_cycle` completed-count API and the default queue insertion order
+retain their existing contracts. The older synthetic fixture bytes remain
+historical diagnostics; the traumatic snapshot's previous birth-time claim
+does not serve as a current behavioral oracle.
+
+Both architecture loops remove the event they actually executed, after its
+processing succeeds. A same-time action created during that processing can
+rank ahead of it, especially with zero-lag pruning; removing the new queue head
+would leave the old growth event pending. The pruning regression checks both
+loops and bounds the coordinator's callback count.
+
+The theoretical growth-unit end stays anchored to its first dispatch, test
+interval, and original test budget. Completion-tail tests advance the counters
+without advancing time, so subtracting their completed count from the remaining
+duration would move that deadline incorrectly. The dedicated tail-mortality
+profile observes death at `0.5`, main-test rank 2, three completed tests, and a
+traumatic child born at the fixed growth-unit end `1.0` with its next event at
+`1.5`.
+
+Event order, times, identities, branching, state flags, test counts, and
+topology counts compare exactly. Geometry uses an absolute tolerance of
+`1e-7` in native legacy coordinate units and a relative tolerance of `1e-12`.
+No conversion to physical centimetres is inferred. The historical
+near-vertical frame perturbation described below is retained as an explicit
+PAR-4 residual: each declared coordinate path must reproduce its reviewed
+absolute-difference bounds. There are 32 such paths across 10 cases, including
+primary and recursive views of shared coordinates. The retained outcomes and
+source/report hashes are in `dev/evidence/par2-2026-10-19/README.md` and its
+linked receipts. These records cannot excuse missing organs,
+events, branches, or count differences, and the tolerance is not widened.
+
+The retained fixtures define the acceptance gate; final execution results
+must be recorded for the exact implementation snapshot. Their presence alone
+does not establish a passing comparison, biological calibration, identical
+random streams, complete mechanism coverage, general geometry parity, or
+performance suitability.
+
+From the package root, replay the independent expectations without Julia,
+C++, Docker, or network access:
+
+```sh
+python3 -m unittest discover -s reference/legacy/tests \
+  -p test_mechanism_extraction.py -v
+```
+
+To run the Julia checks, start a Kaimon-controlled session for the package's
+`test/` environment and invoke the ordinary test runner through that session:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "test", "runtests.jl"))
+```
+
+The mechanism testitems validate the retained ledger, generate the Julia
+observations, and enforce exact semantic comparisons plus the bounded PAR-4
+geometry declarations. They do not regenerate independent expectations.
+
 ## Current matched-horizon diagnostic
 
 The public workflow has now been exercised at the same numeric legacy horizons
@@ -514,8 +615,11 @@ hashed `test/fixtures/index.toml` registry:
   PlantSimEngine hard call sees the updated source and target state before the
   coordinator selects the next event.
 
-Each explicit expectation pins the complete scene topology, structural
-counts, and total internode length with an explicit numerical tolerance. The
+These historical expectations record complete scene topology, structural
+counts, and total internode length with an explicit numerical tolerance. Their
+current behavioral scope is declared per test; the older traumatic birth-time
+golden is retained as a diagnostic and is superseded by the independent C++
+mechanism contract above. The
 branching cases deliberately protect the timing and mortality distinctions
 between their mechanisms rather than merely checking final axis counts. The
 failure and death-pruning cases protect topology absence and same-time event

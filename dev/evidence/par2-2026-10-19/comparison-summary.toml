@@ -1,0 +1,130 @@
+[[cases]]
+all_equal = true
+case = "synthetic_death_total_pruning_stage1"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "traumatic-tail-mortality-stage1"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "geometry-lateral45"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "cycle-delayed-forced"
+mismatches = 8
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "cycle-delayed-forced-cap"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "cycle-delayed-forced-cap-second-seed"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "cycle-delayed-forced-second-seed"
+mismatches = 8
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "geometry-lateral45-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_death_total_pruning_stage1-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "synthetic_delayed_stage1"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "synthetic_delayed_stage1-second-seed"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "synthetic_dormancy_stage3"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "synthetic_dormancy_stage3-second-seed"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_failed_test_stage1"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_failed_test_stage1-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_immediate_semimarkov_stage1"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_immediate_semimarkov_stage1-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_immediate_stage1"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_immediate_stage1-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_progressive_pruning_stage5"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_progressive_pruning_stage5-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_traumatic_stage1"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "synthetic_traumatic_stage1-second-seed"
+mismatches = 0
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "synthetic_unbranched_stage1"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = false
+case = "synthetic_unbranched_stage1-second-seed"
+mismatches = 2
+non_geometry_paths = []
+[[cases]]
+all_equal = true
+case = "traumatic-tail-mortality-stage1-second-seed"
+mismatches = 0
+non_geometry_paths = []

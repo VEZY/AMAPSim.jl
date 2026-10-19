@@ -1,0 +1,317 @@
+{
+  "acceptance": {
+    "all_cases_accepted": true,
+    "all_discrete_equal": true,
+    "bounded_known_geometry_paths": 32,
+    "case_count": 26,
+    "cases": [
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 8,
+        "case": "cycle-delayed-forced"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "cycle-delayed-forced-cap"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "cycle-delayed-forced-cap-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 8,
+        "case": "cycle-delayed-forced-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "geometry-lateral45"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "geometry-lateral45-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_death_total_pruning_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_death_total_pruning_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "synthetic_delayed_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "synthetic_delayed_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "synthetic_dormancy_stage3"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "synthetic_dormancy_stage3-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_failed_test_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_failed_test_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_immediate_semimarkov_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_immediate_semimarkov_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_immediate_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_immediate_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_progressive_pruning_stage5"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_progressive_pruning_stage5-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_traumatic_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "synthetic_traumatic_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "synthetic_unbranched_stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 2,
+        "case": "synthetic_unbranched_stage1-second-seed"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "traumatic-tail-mortality-stage1"
+      },
+      {
+        "acceptance_passed": true,
+        "all_discrete_equal": true,
+        "bounded_known_geometry_paths": 0,
+        "case": "traumatic-tail-mortality-stage1-second-seed"
+      }
+    ],
+    "file_count": 157,
+    "geometry_atol_native": 1e-07,
+    "geometry_rtol": 1e-12,
+    "index_sha256": "433e8781e0db38248565bbdec8502fae38547a3c0fcc3235cf629d5b2d912ecc",
+    "schema_version": 1
+  },
+  "kaimon_acceptance_eval_id": "b5f93ddf",
+  "reports": {
+    "cycle-delayed-forced": {
+      "actual.toml": "e3eccd3032ebb36c6c998b0841d5f4be7dc9c9f316985b9ae5298b1ba1eccd56",
+      "comparison.toml": "2d10f6999dd8e2dd0695419114115f65919593233102f079903dcf6570e3f0ac"
+    },
+    "cycle-delayed-forced-cap": {
+      "actual.toml": "f594f769082046022bdc2956f22df121ed6d1e426719977b75052f2f1997f88b",
+      "comparison.toml": "4836ae4f3bb71da7020f1d52e1f35ca6b41916a249b70ba6a623f70a418b5fe7"
+    },
+    "cycle-delayed-forced-cap-second-seed": {
+      "actual.toml": "54d896940a59e9e33e140ccab1673ea0a3cdfaaffcbd7b7fb6ed0f06418de17c",
+      "comparison.toml": "4836ae4f3bb71da7020f1d52e1f35ca6b41916a249b70ba6a623f70a418b5fe7"
+    },
+    "cycle-delayed-forced-second-seed": {
+      "actual.toml": "74118e96080a1b1da4f6044e4930c79f532aec665988c0b7d6fbf64bab5c7ac5",
+      "comparison.toml": "2d10f6999dd8e2dd0695419114115f65919593233102f079903dcf6570e3f0ac"
+    },
+    "geometry-lateral45": {
+      "actual.toml": "ae57b192a6453fd8afb8d6924acf02c633615b21790b45e40c87a9c1efcbd416",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "geometry-lateral45-second-seed": {
+      "actual.toml": "5892e83931520658ed8ae786f77cf8def5d51b50924141e65cd7ece10c4eeb4f",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_death_total_pruning_stage1": {
+      "actual.toml": "fe4c8e294d19aa0fa9d44c0ace3111c6892a1685e77141c2292e66aa28f0c576",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_death_total_pruning_stage1-second-seed": {
+      "actual.toml": "410606e91eb89d47cd28835521ec9fc57a67ae94a56b69442771f0d9b3c1674b",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_delayed_stage1": {
+      "actual.toml": "6cd353e0f0bef646ee4191fb17d777048c97cc80aff7f77aa5c3bf02b380b2bf",
+      "comparison.toml": "00f20dbc397172d39fae67c7f569a6612386e13a3a92c2a6c8c55abdfcc887ed"
+    },
+    "synthetic_delayed_stage1-second-seed": {
+      "actual.toml": "58e6418c41fe3e92130f5380b6e077715c8dc0e691af255cbee1bdb045ae98ea",
+      "comparison.toml": "00f20dbc397172d39fae67c7f569a6612386e13a3a92c2a6c8c55abdfcc887ed"
+    },
+    "synthetic_dormancy_stage3": {
+      "actual.toml": "a0d87817afb8b745475bbd58180768553ce69ce8062b9658f1e2ea5addb43005",
+      "comparison.toml": "4836ae4f3bb71da7020f1d52e1f35ca6b41916a249b70ba6a623f70a418b5fe7"
+    },
+    "synthetic_dormancy_stage3-second-seed": {
+      "actual.toml": "f5ea15386e9dc1b80da98efa4f0f6f2285882366ae5bc756628db203416577c6",
+      "comparison.toml": "4836ae4f3bb71da7020f1d52e1f35ca6b41916a249b70ba6a623f70a418b5fe7"
+    },
+    "synthetic_failed_test_stage1": {
+      "actual.toml": "6f408085e982539941873acf9a323f0bea553798bc147c9ae5cc31b7912aed71",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_failed_test_stage1-second-seed": {
+      "actual.toml": "8578cf928bf19fb5f5221996b9d7a50741fa92cc91a6322c480a50a8051be1be",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_immediate_semimarkov_stage1": {
+      "actual.toml": "9f94c53b996e0e4fc18143a7904d64a0644cbb5cc584c06f255b0c57e7de9a54",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_immediate_semimarkov_stage1-second-seed": {
+      "actual.toml": "73c7266bc1ee5a1ae0a1be02111027c20e9d5cd22dd89161ce5ae651d50f98d7",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_immediate_stage1": {
+      "actual.toml": "199f7c9d1e9d990a56edae51d6cb8f97efab52d5b8b3f722c55a1b10e4e78d59",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_immediate_stage1-second-seed": {
+      "actual.toml": "e11608f3e6b3b35c32ccb9ee2a7596e9661e62f54dd24b6cd2e3c26bee7cd75f",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_progressive_pruning_stage5": {
+      "actual.toml": "fc7e953ae82740a0d35146bbd06aff9fe1ec28e9dd1b1099b7e7e95aee357e6e",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_progressive_pruning_stage5-second-seed": {
+      "actual.toml": "2be4fee0c22e958eb04cb80e51337b01d690739e9e2d1c3255770f74b1a52a51",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_traumatic_stage1": {
+      "actual.toml": "ddafca428c245079a3da6dc20f548ef4ff8b7ed45d97d39ad637b8992cf1e978",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_traumatic_stage1-second-seed": {
+      "actual.toml": "0cec119b68784155ee88ad472e1c0856229c0c55f6b252564c98a608c4223c9f",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "synthetic_unbranched_stage1": {
+      "actual.toml": "cefd6ca7343ac3b1db532451e8b625759bea523678485590e421b77f36c6175b",
+      "comparison.toml": "4836ae4f3bb71da7020f1d52e1f35ca6b41916a249b70ba6a623f70a418b5fe7"
+    },
+    "synthetic_unbranched_stage1-second-seed": {
+      "actual.toml": "d8f3573f6594106965047daf5731896cd8cac8c7df8b777b2372e726de88c35e",
+      "comparison.toml": "4836ae4f3bb71da7020f1d52e1f35ca6b41916a249b70ba6a623f70a418b5fe7"
+    },
+    "traumatic-tail-mortality-stage1": {
+      "actual.toml": "47f82a252cece564f2cb874b32eb7fa97cde9824dab3b87a4af3f00dff19e34b",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    },
+    "traumatic-tail-mortality-stage1-second-seed": {
+      "actual.toml": "17e92fe81e52aaf9a6ee2ef2858851c6ce7084018cbd70923404f4fbc14d45d1",
+      "comparison.toml": "587eb2d8abe33cdff002b03a9e990532c6b36a7282dd2295adbd412a1c3f2f32"
+    }
+  },
+  "schema_version": 1,
+  "scope": "26 authored deterministic C++ mechanism comparisons; full package suite is separate",
+  "source_sha256": {
+    "dev/compare_legacy_mechanisms.jl": "b6909de5791166a71a87008fdab678ea7d26b3aa66bb0e664615221231d59d33",
+    "src/AMAPSim.jl": "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966",
+    "src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+    "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+    "src/development/geometry.jl": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+    "src/development/kernels.jl": "8bb3f60e7e9ad197938f69a7d2474dd287a7925d225f27a6ddcf722eb80e61f0",
+    "src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+    "src/generation.jl": "3b0d8ebfdad0a7810459121dccf77b72b92a3f25e2a05d6cd9abf8518d295e31",
+    "src/geometry/reconstruction.jl": "707c1d6f5b63c8325bfcd0e3c844317b79e945b45036a6c5a6324a39aa8720e5",
+    "src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+    "src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+    "src/models/architecture_development.jl": "b53fe99d6b7dc02d319428ed64d947132c52efb65b989d8926f74a41b4e95f10",
+    "src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+    "src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+    "src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+    "src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+    "src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+    "src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+    "src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+    "src/native/switching.jl": "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf",
+    "src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+    "src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+    "src/outputs/manifest.jl": "92230993add1162a37765c35eae16ffeee8ad44a8433b3bc90939b9117994b4c",
+    "src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+    "src/outputs/tables.jl": "2ec44cb76865dac20f4a1d23da486268c6afe176f3ed5d57388fe108cffc4977",
+    "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+    "src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+    "src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+    "src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+    "src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+    "src/topology/normalization.jl": "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56",
+    "src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907",
+    "test/cpp_fixture_integrity.jl": "09f9cea5ac453107668dfe24111fd91898dae81cc300e5cc1257890841475fdb",
+    "test/test-cpp-mechanisms.jl": "7c975c736a7d3bb8f8b46a4a49c6e5aa7a468462889a189df77109d4118af00c"
+  },
+  "status": "passed"
+}

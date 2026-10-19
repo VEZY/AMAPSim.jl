@@ -166,6 +166,9 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   réalisations indépendantes du comportement simplifié partagé.
   Aucun holdout n'est généré. Voir les
   [contrats et preuves](dev/evidence/par3-2026-10-19/README.md).
+  Une paire déterministe supplémentaire confirme le masque global U sur son
+  contraste ciblé ; le lecteur accepte désormais les niveaux U/Z omis dans
+  `CLASSES`, avec zéros de lignes exportées sans inférence d'organes logiques.
   Terminer la projection des niveaux compressés et les métriques d'attachement
   conjointes, puis fixer métriques, seuils et partitions calibration/holdout avant les
   ensembles ; promouvoir les références authentiques avec leur provenance.
@@ -216,6 +219,13 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   concerne cette opération, pas le run complet. Les autres pistes restent à
   mesurer. Une seconde prise de profil montre du travail dans la mise à jour
   des dimensions des phytomères ; elle ne donne pas encore sa part du coût total.
+  Un échantillon de la validation compilée montre aussi de l'optimisation LLVM :
+  isoler la latence de compilation initiale du coût du modèle déjà compilé,
+  sans déduire leur part dans le temps total de cette seule observation.
+  Tester séparément les types de callbacks et l'arité des tuples d'organes
+  ajoutés : ils pourraient déclencher de nouvelles spécialisations pendant
+  la croissance. Le [diagnostic et les pistes](dev/evidence/par3-2026-10-19/full-validation-runtime.json)
+  restent exploratoires.
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

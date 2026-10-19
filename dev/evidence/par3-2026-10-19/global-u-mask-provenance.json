@@ -1,0 +1,41 @@
+{
+  "guard_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-2026-10-19/global-u-mask-audit.py": "213588207d96a340b68f4b16fa84e31591c26a732cec81730b41d17e9d264324",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cases/authored/global-level-mask/child_one_gu.fpa": "ef2e2ea266a8bc9bcce32b25c55234772028047f6a1be9c2559ad3c26c821943",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cases/authored/global-level-mask/child_two_gu.fpa": "de9c9608cdf62c6881ddda622caa47478ba024d828f2b451eff491e0f1f9df11",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cases/global_u_child_one_gu_stage3_seed1.toml": "318ceae0794de92ac68b30107dbaed44b6717205894ae1e68c80367edeb00925",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cases/global_u_child_two_gu_stage3_seed1.toml": "f84ce79423be73d2e6e7feec434704d3b92b2fbc641e76e225f29bce677942dd",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/par3-contract-amendment4.toml": "7ce6f3c7e023547f6916eb6287ebb5b4f1e7da2e63685c356943577b1eb77f33"
+  },
+  "initial_summary_errors_preserved": "Capture derived/summary-status.json files remain untouched; new summaries are separate offline products.",
+  "no_simulators_launched": true,
+  "observations_sha256": "e422272a36dfbd9480a3020e011587a5fb4e9c6851a2d8ae703db01e06e83a39",
+  "prior_summaries_replayed_byte_identically": 8,
+  "raw_logs_outputs_and_source_inputs_unchanged": true,
+  "reproduce_argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-2026-10-19/global-u-mask-audit.py",
+    "--capture-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask",
+    "--input-root",
+    "/private/tmp/amapsim-par3-global-u-mask/staged-parent/AMAPSTUDIO-source",
+    "--output-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit",
+    "--evidence-directory",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-2026-10-19",
+    "--protocol-sha256",
+    "7ce6f3c7e023547f6916eb6287ebb5b4f1e7da2e63685c356943577b1eb77f33",
+    "--auditor-sha256",
+    "e49f15ef1478bfaab8cecd418e6995e1a02bf8edaf3470772e38080ff7a8d401",
+    "--summarizer-sha256",
+    "69ff549ecb248a16ab371ffedc6dab46e57169a0403596ef92fed5e69551e1e3"
+  ],
+  "schema_version": 1,
+  "status": "authenticated",
+  "summarizer_sha256": "69ff549ecb248a16ab371ffedc6dab46e57169a0403596ef92fed5e69551e1e3",
+  "tool_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/audit_ensemble_provenance.py": "e49f15ef1478bfaab8cecd418e6995e1a02bf8edaf3470772e38080ff7a8d401",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/run_case.py": "b26612b49da135662328210264c7a85699eafbfeb099f6f9f38a42ca4e141758",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/docker/run_case.sh": "9fbf2e3354bc873365b314d69c47682c0f096177951f18cd8c62531ca9006ea2"
+  }
+}

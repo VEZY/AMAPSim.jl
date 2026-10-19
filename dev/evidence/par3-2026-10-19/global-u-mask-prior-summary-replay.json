@@ -1,0 +1,72 @@
+{
+  "all_byte_identical": true,
+  "schema_version": 1,
+  "summaries": [
+    {
+      "byte_identical": true,
+      "cohort": "legacy",
+      "raw_mtg_sha256": "22940bb8c42c21fc97b2db62b900a157d825556ee957db2639f69bd6f805e37c",
+      "raw_opf_sha256": "2ba3bfbbed2688aa63777ec346cc2900165e01c13f076734b03c0b14a194e0b9",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy/merisier_age20_seed1/run-1/derived/summary.json",
+      "summary_sha256": "57ec53352302a247c384ba85e6cdd6e981b774bbf85898f8a9b888c4a9e394a3"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy",
+      "raw_mtg_sha256": "3199d126451166dee5f402a8b5278b5bded779f97713d613cd03510ea77589da",
+      "raw_opf_sha256": "2ba3bfbbed2688aa63777ec346cc2900165e01c13f076734b03c0b14a194e0b9",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy/merisier_age20_seed1/run-2/derived/summary.json",
+      "summary_sha256": "007d0ef0ed47024af3526d9cd54b47dd7544c6333b9dc4a9dcb282b8468cbac0"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy",
+      "raw_mtg_sha256": "2ec44d708122c056af05148b1d021c75e02ae9fa50dc0bd8a4615610ed83b172",
+      "raw_opf_sha256": "0323e93adc061d73895f1bd0c549fc0ea9891e929e5c82a90011efc66b47b2d2",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy/mod_rauh_age14_seed1/run-1/derived/summary.json",
+      "summary_sha256": "0e7a616e62eaa3c8cdb81cdaeba69cac2a49a3aa60e413eb3be9d0e3ca3cc39e"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy",
+      "raw_mtg_sha256": "b3a84b15a83be51308056215e824c6d456dd138d5aaed32117eedd04f41fc68d",
+      "raw_opf_sha256": "0323e93adc061d73895f1bd0c549fc0ea9891e929e5c82a90011efc66b47b2d2",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy/mod_rauh_age14_seed1/run-2/derived/summary.json",
+      "summary_sha256": "d7faee4a963db9906033e420b65f0f81e406ca97e6e63c1b6777fa34e0f9f97f"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy-unsimplified",
+      "raw_mtg_sha256": "1e59e13ce88990149c82b7ed11054eac4d04cd2a4ba5a4ff8e5de42ef8118432",
+      "raw_opf_sha256": "2073e323df5b753a7e760e15819d2261591b5f3a053ce51b88b8ceae729ebc81",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy-unsimplified/merisier_age20_seed1_unsimplified/run-1/derived/summary.json",
+      "summary_sha256": "386394d78b48b1b064a9f67eeb1212216422f9dc006a2cc91647dc1bd5891766"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy-unsimplified",
+      "raw_mtg_sha256": "830f7b4c27224ba1c76825e64cc7ee3e159e87d2365feb187f7f97019e07a3c9",
+      "raw_opf_sha256": "2073e323df5b753a7e760e15819d2261591b5f3a053ce51b88b8ceae729ebc81",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy-unsimplified/merisier_age20_seed1_unsimplified/run-2/derived/summary.json",
+      "summary_sha256": "ecc15dc061ad521fbcd7ae6951b9f6ae6652a0d7a5aea5debfda8e8e93685d60"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy-unsimplified",
+      "raw_mtg_sha256": "fefa7440bbede2151fa646ac3e22caacf5230780bfad3c8dae37bbbe5d9ab061",
+      "raw_opf_sha256": "a90c9060ddb458618fffcbab0be7f885654d928433b4795accdfcf562bf83e82",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy-unsimplified/mod_rauh_age14_seed1_unsimplified/run-1/derived/summary.json",
+      "summary_sha256": "aa6db6c7b63f13607e74fc83634baa75279b85bafba2d71475755fa818c586dd"
+    },
+    {
+      "byte_identical": true,
+      "cohort": "legacy-unsimplified",
+      "raw_mtg_sha256": "f829060827c3fac5357a2b47bc036241e363dbe02435bab392c65303e355170c",
+      "raw_opf_sha256": "a90c9060ddb458618fffcbab0be7f885654d928433b4795accdfcf562bf83e82",
+      "summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/legacy-unsimplified/mod_rauh_age14_seed1_unsimplified/run-2/derived/summary.json",
+      "summary_sha256": "880f934fa425dac135ba8d67cc8ef1cc13333a0fc66a1d6bfcd5a757b206025e"
+    }
+  ],
+  "summarizer_sha256": "69ff549ecb248a16ab371ffedc6dab46e57169a0403596ef92fed5e69551e1e3",
+  "summary_count": 8
+}

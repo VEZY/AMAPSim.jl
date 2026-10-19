@@ -1,0 +1,46 @@
+{
+  "compilation_follow_up": {
+    "candidate_comparison": "Cold isolated children: real captured callback, equivalent callback with one f::Any boundary, and capture-free control; prepare without invoking the target helper, then compare exact cache/revision/dirty-id outcomes and warm allocation/execution on fresh state. Also distinguish Vector IDs from the same nine IDs in a tuple.",
+    "hypothesis": "Callback capture types may induce avoidable specialization; the single profile does not attribute total compilation latency to this helper",
+    "observed_signature": "Core.kwcall(kind=...) -> PlantSimEngine._mark_bindings_dirty! on CompositeModel with a captured AMAPSim category-initiation callback and NTuple9 ObjectIds",
+    "reference": "ROADMAP.md PERF-2",
+    "source_inspection": "PlantSimEngine0.15.1 registry_topology.jl855-888 does not read source_adapter or status, although their concrete types parameterize the model",
+    "status": "proposed_not_executed"
+  },
+  "limitations": [
+    "Snapshots cannot establish whole-run proportions, a speedup ratio or a model-runtime bottleneck.",
+    "Separate compilation latency from warmed model execution in a prospective performance benchmark.",
+    "Complete-suite success is recorded independently after process termination."
+  ],
+  "method": {
+    "duration_seconds": 1,
+    "interval_ms": 1,
+    "tool": "macOS sample launched via Kaimon"
+  },
+  "observations": [
+    {
+      "compile_enabled": 3,
+      "observation": "interpreter and generic-dispatch work; process snapshot shows no direct child at that time",
+      "opt_level": 0,
+      "pid": 59062,
+      "sample": "full-native-sample.txt"
+    },
+    {
+      "compile_enabled": 1,
+      "observation": "sample includes Julia code generation and LLVM optimization, notably DSE/alias analysis",
+      "opt_level": 2,
+      "pid": 94667,
+      "sample": "full-compiled-sample.txt"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "bounded one-second native samples of two full-suite validation processes; no simulation benchmark or test-phase identification",
+  "verified_file_sha256": {
+    "full-compiled-sample-receipt.json": "bfce67b2fef9ece8c4fa50475ce2d7cefd533e9a5ff067c39d902f5a3538b5a4",
+    "full-compiled-sample.txt": "45604dcc6cc22b4db2e3f1e347ae67d6c2f972236522924c2d79d500b4c83ba3",
+    "full-compiled-siginfo-receipt.json": "204ce3e5c4c2ae6d5bb32de8a6d14deac9a6527929989e7f1f200837707dac73",
+    "full-native-sample-receipt.json": "a1b537fcabeada661f714e718a3fc2acc1ea578ac35561eeef2159765d1fc614",
+    "full-native-sample.txt": "5c543396bb977373460c5ce870d576bcdd60f1e9ee8d4b0fc04f4b7cc558e6ee",
+    "full-process-tree.txt": "64c305bacdaae14ed29327a2dc326549045d858d4149ba3694ac55a9a13b7d5a"
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "cases": [
+    {
+      "authenticated_index": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/authenticated/global_u_child_one_gu_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "ad1bed6cf816e1e6f42ae5ee7fb44d06054ff6eb080eeb97f6d997e5179d7fd1",
+      "case_name": "global_u_child_one_gu_stage3_seed1",
+      "expected_child_growth_units": 1,
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          },
+          {
+            "U_observation": "level_not_exported_no_GU_inference",
+            "axis_path": [
+              1,
+              1
+            ],
+            "bearer_preceding_E_ordinal": 1,
+            "branching_order": 1,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "1e-05",
+                  "YY": "0",
+                  "ZZ": "0.2"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 0,
+            "own_U_rows": [],
+            "own_Z_rows": [],
+            "parent_axis_path": [],
+            "raw_DEATH": "1",
+            "source_code": "+B2"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 2,
+          "E": 2,
+          "P": 1
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "+B2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.2"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "branching_order": 0,
+            "own_exported_branches": [
+              {
+                "direct_features": {
+                  "topoid": "2"
+                },
+                "raw_scale": "2"
+              }
+            ],
+            "parent_raw_axis_ordinal": null,
+            "raw_axis_ordinal": 1,
+            "raw_class": "Synthetic lateral production"
+          },
+          {
+            "branching_order": 1,
+            "own_exported_branches": [
+              {
+                "direct_features": {
+                  "topoid": "8"
+                },
+                "raw_scale": "2"
+              }
+            ],
+            "parent_raw_axis_ordinal": 1,
+            "raw_axis_ordinal": 2,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "interpretation": "Literal OPF branch scales/features only; absent GU records are not reconstructed."
+      },
+      "prerequisites_valid": true,
+      "provenance_receipt": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/authenticated/global_u_child_one_gu_stage3_seed1/provenance.json",
+      "provenance_receipt_sha256": "32caa466fabae4209e8933ca6f8a7ec3e1b48a0ce5cc67f2c2d3b4dab280662e",
+      "runs": [
+        {
+          "derived_summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/derived/global_u_child_one_gu_stage3_seed1/run-1/summary.json",
+          "derived_summary_sha256": "453f8eb85ce1e43cf85b49d6df024fb94a26d1b6a42d77b02adc244a2948e731",
+          "harness_exit_status": 0,
+          "manifest_sha256": "89be999ae14b7205d7d817c40bd6d251c23a94bf5e9d10940ad02982ccdcffa0",
+          "original_summary_status_sha256": "ff43680dc695ba68581ae2249ebd94f5649c18bd86d147c2646a03aee62caa74",
+          "raw_exit_status": 1
+        },
+        {
+          "derived_summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/derived/global_u_child_one_gu_stage3_seed1/run-2/summary.json",
+          "derived_summary_sha256": "0ea2ce567a5b278585e1880b2ab5063d610eacf8d35feeddc9637a4848831210",
+          "harness_exit_status": 0,
+          "manifest_sha256": "2503c3234d03aaf87491568b8f4866fcc5d79d13a5770802614bf868d959cb50",
+          "original_summary_status_sha256": "ff43680dc695ba68581ae2249ebd94f5649c18bd86d147c2646a03aee62caa74",
+          "raw_exit_status": 1
+        }
+      ]
+    },
+    {
+      "authenticated_index": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/authenticated/global_u_child_two_gu_stage3_seed1/index.toml",
+      "authenticated_index_sha256": "144d1e7ea39c2efc32a0568162ee08b8f87439673dfe49f94ab46689a68b3a28",
+      "case_name": "global_u_child_two_gu_stage3_seed1",
+      "expected_child_growth_units": 2,
+      "mtg": {
+        "axes": [
+          {
+            "U_observation": "exported_rows",
+            "axis_path": [],
+            "bearer_preceding_E_ordinal": null,
+            "branching_order": 0,
+            "own_C_rows": [],
+            "own_E_count": 1,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "0",
+                  "YY": "0",
+                  "ZZ": "0.1"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 1,
+            "own_U_rows": [
+              {
+                "code": "^/U1",
+                "code_column_zero_based": 0,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "1",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "U"
+              }
+            ],
+            "own_Z_rows": [],
+            "parent_axis_path": null,
+            "raw_DEATH": "1",
+            "source_code": "^/B1"
+          },
+          {
+            "U_observation": "exported_rows",
+            "axis_path": [
+              1,
+              1
+            ],
+            "bearer_preceding_E_ordinal": 1,
+            "branching_order": 1,
+            "own_C_rows": [],
+            "own_E_count": 2,
+            "own_E_rows": [
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "1e-05",
+                  "YY": "0",
+                  "ZZ": "0.2"
+                },
+                "symbol": "E"
+              },
+              {
+                "code": "^/E1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "0.01",
+                  "STEP": "",
+                  "XX": "2e-05",
+                  "YY": "0",
+                  "ZZ": "0.3"
+                },
+                "symbol": "E"
+              }
+            ],
+            "own_U_count": 2,
+            "own_U_rows": [
+              {
+                "code": "^/U1",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "2",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "U"
+              },
+              {
+                "code": "^<U2",
+                "code_column_zero_based": 1,
+                "features": {
+                  "DEATH": "",
+                  "Dia": "",
+                  "STEP": "2",
+                  "XX": "",
+                  "YY": "",
+                  "ZZ": ""
+                },
+                "symbol": "U"
+              }
+            ],
+            "own_Z_rows": [],
+            "parent_axis_path": [],
+            "raw_DEATH": "1",
+            "source_code": "+B2"
+          }
+        ],
+        "declared_classes": [
+          {
+            "scale": 0,
+            "symbol": "$"
+          },
+          {
+            "scale": 1,
+            "symbol": "P"
+          },
+          {
+            "scale": 2,
+            "symbol": "B"
+          },
+          {
+            "scale": 3,
+            "symbol": "U"
+          },
+          {
+            "scale": 4,
+            "symbol": "E"
+          }
+        ],
+        "raw_symbol_counts": {
+          "B": 2,
+          "E": 3,
+          "P": 1,
+          "U": 3
+        },
+        "rows": [
+          {
+            "code": "/P1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "P"
+          },
+          {
+            "code": "^/B1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "1",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "U"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 0,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "0",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "+B2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "1",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.1"
+            },
+            "symbol": "B"
+          },
+          {
+            "code": "^/U1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "2",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "U"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "1e-05",
+              "YY": "0",
+              "ZZ": "0.2"
+            },
+            "symbol": "E"
+          },
+          {
+            "code": "^<U2",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "",
+              "STEP": "2",
+              "XX": "",
+              "YY": "",
+              "ZZ": ""
+            },
+            "symbol": "U"
+          },
+          {
+            "code": "^/E1",
+            "code_column_zero_based": 1,
+            "features": {
+              "DEATH": "",
+              "Dia": "0.01",
+              "STEP": "",
+              "XX": "2e-05",
+              "YY": "0",
+              "ZZ": "0.3"
+            },
+            "symbol": "E"
+          }
+        ]
+      },
+      "opf": {
+        "axes": [
+          {
+            "branching_order": 0,
+            "own_exported_branches": [
+              {
+                "direct_features": {
+                  "topoid": "2"
+                },
+                "raw_scale": "2"
+              }
+            ],
+            "parent_raw_axis_ordinal": null,
+            "raw_axis_ordinal": 1,
+            "raw_class": "Synthetic lateral production"
+          },
+          {
+            "branching_order": 1,
+            "own_exported_branches": [
+              {
+                "direct_features": {
+                  "topoid": "8"
+                },
+                "raw_scale": "2"
+              }
+            ],
+            "parent_raw_axis_ordinal": 1,
+            "raw_axis_ordinal": 2,
+            "raw_class": "Synthetic lateral production"
+          }
+        ],
+        "interpretation": "Literal OPF branch scales/features only; absent GU records are not reconstructed."
+      },
+      "prerequisites_valid": true,
+      "provenance_receipt": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/authenticated/global_u_child_two_gu_stage3_seed1/provenance.json",
+      "provenance_receipt_sha256": "edce084b79b876f35b91afaa0483cde52da9b740cc65e31fe5ab64e0a05f1bc4",
+      "runs": [
+        {
+          "derived_summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/derived/global_u_child_two_gu_stage3_seed1/run-1/summary.json",
+          "derived_summary_sha256": "ea27bcd063dc71e86e9c39d5403ee53c6d96e3a76a45d07c5e24319591841657",
+          "harness_exit_status": 0,
+          "manifest_sha256": "5cccc0db17cd924a566968a74bbbdb34830aa2b200d7ff1c59128753780790b0",
+          "original_summary_status_sha256": "fbd988ed678d4bef336abfad28f31a8b53cb3a2fd8931648dc0a78e6e31e1068",
+          "raw_exit_status": 1
+        },
+        {
+          "derived_summary": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/par3-2026-10-19/global-u-mask-audit/derived/global_u_child_two_gu_stage3_seed1/run-2/summary.json",
+          "derived_summary_sha256": "0d54ae99af9b3d6e525890298cc14620218596bef6b6048e4542d99ac622ff38",
+          "harness_exit_status": 0,
+          "manifest_sha256": "8cf287dcbe7a291f357537a634e3067becd5aa183892011fb352bd22b807a6ba",
+          "original_summary_status_sha256": "fbd988ed678d4bef336abfad28f31a8b53cb3a2fd8931648dc0a78e6e31e1068",
+          "raw_exit_status": 1
+        }
+      ]
+    }
+  ],
+  "global_U_mask_supported_in_this_control": true,
+  "limits": [
+    "Only the declared deterministic U contrast is tested; no general C/Z mask or hidden-axis rule established.",
+    "Source timing is a predeclared prediction; observed output is not an internal event trace.",
+    "Missing U/OPF decomposition records are not evidence that logical growth units are absent.",
+    "No Julia simulation, model edit, parameter adjustment, geometry acceptance, distribution or holdout claim."
+  ],
+  "primary_comparison": {
+    "U_STEP_comparison": "unavailable_exported_level_missing",
+    "U_STEP_control": [],
+    "U_STEP_variant": [
+      "1"
+    ],
+    "own_E_count_unchanged": true,
+    "raw_E_rows_unchanged": true
+  },
+  "protocol_sha256": "7ce6f3c7e023547f6916eb6287ebb5b4f1e7da2e63685c356943577b1eb77f33",
+  "schema_version": 1,
+  "status": "discriminator_valid"
+}

@@ -21,6 +21,9 @@ The [third amendment](../../../reference/legacy/par3-contract-amendment3.toml)
 pins two explicit unsimplified cases, the mounted capture producer and runtime
 before four further captures. It also corrects the original protocol's
 description of Rauh as deterministic: its terminal preformation is stochastic.
+The [fourth amendment](../../../reference/legacy/par3-contract-amendment4.toml)
+declares a deterministic two-input contrast before four captures of the global
+U-level mask. It changes only the lateral axis's maximum growth-unit count.
 
 ## Archived observation controls
 
@@ -164,6 +167,37 @@ their simplification mode prospectively; default simplified growth is a separate
 compatibility contract. Merisier's residuals and writer-level compression remain
 open. No parameters, thresholds, frozen fixtures or holdout samples were changed.
 
+## Deterministic global-U export control
+
+The [observations](global-u-mask-observations.json),
+[provenance](global-u-mask-provenance.json) and
+[offline audit driver](global-u-mask-audit.py) authenticate all four captures
+and the prospectively declared prerequisites. Both inputs have one order-0
+primary axis and one order-1 child attached to its first E. The primary retains
+one E with identical raw features. Only the child's initial-age GU cap changes.
+
+| Authored input | Primary own E | Child own E | Declared classes | Raw U rows |
+| --- | ---: | ---: | --- | ---: |
+| Child capped at one GU | 1 | 1 | `$/P/B/E` | 0 |
+| Child capped at two GUs | 1 | 2 | `$/P/B/U/E` | 3: primary 1, child 2 |
+
+This supports a global U mask for this pair, including a U on the unchanged
+primary in the variant. The child U rows both have raw `STEP=2`; the primary U
+has `STEP=1`. The control omits U, so a primary U-STEP comparison is unavailable.
+These fields do not establish internal event times 1/2/3 predicted from source.
+The OPF has no own GU decomposition to reconstruct. C/Z and hidden-object
+effects remain separate gates.
+
+The earlier summary reader rejected these compressed levels; those initial
+derivation errors remain in the external capture. The corrected reader accepts
+omitted U/Z only when a consistent CLASSES table omits them, keeps P/B/E required,
+and labels zeros as raw exported-row counts rather than logical organ absence.
+Its 142 offline support tests pass. The
+[eight prior-summary replays](global-u-mask-prior-summary-replay.json) are
+byte-identical against their unchanged default/unsimplified MTG/OPF inputs.
+New summaries are separate offline products. The native Julia model and its
+frozen fixtures were not changed by this control or reader fix.
+
 ## Local ledger staging
 
 A documented macOS Julia `SIGINFO` peek found a full
@@ -205,6 +239,10 @@ topology; a separate rerun of the full reference-fixture file passes 449/449.
 The original failed run remains recorded. Documentation builds check 42 pages,
 44 Bonito states and 30 licensed assets. The complete package suite is tracked
 separately and must finish before claiming a passing full regression gate.
+The [runtime diagnostic](full-validation-runtime.json) retains one-second
+samples of the interpreted and normally compiled validation processes. The
+latter includes LLVM optimization work; neither snapshot measures whole-run
+proportions or establishes a model-runtime bottleneck.
 
 Run Julia drivers through Kaimon, with the package's test environment:
 `dev/capture_observation_contract.jl INPUT.fpa NEW_OUTPUT.toml` for the fixed
@@ -233,7 +271,6 @@ walk skips simplified instances; empty containers and nature-2 axes can still
 influence the pre-filter scan. The local source is not identified as the
 archived binary's exact revision. Existing archived microexports are consistent
 with a global mask, but do not establish its entire hidden-object scope.
-A future deterministic discriminator should hold a one-GU primary axis fixed
-while changing a lateral from one to two GUs under explicit `-S0 -s0`: a global
-mask predicts three exported U rows, including the primary's U, versus two
-under per-axis compression. This case has not been declared or executed.
+The amendment-4 contrast above tests this global-U prediction under explicit
+`-S0 -s0`. Its result does not establish the C/Z mask, the influence of hidden
+objects, or the complete projection of native Julia containers into raw rows.

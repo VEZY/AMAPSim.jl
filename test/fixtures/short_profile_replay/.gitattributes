@@ -1,0 +1,2 @@
+# Preserve authentic FPA bytes and their independently captured SHA-256 hashes.
+*/input.fpa -text whitespace=cr-at-eol

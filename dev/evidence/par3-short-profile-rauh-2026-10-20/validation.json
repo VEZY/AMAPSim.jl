@@ -1,0 +1,72 @@
+{
+  "base_commit": "58facb39265d073c3949163eeecebd750b806941",
+  "completed": false,
+  "cpp": {
+    "archived_historical_binary_validated": false,
+    "binary_sha256": "df8e14f3c3d625350bc48416f9ffe4d756929c39048f73f469eaf145641b398b",
+    "deliberate_process_exitcode": 87,
+    "header_probe_cases_passed": 13,
+    "offline_tests_passed": 6,
+    "record_and_replay_prefixes_identical": true,
+    "records_per_prefix": 7,
+    "source_root_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+  },
+  "event_count": 0,
+  "evidence_sha256": {
+    "header-tests.json": "3c7246b2fb9fa51f1a17be7c9cde5869f42c36125b57d416547936c9b36bb7b4",
+    "observed-report.toml": "52081fd9fb7c929c2716f1cdedf4faf7939c0b0e90068952d37ea676a0d2561c",
+    "producer-tests.json": "f0c5c1e0c67654e01d256e403753a826ab6f4d156464b2c4d19b351e1340fc9c",
+    "source-hashes.json": "9c063b6cedd62678c05596502345e0f535381ed1b1b83603d7adef9a81c6447e",
+    "tests.log": "31212d0b32ee712f1bb149e6a7a65b7619e6ac1fe51d6f20785623b51818eb0c"
+  },
+  "expected_uniform_count": 1,
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/short-profile-replay-2026-10-20",
+  "external_receipt_sha256": {
+    "build/build-manifest.json": "2fdab33461cc38daedb3c0950478e6e113de60a3ec01c568f1f9884ab635d3e0",
+    "header-tests.json": "3c7246b2fb9fa51f1a17be7c9cde5869f42c36125b57d416547936c9b36bb7b4",
+    "julia-validation/rauh/launch-result.json": "50fdfc89713bffcb243c1c7b1f7a78fceca0669a0b77e0f3c37d4d555dafa5cd",
+    "julia-validation/rauh/status-result.json": "74a1af5be5d15d4f6cb5513258e97d351c9ea535dcaa2aeef3f1cb525ec9b2e9",
+    "rauh-publication-receipt.json": "00430195c03c1837a01e2d794ab855728ebcdde7d53b927a46974578603c5f00",
+    "rauh-python-tests.json": "f0c5c1e0c67654e01d256e403753a826ab6f4d156464b2c4d19b351e1340fc9c",
+    "retention-receipt.json": "0204bb2d8ebcca90a4177e12c7546bf97c79c60773a5670b6cc90ace19a6631e"
+  },
+  "kaimon": {
+    "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+    "child_pid": 75603,
+    "compiler_flags": [
+      "--startup-file=no",
+      "--compile=min",
+      "-O0"
+    ],
+    "exitcode": 0,
+    "focused_assertions": 1796,
+    "focused_discovery_execution_seconds": 34.520902209,
+    "full_package_suite_run": false,
+    "julia_version": "1.13.1",
+    "package_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+    "previous_regression_assertions": 1601,
+    "session": "df741517",
+    "short_profile_assertions": 195,
+    "termsignal": 0,
+    "testset_reported_seconds": 29.6,
+    "timed_out": false,
+    "timing_excludes": "Julia startup and dependency loading"
+  },
+  "observed_uniform_count": 0,
+  "phase": "rauh_only",
+  "preservation": {
+    "allowed_existing_edits": [
+      "ROADMAP.md",
+      "dev/run_deterministic_replay_tests.jl"
+    ],
+    "frozen_files_unchanged": 662,
+    "production_source_changed": false
+  },
+  "raw_count_both_engines": 0,
+  "requested_stage": 1,
+  "schema_version": 1,
+  "scientific_status": "first_rng_consumption_divergence_before_first_event",
+  "shared_uniform": 0.25,
+  "stage_reached": 0,
+  "validation_status": "passed"
+}

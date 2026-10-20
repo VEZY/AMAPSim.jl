@@ -1,0 +1,35 @@
+schema_version = 1
+requested_stage = 1
+seed = 1
+
+[provenance]
+expected_data_origin = "native_cpp_initialization_prefix_source"
+input_sha256 = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+uniform_tape_sha256 = "9661590856e8355eae0a16feaa13ba68f0978beb06f1c80da45e71355cd2fb62"
+raw_sha256 = "4622de664034299ab278fd794ed00577dd26afff383be665f313645bc53d5573"
+capture_manifest_sha256 = "189bb05ff08aa584b2b14e031488e0378d8e43abd348fbabe8cd726549f6d6d9"
+record_raw_sha256 = "4622de664034299ab278fd794ed00577dd26afff383be665f313645bc53d5573"
+record_capture_manifest_sha256 = "3e123dd47f127918ae8e5aa0abe24e79aba6b6ffec01f730c5d981d6ea6af4ed"
+record_values_sha256 = "7747240b40ef7064f499d4ddd256767cba251ce7c2cc4b26faf542d9a2c5c104"
+
+[checkpoint]
+phase = "initial_nondifferentiation"
+event_index = 0
+axis_id = 1
+time = 0
+gu_index_zero_based = -1
+cycle_index_zero_based = -1
+test_cursor_zero_based = -1
+role_code = 4
+reference_age = 0
+law_code = 3
+n = -1
+p = 1
+d = 0
+trial_index = 1
+result = 0
+uniform_count = 1
+profile_completed = false
+stage_reached = 0
+event_count = 0
+uniform_value = 0.25

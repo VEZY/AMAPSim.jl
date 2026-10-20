@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "reference/legacy/cpp",
+    "-p",
+    "test_short_profile_replay.py",
+    "-v"
+  ],
+  "compiler_invocations": 0,
+  "docker_invocations": 0,
+  "exitcode": 0,
+  "file_sha256": {
+    "reference/legacy/cpp/capture_mechanisms.py": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b",
+    "reference/legacy/cpp/capture_replay.py": "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8",
+    "reference/legacy/cpp/capture_short_profile_replay.py": "ae093dd1ac6a61951b2b09c8f6f9c23e27b87c97e803d8ae1694c9ad45611ea1",
+    "reference/legacy/cpp/oracle_trace.hpp": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55",
+    "reference/legacy/cpp/short_profile_replay.hpp": "7f6f3f20939c594e77ed3d7189d9d4bf7fd8bb9be9ed23b45f1c8159d03edd7f",
+    "reference/legacy/cpp/test_short_profile_replay.py": "9d0e281e78318470f31866c8f1301eabe94c723cd79865a745ebc8ac030332ed"
+  },
+  "log_sha256": "5a37ef4c08039edd1a1114654a4947e98fd7bdfa9a972e40025521ae03cb6244",
+  "model_simulations": 0,
+  "phase": "rauh_only",
+  "schema_version": 1,
+  "test_methods": 6
+}

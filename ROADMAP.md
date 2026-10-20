@@ -269,8 +269,20 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Les coûts historiques Julia incluent parsing, construction et croissance
   sous `--compile=yes -O0`, sans mesure d'un débit stabilisé ; les exports sont
   hors de ce timer. Mesurer le coût d'une exécution Julia optimisée avant
-  toute extrapolation. Revenir à Rauh/Merisier sur des stades courts et arrêter
-  à la première différence, plutôt que comparer seulement les effectifs finaux.
+  toute extrapolation.
+  **Profil Rauh authentique, arrêt au premier écart :** le stade 1 demandé
+  s'arrête dès l'initialisation, avant tout événement. Pour la non-différenciation
+  `binodec(-1,1,0)`, le C++ consomme l'uniforme partagé 0,25 et renvoie 0 ;
+  Julia renvoie également 0, sans tirage. C'est un écart de consommation RNG,
+  pas encore un écart botanique. Aucun tirage artificiel ni stade ultérieur
+  n'a été exécuté. Les captures C++ record/replay indépendantes concordent ;
+  les [preuves Rauh](dev/evidence/par3-short-profile-rauh-2026-10-20/README.md)
+  consignent le stade atteint 0, zéro événement et `completed=false`.
+  Validation Kaimon : **1 796 assertions ciblées**, dont **195 nouvelles**,
+  en **34,5 secondes** hors démarrage/chargement. Six tests du producteur et
+  treize contrôles du header passent ; les 662 fichiers existants figés sont
+  préservés. Vérifier ensuite Merisier indépendamment, puis traiter cet écart
+  avant de reprendre la comparaison de croissance sur des stades courts.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,

@@ -1,0 +1,34 @@
+comparison_scope = "initialization_before_first_event"
+completed = false
+consumed_uniform_count = 0
+event_count = 0
+law_call_count = 1
+matched_draw_prefix = 0
+matched_event_prefix = 0
+no_plant_simulation_started = true
+provided_uniform_count = 1
+requested_stage = 1
+shared_uniform = 0.25
+stage_reached = 0
+status = "first_divergence"
+stop_kind = "rng_consumption_divergence"
+
+[checkpoint_actual]
+axis_id = 1
+d = 0.0
+effective_p_float32 = 1.0
+event_index = 0
+n = -1.0
+p = 1.0
+phase = "initial_nondifferentiation"
+reference_age = 0.0
+result = 0
+time = 0
+uniform_count = 0
+
+[first_mismatch]
+draw_index = 1
+event_index = 0
+expected = 1
+observed = 0
+path = "initialization.nondifferentiation.uniform_count"

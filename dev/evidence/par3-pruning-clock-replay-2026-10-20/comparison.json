@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "requested_stage": 2,
+  "source_closed_dispatch_count": 101,
+  "source_pruning_count": 9,
+  "julia_matched_dispatch_count": 101,
+  "julia_consumed_uniform_count": 126,
+  "native_pending_dispatch": {
+    "axis_id": 1,
+    "death_before": 0,
+    "end_unit_before": 0,
+    "event_index": 102,
+    "parent_axis_id": 0,
+    "priority": 10,
+    "pruning_mode_before": 0,
+    "realized_before": 26,
+    "record_kind": "bud_event_begin",
+    "schema_version": 1,
+    "time": 1.0349999999999993
+  },
+  "native_probability_float32": 0.39933332800865173,
+  "julia_probability_raw": 0.3993333392834,
+  "julia_probability_narrowed_float32": 0.39933332800865173,
+  "same_probability_at_native_precision": true,
+  "unsupported_parameters_and_bearer_context_fully_compared": false,
+  "comparison_scope": "all retained shared event/branch/call fields before the unsupported request",
+  "global_parity_claim": false
+}

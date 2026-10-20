@@ -343,34 +343,31 @@ end
     @test data.expected["pending_event"]["time"] == 1.04
 end
 
-@testitem "Authentic Merisier stage-two replay stops before its first pruning clock discrepancy" setup=[Stage2ProfileReplayFixtures] begin
+@testitem "Authentic Merisier stage-two replay reaches first pruning with the native clock rounding" setup=[Stage2ProfileReplayFixtures] begin
     using .Stage2ProfileReplayFixtures: Replay,stage2_reference
     data = stage2_reference("merisier")
+    # Keep the default regression fast. The separately retained Kaimon full
+    # stage-two diagnostic compares 101 events, then stops at a new random law.
     report = Replay.replay_residence_profile(data.paths["input"],data.paths["tape"],data.expected;
-        stage=2,allow_axillary=true)
-    @test report["status"] == "first_divergence"
-    @test report["stop_kind"] == "next_event_divergence"
+        stage=2,max_events=35,allow_axillary=true)
+    @test report["status"] == "bounded_prefix_matched"
+    @test report["stop_kind"] == "event_budget_reached"
     @test report["requested_stage"] == 2
     @test report["requested_stage_completed"] === false
     @test report["completed"] === false
     @test report["global_parity_claim"] === false
-    @test report["processed_event_count"] == report["matched_event_prefix"] == 34
-    @test report["last_processed_event_time"] == data.expected["events"][34]["time"] == 1.0099999999999998
+    @test report["processed_event_count"] == report["matched_event_prefix"] == 35
+    @test report["last_processed_event_time"] == data.expected["events"][35]["time"] == 1.0101020336151123
+    @test report["last_processed_event_time"] != 1.010102010001
     @test report["consumed_uniform_count"] == report["matched_draw_prefix"] == report["matched_call_prefix"] == 38
     @test report["provided_uniform_count"] == 126
     @test report["matched_residence_prefix"] == 34
     @test report["matched_axillary_prefix"] == 4
-    @test report["first_mismatch"]["path"] == "events[35].time"
-    @test report["first_mismatch"]["expected"] == data.expected["events"][35]["time"] == 1.0101020336151123
-    @test report["first_mismatch"]["observed"] == 1.010102010001
-    @test report["first_mismatch"]["observed"] != report["first_mismatch"]["expected"]
+    @test !haskey(report,"first_mismatch")
     @test data.expected["events"][35]["axis_id"] == 2
     @test data.expected["events"][35]["pruning_event"] == "total_pruning"
     @test data.expected["events"][35]["pruning_action"] == "total_axis_pruning"
     @test all(row -> !haskey(row,"pruning_event"),data.expected["events"][1:34])
-    # Later source rows and its unsupported probability at dispatch102 remain
-    # retained evidence, rather than a prefix reached or compared by Julia.
     @test report["matched_event_prefix"] < data.expected["pending_event"]["event_index"] == 102
-    @test report["status"] != "unsupported_call"
     @test report["comparison_scope"] == "stage2_residences_delayed_axillary_and_sequential_events_without_geometry"
 end

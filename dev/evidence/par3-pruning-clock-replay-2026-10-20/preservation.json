@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "base_commit": "0178523be9694386ffdf842cd6871ebe0f797e2c",
+  "initial_frozen_file_count": 843,
+  "additional_task_edits": {
+    "test/test-architecture-model.jl": {
+      "reason": "Replace three historical pruning-time approximations with exact native rounded expectations; required by production rounding fix",
+      "baseline_sha256": "0b69dd04206b4f8b0c92b6e15ec1e5b4848694c2a8f2c2a5980f276272b395a4"
+    }
+  },
+  "unchanged_existing_file_count": 842,
+  "unexpected_existing_changes": [],
+  "initial_allowed_edits": [
+    "src/models/architecture_development.jl",
+    "test/test-stage2-profile-replay.jl",
+    "dev/run_deterministic_replay_tests.jl",
+    "ROADMAP.md"
+  ],
+  "baseline_inventory_path": "archive/validation/pruning-clock-replay-2026-10-20/frozen-before.json",
+  "baseline_inventory_sha256": "6d4ce866dd272b3d755569bebc82854f2c8f70e9e522a25a206dec292ec6eea2",
+  "scope_extension_sha256": "77a1bb909f1f4f023d71d0320a684012f3d03306ff42c294d1cc751541043c3b",
+  "old_evidence_fixtures_and_reference_tools_preserved": true,
+  "production_change_scope": "initial total-pruning date in src/models/architecture_development.jl only"
+}

@@ -2879,27 +2879,23 @@ function _plan_initial_pruning(
     reference_age = _pruning_reference_age(axis)
     isnothing(reference_age) && return nothing
 
-    delays = Float64[]
-    plan.bud_died && push!(
-        delays,
-        Float64(valueat(
-            parameters.axis.topology.pruning_lag_after_axis_death,
-            reference_age,
-        )),
-    )
-    plan.axis_ended && push!(
-        delays,
-        Float64(valueat(
-            parameters.axis.topology.pruning_lag_after_axis_end,
-            reference_age,
-        )) + LEGACY_AXIS_END_PRUNING_EPSILON,
-    )
-    isempty(delays) && return nothing
-    all(isfinite, delays) || throw(ArgumentError("pruning lag must be finite"))
-    all(delay -> delay >= 0, delays) || throw(DomainError(
-        minimum(delays),
-        "pruning lag cannot be negative",
-    ))
+    (plan.bud_died || plan.axis_ended) || return nothing
+    function legacy_lag(parameter)
+        value = valueat(parameter, reference_age)
+        isfinite(value) || throw(ArgumentError("pruning lag must be finite"))
+        value >= 0 || throw(DomainError(value, "pruning lag cannot be negative"))
+        lag = Float32(value)
+        isfinite(lag) || throw(ArgumentError("pruning lag must fit in Float32"))
+        return lag
+    end
+    # Bud.cpp:152-188 stores both delays and the clock in float. The inactive
+    # delay remains9999; end lag and epsilon are rounded before the float sum.
+    death_delay = plan.bud_died ? legacy_lag(
+        parameters.axis.topology.pruning_lag_after_axis_death,
+    ) : 9999.0f0
+    end_delay = plan.axis_ended ? legacy_lag(
+        parameters.axis.topology.pruning_lag_after_axis_end,
+    ) + Float32(LEGACY_AXIS_END_PRUNING_EPSILON) : 9999.0f0
 
     coefficient = Float64(valueat(
         parameters.axis.topology.progressive_pruning_coefficient,
@@ -2913,11 +2909,13 @@ function _plan_initial_pruning(
         "progressive pruning coefficient cannot be negative",
     ))
 
-    total_time = event.time + convert(T, minimum(delays))
+    clock = Float32(event.time)
+    isfinite(clock) || throw(ArgumentError("pruning clock must fit in Float32"))
+    delay = end_delay < death_delay ? end_delay : death_delay
+    total_time = convert(T, clock + delay)
     isfinite(total_time) || throw(ArgumentError("total pruning time must be finite"))
-    total_time >= event.time || throw(ArgumentError(
-        "total pruning time cannot precede axis termination",
-    ))
+    # A zero lag can round below the double event clock. Keep the source's
+    # value: the ordinary legacy queue permits this bounded retrograde event.
     progressive_time = event.time + one(T)
     isfinite(progressive_time) || throw(ArgumentError(
         "progressive pruning time must be finite",

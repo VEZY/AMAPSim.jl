@@ -360,11 +360,24 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   retrouve exactement les deux dates. Validation Kaimon : **3 383 assertions
   en 38,7 s** hors démarrage/chargement, avec les deux positifs historiques au
   stade 1 ; **87 contrôles hors ligne** passent en 0,75 s.
-  **Prochaine étape :** aligner l'arrondi natif de la date du prochain élagage
-  Merisier, reprendre au premier écart et instrumenter les nouvelles lois
-  rencontrées avec leur contexte réel. Compléter les métriques d'attachement
-  conjointes et promouvoir les références authentiques avec leur provenance
-  selon le périmètre retenu.
+  **Arrondi natif corrigé et reprise Merisier :** l'horloge initiale, les délais,
+  l'epsilon et la somme d'élagage total sont désormais arrondis en `Float32`,
+  puis reconvertis dans le type de temps du modèle, avec les sentinelles natives.
+  La référence C++ existante est conservée sans recapture. **101 événements,
+  dont 9 élagages, et 126 tirages concordent** (122 résidences + 4 Bernoulli).
+  Le prochain arrêt est une **Bernoulli axillaire à probabilité interpolée**,
+  Float32 ≈ 0,3993333, encore hors instrumentation, pendant le dispatch 102 ;
+  le tirage 127 n'est pas consommé. Le stade 2 reste incomplet. Les
+  [preuves de cette correction](dev/evidence/par3-pruning-clock-replay-2026-10-20/README.md)
+  distinguent le diagnostic complet (63,3 s hors démarrage/chargement) du test
+  rapide borné au premier élagage. Validation Kaimon : **3 652 assertions
+  ciblées en 59,5 s**, dont régressions d'élagage total, progressif et simultané.
+  Ancre progressive et précision du coefficient restent inchangées ; aucune
+  parité globale des élagages n'est revendiquée.
+  **Prochaine étape :** instrumenter cette Bernoulli à probabilité interpolée
+  et la nouvelle loi Rauh avec leur contexte réel, puis reprendre au premier
+  écart. Compléter les métriques d'attachement conjointes et promouvoir les
+  références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

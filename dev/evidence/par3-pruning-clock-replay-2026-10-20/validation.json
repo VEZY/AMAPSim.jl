@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "native_pruning_clock_and_merisier_stage2_validation",
+  "base_commit": "0178523be9694386ffdf842cd6871ebe0f797e2c",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "final_test_child_pid": 71608,
+  "full_diagnostic_child_pid": 69207,
+  "focused_assertions_passed": 3652,
+  "focused_seconds_excluding_julia_startup": 59.467618041,
+  "full_replay_seconds_excluding_julia_startup": 63.251034,
+  "exitcodes": {
+    "focused": 0,
+    "diagnostic": 0
+  },
+  "timeouts": {
+    "focused": false,
+    "diagnostic": false
+  },
+  "random_contract": {
+    "requested_stage": 2,
+    "seed": 1,
+    "uniform_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "uniform_capacity": 256,
+    "event_capacity": 512,
+    "new_random_law_implemented": false
+  },
+  "result": {
+    "status": "unsupported_call",
+    "stop_kind": "unsupported_random_request",
+    "requested_stage_completed": false,
+    "matched_event_prefix": 101,
+    "matched_call_prefix": 126,
+    "matched_residence_prefix": 122,
+    "matched_axillary_prefix": 4,
+    "consumed_uniform_count": 126,
+    "provided_uniform_count": 126,
+    "first_mismatch": {
+      "expected": "negative-count p=1 residence or delayed-type-one axillary Float32(.4) only",
+      "observed": "unreviewed axillary probability or policy: p=0.3993333392834",
+      "path": "random_request"
+    }
+  },
+  "native_pruning_events_compared": 9,
+  "fast_test_event_budget": 35,
+  "fixture_index_sha256": "a249f230faf94af52c8ab3bf8c83a0645850c6e315ab5409a5086b4f9c2ab073",
+  "source_hashes_sha256": "5dd278234fa451735a1fa002813b3d76cf942a4ca92db7768b67e6f810068cff",
+  "unchanged_existing_tracked_files": 842,
+  "new_cpp_capture": false,
+  "global_parity_claim": false,
+  "known_unchanged_scope_limits": [
+    "progressive pruning anchor may differ at early GU termination",
+    "progressive pruning coefficient remains Float64",
+    "plant coordinator retains its monotonicity guard; retrodate checked through ordinary queue"
+  ]
+}

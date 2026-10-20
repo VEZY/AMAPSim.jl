@@ -1,0 +1,40 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                            | Pass  Total   Time
+AMAPSim                                                                                                  | 3652   3652  45.9s
+  test-architecture-model.jl                                                                             |   92     92   3.6s
+    Floating apical windows prune branches and pending events                                            |   17     17   0.9s
+    Delayed Markov branching scans a completed growth unit                                               |   26     26   0.7s
+    Apical growth ends at the configured growth-unit limit                                               |    9      9   0.4s
+    Total pruning removes an ended axis and cancels descendant events                                    |   20     20   0.4s
+    Progressive pruning removes terminal growth units before the axis                                    |   11     11   0.5s
+    Progressive pruning refreshes surviving canonical axis counts                                        |    9      9   0.6s
+  test-cpp-mechanism-regressions.jl                                                                      |   25     25   1.2s
+    Same-time fatal pruning consumes the selected event exactly once                                     |   25     25   1.2s
+  test-event-queue.jl                                                                                    |   38     38   0.1s
+    Bud events use deterministic time, priority, and insertion ordering                                  |    8      8   0.0s
+    Legacy scheduler retains process order across bud actions                                            |   13     13   0.0s
+    Bud event cancellation and rescheduling are explicit                                                 |   10     10   0.0s
+    Bud event queues validate inputs and keep independent counters                                       |    7      7   0.0s
+  test-pruning-clock-rounding.jl                                                                         |   63     63   0.6s
+    Initial pruning reproduces the native Float32 clock and staged lag arithmetic                        |   11     11   0.1s
+    Initial pruning preserves zero-lag retrograde dates and selects death versus end in source precision |   12     12   0.1s
+    Initial pruning keeps the inactive native sentinel in the minimum                                    |    5      5   0.1s
+    Initial pruning compares the rounded total against the existing unrounded progressive date           |    8      8   0.1s
+    Initial pruning validates delays before narrowing and rejects nonfinite native results               |   23     23   0.3s
+    The native event queue retains the promoted pruning date without clamping                            |    4      4   0.0s
+  test-reference-fixtures.jl                                                                             |   54     54   1.1s
+    Synthetic progressive-pruning fixture removes growth units then the axis                             |   25     25   0.7s
+    Synthetic mortality fixture prunes the dead axis at the same time                                    |   29     29   0.4s
+  test-stage2-profile-replay.jl                                                                          | 3380   3380  39.3s
+    Authentic Merisier stage-two source retains pruning dispatches and lifetime-safe identities          | 2066   2066   0.8s
+    Stage two admission requires explicit matching source and terminal horizons                          |   22     22   0.0s
+    Stage two rejects invalid requests before reading inputs or initializing a model                     |   14     14   0.0s
+    Stage two retains the existing finite sixteen-column tape budget                                     |    4      4   0.4s
+    Stage two admission preserves the two completed historical stage-one replay modes                    |   25     25  15.2s
+    Authentic Rauh stage-two reference retains its source unsupported boundary                           | 1209   1209   0.3s
+    Authentic Rauh stage-two replay matches the prefix then stops at the unreviewed Julia request        |   20     20   9.1s
+    Authentic Merisier stage-two replay reaches first pruning with the native clock rounding             |   20     20  13.6s
+TEST_SECONDS=59.467618041 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 3652, 0, 0, 0, "45.9s")
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_AcZy27/jl_q1XEMK
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_TA6LgD/jl_Tfp4x1

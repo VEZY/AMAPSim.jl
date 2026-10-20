@@ -3352,7 +3352,7 @@ end
         collect(values(plant.status.event_queue.events)),
     ))
     @test pruning_event.bud_id == parent_bud_id
-    @test pruning_event.time ≈ 10000.000002
+    @test pruning_event.time == 10000.0
 end
 
 @testitem "Basal scans preserve exact predecessor codes according to topology scope" setup=[BotanicalArchitectureFixtures] begin
@@ -4685,7 +4685,7 @@ end
     @test plant.status.processed_events == 2
     @test length(plant.status.event_queue) == 1
     @test peek_event(plant.status.event_queue).process == :total_pruning
-    @test peek_event(plant.status.event_queue).time ≈ 10000.000002
+    @test peek_event(plant.status.event_queue).time == 10000.0
     state = only(values(plant.status.bud_states))
     @test state.ended === true
     @test state.growth_unit_index == 1
@@ -4734,7 +4734,7 @@ end
     @test apical.axis_ended === true
     @test apical.immediate_branch_count == 1
     @test apical.pruning_process == :total_pruning
-    @test apical.pruning_time ≈ 1.000002
+    @test apical.pruning_time == 1.0000020265579224
     @test pruning.pruning_event == :total_pruning
     @test pruning.pruning_action == :total_axis_pruning
     @test pruning.pruned_axis_id == node_id(topology.axis)

@@ -1,0 +1,141 @@
+#ifndef AMAPSIM_AXILLARY_REPLAY_HPP
+#define AMAPSIM_AXILLARY_REPLAY_HPP
+#include "oracle_trace.hpp"
+#include <cmath>
+#include <vector>
+#include <set>
+
+// Opt-in source observer: negative endpoint residences and delayed-type1 axillary
+// Bernoulli Float32(.4) only. Other active stochastic laws stop before Random.
+struct OracleEndpoint {
+    bool enabled,replay,active,threshold_seen,axillary_scope,axillary_active;
+    long lp,slot,size,mechanism; double bearer_age,bernoulli_p;
+    long event,actor,gu,cycle,site,role,used,result;
+    double time,query,current,birth,threshold;
+    std::vector<double> values;
+    std::vector<std::vector<double> > tape;
+    std::set<const void *> constructing;
+    OracleEndpoint():enabled(false),replay(false),active(false),threshold_seen(false),event(0),actor(0),gu(-1),cycle(-1),site(-1),role(0),used(0),result(0),time(0),query(0),current(0),birth(0),threshold(0) { axillary_scope=axillary_active=false;lp=slot=size=mechanism=0;bearer_age=bernoulli_p=0; }
+};
+inline OracleEndpoint &oracle_endpoint_state();
+inline void oracle_endpoint_fail(const char *reason) {
+    oracle_write("endpoint_replay_error",",\"reason\":\"%s\"",reason);
+    std::fprintf(stderr,"endpoint replay error: %s\n",reason); ::_exit(86);
+}
+inline OracleEndpoint &oracle_endpoint_state() {
+    static OracleEndpoint s; static bool initialized=false;
+    if (!initialized) {
+        initialized=true; const char *mode=std::getenv("AMAPSIM_ENDPOINT_MODE");
+        if (!mode || !*mode) return s;
+        s.enabled=true; s.replay=std::strcmp(mode,"replay")==0;
+        if (!s.replay && std::strcmp(mode,"record")!=0) oracle_endpoint_fail("unsupported_mode");
+        const char *path=std::getenv(s.replay?"AMAPSIM_ENDPOINT_TAPE":"AMAPSIM_ENDPOINT_VALUES");
+        std::FILE *f=path?std::fopen(path,"r"):NULL; if(!f) oracle_endpoint_fail("tape_open_failed");
+        char line[2048];
+        while(std::fgets(line,sizeof(line),f)) {
+            const char *p=line; while(*p==' '||*p=='\t'||*p=='\r'||*p=='\n')++p;
+            if(!*p||*p=='#')continue;
+            if(std::strlen(line)>=sizeof(line)-1) oracle_endpoint_fail("long_tape_line");
+            std::vector<double> row(s.replay?16:1); char extra;
+            int count=s.replay?std::sscanf(p,"%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %c",&row[0],&row[1],&row[2],&row[3],&row[4],&row[5],&row[6],&row[7],&row[8],&row[9],&row[10],&row[11],&row[12],&row[13],&row[14],&row[15],&extra):std::sscanf(p,"%lf %c",&row[0],&extra);
+            if(count!=int(row.size()))oracle_endpoint_fail("invalid_columns");
+            for(size_t i=0;i<row.size();++i)if(!std::isfinite(row[i]))oracle_endpoint_fail("nonfinite_value");
+            const double u=row[s.replay?12:0]; if(u<0||u>=1)oracle_endpoint_fail("invalid_uniform");
+            if(s.values.size()>=256)oracle_endpoint_fail("uniform_budget_exceeded");
+            s.values.push_back(u); if(s.replay)s.tape.push_back(row);
+        }
+        bool bad=std::ferror(f);std::fclose(f);if(bad)oracle_endpoint_fail("read_failed");
+    } return s;
+}
+inline void oracle_endpoint_context_log(const char *kind,const char *tail) {
+    const OracleEndpoint &s=oracle_endpoint_state();
+    oracle_write(kind,",\"event_index\":%ld,\"axis_id\":%ld,\"time\":%.17g,\"gu_index_zero_based\":%ld,\"cycle_index_zero_based\":%ld,\"test_cursor_zero_based\":%ld,\"role_code\":%ld,\"query_reference_age\":%.17g,\"current_reference_age\":%.17g,\"birth_time\":%.17g,\"lateral_production_index\":%ld,\"whorl_slot\":%ld,\"whorl_size\":%ld,\"mechanism_source_code\":%ld,\"bearer_reference_age\":%.17g%s",s.event,s.actor,s.time,s.gu,s.cycle,s.site,s.role,s.query,s.current,s.birth,s.lp,s.slot,s.size,s.mechanism,s.bearer_age,tail);
+}
+inline void oracle_axillary_context(const void *axis,double time,double birth,double current,double bearer,long gu,long cycle,long site,long lp,long slot,long size,long mechanism) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.active||s.axillary_scope||s.axillary_active)oracle_endpoint_fail("nested_axillary_scope");
+    s.actor=oracle_axis_id(axis);s.time=time;s.birth=birth;s.current=current;s.query=bearer;s.bearer_age=bearer;
+    s.gu=gu;s.cycle=cycle;s.site=site;s.role=6;s.lp=lp;s.slot=slot;s.size=size;s.mechanism=mechanism;s.axillary_scope=true;
+}
+inline void oracle_axillary_clear() {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.axillary_active)oracle_endpoint_fail("unfinished_axillary_law");
+    s.axillary_scope=false;s.role=0;s.lp=s.slot=s.size=s.mechanism=0;
+}
+inline bool oracle_endpoint_constructing(const void *axis) { return oracle_endpoint_state().constructing.count(axis)>0; }
+inline void oracle_endpoint_residence(const void *axis,double birth,double current,double query,long role,long gu,long cycle,long site,int topo,int geo) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.active||topo!=0||geo!=0)oracle_endpoint_fail("invalid_residence_scope");
+    if(role==4&&!s.constructing.insert(axis).second)oracle_endpoint_fail("duplicate_constructor_context");
+    s.actor=(role==4?oracle_new_axis_id(axis):oracle_axis_id(axis));s.birth=birth;s.current=current;s.query=query;s.role=role;s.gu=gu;s.cycle=cycle;s.site=site;s.lp=s.slot=s.size=s.mechanism=0;s.bearer_age=-1;
+    oracle_endpoint_context_log("residence_context",",\"topology_simplification\":0,\"geometry_simplification\":0");
+}
+inline void oracle_endpoint_event(long event,const void *axis,double time) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.active)oracle_endpoint_fail("open_law_at_event");
+    s.event=event;s.actor=oracle_axis_id(axis);s.time=time;s.role=0;
+    if(event>512){oracle_write("endpoint_terminal",",\"requested_stage\":2,\"stop_kind\":\"event_budget\",\"profile_completed\":false,\"uniform_count\":%ld,\"event_count\":512",s.used);::_exit(89);}
+}
+inline void oracle_endpoint_unsupported(const char *law,double n,double p,long d) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    char tail[240];std::snprintf(tail,sizeof(tail),",\"requested_stage\":2,\"stop_kind\":\"unsupported_random\",\"law\":\"%s\",\"n\":%.17g,\"p\":%.17g,\"d\":%ld,\"uniform_count\":%ld,\"profile_completed\":false",law,n,p,d,s.used);
+    oracle_endpoint_context_log("endpoint_terminal",tail);::_exit(88);
+}
+inline void oracle_endpoint_negative_begin(float n,float p,long d) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.active)oracle_endpoint_fail("nested_negative_law");
+    if((s.role!=4&&s.role!=5)||n!=-1||p!=1||d!=0)oracle_endpoint_unsupported("negative_binomial",n,p,d);
+    s.active=true;s.threshold_seen=false;
+    oracle_endpoint_context_log("negative_binomial_begin",",\"law_code\":3,\"n\":-1,\"p\":1,\"d\":0");
+}
+inline bool oracle_axillary_begin(float p) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return false;
+    if(!s.axillary_scope)return false;
+    if(s.mechanism!=2||p!=float(.4)||s.role!=6||s.lp!=1||s.slot<1||s.slot>s.size)
+        oracle_endpoint_unsupported("axillary_bernoulli_out_of_scope",1,p,0);
+    s.axillary_active=true;s.bernoulli_p=p;s.threshold_seen=false;
+    char tail[180];std::snprintf(tail,sizeof(tail),",\"call_index\":%ld,\"law_code\":2,\"n\":1,\"p\":%.17g,\"d\":0",s.used+1,double(p));
+    oracle_endpoint_context_log("axillary_begin",tail);return true;
+}
+inline bool oracle_endpoint_next(double &value) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return false;
+    if(!s.active&&!s.axillary_active)oracle_endpoint_unsupported("unscoped_random",0,0,0);
+    if(s.threshold_seen)oracle_endpoint_fail("extra_uniform_in_endpoint_law");
+    if(s.used>=long(s.values.size())) {
+        char pending[330];std::snprintf(pending,sizeof(pending),",\"requested_stage\":2,\"stop_kind\":\"uniform_budget\",\"profile_completed\":false,\"uniform_count\":%ld,\"capacity\":%ld,\"call_index\":%ld,\"law_code\":%d,\"n\":%d,\"p\":%.17g,\"d\":0,\"trial_index\":1",s.used,long(s.values.size()),s.used+1,s.axillary_active?2:3,s.axillary_active?1:-1,s.axillary_active?s.bernoulli_p:1.);
+        oracle_endpoint_context_log("endpoint_terminal",pending);::_exit(89);
+    }
+    const double actual[16]={double(s.event),double(s.actor),s.time,double(s.gu),double(s.cycle),double(s.site),double(s.role),s.axillary_active?2.:3.,s.axillary_active?1.:-1.,s.axillary_active?s.bernoulli_p:1.,0,1,0,double(s.lp),double(s.slot),double(s.size)};
+    if(s.replay)for(int i=0;i<16;++i)if(i!=12&&s.tape[s.used][i]!=actual[i])oracle_endpoint_fail("context_or_law_mismatch");
+    value=s.values[s.used++];char tail[250];std::snprintf(tail,sizeof(tail),",\"draw_index\":%ld,\"call_index\":%ld,\"law_code\":%d,\"n\":%d,\"p\":%.17g,\"d\":0,\"trial_index\":1,\"value\":%.17g",s.used,s.used,s.axillary_active?2:3,s.axillary_active?1:-1,s.axillary_active?s.bernoulli_p:1.,value);
+    oracle_endpoint_context_log(s.axillary_active?"axillary_draw":"residence_draw",tail);return true;
+}
+inline void oracle_axillary_end(float uniform,long result) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(!s.axillary_active||!s.axillary_scope)oracle_endpoint_fail("unbound_axillary_result");
+    char tail[250];std::snprintf(tail,sizeof(tail),",\"call_index\":%ld,\"law_code\":2,\"n\":1,\"p\":%.17g,\"d\":0,\"trial_index\":1,\"result\":%ld,\"uniform_float\":%.17g,\"uniform_count\":1",s.used,s.bernoulli_p,result,double(uniform));
+    oracle_endpoint_context_log("axillary_end",tail);s.axillary_active=false;
+}
+inline void oracle_endpoint_threshold(double value) {OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;if(!s.active||s.threshold_seen)oracle_endpoint_fail("invalid_threshold");s.threshold_seen=true;s.threshold=value;}
+inline void oracle_endpoint_negative_end(float parameter,float p,long d,long result) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(!s.active||!s.threshold_seen||parameter!=1||p!=1||d!=0)oracle_endpoint_fail("invalid_negative_completion");
+    char tail[240];std::snprintf(tail,sizeof(tail),",\"law_code\":3,\"n\":-1,\"p\":1,\"d\":0,\"result\":%ld,\"uniform_float\":%.17g,\"uniform_count\":1,\"cumulative_uniform_count\":%ld",result,s.threshold,s.used);
+    oracle_endpoint_context_log("residence_end",tail);s.active=false;s.role=0;
+}
+inline void oracle_endpoint_constructor_complete(const void *axis,double current,double next,long stock,long tests,double interval) {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.active||!s.constructing.erase(axis))oracle_endpoint_fail("invalid_constructor_completion");
+    oracle_write("constructor_complete",",\"event_index\":%ld,\"axis_id\":%ld,\"time\":%.17g,\"current_reference_age\":%.17g,\"next_reference_age\":%.17g,\"residence_stock\":%ld,\"test_budget\":%ld,\"test_interval\":%.17g",s.event,oracle_axis_id(axis),s.time,current,next,stock,tests,interval);
+}
+inline void oracle_endpoint_polycycle(const void *axis,long oldstate,long query,long result,long count) {
+    const OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    oracle_write("polycycle_observation",",\"event_index\":%ld,\"axis_id\":%ld,\"time\":%.17g,\"query_reference_age\":%ld,\"old_state\":%ld,\"result\":%ld,\"cycle_count\":%ld",s.event,oracle_axis_id(axis),s.time,query,oldstate,result,count);
+}
+inline void oracle_endpoint_finish() {
+    OracleEndpoint &s=oracle_endpoint_state();if(!s.enabled)return;
+    if(s.active||s.axillary_scope||s.axillary_active||!s.constructing.empty())oracle_endpoint_fail("unfinished_scope");
+    if(s.replay&&s.used!=long(s.values.size()))oracle_endpoint_fail("unused_tape_entries");
+    oracle_write("endpoint_terminal",",\"stop_kind\":\"stage_complete\",\"profile_completed\":true,\"uniform_count\":%ld,\"event_count\":%ld,\"requested_stage\":2",s.used,s.event);
+}
+#endif

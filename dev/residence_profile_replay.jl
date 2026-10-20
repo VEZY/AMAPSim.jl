@@ -697,15 +697,27 @@ function observe_committed!(model, topology, reference, max_events)
     return nothing
 end
 
-function checked_reference(reference; allow_axillary=false)
+function checked_reference(reference; allow_axillary=false, requested_stage=1)
+    requested_stage isa Integer && !(requested_stage isa Bool) && requested_stage in (1,2) ||
+        throw(ArgumentError("residence replay supports only explicit stages one and two"))
     reference isa AbstractDict && get(reference,"schema_version",nothing) == 1 ||
         throw(ArgumentError("unsupported residence reference schema"))
     all(key -> haskey(reference,key), ("residences", "events", "branches", "terminal", "provenance")) ||
         throw(ArgumentError("incomplete independent residence reference"))
     origin = get(reference["provenance"], "expected_data_origin", "")
-    origin in (allow_axillary ? ("native_cpp_axillary_profile_source",) :
-        ("independent_cpp_observation", "native_cpp_negative_endpoint_profile_source")) ||
+    accepted_origins = requested_stage == 2 ? ("native_cpp_stage2_profile_source",) :
+        allow_axillary ? ("native_cpp_axillary_profile_source",) :
+        ("independent_cpp_observation", "native_cpp_negative_endpoint_profile_source")
+    origin in accepted_origins && (requested_stage == 1 || allow_axillary) ||
         throw(ArgumentError("reference must contain independent C++ observations"))
+    reference_stage = get(reference,"requested_stage",nothing)
+    reference_stage isa Integer && !(reference_stage isa Bool) && reference_stage == requested_stage ||
+        throw(ArgumentError("requested stage differs from the independent C++ horizon"))
+    terminal_stage = get(reference["terminal"],"requested_stage",nothing)
+    if terminal_stage !== nothing || requested_stage == 2
+        terminal_stage isa Integer && !(terminal_stage isa Bool) && terminal_stage == requested_stage ||
+            throw(ArgumentError("terminal stage differs from the independent C++ horizon"))
+    end
     allow_axillary && checked_call_stream(get(reference,"calls",nothing),
         reference["residences"],get(reference,"axillary_calls",nothing))
     for (index,event) in enumerate(reference["events"])
@@ -732,16 +744,20 @@ residence threshold is supplied by default. Opt-in `allow_axillary=true` also
 requires a sixteen-column independent tape and a unified call stream, and admits
 only delayed Markov RETARDE1, LP1, with probability `Float32(.4)`. The actual
 original callback supplies the bearer; an unrecognized closure shape stops
-before consuming a uniform. A different random law stops explicitly. The
+before consuming a uniform. Explicit `stage=2` additionally requires a new
+stage-two source reference whose declared and terminal horizons both equal two;
+it retains the same supported laws and the256-uniform/512-event bounds.
+A different random law stops explicitly. The
 callback observes topology but requests no geometry or manifest export. A match
 is scoped to this retained trace; it never establishes global botanical parity.
 """
 function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString, expected;
     stage=1, seed=1, max_events::Integer=512, allow_axillary=false)
     requested_stage = AMAPSim._generation_stage(stage)
-    requested_stage == 1 || throw(ArgumentError("residence profile scope is stage1"))
+    requested_stage in (1,2) || throw(ArgumentError("residence profile scope is stages one and two"))
     !(max_events isa Bool) && 1 <= max_events <= 512 || throw(ArgumentError("event budget must be1..512"))
-    reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected; allow_axillary)
+    reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected;
+        allow_axillary,requested_stage)
     for (path,key) in ((fpa,"input_sha256"), (tape_path,"uniform_tape_sha256"))
         get(reference["provenance"],key,nothing) == bytes2hex(sha256(read(path))) ||
             throw(ArgumentError("input or tape SHA does not match independent capture"))
@@ -790,8 +806,8 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
             report["unavailable_fields"] = String[]
         end
         report["comparison_scope"] = rng.allow_axillary ?
-            "stage1_residences_delayed_axillary_and_sequential_events_without_geometry" :
-            "stage1_residences_and_sequential_events_without_geometry"
+            "stage$(requested_stage)_residences_delayed_axillary_and_sequential_events_without_geometry" :
+            "stage$(requested_stage)_residences_and_sequential_events_without_geometry"
         report["event_observer_contract"] = "ordinary_engine_before_candidate_rng_copy_and_final_flush"
         report["global_parity_claim"] = false
         report["compared_event_fields"] = sort!(collect(union(Set{String}(),

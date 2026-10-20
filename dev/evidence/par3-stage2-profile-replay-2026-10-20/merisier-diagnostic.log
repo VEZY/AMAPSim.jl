@@ -1,0 +1,2 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+PROFILE_SECONDS=12.828815792 STATUS=first_divergence kind=next_event_divergence events=34 draws=38 residences=34 axillary=4 first_mismatch=Dict{String, Any}("path" => "events[35].time", "expected" => 1.0101020336151123, "observed" => 1.010102010001)

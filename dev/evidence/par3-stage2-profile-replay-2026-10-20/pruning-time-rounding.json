@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "pruning_time_rounding_explanation",
+  "native_raw_sha256": "a92cc3d04a91a10e9130f814f4cf3c998c1df7ed0a9241d7a3c32291634a9065",
+  "native_growth_event_index": 6,
+  "axis_id": 2,
+  "growth_event_time": 0.0101000100010001,
+  "pruning_lag": 1.0,
+  "epsilon": 1e-06,
+  "native_formula": "f32(f32(clock) + f32(f32(lag) + f32(2*epsilon)))",
+  "julia_formula": "clock + (lag + 2*epsilon)",
+  "native_next_time": 1.0101020336151123,
+  "julia_next_time": 1.010102010001,
+  "difference": 2.3614112221181927e-08,
+  "native_cpp_types": "Bud.cpp:152 float lagdeath, lagend, pruningInstant;163 clock narrowed;182 lagend += float(2*EPSILON);185-188 float addition;227 promoted to double",
+  "julia_types": "src/models/architecture_development.jl:2882-2895 Float64 delays;2916 event.time + minimum(delays)",
+  "sources_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src/VitisModels/AmapSimMod/Bud.cpp": "ab57d16280e33e2c385084c1b8befad1364a8c42cafffbe5a38307b8ce8b00d8",
+    "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src/VitisCore/Include/defVitis.h": "73b3d7e6697f8c05c64c869a83f761e2c68d1176d95c05f13ea5b910834efa7b",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl": "55f011122bbdccb5f3ec4f73105e0032bb548f82782ee8aa5e0157df12306bf3"
+  },
+  "no_model_execution": true,
+  "no_production_change": true
+}

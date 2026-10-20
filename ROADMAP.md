@@ -341,10 +341,30 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   anciennes références sont préservés. Validation Kaimon : **387 assertions
   historiques + 1 651 nouvelles**, en **85,1 s + 34,5 s** hors démarrage et
   chargement ; **13 contrôles de capture/extraction** passent.
-  **Prochaine étape :** étendre les petits
-  horizons déterministes au-delà du stade 1 et compléter les métriques conjointes.
-  Terminer également les métriques d'attachement conjointes et promouvoir les
-  références authentiques avec leur provenance selon le périmètre retenu.
+  **Stade 2 demandé, arrêt au premier écart :** les nouvelles captures C++
+  observent réellement l'horizon 2, avec les mêmes valeurs et budgets bornés.
+  **Rauh : 29 événements et 73 tirages concordants**, puis une loi hors du
+  périmètre instrumenté : Bernoulli Float32 ≈ 0,9 côté C++, demande binomiale
+  côté Julia dont les paramètres ne sont pas exposés. Le stade 2 reste incomplet.
+  **Merisier : 34 événements et 38 tirages concordants**, puis premier écart
+  sur `events[35].time` : **1,0101020336151123 C++ contre 1,010102010001 Julia**,
+  avant l'élagage observé côté C++. L'écart vaut environ **2,36 × 10⁻⁸** en
+  coordonnée de développement ; aucune tolérance ni correction du moteur ne
+  le masque. La nouvelle référence C++ distingue 92 croissances et 9 élagages,
+  et corrige les identifiants d'observation recyclés après suppression d'axes.
+  Les [preuves et limites du stade 2](dev/evidence/par3-stage2-profile-replay-2026-10-20/README.md)
+  conservent les anciennes références et séparent les résultats Julia des
+  attentes issues uniquement du C++. Aucun des deux stades 2 n'est validé.
+  La cause est identifiée : l'horloge d'élagage native est stockée et additionnée
+  en `Float32`, contre `Float64` dans Julia ; la reproduction arithmétique
+  retrouve exactement les deux dates. Validation Kaimon : **3 383 assertions
+  en 38,7 s** hors démarrage/chargement, avec les deux positifs historiques au
+  stade 1 ; **87 contrôles hors ligne** passent en 0,75 s.
+  **Prochaine étape :** aligner l'arrondi natif de la date du prochain élagage
+  Merisier, reprendre au premier écart et instrumenter les nouvelles lois
+  rencontrées avec leur contexte réel. Compléter les métriques d'attachement
+  conjointes et promouvoir les références authentiques avec leur provenance
+  selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

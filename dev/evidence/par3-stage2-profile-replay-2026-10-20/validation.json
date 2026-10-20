@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "deterministic_stage2_profile_validation",
+  "base_commit": "af7ea328a76d958b05fe0754a5f15f451a4cfd17",
+  "validation_order": [
+    "rauh",
+    "merisier"
+  ],
+  "kaimon": {
+    "session": "df741517",
+    "julia": "1.13.1",
+    "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+    "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+    "final_child_pid": 55677,
+    "assertions_passed": 3383,
+    "seconds_excluding_startup": 38.70868175,
+    "exitcode": 0,
+    "timed_out": false,
+    "historical_positive_modes_tested": [
+      "rauh_stage1_default13",
+      "merisier_stage1_optin16"
+    ]
+  },
+  "native_bounds": {
+    "uniform_capacity": 256,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30
+  },
+  "random_contract": {
+    "seed": 1,
+    "predeclared_uniform_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "column_count": 16,
+    "no_new_law_implemented": true
+  },
+  "profile_results": {
+    "rauh": {
+      "requested_stage": 2,
+      "requested_stage_completed": false,
+      "status": "unsupported_call",
+      "stop_kind": "unsupported_random_request",
+      "matched_event_prefix": 29,
+      "matched_call_prefix": 73,
+      "matched_residence_prefix": 73,
+      "matched_axillary_prefix": 0,
+      "consumed_uniform_count": 73,
+      "provided_uniform_count": 73,
+      "processed_event_count": 29,
+      "first_mismatch": {
+        "expected": "negative-count p=1 residence or delayed-type-one axillary Float32(.4) only",
+        "observed": "Distributions.Binomial{Float64}",
+        "path": "random_request"
+      },
+      "observation_helper_sha256": "0a28fe1d871b72c903bc84e3beca36268d0475d2a06252210193f9be399743d4"
+    },
+    "merisier": {
+      "requested_stage": 2,
+      "requested_stage_completed": false,
+      "status": "first_divergence",
+      "stop_kind": "next_event_divergence",
+      "matched_event_prefix": 34,
+      "matched_call_prefix": 38,
+      "matched_residence_prefix": 34,
+      "matched_axillary_prefix": 4,
+      "consumed_uniform_count": 38,
+      "provided_uniform_count": 126,
+      "processed_event_count": 34,
+      "first_mismatch": {
+        "expected": 1.0101020336151123,
+        "observed": 1.010102010001,
+        "path": "events[35].time"
+      },
+      "observation_helper_sha256": "0a28fe1d871b72c903bc84e3beca36268d0475d2a06252210193f9be399743d4"
+    }
+  },
+  "source_hashes_sha256": "b800f4ddf5ff5f015334d7f58d9b15216cb67cb2ddd03ef3707a05d0c6d7dfa1",
+  "fixture_index_sha256": "a249f230faf94af52c8ab3bf8c83a0645850c6e315ab5409a5086b4f9c2ab073",
+  "offline_test_count": 87,
+  "offline_seconds": 0.751,
+  "offline_exitcode": 0,
+  "frozen_existing_file_count": 800,
+  "global_parity_claim": false,
+  "native_publication_receipts": {
+    "rauh-publication-receipt.json": "055f93e056b8960e967847e62300cda321540d4a1a5ce583c75f5ae5a2012086",
+    "merisier-publication-receipt.json": "1930d38fb31a70b96af9e344cc2cc4c670c93424285778a2cf94643d12a4c2b6",
+    "retention-receipt.json": "2a677b0b34aac1be98c1d7fe53b2f7d1882064f9411780c23e852e60db9eb7a7"
+  }
+}

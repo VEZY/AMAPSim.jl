@@ -1,0 +1,14 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                     | Pass  Total   Time
+AMAPSim                                                                                           | 3383   3383  37.6s
+  test-stage2-profile-replay.jl                                                                   | 3383   3383  37.6s
+    Authentic Merisier stage-two source retains pruning dispatches and lifetime-safe identities   | 2066   2066   0.8s
+    Stage two admission requires explicit matching source and terminal horizons                   |   22     22   0.0s
+    Stage two rejects invalid requests before reading inputs or initializing a model              |   14     14   0.0s
+    Stage two retains the existing finite sixteen-column tape budget                              |    4      4   0.4s
+    Stage two admission preserves the two completed historical stage-one replay modes             |   25     25  14.7s
+    Authentic Rauh stage-two reference retains its source unsupported boundary                    | 1209   1209   0.4s
+    Authentic Rauh stage-two replay matches the prefix then stops at the unreviewed Julia request |   20     20   8.9s
+    Authentic Merisier stage-two replay stops before its first pruning clock discrepancy          |   23     23  12.4s
+TEST_SECONDS=38.70868175 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 3383, 0, 0, 0, "37.6s")

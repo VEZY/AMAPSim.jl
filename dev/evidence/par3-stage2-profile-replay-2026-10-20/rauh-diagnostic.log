@@ -1,0 +1,2 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+PROFILE_SECONDS=9.38021775 STATUS=unsupported_call kind=unsupported_random_request events=29 draws=73 residences=73 axillary=0 first_mismatch=Dict("path" => "random_request", "expected" => "negative-count p=1 residence or delayed-type-one axillary Float32(.4) only", "observed" => "Distributions.Binomial{Float64}")

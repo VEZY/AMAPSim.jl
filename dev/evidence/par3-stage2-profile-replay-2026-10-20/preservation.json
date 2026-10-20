@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "base_commit": "af7ea328a76d958b05fe0754a5f15f451a4cfd17",
+  "frozen_existing_file_count": 800,
+  "frozen_existing_mismatches": [],
+  "allowed_existing_edits": [
+    "dev/residence_profile_replay.jl",
+    "dev/run_deterministic_replay_tests.jl",
+    "ROADMAP.md"
+  ],
+  "baseline_inventory_path": "archive/validation/stage2-profile-replay-2026-10-20/frozen-before.json",
+  "baseline_inventory_sha256": "a201e9a947a3538352e0f4e7947b69eb4485e439e37857c24ea7f407d305ba01",
+  "external_retention_receipt_sha256": "2a677b0b34aac1be98c1d7fe53b2f7d1882064f9411780c23e852e60db9eb7a7",
+  "production_sources_and_old_fixtures_preserved": true
+}

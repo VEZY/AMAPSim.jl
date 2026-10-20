@@ -1,0 +1,112 @@
+schema_version = 1
+kind = "interpolated_axillary_profile_reference"
+expected_data_origin = "native_cpp_interpolated_axillary_profile_source"
+status = "cpp_unsupported_prefix_not_architectural_mismatch"
+case_count = 1
+
+[provenance]
+source_tree_sha256 = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+instrumented_source_tree_sha256 = "9fadc7803167b1bc13ef6ad7a8617de528b39e915c534f87a638fda8cb148343"
+binary_sha256 = "7d852b7c70571ad52a28e32c407edbb721ae7d7492ee1332e10693e19615d591"
+image_sha256 = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+platform = "linux/arm64"
+build_manifest_sha256 = "7d84d3947acebd504b22396575300a41b74b6942f6fe776a960c65919428349a"
+external_evidence = "archive/validation/interpolated-axillary-replay-2026-10-20"
+uniform_capacity = 256
+event_capacity = 512
+column_count = 16
+requested_stage = 2
+probability_contract = "finite native Float32 0<p<1 at RETARDE1 mechanism2 LP1 only"
+previous_raw_sha256 = "a92cc3d04a91a10e9130f814f4cf3c998c1df7ed0a9241d7a3c32291634a9065"
+
+[provenance.producer]
+path = "reference/legacy/cpp/capture_interpolated_axillary_profile_replay.py"
+sha256 = "d47091e325ccbfcbddc31bb9e5bd4c13b3e4302e84df426a462ba9b5ee91ff74"
+
+[provenance.header]
+path = "reference/legacy/cpp/interpolated_axillary_replay.hpp"
+sha256 = "94bd783f3f3ef6a00b30036c5a431bff9b10f0d253ba10335aeeadf2cb5f5615"
+
+[provenance.extractor]
+path = "reference/legacy/cpp/extract_interpolated_axillary_profile_replay.py"
+sha256 = "5fff460ebbf2dd9feab97e07e2accdcd9986d7f9d10889b04e3a3cac0545193c"
+
+[provenance.parent_producer]
+path = "reference/legacy/cpp/capture_stage2_lifetime_profile_replay.py"
+sha256 = "8c75bbcde138c78996e25bc2ee8e207edf99d1c6665f21da747c7b0c10b489cc"
+
+[provenance.parent_header]
+path = "reference/legacy/cpp/stage2_lifetime_replay.hpp"
+sha256 = "af754cc96c14646d650190ae7030e47fe9ea407957eb44df16cedbd09287bef8"
+
+[provenance.parent_extractor]
+path = "reference/legacy/cpp/extract_stage2_pruning_profile_replay.py"
+sha256 = "9fe80b957570bd74c55978f9f03b00c8ce4ca7c7778b499630aab7c2d2934668"
+
+[provenance.base_stage2_producer]
+path = "reference/legacy/cpp/capture_stage2_profile_replay.py"
+sha256 = "b97fcf425d65c3e3b704f03ea04ea873cb3d5315c78f2a2557ea6dfef68982d6"
+
+[provenance.base_stage2_header]
+path = "reference/legacy/cpp/stage2_replay.hpp"
+sha256 = "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8"
+
+[provenance.axillary_producer]
+path = "reference/legacy/cpp/capture_axillary_profile_replay.py"
+sha256 = "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10"
+
+[provenance.axillary_header]
+path = "reference/legacy/cpp/axillary_replay.hpp"
+sha256 = "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c"
+
+[provenance.axillary_extractor]
+path = "reference/legacy/cpp/extract_axillary_profile_replay.py"
+sha256 = "950cb9a78965143dfbc6cc07cc0cfefee52d3bc428a6ebb9e22eb05108182914"
+
+[provenance.base_producer]
+path = "reference/legacy/cpp/capture_negative_endpoint_replay.py"
+sha256 = "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3"
+
+[provenance.mechanism_extractor]
+path = "reference/legacy/cpp/extract_mechanisms.py"
+sha256 = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+
+[provenance.historical_producer]
+path = "reference/legacy/cpp/capture_mechanisms.py"
+sha256 = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[provenance.historical_header]
+path = "reference/legacy/cpp/oracle_trace.hpp"
+sha256 = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+[provenance.capacity_helper]
+path = "reference/legacy/cpp/capture_lateral_birth_replay.py"
+sha256 = "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+
+[provenance.helper_producer]
+path = "reference/legacy/cpp/capture_replay.py"
+sha256 = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+[[cases]]
+id = "merisier_stage2_prefix"
+profile = "merisier"
+requested_stage = 2
+seed = 1
+profile_completed = false
+event_count = 101
+growth_event_count = 92
+pruning_event_count = 9
+uniform_count = 142
+residence_count = 130
+axillary_call_count = 12
+pending_event_index = 102
+input = { path = "merisier_stage2_prefix/input.fpa", sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a" }
+tape = { path = "merisier_stage2_prefix/uniforms.txt", sha256 = "c253c3788f0a69a5f38cd2e16f37ee91c54bea7cc1a02ff444bd5951978faf39" }
+raw = { path = "merisier_stage2_prefix/raw.jsonl", sha256 = "539c8924334a7a356006b149cc95bf61d632dbc6e3a01401ddaa51243bdaf1bb" }
+capture_manifest = { path = "merisier_stage2_prefix/capture-manifest.json", sha256 = "1e63ba8187a488e0bee88a91f31a6c9b24f0b4bd23175a8ef1332104495325f9" }
+expected = { path = "merisier_stage2_prefix/expected.toml", sha256 = "d301adc0d3c9cdd253c644b4f968e5a9e306d7257cd0b000413c1d35b92b2ffa" }
+record_raw = { path = "merisier_stage2_prefix/record.jsonl", sha256 = "539c8924334a7a356006b149cc95bf61d632dbc6e3a01401ddaa51243bdaf1bb" }
+record_capture_manifest = { path = "merisier_stage2_prefix/record-capture-manifest.json", sha256 = "1171c63cefa510264b5695f487362e604e7056a4dcb54aeec264dc392dcb0e8c" }
+record_values = { path = "merisier_stage2_prefix/values.txt", sha256 = "ce6d7d08c20fa0aa14359133af395003bd8727ed40b561008485c4e4379e7d60" }
+process_status = { path = "merisier_stage2_prefix/process-status.json", sha256 = "3a4bb15933e77a8068f77e1af08aa76b8f78252a03664729da3516504848ee52" }
+record_process_status = { path = "merisier_stage2_prefix/record-process-status.json", sha256 = "fd1c85f87a8916766c1f6e1a0431225d199ef3a55fd8f86d746ce467ead4d5b7" }

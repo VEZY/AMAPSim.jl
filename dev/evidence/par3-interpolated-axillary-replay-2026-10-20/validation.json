@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "interpolated_axillary_profile_validation",
+  "base_commit": "e4fc8768b96772519f8970ebd016d288cde335a4",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "helper_sha256": "4c0fe63dcd5ef934ea0ed08e8398aac6c66cc6e5bf53c8da12cb161d7e72b209",
+  "runs": {
+    "full_profile": {
+      "child_pid": 11472,
+      "seconds_excluding_startup": 65.92464425,
+      "exitcode": 0,
+      "timed_out": false
+    },
+    "initial_combined": {
+      "child_pid": 18249,
+      "overall_exitcode": 1,
+      "timed_out": false,
+      "historical_assertions_passed": 3380,
+      "new_assertions_passed_before_error": 2429,
+      "new_fixture_errors": 1,
+      "historical_file_and_helper_unchanged_since_run": true,
+      "initial_test_sha256": "dbb9c0d2fb8b0c5fc1a1cf16f4aa0dc573134e3754aaa98a8ea47dd2da40e1f5"
+    },
+    "new_file_final": {
+      "child_pid": 22779,
+      "exitcode": 0,
+      "timed_out": false,
+      "assertions_passed": 2451,
+      "seconds_excluding_startup": 6.151134875,
+      "test_sha256": "9178a8132b887615f135278c420abf4ca35219c17d11ada62de9f1a005127df2"
+    }
+  },
+  "unique_successful_assertions": 5831,
+  "offline_test_count": 97,
+  "offline_seconds": 1.258,
+  "offline_exitcode": 0,
+  "native_bounds": {
+    "uniform_capacity": 256,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30
+  },
+  "random_contract": {
+    "seed": 1,
+    "uniform_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "column_count": 16,
+    "site": "RETARDE1 mechanism2 LP1",
+    "probability_scope": "finite active Float32 0<p<1, actual p compared before draw"
+  },
+  "profile_result": {
+    "requested_stage": 2,
+    "requested_stage_completed": false,
+    "status": "unsupported_call",
+    "stop_kind": "unsupported_random_request",
+    "matched_event_prefix": 101,
+    "matched_call_prefix": 142,
+    "matched_residence_prefix": 130,
+    "matched_axillary_prefix": 12,
+    "consumed_uniform_count": 142,
+    "provided_uniform_count": 142,
+    "first_mismatch": {
+      "expected": "negative-count p=1 residence or delayed-type-one axillary finite active Float32 probability only",
+      "observed": "Distributions.Categorical{Float64, Vector{Float64}}",
+      "path": "random_request"
+    }
+  },
+  "calls_in_closed_events": 125,
+  "calls_in_pending_event": 17,
+  "pending_attachments_not_qualified_as_committed": 4,
+  "fixture_index_sha256": "1f2c3d3f74048c1b17fbc425f1cf523fcc94d40fd1ca23bcd17ee091a54ea1f4",
+  "source_hashes_sha256": "d67733079d0f9df6b23438eec88f2c2cfed2f1c28e5b9ff689b56090b24ad22c",
+  "unchanged_existing_tracked_files": 857,
+  "external_native_publication_receipt_sha256": "d10475de98141844315f9cf268314701f49f9809f6040be17de0c86663a0f086",
+  "production_code_changed": false,
+  "global_parity_claim": false
+}

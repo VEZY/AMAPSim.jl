@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "requested_stage": 2,
+  "source_and_julia_matched_closed_events": 101,
+  "growth_events": 92,
+  "pruning_events": 9,
+  "source_and_julia_matched_calls": 142,
+  "residences": 130,
+  "axillary_bernoulli_calls": 12,
+  "calls_in_closed_events": 125,
+  "calls_in_pending_event": 17,
+  "new_interpolated_calls": [
+    {
+      "call_index": 127,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 12,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.125,
+      "result": 1
+    },
+    {
+      "call_index": 130,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 11,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.75,
+      "result": 0
+    },
+    {
+      "call_index": 131,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 10,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.125,
+      "result": 1
+    },
+    {
+      "call_index": 134,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 9,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.75,
+      "result": 0
+    },
+    {
+      "call_index": 135,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 7,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.125,
+      "result": 1
+    },
+    {
+      "call_index": 138,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 5,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.75,
+      "result": 0
+    },
+    {
+      "call_index": 139,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 3,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.125,
+      "result": 1
+    },
+    {
+      "call_index": 142,
+      "event_index": 102,
+      "axis_id": 1,
+      "test_cursor_zero_based": 2,
+      "query_reference_age": 1,
+      "current_reference_age": 2,
+      "p": 0.39933332800865173,
+      "uniform_value": 0.75,
+      "result": 0
+    }
+  ],
+  "closed_branches_compared": 40,
+  "pending_branches_not_compared_as_completed": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "pending_event": {
+    "axis_id": 1,
+    "death_before": 0,
+    "end_unit_before": 0,
+    "event_index": 102,
+    "parent_axis_id": 0,
+    "priority": 10,
+    "pruning_mode_before": 0,
+    "realized_before": 26,
+    "record_kind": "bud_event_begin",
+    "schema_version": 1,
+    "time": 1.0349999999999993
+  },
+  "cpp_terminal_law": "categorical",
+  "cpp_generic_terminal_role": 0,
+  "julia_unsupported_request": "Distributions.Categorical{Float64, Vector{Float64}}",
+  "unsupported_categorical_parameters_fully_compared": false,
+  "uniform_143_consumed": false,
+  "requested_stage_completed": false,
+  "global_parity_claim": false
+}

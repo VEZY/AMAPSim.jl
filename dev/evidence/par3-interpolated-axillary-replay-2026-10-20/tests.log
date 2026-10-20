@@ -1,0 +1,12 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+Test Summary:                                                                                         | Pass  Total  Time
+AMAPSim                                                                                               | 2451   2451  5.1s
+  test-interpolated-axillary-profile-replay.jl                                                        | 2451   2451  5.1s
+    Interpolated axillary replay requires a separate explicit origin and leaves earlier guards strict |   16     16  0.2s
+    Interpolated axillary probabilities are calculated then compared in Float32 before drawing        |   33     33  0.0s
+    Interpolated axillary replay uses the native strict Float32 threshold at its boundary             |    9      9  0.0s
+    Interpolated replay isolates candidate copies and rejects context or request drift                |   42     42  0.1s
+    Interpolated tape parsing requires normalized active Float32 probabilities and finite budgets     |    9      9  0.3s
+    Authentic interpolated fixture retains the source prefix and the incomplete next dispatch         | 2320   2320  0.7s
+    Native Merisier parameter interpolation reproduces two retained isolated axillary calls           |   22     22  3.8s
+TEST_SECONDS=6.151134875 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 2451, 0, 0, 0, "5.1s")

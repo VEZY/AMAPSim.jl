@@ -374,10 +374,28 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   ciblées en 59,5 s**, dont régressions d'élagage total, progressif et simultané.
   Ancre progressive et précision du coefficient restent inchangées ; aucune
   parité globale des élagages n'est revendiquée.
-  **Prochaine étape :** instrumenter cette Bernoulli à probabilité interpolée
-  et la nouvelle loi Rauh avec leur contexte réel, puis reprendre au premier
-  écart. Compléter les métriques d'attachement conjointes et promouvoir les
-  références authentiques avec leur provenance selon le périmètre retenu.
+  **Bernoulli interpolée instrumentée, nouvelle reprise Merisier :** le mode
+  explicite accepte une probabilité native `Float32` finie dans `]0,1[` au même
+  site **RETARDE1/LP1**, compare le paramètre réellement calculé avant chaque
+  tirage et conserve les anciens modes stricts. Les 8 nouveaux appels à
+  Float32 ≈ 0,3993333 et les résidences des 4 initialisations latérales
+  concordent : **101 événements terminés et 142 tirages/appels** au total
+  (130 résidences + 12 Bernoulli). Les 17 appels de la tentative 102 font partie
+  de ce total ; ses 4 nouvelles attaches ne sont pas validées comme commises.
+  L'arrêt suivant est une **loi catégorielle**, avant le tirage 143, toujours
+  pendant le dispatch 102. Le stade 2 reste incomplet et aucun paramètre complet
+  de cette catégorielle n'est qualifié. Les
+  [preuves de l'instrumentation interpolée](dev/evidence/par3-interpolated-axillary-replay-2026-10-20/README.md)
+  conservent les attentes C++ indépendantes et la séparation des appels de
+  l'événement interrompu. Validation Kaimon : **2 451 nouvelles assertions en
+  6,2 s**, avec **3 380 assertions historiques** réussies ; le diagnostic
+  complet est exécuté une fois en **65,9 s**. Les **97 contrôles hors ligne**
+  passent en 1,26 s. Le montage d'un microtest isolé a été corrigé puis
+  revalidé, sans modifier le moteur ni le résultat du rejeu complet.
+  **Prochaine étape :** identifier et instrumenter le site réel de cette
+  catégorielle et la nouvelle loi Rauh, puis reprendre au premier écart.
+  Compléter les métriques d'attachement conjointes et promouvoir les références
+  authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

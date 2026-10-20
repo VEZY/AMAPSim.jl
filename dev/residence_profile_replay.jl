@@ -19,6 +19,13 @@ const CONTEXT_FIELDS = (:event_index, :axis_id, :time, :gu_index_zero_based,
 const TAPE_FIELDS = (CONTEXT_FIELDS..., :law_code, :n, :p, :d, :trial_index, :value)
 const AXILLARY_FIELDS = (:lateral_production_index, :whorl_slot, :whorl_size)
 const EXTENDED_TAPE_FIELDS = (TAPE_FIELDS..., AXILLARY_FIELDS...)
+supported_axillary_probability(p, allow_interpolated) =
+    allow_interpolated ? isfinite(p) && 0 < p < 1 && Float64(Float32(p)) == p :
+    p == Float64(Float32(.4))
+function check_interpolated_opt_in(allow_axillary, allow_interpolated)
+    allow_interpolated isa Bool && (!allow_interpolated || allow_axillary === true) ||
+        throw(ArgumentError("interpolated replay requires explicit axillary opt-in"))
+end
 const INTEGER_FIELDS = (:event_index, :axis_id, :gu_index_zero_based,
     :cycle_index_zero_based, :test_cursor_zero_based, :role_code, :law_code,
     :d, :trial_index)
@@ -31,7 +38,8 @@ const SHARED_BRANCH_FIELDS = Set(("record_kind", "event_index", "time", "axis_id
     "lateral_production_index", "whorl_slot", "whorl_size", "bearer_test_index"))
 project_record(row, fields) = Dict{String,Any}(key=>value for (key,value) in row if key in fields)
 
-function checked_row(row; allow_axillary=false)
+function checked_row(row; allow_axillary=false, allow_interpolated=false)
+    check_interpolated_opt_in(allow_axillary,allow_interpolated)
     fields = allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
     integers = allow_axillary ? (INTEGER_FIELDS..., AXILLARY_FIELDS...) : INTEGER_FIELDS
     row isa NamedTuple && Set(keys(row)) == Set(fields) ||
@@ -50,7 +58,7 @@ function checked_row(row; allow_axillary=false)
         throw(ArgumentError("only negative-count p=1 residence draws are supported"))
     if row.role_code == 6
         row.law_code == 2 && row.n == 1 && row.d == 0 &&
-            row.p == Float64(Float32(0.4)) && row.event_index > 0 &&
+            supported_axillary_probability(row.p,allow_interpolated) && row.event_index > 0 &&
             row.lateral_production_index > 0 && 1 <= row.whorl_slot <= row.whorl_size ||
             throw(ArgumentError("only delayed-type-one axillary p=Float32(.4) draws are supported"))
     else
@@ -63,7 +71,8 @@ function checked_row(row; allow_axillary=false)
 end
 
 """Read at most256 explicit uniform contexts; there is no fallback random source."""
-function read_tape(path::AbstractString; allow_axillary=false)
+function read_tape(path::AbstractString; allow_axillary=false, allow_interpolated=false)
+    check_interpolated_opt_in(allow_axillary,allow_interpolated)
     source = read(path, String)
     sizeof(source) <= 65535 && isascii(source) && !occursin('\0', source) ||
         throw(ArgumentError("residence tape must be bounded ASCII text"))
@@ -77,7 +86,7 @@ function read_tape(path::AbstractString; allow_axillary=false)
         length(columns) == length(fields) || throw(ArgumentError("unexpected residence tape column count"))
         values = Tuple(key in integers ? parse(Int, columns[index]) :
             parse(Float64, columns[index]) for (index, key) in enumerate(fields))
-        push!(rows, checked_row(NamedTuple{fields}(values); allow_axillary))
+        push!(rows, checked_row(NamedTuple{fields}(values); allow_axillary,allow_interpolated))
     end
     1 <= length(rows) <= 256 || throw(ArgumentError("residence tape requires1..256 rows"))
     return rows
@@ -115,13 +124,16 @@ mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     before_copy::Any
     pending_residence::Union{Nothing,Dict{String,Any}}
     allow_axillary::Bool
+    allow_interpolated::Bool
     reference_calls::Vector{Dict{String,Any}}
     delayed_scope::Union{Nothing,NamedTuple}
     axillary_scope::Union{Nothing,NamedTuple}
 end
 
 function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing,
-    pending_residence=nothing, allow_axillary=false, calls=nothing, axillary_calls=nothing)
+    pending_residence=nothing, allow_axillary=false, allow_interpolated=false,
+    calls=nothing, axillary_calls=nothing)
+    check_interpolated_opt_in(allow_axillary,allow_interpolated)
     1 <= length(rows) <= 256 || throw(ArgumentError("residence replay requires1..256 uniforms"))
     stream = allow_axillary ? checked_call_stream(calls,residences,axillary_calls) : residences
     !allow_axillary && (calls !== nothing || axillary_calls !== nothing) &&
@@ -157,10 +169,10 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
             throw(ArgumentError("incomplete pending residence observation"))
         Dict{String,Any}(pending_residence)
     end
-    return ResidenceTapeRNG([checked_row(row; allow_axillary) for row in rows], expected, 1, 1, NamedTuple[],
+    return ResidenceTapeRNG([checked_row(row; allow_axillary,allow_interpolated) for row in rows], expected, 1, 1, NamedTuple[],
         Dict{String,Any}[], context_provider, AuditStop(nothing), 0, nothing,
         nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending,
-        allow_axillary, reference_calls, nothing, nothing)
+        allow_axillary, allow_interpolated, reference_calls, nothing, nothing)
 end
 
 function Base.copy(rng::ResidenceTapeRNG)
@@ -170,7 +182,7 @@ function Base.copy(rng::ResidenceTapeRNG)
         rng.audit, rng.role_code, rng.current_reference_age, rng.query_reference_age,
         rng.active_call, rng.constructing_axis, rng.next_axis_id,
         copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy,
-        deepcopy(rng.pending_residence), rng.allow_axillary, deepcopy(rng.reference_calls),
+        deepcopy(rng.pending_residence), rng.allow_axillary, rng.allow_interpolated, deepcopy(rng.reference_calls),
         deepcopy(rng.delayed_scope), deepcopy(rng.axillary_scope))
 end
 
@@ -233,7 +245,8 @@ end
 diverge!(rng, kind, path, wanted, actual) =
     stop!(rng, "first_divergence", kind; path, expected=wanted, observed=actual)
 unsupported!(rng, description) = stop!(rng, "unsupported_call", "unsupported_random_request";
-    path="random_request", expected=rng.allow_axillary ?
+    path="random_request", expected=rng.allow_interpolated ?
+        "negative-count p=1 residence or delayed-type-one axillary finite active Float32 probability only" : rng.allow_axillary ?
         "negative-count p=1 residence or delayed-type-one axillary Float32(.4) only" :
         "negative-count p=1 residence only", observed=description)
 
@@ -478,7 +491,8 @@ function AMAPSim.sample_bernoulli(rng::ResidenceTapeRNG, p::Real;
     if probability == 0 || probability == 1
         return invoke(AMAPSim.sample_bernoulli,Tuple{Random.AbstractRNG,Real},rng,p;policy)
     end
-    policy isa AMAPSim.StandardSampling && Float64(Float32(p)) == Float64(Float32(.4)) ||
+    policy isa AMAPSim.StandardSampling && supported_axillary_probability(
+        Float64(Float32(p)),rng.allow_interpolated) ||
         unsupported!(rng,"unreviewed axillary probability or policy: p=$p")
     scope.whorl_slot <= scope.whorl_size || throw(ArgumentError("axillary slot exceeds actual loop size"))
     rng.active_call === nothing || unsupported!(rng,"nested axillary call")
@@ -697,7 +711,8 @@ function observe_committed!(model, topology, reference, max_events)
     return nothing
 end
 
-function checked_reference(reference; allow_axillary=false, requested_stage=1)
+function checked_reference(reference; allow_axillary=false, allow_interpolated=false, requested_stage=1)
+    check_interpolated_opt_in(allow_axillary,allow_interpolated)
     requested_stage isa Integer && !(requested_stage isa Bool) && requested_stage in (1,2) ||
         throw(ArgumentError("residence replay supports only explicit stages one and two"))
     reference isa AbstractDict && get(reference,"schema_version",nothing) == 1 ||
@@ -705,7 +720,10 @@ function checked_reference(reference; allow_axillary=false, requested_stage=1)
     all(key -> haskey(reference,key), ("residences", "events", "branches", "terminal", "provenance")) ||
         throw(ArgumentError("incomplete independent residence reference"))
     origin = get(reference["provenance"], "expected_data_origin", "")
-    accepted_origins = requested_stage == 2 ? ("native_cpp_stage2_profile_source",) :
+    allow_interpolated && requested_stage != 2 &&
+        throw(ArgumentError("interpolated replay is scoped to explicit stage two"))
+    accepted_origins = allow_interpolated ? ("native_cpp_interpolated_axillary_profile_source",) :
+        requested_stage == 2 ? ("native_cpp_stage2_profile_source",) :
         allow_axillary ? ("native_cpp_axillary_profile_source",) :
         ("independent_cpp_observation", "native_cpp_negative_endpoint_profile_source")
     origin in accepted_origins && (requested_stage == 1 || allow_axillary) ||
@@ -736,7 +754,7 @@ end
 
 """
     replay_residence_profile(fpa, tape_path, expected; stage=1, seed=1, max_events=512,
-        allow_axillary=false)
+        allow_axillary=false, allow_interpolated=false)
 
 Replay real production initialization and events, comparing each residence and
 each completed event before the next candidate RNG is copied. Only the reviewed negative p=1
@@ -747,22 +765,26 @@ original callback supplies the bearer; an unrecognized closure shape stops
 before consuming a uniform. Explicit `stage=2` additionally requires a new
 stage-two source reference whose declared and terminal horizons both equal two;
 it retains the same supported laws and the256-uniform/512-event bounds.
+The separate `allow_interpolated=true` opt-in requires its own stage-two native
+reference and observes any finite active `0 < p32 < 1` at this same reviewed
+site. The actual calculated probability is compared exactly to the independent
+source before drawing; earlier origins and their probability guards stay strict.
 A different random law stops explicitly. The
 callback observes topology but requests no geometry or manifest export. A match
 is scoped to this retained trace; it never establishes global botanical parity.
 """
 function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString, expected;
-    stage=1, seed=1, max_events::Integer=512, allow_axillary=false)
+    stage=1, seed=1, max_events::Integer=512, allow_axillary=false, allow_interpolated=false)
     requested_stage = AMAPSim._generation_stage(stage)
     requested_stage in (1,2) || throw(ArgumentError("residence profile scope is stages one and two"))
     !(max_events isa Bool) && 1 <= max_events <= 512 || throw(ArgumentError("event budget must be1..512"))
     reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected;
-        allow_axillary,requested_stage)
+        allow_axillary,allow_interpolated,requested_stage)
     for (path,key) in ((fpa,"input_sha256"), (tape_path,"uniform_tape_sha256"))
         get(reference["provenance"],key,nothing) == bytes2hex(sha256(read(path))) ||
             throw(ArgumentError("input or tape SHA does not match independent capture"))
     end
-    rows = read_tape(tape_path; allow_axillary)
+    rows = read_tape(tape_path; allow_axillary,allow_interpolated)
     model_ref = Ref{Any}(nothing)
     parameters = AMAPSim.read_parameters(fpa)
     topology = AMAPSim.build_initial_topology(parameters; stage=0)
@@ -770,7 +792,7 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
         context_provider=rng -> runtime_context(model_ref[],rng),
         before_copy=_ -> model_ref[] === nothing ? nothing :
             observe_committed!(model_ref[],topology,reference,Int(max_events)),
-        pending_residence=get(reference,"pending_residence",nothing),allow_axillary,
+        pending_residence=get(reference,"pending_residence",nothing),allow_axillary,allow_interpolated,
         calls=allow_axillary ? reference["calls"] : nothing,
         axillary_calls=allow_axillary ? reference["axillary_calls"] : nothing)
     model = nothing
@@ -805,7 +827,8 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
             report["last_processed_event_time"] = Float64(last(processed).time)
             report["unavailable_fields"] = String[]
         end
-        report["comparison_scope"] = rng.allow_axillary ?
+        report["comparison_scope"] = rng.allow_interpolated ?
+            "stage$(requested_stage)_residences_interpolated_delayed_axillary_and_sequential_events_without_geometry" : rng.allow_axillary ?
             "stage$(requested_stage)_residences_delayed_axillary_and_sequential_events_without_geometry" :
             "stage$(requested_stage)_residences_and_sequential_events_without_geometry"
         report["event_observer_contract"] = "ordinary_engine_before_candidate_rng_copy_and_final_flush"

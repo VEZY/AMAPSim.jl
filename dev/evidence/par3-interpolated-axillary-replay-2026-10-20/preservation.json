@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "base_commit": "e4fc8768b96772519f8970ebd016d288cde335a4",
+  "unchanged_existing_tracked_files": 857,
+  "unexpected_existing_changes": [],
+  "allowed_existing_edits": [
+    "dev/residence_profile_replay.jl",
+    "dev/run_deterministic_replay_tests.jl",
+    "ROADMAP.md"
+  ],
+  "baseline_inventory_path": "archive/validation/interpolated-axillary-replay-2026-10-20/frozen-before.json",
+  "baseline_inventory_sha256": "7d50dd62a8fb274dfc4efc9d1d6807a495142a6f558216fa7d8c62a38b861423",
+  "native_retention_receipt_sha256": "86e5fece64f8ea1672de0b155e89517204016766d0a97e255d2d64179bdefd69",
+  "production_source_and_all_old_reference_artifacts_preserved": true
+}

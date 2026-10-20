@@ -9,7 +9,7 @@ using TestItemRunner
 """Run byte-identical test copies without scanning unrelated source/docs files."""
 function run_tests(; verbose=true)
     root = pkgdir(AMAPSim)
-    files = ("test-deterministic-replay.jl", "test-binomial-replay.jl",
+    files = ("test-deterministic-replay.jl", "test-binomial-replay.jl", "test-mixed-replay.jl",
              "test-distribution-preparation.jl")
     return mktempdir() do directory
         # TestItemRunner uses the project name for its testset. The active test

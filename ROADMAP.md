@@ -249,6 +249,23 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Six tests hors ligne du producteur et onze contrôles du header passent.
   Aucun nouvel ensemble ni passage de suite complète ; les 214 fichiers
   précédemment figés restent inchangés.
+  **Rejeu mixte avec enfant actif :** trois petits scénarios combinent la
+  préformation binomiale et la survie Bernoulli, avec six uniformes partagés
+  et un enfant qui croît à 0,75 puis 1. Chaque appel vérifie son événement,
+  axe, temps, GU, cycle, site, rôle et loi avant de consommer le tirage.
+  Le cas avec fin de cycle a révélé un vrai écart : le C++ se repositionne
+  temporairement sur le dernier entre-nœud réalisé avant ramification ;
+  Julia utilisait la position après remplissage des tests restants et
+  supprimait cette branche. La position de ramification est corrigée,
+  sans perdre les compteurs et tirages de la queue de cycle. Les trois
+  tapes prédéclarées et les références C++ restent inchangées. Voir les
+  [preuves mixtes](dev/evidence/par3-mixed-replay-2026-10-20/README.md).
+  Validation Kaimon : **1 601 assertions ciblées**, dont **844 mixtes**, en
+  **28,4 secondes** hors démarrage/chargement ; les 757 régressions précédentes
+  passent. Le correctif passe également **92 assertions** sur les **26 cas
+  mécanistes C++ historiques**, en 18,6 secondes. Six tests du producteur et
+  quatorze contrôles du header passent. Pas de nouvelle suite complète ; les
+  références historiques, les anciens rejeux et leurs producteurs sont préservés.
   Les coûts historiques Julia incluent parsing, construction et croissance
   sous `--compile=yes -O0`, sans mesure d'un débit stabilisé ; les exports sont
   hors de ce timer. Mesurer le coût d'une exécution Julia optimisée avant

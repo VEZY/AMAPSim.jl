@@ -1655,7 +1655,11 @@ function _plan_apical_test!(
         rhythm=state.rhythm,
     ).duration : nothing
 
-    branch_position = _current_basal_position(state, parameters, reference_age)
+    # Bud::process_event temporarily repositions on the last realized internode
+    # before ramification when mortality has filled the cycle's empty test tail.
+    # Keep that site's position distinct from the completed test counters.
+    branch_position = realized ? position :
+                      _current_basal_position(state, parameters, reference_age)
 
     next_time = if state.ended
         nothing

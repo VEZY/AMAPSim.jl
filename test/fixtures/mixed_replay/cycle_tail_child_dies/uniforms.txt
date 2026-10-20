@@ -1,0 +1,7 @@
+# event_index axis_id time gu_index_zero_based cycle_index_zero_based test_cursor_zero_based role_code law_code n p d trial_index value
+1 1 0.5 0 0 -1 1 1 2 0.5 0 1 0.25
+1 1 0.5 0 0 -1 1 1 2 0.5 0 2 0.75
+1 1 0.5 0 0 0 2 2 1 0.5 0 1 0.25
+1 1 0.5 0 0 1 3 2 1 0.5 0 1 0.25
+2 2 0.75 0 0 0 2 2 1 0.5 0 1 0.25
+3 2 1 0 0 1 2 2 1 0.5 0 1 0.75

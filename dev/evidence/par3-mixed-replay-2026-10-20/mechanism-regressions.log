@@ -1,0 +1,37 @@
+(case = "all_survive", draws = 6, binomial = 2, roles = [1, 1, 2, 2, 2, 2], events = @NamedTuple{time::Float64, actor::UInt64, realized::Bool, survived::Bool, tail::Int64}[(time = 0.5, actor = 0x0000000000000009, realized = 1, survived = 1, tail = 0), (time = 0.75, actor = 0x0000000000000011, realized = 1, survived = 1, tail = 0), (time = 1.0, actor = 0x0000000000000011, realized = 1, survived = 1, tail = 0), (time = 1.0, actor = 0x0000000000000009, realized = 1, survived = 1, tail = 0)])
+(case = "parent_child_die", draws = 6, binomial = 2, roles = [1, 1, 2, 2, 2, 2], events = @NamedTuple{time::Float64, actor::UInt64, realized::Bool, survived::Bool, tail::Int64}[(time = 0.5, actor = 0x0000000000000009, realized = 1, survived = 1, tail = 0), (time = 0.75, actor = 0x0000000000000011, realized = 1, survived = 1, tail = 0), (time = 1.0, actor = 0x0000000000000011, realized = 1, survived = 0, tail = 0), (time = 1.0, actor = 0x0000000000000009, realized = 1, survived = 0, tail = 0)])
+(case = "cycle_tail_child_dies", draws = 6, binomial = 1, roles = [1, 1, 2, 3, 2, 2], events = @NamedTuple{time::Float64, actor::UInt64, realized::Bool, survived::Bool, tail::Int64}[(time = 0.5, actor = 0x0000000000000009, realized = 1, survived = 1, tail = 1), (time = 0.75, actor = 0x0000000000000011, realized = 1, survived = 1, tail = 0), (time = 1.0, actor = 0x0000000000000011, realized = 1, survived = 0, tail = 0)])
+Test Summary:                                                                   | Pass  Total   Time
+AMAPSim                                                                         |   92     92  18.1s
+  test-cpp-mechanisms.jl                                                        |   92     92  18.1s
+    Mechanism observations preserve semantic identity and unavailable data      |   25     25   2.6s
+    Independent C++ mechanism fixtures retain exact semantic comparisons        |   54     54  15.5s
+      cycle-delayed-forced                                                      |    2      2   0.8s
+      cycle-delayed-forced-cap                                                  |    2      2   0.6s
+      cycle-delayed-forced-cap-second-seed                                      |    2      2   0.7s
+      cycle-delayed-forced-second-seed                                          |    2      2   0.7s
+      geometry-lateral45                                                        |    2      2   0.7s
+      geometry-lateral45-second-seed                                            |    2      2   0.7s
+      synthetic_death_total_pruning_stage1                                      |    2      2   0.4s
+      synthetic_death_total_pruning_stage1-second-seed                          |    2      2   0.4s
+      synthetic_delayed_stage1                                                  |    2      2   0.6s
+      synthetic_delayed_stage1-second-seed                                      |    2      2   0.6s
+      synthetic_dormancy_stage3                                                 |    2      2   0.5s
+      synthetic_dormancy_stage3-second-seed                                     |    2      2   0.5s
+      synthetic_failed_test_stage1                                              |    2      2   0.4s
+      synthetic_failed_test_stage1-second-seed                                  |    2      2   0.4s
+      synthetic_immediate_semimarkov_stage1                                     |    2      2   0.5s
+      synthetic_immediate_semimarkov_stage1-second-seed                         |    2      2   0.5s
+      synthetic_immediate_stage1                                                |    2      2   0.5s
+      synthetic_immediate_stage1-second-seed                                    |    2      2   0.5s
+      synthetic_progressive_pruning_stage5                                      |    2      2   0.5s
+      synthetic_progressive_pruning_stage5-second-seed                          |    2      2   0.6s
+      synthetic_traumatic_stage1                                                |    2      2   0.5s
+      synthetic_traumatic_stage1-second-seed                                    |    2      2   0.5s
+      synthetic_unbranched_stage1                                               |    2      2   0.5s
+      synthetic_unbranched_stage1-second-seed                                   |    2      2   0.5s
+      traumatic-tail-mortality-stage1                                           |    2      2   0.6s
+      traumatic-tail-mortality-stage1-second-seed                               |    2      2   0.5s
+    Mechanism comparator never tolerates missing events or exact timing changes |   13     13   0.1s
+CPP_REGRESSION_SECONDS=18.559459667
+CPP_COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 92, 0, 0, 0, "18.1s")

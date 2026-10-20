@@ -1,0 +1,65 @@
+schema_version = 1
+kind = "mixed_replay_reference"
+expected_data_origin = "native_cpp_mixed_replay_source"
+input = { path = "input.fpa", sha256 = "0af17ad82170c148371f1343c7c5a218ad757de0de04ba7cf04ea98ad9f7244b" }
+observation_contract = "post_growth_before_pruning_overload"
+geometry = false
+case_count = 3
+
+[provenance]
+source_tree_sha256 = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+instrumented_source_tree_sha256 = "f83ef954d8da3b80508c9668c3e75efed3f166c2625860b7228e3cb768a39e85"
+binary_sha256 = "04f286d217c91183d53370d7151a0583dfd9c8e7540a3b769443398dcee3d78b"
+image_sha256 = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+platform = "linux/arm64"
+build_manifest_sha256 = "3f0d984f69e519820707a77c4b5b91bb9ecf9d0548c3f85f42d5ba701ba8a77f"
+compiler = "g++ (GCC) 15.2.0"
+producer_version = 1
+external_evidence = "archive/validation/mixed-replay-2026-10-20"
+
+[provenance.producer]
+path = "reference/legacy/cpp/capture_mixed_replay.py"
+sha256 = "521dda3e2137f5fb2ac0de5ea7dfe361aa1c26e787813a54be5605913996a3bd"
+
+[provenance.replay_header]
+path = "reference/legacy/cpp/mixed_replay.hpp"
+sha256 = "16df72c94b7c8231bdfd83d524c96d2c67b9efecd8439126c51ea1ad26e81fc2"
+
+[provenance.helper_producer]
+path = "reference/legacy/cpp/capture_replay.py"
+sha256 = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+[provenance.historical_producer]
+path = "reference/legacy/cpp/capture_mechanisms.py"
+sha256 = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[provenance.historical_header]
+path = "reference/legacy/cpp/oracle_trace.hpp"
+sha256 = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+[[cases]]
+id = "all_survive"
+stage = 2
+seed = 1
+tape = { path = "all_survive/uniforms.txt", sha256 = "11063479dc6b4f2f90b2ae13048b6737eff6af097b7f07da3b1414495f923ac6" }
+raw = { path = "all_survive/raw.jsonl", sha256 = "fa2e2242ed3cca2a88470d25a4af6648d4dcac01165308ce452a7a8c173f8b89" }
+capture_manifest = { path = "all_survive/capture-manifest.json", sha256 = "e518ca702f618065ed2e6b915bd609a2342617b8e9d58eb3fb30847211b764a3" }
+expected = { path = "all_survive/expected.toml", sha256 = "acc02580cfd764bb318d60e30942b40b1792ff90e5d8fd0f327f6edc806b4dad" }
+
+[[cases]]
+id = "parent_child_die"
+stage = 2
+seed = 1
+tape = { path = "parent_child_die/uniforms.txt", sha256 = "04c8326040e83e1d1498cb054440ed5b6be353779b870999dcfbedce3e6ec686" }
+raw = { path = "parent_child_die/raw.jsonl", sha256 = "bc41ad94186777eeef7631ed6df6191dd383a9f63f4445a3110ecfc8b51417d9" }
+capture_manifest = { path = "parent_child_die/capture-manifest.json", sha256 = "81e649354b40f9132be67bef88049bfa366992333f7a1cfc46bbafd581a83186" }
+expected = { path = "parent_child_die/expected.toml", sha256 = "835adf0ec3b594cb70c56f761498f7de80fda07116a7693487a7b51dc4553ab6" }
+
+[[cases]]
+id = "cycle_tail_child_dies"
+stage = 2
+seed = 1
+tape = { path = "cycle_tail_child_dies/uniforms.txt", sha256 = "f4737035937752dc6bdd5cbd989efbc70c52271176f1cdcaa0a175b6d022d1f2" }
+raw = { path = "cycle_tail_child_dies/raw.jsonl", sha256 = "5fe7ca5027771bd2f87789bed0dbe5b3ebd69804e549bf2244b9ab8972c80cc9" }
+capture_manifest = { path = "cycle_tail_child_dies/capture-manifest.json", sha256 = "9313bc73e22c812781eb42d4d3fe854a7baa2db0ad2e136b0790a87c0cc78cf5" }
+expected = { path = "cycle_tail_child_dies/expected.toml", sha256 = "c1ef516dd8089486235ec50ea575b31f4eb47e7d60303080dbaf7e9dd42c0f71" }

@@ -1,4 +1,4 @@
-"""Replay the independently observed negative-endpoint residence prefix, event by event."""
+"""Replay residence prefixes, with an explicit opt-in for observed delayed axillary draws."""
 module AMAPSimResidenceProfileReplay
 
 using AMAPSim
@@ -17,6 +17,8 @@ export ResidenceTapeRNG, ReplayHalt, read_tape, replay_residence_profile
 const CONTEXT_FIELDS = (:event_index, :axis_id, :time, :gu_index_zero_based,
     :cycle_index_zero_based, :test_cursor_zero_based, :role_code)
 const TAPE_FIELDS = (CONTEXT_FIELDS..., :law_code, :n, :p, :d, :trial_index, :value)
+const AXILLARY_FIELDS = (:lateral_production_index, :whorl_slot, :whorl_size)
+const EXTENDED_TAPE_FIELDS = (TAPE_FIELDS..., AXILLARY_FIELDS...)
 const INTEGER_FIELDS = (:event_index, :axis_id, :gu_index_zero_based,
     :cycle_index_zero_based, :test_cursor_zero_based, :role_code, :law_code,
     :d, :trial_index)
@@ -29,27 +31,39 @@ const SHARED_BRANCH_FIELDS = Set(("record_kind", "event_index", "time", "axis_id
     "lateral_production_index", "whorl_slot", "whorl_size", "bearer_test_index"))
 project_record(row, fields) = Dict{String,Any}(key=>value for (key,value) in row if key in fields)
 
-function checked_row(row)
-    row isa NamedTuple && Set(keys(row)) == Set(TAPE_FIELDS) ||
+function checked_row(row; allow_axillary=false)
+    fields = allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
+    integers = allow_axillary ? (INTEGER_FIELDS..., AXILLARY_FIELDS...) : INTEGER_FIELDS
+    row isa NamedTuple && Set(keys(row)) == Set(fields) ||
         throw(ArgumentError("residence tape requires thirteen declared columns"))
     all(key -> getproperty(row, key) isa Integer && !(getproperty(row, key) isa Bool) &&
-        typemin(Int) <= getproperty(row, key) <= typemax(Int), INTEGER_FIELDS) ||
+        typemin(Int) <= getproperty(row, key) <= typemax(Int), integers) ||
         throw(ArgumentError("invalid residence tape integer"))
     row.event_index >= 0 && row.axis_id > 0 && row.gu_index_zero_based >= -1 &&
         row.cycle_index_zero_based >= -1 && row.test_cursor_zero_based >= -1 &&
-        row.role_code in (4, 5) && row.law_code == 3 && row.trial_index == 1 ||
+        row.role_code in (allow_axillary ? (4, 5, 6) : (4, 5)) && row.trial_index == 1 ||
         throw(ArgumentError("unsupported residence tape context"))
     all(key -> getproperty(row, key) isa Real && !(getproperty(row, key) isa Bool) &&
         isfinite(getproperty(row, key)), (:time, :n, :p, :value)) ||
         throw(ArgumentError("nonfinite residence tape value"))
-    row.time >= 0 && row.n < 0 && row.p == 1 && 0 <= row.value < 1 ||
+    row.time >= 0 && 0 <= row.value < 1 ||
         throw(ArgumentError("only negative-count p=1 residence draws are supported"))
-    return NamedTuple{TAPE_FIELDS}(Tuple(key in INTEGER_FIELDS ? Int(getproperty(row, key)) :
-        Float64(getproperty(row, key)) for key in TAPE_FIELDS))
+    if row.role_code == 6
+        row.law_code == 2 && row.n == 1 && row.d == 0 &&
+            row.p == Float64(Float32(0.4)) && row.event_index > 0 &&
+            row.lateral_production_index > 0 && 1 <= row.whorl_slot <= row.whorl_size ||
+            throw(ArgumentError("only delayed-type-one axillary p=Float32(.4) draws are supported"))
+    else
+        row.law_code == 3 && row.n < 0 && row.p == 1 &&
+            (!allow_axillary || all(key -> getproperty(row,key) == 0, AXILLARY_FIELDS)) ||
+            throw(ArgumentError("invalid residence law or axillary metadata"))
+    end
+    return NamedTuple{fields}(Tuple(key in integers ? Int(getproperty(row, key)) :
+        Float64(getproperty(row, key)) for key in fields))
 end
 
 """Read at most256 explicit uniform contexts; there is no fallback random source."""
-function read_tape(path::AbstractString)
+function read_tape(path::AbstractString; allow_axillary=false)
     source = read(path, String)
     sizeof(source) <= 65535 && isascii(source) && !occursin('\0', source) ||
         throw(ArgumentError("residence tape must be bounded ASCII text"))
@@ -58,10 +72,12 @@ function read_tape(path::AbstractString)
         line = strip(line)
         (isempty(line) || startswith(line, '#')) && continue
         columns = split(line)
-        length(columns) == 13 || throw(ArgumentError("residence tape needs thirteen columns"))
-        values = Tuple(key in INTEGER_FIELDS ? parse(Int, columns[index]) :
-            parse(Float64, columns[index]) for (index, key) in enumerate(TAPE_FIELDS))
-        push!(rows, checked_row(NamedTuple{TAPE_FIELDS}(values)))
+        fields = allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
+        integers = allow_axillary ? (INTEGER_FIELDS..., AXILLARY_FIELDS...) : INTEGER_FIELDS
+        length(columns) == length(fields) || throw(ArgumentError("unexpected residence tape column count"))
+        values = Tuple(key in integers ? parse(Int, columns[index]) :
+            parse(Float64, columns[index]) for (index, key) in enumerate(fields))
+        push!(rows, checked_row(NamedTuple{fields}(values); allow_axillary))
     end
     1 <= length(rows) <= 256 || throw(ArgumentError("residence tape requires1..256 rows"))
     return rows
@@ -98,24 +114,39 @@ mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     matched_events::Int
     before_copy::Any
     pending_residence::Union{Nothing,Dict{String,Any}}
+    allow_axillary::Bool
+    reference_calls::Vector{Dict{String,Any}}
+    delayed_scope::Union{Nothing,NamedTuple}
+    axillary_scope::Union{Nothing,NamedTuple}
 end
 
 function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing,
-    pending_residence=nothing)
+    pending_residence=nothing, allow_axillary=false, calls=nothing, axillary_calls=nothing)
     1 <= length(rows) <= 256 || throw(ArgumentError("residence replay requires1..256 uniforms"))
-    length(residences) == length(rows) ||
+    stream = allow_axillary ? checked_call_stream(calls,residences,axillary_calls) : residences
+    !allow_axillary && (calls !== nothing || axillary_calls !== nothing) &&
+        throw(ArgumentError("axillary reference requires explicit opt-in"))
+    length(stream) == length(rows) ||
         throw(ArgumentError("one independent residence observation is required per uniform"))
     expected = Dict{String,Any}[Dict{String,Any}(row) for row in residences]
-    for (index, row) in enumerate(expected)
+    reference_calls = Dict{String,Any}[Dict{String,Any}(row) for row in stream]
+    for (index, row) in enumerate(reference_calls)
         all(key -> haskey(row, string(key)), TAPE_FIELDS[1:12]) &&
-            all(key -> haskey(row, key), ("query_reference_age", "current_reference_age",
-                "result", "uniform_count", "uniform_value")) ||
+            all(key -> haskey(row, key), ("result", "uniform_count", "uniform_value")) &&
+            (row["role_code"] == 6 || all(key -> haskey(row,key),
+                ("query_reference_age", "current_reference_age"))) ||
             throw(ArgumentError("incomplete independent residence observation"))
         row["uniform_count"] == 1 && row["uniform_value"] == rows[index].value ||
             throw(ArgumentError("residence observation differs from supplied uniform"))
         for key in TAPE_FIELDS[1:12]
             row[string(key)] == getproperty(rows[index], key) ||
                 throw(ArgumentError("residence observation and tape context differ"))
+        end
+        if allow_axillary
+            for key in AXILLARY_FIELDS
+                get(row,string(key),nothing) == getproperty(rows[index],key) ||
+                    throw(ArgumentError("axillary observation and tape metadata differ"))
+            end
         end
     end
     pending = if pending_residence === nothing
@@ -126,9 +157,10 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
             throw(ArgumentError("incomplete pending residence observation"))
         Dict{String,Any}(pending_residence)
     end
-    return ResidenceTapeRNG(checked_row.(rows), expected, 1, 1, NamedTuple[],
+    return ResidenceTapeRNG([checked_row(row; allow_axillary) for row in rows], expected, 1, 1, NamedTuple[],
         Dict{String,Any}[], context_provider, AuditStop(nothing), 0, nothing,
-        nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending)
+        nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending,
+        allow_axillary, reference_calls, nothing, nothing)
 end
 
 function Base.copy(rng::ResidenceTapeRNG)
@@ -138,7 +170,33 @@ function Base.copy(rng::ResidenceTapeRNG)
         rng.audit, rng.role_code, rng.current_reference_age, rng.query_reference_age,
         rng.active_call, rng.constructing_axis, rng.next_axis_id,
         copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy,
-        deepcopy(rng.pending_residence))
+        deepcopy(rng.pending_residence), rng.allow_axillary, deepcopy(rng.reference_calls),
+        deepcopy(rng.delayed_scope), deepcopy(rng.axillary_scope))
+end
+
+expected_calls(rng) = rng.allow_axillary ? rng.reference_calls : rng.residences
+residence_calls(rng) = rng.allow_axillary ? filter(row -> row["role_code"] in (4,5),rng.calls) : rng.calls
+axillary_calls(rng) = filter(row -> row["role_code"] == 6,rng.calls)
+
+function checked_call_stream(calls, residences, axillary)
+    calls isa AbstractVector && axillary isa AbstractVector ||
+        throw(ArgumentError("opt-in replay requires unified calls and axillary_calls"))
+    for (index,row) in enumerate(calls)
+        row isa AbstractDict && get(row,"call_index",nothing) == index ||
+            throw(ArgumentError("unordered independent call stream"))
+        kind = get(row,"call_kind",nothing)
+        role = get(row,"role_code",nothing)
+        (kind == "residence" && role in (4,5)) ||
+            (kind == "axillary_bernoulli" && role == 6 &&
+             get(row,"phase",nothing) == "axillary_slot" &&
+             get(row,"mechanism_source_code",nothing) == 2 &&
+             all(key -> haskey(row,key),("bearer_reference_age","query_reference_age","current_reference_age"))) ||
+            throw(ArgumentError("unsupported independent call kind or mechanism"))
+    end
+    filter(row -> row["role_code"] in (4,5),calls) == residences &&
+        filter(row -> row["role_code"] == 6,calls) == axillary ||
+        throw(ArgumentError("unified call stream differs from its independent partitions"))
+    return calls
 end
 
 function ensure_running(rng)
@@ -151,14 +209,20 @@ function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothi
     report = Dict{String,Any}("status"=>status, "stop_kind"=>kind,
         "completed"=>false, "requested_stage_completed"=>false,
         "matched_event_prefix"=>rng.matched_events,
-        "matched_residence_prefix"=>length(rng.calls),
+        "matched_residence_prefix"=>length(residence_calls(rng)),
         "matched_draw_prefix"=>length(rng.draws),
         "consumed_uniform_count"=>rng.cursor-1,
         "provided_uniform_count"=>length(rng.rows),
         "pending_residence_context_checked"=>pending_residence_checked,
-        "residences"=>deepcopy(rng.calls),
+        "residences"=>deepcopy(residence_calls(rng)),
         "draws"=>[Dict{String,Any}(string(key)=>value for (key,value) in pairs(row)) for row in rng.draws],
         "stream_scope"=>"candidate_attempt_at_stop")
+    if rng.allow_axillary
+        report["matched_axillary_prefix"] = length(axillary_calls(rng))
+        report["matched_call_prefix"] = length(rng.calls)
+        report["axillary_calls"] = deepcopy(axillary_calls(rng))
+        report["calls"] = deepcopy(rng.calls)
+    end
     if path !== nothing
         report["first_mismatch"] = Dict("path"=>path, "expected"=>expected, "observed"=>observed)
     end
@@ -169,7 +233,9 @@ end
 diverge!(rng, kind, path, wanted, actual) =
     stop!(rng, "first_divergence", kind; path, expected=wanted, observed=actual)
 unsupported!(rng, description) = stop!(rng, "unsupported_call", "unsupported_random_request";
-    path="random_request", expected="negative-count p=1 residence only", observed=description)
+    path="random_request", expected=rng.allow_axillary ?
+        "negative-count p=1 residence or delayed-type-one axillary Float32(.4) only" :
+        "negative-count p=1 residence only", observed=description)
 
 function first_difference(actual, expected, path)
     if expected isa AbstractDict
@@ -246,7 +312,12 @@ function AMAPSim._sample_legacy_shifted_count(rng::ResidenceTapeRNG, n, p, d; po
     merge!(actual, Dict("law_code"=>3, "n"=>n, "p"=>Float64(Float32(p)), "d"=>d,
         "trial_index"=>1, "query_reference_age"=>rng.query_reference_age,
         "current_reference_age"=>rng.current_reference_age))
-    if rng.law_cursor > length(rng.residences)
+    if rng.allow_axillary
+        merge!(actual, Dict("call_kind"=>"residence", "call_index"=>rng.law_cursor,
+            (string(key)=>0 for key in AXILLARY_FIELDS)...))
+    end
+    stream = expected_calls(rng)
+    if rng.law_cursor > length(stream)
         pending = rng.pending_residence
         pending === nothing && stop!(rng,
             "reference_boundary_reached", "cpp_residence_reference_exhausted")
@@ -259,16 +330,19 @@ function AMAPSim._sample_legacy_shifted_count(rng::ResidenceTapeRNG, n, p, d; po
         stop!(rng, "reference_prefix_matched", "cpp_residence_reference_exhausted";
             pending_residence_checked=true)
     end
-    wanted = rng.residences[rng.law_cursor]
+    wanted = stream[rng.law_cursor]
+    call_path = rng.allow_axillary ? "calls[$(rng.law_cursor)]" : "residences[$(rng.law_cursor)]"
     for key in (string.(CONTEXT_FIELDS)..., "law_code", "n", "p", "d", "trial_index",
                 "query_reference_age", "current_reference_age")
         haskey(wanted, key) && actual[key] == wanted[key] || diverge!(rng,
-            "residence_context_divergence", "residences[$(rng.law_cursor)].$key", get(wanted,key,"<unavailable>"), actual[key])
+            "residence_context_divergence", "$call_path.$key", get(wanted,key,"<unavailable>"), actual[key])
     end
     before = rng.cursor
-    rng.active_call = (; context..., law_code=3, n=Float64(n), p=Float64(p), d,
+    active = (; context..., law_code=3, n=Float64(n), p=Float64(p), d,
         trial_index=1, query_reference_age=rng.query_reference_age,
         current_reference_age=rng.current_reference_age)
+    rng.active_call = rng.allow_axillary ? merge(active,
+        (; lateral_production_index=0,whorl_slot=0,whorl_size=0)) : active
     result = try
         invoke(AMAPSim._sample_legacy_shifted_count, Tuple{Any,Any,Any,Any}, rng, n, p, d; policy)
     finally
@@ -278,7 +352,7 @@ function AMAPSim._sample_legacy_shifted_count(rng::ResidenceTapeRNG, n, p, d; po
     actual["uniform_value"] = rng.rows[before].value
     for key in ("uniform_count", "result", "uniform_value")
         actual[key] == wanted[key] || diverge!(rng, "residence_result_divergence",
-            "residences[$(rng.law_cursor)].$key", wanted[key], actual[key])
+            "$call_path.$key", wanted[key], actual[key])
     end
     push!(rng.calls, actual)
     rng.law_cursor += 1
@@ -291,21 +365,160 @@ function Random.rand(rng::ResidenceTapeRNG)
     rng.cursor == rng.law_cursor || unsupported!(rng, "extra uniform in residence")
     rng.cursor <= length(rng.rows) || unsupported!(rng, "uniform tape exhausted")
     expected = rng.rows[rng.cursor]
-    for key in TAPE_FIELDS[1:12]
+    fields = rng.allow_axillary ? (TAPE_FIELDS[1:12]...,AXILLARY_FIELDS...) : TAPE_FIELDS[1:12]
+    for key in fields
         actual = getproperty(rng.active_call, key)
         actual == getproperty(expected, key) || diverge!(rng, "uniform_context_divergence",
             "uniforms[$(rng.cursor)].$key", getproperty(expected,key), actual)
     end
-    push!(rng.draws, merge(rng.active_call, (; value=expected.value)))
+    draw = merge(rng.active_call, (; value=expected.value))
+    if rng.allow_axillary && rng.active_call.role_code == 6
+        draw = merge(draw,(; result=Float32(expected.value) < Float32(rng.active_call.p)))
+    end
+    push!(rng.draws, draw)
     rng.cursor += 1
     return expected.value
 end
 Random.rand(rng::ResidenceTapeRNG, ::Type{T}) where {T} = unsupported!(rng, "raw $T")
 Random.rand(rng::ResidenceTapeRNG, ::Random.Sampler) = unsupported!(rng, "raw sampler")
 Random.rand(rng::ResidenceTapeRNG, d::Distributions.Sampleable) = unsupported!(rng, string(typeof(d)))
-for law in (Distributions.Bernoulli, Distributions.Binomial, Distributions.NegativeBinomial,
+for law in (Distributions.Binomial, Distributions.NegativeBinomial,
             Distributions.Categorical, Distributions.Geometric)
     @eval Random.rand(rng::ResidenceTapeRNG, d::$law) = unsupported!(rng, string(typeof(d)))
+end
+
+function Random.rand(rng::ResidenceTapeRNG, distribution::Distributions.Bernoulli)
+    ensure_running(rng)
+    rng.allow_axillary && rng.axillary_scope !== nothing && rng.active_call !== nothing &&
+        rng.active_call.role_code == 6 || unsupported!(rng,string(typeof(distribution)))
+    p = only(Distributions.params(distribution))
+    Float64(Float32(p)) == rng.active_call.p || unsupported!(rng,"axillary probability changed")
+    value = Random.rand(rng)
+    return Int(Float32(value) < Float32(p))
+end
+
+# The original loop still chooses every slot and invokes the original public
+# sampler. This observer counts those actual calls, including deterministic
+# endpoints; callbacks temporarily leave the axillary scope during child setup.
+function captured_field(rng, callback, name)
+    hasfield(typeof(callback),name) || unsupported!(rng,"reviewed delayed callback lacks $name")
+    value = getfield(callback,name)
+    if typeof(value) === Core.Box
+        isdefined(value,:contents) || unsupported!(rng,"uninitialized delayed callback $name")
+        value = getfield(value,:contents)
+    end
+    return value
+end
+
+function AMAPSim._foreach_emitted_axillary_slot!(emit, rng::ResidenceTapeRNG, lateral, age)
+    rng.allow_axillary || return invoke(AMAPSim._foreach_emitted_axillary_slot!,
+        Tuple{Any,Any,Any,Any},emit,rng,lateral,age)
+    probability = AMAPSim._validate_probability(AMAPSim.valueat(
+        lateral.global_parameters.axillary_probability,age))
+    # Deterministic slots need neither a random context nor a new permission.
+    # In particular, earlier immediate p=1 organs retain their original path.
+    (probability == 0 || probability == 1) && return invoke(
+        AMAPSim._foreach_emitted_axillary_slot!,Tuple{Any,Any,Any,Any},emit,rng,lateral,age)
+    scope = rng.delayed_scope
+    scope === nothing && unsupported!(rng,"axillary loop outside reviewed delayed planning")
+    scope.lateral_index == 1 && length(scope.parameters.lateral_productions) >= 1 &&
+        scope.parameters.lateral_productions[1] === lateral &&
+        lateral.branching_models[1] == AMAPSim.MarkovModel ||
+        unsupported!(rng,"unreviewed actual lateral production or delayed kernel")
+    bearer = captured_field(rng,emit,:phytomer)
+    bearer isa MTG.Node && MTG.symbol(bearer) == :Phytomer ||
+        unsupported!(rng,"delayed callback does not carry an actual phytomer")
+    captured_field(rng,emit,:previous_state) === AMAPSim.DelayedType1 ||
+        unsupported!(rng,"delayed callback is not RETARDE1")
+    ancestor_axis(bearer) === scope.axis || unsupported!(rng,"delayed bearer belongs to another axis")
+    growth_unit = AMAPSim._ancestor_with_symbol(bearer,:GrowthUnit)
+    cycle = AMAPSim._ancestor_with_symbol(bearer,:GrowthCycle)
+    growth_unit !== nothing && cycle !== nothing && growth_unit === scope.growth_unit ||
+        unsupported!(rng,"delayed bearer differs from its scanned growth unit")
+    raw_age = growth_unit[:PhysiologicalAge]
+    raw_age isa Real && !(raw_age isa Bool) && isfinite(raw_age) && isinteger(raw_age) &&
+        raw_age-1 == age || unsupported!(rng,"delayed bearer requires its actual integral physiological age")
+    indices = (growth_unit[:GrowthUnitIndex],cycle[:CycleIndex],bearer[:LegacyGrowthUnitTestIndex])
+    all(index -> index isa Integer && !(index isa Bool) && index > 0,indices) ||
+        unsupported!(rng,"delayed bearer lacks positive native legacy indices")
+    size = AMAPSim._truncate_parameter_integer(AMAPSim.valueat(
+        lateral.global_parameters.axillary_count,age),"axillary slot count")
+    previous = rng.axillary_scope
+    rng.axillary_scope = (; lateral_production_index=1,whorl_slot=0,whorl_size=size,
+        bearer_reference_age=Float64(raw_age)-1,query_reference_age=Float64(raw_age)-1,
+        current_reference_age=Float64(scope.state.vigor.reference_age),
+        gu_index_zero_based=Int(indices[1])-1,cycle_index_zero_based=Int(indices[2])-1,
+        test_cursor_zero_based=Int(indices[3])-1)
+    wrapped_emit = (slot,count) -> begin
+        saved = rng.axillary_scope
+        rng.axillary_scope = nothing
+        try
+            emit(slot,count)
+        finally
+            rng.axillary_scope = saved
+        end
+    end
+    try
+        return invoke(AMAPSim._foreach_emitted_axillary_slot!,
+            Tuple{Any,Any,Any,Any},wrapped_emit,rng,lateral,age)
+    finally
+        rng.axillary_scope = previous
+    end
+end
+
+function AMAPSim.sample_bernoulli(rng::ResidenceTapeRNG, p::Real;
+    policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
+    scope = rng.axillary_scope
+    if !rng.allow_axillary || scope === nothing
+        return invoke(AMAPSim.sample_bernoulli,Tuple{Random.AbstractRNG,Real},rng,p;policy)
+    end
+    ensure_running(rng)
+    rng.axillary_scope = scope = merge(scope,(; whorl_slot=scope.whorl_slot+1))
+    probability = AMAPSim._validate_probability(p)
+    if probability == 0 || probability == 1
+        return invoke(AMAPSim.sample_bernoulli,Tuple{Random.AbstractRNG,Real},rng,p;policy)
+    end
+    policy isa AMAPSim.StandardSampling && Float64(Float32(p)) == Float64(Float32(.4)) ||
+        unsupported!(rng,"unreviewed axillary probability or policy: p=$p")
+    scope.whorl_slot <= scope.whorl_size || throw(ArgumentError("axillary slot exceeds actual loop size"))
+    rng.active_call === nothing || unsupported!(rng,"nested axillary call")
+    context = rng.context_provider(rng)
+    context isa NamedTuple && Set(keys(context)) == Set(CONTEXT_FIELDS) ||
+        throw(ArgumentError("axillary observer requires actual runtime context"))
+    actual = Dict{String,Any}(string(key)=>getproperty(context,key) for key in CONTEXT_FIELDS)
+    actual["role_code"] = 6
+    merge!(actual,Dict("call_kind"=>"axillary_bernoulli", "call_index"=>rng.law_cursor,
+        "phase"=>"axillary_slot", "mechanism_source_code"=>2,
+        "law_code"=>2,"n"=>1,"p"=>Float64(Float32(p)),"d"=>0,"trial_index"=>1,
+        (string(key)=>getproperty(scope,key) for key in (AXILLARY_FIELDS...,:bearer_reference_age,:query_reference_age,:current_reference_age))...))
+    stream = expected_calls(rng)
+    rng.law_cursor <= length(stream) || stop!(rng,
+        "reference_boundary_reached","cpp_axillary_reference_exhausted")
+    wanted = stream[rng.law_cursor]
+    for key in (string.(CONTEXT_FIELDS)...,"call_kind","call_index","phase",
+        "mechanism_source_code","law_code","n","p","d","trial_index",
+        string.(AXILLARY_FIELDS)...,"bearer_reference_age","query_reference_age","current_reference_age")
+        haskey(wanted,key) && actual[key] == wanted[key] || diverge!(rng,
+            "axillary_context_divergence","calls[$(rng.law_cursor)].$key",
+            get(wanted,key,"<unavailable>"),actual[key])
+    end
+    before = rng.cursor
+    rng.active_call = merge(context,(;role_code=6,law_code=2,n=1.0,p=Float64(Float32(p)),
+        d=0,trial_index=1,(key=>getproperty(scope,key) for key in AXILLARY_FIELDS)...))
+    result = try
+        invoke(AMAPSim.sample_bernoulli,Tuple{Random.AbstractRNG,Real},rng,p;policy)
+    finally
+        rng.active_call = nothing
+    end
+    actual["result"] = Int(result)
+    actual["uniform_count"],actual["uniform_value"] = rng.cursor-before,rng.rows[before].value
+    for key in ("result","uniform_count","uniform_value")
+        actual[key] == wanted[key] || diverge!(rng,"axillary_result_divergence",
+            "calls[$(rng.law_cursor)].$key",wanted[key],actual[key])
+    end
+    push!(rng.calls,actual)
+    rng.law_cursor += 1
+    return result
 end
 
 function ancestor_axis(node)
@@ -362,6 +575,21 @@ function AMAPSim._plan_apical_test!(state, rng::ResidenceTapeRNG, parameters,
     end
 end
 
+function AMAPSim._plan_delayed_branches!(state::AMAPSim.ApicalBudState{T},
+    rng::ResidenceTapeRNG,parameters,growth_unit,axis,plan,parent_order,status,
+    environment,ledger; lateral_index=nothing) where {T<:Real}
+    previous = rng.delayed_scope
+    rng.allow_axillary && (rng.delayed_scope =
+        (;parameters,growth_unit,axis,state,lateral_index))
+    try
+        return invoke(AMAPSim._plan_delayed_branches!,
+            Tuple{AMAPSim.ApicalBudState{T},Vararg{Any,9}},state,rng,parameters,
+            growth_unit,axis,plan,parent_order,status,environment,ledger;lateral_index)
+    finally
+        rng.delayed_scope = previous
+    end
+end
+
 plant_status(model) = only(PSE.model_objects(model; scale=:Plant)).status
 function actor_id(model, rng, event)
     bud = PSE.source_node(model, Int(event.bud_id))
@@ -379,6 +607,15 @@ function runtime_context(model, rng)
         return (; event_index=index, axis_id=rng.constructing_axis, time,
             gu_index_zero_based=-1, cycle_index_zero_based=-1,
             test_cursor_zero_based=-1, role_code=rng.role_code)
+    end
+    if rng.allow_axillary && rng.axillary_scope !== nothing
+        scope = rng.axillary_scope
+        rng.delayed_scope !== nothing && rng.delayed_scope.state.bud_id == event.bud_id ||
+            throw(ArgumentError("delayed observer state differs from the selected actor"))
+        return (; event_index=index,axis_id=actor_id(model,rng,event),time,
+            gu_index_zero_based=scope.gu_index_zero_based,
+            cycle_index_zero_based=scope.cycle_index_zero_based,
+            test_cursor_zero_based=scope.test_cursor_zero_based,role_code=6)
     end
     state = rng.live_state
     state === nothing && unsupported!(rng, "residence outside initialization or apical planning")
@@ -435,9 +672,9 @@ function observe_committed!(model, topology, reference, max_events)
         for row in reference["branches"] if row["event_index"] == index]
     difference = first_difference(actual_branches, expected_branches, "branches_at_event[$index]")
     difference === nothing || diverge!(rng, "branch_divergence", difference...)
-    expected_calls = count(row -> row["event_index"] <= index, rng.residences)
-    length(rng.calls) == expected_calls || diverge!(rng, "rng_consumption_divergence",
-        "events[$index].residence_count", expected_calls, length(rng.calls))
+    call_count = count(row -> row["event_index"] <= index, expected_calls(rng))
+    length(rng.calls) == call_count || diverge!(rng, "rng_consumption_divergence",
+        "events[$index].$(rng.allow_axillary ? "call_count" : "residence_count")", call_count, length(rng.calls))
     # The semantic observer's allocation order also links constructor ordinals
     # to real MTG nodes, including IDs retained in the event after removal.
     ordinal = 1
@@ -460,14 +697,17 @@ function observe_committed!(model, topology, reference, max_events)
     return nothing
 end
 
-function checked_reference(reference)
+function checked_reference(reference; allow_axillary=false)
     reference isa AbstractDict && get(reference,"schema_version",nothing) == 1 ||
         throw(ArgumentError("unsupported residence reference schema"))
     all(key -> haskey(reference,key), ("residences", "events", "branches", "terminal", "provenance")) ||
         throw(ArgumentError("incomplete independent residence reference"))
     origin = get(reference["provenance"], "expected_data_origin", "")
-    origin in ("independent_cpp_observation", "native_cpp_negative_endpoint_profile_source") ||
+    origin in (allow_axillary ? ("native_cpp_axillary_profile_source",) :
+        ("independent_cpp_observation", "native_cpp_negative_endpoint_profile_source")) ||
         throw(ArgumentError("reference must contain independent C++ observations"))
+    allow_axillary && checked_call_stream(get(reference,"calls",nothing),
+        reference["residences"],get(reference,"axillary_calls",nothing))
     for (index,event) in enumerate(reference["events"])
         all(key -> haskey(event,key), ("event_index", "time", "axis_id")) && event["event_index"] == index ||
             throw(ArgumentError("unordered or incomplete C++ events"))
@@ -483,25 +723,30 @@ function checked_reference(reference)
 end
 
 """
-    replay_residence_profile(fpa, tape_path, expected; stage=1, seed=1, max_events=512)
+    replay_residence_profile(fpa, tape_path, expected; stage=1, seed=1, max_events=512,
+        allow_axillary=false)
 
 Replay real production initialization and events, comparing each residence and
 each completed event before the next candidate RNG is copied. Only the reviewed negative p=1
-residence threshold is supplied. A different random law stops explicitly. The
+residence threshold is supplied by default. Opt-in `allow_axillary=true` also
+requires a sixteen-column independent tape and a unified call stream, and admits
+only delayed Markov RETARDE1, LP1, with probability `Float32(.4)`. The actual
+original callback supplies the bearer; an unrecognized closure shape stops
+before consuming a uniform. A different random law stops explicitly. The
 callback observes topology but requests no geometry or manifest export. A match
 is scoped to this retained trace; it never establishes global botanical parity.
 """
 function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString, expected;
-    stage=1, seed=1, max_events::Integer=512)
+    stage=1, seed=1, max_events::Integer=512, allow_axillary=false)
     requested_stage = AMAPSim._generation_stage(stage)
     requested_stage == 1 || throw(ArgumentError("residence profile scope is stage1"))
     !(max_events isa Bool) && 1 <= max_events <= 512 || throw(ArgumentError("event budget must be1..512"))
-    reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected)
+    reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected; allow_axillary)
     for (path,key) in ((fpa,"input_sha256"), (tape_path,"uniform_tape_sha256"))
         get(reference["provenance"],key,nothing) == bytes2hex(sha256(read(path))) ||
             throw(ArgumentError("input or tape SHA does not match independent capture"))
     end
-    rows = read_tape(tape_path)
+    rows = read_tape(tape_path; allow_axillary)
     model_ref = Ref{Any}(nothing)
     parameters = AMAPSim.read_parameters(fpa)
     topology = AMAPSim.build_initial_topology(parameters; stage=0)
@@ -509,7 +754,9 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
         context_provider=rng -> runtime_context(model_ref[],rng),
         before_copy=_ -> model_ref[] === nothing ? nothing :
             observe_committed!(model_ref[],topology,reference,Int(max_events)),
-        pending_residence=get(reference,"pending_residence",nothing))
+        pending_residence=get(reference,"pending_residence",nothing),allow_axillary,
+        calls=allow_axillary ? reference["calls"] : nothing,
+        axillary_calls=allow_axillary ? reference["axillary_calls"] : nothing)
     model = nothing
     try
         model = AMAPSim.build_model(topology; development_increment=0.0, parameters,
@@ -522,8 +769,9 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
         rng = plant_status(model).rng
         rng.matched_events == length(reference["events"]) || diverge!(rng,
             "event_count_divergence", "events.length", length(reference["events"]), rng.matched_events)
-        rng.law_cursor == length(rng.residences)+1 || diverge!(rng,
-            "rng_consumption_divergence", "residences.length", length(rng.residences), rng.law_cursor-1)
+        rng.law_cursor == length(expected_calls(rng))+1 || diverge!(rng,
+            "rng_consumption_divergence", rng.allow_axillary ? "calls.length" : "residences.length",
+            length(expected_calls(rng)), rng.law_cursor-1)
         get(reference["terminal"],"requested_stage_completed",false) === true ||
             stop!(rng,"reference_boundary_reached","cpp_terminal_boundary")
         stop!(rng,"bounded_stage_matched","requested_stage_reached")
@@ -541,7 +789,9 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
             report["last_processed_event_time"] = Float64(last(processed).time)
             report["unavailable_fields"] = String[]
         end
-        report["comparison_scope"] = "stage1_residences_and_sequential_events_without_geometry"
+        report["comparison_scope"] = rng.allow_axillary ?
+            "stage1_residences_delayed_axillary_and_sequential_events_without_geometry" :
+            "stage1_residences_and_sequential_events_without_geometry"
         report["event_observer_contract"] = "ordinary_engine_before_candidate_rng_copy_and_final_flush"
         report["global_parity_claim"] = false
         report["compared_event_fields"] = sort!(collect(union(Set{String}(),

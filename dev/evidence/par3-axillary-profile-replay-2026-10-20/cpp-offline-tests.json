@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "reference/legacy/cpp",
+    "-p",
+    "test_axillary_profile_replay.py",
+    "-v"
+  ],
+  "elapsed_wall_seconds": 0.22439808302442543,
+  "exitcode": 0,
+  "files": {
+    "reference/legacy/cpp/axillary_replay.hpp": "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c",
+    "reference/legacy/cpp/capture_axillary_profile_replay.py": "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10",
+    "reference/legacy/cpp/extract_axillary_profile_replay.py": "950cb9a78965143dfbc6cc07cc0cfefee52d3bc428a6ebb9e22eb05108182914",
+    "reference/legacy/cpp/test_axillary_profile_replay.py": "6f86822e264ba7a4ea63eec5f54bd8cb26a5aa7c8cf607d2383d7e87993efb21"
+  },
+  "index_sha256": "217397d5ab33030f55e1216a9a2b17686971d34eba8f4e4f30a7f2396d74d8f0",
+  "schema_version": 1,
+  "stderr_sha256": "1cf923761310ad34448c9a265994d1538a3d1c315b1d2baf1d1a45f7ebf8e215",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

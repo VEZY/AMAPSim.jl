@@ -328,9 +328,21 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   conservent les anciennes références. Validation Kaimon : **3 431 assertions
   de régression + 387 assertions ciblées**, en **71,0 s + 80,6 s** hors
   démarrage/chargement ; **15 contrôles hors ligne** passent.
-  **Prochaine étape :** instrumenter le contexte et les tirages de cette
-  Bernoulli dans le C++ indépendant, puis
-  reprendre Merisier avec les mêmes valeurs, en arrêtant au premier écart.
+  **Instrumentation Bernoulli et reprise Merisier :** le site réel est une
+  ramification différée **RETARDE1, production latérale 1**, à probabilité
+  Float32 ≈ 0,4. Le C++ observe désormais le phytomère scanné, ses compteurs,
+  le rang axillaire, le tirage et le résultat natif. Avec les mêmes valeurs,
+  **Merisier concorde jusqu'au stade 1** sur les champs observés : **22
+  événements et 38 tirages**, dont **34 résidences et 4 Bernoulli axillaires**.
+  Aucun nouvel écart n'est observé dans cet horizon. Les
+  [preuves et limites](dev/evidence/par3-axillary-profile-replay-2026-10-20/README.md)
+  conservent une référence C++ indépendante et distinguent l'accord borné d'une
+  parité globale. L'observateur Julia reste opt-in ; le moteur botanique et les
+  anciennes références sont préservés. Validation Kaimon : **387 assertions
+  historiques + 1 651 nouvelles**, en **85,1 s + 34,5 s** hors démarrage et
+  chargement ; **13 contrôles de capture/extraction** passent.
+  **Prochaine étape :** étendre les petits
+  horizons déterministes au-delà du stade 1 et compléter les métriques conjointes.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,

@@ -11,6 +11,7 @@ function run_tests(; verbose=true)
     root = pkgdir(AMAPSim)
     files = ("test-deterministic-replay.jl", "test-binomial-replay.jl", "test-mixed-replay.jl",
              "test-short-profile-replay.jl", "test-residence-profile-replay.jl",
+             "test-axillary-profile-replay.jl",
              "test-distribution-preparation.jl")
     return mktempdir() do directory
         # TestItemRunner uses the project name for its testset. The active test

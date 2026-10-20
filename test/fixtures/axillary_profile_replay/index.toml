@@ -1,0 +1,75 @@
+schema_version = 1
+kind = "axillary_profile_reference"
+expected_data_origin = "native_cpp_axillary_profile_source"
+status = "cpp_stage1_complete_not_julia_acceptance"
+case_count = 1
+
+[provenance]
+source_tree_sha256 = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+instrumented_source_tree_sha256 = "0021b8253fdc063314b4d7c768cd1f2451dc17afe94a3a6a48c5dd9c5a09e171"
+binary_sha256 = "e5b8423bb796b74915b1bbd15f03355a993d420aeccef10a9f2325ca9541f55d"
+image_sha256 = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+platform = "linux/arm64"
+build_manifest_sha256 = "ef6896a68a8b25b8914949706f85cd85c3387087994c1b934a2f6ee169a71e24"
+external_evidence = "archive/validation/axillary-profile-replay-2026-10-20"
+uniform_capacity = 256
+event_capacity = 512
+column_count = 16
+scope = "RETARDE1 mechanism2 LP1 Float32(.4) and endpoint residences"
+
+[provenance.producer]
+path = "reference/legacy/cpp/capture_axillary_profile_replay.py"
+sha256 = "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10"
+
+[provenance.header]
+path = "reference/legacy/cpp/axillary_replay.hpp"
+sha256 = "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c"
+
+[provenance.extractor]
+path = "reference/legacy/cpp/extract_axillary_profile_replay.py"
+sha256 = "950cb9a78965143dfbc6cc07cc0cfefee52d3bc428a6ebb9e22eb05108182914"
+
+[provenance.base_producer]
+path = "reference/legacy/cpp/capture_negative_endpoint_replay.py"
+sha256 = "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3"
+
+[provenance.capacity_helper]
+path = "reference/legacy/cpp/capture_lateral_birth_replay.py"
+sha256 = "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+
+[provenance.mechanism_extractor]
+path = "reference/legacy/cpp/extract_mechanisms.py"
+sha256 = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+
+[provenance.historical_producer]
+path = "reference/legacy/cpp/capture_mechanisms.py"
+sha256 = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[provenance.historical_header]
+path = "reference/legacy/cpp/oracle_trace.hpp"
+sha256 = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+[provenance.helper_producer]
+path = "reference/legacy/cpp/capture_replay.py"
+sha256 = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+[[cases]]
+id = "merisier_stage1"
+profile = "merisier"
+requested_stage = 1
+seed = 1
+profile_completed = true
+event_count = 22
+uniform_count = 38
+residence_count = 34
+axillary_call_count = 4
+input = { path = "merisier_stage1/input.fpa", sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a" }
+tape = { path = "merisier_stage1/uniforms.txt", sha256 = "40da306e4fc35a9abd9585a72ad1c204ab12247622febab5894751c0756cfe13" }
+raw = { path = "merisier_stage1/raw.jsonl", sha256 = "e3771efa217a48431a79adc5172c2bcd321877ee43521054c0436c9159e071a3" }
+capture_manifest = { path = "merisier_stage1/capture-manifest.json", sha256 = "beef08c9d5a67e8d7044c68fc0187e6ea38448cf7eea4c390a05959723a18248" }
+expected = { path = "merisier_stage1/expected.toml", sha256 = "8e3cea428a40f22a515eef9ed61429a7bc9f1ab966935cb948de7eb4b651aad3" }
+record_raw = { path = "merisier_stage1/record.jsonl", sha256 = "e3771efa217a48431a79adc5172c2bcd321877ee43521054c0436c9159e071a3" }
+record_capture_manifest = { path = "merisier_stage1/record-capture-manifest.json", sha256 = "fb07876708f5f3a71e05186cfb254337ab2f743a68411d5e6db63e7d8b81873b" }
+record_values = { path = "merisier_stage1/values.txt", sha256 = "ce6d7d08c20fa0aa14359133af395003bd8727ed40b561008485c4e4379e7d60" }
+process_status = { path = "merisier_stage1/process-status.json", sha256 = "335da7cc7e18df67b6720051b5b415c3a0ee0e9db023aac49136df54189d10a6" }
+record_process_status = { path = "merisier_stage1/record-process-status.json", sha256 = "0a4ea4e4e5eeb0196f3434e2ef9cc37b06c4fb91d056948fbd72349d8291f86d" }

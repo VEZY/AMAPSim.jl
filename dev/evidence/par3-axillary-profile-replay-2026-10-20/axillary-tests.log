@@ -1,0 +1,15 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                                | Pass  Total   Time
+AMAPSim                                                                                                      | 1651   1651  33.3s
+  test-axillary-profile-replay.jl                                                                            | 1651   1651  33.3s
+    Axillary replay supplies Float32 Bernoulli decisions only in its declared scope                          |   22     22   0.2s
+    Axillary replay follows the original slot loop and isolates successful candidate copies                  |   22     22   1.0s
+    Axillary replay rejects changed probability, context, order, and unsupported requests before consumption |   36     36   0.1s
+    Axillary replay parsing is explicitly opt in and binds sixteen numeric columns                           |    5      5   0.2s
+    Axillary callback observation fails closed outside the retained bearer contract                          |   15     15   0.3s
+    Authentic axillary fixture binds the complete source trace and the interleaved call partitions           |  650    650   0.1s
+    Authentic Merisier replay matches stage one with the source axillary decisions                           |  861    861   6.1s
+    Authentic axillary replay stops at the first changed context or result without feeding it back           |   40     40  25.3s
+TEST_SECONDS=34.494717417 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 1651, 0, 0, 0, "33.3s")
+PROFILE_SECONDS=6.130186375 STATUS=bounded_stage_matched kind=requested_stage_reached events=22 draws=38 residences=34 axillary=4 first_mismatch=nothing

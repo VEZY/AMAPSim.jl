@@ -1,0 +1,122 @@
+{
+  "base_commit": "14c4b3eccf8c364eed6b08745536e2f8893ee14f",
+  "comparison_status": "merisier_observed_stage1_matched_with_native_delayed_axillary_bernoulli",
+  "cpp": {
+    "archived_historical_binary_validated": false,
+    "axillary_call_count": 4,
+    "axis_count": 12,
+    "binary_sha256": "e5b8423bb796b74915b1bbd15f03355a993d420aeccef10a9f2325ca9541f55d",
+    "branch_count": 11,
+    "build_manifest_sha256": "ef6896a68a8b25b8914949706f85cd85c3387087994c1b934a2f6ee169a71e24",
+    "cpp_harness_exitcode": 0,
+    "cpp_native_exitcode": 1,
+    "event_count": 22,
+    "expected_sha256": "8e3cea428a40f22a515eef9ed61429a7bc9f1ab966935cb948de7eb4b651aad3",
+    "index_sha256": "217397d5ab33030f55e1216a9a2b17686971d34eba8f4e4f30a7f2396d74d8f0",
+    "initial_type1_cpp_exitcode": 88,
+    "initial_type1_probe_preserved": true,
+    "initial_type1_probe_status": "unsupported_before_first_axillary_draw",
+    "instrumented_source_tree_sha256": "0021b8253fdc063314b4d7c768cd1f2451dc17afe94a3a6a48c5dd9c5a09e171",
+    "julia_acceptance": "recorded_separately_by_parent",
+    "offline_tests_passed": 13,
+    "profile_completed": true,
+    "python_receipt_sha256": "8eea29af9a4d99b2d11a623a4180843f9adac38388ce8da3d07036d78a6bee36",
+    "raw_sha256": "e3771efa217a48431a79adc5172c2bcd321877ee43521054c0436c9159e071a3",
+    "residence_count": 34,
+    "schema_version": 1,
+    "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+    "status": "cpp_record_and_strict_replay_complete",
+    "uniform_count": 38
+  },
+  "evidence_sha256": {
+    "axillary-source-hashes.json": "63cd4824418740c0b8ae333d826fa4f70ddb4b7e2f51d423e8533df6d7037ab6",
+    "axillary-tests.log": "7c9d45baf1019cf7e5274d6abb0be32e85e5cbbf57b0c05f94760c2b3abebd87",
+    "cpp-offline-tests.json": "e0a11dd15c6f684fb5e8cb548ec295bc3f55dc20a003eab81ffbcf9b03e7d641",
+    "cpp-offline-tests.log": "1cf923761310ad34448c9a265994d1538a3d1c315b1d2baf1d1a45f7ebf8e215",
+    "merisier-report.toml": "eca79ed17045528d6e459fe3e4605f8c10cf9513102972801f46f155f371d528",
+    "regression-source-hashes.json": "b54c1682f1815d9606d31e3073050368343d2605dac87b734233d6c306e8773a",
+    "regressions.log": "b64ef77b132d987604f003e2cd17d7afd753bed337d655cf6efb40a7af26e0d3"
+  },
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/axillary-profile-replay-2026-10-20",
+  "external_receipt_sha256": {
+    "build-delayed-retention-inventory.json": "72ed73a086b23b911518b77d6dc5513b900bf1f59e3b637a392e3228938bbc7c",
+    "build-delayed/build-manifest.json": "ef6896a68a8b25b8914949706f85cd85c3387087994c1b934a2f6ee169a71e24",
+    "build-retention-inventory.json": "8f31df24ccca3ea6a4abf016b647fa0e9fbb863f685c3cca05c6a2d1905c0d14",
+    "build/build-manifest.json": "b7037a5343bfe26f68bfbdecb00a02c295ff1cdf9294ddf1a17695af004b32a2",
+    "final-cpp-receipt.json": "5a2083b383f547aa62dd86549defa2ad0f3c58e404b9facf25545c1d4348f2ab",
+    "julia-accepted/close-result.json": "8934fb574fbcb7639293132025f092e39b2d3be60e5e74c370befcbcc3344ef9",
+    "julia-accepted/launch-result.json": "8c204e98e2d795f19b695905c149942a5352e6749d5282160adf8e87060cec19",
+    "julia-accepted/status-result.json": "c983793241971625ee01d40932fff93d13eeb614be1e6a1b7347127424a8ff8a",
+    "julia-regressions/close-result.json": "c005b92a76f3f7ead2decef8bf532e81855b374d3d259c5e750b826bf91ee401",
+    "julia-regressions/launch-result.json": "f0a6ece6472de6a74f66f610a7d2851400caf2f556753b6a3629e4569ac0ef5b",
+    "julia-regressions/status-result.json": "fc2973c7ff586fb4d99d51d75ec903b6e8131d7fbd12f3bda53ec4fae5ee7276",
+    "publication-receipt.json": "40286be66c4b5a2adc79af955383d50b12fca45a2b9381291f789afbf04b9c95",
+    "python-test-receipt.json": "8eea29af9a4d99b2d11a623a4180843f9adac38388ce8da3d07036d78a6bee36",
+    "root-cpp-test-receipt.json": "e0a11dd15c6f684fb5e8cb548ec295bc3f55dc20a003eab81ffbcf9b03e7d641",
+    "staged-fixture-blobs.json": "df9effb29d7327fea83c853f69d7b60713701849bf362b1d35075e66687227d9"
+  },
+  "global_parity_claim": false,
+  "kaimon": {
+    "axillary_assertions_passed": 1651,
+    "axillary_child_pid": 22639,
+    "axillary_seconds": 34.494717417,
+    "compiler_flags": [
+      "--startup-file=no",
+      "--compile=min",
+      "-O0"
+    ],
+    "exitcodes": [
+      0,
+      0
+    ],
+    "full_package_suite_run": false,
+    "julia_version": "1.13.1",
+    "package_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+    "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+    "regression_assertions_passed": 387,
+    "regression_child_pid": 20559,
+    "regression_seconds": 85.09626425,
+    "session": "df741517",
+    "standalone_profile_seconds": 6.130186375,
+    "statistical_ensemble_run": false,
+    "termsignals": [
+      0,
+      0
+    ],
+    "timed_out": [
+      false,
+      false
+    ],
+    "timing_excludes": "Julia startup and dependency loading",
+    "unique_assertions_total": 2038
+  },
+  "preservation": {
+    "all_old_fixtures_and_evidence_unchanged": true,
+    "allowed_existing_edits": [
+      "dev/residence_profile_replay.jl",
+      "dev/run_deterministic_replay_tests.jl",
+      "ROADMAP.md"
+    ],
+    "frozen_existing_files_unchanged": 774,
+    "new_staged_fpa_blob_hashes_verified": true
+  },
+  "production_model_changed": false,
+  "reports": {
+    "merisier": {
+      "consumed_uniform_count": 38,
+      "last_processed_event_time": 0.030100010001000096,
+      "matched_axillary_prefix": 4,
+      "matched_call_prefix": 38,
+      "matched_event_prefix": 22,
+      "matched_residence_prefix": 34,
+      "processed_event_count": 22,
+      "provided_uniform_count": 38,
+      "requested_stage_completed": true,
+      "status": "bounded_stage_matched",
+      "stop_kind": "requested_stage_reached"
+    }
+  },
+  "requested_stage": 1,
+  "schema_version": 1,
+  "validation_status": "passed"
+}

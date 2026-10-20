@@ -1,0 +1,18 @@
+test_authenticated_raw_derivation (test_axillary_profile_replay.AxillarySourceTests.test_authenticated_raw_derivation) ... ok
+test_begin_draw_end_age_birth_law_binding (test_axillary_profile_replay.AxillarySourceTests.test_begin_draw_end_age_birth_law_binding) ... ok
+test_capture_hash_and_scope_guard (test_axillary_profile_replay.AxillarySourceTests.test_capture_hash_and_scope_guard) ... ok
+test_extra_random_draw_rejected (test_axillary_profile_replay.AxillarySourceTests.test_extra_random_draw_rejected) ... ok
+test_law_families_cannot_mix (test_axillary_profile_replay.AxillarySourceTests.test_law_families_cannot_mix) ... ok
+test_missing_or_leftover_tape (test_axillary_profile_replay.AxillarySourceTests.test_missing_or_leftover_tape) ... ok
+test_native_comparison_and_float32_uniform (test_axillary_profile_replay.AxillarySourceTests.test_native_comparison_and_float32_uniform) ... ok
+test_previous_producers_remain_byte_pinned (test_axillary_profile_replay.AxillarySourceTests.test_previous_producers_remain_byte_pinned) ... ok
+test_record_scope_arguments_and_extras (test_axillary_profile_replay.AxillarySourceTests.test_record_scope_arguments_and_extras) ... ok
+test_record_without_tape_also_validates (test_axillary_profile_replay.AxillarySourceTests.test_record_without_tape_also_validates) ... ok
+test_sixteen_columns_keep_uniform_at_column_thirteen (test_axillary_profile_replay.AxillarySourceTests.test_sixteen_columns_keep_uniform_at_column_thirteen) ... ok
+test_source_completion_cannot_be_forged (test_axillary_profile_replay.AxillarySourceTests.test_source_completion_cannot_be_forged) ... ok
+test_uniform_budget_is_pending_not_outcome (test_axillary_profile_replay.AxillarySourceTests.test_uniform_budget_is_pending_not_outcome) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.135s
+
+OK

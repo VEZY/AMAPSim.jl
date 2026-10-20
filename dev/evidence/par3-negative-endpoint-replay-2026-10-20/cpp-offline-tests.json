@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "reference/legacy/cpp",
+    "-p",
+    "test_negative_endpoint_replay.py",
+    "-v"
+  ],
+  "errors": 0,
+  "exitcode": 0,
+  "failures": 0,
+  "files": {
+    "reference/legacy/cpp/audit_negative_endpoint_prefix.py": "8eb817aa305f0fbd53ac6f7a408f2d0bc1db3ff5196bdd10bba76591a6bdd6fd",
+    "reference/legacy/cpp/audit_unsupported_endpoint_prefix.py": "592960570e888f8730b8af47e292875f81cf71df91cacabc92792f818f99498d",
+    "reference/legacy/cpp/capture_negative_endpoint_replay.py": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3",
+    "reference/legacy/cpp/negative_endpoint_replay.hpp": "874b4b8054559669f81f906fc16ea79f8b6ba9cc08459865685d03a9a140403f",
+    "reference/legacy/cpp/test_negative_endpoint_replay.py": "5c21393dc9984fc192963f440b4e420838ffd788ae46e0164300bd1ab33e43b8"
+  },
+  "historical_12test_receipt": "python-test-receipt.json",
+  "index_sha256": "38a5201d0d95c8e3f500e633bf419649cd0f21a0db29bca8542817412fd431ad",
+  "observed_output": "Ran19 tests in0.107s; OK",
+  "schema_version": 1,
+  "test_count": 19
+}

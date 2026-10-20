@@ -1,11 +1,21 @@
 @testmodule ShortProfileReplayFixtures begin
     using AMAPSim
+    import Random
     using SHA
     using TOML
 
     include(joinpath(pkgdir(AMAPSim), "dev", "short_profile_replay.jl"))
     const Replay = AMAPSimShortProfileReplay
     digest(path) = bytes2hex(open(SHA.sha256, path))
+
+    mutable struct CountingRNG <: Random.AbstractRNG
+        draws::Int
+    end
+    CountingRNG() = CountingRNG(0)
+    Random.rand(rng::CountingRNG) = (rng.draws += 1; 0.25)
+    struct EndpointPolicy <: AMAPSim.AbstractSamplingPolicy end
+    AMAPSim.sample_negative_binomial(::CountingRNG, ::EndpointPolicy,
+        ::Real, ::Real) = 0
 
     # Authored unit-test data exercise the observer's guards. Scientific
     # expectations below are loaded separately from the retained C++ capture.
@@ -58,7 +68,52 @@
     end
 end
 
-@testitem "Authentic Rauh and Merisier replays stop at the independently captured initialization mismatch" setup=[ShortProfileReplayFixtures] begin
+@testitem "Legacy residence endpoint consumption preserves public standard sampling" setup=[ShortProfileReplayFixtures] begin
+    using Random
+    using .ShortProfileReplayFixtures: CountingRNG, EndpointPolicy
+
+    standard = AMAPSim.StandardSampling()
+    public_rng = CountingRNG()
+    @test AMAPSim.sample_negative_binomial(public_rng, 2.5, 1.0) == 0
+    @test AMAPSim.sample_shifted_count(public_rng, -2.5, 1.0, 2.9) == 2
+    @test public_rng.draws == 0
+
+    legacy_rng = CountingRNG()
+    @test AMAPSim._sample_legacy_shifted_count(legacy_rng, -2.5, 1.0, 2.9; policy=standard) == 2
+    @test legacy_rng.draws == 1
+    for (n, p, shift, result) in ((0,0.5,3,3), (3,1.0,2,5), (3,0.0,2,2))
+        rng = CountingRNG()
+        @test AMAPSim._sample_legacy_shifted_count(rng, n, p, shift; policy=standard) == result
+        @test rng.draws == 0
+    end
+
+    for (args, error_type) in (((NaN,1.0,0),ArgumentError),
+            ((-1,1.0,Inf),ArgumentError), ((-1,1.1,0),DomainError),
+            ((-1,0.0,0),DomainError),
+            ((-1,1.0,big(typemax(Int))+1),ArgumentError))
+        rng = CountingRNG()
+        @test_throws error_type AMAPSim._sample_legacy_shifted_count(rng, args...; policy=standard)
+        @test rng.draws == 0
+    end
+
+    # The compatibility correction does not insert a draw into another
+    # explicitly supplied sampling policy.
+    custom_rng = CountingRNG()
+    @test AMAPSim._sample_legacy_shifted_count(custom_rng, -1, 1.0, 0; policy=EndpointPolicy()) == 0
+    @test custom_rng.draws == 0
+
+    # Nonendpoint probabilities, including one that rounds to Float32(1),
+    # retain the public sampler's value and subsequent RNG state.
+    for probability in (0.75, prevfloat(1.0))
+        public_rng = Xoshiro(31)
+        legacy_rng = Xoshiro(31)
+        public_result = AMAPSim.sample_shifted_count(public_rng, -1, probability, 0)
+        @test AMAPSim._sample_legacy_shifted_count(legacy_rng, -1, probability, 0; policy=standard) == public_result
+        @test rand(legacy_rng) == rand(public_rng)
+    end
+end
+
+@testitem "Authentic Rauh and Merisier replays match the independently captured first checkpoint" setup=[ShortProfileReplayFixtures] begin
     using TOML
     using .ShortProfileReplayFixtures: Replay, digest, artifact
 
@@ -132,29 +187,26 @@ end
 
             report = Replay.audit_initialization(paths["input"], paths["tape"], expected;
                 stage=scenario["requested_stage"], seed=scenario["seed"])
-            @test report["status"] == "first_divergence"
-            @test report["stop_kind"] == "rng_consumption_divergence"
+            @test report["status"] == "checkpoint_matched"
+            @test report["stop_kind"] == "checkpoint_reached"
             @test report["completed"] === false
             @test report["requested_stage"] == 1
             @test report["stage_reached"] == report["event_count"] == 0
-            @test report["matched_draw_prefix"] == report["matched_event_prefix"] == 0
+            @test report["matched_draw_prefix"] == 1
+            @test report["matched_event_prefix"] == 0
             @test report["comparison_scope"] == "initialization_before_first_event"
             @test report["no_plant_simulation_started"] === true
             @test report["law_call_count"] == 1
             @test report["shared_uniform"] == row.value
             @test report["provided_uniform_count"] == checkpoint["uniform_count"] == 1
-            @test report["consumed_uniform_count"] == 0
-            @test report["first_mismatch"] == Dict(
-                "path"=>"initialization.nondifferentiation.uniform_count",
-                "expected"=>checkpoint["uniform_count"], "observed"=>0,
-                "event_index"=>checkpoint["event_index"], "draw_index"=>1,
-            )
+            @test report["consumed_uniform_count"] == checkpoint["uniform_count"] == 1
+            @test !haskey(report, "first_mismatch")
             actual = report["checkpoint_actual"]
             for field in ("phase", "event_index", "axis_id", "time", "reference_age", "n", "p", "d", "result")
                 @test actual[field] == checkpoint[field]
             end
             @test actual["effective_p_float32"] == checkpoint["p"]
-            @test actual["uniform_count"] == 0
+            @test actual["uniform_count"] == checkpoint["uniform_count"] == 1
 
             # An identical parameter value or endpoint result cannot stand in
             # for the exact captured input and tape bytes.
@@ -215,42 +267,44 @@ end
     end
 end
 
-@testitem "Short profile replay preserves the original endpoint shortcut and stops first" setup=[ShortProfileReplayFixtures] begin
+@testitem "Short profile replay observes the production endpoint draw and stops at a match" setup=[ShortProfileReplayFixtures] begin
     using Random
     using .ShortProfileReplayFixtures: Replay, unit_reference, unit_row, caught
 
     rng = Replay.InitializationAuditRNG(unit_reference(), unit_row())
     rng.reference_age = 0.0
-    error = caught(() -> AMAPSim.sample_shifted_count(rng, -1, 1.0, 0))
+    error = caught(() -> AMAPSim._sample_legacy_shifted_count(rng, -1, 1.0, 0))
     @test error isa Replay.ReplayHalt
-    @test error.kind == "rng_consumption_divergence"
-    @test isempty(rng.draws)
+    @test error.kind == "checkpoint_reached"
+    @test length(rng.draws) == 1
+    draw = only(rng.draws)
+    @test (draw.index, draw.n, draw.p, draw.d, draw.reference_age, draw.value) ==
+          (1, -1, 1.0, 0, 0.0, 0.25)
+    @test rng.active_call === nothing
     @test length(rng.law_calls) == 1
     call = only(rng.law_calls)
-    @test (call.n, call.p, call.d, call.result, call.uniform_count) == (-1, 1.0, 0, 0, 0)
+    @test (call.n, call.p, call.d, call.result, call.uniform_count) == (-1, 1.0, 0, 0, 1)
     report = rng.stop
-    @test report["status"] == "first_divergence"
-    @test report["stop_kind"] == "rng_consumption_divergence"
+    @test report["status"] == "checkpoint_matched"
+    @test report["stop_kind"] == "checkpoint_reached"
     @test report["completed"] === false
     @test report["stage_reached"] == report["event_count"] == 0
-    @test report["matched_event_prefix"] == report["matched_draw_prefix"] == 0
+    @test report["matched_event_prefix"] == 0
+    @test report["matched_draw_prefix"] == 1
     @test report["provided_uniform_count"] == 1
-    @test report["consumed_uniform_count"] == 0
+    @test report["consumed_uniform_count"] == 1
     @test report["shared_uniform"] == 0.25
-    @test report["first_mismatch"] == Dict(
-        "path"=>"initialization.nondifferentiation.uniform_count",
-        "expected"=>1, "observed"=>0, "event_index"=>0, "draw_index"=>1,
-    )
+    @test !haskey(report, "first_mismatch")
     @test report["checkpoint_actual"]["result"] == 0
-    @test report["checkpoint_actual"]["uniform_count"] == 0
+    @test report["checkpoint_actual"]["uniform_count"] == 1
 
-    # A stopped audit cannot silently start another law or replace its first
-    # mismatch with a later unsupported request.
+    # The observed match remains a bounded stop, not permission to continue
+    # into another residence call or another uniform.
     first_stop = deepcopy(report)
     @test caught(() -> rand(rng)) isa Replay.ReplayHalt
-    @test caught(() -> AMAPSim.sample_shifted_count(rng, -1, 1.0, 0)) isa Replay.ReplayHalt
+    @test caught(() -> AMAPSim._sample_legacy_shifted_count(rng, -1, 1.0, 0)) isa Replay.ReplayHalt
     @test rng.stop == first_stop
-    @test isempty(rng.draws)
+    @test length(rng.draws) == 1
     @test length(rng.law_calls) == 1
 end
 
@@ -260,9 +314,11 @@ end
     using .ShortProfileReplayFixtures: Replay, unit_reference, unit_row, caught
 
     outside = Replay.InitializationAuditRNG(unit_reference(), unit_row())
-    error = caught(() -> AMAPSim.sample_shifted_count(outside, -1, 1.0, 0))
+    error = caught(() -> AMAPSim._sample_legacy_shifted_count(outside, -1, 1.0, 0))
     @test error isa Replay.ReplayHalt
     @test outside.stop["stop_kind"] == "unsupported_callsite"
+    @test outside.stop["status"] == "first_divergence"
+    @test haskey(outside.stop, "first_mismatch")
     @test isempty(outside.draws)
     @test isempty(outside.law_calls)
 
@@ -275,21 +331,23 @@ end
         rng = Replay.InitializationAuditRNG(unit_reference(), unit_row())
         @test caught(() -> request(rng)) isa Replay.ReplayHalt
         @test rng.stop["stop_kind"] == "unsupported_draw"
+        @test rng.stop["status"] == "first_divergence"
         @test isempty(rng.draws)
         @test isempty(rng.law_calls)
     end
     for (args, field) in (((-2,1.0,0),"n"), ((-1,0.5,0),"p"), ((-1,1.0,1),"d"))
         rng = Replay.InitializationAuditRNG(unit_reference(), unit_row())
         rng.reference_age = 0.0
-        @test caught(() -> AMAPSim.sample_shifted_count(rng, args...)) isa Replay.ReplayHalt
+        @test caught(() -> AMAPSim._sample_legacy_shifted_count(rng, args...)) isa Replay.ReplayHalt
         @test rng.stop["stop_kind"] == "law_argument_divergence"
+        @test rng.stop["status"] == "first_divergence"
         @test rng.stop["first_mismatch"]["path"] == "initialization.nondifferentiation.$field"
         @test isempty(rng.draws)
         @test isempty(rng.law_calls)
     end
     different_age = Replay.InitializationAuditRNG(unit_reference(), unit_row())
     different_age.reference_age = 1.0
-    @test caught(() -> AMAPSim.sample_shifted_count(different_age, -1, 1.0, 0)) isa Replay.ReplayHalt
+    @test caught(() -> AMAPSim._sample_legacy_shifted_count(different_age, -1, 1.0, 0)) isa Replay.ReplayHalt
     @test different_age.stop["stop_kind"] == "law_argument_divergence"
     @test different_age.stop["first_mismatch"]["path"] == "initialization.nondifferentiation.reference_age"
     @test isempty(different_age.draws)

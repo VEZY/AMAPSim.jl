@@ -1,4 +1,4 @@
-"""Stop at the first independently captured Rauh/Merisier initialization mismatch."""
+"""Audit the independently captured first Rauh/Merisier initialization checkpoint."""
 module AMAPSimShortProfileReplay
 
 using AMAPSim
@@ -63,6 +63,7 @@ mutable struct InitializationAuditRNG <: Random.AbstractRNG
     draws::Vector{NamedTuple}
     law_calls::Vector{NamedTuple}
     reference_age::Union{Nothing,Float64}
+    active_call::Union{Nothing,NamedTuple}
     stop::Union{Nothing,Dict{String,Any}}
 end
 
@@ -79,7 +80,7 @@ function InitializationAuditRNG(expected, tape::NamedTuple; initial_axis_id=1)
     tape.value == checkpoint["uniform_value"] ||
         throw(ArgumentError("supplied uniform differs from the C++ checkpoint"))
     return InitializationAuditRNG(checkpoint, tape, Int(initial_axis_id), NamedTuple[],
-        NamedTuple[], nothing, nothing)
+        NamedTuple[], nothing, nothing, nothing)
 end
 
 function halt!(rng, kind, path, expected, observed; actual=Dict{String,Any}())
@@ -87,7 +88,7 @@ function halt!(rng, kind, path, expected, observed; actual=Dict{String,Any}())
     rng.stop = Dict{String,Any}(
         "status"=>"first_divergence", "stop_kind"=>kind, "completed"=>false,
         "stage_reached"=>0, "event_count"=>0,
-        "matched_event_prefix"=>0, "matched_draw_prefix"=>0,
+        "matched_event_prefix"=>0, "matched_draw_prefix"=>length(rng.draws),
         "first_mismatch"=>Dict("path"=>path, "expected"=>expected,
             "observed"=>observed, "event_index"=>0, "draw_index"=>1),
         "checkpoint_actual"=>actual,
@@ -97,8 +98,20 @@ function halt!(rng, kind, path, expected, observed; actual=Dict{String,Any}())
     throw(ReplayHalt(kind))
 end
 
+function checkpoint_matched!(rng, actual)
+    rng.stop === nothing || throw(ReplayHalt(rng.stop["stop_kind"]))
+    rng.stop = Dict{String,Any}(
+        "status"=>"checkpoint_matched", "stop_kind"=>"checkpoint_reached",
+        "completed"=>false, "stage_reached"=>0, "event_count"=>0,
+        "matched_event_prefix"=>0, "matched_draw_prefix"=>length(rng.draws),
+        "checkpoint_actual"=>actual, "shared_uniform"=>rng.tape.value,
+        "provided_uniform_count"=>1, "consumed_uniform_count"=>length(rng.draws),
+    )
+    throw(ReplayHalt("checkpoint_reached"))
+end
+
 # Observe the actual residence call, including its actual reference age. No
-# replacement of Julia's endpoint shortcut or C++ negative-binomial transform.
+# replacement of the production compatibility rule or negative-binomial transform.
 function AMAPSim._vigor_residence(rng::InitializationAuditRNG, differentiation, age; policy)
     rng.stop === nothing || throw(ReplayHalt(rng.stop["stop_kind"]))
     rng.reference_age = Float64(age)
@@ -106,19 +119,28 @@ function AMAPSim._vigor_residence(rng::InitializationAuditRNG, differentiation, 
         rng, differentiation, age; policy)
 end
 
-function AMAPSim.sample_shifted_count(rng::InitializationAuditRNG, n::Real,
+function AMAPSim._sample_legacy_shifted_count(rng::InitializationAuditRNG, n::Real,
     p::Real, d::Real; policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
     rng.stop === nothing || throw(ReplayHalt(rng.stop["stop_kind"]))
     rng.reference_age === nothing && halt!(rng, "unsupported_callsite",
         "initialization.phase", "initial_nondifferentiation", "outside_vigor_residence")
+    policy isa AMAPSim.StandardSampling || halt!(rng, "unsupported_callsite",
+        "initialization.policy", "StandardSampling", string(typeof(policy)))
+    rng.active_call === nothing || halt!(rng, "unsupported_callsite",
+        "initialization.phase", "one residence call", "nested residence call")
     for (field, observed) in (("reference_age", rng.reference_age), ("n", n),
                              ("p", Float64(Float32(p))), ("d", d))
         observed == rng.checkpoint[field] || halt!(rng, "law_argument_divergence",
             "initialization.nondifferentiation.$field", rng.checkpoint[field], observed)
     end
     before = length(rng.draws)
-    result = invoke(AMAPSim.sample_shifted_count,
-        Tuple{Random.AbstractRNG,Real,Real,Real}, rng, n, p, d; policy)
+    rng.active_call = (; n, p, d, reference_age=rng.reference_age)
+    result = try
+        invoke(AMAPSim._sample_legacy_shifted_count,
+            Tuple{Any,Any,Any,Any}, rng, n, p, d; policy)
+    finally
+        rng.active_call = nothing
+    end
     consumed = length(rng.draws)-before
     actual = Dict{String,Any}("phase"=>"initial_nondifferentiation",
         "event_index"=>0, "axis_id"=>rng.initial_axis_id, "time"=>0,
@@ -131,14 +153,21 @@ function AMAPSim.sample_shifted_count(rng::InitializationAuditRNG, n::Real,
         rng.checkpoint["uniform_count"], consumed; actual)
     result == rng.checkpoint["result"] || halt!(rng, "law_result_divergence",
         "initialization.nondifferentiation.result", rng.checkpoint["result"], result; actual)
-    # This narrowly scoped observer must never continue beyond its checkpoint.
-    halt!(rng, "checkpoint_reached", "initialization.boundary", "stop", "stop"; actual)
+    # Matching this one call is not completion of initialization or a plant.
+    checkpoint_matched!(rng, actual)
 end
 
 function unsupported_draw(rng, description)
     halt!(rng, "unsupported_draw", "initialization.random_request", "no raw fallback", description)
 end
-Random.rand(rng::InitializationAuditRNG) = unsupported_draw(rng, "raw uniform")
+function Random.rand(rng::InitializationAuditRNG)
+    rng.stop === nothing || throw(ReplayHalt(rng.stop["stop_kind"]))
+    context = rng.active_call
+    context === nothing && return unsupported_draw(rng, "raw uniform outside residence call")
+    isempty(rng.draws) || return unsupported_draw(rng, "extra raw uniform in residence call")
+    push!(rng.draws, (; index=1, context..., value=rng.tape.value))
+    return rng.tape.value
+end
 Random.rand(rng::InitializationAuditRNG, ::Type{T}) where {T} = unsupported_draw(rng, "raw $T")
 Random.rand(rng::InitializationAuditRNG, ::Random.Sampler) = unsupported_draw(rng, "raw sampler")
 Random.rand(rng::InitializationAuditRNG, d::Distributions.Sampleable) = unsupported_draw(rng, string(typeof(d)))

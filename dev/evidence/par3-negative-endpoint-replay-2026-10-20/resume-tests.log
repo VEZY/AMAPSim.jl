@@ -1,0 +1,16 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+┌ Warning: Assignment to `rng` in soft scope is ambiguous because a global variable by the same name exists: `rng` will be treated as a new local. Disambiguate by using `local rng` to suppress this warning or `global rng` to assign to the existing global variable.
+└ @ /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_Vk2e3s/test-residence-profile-replay.jl:164
+Test Summary:                                                                                | Pass  Total   Time
+AMAPSim                                                                                      |  185    185  22.9s
+  test-residence-profile-replay.jl                                                           |  185    185  22.9s
+    Residence replay supplies actual uniforms to both original initialization calls          |   13     13   2.0s
+    Residence candidate copies preserve stream and construction identity on abandonment      |   24     24   1.8s
+    Residence replay fails at actual context drift and keeps the first diagnostic            |   61     61  11.5s
+    Residence tape and sequential event comparison reject malformed and missing observations |   16     16   0.1s
+    Authentic Rauh residence replay checks a completed event before a bounded stop           |   48     48   5.1s
+    Authentic Merisier residence replay stops at its first branch-birth disagreement         |   23     23   2.4s
+FOCUSED_SECONDS=23.831998583
+COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 185, 0, 0, 0, "22.9s")
+PROFILE rauh seconds=1.544769042 status=first_divergence kind=branch_divergence processed=6 matched=5 draws=4 mismatch=Dict{String, Any}("path" => "branches_at_event[6][1].birth_time", "expected" => 0.2, "observed" => 0.24000000000000002)
+PROFILE merisier seconds=2.291417 status=first_divergence kind=branch_divergence processed=5 matched=4 draws=4 mismatch=Dict{String, Any}("path" => "branches_at_event[5][1].birth_time", "expected" => 0.01, "observed" => 0.0125)

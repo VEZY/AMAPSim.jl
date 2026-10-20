@@ -1,5 +1,14 @@
 # Short authentic profiles: stop at the first initialization difference
 
+This records the original capture **before the residence endpoint correction**.
+The retained C++ inputs and observations remain unchanged. The current Julia
+residence compatibility path consumes the endpoint threshold, so the first
+checkpoint now reports `checkpoint_matched`. Public standard samplers retain
+their deterministic shortcuts. See [the resumed profile protocol](NEGATIVE_ENDPOINT_REPLAY.md)
+for comparison beyond this historical first checkpoint.
+
+## Original first-divergence experiment
+
 The requested first horizon is stage 1, seed 1, with topology and geometry
 simplification disabled. The authentic Rauh and Merisier FPA files remain
 unchanged. The source audit identifies an earlier checkpoint common to both:

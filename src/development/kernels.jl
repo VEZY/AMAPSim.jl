@@ -951,13 +951,24 @@ struct VigorState
     remaining_growth_units::Int
 end
 
+function _sample_legacy_shifted_count(rng, trial_count, probability, shift; policy)
+    # Keep the public standard sampler's deterministic shortcuts. Historical
+    # binodecf still consumes its CDF threshold at p=1; residence calls must
+    # preserve that position in the botanical stream. Validate before drawing.
+    count = sample_shifted_count(rng, trial_count, probability, shift; policy)
+    if policy isa StandardSampling && trial_count < 0 && probability == 1
+        rand(rng)
+    end
+    return count
+end
+
 function _vigor_residence(
     rng,
     differentiation,
     reference_age;
     policy,
 )
-    residence = sample_shifted_count(
+    residence = _sample_legacy_shifted_count(
         rng,
         valueat(differentiation.nondifferentiation_trial_count, reference_age),
         valueat(differentiation.nondifferentiation_probability, reference_age),

@@ -1,0 +1,134 @@
+{
+  "base_commit": "016817ba8bb9fa07926ac02f1b671f4225bba515",
+  "comparison_status": "first_branch_birth_divergence_for_both_profiles",
+  "cpp": {
+    "archived_historical_binary_validated": false,
+    "binary_sha256": "bd28f02dcc0abbab3490592c00f32e2fa1b59bc5e005b4300f2e4656cbd2b8bf",
+    "build_manifest_sha256": "b0b688650a9c0a645f7429393aa6b05e9bde216b0dc9cacc38915f2e8853c8bd",
+    "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+    "instrumented_source_tree_sha256": "e6366490947c146479bb0464ba1dafaf5ce92d6b4134e3bd63e7dfd4a1b53ba3",
+    "merisier_capture_harness_exitcode": 0,
+    "merisier_capture_status": "unsupported Bernoulli request before next uniform; incomplete prefix",
+    "merisier_captured_uniform_count": 27,
+    "merisier_closed_events": 20,
+    "merisier_process_exitcode": 88,
+    "offline_tests_passed": 19,
+    "platform": "linux/arm64",
+    "profile_completed": false,
+    "rauh_capture_harness_exitcode": 1,
+    "rauh_capture_status": "tape_exhausted; separately audited closed prefix only",
+    "rauh_captured_uniform_count": 64,
+    "rauh_closed_events": 27,
+    "rauh_process_exitcode": 86,
+    "record_and_strict_replay_identical_per_profile": true,
+    "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+  },
+  "evidence_sha256": {
+    "cpp-offline-tests.json": "a8a83bad317bd28ccfd05918d958071aeb425e1739e7156350313e12c572c3ed",
+    "merisier-report.toml": "c4d4e4b31fa07cc92dfe08bfbaaa95820ea6b7474b884ef8f165588850ff85bb",
+    "rauh-report.toml": "abfb080db0a97333a193bb90fc023077a90aef299a7071a92b9995a9a444101a",
+    "regression-source-hashes.json": "8890dfce81ceb1a76b91f022455cef5ea5fa0cbdf5448a0fb659651c5f9322cc",
+    "regressions.log": "a9ce96787f3c4ad552481e51a8775c240a270ea345cb08180e765f9fcdc19e09",
+    "resume-source-hashes.json": "317ca9eb277aadf10ba99b8d0ebd806f758ffa59f2a5844c3931a0b0c49fff29",
+    "resume-tests.log": "a05ff605ad0e7d57cc849e4ce55118329139b9c91706e7c1b54fbe571f78e29d"
+  },
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/negative-endpoint-replay-2026-10-20",
+  "external_receipt_sha256": {
+    "build-retention-inventory.json": "b1c4957f26406e51a1444ee85c2e9021c17ec7111bc362dfdebd5c35b11d77de",
+    "build/build-manifest.json": "b0b688650a9c0a645f7429393aa6b05e9bde216b0dc9cacc38915f2e8853c8bd",
+    "julia-core/launch-result.json": "087578878ac10f1af3ab9d058599beec3e07f393511ece785d4b009b1ad49fc7",
+    "julia-core/status-result.json": "af6cc3049e5adb324273c62b06facc880631fafec0a07a3ca6e4fd423a7b0bfb",
+    "julia-final/launch-result.json": "056d244575f15d6e7ef876369efe7319de0a182ba3806b8176a42f461792d5c3",
+    "julia-final/status-result.json": "193507cf1f9f3f9e94adf3e57f1b2319175dbb7cd0fb1669ee3b4254aae1cebe",
+    "merisier-publication-receipt.json": "38a758de4fabffa8628d0655481e7c2f3411f7690344eb92b8d07a9410fd5638",
+    "python-final-test-receipt.json": "a8a83bad317bd28ccfd05918d958071aeb425e1739e7156350313e12c572c3ed",
+    "rauh-publication-receipt.json": "f8c1011df1a1614b64023cd8be7716b4bb9dfd227c71497a5bef4677a8b5e25f"
+  },
+  "kaimon": {
+    "compiler_flags": [
+      "--startup-file=no",
+      "--compile=min",
+      "-O0"
+    ],
+    "exitcodes": [
+      0,
+      0
+    ],
+    "full_package_suite_run": false,
+    "julia_version": "1.13.1",
+    "package_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+    "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+    "regression_assertions_passed": 2130,
+    "regression_child_pid": 47434,
+    "regression_seconds": 62.436825,
+    "resume_assertions_passed": 185,
+    "resume_child_pid": 67578,
+    "resume_test_seconds": 23.831998583,
+    "session": "df741517",
+    "statistical_ensemble_run": false,
+    "termsignals": [
+      0,
+      0
+    ],
+    "timed_out": [
+      false,
+      false
+    ],
+    "timing_excludes": "Julia startup and dependency loading",
+    "unique_assertions_total": 2315
+  },
+  "preservation": {
+    "all_old_fixtures_and_evidence_unchanged": true,
+    "allowed_existing_edits": [
+      "src/development/kernels.jl",
+      "dev/short_profile_replay.jl",
+      "test/test-short-profile-replay.jl",
+      "dev/run_deterministic_replay_tests.jl",
+      "ROADMAP.md",
+      "reference/legacy/cpp/SHORT_PROFILE_REPLAY.md"
+    ],
+    "frozen_existing_files_unchanged": 696,
+    "intentional_documentation_update": {
+      "before_sha256": "c779438fcc468f915b2e9eace26d76e885e42d1825d6abce912dec5766bd19b1",
+      "path": "reference/legacy/cpp/SHORT_PROFILE_REPLAY.md",
+      "reason": "Mark original first-divergence protocol historical after the production endpoint correction."
+    }
+  },
+  "production_correction": "Historical negative-count p=1 residence consumes one threshold after validation; public standard samplers unchanged.",
+  "reports": {
+    "merisier": {
+      "consumed_uniform_count": 4,
+      "first_mismatch": {
+        "expected": 0.01,
+        "observed": 0.0125,
+        "path": "branches_at_event[5][1].birth_time"
+      },
+      "last_processed_event_time": 0.0125,
+      "matched_event_prefix": 4,
+      "matched_residence_prefix": 4,
+      "processed_event_count": 5,
+      "provided_uniform_count": 27,
+      "status": "first_divergence",
+      "stop_kind": "branch_divergence"
+    },
+    "rauh": {
+      "consumed_uniform_count": 4,
+      "first_mismatch": {
+        "expected": 0.2,
+        "observed": 0.24000000000000002,
+        "path": "branches_at_event[6][1].birth_time"
+      },
+      "last_processed_event_time": 0.24000000000000002,
+      "matched_event_prefix": 5,
+      "matched_residence_prefix": 4,
+      "processed_event_count": 6,
+      "provided_uniform_count": 64,
+      "status": "first_divergence",
+      "stop_kind": "branch_divergence"
+    }
+  },
+  "requested_stage": 1,
+  "requested_stage_completed": false,
+  "schema_version": 1,
+  "validation_status": "passed"
+}

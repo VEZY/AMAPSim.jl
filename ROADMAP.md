@@ -292,6 +292,26 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   chargement. Six tests hors ligne passent sur les deux profils. Aucun stade
   de croissance court n'est encore validé : traiter le contrat de consommation
   de ce cas déterministe avant de reprendre les comparaisons événementielles.
+  **Correction de consommation et reprise :** les résidences historiques
+  `n<0,p=1` consomment maintenant leur uniforme, pour le primaire comme pour
+  les axes latéraux, via un helper privé de production. Les samplers standard
+  publics gardent leurs raccourcis déterministes. Les résultats ci-dessus
+  décrivent l'état antérieur ; leurs captures et preuves restent inchangées.
+  La reprise au stade 1 utilise le moteur ordinaire, les mêmes uniformes et
+  une comparaison après chaque événement, avant le candidat suivant.
+  **Premier nouvel écart :** naissance du premier axe latéral à **0,20 C++
+  contre 0,24 Julia** pour Rauh (événement 6), et **0,0100 contre 0,0125** pour
+  Merisier (événement 5), en coordonnée de développement native. Cinq événements
+  Rauh et quatre Merisier concordent intégralement avant cet écart ; quatre
+  résidences et quatre tirages concordent pour chaque profil. L'événement
+  suivant n'est pas exécuté. Le stade 1 n'est pas validé globalement.
+  Les [preuves de reprise](dev/evidence/par3-negative-endpoint-replay-2026-10-20/README.md)
+  enregistrent les préfixes, limites et champs comparés. Validation Kaimon :
+  **2 130 assertions de régression + 185 nouvelles**, en deux passes de
+  **62,4 s + 23,8 s** hors démarrage/chargement ; **19 tests hors ligne C++**
+  passent. Aucun ensemble ni nouvelle suite complète. **Prochaine étape :**
+  réconcilier la date de naissance et la première programmation des axes
+  latéraux avec le C++ avant de prolonger ces mêmes comparaisons.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,

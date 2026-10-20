@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "0fbbf0fcccb1cc25dad7166f99fdb0e0f8fdbefce95c0de23f5254d974fcad50",
+  "build_manifest_sha256": "53308936a7332796d254ce1fb36bfcb0fa46c1480366b699bc1a38c445763329",
+  "compiler": "g++ (GCC) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "consumed": 2,
+  "geometry": false,
+  "geometry_simplification": 0,
+  "harness_exitcode": 0,
+  "helper_producer_sha256": "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8",
+  "historical_header_sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55",
+  "historical_producer_sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b",
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "instrumented_source_tree_sha256": "6cb0f478c0752b05273deb649755349db7cbed8ae0b78c77626fb03b230b963d",
+  "limitations": [
+    "Two injected uniforms test conditional architecture and one positive binomial only",
+    "No archived-binary identity or distribution validation",
+    "No full semantic draw tape or geometry"
+  ],
+  "oracle": "native_cpp_binomial_replay_source",
+  "parameter_sha256": "5b8bb5104428cf9cd49cd0115961283d11c1c3432abfc318ecb7f20d93435120",
+  "platform": "linux/arm64",
+  "process_exitcode": 1,
+  "producer_sha256": "5653331934579caaef22a385e82702d34a51406839138cf154948eab429c4e29",
+  "producer_version": 1,
+  "provided": 2,
+  "raw_sha256": "087dee005d8cd7b7396a160a46f5eb6e62617a9de65dc8ee8adeda611177ce18",
+  "record_count": 14,
+  "replay_header_sha256": "d9ea3b19f95fe25e5b28fd61460212f57661330fda0fe30f7622511326c71258",
+  "schema_version": 1,
+  "seed": 1,
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "stage": 1.0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "7a1dc8ae5205f232333537ca2ca454f11985440a60dec4202da3959cefc0ba4f",
+  "termsignal": 0,
+  "topology_simplification": 0,
+  "uniform_tape_sha256": "cf3fbf632de2587259201b26161e69ba0bb739d49d5a5dafb86b1c87bb40caa0",
+  "uniform_values": [
+    0.25,
+    0.75
+  ]
+}

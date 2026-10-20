@@ -1,0 +1,123 @@
+schema_version = 1
+stage = 1
+seed = 1
+event_count = 2
+branch_count = 2
+
+[provenance]
+expected_data_origin = "native_cpp_binomial_replay_source"
+raw_sha256 = "2b4fc2868684e678a5cdcd8bf031d015b7cafb8b0b33f799892ab3a950536498"
+capture_manifest_sha256 = "5c465d6068e0002cf5032c2eaa5c7ec2b934123d5572d7e14dd5f626a8eec859"
+input_sha256 = "5b8bb5104428cf9cd49cd0115961283d11c1c3432abfc318ecb7f20d93435120"
+uniform_tape_sha256 = "bbfea11e22efefb8e29b8ef3ba19cc7cd555c383f99bbf281b321e61ede11645"
+observation_contract = "post_growth_before_pruning_overload"
+
+[uniform]
+provided = 2
+consumed = 2
+binomial_count = 1
+trial_count = 2
+
+[binomial]
+n = 2
+rounded_n = 2
+p = 0.5
+d = 0
+trial_count = 2
+success_count = 2
+result = 2
+
+[[trials]]
+trial_index = 1
+value = 0.25
+uniform_float = 0.25
+p = 0.5
+result = 1
+
+[[trials]]
+trial_index = 2
+value = 0.25
+uniform_float = 0.25
+p = 0.5
+result = 1
+
+[[events]]
+event_index = 1
+time = 0.5
+axis_id = 1
+parent_axis_id = 0
+death_after_growth = 0
+end_unit_after_growth = 0
+realized_before = 0
+realized_after = 1
+growth_unit_index_zero_based = 0
+cycle_index_zero_based = 0
+growth_unit_test_index_zero_based = 0
+axis_test_count = 1
+intrinsic_cycle_ended = 0
+main_test_created = 1
+main_growth_unit_test_index_zero_based = 0
+completed_growth_unit_test_count = 1
+next_time = 1
+survived = true
+bud_died = false
+realized = true
+
+[[events]]
+event_index = 2
+time = 1
+axis_id = 1
+parent_axis_id = 0
+death_after_growth = 0
+end_unit_after_growth = 7
+realized_before = 1
+realized_after = 2
+growth_unit_index_zero_based = 0
+cycle_index_zero_based = 0
+growth_unit_test_index_zero_based = 1
+axis_test_count = 2
+intrinsic_cycle_ended = 1
+main_test_created = 1
+main_growth_unit_test_index_zero_based = 1
+completed_growth_unit_test_count = 2
+next_time = 1
+survived = true
+bud_died = false
+realized = true
+
+[[branches]]
+time = 0.5
+birth_time = 0.5
+axis_id = 2
+parent_axis_id = 1
+mechanism_source_code = 1
+lateral_production_index_zero_based = 0
+whorl_slot_one_based = 1
+whorl_size = 1
+next_event_time = 2.5
+bearer_axis_test_count = 1
+bearer_axis_test_index_zero_based = 0
+nature = 0
+physiological_age_initial = 2
+
+[[branches]]
+time = 1
+birth_time = 1
+axis_id = 3
+parent_axis_id = 1
+mechanism_source_code = 1
+lateral_production_index_zero_based = 0
+whorl_slot_one_based = 1
+whorl_size = 1
+next_event_time = 3
+bearer_axis_test_count = 2
+bearer_axis_test_index_zero_based = 1
+nature = 0
+physiological_age_initial = 2
+
+[final]
+axis_count = 3
+geometry_count = 0
+realized_count = 2
+test_count = 2
+growth_unit_count = 1

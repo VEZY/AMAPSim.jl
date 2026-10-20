@@ -2,13 +2,15 @@
 module AMAPSimReplayTests
 
 using AMAPSim
+import Distributions
 using Test
 using TestItemRunner
 
 """Run byte-identical test copies without scanning unrelated source/docs files."""
 function run_tests(; verbose=true)
     root = pkgdir(AMAPSim)
-    files = ("test-deterministic-replay.jl", "test-distribution-preparation.jl")
+    files = ("test-deterministic-replay.jl", "test-binomial-replay.jl",
+             "test-distribution-preparation.jl")
     return mktempdir() do directory
         # TestItemRunner uses the project name for its testset. The active test
         # environment and loaded AMAPSim package remain the real project.
@@ -30,6 +32,8 @@ end # module
 if abspath(PROGRAM_FILE) == @__FILE__
     println("Julia=", VERSION, " source=", pathof(AMAPSimReplayTests.AMAPSim),
             " project=", Base.active_project())
+    println("Distributions=", Base.pkgversion(AMAPSimReplayTests.Distributions),
+            " TestItemRunner=", Base.pkgversion(AMAPSimReplayTests.TestItemRunner))
     flush(stdout)
     result = AMAPSimReplayTests.run_tests()
     println("FOCUSED_SECONDS=", result.seconds)

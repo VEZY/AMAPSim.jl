@@ -1,0 +1,72 @@
+schema_version = 1
+stage = 1
+seed = 1
+event_count = 1
+branch_count = 0
+branches = []
+
+[provenance]
+expected_data_origin = "native_cpp_binomial_replay_source"
+raw_sha256 = "91edf764c7b2f343312866a229f4ca401e4993a32beebed676478963a07a94e7"
+capture_manifest_sha256 = "55285bee79b36fd5ceef643b885221d7cf8183cd80312155391ffc7ca47eaadf"
+input_sha256 = "5b8bb5104428cf9cd49cd0115961283d11c1c3432abfc318ecb7f20d93435120"
+uniform_tape_sha256 = "9155b34fa22a72037f58240c295fa321927ae49c182ef215983d81e48a14fdbc"
+observation_contract = "post_growth_before_pruning_overload"
+
+[uniform]
+provided = 2
+consumed = 2
+binomial_count = 1
+trial_count = 2
+
+[binomial]
+n = 2
+rounded_n = 2
+p = 0.5
+d = 0
+trial_count = 2
+success_count = 0
+result = 0
+
+[[trials]]
+trial_index = 1
+value = 0.75
+uniform_float = 0.75
+p = 0.5
+result = 0
+
+[[trials]]
+trial_index = 2
+value = 0.75
+uniform_float = 0.75
+p = 0.5
+result = 0
+
+[[events]]
+event_index = 1
+time = 0.5
+axis_id = 1
+parent_axis_id = 0
+death_after_growth = 0
+end_unit_after_growth = 7
+realized_before = 0
+realized_after = 0
+growth_unit_index_zero_based = 0
+cycle_index_zero_based = 0
+growth_unit_test_index_zero_based = 1
+axis_test_count = 2
+intrinsic_cycle_ended = 1
+main_test_created = 1
+main_growth_unit_test_index_zero_based = 0
+completed_growth_unit_test_count = 2
+next_time = 1
+survived = true
+bud_died = false
+realized = false
+
+[final]
+axis_count = 1
+geometry_count = 0
+realized_count = 0
+test_count = 2
+growth_unit_count = 1

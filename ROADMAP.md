@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour : **19 octobre 2026**. Ce document est l'unique feuille de route
+Mise à jour : **20 octobre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -233,6 +233,22 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   distinctes ; un rejeu instrumenté du premier ne valide pas le second.
   Le prototype ne construit ni géométrie ni exports volumineux ; son entrée
   de tests ciblée évite de parcourir tous les sources et exemples du dépôt.
+  **Extension binomiale sur une petite ramification :** la préformation réelle
+  `binodec(2, 0,5, 0)` du C++ reçoit deux uniformes partagés avec Julia.
+  Les trois séquences `(0,75 ; 0,75)`, `(0,25 ; 0,75)` et `(0,25 ; 0,25)`
+  donnent respectivement zéro, un et deux entre-nœuds porteurs, chacun portant
+  une branche immédiate déterministe. Ce cas teste la transformation binomiale
+  historique (deux essais Bernoulli en précision `float`) et sa propagation
+  dans l'architecture, sans modifier le moteur ni le tirage Julia par défaut.
+  Les nouvelles captures et les [preuves du lot](dev/evidence/par3-binomial-replay-2026-10-20/README.md)
+  sont distinctes du prototype Bernoulli et des références historiques figées.
+  Validation Kaimon : **757 assertions ciblées**, dont **424 binomiales**, en
+  **22,2 secondes** hors démarrage/chargement (3,5 secondes pour le testset
+  binomial). Tirages, comptes, événements, attaches, dates de naissance et âges
+  initiaux concordent ; les 333 régressions du lot précédent passent encore.
+  Six tests hors ligne du producteur et onze contrôles du header passent.
+  Aucun nouvel ensemble ni passage de suite complète ; les 214 fichiers
+  précédemment figés restent inchangés.
   Les coûts historiques Julia incluent parsing, construction et croissance
   sous `--compile=yes -O0`, sans mesure d'un débit stabilisé ; les exports sont
   hors de ce timer. Mesurer le coût d'une exécution Julia optimisée avant

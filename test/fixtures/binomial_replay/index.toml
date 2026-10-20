@@ -1,0 +1,65 @@
+schema_version = 1
+kind = "binomial_replay_reference"
+expected_data_origin = "native_cpp_binomial_replay_source"
+input = { path = "input.fpa", sha256 = "5b8bb5104428cf9cd49cd0115961283d11c1c3432abfc318ecb7f20d93435120" }
+observation_contract = "post_growth_before_pruning_overload"
+geometry = false
+case_count = 3
+
+[provenance]
+source_tree_sha256 = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+instrumented_source_tree_sha256 = "6cb0f478c0752b05273deb649755349db7cbed8ae0b78c77626fb03b230b963d"
+binary_sha256 = "0fbbf0fcccb1cc25dad7166f99fdb0e0f8fdbefce95c0de23f5254d974fcad50"
+image_sha256 = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+platform = "linux/arm64"
+build_manifest_sha256 = "53308936a7332796d254ce1fb36bfcb0fa46c1480366b699bc1a38c445763329"
+compiler = "g++ (GCC) 15.2.0"
+producer_version = 1
+external_evidence = "archive/validation/binomial-replay-2026-10-20"
+
+[provenance.producer]
+path = "reference/legacy/cpp/capture_binomial_replay.py"
+sha256 = "5653331934579caaef22a385e82702d34a51406839138cf154948eab429c4e29"
+
+[provenance.replay_header]
+path = "reference/legacy/cpp/binomial_replay.hpp"
+sha256 = "d9ea3b19f95fe25e5b28fd61460212f57661330fda0fe30f7622511326c71258"
+
+[provenance.helper_producer]
+path = "reference/legacy/cpp/capture_replay.py"
+sha256 = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+[provenance.historical_producer]
+path = "reference/legacy/cpp/capture_mechanisms.py"
+sha256 = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[provenance.historical_header]
+path = "reference/legacy/cpp/oracle_trace.hpp"
+sha256 = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+[[cases]]
+id = "success0"
+stage = 1
+seed = 1
+tape = { path = "success0/uniforms.txt", sha256 = "9155b34fa22a72037f58240c295fa321927ae49c182ef215983d81e48a14fdbc" }
+raw = { path = "success0/raw.jsonl", sha256 = "91edf764c7b2f343312866a229f4ca401e4993a32beebed676478963a07a94e7" }
+capture_manifest = { path = "success0/capture-manifest.json", sha256 = "55285bee79b36fd5ceef643b885221d7cf8183cd80312155391ffc7ca47eaadf" }
+expected = { path = "success0/expected.toml", sha256 = "7056187a41b338f7b48babbded6745c829e33ed7e0b4f23380a61c99274afee2" }
+
+[[cases]]
+id = "success1"
+stage = 1
+seed = 1
+tape = { path = "success1/uniforms.txt", sha256 = "cf3fbf632de2587259201b26161e69ba0bb739d49d5a5dafb86b1c87bb40caa0" }
+raw = { path = "success1/raw.jsonl", sha256 = "087dee005d8cd7b7396a160a46f5eb6e62617a9de65dc8ee8adeda611177ce18" }
+capture_manifest = { path = "success1/capture-manifest.json", sha256 = "29a99f1f939d636a0a34f6c76006ed57357350021cc261d8e0c8678d05a03267" }
+expected = { path = "success1/expected.toml", sha256 = "35d965328b57699fb60285e821fdb8c854f2d87b3b5f8a0a51b47e45f0c84c69" }
+
+[[cases]]
+id = "success2"
+stage = 1
+seed = 1
+tape = { path = "success2/uniforms.txt", sha256 = "bbfea11e22efefb8e29b8ef3ba19cc7cd555c383f99bbf281b321e61ede11645" }
+raw = { path = "success2/raw.jsonl", sha256 = "2b4fc2868684e678a5cdcd8bf031d015b7cafb8b0b33f799892ab3a950536498" }
+capture_manifest = { path = "success2/capture-manifest.json", sha256 = "5c465d6068e0002cf5032c2eaa5c7ec2b934123d5572d7e14dd5f626a8eec859" }
+expected = { path = "success2/expected.toml", sha256 = "a7f0dc163fd2f8761e8637b2dc973732d6c60518de48b5c7f01d626d4d950af5" }

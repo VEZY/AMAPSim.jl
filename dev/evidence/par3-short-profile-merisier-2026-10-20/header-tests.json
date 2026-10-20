@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "case": "record",
+      "exitcode": 87,
+      "expected_exitcode": 87
+    },
+    {
+      "case": "replay",
+      "exitcode": 87,
+      "expected_exitcode": 87
+    },
+    {
+      "case": "wrong_actor",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "wrong_event",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "wrong_role",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "wrong_law",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "wrong_assignment",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "extra_draw",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "unscoped",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "leftover_value",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "extra_row",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "empty_tape",
+      "exitcode": 86,
+      "expected_exitcode": 86
+    },
+    {
+      "case": "disabled",
+      "exitcode": 0,
+      "expected_exitcode": 0
+    }
+  ],
+  "compile_command": [
+    "c++",
+    "-std=c++11",
+    "-I/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cpp",
+    "/var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/amapsim-short-header-b9n1_s_m/probe.cpp",
+    "-o",
+    "/var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/amapsim-short-header-b9n1_s_m/probe"
+  ],
+  "header_sha256": "7f6f3f20939c594e77ed3d7189d9d4bf7fd8bb9be9ed23b45f1c8159d03edd7f",
+  "model_simulations": 0,
+  "own_header_probe_cases": 13,
+  "probe_source_sha256": "242f611461299d84e5d5ad346b0d94b2ebbe52db31067ea48962b25d2ffda95e",
+  "schema_version": 1,
+  "status": "passed"
+}

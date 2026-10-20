@@ -58,20 +58,20 @@
     end
 end
 
-@testitem "Authentic Rauh replay stops at the independently captured initialization mismatch" setup=[ShortProfileReplayFixtures] begin
+@testitem "Authentic Rauh and Merisier replays stop at the independently captured initialization mismatch" setup=[ShortProfileReplayFixtures] begin
     using TOML
     using .ShortProfileReplayFixtures: Replay, digest, artifact
 
     fixture_root = joinpath(pkgdir(AMAPSim), "test", "fixtures", "short_profile_replay")
     index_path = joinpath(fixture_root, "index.toml")
-    @test digest(index_path) == "9967608dc57922cd00fba41c4b91b34b8cf2ea66a26d7b6d23889f7dbc8ddf83"
+    @test digest(index_path) == "14bb81c16878bd52a88ea204730c4588a54280c34087a1b7791a4645fe9b41e3"
     index = TOML.parsefile(index_path)
     @test index["schema_version"] === 1
     @test index["kind"] == "short_profile_initialization_reference"
     @test index["expected_data_origin"] == "native_cpp_initialization_prefix_source"
     @test index["status"] == "observed_first_call_only"
-    @test index["case_count"] == length(index["cases"]) == 1
-    @test [row["id"] for row in index["cases"]] == ["rauh_initialization"]
+    @test index["case_count"] == length(index["cases"]) == 2
+    @test [row["id"] for row in index["cases"]] == ["rauh_initialization", "merisier_initialization"]
     @test index["profile_completed"] === false
     @test index["stage_reached"] == index["event_count"] == 0
     provenance = index["provenance"]
@@ -85,13 +85,19 @@ end
         artifact(pkgdir(AMAPSim), provenance[role])
     end
 
+    profiles = Dict(
+        "rauh_initialization" => (profile="rauh", input_sha256="d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"),
+        "merisier_initialization" => (profile="merisier", input_sha256="cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"),
+    )
+    case_paths = Dict{String,Any}()
     for scenario in index["cases"]
         @testset "$(scenario["id"])" begin
             names = ("input", "tape", "raw", "capture_manifest", "expected",
                      "record_raw", "record_capture_manifest", "record_values")
             paths = Dict(name => artifact(fixture_root, scenario[name]) for name in names)
-            @test scenario["profile"] == "rauh"
-            @test scenario["input"]["sha256"] == "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+            case_paths[scenario["id"]] = paths
+            @test scenario["profile"] == profiles[scenario["id"]].profile
+            @test scenario["input"]["sha256"] == profiles[scenario["id"]].input_sha256
             @test scenario["requested_stage"] == scenario["seed"] == 1
             @test scenario["stage_reached"] == scenario["event_count"] == 0
             @test scenario["profile_completed"] === false
@@ -167,6 +173,15 @@ end
                 @test_throws ArgumentError Replay.audit_initialization(paths["input"], row, expected)
             end
         end
+    end
+    # Both profiles share this first law and uniform, so only the exact input
+    # provenance prevents one profile's receipt being reused for the other.
+    for (input_case, reference_case) in (("rauh_initialization", "merisier_initialization"),
+                                        ("merisier_initialization", "rauh_initialization"))
+        input = case_paths[input_case]["input"]
+        reference = case_paths[reference_case]
+        expected = TOML.parsefile(reference["expected"])
+        @test_throws ArgumentError Replay.audit_initialization(input, reference["tape"], expected)
     end
 end
 

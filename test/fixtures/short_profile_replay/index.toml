@@ -2,7 +2,7 @@ schema_version = 1
 kind = "short_profile_initialization_reference"
 expected_data_origin = "native_cpp_initialization_prefix_source"
 status = "observed_first_call_only"
-case_count = 1
+case_count = 2
 profile_completed = false
 stage_reached = 0
 event_count = 0
@@ -54,3 +54,20 @@ expected = { path = "rauh_initialization/expected.toml", sha256 = "fd27b2293a541
 record_raw = { path = "rauh_initialization/record.jsonl", sha256 = "4622de664034299ab278fd794ed00577dd26afff383be665f313645bc53d5573" }
 record_capture_manifest = { path = "rauh_initialization/record-capture-manifest.json", sha256 = "3e123dd47f127918ae8e5aa0abe24e79aba6b6ffec01f730c5d981d6ea6af4ed" }
 record_values = { path = "rauh_initialization/values.txt", sha256 = "7747240b40ef7064f499d4ddd256767cba251ce7c2cc4b26faf542d9a2c5c104" }
+
+[[cases]]
+id = "merisier_initialization"
+profile = "merisier"
+requested_stage = 1
+seed = 1
+stage_reached = 0
+event_count = 0
+profile_completed = false
+input = { path = "merisier_initialization/input.fpa", sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a" }
+tape = { path = "merisier_initialization/uniforms.txt", sha256 = "9661590856e8355eae0a16feaa13ba68f0978beb06f1c80da45e71355cd2fb62" }
+raw = { path = "merisier_initialization/raw.jsonl", sha256 = "4622de664034299ab278fd794ed00577dd26afff383be665f313645bc53d5573" }
+capture_manifest = { path = "merisier_initialization/capture-manifest.json", sha256 = "61743b3b5e3c3d52aedb5a4b2f35f086b5f6b0d545fbe73506081751aef41acf" }
+expected = { path = "merisier_initialization/expected.toml", sha256 = "f756ea97d60839c26a6a18f0b5233cd0fc2d0d7b66e29e31892076283cc594cf" }
+record_raw = { path = "merisier_initialization/record.jsonl", sha256 = "4622de664034299ab278fd794ed00577dd26afff383be665f313645bc53d5573" }
+record_capture_manifest = { path = "merisier_initialization/record-capture-manifest.json", sha256 = "57261208353eb04025f206d1d731574617e07e3492ffc2ab8459b4a8039f3e4c" }
+record_values = { path = "merisier_initialization/values.txt", sha256 = "7747240b40ef7064f499d4ddd256767cba251ce7c2cc4b26faf542d9a2c5c104" }

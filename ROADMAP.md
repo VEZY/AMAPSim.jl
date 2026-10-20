@@ -281,8 +281,17 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Validation Kaimon : **1 796 assertions ciblées**, dont **195 nouvelles**,
   en **34,5 secondes** hors démarrage/chargement. Six tests du producteur et
   treize contrôles du header passent ; les 662 fichiers existants figés sont
-  préservés. Vérifier ensuite Merisier indépendamment, puis traiter cet écart
-  avant de reprendre la comparaison de croissance sur des stades courts.
+  préservés.
+  **Confirmation Merisier :** après publication du lot Rauh, le fichier
+  Merisier authentique donne le même premier écart : résultat brut 0 des
+  deux côtés, un uniforme C++ contre zéro Julia, avant tout événement.
+  Les [preuves Merisier](dev/evidence/par3-short-profile-merisier-2026-10-20/README.md)
+  conservent les captures propres à chaque entrée ; les références et preuves
+  Rauh restent inchangées. La passe Kaimon finale valide **1 863 assertions**,
+  dont **262** sur les profils courts, en **35,5 secondes** hors démarrage et
+  chargement. Six tests hors ligne passent sur les deux profils. Aucun stade
+  de croissance court n'est encore validé : traiter le contrat de consommation
+  de ce cas déterministe avant de reprendre les comparaisons événementielles.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,

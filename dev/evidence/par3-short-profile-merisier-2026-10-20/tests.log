@@ -1,0 +1,55 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+Distributions=0.25.132 TestItemRunner=1.3.2
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Test Summary:                                                                                      | Pass  Total   Time
+AMAPSim                                                                                            | 1863   1863  31.0s
+  test-binomial-replay.jl                                                                          |  424    424   3.5s
+    Positive binomial replay consumes each declared legacy Bernoulli trial                         |   59     59   0.1s
+    Binomial replay rejects unexpected laws incomplete tapes and hidden draws                      |   75     75   0.0s
+    Binomial replay copies isolate tape cursor trial and aggregate logs                            |   29     29   0.0s
+    Shared binomial tapes reproduce independent C++ preformation branches and their bearers        |  255    255   1.9s
+      success0                                                                                     |   54     54   0.9s
+      success1                                                                                     |   73     73   0.4s
+      success2                                                                                     |  103    103   0.5s
+    Actual preformation microplant rejects missing and surplus binomial tape entries               |    6      6   1.5s
+  test-deterministic-replay.jl                                                                     |  244    244   7.9s
+    Uniform replay accepts only its declared law and consumes no hidden random source              |   51     51   0.0s
+    Replay RNG copies isolate transactional cursors logs and tape storage                          |   25     25   0.0s
+    Bernoulli tapes drive the actual one-dispatch survival microplant                              |   28     28   0.8s
+    Actual microplant replay rejects short and surplus tapes and preserves deterministic endpoints |   17     17   2.6s
+    RNG factory is called before initialization and receives normalized per-plant seeds            |   12     12   2.0s
+    Omitted RNG factory preserves ordinary generation events structure and random state            |   11     11   1.6s
+    The same retained uniform tapes reproduce independent C++ microplant observations              |  100    100   0.9s
+      u025                                                                                         |   38     38   0.4s
+      u075                                                                                         |   38     38   0.4s
+  test-distribution-preparation.jl                                                                 |   89     89  10.8s
+    Retired distribution proposal contract emits only a synthetic blocked plan                     |   26     26   1.6s
+    Distribution preparation is portable without the ignored historical manifest                   |   13     13   2.7s
+    Historical distribution evidence stays pinned to its original sources                          |    5      5   0.4s
+    Distribution preparation rejects contamination and implicit execution                          |   18     18   0.8s
+    Distribution preparation rejects changed identity and observation contracts                    |   19     19   5.4s
+    Distribution sample budget records uncertainty rather than claiming power                      |    8      8   0.0s
+  test-mixed-replay.jl                                                                             |  844    844   3.8s
+    Mixed replay observes call context and preserves the declared law order                        |   98     98   0.1s
+    Mixed replay rejects context drift wrong laws and incomplete consumption                       |   89     89   0.1s
+    Mixed replay copies use the candidate RNG and isolate context checked logs                     |   15     15   0.0s
+    Mixed replay reads the thirteen exact numeric tape columns                                     |    5      5   0.0s
+    Mixed tapes reproduce C++ draws events and two active child dispatches                         |  628    628   1.9s
+      all_survive                                                                                  |  203    203   0.7s
+      parent_child_die                                                                             |  203    203   0.5s
+      cycle_tail_child_dies                                                                        |  197    197   0.5s
+    Actual mixed replay cannot obtain its context from the expected tape                           |    9      9   1.7s
+  test-short-profile-replay.jl                                                                     |  262    262   5.1s
+    Authentic Rauh and Merisier replays stop at the independently captured initialization mismatch |  148    148   4.9s
+      rauh_initialization                                                                          |   65     65   1.6s
+      merisier_initialization                                                                      |   65     65   3.3s
+    Short profile replay reads the exact pre-event shared uniform                                  |   23     23   0.0s
+    Short profile replay preserves the original endpoint shortcut and stops first                  |   21     21   0.0s
+    Short profile replay rejects unsupported requests and invalid reference data                   |   70     70   0.1s
+FOCUSED_SECONDS=35.477247625
+COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 1863, 0, 0, 0, "31.0s")
+Issue in function #_objects_from_mtg##2 for node #2.
+PROFILE_STOP=rng_consumption_divergence expected=1 observed=0 event_count=0

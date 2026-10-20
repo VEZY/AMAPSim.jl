@@ -1,0 +1,39 @@
+schema_version = 1
+stage = 1
+seed = 1
+
+[provenance]
+expected_data_origin = "native_cpp_uniform_replay_source"
+raw_sha256 = "b26585d889e92ec23a5bc2b1fe870ce32d280e7d22708e964039e27ecb95916c"
+capture_manifest_sha256 = "a5703a41fb26e5fca23500a98968960efb4b21b8da5840f7ad5c1428174abba8"
+input_sha256 = "96148b3dce45bda31c44f0ab842b6c77f9f1e428866855e8e455a2f7c97e8118"
+uniform_tape_sha256 = "7747240b40ef7064f499d4ddd256767cba251ce7c2cc4b26faf542d9a2c5c104"
+observation_contract = "post_growth_before_pruning_overload"
+
+[uniform]
+provided = 1
+consumed = 1
+bernoulli_count = 1
+p = 0.5
+value = 0.25
+uniform_float = 0.25
+result = 1
+
+[event]
+event_index = 1
+time = 1
+death_after_growth = 0
+realized_before = 0
+realized_after = 1
+end_unit_after_growth = 6
+next_time = 2
+bud_died = false
+survived = true
+realized = true
+
+[final]
+axis_count = 1
+geometry_count = 0
+realized_count = 1
+test_count = 1
+growth_unit_count = 1

@@ -212,19 +212,27 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   comparer les mécanismes avec des tirages contrôlés. Une graine fixe permet
   de reproduire chaque moteur ; elle ne suffit pas à aligner leurs tirages.
   L'audit confirme `Xoshiro` et Distributions.jl côté Julia, avec des algorithmes
-  de lois différents de ceux du C++. Les traces PAR-2 ne contiennent pas encore
-  les tirages. L'injection doit intervenir avant l'initialisation du bourgeon,
-  et la politique d'échantillonnage doit être propagée par le runtime.
-  Commencer par un seul petit cas probabiliste et une seule graine, puis un
-  journal compact des tirages avec mécanisme, paramètres et position de
-  consommation. Le rejeu doit refuser un appel inattendu ou une fin de flux,
-  et signaler la première divergence sans continuer ni remplacer des valeurs.
+  de lois différents de ceux du C++. **Prototype implémenté :** une microplante,
+  une Bernoulli de survie à 0,5 et deux fichiers partagés contenant respectivement
+  0,25 et 0,75. Deux captures C++ indépendantes concordent avec le rejeu Julia :
+  survie puis mort du bourgeon, un événement à t=1 et un entre-nœud réalisé dans
+  les deux cas (la mortalité suit la croissance). Chacun consomme exactement
+  un tirage ; les valeurs manquantes, restantes ou attribuées à une autre loi
+  sont refusées. `rng_factory` intervient désormais avant l'initialisation du
+  bourgeon, sans changer le comportement par défaut. Les [preuves du prototype](dev/evidence/par3-replay-2026-10-20/README.md)
+  et ses petites références C++ sont conservées ; les tests courants ne
+  démarrent ni Docker ni compilation C++. Validation Kaimon : 244 assertions
+  de rejeu et 89 régressions du contrat retiré, soit 333 assertions ciblées
+  en 18,1 secondes hors démarrage/chargement ; pas de nouvelle suite complète.
+  Poursuivre ensuite sur un autre mécanisme isolé, avec un contexte de tirage
+  explicite et arrêt à la première divergence. La politique générale de
+  compatibilité des lois n'est pas encore implémentée par ce prototype.
   Vérifier séparément les transformations des lois et les règles d'architecture :
   forcer un résultat tiré ne prouve pas que la loi qui le produit est correcte.
   L'oracle C++ recompilé et le binaire historique restent deux références
   distinctes ; un rejeu instrumenté du premier ne valide pas le second.
-  Prévoir un prototype borné à quelques minutes, sans géométrie ni exports
-  volumineux ; ce plafond est une limite d'expérience, pas une durée mesurée.
+  Le prototype ne construit ni géométrie ni exports volumineux ; son entrée
+  de tests ciblée évite de parcourir tous les sources et exemples du dépôt.
   Les coûts historiques Julia incluent parsing, construction et croissance
   sous `--compile=yes -O0`, sans mesure d'un débit stabilisé ; les exports sont
   hors de ce timer. Mesurer le coût d'une exécution Julia optimisée avant

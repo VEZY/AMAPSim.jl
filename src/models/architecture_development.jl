@@ -5588,6 +5588,7 @@ function _initial_model_status(
     seed_specification,
     axis_category_specification=nothing,
     category_initiation_specification=nothing,
+    rng_factory=nothing,
 ) where {T<:Real}
     _reject_mtg_runtime_status(node, "AMAPSim model status initialization")
     data = Dict{Symbol,Any}()
@@ -5633,7 +5634,10 @@ function _initial_model_status(
         if !isnothing(parameter_specification)
             parameters = _parameters_for_plant(parameter_specification, node)
             random_seed = _seed_for_plant(seed_specification, node)
-            rng = Xoshiro(random_seed)
+            rng = isnothing(rng_factory) ? Xoshiro(random_seed) : rng_factory(random_seed)
+            rng isa AbstractRNG || throw(ArgumentError(
+                "rng_factory must return an AbstractRNG for each plant seed",
+            ))
             buds = filter(
                 candidate -> symbol(candidate) == AMAPSIM_MTG_SYMBOLS.bud,
                 traverse(node, identity),
@@ -5793,6 +5797,7 @@ end
 
 """
     build_model(source; development_increment, parameters=nothing, seed=0,
+                rng_factory=nothing,
                 axis_categories=nothing, category_initiation=nothing,
                 time_type=Float64,
                 applications=(), environment=nothing,
@@ -5814,6 +5819,11 @@ needed to resume development and is rejected before statuses are attached.
 Use one `AMAPSimParameters` value, a function, or a dictionary keyed by plant
 index. A scalar `seed` derives independent per-plant streams by adding
 `plant_index - 1`; functions and dictionaries supply explicit per-plant seeds.
+An optional `rng_factory(seed)` supplies an `AbstractRNG` before the first
+botanical initialization draw. The default is `Xoshiro(seed)`. The factory is
+called once per parameterized plant and must return a separate mutable stream
+for each plant. This supports controlled replay without replacing a stream
+after initialization has already consumed it.
 Omitting `parameters` retains the scheduler-only model used for composition,
 custom event setup, and geometry workflows over an existing botanical MTG.
 
@@ -5839,6 +5849,7 @@ function build_model(
     development_increment,
     parameters=nothing,
     seed=0,
+    rng_factory=nothing,
     axis_categories=nothing,
     category_initiation=nothing,
     time_type::Type{T}=Float64,
@@ -5887,6 +5898,7 @@ function build_model(
         seed,
         axis_categories,
         category_initiation,
+        rng_factory,
     )
     return PlantSimEngine.CompositeModel(
         scene;

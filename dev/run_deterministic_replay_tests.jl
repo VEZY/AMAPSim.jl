@@ -1,0 +1,37 @@
+"""Focused test entry point; invoke in a Julia process controlled by Kaimon."""
+module AMAPSimReplayTests
+
+using AMAPSim
+using Test
+using TestItemRunner
+
+"""Run byte-identical test copies without scanning unrelated source/docs files."""
+function run_tests(; verbose=true)
+    root = pkgdir(AMAPSim)
+    files = ("test-deterministic-replay.jl", "test-distribution-preparation.jl")
+    return mktempdir() do directory
+        # TestItemRunner uses the project name for its testset. The active test
+        # environment and loaded AMAPSim package remain the real project.
+        write(joinpath(directory, "Project.toml"), "name = \"AMAPSim\"\n")
+        for file in files
+            source = joinpath(root, "test", file)
+            destination = joinpath(directory, file)
+            cp(source, destination)
+            read(source) == read(destination) || error("test copy differs: $file")
+        end
+        started = time_ns()
+        tests = TestItemRunner.run_tests(directory; verbose)
+        return (; counts=Test.get_test_counts(tests), seconds=(time_ns()-started)/1e9)
+    end
+end
+
+end # module
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    println("Julia=", VERSION, " source=", pathof(AMAPSimReplayTests.AMAPSim),
+            " project=", Base.active_project())
+    flush(stdout)
+    result = AMAPSimReplayTests.run_tests()
+    println("FOCUSED_SECONDS=", result.seconds)
+    println("COUNTS=", result.counts)
+end

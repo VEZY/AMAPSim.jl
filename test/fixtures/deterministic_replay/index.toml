@@ -1,0 +1,52 @@
+schema_version = 1
+kind = "deterministic_replay_reference"
+expected_data_origin = "native_cpp_uniform_replay_source"
+input = { path = "input.fpa", sha256 = "96148b3dce45bda31c44f0ab842b6c77f9f1e428866855e8e455a2f7c97e8118" }
+observation_contract = "post_growth_before_pruning_overload"
+geometry = false
+case_count = 2
+
+[provenance]
+source_tree_sha256 = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+instrumented_source_tree_sha256 = "09c362e62477c44fd2079da920ef8f9b9c216c31c0ea632098fabe7271bb9fa3"
+build_manifest_sha256 = "832aacdfe7bbb82af12cfb1b23460a7380e92c76445defd600300fd2a435e5d8"
+binary_sha256 = "57e1f55803b11152a63d2f95e262a88ca43df7a8ced311b4eb0a29994e21dba7"
+image_sha256 = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+platform = "linux/arm64"
+compiler = "g++ (GCC) 15.2.0"
+producer_version = 1
+external_evidence = "archive/validation/deterministic-replay-2026-10-20"
+
+[provenance.producer]
+path = "reference/legacy/cpp/capture_replay.py"
+sha256 = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+[provenance.replay_header]
+path = "reference/legacy/cpp/uniform_replay.hpp"
+sha256 = "b1e496b346f880e1cae0a637d86cf77396e557878dec67b9975a5e984c26c068"
+
+[provenance.historical_producer]
+path = "reference/legacy/cpp/capture_mechanisms.py"
+sha256 = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[provenance.historical_header]
+path = "reference/legacy/cpp/oracle_trace.hpp"
+sha256 = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+[[cases]]
+id = "u025"
+stage = 1
+seed = 1
+tape = { path = "u025/uniforms.txt", sha256 = "7747240b40ef7064f499d4ddd256767cba251ce7c2cc4b26faf542d9a2c5c104" }
+raw = { path = "u025/raw.jsonl", sha256 = "b26585d889e92ec23a5bc2b1fe870ce32d280e7d22708e964039e27ecb95916c" }
+capture_manifest = { path = "u025/capture-manifest.json", sha256 = "a5703a41fb26e5fca23500a98968960efb4b21b8da5840f7ad5c1428174abba8" }
+expected = { path = "u025/expected.toml", sha256 = "98e15ddd4b360ea9b8e5d1d3dc877a2d96d38606311ed08e067208672fa5b8d4" }
+
+[[cases]]
+id = "u075"
+stage = 1
+seed = 1
+tape = { path = "u075/uniforms.txt", sha256 = "1b91a96cee07bc9fc45509911d7c3f2404576fee1f35375b6e739e6f43c157a1" }
+raw = { path = "u075/raw.jsonl", sha256 = "cc4af06bf2fe1f4fdf1bfdb5d545ba5958b988da72ceaac2c9869c0a254eceeb" }
+capture_manifest = { path = "u075/capture-manifest.json", sha256 = "7b3f2b3822f080b2057766e6379a27b262c352c78c108fce25546f0229afaf76" }
+expected = { path = "u075/expected.toml", sha256 = "4312a77d427254059a1a53257d76d01b99427df7c91365d84aa028f97ad5537b" }

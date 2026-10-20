@@ -8,7 +8,9 @@
         pkgdir(AMAPSim), "reference", "legacy", "distributions", "proposed-v1", "protocol.toml",
     )
 
-    proposal() = TOML.parsefile(PROTOCOL)
+    proposal() = TOML.parsefile(SYNTHETIC.protocol)
+    validate(value; kwargs...) = Preparation.validate_proposal(value; root=SYNTHETIC.root, kwargs...)
+    write_toml(path, value) = open(io -> TOML.print(io, value; sorted=true), path, "w")
 
     function mutated(change)
         value = proposal()
@@ -20,7 +22,7 @@
         package_root = pkgdir(AMAPSim)
         root = joinpath(directory, "input-mirror")
         mkpath(root)
-        value = proposal()
+        value = TOML.parsefile(PROTOCOL)
         projection = value["projection"]
         receipt = TOML.parsefile(joinpath(package_root, projection["validation_receipt_path"]))
         paths = Set([relpath(PROTOCOL, package_root), value["reference"]["contract_path"],
@@ -35,22 +37,43 @@
             mkpath(dirname(destination))
             cp(joinpath(package_root, path), destination)
         end
-        return (; root, protocol=joinpath(root, relpath(PROTOCOL, package_root)))
+        # Synthetic parser/contract fixture only: no controls have been rerun.
+        # Re-pin copies, never the historical protocol or validation receipt.
+        value["protocol_id"] = "synthetic_test_fixture_not_scientific_evidence"
+        projection["source_commit"] = repeat("0", 40)
+        receipt["synthetic_test_fixture_not_scientific_evidence"] = true
+        for path in keys(receipt["file_sha256"])
+            if startswith(path, "src/")
+                receipt["file_sha256"][path] = Preparation.file_sha256(joinpath(root, path))
+            end
+        end
+        for path in projection["source_paths"]
+            projection["source_file_sha256"][path] = receipt["file_sha256"][path]
+        end
+        receipt_path = joinpath(root, projection["validation_receipt_path"])
+        write_toml(receipt_path, receipt)
+        projection["validation_receipt_sha256"] = Preparation.file_sha256(receipt_path)
+        protocol = joinpath(root, relpath(PROTOCOL, package_root))
+        write_toml(protocol, value)
+        return (; root, protocol)
     end
+    const SYNTHETIC = mirror_inputs(mktempdir())
 end
 
-@testitem "Distribution proposal checks pins and emits only a blocked plan" setup=[DistributionPreparationSupport] begin
+@testitem "Retired distribution proposal contract emits only a synthetic blocked plan" setup=[DistributionPreparationSupport] begin
     using AMAPSim
     using TOML
-    using .DistributionPreparationSupport: Preparation, PROTOCOL, proposal
+    using .DistributionPreparationSupport: Preparation, SYNTHETIC, proposal
 
-    plan = Preparation.prepare_plan(PROTOCOL)
+    plan = Preparation.prepare_plan(SYNTHETIC.protocol; root=SYNTHETIC.root)
+    @test plan["protocol_id"] == "synthetic_test_fixture_not_scientific_evidence"
     @test plan["status"] == "valid_proposal_execution_blocked"
     @test plan["execution_allowed"] === false
     @test plan["freeze_allowed"] === false
     @test plan["results_evaluated"] === false
     @test length(plan["blockers"]) == count(g -> !g["resolved"], proposal()["freeze_gates"])
     @test plan["prior_metadata_files_verified"] >= 78
+    # Arithmetic of the retired contract, not a current campaign proposal.
     @test length(plan["cohorts"]) == 8
     @test sum(length(c["seeds"]) for c in plan["cohorts"]) == 2176
     @test all(c["execution_allowed"] === false for c in plan["cohorts"])
@@ -108,54 +131,89 @@ end
             cp(joinpath(pkgdir(AMAPSim), path), destination)
         end
         @test Preparation.prepare_plan(mirror.protocol; root=mirror.root)["status"] == "valid_proposal_execution_blocked"
+        # A new source mutation without re-pinning must still be rejected.
+        open(joinpath(mirror.root, "src", "generation.jl"), "a") do io
+            write(io, "\n# Deliberate synthetic fixture mutation.\n")
+        end
+        error = try
+            Preparation.prepare_plan(mirror.protocol; root=mirror.root)
+        catch exception
+            exception
+        end
+        @test error isa ArgumentError
+        @test error.msg == "SHA256 mismatch: src/generation.jl"
     end
 end
 
-@testitem "Distribution preparation rejects contamination and implicit execution" setup=[DistributionPreparationSupport] begin
-    using .DistributionPreparationSupport: Preparation, proposal, mutated
+@testitem "Historical distribution evidence stays pinned to its original sources" setup=[DistributionPreparationSupport] begin
+    using AMAPSim
+    using TOML
+    using .DistributionPreparationSupport: Preparation, PROTOCOL, mirror_inputs
 
-    @test_throws ArgumentError Preparation.validate_proposal(proposal(); mode=:execute)
-    @test_throws ArgumentError Preparation.validate_proposal(proposal(); mode=:freeze)
+    original = TOML.parsefile(PROTOCOL)
+    receipt_path = joinpath(pkgdir(AMAPSim), original["projection"]["validation_receipt_path"])
+    original_hashes = Dict(path => Preparation.file_sha256(path) for path in (PROTOCOL, receipt_path))
+    @test original_hashes[receipt_path] == original["projection"]["validation_receipt_sha256"]
+    receipt = TOML.parsefile(receipt_path)
+    changed = [path for (path, digest) in receipt["file_sha256"] if startswith(path, "src/") &&
+        Preparation.file_sha256(joinpath(pkgdir(AMAPSim), path)) != digest]
+    @test !isempty(changed)
+    error = try
+        Preparation.prepare_plan(PROTOCOL)
+    catch exception
+        exception
+    end
+    @test error isa ArgumentError
+    @test error.msg in ["SHA256 mismatch: $path" for path in changed]
+    mktempdir(mirror_inputs)
+    @test all(Preparation.file_sha256(path) == digest for (path, digest) in original_hashes)
+end
+
+@testitem "Distribution preparation rejects contamination and implicit execution" setup=[DistributionPreparationSupport] begin
+    using .DistributionPreparationSupport: Preparation, proposal, mutated, validate
+
+    @test_throws ArgumentError validate(proposal(); mode=:execute)
+    @test_throws ArgumentError validate(proposal(); mode=:freeze)
     @test_throws ArgumentError Preparation.main(["--execute"])
     @test_throws ArgumentError Preparation.main(["--mode", "freeze"])
     @test_throws ArgumentError Preparation.main(["--mode"])
     for key in ("execution_allowed", "freeze_allowed", "holdout_generated")
-        @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p[key] = true))
+        @test_throws ArgumentError validate(mutated(p -> p[key] = true))
     end
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["status"] = "frozen"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = 20001))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["separation"]["holdout_julia_seeds"][1] = 30001))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = 1))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = true))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = 30002))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> pop!(p["separation"]["holdout_cpp_seeds"])))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["separation"]["cross_engine_seed_identity_required"] = true))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> push!(p["prior_observations"]["reserved_seeds"], 30001)))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["prior_observations"]["files"][1]["seeds"] = [12345]))
+    @test_throws ArgumentError validate(mutated(p -> p["status"] = "frozen"))
+    @test_throws ArgumentError validate(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = 20001))
+    @test_throws ArgumentError validate(mutated(p -> p["separation"]["holdout_julia_seeds"][1] = 30001))
+    @test_throws ArgumentError validate(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = 1))
+    @test_throws ArgumentError validate(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = true))
+    @test_throws ArgumentError validate(mutated(p -> p["separation"]["holdout_cpp_seeds"][1] = 30002))
+    @test_throws ArgumentError validate(mutated(p -> pop!(p["separation"]["holdout_cpp_seeds"])))
+    @test_throws ArgumentError validate(mutated(p -> p["separation"]["cross_engine_seed_identity_required"] = true))
+    @test_throws ArgumentError validate(mutated(p -> push!(p["prior_observations"]["reserved_seeds"], 30001)))
+    @test_throws ArgumentError validate(mutated(p -> p["prior_observations"]["files"][1]["seeds"] = [12345]))
 end
 
 @testitem "Distribution preparation rejects changed identity and observation contracts" setup=[DistributionPreparationSupport] begin
-    using .DistributionPreparationSupport: Preparation, mutated
+    using .DistributionPreparationSupport: Preparation, mutated, validate
 
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["reference"]["binary_sha256"] = repeat("a", 64)))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["reference"]["engine"] = "native_cpp_instrumented_source"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["reference"]["topology_simplification"] = false))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["reference"]["geometry_simplification"] = 3))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["reference"]["repeat_count"] = 1))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["tool_pins"][1]["sha256"] = repeat("0", 64)))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> pop!(p["tool_pins"])))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["profiles"][1]["stage"] = 15))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["profiles"][1]["bundle_sha256"] = repeat("b", 64)))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["profiles"][1]["parameter_changes_allowed"] = true))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["projection"]["scope"] = "simplified_topology"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["projection"]["source_commit"] = "pending"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["projection"]["validation_receipt_sha256"] = "pending"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["projection"]["source_file_sha256"]["src/outputs/tables.jl"] = repeat("f", 64)))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["metrics"][3]["julia_summary_field"] = "legacy_mtg_growth_unit_count"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["metrics"][5]["role"] = "required"))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["methods"]["max_population_cdf_distance"] = 0.3))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["freeze_gates"][2]["resolved"] = true))
-    @test_throws ArgumentError Preparation.validate_proposal(mutated(p -> p["budget"]["planned_total_invocations"] = 1000))
+    @test_throws ArgumentError validate(mutated(p -> p["reference"]["binary_sha256"] = repeat("a", 64)))
+    @test_throws ArgumentError validate(mutated(p -> p["reference"]["engine"] = "native_cpp_instrumented_source"))
+    @test_throws ArgumentError validate(mutated(p -> p["reference"]["topology_simplification"] = false))
+    @test_throws ArgumentError validate(mutated(p -> p["reference"]["geometry_simplification"] = 3))
+    @test_throws ArgumentError validate(mutated(p -> p["reference"]["repeat_count"] = 1))
+    @test_throws ArgumentError validate(mutated(p -> p["tool_pins"][1]["sha256"] = repeat("0", 64)))
+    @test_throws ArgumentError validate(mutated(p -> pop!(p["tool_pins"])))
+    @test_throws ArgumentError validate(mutated(p -> p["profiles"][1]["stage"] = 15))
+    @test_throws ArgumentError validate(mutated(p -> p["profiles"][1]["bundle_sha256"] = repeat("b", 64)))
+    @test_throws ArgumentError validate(mutated(p -> p["profiles"][1]["parameter_changes_allowed"] = true))
+    @test_throws ArgumentError validate(mutated(p -> p["projection"]["scope"] = "simplified_topology"))
+    @test_throws ArgumentError validate(mutated(p -> p["projection"]["source_commit"] = "pending"))
+    @test_throws ArgumentError validate(mutated(p -> p["projection"]["validation_receipt_sha256"] = "pending"))
+    @test_throws ArgumentError validate(mutated(p -> p["projection"]["source_file_sha256"]["src/outputs/tables.jl"] = repeat("f", 64)))
+    @test_throws ArgumentError validate(mutated(p -> p["metrics"][3]["julia_summary_field"] = "legacy_mtg_growth_unit_count"))
+    @test_throws ArgumentError validate(mutated(p -> p["metrics"][5]["role"] = "required"))
+    @test_throws ArgumentError validate(mutated(p -> p["methods"]["max_population_cdf_distance"] = 0.3))
+    @test_throws ArgumentError validate(mutated(p -> p["freeze_gates"][2]["resolved"] = true))
+    @test_throws ArgumentError validate(mutated(p -> p["budget"]["planned_total_invocations"] = 1000))
 end
 
 @testitem "Distribution sample budget records uncertainty rather than claiming power" setup=[DistributionPreparationSupport] begin

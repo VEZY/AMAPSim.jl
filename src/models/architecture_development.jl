@@ -1391,6 +1391,12 @@ function _plan_immediate_branches!(
             bearer_reference_age,
         ))
         iszero(occurrence_probability) && continue
+        # verticille() backdates only ANTICIPE + SimpleImmediateOrgan (Nature 2)
+        # by the bearer's current post-growth interval, not the child's interval.
+        birth_time = nature == 2 ? event_time - state.time_per_test : event_time
+        isfinite(birth_time) || throw(ArgumentError(
+            "immediate child birth time must be finite",
+        ))
         initialization = sample_immediate_branch_initialization(
             rng,
             zone,
@@ -1453,6 +1459,7 @@ function _plan_immediate_branches!(
                 category=resolved.category,
                 initialization=resolved.initialization,
                 initiation_context=resolved.context,
+                birth_time,
                 child_state,
             ))
             return nothing
@@ -1633,7 +1640,10 @@ function _plan_apical_test!(
         axis_ended = state.growth_unit_index >= state.maximum_growth_unit_count ||
                      state.vigor.reference_age >= state.maximum_reference_age
         state.ended = bud_died || axis_ended
-        if !state.ended
+        # endGu() refreshes getTimeGu() before the max-GU/death stop, while
+        # the new reference age is below maxPhyAge. Immediate Nature 2
+        # branches also use this interval when the bearer has just ended.
+        if state.vigor.reference_age < state.maximum_reference_age
             timing = growth_unit_timing(
                 parameters,
                 state.vigor.reference_age;
@@ -4570,6 +4580,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
     bearer_axis = _ancestor_with_symbol(bearer_internode, symbols.axis)
     materialized = NamedTuple[]
     for branch in plan.immediate_branches
+        birth_time = branch.birth_time
         age_attributes = _axis_meristem_initialization_attributes(
             branch.initialization.physiological_age,
             category=branch.category,
@@ -4608,7 +4619,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
                 Phyllotaxy=phyllotaxy,
                 Nature=branch.nature,
                 State="active",
-                BirthTime=event.time,
+                BirthTime=birth_time,
                 BranchingType="immediate",
                 LateralProductionIndex=branch.lateral_index,
                 WhorlSlot=branch.slot,
@@ -4626,7 +4637,7 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             symbols.annual_shoot,
             scales.annual_shoot;
             index=1,
-            attributes=(AnnualShootIndex=1, BirthTime=event.time),
+            attributes=(AnnualShootIndex=1, BirthTime=birth_time),
         )
         axis[:InitializationBearerID] = node_id(annual_shoot)
         bud = _add_hierarchy_node!(
@@ -4637,18 +4648,18 @@ function _materialize_immediate_branches!(nodes, plan, event, context, parameter
             index=1,
             attributes=merge((
                 State="active",
-                BirthTime=event.time,
+                BirthTime=birth_time,
                 BranchingType="immediate",
             ), age_attributes.meristem),
         )
         child_state = branch.child_state
         child_state.bud_id = UInt64(node_id(bud))
-        next_time = event.time + child_state.time_per_test
+        next_time = birth_time + child_state.time_per_test
         isfinite(next_time) || throw(ArgumentError(
             "first child apical event time must be finite",
         ))
-        next_time > event.time || throw(ArgumentError(
-            "first child apical event time must increase",
+        next_time > birth_time || throw(ArgumentError(
+            "first child apical event must be later than its birth time",
         ))
         push!(materialized, (;
             axis,

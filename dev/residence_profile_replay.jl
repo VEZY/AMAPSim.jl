@@ -20,6 +20,8 @@ const TAPE_FIELDS = (CONTEXT_FIELDS..., :law_code, :n, :p, :d, :trial_index, :va
 const INTEGER_FIELDS = (:event_index, :axis_id, :gu_index_zero_based,
     :cycle_index_zero_based, :test_cursor_zero_based, :role_code, :law_code,
     :d, :trial_index)
+const RESIDENCE_CONTEXT_KEYS = (string.(CONTEXT_FIELDS)..., "law_code", "n", "p", "d",
+    "query_reference_age", "current_reference_age")
 const SHARED_EVENT_FIELDS = Set(string.((Observations.EVENT_FIELDS...,
     :record_kind, :event_index, :axis_id, :parent_axis_id)))
 const SHARED_BRANCH_FIELDS = Set(("record_kind", "event_index", "time", "axis_id",
@@ -46,10 +48,10 @@ function checked_row(row)
         Float64(getproperty(row, key)) for key in TAPE_FIELDS))
 end
 
-"""Read at most64 explicit uniform contexts; there is no fallback random source."""
+"""Read at most256 explicit uniform contexts; there is no fallback random source."""
 function read_tape(path::AbstractString)
     source = read(path, String)
-    sizeof(source) <= 16383 && isascii(source) && !occursin('\0', source) ||
+    sizeof(source) <= 65535 && isascii(source) && !occursin('\0', source) ||
         throw(ArgumentError("residence tape must be bounded ASCII text"))
     rows = NamedTuple[]
     for line in split(source, '\n')
@@ -61,7 +63,7 @@ function read_tape(path::AbstractString)
             parse(Float64, columns[index]) for (index, key) in enumerate(TAPE_FIELDS))
         push!(rows, checked_row(NamedTuple{TAPE_FIELDS}(values)))
     end
-    1 <= length(rows) <= 64 || throw(ArgumentError("residence tape requires1..64 rows"))
+    1 <= length(rows) <= 256 || throw(ArgumentError("residence tape requires1..256 rows"))
     return rows
 end
 
@@ -95,10 +97,12 @@ mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     live_state::Any
     matched_events::Int
     before_copy::Any
+    pending_residence::Union{Nothing,Dict{String,Any}}
 end
 
-function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing)
-    1 <= length(rows) <= 64 || throw(ArgumentError("residence replay requires1..64 uniforms"))
+function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing,
+    pending_residence=nothing)
+    1 <= length(rows) <= 256 || throw(ArgumentError("residence replay requires1..256 uniforms"))
     length(residences) == length(rows) ||
         throw(ArgumentError("one independent residence observation is required per uniform"))
     expected = Dict{String,Any}[Dict{String,Any}(row) for row in residences]
@@ -114,9 +118,17 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
                 throw(ArgumentError("residence observation and tape context differ"))
         end
     end
+    pending = if pending_residence === nothing
+        nothing
+    else
+        pending_residence isa AbstractDict &&
+            all(key -> haskey(pending_residence,key), RESIDENCE_CONTEXT_KEYS) ||
+            throw(ArgumentError("incomplete pending residence observation"))
+        Dict{String,Any}(pending_residence)
+    end
     return ResidenceTapeRNG(checked_row.(rows), expected, 1, 1, NamedTuple[],
         Dict{String,Any}[], context_provider, AuditStop(nothing), 0, nothing,
-        nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy)
+        nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending)
 end
 
 function Base.copy(rng::ResidenceTapeRNG)
@@ -125,14 +137,16 @@ function Base.copy(rng::ResidenceTapeRNG)
         rng.law_cursor, copy(rng.draws), deepcopy(rng.calls), rng.context_provider,
         rng.audit, rng.role_code, rng.current_reference_age, rng.query_reference_age,
         rng.active_call, rng.constructing_axis, rng.next_axis_id,
-        copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy)
+        copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy,
+        deepcopy(rng.pending_residence))
 end
 
 function ensure_running(rng)
     rng.audit.report === nothing || throw(ReplayHalt(rng.audit.report["stop_kind"]))
 end
 
-function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothing)
+function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothing,
+    pending_residence_checked=false)
     ensure_running(rng)
     report = Dict{String,Any}("status"=>status, "stop_kind"=>kind,
         "completed"=>false, "requested_stage_completed"=>false,
@@ -141,6 +155,7 @@ function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothi
         "matched_draw_prefix"=>length(rng.draws),
         "consumed_uniform_count"=>rng.cursor-1,
         "provided_uniform_count"=>length(rng.rows),
+        "pending_residence_context_checked"=>pending_residence_checked,
         "residences"=>deepcopy(rng.calls),
         "draws"=>[Dict{String,Any}(string(key)=>value for (key,value) in pairs(row)) for row in rng.draws],
         "stream_scope"=>"candidate_attempt_at_stop")
@@ -224,8 +239,6 @@ function AMAPSim._sample_legacy_shifted_count(rng::ResidenceTapeRNG, n, p, d; po
         rng.role_code in (4, 5) && policy isa AMAPSim.StandardSampling && n < 0 && p == 1 ||
         unsupported!(rng, "unreviewed residence context or law: n=$n,p=$p,d=$d")
     rng.active_call === nothing || unsupported!(rng, "nested residence call")
-    rng.law_cursor <= length(rng.residences) || stop!(rng,
-        "reference_prefix_matched", "cpp_residence_reference_exhausted")
     context = rng.context_provider(rng)
     context isa NamedTuple && Set(keys(context)) == Set(CONTEXT_FIELDS) ||
         throw(ArgumentError("residence observer requires actual runtime context"))
@@ -233,6 +246,19 @@ function AMAPSim._sample_legacy_shifted_count(rng::ResidenceTapeRNG, n, p, d; po
     merge!(actual, Dict("law_code"=>3, "n"=>n, "p"=>Float64(Float32(p)), "d"=>d,
         "trial_index"=>1, "query_reference_age"=>rng.query_reference_age,
         "current_reference_age"=>rng.current_reference_age))
+    if rng.law_cursor > length(rng.residences)
+        pending = rng.pending_residence
+        pending === nothing && stop!(rng,
+            "reference_boundary_reached", "cpp_residence_reference_exhausted")
+        for key in RESIDENCE_CONTEXT_KEYS
+            actual[key] == pending[key] || diverge!(rng,
+                "residence_context_divergence", "pending_residence.$key", pending[key], actual[key])
+        end
+        # This call's source context was captured, but its uniform/result was
+        # not. Stop before invoking the sampler, without inventing that draw.
+        stop!(rng, "reference_prefix_matched", "cpp_residence_reference_exhausted";
+            pending_residence_checked=true)
+    end
     wanted = rng.residences[rng.law_cursor]
     for key in (string.(CONTEXT_FIELDS)..., "law_code", "n", "p", "d", "trial_index",
                 "query_reference_age", "current_reference_age")
@@ -366,13 +392,26 @@ end
 
 function check_pending!(model, rng, reference)
     next_index = rng.matched_events+1
-    next_index <= length(reference["events"]) || return
-    expected = reference["events"][next_index]
     event = AMAPSim.peek_event(plant_status(model).event_queue)
-    event === nothing && diverge!(rng, "next_event_divergence", "events[$next_index]", "pending event", "empty queue")
+    expected, path = if next_index <= length(reference["events"])
+        reference["events"][next_index], "events[$next_index]"
+    elseif haskey(reference,"pending_event")
+        reference["pending_event"], "pending_event"
+    elseif get(reference["terminal"],"requested_stage_completed",false) === true
+        if event !== nothing && event.time <= reference["requested_stage"]
+            diverge!(rng, "extra_event_divergence", "events[$next_index]",
+                "no additional dispatch within the completed C++ horizon",
+                Dict("axis_id"=>actor_id(model,rng,event), "time"=>Float64(event.time)))
+        end
+        return nothing
+    else
+        return nothing
+    end
+    expected["event_index"] == next_index || throw(ArgumentError("invalid pending event index"))
+    event === nothing && diverge!(rng, "next_event_divergence", path, "pending event", "empty queue")
     for (key, actual) in (("time", Float64(event.time)), ("axis_id", actor_id(model,rng,event)))
         actual == expected[key] || diverge!(rng, "next_event_divergence",
-            "events[$next_index].$key", expected[key], actual)
+            "$path.$key", expected[key], actual)
     end
 end
 
@@ -433,6 +472,13 @@ function checked_reference(reference)
         all(key -> haskey(event,key), ("event_index", "time", "axis_id")) && event["event_index"] == index ||
             throw(ArgumentError("unordered or incomplete C++ events"))
     end
+    if haskey(reference,"pending_event")
+        pending = reference["pending_event"]
+        pending isa AbstractDict &&
+            all(key -> haskey(pending,key), ("event_index","axis_id","time")) &&
+            pending["event_index"] == length(reference["events"])+1 ||
+            throw(ArgumentError("invalid pending C++ event observation"))
+    end
     return Dict{String,Any}(reference)
 end
 
@@ -462,7 +508,8 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
     rng = ResidenceTapeRNG(rows, reference["residences"];
         context_provider=rng -> runtime_context(model_ref[],rng),
         before_copy=_ -> model_ref[] === nothing ? nothing :
-            observe_committed!(model_ref[],topology,reference,Int(max_events)))
+            observe_committed!(model_ref[],topology,reference,Int(max_events)),
+        pending_residence=get(reference,"pending_residence",nothing))
     model = nothing
     try
         model = AMAPSim.build_model(topology; development_increment=0.0, parameters,

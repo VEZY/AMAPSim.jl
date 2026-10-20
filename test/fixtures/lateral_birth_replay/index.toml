@@ -1,0 +1,91 @@
+schema_version = 1
+kind = "lateral_birth_profile_reference"
+expected_data_origin = "native_cpp_negative_endpoint_profile_source"
+status = "source_stage1_and_bounded_unsupported_prefix"
+case_count = 2
+
+[provenance]
+source_tree_sha256 = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+instrumented_source_tree_sha256 = "e6366490947c146479bb0464ba1dafaf5ce92d6b4134e3bd63e7dfd4a1b53ba3"
+binary_sha256 = "520fa7e34cccb045eb7a37ddcc5a4425d558d0bde6cafe60d0d99dd83a6b755d"
+image_sha256 = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+platform = "linux/arm64"
+build_manifest_sha256 = "7b637c5703475320ea6055fd5430bde37fa2b65204c85b772dfd3a211070ba93"
+external_evidence = "archive/validation/lateral-birth-replay-2026-10-20"
+uniform_capacity = 256
+event_capacity = 512
+
+[provenance.producer]
+path = "reference/legacy/cpp/capture_lateral_birth_replay.py"
+sha256 = "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+
+[provenance.base_producer]
+path = "reference/legacy/cpp/capture_negative_endpoint_replay.py"
+sha256 = "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3"
+
+[provenance.base_header]
+path = "reference/legacy/cpp/negative_endpoint_replay.hpp"
+sha256 = "874b4b8054559669f81f906fc16ea79f8b6ba9cc08459865685d03a9a140403f"
+
+[provenance.derived_header]
+path = "test/fixtures/lateral_birth_replay/derived-negative-endpoint.hpp"
+sha256 = "0364835adc8f7ef9dd16398d5de4e9d73767815e6ff3dd0e514a88693b148c42"
+
+[provenance.extractor]
+path = "reference/legacy/cpp/extract_lateral_birth_replay.py"
+sha256 = "b00a3eebf96dab699d1c9d30bb74f5a52275bc71d6dfb7775df5e4b4a49494e6"
+
+[provenance.mechanism_extractor]
+path = "reference/legacy/cpp/extract_mechanisms.py"
+sha256 = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+
+[provenance.historical_producer]
+path = "reference/legacy/cpp/capture_mechanisms.py"
+sha256 = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[provenance.historical_header]
+path = "reference/legacy/cpp/oracle_trace.hpp"
+sha256 = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+[provenance.helper_producer]
+path = "reference/legacy/cpp/capture_replay.py"
+sha256 = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+[[cases]]
+id = "rauh_stage1"
+profile = "rauh"
+requested_stage = 1
+seed = 1
+profile_completed = true
+event_count = 29
+uniform_count = 73
+input = { path = "rauh_stage1/input.fpa", sha256 = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56" }
+tape = { path = "rauh_stage1/uniforms.txt", sha256 = "14a50d49ad8d03e79f1aa0dfe7382384b53a34e3742f7d5351c11c4a723dd843" }
+raw = { path = "rauh_stage1/raw.jsonl", sha256 = "3836937d14bee8647a9eba232ec54f5b99c786747cabd533cb170e4eea38c293" }
+capture_manifest = { path = "rauh_stage1/capture-manifest.json", sha256 = "abe8bc5c0a7014113070c94a983ec16fb8b9af25111551d0cb46a37c7bd52919" }
+expected = { path = "rauh_stage1/expected.toml", sha256 = "32f5783b2c0aed7ab65539fb5ab92142df8d4fb5533eebe29f03f45d78be6224" }
+record_raw = { path = "rauh_stage1/record.jsonl", sha256 = "3836937d14bee8647a9eba232ec54f5b99c786747cabd533cb170e4eea38c293" }
+record_capture_manifest = { path = "rauh_stage1/record-capture-manifest.json", sha256 = "f2f8833172096823069963ec33ffbdefb9aa93c10a0e63a5e6905a50a4212cd8" }
+record_values = { path = "rauh_stage1/values.txt", sha256 = "ce6d7d08c20fa0aa14359133af395003bd8727ed40b561008485c4e4379e7d60" }
+process_status = { path = "rauh_stage1/process-status.json", sha256 = "1bda6cdec4746df3d15cf6ad52c68bc8eb3895a88899820c3f5c9d2971ba4b9b" }
+record_process_status = { path = "rauh_stage1/record-process-status.json", sha256 = "3707f223c27ed9898494a34df5adfea6878325e91480a4c2a52bade78bdde130" }
+
+[[cases]]
+id = "merisier_stage1_prefix"
+profile = "merisier"
+requested_stage = 1
+seed = 1
+profile_completed = false
+event_count = 20
+uniform_count = 27
+pending_event_index = 21
+input = { path = "merisier_stage1_prefix/input.fpa", sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a" }
+tape = { path = "merisier_stage1_prefix/uniforms.txt", sha256 = "1d77981363910bd52febcf73a3191dcea3bd45077d33bc5d26d043ae4dbb5b49" }
+raw = { path = "merisier_stage1_prefix/raw.jsonl", sha256 = "40e0201892966f0be811f7431aa21c0fd0d663fe2fa3d457e530409b4620104a" }
+capture_manifest = { path = "merisier_stage1_prefix/capture-manifest.json", sha256 = "7637587f3056a89cb3b1bd92138bb8178c55d81cb387abd6e38ac712e1a6eb39" }
+expected = { path = "merisier_stage1_prefix/expected.toml", sha256 = "e600593604198f0f28d0d628b976eff992f4d5d21a73de8737b95312c568442a" }
+record_raw = { path = "merisier_stage1_prefix/record.jsonl", sha256 = "40e0201892966f0be811f7431aa21c0fd0d663fe2fa3d457e530409b4620104a" }
+record_capture_manifest = { path = "merisier_stage1_prefix/record-capture-manifest.json", sha256 = "31fdb3b602c34a50c059c772666ecfd392fdfce19ac1bf3914571cb1b9e706cd" }
+record_values = { path = "merisier_stage1_prefix/values.txt", sha256 = "ce6d7d08c20fa0aa14359133af395003bd8727ed40b561008485c4e4379e7d60" }
+process_status = { path = "merisier_stage1_prefix/process-status.json", sha256 = "f6d3e1ef6d9ea00e1896096bc786a4b1ec9d500a3be04b4e0607579890391342" }
+record_process_status = { path = "merisier_stage1_prefix/record-process-status.json", sha256 = "07d42de1549b224793864f0bbfb0fdea1187297276f50d1b0fca8c19752f20af" }

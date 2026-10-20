@@ -1,0 +1,27 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "reference/legacy/cpp",
+    "-p",
+    "test_lateral_birth_replay.py",
+    "-v"
+  ],
+  "elapsed_wall_seconds": 0.17628120799781755,
+  "errors": 0,
+  "exitcode": 0,
+  "failures": 0,
+  "files": {
+    "reference/legacy/cpp/capture_lateral_birth_replay.py": "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707",
+    "reference/legacy/cpp/extract_lateral_birth_replay.py": "b00a3eebf96dab699d1c9d30bb74f5a52275bc71d6dfb7775df5e4b4a49494e6",
+    "reference/legacy/cpp/test_lateral_birth_replay.py": "c1b7b50a78f5e75e5348e579289dde041966499c801a783884cd7ef081ef4222"
+  },
+  "index_sha256": "53554c0fd19f93ba719f3e8947cfa06f28255286ea4640b77471c4688603e3ad",
+  "schema_version": 1,
+  "stderr_sha256": "9be47988b183faeb255f3a41b702ed38d65f90a656148138f790b56417651faf",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_count": 15
+}

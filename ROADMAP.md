@@ -309,9 +309,28 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   enregistrent les préfixes, limites et champs comparés. Validation Kaimon :
   **2 130 assertions de régression + 185 nouvelles**, en deux passes de
   **62,4 s + 23,8 s** hors démarrage/chargement ; **19 tests hors ligne C++**
-  passent. Aucun ensemble ni nouvelle suite complète. **Prochaine étape :**
-  réconcilier la date de naissance et la première programmation des axes
-  latéraux avec le C++ avant de prolonger ces mêmes comparaisons.
+  passent. Aucun ensemble ni nouvelle suite complète.
+  **Correction des naissances et nouvelle reprise :** les branches immédiates
+  de Nature 2 naissent désormais au temps du dispatch moins l'intervalle courant
+  du porteur, conformément au C++. Cette date est portée par l'axe, sa pousse
+  annuelle et son bourgeon ; elle ancre également le premier événement enfant.
+  Le recalcul d'intervalle de fin de GU suit aussi la condition C++ lorsque le
+  porteur s'arrête par mortalité ou par nombre maximal de GU.
+  Les Natures 0 et 1 conservent leur date de dispatch. **Rauh concorde jusqu'au
+  stade 1** sur les champs observés : **29 événements et 73 résidences/tirages
+  partagés**, y compris les branches et les premiers événements enfants.
+  **Merisier concorde sur 20 événements et 27 résidences/tirages**, puis atteint
+  la limite explicite de l'outil de rejeu : une Bernoulli à probabilité Float32
+  ≈ 0,4 dans l'événement 21. Aucun nouvel écart botanique n'est observé avant
+  cet arrêt ; le stade 1 Merisier reste à valider. Les
+  [preuves de cette reprise](dev/evidence/par3-lateral-birth-replay-2026-10-20/README.md)
+  distinguent l'horizon concordant de Rauh de ce préfixe Merisier incomplet et
+  conservent les anciennes références. Validation Kaimon : **3 431 assertions
+  de régression + 387 assertions ciblées**, en **71,0 s + 80,6 s** hors
+  démarrage/chargement ; **15 contrôles hors ligne** passent.
+  **Prochaine étape :** instrumenter le contexte et les tirages de cette
+  Bernoulli dans le C++ indépendant, puis
+  reprendre Merisier avec les mêmes valeurs, en arrêtant au premier écart.
   Terminer également les métriques d'attachement conjointes et promouvoir les
   références authentiques avec leur provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,

@@ -3766,8 +3766,10 @@ end
     @test length(branches) == 4
     @test count(node -> node[:LateralProductionIndex] == 1, branches) == 2
     @test count(node -> node[:LateralProductionIndex] == 2, branches) == 2
+    second_event_axis_ids = Set(vcat(parent_trace[2].delayed_branch_axis_ids,
+        parent_trace[2].immediate_branch_axis_ids))
     second_event_branches = sort!(filter(branches) do axis
-        axis[:BirthTime] == 1.0
+        node_id(axis) in second_event_axis_ids
     end; by=node_id)
     @test getindex.(second_event_branches, :LateralProductionIndex) == [1, 1, 2]
     @test getindex.(second_event_branches, :BranchingType) == [
@@ -3775,6 +3777,7 @@ end
         "delayed_type_1",
         "immediate",
     ]
+    @test getindex.(second_event_branches, :BirthTime) == [1.0, 1.0, 0.5]
     simple_immediate_axes = filter(node -> node[:Nature] == 2, branches)
     @test length(simple_immediate_axes) == 2
     @test all(axis -> !AMAPSim._axis_allows_lateral_branching(axis), simple_immediate_axes)

@@ -20,11 +20,12 @@
                 "uniform_count"=>1, "uniform_value"=>row.value))
          for (index,row) in enumerate(rows)]
     end
-    function unit_rng(; rows=unit_rows(), residences=unit_residences(rows), context_change=NamedTuple())
+    function unit_rng(; rows=unit_rows(), residences=unit_residences(rows), context_change=NamedTuple(),
+        pending_residence=nothing)
         Replay.ResidenceTapeRNG(rows,residences; context_provider=rng -> merge(
             (event_index=0, axis_id=1, time=0.0, gu_index_zero_based=-1,
              cycle_index_zero_based=-1, test_cursor_zero_based=-1, role_code=rng.role_code),
-            context_change))
+            context_change), pending_residence)
     end
     function differentiation()
         path = joinpath(pkgdir(AMAPSim), "test", "fixtures", "short_profile_replay",
@@ -63,6 +64,194 @@
         isfile(path) && bytes2hex(sha256(read(path))) == record["sha256"] ||
             throw(ArgumentError("artifact SHA mismatch"))
         path
+    end
+
+    # Authored deterministic variations exercise the production lifecycle;
+    # they are not new C++ expectations and never modify the retained input.
+    function birth_parameters(nature)
+        input = joinpath(pkgdir(AMAPSim), "test", "fixtures", "binomial_replay", "input.fpa")
+        parameters = AMAPSim.read_parameters(input)
+        curve(value) = AMAPSim.ParameterCurve([0.0], [Float64(value)])
+        growth = AMAPSim.ParameterGroup(merge(parameters.axis.growth.values,
+            (; first_cycle_preformed_elongation_probability=curve(1))))
+        axis = AMAPSim.AxisParameters(parameters.axis.topology,
+            parameters.axis.differentiation, growth, parameters.axis.geometry)
+        lateral = only(parameters.lateral_productions)
+        global_parameters = AMAPSim.ParameterGroup(merge(lateral.global_parameters.values,
+            (; nature=curve(nature))))
+        production = AMAPSim.LateralProductionParameters(lateral.name, global_parameters,
+            lateral.branching_models, lateral.zones; organ_symbol=lateral.organ_symbol)
+        return AMAPSim.AMAPSimParameters(parameters.source, parameters.initialization,
+            axis, [production], parameters.legacy)
+    end
+
+    function terminal_birth_parameters(; maximum_units, maximum_age, survival)
+        parameters = birth_parameters(2)
+        curve(value) = AMAPSim.ParameterCurve([0.0], [Float64(value)])
+        surface(value) = AMAPSim.ParameterSurface([0.0], [curve(value)])
+        topology = AMAPSim.ParameterGroup(merge(parameters.axis.topology.values, (;
+            maximum_growth_unit_count=curve(maximum_units),
+            # The parent stores its age0 cap; the age1 child keeps a larger
+            # cap so the parent-cap case can still verify a real dispatch.
+            maximum_axis_physiological_age=AMAPSim.ParameterCurve([0.0,1.0], [Float64(maximum_age),10.0]),
+            survival_probability=surface(survival))))
+        differentiation = AMAPSim.ParameterGroup(merge(parameters.axis.differentiation.values, (;
+            nondifferentiation_shift=curve(1),
+            differentiation_state_1_physiological_age=curve(1))))
+        growth = AMAPSim.ParameterGroup(merge(parameters.axis.growth.values, (;
+            maximum_test_count=AMAPSim.ParameterCurve([0.0,1.0], [2.0,4.0]),
+            local_growth_rhythm=AMAPSim.ParameterCurve([0.0,1.0], [1.0,2.0]))))
+        axis = AMAPSim.AxisParameters(topology,differentiation,growth,parameters.axis.geometry)
+        lateral = only(parameters.lateral_productions)
+        zones = map(lateral.zones) do zone
+            branching = AMAPSim.ParameterGroup(merge(zone.branching.values,
+                (; immediate_initial_rhythm=surface(0.125))))
+            AMAPSim.LateralProductionZone(zone.index,branching)
+        end
+        production = AMAPSim.LateralProductionParameters(lateral.name,lateral.global_parameters,
+            lateral.branching_models,zones; organ_symbol=lateral.organ_symbol)
+        return AMAPSim.AMAPSimParameters(parameters.source,parameters.initialization,
+            axis,[production],parameters.legacy)
+    end
+end
+
+@testitem "Residence boundary compares pending context before supplying another uniform" setup=[ResidenceProfileReplayFixtures] begin
+    using .ResidenceProfileReplayFixtures: Replay, unit_rng, unit_residences, differentiation, call_first!, caught
+
+    # These authored observer cases intentionally contain only two supplied
+    # uniforms. A third call has context, but no observed uniform or result.
+    function at_boundary(pending)
+        rng = unit_rng(; pending_residence=pending)
+        initial = AMAPSim.initial_vigor_state(rng,differentiation(),1.0)
+        AMAPSim.advance_vigor(rng,differentiation(),initial)
+        @test rng.cursor == rng.law_cursor == 3
+        @test length(rng.draws) == length(rng.calls) == 2
+        return rng
+    end
+    pending = first(unit_residences())
+    matched = at_boundary(pending)
+    @test caught(() -> call_first!(matched)) isa Replay.ReplayHalt
+    @test matched.audit.report["status"] == "reference_prefix_matched"
+    @test matched.audit.report["stop_kind"] == "cpp_residence_reference_exhausted"
+    @test matched.audit.report["pending_residence_context_checked"] === true
+    @test matched.audit.report["consumed_uniform_count"] == 2
+    @test matched.audit.report["completed"] === false
+    @test !haskey(matched.audit.report,"first_mismatch")
+    @test matched.cursor == matched.law_cursor == 3
+    @test length(matched.draws) == length(matched.calls) == 2
+    @test matched.active_call === nothing
+
+    for (field,value) in (("axis_id",2), ("query_reference_age",1.0), ("current_reference_age",1.0))
+        changed = deepcopy(pending)
+        changed[field] = value
+        rng = at_boundary(changed)
+        @test caught(() -> call_first!(rng)) isa Replay.ReplayHalt
+        @test rng.audit.report["status"] == "first_divergence"
+        @test rng.audit.report["stop_kind"] == "residence_context_divergence"
+        @test rng.audit.report["first_mismatch"]["path"] == "pending_residence.$field"
+        @test rng.audit.report["pending_residence_context_checked"] === false
+        @test rng.cursor == rng.law_cursor == 3
+        @test length(rng.draws) == length(rng.calls) == 2
+        @test rng.active_call === nothing
+    end
+
+    unobserved = at_boundary(nothing)
+    @test caught(() -> call_first!(unobserved)) isa Replay.ReplayHalt
+    @test unobserved.audit.report["status"] == "reference_boundary_reached"
+    @test unobserved.audit.report["pending_residence_context_checked"] === false
+    @test unobserved.audit.report["consumed_uniform_count"] == 2
+end
+
+@testitem "Simple immediate organ birth time also anchors its first scheduled dispatch" setup=[ResidenceProfileReplayFixtures] begin
+    import MultiScaleTreeGraph as MTG
+    using PlantSimEngine
+    using .ResidenceProfileReplayFixtures: birth_parameters
+
+    # Source verticille() subtracts the parent interval only for
+    # ANTICIPE + SimpleImmediateOrgan (Nature2). Natures0/1 retain timeloc.
+    for nature in (0, 1, 2)
+        @testset "Nature$nature" begin
+            parameters = birth_parameters(nature)
+            topology = AMAPSim.build_initial_topology(parameters; stage=0)
+            model = AMAPSim.build_model(topology; development_increment=0.0, parameters, seed=1)
+            status = only(model_objects(model; scale=:Plant)).status
+            AMAPSim.advance_to!(model, 0.5; outputs=:none)
+            parent_event = only(AMAPSim.event_table(model))
+            @test parent_event.time == 0.5
+            @test parent_event.immediate_branch_count == 1
+            child_axis = MTG.get_node(topology.scene, only(parent_event.immediate_branch_axis_ids))
+            child_bud_id = UInt64(only(parent_event.immediate_branch_bud_ids))
+            child_bud = MTG.get_node(topology.scene, Int(child_bud_id))
+            annual_shoot = only(node for node in MTG.children(child_axis) if MTG.symbol(node) == :AnnualShoot)
+            birth_time = nature == 2 ? 0.0 : 0.5
+            @test child_axis[:Nature] == nature
+            @test child_axis[:BirthTime] == annual_shoot[:BirthTime] == child_bud[:BirthTime] == birth_time
+            @test MTG.parent(child_axis)[:BirthTime] == 0.5
+            @test status.bud_states[child_bud_id].time_per_test == 2.0
+            scheduled = only(event for event in values(status.event_queue.events)
+                if event.bud_id == child_bud_id)
+            @test scheduled.process == :initial_dormancy
+            @test scheduled.time == birth_time + 2.0
+
+            # Checking the committed event as well as queue metadata catches
+            # an unchanged scheduling origin behind a corrected BirthTime.
+            AMAPSim.advance_to!(model, scheduled.time; outputs=:none)
+            child_events = filter(event -> event.bud_id == child_bud_id, AMAPSim.event_table(model))
+            @test only(child_events).time == scheduled.time
+            @test child_bud[:BirthTime] == birth_time
+        end
+    end
+end
+
+@testitem "Terminal immediate organs use the post-growth interval until the physiological age cap" setup=[ResidenceProfileReplayFixtures] begin
+    import MultiScaleTreeGraph as MTG
+    using PlantSimEngine
+    using .ResidenceProfileReplayFixtures: terminal_birth_parameters
+
+    # Source endGu()985–999 refreshes getTimeGu(new_age) before checking
+    # maxGU/death, but retains the old interval when new_age reaches maxAge.
+    # Age0: 1/(rhythm1*budget2)=.5. Age1: 1/(rhythm2*budget4)=.125.
+    cases = (
+        (name=:maximum_units, maximum_units=1, maximum_age=10, survival=1,
+            stop_time=1.0, interval=0.125, budget=4, birth_time=0.875),
+        (name=:mortality, maximum_units=5, maximum_age=10, survival=0,
+            stop_time=0.5, interval=0.125, budget=4, birth_time=0.375),
+        (name=:maximum_age, maximum_units=5, maximum_age=1, survival=1,
+            stop_time=1.0, interval=0.5, budget=2, birth_time=0.5),
+    )
+    for case in cases
+        @testset "$(case.name)" begin
+            parameters = terminal_birth_parameters(;
+                case.maximum_units, case.maximum_age, case.survival)
+            topology = AMAPSim.build_initial_topology(parameters; stage=0)
+            model = AMAPSim.build_model(topology; development_increment=0.0, parameters, seed=1)
+            status = only(model_objects(model; scale=:Plant)).status
+            parent_bud_id = UInt64(MTG.node_id(topology.bud))
+            @test status.bud_states[parent_bud_id].time_per_test == 0.5
+            AMAPSim.advance_to!(model,case.stop_time; outputs=:none)
+            parent_events = filter(event -> event.bud_id == parent_bud_id, AMAPSim.event_table(model))
+            terminal = last(parent_events)
+            @test terminal.time == case.stop_time
+            @test terminal.bud_died == (case.name == :mortality)
+            @test terminal.axis_ended == (case.name != :mortality)
+            parent_state = status.bud_states[parent_bud_id]
+            @test parent_state.ended === true
+            @test parent_state.vigor.reference_age == 1.0
+            @test parent_state.time_per_test == case.interval
+            @test parent_state.growth_unit_test_count == case.budget
+            child_axis = MTG.get_node(topology.scene,Int(only(terminal.immediate_branch_axis_ids)))
+            child_bud_id = UInt64(only(terminal.immediate_branch_bud_ids))
+            child_bud = MTG.get_node(topology.scene,Int(child_bud_id))
+            annual_shoot = only(node for node in MTG.children(child_axis) if MTG.symbol(node) == :AnnualShoot)
+            @test child_axis[:BirthTime] == annual_shoot[:BirthTime] == child_bud[:BirthTime] == case.birth_time
+            @test status.bud_states[child_bud_id].time_per_test == 1.0
+            scheduled = only(event for event in values(status.event_queue.events)
+                if event.bud_id == child_bud_id)
+            @test scheduled.time == case.birth_time + 1.0
+            AMAPSim.advance_to!(model,scheduled.time; outputs=:none)
+            child_events = filter(event -> event.bud_id == child_bud_id,AMAPSim.event_table(model))
+            @test first(child_events).time == scheduled.time
+        end
     end
 end
 
@@ -180,7 +369,7 @@ end
         @test Replay.read_tape(tape) == unit_rows()
         for invalid in ("",text * "\0",replace(text,"0.75"=>"NaN"),
                 replace(text,"0.75"=>"1.0"),replace(text," 3 -1 1 "=>" 3 -1 0.5 "),
-                "# é\n" * text,repeat(text,33))
+                "# é\n" * text,repeat(text,129))
             write(tape,invalid)
             @test_throws ArgumentError Replay.read_tape(tape)
         end
@@ -262,24 +451,101 @@ end
         @test mismatch["first_mismatch"]["path"] == "events[1].$field"
     end
 
-    # The default replay follows every earlier match and stops at the first
-    # independently observed branch-birth disagreement. It never dispatches
-    # event7 or changes the retained native expectation to match Julia.
-    divergence = Replay.replay_residence_profile(paths["input"],paths["tape"],expected)
-    @test divergence["status"] == "first_divergence"
-    @test divergence["stop_kind"] == "branch_divergence"
-    @test divergence["matched_event_prefix"] == 5
-    @test divergence["processed_event_count"] == 6
-    @test divergence["last_processed_event_time"] == expected["events"][6]["time"]
-    @test divergence["matched_residence_prefix"] == divergence["consumed_uniform_count"] == 4
-    @test divergence["first_mismatch"]["path"] == "branches_at_event[6][1].birth_time"
-    @test divergence["first_mismatch"]["expected"] == expected["branches"][1]["birth_time"] == 0.2
-    @test divergence["first_mismatch"]["observed"] == expected["events"][6]["time"] == 0.24000000000000002
-    @test divergence["requested_stage_completed"] === false
-    @test divergence["global_parity_claim"] === false
+    # This old reference remains an incomplete source prefix. Matching its
+    # pending65th residence context must stop without inventing its uniform.
+    prefix = Replay.replay_residence_profile(paths["input"],paths["tape"],expected)
+    @test prefix["status"] == "reference_prefix_matched"
+    @test prefix["stop_kind"] == "cpp_residence_reference_exhausted"
+    @test prefix["matched_event_prefix"] == prefix["processed_event_count"] == 27
+    @test prefix["last_processed_event_time"] == expected["events"][27]["time"] == 0.6001000100010001
+    @test prefix["matched_residence_prefix"] == prefix["consumed_uniform_count"] == 64
+    @test prefix["pending_residence_context_checked"] === true
+    @test prefix["requested_stage_completed"] === false
+    @test prefix["global_parity_claim"] === false
+    @test !haskey(prefix,"first_mismatch")
+    first_branch = expected["branches"][1]
+    @test first_branch["birth_time"] == 0.2
+    @test expected["events"][7]["axis_id"] == first_branch["axis_id"]
+    @test expected["events"][7]["time"] == first_branch["next_event_time"] == 0.2001000100010001
+    @test expected["events"][7]["time"] < expected["events"][6]["time"]
+
+    for (field,value) in (("time",0.72),("axis_id",2))
+        changed = deepcopy(expected)
+        changed["pending_event"][field] = value
+        mismatch = Replay.replay_residence_profile(paths["input"],paths["tape"],changed)
+        @test mismatch["status"] == "first_divergence"
+        @test mismatch["stop_kind"] == "next_event_divergence"
+        @test mismatch["first_mismatch"]["path"] == "pending_event.$field"
+        @test mismatch["matched_event_prefix"] == mismatch["processed_event_count"] == 27
+        # The pending event is checked before its preparation consumes any
+        # of the additional source uniforms retained in that open event.
+        @test mismatch["consumed_uniform_count"] == count(
+            row -> row["event_index"] <= 27, expected["residences"]) == 35
+    end
 end
 
-@testitem "Authentic Merisier residence replay stops at its first branch-birth disagreement" setup=[ResidenceProfileReplayFixtures] begin
+@testitem "Authentic Rauh lateral birth replay matches the completed source stage one" setup=[ResidenceProfileReplayFixtures] begin
+    using SHA
+    using TOML
+    using .ResidenceProfileReplayFixtures: Replay, artifact
+
+    root = joinpath(pkgdir(AMAPSim),"test","fixtures","lateral_birth_replay")
+    index_path = joinpath(root,"index.toml")
+    @test bytes2hex(sha256(read(index_path))) == "53554c0fd19f93ba719f3e8947cfa06f28255286ea4640b77471c4688603e3ad"
+    index = TOML.parsefile(index_path)
+    @test index["schema_version"] === 1
+    @test index["kind"] == "lateral_birth_profile_reference"
+    @test index["case_count"] == length(index["cases"]) == 2
+    @test index["provenance"]["source_tree_sha256"] == "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+    @test index["provenance"]["uniform_capacity"] == 256
+    for record in values(index["provenance"])
+        record isa AbstractDict && artifact(pkgdir(AMAPSim),record)
+    end
+    scenario = only(filter(row -> row["profile"] == "rauh",index["cases"]))
+    @test scenario["id"] == "rauh_stage1"
+    paths = Dict(name=>artifact(root,scenario[name]) for name in
+        ("input","tape","expected","raw","record_raw","capture_manifest","record_capture_manifest",
+         "record_values","process_status","record_process_status"))
+    @test read(paths["raw"]) == read(paths["record_raw"])
+    expected = TOML.parsefile(paths["expected"])
+    origin = expected["provenance"]
+    for (role,key) in (("input","input_sha256"),("tape","uniform_tape_sha256"),
+            ("raw","raw_sha256"),("capture_manifest","capture_manifest_sha256"))
+        @test origin[key] == scenario[role]["sha256"]
+    end
+    @test expected["terminal"]["requested_stage_completed"] === true
+    @test expected["terminal"]["process_exitcode"] == 1
+    @test expected["terminal"]["harness_exitcode"] == 0
+    @test length(expected["events"]) == 29
+    @test length(expected["residences"]) == 73
+    @test length(expected["branches"]) == 29
+    @test length(expected["axes"]) == 30
+
+    report = Replay.replay_residence_profile(paths["input"],paths["tape"],expected)
+    @test report["status"] == "bounded_stage_matched"
+    @test report["stop_kind"] == "requested_stage_reached"
+    @test report["matched_event_prefix"] == report["processed_event_count"] == 29
+    @test report["last_processed_event_time"] == expected["events"][29]["time"] == 0.6401000100010001
+    @test report["matched_residence_prefix"] == report["consumed_uniform_count"] == report["provided_uniform_count"] == 73
+    @test report["requested_stage_completed"] === true
+    @test report["completed"] === false
+    @test report["global_parity_claim"] === false
+    @test !haskey(report,"first_mismatch")
+    @test expected["branches"][1]["birth_time"] == 0.2
+    @test expected["events"][7]["time"] == 0.2001000100010001
+    @test expected["events"][7]["time"] < expected["events"][6]["time"]
+
+    # A source-complete terminal must not hide another due Julia event.
+    shortened = deepcopy(expected)
+    pop!(shortened["events"])
+    extra = Replay.replay_residence_profile(paths["input"],paths["tape"],shortened)
+    @test extra["status"] == "first_divergence"
+    @test extra["stop_kind"] == "extra_event_divergence"
+    @test extra["first_mismatch"]["path"] == "events[29]"
+    @test extra["matched_event_prefix"] == extra["processed_event_count"] == 28
+end
+
+@testitem "Authentic Merisier residence replay preserves its incomplete source boundary" setup=[ResidenceProfileReplayFixtures] begin
     using SHA
     using TOML
     using .ResidenceProfileReplayFixtures: Replay, artifact
@@ -303,16 +569,17 @@ end
     @test length(expected["residences"]) == 27
 
     report = Replay.replay_residence_profile(paths["input"],paths["tape"],expected)
-    @test report["status"] == "first_divergence"
-    @test report["stop_kind"] == "branch_divergence"
-    @test report["matched_event_prefix"] == 4
-    @test report["processed_event_count"] == 5
-    @test report["last_processed_event_time"] == expected["events"][5]["time"] == 0.0125
-    @test report["matched_residence_prefix"] == report["consumed_uniform_count"] == 4
+    @test report["status"] == "unsupported_call"
+    @test report["stop_kind"] == "unsupported_random_request"
+    @test report["matched_event_prefix"] == report["processed_event_count"] == 20
+    @test report["last_processed_event_time"] == expected["events"][20]["time"] == 0.027600010001000097
+    @test report["matched_residence_prefix"] == report["consumed_uniform_count"] == 27
     @test report["provided_uniform_count"] == 27
-    @test report["first_mismatch"]["path"] == "branches_at_event[5][1].birth_time"
-    @test report["first_mismatch"]["expected"] == expected["branches"][1]["birth_time"] == 0.01
-    @test report["first_mismatch"]["observed"] == expected["events"][5]["time"]
+    @test report["first_mismatch"]["path"] == "random_request"
+    @test occursin("Bernoulli",report["first_mismatch"]["observed"])
+    @test expected["branches"][1]["birth_time"] == 0.01
+    @test expected["events"][6]["time"] == expected["branches"][1]["next_event_time"] == 0.0101000100010001
+    @test expected["events"][6]["time"] < expected["events"][5]["time"]
     @test report["requested_stage_completed"] === false
     @test report["completed"] === false
     @test report["global_parity_claim"] === false
@@ -324,4 +591,69 @@ end
         artifact(root,rauh["input"]),paths["tape"],expected)
     @test_throws ArgumentError Replay.replay_residence_profile(
         paths["input"],artifact(root,rauh["tape"]),expected)
+end
+
+@testitem "Authentic Merisier lateral birth replay stops before the unprovided Bernoulli draw" setup=[ResidenceProfileReplayFixtures] begin
+    using SHA
+    using TOML
+    using .ResidenceProfileReplayFixtures: Replay, artifact
+
+    root = joinpath(pkgdir(AMAPSim),"test","fixtures","lateral_birth_replay")
+    index_path = joinpath(root,"index.toml")
+    @test bytes2hex(sha256(read(index_path))) == "53554c0fd19f93ba719f3e8947cfa06f28255286ea4640b77471c4688603e3ad"
+    index = TOML.parsefile(index_path)
+    @test index["case_count"] == length(index["cases"]) == 2
+    for record in values(index["provenance"])
+        record isa AbstractDict && artifact(pkgdir(AMAPSim),record)
+    end
+    scenario = only(filter(row -> row["profile"] == "merisier",index["cases"]))
+    @test scenario["id"] == "merisier_stage1_prefix"
+    paths = Dict(name=>artifact(root,scenario[name]) for name in
+        ("input","tape","expected","raw","record_raw","capture_manifest","record_capture_manifest",
+         "record_values","process_status","record_process_status"))
+    @test read(paths["raw"]) == read(paths["record_raw"])
+    expected = TOML.parsefile(paths["expected"])
+    @test expected["provenance"]["input_sha256"] == scenario["input"]["sha256"] ==
+        "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+    @test expected["provenance"]["uniform_tape_sha256"] == scenario["tape"]["sha256"]
+    @test expected["provenance"]["raw_sha256"] == scenario["raw"]["sha256"]
+    @test expected["provenance"]["capture_manifest_sha256"] == scenario["capture_manifest"]["sha256"]
+    @test expected["terminal"]["stop_kind"] == "unsupported_random"
+    @test expected["terminal"]["requested_stage_completed"] === false
+    @test expected["terminal"]["law"] == "bernoulli"
+    @test expected["terminal"]["p"] == Float64(Float32(0.4))
+    @test expected["terminal"]["pending_event_index"] == 21
+    @test length(expected["events"]) == 20
+    @test length(expected["residences"]) == 27
+    @test expected["pending_event"]["event_index"] == 21
+    @test expected["pending_event"]["axis_id"] == 1
+    @test expected["pending_event"]["time"] == 0.032499999999999994
+
+    report = Replay.replay_residence_profile(paths["input"],paths["tape"],expected)
+    @test report["status"] == "unsupported_call"
+    @test report["stop_kind"] == "unsupported_random_request"
+    @test report["matched_event_prefix"] == report["processed_event_count"] == 20
+    @test report["last_processed_event_time"] == expected["events"][20]["time"] == 0.027600010001000097
+    @test report["matched_residence_prefix"] == report["consumed_uniform_count"] == report["provided_uniform_count"] == 27
+    @test report["requested_stage_completed"] === false
+    @test report["completed"] === false
+    @test report["global_parity_claim"] === false
+    @test report["first_mismatch"]["path"] == "random_request"
+    @test occursin("Bernoulli",report["first_mismatch"]["observed"])
+    @test expected["events"][6]["time"] == 0.0101000100010001
+    @test expected["events"][6]["time"] < expected["events"][5]["time"]
+
+    # Even this explicitly unsupported boundary must check the pending
+    # actor/time before beginning preparation, without drawing an extra value.
+    for (field,value) in (("time",0.035),("axis_id",2))
+        changed = deepcopy(expected)
+        changed["pending_event"][field] = value
+        mismatch = Replay.replay_residence_profile(paths["input"],paths["tape"],changed)
+        @test mismatch["status"] == "first_divergence"
+        @test mismatch["stop_kind"] == "next_event_divergence"
+        @test mismatch["first_mismatch"]["path"] == "pending_event.$field"
+        @test mismatch["matched_event_prefix"] == mismatch["processed_event_count"] == 20
+        @test mismatch["consumed_uniform_count"] == count(
+            row -> row["event_index"] <= 20, expected["residences"]) == 26
+    end
 end

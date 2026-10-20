@@ -1,0 +1,166 @@
+{
+  "base_commit": "662827f302db5f9fec69fea0e14d7e3a63a64f87",
+  "comparison_status": "rauh_observed_stage1_matched; merisier_closed_prefix_matched_then_unsupported_bernoulli",
+  "cpp": {
+    "archived_historical_binary_validated": false,
+    "base_header": {
+      "path": "reference/legacy/cpp/negative_endpoint_replay.hpp",
+      "sha256": "874b4b8054559669f81f906fc16ea79f8b6ba9cc08459865685d03a9a140403f"
+    },
+    "base_producer": {
+      "path": "reference/legacy/cpp/capture_negative_endpoint_replay.py",
+      "sha256": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3"
+    },
+    "binary_sha256": "520fa7e34cccb045eb7a37ddcc5a4425d558d0bde6cafe60d0d99dd83a6b755d",
+    "build_manifest_sha256": "7b637c5703475320ea6055fd5430bde37fa2b65204c85b772dfd3a211070ba93",
+    "capture_harness_exitcodes": [
+      0,
+      0
+    ],
+    "derived_header": {
+      "path": "test/fixtures/lateral_birth_replay/derived-negative-endpoint.hpp",
+      "sha256": "0364835adc8f7ef9dd16398d5de4e9d73767815e6ff3dd0e514a88693b148c42"
+    },
+    "event_capacity": 512,
+    "external_evidence": "archive/validation/lateral-birth-replay-2026-10-20",
+    "extractor": {
+      "path": "reference/legacy/cpp/extract_lateral_birth_replay.py",
+      "sha256": "b00a3eebf96dab699d1c9d30bb74f5a52275bc71d6dfb7775df5e4b4a49494e6"
+    },
+    "helper_producer": {
+      "path": "reference/legacy/cpp/capture_replay.py",
+      "sha256": "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+    },
+    "historical_header": {
+      "path": "reference/legacy/cpp/oracle_trace.hpp",
+      "sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+    },
+    "historical_producer": {
+      "path": "reference/legacy/cpp/capture_mechanisms.py",
+      "sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+    },
+    "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+    "instrumented_source_tree_sha256": "e6366490947c146479bb0464ba1dafaf5ce92d6b4134e3bd63e7dfd4a1b53ba3",
+    "mechanism_extractor": {
+      "path": "reference/legacy/cpp/extract_mechanisms.py",
+      "sha256": "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+    },
+    "merisier_process_exitcode": 88,
+    "offline_tests_passed": 15,
+    "platform": "linux/arm64",
+    "producer": {
+      "path": "reference/legacy/cpp/capture_lateral_birth_replay.py",
+      "sha256": "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+    },
+    "rauh_process_exitcode": 1,
+    "record_and_strict_replay_identical_per_profile": true,
+    "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+    "uniform_capacity": 256
+  },
+  "evidence_sha256": {
+    "cpp-offline-tests.json": "c6777059766091138863508680d446876bb3ad68c535fb01b1f3bcea6be042cf",
+    "cpp-offline-tests.log": "9be47988b183faeb255f3a41b702ed38d65f90a656148138f790b56417651faf",
+    "merisier-report.toml": "ed28feb0c8424ea24d2282f8304324a32af00a513d549df792219980931dda91",
+    "rauh-report.toml": "117b8c78831e0de88bb23a5e834e0346d7293b08edd93937381af17e6a2def75",
+    "regression-source-hashes.json": "77a96ef74e99118fa19f831f3e937a3f6e60932cd9dcfff73846dd8a43cd0f22",
+    "regressions.log": "b57c408b3227439f928ca16a77e512f9ade1dad97d6e652ecf6a52b696e8fc70",
+    "residence-source-hashes.json": "981ae099f9a1d56378e33de5610ab8e85ac87f153af5f7760f3000867cc772c8",
+    "residence-tests.log": "bd31e28029eeb61a8bca73fb2edbbb4567b0a588d828e9c459469ed77cda2f80"
+  },
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/lateral-birth-replay-2026-10-20",
+  "external_receipt_sha256": {
+    "build-retention-inventory.json": "9457613d3ebdbb120d9b682ed2a55b97ccfba4d30303f607d43698f48263c506",
+    "build/build-manifest.json": "7b637c5703475320ea6055fd5430bde37fa2b65204c85b772dfd3a211070ba93",
+    "julia-core-final/close-result.json": "e342af4baf2dba3634774950d249a09e0cf59026007a8bc12aef753ab373fb00",
+    "julia-core-final/launch-result.json": "60d3a1454fd518ec0d646eeb7b06a2cbd9f91d788d195d3b53cde3243c714791",
+    "julia-core-final/status-result.json": "13193c6295112311e2da741341cae6063ba1d22c8fa1f34900f8cd3697fc8cf5",
+    "julia-final-accepted/close-result.json": "8e5551593e2da8deb9a43211088e395313e0053e5c73db2638440d4226d6894e",
+    "julia-final-accepted/launch-result.json": "14ae558c37343db293c0ea115a6e94691ec06d4d6dcbb18afb7f7a9e92506bcd",
+    "julia-final-accepted/status-result.json": "e7dcddf0da396bbf746fc120a162f31c3a818cf86cf715ef78bae2050374e24d",
+    "merisier-publication-receipt.json": "f6afe3d897e1698f0cdea64b341633ccadd43177dc96537816e98c39c0ae92fb",
+    "python-final-test-receipt.json": "c6777059766091138863508680d446876bb3ad68c535fb01b1f3bcea6be042cf",
+    "rauh-publication-receipt.json": "ab9dc4c5c8431067f0a85f12bc2508d6a1c27101c907afe85a8dce9bb6cb3dbd",
+    "staged-fixture-blobs.json": "b33135a9581f2f571c748b9fe006d726b2e2d7169bf88a95adb1ea593ccd4cc2"
+  },
+  "global_parity_claim": false,
+  "kaimon": {
+    "compiler_flags": [
+      "--startup-file=no",
+      "--compile=min",
+      "-O0"
+    ],
+    "exitcodes": [
+      0,
+      0
+    ],
+    "full_package_suite_run": false,
+    "julia_version": "1.13.1",
+    "package_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+    "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+    "regression_assertions_passed": 3431,
+    "regression_child_pid": 94384,
+    "regression_seconds": 70.957099,
+    "residence_assertions_passed": 387,
+    "residence_child_pid": 99004,
+    "residence_seconds": 80.613207666,
+    "session": "df741517",
+    "statistical_ensemble_run": false,
+    "termsignals": [
+      0,
+      0
+    ],
+    "timed_out": [
+      false,
+      false
+    ],
+    "timing_excludes": "Julia startup and dependency loading",
+    "unique_assertions_total": 3818
+  },
+  "preservation": {
+    "all_old_fixtures_and_evidence_unchanged": true,
+    "allowed_existing_edits": [
+      "src/models/architecture_development.jl",
+      "test/test-residence-profile-replay.jl",
+      "test/test-architecture-model.jl",
+      "ROADMAP.md",
+      "dev/residence_profile_replay.jl"
+    ],
+    "frozen_existing_files_unchanged": 736,
+    "new_staged_fpa_blob_hashes_verified": true
+  },
+  "production_correction": "Immediate Nature 2 birth and first child schedule use current post-growth bearer interval; GU timing refresh precedes max-GU/death termination below age ceiling.",
+  "reports": {
+    "merisier": {
+      "consumed_uniform_count": 27,
+      "first_mismatch": {
+        "expected": "negative-count p=1 residence only",
+        "observed": "Distributions.Bernoulli{Float64}",
+        "path": "random_request"
+      },
+      "last_processed_event_time": 0.027600010001000097,
+      "matched_event_prefix": 20,
+      "matched_residence_prefix": 27,
+      "processed_event_count": 20,
+      "provided_uniform_count": 27,
+      "requested_stage_completed": false,
+      "standalone_seconds": 4.278370459,
+      "status": "unsupported_call",
+      "stop_kind": "unsupported_random_request"
+    },
+    "rauh": {
+      "consumed_uniform_count": 73,
+      "last_processed_event_time": 0.6401000100010001,
+      "matched_event_prefix": 29,
+      "matched_residence_prefix": 73,
+      "processed_event_count": 29,
+      "provided_uniform_count": 73,
+      "requested_stage_completed": true,
+      "standalone_seconds": 7.357516167,
+      "status": "bounded_stage_matched",
+      "stop_kind": "requested_stage_reached"
+    }
+  },
+  "requested_stage": 1,
+  "schema_version": 1,
+  "validation_status": "passed"
+}

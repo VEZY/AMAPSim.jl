@@ -1,0 +1,115 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+Distributions=0.25.132 TestItemRunner=1.3.2
+┌ Warning: Assignment to `public_rng` in soft scope is ambiguous because a global variable by the same name exists: `public_rng` will be treated as a new local. Disambiguate by using `local public_rng` to suppress this warning or `global public_rng` to assign to the existing global variable.
+└ @ /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_OqeiBq/test-short-profile-replay.jl:108
+┌ Warning: Assignment to `legacy_rng` in soft scope is ambiguous because a global variable by the same name exists: `legacy_rng` will be treated as a new local. Disambiguate by using `local legacy_rng` to suppress this warning or `global legacy_rng` to assign to the existing global variable.
+└ @ /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_OqeiBq/test-short-profile-replay.jl:109
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Test Summary:                                                                                      | Pass  Total   Time
+AMAPSim                                                                                            | 3431   3431  54.9s
+  test-architecture-model.jl                                                                       | 1204   1204   8.5s
+    Lateral child state preserves the declared organ symbol without changing draws                 | 1116   1116   5.2s
+    Emitted child axes select one stable category from bearer context                              |   16     16   0.9s
+    Delayed branches start at the theoretical growth-unit end                                      |    5      5   0.4s
+    Lateral productions keep independent site occupancy                                            |   17     17   0.9s
+    Immediate branching on a lethal site precedes traumatic branching                              |    8      8   0.4s
+    Traumatic Markov branches use the theoretical growth-unit end                                  |   25     25   0.4s
+    Traumatic semi-Markov branches preserve the source death scan                                  |   17     17   0.4s
+  test-binomial-replay.jl                                                                          |  424    424   2.7s
+    Positive binomial replay consumes each declared legacy Bernoulli trial                         |   59     59   0.0s
+    Binomial replay rejects unexpected laws incomplete tapes and hidden draws                      |   75     75   0.0s
+    Binomial replay copies isolate tape cursor trial and aggregate logs                            |   29     29   0.0s
+    Shared binomial tapes reproduce independent C++ preformation branches and their bearers        |  255    255   1.4s
+      success0                                                                                     |   54     54   0.5s
+      success1                                                                                     |   73     73   0.4s
+      success2                                                                                     |  103    103   0.4s
+    Actual preformation microplant rejects missing and surplus binomial tape entries               |    6      6   1.3s
+  test-cpp-mechanism-regressions.jl                                                                |   97     97   3.9s
+    Same-time fatal pruning consumes the selected event exactly once                               |   25     25   1.0s
+    Traumatic birth uses the theoretical GU end even after early mortality                         |   30     30   1.1s
+    Capped later cycles retain the historical extra test budget                                    |   32     32   1.4s
+    Mortality in a later cycle tail preserves the scheduled GU end                                 |   10     10   0.4s
+  test-cpp-mechanisms.jl                                                                           |   92     92  15.6s
+    Mechanism observations preserve semantic identity and unavailable data                         |   25     25   1.9s
+    Independent C++ mechanism fixtures retain exact semantic comparisons                           |   54     54  13.6s
+      cycle-delayed-forced                                                                         |    2      2   0.8s
+      cycle-delayed-forced-cap                                                                     |    2      2   0.5s
+      cycle-delayed-forced-cap-second-seed                                                         |    2      2   0.5s
+      cycle-delayed-forced-second-seed                                                             |    2      2   0.6s
+      geometry-lateral45                                                                           |    2      2   0.7s
+      geometry-lateral45-second-seed                                                               |    2      2   0.6s
+      synthetic_death_total_pruning_stage1                                                         |    2      2   0.4s
+      synthetic_death_total_pruning_stage1-second-seed                                             |    2      2   0.4s
+      synthetic_delayed_stage1                                                                     |    2      2   0.5s
+      synthetic_delayed_stage1-second-seed                                                         |    2      2   0.5s
+      synthetic_dormancy_stage3                                                                    |    2      2   0.5s
+      synthetic_dormancy_stage3-second-seed                                                        |    2      2   0.4s
+      synthetic_failed_test_stage1                                                                 |    2      2   0.4s
+      synthetic_failed_test_stage1-second-seed                                                     |    2      2   0.4s
+      synthetic_immediate_semimarkov_stage1                                                        |    2      2   0.5s
+      synthetic_immediate_semimarkov_stage1-second-seed                                            |    2      2   0.5s
+      synthetic_immediate_stage1                                                                   |    2      2   0.5s
+      synthetic_immediate_stage1-second-seed                                                       |    2      2   0.5s
+      synthetic_progressive_pruning_stage5                                                         |    2      2   0.4s
+      synthetic_progressive_pruning_stage5-second-seed                                             |    2      2   0.4s
+      synthetic_traumatic_stage1                                                                   |    2      2   0.4s
+      synthetic_traumatic_stage1-second-seed                                                       |    2      2   0.4s
+      synthetic_unbranched_stage1                                                                  |    2      2   0.4s
+      synthetic_unbranched_stage1-second-seed                                                      |    2      2   0.4s
+      traumatic-tail-mortality-stage1                                                              |    2      2   0.5s
+      traumatic-tail-mortality-stage1-second-seed                                                  |    2      2   0.5s
+    Mechanism comparator never tolerates missing events or exact timing changes                    |   13     13   0.0s
+  test-deterministic-replay.jl                                                                     |  244    244   6.9s
+    Uniform replay accepts only its declared law and consumes no hidden random source              |   51     51   0.0s
+    Replay RNG copies isolate transactional cursors logs and tape storage                          |   25     25   0.0s
+    Bernoulli tapes drive the actual one-dispatch survival microplant                              |   28     28   0.7s
+    Actual microplant replay rejects short and surplus tapes and preserves deterministic endpoints |   17     17   2.2s
+    RNG factory is called before initialization and receives normalized per-plant seeds            |   12     12   1.6s
+    Omitted RNG factory preserves ordinary generation events structure and random state            |   11     11   1.5s
+    The same retained uniform tapes reproduce independent C++ microplant observations              |  100    100   0.8s
+      u025                                                                                         |   38     38   0.4s
+      u075                                                                                         |   38     38   0.4s
+  test-development-kernels.jl                                                                      |  106    106   0.5s
+    Growth-unit timing preserves the legacy equations                                              |    8      8   0.0s
+    Ended-axis geometry horizon follows the legacy output clock                                    |   10     10   0.0s
+    Polycyclism follows the two-state legacy automaton                                             |    6      6   0.0s
+    Shifted counts preserve binodec standard-sampling semantics                                    |    9      9   0.0s
+    Cycle initialization preserves legacy preformation and neoformation                            |   14     14   0.2s
+    Vigor differentiation advances residence and signed jumps                                      |    9      9   0.0s
+    Neoformed tests preserve entry and resampled stopping laws                                     |   10     10   0.0s
+    Initial dormancy preserves the active legacy law branches                                      |    9      9   0.0s
+    Cycle-tail mortality fills tests after the first death                                         |   10     10   0.0s
+    Progressive pruning uses the coefficient fractional part                                       |    9      9   0.1s
+    Mortality position and survival preserve topology counting modes                               |   12     12   0.0s
+  test-distribution-preparation.jl                                                                 |   89     89   8.7s
+    Retired distribution proposal contract emits only a synthetic blocked plan                     |   26     26   1.3s
+    Distribution preparation is portable without the ignored historical manifest                   |   13     13   2.2s
+    Historical distribution evidence stays pinned to its original sources                          |    5      5   0.3s
+    Distribution preparation rejects contamination and implicit execution                          |   18     18   0.6s
+    Distribution preparation rejects changed identity and observation contracts                    |   19     19   4.2s
+    Distribution sample budget records uncertainty rather than claiming power                      |    8      8   0.0s
+  test-mixed-replay.jl                                                                             |  844    844   3.4s
+    Mixed replay observes call context and preserves the declared law order                        |   98     98   0.1s
+    Mixed replay rejects context drift wrong laws and incomplete consumption                       |   89     89   0.1s
+    Mixed replay copies use the candidate RNG and isolate context checked logs                     |   15     15   0.0s
+    Mixed replay reads the thirteen exact numeric tape columns                                     |    5      5   0.0s
+    Mixed tapes reproduce C++ draws events and two active child dispatches                         |  628    628   1.7s
+      all_survive                                                                                  |  203    203   0.6s
+      parent_child_die                                                                             |  203    203   0.5s
+      cycle_tail_child_dies                                                                        |  197    197   0.5s
+    Actual mixed replay cannot obtain its context from the expected tape                           |    9      9   1.6s
+  test-sampling.jl                                                                                 |   24     24   0.0s
+    Standard sampling validates and preserves deterministic RNG branches                           |   24     24   0.0s
+  test-short-profile-replay.jl                                                                     |  307    307   4.6s
+    Legacy residence endpoint consumption preserves public standard sampling                       |   27     27   0.0s
+    Authentic Rauh and Merisier replays match the independently captured first checkpoint          |  150    150   4.5s
+      rauh_initialization                                                                          |   66     66   1.5s
+      merisier_initialization                                                                      |   66     66   3.0s
+    Short profile replay reads the exact pre-event shared uniform                                  |   23     23   0.0s
+    Short profile replay observes the production endpoint draw and stops at a match                |   24     24   0.0s
+    Short profile replay rejects unsupported requests and invalid reference data                   |   83     83   0.0s
+FOCUSED_SECONDS=70.957099
+COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 3431, 0, 0, 0, "54.9s")

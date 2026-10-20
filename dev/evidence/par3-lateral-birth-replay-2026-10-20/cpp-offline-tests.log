@@ -1,0 +1,20 @@
+test_closed_raw_derivation_and_pins (test_lateral_birth_replay.CompletedSourceFixtureTests.test_closed_raw_derivation_and_pins) ... ok
+test_interrupted_or_incomplete_process_rejected (test_lateral_birth_replay.CompletedSourceFixtureTests.test_interrupted_or_incomplete_process_rejected) ... ok
+test_missing_or_leftover_uniforms_rejected (test_lateral_birth_replay.CompletedSourceFixtureTests.test_missing_or_leftover_uniforms_rejected) ... ok
+test_wrong_raw_hash_rejected (test_lateral_birth_replay.CompletedSourceFixtureTests.test_wrong_raw_hash_rejected) ... ok
+test_wrong_wrapper_capacity_rejected (test_lateral_birth_replay.CompletedSourceFixtureTests.test_wrong_wrapper_capacity_rejected) ... ok
+test_256_values_pass_257_fail (test_lateral_birth_replay.IncrementalCapacityTests.test_256_values_pass_257_fail) ... ok
+test_ascii_and_empty_values_guard (test_lateral_birth_replay.IncrementalCapacityTests.test_ascii_and_empty_values_guard) ... ok
+test_changed_base_pin_refused (test_lateral_birth_replay.IncrementalCapacityTests.test_changed_base_pin_refused) ... ok
+test_changed_header_pin_refused (test_lateral_birth_replay.IncrementalCapacityTests.test_changed_header_pin_refused) ... ok
+test_single_reviewed_header_derivation (test_lateral_birth_replay.IncrementalCapacityTests.test_single_reviewed_header_derivation) ... ok
+test_tape256_contexts_and_last_chunk_validation (test_lateral_birth_replay.IncrementalCapacityTests.test_tape256_contexts_and_last_chunk_validation) ... ok
+test_values_after_first_chunk_still_validated (test_lateral_birth_replay.IncrementalCapacityTests.test_values_after_first_chunk_still_validated) ... ok
+test_merisier_raw_only_prefix_and_pins (test_lateral_birth_replay.UnsupportedSourceFixtureTests.test_merisier_raw_only_prefix_and_pins) ... ok
+test_merisier_unsupported_is_not_a_completed_source_run (test_lateral_birth_replay.UnsupportedSourceFixtureTests.test_merisier_unsupported_is_not_a_completed_source_run) ... ok
+test_unsupported_did_not_consume_28th_uniform (test_lateral_birth_replay.UnsupportedSourceFixtureTests.test_unsupported_did_not_consume_28th_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.055s
+
+OK

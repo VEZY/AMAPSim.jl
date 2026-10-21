@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(julia = \"1.13.1\", amapsim_source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", amapsim_version = \"0.1.0\", pse_source = \"/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/PlantSimEngine.jl\", pse_root = \"/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz\", pse_version = \"0.15.1\", project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", parent_pid = 79815)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "73d9f7eb"
+  }
+}

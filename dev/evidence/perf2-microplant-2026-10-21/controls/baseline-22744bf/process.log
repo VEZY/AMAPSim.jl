@@ -1,0 +1,5 @@
+COFFEE_CONTROL_SOURCE /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/baseline-22744bf/src/AMAPSim.jl
+COFFEE_CONTROL_H1 Dict("raw_products" => 20, "native_leaves" => 20, "axes" => 20, "pending_axes" => 0)
+COFFEE_CONTROL_H3 Dict{String, Real}("basal_area_cm2" => 4.147354097987811, "height_cm" => 96.46101132586134, "axes" => 613, "pending" => 0, "leaf_area_m2" => 1.5858864465371052, "leaves" => 613, "diameter_cm" => 2.297950226523088)
+COFFEE_CONTROL_COMPARISON Dict{String, Real}("horizon" => 5, "leaves" => 2598, "diameter_cm" => 4.3854525866226)
+COFFEE_CONTROL_COMPLETE Dict{String, Real}("n" => 20, "mean_leaves" => 614.5)

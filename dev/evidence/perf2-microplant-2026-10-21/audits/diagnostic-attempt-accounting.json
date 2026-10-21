@@ -1,0 +1,136 @@
+{
+  "attempts": [
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/after-callable",
+      "close_receipt_sha256": "d18ae573bff4ebd7eac35694d6f58cace91a90731db6012d64dbbaa7f598f1e1",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/after-materializer-runtime",
+      "close_receipt_sha256": "d5db9920239d6facda1cb2f94aa9ba257c3ea5a33120b77dd0d7c690ad6e96ff",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/after-min-adapter",
+      "close_receipt_sha256": "b15f3e0ce77aa26e4e921bce46dc69832d4d546c8d7eb421c85f91847eace3bf",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/after-normal",
+      "close_receipt_sha256": "b67d8c971fb3f734064b67183082cd02eb0cf7d001c674c2e5f8eebfa21bb587",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/after-rng-slot",
+      "close_receipt_sha256": "ae810df577a8dc6eb54a87e6d4a50c853d2755fc6b7d0fdbff17fcf879ca651e",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/after-runtime",
+      "close_receipt_sha256": "2e8962105af1d66c3350f401dd751ceb6b9ab143e80e9497128963e206baa215",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/before-fast",
+      "close_receipt_sha256": "a90fd52af325d76a9b8d6a0423b227f8c63d6f2c2f6edeaa39d0988e99a54585",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/before-normal",
+      "close_receipt_sha256": "7ff55dc898b7237bee85e6edbd2332790fc00c3f43a13a41ce764f8e651f30fd",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline",
+      "close_receipt_sha256": "e6b433e57e78bdf710bc86c991a6bc689392e7401888d357718a56663234efe8",
+      "process_exitcode": 1,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-env",
+      "close_receipt_sha256": "f3ad25266e6516b6b2c01252b1ee5652e77b37d6f723dbd3c0e4c1c322c1a039",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 15,
+      "timed_out": true,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/focused",
+      "close_receipt_sha256": "17da0b17c609a0b096a5397e2ab0e2ca1a7807b33aa0227dc42ff3ee97e0f4d9",
+      "process_exitcode": 1,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/integrity-scope",
+      "close_receipt_sha256": "af205886c10b53a6930e2e8bbf4da7a9ece98cba4b15fd18578954766a233ddb",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 15,
+      "timed_out": true,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    },
+    {
+      "archive_directory": "archive/validation/perf2-microplant-2026-10-21/trace-before",
+      "close_receipt_sha256": "88c9f76cf25aef6c60185d5bcf671959aab9dd8574e4a06907ce56c55e46090b",
+      "process_exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false,
+      "use": "diagnostic only; excluded from accepted performance estimate and completed-validation claims"
+    }
+  ],
+  "final_global_archive_directory": "archive/validation/perf2-microplant-2026-10-21/global-final",
+  "final_global_assertions_passed": 19981,
+  "final_global_claimed_pass": true,
+  "final_global_receipt": "runs/global-final/close-result.json",
+  "final_global_status": "completed_passed",
+  "offline_audit_guard_attempts": [
+    {
+      "accepted_result": false,
+      "sha256": "48738c85ac7af849fadb44df1df34b86a0009f08578393101882c71a016a78b2",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/final-audit-attempt1-guard.json",
+      "status": "audit_guard_stopped_no_acceptance_receipt_written"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "compact accounting of other closed attempts retained in the external archive; no inferred outcome from active logs"
+}

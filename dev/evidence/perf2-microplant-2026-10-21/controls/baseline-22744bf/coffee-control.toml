@@ -1,0 +1,27 @@
+julia = "1.13.1"
+project = "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/baseline-22744bf/test/Project.toml"
+source = "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/baseline-22744bf/src/AMAPSim.jl"
+
+[comparison]
+diameter_cm = 4.3854525866226
+horizon = 5
+leaves = 2598
+
+[ensemble]
+mean_leaves = 614.5
+n = 20
+
+[h1]
+axes = 20
+native_leaves = 20
+pending_axes = 0
+raw_products = 20
+
+[h3]
+axes = 613
+basal_area_cm2 = 4.147354097987811
+diameter_cm = 2.297950226523088
+height_cm = 96.46101132586134
+leaf_area_m2 = 1.5858864465371052
+leaves = 613
+pending = 0

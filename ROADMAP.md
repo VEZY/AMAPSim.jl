@@ -644,11 +644,31 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   plages sont conservés ; une seule mesure froide par profil/révision ne donne
   pas d'intervalle de confiance ni de budget temps réel. Les 128 assertions
   ciblées d'initialisation/propriété des états, les 19 contrôles du harnais et
-  les deux rejeux C++/Julia bornés passent via Kaimon sans divergence. La suite
-  globale n'aboutit pas dans son budget de 600 s : à l'arrêt, elle compile dans
-  LLVM un test de rejeu microplante. Aucun résultat global n'est revendiqué ;
-  ce coût de validation reste à investiguer. Voir le
-  [rapport avant/après PERF-2](dev/evidence/perf2-compilation-2026-10-21/README.md).
+  les deux rejeux C++/Julia bornés passent via Kaimon sans divergence. Le premier
+  essai global de ce lot s'était arrêté dans son budget de 600 s, en compilation
+  LLVM depuis un test microplante ; ce point d'arrêt ne mesure pas le coût du
+  seul test. Voir le [rapport historique avant/après](dev/evidence/perf2-compilation-2026-10-21/README.md).
+  **Réutilisation entre RNG de rejeu (2026-10-21) :** les statuts Plant initiaux
+  recevant une `rng_factory` partagent désormais le type de leur cellule RNG,
+  tout en conservant les objets et méthodes RNG réellement fournis. Le chemin
+  sans factory est inchangé. Sur trois adaptateurs microplante de types distincts,
+  une paire avant/après en compilation normale `-O0 --inline=no` donne
+  **17,444 à 15,490 s de compilation cumulée (-11,2 %)** ; les deux adaptateurs
+  supplémentaires passent de **4,222 à 2,717 s (-35,6 %)**. Les types de statut
+  conservés passent de trois à un. Ce protocole mesure la réutilisation entre
+  types dans un processus, sans démontrer un gain général du premier appel
+  ni des performances ordinaires `-O2`. États publics et RNG complets sont
+  identiques. Les 1 751 assertions ciblées, les 25 contrôles d'intégrité et les
+  rejeux complets bornés Rauh/Merisier au stade 2 passent via Kaimon, avec MTG
+  finaux identiques et aucun premier écart. La suite Julia globale passe
+  **19 981/19 981 assertions**, sans échec ni erreur, en **703,11 s**, sous le
+  plafond de 900 s, en compilation normale `-O0 --inline=no` avec sources
+  figées. Le premier parcours complet (724,67 s) avait révélé
+  31 attentes café antérieures à la correction des naissances Nature 2 et un
+  inventaire englobant à tort des corpus indépendants. Le code précédent
+  reproduit les valeurs café ; seuls les tests et le périmètre du registre ont
+  été réconciliés, sans modifier les modèles, tirages, tolérances ou fixtures.
+  Voir le [rapport microplante, preuves et limites](dev/evidence/perf2-microplant-2026-10-21/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

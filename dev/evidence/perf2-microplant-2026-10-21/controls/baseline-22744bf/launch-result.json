@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(child_pid = 56802, deadline_seconds = 180, baseline = \"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/baseline-22744bf\")",
+        "type": "text"
+      }
+    ],
+    "eval_id": "c3ac323c"
+  }
+}

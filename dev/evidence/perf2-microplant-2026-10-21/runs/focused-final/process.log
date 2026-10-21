@@ -1,0 +1,89 @@
+FOCUSED_TEST_BOOT epoch_seconds=1.792600210468462e9 Julia=1.13.1
+FOCUSED_TEST_ENV project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl runner_version=1.3.2 threads=1 compile_enabled=3 opt_level=0 inline=1
+FOCUSED_TEST_COPY file="test-deterministic-replay.jl" bytes=17079 sha256=e73896ea27f71751a2758492b7587fbbd1694cf3473015c2f537189a54b5a6f8
+FOCUSED_TEST_COPY file="test-binomial-replay.jl" bytes=16898 sha256=03ce763ea67413ae38d208e82a54b0e236385a4059c4eba482efe0a8b99d11dd
+FOCUSED_TEST_COPY file="test-mixed-replay.jl" bytes=21256 sha256=837e4ffa0e467a7669c52745566a80a938fe3e9f7344f7ba1009ca35d6997b4e
+FOCUSED_TEST_COPY file="test-status-ownership.jl" bytes=2932 sha256=5c43aabc8851b0209fe789fec5860ed9d46a0159dc26736d2f7d1c52d1edd344
+FOCUSED_TEST_COPY file="test-custom-rng-status.jl" bytes=7191 sha256=e77da1d7719f0479cb333d31bff517f65510efc0ca4be89249a537d729d4d4e8
+FOCUSED_TEST_COPY file="test-status-initializer-compilation.jl" bytes=10870 sha256=fc211ea832c5ac994a3f6f11d053d7bb6ebab4c7ec447a0e403dbfb6d8068ba3
+FOCUSED_TEST_DISCOVERY_BEGIN files=6 elapsed_seconds=2.846574292
+FOCUSED_TESTSET_START epoch_seconds=1.792600216960106e9 elapsed_seconds=6.491686667 parent="<root>" current="AMAPSim"
+FOCUSED_TESTSET_START epoch_seconds=1.792600216960623e9 elapsed_seconds=6.492203625 parent="AMAPSim" current="test-binomial-replay.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792600216960872e9 elapsed_seconds=6.49245225 parent="test-binomial-replay.jl" current="Positive binomial replay consumes each declared legacy Bernoulli trial"
+FOCUSED_TESTSET_START epoch_seconds=1.792600217016017e9 elapsed_seconds=6.547598625 parent="test-binomial-replay.jl" current="Binomial replay rejects unexpected laws incomplete tapes and hidden draws"
+FOCUSED_TESTSET_START epoch_seconds=1.792600217050176e9 elapsed_seconds=6.581756959 parent="test-binomial-replay.jl" current="Binomial replay copies isolate tape cursor trial and aggregate logs"
+FOCUSED_TESTSET_START epoch_seconds=1.792600217067219e9 elapsed_seconds=6.5987995 parent="test-binomial-replay.jl" current="Shared binomial tapes reproduce independent C++ preformation branches and their bearers"
+FOCUSED_TESTSET_START epoch_seconds=1.792600218943382e9 elapsed_seconds=8.474948417 parent="test-binomial-replay.jl" current="Actual preformation microplant rejects missing and surplus binomial tape entries"
+FOCUSED_TESTSET_START epoch_seconds=1.792600220465118e9 elapsed_seconds=9.99667225 parent="AMAPSim" current="test-custom-rng-status.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792600220465328e9 elapsed_seconds=9.996881209 parent="test-custom-rng-status.jl" current="Custom factories share a retained RNG slot while preserving per-plant stream ownership"
+FOCUSED_TESTSET_START epoch_seconds=1.792600221232883e9 elapsed_seconds=10.764430792 parent="test-custom-rng-status.jl" current="Default concrete RNG storage and custom Xoshiro storage keep identical ordinary development"
+FOCUSED_TESTSET_START epoch_seconds=1.792600221742938e9 elapsed_seconds=11.274481667 parent="AMAPSim" current="test-deterministic-replay.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792600221743134e9 elapsed_seconds=11.274677167 parent="test-deterministic-replay.jl" current="Uniform replay accepts only its declared law and consumes no hidden random source"
+FOCUSED_TESTSET_START epoch_seconds=1.792600221777758e9 elapsed_seconds=11.309301959 parent="test-deterministic-replay.jl" current="Replay RNG copies isolate transactional cursors logs and tape storage"
+FOCUSED_TESTSET_START epoch_seconds=1.792600221788264e9 elapsed_seconds=11.319807667 parent="test-deterministic-replay.jl" current="Bernoulli tapes drive the actual one-dispatch survival microplant"
+FOCUSED_TESTSET_START epoch_seconds=1.792600222610607e9 elapsed_seconds=12.142144334 parent="test-deterministic-replay.jl" current="Actual microplant replay rejects short and surplus tapes and preserves deterministic endpoints"
+FOCUSED_TESTSET_START epoch_seconds=1.792600225188504e9 elapsed_seconds=14.720020792 parent="test-deterministic-replay.jl" current="RNG factory is called before initialization and receives normalized per-plant seeds"
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+FOCUSED_TESTSET_START epoch_seconds=1.792600226887214e9 elapsed_seconds=16.41871725 parent="test-deterministic-replay.jl" current="Omitted RNG factory preserves ordinary generation events structure and random state"
+FOCUSED_TESTSET_START epoch_seconds=1.79260022846405e9 elapsed_seconds=17.99554175 parent="test-deterministic-replay.jl" current="The same retained uniform tapes reproduce independent C++ microplant observations"
+FOCUSED_TESTSET_START epoch_seconds=1.792600229316894e9 elapsed_seconds=18.848378334 parent="AMAPSim" current="test-mixed-replay.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792600229317119e9 elapsed_seconds=18.8486025 parent="test-mixed-replay.jl" current="Mixed replay observes call context and preserves the declared law order"
+FOCUSED_TESTSET_START epoch_seconds=1.792600229384586e9 elapsed_seconds=18.916070459 parent="test-mixed-replay.jl" current="Mixed replay rejects context drift wrong laws and incomplete consumption"
+FOCUSED_TESTSET_START epoch_seconds=1.792600229455108e9 elapsed_seconds=18.986591625 parent="test-mixed-replay.jl" current="Mixed replay copies use the candidate RNG and isolate context checked logs"
+FOCUSED_TESTSET_START epoch_seconds=1.792600229469941e9 elapsed_seconds=19.001423792 parent="test-mixed-replay.jl" current="Mixed replay reads the thirteen exact numeric tape columns"
+FOCUSED_TESTSET_START epoch_seconds=1.7926002294908e9 elapsed_seconds=19.022283959 parent="test-mixed-replay.jl" current="Mixed tapes reproduce C++ draws events and two active child dispatches"
+FOCUSED_TESTSET_START epoch_seconds=1.792600231341136e9 elapsed_seconds=20.87260525 parent="test-mixed-replay.jl" current="Actual mixed replay cannot obtain its context from the expected tape"
+FOCUSED_TESTSET_START epoch_seconds=1.792600233081616e9 elapsed_seconds=22.613071375 parent="AMAPSim" current="test-status-initializer-compilation.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792600233081845e9 elapsed_seconds=22.613298875 parent="test-status-initializer-compilation.jl" current="Stable status initializer retains scalar function and dictionary plant specifications"
+FOCUSED_TESTSET_START epoch_seconds=1.79260023528127e9 elapsed_seconds=24.812708084 parent="test-status-initializer-compilation.jl" current="Status initializer invokes the factory once before real botanical random draws"
+FOCUSED_TESTSET_START epoch_seconds=1.79260023595261e9 elapsed_seconds=25.484043375 parent="test-status-initializer-compilation.jl" current="Retained category initiation callback still selects emitted axes through ordinary development"
+FOCUSED_TESTSET_START epoch_seconds=1.792600236412373e9 elapsed_seconds=25.943802042 parent="test-status-initializer-compilation.jl" current="Pre-initialization specification failures preserve the source topology and allow a clean retry"
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+FOCUSED_TESTSET_START epoch_seconds=1.792600237255184e9 elapsed_seconds=26.786606375 parent="AMAPSim" current="test-status-ownership.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792600237255389e9 elapsed_seconds=26.786811042 parent="test-status-ownership.jl" current="PlantSimEngine Status is registry-owned, never an MTG attribute"
+Issue in function #_objects_from_mtg##2 for node #2.
+Test Summary:                                                                                      | Pass  Total   Time
+AMAPSim                                                                                            | 1751   1751  20.4s
+  test-binomial-replay.jl                                                                          |  424    424   3.5s
+    Positive binomial replay consumes each declared legacy Bernoulli trial                         |   59     59   0.1s
+    Binomial replay rejects unexpected laws incomplete tapes and hidden draws                      |   75     75   0.0s
+    Binomial replay copies isolate tape cursor trial and aggregate logs                            |   29     29   0.0s
+    Shared binomial tapes reproduce independent C++ preformation branches and their bearers        |  255    255   1.9s
+      success0                                                                                     |   54     54   0.9s
+      success1                                                                                     |   73     73   0.5s
+      success2                                                                                     |  103    103   0.5s
+    Actual preformation microplant rejects missing and surplus binomial tape entries               |    6      6   1.5s
+  test-custom-rng-status.jl                                                                        |  111    111   1.3s
+    Custom factories share a retained RNG slot while preserving per-plant stream ownership         |   91     91   0.8s
+    Default concrete RNG storage and custom Xoshiro storage keep identical ordinary development    |   20     20   0.5s
+  test-deterministic-replay.jl                                                                     |  244    244   7.6s
+    Uniform replay accepts only its declared law and consumes no hidden random source              |   51     51   0.0s
+    Replay RNG copies isolate transactional cursors logs and tape storage                          |   25     25   0.0s
+    Bernoulli tapes drive the actual one-dispatch survival microplant                              |   28     28   0.8s
+    Actual microplant replay rejects short and surplus tapes and preserves deterministic endpoints |   17     17   2.6s
+    RNG factory is called before initialization and receives normalized per-plant seeds            |   12     12   1.7s
+    Omitted RNG factory preserves ordinary generation events structure and random state            |   11     11   1.6s
+    The same retained uniform tapes reproduce independent C++ microplant observations              |  100    100   0.9s
+      u025                                                                                         |   38     38   0.4s
+      u075                                                                                         |   38     38   0.4s
+  test-mixed-replay.jl                                                                             |  844    844   3.8s
+    Mixed replay observes call context and preserves the declared law order                        |   98     98   0.1s
+    Mixed replay rejects context drift wrong laws and incomplete consumption                       |   89     89   0.1s
+    Mixed replay copies use the candidate RNG and isolate context checked logs                     |   15     15   0.0s
+    Mixed replay reads the thirteen exact numeric tape columns                                     |    5      5   0.0s
+    Mixed tapes reproduce C++ draws events and two active child dispatches                         |  628    628   1.9s
+      all_survive                                                                                  |  203    203   0.7s
+      parent_child_die                                                                             |  203    203   0.5s
+      cycle_tail_child_dies                                                                        |  197    197   0.5s
+    Actual mixed replay cannot obtain its context from the expected tape                           |    9      9   1.7s
+  test-status-initializer-compilation.jl                                                           |  108    108   4.2s
+    Stable status initializer retains scalar function and dictionary plant specifications          |   78     78   2.2s
+    Status initializer invokes the factory once before real botanical random draws                 |    9      9   0.7s
+    Retained category initiation callback still selects emitted axes through ordinary development  |    9      9   0.5s
+    Pre-initialization specification failures preserve the source topology and allow a clean retry |   12     12   0.8s
+  test-status-ownership.jl                                                                         |   20     20   0.1s
+    PlantSimEngine Status is registry-owned, never an MTG attribute                                |   20     20   0.1s
+FOCUSED_TEST_COUNTS Test.TestCounts(true, 0, 0, 0, 0, 1751, 0, 0, 0, "20.4s")
+FOCUSED_TEST_COMPLETE seconds=24.051449166 allocated_bytes=1785174736 gc_seconds=0.415064459 source_test_bytes_unchanged=true elapsed_seconds=26.902701459

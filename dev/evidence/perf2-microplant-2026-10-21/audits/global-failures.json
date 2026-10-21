@@ -1,0 +1,162 @@
+[
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:421",
+    "expression": "Expression: length(raw_products) == length(direct_leaves) == 14",
+    "evaluated": "Evaluated: 20 == 20 == 14"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:422",
+    "expression": "Expression: pending_axes == 6",
+    "evaluated": "Evaluated: 0 == 6"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:452",
+    "expression": "Expression: length(direct_objects) == 14",
+    "evaluated": "Evaluated: 20 == 14"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:749",
+    "expression": "Expression: length(leaves) == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:750",
+    "expression": "Expression: pending_axes == 12",
+    "evaluated": "Evaluated: 0 == 12"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:782",
+    "expression": "Expression: architecture.pending_leaf_program_axis_count == 12",
+    "evaluated": "Evaluated: 0 == 12"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:783",
+    "expression": "Expression: architecture.native_leaf_count == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:784",
+    "expression": "Expression: architecture.active_leaf_count == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:795",
+    "expression": "Expression: architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+    "evaluated": "Evaluated: 1.5858864465371052 \u2248 1.4031898180888744"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:986",
+    "expression": "Expression: length(initial_ids) == 14",
+    "evaluated": "Evaluated: 20 == 14"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1008",
+    "expression": "Expression: length(continued_leaves) == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1009",
+    "expression": "Expression: count(isempty \u2218 _coffee_axis_direct_leaf_products, continued_axes) == 12",
+    "evaluated": "Evaluated: 0 == 12"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1014",
+    "expression": "Expression: length(model_objects(continued.result.model; scale = :Leaf)) == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1078",
+    "expression": "Expression: length(restored_leaves) == length(source_leaves) == 14",
+    "evaluated": "Evaluated: 20 == 20 == 14"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1272",
+    "expression": "Expression: architecture.pending_leaf_program_axis_count == 12",
+    "evaluated": "Evaluated: 0 == 12"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1273",
+    "expression": "Expression: architecture.native_leaf_count == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1274",
+    "expression": "Expression: architecture.active_leaf_count == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1276",
+    "expression": "Expression: architecture.developed_leaf_count == 601",
+    "evaluated": "Evaluated: 613 == 601"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1279",
+    "expression": "Expression: architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+    "evaluated": "Evaluated: 1.5858864465371052 \u2248 1.4031898180888744"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1288",
+    "expression": "Expression: radial.trunk_basal_diameter_cm \u2248 2.202537615240426",
+    "evaluated": "Evaluated: 2.297950226523088 \u2248 2.202537615240426"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1289",
+    "expression": "Expression: radial.trunk_basal_area_cm2 \u2248 3.8101015371447953",
+    "evaluated": "Evaluated: 4.147354097987811 \u2248 3.8101015371447953"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1300",
+    "expression": "Expression: geometry.height_cm \u2248 96.0",
+    "evaluated": "Evaluated: 96.46101132586134 \u2248 96.0"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1320",
+    "expression": "Expression: count(isempty \u2218 _coffee_axis_direct_leaf_products, leaf_program_axes) == 12",
+    "evaluated": "Evaluated: 0 == 12"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1487",
+    "expression": "Expression: comparison.developed_leaf_count == 2599",
+    "evaluated": "Evaluated: 2598 == 2599"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1489",
+    "expression": "Expression: comparison_radial.trunk_basal_diameter_cm \u2248 4.257030396270789",
+    "evaluated": "Evaluated: 4.3854525866226 \u2248 4.257030396270789"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1526",
+    "expression": "Expression: sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) \u2248 605.4",
+    "evaluated": "Evaluated: 614.5 \u2248 605.4"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:396",
+    "expression": "Expression: count((==)(0), coffee_counts) == 6",
+    "evaluated": "Evaluated: 0 == 6"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:397",
+    "expression": "Expression: count((==)(1), coffee_counts) == 14",
+    "evaluated": "Evaluated: 20 == 14"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:437",
+    "expression": "Expression: count((==)(0), outside_profile_counts) == 2",
+    "evaluated": "Evaluated: 0 == 2"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:438",
+    "expression": "Expression: count((==)(2), outside_profile_counts) == 4",
+    "evaluated": "Evaluated: 0 == 4"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:439",
+    "expression": "Expression: count((==)(3), outside_profile_counts) == 14",
+    "evaluated": "Evaluated: 20 == 14"
+  },
+  {
+    "location": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-fixture-integrity.jl:9",
+    "expression": "Expression: ledger.file_count == 38",
+    "evaluated": "Evaluated: 247 == 38"
+  }
+]

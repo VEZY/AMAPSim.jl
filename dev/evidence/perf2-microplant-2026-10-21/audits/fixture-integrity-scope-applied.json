@@ -1,0 +1,16 @@
+{
+  "status": "applied_only_two_authorized_test_files_pending_kaimon_validation",
+  "patch_sha256": "9def0e20625579016651b64ed173c8e6b5306a6455c9be1219646345ec35a75f",
+  "files": {
+    "test/fixture_integrity.jl": {
+      "before_sha256": "cebb2fc32f9e03586ae7f3df276431ec2b181c4bf953d7d70cb49e08f9d38a7a",
+      "after_sha256": "50b9b6b9126cc92339de376f9069d76a93b6f917527d59c829642271f8ce8918"
+    },
+    "test/test-fixture-integrity.jl": {
+      "before_sha256": "a3ea65ff1528c6295d7f08f48ab1501243f4d393b5c2664b89313ea87a01aeb0",
+      "after_sha256": "be0099db9d9f679b9f93b5c97549b12e520dd935b6be2d6be4f0e8e812d7db94"
+    }
+  },
+  "executed_julia": false,
+  "fixture_files_modified": false
+}

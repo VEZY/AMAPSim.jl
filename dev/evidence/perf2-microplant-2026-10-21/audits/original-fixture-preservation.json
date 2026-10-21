@@ -1,0 +1,20 @@
+{
+  "all_original_fixture_bytes_unchanged": true,
+  "baseline_commit": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+  "earlier_preservation_preflight": {
+    "check_count": 1341,
+    "scope": "earlier static source/reference audit; not a claim that all later test files are unchanged",
+    "sha256": "c59aa71f9a17492991b71f294c09e373d3108f9ef4a663dd06ab59be0ac7a3c5",
+    "source_path": "archive/validation/perf2-microplant-2026-10-21/preservation-preflight-independent.json",
+    "status": "passed_independent_original_preservation_audit"
+  },
+  "fixture_file_count": 404,
+  "inventory_sha256": "bbbe9292735abe051c717150c7162a37319d5b820694474913ff9134f649c9f4",
+  "limits": [
+    "Only original baseline fixture files are covered by this current byte audit.",
+    "Fixture preservation is not a semantic or complete-suite pass."
+  ],
+  "method": "Read-only git ls-tree of baseline and direct Git blob reconstruction plus SHA256 of current bytes; no Julia execution or source modification.",
+  "schema_version": 1,
+  "status": "passed_read_only_original_fixture_byte_audit"
+}

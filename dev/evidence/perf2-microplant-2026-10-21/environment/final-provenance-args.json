@@ -1,0 +1,1 @@
+{"ses": "df741517", "e": "import PlantSimEngine; (julia=string(VERSION),amapsim_source=pathof(AMAPSim),amapsim_version=string(Base.pkgversion(AMAPSim)),pse_source=pathof(PlantSimEngine),pse_root=pkgdir(PlantSimEngine),pse_version=string(Base.pkgversion(PlantSimEngine)),project=Base.active_project(),parent_pid=getpid())", "q": false, "max_output": 1500}

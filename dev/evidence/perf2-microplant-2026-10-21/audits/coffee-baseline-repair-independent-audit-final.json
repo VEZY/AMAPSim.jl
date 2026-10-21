@@ -1,0 +1,507 @@
+{
+  "baseline": {
+    "commit": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+    "ignored_manifest_copied_byte_identical": true,
+    "manifest_sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+    "mismatches": [],
+    "source_files_verified": 31,
+    "tracked_files_verified": 1290,
+    "tracked_inventory_sha256": "7044629d36ac04d2f6be0a33e6225491f7d55662a305819f1de65753ea9a6817"
+  },
+  "created_utc": "2026-10-21T16:54:40.714796+00:00",
+  "default_source": {
+    "base_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+    "coffee_example_files_verified_unchanged": 14,
+    "coffee_omits_rng_factory": true,
+    "current_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+    "exact_baseline_after_removing_custom_factory_branch": true,
+    "other_production_sources_unchanged": true
+  },
+  "evidence_sha256": {
+    "baseline-environment.json": "d8499a1cb553bcfafc8262a01345328a843b931135448df1d5b00ccad104d96a",
+    "coffee-baseline-env/close-result.json": "f3ad25266e6516b6b2c01252b1ee5652e77b37d6f723dbd3c0e4c1c322c1a039",
+    "coffee-baseline-metrics.jl": "ff52c4231c3b4973026e04199506407f229c85034dfa0d52fd28a97acac4df5c",
+    "coffee-baseline-metrics/close-result.json": "fbf7700faad8abb84bec6ec55be37e2334ededc178f2df4b6bd595e6e1f7bf74",
+    "coffee-baseline-metrics/coffee-control.toml": "0c308a9f71bc39e392a16b877667fde419320dbaa4e48ccbb6ca9d771676453c",
+    "coffee-baseline-metrics/launch-args.json": "655ba4c536084691b043f4a02237e155cf091a49dc15d0eece0e9e8c6a09f25e",
+    "coffee-baseline-metrics/process.log": "93976d66ffc3f2e4b9193820525bca0dd42c9efe99905064acb866050b7cdfdf",
+    "coffee-baseline/close-result.json": "e6b433e57e78bdf710bc86c991a6bc689392e7401888d357718a56663234efe8",
+    "fixture-integrity-scope.patch": "9def0e20625579016651b64ed173c8e6b5306a6455c9be1219646345ec35a75f",
+    "global-normal/process.log": "2f49b55513fbdd310e4bfcd5e617e7fa447224458a793d5ce0a354842b351502"
+  },
+  "executed_julia": false,
+  "expectation_repairs": {
+    "changes": [
+      {
+        "after": "@test length(raw_products) == length(direct_leaves) == 20",
+        "before": "@test length(raw_products) == length(direct_leaves) == 14",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test pending_axes == 0",
+        "before": "@test pending_axes == 6",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test length(direct_objects) == 20",
+        "before": "@test length(direct_objects) == 14",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test length(leaves) == 613",
+        "before": "@test length(leaves) == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test pending_axes == 0",
+        "before": "@test pending_axes == 12",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.pending_leaf_program_axis_count == 0",
+        "before": "@test architecture.pending_leaf_program_axis_count == 12",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.native_leaf_count == 613",
+        "before": "@test architecture.native_leaf_count == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.active_leaf_count == 613",
+        "before": "@test architecture.active_leaf_count == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.estimated_leaf_area_m2 \u2248 1.5858864465371052",
+        "before": "@test architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test length(initial_ids) == 20",
+        "before": "@test length(initial_ids) == 14",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test length(continued_leaves) == 613",
+        "before": "@test length(continued_leaves) == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test count(isempty \u2218 _coffee_axis_direct_leaf_products, continued_axes) == 0",
+        "before": "@test count(isempty \u2218 _coffee_axis_direct_leaf_products, continued_axes) == 12",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test length(model_objects(continued.result.model; scale=:Leaf)) == 613",
+        "before": "@test length(model_objects(continued.result.model; scale=:Leaf)) == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test length(restored_leaves) == length(source_leaves) == 20",
+        "before": "@test length(restored_leaves) == length(source_leaves) == 14",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.pending_leaf_program_axis_count == 0",
+        "before": "@test architecture.pending_leaf_program_axis_count == 12",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.native_leaf_count == 613",
+        "before": "@test architecture.native_leaf_count == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.active_leaf_count == 613",
+        "before": "@test architecture.active_leaf_count == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.developed_leaf_count == 613",
+        "before": "@test architecture.developed_leaf_count == 601",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test architecture.estimated_leaf_area_m2 \u2248 1.5858864465371052",
+        "before": "@test architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test radial.trunk_basal_diameter_cm \u2248 2.297950226523088",
+        "before": "@test radial.trunk_basal_diameter_cm \u2248 2.202537615240426",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test radial.trunk_basal_area_cm2 \u2248 4.147354097987811",
+        "before": "@test radial.trunk_basal_area_cm2 \u2248 3.8101015371447953",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test geometry.height_cm \u2248 96.46101132586134",
+        "before": "@test geometry.height_cm \u2248 96.0",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": ") == 0",
+        "before": ") == 12",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test comparison.developed_leaf_count == 2598",
+        "before": "@test comparison.developed_leaf_count == 2599",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test comparison_radial.trunk_basal_diameter_cm \u2248 4.3854525866226",
+        "before": "@test comparison_radial.trunk_basal_diameter_cm \u2248 4.257030396270789",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) \u2248 614.5",
+        "before": "@test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) \u2248 605.4",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test count(==(0), coffee_counts) == 0",
+        "before": "@test count(==(0), coffee_counts) == 6",
+        "path": "test/test-developmental-site-characterization.jl"
+      },
+      {
+        "after": "@test count(==(1), coffee_counts) == 20",
+        "before": "@test count(==(1), coffee_counts) == 14",
+        "path": "test/test-developmental-site-characterization.jl"
+      },
+      {
+        "after": "@test count(==(0), outside_profile_counts) == 0",
+        "before": "@test count(==(0), outside_profile_counts) == 2",
+        "path": "test/test-developmental-site-characterization.jl"
+      },
+      {
+        "after": "@test count(==(2), outside_profile_counts) == 0",
+        "before": "@test count(==(2), outside_profile_counts) == 4",
+        "path": "test/test-developmental-site-characterization.jl"
+      },
+      {
+        "after": "@test count(==(3), outside_profile_counts) == 20",
+        "before": "@test count(==(3), outside_profile_counts) == 14",
+        "path": "test/test-developmental-site-characterization.jl"
+      }
+    ],
+    "hashes": {
+      "test/test-coffee-example.jl": "517c38b86a40ce1234925923d0579da0f9977e08cf17a0d6e81ee3788d3db515",
+      "test/test-developmental-site-characterization.jl": "d000d0b6b93ef46ab911c50c4474ec4f5f169fcb075e242c852a39cdb388a678"
+    },
+    "literal_assertions_updated": 31,
+    "original_nonliteral_API_ownership_RNG_OPF_continuation_checks_preserved": true,
+    "original_tolerances_and_scientific_envelopes_preserved": true,
+    "prior_failed_assertions": [
+      {
+        "evaluated": "Evaluated: 20 == 20 == 14",
+        "expression": "Expression: length(raw_products) == length(direct_leaves) == 14",
+        "test": "Coffee foliar events emit native Leaves without changing H1 scheduling: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:421"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 6",
+        "expression": "Expression: pending_axes == 6",
+        "test": "Coffee foliar events emit native Leaves without changing H1 scheduling: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:422"
+      },
+      {
+        "evaluated": "Evaluated: 20 == 14",
+        "expression": "Expression: length(direct_objects) == 14",
+        "test": "Coffee foliar events emit native Leaves without changing H1 scheduling: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:452"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: length(leaves) == 601",
+        "test": "Coffee H3 uses direct native Leaf products: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:749"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 12",
+        "expression": "Expression: pending_axes == 12",
+        "test": "Coffee H3 uses direct native Leaf products: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:750"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 12",
+        "expression": "Expression: architecture.pending_leaf_program_axis_count == 12",
+        "test": "Coffee H3 uses direct native Leaf products: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:782"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: architecture.native_leaf_count == 601",
+        "test": "Coffee H3 uses direct native Leaf products: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:783"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: architecture.active_leaf_count == 601",
+        "test": "Coffee H3 uses direct native Leaf products: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:784"
+      },
+      {
+        "evaluated": "Evaluated: 1.5858864465371052 \u2248 1.4031898180888744",
+        "expression": "Expression: architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+        "test": "Coffee H3 uses direct native Leaf products: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:795"
+      },
+      {
+        "evaluated": "Evaluated: 20 == 14",
+        "expression": "Expression: length(initial_ids) == 14",
+        "test": "Direct coffee continuation H1 to H3 matches a fresh H3: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:986"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: length(continued_leaves) == 601",
+        "test": "Direct coffee continuation H1 to H3 matches a fresh H3: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1008"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 12",
+        "expression": "Expression: count(isempty \u2218 _coffee_axis_direct_leaf_products, continued_axes) == 12",
+        "test": "Direct coffee continuation H1 to H3 matches a fresh H3: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1009"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: length(model_objects(continued.result.model; scale = :Leaf)) == 601",
+        "test": "Direct coffee continuation H1 to H3 matches a fresh H3: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1014"
+      },
+      {
+        "evaluated": "Evaluated: 20 == 20 == 14",
+        "expression": "Expression: length(restored_leaves) == length(source_leaves) == 14",
+        "test": "Coffee direct Leaf OPF round-trip preserves native ownership: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1078"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 12",
+        "expression": "Expression: architecture.pending_leaf_program_axis_count == 12",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1272"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: architecture.native_leaf_count == 601",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1273"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: architecture.active_leaf_count == 601",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1274"
+      },
+      {
+        "evaluated": "Evaluated: 613 == 601",
+        "expression": "Expression: architecture.developed_leaf_count == 601",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1276"
+      },
+      {
+        "evaluated": "Evaluated: 1.5858864465371052 \u2248 1.4031898180888744",
+        "expression": "Expression: architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1279"
+      },
+      {
+        "evaluated": "Evaluated: 2.297950226523088 \u2248 2.202537615240426",
+        "expression": "Expression: radial.trunk_basal_diameter_cm \u2248 2.202537615240426",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1288"
+      },
+      {
+        "evaluated": "Evaluated: 4.147354097987811 \u2248 3.8101015371447953",
+        "expression": "Expression: radial.trunk_basal_area_cm2 \u2248 3.8101015371447953",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1289"
+      },
+      {
+        "evaluated": "Evaluated: 96.46101132586134 \u2248 96.0",
+        "expression": "Expression: geometry.height_cm \u2248 96.0",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1300"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 12",
+        "expression": "Expression: count(isempty \u2218 _coffee_axis_direct_leaf_products, leaf_program_axes) == 12",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1320"
+      },
+      {
+        "evaluated": "Evaluated: 2598 == 2599",
+        "expression": "Expression: comparison.developed_leaf_count == 2599",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1487"
+      },
+      {
+        "evaluated": "Evaluated: 4.3854525866226 \u2248 4.257030396270789",
+        "expression": "Expression: comparison_radial.trunk_basal_diameter_cm \u2248 4.257030396270789",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1489"
+      },
+      {
+        "evaluated": "Evaluated: 614.5 \u2248 605.4",
+        "expression": "Expression: sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) \u2248 605.4",
+        "test": "Standalone coffee example preserves architecture and shared leaf geometry: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl:1526"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 6",
+        "expression": "Expression: count((==)(0), coffee_counts) == 6",
+        "test": "Nature-two multiplicity remains general while the coffee rule stays scoped: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:396"
+      },
+      {
+        "evaluated": "Evaluated: 20 == 14",
+        "expression": "Expression: count((==)(1), coffee_counts) == 14",
+        "test": "Nature-two multiplicity remains general while the coffee rule stays scoped: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:397"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 2",
+        "expression": "Expression: count((==)(0), outside_profile_counts) == 2",
+        "test": "Nature-two multiplicity remains general while the coffee rule stays scoped: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:437"
+      },
+      {
+        "evaluated": "Evaluated: 0 == 4",
+        "expression": "Expression: count((==)(2), outside_profile_counts) == 4",
+        "test": "Nature-two multiplicity remains general while the coffee rule stays scoped: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:438"
+      },
+      {
+        "evaluated": "Evaluated: 20 == 14",
+        "expression": "Expression: count((==)(3), outside_profile_counts) == 14",
+        "test": "Nature-two multiplicity remains general while the coffee rule stays scoped: Test Failed at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl:439"
+      }
+    ],
+    "stronger_guards": [
+      {
+        "after": "@test all(axis -> length(_coffee_axis_direct_leaf_products(axis)) == 1, direct_axes)",
+        "kind": "new_all_one_guard",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "length(_coffee_axis_direct_leaf_products(axis)) == 1",
+        "before": "length(_coffee_axis_direct_leaf_products(axis)) <= 1",
+        "kind": "upper_bound_strengthened_to_exactly_one",
+        "path": "test/test-coffee-example.jl"
+      },
+      {
+        "after": "@test all(==(1), coffee_counts)",
+        "before": "@test all(<=(1), coffee_counts)",
+        "kind": "upper_bound_strengthened_to_exactly_one",
+        "path": "test/test-developmental-site-characterization.jl"
+      }
+    ]
+  },
+  "functional_control": {
+    "metrics": [
+      {
+        "baseline_value": 20,
+        "matched": true,
+        "metric": "h1.axes",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 20,
+        "matched": true,
+        "metric": "h1.raw_products",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 20,
+        "matched": true,
+        "metric": "h1.native_leaves",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 0,
+        "matched": true,
+        "metric": "h1.pending_axes",
+        "new_literal_occurrences": 2
+      },
+      {
+        "baseline_value": 613,
+        "matched": true,
+        "metric": "h3.axes",
+        "new_literal_occurrences": 2
+      },
+      {
+        "baseline_value": 613,
+        "matched": true,
+        "metric": "h3.leaves",
+        "new_literal_occurrences": 2
+      },
+      {
+        "baseline_value": 0,
+        "matched": true,
+        "metric": "h3.pending",
+        "new_literal_occurrences": 2
+      },
+      {
+        "baseline_value": 1.5858864465371052,
+        "matched": true,
+        "metric": "h3.leaf_area_m2",
+        "new_literal_occurrences": 2
+      },
+      {
+        "baseline_value": 2.297950226523088,
+        "matched": true,
+        "metric": "h3.diameter_cm",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 4.147354097987811,
+        "matched": true,
+        "metric": "h3.basal_area_cm2",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 96.46101132586134,
+        "matched": true,
+        "metric": "h3.height_cm",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 2598,
+        "matched": true,
+        "metric": "comparison.leaves",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 4.3854525866226,
+        "matched": true,
+        "metric": "comparison.diameter_cm",
+        "new_literal_occurrences": 1
+      },
+      {
+        "baseline_value": 614.5,
+        "matched": true,
+        "metric": "ensemble.mean_leaves",
+        "new_literal_occurrences": 1
+      }
+    ],
+    "not_a_full_test_suite_pass": true,
+    "scope": "direct H1/H3/H5 and 20-seed metric control only",
+    "status": {
+      "exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false
+    }
+  },
+  "historical_fixtures": {
+    "all_tracked_files_verified": 404,
+    "index_sha256": "4df980bb9abf55490a268e59a38faa60053d4d346e150449677b9cfc5fa80776",
+    "no_files_added_removed_or_changed": true,
+    "scoped_cohort_file_count": 38,
+    "scoped_cohort_fixture_count": 12
+  },
+  "previous_control_attempts": [
+    {
+      "interpretation": "environment failure; no functional pass",
+      "name": "missing_environment_control",
+      "status": {
+        "exitcode": 1,
+        "running": false,
+        "termsignal": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "interpretation": "150-second timeout; no test pass",
+      "name": "compile_min_full_coffee_control",
+      "status": {
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 15,
+        "timed_out": true
+      }
+    }
+  ],
+  "qualifications": [
+    "Baseline source and direct functional metrics demonstrate these changed Coffee goldens predate the custom RNG slot candidate.",
+    "Earlier Nature-2 birth changes expansion age; active-leaf count can also decrease through abscission. This audit does not identify the individual H5 leaf or assign an RNG-order cause.",
+    "The final repaired global suite is pending; this audit does not infer its outcome."
+  ],
+  "schema_version": 1,
+  "status": "passed_read_only_independent_control_and_expectation_audit"
+}

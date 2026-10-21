@@ -1,0 +1,7 @@
+{
+  "baseline_git": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+  "manifest_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml",
+  "manifest_sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+  "manifest_copied_byte_identical": true,
+  "reason": "Installed workspace Manifest is ignored by Git; use exact current environment without Pkg resolution."
+}

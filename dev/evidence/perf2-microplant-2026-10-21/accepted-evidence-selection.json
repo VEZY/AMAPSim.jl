@@ -1,0 +1,776 @@
+{
+  "baseline_commit": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+  "candidate_commit": "32993eebb3df4cdd7c7051e49dd5f42d3a598bd6",
+  "claim_limits": {
+    "coffee_baseline_control_pass": true,
+    "coffee_repair_audit": "independent audit verifies original 1290-file baseline and 14 directly controlled metrics; final global passes with test-only repairs",
+    "coffee_static_audit_scope": "static attribution; direct baseline Coffee control retained separately",
+    "complete_package_suite_pass": true,
+    "final_global_status": "completed_passed",
+    "first_completed_global_status": "failed_19934_pass_32_fail_0_error",
+    "full_bounded_profile_replay_pass": true,
+    "full_perf2_completion_claim": false,
+    "no_geometry_or_biological_calibration_claim": true
+  },
+  "copied_bytes": 1350803,
+  "copied_file_count": 77,
+  "destination_root": "AMAPSim.jl/dev/evidence/perf2-microplant-2026-10-21",
+  "existing_context_files": [
+    {
+      "bytes": 6677,
+      "owner": "root",
+      "path": "bounded-experiments.json",
+      "scope": "six rejected or superseded trials and unsuccessful controls; not adopted-source performance evidence",
+      "sha256": "41529f6278b0bebe6edd53259cf426964dbef4a9bb330bde26daa4b6d790ed13"
+    }
+  ],
+  "existing_report_files": [
+    {
+      "bytes": 961939,
+      "copied": false,
+      "path": "rauh-report.toml",
+      "producer_run": "replay-rauh",
+      "sha256": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877"
+    },
+    {
+      "bytes": 494591,
+      "copied": false,
+      "path": "merisier-report.toml",
+      "producer_run": "replay-merisier",
+      "sha256": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 23734,
+      "category": "independent_baseline_control_and_test_repair_audit",
+      "path": "audits/coffee-baseline-repair-independent-audit-final.json",
+      "sha256": "211eaad6fca53591499097b56c4f7b7e78b9e4efd4d2788b5b4acca3eee522a5",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-repair-independent-audit-final.json"
+    },
+    {
+      "bytes": 11634,
+      "category": "static_review_only",
+      "path": "audits/coffee-expectation-static-audit.json",
+      "sha256": "9a99fd1755d758c17042edfde8b3a3dc9c1cf9a4e714361f7bf1f7f5636f8e5f",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-expectation-static-audit.json"
+    },
+    {
+      "bytes": 22108,
+      "category": "independent_final_validation",
+      "path": "audits/final-validation-independent-merisier-native.json",
+      "sha256": "7cb53ed221e94dfa3281abe9f1090fe75a4a48a0ad678f9e05aa5f77b495f956",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/final-validation-independent-merisier-native.json"
+    },
+    {
+      "bytes": 16407,
+      "category": "independent_final_validation",
+      "path": "audits/final-validation-independent-rauh-native.json",
+      "sha256": "fec7d8024dfb35826e9a758a7a861439ab0db7f4349ced0541f7916a8c29315a",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/final-validation-independent-rauh-native.json"
+    },
+    {
+      "bytes": 293656,
+      "category": "independent_final_validation",
+      "path": "audits/final-validation-independent.json",
+      "sha256": "de8c584804a1edf1ef24a05a7820a39b5144dfa48a9edbdda12637e93d7a4c75",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/final-validation-independent.json"
+    },
+    {
+      "bytes": 697,
+      "category": "failure_attribution_and_test_only_repair",
+      "path": "audits/fixture-integrity-scope-applied.json",
+      "sha256": "b4be402955bd058535ce75caa9f028a5d5e371011d99b34b75ac45c9a1c1c2fc",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/fixture-integrity-scope-applied.json"
+    },
+    {
+      "bytes": 7500,
+      "category": "failure_attribution_and_test_only_repair",
+      "path": "audits/global-failures.json",
+      "sha256": "ecd19bf7b8ca358a07fcebf6a08e19587b8da888dd6b4c468c6913f5a88e2207",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-failures.json"
+    },
+    {
+      "bytes": 19976,
+      "category": "offline_audit",
+      "path": "audits/multi-rng-slot-independent-audit.json",
+      "sha256": "7e0244da44b13100d328126e905c0e22cb651f4483d14baecc91b17ffb6c7ce6",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-rng-slot-independent-audit.json"
+    },
+    {
+      "bytes": 181768,
+      "category": "independent_final_validation",
+      "path": "audits/preservation-final-independent.json",
+      "sha256": "ecf592eb1b6e37ddd7398bb2caa5c8467d8244810b2774205255fd1b5eff5fef",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/preservation-final-independent.json"
+    },
+    {
+      "bytes": 397,
+      "category": "accepted_baseline_environment",
+      "path": "controls/baseline-22744bf/baseline-environment.json",
+      "sha256": "d8499a1cb553bcfafc8262a01345328a843b931135448df1d5b00ccad104d96a",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/baseline-environment.json"
+    },
+    {
+      "bytes": 602,
+      "category": "accepted_baseline_control",
+      "path": "controls/baseline-22744bf/close-args.json",
+      "sha256": "2ee90b2ddd51817ef164fe8e00ee1ffe72b8302cb1b33498aea57f31779610b8",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_baseline_control",
+      "path": "controls/baseline-22744bf/close-result.json",
+      "sha256": "fbf7700faad8abb84bec6ec55be37e2334ededc178f2df4b6bd595e6e1f7bf74",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics/close-result.json"
+    },
+    {
+      "bytes": 623,
+      "category": "accepted_baseline_control",
+      "path": "controls/baseline-22744bf/coffee-control.toml",
+      "sha256": "0c308a9f71bc39e392a16b877667fde419320dbaa4e48ccbb6ca9d771676453c",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics/coffee-control.toml"
+    },
+    {
+      "bytes": 2012,
+      "category": "accepted_baseline_driver_bytes_non_executable_copy",
+      "path": "controls/baseline-22744bf/driver.txt",
+      "sha256": "ff52c4231c3b4973026e04199506407f229c85034dfa0d52fd28a97acac4df5c",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics.jl"
+    },
+    {
+      "bytes": 1788,
+      "category": "accepted_baseline_control",
+      "path": "controls/baseline-22744bf/launch-args.json",
+      "sha256": "655ba4c536084691b043f4a02237e155cf091a49dc15d0eece0e9e8c6a09f25e",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics/launch-args.json"
+    },
+    {
+      "bytes": 320,
+      "category": "accepted_baseline_control",
+      "path": "controls/baseline-22744bf/launch-result.json",
+      "sha256": "538888073e7c010849884bc7d5f3f154298c4b3b85c3fc3fe17895f888ca7e35",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics/launch-result.json"
+    },
+    {
+      "bytes": 662,
+      "category": "accepted_baseline_control",
+      "path": "controls/baseline-22744bf/process.log",
+      "sha256": "93976d66ffc3f2e4b9193820525bca0dd42c9efe99905064acb866050b7cdfdf",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/coffee-baseline-metrics/process.log"
+    },
+    {
+      "bytes": 354,
+      "category": "final_loaded_package_provenance",
+      "path": "environment/final-provenance-args.json",
+      "sha256": "bf55beac4b4e105febcf331750d0c861ccb977b7587e80476152729a308a0196",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/final-provenance-args.json"
+    },
+    {
+      "bytes": 575,
+      "category": "final_loaded_package_provenance",
+      "path": "environment/final-provenance-result.json",
+      "sha256": "c16c3b341b57d220a2021a96f6cebeb66326a3dfae9d11e36263e93923929540",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/final-provenance-result.json"
+    },
+    {
+      "bytes": 512,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/close-args.json",
+      "sha256": "cbbb185e6a7c1da1600365876c59b64d3d1849fee7ad9b8453895fe3233df776",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/close-result.json",
+      "sha256": "1ab59c786930edbd7df8a5d5d57981aa70992457f38b0ce2823559da2ff0a4c1",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/close-result.json"
+    },
+    {
+      "bytes": 1451,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/launch-args.json",
+      "sha256": "5de6fe206c7129d7b14ca2af27ae24821d85cfb8ddffd016fb193947c97718b9",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/launch-result.json",
+      "sha256": "cd5a13d59f4b88c083a092a14a8a1d48f959c40d772b60e32caabf3b2fdf7e62",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/launch-result.json"
+    },
+    {
+      "bytes": 200825,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/process.log",
+      "sha256": "2f49b55513fbdd310e4bfcd5e617e7fa447224458a793d5ce0a354842b351502",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/process.log"
+    },
+    {
+      "bytes": 13882,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/source-before.json",
+      "sha256": "59797a4db6c333e1c695757f412915ae27fa5c7910439246b5f78493d453697a",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "completed_failed_global",
+      "path": "runs/discovered-preexisting-failures/source-unchanged.json",
+      "sha256": "c3b505e812d2a552758fb275cc810b513ed3f264f9471a1d97ec98a9e5c9f05f",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-normal/source-unchanged.json"
+    },
+    {
+      "bytes": 512,
+      "category": "accepted_run",
+      "path": "runs/focused-final/close-args.json",
+      "sha256": "b10a67d9a196562ac11b2a36490171e44dd07214fe7c11bc81a59c21b3e47c63",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_run",
+      "path": "runs/focused-final/close-result.json",
+      "sha256": "ed9a38faff7555cc0c6250981c192cb934582e29818b524c507858bc6779cf12",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/close-result.json"
+    },
+    {
+      "bytes": 1435,
+      "category": "accepted_run",
+      "path": "runs/focused-final/launch-args.json",
+      "sha256": "ce7d47a1a872dd4d4289f401a670d328e6e86a07551fa7f7a8ee8e957eee9ea8",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_run",
+      "path": "runs/focused-final/launch-result.json",
+      "sha256": "ea4d57ddda354a5e7aa4efd9d10ae96954d134fa90cc969476019e4ad7e151a3",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/launch-result.json"
+    },
+    {
+      "bytes": 12766,
+      "category": "accepted_run",
+      "path": "runs/focused-final/process.log",
+      "sha256": "36e1dcaaccd2db8dabac68d16f4a662a91bad13e78c32ced006e2fdae626eb59",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/process.log"
+    },
+    {
+      "bytes": 13865,
+      "category": "accepted_run",
+      "path": "runs/focused-final/source-before.json",
+      "sha256": "e8cff3cdd74a75a5a3d63807ec1cdb795db592462c6c7f6d3938d8b201418836",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_run",
+      "path": "runs/focused-final/source-unchanged.json",
+      "sha256": "2543a3343e8ea075f2b829bb70902007155c6e8cdcce4bc270ed64167444c96a",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/focused-final/source-unchanged.json"
+    },
+    {
+      "bytes": 503,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/close-args.json",
+      "sha256": "2017efcc971a09dd455259ee403ad86cc2b66b2c1e21e62783b45d093293ec15",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/close-result.json",
+      "sha256": "d83d8908e2ffee0ae81bd662a937d99cae27731ad83812f334c34faaae54a5a2",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/close-result.json"
+    },
+    {
+      "bytes": 1434,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/launch-args.json",
+      "sha256": "49daebd0face25b2194c240b71432862d6ec8572a36a12d478dc8e57d826e57b",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/launch-result.json",
+      "sha256": "4cc08e4e5f91d9e7362a4c0e74d59fd2c8b563f612a55797a5fa3ce9d8f53905",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/launch-result.json"
+    },
+    {
+      "bytes": 181783,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/process.log",
+      "sha256": "126ff54e45bb5fc1cb42068e4badba4e0fa0d4424e96858bd39db702f284debf",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/process.log"
+    },
+    {
+      "bytes": 13882,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/source-before.json",
+      "sha256": "8d8fe236dab9401e7eabf0acf36207ac9d7265d95242e8dcde04c863b16737fa",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/source-unchanged.json",
+      "sha256": "186048ee5ed80a1af14bc403abab84773b2871c16ae4df5f71413142674d887d",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/global-final/source-unchanged.json"
+    },
+    {
+      "bytes": 530,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/close-args.json",
+      "sha256": "a98dfce45d2082c8ac06d3c985d512ab30033b0ac69a1e0ff3436c17bc0ef8f1",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/close-result.json",
+      "sha256": "e145aa22c05a09324e46b2ca3366f31c7ab736dec6d20cfb71aa7a06d6dae6b2",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/close-result.json"
+    },
+    {
+      "bytes": 1469,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/launch-args.json",
+      "sha256": "a6c274ee54a03f61ff24e74b6046b3b38bfc87e75b03c0be185e31ae696327f6",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/launch-args.json"
+    },
+    {
+      "bytes": 335,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/launch-result.json",
+      "sha256": "ec2411077c41dc5803a6d155e226032892d2fad8851f5c52f9ed160291550a76",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/launch-result.json"
+    },
+    {
+      "bytes": 2194,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/process.log",
+      "sha256": "af3e988e06d9fb2a0de8b3f7a35abdad861fbe7df336e5913a1c7b6c04f645f7",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/process.log"
+    },
+    {
+      "bytes": 13869,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/source-before.json",
+      "sha256": "3b2cdf0129493bc694c4d8bebfd48c7f5e45642197ad99b3f43b127c0a29ad15",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_validation",
+      "path": "runs/integrity-final/source-unchanged.json",
+      "sha256": "dfd3280994a1ff328805db019746c72aecc90f0b8f5a752b37f5c7d76f028992",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/integrity-final/source-unchanged.json"
+    },
+    {
+      "bytes": 494,
+      "category": "accepted_run",
+      "path": "runs/multi-after/close-args.json",
+      "sha256": "64bce371dc6545ff88b0e6e984b988b32fba7dc12da2d0510376c331de85faae",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_run",
+      "path": "runs/multi-after/close-result.json",
+      "sha256": "481f8a7e0cadb3fde0296ea258f260aa25e79e906b47652b64c0cc0f1bd34234",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/close-result.json"
+    },
+    {
+      "bytes": 1418,
+      "category": "accepted_run",
+      "path": "runs/multi-after/launch-args.json",
+      "sha256": "17c0b1a8d83f69b0436835dc2c292a2eacd87c7986fb5f5201d518c4f7c841be",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_run",
+      "path": "runs/multi-after/launch-result.json",
+      "sha256": "2201804e5cc34b50fba7e685300b8b6f7f44ef8dd819e79ec108a2d9cc9d34e7",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/launch-result.json"
+    },
+    {
+      "bytes": 124362,
+      "category": "accepted_run",
+      "path": "runs/multi-after/multi-adapter.toml",
+      "sha256": "7deb8d941156e2b7f2872d1f039efa116931be87c543dfd31fc120d82d909b53",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/multi-adapter.toml"
+    },
+    {
+      "bytes": 931,
+      "category": "accepted_run",
+      "path": "runs/multi-after/process.log",
+      "sha256": "6cad8de9a6a805343445dfcc41ea2dfb04765491e0a91e2e397d082ee629b8f4",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/process.log"
+    },
+    {
+      "bytes": 6013,
+      "category": "accepted_run",
+      "path": "runs/multi-after/source-before.json",
+      "sha256": "e2a3fb8d7d604376dbdb1589e2a04dd45e56b2936fb9d6cf92bceb2371d29667",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/source-before.json"
+    },
+    {
+      "bytes": 163,
+      "category": "accepted_run",
+      "path": "runs/multi-after/source-unchanged.json",
+      "sha256": "b168719dbdc2a1471d71a0adc9ae12384a57f973142a3b0e5bc844845d5129f8",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-after/source-unchanged.json"
+    },
+    {
+      "bytes": 503,
+      "category": "accepted_run",
+      "path": "runs/multi-before/close-args.json",
+      "sha256": "d6902ac235526ccba538f0b468ca41f55e8f260d0dce50a48c4cd52042373ea4",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_run",
+      "path": "runs/multi-before/close-result.json",
+      "sha256": "520e12b639fe951468511e43b176e39d41c04224a386b75264259207c2e0c0c0",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/close-result.json"
+    },
+    {
+      "bytes": 1435,
+      "category": "accepted_run",
+      "path": "runs/multi-before/launch-args.json",
+      "sha256": "07d3e63d20f99efb3223985bd5df8a1fef8da82fa56721c90df694fda87c719e",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_run",
+      "path": "runs/multi-before/launch-result.json",
+      "sha256": "30891ad1d263abd33d4f88a776aff0d1a236042c603de4a9c255a58003c0d0ff",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/launch-result.json"
+    },
+    {
+      "bytes": 124522,
+      "category": "accepted_run",
+      "path": "runs/multi-before/multi-adapter.toml",
+      "sha256": "34de0a18b5ff58739c41eaf9fb348d587c88c4a5aa5a9b245a2dd72e1ded9a0e",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/multi-adapter.toml"
+    },
+    {
+      "bytes": 934,
+      "category": "accepted_run",
+      "path": "runs/multi-before/process.log",
+      "sha256": "fc2649b18bfa7bb40b5a424f0dc69d90ad7bcb15fdc6c47cc45a2641ab846577",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/process.log"
+    },
+    {
+      "bytes": 6013,
+      "category": "accepted_run",
+      "path": "runs/multi-before/source-before.json",
+      "sha256": "bf92c901a306eb5564de49a50edbca7c74c98bdb866baf840f9048f9b8d38b1e",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/source-before.json"
+    },
+    {
+      "bytes": 163,
+      "category": "accepted_run",
+      "path": "runs/multi-before/source-unchanged.json",
+      "sha256": "9a0521e24cafbb618741c83d2c49f236a410d68b2386b51a5de754328227fca0",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/multi-before/source-unchanged.json"
+    },
+    {
+      "bytes": 530,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/close-args.json",
+      "sha256": "ecb83397687de93fc90faf6738e5216da6a9fe6f5f752b9ba6dff929b2a4315d",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/close-result.json",
+      "sha256": "81dcdb3df4c7576128fb50b0567d2569a06085c27b210323681da901f91b24ff",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/close-result.json"
+    },
+    {
+      "bytes": 1484,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/launch-args.json",
+      "sha256": "0b523733bdc852d22676953bb120c77d613f791f035ea5d4e85cbc0b953f86f1",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/launch-result.json",
+      "sha256": "385ace9d6929216e8e703b59796a56a15e484345a9053750aed6c60aa11e0d09",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/launch-result.json"
+    },
+    {
+      "bytes": 361,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/process.log",
+      "sha256": "de5de510a4b686940ccf6283d45f61d00766650ae43dfd9ebd2a0cf470be8eb4",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/process.log"
+    },
+    {
+      "bytes": 13880,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/source-before.json",
+      "sha256": "3d2792da349beff47e7114673dca8b39731304e1d863b8d0a7a129338af4a842",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_validation",
+      "path": "runs/replay-merisier/source-unchanged.json",
+      "sha256": "4f80dbd5e6b5882f0f9933aa62846c9d394aa484a0ef87afaccba5615367cfbd",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 494,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/close-args.json",
+      "sha256": "d6e963210693f83601634d066c1f84a1d5d788b3b5ba7c4ef9873f8e60c21d72",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/close-result.json",
+      "sha256": "4f384971bb32c08a97509682ff9d462c5c992298157cc06449002437468a0c00",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/close-result.json"
+    },
+    {
+      "bytes": 1412,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/launch-args.json",
+      "sha256": "2cde86c56225330630fe1d0475ad71a27f331c8010985dd159b8bb1e930c4f79",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/launch-result.json",
+      "sha256": "4981d56a0f009094c9c87c6d6214db041d93cb8f7e3910c36adca6ce025459aa",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/launch-result.json"
+    },
+    {
+      "bytes": 371,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/process.log",
+      "sha256": "9835c18929ad342867dc5850d9d2ed433ffa53a3a8ba9f515ecdeca165610e25",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/process.log"
+    },
+    {
+      "bytes": 13872,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/source-before.json",
+      "sha256": "fa36762d2c17aeb01998b913b9a984011de47a94ef0522de60c987da0c16a9bb",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_validation",
+      "path": "runs/replay-rauh/source-unchanged.json",
+      "sha256": "8a11ccb9bd6b16cb6fc89309ab9511a23b417fcb298939ff72e9e8f36a06746d",
+      "source_path": "archive/validation/perf2-microplant-2026-10-21/replay-rauh/source-unchanged.json"
+    }
+  ],
+  "generated_summary_files": [
+    {
+      "bytes": 1076,
+      "path": "audits/original-fixture-preservation.json",
+      "sha256": "67d853d42128f6882536cb7395d347293dab396568bf17b29e057071ce2e3972"
+    },
+    {
+      "bytes": 6179,
+      "path": "audits/diagnostic-attempt-accounting.json",
+      "sha256": "0a76cf9b6ce0c7b02210b90cdd3837dcb1854e5181dd0c9a9e27ec856500bca9"
+    }
+  ],
+  "independent_final_audits": {
+    "native_retained_fields": {
+      "actual_event_field_reinspection": false,
+      "actual_event_fields_scope": "online Julia replay guards only; final reports retain event counts, not actual per-event/branch rows",
+      "differences": 0,
+      "merisier": 20590,
+      "rauh": 41877
+    },
+    "preservation": {
+      "checks_passed": 1341,
+      "original_fixtures_unchanged": 404,
+      "path": "audits/preservation-final-independent.json"
+    },
+    "validation": {
+      "checks_passed": 2141,
+      "path": "audits/final-validation-independent.json"
+    }
+  },
+  "kind": "accepted_evidence_selection",
+  "not_copied": [
+    "rejected_trial_and_timeout_full_logs",
+    "all_tracked_file_inventory",
+    "source_tree_snapshots"
+  ],
+  "original_files_preserved": true,
+  "revisions": {
+    "baseline_commit": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+    "documentation_and_evidence_commit": "pending",
+    "final_global_test_expectation_fixes_commit": "8ae56d0a7b57145db19369b701f4458436d94c80",
+    "production_commit": "32993eebb3df4cdd7c7051e49dd5f42d3a598bd6"
+  },
+  "runs": {
+    "coffee-baseline-metrics": {
+      "baseline_commit": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+      "control": "controls/baseline-22744bf/coffee-control.toml",
+      "process_exitcode": 0,
+      "running": false,
+      "scope": "direct H1/H3/H5 and 20-member Coffee metric control on original commit, identical installed Manifest",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "discovered-preexisting-failures": {
+      "assertions_errored": 0,
+      "assertions_failed": 32,
+      "assertions_passed": 19934,
+      "coffee_expectation_failures": 31,
+      "fixture_cohort_scope_failures": 1,
+      "process_exitcode": 1,
+      "running": false,
+      "scope": "complete default TestItemRunner discovery before test-only expectation and ownership repairs",
+      "seconds": 724.674329208,
+      "source_inputs_status": "unchanged",
+      "source_receipt": "runs/discovered-preexisting-failures/source-before.json",
+      "status": "completed_failed",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "focused-final": {
+      "architecture_source_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+      "assertions_passed": 1751,
+      "driver_sha256": "b0da12f4951f7b5c7f9df2bc7eb399e816f430922697007893b10365ea82aaad",
+      "process_exitcode": 0,
+      "scope": "six selected TestItem files; not the complete package suite",
+      "seconds": 24.051449166,
+      "source_inputs_status": "unchanged",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "global-final": {
+      "allocated_bytes": 465715778504,
+      "assertions_broken": 0,
+      "assertions_errored": 0,
+      "assertions_failed": 0,
+      "assertions_passed": 19981,
+      "gc_seconds": 57.419407244,
+      "process_exitcode": 0,
+      "production_commit": "32993eebb3df4cdd7c7051e49dd5f42d3a598bd6",
+      "runner_seconds": 699.6488575,
+      "running": false,
+      "scope": "complete default TestItemRunner discovery; normal compilation -O0 --inline=no; 900-second process cap",
+      "source_inputs_status": "unchanged",
+      "source_receipt": "runs/global-final/source-before.json",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "test_expectation_fixes_commit": "8ae56d0a7b57145db19369b701f4458436d94c80",
+      "testitem_files": 68,
+      "testsets_started": 471,
+      "timed_out": false,
+      "total_elapsed_seconds": 703.113028833
+    },
+    "integrity-final": {
+      "assertions_passed": 25,
+      "elapsed_seconds": 4.733590334,
+      "process_exitcode": 0,
+      "running": false,
+      "scope": "historical fixture ledger ownership and missing/extra/changed evidence guards",
+      "seconds": 1.772281166,
+      "source_inputs_status": "unchanged",
+      "source_receipt": "runs/integrity-final/source-before.json",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "multi-after": {
+      "architecture_source_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+      "driver_sha256": "7ffd6fd8e72c1d09772458279f8d2ae5ee36ba30c0145ade799f827d1228498c",
+      "process_exitcode": 0,
+      "report_status": "complete",
+      "scope": "three RNG namespaces; one .25 microplant per namespace; not a full profile",
+      "source_inputs_status": "unchanged",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "multi-before": {
+      "architecture_source_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+      "driver_sha256": "7ffd6fd8e72c1d09772458279f8d2ae5ee36ba30c0145ade799f827d1228498c",
+      "process_exitcode": 0,
+      "report_status": "complete",
+      "scope": "three RNG namespaces; one .25 microplant per namespace; not a full profile",
+      "source_inputs_status": "unchanged",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "replay-merisier": {
+      "compile_seconds": 21.092217926,
+      "matched_events": 123,
+      "matched_physical_counts": {
+        "axes": 55,
+        "cycles": 44,
+        "growth_units": 44,
+        "internodes": 105,
+        "tests": 105,
+        "zones": 48
+      },
+      "matched_physical_objects": 401,
+      "process_exitcode": 0,
+      "report": "merisier-report.toml",
+      "running": false,
+      "scope": "retained shared-uniform stage-2 source contract; no geometry comparison",
+      "seconds": 26.950792708,
+      "source_inputs_status": "unchanged",
+      "source_receipt": "runs/replay-merisier/source-before.json",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "timed_out": false,
+      "uncompared_zero_draws": 0,
+      "uniforms": 229,
+      "zero_draws": 108
+    },
+    "replay-rauh": {
+      "compile_seconds": 21.566692784,
+      "matched_events": 219,
+      "matched_physical_counts": {
+        "axes": 150,
+        "cycles": 73,
+        "growth_units": 73,
+        "internodes": 195,
+        "tests": 195,
+        "zones": 87
+      },
+      "matched_physical_objects": 773,
+      "process_exitcode": 0,
+      "report": "rauh-report.toml",
+      "running": false,
+      "scope": "retained shared-uniform stage-2 source contract; no geometry comparison",
+      "seconds": 40.007635791,
+      "source_inputs_status": "unchanged",
+      "source_receipt": "runs/replay-rauh/source-before.json",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "timed_out": false,
+      "uncompared_zero_draws": 0,
+      "uniforms": 414,
+      "zero_draws": 308
+    }
+  },
+  "schema_version": 1,
+  "selection_scope": "Accepted multi-adapter measurements, focused/integrity validation, full bounded replays, original-baseline Coffee metric control, the explicitly failed first global package run, and the final successful complete package run. Broader PERF-2 remains open.",
+  "source_root": "archive/validation/perf2-microplant-2026-10-21"
+}

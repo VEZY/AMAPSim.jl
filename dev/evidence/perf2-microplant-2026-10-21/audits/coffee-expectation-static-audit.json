@@ -1,0 +1,256 @@
+{
+  "created_utc": "2026-10-21T16:41:54.915654+00:00",
+  "default_path_proof": {
+    "argument_chain": [
+      "Coffee omits rng_factory",
+      "generate_plant184 defaults rng_factory=nothing",
+      "generate_plant202 forwards the same value",
+      "initializer5708 custom branch false",
+      "initializer5718 uses original Status constructor"
+    ],
+    "baseline_commit": "22744bff5daaa0eaa7df42e0a151be729216eea7",
+    "baseline_source_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+    "coffee_call": "examples/coffee/coffee_traits_geometry.jl722 generate_plant(parameters;stage=horizon,seed,outputs)",
+    "current_source_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+    "exact_original_source_after_removing_custom_factory_branch": true
+  },
+  "executed_julia": false,
+  "historical_origins": {
+    "14 leaves /6 pending": "a3a41c76: 2026-08-26 test/test-coffee-example.jl421\u2013422",
+    "601 leaves /12 pending /1.4031898180888744 m2": "67d8671f: 2026-08-28 test/test-coffee-example.jl749\u2013750,795",
+    "latest Coffee test-file change": "48c267d3: 2026-10-19 only corrects per-axis product-ID comparison",
+    "nature2 birth correction": "14c4b3eccf8c364eed6b08745536e2f8893ee14f: 2026-10-20"
+  },
+  "inspected_current_sha256": {
+    "examples/coffee/coffee_profile.jl": "33ce306c2ab7b75fa55d29acb469ac0fb2dcd6bb0e24a3d61ce27d4051077c7c",
+    "examples/coffee/coffee_traits_geometry.jl": "212d5e148af95a80cbf20a4303b3c2a153c63e5890101e8f58d08605e7e340d1",
+    "examples/coffee/coffee_validation.jl": "9e70f2f8776a4495109a55c86904951dec91c845042fbc6d714db1ce4058437f",
+    "examples/coffee/input/coffee_demo.fpa": "b92dc43c4c0fa2a6ddf263aa3548f12ea5cf83f8d4239aa850a0cbdd383944f7",
+    "examples/coffee/input/parameter_provenance.toml": "cf92ca3d05dda37656d73db5832bfc90387de69ef527fd2fb17c506c8cd7373f",
+    "src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+    "src/models/architecture_development.jl": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+    "test/test-coffee-example.jl": "cc2faaae59c98062a0874521db80d5e547ffd0394cfb52152ca7a4646e98bbd2"
+  },
+  "interpretation": "Current custom-RNG Ref branch cannot execute for these Coffee calls, and the default initializer source is otherwise exactly baseline22744bf. Older immediate Nature2 timing correction is a grounded explanation for horizon-edge leaf realization and maturity changes. Raw and Leaf-mapped H1 both20 corroborates a shared scheduling change rather than symbol-mapping failure. This audit alone does not prove all new numerical values; parent baseline-control run is required before updating goldens.",
+  "mechanistic_evidence": [
+    {
+      "file": "examples/coffee/input/parameter_provenance.toml",
+      "finding": "PA4 local rhythm100, max-test1 and first-cycle preformed1; declared effectively immediate foliar program.",
+      "lines": [
+        147,
+        178
+      ]
+    },
+    {
+      "file": "examples/coffee/input/parameter_provenance.toml",
+      "finding": "LP3 is Nature2; coffee_parameters changes only organ_symbol from Internode to Leaf.",
+      "lines": [
+        349,
+        364
+      ]
+    },
+    {
+      "file": "amapsim/thevitisnew/src/VitisModels/AmapSimMod/RamifEngineAMAP.cpp",
+      "finding": "ANTICIPE+SimpleImmediateOrgan birth=timeloc-bearer timeForATest; other natures timeloc.",
+      "lines": [
+        1817,
+        1821
+      ]
+    },
+    {
+      "file": "amapsim/thevitisnew/src/VitisModels/AmapSimMod/RamifEngineAMAP.cpp",
+      "finding": "Child receives that instant and first dispatch=instant+child timeForATest.",
+      "lines": [
+        1886,
+        1894
+      ]
+    },
+    {
+      "file": "examples/coffee/coffee_traits_geometry.jl",
+      "finding": "Leaf dimensions/area depend on horizon-BirthTime; changed birth dates affect existing leaf maturity as well as additional realized leaves.",
+      "lines": [
+        498,
+        521
+      ]
+    }
+  ],
+  "method": "Read-only Python/SHA256, source inspection, git show and git blame. No Julia/simulation or expectation edit.",
+  "modified_project_files": false,
+  "ongoing_global_log_snapshot": {
+    "byte_count_observed": 83100,
+    "coffee_failures_observed": [
+      {
+        "expression": "length(raw_products) == length(direct_leaves) == 14",
+        "line": 421,
+        "observed": "20 == 20 == 14",
+        "testitem": "Coffee foliar events emit native Leaves without changing H1 scheduling"
+      },
+      {
+        "expression": "pending_axes == 6",
+        "line": 422,
+        "observed": "0 == 6",
+        "testitem": "Coffee foliar events emit native Leaves without changing H1 scheduling"
+      },
+      {
+        "expression": "length(direct_objects) == 14",
+        "line": 452,
+        "observed": "20 == 14",
+        "testitem": "Coffee foliar events emit native Leaves without changing H1 scheduling"
+      },
+      {
+        "expression": "length(leaves) == 601",
+        "line": 749,
+        "observed": "613 == 601",
+        "testitem": "Coffee H3 uses direct native Leaf products"
+      },
+      {
+        "expression": "pending_axes == 12",
+        "line": 750,
+        "observed": "0 == 12",
+        "testitem": "Coffee H3 uses direct native Leaf products"
+      },
+      {
+        "expression": "architecture.pending_leaf_program_axis_count == 12",
+        "line": 782,
+        "observed": "0 == 12",
+        "testitem": "Coffee H3 uses direct native Leaf products"
+      },
+      {
+        "expression": "architecture.native_leaf_count == 601",
+        "line": 783,
+        "observed": "613 == 601",
+        "testitem": "Coffee H3 uses direct native Leaf products"
+      },
+      {
+        "expression": "architecture.active_leaf_count == 601",
+        "line": 784,
+        "observed": "613 == 601",
+        "testitem": "Coffee H3 uses direct native Leaf products"
+      },
+      {
+        "expression": "architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+        "line": 795,
+        "observed": "1.5858864465371052 \u2248 1.4031898180888744",
+        "testitem": "Coffee H3 uses direct native Leaf products"
+      },
+      {
+        "expression": "length(initial_ids) == 14",
+        "line": 986,
+        "observed": "20 == 14",
+        "testitem": "Direct coffee continuation H1 to H3 matches a fresh H3"
+      },
+      {
+        "expression": "length(continued_leaves) == 601",
+        "line": 1008,
+        "observed": "613 == 601",
+        "testitem": "Direct coffee continuation H1 to H3 matches a fresh H3"
+      },
+      {
+        "expression": "count(isempty \u2218 _coffee_axis_direct_leaf_products, continued_axes) == 12",
+        "line": 1009,
+        "observed": "0 == 12",
+        "testitem": "Direct coffee continuation H1 to H3 matches a fresh H3"
+      },
+      {
+        "expression": "length(model_objects(continued.result.model; scale = :Leaf)) == 601",
+        "line": 1014,
+        "observed": "613 == 601",
+        "testitem": "Direct coffee continuation H1 to H3 matches a fresh H3"
+      },
+      {
+        "expression": "length(restored_leaves) == length(source_leaves) == 14",
+        "line": 1078,
+        "observed": "20 == 20 == 14",
+        "testitem": "Coffee direct Leaf OPF round-trip preserves native ownership"
+      },
+      {
+        "expression": "architecture.pending_leaf_program_axis_count == 12",
+        "line": 1272,
+        "observed": "0 == 12",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "architecture.native_leaf_count == 601",
+        "line": 1273,
+        "observed": "613 == 601",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "architecture.active_leaf_count == 601",
+        "line": 1274,
+        "observed": "613 == 601",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "architecture.developed_leaf_count == 601",
+        "line": 1276,
+        "observed": "613 == 601",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "architecture.estimated_leaf_area_m2 \u2248 1.4031898180888744",
+        "line": 1279,
+        "observed": "1.5858864465371052 \u2248 1.4031898180888744",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "radial.trunk_basal_diameter_cm \u2248 2.202537615240426",
+        "line": 1288,
+        "observed": "2.297950226523088 \u2248 2.202537615240426",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "radial.trunk_basal_area_cm2 \u2248 3.8101015371447953",
+        "line": 1289,
+        "observed": "4.147354097987811 \u2248 3.8101015371447953",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "geometry.height_cm \u2248 96.0",
+        "line": 1300,
+        "observed": "96.46101132586134 \u2248 96.0",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "count(isempty \u2218 _coffee_axis_direct_leaf_products, leaf_program_axes) == 12",
+        "line": 1320,
+        "observed": "0 == 12",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "comparison.developed_leaf_count == 2599",
+        "line": 1487,
+        "observed": "2598 == 2599",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "comparison_radial.trunk_basal_diameter_cm \u2248 4.257030396270789",
+        "line": 1489,
+        "observed": "4.3854525866226 \u2248 4.257030396270789",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      },
+      {
+        "expression": "sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) \u2248 605.4",
+        "line": 1526,
+        "observed": "614.5 \u2248 605.4",
+        "testitem": "Standalone coffee example preserves architecture and shared leaf geometry"
+      }
+    ],
+    "is_final_process_result": false,
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/global-normal/process.log",
+    "sha256_of_observed_bytes": "01a715fbc09bb2343faa28dc0e449883f420bf00e7e02ca2774f064fa987351e"
+  },
+  "pending_gates": [
+    "parent baseline22744bf Coffee control",
+    "final global result",
+    "any focused recheck after justified expectation repair"
+  ],
+  "safe_repair_conditions": [
+    "Control at22744bf with same FPA, seed, environment and Coffee workflow reproduces current raw/direct/public results.",
+    "Preserve raw-vs-mapped equality, RNG state equality, per-bearer ownership, continuation-vs-fresh identity, OPF round-trip and scientific validation envelopes.",
+    "Refresh exact deterministic expectations only from retained controlled evidence; do not retune biological parameters or widen scientific envelopes merely to pass.",
+    "New realized leaves can affect radial/geometry derived quantities; audit controlled outputs before updating any additional literal."
+  ],
+  "schema_version": 1,
+  "status": "passed_static_attribution_current_rng_slot_excluded_coffee_expected_values_need_control_validation"
+}

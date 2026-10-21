@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "bounded_experiments_recorded",
+  "baseline_first_call": {
+    "allocated_bytes": 3338948944,
+    "compile_seconds": 13.544911178,
+    "gc_seconds": 0.520662252,
+    "recompile_seconds": 0.0,
+    "seconds": 13.601587166
+  },
+  "baseline_external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/before-normal/microplant.toml",
+  "adopted_gain_evidence": "runs/multi-before and runs/multi-after only",
+  "interpretation": "One-pair diagnostic observations, not statistical estimates or default -O2 performance. None of these alternatives established a meaningful first-adapter compilation gain. Rejected source changes were reverted. The preliminary cell guard is not the final source and supplies no final-source timing claim.",
+  "attempts": [
+    {
+      "run": "after-normal",
+      "attempt": "Materializer nospecialize/inference boundary",
+      "retained_in_source": false,
+      "not_used_for_adopted_gain_estimate": true,
+      "first_call": {
+        "allocated_bytes": 3383698192,
+        "compile_seconds": 14.168240729,
+        "gc_seconds": 0.566239919,
+        "recompile_seconds": 0.0,
+        "seconds": 14.230195375
+      },
+      "same_four_botanical_outputs_and_full_rng_states_as_baseline": true,
+      "source_sha256": "175fbf8a2fd9b47a3f6c7d2ffa405d269f59320d14d13c31ed5063113d640e68",
+      "report_sha256": "f0ffdc3d36dc63bbf3d4eac3562a0b3118b617c4fe3bbcf8038169de6c7f835e",
+      "external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/after-normal/microplant.toml"
+    },
+    {
+      "run": "after-callable",
+      "attempt": "Replay callable inference barrier",
+      "retained_in_source": false,
+      "not_used_for_adopted_gain_estimate": true,
+      "first_call": {
+        "allocated_bytes": 3343486240,
+        "compile_seconds": 15.679277879,
+        "gc_seconds": 0.624837209,
+        "recompile_seconds": 0.0,
+        "seconds": 15.74221775
+      },
+      "same_four_botanical_outputs_and_full_rng_states_as_baseline": true,
+      "source_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+      "report_sha256": "1c9b2600ea256cdbc78c3ecbdd90f4915d9d497202b4f1723f76d1d239f1656a",
+      "external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/after-callable/microplant.toml"
+    },
+    {
+      "run": "after-runtime",
+      "attempt": "Normalize runtime model while adding hierarchy",
+      "retained_in_source": false,
+      "not_used_for_adopted_gain_estimate": true,
+      "first_call": {
+        "allocated_bytes": 3338625728,
+        "compile_seconds": 19.134862499,
+        "gc_seconds": 0.867703999,
+        "recompile_seconds": 0.0,
+        "seconds": 19.254979458
+      },
+      "same_four_botanical_outputs_and_full_rng_states_as_baseline": true,
+      "source_sha256": "790f55ccb0f3fa532265a851d573de688c4a70560b5233c1aac609e260d287cc",
+      "report_sha256": "baa8f0033f7b0caf8c9e93ddcf62b99965ce4c3ab1cda9e3a8fa68dcb3bad466",
+      "external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/after-runtime/microplant.toml"
+    },
+    {
+      "run": "after-materializer-runtime",
+      "attempt": "Normalize model before materializer helpers",
+      "retained_in_source": false,
+      "not_used_for_adopted_gain_estimate": true,
+      "first_call": {
+        "allocated_bytes": 3338672432,
+        "compile_seconds": 13.507681424,
+        "gc_seconds": 0.514507375,
+        "recompile_seconds": 0.0,
+        "seconds": 13.564355375
+      },
+      "same_four_botanical_outputs_and_full_rng_states_as_baseline": true,
+      "source_sha256": "71cb57dde91ff2baf57370c64a64f6211ba043033260a21055441f9f87e8e891",
+      "report_sha256": "e4f33093d3bc05c5bf172b8a6e82260c54528269e24c76c4bb8d490027754b5b",
+      "external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/after-materializer-runtime/microplant.toml"
+    },
+    {
+      "run": "after-min-adapter",
+      "attempt": "compile=min limited to development replay module",
+      "retained_in_source": false,
+      "not_used_for_adopted_gain_estimate": true,
+      "first_call": {
+        "allocated_bytes": 3337003376,
+        "compile_seconds": 14.256309698,
+        "gc_seconds": 0.540202458,
+        "recompile_seconds": 0.0,
+        "seconds": 14.316409334
+      },
+      "same_four_botanical_outputs_and_full_rng_states_as_baseline": true,
+      "source_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+      "report_sha256": "ca8e204815f0e01fdbf391d524b1105978ff0576da1962a32ba6825da447c263",
+      "external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/after-min-adapter/microplant.toml"
+    },
+    {
+      "run": "after-rng-slot",
+      "attempt": "Preliminary RNG cell storage guard; superseded by Plant-only final guard",
+      "retained_in_source": false,
+      "not_used_for_adopted_gain_estimate": true,
+      "first_call": {
+        "allocated_bytes": 3413137360,
+        "compile_seconds": 13.445100035,
+        "gc_seconds": 0.523699083,
+        "recompile_seconds": 0.0,
+        "seconds": 13.501804791
+      },
+      "same_four_botanical_outputs_and_full_rng_states_as_baseline": true,
+      "source_sha256": "ae129a9ac1543eb2c6e1556238847861c794801bffefc51560a57f9585ae2d17",
+      "report_sha256": "c2b8354c7e5605a161ef0a4b271f5e12493e25349a421d3b3546667693ce141b",
+      "external_report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/after-rng-slot/microplant.toml"
+    }
+  ],
+  "unsuccessful_validation_attempts": [
+    {
+      "run": "focused",
+      "outcome": "8 invalid bulk-RNG partitioning assumptions in newly drafted tests; scalar comparisons corrected, focused-final 1751 passes"
+    },
+    {
+      "run": "coffee-baseline",
+      "outcome": "Failed to load baseline without ignored installed Manifest; no tests claimed"
+    },
+    {
+      "run": "coffee-baseline-env",
+      "outcome": "Full Coffee filter in compile=min reached 150s cap; no tests claimed; replaced by direct normal compilation metrics control"
+    },
+    {
+      "run": "integrity-scope",
+      "outcome": "Full-root discovery under compile=min reached 45s cap; replaced by exact one-file discovery copy, integrity-final25 passes"
+    },
+    {
+      "run": "global-normal",
+      "outcome": "Completed724.674s with19934pass32fail0error, pre-existing stale Coffee expectations and historical fixture-cohort inventory; retained separately as failed diagnostic, not a pass"
+    }
+  ]
+}

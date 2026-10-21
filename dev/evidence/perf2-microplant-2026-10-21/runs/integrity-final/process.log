@@ -1,0 +1,17 @@
+FOCUSED_TEST_BOOT epoch_seconds=1.792601403619956e9 Julia=1.13.1
+FOCUSED_TEST_ENV project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl runner_version=1.3.2 threads=1 compile_enabled=3 opt_level=0 inline=1
+FOCUSED_TEST_COPY file="test-fixture-integrity.jl" bytes=5545 sha256=be0099db9d9f679b9f93b5c97549b12e520dd935b6be2d6be4f0e8e812d7db94
+FOCUSED_TEST_DISCOVERY_BEGIN files=1 elapsed_seconds=2.95855425
+FOCUSED_TESTSET_START epoch_seconds=1.792601406805487e9 elapsed_seconds=3.185638209 parent="<root>" current="AMAPSim"
+FOCUSED_TESTSET_START epoch_seconds=1.792601406806028e9 elapsed_seconds=3.186179459 parent="AMAPSim" current="test-fixture-integrity.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792601406806288e9 elapsed_seconds=3.186438959 parent="test-fixture-integrity.jl" current="Fixture ledger snapshots prove evidence is immutable"
+FOCUSED_TESTSET_START epoch_seconds=1.79260140724973e9 elapsed_seconds=3.629878167 parent="test-fixture-integrity.jl" current="Historical fixture snapshots ignore independently owned sibling corpora"
+FOCUSED_TESTSET_START epoch_seconds=1.792601407737088e9 elapsed_seconds=4.117233167 parent="test-fixture-integrity.jl" current="Historical fixture ledger still rejects missing extra and changed owned evidence"
+Test Summary:                                                                        | Pass  Total  Time
+AMAPSim                                                                              |   25     25  1.5s
+  test-fixture-integrity.jl                                                          |   25     25  1.5s
+    Fixture ledger snapshots prove evidence is immutable                             |   11     11  0.4s
+    Historical fixture snapshots ignore independently owned sibling corpora          |    5      5  0.5s
+    Historical fixture ledger still rejects missing extra and changed owned evidence |    9      9  0.6s
+FOCUSED_TEST_COUNTS Test.TestCounts(true, 0, 0, 0, 0, 25, 0, 0, 0, "1.5s")
+FOCUSED_TEST_COMPLETE seconds=1.772281166 allocated_bytes=171604656 gc_seconds=0.088529291 source_test_bytes_unchanged=true elapsed_seconds=4.733590334

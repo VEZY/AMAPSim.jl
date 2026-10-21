@@ -1,0 +1,761 @@
+{
+  "all_checks_passed": true,
+  "baseline_source_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+  "candidate_source_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+  "check_count": 149,
+  "checks": [
+    {
+      "name": "multi-before.process_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "multi-before.result_complete",
+      "passed": true
+    },
+    {
+      "name": "multi-before.source_integrity_receipt",
+      "passed": true
+    },
+    {
+      "name": "multi-before.driver_bound",
+      "passed": true
+    },
+    {
+      "name": "multi-before.launch_flags_observable",
+      "passed": true
+    },
+    {
+      "name": "multi-before.actual_launch_flags_equal_snapshot",
+      "passed": true
+    },
+    {
+      "name": "multi-before.normal_O0_single_thread_inline_no",
+      "passed": true
+    },
+    {
+      "name": "multi-before.three_namespaces",
+      "passed": true
+    },
+    {
+      "name": "multi-before.helpers_loaded_before_timing",
+      "passed": true
+    },
+    {
+      "name": "multi-before.bound_helper_sha256",
+      "passed": true
+    },
+    {
+      "name": "multi-before.bound_perf1_sha256",
+      "passed": true
+    },
+    {
+      "name": "multi-before.bound_input_sha256",
+      "passed": true
+    },
+    {
+      "name": "multi-before.mode_metadata",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row1.output_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row1.status_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row1.actual_rng_preserved",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row1.strict_single_draw",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row1.valid_serialization",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row2.output_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row2.status_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row2.actual_rng_preserved",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row2.strict_single_draw",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row2.valid_serialization",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row3.output_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row3.status_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row3.actual_rng_preserved",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row3.strict_single_draw",
+      "passed": true
+    },
+    {
+      "name": "multi-before.row3.valid_serialization",
+      "passed": true
+    },
+    {
+      "name": "multi-after.process_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "multi-after.result_complete",
+      "passed": true
+    },
+    {
+      "name": "multi-after.source_integrity_receipt",
+      "passed": true
+    },
+    {
+      "name": "multi-after.driver_bound",
+      "passed": true
+    },
+    {
+      "name": "multi-after.launch_flags_observable",
+      "passed": true
+    },
+    {
+      "name": "multi-after.actual_launch_flags_equal_snapshot",
+      "passed": true
+    },
+    {
+      "name": "multi-after.normal_O0_single_thread_inline_no",
+      "passed": true
+    },
+    {
+      "name": "multi-after.three_namespaces",
+      "passed": true
+    },
+    {
+      "name": "multi-after.helpers_loaded_before_timing",
+      "passed": true
+    },
+    {
+      "name": "multi-after.bound_helper_sha256",
+      "passed": true
+    },
+    {
+      "name": "multi-after.bound_perf1_sha256",
+      "passed": true
+    },
+    {
+      "name": "multi-after.bound_input_sha256",
+      "passed": true
+    },
+    {
+      "name": "multi-after.mode_metadata",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row1.output_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row1.status_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row1.actual_rng_preserved",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row1.strict_single_draw",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row1.valid_serialization",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row2.output_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row2.status_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row2.actual_rng_preserved",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row2.strict_single_draw",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row2.valid_serialization",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row3.output_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row3.status_digest",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row3.actual_rng_preserved",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row3.strict_single_draw",
+      "passed": true
+    },
+    {
+      "name": "multi-after.row3.valid_serialization",
+      "passed": true
+    },
+    {
+      "name": "exact_driver_and_flags_both_runs",
+      "passed": true
+    },
+    {
+      "name": "same_snapshot_inventory",
+      "passed": true
+    },
+    {
+      "detail": [
+        "src/models/architecture_development.jl"
+      ],
+      "name": "only_source_changed_between_runs",
+      "passed": true
+    },
+    {
+      "name": "after_current_source_byte_exact",
+      "passed": true
+    },
+    {
+      "name": "before_matches_baseline",
+      "passed": true
+    },
+    {
+      "name": "current_input_Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/compare_reports.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/perf2_compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/README.md",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/perf1_profile.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/perf1_mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_benchmark/perf1_baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_app/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_test/test-deterministic-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_docs/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_dev/deterministic_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_dev/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/modeling.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/AMAPSim.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/generation.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/topology/normalization.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/topology/schema.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/physiological_age.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/toml_exchange.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/templates.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/fpa_import.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/applications.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/categories.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/registry.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/switching.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/native/initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/development/branching.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/development/event_queue.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/development/geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/development/kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/development/site_ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/stochastic/sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/models/architecture_development.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/parameters/legacy_fpa.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/parameters/types.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/parameters/interpolation.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/parameters/legacy_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/geometry/secondary_growth.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/geometry/reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/outputs/mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/outputs/tables.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_src/outputs/manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "current_input_reference/legacy/cases/replay_microplant_survival.fpa",
+      "passed": true
+    },
+    {
+      "name": "current_input_examples/yearly_light/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_examples/ecophysiology/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_examples/coffee/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_examples/coffee/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "current_input_test/extensions/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "metadata_except_calls_identical",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_namespace",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_actual_rng_type",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_rng_reference_value_type",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_rng_serialized_hex",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_rng_fields",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_outputs_repr",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_outputs_sha256",
+      "passed": true
+    },
+    {
+      "name": "row1.exact_extraction_rng_unchanged",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_namespace",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_actual_rng_type",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_rng_reference_value_type",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_rng_serialized_hex",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_rng_fields",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_outputs_repr",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_outputs_sha256",
+      "passed": true
+    },
+    {
+      "name": "row2.exact_extraction_rng_unchanged",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_namespace",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_actual_rng_type",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_rng_reference_value_type",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_rng_serialized_hex",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_rng_fields",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_outputs_repr",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_outputs_sha256",
+      "passed": true
+    },
+    {
+      "name": "row3.exact_extraction_rng_unchanged",
+      "passed": true
+    },
+    {
+      "name": "three_real_rng_types_both_runs",
+      "passed": true
+    },
+    {
+      "name": "retained_status_types_three_to_one",
+      "passed": true
+    },
+    {
+      "name": "after_widened_ref_only",
+      "passed": true
+    },
+    {
+      "name": "before_concrete_refs",
+      "passed": true
+    },
+    {
+      "name": "same_outputs_across_namespaces",
+      "passed": true
+    },
+    {
+      "name": "all_modules_included_before_timed_loop",
+      "passed": true
+    },
+    {
+      "name": "timed_only_replay",
+      "passed": true
+    },
+    {
+      "name": "no_module_redefinition_after_timing",
+      "passed": true
+    },
+    {
+      "name": "default_source_exact_after_optin_removal",
+      "passed": true
+    }
+  ],
+  "created_utc": "2026-10-21T16:32:08.900392+00:00",
+  "exact_semantic_comparisons": [
+    {
+      "after_rng_hex_sha256": "e3ba43351672b8e388e99693f2cc4f5d95a58c3ed2c0ae73544f81135c299bdf",
+      "after_timing": {
+        "allocated_bytes": 3334133376,
+        "allocation_count": 63225297,
+        "compile_seconds": 12.773306878,
+        "gc_seconds": 0.489147291,
+        "recompile_seconds": 0.0,
+        "seconds": 12.829363209
+      },
+      "before_rng_hex_sha256": "e3ba43351672b8e388e99693f2cc4f5d95a58c3ed2c0ae73544f81135c299bdf",
+      "before_timing": {
+        "allocated_bytes": 3321470448,
+        "allocation_count": 62978892,
+        "compile_seconds": 13.222498011,
+        "gc_seconds": 0.525368917,
+        "recompile_seconds": 0.0,
+        "seconds": 13.278306917
+      },
+      "exact_fields": [
+        "namespace",
+        "actual_rng_type",
+        "rng_reference_value_type",
+        "rng_serialized_hex",
+        "rng_fields",
+        "outputs_repr",
+        "outputs_sha256",
+        "extraction_rng_unchanged"
+      ],
+      "namespace": "A",
+      "outputs_sha256": "ca136f82c31e1d6ba5c0f7324505e3b39535cac3e64f91aaaf90e2cc7b2c7b04"
+    },
+    {
+      "after_rng_hex_sha256": "81693bd1326e468275e5b22734643bee502dd7a4728d502f1f74b7f96d7f4747",
+      "after_timing": {
+        "allocated_bytes": 76496384,
+        "allocation_count": 1434299,
+        "compile_seconds": 1.368054001,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 1.395889792
+      },
+      "before_rng_hex_sha256": "81693bd1326e468275e5b22734643bee502dd7a4728d502f1f74b7f96d7f4747",
+      "before_timing": {
+        "allocated_bytes": 128619888,
+        "allocation_count": 2373439,
+        "compile_seconds": 2.125696415,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 2.151174917
+      },
+      "exact_fields": [
+        "namespace",
+        "actual_rng_type",
+        "rng_reference_value_type",
+        "rng_serialized_hex",
+        "rng_fields",
+        "outputs_repr",
+        "outputs_sha256",
+        "extraction_rng_unchanged"
+      ],
+      "namespace": "B",
+      "outputs_sha256": "ca136f82c31e1d6ba5c0f7324505e3b39535cac3e64f91aaaf90e2cc7b2c7b04"
+    },
+    {
+      "after_rng_hex_sha256": "4f080ebdad937d6e576dc7de4da967261390f28d1d75b4cc6d0eef6ad88673ee",
+      "after_timing": {
+        "allocated_bytes": 76371936,
+        "allocation_count": 1434278,
+        "compile_seconds": 1.3489085,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 1.364755959
+      },
+      "before_rng_hex_sha256": "4f080ebdad937d6e576dc7de4da967261390f28d1d75b4cc6d0eef6ad88673ee",
+      "before_timing": {
+        "allocated_bytes": 128536256,
+        "allocation_count": 2373436,
+        "compile_seconds": 2.095956415,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 2.112182166
+      },
+      "exact_fields": [
+        "namespace",
+        "actual_rng_type",
+        "rng_reference_value_type",
+        "rng_serialized_hex",
+        "rng_fields",
+        "outputs_repr",
+        "outputs_sha256",
+        "extraction_rng_unchanged"
+      ],
+      "namespace": "C",
+      "outputs_sha256": "ca136f82c31e1d6ba5c0f7324505e3b39535cac3e64f91aaaf90e2cc7b2c7b04"
+    }
+  ],
+  "executed_julia": false,
+  "limits": [
+    "Single before/after process pair; no repeated confidence interval or generic cold-start speedup established.",
+    "Multi-module rows compare full serialized RNG, explicit RNG fields and public snapshot/event/summary outputs. They do not serialize the full internal bud registry; separate retained four-call baseline audit includes that state.",
+    "Status/ref types intentionally differ and are checked separately, not claimed semantically byte-identical.",
+    "No global-suite completion or full-profile replay result is inferred from this benchmark.",
+    "Native source oracle fixtures and previous helper bytes were not changed by this candidate."
+  ],
+  "method": "Python stdlib exact TOML/JSON field and SHA256 comparisons, read-only source and git baseline checks; no Julia or benchmark rerun.",
+  "modified_project_files": false,
+  "observed_compilation_reuse": {
+    "actual_rng_type_count_both": 3,
+    "follow_on_BC_compile_reduction_fraction": 0.35642209096573196,
+    "follow_on_BC_compile_sum_after_seconds": 2.7169625010000003,
+    "follow_on_BC_compile_sum_before_seconds": 4.22165283,
+    "scope": "One process pair, three preloaded namespaces defining equivalent distinct RNG types, in fixed A/B/C order; measurements are @timed compilation during generation only, not total package loading or whole-suite time.",
+    "status_type_count_after": 1,
+    "status_type_count_before": 3,
+    "timed_compile_sum_after_seconds": 15.490269378999999,
+    "timed_compile_sum_before_seconds": 17.444150841000003,
+    "timed_compile_sum_reduction_fraction": 0.11200782885961302
+  },
+  "process_closures": {
+    "after": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "before": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)"
+  },
+  "provenance": {
+    "after_report_sha256": "7deb8d941156e2b7f2872d1f039efa116931be87c543dfd31fc120d82d909b53",
+    "after_snapshot_sha256": "e2a3fb8d7d604376dbdb1589e2a04dd45e56b2936fb9d6cf92bceb2371d29667",
+    "before_report_sha256": "34de0a18b5ff58739c41eaf9fb348d587c88c4a5aa5a9b245a2dd72e1ded9a0e",
+    "before_snapshot_sha256": "bf92c901a306eb5564de49a50edbca7c74c98bdb866baf840f9048f9b8d38b1e",
+    "driver": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-microplant-2026-10-21/run-multi-adapter.jl",
+    "driver_sha256": "7ffd6fd8e72c1d09772458279f8d2ae5ee36ba30c0145ade799f827d1228498c",
+    "flags": [
+      "--startup-file=no",
+      "--threads=1",
+      "--gcthreads=1",
+      "--compile=yes",
+      "-O0",
+      "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+      "--inline=no",
+      "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-microplant-2026-10-21/run-multi-adapter.jl"
+    ],
+    "helper_sha256": "256c388a701ce6b2f07c70b7194f8896ec43ab63a8143939cfac0fb2bd2fde4a",
+    "input_sha256": "96148b3dce45bda31c44f0ab842b6c77f9f1e428866855e8e455a2f7c97e8118",
+    "only_snapshot_change": "src/models/architecture_development.jl",
+    "perf1_sha256": "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4",
+    "snapshot_file_count_each": 54
+  },
+  "run_directories": {
+    "multi-after": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/multi-after",
+    "multi-before": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-microplant-2026-10-21/multi-before"
+  },
+  "schema_version": 1,
+  "status": "passed_independent_retained_multi_module_audit"
+}

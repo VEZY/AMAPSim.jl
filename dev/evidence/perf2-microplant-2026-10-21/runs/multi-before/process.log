@@ -1,0 +1,7 @@
+MULTI_ADAPTER_BEGIN namespace=A epoch_seconds=1.792600032039078e9
+MULTI_ADAPTER_GENERATED namespace=A timing=Dict{String, Real}("gc_seconds" => 0.525368917, "recompile_seconds" => 0.0, "seconds" => 13.278306917, "compile_seconds" => 13.222498011, "allocation_count" => 62978892, "allocated_bytes" => 3321470448)
+MULTI_ADAPTER_BEGIN namespace=B epoch_seconds=1.79260004745096e9
+MULTI_ADAPTER_GENERATED namespace=B timing=Dict{String, Real}("gc_seconds" => 0.0, "recompile_seconds" => 0.0, "seconds" => 2.151174917, "compile_seconds" => 2.125696415, "allocation_count" => 2373439, "allocated_bytes" => 128619888)
+MULTI_ADAPTER_BEGIN namespace=C epoch_seconds=1.792600049830291e9
+MULTI_ADAPTER_GENERATED namespace=C timing=Dict{String, Real}("gc_seconds" => 0.0, "recompile_seconds" => 0.0, "seconds" => 2.112182166, "compile_seconds" => 2.095956415, "allocation_count" => 2373436, "allocated_bytes" => 128536256)
+MULTI_ADAPTER_COMPLETE

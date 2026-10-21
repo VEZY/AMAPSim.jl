@@ -17,6 +17,8 @@ function run_tests(; verbose=true)
              "test-categorical-profile-replay.jl",
              "test-rauh-stage2-profile-replay.jl",
              "test-rauh-stage2-extended-profile-replay.jl",
+             "test-rauh-stage2-state-replay.jl",
+             "test-rauh-stage2-final-state.jl",
              "test-pruning-clock-rounding.jl",
              "test-distribution-preparation.jl")
     return mktempdir() do directory

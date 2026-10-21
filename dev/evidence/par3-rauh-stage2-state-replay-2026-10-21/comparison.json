@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_stage2_zero_draw_and_final_state_first_context_difference",
+  "source": {
+    "requested_stage": 2,
+    "requested_stage_completed": true,
+    "event_count": 219,
+    "uniform_count": 414,
+    "zero_draw_target_count": 180,
+    "zero_draw_preformation_count": 80,
+    "zero_draw_delayed_LP1_count": 100,
+    "final_physical_counts": {
+      "axis_count": 150,
+      "cycle_count": 73,
+      "growth_unit_count": 73,
+      "internode_count": 195,
+      "test_count": 195,
+      "zone_count": 87
+    },
+    "final_physical_record_count": 773,
+    "final_state_cpp_index_sha256": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3",
+    "zero_draw_sidecar_sha256": "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34"
+  },
+  "julia": {
+    "status": "first_divergence",
+    "stop_kind": "zero_draw_state_divergence",
+    "requested_stage_completed": false,
+    "matched_event_prefix": 46,
+    "processed_event_count": 46,
+    "consumed_uniform_count": 83,
+    "matched_residence_prefix": 78,
+    "matched_binomial_prefix": 5,
+    "matched_zero_draw_prefix": 42,
+    "matched_zero_draw_binomial_prefix": 25,
+    "matched_zero_draw_categorical_prefix": 17,
+    "uncompared_zero_draw_count": 27,
+    "final_state_status": "not_reached"
+  },
+  "first_mismatch": {
+    "expected": 1,
+    "observed": 0,
+    "path": "zero_draws[43].gu_index_zero_based"
+  },
+  "native_unmatched_zero_draw_43": {
+    "axis_id": 1,
+    "bearer_reference_age": -1,
+    "birth_time": 0,
+    "call_index": 0,
+    "categorical_old_state": -1,
+    "current_reference_age": 1,
+    "cycle_index_zero_based": 0,
+    "d": 0,
+    "event_index": 47,
+    "growth_unit_test_count_before": 0,
+    "gu_index_zero_based": 1,
+    "initialization_cycle_index_zero_based": 0,
+    "lateral_production_index": 0,
+    "law_code": 1,
+    "law_kind": "binomial_deterministic",
+    "mechanism_source_code": 0,
+    "n": 5,
+    "p": 1,
+    "preformation_callsite_code": 1,
+    "preformation_max_test_count": 25,
+    "preformation_two_zone": 1,
+    "probability_0": 0,
+    "probability_1": 0,
+    "probability_2": 0,
+    "query_reference_age": 1,
+    "record_kind": "preformation_binomial_deterministic",
+    "result": 5,
+    "result_before_shift": 5,
+    "role_code": 8,
+    "rounded_n": 5,
+    "schema_version": 1,
+    "source_record_index": 638,
+    "test_cursor_zero_based": -1,
+    "time": 1.04,
+    "trial_index": 1,
+    "uniform_count": 0,
+    "uniforms_before": 83,
+    "whorl_size": 0,
+    "whorl_slot": 0,
+    "zero_draw_index": 43
+  },
+  "unmatched_native_result_not_claimed_as_compared": true,
+  "pending_dispatch": {
+    "event_index": 47,
+    "axis_id": 1,
+    "time": 1.04,
+    "committed": false
+  },
+  "uncompared_julia_zero_draws_by_lateral_production": {
+    "2": 17,
+    "3": 10
+  },
+  "zero_draw_field_scope": {
+    "binomial_deterministic_compared_fields": [
+      "axis_id",
+      "current_reference_age",
+      "cycle_index_zero_based",
+      "d",
+      "event_index",
+      "growth_unit_test_count_before",
+      "gu_index_zero_based",
+      "initialization_cycle_index_zero_based",
+      "law_code",
+      "law_kind",
+      "n",
+      "p",
+      "preformation_callsite_code",
+      "preformation_max_test_count",
+      "preformation_two_zone",
+      "query_reference_age",
+      "result",
+      "result_before_shift",
+      "role_code",
+      "rounded_n",
+      "test_cursor_zero_based",
+      "time",
+      "trial_index",
+      "uniform_count",
+      "uniforms_before",
+      "zero_draw_index"
+    ],
+    "binomial_deterministic_uncompared_cpp_fields": [
+      "bearer_reference_age",
+      "birth_time",
+      "call_index",
+      "categorical_old_state",
+      "lateral_production_index",
+      "mechanism_source_code",
+      "probability_0",
+      "probability_1",
+      "probability_2",
+      "record_kind",
+      "schema_version",
+      "source_record_index",
+      "whorl_size",
+      "whorl_slot"
+    ],
+    "categorical_deterministic_compared_fields": [
+      "axis_id",
+      "bearer_reference_age",
+      "branching_position_zero_based",
+      "categorical_callsite_code",
+      "categorical_previous_family",
+      "cumulative_probabilities",
+      "current_reference_age",
+      "cycle_index_zero_based",
+      "d",
+      "direction",
+      "event_index",
+      "growth_unit_test_count",
+      "gu_index_zero_based",
+      "lateral_production_index",
+      "law_code",
+      "law_kind",
+      "n",
+      "p",
+      "probabilities",
+      "query_reference_age",
+      "result",
+      "result_zero_based",
+      "role_code",
+      "semantic_result_one_based",
+      "test_cursor_zero_based",
+      "time",
+      "trial_index",
+      "uniform_count",
+      "uniforms_before",
+      "whorl_size",
+      "whorl_slot",
+      "zero_draw_index",
+      "zone_index_zero_based"
+    ],
+    "categorical_deterministic_uncompared_cpp_fields": [
+      "birth_time",
+      "call_index",
+      "categorical_input_old_state",
+      "categorical_old_state",
+      "mechanism_source_code",
+      "probability_0",
+      "probability_1",
+      "probability_2",
+      "record_kind",
+      "schema_version",
+      "semantic_source_state",
+      "source_record_index"
+    ]
+  },
+  "final_mtg_runtime_compared": false,
+  "final_mtg_comparator_and_independent_source_prepared": true,
+  "global_parity_claim": false,
+  "classification": "GU observation-phase context mismatch; no demonstrated botanical error",
+  "planned_final_state_scope": {
+    "axes": {
+      "native_record_fields_in_shared_projection": [
+        "axis_id",
+        "bearer_test_index_zero_based",
+        "birth_time",
+        "growth_unit_count",
+        "lateral_production_index_zero_based",
+        "nature",
+        "parent_axis_id",
+        "physiological_age_initial",
+        "realized_count",
+        "test_count"
+      ],
+      "additional_cpp_fields_not_compared": [
+        "death",
+        "end_unit",
+        "mechanism_source_code",
+        "record_kind",
+        "schema_version"
+      ],
+      "runtime_reached": false,
+      "unavailable_primary_axis_fields": [
+        "birth_time"
+      ],
+      "non_applicable_primary_axis_fields": [
+        "bearer_test_index_zero_based",
+        "lateral_production_index_zero_based"
+      ],
+      "historical_bearer_test_field_is_realized_internode_rank": true
+    },
+    "growth_units": {
+      "native_record_fields_in_shared_projection": [
+        "axis_id",
+        "cycle_count",
+        "gu_index_zero_based",
+        "internode_count",
+        "physiological_age",
+        "test_count",
+        "zone_count"
+      ],
+      "additional_cpp_fields_not_compared": [
+        "test_interval"
+      ],
+      "runtime_reached": false
+    },
+    "cycles": {
+      "native_record_fields_in_shared_projection": [
+        "axis_id",
+        "cycle_index_zero_based",
+        "gu_index_zero_based",
+        "internode_count",
+        "test_count",
+        "zone_count"
+      ],
+      "additional_cpp_fields_not_compared": [
+        "intrinsic_ended"
+      ],
+      "runtime_reached": false
+    },
+    "zones": {
+      "native_record_fields_in_shared_projection": [
+        "axis_id",
+        "cycle_index_zero_based",
+        "gu_index_zero_based",
+        "internode_count",
+        "test_count",
+        "zone_index_zero_based"
+      ],
+      "additional_cpp_fields_not_compared": [],
+      "runtime_reached": false
+    },
+    "tests": {
+      "native_record_fields_in_shared_projection": [
+        "axis_id",
+        "cycle_index_zero_based",
+        "gu_index_zero_based",
+        "internode_count",
+        "test_index_within_axis_zero_based",
+        "test_index_within_cycle_zero_based",
+        "test_index_within_gu_zero_based",
+        "test_index_within_zone_zero_based",
+        "zone_index_zero_based"
+      ],
+      "additional_cpp_fields_not_compared": [],
+      "runtime_reached": false
+    },
+    "internodes": {
+      "native_record_fields_in_shared_projection": [
+        "axis_id",
+        "birth_time",
+        "cycle_index_zero_based",
+        "gu_index_zero_based",
+        "internode_index_within_axis_zero_based",
+        "physiological_age_inherited_from_growth_unit",
+        "test_index_within_axis_zero_based",
+        "test_index_within_cycle_zero_based",
+        "test_index_within_gu_zero_based",
+        "test_index_within_zone_zero_based",
+        "zone_index_zero_based"
+      ],
+      "additional_cpp_fields_not_compared": [],
+      "runtime_reached": false
+    }
+  }
+}

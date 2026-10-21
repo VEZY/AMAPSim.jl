@@ -156,6 +156,12 @@ mutable struct AuditStop
     report::Union{Nothing,Dict{String,Any}}
 end
 
+# Validation-only extension points. Ordinary replay modes retain no observer.
+observe_zero_state!(::Nothing, rng, kind::Symbol, actual) = nothing
+state_boundary!(::Nothing, rng, boundary::Symbol, event_index::Int) = nothing
+finalize_observer!(::Nothing, model, topology, rng, reference) = nothing
+state_observer_report(::Nothing) = Dict{String,Any}()
+
 mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     rows::Vector{NamedTuple}
     residences::Vector{Dict{String,Any}}
@@ -186,12 +192,13 @@ mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     axillary_scope::Union{Nothing,NamedTuple}
     categorical_scope::Union{Nothing,NamedTuple}
     preformation_scope::Union{Nothing,NamedTuple}
+    state_observer::Any
 end
 
 function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing,
     pending_residence=nothing, allow_axillary=false, allow_interpolated=false,
     calls=nothing,axillary_calls=nothing,allow_categorical=false,categorical_calls=nothing,
-    allow_rauh=false,binomial_calls=nothing,max_uniforms=256)
+    allow_rauh=false,binomial_calls=nothing,max_uniforms=256,state_observer=nothing)
     check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
     capacity = checked_uniform_capacity(max_uniforms;allow_rauh)
     1 <= length(rows) <= capacity || throw(ArgumentError("residence replay exceeds its declared uniform capacity"))
@@ -239,7 +246,7 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
     return ResidenceTapeRNG([checked_row(row;allow_axillary,allow_interpolated,allow_categorical,allow_rauh) for row in rows],expected,1,1,NamedTuple[],
         Dict{String,Any}[], context_provider, AuditStop(nothing), 0, nothing,
         nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending,
-        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,capacity,reference_calls,nothing,nothing,nothing,nothing)
+        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,capacity,reference_calls,nothing,nothing,nothing,nothing,state_observer)
 end
 
 function Base.copy(rng::ResidenceTapeRNG)
@@ -250,7 +257,8 @@ function Base.copy(rng::ResidenceTapeRNG)
         rng.active_call, rng.constructing_axis, rng.next_axis_id,
         copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy,
         deepcopy(rng.pending_residence),rng.allow_axillary,rng.allow_interpolated,rng.allow_categorical,rng.allow_rauh,rng.max_uniforms,deepcopy(rng.reference_calls),
-        deepcopy(rng.delayed_scope),deepcopy(rng.axillary_scope),deepcopy(rng.categorical_scope),deepcopy(rng.preformation_scope))
+        deepcopy(rng.delayed_scope),deepcopy(rng.axillary_scope),deepcopy(rng.categorical_scope),deepcopy(rng.preformation_scope),
+        rng.state_observer === nothing ? nothing : copy(rng.state_observer))
 end
 
 expected_calls(rng) = rng.allow_axillary ? rng.reference_calls : rng.residences
@@ -345,6 +353,7 @@ function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothi
     if path !== nothing
         report["first_mismatch"] = Dict("path"=>path, "expected"=>expected, "observed"=>observed)
     end
+    merge!(report,state_observer_report(rng.state_observer))
     rng.audit.report = report
     throw(ReplayHalt(kind))
 end
@@ -430,7 +439,8 @@ function AMAPSim._prepare_cycle!(state,rng::ResidenceTapeRNG,parameters)
     rng.preformation_scope = (;parameters,state,inside_initialize=false,
         gu_index_zero_based=max(0,state.growth_unit_index-1),
         cycle_index_zero_based=max(0,state.cycle_index-1),
-        test_cursor_zero_based=state.test_index_within_growth_unit-1)
+        test_cursor_zero_based=state.test_index_within_growth_unit-1,
+        growth_unit_test_count_before=iszero(state.growth_unit_node_id) ? 0 : state.test_index_within_growth_unit)
     try
         return invoke(AMAPSim._prepare_cycle!,Tuple{Any,Any,Any},state,rng,parameters)
     finally
@@ -452,6 +462,7 @@ function AMAPSim.initialize_cycle(rng::ResidenceTapeRNG,growth::AMAPSim.Paramete
     available = cycle_index > 1 ? maximum_test_count-completed_test_count : maximum_test_count
     previous = scope
     rng.preformation_scope = merge(scope,(;inside_initialize=true,
+        growth,initialization_cycle_index=Int(cycle_index),
         query_reference_age=Float64(reference_age),current_reference_age=Float64(scope.state.vigor.reference_age),
         initialization_cycle_index_zero_based=Int(cycle_index)-1,preformation_max_test_count=Int(available)))
     try
@@ -480,8 +491,13 @@ function AMAPSim.sample_shifted_count(rng::ResidenceTapeRNG,n::Real,p::Real,shif
     if 0 < probability < 1 && isfinite(native_n) && floor(native_n+.5) != rounded_n
         unsupported!(rng,"actual and native preformation trial rounding disagree")
     end
-    (rounded_n == 0 || probability == 0 || probability == 1) && return invoke(
-        AMAPSim.sample_shifted_count,original,rng,n,p,shift;policy)
+    if rounded_n == 0 || probability == 0 || probability == 1
+        before = rng.cursor
+        result = invoke(AMAPSim.sample_shifted_count,original,rng,n,p,shift;policy)
+        observe_zero_state!(rng.state_observer,rng,:binomial,
+            (;scope,n,p,shift,result,uniform_count=rng.cursor-before,policy))
+        return result
+    end
     policy isa AMAPSim.StandardSampling && isfinite(native_n) && rounded_n == 1 &&
         floor(native_n+.5) == 1 && 0 < native_p < 1 ||
         unsupported!(rng,"unreviewed Cycle135 trial count, probability endpoint, or policy")
@@ -598,6 +614,7 @@ end
 function Random.rand(rng::ResidenceTapeRNG)
     ensure_running(rng)
     rng.active_call === nothing && unsupported!(rng, "raw uniform outside residence")
+    state_boundary!(rng.state_observer,rng,:uniform,Int(rng.active_call.event_index))
     rng.cursor == rng.law_cursor || unsupported!(rng, "extra uniform in residence")
     rng.cursor <= length(rng.rows) || unsupported!(rng, "uniform tape exhausted")
     expected = rng.rows[rng.cursor]
@@ -777,9 +794,30 @@ end
 
 # The original planner supplies the actual zone/age/position/state. Its own
 # position helpers identify one real bearer; ambiguity is an unsupported scope.
+function state_observer_lateral_owner(rng,branching)
+    rng.state_observer !== nothing && rng.allow_rauh && rng.allow_axillary ||
+        unsupported!(rng,"lateral ownership observation requires explicit Rauh state replay")
+    scope = rng.delayed_scope
+    scope !== nothing || unsupported!(rng,"categorical call outside actual delayed planning")
+    owners = findall(lateral -> any(zone -> zone.branching === branching,lateral.zones),
+        scope.parameters.lateral_productions)
+    length(owners) == 1 || unsupported!(rng,"categorical group has no unique actual lateral production")
+    owner = only(owners)
+    scope.lateral_index === nothing || scope.lateral_index == owner ||
+        unsupported!(rng,"categorical group differs from its actual lateral scan")
+    return owner
+end
+
 function delayed_categorical_bearer(rng,branching,age,position)
     scope = rng.delayed_scope
-    scope !== nothing && scope.lateral_index == 1 &&
+    scope !== nothing || unsupported!(rng,"categorical call outside reviewed delayed LP1 planning")
+    lateral_index = scope.lateral_index
+    if lateral_index === nothing && rng.state_observer !== nothing && rng.allow_rauh && rng.allow_axillary
+        # The ordinary Rauh planner scans all LPs in one call. Recover this
+        # actual group's unique owner by identity, never from the reference.
+        lateral_index = state_observer_lateral_owner(rng,branching)
+    end
+    lateral_index == 1 &&
         !isempty(scope.parameters.lateral_productions) ||
         unsupported!(rng,"categorical call outside reviewed delayed LP1 planning")
     lateral = scope.parameters.lateral_productions[1]
@@ -816,11 +854,14 @@ function delayed_categorical_bearer(rng,branching,age,position)
     indices = (growth_unit[:GrowthUnitIndex],cycle[:CycleIndex],bearer[:LegacyGrowthUnitTestIndex])
     all(index -> index isa Integer && !(index isa Bool) && index > 0,indices) ||
         unsupported!(rng,"categorical bearer lacks native positive indices")
+    zone_node = AMAPSim._ancestor_with_symbol(bearer,:Zone)
     return (;gu_index_zero_based=Int(indices[1])-1,cycle_index_zero_based=Int(indices[2])-1,
         test_cursor_zero_based=Int(indices[3])-1,bearer_reference_age=Float64(raw_age)-1,
         query_reference_age=Float64(age),current_reference_age=Float64(scope.state.vigor.reference_age),
         lateral_production_index=1,whorl_slot=0,whorl_size=0,direction,
-        branching_position_zero_based=Float64(position))
+        branching_position_zero_based=Float64(position),
+        zone_index_zero_based=Int(zone_node[:ZoneIndex])-1,
+        growth_unit_test_count=growth_unit[:DevelopmentSiteCount])
 end
 
 function AMAPSim.sample_delayed_markov_state(rng::ResidenceTapeRNG,
@@ -828,6 +869,36 @@ function AMAPSim.sample_delayed_markov_state(rng::ResidenceTapeRNG,
     previous_state::Union{Nothing,AMAPSim.DelayedBranchState}=nothing;
     policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
     original = Tuple{Random.AbstractRNG,AMAPSim.ParameterGroup,Real,Real,Union{Nothing,AMAPSim.DelayedBranchState}}
+    if rng.state_observer !== nothing && !rng.allow_categorical
+        row = delayed_source_row(branching,age,position,previous_state)
+        if count(>(0),row.canonical_probabilities) == 1
+            owner = state_observer_lateral_owner(rng,branching)
+            if owner != 1
+                policy isa AMAPSim.StandardSampling || unsupported!(rng,"unreviewed deterministic lateral policy")
+                before = rng.cursor
+                result = invoke(AMAPSim.sample_delayed_markov_state,
+                    original,rng,branching,age,position,previous_state;policy)
+                rng.cursor == before || diverge!(rng,"rng_consumption_divergence",
+                    "uncompared_zero_draws.uniform_count",0,rng.cursor-before)
+                observe_zero_state!(rng.state_observer,rng,:uncompared_categorical,
+                    (;owner,result,uniform_count=rng.cursor-before,policy))
+                return result
+            end
+            bearer = delayed_categorical_bearer(rng,branching,age,position)
+            previous = rng.categorical_scope
+            rng.categorical_scope = merge(row,bearer)
+            before = rng.cursor
+            try
+                result = invoke(AMAPSim.sample_delayed_markov_state,
+                    original,rng,branching,age,position,previous_state;policy)
+                observe_zero_state!(rng.state_observer,rng,:categorical,
+                    (;scope=rng.categorical_scope,branching,result,uniform_count=rng.cursor-before,policy))
+                return result
+            finally
+                rng.categorical_scope = previous
+            end
+        end
+    end
     rng.allow_categorical || return invoke(AMAPSim.sample_delayed_markov_state,
         original,rng,branching,age,position,previous_state;policy)
     row = delayed_source_row(branching,age,position,previous_state)
@@ -1065,7 +1136,7 @@ function runtime_context(model, rng)
             cycle_index_zero_based=scope.initialization_cycle_index_zero_based,
             test_cursor_zero_based=scope.test_cursor_zero_based,role_code=8)
     end
-    if rng.allow_categorical && rng.categorical_scope !== nothing
+    if (rng.allow_categorical || rng.state_observer !== nothing) && rng.categorical_scope !== nothing
         scope = rng.categorical_scope
         rng.delayed_scope !== nothing && rng.delayed_scope.state.bud_id == event.bud_id ||
             throw(ArgumentError("categorical observer state differs from the selected actor"))
@@ -1122,6 +1193,7 @@ function observe_committed!(model, topology, reference, max_events)
     ensure_running(rng)
     events, branches = Observations._semantic_events((; topology, model))
     index = length(events)
+    state_boundary!(rng.state_observer,rng,:event,index)
     if index == rng.matched_events
         check_pending!(model, rng, reference)
         return nothing
@@ -1278,7 +1350,7 @@ is scoped to this retained trace; it never establishes global botanical parity.
 """
 function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString, expected;
     stage=1,seed=1,max_events::Integer=512,allow_axillary=false,allow_interpolated=false,
-    allow_categorical=false,allow_rauh=false,max_uniforms=256)
+    allow_categorical=false,allow_rauh=false,max_uniforms=256,state_observer=nothing)
     requested_stage = AMAPSim._generation_stage(stage)
     requested_stage in (1,2) || throw(ArgumentError("residence profile scope is stages one and two"))
     !(max_events isa Bool) && 1 <= max_events <= 512 || throw(ArgumentError("event budget must be1..512"))
@@ -1300,7 +1372,7 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
         calls=allow_axillary ? reference["calls"] : nothing,
         axillary_calls=allow_axillary ? reference["axillary_calls"] : nothing,
         categorical_calls=allow_categorical ? reference["categorical_calls"] : nothing,
-        binomial_calls=allow_rauh ? reference["binomial_calls"] : nothing,max_uniforms)
+        binomial_calls=allow_rauh ? reference["binomial_calls"] : nothing,max_uniforms,state_observer)
     model = nothing
     try
         model = AMAPSim.build_model(topology; development_increment=0.0, parameters,
@@ -1318,6 +1390,8 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
             length(expected_calls(rng)), rng.law_cursor-1)
         get(reference["terminal"],"requested_stage_completed",false) === true ||
             stop!(rng,"reference_boundary_reached","cpp_terminal_boundary")
+        state_boundary!(rng.state_observer,rng,:complete,length(reference["events"]))
+        finalize_observer!(rng.state_observer,model,topology,rng,reference)
         stop!(rng,"bounded_stage_matched","requested_stage_reached")
     catch error
         error isa ReplayHalt && rng.audit.report !== nothing &&

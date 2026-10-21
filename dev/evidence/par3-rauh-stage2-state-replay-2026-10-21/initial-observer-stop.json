@@ -1,0 +1,21 @@
+{
+  "status": "unsupported_call",
+  "stop_kind": "unsupported_random_request",
+  "matched_event_prefix": 27,
+  "consumed_uniform_count": 60,
+  "matched_zero_draw_prefix": 29,
+  "matched_zero_draw_binomial_prefix": 12,
+  "matched_zero_draw_categorical_prefix": 17,
+  "requested_stage_completed": false,
+  "first_mismatch": {
+    "expected": "negative-count p=1 residence or reviewed Cycle135 one-trial preformation only",
+    "observed": "categorical call outside reviewed delayed LP1 planning",
+    "path": "random_request"
+  },
+  "seconds": 168.939876375,
+  "julia_compile_seconds": 168.625439504,
+  "helper_sha256": "fb878bc72ccc3a4e9f23fd72c526aef0a740ed2d9b49446351c24e580072a056",
+  "classification": "observer_scope_guard_after_reviewed_LP1_scan;not_botanical_divergence",
+  "external_full_report_sha256": "905c7e1ffa93ae0999df54fa0f0bc408b56f21254555cafa7b9a89340556c2e7",
+  "source_snapshot_retained": true
+}

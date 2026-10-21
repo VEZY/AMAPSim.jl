@@ -457,10 +457,31 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   les **128 contrôles hors ligne** passent également.
   Les 80 préformations et 100 transitions catégorielles sans tirage, les 150
   axes finaux natifs et le MTG final restent hors de cette qualification.
-  **Prochaine étape :** compléter le flux sans tirage, les métriques
-  d'attachement et l'état MTG final au-delà des champs déjà comparés, avant
-  d'étendre l'horizon. Promouvoir les références authentiques avec leur
-  provenance selon le périmètre retenu.
+  **Sans tirage et état physique final, comparaison arrêtée au premier écart :**
+  le nouveau flux ordonné vise les 80 préformations Cycle135 et 100 transitions
+  retardées LP1 natives sans uniforme. **42 observations** (25 + 17),
+  **46 dispatchs terminés** et **83 tirages** concordent avant l'entrée 43,
+  axe 1 / dispatch 47 / coordonnée 1,04 : **indice GU C++ 1 contre Julia 0**
+  (base zéro). Le compteur réel Julia passe bien à la GU suivante ;
+  l'observateur conserve sa photographie antérieure à `_prepare_cycle!`.
+  Il s'agit d'un écart de phase d'observation, sans défaut botanique établi.
+  Le rejeu n'est pas prolongé au-delà ; le dispatch 47 reste non validé.
+  **L'état MTG final n'est donc pas encore qualifié.** La référence physique
+  C++ indépendante et son comparateur sont prêts : 150 axes, 73 GU, 73 cycles,
+  87 zones et 195 tests / internœuds, sans dupliquer l'ancien raw ; toutes ses
+  observations et les 414 uniformes historiques sont conservés exactement.
+  Les 27 autres raccourcis Julia observés (17 LP2 + 10 LP3) sont explicitement
+  non comparés ; le périmètre 180 n'est pas exhaustif de ces sites natifs.
+  Les [preuves de l'arrêt](dev/evidence/par3-rauh-stage2-state-replay-2026-10-21/README.md)
+  distinguent la concordance acquise, les tests du comparateur et la validation
+  finale encore non atteinte. **6 905 assertions ciblées** passent via Kaimon
+  en **89,1 s**, dont **159 nouvelles** ; **136 contrôles hors ligne** passent.
+  Le diagnostic froid coûte **186,9 s**, dont **186,5 s de compilation**, hors
+  tests rapides par défaut. Les anciens résultats restent immuables.
+  **Prochaine étape :** aligner le contexte GU au vrai point d'initialisation,
+  reprendre les mêmes tirages avec arrêt au premier écart, puis qualifier le
+  MTG final. Étendre séparément la couverture sans tirage LP2/LP3 et les états
+  restants avant d'augmenter l'horizon.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

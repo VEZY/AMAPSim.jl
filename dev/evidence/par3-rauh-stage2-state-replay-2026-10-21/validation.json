@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_zero_draw_and_final_mtg_first_context_mismatch",
+  "base_commit": "781c419730d561ddca516533506b5cdcd93987bb",
+  "native_reference_commit": "c6583f9ba3cdb097f1a464cec32b701b2583ec4f",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "helper_sha256": "11209cccd168f2008f0e5685ddd216dcbd3eb76562e071a7e075a75b77fdaff7",
+  "state_helper_sha256": "13fd9d767090f7bcf685f6cbc3d4f0f4344fe431b80c52eac712cbda4a6fc65e",
+  "final_projection_sha256": "cfd90e2526e9e13cd2bdb7c73343dc6a1db3e5fd6051d1e77adc7d5cb67251ac",
+  "runs": {
+    "initial_final_projection_protocol": {
+      "child_pid": 35225,
+      "exitcode": 0,
+      "assertions_passed": 29,
+      "seconds_excluding_startup": 0.456106459,
+      "included_in_final_tests": true
+    },
+    "initial_zero_protocol": {
+      "child_pid": 35674,
+      "exitcode": 0,
+      "assertions_passed": 41,
+      "seconds_excluding_startup": 4.726378375,
+      "included_in_final_tests": true
+    },
+    "initial_observer_stop": {
+      "child_pid": 39206,
+      "exitcode": 0,
+      "seconds_excluding_startup": 168.939876375,
+      "julia_compile_seconds": 168.625439504,
+      "status": "unsupported_call",
+      "classified_as": "observer_scope_guard;not_botanical_difference",
+      "event_count": 27,
+      "uniform_count": 60,
+      "matched_zero_draws": 29,
+      "final_mtg_reached": false
+    },
+    "scope_and_final_protocol": {
+      "child_pid": 49312,
+      "exitcode": 0,
+      "assertions_passed": 142,
+      "seconds_excluding_startup": 20.43224125,
+      "included_in_final_tests": true
+    },
+    "first_context_difference": {
+      "child_pid": 50483,
+      "exitcode": 0,
+      "timed_out": false,
+      "deadline_seconds": 240,
+      "compile_mode": "normal",
+      "optimization_level": 1,
+      "seconds_excluding_startup": 186.921026334,
+      "julia_compile_seconds": 186.525126822,
+      "status": "first_divergence",
+      "stop_kind": "zero_draw_state_divergence",
+      "requested_stage_completed": false,
+      "matched_events": 46,
+      "uniforms": 83,
+      "matched_zero_draws": 42,
+      "first_mismatch": {
+        "expected": 1,
+        "observed": 0,
+        "path": "zero_draws[43].gu_index_zero_based"
+      },
+      "final_mtg_reached": false
+    },
+    "final_selected_tests": {
+      "child_pid": 56509,
+      "exitcode": 0,
+      "timed_out": false,
+      "deadline_seconds": 150,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "assertions_passed": 6905,
+      "seconds_excluding_startup": 89.073705792,
+      "historical_assertions_passed": 6746,
+      "new_file_statistics": {
+        "state-replay": {
+          "assertions": 110,
+          "testset_seconds": 20.2
+        },
+        "final-state": {
+          "assertions": 49,
+          "testset_seconds": 0.8
+        }
+      },
+      "test_files_sha256": {
+        "dev/residence_profile_replay.jl": "11209cccd168f2008f0e5685ddd216dcbd3eb76562e071a7e075a75b77fdaff7",
+        "dev/rauh_stage2_state_replay.jl": "13fd9d767090f7bcf685f6cbc3d4f0f4344fe431b80c52eac712cbda4a6fc65e",
+        "dev/rauh_stage2_final_state.jl": "cfd90e2526e9e13cd2bdb7c73343dc6a1db3e5fd6051d1e77adc7d5cb67251ac",
+        "dev/run_deterministic_replay_tests.jl": "8ba27166ca45e92c272eebe0abbe8a115d74cd1b6d35f7929252e6f5d04ecaf2",
+        "test/test-rauh-stage2-state-replay.jl": "df8caf8e9db3c0ca76b712da43d7f670613d4e5427449893d7bc37ed45fec6bd",
+        "test/test-rauh-stage2-final-state.jl": "3c8e57fb1cd4f255ec8320fef69dd6de52063fa53d8b1b4c8ad7adfc85fef363",
+        "test/test-rauh-stage2-extended-profile-replay.jl": "e915f1e4079240680086e0a3aba366024c8b5989e479673eb00cd13543fce3bc",
+        "test/test-rauh-stage2-profile-replay.jl": "57210c29380848a8541df8e3c60bd007a2c85638a04ce4819af595684e1aafa0",
+        "test/test-categorical-profile-replay.jl": "ab7ca1c3652483d9a52a0b3d0afd65be4f8196e7ec37d06f7c8ce1a5a028484d",
+        "test/test-interpolated-axillary-profile-replay.jl": "9178a8132b887615f135278c420abf4ca35219c17d11ada62de9f1a005127df2",
+        "test/test-stage2-profile-replay.jl": "3681f4988d39e3087cd845adf2fb69ce4310a24680a52cd66ab81f431778c598"
+      }
+    }
+  },
+  "unique_successful_assertions": 6905,
+  "new_assertions": 159,
+  "offline_test_count": 136,
+  "offline_seconds": 7.3998441669973545,
+  "offline_exitcode": 0,
+  "native_bounds": {
+    "uniform_capacity": 512,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30,
+    "compile_timeout_seconds": 180
+  },
+  "random_contract": {
+    "seed": 1,
+    "provided_values": 512,
+    "strict_replay_tape_values": 414,
+    "consumed_values_before_first_gap": 83,
+    "pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "new_stochastic_law_or_site_enabled": false
+  },
+  "final_cpp_physical_state_reference_ready": true,
+  "final_julia_physical_state_qualified": false,
+  "global_parity_claim": false,
+  "production_code_changed": false,
+  "unchanged_existing_tracked_files": 996,
+  "native_reference_index_sha256": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3",
+  "external_native_retention_receipt_sha256": "6908627e26306e28e4c03a92f2f774c0f6497ad8c5faef5ac0fd6326550287d3",
+  "external_native_compile_correction_receipt_sha256": "f11fcd538ce874545528bb17d929e8258f6acdcc0cb26cb0ef79620ed725d929",
+  "source_hashes_sha256": "5ba96c11582b0efe64649ba844cf00643ed1a1ac8163ed72350d84ea6465e036",
+  "preservation_receipt_sha256": "8b905a40f885cbb0ab6928302bb712d7c87bb02044003c1df2f412b8361817d1"
+}

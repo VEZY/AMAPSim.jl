@@ -1,0 +1,18 @@
+{
+  "binary_sha256": "655494b661f84b56861e6aad0a69559fc9fc91440345f8814495552b963175cf",
+  "build_file_count": 804,
+  "build_inventory_sha256": "9009369031063c962f5a2868031b31704362b6137dd6cdff68c52397e1cfc1c8",
+  "build_manifest_sha256": "467be19e4f6dcfbef1ebc61d5aa071f6b29169bf1fe53e02b8ed83d0ce4180e7",
+  "build_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-zero-final-mtg-replay-2026-10-21/build-final-fixed",
+  "build_total_bytes": 25968450,
+  "fixture_index_sha256": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3",
+  "old_full_raw_preserved_excluding_final_mtg_rows": true,
+  "original_source_unchanged": true,
+  "private_source_and_binary_not_published": true,
+  "publication_receipt_sha256": "f135981fa193e30fbd46479e24ba2a81bf66269a84204371e4f60caf8562cae3",
+  "record_replay_raw_identical": true,
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "status": "retained_private_only",
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-zero-final-mtg-replay-2026-10-21",
+  "external_retention_receipt_sha256": "6908627e26306e28e4c03a92f2f774c0f6497ad8c5faef5ac0fd6326550287d3"
+}

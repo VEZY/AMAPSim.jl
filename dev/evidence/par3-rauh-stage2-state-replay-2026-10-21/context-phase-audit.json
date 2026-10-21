@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "classification": "observer_phase_difference_not_proven_botanical_divergence",
+  "native_source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "native_order": [
+    "GrowthEngineAMAP.cpp:198 createGu before setupNewCycle",
+    "GrowthEngineAMAP.cpp:471 CycleAMAP::init observer reads current GU"
+  ],
+  "julia_order": [
+    "src/models/architecture_development.jl:808 increments state.growth_unit_index",
+    "src/models/architecture_development.jl:827 initialize_cycle after increment"
+  ],
+  "helper_snapshot": "dev/residence_profile_replay.jl:439-443 stores GU before invoking original _prepare_cycle!",
+  "helper_sha256": "11209cccd168f2008f0e5685ddd216dcbd3eb76562e071a7e075a75b77fdaff7",
+  "native_zero_draw_43_source_record_index": 638,
+  "native_gu_index_zero_based": 1,
+  "actual_observed_gu_index_zero_based": 0,
+  "initial_zero_indices_can_mask_snapshot_lag": true,
+  "production_or_expected_values_changed_to_resolve_gap": false,
+  "final_mtg_checked_after_gap": false
+}

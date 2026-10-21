@@ -1,0 +1,9 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                       | Pass  Total  Time
+AMAPSim                                                                                             |   29     29  0.2s
+  test-rauh-stage2-final-state.jl                                                                   |   29     29  0.2s
+    Final MTG projection uses real container ranks and emission time without guessing primary birth |   15     15  0.1s
+    Final MTG retains empty lateral axes with original construction identities and bearer links     |   11     11  0.0s
+    Final MTG comparison reports the first differing field and refuses incomplete native records    |    3      3  0.0s
+TEST_SECONDS=0.456106459 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 29, 0, 0, 0, "0.2s")

@@ -1,0 +1,185 @@
+{
+  "actual_active_roles": [
+    4,
+    5,
+    8
+  ],
+  "all_declared_tool_and_fixture_hashes_match": true,
+  "audited_at_utc": "2026-10-21T09:30:34.135871+00:00",
+  "byte_reextraction_equal_after_publisher_record_hash_bindings": true,
+  "event_capacity": 512,
+  "execution_scope": "offline Python file/hash/parse/extraction checks only; no Julia, C++ process, simulator or ensemble launched",
+  "expected_sha256": "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c",
+  "fixture_artifact_record_count": 10,
+  "global_parity_claim": false,
+  "index": {
+    "path": "test/fixtures/rauh_stage2_extended_profile_replay/index.toml",
+    "sha256": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa"
+  },
+  "julia_acceptance_implied": false,
+  "kind": "independent_native_rauh_extended_prefix_audit",
+  "native_capture_statuses": {
+    "capture-manifest.json": {
+      "event_count": 207,
+      "geometry_simplification": 0,
+      "harness_exitcode": 0,
+      "process_exitcode": 1,
+      "profile_completed": true,
+      "requested_stage": 2,
+      "seed": 1,
+      "termsignal": 0,
+      "topology_simplification": 0,
+      "uniform_count": 414
+    },
+    "record-capture-manifest.json": {
+      "event_count": 207,
+      "geometry_simplification": 0,
+      "harness_exitcode": 0,
+      "process_exitcode": 1,
+      "profile_completed": true,
+      "requested_stage": 2,
+      "seed": 1,
+      "termsignal": 0,
+      "topology_simplification": 0,
+      "uniform_count": 414
+    }
+  },
+  "new_source_totals": {
+    "closed_dispatches": 219,
+    "committed_branch_records": 161,
+    "final_axes": 150,
+    "growth_dispatches": 207,
+    "one_uniform_preformation_aggregates": 5,
+    "pending_top_level_sections": [],
+    "pruning_dispatches": 12,
+    "requested_stage": 2,
+    "requested_stage_completed": true,
+    "residence_calls": 409,
+    "separate_internal_trial_records": 5,
+    "stop_kind": "stage_complete",
+    "uniform_calls": 414
+  },
+  "old_pending_actor_and_constructor": {
+    "constructing_axis_id": 98,
+    "event_index": 162,
+    "newly_completed_native_branch": {
+      "axis_id": 98,
+      "bearer_test_index": 9,
+      "birth_time": 2.0,
+      "event_index": 162,
+      "lateral_production_index": 1,
+      "mechanism": "delayed_type_1",
+      "not_applicable_fields": [],
+      "parent_axis_id": 16,
+      "record_kind": "branch_created",
+      "time": 1.3600000000000003,
+      "unavailable_fields": [],
+      "whorl_size": 1,
+      "whorl_slot": 1
+    },
+    "scheduled_axis_id": 16
+  },
+  "prior_256_reference": {
+    "all_256_call_dicts_identical": true,
+    "excluded_record": "endpoint_terminal/uniform_budget/256",
+    "expected_sha256": "1155915bcabdc8ff7aae10b343d12544e998ed38a7691bcd85c9163e3cbcdb46",
+    "full_projected_dict_identity_claim": false,
+    "old_calls_in_closed_events": 254,
+    "old_calls_in_pending_event": 2,
+    "old_closed_event_count": 161,
+    "old_committed_branch_count": 96,
+    "projected_common_values": {
+      "branches": {
+        "equal_common_field_values": 960,
+        "records": 96
+      },
+      "events": {
+        "equal_common_field_values": 3011,
+        "records": 161
+      }
+    },
+    "projection_note": "Complete projection adds record_kind/unavailable metadata and omits partial raw C++ extras; all common observed field values match.",
+    "raw_prefix_bytes": 879947,
+    "raw_prefix_excluding_last_terminal_byte_identical": true,
+    "raw_prefix_sha256": "97ba5573cec1a1783976dd445eafdd04de480cb6a0e57fae393920767b3f46d3",
+    "raw_sha256": "0041bb58b7b0a3d2b92af38e330e3c35b139338aebf46e0bc7f57b4c7810111e"
+  },
+  "raw_sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5",
+  "record_replay_raw_byte_identical": true,
+  "schema_version": 1,
+  "source_oracle_complete": {
+    "axis_count": 150,
+    "geometry_count": 0,
+    "horizon": 2,
+    "record_kind": "oracle_complete",
+    "schema_version": 1
+  },
+  "source_preinit_configuration": {
+    "geometry_simplification": 0,
+    "horizon": 2,
+    "record_kind": "stage2_configuration",
+    "requested_stage": 2,
+    "schema_version": 1,
+    "topology_simplification": 0
+  },
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "status": "passed",
+  "tail_calls_255_256_257": [
+    {
+      "axis_id": 16,
+      "birth_time": 1,
+      "call_index": 255,
+      "current_reference_age": 71,
+      "d": 0,
+      "event_index": 162,
+      "n": -1,
+      "p": 1,
+      "query_reference_age": 72,
+      "role_code": 5,
+      "time": 1.3600000000000003,
+      "uniform_value": 0.125
+    },
+    {
+      "axis_id": 98,
+      "birth_time": 2,
+      "call_index": 256,
+      "current_reference_age": 75,
+      "d": 0,
+      "event_index": 162,
+      "n": -1,
+      "p": 1,
+      "query_reference_age": 75,
+      "role_code": 4,
+      "time": 1.3600000000000003,
+      "uniform_value": 0.625
+    },
+    {
+      "axis_id": 98,
+      "birth_time": 2,
+      "call_index": 257,
+      "current_reference_age": 75,
+      "d": 0,
+      "event_index": 162,
+      "n": -1,
+      "p": 1,
+      "query_reference_age": 76,
+      "role_code": 5,
+      "time": 1.3600000000000003,
+      "uniform_value": 0.25
+    }
+  ],
+  "tool_record_count": 30,
+  "uniform_capacity": 512,
+  "unqualified_sections": [
+    "binomial_deterministic",
+    "categorical_deterministic",
+    "binomial_trials_full_fields",
+    "final_axes",
+    "final_manifest",
+    "geometry"
+  ],
+  "zero_draw_streams_retained_not_qualified_by_julia_adapter": {
+    "categorical": 100,
+    "preformation": 80
+  }
+}

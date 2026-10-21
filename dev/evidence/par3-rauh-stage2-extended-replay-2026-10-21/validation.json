@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_stage2_extended_validation",
+  "base_commit": "c5dd2fc3678a813c1825de8cf370dc6f45ae7660",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "helper_sha256": "d2acec6274bc4cea91c5bcc49961fe84dc7c7188bb77aed9454015c24eafe505",
+  "runs": {
+    "initial_protocol": {
+      "child_pid": 4729,
+      "exitcode": 0,
+      "timed_out": false,
+      "assertions_passed": 41,
+      "seconds_excluding_startup": 4.614158458,
+      "test_sha256": "6e58ebce12ba02087c90b8555ebc9ec8daff0b31192ae1a495b92d8549822d1d",
+      "assertions_included_in_final_new_file": true
+    },
+    "full_profile": {
+      "child_pid": 5451,
+      "exitcode": 0,
+      "timed_out": false,
+      "compile_mode": "normal",
+      "optimization_level": 1,
+      "deadline_seconds": 240,
+      "seconds_excluding_startup": 173.501833083,
+      "julia_reported_compile_seconds": 171.276089948,
+      "julia_reported_recompile_seconds": 0.0,
+      "comparison_status": "bounded_stage_matched",
+      "stop_kind": "requested_stage_reached",
+      "requested_stage_completed": true,
+      "matched_event_count": 219,
+      "matched_call_count": 414,
+      "first_mismatch": null
+    },
+    "final_selected_tests": {
+      "child_pid": 10359,
+      "exitcode": 0,
+      "timed_out": false,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 150,
+      "assertions_passed": 6746,
+      "seconds_excluding_startup": 65.309528917,
+      "new_file_assertions_passed": 101,
+      "new_file_testset_seconds": 9.5,
+      "historical_assertions_passed": 6645,
+      "test_sha256": "e915f1e4079240680086e0a3aba366024c8b5989e479673eb00cd13543fce3bc",
+      "test_files_sha256": {
+        "dev/residence_profile_replay.jl": "d2acec6274bc4cea91c5bcc49961fe84dc7c7188bb77aed9454015c24eafe505",
+        "dev/run_deterministic_replay_tests.jl": "65c4f6c0d71ee8d34ad24945d176d0b76003729311d3a1f66df2b5726125d98c",
+        "test/test-rauh-stage2-extended-profile-replay.jl": "e915f1e4079240680086e0a3aba366024c8b5989e479673eb00cd13543fce3bc",
+        "test/test-rauh-stage2-profile-replay.jl": "57210c29380848a8541df8e3c60bd007a2c85638a04ce4819af595684e1aafa0",
+        "test/test-categorical-profile-replay.jl": "ab7ca1c3652483d9a52a0b3d0afd65be4f8196e7ec37d06f7c8ce1a5a028484d",
+        "test/test-interpolated-axillary-profile-replay.jl": "9178a8132b887615f135278c420abf4ca35219c17d11ada62de9f1a005127df2",
+        "test/test-stage2-profile-replay.jl": "3681f4988d39e3087cd845adf2fb69ce4310a24680a52cd66ab81f431778c598"
+      }
+    }
+  },
+  "unique_successful_assertions": 6746,
+  "offline_test_count": 128,
+  "offline_seconds": 7.069337332970463,
+  "offline_exitcode": 0,
+  "native_bounds": {
+    "uniform_capacity": 512,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30,
+    "compile_timeout_seconds": 180
+  },
+  "random_contract": {
+    "seed": 1,
+    "uniform_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "provided_values": 512,
+    "consumed_values": 414,
+    "strict_replay_tape_values": 414,
+    "column_count": 20,
+    "new_law_or_site_added": false,
+    "previous_default_capacity": 256
+  },
+  "fixture_index_sha256": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa",
+  "external_native_publication_receipt_sha256": "483a4b2a88e1ea09fd9168fff2d0c074b3bf2980c9b3ff2f277a1b416fff0792",
+  "external_retention_receipt_sha256": "11d2903e7c5d152435f5f86ed1b96ae534f3db5274f10f448ced51ae7155edbe",
+  "external_preparation_receipt_sha256": "1c66d78f722446bc217634a95b3fe064e7f4912a0ef1340d29b61da9d70a130c",
+  "external_offline_test_receipt_sha256": "3f37464ba51d7725331886bafd32a8d95ea1259633c532b171eccdea3e6948b8",
+  "production_code_changed": false,
+  "global_parity_claim": false,
+  "unchanged_existing_tracked_files": 962,
+  "source_hashes_sha256": "a5289a6bad22fc43103d1a59a1dad97f1ed35b991455586acb85cf8ae722f694",
+  "preservation_receipt_sha256": "82b57d23aa2e4beca0564b6c075205f906a040460c2d9a05c100c5cf58c6b36a"
+}

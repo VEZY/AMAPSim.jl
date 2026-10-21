@@ -1,0 +1,198 @@
+"case_count" = 1
+"expected_data_origin" = "native_cpp_rauh_stage2_extended_profile_source"
+"kind" = "rauh_stage2_extended_profile_reference"
+"schema_version" = 1
+"status" = "cpp_stage_complete_no_julia_acceptance_implied"
+
+[["cases"]]
+"binomial_call_count" = 5
+"binomial_deterministic_count" = 80
+"branch_count" = 161
+"categorical_deterministic_count" = 100
+"event_count" = 219
+"final_axis_count" = 150
+"growth_event_count" = 207
+"id" = "rauh_stage2"
+"profile" = "rauh"
+"profile_completed" = true
+"pruning_event_count" = 12
+"requested_stage" = 2
+"residence_count" = 409
+"seed" = 1
+"stop_kind" = "stage_complete"
+"uniform_count" = 414
+
+["cases"."capture_manifest"]
+"path" = "rauh_stage2/capture-manifest.json"
+"sha256" = "082c83248786b3a1965817bb47c1210ca7b4f1af7c81f7f403a2eb2cce50503a"
+
+["cases"."expected"]
+"path" = "rauh_stage2/expected.toml"
+"sha256" = "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c"
+
+["cases"."input"]
+"path" = "rauh_stage2/input.fpa"
+"sha256" = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+
+["cases"."process_status"]
+"path" = "rauh_stage2/process-status.json"
+"sha256" = "9069802373ec12496cec045d277734612f3e8048f62608e7b19bd7be721bc0fb"
+
+["cases"."raw"]
+"path" = "rauh_stage2/raw.jsonl"
+"sha256" = "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+
+["cases"."record_capture_manifest"]
+"path" = "rauh_stage2/record-capture-manifest.json"
+"sha256" = "d0a639bfdc62917f4fcd6659bcf41da17e017042c259a277cad14a580b7fed48"
+
+["cases"."record_process_status"]
+"path" = "rauh_stage2/record-process-status.json"
+"sha256" = "a267522eb4a0153641a49621fc14c61730d2ce651df6d30d3a75a8ae47358243"
+
+["cases"."record_raw"]
+"path" = "rauh_stage2/record.jsonl"
+"sha256" = "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+
+["cases"."record_values"]
+"path" = "rauh_stage2/values.txt"
+"sha256" = "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7"
+
+["cases"."tape"]
+"path" = "rauh_stage2/uniforms.txt"
+"sha256" = "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+
+["provenance"]
+"active_roles" = [4, 5, 8]
+"binary_sha256" = "8ef074fab35d3b0aa04407eaae8e2550949079d1370ac93482cee70d803cdef4"
+"build_manifest_sha256" = "d25207c0a4207b0e9c70f009f76d84bf21e63afe9ec1a2bfb08124343e9487bb"
+"column_count" = 20
+"event_capacity" = 512
+"external_evidence" = "archive/validation/rauh-stage2-extended-replay-2026-10-21"
+"image_sha256" = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+"instrumented_source_tree_sha256" = "d15d0d852e89501a85dc343df62d0383c1b82e9a28c55873ef219026456d1dc5"
+"platform" = "linux/arm64"
+"requested_stage" = 2
+"source_tree_sha256" = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+"transition_contract" = "Identical Rauh Cycle135 single-trial source observer; only native input capacity256 to512; no additional stochastic law"
+"uniform_capacity" = 512
+
+["provenance"."axillary_extractor"]
+"path" = "reference/legacy/cpp/extract_axillary_profile_replay.py"
+"sha256" = "950cb9a78965143dfbc6cc07cc0cfefee52d3bc428a6ebb9e22eb05108182914"
+
+["provenance"."axillary_header"]
+"path" = "reference/legacy/cpp/axillary_replay.hpp"
+"sha256" = "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c"
+
+["provenance"."axillary_producer"]
+"path" = "reference/legacy/cpp/capture_axillary_profile_replay.py"
+"sha256" = "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10"
+
+["provenance"."base_producer"]
+"path" = "reference/legacy/cpp/capture_negative_endpoint_replay.py"
+"sha256" = "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3"
+
+["provenance"."capacity_helper"]
+"path" = "reference/legacy/cpp/capture_lateral_birth_replay.py"
+"sha256" = "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+
+["provenance"."categorical_parent_extractor"]
+"path" = "reference/legacy/cpp/extract_categorical_profile_replay.py"
+"sha256" = "1f7b019f73faba401fc603d7a96b0b9533cbf6dbc34d6321adbb186aed14fec9"
+
+["provenance"."categorical_parent_header"]
+"path" = "reference/legacy/cpp/categorical_replay.hpp"
+"sha256" = "a8c899b3eb479f10303a0171f69342d8f2b002e648129d04c8f0c36508e1724f"
+
+["provenance"."categorical_parent_producer"]
+"path" = "reference/legacy/cpp/capture_categorical_profile_replay.py"
+"sha256" = "955a3cc28529541166ec9b4e5607a496d1883b74ba913c6e80c19a0d6e82a33f"
+
+["provenance"."categorical_parent_validator"]
+"path" = "reference/legacy/cpp/categorical_replay_validation.py"
+"sha256" = "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8"
+
+["provenance"."extractor"]
+"path" = "reference/legacy/cpp/extract_rauh_stage2_extended_profile_replay.py"
+"sha256" = "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835"
+
+["provenance"."header"]
+"path" = "reference/legacy/cpp/rauh_stage2_extended_replay.hpp"
+"sha256" = "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841"
+
+["provenance"."helper_producer"]
+"path" = "reference/legacy/cpp/capture_replay.py"
+"sha256" = "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+
+["provenance"."historical_header"]
+"path" = "reference/legacy/cpp/oracle_trace.hpp"
+"sha256" = "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+
+["provenance"."historical_producer"]
+"path" = "reference/legacy/cpp/capture_mechanisms.py"
+"sha256" = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+["provenance"."lifetime_header"]
+"path" = "reference/legacy/cpp/stage2_lifetime_replay.hpp"
+"sha256" = "af754cc96c14646d650190ae7030e47fe9ea407957eb44df16cedbd09287bef8"
+
+["provenance"."lifetime_producer"]
+"path" = "reference/legacy/cpp/capture_stage2_lifetime_profile_replay.py"
+"sha256" = "8c75bbcde138c78996e25bc2ee8e207edf99d1c6665f21da747c7b0c10b489cc"
+
+["provenance"."mechanism_extractor"]
+"path" = "reference/legacy/cpp/extract_mechanisms.py"
+"sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+
+["provenance"."parent_extractor"]
+"path" = "reference/legacy/cpp/extract_interpolated_axillary_profile_replay.py"
+"sha256" = "5fff460ebbf2dd9feab97e07e2accdcd9986d7f9d10889b04e3a3cac0545193c"
+
+["provenance"."parent_header"]
+"path" = "reference/legacy/cpp/interpolated_axillary_replay.hpp"
+"sha256" = "94bd783f3f3ef6a00b30036c5a431bff9b10f0d253ba10335aeeadf2cb5f5615"
+
+["provenance"."parent_producer"]
+"path" = "reference/legacy/cpp/capture_interpolated_axillary_profile_replay.py"
+"sha256" = "d47091e325ccbfcbddc31bb9e5bd4c13b3e4302e84df426a462ba9b5ee91ff74"
+
+["provenance"."previous_rauh_extractor"]
+"path" = "reference/legacy/cpp/extract_rauh_stage2_profile_replay.py"
+"sha256" = "48c07cd9eabbfb55d536a2510ad932805d4ea909c0d6dc285cf9baea762690f6"
+
+["provenance"."previous_rauh_header"]
+"path" = "reference/legacy/cpp/rauh_stage2_replay.hpp"
+"sha256" = "1e1a3dca9b5c14de3d7bb9368e51d08f388555291b7869c95c51139481bf076e"
+
+["provenance"."previous_rauh_producer"]
+"path" = "reference/legacy/cpp/capture_rauh_stage2_profile_replay.py"
+"sha256" = "451ea2d9587ecdac254b330ca5e51d35af16e8b862e6353c3d6c6da3845b679b"
+
+["provenance"."previous_rauh_validator"]
+"path" = "reference/legacy/cpp/rauh_stage2_replay_validation.py"
+"sha256" = "a7de2a228e8b451681e26c1ceb25976bc4ec504eb9df2a3ff12b8f32624e5eed"
+
+["provenance"."producer"]
+"path" = "reference/legacy/cpp/capture_rauh_stage2_extended_profile_replay.py"
+"sha256" = "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5"
+
+["provenance"."pruning_extractor"]
+"path" = "reference/legacy/cpp/extract_stage2_pruning_profile_replay.py"
+"sha256" = "9fe80b957570bd74c55978f9f03b00c8ce4ca7c7778b499630aab7c2d2934668"
+
+["provenance"."stage2_header"]
+"path" = "reference/legacy/cpp/stage2_replay.hpp"
+"sha256" = "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8"
+
+["provenance"."stage2_producer"]
+"path" = "reference/legacy/cpp/capture_stage2_profile_replay.py"
+"sha256" = "b97fcf425d65c3e3b704f03ea04ea873cb3d5315c78f2a2557ea6dfef68982d6"
+
+["provenance"."support"]
+"path" = "reference/legacy/cpp/rauh_stage2_support.hpp"
+"sha256" = "b471d05432fe74bb8282249bcb7c86d2c5af004bf0ef204c07b68379804ead40"
+
+["provenance"."validator"]
+"path" = "reference/legacy/cpp/rauh_stage2_extended_replay_validation.py"
+"sha256" = "21e7b35826065998a8284fe79a823ecb566e41757cf89c96478c54adce871aff"

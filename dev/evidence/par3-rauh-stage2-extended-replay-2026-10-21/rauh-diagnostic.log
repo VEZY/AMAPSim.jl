@@ -1,0 +1,3 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+PROFILE_SECONDS=173.501833083 STATUS=bounded_stage_matched kind=requested_stage_reached events=219 draws=414 residences=409 axillary=0 preformation=5 first_mismatch=nothing
+COMPILE_SECONDS=171.276089948 RECOMPILE_SECONDS=0.0

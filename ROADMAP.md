@@ -438,11 +438,29 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   seule fois en **172,8 s**, hors tests rapides par défaut. Un décalage modifié
   est rejeté par le vrai binaire avant U74. Aucun budget n'a été augmenté ; le
   moteur de production et les références historiques sont inchangés.
-  **Prochaine étape :** poursuivre le rejeu déterministe Rauh au-delà de la
-  borne U256 avec une validation courte ; compléter le flux sans tirage,
-  les métriques d'attachement et l'état MTG final au-delà des champs déjà
-  comparés. Promouvoir les références authentiques avec leur provenance selon
-  le périmètre retenu.
+  **Rauh au-delà de U256, stade 2 atteint :** une référence indépendante
+  distincte porte le plafond à **512 tirages / 512 événements**, avec **30 s**
+  maximum par capture native. La même séquence `.25, .75, .125, .625` et la
+  graine 1 sont conservées ; aucune loi supplémentaire n'est admise. Le record
+  C++ et son rejeu strict sont identiques, et tout le préfixe brut antérieur
+  au terminal U256 est préservé. Le rejeu Julia via Kaimon atteint le stade 2
+  **sans écart sur les champs comparés : 219 événements** (207 croissances +
+  12 élagages), les champs partagés de **161 créations latérales**, et
+  **414 tirages/appels** (409 résidences + 5 préformations). L'ancienne tentative
+  162 est désormais terminée : acteur 16, constructeur 98, résidence U257.
+  Les modes historiques restent à 256 par défaut. Le diagnostic complet,
+  hors tests rapides, coûte **173,5 s**, dont **171,3 s de compilation** rapportée
+  par Julia ; ce n'est pas un benchmark de production. Les
+  [preuves de continuation](dev/evidence/par3-rauh-stage2-extended-replay-2026-10-21/README.md)
+  précisent les plafonds et les champs non comparés. **6 746 assertions Julia**
+  ciblées passent en **65,3 s**, dont **101 nouvelles dans un bloc de 9,5 s** ;
+  les **128 contrôles hors ligne** passent également.
+  Les 80 préformations et 100 transitions catégorielles sans tirage, les 150
+  axes finaux natifs et le MTG final restent hors de cette qualification.
+  **Prochaine étape :** compléter le flux sans tirage, les métriques
+  d'attachement et l'état MTG final au-delà des champs déjà comparés, avant
+  d'étendre l'horizon. Promouvoir les références authentiques avec leur
+  provenance selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

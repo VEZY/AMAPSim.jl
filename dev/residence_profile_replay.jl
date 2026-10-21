@@ -29,6 +29,12 @@ function check_categorical_opt_in(allow_axillary,allow_interpolated,allow_catego
         allow_interpolated === false && allow_categorical === false)) ||
         throw(ArgumentError("Rauh replay requires its separate axillary-stream opt-in without other lanes"))
 end
+function checked_uniform_capacity(max_uniforms;allow_rauh=false)
+    max_uniforms isa Integer && !(max_uniforms isa Bool) && max_uniforms in (256,512) &&
+        (max_uniforms == 256 || allow_rauh === true) ||
+        throw(ArgumentError("uniform capacity is256 by default; only the separate Rauh lane admits512"))
+    return Int(max_uniforms)
+end
 function categorical_family(state)
     state == 255 && return 255
     state in (0,8,9,10) && return 0
@@ -113,11 +119,14 @@ function checked_row(row;allow_axillary=false,allow_interpolated=false,allow_cat
         Float64(getproperty(row, key)) for key in fields))
 end
 
-"""Read at most256 explicit uniform contexts; there is no fallback random source."""
-function read_tape(path::AbstractString;allow_axillary=false,allow_interpolated=false,allow_categorical=false,allow_rauh=false)
+"""Read the bounded explicit uniform contexts; only the separate Rauh lane admits512."""
+function read_tape(path::AbstractString;allow_axillary=false,allow_interpolated=false,allow_categorical=false,
+    allow_rauh=false,max_uniforms=256)
     check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
+    capacity = checked_uniform_capacity(max_uniforms;allow_rauh)
+    byte_capacity = capacity == 512 ? 131071 : 65535
     source = read(path, String)
-    sizeof(source) <= 65535 && isascii(source) && !occursin('\0', source) ||
+    sizeof(source) <= byte_capacity && isascii(source) && !occursin('\0', source) ||
         throw(ArgumentError("residence tape must be bounded ASCII text"))
     rows = NamedTuple[]
     for line in split(source, '\n')
@@ -132,7 +141,7 @@ function read_tape(path::AbstractString;allow_axillary=false,allow_interpolated=
             parse(Float64, columns[index]) for (index, key) in enumerate(fields))
         push!(rows,checked_row(NamedTuple{fields}(values);allow_axillary,allow_interpolated,allow_categorical,allow_rauh))
     end
-    1 <= length(rows) <= 256 || throw(ArgumentError("residence tape requires1..256 rows"))
+    1 <= length(rows) <= capacity || throw(ArgumentError("residence tape exceeds its declared uniform capacity"))
     return rows
 end
 
@@ -171,6 +180,7 @@ mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     allow_interpolated::Bool
     allow_categorical::Bool
     allow_rauh::Bool
+    max_uniforms::Int
     reference_calls::Vector{Dict{String,Any}}
     delayed_scope::Union{Nothing,NamedTuple}
     axillary_scope::Union{Nothing,NamedTuple}
@@ -181,9 +191,10 @@ end
 function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing,
     pending_residence=nothing, allow_axillary=false, allow_interpolated=false,
     calls=nothing,axillary_calls=nothing,allow_categorical=false,categorical_calls=nothing,
-    allow_rauh=false,binomial_calls=nothing)
+    allow_rauh=false,binomial_calls=nothing,max_uniforms=256)
     check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
-    1 <= length(rows) <= 256 || throw(ArgumentError("residence replay requires1..256 uniforms"))
+    capacity = checked_uniform_capacity(max_uniforms;allow_rauh)
+    1 <= length(rows) <= capacity || throw(ArgumentError("residence replay exceeds its declared uniform capacity"))
     stream = allow_axillary ? checked_call_stream(calls,residences,axillary_calls;
         allow_categorical,categorical=categorical_calls,allow_rauh,binomial=binomial_calls) : residences
     !allow_axillary && (calls !== nothing || axillary_calls !== nothing) &&
@@ -228,7 +239,7 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
     return ResidenceTapeRNG([checked_row(row;allow_axillary,allow_interpolated,allow_categorical,allow_rauh) for row in rows],expected,1,1,NamedTuple[],
         Dict{String,Any}[], context_provider, AuditStop(nothing), 0, nothing,
         nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending,
-        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,reference_calls,nothing,nothing,nothing,nothing)
+        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,capacity,reference_calls,nothing,nothing,nothing,nothing)
 end
 
 function Base.copy(rng::ResidenceTapeRNG)
@@ -238,7 +249,7 @@ function Base.copy(rng::ResidenceTapeRNG)
         rng.audit, rng.role_code, rng.current_reference_age, rng.query_reference_age,
         rng.active_call, rng.constructing_axis, rng.next_axis_id,
         copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy,
-        deepcopy(rng.pending_residence),rng.allow_axillary,rng.allow_interpolated,rng.allow_categorical,rng.allow_rauh,deepcopy(rng.reference_calls),
+        deepcopy(rng.pending_residence),rng.allow_axillary,rng.allow_interpolated,rng.allow_categorical,rng.allow_rauh,rng.max_uniforms,deepcopy(rng.reference_calls),
         deepcopy(rng.delayed_scope),deepcopy(rng.axillary_scope),deepcopy(rng.categorical_scope),deepcopy(rng.preformation_scope))
 end
 
@@ -326,6 +337,10 @@ function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothi
         report["matched_binomial_prefix"] = length(binomial_calls(rng))
         report["binomial_calls"] = deepcopy(binomial_calls(rng))
         report["preformation_context_contract"] = "GU_and_test_getter_indices_before_prepare_cycle;cycle_index_is_the_actual_initialization_target_argument"
+    end
+    if rng.max_uniforms == 512
+        report["uniform_capacity"] = 512
+        report["event_capacity"] = 512
     end
     if path !== nothing
         report["first_mismatch"] = Dict("path"=>path, "expected"=>expected, "observed"=>observed)
@@ -1148,8 +1163,9 @@ function observe_committed!(model, topology, reference, max_events)
 end
 
 function checked_reference(reference; allow_axillary=false, allow_interpolated=false,
-    allow_categorical=false,allow_rauh=false,requested_stage=1)
+    allow_categorical=false,allow_rauh=false,requested_stage=1,max_uniforms=256)
     check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
+    capacity = checked_uniform_capacity(max_uniforms;allow_rauh)
     requested_stage isa Integer && !(requested_stage isa Bool) && requested_stage in (1,2) ||
         throw(ArgumentError("residence replay supports only explicit stages one and two"))
     reference isa AbstractDict && get(reference,"schema_version",nothing) == 1 ||
@@ -1160,7 +1176,8 @@ function checked_reference(reference; allow_axillary=false, allow_interpolated=f
     allow_interpolated && requested_stage != 2 &&
         throw(ArgumentError("interpolated replay is scoped to explicit stage two"))
     allow_rauh && requested_stage != 2 && throw(ArgumentError("Rauh preformation replay requires explicit stage two"))
-    accepted_origins = allow_rauh ? ("native_cpp_rauh_stage2_profile_source",) :
+    accepted_origins = allow_rauh ? ((capacity == 512 ?
+        "native_cpp_rauh_stage2_extended_profile_source" : "native_cpp_rauh_stage2_profile_source"),) :
         allow_categorical ? ("native_cpp_categorical_profile_source",) :
         allow_interpolated ? ("native_cpp_interpolated_axillary_profile_source",) :
         requested_stage == 2 ? ("native_cpp_stage2_profile_source",) :
@@ -1176,10 +1193,32 @@ function checked_reference(reference; allow_axillary=false, allow_interpolated=f
         terminal_stage isa Integer && !(terminal_stage isa Bool) && terminal_stage == requested_stage ||
             throw(ArgumentError("terminal stage differs from the independent C++ horizon"))
     end
+    for (key,wanted) in (("uniform_capacity",capacity),("event_capacity",512))
+        declared = get(reference["provenance"],key,nothing)
+        if capacity == 512 || declared !== nothing
+            declared isa Integer && !(declared isa Bool) && declared == wanted ||
+                throw(ArgumentError("independent source capacity differs from the replay lane"))
+        end
+    end
+    declared_terminal_capacity = get(reference["terminal"],"capacity",nothing)
+    if declared_terminal_capacity !== nothing
+        declared_terminal_capacity isa Integer && !(declared_terminal_capacity isa Bool) &&
+            declared_terminal_capacity == capacity ||
+            throw(ArgumentError("terminal uniform capacity differs from the replay lane"))
+    end
+    terminal_count = get(reference["terminal"],"uniform_count",nothing)
+    if terminal_count !== nothing
+        terminal_count isa Integer && !(terminal_count isa Bool) && 0 <= terminal_count <= capacity ||
+            throw(ArgumentError("terminal uniform count exceeds the replay capacity"))
+    end
+    reference["residences"] isa AbstractVector && length(reference["residences"]) <= capacity ||
+        throw(ArgumentError("reference exceeds uniform capacity"))
     allow_axillary && checked_call_stream(get(reference,"calls",nothing),
         reference["residences"],get(reference,"axillary_calls",nothing);
         allow_categorical,categorical=get(reference,"categorical_calls",nothing),
         allow_rauh,binomial=get(reference,"binomial_calls",nothing))
+    allow_axillary && length(reference["calls"]) > capacity &&
+        throw(ArgumentError("reference call stream exceeds uniform capacity"))
     for (index,event) in enumerate(reference["events"])
         all(key -> haskey(event,key), ("event_index", "time", "axis_id")) && event["event_index"] == index ||
             throw(ArgumentError("unordered or incomplete C++ events"))
@@ -1196,7 +1235,8 @@ end
 
 """
     replay_residence_profile(fpa, tape_path, expected; stage=1, seed=1, max_events=512,
-        allow_axillary=false, allow_interpolated=false, allow_categorical=false, allow_rauh=false)
+        allow_axillary=false, allow_interpolated=false, allow_categorical=false,
+        allow_rauh=false, max_uniforms=256)
 
 Replay real production initialization and events, comparing each residence and
 each completed event before the next candidate RNG is copied. Only the reviewed negative p=1
@@ -1228,23 +1268,27 @@ the native Bernoulli trial, with no probability whitelist or expected outcome
 injection. GU/test indices are observed before cycle preparation; the cycle
 index is the actual initialization target argument. More trials and other new
 random sites stop before drawing. Earlier lanes retain their original guards.
+Only this Rauh stage-two lane accepts `max_uniforms=512`, with a distinct
+extended-source origin and explicit512-uniform/512-event source provenance.
+The default256 limit remains unchanged for every earlier mode. Tape text is
+bounded to65535 bytes by default or131071 bytes in that extended lane.
 A different random law stops explicitly. The
 callback observes topology but requests no geometry or manifest export. A match
 is scoped to this retained trace; it never establishes global botanical parity.
 """
 function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString, expected;
     stage=1,seed=1,max_events::Integer=512,allow_axillary=false,allow_interpolated=false,
-    allow_categorical=false,allow_rauh=false)
+    allow_categorical=false,allow_rauh=false,max_uniforms=256)
     requested_stage = AMAPSim._generation_stage(stage)
     requested_stage in (1,2) || throw(ArgumentError("residence profile scope is stages one and two"))
     !(max_events isa Bool) && 1 <= max_events <= 512 || throw(ArgumentError("event budget must be1..512"))
     reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected;
-        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,requested_stage)
+        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,requested_stage,max_uniforms)
     for (path,key) in ((fpa,"input_sha256"), (tape_path,"uniform_tape_sha256"))
         get(reference["provenance"],key,nothing) == bytes2hex(sha256(read(path))) ||
             throw(ArgumentError("input or tape SHA does not match independent capture"))
     end
-    rows = read_tape(tape_path;allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
+    rows = read_tape(tape_path;allow_axillary,allow_interpolated,allow_categorical,allow_rauh,max_uniforms)
     model_ref = Ref{Any}(nothing)
     parameters = AMAPSim.read_parameters(fpa)
     topology = AMAPSim.build_initial_topology(parameters; stage=0)
@@ -1256,7 +1300,7 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
         calls=allow_axillary ? reference["calls"] : nothing,
         axillary_calls=allow_axillary ? reference["axillary_calls"] : nothing,
         categorical_calls=allow_categorical ? reference["categorical_calls"] : nothing,
-        binomial_calls=allow_rauh ? reference["binomial_calls"] : nothing)
+        binomial_calls=allow_rauh ? reference["binomial_calls"] : nothing,max_uniforms)
     model = nothing
     try
         model = AMAPSim.build_model(topology; development_increment=0.0, parameters,

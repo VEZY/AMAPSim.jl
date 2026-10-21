@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "8ef074fab35d3b0aa04407eaae8e2550949079d1370ac93482cee70d803cdef4",
+  "build_file_count": 803,
+  "build_inventory_sha256": "3f3038e711f8a267a8526c5a808776c1ca8d67ad73c62b1fa363c6ad68e56cff",
+  "build_manifest_sha256": "d25207c0a4207b0e9c70f009f76d84bf21e63afe9ec1a2bfb08124343e9487bb",
+  "build_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-stage2-extended-replay-2026-10-21/build-final",
+  "build_total_bytes": 25947429,
+  "fixture_index_sha256": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa",
+  "original_source_unchanged": true,
+  "private_source_and_binary_not_published": true,
+  "publication_receipt_sha256": "483a4b2a88e1ea09fd9168fff2d0c074b3bf2980c9b3ff2f277a1b416fff0792",
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "status": "retained_private_only",
+  "schema_version": 1,
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-stage2-extended-replay-2026-10-21",
+  "external_retention_receipt_sha256": "11d2903e7c5d152435f5f86ed1b96ae534f3db5274f10f448ced51ae7155edbe"
+}

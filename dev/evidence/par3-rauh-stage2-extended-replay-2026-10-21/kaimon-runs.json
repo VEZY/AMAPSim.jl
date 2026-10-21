@@ -1,0 +1,98 @@
+{
+  "protocol": {
+    "child_pid": 4729,
+    "exitcode": 0,
+    "timed_out": false,
+    "launch_args_sha256": "f8a48bac4066943e2be6d8207560df195ff10ba9460de10caa56c0c6b49a30bc",
+    "launch_receipt": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 4729, running = true, timeout_seconds = 120)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "59938062"
+      }
+    },
+    "close_receipt": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "943d81ff"
+      }
+    }
+  },
+  "profile": {
+    "child_pid": 5451,
+    "exitcode": 0,
+    "timed_out": false,
+    "launch_args_sha256": "36bf9a2822b7f13a36ae2edc5f3872fb4ec4fc28b7df457e8155ca1c339f12a6",
+    "launch_receipt": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 5451, running = true, timeout_seconds = 240)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "04b42afc"
+      }
+    },
+    "close_receipt": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "ae1cf018"
+      }
+    }
+  },
+  "selected-tests": {
+    "child_pid": 10359,
+    "exitcode": 0,
+    "timed_out": false,
+    "launch_args_sha256": "82fff633b85bfb74740fbd1377f3cfcc8eb454426ed361beeca9c0a69d6bdbb3",
+    "launch_receipt": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 10359, running = true, timeout_seconds = 150)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "f79c35c8"
+      }
+    },
+    "close_receipt": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "6980ff1e"
+      }
+    }
+  }
+}

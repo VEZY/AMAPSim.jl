@@ -1,0 +1,9 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                             | Pass  Total  Time
+AMAPSim                                                                                   |   41     41  4.2s
+  test-rauh-stage2-extended-profile-replay.jl                                             |   41     41  4.2s
+    Extended Rauh capacity requires its explicit stage two origin and source budgets      |   22     22  0.2s
+    Extended Rauh constructor and transactional copies retain only the reviewed capacity  |   11     11  2.5s
+    Extended Rauh tape text and row bounds remain finite while earlier readers stay at256 |    8      8  1.5s
+TEST_SECONDS=4.614158458 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 41, 0, 0, 0, "4.2s")

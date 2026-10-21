@@ -194,7 +194,8 @@ function Replay.state_observer_report(observer::ZeroDrawObserver)
         "uncompared_zero_draw_count"=>length(observer.uncompared_observations),
         "uncompared_zero_draw_observations"=>deepcopy(observer.uncompared_observations),
         "zero_draw_compared_sites"=>observer.compare_lp23 ?
-            ["CycleAMAP135","RamifEngine1262_LP1","RamifEngine1262_LP2","RamifEngine1262_LP3"] :
+            vcat(["CycleAMAP135"],["RamifEngine1262_LP$(lp)" for lp in sort!(unique(
+                [row["lateral_production_index"] for row in observer.reference if row["law_kind"] == KINDS[2]]))]) :
             ["CycleAMAP135","RamifEngine1262_LP1"],
         "zero_draw_contract"=>"source_order;actual_kernel_results;native_aliases_compared_as_semantic_families;zero_uniforms",
         "final_state_status"=>observer.final_state !== nothing ? "compared" :

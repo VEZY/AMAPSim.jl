@@ -19,6 +19,7 @@ function run_tests(; verbose=true)
              "test-rauh-stage2-extended-profile-replay.jl",
              "test-rauh-stage2-state-replay.jl",
              "test-rauh-lp23-zero-replay.jl",
+             "test-merisier-stage2-state-replay.jl",
              "test-rauh-stage2-final-state.jl",
              "test-pruning-clock-rounding.jl",
              "test-distribution-preparation.jl")

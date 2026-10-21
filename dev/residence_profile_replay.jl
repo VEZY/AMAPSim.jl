@@ -162,6 +162,8 @@ state_boundary!(::Nothing, rng, boundary::Symbol, event_index::Int) = nothing
 finalize_observer!(::Nothing, model, topology, rng, reference) = nothing
 state_observer_report(::Nothing) = Dict{String,Any}()
 compare_lp23_enabled(observer) = false
+cycle_state_observation_enabled(rng) = rng.allow_rauh ||
+    (rng.state_observer !== nothing && rng.allow_categorical)
 
 mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     rows::Vector{NamedTuple}
@@ -432,7 +434,7 @@ function AMAPSim.advance_vigor(rng::ResidenceTapeRNG,
 end
 
 function AMAPSim._prepare_cycle!(state,rng::ResidenceTapeRNG,parameters)
-    rng.allow_rauh || return invoke(AMAPSim._prepare_cycle!,Tuple{Any,Any,Any},state,rng,parameters)
+    cycle_state_observation_enabled(rng) || return invoke(AMAPSim._prepare_cycle!,Tuple{Any,Any,Any},state,rng,parameters)
     previous = rng.preformation_scope
     # Preserve the pre-prepare test cursor. The GU index must instead be
     # observed at initialize_cycle: native createGu() has already attached
@@ -453,7 +455,7 @@ function AMAPSim.initialize_cycle(rng::ResidenceTapeRNG,growth::AMAPSim.Paramete
     reference_age::Real,cycle_index::Integer,maximum_test_count::Integer;
     completed_test_count::Integer=0,policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
     original = Tuple{Random.AbstractRNG,AMAPSim.ParameterGroup,Real,Integer,Integer}
-    rng.allow_rauh || return invoke(AMAPSim.initialize_cycle,original,rng,growth,
+    cycle_state_observation_enabled(rng) || return invoke(AMAPSim.initialize_cycle,original,rng,growth,
         reference_age,cycle_index,maximum_test_count;completed_test_count,policy)
     scope = rng.preformation_scope
     scope !== nothing && growth === scope.parameters.axis.growth &&
@@ -479,7 +481,7 @@ function AMAPSim.sample_shifted_count(rng::ResidenceTapeRNG,n::Real,p::Real,shif
     policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
     original = Tuple{Random.AbstractRNG,Real,Real,Real}
     scope = rng.preformation_scope
-    if !rng.allow_rauh || scope === nothing || !scope.inside_initialize
+    if !cycle_state_observation_enabled(rng) || scope === nothing || !scope.inside_initialize
         return invoke(AMAPSim.sample_shifted_count,original,rng,n,p,shift;policy)
     end
     ensure_running(rng)
@@ -500,6 +502,7 @@ function AMAPSim.sample_shifted_count(rng::ResidenceTapeRNG,n::Real,p::Real,shif
             (;scope,n,p,shift,result,uniform_count=rng.cursor-before,policy))
         return result
     end
+    rng.allow_rauh || unsupported!(rng,"stochastic Cycle135 preformation is outside zero-draw categorical observation")
     policy isa AMAPSim.StandardSampling && isfinite(native_n) && rounded_n == 1 &&
         floor(native_n+.5) == 1 && 0 < native_p < 1 ||
         unsupported!(rng,"unreviewed Cycle135 trial count, probability endpoint, or policy")
@@ -797,8 +800,8 @@ end
 # The original planner supplies the actual zone/age/position/state. Its own
 # position helpers identify one real bearer; ambiguity is an unsupported scope.
 function state_observer_lateral_owner(rng,branching)
-    rng.state_observer !== nothing && rng.allow_rauh && rng.allow_axillary ||
-        unsupported!(rng,"lateral ownership observation requires explicit Rauh state replay")
+    rng.state_observer !== nothing && (rng.allow_rauh || rng.allow_categorical) && rng.allow_axillary ||
+        unsupported!(rng,"lateral ownership observation requires explicit state replay")
     scope = rng.delayed_scope
     scope !== nothing || unsupported!(rng,"categorical call outside actual delayed planning")
     owners = findall(lateral -> any(zone -> zone.branching === branching,lateral.zones),
@@ -814,12 +817,13 @@ function delayed_categorical_bearer(rng,branching,age,position)
     scope = rng.delayed_scope
     scope !== nothing || unsupported!(rng,"categorical call outside reviewed delayed LP1 planning")
     lateral_index = scope.lateral_index
-    if lateral_index === nothing && rng.state_observer !== nothing && rng.allow_rauh && rng.allow_axillary
+    if lateral_index === nothing && rng.state_observer !== nothing &&
+        (rng.allow_rauh || rng.allow_categorical) && rng.allow_axillary
         # The ordinary Rauh planner scans all LPs in one call. Recover this
         # actual group's unique owner by identity, never from the reference.
         lateral_index = state_observer_lateral_owner(rng,branching)
     end
-    (lateral_index == 1 || (compare_lp23_enabled(rng.state_observer) && rng.allow_rauh &&
+    (lateral_index == 1 || (compare_lp23_enabled(rng.state_observer) && (rng.allow_rauh || rng.allow_categorical) &&
         rng.allow_axillary && lateral_index in (2,3))) &&
         !isempty(scope.parameters.lateral_productions) ||
         unsupported!(rng,"categorical call outside reviewed delayed LP1 planning")
@@ -872,7 +876,7 @@ function AMAPSim.sample_delayed_markov_state(rng::ResidenceTapeRNG,
     previous_state::Union{Nothing,AMAPSim.DelayedBranchState}=nothing;
     policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
     original = Tuple{Random.AbstractRNG,AMAPSim.ParameterGroup,Real,Real,Union{Nothing,AMAPSim.DelayedBranchState}}
-    if rng.state_observer !== nothing && !rng.allow_categorical
+    if rng.state_observer !== nothing
         row = delayed_source_row(branching,age,position,previous_state)
         if count(>(0),row.canonical_probabilities) == 1
             owner = state_observer_lateral_owner(rng,branching)
@@ -1130,7 +1134,7 @@ function runtime_context(model, rng)
             gu_index_zero_based=-1, cycle_index_zero_based=-1,
             test_cursor_zero_based=-1, role_code=rng.role_code)
     end
-    if rng.allow_rauh && rng.role_code == 8
+    if cycle_state_observation_enabled(rng) && rng.role_code == 8
         scope = rng.preformation_scope
         scope !== nothing && scope.inside_initialize && scope.state.bud_id == event.bud_id ||
             throw(ArgumentError("preformation state differs from the selected actor"))

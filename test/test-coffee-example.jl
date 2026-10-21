@@ -418,8 +418,11 @@ end
     raw_products = reduce(vcat, _axis_internodes.(raw_axes); init=Any[])
     direct_leaves = _coffee_leaves(direct)
     pending_axes = count(isempty ∘ _coffee_axis_direct_leaf_products, direct_axes)
-    @test length(raw_products) == length(direct_leaves) == 14
-    @test pending_axes == 6
+    # Nature-2 birth is anchored to the bearer after the PAR-3 C++ parity fix;
+    # even the last foliar programs have dispatched by the H1 boundary.
+    @test length(raw_products) == length(direct_leaves) == 20
+    @test all(axis -> length(_coffee_axis_direct_leaf_products(axis)) == 1, direct_axes)
+    @test pending_axes == 0
     # Raw products follow axis-ID order; the Leaf helper promises product-ID
     # order. Legacy sibling dispatch reverses product allocation within pairs,
     # so compare exact product identities on each bearer axis instead.
@@ -449,7 +452,7 @@ end
     end
 
     direct_objects = model_objects(direct.model; scale=:Leaf)
-    @test length(direct_objects) == 14
+    @test length(direct_objects) == 20
     @test Set(source_node(direct.model, object) for object in direct_objects) ==
           Set(direct_leaves)
     @test all(direct_objects) do object
@@ -746,11 +749,11 @@ end
         Tuple{node_type,node_type},
     }
     @test length(leaf_program_axes) == 613
-    @test length(leaves) == 601
-    @test pending_axes == 12
+    @test length(leaves) == 613
+    @test pending_axes == 0
     @test all(isempty ∘ _axis_internodes, leaf_program_axes)
     @test all(leaf_program_axes) do axis
-        length(_coffee_axis_direct_leaf_products(axis)) <= 1
+        length(_coffee_axis_direct_leaf_products(axis)) == 1
     end
     @test all(leaves) do leaf
         axis = _owning_axis(leaf)
@@ -779,9 +782,9 @@ end
     radial = secondary_growth_metrics(snapshot)
     @test architecture.leaf_program_axis_count == 613
     @test architecture.active_leaf_program_axis_count == 613
-    @test architecture.pending_leaf_program_axis_count == 12
-    @test architecture.native_leaf_count == 601
-    @test architecture.active_leaf_count == 601
+    @test architecture.pending_leaf_program_axis_count == 0
+    @test architecture.native_leaf_count == 613
+    @test architecture.active_leaf_count == 613
     @test architecture.abscised_leaf_count == 0
     @test all(leaves) do leaf
         status = model_status(result.model, leaf)
@@ -792,7 +795,8 @@ end
             status.Width == leaf[:Width] &&
             status.Thickness == leaf[:Thickness]
     end
-    @test architecture.estimated_leaf_area_m2 ≈ 1.4031898180888744
+    # Earlier Nature-2 BirthTime also changes expansion age and derived allometry.
+    @test architecture.estimated_leaf_area_m2 ≈ 1.5858864465371052
     @test radial.trunk_supported_leaf_area_m2 ≈
           architecture.estimated_leaf_area_m2
 
@@ -983,7 +987,7 @@ end
         normalized_axis_key(continued.result, _owning_axis(leaf)) => node_id(leaf) for
         leaf in initial_leaves
     )
-    @test length(initial_ids) == 14
+    @test length(initial_ids) == 20
     initial_model_revision = PlantSimEngine.Advanced.model_revision(
         continued.result.model,
     )
@@ -1005,13 +1009,13 @@ end
     continued_axes = _coffee_leaf_program_axes(continued.result)
     continued_leaves = _coffee_leaves(continued.result)
     @test length(continued_axes) == 613
-    @test length(continued_leaves) == 601
-    @test count(isempty ∘ _coffee_axis_direct_leaf_products, continued_axes) == 12
+    @test length(continued_leaves) == 613
+    @test count(isempty ∘ _coffee_axis_direct_leaf_products, continued_axes) == 0
     @test all(isempty ∘ _axis_internodes, continued_axes)
     @test PlantSimEngine.Advanced.model_revision(continued.result.model) >
           initial_model_revision
     @test !PlantSimEngine.Advanced.bindings_dirty(continued.result.model)
-    @test length(model_objects(continued.result.model; scale=:Leaf)) == 601
+    @test length(model_objects(continued.result.model; scale=:Leaf)) == 613
     @test all(initial_ids) do (key, leaf_id)
         current_leaf = only(
             _coffee_axis_direct_leaf_products(axis) for
@@ -1075,7 +1079,7 @@ end
         restored_nodes = traverse(restored, identity)
         restored_leaves = filter(node -> symbol(node) == :Leaf, restored_nodes)
 
-        @test length(restored_leaves) == length(source_leaves) == 14
+        @test length(restored_leaves) == length(source_leaves) == 20
         @test Set(node_id.(restored_leaves)) == Set(keys(source_leaves))
         @test all(
             node -> !haskey(_attributes(node), :plantsimengine_status),
@@ -1269,14 +1273,14 @@ end
     @test architecture.active_leaf_axis_count == 613
     @test architecture.leaf_program_axis_count == 613
     @test architecture.active_leaf_program_axis_count == 613
-    @test architecture.pending_leaf_program_axis_count == 12
-    @test architecture.native_leaf_count == 601
-    @test architecture.active_leaf_count == 601
+    @test architecture.pending_leaf_program_axis_count == 0
+    @test architecture.native_leaf_count == 613
+    @test architecture.active_leaf_count == 613
     @test architecture.abscised_leaf_count == 0
-    @test architecture.developed_leaf_count == 601
+    @test architecture.developed_leaf_count == 613
     @test architecture.abscised_leaf_axis_count == 0
     @test architecture.leaves_on_secondary_branches_count > 0
-    @test architecture.estimated_leaf_area_m2 ≈ 1.4031898180888744
+    @test architecture.estimated_leaf_area_m2 ≈ 1.5858864465371052
     @test architecture.basal_primary_branch_growth_unit_count == 6
     @test architecture.apical_primary_branch_growth_unit_count == 0
     @test architecture.basal_primary_branch_internode_count == 18
@@ -1285,8 +1289,8 @@ end
     @test architecture.primary_birth_chronology_consistent
     @test architecture.primary_birth_matches_emission_event
     @test architecture.primary_shared_time_per_test
-    @test radial.trunk_basal_diameter_cm ≈ 2.202537615240426
-    @test radial.trunk_basal_area_cm2 ≈ 3.8101015371447953
+    @test radial.trunk_basal_diameter_cm ≈ 2.297950226523088
+    @test radial.trunk_basal_area_cm2 ≈ 4.147354097987811
     @test radial.trunk_supported_leaf_area_m2 ≈ architecture.estimated_leaf_area_m2
     @test radial.trunk_basal_diameter_cm > radial.trunk_apical_diameter_cm
     @test radial.allometry_applied
@@ -1297,7 +1301,7 @@ end
     @test 55.0 <= posture.secondary_insertion_angle_degrees_median <= 65.0
     @test 0.0 <= posture.secondary_upturn_degrees_median <= 4.0
     @test -20.0 <= posture.leaf_elevation_degrees_median <= 0.0
-    @test geometry.height_cm ≈ 96.0
+    @test geometry.height_cm ≈ 96.46101132586134
     @test 90.0 <= geometry.height_cm <= 110.0
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 125.0
@@ -1320,7 +1324,7 @@ end
     @test count(
         isempty ∘ _coffee_axis_direct_leaf_products,
         leaf_program_axes,
-    ) == 12
+    ) == 0
     @test all(leaf_program_axes) do axis
         attributes = _attributes(axis)
         attributes[:LateralProductionIndex] == COFFEE_LEAF_PRODUCTION_INDEX &&
@@ -1484,9 +1488,9 @@ end
     @test comparison.secondary_branch_count == 52
     @test comparison.secondary_branch_metamer_count == 380
     @test comparison.woody_metamer_count == 1356
-    @test comparison.developed_leaf_count == 2599
+    @test comparison.developed_leaf_count == 2598
     comparison_radial = secondary_growth_metrics(comparison_snapshot)
-    @test comparison_radial.trunk_basal_diameter_cm ≈ 4.257030396270789
+    @test comparison_radial.trunk_basal_diameter_cm ≈ 4.3854525866226
     @test isapprox(
         comparison_radial.trunk_basal_diameter_cm,
         reference.trunk_basal_diameter_cm;
@@ -1523,7 +1527,7 @@ end
     @test length(ensemble) == length(ENSEMBLE_SEEDS)
     @test all(getfield.(ensemble, :passed))
     @test sum(getfield.(ensemble, :primary_branch_count)) / length(ensemble) ≈ 28.3
-    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 605.4
+    @test sum(getfield.(ensemble, :developed_leaf_count)) / length(ensemble) ≈ 614.5
 
     include(joinpath(example_dir, "workflow.jl"))
     scientific_workflow = CoffeeScientificWorkflow.default_coffee_workflow()

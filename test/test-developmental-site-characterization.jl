@@ -392,10 +392,12 @@ end
     coffee_counts = length.(
         DevelopmentalSiteCharacterization.source_internodes.(coffee_axes),
     )
+    # The corrected Nature-2 birth gives each foliar program time to realize
+    # its complete, profile-specific test count by H1.
     @test length(coffee_axes) == 20
-    @test count(==(0), coffee_counts) == 6
-    @test count(==(1), coffee_counts) == 14
-    @test all(<=(1), coffee_counts)
+    @test count(==(0), coffee_counts) == 0
+    @test count(==(1), coffee_counts) == 20
+    @test all(==(1), coffee_counts)
     @test all(axis -> !AMAPSim._axis_allows_lateral_branching(axis), coffee_axes)
     @test all(coffee_axes) do axis
         !any(traverse(axis, identity)) do node
@@ -434,9 +436,9 @@ end
         DevelopmentalSiteCharacterization.source_internodes.(outside_profile_axes),
     )
     @test length(outside_profile_axes) == 20
-    @test count(==(0), outside_profile_counts) == 2
-    @test count(==(2), outside_profile_counts) == 4
-    @test count(==(3), outside_profile_counts) == 14
+    @test count(==(0), outside_profile_counts) == 0
+    @test count(==(2), outside_profile_counts) == 0
+    @test count(==(3), outside_profile_counts) == 20
     @test maximum(outside_profile_counts) == 3
     @test all(
         axis -> !AMAPSim._axis_allows_lateral_branching(axis),

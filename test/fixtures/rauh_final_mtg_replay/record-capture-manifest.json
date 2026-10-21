@@ -1,0 +1,304 @@
+{
+  "axillary_extension": {
+    "base_producer_sha256": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3",
+    "categorical_extension": {
+      "header": {
+        "column_count": 20,
+        "derived_header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+        "event_capacity": 512,
+        "match_count": 1,
+        "new": "if(s.values.size()>=512)",
+        "old": "if(s.values.size()>=256)",
+        "parent_header_sha256": "1e1a3dca9b5c14de3d7bb9368e51d08f388555291b7869c95c51139481bf076e",
+        "parent_uniform_capacity": 256,
+        "uniform_capacity": 512
+      },
+      "parent": {
+        "derived_parent_sha256": "749b863fa8232522539cd0d66ac79bfecb626111489ef69533ba66738566ec15",
+        "match_count": 2,
+        "new": "HERE/'rauh_stage2_extended_replay.hpp'",
+        "old": "HERE/'interpolated_axillary_replay.hpp'",
+        "parent_extractor_sha256": "5fff460ebbf2dd9feab97e07e2accdcd9986d7f9d10889b04e3a3cac0545193c",
+        "parent_producer_sha256": "d47091e325ccbfcbddc31bb9e5bd4c13b3e4302e84df426a462ba9b5ee91ff74"
+      },
+      "validation_sha256": "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8"
+    },
+    "column_count": 20,
+    "event_capacity": 512,
+    "extended_uniform_capacity": {
+      "capacity_reader": {
+        "derived_sha256": "eb2c30676f064409327504f248730ef7c38a628e0a23189ccf67dcc704355eef",
+        "match_count": 1,
+        "new": "LIMIT=512",
+        "old": "LIMIT=256",
+        "parent_sha256": "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+      },
+      "header": {
+        "column_count": 20,
+        "derived_header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+        "event_capacity": 512,
+        "match_count": 1,
+        "new": "if(s.values.size()>=512)",
+        "old": "if(s.values.size()>=256)",
+        "parent_header_sha256": "1e1a3dca9b5c14de3d7bb9368e51d08f388555291b7869c95c51139481bf076e",
+        "parent_uniform_capacity": 256,
+        "uniform_capacity": 512
+      },
+      "parent": {
+        "derived_parent_sha256": "c4ef2c83b70c90cb026cee1ff41737c6038a1afb6c61d654f81a194fc1b987e0",
+        "edits": [
+          {
+            "match_count": 1,
+            "new": "native_cpp_rauh_stage2_extended_profile_source",
+            "old": "native_cpp_rauh_stage2_profile_source"
+          },
+          {
+            "match_count": 2,
+            "new": "rauh_stage2_extended_replay.hpp",
+            "old": "rauh_stage2_replay.hpp"
+          },
+          {
+            "match_count": 1,
+            "new": "import rauh_stage2_extended_replay_validation as validation",
+            "old": "import rauh_stage2_replay_validation as validation"
+          }
+        ],
+        "parent_extractor_sha256": "48c07cd9eabbfb55d536a2510ad932805d4ea909c0d6dc285cf9baea762690f6",
+        "parent_producer_sha256": "451ea2d9587ecdac254b330ca5e51d35af16e8b862e6353c3d6c6da3845b679b"
+      }
+    },
+    "final_mtg_observer": {
+      "parent_extractor_sha256": "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835",
+      "parent_producer_sha256": "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5",
+      "scope": "postrun direct Ss child decomposition; empty containers preserved; no cursor or RNG mutation; no GU birth or lengths inferred",
+      "snapshot_header_sha256": "effaee522baf876847089a551e5ec64ee1041094e11ab343765b33e39f9905d3"
+    },
+    "header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+    "lifetime_observer": {
+      "base_header_sha256": "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8",
+      "base_wrapper_sha256": "b97fcf425d65c3e3b704f03ea04ea873cb3d5315c78f2a2557ea6dfef68982d6",
+      "derived_header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+      "edits": [
+        {
+          "match_count": 1,
+          "new": "if(role==4&&!s.constructing.insert(axis).second)oracle_endpoint_fail(\"duplicate_constructor_context\");",
+          "old": "if(role==4)s.constructing.insert(axis);"
+        },
+        {
+          "match_count": 1,
+          "new": "s.actor=(role==4?oracle_new_axis_id(axis):oracle_axis_id(axis));s.birth=birth;s.current=current;s.query=query;s.role=role;",
+          "old": "s.actor=oracle_axis_id(axis);s.birth=birth;s.current=current;s.query=query;s.role=role;"
+        }
+      ],
+      "identity_contract": "role4 actual constructor gets fresh monotone observer ID; role5 and branch_created reuse it",
+      "interpolated_axillary_observer": {
+        "header_derivation": {
+          "column_count": 20,
+          "derived_header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+          "event_capacity": 512,
+          "match_count": 1,
+          "new": "if(s.values.size()>=512)",
+          "old": "if(s.values.size()>=256)",
+          "parent_header_sha256": "1e1a3dca9b5c14de3d7bb9368e51d08f388555291b7869c95c51139481bf076e",
+          "parent_uniform_capacity": 256,
+          "uniform_capacity": 512
+        },
+        "parent_derivation": {
+          "derived_parent_sha256": "78e3945e37669b35ef4f599b805d4a3b1909e64e5c5bfcc70c6e23f4d69222af",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "HERE/'rauh_stage2_extended_replay.hpp'",
+              "old": "HERE/'stage2_lifetime_replay.hpp'"
+            }
+          ],
+          "parent_extractor_sha256": "9fe80b957570bd74c55978f9f03b00c8ce4ca7c7778b499630aab7c2d2934668",
+          "parent_producer_sha256": "8c75bbcde138c78996e25bc2ee8e207edf99d1c6665f21da747c7b0c10b489cc"
+        },
+        "scope": "RETARDE1 mechanism2 LP1; finite native Float32 0<p<1 with exact per-call p; endpoint residences unchanged"
+      }
+    },
+    "oracle": "native_cpp_rauh_final_mtg_profile_source",
+    "rauh_extension": {
+      "header": {
+        "column_count": 20,
+        "derived_header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+        "event_capacity": 512,
+        "match_count": 1,
+        "new": "if(s.values.size()>=512)",
+        "old": "if(s.values.size()>=256)",
+        "parent_header_sha256": "1e1a3dca9b5c14de3d7bb9368e51d08f388555291b7869c95c51139481bf076e",
+        "parent_uniform_capacity": 256,
+        "uniform_capacity": 512
+      },
+      "parent": {
+        "derived_parent_sha256": "9caea2e479b11ec399570e288dd953295503d4e686c6475ab5e08954fab5b479",
+        "match_count": 2,
+        "new": "HERE/'rauh_stage2_extended_replay.hpp'",
+        "old": "HERE/'categorical_replay.hpp'",
+        "parent_extractor_sha256": "1f7b019f73faba401fc603d7a96b0b9533cbf6dbc34d6321adbb186aed14fec9",
+        "parent_producer_sha256": "955a3cc28529541166ec9b4e5607a496d1883b74ba913c6e80c19a0d6e82a33f"
+      },
+      "validation_sha256": "21e7b35826065998a8284fe79a823ecb566e41757cf89c96478c54adce871aff"
+    },
+    "scope": "Rauh endpoint residences and Cycle135 rounded_n1 only; extended512U; source transforms unchanged",
+    "stage2_derivation": {
+      "changes": [
+        {
+          "derived_sha256": "5914056700b6bd3fedb042bb542a0b93a08390fb91c8cbfee57820ebc53442a5",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "args.stage != 2",
+              "old": "args.stage != 1"
+            },
+            {
+              "match_count": 1,
+              "new": "requested stage2 and seed1 required",
+              "old": "requested stage1 and seed1 required"
+            },
+            {
+              "match_count": 1,
+              "new": "f\"/input/{parameter.name}\", \"2\", \"1\", \"-S0\"",
+              "old": "f\"/input/{parameter.name}\", \"1\", \"1\", \"-S0\""
+            },
+            {
+              "match_count": 1,
+              "new": "requested_stage=2,seed=1",
+              "old": "requested_stage=1,seed=1"
+            },
+            {
+              "match_count": 1,
+              "new": "legacy.validate_capture_rows(rows,2,False)",
+              "old": "legacy.validate_capture_rows(rows,1,False)"
+            },
+            {
+              "match_count": 2,
+              "new": "source stage2",
+              "old": "source stage1"
+            }
+          ],
+          "original_sha256": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3",
+          "path": "reference/legacy/cpp/capture_negative_endpoint_replay.py"
+        },
+        {
+          "derived_sha256": "7c42bf0b8fdd010bbb3c90e401984308b3ac176733f9f27ccaa463ce52f7ca8b",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "import _amapsim_stage2_core as core",
+              "old": "import capture_negative_endpoint_replay as core"
+            },
+            {
+              "match_count": 1,
+              "new": "ORACLE='native_cpp_stage2_profile_source'",
+              "old": "ORACLE='native_cpp_axillary_profile_source'"
+            },
+            {
+              "match_count": 3,
+              "new": "HERE/'stage2_replay.hpp'",
+              "old": "HERE/'axillary_replay.hpp'"
+            },
+            {
+              "match_count": 1,
+              "new": "core.legacy.validate_capture_rows(rows,2,False)",
+              "old": "core.legacy.validate_capture_rows(rows,1,False)"
+            }
+          ],
+          "original_sha256": "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10",
+          "path": "reference/legacy/cpp/capture_axillary_profile_replay.py"
+        },
+        {
+          "derived_sha256": "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2",
+              "old": "\\\"requested_stage\\\":1"
+            },
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2,\\\"stop_kind\\\":\\\"event_budget\\\"",
+              "old": "\\\"stop_kind\\\":\\\"event_budget\\\""
+            },
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2,\\\"stop_kind\\\":\\\"unsupported_random\\\"",
+              "old": "\\\"stop_kind\\\":\\\"unsupported_random\\\""
+            },
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2,\\\"stop_kind\\\":\\\"uniform_budget\\\"",
+              "old": "\\\"stop_kind\\\":\\\"uniform_budget\\\""
+            }
+          ],
+          "original_sha256": "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c",
+          "path": "reference/legacy/cpp/axillary_replay.hpp"
+        }
+      ],
+      "event_capacity": 512,
+      "interpolated_validator_derivation": {
+        "before_sha256": "7c42bf0b8fdd010bbb3c90e401984308b3ac176733f9f27ccaa463ce52f7ca8b",
+        "derived_sha256": "e09f833cd87bc1a65677af97118ee70da826c2e685c62fd9c8015e94bf0387ba",
+        "edits": [
+          {
+            "match_count": 1,
+            "new": "ORACLE='native_cpp_interpolated_axillary_profile_source'",
+            "old": "ORACLE='native_cpp_stage2_profile_source'"
+          },
+          {
+            "match_count": 1,
+            "new": "expected=dict(law_code=2,n=1,p=row['p'],d=0,trial_index=1)\n            if not 0<row['p']<1 or struct.unpack('f',struct.pack('f',row['p']))[0]!=row['p']:raise ValueError('invalid native Float32 probability')",
+            "old": "expected=dict(law_code=2,n=1,p=P,d=0,trial_index=1)"
+          },
+          {
+            "match_count": 1,
+            "new": "required=dict(law_code=2,n=1,p=row['p'],d=0,lateral_production_index=1,mechanism_source_code=2)\n            if not 0<row['p']<1 or struct.unpack('f',struct.pack('f',row['p']))[0]!=row['p']:raise ValueError('invalid native Float32 probability')",
+            "old": "required=dict(law_code=2,n=1,p=P,d=0,lateral_production_index=1,mechanism_source_code=2)"
+          }
+        ]
+      },
+      "requested_stage": 2,
+      "uniform_capacity": 256
+    },
+    "uniform_capacity": 512
+  },
+  "base_oracle": "native_cpp_negative_endpoint_profile_source",
+  "binary_sha256": "655494b661f84b56861e6aad0a69559fc9fc91440345f8814495552b963175cf",
+  "build_manifest_sha256": "467be19e4f6dcfbef1ebc61d5aa071f6b29169bf1fe53e02b8ed83d0ce4180e7",
+  "compiler": "g++ (GCC) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "event_count": 207,
+  "geometry": false,
+  "geometry_simplification": 0,
+  "harness_exitcode": 0,
+  "helper_producer_sha256": "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8",
+  "historical_header_sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55",
+  "historical_producer_sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b",
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "instrumented_source_tree_sha256": "09fd7664b209735975bbd771dd142845a3e50357f2899f4b853e60cd2e1e6af2",
+  "operation": "record",
+  "oracle": "native_cpp_rauh_final_mtg_profile_source",
+  "parameter_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+  "platform": "linux/arm64",
+  "prefix_validated": true,
+  "prescribed_values_sha256": "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7",
+  "process_exitcode": 1,
+  "producer_sha256": "082342965c9073be3619e555949d729132d4aa50cca9a0827b2d4dfd87a33d91",
+  "producer_version": 1,
+  "profile": "rauh",
+  "profile_completed": true,
+  "raw_sha256": "fde480eab32705dd9752694ae0c32996ce36343d9b9406ad626d8f252e6f1bbe",
+  "record_count": 3846,
+  "replay_header_sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841",
+  "requested_stage": 2,
+  "schema_version": 1,
+  "seed": 1,
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5687c6f3087dfc755510627b4f4a50864b1d5e85f251e70a7ce4a9607d3f4205",
+  "stop_kind": "stage_complete",
+  "termsignal": 0,
+  "topology_simplification": 0,
+  "uniform_count": 414,
+  "uniform_tape_sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+}

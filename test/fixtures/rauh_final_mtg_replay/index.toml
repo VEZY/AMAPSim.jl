@@ -1,0 +1,100 @@
+"event_capacity" = 512
+"expected_data_origin" = "native_cpp_rauh_final_mtg_profile_source"
+"kind" = "rauh_final_mtg_reference"
+"profile" = "rauh"
+"requested_stage" = 2
+"schema_version" = 1
+"seed" = 1
+"status" = "independent_cpp_completed_physical_snapshot_no_julia_acceptance_implied"
+"uniform_capacity" = 512
+"uniform_count" = 414
+
+["artifacts"]
+
+["artifacts"."capture-manifest.json"]
+"path" = "capture-manifest.json"
+"sha256" = "b2aaac83084735e7f15f759160785f5b60ce19b84da5118e91774dc1e9f64cf6"
+
+["artifacts"."expected.toml"]
+"path" = "expected.toml"
+"sha256" = "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f"
+
+["artifacts"."process-status.json"]
+"path" = "process-status.json"
+"sha256" = "b3ef5030717914be398c26e585b680989cb1a0085812d3bac5b15f63062d1527"
+
+["artifacts"."record-capture-manifest.json"]
+"path" = "record-capture-manifest.json"
+"sha256" = "04282f4bf4ed315a90f01dba4c1aafd170aae82888e2965cda00aff2ee8eeffd"
+
+["artifacts"."record-process-status.json"]
+"path" = "record-process-status.json"
+"sha256" = "056104d93c77151a35ea6eaeedc1517b82ef980004e219eedfe7345ddf7f56f4"
+
+["artifacts"."snapshot.jsonl"]
+"path" = "snapshot.jsonl"
+"sha256" = "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc"
+
+["dependencies"]
+
+["dependencies"."base_raw"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/raw.jsonl"
+"sha256" = "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+
+["dependencies"."input"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa"
+"sha256" = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+
+["dependencies"."tape"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt"
+"sha256" = "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+
+["dependencies"."values"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/values.txt"
+"sha256" = "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7"
+
+["provenance"]
+"binary_sha256" = "655494b661f84b56861e6aad0a69559fc9fc91440345f8814495552b963175cf"
+"build_manifest_sha256" = "467be19e4f6dcfbef1ebc61d5aa071f6b29169bf1fe53e02b8ed83d0ce4180e7"
+"image_sha256" = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+"instrumented_source_tree_sha256" = "09fd7664b209735975bbd771dd142845a3e50357f2899f4b853e60cd2e1e6af2"
+"platform" = "linux/arm64"
+"raw_sha256" = "fde480eab32705dd9752694ae0c32996ce36343d9b9406ad626d8f252e6f1bbe"
+"source_tree_sha256" = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+
+["reconstruction"]
+"contract" = "insert snapshot.jsonl before unique endpoint_terminal in base_raw; byteidentical record and replay"
+"full_raw_sha256" = "fde480eab32705dd9752694ae0c32996ce36343d9b9406ad626d8f252e6f1bbe"
+"previous_axis_snapshots_exact" = true
+"previous_stream_exact" = true
+"supplement_sha256" = "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc"
+
+["summary"]
+"axis_count" = 150
+"cycle_count" = 73
+"growth_unit_count" = 73
+"internode_count" = 195
+"test_count" = 195
+"zone_count" = 87
+
+["tools"]
+
+["tools"."extractor"]
+"path" = "reference/legacy/cpp/extract_rauh_final_mtg_replay.py"
+"sha256" = "e2d82c391afb5ff7908f9e1b874959537c523d010033e46b3ea2e857160345a1"
+
+["tools"."parent_extractor"]
+"path" = "reference/legacy/cpp/extract_rauh_stage2_extended_profile_replay.py"
+"sha256" = "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835"
+
+["tools"."parent_producer"]
+"path" = "reference/legacy/cpp/capture_rauh_stage2_extended_profile_replay.py"
+"sha256" = "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5"
+
+["tools"."producer"]
+"path" = "reference/legacy/cpp/capture_rauh_final_mtg_replay.py"
+"sha256" = "082342965c9073be3619e555949d729132d4aa50cca9a0827b2d4dfd87a33d91"
+
+["tools"."snapshot_header"]
+"path" = "reference/legacy/cpp/rauh_final_mtg_snapshot.hpp"
+"sha256" = "effaee522baf876847089a551e5ec64ee1041094e11ab343765b33e39f9905d3"

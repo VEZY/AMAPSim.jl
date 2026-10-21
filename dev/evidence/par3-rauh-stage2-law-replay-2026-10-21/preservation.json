@@ -1,0 +1,19 @@
+{
+  "base_commit": "462de8b10dc136bbdef009ebfe63db1aaa14db8b",
+  "frozen_existing_count": 930,
+  "unchanged_existing_count": 927,
+  "allowed_existing_modifications": [
+    "ROADMAP.md",
+    "dev/residence_profile_replay.jl",
+    "dev/run_deterministic_replay_tests.jl"
+  ],
+  "actual_existing_modifications": [
+    "ROADMAP.md",
+    "dev/residence_profile_replay.jl",
+    "dev/run_deterministic_replay_tests.jl"
+  ],
+  "missing_existing_files": [],
+  "production_sources_changed": false,
+  "historical_fixtures_changed": false,
+  "snapshot_sha256": "1bf58b72bb9d0ed0e10ab6eec00397a7bedad830e9354bdcaa4a880758bcb751"
+}

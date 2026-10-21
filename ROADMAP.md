@@ -415,11 +415,34 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Une tape dont seul le deuxième paramètre change est rejetée par le vrai
   binaire avant U143. Aucun budget n'a été augmenté, aucune parité globale
   n'est revendiquée.
-  **Prochaine étape :** instrumenter la nouvelle loi Rauh au stade 2 et
-  reprendre au premier écart ; compléter ensuite le flux déterministe sans
-  tirage, les métriques d'attachement et l'état MTG final au-delà des champs
-  déjà comparés. Promouvoir les références authentiques avec leur provenance
-  selon le périmètre retenu.
+  **Rauh repris au stade 2, préformation binomiale instrumentée :** le vrai
+  appel est `CycleAMAP::init`, après plafonnement : une binomiale décalée à
+  **n=1, p Float32 ≈0,9, d=0**, avec une Bernoulli interne. Le mode explicite
+  vérifie les paramètres réels, leurs arrondis, les âges et le contexte du
+  cycle avant le tirage, puis compare l'agrégat du noyau original. Les anciens
+  modes restent stricts ; les essais actifs autres que n arrondi 1 s'arrêtent
+  avant tirage. La nouvelle référence C++ et son rejeu strict sont identiques
+  octet pour octet. **161 dispatchs terminés** (157 croissances + 4 élagages),
+  les champs partagés de **96 créations latérales** et **256 tirages/appels**
+  (251 résidences + 5 préformations) concordent **sans divergence**. Le budget
+  existant interrompt la résidence suivante avant U257 ; le stade 2 reste
+  incomplet. Les 254 appels des dispatchs terminés sont distingués des deux
+  appels de la tentative 162 : acteur planifié 16, nouveau constructeur 98
+  encore incomplet. Le contexte de sa résidence suivante concorde avant arrêt.
+  Les observations sans tirage (55 préformations + 36 catégorielles) restent
+  conservées séparément, sans comparaison dédiée. Les
+  [preuves Rauh/préformation](dev/evidence/par3-rauh-stage2-law-replay-2026-10-21/README.md)
+  précisent les champs et limites. Validation Kaimon : **6 645 assertions**
+  ciblées en **55,6 s**, dont **436 nouvelles dans un bloc de 2,9 s** ;
+  **121 contrôles hors ligne** passent. Le diagnostic borné est exécuté une
+  seule fois en **172,8 s**, hors tests rapides par défaut. Un décalage modifié
+  est rejeté par le vrai binaire avant U74. Aucun budget n'a été augmenté ; le
+  moteur de production et les références historiques sont inchangés.
+  **Prochaine étape :** poursuivre le rejeu déterministe Rauh au-delà de la
+  borne U256 avec une validation courte ; compléter le flux sans tirage,
+  les métriques d'attachement et l'état MTG final au-delà des champs déjà
+  comparés. Promouvoir les références authentiques avec leur provenance selon
+  le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

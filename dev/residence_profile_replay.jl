@@ -21,10 +21,13 @@ const AXILLARY_FIELDS = (:lateral_production_index, :whorl_slot, :whorl_size)
 const EXTENDED_TAPE_FIELDS = (TAPE_FIELDS..., AXILLARY_FIELDS...)
 const CATEGORICAL_FIELDS = (:probability_0,:probability_1,:probability_2,:categorical_old_state)
 const CATEGORICAL_TAPE_FIELDS = (EXTENDED_TAPE_FIELDS...,CATEGORICAL_FIELDS...)
-function check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical)
+function check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh=false)
     check_interpolated_opt_in(allow_axillary,allow_interpolated)
     allow_categorical isa Bool && (!allow_categorical || allow_interpolated === true) ||
         throw(ArgumentError("categorical replay requires explicit interpolated axillary opt-in"))
+    allow_rauh isa Bool && (!allow_rauh || (allow_axillary === true &&
+        allow_interpolated === false && allow_categorical === false)) ||
+        throw(ArgumentError("Rauh replay requires its separate axillary-stream opt-in without other lanes"))
 end
 function categorical_family(state)
     state == 255 && return 255
@@ -57,10 +60,10 @@ const SHARED_BRANCH_FIELDS = Set(("record_kind", "event_index", "time", "axis_id
     "lateral_production_index", "whorl_slot", "whorl_size", "bearer_test_index"))
 project_record(row, fields) = Dict{String,Any}(key=>value for (key,value) in row if key in fields)
 
-function checked_row(row; allow_axillary=false, allow_interpolated=false,allow_categorical=false)
-    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical)
-    fields = allow_categorical ? CATEGORICAL_TAPE_FIELDS : allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
-    integers = allow_categorical ? (INTEGER_FIELDS...,AXILLARY_FIELDS...,:categorical_old_state) :
+function checked_row(row;allow_axillary=false,allow_interpolated=false,allow_categorical=false,allow_rauh=false)
+    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
+    fields = allow_categorical || allow_rauh ? CATEGORICAL_TAPE_FIELDS : allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
+    integers = allow_categorical || allow_rauh ? (INTEGER_FIELDS...,AXILLARY_FIELDS...,:categorical_old_state) :
         allow_axillary ? (INTEGER_FIELDS..., AXILLARY_FIELDS...) : INTEGER_FIELDS
     row isa NamedTuple && Set(keys(row)) == Set(fields) ||
         throw(ArgumentError("residence tape requires thirteen declared columns"))
@@ -69,14 +72,20 @@ function checked_row(row; allow_axillary=false, allow_interpolated=false,allow_c
         throw(ArgumentError("invalid residence tape integer"))
     row.event_index >= 0 && row.axis_id > 0 && row.gu_index_zero_based >= -1 &&
         row.cycle_index_zero_based >= -1 && row.test_cursor_zero_based >= -1 &&
-        row.role_code in (allow_categorical ? (4,5,6,7) : allow_axillary ? (4, 5, 6) : (4, 5)) && row.trial_index == 1 ||
+        row.role_code in (allow_rauh ? (4,5,8) : allow_categorical ? (4,5,6,7) : allow_axillary ? (4,5,6) : (4,5)) && row.trial_index == 1 ||
         throw(ArgumentError("unsupported residence tape context"))
     all(key -> getproperty(row, key) isa Real && !(getproperty(row, key) isa Bool) &&
         isfinite(getproperty(row, key)), (:time, :n, :p, :value)) ||
         throw(ArgumentError("nonfinite residence tape value"))
     row.time >= 0 && 0 <= row.value < 1 ||
         throw(ArgumentError("only negative-count p=1 residence draws are supported"))
-    if row.role_code == 7
+    if row.role_code == 8
+        row.law_code == 1 && row.event_index > 0 && row.n >= 0 &&
+            Float64(Float32(row.n)) == row.n && floor(row.n+.5) == 1 &&
+            0 < row.p < 1 && Float64(Float32(row.p)) == row.p &&
+            all(key -> getproperty(row,key) == 0,AXILLARY_FIELDS) ||
+            throw(ArgumentError("only reviewed one-trial Cycle135 preformation is supported"))
+    elseif row.role_code == 7
         probabilities = Tuple(getproperty(row,key) for key in CATEGORICAL_FIELDS[1:3])
         all(value -> value isa Real && !(value isa Bool) && isfinite(value) &&
             Float64(Float32(value)) == value,probabilities) &&
@@ -97,7 +106,7 @@ function checked_row(row; allow_axillary=false, allow_interpolated=false,allow_c
             (!allow_axillary || all(key -> getproperty(row,key) == 0, AXILLARY_FIELDS)) ||
             throw(ArgumentError("invalid residence law or axillary metadata"))
     end
-    allow_categorical && row.role_code != 7 &&
+    (allow_categorical || allow_rauh) && row.role_code != 7 &&
         !(all(key -> getproperty(row,key) == 0,CATEGORICAL_FIELDS[1:3]) && row.categorical_old_state == -1) &&
         throw(ArgumentError("noncategorical rows require empty categorical metadata"))
     return NamedTuple{fields}(Tuple(key in integers ? Int(getproperty(row, key)) :
@@ -105,8 +114,8 @@ function checked_row(row; allow_axillary=false, allow_interpolated=false,allow_c
 end
 
 """Read at most256 explicit uniform contexts; there is no fallback random source."""
-function read_tape(path::AbstractString; allow_axillary=false, allow_interpolated=false,allow_categorical=false)
-    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical)
+function read_tape(path::AbstractString;allow_axillary=false,allow_interpolated=false,allow_categorical=false,allow_rauh=false)
+    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
     source = read(path, String)
     sizeof(source) <= 65535 && isascii(source) && !occursin('\0', source) ||
         throw(ArgumentError("residence tape must be bounded ASCII text"))
@@ -115,13 +124,13 @@ function read_tape(path::AbstractString; allow_axillary=false, allow_interpolate
         line = strip(line)
         (isempty(line) || startswith(line, '#')) && continue
         columns = split(line)
-        fields = allow_categorical ? CATEGORICAL_TAPE_FIELDS : allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
-        integers = allow_categorical ? (INTEGER_FIELDS...,AXILLARY_FIELDS...,:categorical_old_state) :
+        fields = allow_categorical || allow_rauh ? CATEGORICAL_TAPE_FIELDS : allow_axillary ? EXTENDED_TAPE_FIELDS : TAPE_FIELDS
+        integers = allow_categorical || allow_rauh ? (INTEGER_FIELDS...,AXILLARY_FIELDS...,:categorical_old_state) :
             allow_axillary ? (INTEGER_FIELDS..., AXILLARY_FIELDS...) : INTEGER_FIELDS
         length(columns) == length(fields) || throw(ArgumentError("unexpected residence tape column count"))
         values = Tuple(key in integers ? parse(Int, columns[index]) :
             parse(Float64, columns[index]) for (index, key) in enumerate(fields))
-        push!(rows, checked_row(NamedTuple{fields}(values); allow_axillary,allow_interpolated,allow_categorical))
+        push!(rows,checked_row(NamedTuple{fields}(values);allow_axillary,allow_interpolated,allow_categorical,allow_rauh))
     end
     1 <= length(rows) <= 256 || throw(ArgumentError("residence tape requires1..256 rows"))
     return rows
@@ -161,19 +170,22 @@ mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     allow_axillary::Bool
     allow_interpolated::Bool
     allow_categorical::Bool
+    allow_rauh::Bool
     reference_calls::Vector{Dict{String,Any}}
     delayed_scope::Union{Nothing,NamedTuple}
     axillary_scope::Union{Nothing,NamedTuple}
     categorical_scope::Union{Nothing,NamedTuple}
+    preformation_scope::Union{Nothing,NamedTuple}
 end
 
 function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothing,
     pending_residence=nothing, allow_axillary=false, allow_interpolated=false,
-    calls=nothing, axillary_calls=nothing,allow_categorical=false,categorical_calls=nothing)
-    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical)
+    calls=nothing,axillary_calls=nothing,allow_categorical=false,categorical_calls=nothing,
+    allow_rauh=false,binomial_calls=nothing)
+    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
     1 <= length(rows) <= 256 || throw(ArgumentError("residence replay requires1..256 uniforms"))
     stream = allow_axillary ? checked_call_stream(calls,residences,axillary_calls;
-        allow_categorical,categorical=categorical_calls) : residences
+        allow_categorical,categorical=categorical_calls,allow_rauh,binomial=binomial_calls) : residences
     !allow_axillary && (calls !== nothing || axillary_calls !== nothing) &&
         throw(ArgumentError("axillary reference requires explicit opt-in"))
     length(stream) == length(rows) ||
@@ -198,7 +210,7 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
                     throw(ArgumentError("axillary observation and tape metadata differ"))
             end
         end
-        if allow_categorical
+        if allow_categorical || allow_rauh
             for key in CATEGORICAL_FIELDS
                 get(row,string(key),nothing) == getproperty(rows[index],key) ||
                     throw(ArgumentError("categorical observation and tape metadata differ"))
@@ -213,10 +225,10 @@ function ResidenceTapeRNG(rows, residences; context_provider, before_copy=nothin
             throw(ArgumentError("incomplete pending residence observation"))
         Dict{String,Any}(pending_residence)
     end
-    return ResidenceTapeRNG([checked_row(row; allow_axillary,allow_interpolated,allow_categorical) for row in rows], expected, 1, 1, NamedTuple[],
+    return ResidenceTapeRNG([checked_row(row;allow_axillary,allow_interpolated,allow_categorical,allow_rauh) for row in rows],expected,1,1,NamedTuple[],
         Dict{String,Any}[], context_provider, AuditStop(nothing), 0, nothing,
         nothing, nothing, 0, 1, Dict{Int,Int}(), nothing, 0, before_copy, pending,
-        allow_axillary, allow_interpolated,allow_categorical,reference_calls,nothing,nothing,nothing)
+        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,reference_calls,nothing,nothing,nothing,nothing)
 end
 
 function Base.copy(rng::ResidenceTapeRNG)
@@ -226,16 +238,18 @@ function Base.copy(rng::ResidenceTapeRNG)
         rng.audit, rng.role_code, rng.current_reference_age, rng.query_reference_age,
         rng.active_call, rng.constructing_axis, rng.next_axis_id,
         copy(rng.axis_ordinals), deepcopy(rng.live_state), rng.matched_events, rng.before_copy,
-        deepcopy(rng.pending_residence), rng.allow_axillary, rng.allow_interpolated,rng.allow_categorical,deepcopy(rng.reference_calls),
-        deepcopy(rng.delayed_scope),deepcopy(rng.axillary_scope),deepcopy(rng.categorical_scope))
+        deepcopy(rng.pending_residence),rng.allow_axillary,rng.allow_interpolated,rng.allow_categorical,rng.allow_rauh,deepcopy(rng.reference_calls),
+        deepcopy(rng.delayed_scope),deepcopy(rng.axillary_scope),deepcopy(rng.categorical_scope),deepcopy(rng.preformation_scope))
 end
 
 expected_calls(rng) = rng.allow_axillary ? rng.reference_calls : rng.residences
 residence_calls(rng) = rng.allow_axillary ? filter(row -> row["role_code"] in (4,5),rng.calls) : rng.calls
 axillary_calls(rng) = filter(row -> row["role_code"] == 6,rng.calls)
 categorical_calls(rng) = filter(row -> row["role_code"] == 7,rng.calls)
+binomial_calls(rng) = filter(row -> row["role_code"] == 8,rng.calls)
 
-function checked_call_stream(calls, residences, axillary;allow_categorical=false,categorical=nothing)
+function checked_call_stream(calls,residences,axillary;allow_categorical=false,categorical=nothing,
+    allow_rauh=false,binomial=nothing)
     calls isa AbstractVector && axillary isa AbstractVector ||
         throw(ArgumentError("opt-in replay requires unified calls and axillary_calls"))
     for (index,row) in enumerate(calls)
@@ -244,7 +258,7 @@ function checked_call_stream(calls, residences, axillary;allow_categorical=false
         kind = get(row,"call_kind",nothing)
         role = get(row,"role_code",nothing)
         (kind == "residence" && role in (4,5)) ||
-            (kind == "axillary_bernoulli" && role == 6 &&
+            (!allow_rauh && kind == "axillary_bernoulli" && role == 6 &&
              get(row,"phase",nothing) == "axillary_slot" &&
              get(row,"mechanism_source_code",nothing) == 2 &&
              all(key -> haskey(row,key),("bearer_reference_age","query_reference_age","current_reference_age"))) ||
@@ -255,6 +269,13 @@ function checked_call_stream(calls, residences, axillary;allow_categorical=false
              all(key -> haskey(row,key),("probabilities","cumulative_probabilities",
                 "categorical_old_state","bearer_reference_age","query_reference_age","current_reference_age",
                 "branching_position_zero_based","direction","result_zero_based","semantic_result_one_based"))) ||
+            (allow_rauh && kind == "preformation_binomial" && role == 8 &&
+             get(row,"phase",nothing) == "cycle_preformation" &&
+             get(row,"preformation_callsite_code",nothing) == 1 &&
+             get(row,"rounded_n",nothing) == 1 &&
+             all(key -> haskey(row,key),("query_reference_age","current_reference_age",
+                "result_before_shift","trial_result","initialization_cycle_index_zero_based",
+                "preformation_max_test_count"))) ||
             throw(ArgumentError("unsupported independent call kind or mechanism"))
     end
     filter(row -> row["role_code"] in (4,5),calls) == residences &&
@@ -265,6 +286,9 @@ function checked_call_stream(calls, residences, axillary;allow_categorical=false
         throw(ArgumentError("unified call stream differs from its categorical partition"))
     !allow_categorical && categorical !== nothing &&
         throw(ArgumentError("categorical reference requires explicit opt-in"))
+    allow_rauh && !(binomial isa AbstractVector && filter(row -> row["role_code"] == 8,calls) == binomial) &&
+        throw(ArgumentError("unified call stream differs from its preformation partition"))
+    !allow_rauh && binomial !== nothing && throw(ArgumentError("preformation reference requires explicit Rauh opt-in"))
     return calls
 end
 
@@ -298,6 +322,11 @@ function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothi
         report["uncompared_cpp_categorical_fields"] = ["categorical_old_state","semantic_source_state"]
         report["categorical_state_contract"] = "actual_previous_semantic_family_and_result_one_based;native_aliases_retained_only_in_cpp_reference"
     end
+    if rng.allow_rauh
+        report["matched_binomial_prefix"] = length(binomial_calls(rng))
+        report["binomial_calls"] = deepcopy(binomial_calls(rng))
+        report["preformation_context_contract"] = "GU_and_test_getter_indices_before_prepare_cycle;cycle_index_is_the_actual_initialization_target_argument"
+    end
     if path !== nothing
         report["first_mismatch"] = Dict("path"=>path, "expected"=>expected, "observed"=>observed)
     end
@@ -308,7 +337,8 @@ end
 diverge!(rng, kind, path, wanted, actual) =
     stop!(rng, "first_divergence", kind; path, expected=wanted, observed=actual)
 unsupported!(rng, description) = stop!(rng, "unsupported_call", "unsupported_random_request";
-    path="random_request", expected=rng.allow_categorical ?
+    path="random_request",expected=rng.allow_rauh ?
+        "negative-count p=1 residence or reviewed Cycle135 one-trial preformation only" : rng.allow_categorical ?
         "reviewed residences, delayed LP1 axillary draws, or source-order delayed Markov categorical only" : rng.allow_interpolated ?
         "negative-count p=1 residence or delayed-type-one axillary finite active Float32 probability only" : rng.allow_axillary ?
         "negative-count p=1 residence or delayed-type-one axillary Float32(.4) only" :
@@ -374,6 +404,120 @@ function AMAPSim.advance_vigor(rng::ResidenceTapeRNG,
     finally
         rng.role_code, rng.current_reference_age = previous
     end
+end
+
+function AMAPSim._prepare_cycle!(state,rng::ResidenceTapeRNG,parameters)
+    rng.allow_rauh || return invoke(AMAPSim._prepare_cycle!,Tuple{Any,Any,Any},state,rng,parameters)
+    previous = rng.preformation_scope
+    # CycleAMAP::init observes Branc's existing cursor before the new GU/cycle
+    # is attached. Keep this actual snapshot separate from initialize_cycle's
+    # target index, which _prepare_cycle! advances before calling the kernel.
+    rng.preformation_scope = (;parameters,state,inside_initialize=false,
+        gu_index_zero_based=max(0,state.growth_unit_index-1),
+        cycle_index_zero_based=max(0,state.cycle_index-1),
+        test_cursor_zero_based=state.test_index_within_growth_unit-1)
+    try
+        return invoke(AMAPSim._prepare_cycle!,Tuple{Any,Any,Any},state,rng,parameters)
+    finally
+        rng.preformation_scope = previous
+    end
+end
+
+function AMAPSim.initialize_cycle(rng::ResidenceTapeRNG,growth::AMAPSim.ParameterGroup,
+    reference_age::Real,cycle_index::Integer,maximum_test_count::Integer;
+    completed_test_count::Integer=0,policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
+    original = Tuple{Random.AbstractRNG,AMAPSim.ParameterGroup,Real,Integer,Integer}
+    rng.allow_rauh || return invoke(AMAPSim.initialize_cycle,original,rng,growth,
+        reference_age,cycle_index,maximum_test_count;completed_test_count,policy)
+    scope = rng.preformation_scope
+    scope !== nothing && growth === scope.parameters.axis.growth &&
+        reference_age == scope.state.vigor.reference_age && cycle_index == scope.state.cycle_index &&
+        maximum_test_count == scope.state.growth_unit_test_count ||
+        unsupported!(rng,"cycle preformation outside the actual reviewed preparation kernel")
+    available = cycle_index > 1 ? maximum_test_count-completed_test_count : maximum_test_count
+    previous = scope
+    rng.preformation_scope = merge(scope,(;inside_initialize=true,
+        query_reference_age=Float64(reference_age),current_reference_age=Float64(scope.state.vigor.reference_age),
+        initialization_cycle_index_zero_based=Int(cycle_index)-1,preformation_max_test_count=Int(available)))
+    try
+        return invoke(AMAPSim.initialize_cycle,original,rng,growth,
+            reference_age,cycle_index,maximum_test_count;completed_test_count,policy)
+    finally
+        rng.preformation_scope = previous
+    end
+end
+
+function AMAPSim.sample_shifted_count(rng::ResidenceTapeRNG,n::Real,p::Real,shift::Real;
+    policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
+    original = Tuple{Random.AbstractRNG,Real,Real,Real}
+    scope = rng.preformation_scope
+    if !rng.allow_rauh || scope === nothing || !scope.inside_initialize
+        return invoke(AMAPSim.sample_shifted_count,original,rng,n,p,shift;policy)
+    end
+    ensure_running(rng)
+    isfinite(n) && isfinite(shift) || throw(ArgumentError("nonfinite preformation count or shift"))
+    probability = AMAPSim._validate_probability(p)
+    typemin(Int) <= shift <= typemax(Int) || throw(ArgumentError("preformation shift does not fit in Int"))
+    n >= 0 || unsupported!(rng,"negative preformation is outside the reviewed Cycle135 lane")
+    n <= typemax(Int)-.5 || throw(ArgumentError("preformation trial count is too large"))
+    rounded_n = floor(Int,n+.5)
+    native_n,native_p = Float64(Float32(n)),Float64(Float32(p))
+    if 0 < probability < 1 && isfinite(native_n) && floor(native_n+.5) != rounded_n
+        unsupported!(rng,"actual and native preformation trial rounding disagree")
+    end
+    (rounded_n == 0 || probability == 0 || probability == 1) && return invoke(
+        AMAPSim.sample_shifted_count,original,rng,n,p,shift;policy)
+    policy isa AMAPSim.StandardSampling && isfinite(native_n) && rounded_n == 1 &&
+        floor(native_n+.5) == 1 && 0 < native_p < 1 ||
+        unsupported!(rng,"unreviewed Cycle135 trial count, probability endpoint, or policy")
+    rng.active_call === nothing || unsupported!(rng,"nested preformation call")
+    integer_shift = trunc(Int,shift)
+    previous_role = rng.role_code
+    rng.role_code = 8
+    context = try
+        rng.context_provider(rng)
+    finally
+        rng.role_code = previous_role
+    end
+    context isa NamedTuple && Set(keys(context)) == Set(CONTEXT_FIELDS) ||
+        throw(ArgumentError("preformation observer requires actual runtime context"))
+    actual = Dict{String,Any}(string(key)=>value for (key,value) in pairs(context))
+    merge!(actual,Dict("call_index"=>rng.law_cursor,"call_kind"=>"preformation_binomial",
+        "phase"=>"cycle_preformation","preformation_callsite_code"=>1,"law_code"=>1,
+        "n"=>native_n,"p"=>native_p,"d"=>integer_shift,"trial_index"=>1,"rounded_n"=>1,
+        "query_reference_age"=>scope.query_reference_age,"current_reference_age"=>scope.current_reference_age,
+        "initialization_cycle_index_zero_based"=>scope.initialization_cycle_index_zero_based,
+        "preformation_max_test_count"=>scope.preformation_max_test_count,
+        (string(key)=>0 for key in AXILLARY_FIELDS)...))
+    stream = expected_calls(rng)
+    rng.law_cursor <= length(stream) || stop!(rng,"reference_boundary_reached","cpp_preformation_reference_exhausted")
+    wanted = stream[rng.law_cursor]
+    for key in (string.(CONTEXT_FIELDS)...,"call_index","call_kind","phase","preformation_callsite_code",
+        "law_code","n","p","d","trial_index","rounded_n",string.(AXILLARY_FIELDS)...,
+        "query_reference_age","current_reference_age","initialization_cycle_index_zero_based","preformation_max_test_count")
+        haskey(wanted,key) && actual[key] == wanted[key] || diverge!(rng,
+            "preformation_context_divergence","calls[$(rng.law_cursor)].$key",get(wanted,key,"<unavailable>"),actual[key])
+    end
+    before = rng.cursor
+    rng.active_call = merge(context,(;law_code=1,n=native_n,p=native_p,d=integer_shift,
+        trial_index=1,lateral_production_index=0,whorl_slot=0,whorl_size=0))
+    rng.preformation_scope = merge(scope,(;actual_probability=Float64(p)))
+    result = try
+        invoke(AMAPSim.sample_shifted_count,original,rng,n,p,shift;policy)
+    finally
+        rng.active_call = nothing
+        rng.preformation_scope = scope
+    end
+    trial_result = result-integer_shift
+    merge!(actual,Dict("result"=>result,"result_before_shift"=>trial_result,"trial_result"=>trial_result,
+        "uniform_count"=>rng.cursor-before,"uniform_value"=>rng.rows[before].value))
+    for key in ("result","result_before_shift","trial_result","uniform_count","uniform_value")
+        actual[key] == wanted[key] || diverge!(rng,"preformation_result_divergence",
+            "calls[$(rng.law_cursor)].$key",wanted[key],actual[key])
+    end
+    push!(rng.calls,actual)
+    rng.law_cursor += 1
+    return result
 end
 
 function AMAPSim._sample_legacy_shifted_count(rng::ResidenceTapeRNG, n, p, d; policy)
@@ -460,7 +604,7 @@ function Random.rand(rng::ResidenceTapeRNG)
             "uniforms[$(rng.cursor)].categorical_previous_family",wanted,actual)
     end
     draw = merge(rng.active_call, (; value=expected.value))
-    if rng.allow_axillary && rng.active_call.role_code == 6
+    if rng.allow_axillary && rng.active_call.role_code in (6,8)
         draw = merge(draw,(; result=Float32(expected.value) < Float32(rng.active_call.p)))
     end
     push!(rng.draws, draw)
@@ -470,8 +614,22 @@ end
 Random.rand(rng::ResidenceTapeRNG, ::Type{T}) where {T} = unsupported!(rng, "raw $T")
 Random.rand(rng::ResidenceTapeRNG, ::Random.Sampler) = unsupported!(rng, "raw sampler")
 Random.rand(rng::ResidenceTapeRNG, d::Distributions.Sampleable) = unsupported!(rng, string(typeof(d)))
-for law in (Distributions.Binomial, Distributions.NegativeBinomial,Distributions.Geometric)
+for law in (Distributions.NegativeBinomial,Distributions.Geometric)
     @eval Random.rand(rng::ResidenceTapeRNG, d::$law) = unsupported!(rng, string(typeof(d)))
+end
+
+function Random.rand(rng::ResidenceTapeRNG,distribution::Distributions.Binomial)
+    ensure_running(rng)
+    scope = rng.preformation_scope
+    rng.allow_rauh && scope !== nothing && scope.inside_initialize &&
+        rng.active_call !== nothing && rng.active_call.role_code == 8 ||
+        unsupported!(rng,string(typeof(distribution)))
+    n,p = Distributions.params(distribution)
+    n == 1 && Float64(p) == scope.actual_probability &&
+        Float64(Float32(p)) == rng.active_call.p ||
+        unsupported!(rng,"preformation distribution differs from the actual reviewed kernel arguments")
+    value = Random.rand(rng)
+    return Int(Float32(value) < Float32(p))
 end
 
 function native_categorical_index(rng,cumulative,value)
@@ -738,6 +896,10 @@ end
 
 function AMAPSim.sample_bernoulli(rng::ResidenceTapeRNG, p::Real;
     policy::AMAPSim.AbstractSamplingPolicy=AMAPSim.StandardSampling())
+    if rng.allow_rauh
+        probability = AMAPSim._validate_probability(p)
+        0 < probability < 1 && unsupported!(rng,"unreviewed Bernoulli outside Cycle135 preformation")
+    end
     scope = rng.axillary_scope
     if !rng.allow_axillary || scope === nothing
         return invoke(AMAPSim.sample_bernoulli,Tuple{Random.AbstractRNG,Real},rng,p;policy)
@@ -879,6 +1041,15 @@ function runtime_context(model, rng)
             gu_index_zero_based=-1, cycle_index_zero_based=-1,
             test_cursor_zero_based=-1, role_code=rng.role_code)
     end
+    if rng.allow_rauh && rng.role_code == 8
+        scope = rng.preformation_scope
+        scope !== nothing && scope.inside_initialize && scope.state.bud_id == event.bud_id ||
+            throw(ArgumentError("preformation state differs from the selected actor"))
+        return (;event_index=index,axis_id=actor_id(model,rng,event),time,
+            gu_index_zero_based=scope.gu_index_zero_based,
+            cycle_index_zero_based=scope.initialization_cycle_index_zero_based,
+            test_cursor_zero_based=scope.test_cursor_zero_based,role_code=8)
+    end
     if rng.allow_categorical && rng.categorical_scope !== nothing
         scope = rng.categorical_scope
         rng.delayed_scope !== nothing && rng.delayed_scope.state.bud_id == event.bud_id ||
@@ -977,8 +1148,8 @@ function observe_committed!(model, topology, reference, max_events)
 end
 
 function checked_reference(reference; allow_axillary=false, allow_interpolated=false,
-    allow_categorical=false,requested_stage=1)
-    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical)
+    allow_categorical=false,allow_rauh=false,requested_stage=1)
+    check_categorical_opt_in(allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
     requested_stage isa Integer && !(requested_stage isa Bool) && requested_stage in (1,2) ||
         throw(ArgumentError("residence replay supports only explicit stages one and two"))
     reference isa AbstractDict && get(reference,"schema_version",nothing) == 1 ||
@@ -988,7 +1159,9 @@ function checked_reference(reference; allow_axillary=false, allow_interpolated=f
     origin = get(reference["provenance"], "expected_data_origin", "")
     allow_interpolated && requested_stage != 2 &&
         throw(ArgumentError("interpolated replay is scoped to explicit stage two"))
-    accepted_origins = allow_categorical ? ("native_cpp_categorical_profile_source",) :
+    allow_rauh && requested_stage != 2 && throw(ArgumentError("Rauh preformation replay requires explicit stage two"))
+    accepted_origins = allow_rauh ? ("native_cpp_rauh_stage2_profile_source",) :
+        allow_categorical ? ("native_cpp_categorical_profile_source",) :
         allow_interpolated ? ("native_cpp_interpolated_axillary_profile_source",) :
         requested_stage == 2 ? ("native_cpp_stage2_profile_source",) :
         allow_axillary ? ("native_cpp_axillary_profile_source",) :
@@ -1005,7 +1178,8 @@ function checked_reference(reference; allow_axillary=false, allow_interpolated=f
     end
     allow_axillary && checked_call_stream(get(reference,"calls",nothing),
         reference["residences"],get(reference,"axillary_calls",nothing);
-        allow_categorical,categorical=get(reference,"categorical_calls",nothing))
+        allow_categorical,categorical=get(reference,"categorical_calls",nothing),
+        allow_rauh,binomial=get(reference,"binomial_calls",nothing))
     for (index,event) in enumerate(reference["events"])
         all(key -> haskey(event,key), ("event_index", "time", "axis_id")) && event["event_index"] == index ||
             throw(ArgumentError("unordered or incomplete C++ events"))
@@ -1022,7 +1196,7 @@ end
 
 """
     replay_residence_profile(fpa, tape_path, expected; stage=1, seed=1, max_events=512,
-        allow_axillary=false, allow_interpolated=false, allow_categorical=false)
+        allow_axillary=false, allow_interpolated=false, allow_categorical=false, allow_rauh=false)
 
 Replay real production initialization and events, comparing each residence and
 each completed event before the next candidate RNG is copied. Only the reviewed negative p=1
@@ -1046,22 +1220,31 @@ native transform. The actual previous semantic family maps its native zero-based
 result back to the original kernel's one-based semantic index. Raw C++ state
 aliases are retained in the reference but are not asserted observable in Julia.
 An undefined native array crossing stops before consuming the prescribed U.
+The distinct `allow_rauh=true, allow_axillary=true` lane requires a separate
+stage-two reference and twenty columns, and admits only residences plus the
+actual CycleAMAP135 preformation site with one rounded trial. The original
+cycle kernel and its cap supply n/p/d; actual Float32 values are compared before
+the native Bernoulli trial, with no probability whitelist or expected outcome
+injection. GU/test indices are observed before cycle preparation; the cycle
+index is the actual initialization target argument. More trials and other new
+random sites stop before drawing. Earlier lanes retain their original guards.
 A different random law stops explicitly. The
 callback observes topology but requests no geometry or manifest export. A match
 is scoped to this retained trace; it never establishes global botanical parity.
 """
 function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString, expected;
-    stage=1,seed=1,max_events::Integer=512,allow_axillary=false,allow_interpolated=false,allow_categorical=false)
+    stage=1,seed=1,max_events::Integer=512,allow_axillary=false,allow_interpolated=false,
+    allow_categorical=false,allow_rauh=false)
     requested_stage = AMAPSim._generation_stage(stage)
     requested_stage in (1,2) || throw(ArgumentError("residence profile scope is stages one and two"))
     !(max_events isa Bool) && 1 <= max_events <= 512 || throw(ArgumentError("event budget must be1..512"))
     reference = checked_reference(expected isa AbstractString ? TOML.parsefile(expected) : expected;
-        allow_axillary,allow_interpolated,allow_categorical,requested_stage)
+        allow_axillary,allow_interpolated,allow_categorical,allow_rauh,requested_stage)
     for (path,key) in ((fpa,"input_sha256"), (tape_path,"uniform_tape_sha256"))
         get(reference["provenance"],key,nothing) == bytes2hex(sha256(read(path))) ||
             throw(ArgumentError("input or tape SHA does not match independent capture"))
     end
-    rows = read_tape(tape_path; allow_axillary,allow_interpolated,allow_categorical)
+    rows = read_tape(tape_path;allow_axillary,allow_interpolated,allow_categorical,allow_rauh)
     model_ref = Ref{Any}(nothing)
     parameters = AMAPSim.read_parameters(fpa)
     topology = AMAPSim.build_initial_topology(parameters; stage=0)
@@ -1069,10 +1252,11 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
         context_provider=rng -> runtime_context(model_ref[],rng),
         before_copy=_ -> model_ref[] === nothing ? nothing :
             observe_committed!(model_ref[],topology,reference,Int(max_events)),
-        pending_residence=get(reference,"pending_residence",nothing),allow_axillary,allow_interpolated,allow_categorical,
+        pending_residence=get(reference,"pending_residence",nothing),allow_axillary,allow_interpolated,allow_categorical,allow_rauh,
         calls=allow_axillary ? reference["calls"] : nothing,
         axillary_calls=allow_axillary ? reference["axillary_calls"] : nothing,
-        categorical_calls=allow_categorical ? reference["categorical_calls"] : nothing)
+        categorical_calls=allow_categorical ? reference["categorical_calls"] : nothing,
+        binomial_calls=allow_rauh ? reference["binomial_calls"] : nothing)
     model = nothing
     try
         model = AMAPSim.build_model(topology; development_increment=0.0, parameters,
@@ -1105,7 +1289,8 @@ function replay_residence_profile(fpa::AbstractString, tape_path::AbstractString
             report["last_processed_event_time"] = Float64(last(processed).time)
             report["unavailable_fields"] = String[]
         end
-        report["comparison_scope"] = rng.allow_categorical ?
+        report["comparison_scope"] = rng.allow_rauh ?
+            "stage2_residences_cycle135_one_trial_preformation_and_sequential_events_without_geometry" : rng.allow_categorical ?
             "stage$(requested_stage)_residences_interpolated_delayed_axillary_native_cumulative_transitions_and_sequential_events_without_geometry" : rng.allow_interpolated ?
             "stage$(requested_stage)_residences_interpolated_delayed_axillary_and_sequential_events_without_geometry" : rng.allow_axillary ?
             "stage$(requested_stage)_residences_delayed_axillary_and_sequential_events_without_geometry" :

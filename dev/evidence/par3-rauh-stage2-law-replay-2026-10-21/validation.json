@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_stage2_preformation_validation",
+  "base_commit": "462de8b10dc136bbdef009ebfe63db1aaa14db8b",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "helper_sha256": "d4808da6b4d57cb38441654da512979a2b12e9bc964d590f449742eb9c5f16bb",
+  "runs": {
+    "initial_protocol": {
+      "child_pid": 74781,
+      "exitcode": 0,
+      "timed_out": false,
+      "assertions_passed": 107,
+      "seconds_excluding_startup": 1.1039295,
+      "test_sha256": "e371e79ba4f6ea07c92aa5336c10f252f90874b55bc6c45e8cf94ee681ece5a4",
+      "assertions_included_in_final_new_file": true
+    },
+    "full_profile": {
+      "child_pid": 76367,
+      "exitcode": 0,
+      "timed_out": false,
+      "seconds_excluding_startup": 172.802796208,
+      "comparison_status": "reference_prefix_matched",
+      "requested_stage_completed": false,
+      "matched_event_count": 161,
+      "matched_call_count": 256,
+      "pending_residence_context_checked": true
+    },
+    "final_selected_tests": {
+      "child_pid": 79469,
+      "exitcode": 0,
+      "timed_out": false,
+      "assertions_passed": 6645,
+      "seconds_excluding_startup": 55.646074667,
+      "new_file_assertions_passed": 436,
+      "new_file_testset_seconds": 2.9,
+      "historical_assertions_passed": 6209,
+      "test_sha256": "57210c29380848a8541df8e3c60bd007a2c85638a04ce4819af595684e1aafa0",
+      "test_files_sha256": {
+        "dev/residence_profile_replay.jl": "d4808da6b4d57cb38441654da512979a2b12e9bc964d590f449742eb9c5f16bb",
+        "test/test-rauh-stage2-profile-replay.jl": "57210c29380848a8541df8e3c60bd007a2c85638a04ce4819af595684e1aafa0",
+        "test/test-categorical-profile-replay.jl": "ab7ca1c3652483d9a52a0b3d0afd65be4f8196e7ec37d06f7c8ce1a5a028484d",
+        "test/test-interpolated-axillary-profile-replay.jl": "9178a8132b887615f135278c420abf4ca35219c17d11ada62de9f1a005127df2",
+        "test/test-stage2-profile-replay.jl": "3681f4988d39e3087cd845adf2fb69ce4310a24680a52cd66ab81f431778c598"
+      }
+    }
+  },
+  "unique_successful_assertions": 6645,
+  "offline_test_count": 121,
+  "offline_seconds": 4.376454833021853,
+  "offline_exitcode": 0,
+  "native_bounds": {
+    "uniform_capacity": 256,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30
+  },
+  "random_contract": {
+    "seed": 1,
+    "uniform_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "provided_values": 256,
+    "column_count": 20,
+    "site": "CycleAMAP::init line135 post-cap positive binodec",
+    "scope": "finite active pFloat32; actual/native requested n and rounding agree at one trial; original shifted count kernel retained; other active laws stop"
+  },
+  "fixture_index_sha256": "84ec2e5e1acea218d3e9c919a98bcbaa1193f9aca4f296aa3e7988410111c54a",
+  "external_native_publication_receipt_sha256": "7dff2b4d34c49a3817680df74e2d9826d0ebc47c8b0a34f1cbb3b4f6037e60d3",
+  "external_retention_receipt_sha256": "77d994d98018cc3fd08d8c4d8f163f7c38cca5e840efa4bb6f8ff7753dc67e57",
+  "external_offline_test_receipt_sha256": "e353f03b0bb8a6042ae8061f924e332f81bc809be1ba0bf52ed483946f8ef859",
+  "external_probe_raw_sha256": "c7e97adfa5802ca782f20eb55bca55c551c82a008f5a7dd022060d00954b2bfc",
+  "production_code_changed": false,
+  "global_parity_claim": false,
+  "unchanged_existing_tracked_files": 927,
+  "source_hashes_sha256": "38ef9e389af516602a0d17c7986f1b238998e480759daf0c7386bfd8d959aee8",
+  "preservation_receipt_sha256": "ec9074e27f2f5eb2f290ba089f15110657805fd15048649c54b1f19e25dae3e2"
+}

@@ -1,0 +1,10 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+Test Summary:                                                                                           | Pass  Total  Time
+AMAPSim                                                                                                 |  107    107  0.5s
+  test-rauh-stage2-profile-replay.jl                                                                    |  107    107  0.5s
+    Rauh stage two requires a separate origin and one-trial preformation lane                           |   17     17  0.2s
+    Rauh native preformation trial preserves the original count and shift kernel                        |   10     10  0.1s
+    Rauh trial Float32 ties and actual rounding are guarded before consuming uniforms                   |   23     23  0.1s
+    Rauh preformation compares actual context count and probability before its draw                     |   27     27  0.1s
+    Rauh candidate copies isolate scopes and preserve deterministic shortcuts and strict next-law stops |   30     30  0.1s
+TEST_SECONDS=1.1039295 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 107, 0, 0, 0, "0.5s")

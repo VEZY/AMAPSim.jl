@@ -1,0 +1,20 @@
+{
+  "binary_sha256": "69fe922246bd657fdfdae56359a1214ff349c1464acd722460ed2647df72283c",
+  "completed_profile": false,
+  "mutation": "ONLY first preformation tape d0 to1 at row74, all n/p/U/context unchanged",
+  "prefix_validated": false,
+  "process_exitcode": 86,
+  "process_status_sha256": "aaa7109c76e20ab1ae655123bd39c635e094f9062ca57140143d7bebeded9468",
+  "producer_exitcode": 1,
+  "raw_sha256": "f9776498314a9b9bb701a6c19305b526a1a1c8124609549d5bb3ee8ad95cefbc",
+  "rejected_before_uniform": 74,
+  "source_error": {
+    "reason": "rauh_context_or_binomial_parameter_mismatch",
+    "record_kind": "endpoint_replay_error",
+    "schema_version": 1
+  },
+  "status": "expected_native_rejection_verified",
+  "tape_sha256": "9f43d534a43779c111ba48bae7f95929759ac93765fa181e5e07a088d3dffb76",
+  "termsignal": 0,
+  "uniforms_consumed": 73
+}

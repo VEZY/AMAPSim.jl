@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-stage2-law-replay-2026-10-21",
+  "external_retention_receipt_sha256": "77d994d98018cc3fd08d8c4d8f163f7c38cca5e840efa4bb6f8ff7753dc67e57",
+  "external_publication_receipt_sha256": "7dff2b4d34c49a3817680df74e2d9826d0ebc47c8b0a34f1cbb3b4f6037e60d3",
+  "binary_sha256": "69fe922246bd657fdfdae56359a1214ff349c1464acd722460ed2647df72283c",
+  "build_manifest_sha256": "270710ada3b9b9bc4d16aecaa92e26bb6ef1bad7c2b9e89b4e87ceb47092f253",
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "original_source_unchanged": true,
+  "private_source_and_binary_not_published": true,
+  "build_file_count": 803,
+  "build_total_bytes": 25945626,
+  "strict_shift_guard_receipt_sha256": "604ac82c64906e73b4be86cc88b53dd418dcd31f2b46e73223b1380c6580068a"
+}

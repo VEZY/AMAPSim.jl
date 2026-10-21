@@ -1,0 +1,119 @@
+"event_capacity" = 512
+"event_count" = 219
+"expected_data_origin" = "native_cpp_rauh_lp23_zero_profile_source"
+"kind" = "rauh_lp23_zero_reference"
+"profile" = "rauh"
+"requested_stage" = 2
+"schema_version" = 1
+"seed" = 1
+"status" = "independent_cpp_completed_zero_draw_observation_no_julia_acceptance_implied"
+"uniform_capacity" = 512
+"uniform_count" = 414
+"zero_count" = 308
+
+["artifacts"]
+
+["artifacts"."capture-manifest.json"]
+"path" = "capture-manifest.json"
+"sha256" = "49422ad86050b6e6037e4a251c8d3ee06bc6dab8a7003083ae2de757c1e8c5f2"
+
+["artifacts"."process-status.json"]
+"path" = "process-status.json"
+"sha256" = "7116924a70c59a7c38e2ee90cd69f8a91dad52d841be3a78a5a9eaf7b93c7292"
+
+["artifacts"."record-capture-manifest.json"]
+"path" = "record-capture-manifest.json"
+"sha256" = "a409d4301a6a054bdf5eb60ee641811df3f0bf6e3a71d1c74be621d3c76ae5f3"
+
+["artifacts"."record-process-status.json"]
+"path" = "record-process-status.json"
+"sha256" = "c3700b798fd73375c2a4bc9dd364e7e91d2d60b336ac74036b2e04cb55599477"
+
+["artifacts"."supplement.jsonl"]
+"path" = "supplement.jsonl"
+"sha256" = "a9e1350c0bd73ea9d53623ab7363ec8dec22d72796501e9aac2f0687c3b619ac"
+
+["artifacts"."zero-draws.toml"]
+"path" = "zero-draws.toml"
+"sha256" = "a962e3fbe661898dc35a9dc6446c3b0c681493fa2022bf531bf8d076d1785e61"
+
+["dependencies"]
+
+["dependencies"."base_raw"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/raw.jsonl"
+"sha256" = "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+
+["dependencies"."base_zeros"]
+"path" = "test/fixtures/rauh_stage2_state_replay/zero-draws.toml"
+"sha256" = "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34"
+
+["dependencies"."input"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa"
+"sha256" = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+
+["dependencies"."tape"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt"
+"sha256" = "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+
+["dependencies"."values"]
+"path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/values.txt"
+"sha256" = "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7"
+
+["provenance"]
+"binary_sha256" = "740db5d31c416967726a28b6f50dbb92be22cc2785362cb87a5f806f47f235a7"
+"build_manifest_sha256" = "cfd2e74e1945376f195d13b688c9ef641e555a8d623b8fce5bd1493b7663d9b9"
+"image_sha256" = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+"instrumented_source_tree_sha256" = "d15d0d852e89501a85dc343df62d0383c1b82e9a28c55873ef219026456d1dc5"
+"platform" = "linux/arm64"
+"source_tree_sha256" = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+
+["reconstruction"]
+"contract" = "ordered insertions supplement.jsonl before_base_line_one_based in immutable base_raw; raw_line contains exact native bytes"
+"full_raw_sha256" = "0035f904d029fca00f9580121698ee60a92d12a3ddf3dff3d5e1846d53adf7ff"
+"previous180_zero_payloads_exact" = true
+"previous_stream_exact" = true
+"supplement_sha256" = "a9e1350c0bd73ea9d53623ab7363ec8dec22d72796501e9aac2f0687c3b619ac"
+
+["summary"]
+"binomial_zero_count" = 80
+"categorical_zero_count" = 228
+"zero_count" = 308
+
+["summary"."categorical_by_lateral_production"]
+"1" = 100
+"2" = 53
+"3" = 75
+
+["tools"]
+
+["tools"."categorical_validator"]
+"path" = "reference/legacy/cpp/categorical_replay_validation.py"
+"sha256" = "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8"
+
+["tools"."extractor"]
+"path" = "reference/legacy/cpp/extract_rauh_lp23_zero_replay.py"
+"sha256" = "fef636ef77c04eb895661f449ae7b0a3bf5242597b566d842faddfc7fd83aee1"
+
+["tools"."header"]
+"path" = "reference/legacy/cpp/rauh_lp23_zero_replay.hpp"
+"sha256" = "f8cb2ae6f0e31457c74bad978a84f918b24e16091a80a3b6bab08fc5a954bd70"
+
+["tools"."parent_header"]
+"path" = "reference/legacy/cpp/rauh_stage2_extended_replay.hpp"
+"sha256" = "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841"
+
+["tools"."parent_producer"]
+"path" = "reference/legacy/cpp/capture_rauh_stage2_extended_profile_replay.py"
+"sha256" = "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5"
+
+["tools"."parent_validator"]
+"path" = "reference/legacy/cpp/rauh_stage2_extended_replay_validation.py"
+"sha256" = "21e7b35826065998a8284fe79a823ecb566e41757cf89c96478c54adce871aff"
+
+["tools"."producer"]
+"path" = "reference/legacy/cpp/capture_rauh_lp23_zero_replay.py"
+"sha256" = "b0925b9bf166b4d419544c6d930a001267286ac9766cf5409857125c24179c23"
+
+["tools"."parent_serializer"]
+"path" = "reference/legacy/cpp/extract_rauh_stage2_extended_profile_replay.py"
+"sha256" = "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835"

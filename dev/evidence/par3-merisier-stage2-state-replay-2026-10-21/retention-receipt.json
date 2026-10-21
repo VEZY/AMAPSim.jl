@@ -1,0 +1,29 @@
+{
+  "binary_sha256": "df0a4e89e33482d1bede3f29170454a072595db193570c0f2f18bbf746a6dda8",
+  "build_inventory_sha256": "c583280ead949c609cda545201f89bc86bebc69d747296090fc40b958fdcb21d",
+  "build_manifest_sha256": "481d664a2e4f414ddb7ce2f453e70f5511d121dbfb764f22dfa7c1a7be955043",
+  "build_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/merisier-stage2-state-replay-2026-10-21/build-final",
+  "exclusions": [
+    "No geometry or material observations",
+    "Only Cycle135 preformation and delayed1262 zero-draw sites are qualified; other zero-draw mechanisms unclaimed"
+  ],
+  "fixture_index_sha256": "34c216590dc4ee2ae9e351ca6c65126e6fcbad71fba2e78e91a0ace2a27aa860",
+  "historical_preservation": {
+    "all_byte_identical": true,
+    "base_commit": "ee6e1a3812714bf4171d518f07f8959087bf242c",
+    "scope": [
+      "reference/legacy/cpp",
+      "test/fixtures"
+    ],
+    "tracked_files": 465
+  },
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "method": "SHA256 full retained build and git-show byte comparisons; no simulator or Julia execution",
+  "native_raw_sha256": "edc88e3ecbed2dbdaf458552346355a52469eeb9d532db13bef5593d3f8386d8",
+  "record_replay_identical": true,
+  "retained_build_file_count": 804,
+  "schema_version": 1,
+  "source_root": "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src",
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "status": "retained_native_state_capture_verified"
+}

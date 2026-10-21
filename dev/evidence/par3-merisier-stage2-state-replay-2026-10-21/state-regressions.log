@@ -1,0 +1,26 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                          | Pass  Total   Time
+AMAPSim                                                                                                |  311    311  40.6s
+  test-rauh-lp23-zero-replay.jl                                                                        |  121    121  16.6s
+    Independent native LP2 LP3 zero-draw supplement authenticates its ordered partitions               |   12     12   0.6s
+    Genuine Rauh LP2 LP3 native checkpoints use unmodified groups and actual bearer nodes              |   36     36   7.5s
+    LP2 LP3 zero-draw comparison is a strict opt-in carried by candidate copies                        |   17     17   1.9s
+    Authored LP2 LP3 ownership checkpoints observe original endpoint results without a draw            |   28     28   1.6s
+    LP2 LP3 context ambiguity and stochastic requests stop before any uniform                          |   28     28   5.0s
+  test-rauh-stage2-final-state.jl                                                                      |   77     77   1.9s
+    Finalizer callback uses a real tiny model and preserves portable failure receipts                  |   28     28   1.1s
+    Final attachment follows the physical internode rank across a failed-test gap                      |    4      4   0.0s
+    Final MTG projection uses real container ranks and emission time without guessing primary birth    |   15     15   0.0s
+    Final MTG retains empty lateral axes with original construction identities and bearer links        |   11     11   0.0s
+    Final MTG comparison reports the first differing field and refuses incomplete native records       |    3      3   0.0s
+    Final MTG keeps empty zones and failed developmental positions without fabricating phytomers       |    8      8   0.0s
+    Final physical reference is authenticated separately from Julia observations                       |    8      8   0.7s
+  test-rauh-stage2-state-replay.jl                                                                     |  113    113  22.1s
+    Actual second-GU preparation observes the current GU at the native preformation phase              |   20     20   4.1s
+    Other actual lateral zero-draw shortcuts remain explicitly uncompared and cannot open a random law |   24     24   6.4s
+    Ordered Rauh zero-draw evidence is tied to the independent raw and source partitions               |   12     12   0.2s
+    Actual Rauh delayed kernel observes its neoformed zero-draw state and rejects changed context      |   28     28   7.8s
+    Actual Rauh first preparation observes five deterministic internodes without another uniform       |   16     16   2.7s
+    Zero-draw copies and missing-call boundaries stop before a further uniform                         |   13     13   0.9s
+TEST_SECONDS=43.057315792 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 311, 0, 0, 0, "40.6s")

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_and_merisier_stage2_bounded_technical_acceptance",
+  "captured_at": "2026-10-21T13:50:19.741052+00:00",
+  "base_commit": "ee6e1a3812714bf4171d518f07f8959087bf242c",
+  "native_reference_commit": "3a0674aa1cbdad63c30edcf9906e52b4e747bf95",
+  "observer_implementation_commit": "a76c5ae6e2c8b5c896687411d23cb16d48c4d7f1",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "accepted_runs": {
+    "state-regressions": {
+      "driver": "run-state-regressions.jl",
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 90,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false,
+      "runtime_input_count": 8,
+      "runtime_inputs_unchanged": true,
+      "log_sha256": "c2bae1bdfcbfaf593e42d6f5684e43dc2c9a1291956d7171a0a205df9a678397",
+      "assertions_passed": 311,
+      "seconds_excluding_startup": 43.057315792
+    },
+    "new-tests": {
+      "driver": "run-new-tests.jl",
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 90,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false,
+      "runtime_input_count": 612,
+      "runtime_inputs_unchanged": true,
+      "log_sha256": "5872fb2016c1ae6fa2153786090a947217dfb4ceec6575784ef9b1cbebbe3742",
+      "assertions_passed": 108,
+      "seconds_excluding_startup": 16.119300917
+    },
+    "merisier-full": {
+      "driver": "replay-merisier.jl",
+      "compile_mode": "yes",
+      "optimization_level": 0,
+      "deadline_seconds": 240,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false,
+      "runtime_input_count": 612,
+      "runtime_inputs_unchanged": true,
+      "log_sha256": "f1acbd3bd843fae653727ce19133d0a3d9d3298c7244287c8289c8160fa3b248",
+      "inline": "no",
+      "seconds_excluding_setup": 30.825485625,
+      "julia_compile_seconds": 24.403184921
+    },
+    "rauh-full": {
+      "driver": "replay-rauh.jl",
+      "compile_mode": "yes",
+      "optimization_level": 0,
+      "deadline_seconds": 240,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false,
+      "runtime_input_count": 612,
+      "runtime_inputs_unchanged": true,
+      "log_sha256": "162f63929ba9633d79f11051d490b1d4dae7f12ff2d45bd5562eab2213b5ccc7",
+      "inline": "no",
+      "seconds_excluding_setup": 42.049965667,
+      "julia_compile_seconds": 23.871641382
+    },
+    "profile-regressions": {
+      "driver": "run-profile-regressions.jl",
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 150,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false,
+      "runtime_input_count": 612,
+      "runtime_inputs_unchanged": true,
+      "log_sha256": "f82503024f9adf8c70b36410e907cc8d2ffd9f71a2d83f7591d01a25d0ff7b49",
+      "assertions_passed": 6746,
+      "seconds_excluding_startup": 67.752183791
+    },
+    "mechanism-tests": {
+      "driver": "run-mechanism-tests.jl",
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 150,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false,
+      "runtime_input_count": 612,
+      "runtime_inputs_unchanged": true,
+      "log_sha256": "b24288fb91a0e79b06cba8044fc71aa6c05b9a79605c999e4fc1772fac8fbb53",
+      "assertions_passed": 1575,
+      "seconds_excluding_startup": 18.726110542
+    }
+  },
+  "unique_successful_julia_assertions": 8740,
+  "full_package_suite_run": false,
+  "native_offline_unique_tests": 164,
+  "new_native_offline_tests": 14,
+  "new_julia_assertions": 108,
+  "results": {
+    "merisier": {
+      "result": {
+        "status": "bounded_stage_matched",
+        "stop_kind": "requested_stage_reached",
+        "completed": false,
+        "requested_stage_completed": true,
+        "matched_event_prefix": 123,
+        "processed_event_count": 123,
+        "consumed_uniform_count": 229,
+        "matched_call_prefix": 229,
+        "matched_zero_draw_prefix": 108,
+        "matched_zero_draw_binomial_prefix": 53,
+        "matched_zero_draw_categorical_prefix": 55,
+        "uncompared_zero_draw_count": 0,
+        "final_state_status": "compared"
+      },
+      "physical_counts": {
+        "axes": 55,
+        "cycles": 44,
+        "growth_units": 44,
+        "internodes": 105,
+        "tests": 105,
+        "zones": 48
+      },
+      "report_sha256": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855"
+    },
+    "rauh": {
+      "result": {
+        "status": "bounded_stage_matched",
+        "stop_kind": "requested_stage_reached",
+        "completed": false,
+        "requested_stage_completed": true,
+        "matched_event_prefix": 219,
+        "processed_event_count": 219,
+        "consumed_uniform_count": 414,
+        "matched_call_prefix": 414,
+        "matched_zero_draw_prefix": 308,
+        "matched_zero_draw_binomial_prefix": 80,
+        "matched_zero_draw_categorical_prefix": 228,
+        "uncompared_zero_draw_count": 0,
+        "final_state_status": "compared"
+      },
+      "physical_counts": {
+        "axes": 150,
+        "cycles": 73,
+        "growth_units": 73,
+        "internodes": 195,
+        "tests": 195,
+        "zones": 87
+      },
+      "report_sha256": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877"
+    }
+  },
+  "reasonable_gate": {
+    "status": "satisfied",
+    "basis": [
+      "Both authentic stage-two closures on the same final shared observer",
+      "All declared zero-draw observations matched in source order",
+      "All declared shared final physical fields matched",
+      "Fast authentic mechanism and adversarial stop-before-draw tests passed",
+      "Historical active-mode regressions passed",
+      "Independent native record/replay, reconstruction, retained-data audits and byte preservation passed"
+    ],
+    "global_parity_claim": false,
+    "further_ensemble_campaign_required_for_this_gate": false,
+    "next_work": [
+      "PERF-1 baseline measurements",
+      "UI-1 interface requirements"
+    ],
+    "deferred": [
+      "PAR-4 visual and geometry validation on examples",
+      "Global stochastic distributions and arbitrary horizons",
+      "Unavailable C++ physical flags and primary-axis birth date",
+      "Untargeted deterministic mechanisms and additional parameter files"
+    ]
+  },
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/merisier-stage2-state-replay-2026-10-21"
+}

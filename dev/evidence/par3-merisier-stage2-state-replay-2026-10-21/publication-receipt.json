@@ -1,0 +1,187 @@
+{
+  "binary_sha256": "df0a4e89e33482d1bede3f29170454a072595db193570c0f2f18bbf746a6dda8",
+  "build_manifest_sha256": "481d664a2e4f414ddb7ce2f453e70f5511d121dbfb764f22dfa7c1a7be955043",
+  "event_count": 123,
+  "final_expected_sha256": "3cbb29e7bf1b0cbe643f49f5aa959400eda9d649994b560718708be5fdd4523a",
+  "fixture_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/merisier_stage2_state_replay",
+  "index_sha256": "34c216590dc4ee2ae9e351ca6c65126e6fcbad71fba2e78e91a0ace2a27aa860",
+  "raw_sha256": "edc88e3ecbed2dbdaf458552346355a52469eeb9d532db13bef5593d3f8386d8",
+  "record_raw_equals_replay": true,
+  "schema_version": 1,
+  "status": "published_native_reference_pending_independent_index_review",
+  "summary": {
+    "final_physical": {
+      "axis_count": 55,
+      "cycle_count": 44,
+      "growth_unit_count": 44,
+      "internode_count": 105,
+      "test_count": 105,
+      "zone_count": 48
+    },
+    "zero_draws": {
+      "binomial_zero_count": 53,
+      "categorical_by_lateral_production": {
+        "1": 55
+      },
+      "categorical_zero_count": 55,
+      "zero_count": 108
+    }
+  },
+  "supplement_sha256": "b8bca6fe6910dcd77200f00f2c7b4cbb0043450b99d867b00f7854c20bac455b",
+  "tool_hashes": {
+    "axillary_replay.hpp": {
+      "path": "reference/legacy/cpp/axillary_replay.hpp",
+      "sha256": "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c"
+    },
+    "capture_axillary_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_axillary_profile_replay.py",
+      "sha256": "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10"
+    },
+    "capture_categorical_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_categorical_profile_replay.py",
+      "sha256": "955a3cc28529541166ec9b4e5607a496d1883b74ba913c6e80c19a0d6e82a33f"
+    },
+    "capture_interpolated_axillary_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_interpolated_axillary_profile_replay.py",
+      "sha256": "d47091e325ccbfcbddc31bb9e5bd4c13b3e4302e84df426a462ba9b5ee91ff74"
+    },
+    "capture_lateral_birth_replay.py": {
+      "path": "reference/legacy/cpp/capture_lateral_birth_replay.py",
+      "sha256": "0b4cc00fd1fa1b9659cd109b6988ea35c4bff5eb9f999db24b9f31de4f631707"
+    },
+    "capture_mechanisms.py": {
+      "path": "reference/legacy/cpp/capture_mechanisms.py",
+      "sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+    },
+    "capture_merisier_stage2_state_replay.py": {
+      "path": "reference/legacy/cpp/capture_merisier_stage2_state_replay.py",
+      "sha256": "65c1f22478a5f4cc8e6e902f6f0cd2585fe41d7495321b5f31a741228513d8fb"
+    },
+    "capture_negative_endpoint_replay.py": {
+      "path": "reference/legacy/cpp/capture_negative_endpoint_replay.py",
+      "sha256": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3"
+    },
+    "capture_rauh_final_mtg_replay.py": {
+      "path": "reference/legacy/cpp/capture_rauh_final_mtg_replay.py",
+      "sha256": "082342965c9073be3619e555949d729132d4aa50cca9a0827b2d4dfd87a33d91"
+    },
+    "capture_rauh_stage2_extended_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_rauh_stage2_extended_profile_replay.py",
+      "sha256": "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5"
+    },
+    "capture_rauh_stage2_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_rauh_stage2_profile_replay.py",
+      "sha256": "451ea2d9587ecdac254b330ca5e51d35af16e8b862e6353c3d6c6da3845b679b"
+    },
+    "capture_replay.py": {
+      "path": "reference/legacy/cpp/capture_replay.py",
+      "sha256": "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8"
+    },
+    "capture_stage2_lifetime_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_stage2_lifetime_profile_replay.py",
+      "sha256": "8c75bbcde138c78996e25bc2ee8e207edf99d1c6665f21da747c7b0c10b489cc"
+    },
+    "capture_stage2_profile_replay.py": {
+      "path": "reference/legacy/cpp/capture_stage2_profile_replay.py",
+      "sha256": "b97fcf425d65c3e3b704f03ea04ea873cb3d5315c78f2a2557ea6dfef68982d6"
+    },
+    "categorical_replay.hpp": {
+      "path": "reference/legacy/cpp/categorical_replay.hpp",
+      "sha256": "a8c899b3eb479f10303a0171f69342d8f2b002e648129d04c8f0c36508e1724f"
+    },
+    "categorical_replay_validation.py": {
+      "path": "reference/legacy/cpp/categorical_replay_validation.py",
+      "sha256": "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8"
+    },
+    "categorical_support.hpp": {
+      "path": "reference/legacy/cpp/categorical_support.hpp",
+      "sha256": "30af190fb4fabb7e8bcf726a4971a400f7d6b311cf90c89f24d52b4cba0d7378"
+    },
+    "extract_axillary_profile_replay.py": {
+      "path": "reference/legacy/cpp/extract_axillary_profile_replay.py",
+      "sha256": "950cb9a78965143dfbc6cc07cc0cfefee52d3bc428a6ebb9e22eb05108182914"
+    },
+    "extract_categorical_profile_replay.py": {
+      "path": "reference/legacy/cpp/extract_categorical_profile_replay.py",
+      "sha256": "1f7b019f73faba401fc603d7a96b0b9533cbf6dbc34d6321adbb186aed14fec9"
+    },
+    "extract_interpolated_axillary_profile_replay.py": {
+      "path": "reference/legacy/cpp/extract_interpolated_axillary_profile_replay.py",
+      "sha256": "5fff460ebbf2dd9feab97e07e2accdcd9986d7f9d10889b04e3a3cac0545193c"
+    },
+    "extract_mechanisms.py": {
+      "path": "reference/legacy/cpp/extract_mechanisms.py",
+      "sha256": "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+    },
+    "extract_merisier_stage2_state_replay.py": {
+      "path": "reference/legacy/cpp/extract_merisier_stage2_state_replay.py",
+      "sha256": "04b5e9f4d415e5c6c2416eb9761b972f36cdd273b73e5b6e96f96a0e6f122aba"
+    },
+    "extract_rauh_final_mtg_replay.py": {
+      "path": "reference/legacy/cpp/extract_rauh_final_mtg_replay.py",
+      "sha256": "e2d82c391afb5ff7908f9e1b874959537c523d010033e46b3ea2e857160345a1"
+    },
+    "extract_rauh_stage2_extended_profile_replay.py": {
+      "path": "reference/legacy/cpp/extract_rauh_stage2_extended_profile_replay.py",
+      "sha256": "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835"
+    },
+    "extract_rauh_stage2_profile_replay.py": {
+      "path": "reference/legacy/cpp/extract_rauh_stage2_profile_replay.py",
+      "sha256": "48c07cd9eabbfb55d536a2510ad932805d4ea909c0d6dc285cf9baea762690f6"
+    },
+    "extract_stage2_pruning_profile_replay.py": {
+      "path": "reference/legacy/cpp/extract_stage2_pruning_profile_replay.py",
+      "sha256": "9fe80b957570bd74c55978f9f03b00c8ce4ca7c7778b499630aab7c2d2934668"
+    },
+    "interpolated_axillary_replay.hpp": {
+      "path": "reference/legacy/cpp/interpolated_axillary_replay.hpp",
+      "sha256": "94bd783f3f3ef6a00b30036c5a431bff9b10f0d253ba10335aeeadf2cb5f5615"
+    },
+    "merisier_stage2_state_replay.hpp": {
+      "path": "reference/legacy/cpp/merisier_stage2_state_replay.hpp",
+      "sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851"
+    },
+    "merisier_stage2_zero_support.hpp": {
+      "path": "reference/legacy/cpp/merisier_stage2_zero_support.hpp",
+      "sha256": "fd3134b82b5452a688382d9f90bd94aa5c535e1709b7965f00de380c3e8e629d"
+    },
+    "oracle_trace.hpp": {
+      "path": "reference/legacy/cpp/oracle_trace.hpp",
+      "sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55"
+    },
+    "rauh_final_mtg_snapshot.hpp": {
+      "path": "reference/legacy/cpp/rauh_final_mtg_snapshot.hpp",
+      "sha256": "effaee522baf876847089a551e5ec64ee1041094e11ab343765b33e39f9905d3"
+    },
+    "rauh_stage2_extended_replay.hpp": {
+      "path": "reference/legacy/cpp/rauh_stage2_extended_replay.hpp",
+      "sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841"
+    },
+    "rauh_stage2_extended_replay_validation.py": {
+      "path": "reference/legacy/cpp/rauh_stage2_extended_replay_validation.py",
+      "sha256": "21e7b35826065998a8284fe79a823ecb566e41757cf89c96478c54adce871aff"
+    },
+    "rauh_stage2_replay.hpp": {
+      "path": "reference/legacy/cpp/rauh_stage2_replay.hpp",
+      "sha256": "1e1a3dca9b5c14de3d7bb9368e51d08f388555291b7869c95c51139481bf076e"
+    },
+    "rauh_stage2_replay_validation.py": {
+      "path": "reference/legacy/cpp/rauh_stage2_replay_validation.py",
+      "sha256": "a7de2a228e8b451681e26c1ceb25976bc4ec504eb9df2a3ff12b8f32624e5eed"
+    },
+    "rauh_stage2_support.hpp": {
+      "path": "reference/legacy/cpp/rauh_stage2_support.hpp",
+      "sha256": "b471d05432fe74bb8282249bcb7c86d2c5af004bf0ef204c07b68379804ead40"
+    },
+    "stage2_lifetime_replay.hpp": {
+      "path": "reference/legacy/cpp/stage2_lifetime_replay.hpp",
+      "sha256": "af754cc96c14646d650190ae7030e47fe9ea407957eb44df16cedbd09287bef8"
+    },
+    "stage2_replay.hpp": {
+      "path": "reference/legacy/cpp/stage2_replay.hpp",
+      "sha256": "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8"
+    }
+  },
+  "uniform_count": 229,
+  "zero_draws_sha256": "68eb65cbd0a56ab9800cb849d5f9fcf57ae1caeaffae84af6de1ec329de538a1"
+}

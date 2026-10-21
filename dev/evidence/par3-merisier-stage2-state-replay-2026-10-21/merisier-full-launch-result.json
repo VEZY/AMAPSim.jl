@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 44714, running = true, timeout_seconds = 240)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "c4a84f3a"
+  }
+}

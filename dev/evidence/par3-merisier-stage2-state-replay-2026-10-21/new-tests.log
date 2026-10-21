@@ -1,0 +1,10 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                      | Pass  Total   Time
+AMAPSim                                                                                            |  108    108  15.3s
+  test-merisier-stage2-state-replay.jl                                                             |  108    108  15.3s
+    Independent Merisier zero-draw evidence and initial Cycle135 checkpoint retain native scope    |   30     30   5.7s
+    Genuine Merisier signed legacy CDF shortcut observes actual bearer and preserves zero U        |   26     26   9.3s
+    Categorical lane observes original analytic Cycle135 zero-draw shortcuts without enabling Rauh |   39     39   0.3s
+    Merisier zero-only cycle context is transactional and cannot consume a new stochastic law      |   13     13   0.0s
+TEST_SECONDS=16.119300917 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 108, 0, 0, 0, "15.3s")

@@ -151,7 +151,7 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   inchangé. La documentation et les 96 tests Python passent également.
   Les limites géométriques et du mode primaire 6 restent dans PAR-4.
   Voir le [rapport et les reçus](dev/evidence/par2-2026-10-19/README.md).
-- [ ] **PAR-3 — valider la topologie par comparaisons déterministes (P0 ; après PAR-2).**
+- [x] **PAR-3 — établir une validation déterministe raisonnable de la topologie (P0 ; après PAR-2).**
   Réévaluer Rauh et le résidu latéral Merisier avec des observables concordants.
   Le premier jalon a corrigé la confusion entre tests et Internodes réalisés,
   la visibilité des conteneurs vides et le rang réalisé du porteur ; les états
@@ -517,8 +517,33 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Les essais ayant dépassé leurs bornes sont archivés sans être comptés comme
   validations. Les [preuves LP2/LP3](dev/evidence/par3-rauh-lp23-zero-replay-2026-10-21/README.md)
   précisent les champs, limites, contrôles et modes d'exécution.
-  **Prochaine étape :** comparer les états encore omis et le MTG final de
-  Merisier, puis étendre l'horizon sur des cas déterministes bornés.
+  **Seuil technique raisonnable atteint :** Merisier termine désormais le
+  stade 2 avec **123 événements, 229 tirages, 108 décisions sans tirage ciblées
+  et 401 enregistrements physiques finaux** concordants. Une nouvelle capture
+  C++ indépendante conserve les 53 préformations déterministes, les 55
+  transitions LP1 et la clôture physique ; les références historiques restent
+  identiques. Les transitions signées natives `[1,1,-1]` sont conservées dans
+  leur ordre cumulatif, sans normalisation. Le même observateur final est
+  revérifié sur Rauh : **219 événements, 414 tirages, 308 décisions sans tirage
+  ciblées et 773 enregistrements physiques** concordent encore. Aucun écart
+  ni raccourci non comparé ne reste dans ces sites déclarés.
+  **Validation Kaimon : 8 740 assertions uniques** passent en quatre groupes
+  bornés, dont 108 nouvelles ; les **164 contrôles d'outillage natif** passent
+  également. Les deux diagnostics complets restent hors tests rapides par
+  défaut et prennent respectivement **30,8 s pour Merisier** et **42,0 s pour
+  Rauh**, compilation comprise et chargement initial exclu. Les audits
+  indépendants des appels, observations sans tirage et états finaux retenus
+  concordent sans delta temporel. Aucun changement de code de production ni
+  de dépendances et aucune nouvelle suite complète ne sont revendiqués.
+  Ce seuil clôt le jalon technique PAR-3 ; il ne démontre pas une parité
+  globale de distributions ni tous les états/horizons. Les flags natifs
+  indisponibles, les mécanismes hors sites ciblés et la géométrie restent
+  exclus. La validation visuelle sur les exemples reste prévue pour plus
+  tard dans PAR-4. Les [preuves de clôture et limites](dev/evidence/par3-merisier-stage2-state-replay-2026-10-21/README.md)
+  explicitent ce périmètre et les reçus.
+  **Prochaine étape :** établir les mesures PERF-1 et les besoins UI-1 ; aucun
+  nouvel ensemble ni allongement systématique des horizons n'est requis pour
+  passer à cette suite.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

@@ -6,6 +6,7 @@ using TOML
 const SCHEMA_VERSION = 1
 const FIXTURE_ROOT = normpath(joinpath(@__DIR__, "fixtures"))
 const INDEX_PATH = joinpath(FIXTURE_ROOT, "index.toml")
+const COHORT_ROOT_FILES = ("README.md", "index.toml")
 
 file_sha256(path::AbstractString) = open(path, "r") do io
     bytes2hex(sha256(io))
@@ -37,14 +38,17 @@ function require_sha256(value, context::AbstractString)
 end
 
 function fixture_files(root::AbstractString=FIXTURE_ROOT)
+    # This schema owns the root metadata and the complete historical reference/
+    # subtree. Independently owned sibling corpora must not silently expand
+    # this historical ledger's scope.
     files = String[]
-    for (directory, directories, names) in walkdir(root)
-        # The original schema owns the historical synthetic cohort. The
-        # independently captured cohort has its own strict inventory and
-        # provenance checks in cpp_fixture_integrity.jl.
-        if normpath(directory) == normpath(root)
-            filter!(name -> name != "cpp_mechanisms", directories)
-        end
+    for name in readdir(root)
+        path = joinpath(root, name)
+        isfile(path) && push!(files, path)
+    end
+    reference_root = joinpath(root, "reference")
+    isdir(reference_root) || error("historical fixture reference directory is missing")
+    for (directory, _, names) in walkdir(reference_root)
         for name in names
             path = joinpath(directory, name)
             isfile(path) && push!(files, path)
@@ -161,12 +165,10 @@ function validate_ledger(root::AbstractString=FIXTURE_ROOT)
 
     length(unique(case_names)) == length(case_names) ||
         error("fixture index contains duplicate case names")
-    actual_reference_paths = Set(
-        record["path"] for
-        record in file_records(root) if startswith(record["path"], "reference/")
-    )
-    actual_reference_paths == registered_reference_paths || error(
-        "fixture reference files differ from the files registered by index and manifests",
+    actual_paths = Set(record["path"] for record in file_records(root))
+    registered_paths = union(Set(COHORT_ROOT_FILES), registered_reference_paths)
+    actual_paths == registered_paths || error(
+        "historical fixture files differ from root metadata and the files registered by index and manifests",
     )
 
     return (

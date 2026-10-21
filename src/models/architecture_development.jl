@@ -5705,6 +5705,16 @@ function _initial_model_status(
         end
     end
 
+    if rng_factory !== nothing && symbol(node) == AMAPSIM_MTG_SYMBOLS.plant
+        # Custom streams share one retained slot type. Keep their actual RNG
+        # objects and copy/rand methods while avoiding a new PSE context type
+        # for every diagnostic stream type.
+        references = (;
+            (key => (key === :rng ? Ref{Union{Nothing,AbstractRNG}}(value) : Ref(value))
+             for (key, value) in pairs(data))...
+        )
+        return PlantSimEngine.Status(references)
+    end
     return PlantSimEngine.Status((; data...))
 end
 

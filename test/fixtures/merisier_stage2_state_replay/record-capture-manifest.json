@@ -1,0 +1,249 @@
+{
+  "axillary_extension": {
+    "base_producer_sha256": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3",
+    "categorical_extension": {
+      "header": {
+        "column_count": 20,
+        "derived_header_sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851",
+        "event_capacity": 512,
+        "parent_header_sha256": "a8c899b3eb479f10303a0171f69342d8f2b002e648129d04c8f0c36508e1724f",
+        "support_sha256": "fd3134b82b5452a688382d9f90bd94aa5c535e1709b7965f00de380c3e8e629d",
+        "uniform_capacity": 256,
+        "zero_scope_new": "if(!oracle_categorical_load(probabilities,cdf,count)||(s.lp<1||s.lp>2))return;",
+        "zero_scope_old": "if(!oracle_categorical_load(probabilities,cdf,count)||s.lp!=1)return;"
+      },
+      "parent": {
+        "derived_parent_sha256": "91ca778fb5f22190082baf59a5afa9ea3dc59329d4fb65b2925b48b758007019",
+        "match_count": 2,
+        "new": "HERE/'merisier_stage2_state_replay.hpp'",
+        "old": "HERE/'interpolated_axillary_replay.hpp'",
+        "parent_extractor_sha256": "5fff460ebbf2dd9feab97e07e2accdcd9986d7f9d10889b04e3a3cac0545193c",
+        "parent_producer_sha256": "d47091e325ccbfcbddc31bb9e5bd4c13b3e4302e84df426a462ba9b5ee91ff74"
+      },
+      "validation_sha256": "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8"
+    },
+    "column_count": 20,
+    "event_capacity": 512,
+    "header_sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851",
+    "lifetime_observer": {
+      "base_header_sha256": "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8",
+      "base_wrapper_sha256": "b97fcf425d65c3e3b704f03ea04ea873cb3d5315c78f2a2557ea6dfef68982d6",
+      "derived_header_sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851",
+      "edits": [
+        {
+          "match_count": 1,
+          "new": "if(role==4&&!s.constructing.insert(axis).second)oracle_endpoint_fail(\"duplicate_constructor_context\");",
+          "old": "if(role==4)s.constructing.insert(axis);"
+        },
+        {
+          "match_count": 1,
+          "new": "s.actor=(role==4?oracle_new_axis_id(axis):oracle_axis_id(axis));s.birth=birth;s.current=current;s.query=query;s.role=role;",
+          "old": "s.actor=oracle_axis_id(axis);s.birth=birth;s.current=current;s.query=query;s.role=role;"
+        }
+      ],
+      "identity_contract": "role4 actual constructor gets fresh monotone observer ID; role5 and branch_created reuse it",
+      "interpolated_axillary_observer": {
+        "header_derivation": {
+          "column_count": 20,
+          "derived_header_sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851",
+          "event_capacity": 512,
+          "parent_header_sha256": "a8c899b3eb479f10303a0171f69342d8f2b002e648129d04c8f0c36508e1724f",
+          "support_sha256": "fd3134b82b5452a688382d9f90bd94aa5c535e1709b7965f00de380c3e8e629d",
+          "uniform_capacity": 256,
+          "zero_scope_new": "if(!oracle_categorical_load(probabilities,cdf,count)||(s.lp<1||s.lp>2))return;",
+          "zero_scope_old": "if(!oracle_categorical_load(probabilities,cdf,count)||s.lp!=1)return;"
+        },
+        "parent_derivation": {
+          "derived_parent_sha256": "07060a8b7606e1ffee3fbbe5e0d57179e2735483ad80ae2f75005c1ae35d77f6",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "HERE/'merisier_stage2_state_replay.hpp'",
+              "old": "HERE/'stage2_lifetime_replay.hpp'"
+            }
+          ],
+          "parent_extractor_sha256": "9fe80b957570bd74c55978f9f03b00c8ce4ca7c7778b499630aab7c2d2934668",
+          "parent_producer_sha256": "8c75bbcde138c78996e25bc2ee8e207edf99d1c6665f21da747c7b0c10b489cc"
+        },
+        "scope": "RETARDE1 mechanism2 LP1; finite native Float32 0<p<1 with exact per-call p; endpoint residences unchanged"
+      }
+    },
+    "merisier_state_observer": {
+      "header": {
+        "column_count": 20,
+        "derived_header_sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851",
+        "event_capacity": 512,
+        "parent_header_sha256": "a8c899b3eb479f10303a0171f69342d8f2b002e648129d04c8f0c36508e1724f",
+        "support_sha256": "fd3134b82b5452a688382d9f90bd94aa5c535e1709b7965f00de380c3e8e629d",
+        "uniform_capacity": 256,
+        "zero_scope_new": "if(!oracle_categorical_load(probabilities,cdf,count)||(s.lp<1||s.lp>2))return;",
+        "zero_scope_old": "if(!oracle_categorical_load(probabilities,cdf,count)||s.lp!=1)return;"
+      },
+      "parent_extractor_sha256": "1f7b019f73faba401fc603d7a96b0b9533cbf6dbc34d6321adbb186aed14fec9",
+      "parent_producer_sha256": "955a3cc28529541166ec9b4e5607a496d1883b74ba913c6e80c19a0d6e82a33f",
+      "parent_validator_sha256": "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8",
+      "scope": "Cycle135 zero-U endpoint preformation; delayed1262 zero-U LP1/2; postrun direct Ss physical hierarchy; all existing native transforms unchanged",
+      "snapshot_header_sha256": "effaee522baf876847089a551e5ec64ee1041094e11ab343765b33e39f9905d3"
+    },
+    "oracle": "native_cpp_merisier_stage2_state_profile_source",
+    "scope": "native sequential cumulative transition at testDelayedRamification1262 LP1; previous residences/axillary calls unchanged",
+    "stage2_derivation": {
+      "changes": [
+        {
+          "derived_sha256": "5914056700b6bd3fedb042bb542a0b93a08390fb91c8cbfee57820ebc53442a5",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "args.stage != 2",
+              "old": "args.stage != 1"
+            },
+            {
+              "match_count": 1,
+              "new": "requested stage2 and seed1 required",
+              "old": "requested stage1 and seed1 required"
+            },
+            {
+              "match_count": 1,
+              "new": "f\"/input/{parameter.name}\", \"2\", \"1\", \"-S0\"",
+              "old": "f\"/input/{parameter.name}\", \"1\", \"1\", \"-S0\""
+            },
+            {
+              "match_count": 1,
+              "new": "requested_stage=2,seed=1",
+              "old": "requested_stage=1,seed=1"
+            },
+            {
+              "match_count": 1,
+              "new": "legacy.validate_capture_rows(rows,2,False)",
+              "old": "legacy.validate_capture_rows(rows,1,False)"
+            },
+            {
+              "match_count": 2,
+              "new": "source stage2",
+              "old": "source stage1"
+            }
+          ],
+          "original_sha256": "397e661414e677d14ce3bc1394d2037188d1044efbdce708f3e6c77191d61dd3",
+          "path": "reference/legacy/cpp/capture_negative_endpoint_replay.py"
+        },
+        {
+          "derived_sha256": "7c42bf0b8fdd010bbb3c90e401984308b3ac176733f9f27ccaa463ce52f7ca8b",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "import _amapsim_stage2_core as core",
+              "old": "import capture_negative_endpoint_replay as core"
+            },
+            {
+              "match_count": 1,
+              "new": "ORACLE='native_cpp_stage2_profile_source'",
+              "old": "ORACLE='native_cpp_axillary_profile_source'"
+            },
+            {
+              "match_count": 3,
+              "new": "HERE/'stage2_replay.hpp'",
+              "old": "HERE/'axillary_replay.hpp'"
+            },
+            {
+              "match_count": 1,
+              "new": "core.legacy.validate_capture_rows(rows,2,False)",
+              "old": "core.legacy.validate_capture_rows(rows,1,False)"
+            }
+          ],
+          "original_sha256": "94047e85a28d97eea15b822655b6b3db7351927ab5c5e7f879dc511bd71d3d10",
+          "path": "reference/legacy/cpp/capture_axillary_profile_replay.py"
+        },
+        {
+          "derived_sha256": "b73ce0c2531ce3524ad3442a3a93dfc27330ec52159c70e326afa3ea5d5231a8",
+          "edits": [
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2",
+              "old": "\\\"requested_stage\\\":1"
+            },
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2,\\\"stop_kind\\\":\\\"event_budget\\\"",
+              "old": "\\\"stop_kind\\\":\\\"event_budget\\\""
+            },
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2,\\\"stop_kind\\\":\\\"unsupported_random\\\"",
+              "old": "\\\"stop_kind\\\":\\\"unsupported_random\\\""
+            },
+            {
+              "match_count": 1,
+              "new": "\\\"requested_stage\\\":2,\\\"stop_kind\\\":\\\"uniform_budget\\\"",
+              "old": "\\\"stop_kind\\\":\\\"uniform_budget\\\""
+            }
+          ],
+          "original_sha256": "1b244f143f89350bf9c226d18af0e4593d607bffdc1ec9392410742f7bff376c",
+          "path": "reference/legacy/cpp/axillary_replay.hpp"
+        }
+      ],
+      "event_capacity": 512,
+      "interpolated_validator_derivation": {
+        "before_sha256": "7c42bf0b8fdd010bbb3c90e401984308b3ac176733f9f27ccaa463ce52f7ca8b",
+        "derived_sha256": "e09f833cd87bc1a65677af97118ee70da826c2e685c62fd9c8015e94bf0387ba",
+        "edits": [
+          {
+            "match_count": 1,
+            "new": "ORACLE='native_cpp_interpolated_axillary_profile_source'",
+            "old": "ORACLE='native_cpp_stage2_profile_source'"
+          },
+          {
+            "match_count": 1,
+            "new": "expected=dict(law_code=2,n=1,p=row['p'],d=0,trial_index=1)\n            if not 0<row['p']<1 or struct.unpack('f',struct.pack('f',row['p']))[0]!=row['p']:raise ValueError('invalid native Float32 probability')",
+            "old": "expected=dict(law_code=2,n=1,p=P,d=0,trial_index=1)"
+          },
+          {
+            "match_count": 1,
+            "new": "required=dict(law_code=2,n=1,p=row['p'],d=0,lateral_production_index=1,mechanism_source_code=2)\n            if not 0<row['p']<1 or struct.unpack('f',struct.pack('f',row['p']))[0]!=row['p']:raise ValueError('invalid native Float32 probability')",
+            "old": "required=dict(law_code=2,n=1,p=P,d=0,lateral_production_index=1,mechanism_source_code=2)"
+          }
+        ]
+      },
+      "requested_stage": 2,
+      "uniform_capacity": 256
+    },
+    "uniform_capacity": 256
+  },
+  "base_oracle": "native_cpp_negative_endpoint_profile_source",
+  "binary_sha256": "df0a4e89e33482d1bede3f29170454a072595db193570c0f2f18bbf746a6dda8",
+  "build_manifest_sha256": "481d664a2e4f414ddb7ce2f453e70f5511d121dbfb764f22dfa7c1a7be955043",
+  "compiler": "g++ (GCC) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "event_count": 114,
+  "geometry": false,
+  "geometry_simplification": 0,
+  "harness_exitcode": 0,
+  "helper_producer_sha256": "abecf226ae04049a8c8075e93caaab70b5ad3f13ca33b7f8fd442a18a386dfc8",
+  "historical_header_sha256": "bf36b6ae93ec1214515344dc79a82ef79a82941b017c5429f13b745d999b5b55",
+  "historical_producer_sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b",
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "instrumented_source_tree_sha256": "6b18b4874b8fe47bffab597947f9cf4f318770ad2cc7fd65b631734bf00f14fd",
+  "operation": "record",
+  "oracle": "native_cpp_merisier_stage2_state_profile_source",
+  "parameter_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+  "platform": "linux/arm64",
+  "prefix_validated": true,
+  "prescribed_values_sha256": "ce6d7d08c20fa0aa14359133af395003bd8727ed40b561008485c4e4379e7d60",
+  "process_exitcode": 1,
+  "producer_sha256": "65c1f22478a5f4cc8e6e902f6f0cd2585fe41d7495321b5f31a741228513d8fb",
+  "producer_version": 1,
+  "profile": "merisier",
+  "profile_completed": true,
+  "raw_sha256": "edc88e3ecbed2dbdaf458552346355a52469eeb9d532db13bef5593d3f8386d8",
+  "record_count": 2006,
+  "replay_header_sha256": "b8b495d1a86e74665e93b6e0082193742311d419beb7dccf33f3af145cf20851",
+  "requested_stage": 2,
+  "schema_version": 1,
+  "seed": 1,
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "7a1dc8ae5205f232333537ca2ca454f11985440a60dec4202da3959cefc0ba4f",
+  "stop_kind": "stage_complete",
+  "termsignal": 0,
+  "topology_simplification": 0,
+  "uniform_count": 229,
+  "uniform_tape_sha256": "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19"
+}

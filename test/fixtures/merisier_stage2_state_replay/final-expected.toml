@@ -1,0 +1,4597 @@
+"requested_stage" = 2
+"schema_version" = 1
+"seed" = 1
+
+[["axes"]]
+"axis_id" = 1
+"bearer_test_index_zero_based" = 0
+"birth_time" = 0
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 2
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 0
+"physiological_age_initial" = 1
+"realized_count" = 27
+"test_count" = 27
+
+[["axes"]]
+"axis_id" = 46
+"bearer_test_index_zero_based" = 26
+"birth_time" = 1.0324999999999993
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 45
+"bearer_test_index_zero_based" = 16
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 235
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 44
+"bearer_test_index_zero_based" = 20
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 235
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 43
+"bearer_test_index_zero_based" = 23
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 235
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 42
+"bearer_test_index_zero_based" = 25
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 235
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 39
+"bearer_test_index_zero_based" = 25
+"birth_time" = 1.0299999999999994
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 36
+"bearer_test_index_zero_based" = 24
+"birth_time" = 1.0274999999999994
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 33
+"bearer_test_index_zero_based" = 23
+"birth_time" = 1.0249999999999995
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 30
+"bearer_test_index_zero_based" = 22
+"birth_time" = 1.0224999999999995
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 27
+"bearer_test_index_zero_based" = 21
+"birth_time" = 1.0199999999999996
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 24
+"bearer_test_index_zero_based" = 20
+"birth_time" = 1.0174999999999996
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 21
+"bearer_test_index_zero_based" = 19
+"birth_time" = 1.0149999999999997
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 18
+"bearer_test_index_zero_based" = 18
+"birth_time" = 1.0124999999999997
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 15
+"bearer_test_index_zero_based" = 17
+"birth_time" = 1.0099999999999998
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 11
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 237
+"realized_count" = 19
+"test_count" = 19
+
+[["axes"]]
+"axis_id" = 10
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 237
+"realized_count" = 19
+"test_count" = 19
+
+[["axes"]]
+"axis_id" = 59
+"bearer_test_index_zero_based" = 18
+"birth_time" = 1.044999999999999
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 58
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 11
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 57
+"bearer_test_index_zero_based" = 10
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 11
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 56
+"bearer_test_index_zero_based" = 14
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 11
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 55
+"bearer_test_index_zero_based" = 17
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 11
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 53
+"bearer_test_index_zero_based" = 17
+"birth_time" = 1.042499999999999
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 51
+"bearer_test_index_zero_based" = 16
+"birth_time" = 1.0399999999999991
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 49
+"bearer_test_index_zero_based" = 15
+"birth_time" = 1.0374999999999992
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 47
+"bearer_test_index_zero_based" = 14
+"birth_time" = 1.0349999999999993
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 40
+"bearer_test_index_zero_based" = 13
+"birth_time" = 1.0324999999999993
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 37
+"bearer_test_index_zero_based" = 12
+"birth_time" = 1.0299999999999994
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 34
+"bearer_test_index_zero_based" = 11
+"birth_time" = 1.0274999999999994
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 31
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1.0249999999999995
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 28
+"bearer_test_index_zero_based" = 9
+"birth_time" = 1.0224999999999995
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 25
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.0199999999999996
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 22
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.0174999999999996
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 19
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.0149999999999997
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 16
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.0124999999999997
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 13
+"bearer_test_index_zero_based" = 4
+"birth_time" = 1.0099999999999998
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 11
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 64
+"bearer_test_index_zero_based" = 18
+"birth_time" = 1.044999999999999
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 63
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 10
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 62
+"bearer_test_index_zero_based" = 10
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 10
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 61
+"bearer_test_index_zero_based" = 14
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 10
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 60
+"bearer_test_index_zero_based" = 17
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 10
+"physiological_age_initial" = 322
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 54
+"bearer_test_index_zero_based" = 17
+"birth_time" = 1.042499999999999
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 52
+"bearer_test_index_zero_based" = 16
+"birth_time" = 1.0399999999999991
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 50
+"bearer_test_index_zero_based" = 15
+"birth_time" = 1.0374999999999992
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 48
+"bearer_test_index_zero_based" = 14
+"birth_time" = 1.0349999999999993
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 41
+"bearer_test_index_zero_based" = 13
+"birth_time" = 1.0324999999999993
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 38
+"bearer_test_index_zero_based" = 12
+"birth_time" = 1.0299999999999994
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 35
+"bearer_test_index_zero_based" = 11
+"birth_time" = 1.0274999999999994
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 32
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1.0249999999999995
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 29
+"bearer_test_index_zero_based" = 9
+"birth_time" = 1.0224999999999995
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 26
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.0199999999999996
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 23
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.0174999999999996
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 20
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.0149999999999997
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 17
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.0124999999999997
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 14
+"bearer_test_index_zero_based" = 4
+"birth_time" = 1.0099999999999998
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 10
+"physiological_age_initial" = 601
+"realized_count" = 1
+"test_count" = 1
+
+[["cycles"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 13
+"intrinsic_ended" = 1
+"test_count" = 13
+"zone_count" = 2
+
+[["cycles"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 14
+"intrinsic_ended" = 1
+"test_count" = 14
+"zone_count" = 2
+
+[["cycles"]]
+"axis_id" = 46
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 39
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 36
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 33
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 30
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 27
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 24
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 21
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 18
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 15
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 19
+"intrinsic_ended" = 1
+"test_count" = 19
+"zone_count" = 2
+
+[["cycles"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 19
+"intrinsic_ended" = 1
+"test_count" = 19
+"zone_count" = 2
+
+[["cycles"]]
+"axis_id" = 59
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 53
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 51
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 49
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 47
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 40
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 37
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 34
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 31
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 28
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 25
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 22
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 19
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 16
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 13
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 64
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 54
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 52
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 50
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 48
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 41
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 38
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 35
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 32
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 29
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 26
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 23
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 20
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 17
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["cycles"]]
+"axis_id" = 14
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"intrinsic_ended" = 1
+"test_count" = 1
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 1
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 13
+"physiological_age" = 1
+"test_count" = 13
+"test_interval" = 0.0025
+"zone_count" = 2
+
+[["growth_units"]]
+"axis_id" = 1
+"cycle_count" = 1
+"gu_index_zero_based" = 1
+"internode_count" = 14
+"physiological_age" = 2
+"test_count" = 14
+"test_interval" = 0.0025
+"zone_count" = 2
+
+[["growth_units"]]
+"axis_id" = 46
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 39
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 36
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 33
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 30
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 27
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 24
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 21
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 18
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 15
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 11
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 19
+"physiological_age" = 237
+"test_count" = 19
+"test_interval" = 0.0025
+"zone_count" = 2
+
+[["growth_units"]]
+"axis_id" = 10
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 19
+"physiological_age" = 237
+"test_count" = 19
+"test_interval" = 0.0025
+"zone_count" = 2
+
+[["growth_units"]]
+"axis_id" = 59
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 53
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 51
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 49
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 47
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 40
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 37
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 34
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 31
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 28
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 25
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 22
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 19
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 16
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 13
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 64
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 54
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 52
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 50
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 48
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 41
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 38
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 35
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 32
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 29
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 26
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 23
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 20
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 17
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["growth_units"]]
+"axis_id" = 14
+"cycle_count" = 1
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"physiological_age" = 601
+"test_count" = 1
+"test_interval" = 0.00010001000100010001
+"zone_count" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.0025
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.005
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 1
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 1
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.0075
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 2
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 2
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.01
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 3
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 3
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.0125
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 4
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 4
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.015000000000000001
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 5
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 5
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.0175
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 6
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 6
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.02
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 7
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 7
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.0225
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 8
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 8
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.024999999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 9
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 9
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.027499999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 10
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 10
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.029999999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 11
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 11
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 0.032499999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 12
+"physiological_age_inherited_from_growth_unit" = 1
+"test_index_within_axis_zero_based" = 12
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0025
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 13
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 13
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.005
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 14
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 14
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0074999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 15
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 15
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0099999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 16
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 16
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0124999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 17
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 17
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0149999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 18
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 18
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0174999999999996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 19
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 19
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0199999999999996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 20
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 20
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0224999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 21
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 21
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0249999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 22
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 22
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0274999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 23
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 23
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0299999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 24
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 24
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0324999999999993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 25
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 25
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 1
+"birth_time" = 1.0349999999999993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_index_within_axis_zero_based" = 26
+"physiological_age_inherited_from_growth_unit" = 2
+"test_index_within_axis_zero_based" = 26
+"test_index_within_cycle_zero_based" = 13
+"test_index_within_gu_zero_based" = 13
+"test_index_within_zone_zero_based" = 10
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 46
+"birth_time" = 1.0326000100009993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 39
+"birth_time" = 1.0301000100009994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 36
+"birth_time" = 1.0276000100009994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 33
+"birth_time" = 1.0251000100009995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 30
+"birth_time" = 1.0226000100009995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 27
+"birth_time" = 1.0201000100009996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 24
+"birth_time" = 1.0176000100009996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 21
+"birth_time" = 1.0151000100009997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 18
+"birth_time" = 1.0126000100009998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 15
+"birth_time" = 1.0101000100009998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0025
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.005
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 1
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 1
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0074999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 2
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 2
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0099999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 3
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 3
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0124999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 4
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 4
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0149999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 5
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 5
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0174999999999996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 6
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 6
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0199999999999996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 7
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 7
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0224999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 8
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 8
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0249999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 9
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 9
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0274999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 10
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 10
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0299999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 11
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 11
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0324999999999993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 12
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 12
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0349999999999993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 13
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 13
+"test_index_within_cycle_zero_based" = 13
+"test_index_within_gu_zero_based" = 13
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0374999999999992
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 14
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 14
+"test_index_within_cycle_zero_based" = 14
+"test_index_within_gu_zero_based" = 14
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.0399999999999991
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 15
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 15
+"test_index_within_cycle_zero_based" = 15
+"test_index_within_gu_zero_based" = 15
+"test_index_within_zone_zero_based" = 10
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.042499999999999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 16
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 16
+"test_index_within_cycle_zero_based" = 16
+"test_index_within_gu_zero_based" = 16
+"test_index_within_zone_zero_based" = 11
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.044999999999999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 17
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 17
+"test_index_within_cycle_zero_based" = 17
+"test_index_within_gu_zero_based" = 17
+"test_index_within_zone_zero_based" = 12
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 11
+"birth_time" = 1.047499999999999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 18
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 18
+"test_index_within_cycle_zero_based" = 18
+"test_index_within_gu_zero_based" = 18
+"test_index_within_zone_zero_based" = 13
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0025
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.005
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 1
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 1
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0074999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 2
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 2
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0099999999999998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 3
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 3
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0124999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 4
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 4
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0149999999999997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 5
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 5
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0174999999999996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 6
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 6
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0199999999999996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 7
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 7
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0224999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 8
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 8
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0249999999999995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 9
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 9
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0274999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 10
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 10
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0299999999999994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 11
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 11
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0324999999999993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 12
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 12
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0349999999999993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 13
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 13
+"test_index_within_cycle_zero_based" = 13
+"test_index_within_gu_zero_based" = 13
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0374999999999992
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 14
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 14
+"test_index_within_cycle_zero_based" = 14
+"test_index_within_gu_zero_based" = 14
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.0399999999999991
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 15
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 15
+"test_index_within_cycle_zero_based" = 15
+"test_index_within_gu_zero_based" = 15
+"test_index_within_zone_zero_based" = 10
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.042499999999999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 16
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 16
+"test_index_within_cycle_zero_based" = 16
+"test_index_within_gu_zero_based" = 16
+"test_index_within_zone_zero_based" = 11
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.044999999999999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 17
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 17
+"test_index_within_cycle_zero_based" = 17
+"test_index_within_gu_zero_based" = 17
+"test_index_within_zone_zero_based" = 12
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 10
+"birth_time" = 1.047499999999999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 18
+"physiological_age_inherited_from_growth_unit" = 237
+"test_index_within_axis_zero_based" = 18
+"test_index_within_cycle_zero_based" = 18
+"test_index_within_gu_zero_based" = 18
+"test_index_within_zone_zero_based" = 13
+"zone_index_zero_based" = 1
+
+[["internodes"]]
+"axis_id" = 59
+"birth_time" = 1.045100010000999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 53
+"birth_time" = 1.0426000100009991
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 51
+"birth_time" = 1.0401000100009992
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 49
+"birth_time" = 1.0376000100009992
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 47
+"birth_time" = 1.0351000100009993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 40
+"birth_time" = 1.0326000100009993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 37
+"birth_time" = 1.0301000100009994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 34
+"birth_time" = 1.0276000100009994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 31
+"birth_time" = 1.0251000100009995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 28
+"birth_time" = 1.0226000100009995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 25
+"birth_time" = 1.0201000100009996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 22
+"birth_time" = 1.0176000100009996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 19
+"birth_time" = 1.0151000100009997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 16
+"birth_time" = 1.0126000100009998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 13
+"birth_time" = 1.0101000100009998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 64
+"birth_time" = 1.045100010000999
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 54
+"birth_time" = 1.0426000100009991
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 52
+"birth_time" = 1.0401000100009992
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 50
+"birth_time" = 1.0376000100009992
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 48
+"birth_time" = 1.0351000100009993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 41
+"birth_time" = 1.0326000100009993
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 38
+"birth_time" = 1.0301000100009994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 35
+"birth_time" = 1.0276000100009994
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 32
+"birth_time" = 1.0251000100009995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 29
+"birth_time" = 1.0226000100009995
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 26
+"birth_time" = 1.0201000100009996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 23
+"birth_time" = 1.0176000100009996
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 20
+"birth_time" = 1.0151000100009997
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 17
+"birth_time" = 1.0126000100009998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["internodes"]]
+"axis_id" = 14
+"birth_time" = 1.0101000100009998
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_index_within_axis_zero_based" = 0
+"physiological_age_inherited_from_growth_unit" = 601
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+["provenance"]
+"base_raw_sha256" = "58da61d37403eaeb1ef66c8b11778bd3945088488abdda6e32c8cb6ed29760c3"
+"capture_manifest_sha256" = "c7f33959f0f6a220d774ef26d8c5d35d9b6e691da29a58ea9fefb3ab0da70f09"
+"event_capacity" = 512
+"expected_data_origin" = "native_cpp_merisier_stage2_state_profile_source"
+"extractor_sha256" = "04b5e9f4d415e5c6c2416eb9761b972f36cdd273b73e5b6e96f96a0e6f122aba"
+"input_sha256" = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+"previous_raw_without_added_exact" = true
+"previous_zero_count" = 55
+"previous_zero_payloads_exact" = true
+"producer_sha256" = "65c1f22478a5f4cc8e6e902f6f0cd2585fe41d7495321b5f31a741228513d8fb"
+"raw_sha256" = "edc88e3ecbed2dbdaf458552346355a52469eeb9d532db13bef5593d3f8386d8"
+"record_capture_manifest_sha256" = "5c45ce9cf0a7b88846ad0ffde7ef773873007b8baa7b005d408e2e255b95975b"
+"record_raw_sha256" = "edc88e3ecbed2dbdaf458552346355a52469eeb9d532db13bef5593d3f8386d8"
+"serializer_sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+"structure_validator_sha256" = "e2d82c391afb5ff7908f9e1b874959537c523d010033e46b3ea2e857160345a1"
+"supplement_sha256" = "b8bca6fe6910dcd77200f00f2c7b4cbb0043450b99d867b00f7854c20bac455b"
+"uniform_capacity" = 256
+"uniform_count" = 229
+"uniform_tape_sha256" = "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19"
+
+["summary"]
+"axis_count" = 55
+"cycle_count" = 44
+"growth_unit_count" = 44
+"internode_count" = 105
+"test_count" = 105
+"zone_count" = 48
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 1
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 2
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 3
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 4
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 5
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 6
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 7
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 8
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 9
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 10
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 11
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 12
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 13
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 14
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 15
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 16
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 17
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 18
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 19
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 20
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 21
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 22
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 23
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 24
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 25
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 26
+"test_index_within_cycle_zero_based" = 13
+"test_index_within_gu_zero_based" = 13
+"test_index_within_zone_zero_based" = 10
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 46
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 39
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 36
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 33
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 30
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 27
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 24
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 21
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 18
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 15
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 1
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 2
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 3
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 4
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 5
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 6
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 7
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 8
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 9
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 10
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 11
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 12
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 13
+"test_index_within_cycle_zero_based" = 13
+"test_index_within_gu_zero_based" = 13
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 14
+"test_index_within_cycle_zero_based" = 14
+"test_index_within_gu_zero_based" = 14
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 15
+"test_index_within_cycle_zero_based" = 15
+"test_index_within_gu_zero_based" = 15
+"test_index_within_zone_zero_based" = 10
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 16
+"test_index_within_cycle_zero_based" = 16
+"test_index_within_gu_zero_based" = 16
+"test_index_within_zone_zero_based" = 11
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 17
+"test_index_within_cycle_zero_based" = 17
+"test_index_within_gu_zero_based" = 17
+"test_index_within_zone_zero_based" = 12
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 18
+"test_index_within_cycle_zero_based" = 18
+"test_index_within_gu_zero_based" = 18
+"test_index_within_zone_zero_based" = 13
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 1
+"test_index_within_cycle_zero_based" = 1
+"test_index_within_gu_zero_based" = 1
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 2
+"test_index_within_cycle_zero_based" = 2
+"test_index_within_gu_zero_based" = 2
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 3
+"test_index_within_cycle_zero_based" = 3
+"test_index_within_gu_zero_based" = 3
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 4
+"test_index_within_cycle_zero_based" = 4
+"test_index_within_gu_zero_based" = 4
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 5
+"test_index_within_cycle_zero_based" = 5
+"test_index_within_gu_zero_based" = 5
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 6
+"test_index_within_cycle_zero_based" = 6
+"test_index_within_gu_zero_based" = 6
+"test_index_within_zone_zero_based" = 1
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 7
+"test_index_within_cycle_zero_based" = 7
+"test_index_within_gu_zero_based" = 7
+"test_index_within_zone_zero_based" = 2
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 8
+"test_index_within_cycle_zero_based" = 8
+"test_index_within_gu_zero_based" = 8
+"test_index_within_zone_zero_based" = 3
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 9
+"test_index_within_cycle_zero_based" = 9
+"test_index_within_gu_zero_based" = 9
+"test_index_within_zone_zero_based" = 4
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 10
+"test_index_within_cycle_zero_based" = 10
+"test_index_within_gu_zero_based" = 10
+"test_index_within_zone_zero_based" = 5
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 11
+"test_index_within_cycle_zero_based" = 11
+"test_index_within_gu_zero_based" = 11
+"test_index_within_zone_zero_based" = 6
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 12
+"test_index_within_cycle_zero_based" = 12
+"test_index_within_gu_zero_based" = 12
+"test_index_within_zone_zero_based" = 7
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 13
+"test_index_within_cycle_zero_based" = 13
+"test_index_within_gu_zero_based" = 13
+"test_index_within_zone_zero_based" = 8
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 14
+"test_index_within_cycle_zero_based" = 14
+"test_index_within_gu_zero_based" = 14
+"test_index_within_zone_zero_based" = 9
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 15
+"test_index_within_cycle_zero_based" = 15
+"test_index_within_gu_zero_based" = 15
+"test_index_within_zone_zero_based" = 10
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 16
+"test_index_within_cycle_zero_based" = 16
+"test_index_within_gu_zero_based" = 16
+"test_index_within_zone_zero_based" = 11
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 17
+"test_index_within_cycle_zero_based" = 17
+"test_index_within_gu_zero_based" = 17
+"test_index_within_zone_zero_based" = 12
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 18
+"test_index_within_cycle_zero_based" = 18
+"test_index_within_gu_zero_based" = 18
+"test_index_within_zone_zero_based" = 13
+"zone_index_zero_based" = 1
+
+[["tests"]]
+"axis_id" = 59
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 53
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 51
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 49
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 47
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 40
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 37
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 34
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 31
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 28
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 25
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 22
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 19
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 16
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 13
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 64
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 54
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 52
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 50
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 48
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 41
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 38
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 35
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 32
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 29
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 26
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 23
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 20
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 17
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["tests"]]
+"axis_id" = 14
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_index_within_axis_zero_based" = 0
+"test_index_within_cycle_zero_based" = 0
+"test_index_within_gu_zero_based" = 0
+"test_index_within_zone_zero_based" = 0
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 3
+"test_count" = 3
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 10
+"test_count" = 10
+"zone_index_zero_based" = 1
+
+[["zones"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 3
+"test_count" = 3
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 1
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 1
+"internode_count" = 11
+"test_count" = 11
+"zone_index_zero_based" = 1
+
+[["zones"]]
+"axis_id" = 46
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 39
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 36
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 33
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 30
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 27
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 24
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 21
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 18
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 15
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 5
+"test_count" = 5
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 11
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 14
+"test_count" = 14
+"zone_index_zero_based" = 1
+
+[["zones"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 5
+"test_count" = 5
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 10
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 14
+"test_count" = 14
+"zone_index_zero_based" = 1
+
+[["zones"]]
+"axis_id" = 59
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 53
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 51
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 49
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 47
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 40
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 37
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 34
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 31
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 28
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 25
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 22
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 19
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 16
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 13
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 64
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 54
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 52
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 50
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 48
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 41
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 38
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 35
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 32
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 29
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 26
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 23
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 20
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 17
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0
+
+[["zones"]]
+"axis_id" = 14
+"cycle_index_zero_based" = 0
+"gu_index_zero_based" = 0
+"internode_count" = 1
+"test_count" = 1
+"zone_index_zero_based" = 0

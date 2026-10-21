@@ -1,0 +1,57 @@
+{
+  "interpreted_full_suite": {
+    "status": "interrupted_without_global_result",
+    "reason": "Switched to normal compilation after more than seven minutes without a final summary; no specific bottleneck attribution is proven.",
+    "process_exitcode": 0,
+    "process_termsignal": 15,
+    "timed_out": false,
+    "child_pid": 64635,
+    "descendants_before_stop": [],
+    "source_unchanged": true
+  },
+  "normal_full_suite": {
+    "status": "timeout_without_global_result",
+    "child_pid": 72614,
+    "flags": [
+      "--compile=yes",
+      "-O0",
+      "--inline=no"
+    ],
+    "process_exitcode": 0,
+    "process_termsignal": 9,
+    "timed_out": true,
+    "source_unchanged": true,
+    "stop_location": "test/test-deterministic-replay.jl:127-128, replay_microplant -> _process_apical_growth_event! -> LLVM code generation at termination",
+    "termination": "SIGTERM at600seconds, then SIGKILL after grace while process remained active",
+    "causal_limit": "Termination stack identifies the sampled location, not how the entire budget was spent. No full-suite assertion count or pass/fail result is claimed.",
+    "termination_deadline_seconds": 600
+  },
+  "focused_initializer_and_ownership": {
+    "status": "pass",
+    "assertions": 128,
+    "new_initializer_assertions": 108,
+    "existing_ownership_assertions": 20
+  },
+  "harness_tests": {
+    "status": "pass",
+    "assertions": 19
+  },
+  "bounded_replays": {
+    "rauh": {
+      "status": "bounded_stage_matched",
+      "events": 219,
+      "uniform_calls": 414,
+      "zero_draw_shortcuts": 308,
+      "physical_records": 773
+    },
+    "merisier": {
+      "status": "bounded_stage_matched",
+      "events": 123,
+      "uniform_calls": 229,
+      "zero_draw_shortcuts": 108,
+      "physical_records": 401
+    }
+  },
+  "engine_commit": "ec3eda4",
+  "protocol_commit": "5504859"
+}

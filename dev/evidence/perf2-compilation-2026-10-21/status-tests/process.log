@@ -1,0 +1,13 @@
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Test Summary:                                                                                      | Pass  Total  Time
+AMAPSim                                                                                            |  128    128  5.4s
+  test-status-initializer-compilation.jl                                                           |  108    108  5.2s
+    Stable status initializer retains scalar function and dictionary plant specifications          |   78     78  2.6s
+    Status initializer invokes the factory once before real botanical random draws                 |    9      9  0.9s
+    Retained category initiation callback still selects emitted axes through ordinary development  |    9      9  0.8s
+    Pre-initialization specification failures preserve the source topology and allow a clean retry |   12     12  0.9s
+  test-status-ownership.jl                                                                         |   20     20  0.2s
+    PlantSimEngine Status is registry-owned, never an MTG attribute                                |   20     20  0.2s
+TEST_SECONDS=6.181998 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 128, 0, 0, 0, "5.4s")

@@ -1,0 +1,7 @@
+Test Summary:                                                                           | Pass  Total  Time
+AMAPSim                                                                                 |   19     19  0.4s
+  test-perf2-compilation.jl                                                             |   19     19  0.4s
+    PERF-2 retains exact copied RNG bytes without consuming the live stream             |    7      7  0.3s
+    PERF-2 equality includes full RNG state and outputs while excluding timing metadata |    3      3  0.0s
+    PERF-2 rejects unreviewed workloads before launching any generation                 |    9      9  0.0s
+TEST_SECONDS=0.644822541 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 19, 0, 0, 0, "0.4s")

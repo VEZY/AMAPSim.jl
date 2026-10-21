@@ -625,10 +625,30 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Les profils montrent aussi le chemin d'enregistrement des organes PSE ; une
   éventuelle mise à jour groupée devra préserver son cycle de vie. Les copies
   de buffers CPU et l'extraction publique sont secondaires dans ces six cas.
-  Ces pistes sont des propositions sans gain mesuré avant/après ; leur
-  acceptation exige le même état botanique, RNG, outputs et maillages, puis un
-  benchmark du parcours complet. Les critères et coûts sont dans le
-  [rapport PERF-1](dev/evidence/perf1-2026-10-21/README.md).
+  Les copies ciblées et la géométrie incrémentale restent des propositions à
+  mesurer ; leur acceptation exige le même état botanique, RNG, outputs et
+  maillages, puis un benchmark du parcours complet. Les critères et coûts sont
+  dans le [rapport PERF-1](dev/evidence/perf1-2026-10-21/README.md).
+  **Première réduction de compilation mesurée (2026-10-21) :** l'initialiseur
+  de statuts conservé par PlantSimEngine a désormais un type stable, indépendant
+  des types concrets des paramètres et callbacks. Leur résolution, la factory
+  RNG et l'ordre d'initialisation restent ceux du même initialiseur. Dans un
+  processus neuf par profil et révision, la compilation du premier appel public
+  `generate_plant` au stade 2 passe de **160,46 à 130,69 s pour Rauh (-18,6 %)**
+  et de **138,07 à 113,93 s pour Merisier (-17,5 %)**. Cette mesure inclut
+  lecture FPA, construction et croissance ; elle diffère du seul avancement
+  chronométré dans PERF-1. Le chargement des paquets est mesuré séparément,
+  avec caches installés présents. Les états retenus, états RNG complets,
+  outputs, géométries et maillages concordent aux stades 1/2/3, y compris les
+  six répétitions neuves de chaque stade mesuré. Les temps chauds et leurs
+  plages sont conservés ; une seule mesure froide par profil/révision ne donne
+  pas d'intervalle de confiance ni de budget temps réel. Les 128 assertions
+  ciblées d'initialisation/propriété des états, les 19 contrôles du harnais et
+  les deux rejeux C++/Julia bornés passent via Kaimon sans divergence. La suite
+  globale n'aboutit pas dans son budget de 600 s : à l'arrêt, elle compile dans
+  LLVM un test de rejeu microplante. Aucun résultat global n'est revendiqué ;
+  ce coût de validation reste à investiguer. Voir le
+  [rapport avant/après PERF-2](dev/evidence/perf2-compilation-2026-10-21/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

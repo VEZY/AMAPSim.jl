@@ -1,0 +1,127 @@
+{
+  "trace_sha256": "74e8106f4b38ecec0e55c8094ab4fb34a3ff842b810655395d3fa1d1c2f8a1f4",
+  "entry_count": 1042,
+  "top_compiled_entries": [
+    {
+      "milliseconds": 29927.0,
+      "line": 748,
+      "signature_characters": 47918,
+      "prefix": "precompile(Tuple{typeof(AMAPSim._materialize_lateral_branching_event!), AMAPSim.ApicalBudState{Float64}, Random.Xoshiro, AMAPSim._BranchingSiteLedgerPatch, PlantSimEngine.Status{(:development_increment, :rng, :X, :Z, :random_seed, :amapsim_parameters, :Stage, :event_trace, :Y, :last_event_id, :branching_site_states, :development_sites, :bud_states, :processed_events, :node, :development_time, :event_queue), Tuple{Base.RefValue{Float64}, Base.RefValue{Random.Xoshiro}, Base.RefValue{Float64}, Base"
+    },
+    {
+      "milliseconds": 25030.5,
+      "line": 646,
+      "signature_characters": 47918,
+      "prefix": "precompile(Tuple{typeof(AMAPSim._materialize_lateral_branching_event!), AMAPSim.ApicalBudState{Float64}, Random.Xoshiro, AMAPSim._BranchingSiteLedgerPatch, PlantSimEngine.Status{(:development_increment, :rng, :X, :Z, :random_seed, :amapsim_parameters, :Stage, :event_trace, :Y, :last_event_id, :branching_site_states, :development_sites, :bud_states, :processed_events, :node, :development_time, :event_queue), Tuple{Base.RefValue{Float64}, Base.RefValue{Random.Xoshiro}, Base.RefValue{Float64}, Base"
+    },
+    {
+      "milliseconds": 23298.0,
+      "line": 672,
+      "signature_characters": 47878,
+      "prefix": "precompile(Tuple{typeof(AMAPSim._materialize_lateral_branching_event!), AMAPSim.ApicalBudState{Float64}, Random.Xoshiro, AMAPSim._BranchingSiteLedgerPatch, PlantSimEngine.Status{(:development_increment, :rng, :X, :Z, :random_seed, :amapsim_parameters, :Stage, :event_trace, :Y, :last_event_id, :branching_site_states, :development_sites, :bud_states, :processed_events, :node, :development_time, :event_queue), Tuple{Base.RefValue{Float64}, Base.RefValue{Random.Xoshiro}, Base.RefValue{Float64}, Base"
+    },
+    {
+      "milliseconds": 7299.6,
+      "line": 654,
+      "signature_characters": 19178,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:organ_symbol,), Tuple{Symbol}}, typeof(AMAPSim._update_axis_dimensions!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, Int64, AMAPSim.AMAPSimParameters{AMAPSim.AxisParameters{AMAPSim.ParameterGroup{NamedTuple{(:maximum_branching_order_nature_zero, :maximum_reiteration_order, :maximum_immediate_branching_order, :symbol_number, :maximum_growth_unit_count, :maximum_axis_physiological_age, :pruning_lag_af"
+    },
+    {
+      "milliseconds": 6838.4,
+      "line": 554,
+      "signature_characters": 114301,
+      "prefix": "precompile(Tuple{typeof(PlantSimEngine._run_model_execution_batch!), PlantSimEngine.CompiledExecutionBatch{PlantSimEngine.CompiledModelApplication{PlantSimEngine.CompiledApplicationPlan{PlantSimEngine.ModelSpec{AMAPSim.ArchitectureDevelopment{Float64}, Symbol, PlantSimEngine.Many{NamedTuple{(:selectors, :scale), Tuple{Tuple{}, Symbol}}}, NamedTuple{(), Tuple{}}, NamedTuple{(), Tuple{}}, NamedTuple{(), Tuple{}}, NamedTuple{(), Tuple{}}, Tuple{}, Nothing, Nothing, NamedTuple{(), Tuple{}}, Nothing,"
+    },
+    {
+      "milliseconds": 6166.8,
+      "line": 576,
+      "signature_characters": 47670,
+      "prefix": "precompile(Tuple{typeof(AMAPSim._materialize_apical_test!), PlantSimEngine.Status{(:development_increment, :rng, :X, :Z, :random_seed, :amapsim_parameters, :Stage, :event_trace, :Y, :last_event_id, :branching_site_states, :development_sites, :bud_states, :processed_events, :node, :development_time, :event_queue), Tuple{Base.RefValue{Float64}, Base.RefValue{Random.Xoshiro}, Base.RefValue{Float64}, Base.RefValue{Float64}, Base.RefValue{UInt64}, Base.RefValue{AMAPSim.AMAPSimParameters{AMAPSim.AxisP"
+    },
+    {
+      "milliseconds": 5130.5,
+      "line": 158,
+      "signature_characters": 146,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:stage, :seed, :outputs), Tuple{Int64, Int64, Symbol}}, typeof(AMAPSim.generate_plant), String})"
+    },
+    {
+      "milliseconds": 3691.7,
+      "line": 708,
+      "signature_characters": 26946,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:index, :attributes), Tuple{Int64, NamedTuple{(:State, :BirthTime, :BranchingType, :CurrentPhysiologicalAge), Tuple{String, Float64, String, Float64}}}}, typeof(AMAPSim._add_hierarchy_node!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.RunContext{PlantSimEngine.CompiledCompositeModel{PlantSimEngine.CompositeModel{PlantSimEngine.ObjectRegistry, Array{Any, 1}, Nothing, Array{PlantSimEngin"
+    },
+    {
+      "milliseconds": 3504.5,
+      "line": 224,
+      "signature_characters": 19891,
+      "prefix": "precompile(Tuple{MultiScaleTreeGraph.var\"##traverse!#73\", Nothing, Nothing, Nothing, Nothing, Bool, Float64, typeof(MultiScaleTreeGraph.traverse!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.var\"#_objects_from_mtg##2#_objects_from_mtg##3\"{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.MTGObjectAdapter{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.Col"
+    },
+    {
+      "milliseconds": 3415.9,
+      "line": 699,
+      "signature_characters": 26897,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:index, :attributes), Tuple{Int64, NamedTuple{(:AnnualShootIndex, :BirthTime), Tuple{Int64, Float64}}}}, typeof(AMAPSim._add_hierarchy_node!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.RunContext{PlantSimEngine.CompiledCompositeModel{PlantSimEngine.CompositeModel{PlantSimEngine.ObjectRegistry, Array{Any, 1}, Nothing, Array{PlantSimEngine.ObjectInstance{T, R, O, OV, OOV} where OOV wher"
+    },
+    {
+      "milliseconds": 3387.2,
+      "line": 690,
+      "signature_characters": 27339,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:link, :index, :attributes), Tuple{Symbol, Int64, NamedTuple{(:Order, :ReiterationOrder, :DevelopmentSiteCount, :PhytomerCount, :InitialPhyllotaxyAngle, :Phyllotaxy, :Nature, :State, :BirthTime, :BranchingType, :LateralProductionIndex, :WhorlSlot, :WhorlSize, :BearerPhytomerID, :BearerAxisID, :BearerAxisPhytomerIndex, :BearerAxisInternodeIndex, :BearerInternodeID, :InitialPhysiologicalAge), Tuple{Int64, Int64, Int64, Int64, Float64, Float64, Int6"
+    },
+    {
+      "milliseconds": 3314.0,
+      "line": 572,
+      "signature_characters": 39115,
+      "prefix": "precompile(Tuple{typeof(AMAPSim._plan_apical_test!), AMAPSim.ApicalBudState{Float64}, Random.Xoshiro, AMAPSim.AMAPSimParameters{AMAPSim.AxisParameters{AMAPSim.ParameterGroup{NamedTuple{(:maximum_branching_order_nature_zero, :maximum_reiteration_order, :maximum_immediate_branching_order, :symbol_number, :maximum_growth_unit_count, :maximum_axis_physiological_age, :pruning_lag_after_axis_end, :pruning_lag_after_axis_death, :survival_probability, :progressive_pruning_coefficient, :topology_counting"
+    },
+    {
+      "milliseconds": 3215.0,
+      "line": 603,
+      "signature_characters": 27225,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:index, :attributes), Tuple{Int64, NamedTuple{(:ZonePhytomerIndex, :GrowthUnitPhytomerIndex, :CyclePhytomerIndex, :AxisPhytomerIndex, :LegacyZoneTestIndex, :LegacyGrowthUnitTestIndex, :LegacyCycleTestIndex, :LegacyAxisTestIndex, :GrowthUnitInternodeIndex, :CycleInternodeIndex, :AxisInternodeIndex, :BranchingState, :BirthTime), Tuple{Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, String, Float64}}}}, typeof(AMAPSim._a"
+    },
+    {
+      "milliseconds": 3153.9,
+      "line": 590,
+      "signature_characters": 26996,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:index, :attributes), Tuple{Int64, NamedTuple{(:CycleIndex, :DevelopmentSiteCount, :PhytomerCount, :BirthTime, :SympodialTransition, :SympodialPlanar), Tuple{Int64, Int64, Int64, Float64, Bool, Bool}}}}, typeof(AMAPSim._add_hierarchy_node!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.RunContext{PlantSimEngine.CompiledCompositeModel{PlantSimEngine.CompositeModel{PlantSimEngine.ObjectReg"
+    },
+    {
+      "milliseconds": 3081.3,
+      "line": 612,
+      "signature_characters": 26868,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:index, :link, :attributes), Tuple{Int64, Symbol, Base.Dict{Symbol, Any}}}, typeof(AMAPSim._add_hierarchy_node!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.RunContext{PlantSimEngine.CompiledCompositeModel{PlantSimEngine.CompositeModel{PlantSimEngine.ObjectRegistry, Array{Any, 1}, Nothing, Array{PlantSimEngine.ObjectInstance{T, R, O, OV, OOV} where OOV where OV where O where R where T,"
+    },
+    {
+      "milliseconds": 2964.6,
+      "line": 598,
+      "signature_characters": 26941,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:index, :attributes), Tuple{Int64, NamedTuple{(:ZoneIndex, :ZoneKind, :DevelopmentSiteCount, :PhytomerCount), Tuple{Int64, String, Int64, Int64}}}}, typeof(AMAPSim._add_hierarchy_node!), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, PlantSimEngine.RunContext{PlantSimEngine.CompiledCompositeModel{PlantSimEngine.CompositeModel{PlantSimEngine.ObjectRegistry, Array{Any, 1}, Nothing, Array{PlantSimEngine.Obj"
+    },
+    {
+      "milliseconds": 2553.2,
+      "line": 191,
+      "signature_characters": 19094,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:stage, :seed, :outputs), Tuple{Int64, Int64, Symbol}}, typeof(AMAPSim.generate_plant), AMAPSim.AMAPSimParameters{AMAPSim.AxisParameters{AMAPSim.ParameterGroup{NamedTuple{(:maximum_branching_order_nature_zero, :maximum_reiteration_order, :maximum_immediate_branching_order, :symbol_number, :maximum_growth_unit_count, :maximum_axis_physiological_age, :pruning_lag_after_axis_end, :pruning_lag_after_axis_death, :survival_probability, :progressive_pru"
+    },
+    {
+      "milliseconds": 1933.7,
+      "line": 727,
+      "signature_characters": 47670,
+      "prefix": "precompile(Tuple{typeof(AMAPSim._materialize_apical_test!), PlantSimEngine.Status{(:development_increment, :rng, :X, :Z, :random_seed, :amapsim_parameters, :Stage, :event_trace, :Y, :last_event_id, :branching_site_states, :development_sites, :bud_states, :processed_events, :node, :development_time, :event_queue), Tuple{Base.RefValue{Float64}, Base.RefValue{Random.Xoshiro}, Base.RefValue{Float64}, Base.RefValue{Float64}, Base.RefValue{UInt64}, Base.RefValue{AMAPSim.AMAPSimParameters{AMAPSim.AxisP"
+    },
+    {
+      "milliseconds": 1549.7,
+      "line": 802,
+      "signature_characters": 46735,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:current_event_id,), Tuple{AMAPSim.EventID}}, typeof(AMAPSim._remove_axis_subtree!), PlantSimEngine.Status{(:development_increment, :rng, :X, :Z, :random_seed, :amapsim_parameters, :Stage, :event_trace, :Y, :last_event_id, :branching_site_states, :development_sites, :bud_states, :processed_events, :node, :development_time, :event_queue), Tuple{Base.RefValue{Float64}, Base.RefValue{Random.Xoshiro}, Base.RefValue{Float64}, Base.RefValue{Float64}, B"
+    },
+    {
+      "milliseconds": 1473.3,
+      "line": 775,
+      "signature_characters": 24322,
+      "prefix": "precompile(Tuple{typeof(Core.kwcall), NamedTuple{(:counting_unit_override,), Tuple{Int64}}, typeof(AMAPSim._physical_branching_site), MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, AMAPSim.AMAPSimParameters{AMAPSim.AxisParameters{AMAPSim.ParameterGroup{NamedTuple{(:maximum_branching_order_nature_zero, :maximum_reiteration_order, :maximum_immediate_branching_order, "
+    }
+  ],
+  "scope": "diagnostic trace; not used as untraced baseline; entry times are not claimed disjoint"
+}

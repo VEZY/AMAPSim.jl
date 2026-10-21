@@ -1,0 +1,18 @@
+{
+  "base_commit": "a7bc6f4b47ed28ea805b5732e8413c25f5de8e04",
+  "tracked_before_count": 1202,
+  "unchanged_count": 1200,
+  "changed_existing_files": {
+    "ROADMAP.md": {
+      "before": "34b9d0845773fd032eabb9ad9fcabc1ca9a4d2c2ec64b5730f9ea1a861e43ce6",
+      "after": "9f5869ce791a1b528643c05eb1c8e2f65efc498d9270b38d3b229007e4077c8e"
+    },
+    "src/models/architecture_development.jl": {
+      "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a",
+      "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0"
+    }
+  },
+  "missing": [],
+  "historical_fixtures_helpers_evidence_dependencies_preserved": true,
+  "scope": "All files present in the initial tracked-file hash inventory; newly added files are outside this preservation check."
+}

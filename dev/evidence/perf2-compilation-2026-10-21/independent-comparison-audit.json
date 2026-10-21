@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "kind": "independent_perf2_candidate_B_retained_comparison_audit",
+  "status": "passed_production_comparison",
+  "created_at_utc": "2026-10-21T15:31:27.576754+00:00",
+  "method": "Read-only CPython stdlib TOML/JSON/SHA256 plus git diff/show; no Julia or simulator. Exact retained RNG bytes and semantic hashes compared; statistics independently recomputed.",
+  "reproduce": "python3 /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/audit-retained-comparison.py",
+  "auditor_sha256": "214205d396168e705630ace83333385d9fddf2d5443562b0c5e0a6b9e522150a",
+  "checks": {
+    "candidate_patch_digest": 1,
+    "current_source_exact_candidate_B": 1,
+    "one_uncommitted_production_source_only": 1,
+    "original_initializer_body_byte_identical": 1,
+    "current_git_base_matches_preserved_before": 1,
+    "process_completed_exit0_signal0_no_timeout": 4,
+    "snapshot_only_approved_source_difference": 4,
+    "snapshot_matches_candidate_source_digest": 4,
+    "identical_frozen_driver": 4,
+    "same_optimized_single_thread_flags": 4,
+    "current_snapshot_owner_unchanged": 202,
+    "before_source_preserved_privately": 2,
+    "process_postrun_snapshot_receipt": 4,
+    "launch_flags_bound": 4,
+    "profile_output_environment_bound": 4,
+    "driver_environment": 4,
+    "loaded_source_root": 4,
+    "driver_terminal_marker": 4,
+    "complete_stage_identity": 8,
+    "public_only_no_phased_engine": 8,
+    "full_output_geometry_mesh_checks_requested": 8,
+    "stage2_first_stage3_primed": 8,
+    "first_plus_five_fresh_public_repetitions": 8,
+    "same_perf2_harness": 8,
+    "unchanged_perf1_signature_owner": 8,
+    "per_report_source_snapshot": 8,
+    "per_report_compiler_and_threads": 8,
+    "input_bytes_bound": 8,
+    "ordinary_run_not_cpp_parity": 8,
+    "exact_iteration_sequence": 8,
+    "exact_public_timer_scope": 8,
+    "one_public_evaluation": 48,
+    "finite_nonnegative_metrics": 48,
+    "warm_public_compilation_exactly_zero": 40,
+    "fresh_equality_and_nonmutation_runtime_assertions": 48,
+    "all_retained_semantic_fields_identical": 48,
+    "geometry_preserves_complete_rng_state": 48,
+    "ordinary_xoshiro_same_julia": 100,
+    "rng_hex_length_and_digest": 100,
+    "production_state_matches_perf1": 52,
+    "production_output_geometry_mesh_matches_perf1": 52,
+    "before_after_all_semantic_fields_exact": 6,
+    "status_tests_exit0": 1,
+    "status_tests_128_pass": 1,
+    "bounded_replay_requested_stage_complete": 2,
+    "bounded_replay_event_rng_zero_counts": 2,
+    "bounded_replay_final_state_match": 2,
+    "replay_process_exit0_signal0_no_timeout": 2,
+    "replay_uses_exact_candidate_B": 2,
+    "replay_runtime_owner_unchanged": 102,
+    "replay_postrun_input_receipt": 2,
+    "replay_driver_unchanged": 2,
+    "independent_native_field_comparison_bound": 2,
+    "independent_native_reader_bound": 2
+  },
+  "source_before_sha256": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a",
+  "source_after_sha256": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+  "comparisons": [
+    {
+      "profile": "rauh",
+      "stage": 1,
+      "rng_hex_byte_exact": true,
+      "rng_sha256": "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b",
+      "state_output_geometry_mesh_exact": true,
+      "perf1_signatures_match": true,
+      "timing": "state_only_no_cold_claim"
+    },
+    {
+      "profile": "rauh",
+      "stage": 2,
+      "rng_hex_byte_exact": true,
+      "rng_sha256": "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8",
+      "state_output_geometry_mesh_exact": true,
+      "perf1_signatures_match": true,
+      "before": {
+        "first_wall_seconds": 161.294537375,
+        "first_compile_seconds": 160.460676597,
+        "warm_wall_seconds": [
+          0.179297292,
+          0.15948275,
+          0.482375917,
+          0.383943083,
+          0.21009475
+        ],
+        "warm_median_seconds": 0.21009475,
+        "warm_allocated_bytes": [
+          164907400,
+          164907400,
+          164907400,
+          164907400,
+          164907400
+        ],
+        "warm_median_allocated_bytes": 164907400,
+        "retained_bytes_each_repetition": [
+          3579805,
+          3579805,
+          3579805,
+          3579805,
+          3579805,
+          3579805
+        ]
+      },
+      "after": {
+        "first_wall_seconds": 130.993857833,
+        "first_compile_seconds": 130.687797333,
+        "warm_wall_seconds": [
+          0.108061291,
+          0.097973667,
+          0.098864084,
+          0.106799833,
+          0.093475041
+        ],
+        "warm_median_seconds": 0.098864084,
+        "warm_allocated_bytes": [
+          163753816,
+          163753816,
+          163753816,
+          163753816,
+          163753816
+        ],
+        "warm_median_allocated_bytes": 163753816,
+        "retained_bytes_each_repetition": [
+          3579853,
+          3579853,
+          3579853,
+          3579853,
+          3579853,
+          3579853
+        ]
+      },
+      "first_compile_reduction_fraction": 0.1855462652620814,
+      "warm_wall_ratio_after_before": 0.4705690361134679
+    },
+    {
+      "profile": "rauh",
+      "stage": 3,
+      "rng_hex_byte_exact": true,
+      "rng_sha256": "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef",
+      "state_output_geometry_mesh_exact": true,
+      "perf1_signatures_match": true,
+      "before": {
+        "first_wall_seconds": 40.194127083,
+        "first_compile_seconds": 38.767532249,
+        "warm_wall_seconds": [
+          0.520904584,
+          0.616391208,
+          0.533780458,
+          0.524611666,
+          1.171225083
+        ],
+        "warm_median_seconds": 0.533780458,
+        "warm_allocated_bytes": [
+          694773304,
+          694773304,
+          694773304,
+          694773304,
+          694773304
+        ],
+        "warm_median_allocated_bytes": 694773304,
+        "retained_bytes_each_repetition": [
+          12892962,
+          12892962,
+          12892962,
+          12892962,
+          12892962,
+          12892962
+        ]
+      },
+      "after": {
+        "first_wall_seconds": 29.564759667,
+        "first_compile_seconds": 29.044990376,
+        "warm_wall_seconds": [
+          0.452238667,
+          0.453472417,
+          0.445751459,
+          0.527085333,
+          0.552259
+        ],
+        "warm_median_seconds": 0.453472417,
+        "warm_allocated_bytes": [
+          688905736,
+          688905736,
+          688905736,
+          688905736,
+          688905736
+        ],
+        "warm_median_allocated_bytes": 688905736,
+        "retained_bytes_each_repetition": [
+          12893010,
+          12893010,
+          12893010,
+          12893010,
+          12893010,
+          12893010
+        ]
+      },
+      "first_compile_reduction_fraction": 0.2507908373056371,
+      "warm_wall_ratio_after_before": 0.8495485554100223
+    },
+    {
+      "profile": "merisier",
+      "stage": 1,
+      "rng_hex_byte_exact": true,
+      "rng_sha256": "c4f1f0d48d62a4a5173301daf8fd6acd8f4089eb00e0b958c84697e811ab4810",
+      "state_output_geometry_mesh_exact": true,
+      "perf1_signatures_match": true,
+      "timing": "state_only_no_cold_claim"
+    },
+    {
+      "profile": "merisier",
+      "stage": 2,
+      "rng_hex_byte_exact": true,
+      "rng_sha256": "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112",
+      "state_output_geometry_mesh_exact": true,
+      "perf1_signatures_match": true,
+      "before": {
+        "first_wall_seconds": 138.354713375,
+        "first_compile_seconds": 138.066539554,
+        "warm_wall_seconds": [
+          0.046427125,
+          0.025239417,
+          0.026108,
+          0.023028458,
+          0.02338675
+        ],
+        "warm_median_seconds": 0.025239417,
+        "warm_allocated_bytes": [
+          35784848,
+          35768432,
+          35784848,
+          35768432,
+          35768432
+        ],
+        "warm_median_allocated_bytes": 35768432,
+        "retained_bytes_each_repetition": [
+          1045156,
+          1082020,
+          1069732,
+          1082020,
+          1069732,
+          1069732
+        ]
+      },
+      "after": {
+        "first_wall_seconds": 114.171314459,
+        "first_compile_seconds": 113.931285789,
+        "warm_wall_seconds": [
+          0.060433834,
+          0.025338292,
+          0.0217945,
+          0.022216458,
+          0.021994333
+        ],
+        "warm_median_seconds": 0.022216458,
+        "warm_allocated_bytes": [
+          34837568,
+          34837568,
+          34837568,
+          34837568,
+          34853984
+        ],
+        "warm_median_allocated_bytes": 34837568,
+        "retained_bytes_each_repetition": [
+          1042324,
+          1042324,
+          1042324,
+          1042324,
+          1042324,
+          1054612
+        ]
+      },
+      "first_compile_reduction_fraction": 0.17480885551969905,
+      "warm_wall_ratio_after_before": 0.8802286518741698
+    },
+    {
+      "profile": "merisier",
+      "stage": 3,
+      "rng_hex_byte_exact": true,
+      "rng_sha256": "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb",
+      "state_output_geometry_mesh_exact": true,
+      "perf1_signatures_match": true,
+      "before": {
+        "first_wall_seconds": 0.267256083,
+        "first_compile_seconds": 0.16662671,
+        "warm_wall_seconds": [
+          0.092415917,
+          0.094886125,
+          0.092621792,
+          0.09247975,
+          0.092068042
+        ],
+        "warm_median_seconds": 0.09247975,
+        "warm_allocated_bytes": [
+          130601624,
+          130601624,
+          130601624,
+          130601624,
+          130601624
+        ],
+        "warm_median_allocated_bytes": 130601624,
+        "retained_bytes_each_repetition": [
+          2911652,
+          2911652,
+          2911652,
+          2911652,
+          2911652,
+          2911652
+        ]
+      },
+      "after": {
+        "first_wall_seconds": 0.266332875,
+        "first_compile_seconds": 0.169122208,
+        "warm_wall_seconds": [
+          0.101346625,
+          0.079327292,
+          0.07726275,
+          0.075590958,
+          0.085906875
+        ],
+        "warm_median_seconds": 0.079327292,
+        "warm_allocated_bytes": [
+          128848008,
+          128848008,
+          128848008,
+          128848008,
+          128848008
+        ],
+        "warm_median_allocated_bytes": 128848008,
+        "retained_bytes_each_repetition": [
+          2923220,
+          2923220,
+          2923220,
+          2923220,
+          2923220,
+          2923220
+        ]
+      },
+      "first_compile_reduction_fraction": -0.01497657848492584,
+      "warm_wall_ratio_after_before": 0.8577801302447292
+    }
+  ],
+  "process_metadata": {
+    "rauh": {
+      "before": {
+        "blas_threads": 1,
+        "cold_scope": "new process; existing package caches; no workload warmup",
+        "julia": "1.13.1",
+        "profile": "rauh",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 19342513472,
+            "allocation_count": 208558654,
+            "compile_seconds": 202.765176166,
+            "gc_seconds": 9.049893625,
+            "recompile_seconds": 0.005255541,
+            "seconds": 239.22568375
+          },
+          "stage3": {
+            "allocated_bytes": 40885456320,
+            "allocation_count": 203853969,
+            "compile_seconds": 39.136473959,
+            "gc_seconds": 6.535787501,
+            "recompile_seconds": 0.0,
+            "seconds": 134.401453042
+          }
+        },
+        "harness_include": {
+          "allocated_bytes": 28811296,
+          "allocation_count": 506488,
+          "compile_seconds": 0.330477498,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.205235,
+          "seconds": 0.436302875
+        },
+        "package_load": {
+          "allocated_bytes": 210508464,
+          "allocation_count": 3152135,
+          "compile_seconds": 0.015380917,
+          "gc_seconds": 0.241554749,
+          "recompile_seconds": 0.0,
+          "seconds": 4.405491125
+        }
+      },
+      "after": {
+        "blas_threads": 1,
+        "cold_scope": "new process; existing package caches; no workload warmup",
+        "julia": "1.13.1",
+        "profile": "rauh",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 18540645616,
+            "allocation_count": 195420165,
+            "compile_seconds": 165.081429043,
+            "gc_seconds": 3.534559043,
+            "recompile_seconds": 0.004938416,
+            "seconds": 186.960288458
+          },
+          "stage3": {
+            "allocated_bytes": 40851474080,
+            "allocation_count": 203852910,
+            "compile_seconds": 29.398697208,
+            "gc_seconds": 4.240614122,
+            "recompile_seconds": 0.0,
+            "seconds": 113.041839292
+          }
+        },
+        "harness_include": {
+          "allocated_bytes": 28812208,
+          "allocation_count": 506506,
+          "compile_seconds": 0.235729125,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.155140167,
+          "seconds": 0.290590625
+        },
+        "package_load": {
+          "allocated_bytes": 362699872,
+          "allocation_count": 5062635,
+          "compile_seconds": 0.169477081,
+          "gc_seconds": 0.241694375,
+          "recompile_seconds": 0.0,
+          "seconds": 8.807404917
+        }
+      }
+    },
+    "merisier": {
+      "before": {
+        "blas_threads": 1,
+        "cold_scope": "new process; existing package caches; no workload warmup",
+        "julia": "1.13.1",
+        "profile": "merisier",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 10613065856,
+            "allocation_count": 166937912,
+            "compile_seconds": 172.83739919,
+            "gc_seconds": 2.87496584,
+            "recompile_seconds": 0.005642083,
+            "seconds": 177.829070334
+          },
+          "stage3": {
+            "allocated_bytes": 7717565408,
+            "allocation_count": 38787767,
+            "compile_seconds": 0.229017501,
+            "gc_seconds": 1.207095254,
+            "recompile_seconds": 0.0,
+            "seconds": 16.532271458
+          }
+        },
+        "harness_include": {
+          "allocated_bytes": 28811296,
+          "allocation_count": 506488,
+          "compile_seconds": 0.193204623,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.115294792,
+          "seconds": 0.24204125
+        },
+        "package_load": {
+          "allocated_bytes": 209010480,
+          "allocation_count": 3132831,
+          "compile_seconds": 0.006980041,
+          "gc_seconds": 0.146638084,
+          "recompile_seconds": 0.0,
+          "seconds": 3.038846458
+        }
+      },
+      "after": {
+        "blas_threads": 1,
+        "cold_scope": "new process; existing package caches; no workload warmup",
+        "julia": "1.13.1",
+        "profile": "merisier",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 9811171328,
+            "allocation_count": 153745517,
+            "compile_seconds": 149.981500029,
+            "gc_seconds": 2.894201083,
+            "recompile_seconds": 0.0049615,
+            "seconds": 154.718070625
+          },
+          "stage3": {
+            "allocated_bytes": 7707013952,
+            "allocation_count": 38789358,
+            "compile_seconds": 0.228705208,
+            "gc_seconds": 1.231118377,
+            "recompile_seconds": 0.0,
+            "seconds": 16.931036958
+          }
+        },
+        "harness_include": {
+          "allocated_bytes": 28812384,
+          "allocation_count": 506489,
+          "compile_seconds": 0.18906525,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.112020001,
+          "seconds": 0.237337208
+        },
+        "package_load": {
+          "allocated_bytes": 208105104,
+          "allocation_count": 3120250,
+          "compile_seconds": 0.007412875,
+          "gc_seconds": 0.151893958,
+          "recompile_seconds": 0.0,
+          "seconds": 3.03621225
+        }
+      }
+    }
+  },
+  "bounded_replay_reports": {
+    "rauh": {
+      "status": "passed_independent_retained_data_and_closed_process",
+      "events": 219,
+      "uniforms": 414,
+      "zero_draws": 308,
+      "physical_rows": 773,
+      "scalar_comparisons": 41877,
+      "maximum_time_delta": 0.0,
+      "independent_native_audit_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/rauh-native-replay-audit.json",
+      "independent_native_audit_sha256": "48241b434909e0e6ebe8bf8cbca0b29bde94614bd92f5dbafb0da7e9f239d96b",
+      "generic_completed": false,
+      "requested_stage_completed": true
+    },
+    "merisier": {
+      "status": "passed_independent_retained_data_and_closed_process",
+      "events": 123,
+      "uniforms": 229,
+      "zero_draws": 108,
+      "physical_rows": 401,
+      "scalar_comparisons": 20590,
+      "maximum_time_delta": 0.0,
+      "independent_native_audit_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/merisier-native-replay-audit.json",
+      "independent_native_audit_sha256": "d1e3082e6c9222628cdd5f60803e19651bb27a77f2dc5131d6605abdce8ae4c7",
+      "generic_completed": false,
+      "requested_stage_completed": true
+    }
+  },
+  "limitations": [
+    "One process per profile/revision and one machine/seed, not a replicated cold-compilation experiment or confidence interval. Existing Julia package caches; stage3 follows stage2 and is explicitly primed. Package loading and harness inclusion are separately retained and are not part of the first public-generation compilation percentage.",
+    "The full public generate_plant(path;stage,seed,outputs=:none) timer is identical before/after. Outputs, geometry/mesh, copied exact RNG serialization, fingerprints, retained size, GC-before and report I/O are untimed.",
+    "PERF1 signatures match, but PERF1 retained only a copied RNG preview, not full serialized bytes. Full RNG byte equality is established directly between PERF2 before/after and repeats on Julia1.13.1 only.",
+    "State/mesh objects are not serialized; this audit verifies retained digests/counts and the successful frozen-harness assertions. It does not independently rehash unretained Julia scenes or mesh buffers.",
+    "Retained summarysize and allocation/timing data are observations, not semantic invariants or RSS. Production ordinary StandardSampling/Xoshiro counts need not equal shared-uniform C++ replay counts.",
+    "Replay reports are checked separately if available; their generic completed=false is not failure when requested_stage_completed=true. No independent offline event-row audit is claimed for events checked online but not retained.",
+    "No source algorithm, sampling law, callback order, scientific scope or fixture was changed by this audit. Compiler-only candidate changes private retained callable type and stack frames."
+  ],
+  "files_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/app/Project.toml": "10534c1e5193a771c53c6f3172172bdb4f13133ecb5928f944cdb05da2a56ad7",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/Project.toml": "7737cb7501b1f4b619ad45c7c25457b26f4ce77d74b66aede1b0c46262355544",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/README.md": "2364ef4e505a706526760211eac340ec292a11b66c9805fa431e726a150ca182",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/benchmarks.jl": "08799936254bb40b5742a2060585099a2f993606b7be423e78382e225acc2bd2",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/compare_reports.jl": "28a444ce6d0fd8f3ac897e46b83971b20892b7532bb0fc4459fdda027ace1b4e",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_baseline.jl": "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_mesh.jl": "b8c5575ef87abfc5d4c4fc4142e71c0992dfec345f11e6cd94b4fb5cdf91d75c",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_profile.jl": "30d2e92779b8ce538bed9fb67b89f954ab54a8256675de286716681fe90a70e5",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf2_compilation.jl": "fd0df29372da8eb855858cd2976f3b85b33f7298c8b0f9530d301454ba426057",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/Project.toml": "0dfeb954b041ff331311000092b3ee71ae9a30d0d9b293af5ecf82168ad96215",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/merisier-report.toml": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/rauh-report.toml": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/replay-merisier.jl": "8d0963b162123cb8a106ed672934b5b721d40e099cb1c247ab1b68bda8a3cb11",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/replay-rauh.jl": "619624b5f489cca59e79a841b7cf05be56852b9583268b4cf99c598dd2623d85",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/run-production.jl": "ae868a857790b14c595bb7282230b646ac2cda05a91b71476bfdcbf6697619de",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/Manifest.toml": "f9b49efe5cd65d7d369892281d3278eca729abfc5567aa94a70a2bff73ba2d0a",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/Project.toml": "466ee132bc826702f8b3958b53210ea9941421ebfe3357e8104b68f29ca12cb6",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/Manifest.toml": "6c4fa72fef0af16ae2c02cc9d503fe8b003ed7a8cdd13eda632b9afb64df4039",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/Project.toml": "bee94d2ad91d54eba5274d2e04addae9d0904f7f3c4300874976bb8aa8bfb0c6",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/ecophysiology/Project.toml": "71c74946044399fa699b7ffc7a9905a81cf6f6878302237bc99611137e020ac8",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/yearly_light/Project.toml": "ed6939e36edcfb945c56b88e59089ac4b80909b9e85145201265a6b66ee07a51",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl": "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl": "707c1d6f5b63c8325bfcd0e3c844317b79e945b45036a6c5a6324a39aa8720e5",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/switching.jl": "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/manifest.jl": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/tables.jl": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/normalization.jl": "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/extensions/Project.toml": "0732273bdbb0e69e5fd27128f6b2089fe56da5ce5ede0b1cfd96d9ae283bad49",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/categorical_profile_replay/merisier_stage2/input.fpa": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-status-initializer-compilation.jl": "fc211ea832c5ac994a3f6f11d053d7bb6ebab4c7ec447a0e403dbfb6d8068ba3",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-status-ownership.jl": "5c43aabc8851b0209fe789fec5860ed9d46a0159dc26736d2f7d1c52d1edd344",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/merisier-final/mesh-stage1.toml": "f15dd38215bc64f959f13099676e29358e982dcf58484d93c366d2a6e3731b15",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/merisier-final/mesh-stage2.toml": "f8f9b6538ae8983aad8326d325173dd423e07d42e3c3d2c9e38db95469639a5f",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/merisier-final/mesh-stage3.toml": "ce7aae8294f4ef82cc15ef036bb9ae3d9aa865690a88b529cfd70dd94b6d87af",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/merisier-final/stage1.toml": "a16a9d2d5738dd69ac696adc18c39640215304ee247890b6eba7a7e9bf538aa8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/merisier-final/stage2.toml": "f4d9392f03c11a00684d27a621112134d375c8d7a124c82c4afa3936a0f0cd59",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/merisier-final/stage3.toml": "25e2c54d11d949f46434f749731a2c0fe1de5467315bf92ea0a0d2118aaaf4bf",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh-final/mesh-stage1.toml": "2531e9a3734fe6cee3c54f484c89371090b5411cca939fc19ea0e8b924612a01",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh-final/mesh-stage2.toml": "5eba65db3f3b7a29259d1618b6e4ecd6961c2009fa4d94f35036545be3464c78",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh-final/mesh-stage3.toml": "d16b13029649512d96c3ed34cd91625a19b4c1e15c58b351a253744310155fb2",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh-final/stage1.toml": "ba0caf314239e6a8693e3c62dd55972f120281433ef53c83b794ec0f427728d1",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh-final/stage2.toml": "4fe25e5d0935494ebdc5e51597d4c37ce9cc95eac230fa5d2d11a529635c3b3d",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh-final/stage3.toml": "e75d9087649c190f0ed79586d9c1709d98ae1c17434b5465aeca6a86aaef74e8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/close-result.json": "c2eedf637e22e39584a5e2a9247ab32f2ac0b9d3caf56f55a8aee4b5b8b6ecc2",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/driver-metadata.toml": "36aee9638f7719a71ee7e290c0c5ad5e1d1134ff07545c80537a99e0317d94c9",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/launch-args.json": "8f8840fff90bb205d7dc798c9249f87ddbe00a1282683e0049fc6151f5864817",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/process.log": "83d419617df5b2e50ac9ca73056b21601c536e680ac2e42cd23b7fe86d337be9",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/source-before.json": "450d9e4e67390340d119ddecc48e4b95ecad0693772a53c4fc794c16df8fe01c",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/source-unchanged.json": "ded6d0e4924aae010233d8d60eab3e22d1e8ad13594e23a3cfb195946981d5d8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/stage1-state.toml": "688c9e94ff7cc24caa5457827c10c550643d8c01cc26b32775c591bb97b27934",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/stage2.toml": "f3ba82ef16dee8625df7966e52ad268521d2cf7d9bd06685c995337e51253d51",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/stage3.toml": "1fd1a7faa29a876d1ea87350a164c185801b3a3cd116ce01f0a331fdefc7f9bb",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/close-result.json": "7e3defafa277659daaa51c01d09fc9ba5eb9bdc184b6af5153fef0c324712c4c",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/driver-metadata.toml": "d567931e891806a60280165ca0e05e85634ace14601aa2f50fba1cdff1a9c0af",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/launch-args.json": "33e5998bcf3875d7ff7ccec51fcddd18d995999489bdc7915ad9fe7ab1be7b41",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/process.log": "ca0fd79133597220cdf88b50a1613c53a89d91bf5388dc0176b20b4886b7a627",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/source-before.json": "450d9e4e67390340d119ddecc48e4b95ecad0693772a53c4fc794c16df8fe01c",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/source-unchanged.json": "ded6d0e4924aae010233d8d60eab3e22d1e8ad13594e23a3cfb195946981d5d8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/stage1-state.toml": "9d1a009b80397942ba39f98658d879b45a473a467b1cc430205b10c78a98e720",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/stage2.toml": "67e08b97ae68780cdd2f26e48ee5c640d362f393425525587f91cfa912d3287a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/stage3.toml": "8c54226853ca84b6d1fa5c8f31daeb3cfdc67bce87eed320e7180d25c65e0326",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/architecture-development-before.jl": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/audit-native-replay-reports.py": "2fd3a85196430832792828e7b14cda07f6e694987c74c8e91c538f903a7213b1",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/audit-retained-comparison.py": "214205d396168e705630ace83333385d9fddf2d5443562b0c5e0a6b9e522150a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/close-result.json": "aca05432b3c084f34cb0faf6fa61632cf7208356eb8e2b19b29a5556df31263e",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/driver-metadata.toml": "7e253dd0a8c9fc6bfb39f38b41e7a6535a3cc17c0e19285ffc3767b244e5d67c",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/launch-args.json": "5d136f0402722b144755725426ca037e894a718e0b661e692c485d5d824a4cd9",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/process.log": "22320dd0b755c5884674e7b451aedc2377555f07a7c68c96a9d172287e26ed21",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/source-before.json": "1d09ca66e59dc0b7cb4b753b7cf7e472f0a60373cc026038ea4fe0879e87c5c7",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/source-unchanged.json": "ab0f141ed4c8b25eadee0f9345feb3ab3838689632f4d864c9e6237c889aceff",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/stage1-state.toml": "688c9e94ff7cc24caa5457827c10c550643d8c01cc26b32775c591bb97b27934",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/stage2.toml": "585daf781d6eaa96065ceec2673a25af9c2551d5e282b995b407c944649710fb",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/stage3.toml": "7c5854429708631b2b3d133d563004079f1cf09844c8192edbddf437c413b0a0",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/close-result.json": "fc9aa9e4c673f0ed71c0a28295211929375a728909e4ab30ff12df7d916543b7",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/driver-metadata.toml": "741347f98b0b28ab83183937c2cb03cccc822e4f3a334e0f358133a2f5d3ad4f",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/launch-args.json": "1d410e96977f6584bfaddd0a45112c7b7e66578ccd5169c5429fa0f0952c9b15",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/process.log": "1ad9cc1c9b2b721e75c0abc02282ab1fc7cc35fc089d89c86158f8f4b74d87c8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/source-before.json": "1d09ca66e59dc0b7cb4b753b7cf7e472f0a60373cc026038ea4fe0879e87c5c7",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/source-unchanged.json": "ab0f141ed4c8b25eadee0f9345feb3ab3838689632f4d864c9e6237c889aceff",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/stage1-state.toml": "9d1a009b80397942ba39f98658d879b45a473a467b1cc430205b10c78a98e720",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/stage2.toml": "99ef55f97c143ae392b864800c8aeac9312e46be82a91bdc129f911fdb5f1643",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/stage3.toml": "c3f07eba2c1c4ae169e203f05e4e569ee68bd3f9c8011169df43dd8c981ceff3",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/candidate-B-stable-status-initializer.patch": "7a9d3e7ce56f721b2d5d17614a13e57c72c3737aa9a89aa580f697797c980ad6",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/candidate-patches.json": "3d40415a5318d813c4d323f9cdf3b8b3014505f03cd01d7cec8e317f9f82bd55",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/merisier-native-replay-audit.json": "d1e3082e6c9222628cdd5f60803e19651bb27a77f2dc5131d6605abdce8ae4c7",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/rauh-native-replay-audit.json": "48241b434909e0e6ebe8bf8cbca0b29bde94614bd92f5dbafb0da7e9f239d96b",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/replay-merisier/close-result.json": "be3a267c975be5247c4c1839cb1cf66153d77f4aeca5455abba48f1e4b646af4",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/replay-merisier/source-before.json": "6336791478694ff45b43411ab48bde7ae65a3d08174a4138a9811fb6cd076c1a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/replay-merisier/source-unchanged.json": "539feebfa01543643127049b1f6d725c488f7ed85fe56792cdda92c60adf0b9f",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/replay-rauh/close-result.json": "4628f401773e8d32523f9904af1390f317e4326f291ab6202adc7725ab3eb57d",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/replay-rauh/source-before.json": "a47c4416e49f5379ca274e85127ad6cf4edb8fbde816fbd911981ac4426e8e6d",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/replay-rauh/source-unchanged.json": "d4e33eabe0fe115dc6edac8af996d52a6bb2bc85cf031d0abc389eb98eae6e00",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/status-tests/close-result.json": "33dccb8a9cb15f5415119712e8d01242e9f0f1caf2c9de725dfbe7baff521ea0",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/status-tests/process.log": "a01318da46d38b699d635af37b4ba7036aa2e13f6fb97239c1a26de637443037"
+  }
+}

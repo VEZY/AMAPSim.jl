@@ -1,0 +1,39 @@
+blas_threads = 1
+cold_scope = "new process; existing package caches; no workload warmup"
+julia = "1.13.1"
+profile = "rauh"
+project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+threads = 1
+
+[cases.stage2]
+allocated_bytes = 18540645616
+allocation_count = 195420165
+compile_seconds = 165.081429043
+gc_seconds = 3.534559043
+recompile_seconds = 0.004938416
+seconds = 186.960288458
+
+[cases.stage3]
+allocated_bytes = 40851474080
+allocation_count = 203852910
+compile_seconds = 29.398697208
+gc_seconds = 4.240614122
+recompile_seconds = 0.0
+seconds = 113.041839292
+
+[harness_include]
+allocated_bytes = 28812208
+allocation_count = 506506
+compile_seconds = 0.235729125
+gc_seconds = 0.0
+recompile_seconds = 0.155140167
+seconds = 0.290590625
+
+[package_load]
+allocated_bytes = 362699872
+allocation_count = 5062635
+compile_seconds = 0.169477081
+gc_seconds = 0.241694375
+recompile_seconds = 0.0
+seconds = 8.807404917

@@ -1,0 +1,33 @@
+output_sha256 = "e25e63be017dd2ef9db7ffe0f6a69c6aab23e1465d07bfe5b69a579dbc7488ed"
+state_sha256 = "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4"
+
+[counts]
+AnnualShoot_count = 30
+Axis_count = 30
+Bud_count = 30
+GrowthCycle_count = 14
+GrowthUnit_count = 14
+Internode_count = 30
+Phytomer_count = 29
+Plant_count = 1
+Scene_count = 1
+Zone_count = 15
+development_site_count = 29
+event_count = 29
+node_count = 194
+pending_event_count = 30
+
+[geometry]
+geometry_table_row_count = 29
+geometry_table_sha256 = "d8d8c8cf30623fe27e35f8e59db7f03bd475620a493b5ff690e7b83949f6d28e"
+mesh_sha256 = "1b2b9397dc0db5c7a6d49453d2a9fb570f8de86d178fbb5057474235dd7494af"
+triangle_count = 464
+vertex_count = 464
+
+[rng_state]
+byte_count = 91
+encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+julia_version = "1.13.1"
+serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+type = "Random.Xoshiro"

@@ -1,0 +1,1428 @@
+{
+  "comparison_script_sha256": "bcde0a4607af3bdf69fbc5565ddfd18f0a59497d2881943d3f3ca19ee6c51142",
+  "inputs": {
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/close-result.json": {
+      "bytes": 228,
+      "sha256": "c2eedf637e22e39584a5e2a9247ab32f2ac0b9d3caf56f55a8aee4b5b8b6ecc2"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/driver-metadata.toml": {
+      "bytes": 990,
+      "sha256": "36aee9638f7719a71ee7e290c0c5ad5e1d1134ff07545c80537a99e0317d94c9"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/source-before.json": {
+      "bytes": 5649,
+      "sha256": "450d9e4e67390340d119ddecc48e4b95ecad0693772a53c4fc794c16df8fe01c"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/source-unchanged.json": {
+      "bytes": 163,
+      "sha256": "ded6d0e4924aae010233d8d60eab3e22d1e8ad13594e23a3cfb195946981d5d8"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/stage2.toml": {
+      "bytes": 23231,
+      "sha256": "f3ba82ef16dee8625df7966e52ad268521d2cf7d9bd06685c995337e51253d51"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-merisier/stage3.toml": {
+      "bytes": 23293,
+      "sha256": "1fd1a7faa29a876d1ea87350a164c185801b3a3cd116ce01f0a331fdefc7f9bb"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/close-result.json": {
+      "bytes": 228,
+      "sha256": "7e3defafa277659daaa51c01d09fc9ba5eb9bdc184b6af5153fef0c324712c4c"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/driver-metadata.toml": {
+      "bytes": 995,
+      "sha256": "d567931e891806a60280165ca0e05e85634ace14601aa2f50fba1cdff1a9c0af"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/source-before.json": {
+      "bytes": 5649,
+      "sha256": "450d9e4e67390340d119ddecc48e4b95ecad0693772a53c4fc794c16df8fe01c"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/source-unchanged.json": {
+      "bytes": 163,
+      "sha256": "ded6d0e4924aae010233d8d60eab3e22d1e8ad13594e23a3cfb195946981d5d8"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/stage2.toml": {
+      "bytes": 23366,
+      "sha256": "67e08b97ae68780cdd2f26e48ee5c640d362f393425525587f91cfa912d3287a"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/after-rauh/stage3.toml": {
+      "bytes": 23461,
+      "sha256": "8c54226853ca84b6d1fa5c8f31daeb3cfdc67bce87eed320e7180d25c65e0326"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/close-result.json": {
+      "bytes": 228,
+      "sha256": "aca05432b3c084f34cb0faf6fa61632cf7208356eb8e2b19b29a5556df31263e"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/driver-metadata.toml": {
+      "bytes": 992,
+      "sha256": "7e253dd0a8c9fc6bfb39f38b41e7a6535a3cc17c0e19285ffc3767b244e5d67c"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/source-before.json": {
+      "bytes": 5649,
+      "sha256": "1d09ca66e59dc0b7cb4b753b7cf7e472f0a60373cc026038ea4fe0879e87c5c7"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/source-unchanged.json": {
+      "bytes": 163,
+      "sha256": "ab0f141ed4c8b25eadee0f9345feb3ab3838689632f4d864c9e6237c889aceff"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/stage2.toml": {
+      "bytes": 23230,
+      "sha256": "585daf781d6eaa96065ceec2673a25af9c2551d5e282b995b407c944649710fb"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-merisier/stage3.toml": {
+      "bytes": 23292,
+      "sha256": "7c5854429708631b2b3d133d563004079f1cf09844c8192edbddf437c413b0a0"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/close-result.json": {
+      "bytes": 228,
+      "sha256": "fc9aa9e4c673f0ed71c0a28295211929375a728909e4ab30ff12df7d916543b7"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/driver-metadata.toml": {
+      "bytes": 991,
+      "sha256": "741347f98b0b28ab83183937c2cb03cccc822e4f3a334e0f358133a2f5d3ad4f"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/source-before.json": {
+      "bytes": 5649,
+      "sha256": "1d09ca66e59dc0b7cb4b753b7cf7e472f0a60373cc026038ea4fe0879e87c5c7"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/source-unchanged.json": {
+      "bytes": 163,
+      "sha256": "ab0f141ed4c8b25eadee0f9345feb3ab3838689632f4d864c9e6237c889aceff"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/stage2.toml": {
+      "bytes": 23364,
+      "sha256": "99ef55f97c143ae392b864800c8aeac9312e46be82a91bdc129f911fdb5f1643"
+    },
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/before-rauh/stage3.toml": {
+      "bytes": 23467,
+      "sha256": "c3f07eba2c1c4ae169e203f05e4e569ee68bd3f9c8011169df43dd8c981ceff3"
+    }
+  },
+  "kind": "perf2_single_pair_comparison",
+  "limitations": [
+    "One cold process per profile/revision: no cold variance or confidence interval is estimated.",
+    "Installed package caches and filesystem caches were reused; cache contents were not independently inventoried.",
+    "A source edit can invalidate/rebuild package caches and move work into package loading; load/harness timings remain separate.",
+    "Stage3 follows stage2 in the same process and is not a cold workload.",
+    "Warm ranges describe five sequential repetitions, not five independent cold processes.",
+    "Compilation counters overlap measured wall time; no subtraction is used to infer pure simulation.",
+    "Machine load, thermal state and OS cache order are not controlled by these reports."
+  ],
+  "profiles": {
+    "merisier": {
+      "all_pinned_file_differences": {
+        "src/models/architecture_development.jl": {
+          "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+          "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+        }
+      },
+      "driver_sha256_equal": true,
+      "flags": {
+        "after": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O2",
+          "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+          "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/run-production.jl"
+        ],
+        "before": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O2",
+          "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+          "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/run-production.jl"
+        ]
+      },
+      "flags_equal": true,
+      "harness_include": {
+        "allocated_bytes": {
+          "after": 28812384,
+          "after_over_before": 1.0000377629663033,
+          "before": 28811296,
+          "percent_change": 0.0037762966303311885
+        },
+        "allocation_count": {
+          "after": 506489,
+          "after_over_before": 1.0000019743804394,
+          "before": 506488,
+          "percent_change": 0.00019743804393623776
+        },
+        "compile_seconds": {
+          "after": 0.18906525,
+          "after_over_before": 0.9785751865782217,
+          "before": 0.193204623,
+          "percent_change": -2.1424813421778266
+        },
+        "gc_seconds": {
+          "after": 0.0,
+          "after_over_before": null,
+          "before": 0.0,
+          "percent_change": null
+        },
+        "recompile_seconds": {
+          "after": 0.112020001,
+          "after_over_before": 0.971596366642476,
+          "before": 0.115294792,
+          "percent_change": -2.840363335752405
+        },
+        "seconds": {
+          "after": 0.237337208,
+          "after_over_before": 0.9805651226805348,
+          "before": 0.24204125,
+          "percent_change": -1.943487731946525
+        }
+      },
+      "package_load": {
+        "allocated_bytes": {
+          "after": 208105104,
+          "after_over_before": 0.9956682746243155,
+          "before": 209010480,
+          "percent_change": -0.4331725375684492
+        },
+        "allocation_count": {
+          "after": 3120250,
+          "after_over_before": 0.9959841434153327,
+          "before": 3132831,
+          "percent_change": -0.4015856584667299
+        },
+        "compile_seconds": {
+          "after": 0.007412875,
+          "after_over_before": 1.0620102374756824,
+          "before": 0.006980041,
+          "percent_change": 6.201023747568235
+        },
+        "gc_seconds": {
+          "after": 0.151893958,
+          "after_over_before": 1.035842489594995,
+          "before": 0.146638084,
+          "percent_change": 3.584248959499492
+        },
+        "recompile_seconds": {
+          "after": 0.0,
+          "after_over_before": null,
+          "before": 0.0,
+          "percent_change": null
+        },
+        "seconds": {
+          "after": 3.03621225,
+          "after_over_before": 0.9991331552823062,
+          "before": 3.038846458,
+          "percent_change": -0.08668447176938265
+        }
+      },
+      "processes": {
+        "after": {
+          "exitcode": 0,
+          "running": false,
+          "status": "passed",
+          "termsignal": 0,
+          "timed_out": false
+        },
+        "before": {
+          "exitcode": 0,
+          "running": false,
+          "status": "passed",
+          "termsignal": 0,
+          "timed_out": false
+        }
+      },
+      "source_preservation": {
+        "after": {
+          "before_sha256": "450d9e4e67390340d119ddecc48e4b95ecad0693772a53c4fc794c16df8fe01c",
+          "driver_unchanged": true,
+          "file_count": 51,
+          "status": "unchanged"
+        },
+        "before": {
+          "before_sha256": "1d09ca66e59dc0b7cb4b753b7cf7e472f0a60373cc026038ea4fe0879e87c5c7",
+          "driver_unchanged": true,
+          "file_count": 51,
+          "status": "unchanged"
+        }
+      },
+      "stages": {
+        "2": {
+          "counts": {
+            "AnnualShoot_count": 14,
+            "Axis_count": 14,
+            "Bud_count": 14,
+            "GrowthCycle_count": 13,
+            "GrowthUnit_count": 13,
+            "Internode_count": 38,
+            "Phytomer_count": 37,
+            "Plant_count": 1,
+            "Scene_count": 1,
+            "Zone_count": 15,
+            "development_site_count": 46,
+            "event_count": 55,
+            "node_count": 160,
+            "pending_event_count": 14
+          },
+          "environment_differences": {},
+          "exact_state_rng_outputs_geometry_equal": true,
+          "first_call_scope": "fresh process with existing package caches",
+          "first_public": {
+            "allocated_bytes": {
+              "after": 2131895152,
+              "after_over_before": 0.7268638152114281,
+              "before": 2933004928,
+              "percent_change": -27.313618478857194
+            },
+            "allocation_count": {
+              "after": 37530927,
+              "after_over_before": 0.7402602997043273,
+              "before": 50699635,
+              "percent_change": -25.973970029567273
+            },
+            "compile_seconds": {
+              "after": 113.931285789,
+              "after_over_before": 0.825191144480301,
+              "before": 138.066539554,
+              "percent_change": -17.480885551969905
+            },
+            "gc_seconds": {
+              "after": 0.431305502,
+              "after_over_before": 1.0173143298547391,
+              "before": 0.423964835,
+              "percent_change": 1.731432985473913
+            },
+            "recompile_seconds": {
+              "after": 0.0,
+              "after_over_before": null,
+              "before": 0.0,
+              "percent_change": null
+            },
+            "seconds": {
+              "after": 114.171314459,
+              "after_over_before": 0.8252072638071049,
+              "before": 138.354713375,
+              "percent_change": -17.479273619289515
+            }
+          },
+          "production_source_differences": {
+            "src/models/architecture_development.jl": {
+              "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+              "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+            }
+          },
+          "status": "comparable",
+          "warm_phases_after_public_priming": {},
+          "warm_public": {
+            "after": {
+              "allocated_bytes": {
+                "individual": [
+                  34837568,
+                  34837568,
+                  34837568,
+                  34837568,
+                  34853984
+                ],
+                "maximum": 34853984,
+                "median": 34837568,
+                "minimum": 34837568
+              },
+              "allocation_count": {
+                "individual": [
+                  188021,
+                  188021,
+                  188021,
+                  188021,
+                  188023
+                ],
+                "maximum": 188023,
+                "median": 188021,
+                "minimum": 188021
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.060433834,
+                  0.025338292,
+                  0.0217945,
+                  0.022216458,
+                  0.021994333
+                ],
+                "maximum": 0.060433834,
+                "median": 0.022216458,
+                "minimum": 0.0217945
+              }
+            },
+            "before": {
+              "allocated_bytes": {
+                "individual": [
+                  35784848,
+                  35768432,
+                  35784848,
+                  35768432,
+                  35768432
+                ],
+                "maximum": 35784848,
+                "median": 35768432,
+                "minimum": 35768432
+              },
+              "allocation_count": {
+                "individual": [
+                  188025,
+                  188023,
+                  188025,
+                  188023,
+                  188023
+                ],
+                "maximum": 188025,
+                "median": 188023,
+                "minimum": 188023
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.046427125,
+                  0.025239417,
+                  0.026108,
+                  0.023028458,
+                  0.02338675
+                ],
+                "maximum": 0.046427125,
+                "median": 0.025239417,
+                "minimum": 0.023028458
+              }
+            },
+            "median_change": {
+              "allocated_bytes": {
+                "after": 34837568,
+                "after_over_before": 0.9739752639981535,
+                "before": 35768432,
+                "percent_change": -2.6024736001846516
+              },
+              "allocation_count": {
+                "after": 188021,
+                "after_over_before": 0.9999893630034623,
+                "before": 188023,
+                "percent_change": -0.001063699653769401
+              },
+              "compile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "gc_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "recompile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "seconds": {
+                "after": 0.022216458,
+                "after_over_before": 0.8802286518741698,
+                "before": 0.025239417,
+                "percent_change": -11.977134812583024
+              }
+            }
+          },
+          "workload_differences": {}
+        },
+        "3": {
+          "counts": {
+            "AnnualShoot_count": 72,
+            "Axis_count": 72,
+            "Bud_count": 72,
+            "GrowthCycle_count": 66,
+            "GrowthUnit_count": 66,
+            "Internode_count": 162,
+            "Phytomer_count": 161,
+            "Plant_count": 1,
+            "Scene_count": 1,
+            "Zone_count": 72,
+            "development_site_count": 180,
+            "event_count": 199,
+            "node_count": 745,
+            "pending_event_count": 72
+          },
+          "environment_differences": {},
+          "exact_state_rng_outputs_geometry_equal": true,
+          "first_call_scope": "first stage3 call after stage2 priming; NOT process cold",
+          "first_public": {
+            "allocated_bytes": {
+              "after": 141000824,
+              "after_over_before": 0.9877146389437943,
+              "before": 142754616,
+              "percent_change": -1.2285361056205701
+            },
+            "allocation_count": {
+              "after": 798976,
+              "after_over_before": 1.0000162710914022,
+              "before": 798963,
+              "percent_change": 0.0016271091402231264
+            },
+            "compile_seconds": {
+              "after": 0.169122208,
+              "after_over_before": 1.0149765784849258,
+              "before": 0.16662671,
+              "percent_change": 1.497657848492584
+            },
+            "gc_seconds": {
+              "after": 0.0,
+              "after_over_before": null,
+              "before": 0.0,
+              "percent_change": null
+            },
+            "recompile_seconds": {
+              "after": 0.0,
+              "after_over_before": null,
+              "before": 0.0,
+              "percent_change": null
+            },
+            "seconds": {
+              "after": 0.266332875,
+              "after_over_before": 0.9965456052874951,
+              "before": 0.267256083,
+              "percent_change": -0.345439471250486
+            }
+          },
+          "production_source_differences": {
+            "src/models/architecture_development.jl": {
+              "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+              "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+            }
+          },
+          "status": "comparable",
+          "warm_phases_after_public_priming": {},
+          "warm_public": {
+            "after": {
+              "allocated_bytes": {
+                "individual": [
+                  128848008,
+                  128848008,
+                  128848008,
+                  128848008,
+                  128848008
+                ],
+                "maximum": 128848008,
+                "median": 128848008,
+                "minimum": 128848008
+              },
+              "allocation_count": {
+                "individual": [
+                  568304,
+                  568304,
+                  568304,
+                  568304,
+                  568304
+                ],
+                "maximum": 568304,
+                "median": 568304,
+                "minimum": 568304
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.101346625,
+                  0.079327292,
+                  0.07726275,
+                  0.075590958,
+                  0.085906875
+                ],
+                "maximum": 0.101346625,
+                "median": 0.079327292,
+                "minimum": 0.075590958
+              }
+            },
+            "before": {
+              "allocated_bytes": {
+                "individual": [
+                  130601624,
+                  130601624,
+                  130601624,
+                  130601624,
+                  130601624
+                ],
+                "maximum": 130601624,
+                "median": 130601624,
+                "minimum": 130601624
+              },
+              "allocation_count": {
+                "individual": [
+                  568292,
+                  568292,
+                  568292,
+                  568292,
+                  568292
+                ],
+                "maximum": 568292,
+                "median": 568292,
+                "minimum": 568292
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.092415917,
+                  0.094886125,
+                  0.092621792,
+                  0.09247975,
+                  0.092068042
+                ],
+                "maximum": 0.094886125,
+                "median": 0.09247975,
+                "minimum": 0.092068042
+              }
+            },
+            "median_change": {
+              "allocated_bytes": {
+                "after": 128848008,
+                "after_over_before": 0.9865727856492811,
+                "before": 130601624,
+                "percent_change": -1.342721435071892
+              },
+              "allocation_count": {
+                "after": 568304,
+                "after_over_before": 1.0000211159052037,
+                "before": 568292,
+                "percent_change": 0.0021115905203705765
+              },
+              "compile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "gc_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "recompile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "seconds": {
+                "after": 0.079327292,
+                "after_over_before": 0.8577801302447292,
+                "before": 0.09247975,
+                "percent_change": -14.221986975527079
+              }
+            }
+          },
+          "workload_differences": {}
+        }
+      },
+      "status": "complete_single_pair_observation",
+      "workspace_manifest_sha256_equal": true
+    },
+    "rauh": {
+      "all_pinned_file_differences": {
+        "src/models/architecture_development.jl": {
+          "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+          "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+        }
+      },
+      "driver_sha256_equal": true,
+      "flags": {
+        "after": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O2",
+          "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+          "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/run-production.jl"
+        ],
+        "before": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O2",
+          "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+          "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-compilation-2026-10-21/run-production.jl"
+        ]
+      },
+      "flags_equal": true,
+      "harness_include": {
+        "allocated_bytes": {
+          "after": 28812208,
+          "after_over_before": 1.000031654251166,
+          "before": 28811296,
+          "percent_change": 0.0031654251166024494
+        },
+        "allocation_count": {
+          "after": 506506,
+          "after_over_before": 1.0000355388479096,
+          "before": 506488,
+          "percent_change": 0.003553884790963302
+        },
+        "compile_seconds": {
+          "after": 0.235729125,
+          "after_over_before": 0.7132985647331427,
+          "before": 0.330477498,
+          "percent_change": -28.67014352668573
+        },
+        "gc_seconds": {
+          "after": 0.0,
+          "after_over_before": null,
+          "before": 0.0,
+          "percent_change": null
+        },
+        "recompile_seconds": {
+          "after": 0.155140167,
+          "after_over_before": 0.7559147659999512,
+          "before": 0.205235,
+          "percent_change": -24.408523400004878
+        },
+        "seconds": {
+          "after": 0.290590625,
+          "after_over_before": 0.6660295901098521,
+          "before": 0.436302875,
+          "percent_change": -33.39704098901479
+        }
+      },
+      "package_load": {
+        "allocated_bytes": {
+          "after": 362699872,
+          "after_over_before": 1.7229704930059249,
+          "before": 210508464,
+          "percent_change": 72.29704930059249
+        },
+        "allocation_count": {
+          "after": 5062635,
+          "after_over_before": 1.6060971373370747,
+          "before": 3152135,
+          "percent_change": 60.60971373370747
+        },
+        "compile_seconds": {
+          "after": 0.169477081,
+          "after_over_before": 11.018659095553277,
+          "before": 0.015380917,
+          "percent_change": 1001.8659095553277
+        },
+        "gc_seconds": {
+          "after": 0.241694375,
+          "after_over_before": 1.0005780304489065,
+          "before": 0.241554749,
+          "percent_change": 0.05780304489064747
+        },
+        "recompile_seconds": {
+          "after": 0.0,
+          "after_over_before": null,
+          "before": 0.0,
+          "percent_change": null
+        },
+        "seconds": {
+          "after": 8.807404917,
+          "after_over_before": 1.9991879831559074,
+          "before": 4.405491125,
+          "percent_change": 99.91879831559073
+        }
+      },
+      "processes": {
+        "after": {
+          "exitcode": 0,
+          "running": false,
+          "status": "passed",
+          "termsignal": 0,
+          "timed_out": false
+        },
+        "before": {
+          "exitcode": 0,
+          "running": false,
+          "status": "passed",
+          "termsignal": 0,
+          "timed_out": false
+        }
+      },
+      "source_preservation": {
+        "after": {
+          "before_sha256": "450d9e4e67390340d119ddecc48e4b95ecad0693772a53c4fc794c16df8fe01c",
+          "driver_unchanged": true,
+          "file_count": 51,
+          "status": "unchanged"
+        },
+        "before": {
+          "before_sha256": "1d09ca66e59dc0b7cb4b753b7cf7e472f0a60373cc026038ea4fe0879e87c5c7",
+          "driver_unchanged": true,
+          "file_count": 51,
+          "status": "unchanged"
+        }
+      },
+      "stages": {
+        "2": {
+          "counts": {
+            "AnnualShoot_count": 150,
+            "Axis_count": 150,
+            "Bud_count": 150,
+            "GrowthCycle_count": 74,
+            "GrowthUnit_count": 74,
+            "Internode_count": 196,
+            "Phytomer_count": 195,
+            "Plant_count": 1,
+            "Scene_count": 1,
+            "Zone_count": 88,
+            "development_site_count": 207,
+            "event_count": 219,
+            "node_count": 1079,
+            "pending_event_count": 150
+          },
+          "environment_differences": {},
+          "exact_state_rng_outputs_geometry_equal": true,
+          "first_call_scope": "fresh process with existing package caches",
+          "first_public": {
+            "allocated_bytes": {
+              "after": 2231782328,
+              "after_over_before": 0.7358096860752147,
+              "before": 3033097240,
+              "percent_change": -26.41903139247853
+            },
+            "allocation_count": {
+              "after": 37562775,
+              "after_over_before": 0.7404237374850086,
+              "before": 50731457,
+              "percent_change": -25.957626251499143
+            },
+            "compile_seconds": {
+              "after": 130.687797333,
+              "after_over_before": 0.8144537347379186,
+              "before": 160.460676597,
+              "percent_change": -18.55462652620814
+            },
+            "gc_seconds": {
+              "after": 0.823809291,
+              "after_over_before": 0.8289333766540555,
+              "before": 0.993818459,
+              "percent_change": -17.106662334594446
+            },
+            "recompile_seconds": {
+              "after": 0.0,
+              "after_over_before": null,
+              "before": 0.0,
+              "percent_change": null
+            },
+            "seconds": {
+              "after": 130.993857833,
+              "after_over_before": 0.8121406959272727,
+              "before": 161.294537375,
+              "percent_change": -18.785930407272733
+            }
+          },
+          "production_source_differences": {
+            "src/models/architecture_development.jl": {
+              "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+              "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+            }
+          },
+          "status": "comparable",
+          "warm_phases_after_public_priming": {},
+          "warm_public": {
+            "after": {
+              "allocated_bytes": {
+                "individual": [
+                  163753816,
+                  163753816,
+                  163753816,
+                  163753816,
+                  163753816
+                ],
+                "maximum": 163753816,
+                "median": 163753816,
+                "minimum": 163753816
+              },
+              "allocation_count": {
+                "individual": [
+                  697814,
+                  697814,
+                  697814,
+                  697814,
+                  697814
+                ],
+                "maximum": 697814,
+                "median": 697814,
+                "minimum": 697814
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.108061291,
+                  0.097973667,
+                  0.098864084,
+                  0.106799833,
+                  0.093475041
+                ],
+                "maximum": 0.108061291,
+                "median": 0.098864084,
+                "minimum": 0.093475041
+              }
+            },
+            "before": {
+              "allocated_bytes": {
+                "individual": [
+                  164907400,
+                  164907400,
+                  164907400,
+                  164907400,
+                  164907400
+                ],
+                "maximum": 164907400,
+                "median": 164907400,
+                "minimum": 164907400
+              },
+              "allocation_count": {
+                "individual": [
+                  697805,
+                  697805,
+                  697805,
+                  697805,
+                  697805
+                ],
+                "maximum": 697805,
+                "median": 697805,
+                "minimum": 697805
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.179297292,
+                  0.15948275,
+                  0.482375917,
+                  0.383943083,
+                  0.21009475
+                ],
+                "maximum": 0.482375917,
+                "median": 0.21009475,
+                "minimum": 0.15948275
+              }
+            },
+            "median_change": {
+              "allocated_bytes": {
+                "after": 163753816,
+                "after_over_before": 0.9930046559463068,
+                "before": 164907400,
+                "percent_change": -0.6995344053693175
+              },
+              "allocation_count": {
+                "after": 697814,
+                "after_over_before": 1.0000128975860019,
+                "before": 697805,
+                "percent_change": 0.0012897586001869854
+              },
+              "compile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "gc_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "recompile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "seconds": {
+                "after": 0.098864084,
+                "after_over_before": 0.4705690361134679,
+                "before": 0.21009475,
+                "percent_change": -52.94309638865321
+              }
+            }
+          },
+          "workload_differences": {}
+        },
+        "3": {
+          "counts": {
+            "AnnualShoot_count": 564,
+            "Axis_count": 564,
+            "Bud_count": 564,
+            "GrowthCycle_count": 261,
+            "GrowthUnit_count": 261,
+            "Internode_count": 773,
+            "Phytomer_count": 772,
+            "Plant_count": 1,
+            "Scene_count": 1,
+            "Zone_count": 336,
+            "development_site_count": 842,
+            "event_count": 908,
+            "node_count": 4097,
+            "pending_event_count": 564
+          },
+          "environment_differences": {},
+          "exact_state_rng_outputs_geometry_equal": true,
+          "first_call_scope": "first stage3 call after stage2 priming; NOT process cold",
+          "first_public": {
+            "allocated_bytes": {
+              "after": 746225304,
+              "after_over_before": 0.9922114758303513,
+              "before": 752082920,
+              "percent_change": -0.7788524169648703
+            },
+            "allocation_count": {
+              "after": 4013495,
+              "after_over_before": 1.0000047340509823,
+              "before": 4013476,
+              "percent_change": 0.00047340509823357024
+            },
+            "compile_seconds": {
+              "after": 29.044990376,
+              "after_over_before": 0.7492091626943629,
+              "before": 38.767532249,
+              "percent_change": -25.07908373056371
+            },
+            "gc_seconds": {
+              "after": 0.06418175,
+              "after_over_before": 0.11938817538758625,
+              "before": 0.537588834,
+              "percent_change": -88.06118246124137
+            },
+            "recompile_seconds": {
+              "after": 0.0,
+              "after_over_before": null,
+              "before": 0.0,
+              "percent_change": null
+            },
+            "seconds": {
+              "after": 29.564759667,
+              "after_over_before": 0.7355492409612333,
+              "before": 40.194127083,
+              "percent_change": -26.44507590387667
+            }
+          },
+          "production_source_differences": {
+            "src/models/architecture_development.jl": {
+              "after": "11eff0e8845dff56e6ce6be96c313b3c1eb2b86a74f118fd7c82a6300171b0e0",
+              "before": "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+            }
+          },
+          "status": "comparable",
+          "warm_phases_after_public_priming": {},
+          "warm_public": {
+            "after": {
+              "allocated_bytes": {
+                "individual": [
+                  688905736,
+                  688905736,
+                  688905736,
+                  688905736,
+                  688905736
+                ],
+                "maximum": 688905736,
+                "median": 688905736,
+                "minimum": 688905736
+              },
+              "allocation_count": {
+                "individual": [
+                  3012619,
+                  3012619,
+                  3012619,
+                  3012619,
+                  3012619
+                ],
+                "maximum": 3012619,
+                "median": 3012619,
+                "minimum": 3012619
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.030019458,
+                  0.0294635,
+                  0.026092334,
+                  0.049309917,
+                  0.043262458
+                ],
+                "maximum": 0.049309917,
+                "median": 0.030019458,
+                "minimum": 0.026092334
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.452238667,
+                  0.453472417,
+                  0.445751459,
+                  0.527085333,
+                  0.552259
+                ],
+                "maximum": 0.552259,
+                "median": 0.453472417,
+                "minimum": 0.445751459
+              }
+            },
+            "before": {
+              "allocated_bytes": {
+                "individual": [
+                  694773304,
+                  694773304,
+                  694773304,
+                  694773304,
+                  694773304
+                ],
+                "maximum": 694773304,
+                "median": 694773304,
+                "minimum": 694773304
+              },
+              "allocation_count": {
+                "individual": [
+                  3012610,
+                  3012610,
+                  3012610,
+                  3012610,
+                  3012610
+                ],
+                "maximum": 3012610,
+                "median": 3012610,
+                "minimum": 3012610
+              },
+              "compile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "gc_seconds": {
+                "individual": [
+                  0.030475124,
+                  0.044195917,
+                  0.046245375,
+                  0.043879833,
+                  0.094229875
+                ],
+                "maximum": 0.094229875,
+                "median": 0.044195917,
+                "minimum": 0.030475124
+              },
+              "n": 5,
+              "recompile_seconds": {
+                "individual": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "maximum": 0.0,
+                "median": 0.0,
+                "minimum": 0.0
+              },
+              "seconds": {
+                "individual": [
+                  0.520904584,
+                  0.616391208,
+                  0.533780458,
+                  0.524611666,
+                  1.171225083
+                ],
+                "maximum": 1.171225083,
+                "median": 0.533780458,
+                "minimum": 0.520904584
+              }
+            },
+            "median_change": {
+              "allocated_bytes": {
+                "after": 688905736,
+                "after_over_before": 0.9915547014166797,
+                "before": 694773304,
+                "percent_change": -0.8445298583320326
+              },
+              "allocation_count": {
+                "after": 3012619,
+                "after_over_before": 1.0000029874427823,
+                "before": 3012610,
+                "percent_change": 0.00029874427822651484
+              },
+              "compile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "gc_seconds": {
+                "after": 0.030019458,
+                "after_over_before": 0.6792360027284873,
+                "before": 0.044195917,
+                "percent_change": -32.07639972715127
+              },
+              "recompile_seconds": {
+                "after": 0.0,
+                "after_over_before": null,
+                "before": 0.0,
+                "percent_change": null
+              },
+              "seconds": {
+                "after": 0.453472417,
+                "after_over_before": 0.8495485554100223,
+                "before": 0.533780458,
+                "percent_change": -15.045144458997772
+              }
+            }
+          },
+          "workload_differences": {}
+        }
+      },
+      "status": "complete_single_pair_observation",
+      "workspace_manifest_sha256_equal": true
+    }
+  },
+  "recommendation": "For a causal cold-start performance claim, repeat one fresh-process before/after pair per profile in reversed order with matching precompile preparation, preserving both load and first-call metrics. Do not erase shared caches silently.",
+  "schema_version": 1,
+  "status": "complete"
+}

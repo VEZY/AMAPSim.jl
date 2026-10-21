@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(reason = \"hard stop after 600-second deadline and SIGTERM grace\", timed_out = true)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "38180c73"
+  }
+}

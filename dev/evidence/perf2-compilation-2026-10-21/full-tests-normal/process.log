@@ -1,0 +1,99 @@
+Julia=1.13.1 project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl
+
+[72614] signal 15: Terminated: 15
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-deterministic-replay.jl:127
+kevent at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+_ZN4llvm9Localizer18localizeIntraBlockERNS_14SmallSetVectorIPNS_12MachineInstrELj32EEE at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm9Localizer20runOnMachineFunctionERNS_15MachineFunctionE at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm19MachineFunctionPass13runOnFunctionERNS_8FunctionE at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm13FPPassManager13runOnFunctionERNS_8FunctionE at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm13FPPassManager11runOnModuleERNS_6ModuleE at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+_ZN4llvm6legacy15PassManagerImpl3runERNS_6ModuleE at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/libLLVM.dylib (unknown line)
+operator() at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jitlayers.cpp:1627
+addModule at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jitlayers.cpp:2130
+jl_compile_codeinst_now at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jitlayers.cpp:681
+jl_compile_codeinst_impl at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jitlayers.cpp:875
+jl_compile_method_internal at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/gf.c:3727
+_jl_invoke at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/gf.c:4189 [inlined]
+ijl_apply_generic at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/gf.c:4398
+_process_apical_growth_event! at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5142
+_process_architecture_event! at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:303
+run! at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5466
+_run_model_execution_batch! at /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl:2901
+unknown function (ip: 0x70aa31447f) at (unknown file)
+_run_model_execution_group! at /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl:7100
+unknown function (ip: 0x1759e0363) at (unknown file)
+_run_model_execution_step! at /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl:7182
+_continue_scene! at /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl:7252
+unknown function (ip: 0x175818423) at (unknown file)
+#run!#607 at /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl:7624
+run! at /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl:7471
+#advance_to!#584 at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl:145
+advance_to! at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl:142
+unknown function (ip: 0x70412cc13f) at (unknown file)
+#generate_plant#585 at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl:208
+generate_plant at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl:180
+unknown function (ip: 0x70a9d1b6fb) at (unknown file)
+#generate_plant#586 at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl:224
+generate_plant at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl:223
+#replay_microplant#2 at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/deterministic_replay.jl:94
+replay_microplant at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/deterministic_replay.jl:93
+top-level scope at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-deterministic-replay.jl:128
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:731
+jl_eval_toplevel_stmts at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:585
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:683
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:754 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3033
+include_string at ./loading.jl:3043
+#run_testitem##6 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:258
+withpath at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/vendored_code.jl:7
+#run_testitem##4 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:257
+cd at ./file.jl:112
+run_testitem at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:256
+unknown function (ip: 0x13df20d0b) at (unknown file)
+run_testitem_in_testset at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:298
+#run_node!##0 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:737
+macro expansion at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:703 [inlined]
+macro expansion at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+with_testset at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:702
+unknown function (ip: 0x13ded0507) at (unknown file)
+run_node! at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:736
+#run_node!##2 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:746
+macro expansion at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:703 [inlined]
+macro expansion at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+with_testset at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:702
+run_node! at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:745
+#run_node!##2 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:746
+macro expansion at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:703 [inlined]
+macro expansion at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+with_testset at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:702
+run_node! at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:745
+unknown function (ip: 0x13deb078f) at (unknown file)
+#29 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:861
+macro expansion at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:713 [inlined]
+macro expansion at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+with_root_testset at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:712
+#run_tests#18 at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:860
+run_tests at /Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:791
+unknown function (ip: 0x1404a406f) at (unknown file)
+top-level scope at ./timing.jl:699
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:731
+jl_eval_toplevel_stmts at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:585
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:683
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:754 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3033
+_include at ./loading.jl:3093
+include at ./Base.jl:309
+exec_options at ./client.jl:344
+_start at ./client.jl:577
+jfptr__start_40164.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/julia.h:2318 [inlined]
+true_main at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jlapi.c:985
+jl_repl_entrypoint at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jlapi.c:1152
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 4584069097 (Pool: 4553508733; Big: 30560364); GC: 2555

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(reason = \"switch full suite from interpreted to normal compilation after over seven minutes without a global result\", parent_pid = 79815, child_pid = 64635)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "592f409b"
+  }
+}

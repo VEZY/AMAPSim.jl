@@ -48,21 +48,26 @@ end
 @testitem "PERF-1 records one evaluation and portable partial checkpoints without launching engines" setup=[Perf1BaselineFixtures] begin
     using .Perf1BaselineFixtures: Perf
     using TOML
-    mktempdir() do directory
-        output = joinpath(directory,"report.toml")
-        report = Dict{String,Any}("status"=>"running","measurements"=>Dict{String,Any}[])
-        calls = Ref(0)
-        value = Perf.measure!(() -> (calls[] += 1; 42),report,"synthetic_probe",1,"warm",time_ns(),60.0,output)
-        @test calls[] == 1 && value == 42
-        row = only(report["measurements"])
-        @test row["evals"] == 1
-        @test row["allocated_bytes"] >= 0 && row["allocation_count"] >= 0
-        @test row["seconds"] >= 0 && row["compile_seconds"] >= 0
-        @test TOML.parsefile(output) == report
-        @test !ispath(output*".partial")
-        @test_throws Perf.BudgetStop Perf.measure!(() -> (calls[] += 1),report,
-            "expired_probe",2,"warm",time_ns()-UInt64(2_000_000_000),1.0,output)
-        @test calls[] == 1 && length(report["measurements"]) == 1
+    @static if VERSION >= v"1.11"
+        mktempdir() do directory
+            output = joinpath(directory,"report.toml")
+            report = Dict{String,Any}("status"=>"running","measurements"=>Dict{String,Any}[])
+            calls = Ref(0)
+            value = Perf.measure!(() -> (calls[] += 1; 42),report,"synthetic_probe",1,"warm",time_ns(),60.0,output)
+            @test calls[] == 1 && value == 42
+            row = only(report["measurements"])
+            @test row["evals"] == 1
+            @test row["allocated_bytes"] >= 0 && row["allocation_count"] >= 0
+            @test row["seconds"] >= 0 && row["compile_seconds"] >= 0
+            @test TOML.parsefile(output) == report
+            @test !ispath(output*".partial")
+            @test_throws Perf.BudgetStop Perf.measure!(() -> (calls[] += 1),report,
+                "expired_probe",2,"warm",time_ns()-UInt64(2_000_000_000),1.0,output)
+            @test calls[] == 1 && length(report["measurements"]) == 1
+        end
+    else
+        # The opt-in timing harness requires Julia 1.11 @timed compilation fields.
+        @test_skip VERSION >= v"1.11"
     end
     for invalid in (true,0,-1,11,1.0)
         @test_throws ArgumentError Perf.positive_integer(invalid,"samples")

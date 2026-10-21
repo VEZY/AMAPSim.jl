@@ -1,0 +1,14 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                                            | Pass  Total  Time
+AMAPSim                                                                                                  |  378    378  4.1s
+  test-categorical-profile-replay.jl                                                                     |  378    378  4.1s
+    Categorical replay admits only a separate twenty-column native reference                             |   16     16  0.2s
+    Native signed cumulative transition selects sequential crossings and maps the actual family          |   27     27  0.1s
+    Categorical native Float32 ties advance without a last-state fallback                                |   12     12  0.1s
+    Categorical context and complete source vector are checked before the uniform                        |   24     24  0.1s
+    Categorical candidate copies isolate cursors logs and scopes while the first stop is sticky          |   11     11  0.0s
+    Categorical twenty-column parser keeps earlier tape formats exclusive                                |    3      3  0.3s
+    Independent categorical source fixture retains the complete native stage and exact stream partitions |  269    269  1.3s
+    Native Merisier FPA and actual delayed kernel reproduce one isolated categorical call                |   16     16  2.0s
+TEST_SECONDS=5.260304208 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 378, 0, 0, 0, "4.1s")

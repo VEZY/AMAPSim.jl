@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21",
+  "external_retention_receipt_sha256": "ebcbe2c7dca59c50ac0e2da17bcd1c527e0eaeed2a732456baa8b7107e274a7e",
+  "external_publication_receipt_sha256": "615f32e273af2e9415704e7ca79df1d4faf9dc75584b8bbb6c032cf6529c2689",
+  "private_source_retained_outside_repository": true,
+  "authored_tools_sha256": {
+    "capture_categorical_profile_replay.py": "955a3cc28529541166ec9b4e5607a496d1883b74ba913c6e80c19a0d6e82a33f",
+    "categorical_replay.hpp": "a8c899b3eb479f10303a0171f69342d8f2b002e648129d04c8f0c36508e1724f",
+    "categorical_replay_validation.py": "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8",
+    "categorical_support.hpp": "30af190fb4fabb7e8bcf726a4971a400f7d6b311cf90c89f24d52b4cba0d7378",
+    "extract_categorical_profile_replay.py": "1f7b019f73faba401fc603d7a96b0b9533cbf6dbc34d6321adbb186aed14fec9",
+    "test_categorical_profile_replay.py": "cfa70a8179e58cddafc615e2ccb170ebb756b1fcf19747e218ae2e43873d2267"
+  },
+  "final_binary_sha256": "db343a7b23d814e8b77099673c6b818d92fb9a765936ebf575c16c15f38b3e98",
+  "final_build_manifest_sha256": "eb61f5bb88cd86b51e0c160ec3a569395d474e4c2b637ace03d0522b05e0adda",
+  "record_replay_bytes_identical": true,
+  "strict_vector_guard_receipt_sha256": "95a23c025be879e5907b904262d0bcb961587ee3b8ee0edc373881dfb347ad72"
+}

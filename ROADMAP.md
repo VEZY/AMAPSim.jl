@@ -392,10 +392,34 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   complet est exécuté une fois en **65,9 s**. Les **97 contrôles hors ligne**
   passent en 1,26 s. Le montage d'un microtest isolé a été corrigé puis
   revalidé, sans modifier le moteur ni le résultat du rejeu complet.
-  **Prochaine étape :** identifier et instrumenter le site réel de cette
-  catégorielle et la nouvelle loi Rauh, puis reprendre au premier écart.
-  Compléter les métriques d'attachement conjointes et promouvoir les références
-  authentiques avec leur provenance selon le périmètre retenu.
+  **Transition cumulative native instrumentée, Merisier au stade 2 atteint :**
+  le site réel est le Markov différé **LP1/testDelayedRamification**. Le fichier
+  transmet une ligne native `[≈0,8, 1, ≈−0,8]`, interprétée par le C++ comme
+  des seuils cumulés séquentiels en `Float32` ; elle n'est pas une PMF valide.
+  Le mode de validation compare la ligne réellement calculée, sa CDF et le
+  porteur avant le tirage, puis traduit l'indice natif dans l'état botanique
+  Julia. Aucune normalisation du vecteur natif ni résultat attendu injecté.
+  La nouvelle référence indépendante et son rejeu C++ sont identiques octet
+  pour octet. **123 dispatchs terminés** (114 croissances + 9 élagages),
+  **229 tirages** (181 résidences + 38 Bernoulli + 10 transitions cumulatives)
+  et les champs partagés des **63 créations latérales** concordent jusqu'au
+  stade 2, **sans divergence**. Les 55 raccourcis catégoriels sans tirage sont
+  conservés séparément, sans comparaison dédiée ; snapshots finaux et géométrie
+  restent hors qualification. Les anciens modes et toutes leurs références
+  sont préservés, le moteur de production est inchangé. Les
+  [preuves du rejeu catégoriel](dev/evidence/par3-categorical-replay-2026-10-21/README.md)
+  précisent ces limites et l'acceptation bornée du stade. Validation Kaimon :
+  **378 nouvelles assertions en 5,3 s**, plus **5 831 assertions historiques**
+  réussies ; **109 contrôles hors ligne en 2,01 s**. Le diagnostic complet est
+  exécuté une fois en **109,9 s** ; il n'est pas ajouté aux tests rapides.
+  Une tape dont seul le deuxième paramètre change est rejetée par le vrai
+  binaire avant U143. Aucun budget n'a été augmenté, aucune parité globale
+  n'est revendiquée.
+  **Prochaine étape :** instrumenter la nouvelle loi Rauh au stade 2 et
+  reprendre au premier écart ; compléter ensuite le flux déterministe sans
+  tirage, les métriques d'attachement et l'état MTG final au-delà des champs
+  déjà comparés. Promouvoir les références authentiques avec leur provenance
+  selon le périmètre retenu.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

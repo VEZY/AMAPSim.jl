@@ -1,0 +1,88 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+ERROR: LoadError: Some tests did not pass: 81 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/julia-protocol/driver.jl:3
+
+Categorical native Float32 ties advance without a last-state fallback: Error During Test at /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_pAqyMP/test-categorical-profile-replay.jl:127
+  Got exception outside of a @test
+  LoadError: MethodError: no method matching rng(::Vector{Float64}; tape::Vector{@NamedTuple{event_index::Int64, axis_id::Int64, time::Float64, gu_index_zero_based::Int64, cycle_index_zero_based::Int64, test_cursor_zero_based::Int64, role_code::Int64, law_code::Int64, n::Float64, p::Float64, d::Int64, trial_index::Int64, value::Float64, lateral_production_index::Int64, whorl_slot::Int64, whorl_size::Int64, probability_0::Float64, probability_1::Float64, probability_2::Float64, categorical_old_state::Int64}}, native_results::NTuple{6, Int64}, semantic_results::NTuple{6, Int64})
+  The function `rng` exists, but no method is defined for this combination of argument types.
+  Closest candidates are:
+    rng(; tape, native_results, semantic_results, cumulative, context_change, expected)
+     @ Main.var"##142" /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_pAqyMP/test-categorical-profile-replay.jl:35
+  Stacktrace:
+    [1] top-level scope
+      @ /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_pAqyMP/test-categorical-profile-replay.jl:133
+    [2] eval(m::Module, e::Any)
+      @ Core ./boot.jl:489
+    [3] top-level scope
+      @ loading.jl:3033
+    [4] top-level scope
+      @ loading.jl:3043
+    [5] #run_testitem##6
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:258 [inlined]
+    [6] withpath(f::TestItemRunner.var"#run_testitem##6#run_testitem##7"{Module, String, String}, path::String)
+      @ TestItemRunner ~/.julia/packages/TestItemRunner/uGBn3/src/vendored_code.jl:7
+    [7] #run_testitem##4
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:257 [inlined]
+    [8] cd(f::TestItemRunner.var"#run_testitem##4#run_testitem##5"{Module, String, String}, dir::String)
+      @ Base.Filesystem ./file.jl:112
+    [9] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:256
+   [10] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:298
+   [11] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:737
+   [12] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:702
+   [13] macro expansion
+      @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+   [14] macro expansion
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:703 [inlined]
+   [15] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:736
+   [16] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:746
+   [17] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:702
+   [18] macro expansion
+      @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+   [19] macro expansion
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:703 [inlined]
+   [20] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:745
+   [21] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:861
+   [22] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:712
+   [23] macro expansion
+      @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:2136 [inlined]
+   [24] macro expansion
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:713 [inlined]
+   [25] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:860
+   [26] top-level scope
+      @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:791
+   [27] top-level scope
+      @ ~/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/julia-protocol/driver.jl:6
+   [28] top-level scope
+      @ file.jl:941
+   [29] mktempdir(fn::Function, parent::String)
+      @ Base.Filesystem ./file.jl:937
+   [30] top-level scope
+      @ ~/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/julia-protocol/driver.jl:3
+   [31] include(mod::Module, _path::String)
+      @ Base ./Base.jl:309
+   [32] exec_options(opts::Base.JLOptions)
+      @ Base ./client.jl:344
+   [33] _start()
+      @ Base ./client.jl:577
+  in expression starting at /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_pAqyMP/test-categorical-profile-replay.jl:133
+Test Summary:                                                                                   | Pass  Error  Total  Time
+AMAPSim                                                                                         |   81      1     82  1.2s
+  test-categorical-profile-replay.jl                                                            |   81      1     82  1.2s
+    Categorical replay admits only a separate twenty-column native reference                    |   16            16  0.2s
+    Native signed cumulative transition selects sequential crossings and maps the actual family |   27            27  0.1s
+    Categorical native Float32 ties advance without a last-state fallback                       |           1      1  0.5s
+    Categorical context and complete source vector are checked before the uniform               |   24            24  0.1s
+    Categorical candidate copies isolate cursors logs and scopes while the first stop is sticky |   11            11  0.0s
+    Categorical twenty-column parser keeps earlier tape formats exclusive                       |    3             3  0.3s

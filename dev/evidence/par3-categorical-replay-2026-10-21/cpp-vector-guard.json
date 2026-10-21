@@ -1,0 +1,38 @@
+{
+  "artifacts_sha256": {
+    "changed-vector-tape.txt": "e3eb645dceafb892a2669e2389ac63e97ddf18fe4837849530b994dc501df1cf",
+    "cpp/merisier/record/uniforms.txt": "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19",
+    "strict-vector-guard/process-status.json": "f744e37ed4b1f068dc67536bb58e666bdd6cf26c788c6a072176f8f103cb9444",
+    "strict-vector-guard/raw.jsonl": "f0cafc306783f39fe924986ba5d8dc1f5e14a3cc61325b03e3fdb1b8ccca2742"
+  },
+  "changed_column": "probability_1_and_consistent_residual",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/reference/legacy/cpp/capture_categorical_profile_replay.py",
+    "replay",
+    "--build-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/build-final",
+    "--input",
+    "/Users/rvezy/Documents/dev/AMAPSTUDIO/AMAPSTUDIO-source/jeeb/trunk/samples/amapsim/Merisier/merisier.fpa",
+    "--output-root",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/strict-vector-guard",
+    "--uniform-tape",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/changed-vector-tape.txt",
+    "--stage",
+    "2",
+    "--seed",
+    "1"
+  ],
+  "harness_exitcode": 1,
+  "kind": "expected_native_cpp_full_vector_rejection",
+  "last_consumed_uniform": 142,
+  "native_exitcode": 86,
+  "reason": "categorical_context_or_vector_mismatch",
+  "rejected_before_uniform": 143,
+  "scalar_first_probability_unchanged": true,
+  "schema_version": 1,
+  "status": "passed",
+  "stderr": "axillary replay error: unexpected source status or stderr; diagnostic retained\n",
+  "stdout": "",
+  "termsignal": 0
+}

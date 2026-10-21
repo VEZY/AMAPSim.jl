@@ -14,6 +14,7 @@ function run_tests(; verbose=true)
              "test-axillary-profile-replay.jl",
              "test-stage2-profile-replay.jl",
              "test-interpolated-axillary-profile-replay.jl",
+             "test-categorical-profile-replay.jl",
              "test-pruning-clock-rounding.jl",
              "test-distribution-preparation.jl")
     return mktempdir() do directory

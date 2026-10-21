@@ -1,0 +1,41 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+ERROR: LoadError: Some tests did not pass: 6208 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/categorical-profile-replay-2026-10-21/julia-final/driver.jl:5
+
+Native Merisier FPA and actual delayed kernel reproduce one isolated categorical call: Test Failed at /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_thiPAG/test-categorical-profile-replay.jl:349
+  Expression: collect(measured.transition.state_probabilities) == CANONICAL
+   Evaluated: [0.199999988079, 0.800000011921, 0.0] == [0.19999999999999996, 0.8, 0.0]
+  Stacktrace:
+   [1] top-level scope
+     @ /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_thiPAG/test-categorical-profile-replay.jl:539
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:758 [inlined]
+Test Summary:                                                                                            | Pass  Fail  Total   Time
+AMAPSim                                                                                                  | 6208     1   6209  50.2s
+  test-categorical-profile-replay.jl                                                                     |  377     1    378   4.9s
+    Categorical replay admits only a separate twenty-column native reference                             |   16           16   0.2s
+    Native signed cumulative transition selects sequential crossings and maps the actual family          |   27           27   0.1s
+    Categorical native Float32 ties advance without a last-state fallback                                |   12           12   0.1s
+    Categorical context and complete source vector are checked before the uniform                        |   24           24   0.1s
+    Categorical candidate copies isolate cursors logs and scopes while the first stop is sticky          |   11           11   0.0s
+    Categorical twenty-column parser keeps earlier tape formats exclusive                                |    3            3   0.3s
+    Independent categorical source fixture retains the complete native stage and exact stream partitions |  269          269   1.4s
+    Native Merisier FPA and actual delayed kernel reproduce one isolated categorical call                |   15     1     16   2.8s
+  test-interpolated-axillary-profile-replay.jl                                                           | 2451         2451   5.3s
+    Interpolated axillary replay requires a separate explicit origin and leaves earlier guards strict    |   16           16   0.2s
+    Interpolated axillary probabilities are calculated then compared in Float32 before drawing           |   33           33   0.0s
+    Interpolated axillary replay uses the native strict Float32 threshold at its boundary                |    9            9   0.0s
+    Interpolated replay isolates candidate copies and rejects context or request drift                   |   42           42   0.1s
+    Interpolated tape parsing requires normalized active Float32 probabilities and finite budgets        |    9            9   0.2s
+    Authentic interpolated fixture retains the source prefix and the incomplete next dispatch            | 2320         2320   0.7s
+    Native Merisier parameter interpolation reproduces two retained isolated axillary calls              |   22           22   4.1s
+  test-stage2-profile-replay.jl                                                                          | 3380         3380  40.0s
+    Authentic Merisier stage-two source retains pruning dispatches and lifetime-safe identities          | 2066         2066   0.8s
+    Stage two admission requires explicit matching source and terminal horizons                          |   22           22   0.0s
+    Stage two rejects invalid requests before reading inputs or initializing a model                     |   14           14   0.0s
+    Stage two retains the existing finite sixteen-column tape budget                                     |    4            4   0.3s
+    Stage two admission preserves the two completed historical stage-one replay modes                    |   25           25  15.3s
+    Authentic Rauh stage-two reference retains its source unsupported boundary                           | 1209         1209   0.3s
+    Authentic Rauh stage-two replay matches the prefix then stops at the unreviewed Julia request        |   20           20   9.1s
+    Authentic Merisier stage-two replay reaches first pruning with the native clock rounding             |   20           20  14.2s

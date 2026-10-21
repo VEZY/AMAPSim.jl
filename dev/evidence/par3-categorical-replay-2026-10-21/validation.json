@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "native_categorical_stage2_validation",
+  "base_commit": "0553393fa4703a9e148775161381ec5d84f9b37e",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "helper_sha256": "1afff1c32a2acc96f9fdfebe15c2cd9cdb999660113cf9a7cbb017ff36319602",
+  "runs": {
+    "full_profile": {
+      "child_pid": 41340,
+      "exitcode": 0,
+      "timed_out": false,
+      "seconds_excluding_startup": 109.851195791,
+      "requested_stage_completed": true,
+      "matched_event_count": 123,
+      "matched_call_count": 229
+    },
+    "initial_protocol": {
+      "child_pid": 33661,
+      "overall_exitcode": 1,
+      "assertions_passed": 81,
+      "fixture_errors": 1,
+      "test_sha256": "761fa66aacabdc902a6af4bd52bba5a03b1d49311e354a8f011020a85922458f",
+      "correction": "keyword arguments made explicit in new test only"
+    },
+    "initial_combined": {
+      "child_pid": 44990,
+      "overall_exitcode": 1,
+      "assertions_passed": 6208,
+      "assertions_failed": 1,
+      "seconds_excluding_setup_in_testsets": 50.2,
+      "new_assertions_passed_before_correction": 377,
+      "historical_assertions_passed": 5831,
+      "initial_test_sha256": "c8abd150c01cf69f7bbf496b477cebe05833dffd861afc881ede0d27d097c144",
+      "correction": "isolated microtest canonical expectation uses exact FPA token 0.800000011921",
+      "helper_and_historical_files_unchanged_since_run": true
+    },
+    "new_file_final": {
+      "child_pid": 47078,
+      "exitcode": 0,
+      "timed_out": false,
+      "assertions_passed": 378,
+      "seconds_excluding_startup": 5.260304208,
+      "test_sha256": "ab7ca1c3652483d9a52a0b3d0afd65be4f8196e7ec37d06f7c8ce1a5a028484d"
+    }
+  },
+  "unique_successful_assertions": 6209,
+  "historical_assertions": {
+    "interpolated_axillary": 2451,
+    "stage_two_compatibility": 3380
+  },
+  "offline_test_count": 109,
+  "offline_seconds": 2.009,
+  "offline_exitcode": 0,
+  "native_bounds": {
+    "uniform_capacity": 256,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30
+  },
+  "random_contract": {
+    "seed": 1,
+    "uniform_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "provided_record_values": 256,
+    "provided_replay_rows": 229,
+    "column_count": 20,
+    "site": "testDelayedRamification delayed Markov LP1",
+    "row_interpretation": "literal native sequential cumulative transition; signed residual retained; not a normalized PMF"
+  },
+  "fixture_index_sha256": "c2183d7575cf510038526966820fc9ae7a0aabc96b6a4ea8030352009a74b8f2",
+  "external_native_publication_receipt_sha256": "615f32e273af2e9415704e7ca79df1d4faf9dc75584b8bbb6c032cf6529c2689",
+  "external_retention_receipt_sha256": "ebcbe2c7dca59c50ac0e2da17bcd1c527e0eaeed2a732456baa8b7107e274a7e",
+  "external_offline_test_receipt_sha256": "16848f60e9561eaa20779902c6a814b3c0a90114dd8565b84613352bc7576dd2",
+  "external_probe_raw_sha256": "67e81bdade2ae112dc9372644fee4725d01b1c21cb32d8272167d5894c39de62",
+  "production_code_changed": false,
+  "global_parity_claim": false,
+  "unchanged_existing_tracked_files": 891,
+  "source_hashes_sha256": "e037f034832a264e95ba887362fb9425b168bd0ec452b2cf79501eef32e50fc4",
+  "preservation_receipt_sha256": "86f698606e3032e90cfc7a927f148be7a3760b1d4e9468d9bea1cb2438b7e332"
+}

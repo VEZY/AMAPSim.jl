@@ -3,6 +3,27 @@
     import MultiScaleTreeGraph as MTG
     include(joinpath(pkgdir(AMAPSim),"dev","rauh_stage2_final_state.jl"))
     const Final = AMAPSimRauhFinalState
+    include(joinpath(pkgdir(AMAPSim),"dev","rauh_stage2_state_replay.jl"))
+    const StateReplay = AMAPSimRauhStage2StateReplay
+    const Replay = StateReplay.Replay
+    function plumbing_rng(;finalizer=nothing)
+        # Unused, synthetic constructor input: this RNG observes the callback,
+        # never supplies a draw to the independently generated tiny plant.
+        row = (event_index=0,axis_id=1,time=0.0,gu_index_zero_based=-1,
+            cycle_index_zero_based=-1,test_cursor_zero_based=-1,role_code=4,
+            law_code=3,n=-1.0,p=1.0,d=0,trial_index=1,value=.25)
+        observation = Dict{String,Any}(string(key)=>value for (key,value) in pairs(row))
+        merge!(observation,Dict("result"=>0,"uniform_count"=>1,"uniform_value"=>.25,
+            "query_reference_age"=>0.0,"current_reference_age"=>0.0))
+        observer = StateReplay.ZeroDrawObserver(Dict{String,Any}[];finalizer)
+        return Replay.ResidenceTapeRNG([row],[observation];
+            context_provider=_ -> error("finalizer plumbing must not request a random context"),
+            state_observer=observer)
+    end
+    portable(value) = value isa AbstractDict ?
+        all(key isa String && portable(item) for (key,item) in value) :
+        value isa AbstractVector ? all(portable,value) :
+        value isa Union{String,Bool,Integer,AbstractFloat}
     function fragment(;child=false)
         topology = AMAPSim.build_initial_topology(;runtime_scaffold=false)
         topology.growth_unit[:PhysiologicalAge] = 1
@@ -28,6 +49,68 @@
             realized_object_id=UInt64(MTG.node_id(topology.internode)))
         return (;topology,rng=(;axis_ordinals=ordinals),site)
     end
+end
+
+@testitem "Finalizer callback uses a real tiny model and preserves portable failure receipts" setup=[RauhFinalStateFixtures] begin
+    using .RauhFinalStateFixtures: Final,Replay,plumbing_rng,portable
+    using PlantSimEngine: model_objects
+    using TOML
+
+    input = joinpath(pkgdir(AMAPSim),"test","fixtures","cpp_mechanisms",
+        "synthetic_unbranched_stage1","input.fpa")
+    generated = AMAPSim.generate_plant(input;stage=1,seed=1)
+    sites = only(model_objects(generated.model;scale=:Plant)).status.development_sites
+    events = AMAPSim.event_table(generated.model)
+    @test length(events) == length(sites) == 2
+    rng = plumbing_rng()
+    actual = Final.project_final_state(generated.topology,rng,sites)
+    # This local mirror tests callback plumbing only. It is neither an
+    # independent C++ expectation nor evidence of native final-state parity.
+    synthetic = deepcopy(actual)
+    synthetic["axes"][1]["death"] = 1
+    synthetic["axes"][1]["synthetic_metadata_probe"] = "not a compared observable"
+    synthetic["growth_units"][1]["test_interval"] = .5
+    synthetic["cycles"][1]["intrinsic_ended"] = true
+    rng.state_observer.finalizer = Final.finalizer(synthetic)
+    reference = Dict("events"=>events)
+    @test Replay.finalize_observer!(rng.state_observer,generated.model,generated.topology,rng,reference) === nothing
+    receipt = rng.state_observer.final_state
+    @test receipt["status"] == "final_mtg_shared_state_matched"
+    @test receipt["actual"] == actual
+    @test receipt["matched_counts"] == Dict(section=>length(actual[section]) for section in Final.SECTIONS)
+    @test receipt["additional_cpp_fields_not_compared"]["axes"] == ["death","synthetic_metadata_probe"]
+    @test receipt["additional_cpp_fields_not_compared"]["growth_units"] == ["test_interval"]
+    @test receipt["additional_cpp_fields_not_compared"]["cycles"] == ["intrinsic_ended"]
+    @test !haskey(receipt["actual"]["axes"][1],"synthetic_metadata_probe")
+    @test receipt["geometry_compared"] === false
+    @test portable(receipt)
+    @test TOML.parse(sprint(io -> TOML.print(io,receipt;sorted=true))) == receipt
+    @test rng.cursor == rng.law_cursor == 1 && isempty(rng.draws) && isempty(rng.calls)
+    candidate = copy(rng)
+    @test candidate.state_observer !== rng.state_observer
+    @test candidate.state_observer.final_state !== receipt
+    candidate.state_observer.final_state["actual"]["axes"][1]["nature"] = 999
+    @test receipt["actual"]["axes"][1]["nature"] == actual["axes"][1]["nature"]
+
+    tampered = deepcopy(synthetic)
+    tampered["axes"][1]["nature"] += 1
+    failing = plumbing_rng(;finalizer=Final.finalizer(tampered))
+    sibling = copy(failing)
+    @test_throws Replay.ReplayHalt Replay.finalize_observer!(
+        failing.state_observer,generated.model,generated.topology,failing,reference)
+    report = failing.audit.report
+    @test report["status"] == "first_divergence"
+    @test report["stop_kind"] == "final_mtg_divergence"
+    @test report["first_mismatch"] == Dict("path"=>"final_mtg.axes[1].nature",
+        "expected"=>tampered["axes"][1]["nature"],"observed"=>actual["axes"][1]["nature"])
+    @test failing.state_observer.final_state["status"] == "first_divergence"
+    @test report["final_state"]["actual"] == actual
+    @test portable(report)
+    @test TOML.parse(sprint(io -> TOML.print(io,report;sorted=true))) == report
+    @test failing.cursor == failing.law_cursor == 1 && isempty(failing.draws)
+    @test sibling.audit === failing.audit
+    @test_throws Replay.ReplayHalt Replay.ensure_running(sibling)
+    @test sibling.audit.report === report
 end
 
 @testitem "Final attachment follows the physical internode rank across a failed-test gap" setup=[RauhFinalStateFixtures] begin

@@ -1,0 +1,423 @@
+{
+  "audit_utc": "2026-10-21T11:07:40.474526+00:00",
+  "comparison_statistics": {
+    "scalar_comparisons": 36885,
+    "time_comparisons": 1766
+  },
+  "event_comparison": {
+    "declared_streaming_branch_fields": [
+      "axis_id",
+      "bearer_test_index",
+      "birth_time",
+      "event_index",
+      "lateral_production_index",
+      "mechanism",
+      "parent_axis_id",
+      "record_kind",
+      "time",
+      "whorl_size",
+      "whorl_slot"
+    ],
+    "declared_streaming_event_fields": [
+      "axis_ended",
+      "axis_id",
+      "axis_test_count",
+      "bud_died",
+      "completed_growth_unit_test_count",
+      "cycle_delayed_branch_count",
+      "cycle_ended",
+      "cycle_index",
+      "delayed_branch_count",
+      "event_index",
+      "growth_unit_ended",
+      "growth_unit_index",
+      "growth_unit_test_index",
+      "immediate_branch_count",
+      "parent_axis_id",
+      "pruning_action",
+      "pruning_event",
+      "realized",
+      "record_kind",
+      "survived",
+      "time",
+      "traumatic_branch_count"
+    ],
+    "independent_python_actual_event_field_reinspection": false,
+    "native_event_count": 219,
+    "native_growth_events": 207,
+    "native_pruning_events": 12,
+    "reason": "No actual event or branch row array retained in this report. The report attests the streaming Julia observer compared each event/branch during Kaimon execution. Python checks native219 against retained counters only; no extra replay requested.",
+    "report_matched_event_prefix": 219,
+    "report_processed_event_count": 219
+  },
+  "helper_hashes": {
+    "final_state_helper_current_file": "cfd90e2526e9e13cd2bdb7c73343dc6a1db3e5fd6051d1e77adc7d5cb67251ac",
+    "observation_helper": "8a6ecfaf150bcdcc54000d4e1f91ff6549b16ee119fdacd17bb1bc4ea026acaa",
+    "zero_draw_helper": "13fd9d767090f7bcf685f6cbc3d4f0f4344fe431b80c52eac712cbda4a6fc65e"
+  },
+  "method": {
+    "audit_script_sha256": "5ab39f18b5d4724ccab7557925579bd6f186f8cf0ce4365466c8dc9de3221217",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "/private/tmp/audit-rauh-gu-final.py"
+    ],
+    "execution": "Python stdlib TOML parsing and numeric/identity comparison only; no Julia execution, no C++ capture, no code/test/reference edits",
+    "field_selection": "Hard-coded shared physical and zero-draw contracts checked against report declarations; every retained actual call/draw field compared against native table; unknown actual fields rejected"
+  },
+  "mismatches": [],
+  "native_references": {
+    "physical_expected": {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_final_mtg_replay/expected.toml",
+      "sha256": "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f"
+    },
+    "stream_expected": {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/expected.toml",
+      "sha256": "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c"
+    },
+    "zero_sidecar": {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_stage2_state_replay/zero-draws.toml",
+      "sha256": "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34"
+    }
+  },
+  "numeric_contract": {
+    "maximum_absolute_time_delta": 0.0,
+    "other_shared_values_exact": true,
+    "time_atol": 1e-12,
+    "time_rtol": 0,
+    "units": "native model time and source physiological-age conventions; no physical conversion"
+  },
+  "physical_comparison": {
+    "additional_child_axis_fields": [
+      "birth_time",
+      "bearer_test_index_zero_based",
+      "lateral_production_index_zero_based"
+    ],
+    "canonical_identity_keys": {
+      "axes": [
+        "axis_id"
+      ],
+      "cycles": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based"
+      ],
+      "growth_units": [
+        "axis_id",
+        "gu_index_zero_based"
+      ],
+      "internodes": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_index_zero_based",
+        "test_index_within_zone_zero_based"
+      ],
+      "tests": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_index_zero_based",
+        "test_index_within_zone_zero_based"
+      ],
+      "zones": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_index_zero_based"
+      ]
+    },
+    "compared_fields": {
+      "axes": [
+        "axis_id",
+        "parent_axis_id",
+        "nature",
+        "physiological_age_initial",
+        "growth_unit_count",
+        "test_count",
+        "realized_count"
+      ],
+      "cycles": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_count",
+        "test_count",
+        "internode_count"
+      ],
+      "growth_units": [
+        "axis_id",
+        "gu_index_zero_based",
+        "physiological_age",
+        "cycle_count",
+        "zone_count",
+        "test_count",
+        "internode_count"
+      ],
+      "internodes": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_index_zero_based",
+        "test_index_within_zone_zero_based",
+        "test_index_within_cycle_zero_based",
+        "test_index_within_gu_zero_based",
+        "test_index_within_axis_zero_based",
+        "internode_index_within_axis_zero_based",
+        "birth_time",
+        "physiological_age_inherited_from_growth_unit"
+      ],
+      "tests": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_index_zero_based",
+        "test_index_within_zone_zero_based",
+        "test_index_within_cycle_zero_based",
+        "test_index_within_gu_zero_based",
+        "test_index_within_axis_zero_based",
+        "internode_count"
+      ],
+      "zones": [
+        "axis_id",
+        "gu_index_zero_based",
+        "cycle_index_zero_based",
+        "zone_index_zero_based",
+        "test_count",
+        "internode_count"
+      ]
+    },
+    "comparison": "unique composite identities; all identity sets equal; exact integers/strings/physiological ages; absolute time tolerance only",
+    "primary_axis_fields_excluded": [
+      "birth_time",
+      "bearer_test_index_zero_based",
+      "lateral_production_index_zero_based"
+    ],
+    "record_total": 773,
+    "section_counts": {
+      "axes": 150,
+      "cycles": 73,
+      "growth_units": 73,
+      "internodes": 195,
+      "tests": 195,
+      "zones": 87
+    },
+    "section_scalar_comparisons": {
+      "axes": 1497,
+      "cycles": 438,
+      "growth_units": 511,
+      "internodes": 2145,
+      "tests": 1755,
+      "zones": 522
+    },
+    "status": "all_retained_shared_fields_match"
+  },
+  "reference_audit_sha256": "e3960bee6884284e94a1de8763d9d98f71cd8445f609b7e342df00911c16e7df",
+  "report": {
+    "completed": false,
+    "global_parity_claim": false,
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/rauh-report.toml",
+    "requested_stage_completed": true,
+    "sha256": "ce88439a526ecfb97f0534721e1f2798ebee6378b01a950633e00ca9d5b5cbe8",
+    "status": "bounded_stage_matched",
+    "stop_kind": "requested_stage_reached"
+  },
+  "schema_version": 1,
+  "scope": {
+    "completed_requested_stage": true,
+    "cpp_only_physical_fields": {
+      "axes": [
+        "death",
+        "end_unit",
+        "mechanism_source_code"
+      ],
+      "cycles": [
+        "intrinsic_ended"
+      ],
+      "growth_units": [
+        "test_interval"
+      ],
+      "internodes": [],
+      "tests": [],
+      "zones": []
+    },
+    "event_capacity": 512,
+    "generic_completed_flag": false,
+    "global_parity_claim": false,
+    "julia_representation_excluded": [
+      "AnnualShoot grouping",
+      "runtime seed scaffolds"
+    ],
+    "qualification": "Only the retained shared observations through requested stage2 are accepted; generic completed=false is preserved. No global AMAPsim parity, later stages, geometry or unobserved LP2/LP3 law equivalence is asserted.",
+    "requested_stage": 2,
+    "uniform_capacity": 512
+  },
+  "shared_uniform_comparison": {
+    "all_retained_call_fields_compared": true,
+    "call_count": 414,
+    "call_field_counts": {
+      "axis_id": 414,
+      "call_index": 414,
+      "call_kind": 414,
+      "current_reference_age": 414,
+      "cycle_index_zero_based": 414,
+      "d": 414,
+      "event_index": 414,
+      "gu_index_zero_based": 414,
+      "initialization_cycle_index_zero_based": 5,
+      "lateral_production_index": 414,
+      "law_code": 414,
+      "n": 414,
+      "p": 414,
+      "phase": 5,
+      "preformation_callsite_code": 5,
+      "preformation_max_test_count": 5,
+      "query_reference_age": 414,
+      "result": 414,
+      "result_before_shift": 5,
+      "role_code": 414,
+      "rounded_n": 5,
+      "test_cursor_zero_based": 414,
+      "time": 414,
+      "trial_index": 414,
+      "trial_result": 5,
+      "uniform_count": 414,
+      "uniform_value": 414,
+      "whorl_size": 414,
+      "whorl_slot": 414
+    },
+    "call_order_exact": true,
+    "omitted_native_fields_by_role": {
+      "4": [
+        "bearer_reference_age",
+        "birth_time",
+        "categorical_old_state",
+        "cumulative_uniform_count",
+        "mechanism_source_code",
+        "phase",
+        "probability_0",
+        "probability_1",
+        "probability_2",
+        "uniform_float"
+      ],
+      "5": [
+        "bearer_reference_age",
+        "birth_time",
+        "categorical_old_state",
+        "cumulative_uniform_count",
+        "mechanism_source_code",
+        "phase",
+        "probability_0",
+        "probability_1",
+        "probability_2",
+        "uniform_float"
+      ],
+      "8": [
+        "bearer_reference_age",
+        "birth_time",
+        "categorical_old_state",
+        "growth_unit_test_count_before",
+        "mechanism_source_code",
+        "preformation_two_zone",
+        "probability_0",
+        "probability_1",
+        "probability_2",
+        "uniform_float"
+      ]
+    },
+    "role_counts": {
+      "4": 162,
+      "5": 247,
+      "8": 5
+    },
+    "status": "all414_retained_calls_and_draw_contexts_match",
+    "uniform_values_exact": true
+  },
+  "status": "passed_independent_retained_data_comparison",
+  "uncompared_callbacks": {
+    "by_lateral_production": {
+      "2": 53,
+      "3": 75
+    },
+    "native_call_count_not_inferred": true,
+    "status": "explicitly_not_compared_to_native_reference",
+    "total": 128
+  },
+  "zero_draw_comparison": {
+    "compared_fields": {
+      "binomial_deterministic": [
+        "axis_id",
+        "current_reference_age",
+        "cycle_index_zero_based",
+        "d",
+        "event_index",
+        "growth_unit_test_count_before",
+        "gu_index_zero_based",
+        "initialization_cycle_index_zero_based",
+        "law_code",
+        "law_kind",
+        "n",
+        "p",
+        "preformation_callsite_code",
+        "preformation_max_test_count",
+        "preformation_two_zone",
+        "query_reference_age",
+        "result",
+        "result_before_shift",
+        "role_code",
+        "rounded_n",
+        "test_cursor_zero_based",
+        "time",
+        "trial_index",
+        "uniform_count",
+        "uniforms_before",
+        "zero_draw_index"
+      ],
+      "categorical_deterministic": [
+        "axis_id",
+        "bearer_reference_age",
+        "branching_position_zero_based",
+        "categorical_callsite_code",
+        "categorical_previous_family",
+        "cumulative_probabilities",
+        "current_reference_age",
+        "cycle_index_zero_based",
+        "d",
+        "direction",
+        "event_index",
+        "growth_unit_test_count",
+        "gu_index_zero_based",
+        "lateral_production_index",
+        "law_code",
+        "law_kind",
+        "n",
+        "p",
+        "probabilities",
+        "query_reference_age",
+        "result",
+        "result_zero_based",
+        "role_code",
+        "semantic_result_one_based",
+        "test_cursor_zero_based",
+        "time",
+        "trial_index",
+        "uniform_count",
+        "uniforms_before",
+        "whorl_size",
+        "whorl_slot",
+        "zero_draw_index",
+        "zone_index_zero_based"
+      ]
+    },
+    "counts": {
+      "binomial_deterministic": 80,
+      "categorical_deterministic": 100
+    },
+    "field_counts": {
+      "binomial_deterministic": 2080,
+      "categorical_deterministic": 3300
+    },
+    "native_source_order_preserved": true,
+    "status": "all180_retained_observations_match",
+    "uniform_count_per_record": 0
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "session": "df741517",
+  "parent_pid": 79815,
+  "runs": {
+    "gu-micro-tests": {
+      "launch": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 75555, running = true, timeout_seconds = 90)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "f6482444"
+        }
+      },
+      "close": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "ca4fd4cf"
+        }
+      },
+      "stats": {
+        "seconds_excluding_startup": 23.42705075,
+        "assertions_passed": 113,
+        "compile_mode": "min",
+        "optimization_level": 0,
+        "deadline_seconds": 90
+      }
+    },
+    "finalizer-micro-tests": {
+      "launch": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 76468, running = true, timeout_seconds = 90)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "230022f2"
+        }
+      },
+      "close": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "dd4703a7"
+        }
+      },
+      "stats": {
+        "seconds_excluding_startup": 2.657829,
+        "assertions_passed": 77,
+        "compile_mode": "min",
+        "optimization_level": 0,
+        "deadline_seconds": 90
+      }
+    },
+    "profile": {
+      "launch": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 79152, running = true, timeout_seconds = 240)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "6e16a2fb"
+        }
+      },
+      "close": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "bf30ce29"
+        }
+      },
+      "stats": {
+        "seconds_excluding_startup": 171.607921375,
+        "julia_compile_seconds": 169.258105799,
+        "compile_mode": "normal",
+        "optimization_level": 1,
+        "deadline_seconds": 240
+      }
+    },
+    "selected-tests": {
+      "launch": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 81331, running = true, timeout_seconds = 150)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "6441fac5"
+        }
+      },
+      "close": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "3a4aebc5"
+        }
+      },
+      "stats": {
+        "seconds_excluding_startup": 92.819540375,
+        "assertions_passed": 6936,
+        "compile_mode": "min",
+        "optimization_level": 0,
+        "deadline_seconds": 150
+      }
+    }
+  }
+}

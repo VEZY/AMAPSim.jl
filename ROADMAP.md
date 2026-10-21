@@ -478,10 +478,26 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   en **89,1 s**, dont **159 nouvelles** ; **136 contrôles hors ligne** passent.
   Le diagnostic froid coûte **186,9 s**, dont **186,5 s de compilation**, hors
   tests rapides par défaut. Les anciens résultats restent immuables.
-  **Prochaine étape :** aligner le contexte GU au vrai point d'initialisation,
-  reprendre les mêmes tirages avec arrêt au premier écart, puis qualifier le
-  MTG final. Étendre séparément la couverture sans tirage LP2/LP3 et les états
-  restants avant d'augmenter l'horizon.
+  **Phase GU corrigée et MTG final Rauh au stade 2 qualifié sur les champs
+  partagés :** l'observateur lit désormais l'indice GU réel à l'entrée
+  d'`initialize_cycle`, après création de la GU, en conservant le curseur test
+  antérieur et l'argument du cycle cible. Aucun changement du moteur ou des
+  références. Les mêmes tirages concordent jusqu'au stade demandé :
+  **219 événements, 161 créations latérales, 414 tirages et 180 décisions
+  sans tirage** (80 préformations + 100 transitions LP1), sans premier écart.
+  La projection finale concorde sur ses **773 enregistrements physiques** :
+  150 axes, 73 GU, 73 cycles, 87 zones, 195 tests et 195 internœuds, avec leurs
+  identités, rangs et attachements comparés. Les **128 raccourcis LP2/LP3**
+  observés restent explicitement non comparés (53 + 75) ; géométrie et autres
+  états exclus du protocole restent hors qualification.
+  **6 936 assertions ciblées** passent via Kaimon en **92,8 s**, dont
+  **31 assertions supplémentaires** ; le diagnostic complet reste hors tests
+  rapides par défaut (**171,6 s**, dont **169,3 s de compilation**).
+  Les [preuves de continuation GU et MTG](dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/README.md)
+  conservent le rapport réel, les champs comparés, les exclusions et les audits
+  des références inchangées. Les résultats précédents restent historiques.
+  **Prochaine étape :** étendre séparément la couverture sans tirage LP2/LP3
+  et les états omis, puis prolonger l'horizon ou comparer le MTG Merisier.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

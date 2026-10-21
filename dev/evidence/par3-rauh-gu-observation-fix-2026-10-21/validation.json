@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_gu_phase_fix_and_bounded_stage2_final_shared_mtg_match",
+  "base_commit": "0f418b3fd8ec371d5822c12b73700a2b87fc322f",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "runs": {
+    "gu-micro-tests": {
+      "seconds_excluding_startup": 23.42705075,
+      "assertions_passed": 113,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 90,
+      "exitcode": 0,
+      "timed_out": false
+    },
+    "finalizer-micro-tests": {
+      "seconds_excluding_startup": 2.657829,
+      "assertions_passed": 77,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 90,
+      "exitcode": 0,
+      "timed_out": false
+    },
+    "profile": {
+      "seconds_excluding_startup": 171.607921375,
+      "julia_compile_seconds": 169.258105799,
+      "compile_mode": "normal",
+      "optimization_level": 1,
+      "deadline_seconds": 240,
+      "exitcode": 0,
+      "timed_out": false
+    },
+    "selected-tests": {
+      "seconds_excluding_startup": 92.819540375,
+      "assertions_passed": 6936,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 150,
+      "exitcode": 0,
+      "timed_out": false
+    }
+  },
+  "result": {
+    "status": "bounded_stage_matched",
+    "stop_kind": "requested_stage_reached",
+    "requested_stage": 2,
+    "requested_stage_completed": true,
+    "completed": false,
+    "processed_event_count": 219,
+    "matched_event_prefix": 219,
+    "consumed_uniform_count": 414,
+    "matched_call_prefix": 414,
+    "matched_residence_prefix": 409,
+    "matched_binomial_prefix": 5,
+    "matched_zero_draw_prefix": 180,
+    "matched_zero_draw_binomial_prefix": 80,
+    "matched_zero_draw_categorical_prefix": 100,
+    "uncompared_zero_draw_count": 128,
+    "final_state_status": "compared"
+  },
+  "first_mismatch_present": false,
+  "final_state_result": "final_mtg_shared_state_matched",
+  "final_shared_physical_records": 773,
+  "final_shared_record_counts": {
+    "axes": 150,
+    "cycles": 73,
+    "growth_units": 73,
+    "internodes": 195,
+    "tests": 195,
+    "zones": 87
+  },
+  "uncompared_zero_draw_by_lateral_production": {
+    "2": 53,
+    "3": 75
+  },
+  "unique_successful_assertions": 6936,
+  "increase_over_preceding_suite": 31,
+  "preflights_included_in_selected_suite": true,
+  "old_lane_assertions": 6746,
+  "production_sources_changed": false,
+  "dependencies_changed": false,
+  "native_references_changed": false,
+  "global_parity_claim": false,
+  "geometry_compared": false,
+  "native_bounds_unchanged": {
+    "uniform_capacity": 512,
+    "event_capacity": 512,
+    "capture_timeout_seconds": 30
+  },
+  "random_contract": {
+    "seed": 1,
+    "provided_values": 512,
+    "strict_replay_tape_values": 414,
+    "consumed_values": 414,
+    "pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "new_stochastic_law_or_site_enabled": false
+  },
+  "unchanged_existing_tracked_files": 1035,
+  "report_sha256": "ce88439a526ecfb97f0534721e1f2798ebee6378b01a950633e00ca9d5b5cbe8",
+  "source_hashes_sha256": "54316b87e994ed4fd42f02f88e1249d440f4a53d9614d6710c8bce024a1c2d8d",
+  "preservation_sha256": "512a90b4b1e9e2e27c84e58d7c2c03aa194965875450682893bdbfc4d5919b83",
+  "reference_audit_sha256": "e3960bee6884284e94a1de8763d9d98f71cd8445f609b7e342df00911c16e7df",
+  "offline_native_tool_suite_rerun": false,
+  "offline_native_tool_suite_note": "No native tool changes or capture. Fresh fixture/raw audits retained; the historical 136-test tool result is not counted as a new run.",
+  "affected_file_assertions": 190,
+  "event_and_branch_comparison_evidence": "Online Julia observer validates each field before the next event; report retains accepted counters/field contracts, not complete actual event/branch tables for an independent offline recheck.",
+  "final_comparison_audit_sha256": "bca15827a945f6c888468e6800fd3f2ddf6af7941d8166a814a4b161c9577107"
+}

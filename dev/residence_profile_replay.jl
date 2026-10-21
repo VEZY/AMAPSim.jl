@@ -344,7 +344,7 @@ function stop!(rng, status, kind; path=nothing, expected=nothing, observed=nothi
     if rng.allow_rauh
         report["matched_binomial_prefix"] = length(binomial_calls(rng))
         report["binomial_calls"] = deepcopy(binomial_calls(rng))
-        report["preformation_context_contract"] = "GU_and_test_getter_indices_before_prepare_cycle;cycle_index_is_the_actual_initialization_target_argument"
+        report["preformation_context_contract"] = "GU_index_at_initialize_cycle;test_cursor_before_prepare_cycle;cycle_index_is_the_actual_initialization_target_argument"
     end
     if rng.max_uniforms == 512
         report["uniform_capacity"] = 512
@@ -433,9 +433,9 @@ end
 function AMAPSim._prepare_cycle!(state,rng::ResidenceTapeRNG,parameters)
     rng.allow_rauh || return invoke(AMAPSim._prepare_cycle!,Tuple{Any,Any,Any},state,rng,parameters)
     previous = rng.preformation_scope
-    # CycleAMAP::init observes Branc's existing cursor before the new GU/cycle
-    # is attached. Keep this actual snapshot separate from initialize_cycle's
-    # target index, which _prepare_cycle! advances before calling the kernel.
+    # Preserve the pre-prepare test cursor. The GU index must instead be
+    # observed at initialize_cycle: native createGu() has already attached
+    # the new GU when CycleAMAP::init calls the preformation sampler.
     rng.preformation_scope = (;parameters,state,inside_initialize=false,
         gu_index_zero_based=max(0,state.growth_unit_index-1),
         cycle_index_zero_based=max(0,state.cycle_index-1),
@@ -462,6 +462,7 @@ function AMAPSim.initialize_cycle(rng::ResidenceTapeRNG,growth::AMAPSim.Paramete
     available = cycle_index > 1 ? maximum_test_count-completed_test_count : maximum_test_count
     previous = scope
     rng.preformation_scope = merge(scope,(;inside_initialize=true,
+        gu_index_zero_based=scope.state.growth_unit_index-1,
         growth,initialization_cycle_index=Int(cycle_index),
         query_reference_age=Float64(reference_age),current_reference_age=Float64(scope.state.vigor.reference_age),
         initialization_cycle_index_zero_based=Int(cycle_index)-1,preformation_max_test_count=Int(available)))

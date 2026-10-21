@@ -1,0 +1,355 @@
+{
+  "audit_utc": "2026-10-21T11:01:05.675588+00:00",
+  "baseline_commit": "0f418b3fd8ec371d5822c12b73700a2b87fc322f",
+  "exclusions": [
+    "No current Julia result or production-fix acceptance is asserted by this reference audit.",
+    "Zero-U qualification is restricted to CycleAMAP.cpp135 and delayed Markov LP1 at RamifEngineAMAP.cpp1262; native LP2/LP3 shortcuts remain unqualified.",
+    "Raw aliases, final death/end-unit enums, GU test_interval and cycle intrinsic_ended are not independently established as shared Julia observations.",
+    "No GU/cycle/zone birth times, unrealized-test birth time, geometry or internode lengths are inferred.",
+    "Historical bearer_test_index_zero_based is sourced from lowest-level realized-internode attachment; it equals test rank in this Rauh profile because all195 physical tests are realized.",
+    "Source-built oracle30459 is distinct from archived executable with unknown matching revision."
+  ],
+  "method": {
+    "content_verification": "Compare each retained file byte-for-byte to git show, then SHA256; parse immutable JSONL/TOML; count native draw records before each zero-U row; compare every native payload field and retained semantic field; hash every final index artifact/dependency/tool; reconstruct full physical raw by insertion before unique endpoint_terminal",
+    "executed_by": "python3 inline audit script through exec_command",
+    "filesystem_and_git_only": true,
+    "git_baseline_read_command_template": [
+      "git",
+      "show",
+      "0f418b3fd8ec371d5822c12b73700a2b87fc322f:<path>"
+    ],
+    "git_inventory_command": [
+      "git",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "0f418b3fd8ec371d5822c12b73700a2b87fc322f",
+      "--",
+      "test/fixtures/rauh_stage2_state_replay",
+      "test/fixtures/rauh_final_mtg_replay",
+      "test/fixtures/rauh_stage2_extended_profile_replay"
+    ],
+    "no_code_or_test_edit": true,
+    "no_julia_execution": true,
+    "no_recapture": true
+  },
+  "physical_validation": {
+    "all_index_artifact_dependency_tool_hashes_match": true,
+    "counts": {
+      "axes": 150,
+      "cycles": 73,
+      "growth_units": 73,
+      "internodes": 195,
+      "tests": 195,
+      "zones": 87
+    },
+    "full_raw_reconstructed_sha256": "fde480eab32705dd9752694ae0c32996ce36343d9b9406ad626d8f252e6f1bbe",
+    "immutable_native_stream_preserved": true,
+    "record_replay_full_raw_sha256_match": true,
+    "total_records": 773
+  },
+  "preserved_file_count": 20,
+  "preserved_files": [
+    {
+      "baseline_sha256": "b2aaac83084735e7f15f759160785f5b60ce19b84da5118e91774dc1e9f64cf6",
+      "bytes": 14271,
+      "path": "test/fixtures/rauh_final_mtg_replay/capture-manifest.json",
+      "sha256": "b2aaac83084735e7f15f759160785f5b60ce19b84da5118e91774dc1e9f64cf6"
+    },
+    {
+      "baseline_sha256": "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f",
+      "bytes": 223454,
+      "path": "test/fixtures/rauh_final_mtg_replay/expected.toml",
+      "sha256": "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f"
+    },
+    {
+      "baseline_sha256": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3",
+      "bytes": 3996,
+      "path": "test/fixtures/rauh_final_mtg_replay/index.toml",
+      "sha256": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3"
+    },
+    {
+      "baseline_sha256": "b3ef5030717914be398c26e585b680989cb1a0085812d3bac5b15f63062d1527",
+      "bytes": 1361,
+      "path": "test/fixtures/rauh_final_mtg_replay/process-status.json",
+      "sha256": "b3ef5030717914be398c26e585b680989cb1a0085812d3bac5b15f63062d1527"
+    },
+    {
+      "baseline_sha256": "04282f4bf4ed315a90f01dba4c1aafd170aae82888e2965cda00aff2ee8eeffd",
+      "bytes": 14321,
+      "path": "test/fixtures/rauh_final_mtg_replay/record-capture-manifest.json",
+      "sha256": "04282f4bf4ed315a90f01dba4c1aafd170aae82888e2965cda00aff2ee8eeffd"
+    },
+    {
+      "baseline_sha256": "056104d93c77151a35ea6eaeedc1517b82ef980004e219eedfe7345ddf7f56f4",
+      "bytes": 1361,
+      "path": "test/fixtures/rauh_final_mtg_replay/record-process-status.json",
+      "sha256": "056104d93c77151a35ea6eaeedc1517b82ef980004e219eedfe7345ddf7f56f4"
+    },
+    {
+      "baseline_sha256": "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc",
+      "bytes": 189037,
+      "path": "test/fixtures/rauh_final_mtg_replay/snapshot.jsonl",
+      "sha256": "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc"
+    },
+    {
+      "baseline_sha256": "dfa9dbeb83f9897a9f9164def606a3cf77299bdb875f71848907a4e252b6c81e",
+      "bytes": 33,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/.gitattributes",
+      "sha256": "dfa9dbeb83f9897a9f9164def606a3cf77299bdb875f71848907a4e252b6c81e"
+    },
+    {
+      "baseline_sha256": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa",
+      "bytes": 8277,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/index.toml",
+      "sha256": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa"
+    },
+    {
+      "baseline_sha256": "082c83248786b3a1965817bb47c1210ca7b4f1af7c81f7f403a2eb2cce50503a",
+      "bytes": 13804,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/capture-manifest.json",
+      "sha256": "082c83248786b3a1965817bb47c1210ca7b4f1af7c81f7f403a2eb2cce50503a"
+    },
+    {
+      "baseline_sha256": "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c",
+      "bytes": 1024595,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/expected.toml",
+      "sha256": "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c"
+    },
+    {
+      "baseline_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+      "bytes": 14013,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa",
+      "sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+    },
+    {
+      "baseline_sha256": "9069802373ec12496cec045d277734612f3e8048f62608e7b19bd7be721bc0fb",
+      "bytes": 1357,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/process-status.json",
+      "sha256": "9069802373ec12496cec045d277734612f3e8048f62608e7b19bd7be721bc0fb"
+    },
+    {
+      "baseline_sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5",
+      "bytes": 1500478,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/raw.jsonl",
+      "sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+    },
+    {
+      "baseline_sha256": "d0a639bfdc62917f4fcd6659bcf41da17e017042c259a277cad14a580b7fed48",
+      "bytes": 13854,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/record-capture-manifest.json",
+      "sha256": "d0a639bfdc62917f4fcd6659bcf41da17e017042c259a277cad14a580b7fed48"
+    },
+    {
+      "baseline_sha256": "a267522eb4a0153641a49621fc14c61730d2ce651df6d30d3a75a8ae47358243",
+      "bytes": 1357,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/record-process-status.json",
+      "sha256": "a267522eb4a0153641a49621fc14c61730d2ce651df6d30d3a75a8ae47358243"
+    },
+    {
+      "baseline_sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5",
+      "bytes": 1500478,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/record.jsonl",
+      "sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+    },
+    {
+      "baseline_sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500",
+      "bytes": 28353,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt",
+      "sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+    },
+    {
+      "baseline_sha256": "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7",
+      "bytes": 2816,
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/values.txt",
+      "sha256": "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7"
+    },
+    {
+      "baseline_sha256": "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34",
+      "bytes": 174899,
+      "path": "test/fixtures/rauh_stage2_state_replay/zero-draws.toml",
+      "sha256": "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34"
+    }
+  ],
+  "reference_hashes": {
+    "base_expected": {
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/expected.toml",
+      "sha256": "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c"
+    },
+    "base_index": {
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/index.toml",
+      "sha256": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa"
+    },
+    "base_raw": {
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/raw.jsonl",
+      "sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+    },
+    "final_expected": {
+      "path": "test/fixtures/rauh_final_mtg_replay/expected.toml",
+      "sha256": "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f"
+    },
+    "final_index": {
+      "path": "test/fixtures/rauh_final_mtg_replay/index.toml",
+      "sha256": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3"
+    },
+    "final_snapshot": {
+      "path": "test/fixtures/rauh_final_mtg_replay/snapshot.jsonl",
+      "sha256": "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc"
+    },
+    "uniform_tape": {
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt",
+      "sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+    },
+    "zero_sidecar": {
+      "path": "test/fixtures/rauh_stage2_state_replay/zero-draws.toml",
+      "sha256": "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34"
+    }
+  },
+  "repository": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+  "repository_head_observed": "0f418b3fd8ec371d5822c12b73700a2b87fc322f",
+  "schema_version": 1,
+  "source_gu_phase": {
+    "anchors": [
+      "GrowthEngineAMAP.cpp:194-198",
+      "GrowthEngineAMAP.cpp:799-812",
+      "GrowthEngineAMAP.cpp:439-471",
+      "BrancAMAP.cpp:266-287",
+      "BrancAMAP.cpp:385-387",
+      "CycleAMAP.cpp:120-135"
+    ],
+    "contract": "Current GU already created before CycleAMAP::init; getter is target physical GU; next cycle same GU leaves GU index unchanged and has incremented cycle argument before init",
+    "first_discriminating_zero_draw": {
+      "axis_id": 1,
+      "cycle_index_zero_based": 0,
+      "event_index": 47,
+      "growth_unit_test_count_before": 0,
+      "gu_index_zero_based": 1,
+      "test_cursor_zero_based": -1,
+      "time": 1.04,
+      "uniforms_before": 83,
+      "zero_draw_index": 43
+    }
+  },
+  "status": "verified_reference_unchanged",
+  "uniform_validation": {
+    "draw_indices_contiguous": true,
+    "event_capacity": 512,
+    "event_count": 219,
+    "native_draw_count": 414,
+    "prescribed_pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "tape_columns": 20,
+    "tape_row_count": 414,
+    "tape_values_exact": true,
+    "uniform_capacity": 512
+  },
+  "verified_index_pins": [
+    {
+      "name": "capture-manifest.json",
+      "path": "capture-manifest.json",
+      "section": "artifacts",
+      "sha256": "b2aaac83084735e7f15f759160785f5b60ce19b84da5118e91774dc1e9f64cf6"
+    },
+    {
+      "name": "expected.toml",
+      "path": "expected.toml",
+      "section": "artifacts",
+      "sha256": "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f"
+    },
+    {
+      "name": "process-status.json",
+      "path": "process-status.json",
+      "section": "artifacts",
+      "sha256": "b3ef5030717914be398c26e585b680989cb1a0085812d3bac5b15f63062d1527"
+    },
+    {
+      "name": "record-capture-manifest.json",
+      "path": "record-capture-manifest.json",
+      "section": "artifacts",
+      "sha256": "04282f4bf4ed315a90f01dba4c1aafd170aae82888e2965cda00aff2ee8eeffd"
+    },
+    {
+      "name": "record-process-status.json",
+      "path": "record-process-status.json",
+      "section": "artifacts",
+      "sha256": "056104d93c77151a35ea6eaeedc1517b82ef980004e219eedfe7345ddf7f56f4"
+    },
+    {
+      "name": "snapshot.jsonl",
+      "path": "snapshot.jsonl",
+      "section": "artifacts",
+      "sha256": "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc"
+    },
+    {
+      "name": "base_raw",
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/raw.jsonl",
+      "section": "dependencies",
+      "sha256": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5"
+    },
+    {
+      "name": "input",
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa",
+      "section": "dependencies",
+      "sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+    },
+    {
+      "name": "tape",
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt",
+      "section": "dependencies",
+      "sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+    },
+    {
+      "name": "values",
+      "path": "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/values.txt",
+      "section": "dependencies",
+      "sha256": "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7"
+    },
+    {
+      "name": "extractor",
+      "path": "reference/legacy/cpp/extract_rauh_final_mtg_replay.py",
+      "section": "tools",
+      "sha256": "e2d82c391afb5ff7908f9e1b874959537c523d010033e46b3ea2e857160345a1"
+    },
+    {
+      "name": "parent_extractor",
+      "path": "reference/legacy/cpp/extract_rauh_stage2_extended_profile_replay.py",
+      "section": "tools",
+      "sha256": "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835"
+    },
+    {
+      "name": "parent_producer",
+      "path": "reference/legacy/cpp/capture_rauh_stage2_extended_profile_replay.py",
+      "section": "tools",
+      "sha256": "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5"
+    },
+    {
+      "name": "producer",
+      "path": "reference/legacy/cpp/capture_rauh_final_mtg_replay.py",
+      "section": "tools",
+      "sha256": "082342965c9073be3619e555949d729132d4aa50cca9a0827b2d4dfd87a33d91"
+    },
+    {
+      "name": "snapshot_header",
+      "path": "reference/legacy/cpp/rauh_final_mtg_snapshot.hpp",
+      "section": "tools",
+      "sha256": "effaee522baf876847089a551e5ec64ee1041094e11ab343765b33e39f9905d3"
+    }
+  ],
+  "zero_draw_validation": {
+    "delayed_lp1_cdf_count": 100,
+    "excluded_extractor_only_labels": [
+      "call_kind",
+      "phase"
+    ],
+    "preformation_count": 80,
+    "raw_payloads_exact": true,
+    "record_count": 180,
+    "source_record_indices_exact": true,
+    "source_semantics_match_retained_expected": true,
+    "source_uniform_positions_exact": true
+  }
+}

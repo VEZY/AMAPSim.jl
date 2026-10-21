@@ -48,9 +48,10 @@
         error = caught(() -> AMAPSim._prepare_cycle!(state,tape_rng,parameters))
         (;rng=tape_rng,state,error,observer)
     end
-    function second_growth_unit_checkpoint(data)
+    function second_growth_unit_checkpoint(data;change_gu=false)
         zero = deepcopy(data.zero[43:43])
         zero[1]["zero_draw_index"] = 1 # Fragment ordinal only; source GU stays1.
+        change_gu && (zero[1]["gu_index_zero_based"] = 0)
         observer = StateReplay.ZeroDrawObserver(zero)
         provider = r -> begin
             scope = r.preformation_scope
@@ -129,29 +130,34 @@
     end
 end
 
-@testitem "Known second-GU observation boundary stops at its stale pre-prepare index" setup=[RauhStateReplayFixtures] begin
+@testitem "Actual second-GU preparation observes the current GU at the native preformation phase" setup=[RauhStateReplayFixtures] begin
     using .RauhStateReplayFixtures: Replay,reference,second_growth_unit_checkpoint
     measured = second_growth_unit_checkpoint(reference())
     @test measured.source["event_index"] == 47
     @test measured.source["uniforms_before"] == 83
     @test (measured.source["n"],measured.source["p"],measured.source["result"]) == (5,1,5)
-    @test measured.error isa Replay.ReplayHalt
-    report = measured.rng.audit.report
-    @test report["status"] == "first_divergence"
-    @test report["stop_kind"] == "zero_draw_state_divergence"
-    @test report["first_mismatch"] == Dict("path"=>"zero_draws[1].gu_index_zero_based","expected"=>1,"observed"=>0)
-    # The original production kernel has already advanced the actual GU1→GU2.
-    # The observer still compared its saved pre-prepare GU0-based index0.
+    @test measured.error === nothing
+    # The original production kernel advances GU1→GU2 before initialization;
+    # native createGu() likewise precedes CycleAMAP::init.
     @test measured.state.growth_unit_index == 2
     @test measured.state.cycle_index == 1
     @test measured.state.test_index_within_growth_unit == 0
-    @test measured.state.cycle === nothing # Halt occurred before assignment completed.
+    @test measured.state.cycle.preformed_internode_count == 5
+    @test measured.state.cycle.has_neoformed_zone === true
     @test measured.rng.preformation_scope === nothing
     @test measured.rng.cursor == measured.rng.law_cursor == 84
     @test isempty(measured.rng.draws) && isempty(measured.rng.calls)
-    @test isempty(measured.observer.observations)
-    @test report["matched_event_prefix"] == report["matched_zero_draw_prefix"] == 0
-    @test report["final_state_status"] == "not_reached"
+    @test measured.rng.audit.report === nothing
+    @test measured.observer.cursor == 2
+    observed = only(measured.observer.observations)
+    @test (observed["gu_index_zero_based"],observed["cycle_index_zero_based"],observed["test_cursor_zero_based"]) == (1,0,-1)
+    @test (observed["result"],observed["uniform_count"],observed["uniforms_before"]) == (5,0,83)
+    changed = second_growth_unit_checkpoint(reference();change_gu=true)
+    @test changed.error isa Replay.ReplayHalt
+    @test changed.rng.audit.report["first_mismatch"] == Dict(
+        "path"=>"zero_draws[1].gu_index_zero_based","expected"=>0,"observed"=>1)
+    @test changed.rng.cursor == changed.rng.law_cursor == 84
+    @test isempty(changed.rng.draws) && isempty(changed.observer.observations)
 end
 
 @testitem "Other actual lateral zero-draw shortcuts remain explicitly uncompared and cannot open a random law" setup=[RauhStateReplayFixtures] begin

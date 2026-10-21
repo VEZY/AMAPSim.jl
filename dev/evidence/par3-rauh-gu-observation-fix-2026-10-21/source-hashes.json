@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "base_commit": "0f418b3fd8ec371d5822c12b73700a2b87fc322f",
+  "all_runtime_inputs_unchanged_after_runs": true,
+  "pre_launch_capture": {
+    "profile": "2026-10-21T10:59:29.670249+00:00",
+    "selected-tests": "2026-10-21T11:00:27.747125+00:00"
+  },
+  "sha256": {
+    "dev/residence_profile_replay.jl": "8a6ecfaf150bcdcc54000d4e1f91ff6549b16ee119fdacd17bb1bc4ea026acaa",
+    "dev/rauh_stage2_state_replay.jl": "13fd9d767090f7bcf685f6cbc3d4f0f4344fe431b80c52eac712cbda4a6fc65e",
+    "dev/rauh_stage2_final_state.jl": "cfd90e2526e9e13cd2bdb7c73343dc6a1db3e5fd6051d1e77adc7d5cb67251ac",
+    "dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/replay-rauh.jl": "7701c1d45d99d4d289cbcf98b2c52de0300141e95b848dbe269bc543829e366e",
+    "test/fixtures/rauh_stage2_extended_profile_replay/index.toml": "7eb78dc696f1f9bcb3664c9111192bbecdf0216574934acaa70124d6fe0d7cfa",
+    "test/fixtures/rauh_stage2_extended_profile_replay/.gitattributes": "dfa9dbeb83f9897a9f9164def606a3cf77299bdb875f71848907a4e252b6c81e",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/process-status.json": "9069802373ec12496cec045d277734612f3e8048f62608e7b19bd7be721bc0fb",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/values.txt": "8f8817fa67ece81af24576ea14970cac2769c34513af6717032897e5128c76b7",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/capture-manifest.json": "082c83248786b3a1965817bb47c1210ca7b4f1af7c81f7f403a2eb2cce50503a",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/expected.toml": "3eb593d25134335175ece4394fd8272378182d95778c79abb36ac4fe8c957b3c",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/record-capture-manifest.json": "d0a639bfdc62917f4fcd6659bcf41da17e017042c259a277cad14a580b7fed48",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/record.jsonl": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/record-process-status.json": "a267522eb4a0153641a49621fc14c61730d2ce651df6d30d3a75a8ae47358243",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/raw.jsonl": "c4decae25e830ee572429a56fba3f2351f92f0aefdba20678511b1705fc49ad5",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500",
+    "test/fixtures/rauh_stage2_state_replay/zero-draws.toml": "15128641e60a247ff489a2a6c36e75b75ef3b19358f247b74af78eb8f148bb34",
+    "test/fixtures/rauh_final_mtg_replay/snapshot.jsonl": "3481780e4bb9cea4d492331615c0225ebd1175295abf5c4a8db6df15f4f9a2fc",
+    "test/fixtures/rauh_final_mtg_replay/process-status.json": "b3ef5030717914be398c26e585b680989cb1a0085812d3bac5b15f63062d1527",
+    "test/fixtures/rauh_final_mtg_replay/index.toml": "3706514eecfd494ba5de786e0b55642093a8d17d9a4f337b91eec70697e917b3",
+    "test/fixtures/rauh_final_mtg_replay/capture-manifest.json": "b2aaac83084735e7f15f759160785f5b60ce19b84da5118e91774dc1e9f64cf6",
+    "test/fixtures/rauh_final_mtg_replay/expected.toml": "446bf954adedece04b918f27c99f30928617a0d5b3cfbd11541ef702735a170f",
+    "test/fixtures/rauh_final_mtg_replay/record-capture-manifest.json": "04282f4bf4ed315a90f01dba4c1aafd170aae82888e2965cda00aff2ee8eeffd",
+    "test/fixtures/rauh_final_mtg_replay/record-process-status.json": "056104d93c77151a35ea6eaeedc1517b82ef980004e219eedfe7345ddf7f56f4",
+    "dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/run-validation.jl": "7b17a2017783ac811b2e9830ba4b562b58545146313204a12fd76c86d7865ebd",
+    "test/test-rauh-stage2-state-replay.jl": "67c9676f964e1fd5244143b693162068ab9b6ac21f4217babd45d2c3ccbd6d4d",
+    "test/test-rauh-stage2-final-state.jl": "b6ede09680970fd20be568e41120a724c8dd976ad302926144e186bacd63b9ce",
+    "test/test-rauh-stage2-extended-profile-replay.jl": "e915f1e4079240680086e0a3aba366024c8b5989e479673eb00cd13543fce3bc",
+    "test/test-rauh-stage2-profile-replay.jl": "57210c29380848a8541df8e3c60bd007a2c85638a04ce4819af595684e1aafa0",
+    "test/test-categorical-profile-replay.jl": "ab7ca1c3652483d9a52a0b3d0afd65be4f8196e7ec37d06f7c8ce1a5a028484d",
+    "test/test-interpolated-axillary-profile-replay.jl": "9178a8132b887615f135278c420abf4ca35219c17d11ada62de9f1a005127df2",
+    "test/test-stage2-profile-replay.jl": "3681f4988d39e3087cd845adf2fb69ce4310a24680a52cd66ab81f431778c598"
+  }
+}

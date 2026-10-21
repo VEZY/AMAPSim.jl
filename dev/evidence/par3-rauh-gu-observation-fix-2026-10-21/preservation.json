@@ -1,0 +1,21 @@
+{
+  "base_commit": "0f418b3fd8ec371d5822c12b73700a2b87fc322f",
+  "frozen_existing_count": 1039,
+  "unchanged_existing_count": 1035,
+  "allowed_existing_modifications": [
+    "ROADMAP.md",
+    "dev/residence_profile_replay.jl",
+    "test/test-rauh-stage2-final-state.jl",
+    "test/test-rauh-stage2-state-replay.jl"
+  ],
+  "actual_existing_modifications": [
+    "ROADMAP.md",
+    "dev/residence_profile_replay.jl",
+    "test/test-rauh-stage2-final-state.jl",
+    "test/test-rauh-stage2-state-replay.jl"
+  ],
+  "missing_existing_files": [],
+  "production_sources_changed": false,
+  "historical_fixtures_changed": false,
+  "snapshot_sha256": "a1db3c64569729f5f0262e8f2971d7a878187798d76adb698331d8322181d441"
+}

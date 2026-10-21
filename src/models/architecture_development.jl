@@ -5593,6 +5593,31 @@ function _category_initiation_for_plant(specification, categories, node)
     return model
 end
 
+# Keep the retained PSE status adapter type independent of the concrete
+# parameter/callback types. The same specification objects are resolved by
+# _initial_model_status when each source node is initialized.
+struct _StatusInitializer{T<:Real}
+    increment_specification::Any
+    parameter_specification::Any
+    seed_specification::Any
+    axis_category_specification::Any
+    category_initiation_specification::Any
+    rng_factory::Any
+end
+
+function (initializer::_StatusInitializer{T})(node) where {T<:Real}
+    return _initial_model_status(
+        node,
+        T,
+        initializer.increment_specification,
+        initializer.parameter_specification,
+        initializer.seed_specification,
+        initializer.axis_category_specification,
+        initializer.category_initiation_specification,
+        initializer.rng_factory,
+    )
+end
+
 function _initial_model_status(
     node,
     ::Type{T},
@@ -5903,9 +5928,7 @@ function build_model(
             on=PlantSimEngine.Many(scale=AMAPSIM_MTG_SYMBOLS.plant),
         )
     end
-    status = node -> _initial_model_status(
-        node,
-        T,
+    status = _StatusInitializer{T}(
         development_increment,
         parameters,
         seed,

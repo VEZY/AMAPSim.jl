@@ -1,0 +1,36 @@
+{
+  "added_reference": {
+    "path": "reference/legacy/cpp/extract_rauh_stage2_extended_profile_replay.py",
+    "sha256": "df0e43cdb8181af2a05c88939a925fc4a6464518aa663dda789fd7e236286835"
+  },
+  "after": {
+    "test/fixtures/rauh_lp23_zero_replay/capture-manifest.json": "49422ad86050b6e6037e4a251c8d3ee06bc6dab8a7003083ae2de757c1e8c5f2",
+    "test/fixtures/rauh_lp23_zero_replay/index.toml": "636f1d9de9d1d1a7e14ba0d126f439a8741d2ee30ede8f85ba0e659c14201a66",
+    "test/fixtures/rauh_lp23_zero_replay/process-status.json": "7116924a70c59a7c38e2ee90cd69f8a91dad52d841be3a78a5a9eaf7b93c7292",
+    "test/fixtures/rauh_lp23_zero_replay/record-capture-manifest.json": "a409d4301a6a054bdf5eb60ee641811df3f0bf6e3a71d1c74be621d3c76ae5f3",
+    "test/fixtures/rauh_lp23_zero_replay/record-process-status.json": "c3700b798fd73375c2a4bc9dd364e7e91d2d60b336ac74036b2e04cb55599477",
+    "test/fixtures/rauh_lp23_zero_replay/supplement.jsonl": "a9e1350c0bd73ea9d53623ab7363ec8dec22d72796501e9aac2f0687c3b619ac",
+    "test/fixtures/rauh_lp23_zero_replay/zero-draws.toml": "a962e3fbe661898dc35a9dc6446c3b0c681493fa2022bf531bf8d076d1785e61"
+  },
+  "before": {
+    "test/fixtures/rauh_lp23_zero_replay/capture-manifest.json": "49422ad86050b6e6037e4a251c8d3ee06bc6dab8a7003083ae2de757c1e8c5f2",
+    "test/fixtures/rauh_lp23_zero_replay/index.toml": "48eb56ec431a9593a77094fe8882b71e44731a2285c6aa255cf500af6de21370",
+    "test/fixtures/rauh_lp23_zero_replay/process-status.json": "7116924a70c59a7c38e2ee90cd69f8a91dad52d841be3a78a5a9eaf7b93c7292",
+    "test/fixtures/rauh_lp23_zero_replay/record-capture-manifest.json": "a409d4301a6a054bdf5eb60ee641811df3f0bf6e3a71d1c74be621d3c76ae5f3",
+    "test/fixtures/rauh_lp23_zero_replay/record-process-status.json": "c3700b798fd73375c2a4bc9dd364e7e91d2d60b336ac74036b2e04cb55599477",
+    "test/fixtures/rauh_lp23_zero_replay/supplement.jsonl": "a9e1350c0bd73ea9d53623ab7363ec8dec22d72796501e9aac2f0687c3b619ac",
+    "test/fixtures/rauh_lp23_zero_replay/zero-draws.toml": "a962e3fbe661898dc35a9dc6446c3b0c681493fa2022bf531bf8d076d1785e61"
+  },
+  "captures_unchanged": true,
+  "changed_files": [
+    "test/fixtures/rauh_lp23_zero_replay/index.toml"
+  ],
+  "index_sha256": "636f1d9de9d1d1a7e14ba0d126f439a8741d2ee30ede8f85ba0e659c14201a66",
+  "kind": "provenance_inventory_closure",
+  "only_appended_table": true,
+  "previous_index_sha256": "48eb56ec431a9593a77094fe8882b71e44731a2285c6aa255cf500af6de21370",
+  "reason": "Directly inventory immutable extended serializer already used for byte extraction; no oracle or payload change",
+  "schema_version": 1,
+  "status": "verified_single_index_addition",
+  "zero_draws_unchanged": true
+}

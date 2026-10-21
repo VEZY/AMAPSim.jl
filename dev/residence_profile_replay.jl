@@ -161,6 +161,7 @@ observe_zero_state!(::Nothing, rng, kind::Symbol, actual) = nothing
 state_boundary!(::Nothing, rng, boundary::Symbol, event_index::Int) = nothing
 finalize_observer!(::Nothing, model, topology, rng, reference) = nothing
 state_observer_report(::Nothing) = Dict{String,Any}()
+compare_lp23_enabled(observer) = false
 
 mutable struct ResidenceTapeRNG <: Random.AbstractRNG
     rows::Vector{NamedTuple}
@@ -818,10 +819,11 @@ function delayed_categorical_bearer(rng,branching,age,position)
         # actual group's unique owner by identity, never from the reference.
         lateral_index = state_observer_lateral_owner(rng,branching)
     end
-    lateral_index == 1 &&
+    (lateral_index == 1 || (compare_lp23_enabled(rng.state_observer) && rng.allow_rauh &&
+        rng.allow_axillary && lateral_index in (2,3))) &&
         !isempty(scope.parameters.lateral_productions) ||
         unsupported!(rng,"categorical call outside reviewed delayed LP1 planning")
-    lateral = scope.parameters.lateral_productions[1]
+    lateral = scope.parameters.lateral_productions[lateral_index]
     lateral.branching_models[1] == AMAPSim.MarkovModel ||
         unsupported!(rng,"categorical call outside delayed Markov planning")
     zones = filter(zone -> zone.branching === branching,lateral.zones)
@@ -859,7 +861,7 @@ function delayed_categorical_bearer(rng,branching,age,position)
     return (;gu_index_zero_based=Int(indices[1])-1,cycle_index_zero_based=Int(indices[2])-1,
         test_cursor_zero_based=Int(indices[3])-1,bearer_reference_age=Float64(raw_age)-1,
         query_reference_age=Float64(age),current_reference_age=Float64(scope.state.vigor.reference_age),
-        lateral_production_index=1,whorl_slot=0,whorl_size=0,direction,
+        lateral_production_index=Int(lateral_index),whorl_slot=0,whorl_size=0,direction,
         branching_position_zero_based=Float64(position),
         zone_index_zero_based=Int(zone_node[:ZoneIndex])-1,
         growth_unit_test_count=growth_unit[:DevelopmentSiteCount])
@@ -874,7 +876,7 @@ function AMAPSim.sample_delayed_markov_state(rng::ResidenceTapeRNG,
         row = delayed_source_row(branching,age,position,previous_state)
         if count(>(0),row.canonical_probabilities) == 1
             owner = state_observer_lateral_owner(rng,branching)
-            if owner != 1
+            if owner != 1 && !compare_lp23_enabled(rng.state_observer)
                 policy isa AMAPSim.StandardSampling || unsupported!(rng,"unreviewed deterministic lateral policy")
                 before = rng.cursor
                 result = invoke(AMAPSim.sample_delayed_markov_state,

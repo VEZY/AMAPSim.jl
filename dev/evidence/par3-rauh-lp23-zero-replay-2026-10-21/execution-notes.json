@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "validation_adapter_execution_cost_observation_not_production_benchmark",
+  "sample": {
+    "process_pid": 80753,
+    "duration_seconds": 1,
+    "retained_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-lp23-zero-replay-2026-10-21/profile-serial/process-sample.txt",
+    "sha256": "915cd74cead31ea3009a31600de2c7cb16ee70c181dd4bb8f2907bcda9850eb0",
+    "observed_active_stack": "jl_compile_codeinst -> LLVM MachineScheduler -> alias analysis",
+    "interpretation": "One-time stack sample; does not quantify total compilation time or production speed."
+  },
+  "accepted_mode": {
+    "compile": "yes",
+    "optimization_level": 0,
+    "inline": "no",
+    "same_runtime_inputs_as_other_modes": true
+  },
+  "incomplete_attempts_accepted": false,
+  "process_receipts": "kaimon-runs.json"
+}

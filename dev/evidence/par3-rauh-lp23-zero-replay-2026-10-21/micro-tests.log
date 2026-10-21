@@ -1,0 +1,11 @@
+Julia=1.13.1 source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml
+TestItemRunner=1.3.2
+Test Summary:                                                                               | Pass  Total   Time
+AMAPSim                                                                                     |  121    121  21.7s
+  test-rauh-lp23-zero-replay.jl                                                             |  121    121  21.7s
+    Independent native LP2 LP3 zero-draw supplement authenticates its ordered partitions    |   12     12   0.7s
+    Genuine Rauh LP2 LP3 native checkpoints use unmodified groups and actual bearer nodes   |   36     36  11.0s
+    LP2 LP3 zero-draw comparison is a strict opt-in carried by candidate copies             |   17     17   2.3s
+    Authored LP2 LP3 ownership checkpoints observe original endpoint results without a draw |   28     28   2.1s
+    LP2 LP3 context ambiguity and stochastic requests stop before any uniform               |   28     28   5.7s
+TEST_SECONDS=22.452615459 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 121, 0, 0, 0, "21.7s")

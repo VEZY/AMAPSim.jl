@@ -1,0 +1,53 @@
+{
+  "binary_sha256": "740db5d31c416967726a28b6f50dbb92be22cc2785362cb87a5f806f47f235a7",
+  "build_manifest_sha256": "cfd2e74e1945376f195d13b688c9ef641e555a8d623b8fce5bd1493b7663d9b9",
+  "event_count": 219,
+  "fixture_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_lp23_zero_replay",
+  "index_sha256": "48eb56ec431a9593a77094fe8882b71e44731a2285c6aa255cf500af6de21370",
+  "raw_sha256": "0035f904d029fca00f9580121698ee60a92d12a3ddf3dff3d5e1846d53adf7ff",
+  "record_raw_equals_replay": true,
+  "status": "published_independent_cpp_completed_zero_draw_observation",
+  "summary": {
+    "binomial_zero_count": 80,
+    "categorical_by_lateral_production": {
+      "1": 100,
+      "2": 53,
+      "3": 75
+    },
+    "categorical_zero_count": 228,
+    "zero_count": 308
+  },
+  "supplement_sha256": "a9e1350c0bd73ea9d53623ab7363ec8dec22d72796501e9aac2f0687c3b619ac",
+  "tool_hashes": {
+    "categorical_validator": {
+      "path": "reference/legacy/cpp/categorical_replay_validation.py",
+      "sha256": "1a74e1244dd39039db945446dbca1be3b9e670be3fb280009bb64187e7fcc8f8"
+    },
+    "extractor": {
+      "path": "reference/legacy/cpp/extract_rauh_lp23_zero_replay.py",
+      "sha256": "fef636ef77c04eb895661f449ae7b0a3bf5242597b566d842faddfc7fd83aee1"
+    },
+    "header": {
+      "path": "reference/legacy/cpp/rauh_lp23_zero_replay.hpp",
+      "sha256": "f8cb2ae6f0e31457c74bad978a84f918b24e16091a80a3b6bab08fc5a954bd70"
+    },
+    "parent_header": {
+      "path": "reference/legacy/cpp/rauh_stage2_extended_replay.hpp",
+      "sha256": "ab86dc02ab56978a3c2d7bd58dbb67391e6a1a20bb8973a5800fd4f593111841"
+    },
+    "parent_producer": {
+      "path": "reference/legacy/cpp/capture_rauh_stage2_extended_profile_replay.py",
+      "sha256": "6ef7f7e3c0cfa20838627435bf56eaa91588cb0a55f38c0b96f2c365b4a2a4b5"
+    },
+    "parent_validator": {
+      "path": "reference/legacy/cpp/rauh_stage2_extended_replay_validation.py",
+      "sha256": "21e7b35826065998a8284fe79a823ecb566e41757cf89c96478c54adce871aff"
+    },
+    "producer": {
+      "path": "reference/legacy/cpp/capture_rauh_lp23_zero_replay.py",
+      "sha256": "b0925b9bf166b4d419544c6d930a001267286ac9766cf5409857125c24179c23"
+    }
+  },
+  "uniform_count": 414,
+  "zero_draws_sha256": "a962e3fbe661898dc35a9dc6446c3b0c681493fa2022bf531bf8d076d1785e61"
+}

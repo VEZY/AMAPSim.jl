@@ -1,0 +1,38 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "reference/legacy/cpp",
+    "-p",
+    "test_rauh_lp23_zero_replay.py",
+    "-v"
+  ],
+  "exitcode": 0,
+  "file_sha256": {
+    "reference/legacy/cpp/capture_rauh_lp23_zero_replay.py": "b0925b9bf166b4d419544c6d930a001267286ac9766cf5409857125c24179c23",
+    "reference/legacy/cpp/extract_rauh_lp23_zero_replay.py": "fef636ef77c04eb895661f449ae7b0a3bf5242597b566d842faddfc7fd83aee1",
+    "reference/legacy/cpp/rauh_lp23_zero_replay.hpp": "f8cb2ae6f0e31457c74bad978a84f918b24e16091a80a3b6bab08fc5a954bd70",
+    "reference/legacy/cpp/test_rauh_lp23_zero_replay.py": "d3584111b3fb0add95812c4d562574cfd00630b5492f5578746f8c9e63b71ca1",
+    "test/fixtures/rauh_lp23_zero_replay/capture-manifest.json": "49422ad86050b6e6037e4a251c8d3ee06bc6dab8a7003083ae2de757c1e8c5f2",
+    "test/fixtures/rauh_lp23_zero_replay/index.toml": "636f1d9de9d1d1a7e14ba0d126f439a8741d2ee30ede8f85ba0e659c14201a66",
+    "test/fixtures/rauh_lp23_zero_replay/process-status.json": "7116924a70c59a7c38e2ee90cd69f8a91dad52d841be3a78a5a9eaf7b93c7292",
+    "test/fixtures/rauh_lp23_zero_replay/record-capture-manifest.json": "a409d4301a6a054bdf5eb60ee641811df3f0bf6e3a71d1c74be621d3c76ae5f3",
+    "test/fixtures/rauh_lp23_zero_replay/record-process-status.json": "c3700b798fd73375c2a4bc9dd364e7e91d2d60b336ac74036b2e04cb55599477",
+    "test/fixtures/rauh_lp23_zero_replay/supplement.jsonl": "a9e1350c0bd73ea9d53623ab7363ec8dec22d72796501e9aac2f0687c3b619ac",
+    "test/fixtures/rauh_lp23_zero_replay/zero-draws.toml": "a962e3fbe661898dc35a9dc6446c3b0c681493fa2022bf531bf8d076d1785e61"
+  },
+  "files_unchanged": true,
+  "historical_full150_receipt_sha256": "fc7235876b1f95624a4f84b4531cd72d6ca2fffb093ff3780d412059eda478fe",
+  "kind": "offline_python_provenance_recheck",
+  "log_sha256": "8bcd7b878bbed438737ae6383549bd86155ff1e935fe52e0037bb921306a1b14",
+  "observed_seconds": 1.994,
+  "observed_test_count": 14,
+  "schema_version": 1,
+  "status": "passed",
+  "termsignal": 0,
+  "validation_strategy": "full150_before_index_only_serializer_pin_then14_new_tests_recheck",
+  "workdir": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+}

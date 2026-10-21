@@ -25,9 +25,11 @@ mutable struct ZeroDrawObserver
     uncompared_observations::Vector{Dict{String,Any}}
     finalizer::Any
     final_state::Any
+    compare_lp23::Bool
 end
 
-function ZeroDrawObserver(rows;finalizer=nothing)
+function ZeroDrawObserver(rows;finalizer=nothing,compare_lp23=false)
+    compare_lp23 isa Bool || throw(ArgumentError("LP2/LP3 comparison requires an explicit Bool"))
     rows isa AbstractVector && length(rows) <= 512 || throw(ArgumentError("invalid bounded zero-draw stream"))
     previous_record,previous_uniforms,previous_event = 0,0,0
     for (index,row) in enumerate(rows)
@@ -45,11 +47,13 @@ function ZeroDrawObserver(rows;finalizer=nothing)
         previous_record,previous_uniforms,previous_event = row["source_record_index"],row["uniforms_before"],row["event_index"]
     end
     ZeroDrawObserver(deepcopy(Dict{String,Any}[Dict{String,Any}(row) for row in rows]),1,
-        Dict{String,Any}[],Dict{String,Any}[],finalizer,nothing)
+        Dict{String,Any}[],Dict{String,Any}[],finalizer,nothing,compare_lp23)
 end
 
 Base.copy(observer::ZeroDrawObserver) = ZeroDrawObserver(observer.reference,observer.cursor,
-    deepcopy(observer.observations),deepcopy(observer.uncompared_observations),observer.finalizer,deepcopy(observer.final_state))
+    deepcopy(observer.observations),deepcopy(observer.uncompared_observations),observer.finalizer,deepcopy(observer.final_state),observer.compare_lp23)
+
+Replay.compare_lp23_enabled(observer::ZeroDrawObserver) = observer.compare_lp23
 
 """Read the public ordered projection and authenticate its immutable C++ owners."""
 function load_zero_reference(path=joinpath(pkgdir(AMAPSim),"test","fixtures","rauh_stage2_state_replay","zero-draws.toml"))
@@ -189,7 +193,9 @@ function Replay.state_observer_report(observer::ZeroDrawObserver)
         "zero_draw_observations"=>deepcopy(observer.observations),
         "uncompared_zero_draw_count"=>length(observer.uncompared_observations),
         "uncompared_zero_draw_observations"=>deepcopy(observer.uncompared_observations),
-        "zero_draw_compared_sites"=>["CycleAMAP135","RamifEngine1262_LP1"],
+        "zero_draw_compared_sites"=>observer.compare_lp23 ?
+            ["CycleAMAP135","RamifEngine1262_LP1","RamifEngine1262_LP2","RamifEngine1262_LP3"] :
+            ["CycleAMAP135","RamifEngine1262_LP1"],
         "zero_draw_contract"=>"source_order;actual_kernel_results;native_aliases_compared_as_semantic_families;zero_uniforms",
         "final_state_status"=>observer.final_state !== nothing ? "compared" :
             observer.cursor > length(observer.reference) && observer.finalizer === nothing ? "not_requested" : "not_reached")
@@ -200,13 +206,14 @@ function Replay.state_observer_report(observer::ZeroDrawObserver)
         report[kind*"_uncompared_cpp_fields"] = sort!(collect(setdiff(native,shared)))
     end
     observer.final_state === nothing || (report["final_state"] = deepcopy(observer.final_state))
+    observer.compare_lp23 && (report["compare_lp23"] = true)
     return report
 end
 
 """Replay the existing414U reference with actual zero-draw observations enabled."""
 function replay_rauh_stage2_state(fpa,tape_path,expected;zero_reference=load_zero_reference(),
-    finalizer=nothing,max_events=512)
-    observer = ZeroDrawObserver(zero_reference;finalizer)
+    finalizer=nothing,max_events=512,compare_lp23=false)
+    observer = ZeroDrawObserver(zero_reference;finalizer,compare_lp23)
     report = Replay.replay_residence_profile(fpa,tape_path,expected;stage=2,seed=1,
         allow_axillary=true,allow_rauh=true,max_uniforms=512,max_events,state_observer=observer)
     report["zero_draw_helper_sha256"] = bytes2hex(sha256(read(@__FILE__)))

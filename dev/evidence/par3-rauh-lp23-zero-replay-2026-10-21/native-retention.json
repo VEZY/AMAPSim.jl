@@ -1,0 +1,30 @@
+{
+  "binary_sha256": "740db5d31c416967726a28b6f50dbb92be22cc2785362cb87a5f806f47f235a7",
+  "build_inventory_sha256": "8c0378a73cbdf57d7d08e4478cb55eacfdb5b091ee87f25ffcc8c2c406bb6a53",
+  "build_manifest_sha256": "cfd2e74e1945376f195d13b688c9ef641e555a8d623b8fce5bd1493b7663d9b9",
+  "build_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-lp23-zero-replay-2026-10-21/build-final-authorized",
+  "historical_preservation": {
+    "all_byte_identical": true,
+    "base_commit": "2bfa50c",
+    "scope": [
+      "reference/legacy/cpp",
+      "test/fixtures"
+    ],
+    "tracked_files": 454
+  },
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "notes": [
+    "Original source read only; observed private source and binary retained outside package",
+    "Initial sandbox Docker preflight failure retained in build-final, no simulation in that attempt",
+    "No Julia process or distribution ensemble executed by this auditor"
+  ],
+  "original_source_root": "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src",
+  "publication_receipt_sha256": "d76f530075559c54cdcb17d452c1c8d8a23e6393cbca0fbf2b48692a5bda7473",
+  "record_replay_identical": true,
+  "record_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-lp23-zero-replay-2026-10-21/cpp/record",
+  "replay_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/rauh-lp23-zero-replay-2026-10-21/cpp/replay",
+  "retained_build_file_count": 803,
+  "schema_version": 1,
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "status": "retained_verified"
+}

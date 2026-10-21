@@ -1,0 +1,19 @@
+test_changed_native_result_is_rejected (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_changed_native_result_is_rejected) ... ok
+test_changed_raw_cannot_reuse_native_capture_hash (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_changed_raw_cannot_reuse_native_capture_hash) ... ok
+test_changed_semantic_context_is_rejected (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_changed_semantic_context_is_rejected) ... ok
+test_header_derivation_changes_one_zero_scope_only (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_header_derivation_changes_one_zero_scope_only) ... ok
+test_index_authenticates_all_artifacts_dependencies_and_tools (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_index_authenticates_all_artifacts_dependencies_and_tools) ... ok
+test_insertion_cannot_replace_or_move_original_native_lines (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_insertion_cannot_replace_or_move_original_native_lines) ... ok
+test_measured_counts_first_contexts_and_uniform_positions (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_measured_counts_first_contexts_and_uniform_positions) ... ok
+test_missing_semantics_or_extra_random_is_rejected (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_missing_semantics_or_extra_random_is_rejected) ... ok
+test_native_reextraction_is_byte_identical_to_public_zero_flow (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_native_reextraction_is_byte_identical_to_public_zero_flow) ... ok
+test_new_observer_import_does_not_mutate_old_modules (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_new_observer_import_does_not_mutate_old_modules) ... ok
+test_old_stream_and180_payloads_retained_with_monotone_new_source_ordinals (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_old_stream_and180_payloads_retained_with_monotone_new_source_ordinals) ... ok
+test_probability_vector_does_not_turn_stochastic_request_into_zero_draw (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_probability_vector_does_not_turn_stochastic_request_into_zero_draw) ... ok
+test_reconstructed_native_record_equals_strict_replay_capture (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_reconstructed_native_record_equals_strict_replay_capture) ... ok
+test_wrong_alias_family_or_shortcut_consumption_is_rejected (test_rauh_lp23_zero_replay.NativeLp23ZeroTests.test_wrong_alias_family_or_shortcut_consumption_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.994s
+
+OK

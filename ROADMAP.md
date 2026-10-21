@@ -496,8 +496,29 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   Les [preuves de continuation GU et MTG](dev/evidence/par3-rauh-gu-observation-fix-2026-10-21/README.md)
   conservent le rapport réel, les champs comparés, les exclusions et les audits
   des références inchangées. Les résultats précédents restent historiques.
-  **Prochaine étape :** étendre séparément la couverture sans tirage LP2/LP3
-  et les états omis, puis prolonger l'horizon ou comparer le MTG Merisier.
+  **LP2/LP3 sans tirage désormais comparés :** une capture C++ indépendante
+  supplémentaire observe **53 raccourcis LP2 et 75 LP3**, sans changer les
+  219 événements ni les 414 tirages. Les anciennes références sont préservées
+  exactement ; seul un supplément de 256 lignes est ajouté. Le rejeu Julia
+  avec activation explicite de cette couverture atteint le stade 2 sans
+  écart sur les champs partagés : **308 décisions sans tirage** (80
+  préformations + 100 LP1 + 53 LP2 + 75 LP3), **219 événements, 414 tirages
+  et 773 enregistrements physiques finaux** concordent. Aucun des raccourcis
+  observés dans ce périmètre ne reste non comparé ; les états omis du
+  protocole et la géométrie restent hors qualification.
+  Les **121 nouvelles assertions de microtests** incluent les vrais checkpoints
+  natifs LP2/LP3 et passent via Kaimon en **22,5 s** ; **6 936 assertions de
+  compatibilité** passent séparément en **94,4 s**, soit **7 057 assertions
+  uniques**. Les **150 contrôles natifs hors ligne** passent aussi ; les 14
+  nouveaux sont revérifiés après fermeture de provenance sans être comptés
+  deux fois. La trajectoire complète reste hors tests rapides par défaut.
+  La mesure du rejeu passe à **42,8 s**, dont **24,1 s de compilation**,
+  en compilation normale sans optimisation/inlining, hors chargement initial.
+  Les essais ayant dépassé leurs bornes sont archivés sans être comptés comme
+  validations. Les [preuves LP2/LP3](dev/evidence/par3-rauh-lp23-zero-replay-2026-10-21/README.md)
+  précisent les champs, limites, contrôles et modes d'exécution.
+  **Prochaine étape :** comparer les états encore omis et le MTG final de
+  Merisier, puis étendre l'horizon sur des cas déterministes bornés.
   **Acceptation :** lois testées sur des entrées contrôlées et événements,
   états, attachements et comptes comparés sur les cas déterministes ; tout
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages

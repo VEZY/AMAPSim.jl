@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "rauh_lp23_native_shared_stream_and_final_shared_mtg_match",
+  "base_commit": "2bfa50c06bbb664d9e5989f3fc2ced7da1f1637b",
+  "native_reference_commit": "556ffffd55199967be4d368f97282bd0afe57055",
+  "kaimon_session": "df741517",
+  "julia_version": "1.13.1",
+  "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "accepted_runs": {
+    "micro-tests-final": {
+      "seconds_excluding_startup": 22.452615459,
+      "assertions_passed": 121,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 90,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "profile-unoptimized": {
+      "seconds_excluding_setup": 42.813844292,
+      "julia_compile_seconds": 24.10162687,
+      "compile_mode": "yes",
+      "optimization_level": 0,
+      "inline": "no",
+      "deadline_seconds": 240,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "compatibility-tests": {
+      "seconds_excluding_startup": 94.435011625,
+      "assertions_passed": 6936,
+      "compile_mode": "min",
+      "optimization_level": 0,
+      "deadline_seconds": 150,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    }
+  },
+  "unique_successful_julia_assertions": 7057,
+  "new_file_assertions": 121,
+  "compatibility_assertions": 6936,
+  "preflights_included_in_final_tests": true,
+  "native_offline_unique_tests": 150,
+  "new_native_tests_rechecked_after_index_closure": 14,
+  "result": {
+    "status": "bounded_stage_matched",
+    "stop_kind": "requested_stage_reached",
+    "completed": false,
+    "requested_stage_completed": true,
+    "processed_event_count": 219,
+    "matched_event_prefix": 219,
+    "consumed_uniform_count": 414,
+    "matched_call_prefix": 414,
+    "matched_zero_draw_prefix": 308,
+    "matched_zero_draw_binomial_prefix": 80,
+    "matched_zero_draw_categorical_prefix": 228,
+    "uncompared_zero_draw_count": 0,
+    "final_state_status": "compared"
+  },
+  "categorical_by_lateral_production": {
+    "1": 100,
+    "2": 53,
+    "3": 75
+  },
+  "final_shared_physical_records": 773,
+  "final_shared_record_counts": {
+    "axes": 150,
+    "cycles": 73,
+    "growth_units": 73,
+    "internodes": 195,
+    "tests": 195,
+    "zones": 87
+  },
+  "first_mismatch_present": false,
+  "default_historical_mode_preserved": true,
+  "production_sources_changed": false,
+  "dependencies_changed": false,
+  "historical_native_references_changed": false,
+  "geometry_compared": false,
+  "global_parity_claim": false,
+  "unchanged_existing_tracked_files": 1051,
+  "bounds": {
+    "uniform_capacity": 512,
+    "event_capacity": 512,
+    "native_capture_seconds": 30,
+    "native_compile_seconds": 180,
+    "julia_profile_seconds": 240
+  },
+  "random_contract": {
+    "seed": 1,
+    "provided_values": 512,
+    "strict_tape_values": 414,
+    "consumed_values": 414,
+    "pattern": [
+      0.25,
+      0.75,
+      0.125,
+      0.625
+    ],
+    "new_active_law_enabled": false
+  },
+  "incomplete_runs_counted_as_validation": false,
+  "excluded_attempts_receipt": "kaimon-runs.json",
+  "event_evidence_limit": "Event fields compared online; offline audit checks219 counter without unretained actual event tables.",
+  "report_sha256": "5c5d2ff7952690265773dea2a17b7a436be5ed9bccec4667ce4af45c051e7ca6",
+  "source_hashes_sha256": "0f0485a9f4ca35946831907f10f64a0bf881f4bf100fdd013b63750d9d5a38ba",
+  "preservation_sha256": "c57f3722b3c1f08558a4cda8c68e33b856ee35095c2e269203c46ccfd314efe8",
+  "final_comparison_audit_sha256": "98d9ec7dff672bcbc66aa0b7876c79843d28b6be883354266f69b0f9b6ea36e8",
+  "provenance_closure_sha256": "c423c2cd90f3e4f87cb63aa0e2f29b6f36a307448db764df7cafbaa956f2283f"
+}

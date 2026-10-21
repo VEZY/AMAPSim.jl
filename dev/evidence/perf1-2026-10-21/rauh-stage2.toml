@@ -1,0 +1,705 @@
+elapsed_seconds_including_untimed_checks = 191.346856083
+exclusions = ["process_startup_and_package_loading", "harness_compilation_and_provenance_collection", "gc_before_repetition", "fingerprints_and_retained_size", "report_io"]
+fingerprint_scope = "selected MTG attributes, event trace, developmental/branching ledgers, queue and copied RNG preview; not all runtime caches"
+first_call_label = "process_first_case"
+geometry_fingerprint_scope = "all geometry_table rows including inactive organs; mesh vertices are not fingerprinted"
+geometry_requested = true
+geometry_table_row_count = 195
+geometry_table_sha256 = "6e006ca96c810ba651a6cd2d0708346cff33a3b7c1cd50bba6520493db61d111"
+input_path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa"
+input_sha256 = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+kind = "perf1_ordinary_engine_baseline"
+observation_tables_first_call_unprimed_by_fingerprint = true
+profile = "rauh"
+schema_version = 1
+scientific_parity_claim = false
+seed = "1"
+soft_budget_seconds = 300.0
+stage = 2
+status = "complete"
+warm_samples_requested = 5
+
+[[measurements]]
+allocated_bytes = 12635424
+allocation_count = 235593
+compile_seconds = 2.629736788
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "first_call"
+seconds = 2.633257833
+[[measurements]]
+allocated_bytes = 22236112
+allocation_count = 400495
+compile_seconds = 0.190492206
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "first_call"
+seconds = 0.191043875
+[[measurements]]
+allocated_bytes = 202433192
+allocation_count = 3727221
+compile_seconds = 8.01209938
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "first_call"
+seconds = 8.017386791
+[[measurements]]
+allocated_bytes = 1897756272
+allocation_count = 31434265
+compile_seconds = 129.350553209
+evals = 1
+gc_seconds = 0.489797375
+iteration = 0
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "first_call"
+seconds = 129.694373875
+[[measurements]]
+allocated_bytes = 135771072
+allocation_count = 2310164
+compile_seconds = 1.328145169
+evals = 1
+gc_seconds = 0.011737375
+iteration = 0
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "first_call"
+seconds = 1.33787875
+[[measurements]]
+allocated_bytes = 95368032
+allocation_count = 1672298
+compile_seconds = 1.003287209
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "first_call"
+seconds = 1.007324708
+[[measurements]]
+allocated_bytes = 2824400
+allocation_count = 44366
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.002102875
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.000283125
+[[measurements]]
+allocated_bytes = 253480
+allocation_count = 994
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001322625
+[[measurements]]
+allocated_bytes = 161762208
+allocation_count = 651885
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.118496334
+[[measurements]]
+allocated_bytes = 6134304
+allocation_count = 45860
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.007300708
+[[measurements]]
+allocated_bytes = 2367264
+allocation_count = 44820
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.002286541
+[[measurements]]
+allocated_bytes = 2824400
+allocation_count = 44366
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001498959
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 8.0375e-5
+[[measurements]]
+allocated_bytes = 253480
+allocation_count = 994
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.000685041
+[[measurements]]
+allocated_bytes = 161762208
+allocation_count = 651885
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.093732416
+[[measurements]]
+allocated_bytes = 6134304
+allocation_count = 45860
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.006272959
+[[measurements]]
+allocated_bytes = 2367264
+allocation_count = 44820
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001864208
+[[measurements]]
+allocated_bytes = 2824400
+allocation_count = 44366
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001487209
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 5.4e-5
+[[measurements]]
+allocated_bytes = 253480
+allocation_count = 994
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.000347916
+[[measurements]]
+allocated_bytes = 161762208
+allocation_count = 651885
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.094644
+[[measurements]]
+allocated_bytes = 6134304
+allocation_count = 45860
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.006178166
+[[measurements]]
+allocated_bytes = 2367264
+allocation_count = 44820
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.00186875
+[[measurements]]
+allocated_bytes = 2824400
+allocation_count = 44366
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 4
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001449042
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 4
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 8.1792e-5
+[[measurements]]
+allocated_bytes = 253480
+allocation_count = 994
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 4
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.000445959
+[[measurements]]
+allocated_bytes = 161762208
+allocation_count = 651885
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 4
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.100990666
+[[measurements]]
+allocated_bytes = 6134304
+allocation_count = 45860
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 4
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.006102667
+[[measurements]]
+allocated_bytes = 2367264
+allocation_count = 44820
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 4
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001734875
+[[measurements]]
+allocated_bytes = 2824400
+allocation_count = 44366
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 5
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001438125
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 5
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 6.5375e-5
+[[measurements]]
+allocated_bytes = 253480
+allocation_count = 994
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 5
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.000405959
+[[measurements]]
+allocated_bytes = 161762208
+allocation_count = 651885
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 5
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.113260375
+[[measurements]]
+allocated_bytes = 6134304
+allocation_count = 45860
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 5
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.006498667
+[[measurements]]
+allocated_bytes = 2367264
+allocation_count = 44820
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 5
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm"
+seconds = 0.001711916
+[[measurements]]
+allocated_bytes = 395694800
+allocation_count = 6830401
+compile_seconds = 6.51510404
+evals = 1
+gc_seconds = 0.047087
+iteration = 0
+phase = "geometry_construction"
+recompile_seconds = 0.0
+sample_kind = "first_geometry_call"
+seconds = 6.607609458
+[[measurements]]
+allocated_bytes = 16485872
+allocation_count = 303114
+compile_seconds = 0.142758458
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "geometry_table"
+recompile_seconds = 0.0
+sample_kind = "first_geometry_call"
+seconds = 0.144242417
+[[measurements]]
+allocated_bytes = 11242512
+allocation_count = 156983
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "geometry_construction"
+recompile_seconds = 0.0
+sample_kind = "warm_geometry"
+seconds = 0.08084075
+[[measurements]]
+allocated_bytes = 703616
+allocation_count = 17308
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "geometry_table"
+recompile_seconds = 0.0
+sample_kind = "warm_geometry"
+seconds = 0.000844042
+[[measurements]]
+allocated_bytes = 11242512
+allocation_count = 156983
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "geometry_construction"
+recompile_seconds = 0.0
+sample_kind = "warm_geometry"
+seconds = 0.082468625
+[[measurements]]
+allocated_bytes = 703616
+allocation_count = 17308
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "geometry_table"
+recompile_seconds = 0.0
+sample_kind = "warm_geometry"
+seconds = 0.001200583
+[[measurements]]
+allocated_bytes = 11242512
+allocation_count = 156983
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.003118292
+iteration = 3
+phase = "geometry_construction"
+recompile_seconds = 0.0
+sample_kind = "warm_geometry"
+seconds = 0.089151084
+[[measurements]]
+allocated_bytes = 703616
+allocation_count = 17308
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "geometry_table"
+recompile_seconds = 0.0
+sample_kind = "warm_geometry"
+seconds = 0.000883625
+
+[provenance]
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+active_project_sha256 = "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"
+adjacent_manifest_sha256 = "unavailable"
+blas_threads = 1
+compile_enabled = 1
+cpu = "apple-m3"
+harness_sha256 = "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4"
+inline_enabled = 1
+julia_version = "1.13.1"
+machine = "arm64-apple-darwin27.0.0"
+opt_level = 2
+package_root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+threads = 1
+
+    [provenance.package_versions]
+    AMAPSim = "0.1.0"
+    MultiScaleTreeGraph = "0.16.0"
+    PlantGeom = "0.20.0"
+    PlantSimEngine = "0.15.1"
+
+    [provenance.source_files]
+    "Project.toml" = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+    "src/AMAPSim.jl" = "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966"
+    "src/development/branching.jl" = "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48"
+    "src/development/event_queue.jl" = "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+    "src/development/geometry.jl" = "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34"
+    "src/development/kernels.jl" = "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475"
+    "src/development/site_ledger.jl" = "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5"
+    "src/generation.jl" = "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885"
+    "src/geometry/reconstruction.jl" = "707c1d6f5b63c8325bfcd0e3c844317b79e945b45036a6c5a6324a39aa8720e5"
+    "src/geometry/secondary_growth.jl" = "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa"
+    "src/modeling.jl" = "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f"
+    "src/models/architecture_development.jl" = "24c3daac47f273762efe72422026c16f0278d756c270df8660710a240fa8bd5a"
+    "src/native/applications.jl" = "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1"
+    "src/native/categories.jl" = "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843"
+    "src/native/fpa_import.jl" = "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf"
+    "src/native/initiation.jl" = "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36"
+    "src/native/physiological_age.jl" = "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0"
+    "src/native/registry.jl" = "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0"
+    "src/native/replacement.jl" = "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3"
+    "src/native/switching.jl" = "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf"
+    "src/native/templates.jl" = "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3"
+    "src/native/toml_exchange.jl" = "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e"
+    "src/outputs/manifest.jl" = "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da"
+    "src/outputs/mtg.jl" = "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c"
+    "src/outputs/tables.jl" = "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd"
+    "src/parameters/interpolation.jl" = "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736"
+    "src/parameters/legacy_fpa.jl" = "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6"
+    "src/parameters/legacy_schema.jl" = "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6"
+    "src/parameters/types.jl" = "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027"
+    "src/stochastic/sampling.jl" = "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd"
+    "src/topology/normalization.jl" = "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56"
+    "src/topology/schema.jl" = "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+
+[[repetitions]]
+equal_to_first = true
+iteration = 0
+observation_nonmutation_checked = true
+output_sha256 = "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f"
+retained_state_bytes = 3579805
+sample_kind = "first_call"
+state_sha256 = "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+
+    [repetitions.counts]
+    AnnualShoot_count = 150
+    Axis_count = 150
+    Bud_count = 150
+    GrowthCycle_count = 74
+    GrowthUnit_count = 74
+    Internode_count = 196
+    Phytomer_count = 195
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 88
+    development_site_count = 207
+    event_count = 219
+    node_count = 1079
+    pending_event_count = 150
+[[repetitions]]
+equal_to_first = true
+iteration = 1
+observation_nonmutation_checked = true
+output_sha256 = "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f"
+retained_state_bytes = 3579805
+sample_kind = "warm"
+state_sha256 = "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+
+    [repetitions.counts]
+    AnnualShoot_count = 150
+    Axis_count = 150
+    Bud_count = 150
+    GrowthCycle_count = 74
+    GrowthUnit_count = 74
+    Internode_count = 196
+    Phytomer_count = 195
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 88
+    development_site_count = 207
+    event_count = 219
+    node_count = 1079
+    pending_event_count = 150
+[[repetitions]]
+equal_to_first = true
+iteration = 2
+observation_nonmutation_checked = true
+output_sha256 = "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f"
+retained_state_bytes = 3579805
+sample_kind = "warm"
+state_sha256 = "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+
+    [repetitions.counts]
+    AnnualShoot_count = 150
+    Axis_count = 150
+    Bud_count = 150
+    GrowthCycle_count = 74
+    GrowthUnit_count = 74
+    Internode_count = 196
+    Phytomer_count = 195
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 88
+    development_site_count = 207
+    event_count = 219
+    node_count = 1079
+    pending_event_count = 150
+[[repetitions]]
+equal_to_first = true
+iteration = 3
+observation_nonmutation_checked = true
+output_sha256 = "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f"
+retained_state_bytes = 3579805
+sample_kind = "warm"
+state_sha256 = "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+
+    [repetitions.counts]
+    AnnualShoot_count = 150
+    Axis_count = 150
+    Bud_count = 150
+    GrowthCycle_count = 74
+    GrowthUnit_count = 74
+    Internode_count = 196
+    Phytomer_count = 195
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 88
+    development_site_count = 207
+    event_count = 219
+    node_count = 1079
+    pending_event_count = 150
+[[repetitions]]
+equal_to_first = true
+iteration = 4
+observation_nonmutation_checked = true
+output_sha256 = "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f"
+retained_state_bytes = 3579805
+sample_kind = "warm"
+state_sha256 = "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+
+    [repetitions.counts]
+    AnnualShoot_count = 150
+    Axis_count = 150
+    Bud_count = 150
+    GrowthCycle_count = 74
+    GrowthUnit_count = 74
+    Internode_count = 196
+    Phytomer_count = 195
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 88
+    development_site_count = 207
+    event_count = 219
+    node_count = 1079
+    pending_event_count = 150
+[[repetitions]]
+equal_to_first = true
+iteration = 5
+observation_nonmutation_checked = true
+output_sha256 = "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f"
+retained_state_bytes = 3579805
+sample_kind = "warm"
+state_sha256 = "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+
+    [repetitions.counts]
+    AnnualShoot_count = 150
+    Axis_count = 150
+    Bud_count = 150
+    GrowthCycle_count = 74
+    GrowthUnit_count = 74
+    Internode_count = 196
+    Phytomer_count = 195
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 88
+    development_site_count = 207
+    event_count = 219
+    node_count = 1079
+    pending_event_count = 150

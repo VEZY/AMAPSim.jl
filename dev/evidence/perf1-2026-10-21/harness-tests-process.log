@@ -1,0 +1,7 @@
+Test Summary:                                                                                   | Pass  Total  Time
+AMAPSim                                                                                         |   34     34  0.9s
+  test-perf1-baseline.jl                                                                        |   34     34  0.9s
+    PERF-1 fingerprint distinguishes semantics while remapping runtime identities               |    6      6  0.1s
+    PERF-1 direct state selection includes physical attributes without extracting output tables |   15     15  0.8s
+    PERF-1 records one evaluation and portable partial checkpoints without launching engines    |   13     13  0.0s
+TEST_SECONDS=1.15444475 COUNTS=Test.TestCounts(true, 0, 0, 0, 0, 34, 0, 0, 0, "0.9s")

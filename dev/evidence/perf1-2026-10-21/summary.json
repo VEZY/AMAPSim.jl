@@ -1,0 +1,5062 @@
+{
+  "schema_version": 1,
+  "kind": "perf1_machine_specific_production_baseline",
+  "accepted": {
+    "rauh": {
+      "process_status": "exit0_signal0_no_timeout",
+      "compiler_flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf1-2026-10-21/run-rauh.jl"
+      ],
+      "metadata": {
+        "blas_threads": 1,
+        "cold_scope": "new process using existing installed package caches, not a cache-free installation",
+        "julia": "1.13.1",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "threads": 1,
+        "harness_loading": {
+          "allocation_count": 330738,
+          "bytes": 19624464,
+          "compile_seconds": 0.124849831,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.112374958,
+          "seconds": 0.155481458
+        },
+        "package_loading": {
+          "allocation_count": 3122934,
+          "bytes": 208297488,
+          "compile_seconds": 0.007673084,
+          "gc_seconds": 0.18142475,
+          "recompile_seconds": 0.0,
+          "seconds": 3.784665666
+        },
+        "workloads": {
+          "stage1": {
+            "allocation_count": 9107944,
+            "bytes": 1684065504,
+            "compile_seconds": 0.562767541,
+            "gc_seconds": 1.337862958,
+            "recompile_seconds": 0.0,
+            "seconds": 4.997826791
+          },
+          "stage2": {
+            "allocation_count": 199921640,
+            "bytes": 18565434640,
+            "compile_seconds": 177.941888177,
+            "gc_seconds": 3.815591302,
+            "recompile_seconds": 0.0,
+            "seconds": 198.640349375
+          },
+          "stage3": {
+            "allocation_count": 195526876,
+            "bytes": 39474361024,
+            "compile_seconds": 29.151661791,
+            "gc_seconds": 4.83917676,
+            "recompile_seconds": 0.0,
+            "seconds": 105.295463417
+          }
+        }
+      },
+      "runtime_inputs_unchanged": true,
+      "source_snapshot_sha256": "e23a48d4a32ddc78804e63c337c223786b5506777bf784d44d1470e02ac8b1ae",
+      "sampled_diagnostics": {
+        "report_sha256": "9290d99f216c098fa4f06132bf31f46b8c69789e9f2ef46386b152ed58f94dbe",
+        "allocation_sample_count": 677,
+        "matching_state_sha256": "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c"
+      }
+    },
+    "merisier": {
+      "process_status": "exit0_signal0_no_timeout",
+      "compiler_flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf1-2026-10-21/run-merisier.jl"
+      ],
+      "metadata": {
+        "blas_threads": 1,
+        "cold_scope": "new process using existing installed package caches, not a cache-free installation",
+        "julia": "1.13.1",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "threads": 1,
+        "harness_loading": {
+          "allocation_count": 330739,
+          "bytes": 19624480,
+          "compile_seconds": 0.1201115,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.108110751,
+          "seconds": 0.151248917
+        },
+        "package_loading": {
+          "allocation_count": 3122950,
+          "bytes": 208298192,
+          "compile_seconds": 0.006158542,
+          "gc_seconds": 0.143433292,
+          "recompile_seconds": 0.0,
+          "seconds": 3.081706667
+        },
+        "workloads": {
+          "stage1": {
+            "allocation_count": 6277936,
+            "bytes": 1059613680,
+            "compile_seconds": 0.550709585,
+            "gc_seconds": 1.568860584,
+            "recompile_seconds": 0.0,
+            "seconds": 4.34653225
+          },
+          "stage2": {
+            "allocation_count": 160606797,
+            "bytes": 10229917008,
+            "compile_seconds": 176.030078848,
+            "gc_seconds": 3.376011289,
+            "recompile_seconds": 0.0,
+            "seconds": 181.137047417
+          },
+          "stage3": {
+            "allocation_count": 37236373,
+            "bytes": 7450601152,
+            "compile_seconds": 0.232162083,
+            "gc_seconds": 1.832728669,
+            "recompile_seconds": 0.0,
+            "seconds": 15.574380583
+          }
+        }
+      },
+      "runtime_inputs_unchanged": true,
+      "source_snapshot_sha256": "a9c15aaf669e436ee70ad2f5540313ca3986d437d8fb437b0f4eb58aab3a2892",
+      "sampled_diagnostics": {
+        "report_sha256": "f7b687f17e70d3e82debba3d7d00f2cfc3dd85a7f6cb8668ad83aac740d27e37",
+        "allocation_sample_count": 99,
+        "matching_state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+      }
+    }
+  },
+  "cases": [
+    {
+      "profile": "rauh",
+      "stage": 1,
+      "state_sha256": "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4",
+      "output_sha256": "e25e63be017dd2ef9db7ffe0f6a69c6aab23e1465d07bfe5b69a579dbc7488ed",
+      "counts": {
+        "AnnualShoot_count": 30,
+        "Axis_count": 30,
+        "Bud_count": 30,
+        "GrowthCycle_count": 14,
+        "GrowthUnit_count": 14,
+        "Internode_count": 30,
+        "Phytomer_count": 29,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 15,
+        "development_site_count": 29,
+        "event_count": 29,
+        "node_count": 194,
+        "pending_event_count": 30
+      },
+      "retained_state_bytes": [
+        893524,
+        893524,
+        893524,
+        893524,
+        893524
+      ],
+      "post_geometry_state_sha256": "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4",
+      "mesh_counts": {
+        "face_map_count": 464,
+        "leaf_count": 0,
+        "mesh_owner_count": 29,
+        "triangle_count": 464,
+        "vertex_count": 464
+      },
+      "retained_mesh_bytes": [
+        26176,
+        26176,
+        26176
+      ],
+      "retained_copy_bytes": [
+        26128,
+        26128,
+        26128
+      ],
+      "first_call_label": "priming_after_prior_case",
+      "first_call": [
+        {
+          "allocated_bytes": 2824400,
+          "allocation_count": 44366,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "parameter_parsing",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.001365917
+        },
+        {
+          "allocated_bytes": 33984,
+          "allocation_count": 553,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "topology_initialization",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 5.2458e-05
+        },
+        {
+          "allocated_bytes": 253480,
+          "allocation_count": 994,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "model_construction",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.00033325
+        },
+        {
+          "allocated_bytes": 22693544,
+          "allocation_count": 88400,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "simulation",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.013292
+        },
+        {
+          "allocated_bytes": 11511984,
+          "allocation_count": 191355,
+          "compile_seconds": 0.361248041,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "observation_tables",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.363243042
+        },
+        {
+          "allocated_bytes": 482592,
+          "allocation_count": 8114,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "manifest",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.000742708
+        }
+      ],
+      "warm_phases": {
+        "geometry_construction": {
+          "seconds": {
+            "minimum": 0.012781292,
+            "median": 0.013031458,
+            "maximum": 0.014165,
+            "values": [
+              0.012781292,
+              0.014165,
+              0.013031458
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 1764400,
+            "median": 1764400,
+            "maximum": 1770928,
+            "values": [
+              1764400,
+              1770928,
+              1764400
+            ]
+          },
+          "allocation_count": {
+            "minimum": 24069,
+            "median": 24069,
+            "maximum": 24075,
+            "values": [
+              24069,
+              24075,
+              24069
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "geometry_table": {
+          "seconds": {
+            "minimum": 0.000140542,
+            "median": 0.000152833,
+            "maximum": 0.000156292,
+            "values": [
+              0.000140542,
+              0.000152833,
+              0.000156292
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 104720,
+            "median": 104720,
+            "maximum": 104720,
+            "values": [
+              104720,
+              104720,
+              104720
+            ]
+          },
+          "allocation_count": {
+            "minimum": 2358,
+            "median": 2358,
+            "maximum": 2358,
+            "values": [
+              2358,
+              2358,
+              2358
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manifest": {
+          "seconds": {
+            "minimum": 0.0004075,
+            "median": 0.000437459,
+            "maximum": 0.000500292,
+            "values": [
+              0.000437459,
+              0.0004075,
+              0.000432667,
+              0.000500292,
+              0.000474625
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 482592,
+            "median": 482592,
+            "maximum": 482592,
+            "values": [
+              482592,
+              482592,
+              482592,
+              482592,
+              482592
+            ]
+          },
+          "allocation_count": {
+            "minimum": 8114,
+            "median": 8114,
+            "maximum": 8114,
+            "values": [
+              8114,
+              8114,
+              8114,
+              8114,
+              8114
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "model_construction": {
+          "seconds": {
+            "minimum": 0.000315542,
+            "median": 0.00032875,
+            "maximum": 0.000389,
+            "values": [
+              0.000389,
+              0.00032875,
+              0.00033425,
+              0.000315542,
+              0.000323042
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 253480,
+            "median": 253480,
+            "maximum": 253480,
+            "values": [
+              253480,
+              253480,
+              253480,
+              253480,
+              253480
+            ]
+          },
+          "allocation_count": {
+            "minimum": 994,
+            "median": 994,
+            "maximum": 994,
+            "values": [
+              994,
+              994,
+              994,
+              994,
+              994
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observation_tables": {
+          "seconds": {
+            "minimum": 0.001013625,
+            "median": 0.001059125,
+            "maximum": 0.002334958,
+            "values": [
+              0.001067791,
+              0.001025292,
+              0.001059125,
+              0.002334958,
+              0.001013625
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 886784,
+            "median": 886784,
+            "maximum": 886784,
+            "values": [
+              886784,
+              886784,
+              886784,
+              886784,
+              886784
+            ]
+          },
+          "allocation_count": {
+            "minimum": 6905,
+            "median": 6905,
+            "maximum": 6905,
+            "values": [
+              6905,
+              6905,
+              6905,
+              6905,
+              6905
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "parameter_parsing": {
+          "seconds": {
+            "minimum": 0.001290875,
+            "median": 0.001313208,
+            "maximum": 0.00137775,
+            "values": [
+              0.0013535,
+              0.001290875,
+              0.00137775,
+              0.001313208,
+              0.001297291
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2824400,
+            "median": 2824400,
+            "maximum": 2824400,
+            "values": [
+              2824400,
+              2824400,
+              2824400,
+              2824400,
+              2824400
+            ]
+          },
+          "allocation_count": {
+            "minimum": 44366,
+            "median": 44366,
+            "maximum": 44366,
+            "values": [
+              44366,
+              44366,
+              44366,
+              44366,
+              44366
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "simulation": {
+          "seconds": {
+            "minimum": 0.013174916,
+            "median": 0.013558083,
+            "maximum": 0.014856833,
+            "values": [
+              0.013682666,
+              0.013558083,
+              0.014856833,
+              0.013309125,
+              0.013174916
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 22677128,
+            "median": 22677128,
+            "maximum": 22677128,
+            "values": [
+              22677128,
+              22677128,
+              22677128,
+              22677128,
+              22677128
+            ]
+          },
+          "allocation_count": {
+            "minimum": 88398,
+            "median": 88398,
+            "maximum": 88398,
+            "values": [
+              88398,
+              88398,
+              88398,
+              88398,
+              88398
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "topology_initialization": {
+          "seconds": {
+            "minimum": 4.8583e-05,
+            "median": 5.0166e-05,
+            "maximum": 5.7375e-05,
+            "values": [
+              5.7375e-05,
+              5.0166e-05,
+              5.3458e-05,
+              4.9458e-05,
+              4.8583e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 33984,
+            "median": 33984,
+            "maximum": 33984,
+            "values": [
+              33984,
+              33984,
+              33984,
+              33984,
+              33984
+            ]
+          },
+          "allocation_count": {
+            "minimum": 553,
+            "median": 553,
+            "maximum": 553,
+            "values": [
+              553,
+              553,
+              553,
+              553,
+              553
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "mesh_materialization_and_merge": {
+          "seconds": {
+            "minimum": 0.000162834,
+            "median": 0.000181084,
+            "maximum": 0.000225417,
+            "values": [
+              0.000225417,
+              0.000181084,
+              0.000162834
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 372688,
+            "median": 372688,
+            "maximum": 372688,
+            "values": [
+              372688,
+              372688,
+              372688
+            ]
+          },
+          "allocation_count": {
+            "minimum": 2440,
+            "median": 2440,
+            "maximum": 2440,
+            "values": [
+              2440,
+              2440,
+              2440
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cpu_buffer_copy": {
+          "seconds": {
+            "minimum": 6.5e-06,
+            "median": 6.917e-06,
+            "maximum": 1.0416e-05,
+            "values": [
+              1.0416e-05,
+              6.917e-06,
+              6.5e-06
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 28928,
+            "median": 28928,
+            "maximum": 28928,
+            "values": [
+              28928,
+              28928,
+              28928
+            ]
+          },
+          "allocation_count": {
+            "minimum": 11,
+            "median": 11,
+            "maximum": 11,
+            "values": [
+              11,
+              11,
+              11
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "report_sha256": "ba0caf314239e6a8693e3c62dd55972f120281433ef53c83b794ec0f427728d1",
+      "mesh_report_sha256": "2531e9a3734fe6cee3c54f484c89371090b5411cca939fc19ea0e8b924612a01"
+    },
+    {
+      "profile": "rauh",
+      "stage": 2,
+      "state_sha256": "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c",
+      "output_sha256": "b53a247743208bff9b530aa0851bfb14e09605e4e3824cb1bd622a693edf2e5f",
+      "counts": {
+        "AnnualShoot_count": 150,
+        "Axis_count": 150,
+        "Bud_count": 150,
+        "GrowthCycle_count": 74,
+        "GrowthUnit_count": 74,
+        "Internode_count": 196,
+        "Phytomer_count": 195,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 88,
+        "development_site_count": 207,
+        "event_count": 219,
+        "node_count": 1079,
+        "pending_event_count": 150
+      },
+      "retained_state_bytes": [
+        3579805,
+        3579805,
+        3579805,
+        3579805,
+        3579805
+      ],
+      "post_geometry_state_sha256": "dffdbb8fd3743e409014b952199b960eb7ff64824bb34ddfe687defe876d194c",
+      "mesh_counts": {
+        "face_map_count": 3120,
+        "leaf_count": 0,
+        "mesh_owner_count": 195,
+        "triangle_count": 3120,
+        "vertex_count": 3120
+      },
+      "retained_mesh_bytes": [
+        174912,
+        174912,
+        174912
+      ],
+      "retained_copy_bytes": [
+        174864,
+        174864,
+        174864
+      ],
+      "first_call_label": "process_first_case",
+      "first_call": [
+        {
+          "allocated_bytes": 12635424,
+          "allocation_count": 235593,
+          "compile_seconds": 2.629736788,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "parameter_parsing",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 2.633257833
+        },
+        {
+          "allocated_bytes": 22236112,
+          "allocation_count": 400495,
+          "compile_seconds": 0.190492206,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "topology_initialization",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.191043875
+        },
+        {
+          "allocated_bytes": 202433192,
+          "allocation_count": 3727221,
+          "compile_seconds": 8.01209938,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "model_construction",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 8.017386791
+        },
+        {
+          "allocated_bytes": 1897756272,
+          "allocation_count": 31434265,
+          "compile_seconds": 129.350553209,
+          "evals": 1,
+          "gc_seconds": 0.489797375,
+          "iteration": 0,
+          "phase": "simulation",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 129.694373875
+        },
+        {
+          "allocated_bytes": 135771072,
+          "allocation_count": 2310164,
+          "compile_seconds": 1.328145169,
+          "evals": 1,
+          "gc_seconds": 0.011737375,
+          "iteration": 0,
+          "phase": "observation_tables",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 1.33787875
+        },
+        {
+          "allocated_bytes": 95368032,
+          "allocation_count": 1672298,
+          "compile_seconds": 1.003287209,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "manifest",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 1.007324708
+        }
+      ],
+      "warm_phases": {
+        "geometry_construction": {
+          "seconds": {
+            "minimum": 0.08084075,
+            "median": 0.082468625,
+            "maximum": 0.089151084,
+            "values": [
+              0.08084075,
+              0.082468625,
+              0.089151084
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 11242512,
+            "median": 11242512,
+            "maximum": 11242512,
+            "values": [
+              11242512,
+              11242512,
+              11242512
+            ]
+          },
+          "allocation_count": {
+            "minimum": 156983,
+            "median": 156983,
+            "maximum": 156983,
+            "values": [
+              156983,
+              156983,
+              156983
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.003118292,
+            "values": [
+              0.0,
+              0.0,
+              0.003118292
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "geometry_table": {
+          "seconds": {
+            "minimum": 0.000844042,
+            "median": 0.000883625,
+            "maximum": 0.001200583,
+            "values": [
+              0.000844042,
+              0.001200583,
+              0.000883625
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 703616,
+            "median": 703616,
+            "maximum": 703616,
+            "values": [
+              703616,
+              703616,
+              703616
+            ]
+          },
+          "allocation_count": {
+            "minimum": 17308,
+            "median": 17308,
+            "maximum": 17308,
+            "values": [
+              17308,
+              17308,
+              17308
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manifest": {
+          "seconds": {
+            "minimum": 0.001711916,
+            "median": 0.001864208,
+            "maximum": 0.002286541,
+            "values": [
+              0.002286541,
+              0.001864208,
+              0.00186875,
+              0.001734875,
+              0.001711916
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2367264,
+            "median": 2367264,
+            "maximum": 2367264,
+            "values": [
+              2367264,
+              2367264,
+              2367264,
+              2367264,
+              2367264
+            ]
+          },
+          "allocation_count": {
+            "minimum": 44820,
+            "median": 44820,
+            "maximum": 44820,
+            "values": [
+              44820,
+              44820,
+              44820,
+              44820,
+              44820
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "model_construction": {
+          "seconds": {
+            "minimum": 0.000347916,
+            "median": 0.000445959,
+            "maximum": 0.001322625,
+            "values": [
+              0.001322625,
+              0.000685041,
+              0.000347916,
+              0.000445959,
+              0.000405959
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 253480,
+            "median": 253480,
+            "maximum": 253480,
+            "values": [
+              253480,
+              253480,
+              253480,
+              253480,
+              253480
+            ]
+          },
+          "allocation_count": {
+            "minimum": 994,
+            "median": 994,
+            "maximum": 994,
+            "values": [
+              994,
+              994,
+              994,
+              994,
+              994
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observation_tables": {
+          "seconds": {
+            "minimum": 0.006102667,
+            "median": 0.006272959,
+            "maximum": 0.007300708,
+            "values": [
+              0.007300708,
+              0.006272959,
+              0.006178166,
+              0.006102667,
+              0.006498667
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 6134304,
+            "median": 6134304,
+            "maximum": 6134304,
+            "values": [
+              6134304,
+              6134304,
+              6134304,
+              6134304,
+              6134304
+            ]
+          },
+          "allocation_count": {
+            "minimum": 45860,
+            "median": 45860,
+            "maximum": 45860,
+            "values": [
+              45860,
+              45860,
+              45860,
+              45860,
+              45860
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "parameter_parsing": {
+          "seconds": {
+            "minimum": 0.001438125,
+            "median": 0.001487209,
+            "maximum": 0.002102875,
+            "values": [
+              0.002102875,
+              0.001498959,
+              0.001487209,
+              0.001449042,
+              0.001438125
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2824400,
+            "median": 2824400,
+            "maximum": 2824400,
+            "values": [
+              2824400,
+              2824400,
+              2824400,
+              2824400,
+              2824400
+            ]
+          },
+          "allocation_count": {
+            "minimum": 44366,
+            "median": 44366,
+            "maximum": 44366,
+            "values": [
+              44366,
+              44366,
+              44366,
+              44366,
+              44366
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "simulation": {
+          "seconds": {
+            "minimum": 0.093732416,
+            "median": 0.100990666,
+            "maximum": 0.118496334,
+            "values": [
+              0.118496334,
+              0.093732416,
+              0.094644,
+              0.100990666,
+              0.113260375
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 161762208,
+            "median": 161762208,
+            "maximum": 161762208,
+            "values": [
+              161762208,
+              161762208,
+              161762208,
+              161762208,
+              161762208
+            ]
+          },
+          "allocation_count": {
+            "minimum": 651885,
+            "median": 651885,
+            "maximum": 651885,
+            "values": [
+              651885,
+              651885,
+              651885,
+              651885,
+              651885
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "topology_initialization": {
+          "seconds": {
+            "minimum": 5.4e-05,
+            "median": 8.0375e-05,
+            "maximum": 0.000283125,
+            "values": [
+              0.000283125,
+              8.0375e-05,
+              5.4e-05,
+              8.1792e-05,
+              6.5375e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 33984,
+            "median": 33984,
+            "maximum": 33984,
+            "values": [
+              33984,
+              33984,
+              33984,
+              33984,
+              33984
+            ]
+          },
+          "allocation_count": {
+            "minimum": 553,
+            "median": 553,
+            "maximum": 553,
+            "values": [
+              553,
+              553,
+              553,
+              553,
+              553
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "mesh_materialization_and_merge": {
+          "seconds": {
+            "minimum": 0.000620667,
+            "median": 0.000633959,
+            "maximum": 0.000640584,
+            "values": [
+              0.000633959,
+              0.000640584,
+              0.000620667
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2474016,
+            "median": 2474016,
+            "maximum": 2474016,
+            "values": [
+              2474016,
+              2474016,
+              2474016
+            ]
+          },
+          "allocation_count": {
+            "minimum": 16004,
+            "median": 16004,
+            "maximum": 16004,
+            "values": [
+              16004,
+              16004,
+              16004
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cpu_buffer_copy": {
+          "seconds": {
+            "minimum": 1.2875e-05,
+            "median": 2.2667e-05,
+            "maximum": 2.8875e-05,
+            "values": [
+              1.2875e-05,
+              2.2667e-05,
+              2.8875e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 192768,
+            "median": 192768,
+            "maximum": 192768,
+            "values": [
+              192768,
+              192768,
+              192768
+            ]
+          },
+          "allocation_count": {
+            "minimum": 11,
+            "median": 11,
+            "maximum": 11,
+            "values": [
+              11,
+              11,
+              11
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "report_sha256": "4fe25e5d0935494ebdc5e51597d4c37ce9cc95eac230fa5d2d11a529635c3b3d",
+      "mesh_report_sha256": "5eba65db3f3b7a29259d1618b6e4ecd6961c2009fa4d94f35036545be3464c78"
+    },
+    {
+      "profile": "rauh",
+      "stage": 3,
+      "state_sha256": "456067b36f04e9bdfcf15a955483d5e03deb6b24ff9f9a21db7aeb11e9d4ee36",
+      "output_sha256": "7ed2f4db3dec2dcddfe2a31b1c900fd7ae212876e85628b073970f83e18691ba",
+      "counts": {
+        "AnnualShoot_count": 564,
+        "Axis_count": 564,
+        "Bud_count": 564,
+        "GrowthCycle_count": 261,
+        "GrowthUnit_count": 261,
+        "Internode_count": 773,
+        "Phytomer_count": 772,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 336,
+        "development_site_count": 842,
+        "event_count": 908,
+        "node_count": 4097,
+        "pending_event_count": 564
+      },
+      "retained_state_bytes": [
+        12892962,
+        12892962,
+        12892962,
+        12892962,
+        12892962
+      ],
+      "post_geometry_state_sha256": "456067b36f04e9bdfcf15a955483d5e03deb6b24ff9f9a21db7aeb11e9d4ee36",
+      "mesh_counts": {
+        "face_map_count": 12352,
+        "leaf_count": 0,
+        "mesh_owner_count": 772,
+        "triangle_count": 12352,
+        "vertex_count": 12352
+      },
+      "retained_mesh_bytes": [
+        691904,
+        691904,
+        691904
+      ],
+      "retained_copy_bytes": [
+        691856,
+        691856,
+        691856
+      ],
+      "first_call_label": "priming_after_prior_case",
+      "first_call": [
+        {
+          "allocated_bytes": 2824400,
+          "allocation_count": 44366,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "parameter_parsing",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.001401958
+        },
+        {
+          "allocated_bytes": 33984,
+          "allocation_count": 553,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "topology_initialization",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 5.3291e-05
+        },
+        {
+          "allocated_bytes": 253480,
+          "allocation_count": 994,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "model_construction",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.00038825
+        },
+        {
+          "allocated_bytes": 748935584,
+          "allocation_count": 3967555,
+          "compile_seconds": 28.814016376,
+          "evals": 1,
+          "gc_seconds": 0.128144875,
+          "iteration": 0,
+          "phase": "simulation",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 29.409596875
+        },
+        {
+          "allocated_bytes": 31022880,
+          "allocation_count": 304507,
+          "compile_seconds": 0.187190623,
+          "evals": 1,
+          "gc_seconds": 0.005446209,
+          "iteration": 0,
+          "phase": "observation_tables",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.218090375
+        },
+        {
+          "allocated_bytes": 9107088,
+          "allocation_count": 180470,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "manifest",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.006658
+        }
+      ],
+      "warm_phases": {
+        "geometry_construction": {
+          "seconds": {
+            "minimum": 0.330843833,
+            "median": 0.345562042,
+            "maximum": 0.389598542,
+            "values": [
+              0.389598542,
+              0.345562042,
+              0.330843833
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 44694944,
+            "median": 44695952,
+            "maximum": 44696928,
+            "values": [
+              44695952,
+              44696928,
+              44694944
+            ]
+          },
+          "allocation_count": {
+            "minimum": 657288,
+            "median": 657288,
+            "maximum": 657292,
+            "values": [
+              657288,
+              657288,
+              657292
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.005043708,
+            "maximum": 0.005401917,
+            "values": [
+              0.005043708,
+              0.0,
+              0.005401917
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "geometry_table": {
+          "seconds": {
+            "minimum": 0.003576125,
+            "median": 0.003800458,
+            "maximum": 0.004273917,
+            "values": [
+              0.004273917,
+              0.003800458,
+              0.003576125
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2984256,
+            "median": 2984256,
+            "maximum": 2984256,
+            "values": [
+              2984256,
+              2984256,
+              2984256
+            ]
+          },
+          "allocation_count": {
+            "minimum": 81013,
+            "median": 81013,
+            "maximum": 81013,
+            "values": [
+              81013,
+              81013,
+              81013
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manifest": {
+          "seconds": {
+            "minimum": 0.006983917,
+            "median": 0.007062166,
+            "maximum": 0.011941,
+            "values": [
+              0.007105584,
+              0.007062166,
+              0.00704625,
+              0.011941,
+              0.006983917
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 9107088,
+            "median": 9107088,
+            "maximum": 9107088,
+            "values": [
+              9107088,
+              9107088,
+              9107088,
+              9107088,
+              9107088
+            ]
+          },
+          "allocation_count": {
+            "minimum": 180470,
+            "median": 180470,
+            "maximum": 180470,
+            "values": [
+              180470,
+              180470,
+              180470,
+              180470,
+              180470
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.00462875,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.00462875,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "model_construction": {
+          "seconds": {
+            "minimum": 0.000434834,
+            "median": 0.000607167,
+            "maximum": 0.000778042,
+            "values": [
+              0.000600084,
+              0.000434834,
+              0.000778042,
+              0.000765834,
+              0.000607167
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 253480,
+            "median": 253480,
+            "maximum": 253480,
+            "values": [
+              253480,
+              253480,
+              253480,
+              253480,
+              253480
+            ]
+          },
+          "allocation_count": {
+            "minimum": 994,
+            "median": 994,
+            "maximum": 994,
+            "values": [
+              994,
+              994,
+              994,
+              994,
+              994
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observation_tables": {
+          "seconds": {
+            "minimum": 0.024586375,
+            "median": 0.027088583,
+            "maximum": 0.029252667,
+            "values": [
+              0.027088583,
+              0.027651791,
+              0.024586375,
+              0.02625275,
+              0.029252667
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 24928960,
+            "median": 24928960,
+            "maximum": 24928960,
+            "values": [
+              24928960,
+              24928960,
+              24928960,
+              24928960,
+              24928960
+            ]
+          },
+          "allocation_count": {
+            "minimum": 196792,
+            "median": 196792,
+            "maximum": 196792,
+            "values": [
+              196792,
+              196792,
+              196792,
+              196792,
+              196792
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.00470975,
+            "values": [
+              0.003575375,
+              0.0,
+              0.0,
+              0.0,
+              0.00470975
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "parameter_parsing": {
+          "seconds": {
+            "minimum": 0.001477,
+            "median": 0.001733959,
+            "maximum": 0.001975584,
+            "values": [
+              0.001733959,
+              0.001639375,
+              0.001477,
+              0.001826583,
+              0.001975584
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2824400,
+            "median": 2824400,
+            "maximum": 2824400,
+            "values": [
+              2824400,
+              2824400,
+              2824400,
+              2824400,
+              2824400
+            ]
+          },
+          "allocation_count": {
+            "minimum": 44366,
+            "median": 44366,
+            "maximum": 44366,
+            "values": [
+              44366,
+              44366,
+              44366,
+              44366,
+              44366
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "simulation": {
+          "seconds": {
+            "minimum": 0.456057083,
+            "median": 0.491102708,
+            "maximum": 0.501461167,
+            "values": [
+              0.458062792,
+              0.491102708,
+              0.456057083,
+              0.501461167,
+              0.495130084
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 691628112,
+            "median": 691628112,
+            "maximum": 691628112,
+            "values": [
+              691628112,
+              691628112,
+              691628112,
+              691628112,
+              691628112
+            ]
+          },
+          "allocation_count": {
+            "minimum": 2966690,
+            "median": 2966690,
+            "maximum": 2966690,
+            "values": [
+              2966690,
+              2966690,
+              2966690,
+              2966690,
+              2966690
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.025405,
+            "median": 0.035375458,
+            "maximum": 0.040633916,
+            "values": [
+              0.036326125,
+              0.040633916,
+              0.025405,
+              0.035375458,
+              0.0348625
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "topology_initialization": {
+          "seconds": {
+            "minimum": 0.000143458,
+            "median": 0.000188083,
+            "maximum": 0.000254,
+            "values": [
+              0.00024825,
+              0.000143458,
+              0.000188083,
+              0.000254,
+              0.000162292
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 33984,
+            "median": 33984,
+            "maximum": 33984,
+            "values": [
+              33984,
+              33984,
+              33984,
+              33984,
+              33984
+            ]
+          },
+          "allocation_count": {
+            "minimum": 553,
+            "median": 553,
+            "maximum": 553,
+            "values": [
+              553,
+              553,
+              553,
+              553,
+              553
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "mesh_materialization_and_merge": {
+          "seconds": {
+            "minimum": 0.002441625,
+            "median": 0.002602709,
+            "maximum": 0.003112459,
+            "values": [
+              0.002441625,
+              0.003112459,
+              0.002602709
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 9837264,
+            "median": 9837264,
+            "maximum": 9837264,
+            "values": [
+              9837264,
+              9837264,
+              9837264
+            ]
+          },
+          "allocation_count": {
+            "minimum": 64127,
+            "median": 64127,
+            "maximum": 64127,
+            "values": [
+              64127,
+              64127,
+              64127
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cpu_buffer_copy": {
+          "seconds": {
+            "minimum": 6.4292e-05,
+            "median": 6.8125e-05,
+            "maximum": 7.6416e-05,
+            "values": [
+              6.4292e-05,
+              7.6416e-05,
+              6.8125e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 737536,
+            "median": 737536,
+            "maximum": 737536,
+            "values": [
+              737536,
+              737536,
+              737536
+            ]
+          },
+          "allocation_count": {
+            "minimum": 11,
+            "median": 11,
+            "maximum": 11,
+            "values": [
+              11,
+              11,
+              11
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "report_sha256": "e75d9087649c190f0ed79586d9c1709d98ae1c17434b5465aeca6a86aaef74e8",
+      "mesh_report_sha256": "d16b13029649512d96c3ed34cd91625a19b4c1e15c58b351a253744310155fb2"
+    },
+    {
+      "profile": "merisier",
+      "stage": 1,
+      "state_sha256": "a6a9b1f5f5ca2b66dc8c346d1b93de68c343c55ed98b47e0a25f196e11f07d37",
+      "output_sha256": "c865e3fbe0251a9704389855b311665a5e31a3743723b10d09a889bfa8a7ff85",
+      "counts": {
+        "AnnualShoot_count": 10,
+        "Axis_count": 10,
+        "Bud_count": 10,
+        "GrowthCycle_count": 11,
+        "GrowthUnit_count": 11,
+        "Internode_count": 23,
+        "Phytomer_count": 22,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 12,
+        "development_site_count": 22,
+        "event_count": 22,
+        "node_count": 111,
+        "pending_event_count": 10
+      },
+      "retained_state_bytes": [
+        849227,
+        849227,
+        849227,
+        849227,
+        849227
+      ],
+      "post_geometry_state_sha256": "a6a9b1f5f5ca2b66dc8c346d1b93de68c343c55ed98b47e0a25f196e11f07d37",
+      "mesh_counts": {
+        "face_map_count": 352,
+        "leaf_count": 0,
+        "mesh_owner_count": 22,
+        "triangle_count": 352,
+        "vertex_count": 352
+      },
+      "retained_mesh_bytes": [
+        19904,
+        19904,
+        19904
+      ],
+      "retained_copy_bytes": [
+        19856,
+        19856,
+        19856
+      ],
+      "first_call_label": "priming_after_prior_case",
+      "first_call": [
+        {
+          "allocated_bytes": 5191312,
+          "allocation_count": 84490,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "parameter_parsing",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.002345667
+        },
+        {
+          "allocated_bytes": 33984,
+          "allocation_count": 553,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "topology_initialization",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 5.5666e-05
+        },
+        {
+          "allocated_bytes": 253800,
+          "allocation_count": 994,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "model_construction",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.00037675
+        },
+        {
+          "allocated_bytes": 10980048,
+          "allocation_count": 47549,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "simulation",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.009186291
+        },
+        {
+          "allocated_bytes": 11250432,
+          "allocation_count": 188930,
+          "compile_seconds": 0.372907836,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "observation_tables",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.374692417
+        },
+        {
+          "allocated_bytes": 301152,
+          "allocation_count": 5031,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "manifest",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.000568875
+        }
+      ],
+      "warm_phases": {
+        "geometry_construction": {
+          "seconds": {
+            "minimum": 0.010228792,
+            "median": 0.010395167,
+            "maximum": 0.013415959,
+            "values": [
+              0.010228792,
+              0.013415959,
+              0.010395167
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 1348160,
+            "median": 1348160,
+            "maximum": 1348160,
+            "values": [
+              1348160,
+              1348160,
+              1348160
+            ]
+          },
+          "allocation_count": {
+            "minimum": 18500,
+            "median": 18500,
+            "maximum": 18500,
+            "values": [
+              18500,
+              18500,
+              18500
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "geometry_table": {
+          "seconds": {
+            "minimum": 0.000128333,
+            "median": 0.000137834,
+            "maximum": 0.000198167,
+            "values": [
+              0.000198167,
+              0.000137834,
+              0.000128333
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 74800,
+            "median": 74800,
+            "maximum": 74800,
+            "values": [
+              74800,
+              74800,
+              74800
+            ]
+          },
+          "allocation_count": {
+            "minimum": 1761,
+            "median": 1761,
+            "maximum": 1761,
+            "values": [
+              1761,
+              1761,
+              1761
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manifest": {
+          "seconds": {
+            "minimum": 0.000351041,
+            "median": 0.000401,
+            "maximum": 0.000576,
+            "values": [
+              0.000401,
+              0.000351041,
+              0.000369291,
+              0.000576,
+              0.000428542
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 301152,
+            "median": 301152,
+            "maximum": 301152,
+            "values": [
+              301152,
+              301152,
+              301152,
+              301152,
+              301152
+            ]
+          },
+          "allocation_count": {
+            "minimum": 5031,
+            "median": 5031,
+            "maximum": 5031,
+            "values": [
+              5031,
+              5031,
+              5031,
+              5031,
+              5031
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "model_construction": {
+          "seconds": {
+            "minimum": 0.000343708,
+            "median": 0.00039175,
+            "maximum": 0.00090075,
+            "values": [
+              0.000356042,
+              0.000343708,
+              0.00090075,
+              0.000429666,
+              0.00039175
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 253800,
+            "median": 253800,
+            "maximum": 253800,
+            "values": [
+              253800,
+              253800,
+              253800,
+              253800,
+              253800
+            ]
+          },
+          "allocation_count": {
+            "minimum": 994,
+            "median": 994,
+            "maximum": 994,
+            "values": [
+              994,
+              994,
+              994,
+              994,
+              994
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observation_tables": {
+          "seconds": {
+            "minimum": 0.000774875,
+            "median": 0.000961167,
+            "maximum": 0.001196208,
+            "values": [
+              0.000961167,
+              0.000774875,
+              0.000986583,
+              0.001196208,
+              0.000787166
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 625232,
+            "median": 625232,
+            "maximum": 625232,
+            "values": [
+              625232,
+              625232,
+              625232,
+              625232,
+              625232
+            ]
+          },
+          "allocation_count": {
+            "minimum": 4480,
+            "median": 4480,
+            "maximum": 4480,
+            "values": [
+              4480,
+              4480,
+              4480,
+              4480,
+              4480
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "parameter_parsing": {
+          "seconds": {
+            "minimum": 0.002246041,
+            "median": 0.002582042,
+            "maximum": 0.002684917,
+            "values": [
+              0.002589583,
+              0.002434083,
+              0.002684917,
+              0.002582042,
+              0.002246041
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 5191312,
+            "median": 5191312,
+            "maximum": 5191312,
+            "values": [
+              5191312,
+              5191312,
+              5191312,
+              5191312,
+              5191312
+            ]
+          },
+          "allocation_count": {
+            "minimum": 84490,
+            "median": 84490,
+            "maximum": 84490,
+            "values": [
+              84490,
+              84490,
+              84490,
+              84490,
+              84490
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "simulation": {
+          "seconds": {
+            "minimum": 0.008658875,
+            "median": 0.00958775,
+            "maximum": 0.020876667,
+            "values": [
+              0.009278084,
+              0.009831292,
+              0.00958775,
+              0.020876667,
+              0.008658875
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 10980048,
+            "median": 10980048,
+            "maximum": 10980048,
+            "values": [
+              10980048,
+              10980048,
+              10980048,
+              10980048,
+              10980048
+            ]
+          },
+          "allocation_count": {
+            "minimum": 47549,
+            "median": 47549,
+            "maximum": 47549,
+            "values": [
+              47549,
+              47549,
+              47549,
+              47549,
+              47549
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "topology_initialization": {
+          "seconds": {
+            "minimum": 5.3084e-05,
+            "median": 5.9417e-05,
+            "maximum": 0.000103458,
+            "values": [
+              5.9417e-05,
+              5.3084e-05,
+              0.000100958,
+              0.000103458,
+              5.4042e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 33984,
+            "median": 33984,
+            "maximum": 33984,
+            "values": [
+              33984,
+              33984,
+              33984,
+              33984,
+              33984
+            ]
+          },
+          "allocation_count": {
+            "minimum": 553,
+            "median": 553,
+            "maximum": 553,
+            "values": [
+              553,
+              553,
+              553,
+              553,
+              553
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "mesh_materialization_and_merge": {
+          "seconds": {
+            "minimum": 0.000159792,
+            "median": 0.000176083,
+            "maximum": 0.000199625,
+            "values": [
+              0.000199625,
+              0.000159792,
+              0.000176083
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 292160,
+            "median": 292160,
+            "maximum": 292160,
+            "values": [
+              292160,
+              292160,
+              292160
+            ]
+          },
+          "allocation_count": {
+            "minimum": 1873,
+            "median": 1873,
+            "maximum": 1873,
+            "values": [
+              1873,
+              1873,
+              1873
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cpu_buffer_copy": {
+          "seconds": {
+            "minimum": 6.416e-06,
+            "median": 6.5e-06,
+            "maximum": 9.625e-06,
+            "values": [
+              9.625e-06,
+              6.416e-06,
+              6.5e-06
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 23808,
+            "median": 23808,
+            "maximum": 23808,
+            "values": [
+              23808,
+              23808,
+              23808
+            ]
+          },
+          "allocation_count": {
+            "minimum": 11,
+            "median": 11,
+            "maximum": 11,
+            "values": [
+              11,
+              11,
+              11
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "report_sha256": "a16a9d2d5738dd69ac696adc18c39640215304ee247890b6eba7a7e9bf538aa8",
+      "mesh_report_sha256": "f15dd38215bc64f959f13099676e29358e982dcf58484d93c366d2a6e3731b15"
+    },
+    {
+      "profile": "merisier",
+      "stage": 2,
+      "state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335",
+      "output_sha256": "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e",
+      "counts": {
+        "AnnualShoot_count": 14,
+        "Axis_count": 14,
+        "Bud_count": 14,
+        "GrowthCycle_count": 13,
+        "GrowthUnit_count": 13,
+        "Internode_count": 38,
+        "Phytomer_count": 37,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 15,
+        "development_site_count": 46,
+        "event_count": 55,
+        "node_count": 160,
+        "pending_event_count": 14
+      },
+      "retained_state_bytes": [
+        1069732,
+        1069732,
+        1082020,
+        1082020,
+        1069732
+      ],
+      "post_geometry_state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335",
+      "mesh_counts": {
+        "face_map_count": 592,
+        "leaf_count": 0,
+        "mesh_owner_count": 37,
+        "triangle_count": 592,
+        "vertex_count": 592
+      },
+      "retained_mesh_bytes": [
+        33344,
+        33344,
+        33344
+      ],
+      "retained_copy_bytes": [
+        33296,
+        33296,
+        33296
+      ],
+      "first_call_label": "process_first_case",
+      "first_call": [
+        {
+          "allocated_bytes": 45864752,
+          "allocation_count": 805471,
+          "compile_seconds": 3.269600623,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "parameter_parsing",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 3.274469292
+        },
+        {
+          "allocated_bytes": 22236112,
+          "allocation_count": 400495,
+          "compile_seconds": 0.15882625,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "topology_initialization",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.159361667
+        },
+        {
+          "allocated_bytes": 203921688,
+          "allocation_count": 3748702,
+          "compile_seconds": 7.99102516,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "model_construction",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 7.995672042
+        },
+        {
+          "allocated_bytes": 1752825224,
+          "allocation_count": 30637075,
+          "compile_seconds": 127.40146475,
+          "evals": 1,
+          "gc_seconds": 0.446837249,
+          "iteration": 0,
+          "phase": "simulation",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 127.762484583
+        },
+        {
+          "allocated_bytes": 130967152,
+          "allocation_count": 2272245,
+          "compile_seconds": 1.368342875,
+          "evals": 1,
+          "gc_seconds": 0.016924333,
+          "iteration": 0,
+          "phase": "observation_tables",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 1.372410292
+        },
+        {
+          "allocated_bytes": 86685520,
+          "allocation_count": 1529391,
+          "compile_seconds": 0.895666581,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "manifest",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.897306583
+        }
+      ],
+      "warm_phases": {
+        "geometry_construction": {
+          "seconds": {
+            "minimum": 0.01611925,
+            "median": 0.017610041,
+            "maximum": 0.019653917,
+            "values": [
+              0.019653917,
+              0.01611925,
+              0.017610041
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2070512,
+            "median": 2070512,
+            "maximum": 2071600,
+            "values": [
+              2071600,
+              2070512,
+              2070512
+            ]
+          },
+          "allocation_count": {
+            "minimum": 28509,
+            "median": 28509,
+            "maximum": 28510,
+            "values": [
+              28510,
+              28509,
+              28509
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "geometry_table": {
+          "seconds": {
+            "minimum": 0.000188542,
+            "median": 0.00019825,
+            "maximum": 0.000236584,
+            "values": [
+              0.000236584,
+              0.00019825,
+              0.000188542
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 129664,
+            "median": 129664,
+            "maximum": 129664,
+            "values": [
+              129664,
+              129664,
+              129664
+            ]
+          },
+          "allocation_count": {
+            "minimum": 2920,
+            "median": 2920,
+            "maximum": 2920,
+            "values": [
+              2920,
+              2920,
+              2920
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manifest": {
+          "seconds": {
+            "minimum": 0.000386042,
+            "median": 0.000425541,
+            "maximum": 0.000476583,
+            "values": [
+              0.000386042,
+              0.000425541,
+              0.000396,
+              0.000432709,
+              0.000476583
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 424608,
+            "median": 424608,
+            "maximum": 424608,
+            "values": [
+              424608,
+              424608,
+              424608,
+              424608,
+              424608
+            ]
+          },
+          "allocation_count": {
+            "minimum": 6909,
+            "median": 6909,
+            "maximum": 6909,
+            "values": [
+              6909,
+              6909,
+              6909,
+              6909,
+              6909
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "model_construction": {
+          "seconds": {
+            "minimum": 0.000337,
+            "median": 0.000358416,
+            "maximum": 0.003022542,
+            "values": [
+              0.003022542,
+              0.000337,
+              0.000597,
+              0.000352083,
+              0.000358416
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 253800,
+            "median": 253800,
+            "maximum": 253800,
+            "values": [
+              253800,
+              253800,
+              253800,
+              253800,
+              253800
+            ]
+          },
+          "allocation_count": {
+            "minimum": 994,
+            "median": 994,
+            "maximum": 994,
+            "values": [
+              994,
+              994,
+              994,
+              994,
+              994
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observation_tables": {
+          "seconds": {
+            "minimum": 0.00134275,
+            "median": 0.001385625,
+            "maximum": 0.001456,
+            "values": [
+              0.001357667,
+              0.001456,
+              0.00134275,
+              0.001431791,
+              0.001385625
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 1317728,
+            "median": 1317728,
+            "maximum": 1317728,
+            "values": [
+              1317728,
+              1317728,
+              1317728,
+              1317728,
+              1317728
+            ]
+          },
+          "allocation_count": {
+            "minimum": 7935,
+            "median": 7935,
+            "maximum": 7935,
+            "values": [
+              7935,
+              7935,
+              7935,
+              7935,
+              7935
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "parameter_parsing": {
+          "seconds": {
+            "minimum": 0.002182209,
+            "median": 0.002531917,
+            "maximum": 0.003466292,
+            "values": [
+              0.003466292,
+              0.002201459,
+              0.002531917,
+              0.00258725,
+              0.002182209
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 5191312,
+            "median": 5191312,
+            "maximum": 5191312,
+            "values": [
+              5191312,
+              5191312,
+              5191312,
+              5191312,
+              5191312
+            ]
+          },
+          "allocation_count": {
+            "minimum": 84490,
+            "median": 84490,
+            "maximum": 84490,
+            "values": [
+              84490,
+              84490,
+              84490,
+              84490,
+              84490
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "simulation": {
+          "seconds": {
+            "minimum": 0.019213375,
+            "median": 0.0223765,
+            "maximum": 0.035298375,
+            "values": [
+              0.035298375,
+              0.019213375,
+              0.022607916,
+              0.0223765,
+              0.019676208
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 30256008,
+            "median": 30256008,
+            "maximum": 30272424,
+            "values": [
+              30256008,
+              30256008,
+              30272424,
+              30272424,
+              30256008
+            ]
+          },
+          "allocation_count": {
+            "minimum": 101979,
+            "median": 101979,
+            "maximum": 101981,
+            "values": [
+              101979,
+              101979,
+              101981,
+              101981,
+              101979
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "topology_initialization": {
+          "seconds": {
+            "minimum": 5.5792e-05,
+            "median": 0.0001025,
+            "maximum": 0.00019525,
+            "values": [
+              0.00019525,
+              5.5792e-05,
+              0.000105959,
+              5.6667e-05,
+              0.0001025
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 33984,
+            "median": 33984,
+            "maximum": 33984,
+            "values": [
+              33984,
+              33984,
+              33984,
+              33984,
+              33984
+            ]
+          },
+          "allocation_count": {
+            "minimum": 553,
+            "median": 553,
+            "maximum": 553,
+            "values": [
+              553,
+              553,
+              553,
+              553,
+              553
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "mesh_materialization_and_merge": {
+          "seconds": {
+            "minimum": 0.000172,
+            "median": 0.000183333,
+            "maximum": 0.000186292,
+            "values": [
+              0.000183333,
+              0.000186292,
+              0.000172
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 467680,
+            "median": 467680,
+            "maximum": 467680,
+            "values": [
+              467680,
+              467680,
+              467680
+            ]
+          },
+          "allocation_count": {
+            "minimum": 3092,
+            "median": 3092,
+            "maximum": 3092,
+            "values": [
+              3092,
+              3092,
+              3092
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cpu_buffer_copy": {
+          "seconds": {
+            "minimum": 5.459e-06,
+            "median": 6.417e-06,
+            "maximum": 7.083e-06,
+            "values": [
+              6.417e-06,
+              7.083e-06,
+              5.459e-06
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 34048,
+            "median": 34048,
+            "maximum": 34048,
+            "values": [
+              34048,
+              34048,
+              34048
+            ]
+          },
+          "allocation_count": {
+            "minimum": 11,
+            "median": 11,
+            "maximum": 11,
+            "values": [
+              11,
+              11,
+              11
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "report_sha256": "f4d9392f03c11a00684d27a621112134d375c8d7a124c82c4afa3936a0f0cd59",
+      "mesh_report_sha256": "f8f9b6538ae8983aad8326d325173dd423e07d42e3c3d2c9e38db95469639a5f"
+    },
+    {
+      "profile": "merisier",
+      "stage": 3,
+      "state_sha256": "4289e4951dae402bfad788899364ea15e1b471175a552e38f530a241f2eca19c",
+      "output_sha256": "7ae1f3d3baf48875e3cd22bc434244ef399fc1320e7f3ff1f7c9c0397b1d87ba",
+      "counts": {
+        "AnnualShoot_count": 72,
+        "Axis_count": 72,
+        "Bud_count": 72,
+        "GrowthCycle_count": 66,
+        "GrowthUnit_count": 66,
+        "Internode_count": 162,
+        "Phytomer_count": 161,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 72,
+        "development_site_count": 180,
+        "event_count": 199,
+        "node_count": 745,
+        "pending_event_count": 72
+      },
+      "retained_state_bytes": [
+        2911652,
+        2911652,
+        2911652,
+        2911652,
+        2911652
+      ],
+      "post_geometry_state_sha256": "4289e4951dae402bfad788899364ea15e1b471175a552e38f530a241f2eca19c",
+      "mesh_counts": {
+        "face_map_count": 2576,
+        "leaf_count": 0,
+        "mesh_owner_count": 161,
+        "triangle_count": 2576,
+        "vertex_count": 2576
+      },
+      "retained_mesh_bytes": [
+        144448,
+        144448,
+        144448
+      ],
+      "retained_copy_bytes": [
+        144400,
+        144400,
+        144400
+      ],
+      "first_call_label": "priming_after_prior_case",
+      "first_call": [
+        {
+          "allocated_bytes": 5191312,
+          "allocation_count": 84490,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "parameter_parsing",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.002284833
+        },
+        {
+          "allocated_bytes": 33984,
+          "allocation_count": 553,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "topology_initialization",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 5.2291e-05
+        },
+        {
+          "allocated_bytes": 253800,
+          "allocation_count": 994,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "model_construction",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.000390584
+        },
+        {
+          "allocated_bytes": 137239088,
+          "allocation_count": 712917,
+          "compile_seconds": 0.171479499,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "simulation",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.273111209
+        },
+        {
+          "allocated_bytes": 5163360,
+          "allocation_count": 34918,
+          "compile_seconds": 0.0,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "observation_tables",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.005234292
+        },
+        {
+          "allocated_bytes": 7782976,
+          "allocation_count": 126116,
+          "compile_seconds": 0.060682584,
+          "evals": 1,
+          "gc_seconds": 0.0,
+          "iteration": 0,
+          "phase": "manifest",
+          "recompile_seconds": 0.0,
+          "sample_kind": "first_call",
+          "seconds": 0.062312459
+        }
+      ],
+      "warm_phases": {
+        "geometry_construction": {
+          "seconds": {
+            "minimum": 0.067401083,
+            "median": 0.067557791,
+            "maximum": 0.0819605,
+            "values": [
+              0.0819605,
+              0.067557791,
+              0.067401083
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 9246096,
+            "median": 9246096,
+            "maximum": 9262512,
+            "values": [
+              9262512,
+              9246096,
+              9246096
+            ]
+          },
+          "allocation_count": {
+            "minimum": 127295,
+            "median": 127295,
+            "maximum": 127297,
+            "values": [
+              127297,
+              127295,
+              127295
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "geometry_table": {
+          "seconds": {
+            "minimum": 0.000717209,
+            "median": 0.000750375,
+            "maximum": 0.00080625,
+            "values": [
+              0.000750375,
+              0.000717209,
+              0.00080625
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 569408,
+            "median": 569408,
+            "maximum": 569408,
+            "values": [
+              569408,
+              569408,
+              569408
+            ]
+          },
+          "allocation_count": {
+            "minimum": 14000,
+            "median": 14000,
+            "maximum": 14000,
+            "values": [
+              14000,
+              14000,
+              14000
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manifest": {
+          "seconds": {
+            "minimum": 0.001257958,
+            "median": 0.001367792,
+            "maximum": 0.001418583,
+            "values": [
+              0.001376791,
+              0.001367792,
+              0.001418583,
+              0.001274917,
+              0.001257958
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 1654896,
+            "median": 1654896,
+            "maximum": 1654896,
+            "values": [
+              1654896,
+              1654896,
+              1654896,
+              1654896,
+              1654896
+            ]
+          },
+          "allocation_count": {
+            "minimum": 31165,
+            "median": 31165,
+            "maximum": 31165,
+            "values": [
+              31165,
+              31165,
+              31165,
+              31165,
+              31165
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "model_construction": {
+          "seconds": {
+            "minimum": 0.000351459,
+            "median": 0.000446917,
+            "maximum": 0.000528,
+            "values": [
+              0.000528,
+              0.000351459,
+              0.000525083,
+              0.000446917,
+              0.000366042
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 253800,
+            "median": 253800,
+            "maximum": 253800,
+            "values": [
+              253800,
+              253800,
+              253800,
+              253800,
+              253800
+            ]
+          },
+          "allocation_count": {
+            "minimum": 994,
+            "median": 994,
+            "maximum": 994,
+            "values": [
+              994,
+              994,
+              994,
+              994,
+              994
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observation_tables": {
+          "seconds": {
+            "minimum": 0.004695292,
+            "median": 0.004898125,
+            "maximum": 0.005163333,
+            "values": [
+              0.004984833,
+              0.005163333,
+              0.004898125,
+              0.004695292,
+              0.004759833
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 5163360,
+            "median": 5163360,
+            "maximum": 5163360,
+            "values": [
+              5163360,
+              5163360,
+              5163360,
+              5163360,
+              5163360
+            ]
+          },
+          "allocation_count": {
+            "minimum": 34918,
+            "median": 34918,
+            "maximum": 34918,
+            "values": [
+              34918,
+              34918,
+              34918,
+              34918,
+              34918
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "parameter_parsing": {
+          "seconds": {
+            "minimum": 0.002195667,
+            "median": 0.002319709,
+            "maximum": 0.002533125,
+            "values": [
+              0.002533125,
+              0.002195667,
+              0.002319709,
+              0.002369208,
+              0.002244
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 5191312,
+            "median": 5191312,
+            "maximum": 5191312,
+            "values": [
+              5191312,
+              5191312,
+              5191312,
+              5191312,
+              5191312
+            ]
+          },
+          "allocation_count": {
+            "minimum": 84490,
+            "median": 84490,
+            "maximum": 84490,
+            "values": [
+              84490,
+              84490,
+              84490,
+              84490,
+              84490
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "simulation": {
+          "seconds": {
+            "minimum": 0.080327291,
+            "median": 0.086101792,
+            "maximum": 0.09141975,
+            "values": [
+              0.09141975,
+              0.0858895,
+              0.080327291,
+              0.086814291,
+              0.086101792
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 125089200,
+            "median": 125089200,
+            "maximum": 125089200,
+            "values": [
+              125089200,
+              125089200,
+              125089200,
+              125089200,
+              125089200
+            ]
+          },
+          "allocation_count": {
+            "minimum": 482248,
+            "median": 482248,
+            "maximum": 482248,
+            "values": [
+              482248,
+              482248,
+              482248,
+              482248,
+              482248
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "topology_initialization": {
+          "seconds": {
+            "minimum": 5.2667e-05,
+            "median": 7.4083e-05,
+            "maximum": 9.7083e-05,
+            "values": [
+              9.3708e-05,
+              5.875e-05,
+              9.7083e-05,
+              7.4083e-05,
+              5.2667e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 33984,
+            "median": 33984,
+            "maximum": 33984,
+            "values": [
+              33984,
+              33984,
+              33984,
+              33984,
+              33984
+            ]
+          },
+          "allocation_count": {
+            "minimum": 553,
+            "median": 553,
+            "maximum": 553,
+            "values": [
+              553,
+              553,
+              553,
+              553,
+              553
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "mesh_materialization_and_merge": {
+          "seconds": {
+            "minimum": 0.000495042,
+            "median": 0.000506208,
+            "maximum": 0.000607333,
+            "values": [
+              0.000607333,
+              0.000506208,
+              0.000495042
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 2044304,
+            "median": 2044304,
+            "maximum": 2044304,
+            "values": [
+              2044304,
+              2044304,
+              2044304
+            ]
+          },
+          "allocation_count": {
+            "minimum": 13223,
+            "median": 13223,
+            "maximum": 13223,
+            "values": [
+              13223,
+              13223,
+              13223
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cpu_buffer_copy": {
+          "seconds": {
+            "minimum": 8.041e-06,
+            "median": 8.333e-06,
+            "maximum": 1.725e-05,
+            "values": [
+              8.333e-06,
+              8.041e-06,
+              1.725e-05
+            ]
+          },
+          "allocated_bytes": {
+            "minimum": 155904,
+            "median": 155904,
+            "maximum": 155904,
+            "values": [
+              155904,
+              155904,
+              155904
+            ]
+          },
+          "allocation_count": {
+            "minimum": 11,
+            "median": 11,
+            "maximum": 11,
+            "values": [
+              11,
+              11,
+              11
+            ]
+          },
+          "gc_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "compile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recompile_seconds": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "report_sha256": "25e2c54d11d949f46434f749731a2c0fe1de5467315bf92ea0a0d2118aaaf4bf",
+      "mesh_report_sha256": "ce7aae8294f4ef82cc15ef036bb9ae3d9aa865690a88b529cfd70dd94b6d87af"
+    }
+  ],
+  "deferred": [
+    "GPU transfer and rendering",
+    "Representative large leafy scenes",
+    "Continuation latency and sustained process RSS",
+    "Other machines, thread counts and seeds"
+  ],
+  "global_parity_claim": false,
+  "regression_or_realtime_budget_defined": false
+}

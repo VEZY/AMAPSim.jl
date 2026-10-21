@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(manifest = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml\", packages = 4, registered_clean = true)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "308eef1d"
+  }
+}

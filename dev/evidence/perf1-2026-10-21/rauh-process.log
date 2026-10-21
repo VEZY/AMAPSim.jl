@@ -1,0 +1,9 @@
+PACKAGE_LOAD_SECONDS=3.784665666 HARNESS_LOAD_SECONDS=0.155481458
+STAGE=2 STATUS=complete TOTAL_SECONDS=198.640349375 COMPILE_SECONDS=177.941888177 COUNTS=Dict{String, Any}("Scene_count" => 1, "Internode_count" => 196, "Zone_count" => 88, "node_count" => 1079, "GrowthUnit_count" => 74, "development_site_count" => 207, "pending_event_count" => 150, "AnnualShoot_count" => 150, "Phytomer_count" => 195, "Bud_count" => 150, "Plant_count" => 1, "event_count" => 219, "Axis_count" => 150, "GrowthCycle_count" => 74)
+STAGE=1 STATUS=complete TOTAL_SECONDS=4.997826791 COMPILE_SECONDS=0.562767541 COUNTS=Dict{String, Any}("Scene_count" => 1, "Internode_count" => 30, "Zone_count" => 15, "node_count" => 194, "GrowthUnit_count" => 14, "development_site_count" => 29, "pending_event_count" => 30, "AnnualShoot_count" => 30, "Phytomer_count" => 29, "Bud_count" => 30, "Plant_count" => 1, "event_count" => 29, "Axis_count" => 30, "GrowthCycle_count" => 14)
+STAGE=3 STATUS=complete TOTAL_SECONDS=105.295463417 COMPILE_SECONDS=29.151661791 COUNTS=Dict{String, Any}("Scene_count" => 1, "Internode_count" => 773, "Zone_count" => 336, "node_count" => 4097, "GrowthUnit_count" => 261, "development_site_count" => 842, "pending_event_count" => 564, "AnnualShoot_count" => 564, "Phytomer_count" => 772, "Bud_count" => 564, "Plant_count" => 1, "event_count" => 908, "Axis_count" => 564, "GrowthCycle_count" => 261)
+MESH_STAGE=1 STATUS=complete COUNTS=Dict("triangle_count" => 464, "mesh_owner_count" => 29, "face_map_count" => 464, "leaf_count" => 0, "vertex_count" => 464)
+MESH_STAGE=2 STATUS=complete COUNTS=Dict("triangle_count" => 3120, "mesh_owner_count" => 195, "face_map_count" => 3120, "leaf_count" => 0, "vertex_count" => 3120)
+MESH_STAGE=3 STATUS=complete COUNTS=Dict("triangle_count" => 12352, "mesh_owner_count" => 772, "face_map_count" => 12352, "leaf_count" => 0, "vertex_count" => 12352)
+PROFILE_ALLOCATION_SAMPLES=677
+PERF1_DRIVER_COMPLETE

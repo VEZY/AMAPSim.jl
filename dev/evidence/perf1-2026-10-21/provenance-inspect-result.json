@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(context_manifest = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml\", packages = @NamedTuple{name::String, loaded::String, resolved::String, registry::Bool}[(name = \"AMAPSim\", loaded = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl\", resolved = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test\", registry = 0), (name = \"PlantSimEngine\", loaded = \"/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz\", resolved = \"/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz\", registry = 1), (name = \"MultiScaleTreeGraph\", loaded = \"/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp\", resolved = \"/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp\", registry = 1), (name = \"PlantGeom\", loaded = \"/Users/rvezy/.julia/packages/PlantGeom/k5Lv8\", resolved = \"/Users/rvezy/.julia/packages/PlantGeom/k5Lv8\", registry = 1)])",
+        "type": "text"
+      }
+    ],
+    "eval_id": "e739f9d6"
+  }
+}

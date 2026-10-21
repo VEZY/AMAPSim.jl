@@ -1,0 +1,22 @@
+{
+  "probe_rauh_v1": {
+    "status": "completed_but_excluded",
+    "reason": "measurement control changed before final baseline; scheduler-ID normalization and output prewarming fixed",
+    "harness_sha256": "7b036ca887e426c3586bc2a944410f48e8ff9bd118ef3bf2fb4b6cf151403c97",
+    "archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/rauh"
+  },
+  "first_harness_test_driver": {
+    "status": "parse_error_before_tests",
+    "reason": "quoting error fixed in driver; no assertion or benchmark accepted",
+    "archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21/harness-tests"
+  },
+  "initial_parent_provenance_check": {
+    "status": "metadata_source_assertion_failed",
+    "reason": "raw Pkg.dependencies local source anchored to active test project; actual loaded source verified against workspace Manifest directory",
+    "final_receipt": "resolved-environment.toml"
+  },
+  "postbaseline_external_sample": {
+    "status": "process_already_exited",
+    "reason": "no sample was captured; no data enters baseline"
+  }
+}

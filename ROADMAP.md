@@ -581,6 +581,24 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   cycle de vie, extraction/capture, géométrie, préparation/transfert des maillages
   et rendu. Séparer démarrage et exécution chaude ; enregistrer événements,
   nœuds, feuilles, primitives, latence et mémoire retenue.
+  **Base CPU Rauh/Merisier établie (2026-10-21) :** six cas aux stades 1/2/3,
+  un processus neuf par profil, compilation normale optimisée et un thread.
+  Cinq répétitions chaudes avec états neufs par cas, trois pour la géométrie
+  et trois pour les maillages, donnent des empreintes identiques et aucune
+  compilation chaude mesurée. Au stade 2, la croissance médiane mesure
+  **101,0 ms / 154,27 Mio alloués pour Rauh** et **22,4 ms / 28,85 Mio pour
+  Merisier** ; la compilation dans le premier appel prend respectivement
+  **129,35 s et 127,40 s**. La reconstruction géométrique coûte **82,47 ms et
+  17,61 ms**, contre **0,634 ms et 0,183 ms** pour matérialiser/fusionner les
+  maillages CPU. Lecture, construction, extraction, copie de buffers, mémoire
+  retenue et profils CPU/allocations sont mesurés séparément. Les 34 assertions
+  du harnais passent via Kaimon ; aucun changement de production ni nouveau
+  passage de la suite complète n'est revendiqué. Les effectifs mesurés sont
+  ceux du RNG ordinaire, distincts des tirages prescrits de PAR-3.
+  Cette tranche CPU est terminée ; grands cas feuillés représentatifs,
+  transfert GPU, rendu et réactivité dans la durée restent à mesurer avec
+  UI-1/PERF-3. La case globale reste ouverte pour ce périmètre. Voir les
+  [mesures, répétitions et limites](dev/evidence/perf1-2026-10-21/README.md).
   **Acceptation :** répétitions comparables et rapport complet ; budgets définis
   ensuite, sans transformer le benchmark de contrôle CI en seuil temps réel.
 - [ ] **PERF-2 — optimiser les coûts mesurés (P1/P2 ; après PERF-1).** Étudier
@@ -600,6 +618,17 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   ajoutés : ils pourraient déclencher de nouvelles spécialisations pendant
   la croissance. Le [diagnostic et les pistes](dev/evidence/par3-2026-10-19/full-validation-runtime.json)
   restent exploratoires.
+  **Priorités issues de PERF-1 :** amortir puis réduire la compilation
+  initiale ; prototyper les copies ciblées du bourgeon et limiter les valeurs
+  temporaires/parcours répétés d'axes pendant la croissance ; reconstruire la
+  géométrie des organes modifiés à une cadence indépendante de l'affichage.
+  Les profils montrent aussi le chemin d'enregistrement des organes PSE ; une
+  éventuelle mise à jour groupée devra préserver son cycle de vie. Les copies
+  de buffers CPU et l'extraction publique sont secondaires dans ces six cas.
+  Ces pistes sont des propositions sans gain mesuré avant/après ; leur
+  acceptation exige le même état botanique, RNG, outputs et maillages, puis un
+  benchmark du parcours complet. Les critères et coûts sont dans le
+  [rapport PERF-1](dev/evidence/perf1-2026-10-21/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

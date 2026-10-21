@@ -1,0 +1,46 @@
+blas_threads = 1
+cold_scope = "new process using existing installed package caches, not a cache-free installation"
+julia = "1.13.1"
+project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+threads = 1
+
+[harness_loading]
+allocation_count = 330739
+bytes = 19624480
+compile_seconds = 0.1201115
+gc_seconds = 0.0
+recompile_seconds = 0.108110751
+seconds = 0.151248917
+
+[package_loading]
+allocation_count = 3122950
+bytes = 208298192
+compile_seconds = 0.006158542
+gc_seconds = 0.143433292
+recompile_seconds = 0.0
+seconds = 3.081706667
+
+[workloads.stage1]
+allocation_count = 6277936
+bytes = 1059613680
+compile_seconds = 0.550709585
+gc_seconds = 1.568860584
+recompile_seconds = 0.0
+seconds = 4.34653225
+
+[workloads.stage2]
+allocation_count = 160606797
+bytes = 10229917008
+compile_seconds = 176.030078848
+gc_seconds = 3.376011289
+recompile_seconds = 0.0
+seconds = 181.137047417
+
+[workloads.stage3]
+allocation_count = 37236373
+bytes = 7450601152
+compile_seconds = 0.232162083
+gc_seconds = 1.832728669
+recompile_seconds = 0.0
+seconds = 15.574380583

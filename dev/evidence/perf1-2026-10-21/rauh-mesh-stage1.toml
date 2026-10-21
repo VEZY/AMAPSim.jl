@@ -1,0 +1,153 @@
+kind = "headless_mesh_baseline"
+profile = "rauh"
+schema_version = 1
+scope = "fresh generated geometry; CPU materialization and merge, then independent CPU buffer copies; no GPU or rendering"
+seed = 1
+stage = 1
+status = "complete"
+
+[[measurements]]
+allocated_bytes = 143498448
+allocation_count = 2538071
+compile_seconds = 0.559630625
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "mesh_materialization_and_merge"
+recompile_seconds = 0.0
+sample_kind = "first_mesh_call"
+seconds = 0.561532834
+[[measurements]]
+allocated_bytes = 59456
+allocation_count = 699
+compile_seconds = 0.010221
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "cpu_buffer_copy"
+recompile_seconds = 0.0
+sample_kind = "first_mesh_call"
+seconds = 0.010266834
+[[measurements]]
+allocated_bytes = 372688
+allocation_count = 2440
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "mesh_materialization_and_merge"
+recompile_seconds = 0.0
+sample_kind = "warm_mesh"
+seconds = 0.000225417
+[[measurements]]
+allocated_bytes = 28928
+allocation_count = 11
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "cpu_buffer_copy"
+recompile_seconds = 0.0
+sample_kind = "warm_mesh"
+seconds = 1.0416e-5
+[[measurements]]
+allocated_bytes = 372688
+allocation_count = 2440
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "mesh_materialization_and_merge"
+recompile_seconds = 0.0
+sample_kind = "warm_mesh"
+seconds = 0.000181084
+[[measurements]]
+allocated_bytes = 28928
+allocation_count = 11
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "cpu_buffer_copy"
+recompile_seconds = 0.0
+sample_kind = "warm_mesh"
+seconds = 6.917e-6
+[[measurements]]
+allocated_bytes = 372688
+allocation_count = 2440
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "mesh_materialization_and_merge"
+recompile_seconds = 0.0
+sample_kind = "warm_mesh"
+seconds = 0.000162834
+[[measurements]]
+allocated_bytes = 28928
+allocation_count = 11
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "cpu_buffer_copy"
+recompile_seconds = 0.0
+sample_kind = "warm_mesh"
+seconds = 6.5e-6
+
+[[repetitions]]
+equal_to_first = true
+iteration = 0
+mesh_sha256 = "1b2b9397dc0db5c7a6d49453d2a9fb570f8de86d178fbb5057474235dd7494af"
+retained_copy_bytes = 26128
+retained_mesh_bytes = 26176
+state_sha256 = "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4"
+
+    [repetitions.counts]
+    face_map_count = 464
+    leaf_count = 0
+    mesh_owner_count = 29
+    triangle_count = 464
+    vertex_count = 464
+[[repetitions]]
+equal_to_first = true
+iteration = 1
+mesh_sha256 = "1b2b9397dc0db5c7a6d49453d2a9fb570f8de86d178fbb5057474235dd7494af"
+retained_copy_bytes = 26128
+retained_mesh_bytes = 26176
+state_sha256 = "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4"
+
+    [repetitions.counts]
+    face_map_count = 464
+    leaf_count = 0
+    mesh_owner_count = 29
+    triangle_count = 464
+    vertex_count = 464
+[[repetitions]]
+equal_to_first = true
+iteration = 2
+mesh_sha256 = "1b2b9397dc0db5c7a6d49453d2a9fb570f8de86d178fbb5057474235dd7494af"
+retained_copy_bytes = 26128
+retained_mesh_bytes = 26176
+state_sha256 = "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4"
+
+    [repetitions.counts]
+    face_map_count = 464
+    leaf_count = 0
+    mesh_owner_count = 29
+    triangle_count = 464
+    vertex_count = 464
+[[repetitions]]
+equal_to_first = true
+iteration = 3
+mesh_sha256 = "1b2b9397dc0db5c7a6d49453d2a9fb570f8de86d178fbb5057474235dd7494af"
+retained_copy_bytes = 26128
+retained_mesh_bytes = 26176
+state_sha256 = "ae59c5a3364d8d91385668ee334b40c96ecebc78b65dec56620eb46343c6b6b4"
+
+    [repetitions.counts]
+    face_map_count = 464
+    leaf_count = 0
+    mesh_owner_count = 29
+    triangle_count = 464
+    vertex_count = 464

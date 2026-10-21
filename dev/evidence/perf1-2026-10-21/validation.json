@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "perf1_production_headless_baseline_validation",
+  "captured_at": "2026-10-21T14:33:51.245054+00:00",
+  "base_commit": "ca98acc700940e9b1765422ec5f18532d7b58f37",
+  "harness_commit": "4bcb3c66518ad6820c95aa56add1578547dc3eea",
+  "diagnostics_commit": "b83ef337d513362ed56882e7864eb1d2120fb2fa",
+  "kaimon_session": "df741517",
+  "julia": "1.13.1",
+  "unique_test_assertions_passed": 34,
+  "full_package_test_run": false,
+  "profiles": [
+    "rauh",
+    "merisier"
+  ],
+  "stages": [
+    1,
+    2,
+    3
+  ],
+  "growth_warm_samples_per_case": 5,
+  "geometry_warm_samples_per_case": 3,
+  "mesh_warm_samples_per_case": 3,
+  "complete_growth_cases": 6,
+  "complete_geometry_cases": 6,
+  "complete_mesh_cases": 6,
+  "accepted_warm_phase_measurements": 252,
+  "warm_compile_and_recompile_seconds": 0,
+  "all_selected_state_output_and_mesh_signatures_repeated": true,
+  "independent_audit_sha256": "c156640805f4442211425eeebcdcfea0b6023aea5923fe09f64e0a0a452502df",
+  "registered_dependency_trees_verified": 3,
+  "status": "cpu_baseline_complete_with_explicit_UI_scope_deferred",
+  "new_optimization_implemented": false,
+  "regression_or_realtime_budget_defined": false,
+  "external_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf1-2026-10-21",
+  "excluded_attempts": "excluded-attempts.json",
+  "preservation": {
+    "base_commit": "ca98acc700940e9b1765422ec5f18532d7b58f37",
+    "tracked_existing_count": 1151,
+    "unchanged_existing_count": 1150,
+    "allowed_existing_changes": [
+      "ROADMAP.md"
+    ],
+    "actual_existing_changes": [
+      "ROADMAP.md"
+    ],
+    "production_sources_changed": false,
+    "dependencies_changed": false,
+    "historical_fixtures_or_evidence_changed": false,
+    "source_snapshot_sha256": "ccaa2840c58357dfc9bad944b4c8dc81daf5551455ede19255de158228f7691e"
+  }
+}

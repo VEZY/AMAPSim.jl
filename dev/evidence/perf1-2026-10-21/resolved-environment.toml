@@ -1,0 +1,46 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+julia = "1.13.1"
+manifest = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml"
+manifest_sha256 = "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342"
+project_sha256 = "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"
+
+[packages.AMAPSim]
+loaded_matches_manifest_source = true
+loaded_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+local_source_contract = "manifest path anchored to actual workspace manifest; raw Pkg.dependencies active-subproject source retained separately"
+manifest_relative_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/"
+raw_pkg_source_differs_from_loaded = true
+resolved_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test"
+root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+tracking_registry = false
+version = "0.1.0"
+
+[packages.MultiScaleTreeGraph]
+clean_tree = true
+expected_tree_sha1 = "e0a59af35ec574c4c0221a29e70d33e051692e12"
+loaded_source = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/MultiScaleTreeGraph.jl"
+observed_tree_sha1 = "e0a59af35ec574c4c0221a29e70d33e051692e12"
+resolved_source = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+root = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+tracking_registry = true
+version = "0.16.0"
+
+[packages.PlantGeom]
+clean_tree = true
+expected_tree_sha1 = "b0530e2c65a9d04df263417f89a23627fc34259a"
+loaded_source = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl"
+observed_tree_sha1 = "b0530e2c65a9d04df263417f89a23627fc34259a"
+resolved_source = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8"
+root = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8"
+tracking_registry = true
+version = "0.20.0"
+
+[packages.PlantSimEngine]
+clean_tree = true
+expected_tree_sha1 = "0c8145de2523dede1ff9c21746173afae62d1677"
+loaded_source = "/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/PlantSimEngine.jl"
+observed_tree_sha1 = "0c8145de2523dede1ff9c21746173afae62d1677"
+resolved_source = "/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz"
+root = "/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz"
+tracking_registry = true
+version = "0.15.1"

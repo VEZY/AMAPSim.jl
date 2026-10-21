@@ -1,0 +1,15 @@
+{
+  "base_commit": "ca98acc700940e9b1765422ec5f18532d7b58f37",
+  "tracked_existing_count": 1151,
+  "unchanged_existing_count": 1150,
+  "allowed_existing_changes": [
+    "ROADMAP.md"
+  ],
+  "actual_existing_changes": [
+    "ROADMAP.md"
+  ],
+  "production_sources_changed": false,
+  "dependencies_changed": false,
+  "historical_fixtures_or_evidence_changed": false,
+  "source_snapshot_sha256": "ccaa2840c58357dfc9bad944b4c8dc81daf5551455ede19255de158228f7691e"
+}

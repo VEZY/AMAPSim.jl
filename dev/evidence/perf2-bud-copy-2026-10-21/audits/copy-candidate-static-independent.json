@@ -1,0 +1,785 @@
+{
+  "all_checks_passed": true,
+  "baseline_commit": "b0615ffa676c7da6a20d8dd735ad7afe25d6fd3e",
+  "baseline_source_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+  "candidate_source_sha256": "6c0f9ebf300fa884b69572463d23e19a19a3a2209d7dc957d6d33b1ec0f46fe7",
+  "candidate_tests_sha256": "947370ac225c31ec65083eb05e5b4655c0ff66b5ce5c3627bf568bb99662fbd4",
+  "check_count": 75,
+  "checks": [
+    {
+      "name": "baseline_source_pin",
+      "passed": true
+    },
+    {
+      "name": "exactly_41_fields_and_arguments",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.bud_id",
+        "field_type": "UInt64"
+      },
+      "name": "constructor_position:bud_id",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.vigor",
+        "field_type": "VigorState"
+      },
+      "name": "constructor_position:vigor",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.rhythm",
+        "field_type": "Float64"
+      },
+      "name": "constructor_position:rhythm",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.previous_polycyclic",
+        "field_type": "Union{Nothing,Bool}"
+      },
+      "name": "constructor_position:previous_polycyclic",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.growth_unit_index",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:growth_unit_index",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.maximum_growth_unit_count",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:maximum_growth_unit_count",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.maximum_reference_age",
+        "field_type": "Float64"
+      },
+      "name": "constructor_position:maximum_reference_age",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.ended",
+        "field_type": "Bool"
+      },
+      "name": "constructor_position:ended",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.initial_dormancy",
+        "field_type": "Union{Nothing,InitialDormancy}"
+      },
+      "name": "constructor_position:initial_dormancy",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.dormancy_growth_unit_delay_remaining",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:dormancy_growth_unit_delay_remaining",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.dormancy_test_delay_remaining",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:dormancy_test_delay_remaining",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.dormancy_test_index_within_growth_unit",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:dormancy_test_index_within_growth_unit",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.dormancy_incremental_test_delay",
+        "field_type": "Bool"
+      },
+      "name": "constructor_position:dormancy_incremental_test_delay",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.dormancy_complete",
+        "field_type": "Bool"
+      },
+      "name": "constructor_position:dormancy_complete",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.pruning_reference_age",
+        "field_type": "Union{Nothing,Float64}"
+      },
+      "name": "constructor_position:pruning_reference_age",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.growth_unit_test_count",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:growth_unit_test_count",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.time_per_test",
+        "field_type": "T"
+      },
+      "name": "constructor_position:time_per_test",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.planned_cycle_count",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:planned_cycle_count",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.cycle_index",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:cycle_index",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.test_index_within_growth_unit",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:test_index_within_growth_unit",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.test_index_within_cycle",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:test_index_within_cycle",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.test_count_on_axis",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:test_count_on_axis",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.internode_count_within_growth_unit",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:internode_count_within_growth_unit",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.internode_count_within_cycle",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:internode_count_within_cycle",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.internode_count_on_axis",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:internode_count_on_axis",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.phytomer_count_within_zone",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:phytomer_count_within_zone",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.immediate_branching_order",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:immediate_branching_order",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "copy(state.legacy_branching_states)",
+        "field_type": "Vector{LegacyBranchingSiteState}"
+      },
+      "name": "constructor_position:legacy_branching_states",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "copy(state.immediate_markov_states)",
+        "field_type": "Vector{Union{Nothing,Bool}}"
+      },
+      "name": "constructor_position:immediate_markov_states",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "initial_probabilities",
+        "field_type": "Vector{Union{Nothing,Float64}}"
+      },
+      "name": "constructor_position:immediate_markov_initial_probabilities",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "previous_positions",
+        "field_type": "Vector{Union{Nothing,Float64}}"
+      },
+      "name": "constructor_position:immediate_markov_previous_positions",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "copy(state.immediate_markov_previous_zone_indices)",
+        "field_type": "Vector{Union{Nothing,Int}}"
+      },
+      "name": "constructor_position:immediate_markov_previous_zone_indices",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "copy(state.immediate_semimarkov_states)",
+        "field_type": "Vector{ImmediateSemiMarkovState}"
+      },
+      "name": "constructor_position:immediate_semimarkov_states",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "copy(state.delayed_markov_states)",
+        "field_type": "Vector{Union{Nothing,DelayedBranchState}}"
+      },
+      "name": "constructor_position:delayed_markov_states",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.neoformed_zone_started",
+        "field_type": "Bool"
+      },
+      "name": "constructor_position:neoformed_zone_started",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.neoformed_test_count",
+        "field_type": "Int"
+      },
+      "name": "constructor_position:neoformed_test_count",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.growth_unit_node_id",
+        "field_type": "UInt64"
+      },
+      "name": "constructor_position:growth_unit_node_id",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.cycle_node_id",
+        "field_type": "UInt64"
+      },
+      "name": "constructor_position:cycle_node_id",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.zone_node_id",
+        "field_type": "UInt64"
+      },
+      "name": "constructor_position:zone_node_id",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.cycle",
+        "field_type": "Union{Nothing,CycleInitialization}"
+      },
+      "name": "constructor_position:cycle",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "state.organ_symbol",
+        "field_type": "Symbol"
+      },
+      "name": "constructor_position:organ_symbol",
+      "passed": true
+    },
+    {
+      "name": "seven_mutable_vector_fields",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:legacy_branching_states",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:immediate_markov_states",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:immediate_markov_initial_probabilities",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:immediate_markov_previous_positions",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:immediate_markov_previous_zone_indices",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:immediate_semimarkov_states",
+      "passed": true
+    },
+    {
+      "name": "fresh_copy:delayed_markov_states",
+      "passed": true
+    },
+    {
+      "name": "only_same_vector_type_pair",
+      "passed": true
+    },
+    {
+      "name": "history_alias_preserved",
+      "passed": true
+    },
+    {
+      "name": "nonbits_clock_exact_deepcopy_fallback",
+      "passed": true
+    },
+    {
+      "name": "no_rng_calls_or_references_in_helper",
+      "passed": true
+    },
+    {
+      "name": "standalone_helper_used_exactly",
+      "passed": true
+    },
+    {
+      "name": "only_helper_insertion_and_one_staging_replacement",
+      "passed": true
+    },
+    {
+      "name": "rng_copy_order_and_call_unchanged",
+      "passed": true
+    },
+    {
+      "name": "nested_record_immutable:VigorState",
+      "passed": true
+    },
+    {
+      "name": "nested_record_has_no_mutable_payload:VigorState",
+      "passed": true
+    },
+    {
+      "name": "nested_record_immutable:CycleInitialization",
+      "passed": true
+    },
+    {
+      "name": "nested_record_has_no_mutable_payload:CycleInitialization",
+      "passed": true
+    },
+    {
+      "name": "nested_record_immutable:InitialDormancy",
+      "passed": true
+    },
+    {
+      "name": "nested_record_has_no_mutable_payload:InitialDormancy",
+      "passed": true
+    },
+    {
+      "name": "nested_record_immutable:ImmediateSemiMarkovState",
+      "passed": true
+    },
+    {
+      "name": "nested_record_has_no_mutable_payload:ImmediateSemiMarkovState",
+      "passed": true
+    },
+    {
+      "name": "delayed_and_legacy_states_are_enums",
+      "passed": true
+    },
+    {
+      "name": "41_argument_constructor_avoids_legacy_upgrade_arities",
+      "passed": true
+    },
+    {
+      "name": "five_meaningful_testitems",
+      "passed": true
+    },
+    {
+      "name": "test_coverage:full_field_mapping",
+      "passed": true
+    },
+    {
+      "name": "test_coverage:mutation_and_alias",
+      "passed": true
+    },
+    {
+      "name": "test_coverage:nonbits_fallback",
+      "passed": true
+    },
+    {
+      "name": "test_coverage:real_kernel_equivalence",
+      "passed": true
+    },
+    {
+      "name": "test_coverage:transactional_failure",
+      "passed": true
+    },
+    {
+      "name": "scalar_rng_verification_no_bulk_assumption",
+      "passed": true
+    }
+  ],
+  "created_utc": "2026-10-21T18:28:57.950493+00:00",
+  "field_count": 41,
+  "field_mapping": [
+    {
+      "argument": "state.bud_id",
+      "field": "bud_id",
+      "type": "UInt64"
+    },
+    {
+      "argument": "state.vigor",
+      "field": "vigor",
+      "type": "VigorState"
+    },
+    {
+      "argument": "state.rhythm",
+      "field": "rhythm",
+      "type": "Float64"
+    },
+    {
+      "argument": "state.previous_polycyclic",
+      "field": "previous_polycyclic",
+      "type": "Union{Nothing,Bool}"
+    },
+    {
+      "argument": "state.growth_unit_index",
+      "field": "growth_unit_index",
+      "type": "Int"
+    },
+    {
+      "argument": "state.maximum_growth_unit_count",
+      "field": "maximum_growth_unit_count",
+      "type": "Int"
+    },
+    {
+      "argument": "state.maximum_reference_age",
+      "field": "maximum_reference_age",
+      "type": "Float64"
+    },
+    {
+      "argument": "state.ended",
+      "field": "ended",
+      "type": "Bool"
+    },
+    {
+      "argument": "state.initial_dormancy",
+      "field": "initial_dormancy",
+      "type": "Union{Nothing,InitialDormancy}"
+    },
+    {
+      "argument": "state.dormancy_growth_unit_delay_remaining",
+      "field": "dormancy_growth_unit_delay_remaining",
+      "type": "Int"
+    },
+    {
+      "argument": "state.dormancy_test_delay_remaining",
+      "field": "dormancy_test_delay_remaining",
+      "type": "Int"
+    },
+    {
+      "argument": "state.dormancy_test_index_within_growth_unit",
+      "field": "dormancy_test_index_within_growth_unit",
+      "type": "Int"
+    },
+    {
+      "argument": "state.dormancy_incremental_test_delay",
+      "field": "dormancy_incremental_test_delay",
+      "type": "Bool"
+    },
+    {
+      "argument": "state.dormancy_complete",
+      "field": "dormancy_complete",
+      "type": "Bool"
+    },
+    {
+      "argument": "state.pruning_reference_age",
+      "field": "pruning_reference_age",
+      "type": "Union{Nothing,Float64}"
+    },
+    {
+      "argument": "state.growth_unit_test_count",
+      "field": "growth_unit_test_count",
+      "type": "Int"
+    },
+    {
+      "argument": "state.time_per_test",
+      "field": "time_per_test",
+      "type": "T"
+    },
+    {
+      "argument": "state.planned_cycle_count",
+      "field": "planned_cycle_count",
+      "type": "Int"
+    },
+    {
+      "argument": "state.cycle_index",
+      "field": "cycle_index",
+      "type": "Int"
+    },
+    {
+      "argument": "state.test_index_within_growth_unit",
+      "field": "test_index_within_growth_unit",
+      "type": "Int"
+    },
+    {
+      "argument": "state.test_index_within_cycle",
+      "field": "test_index_within_cycle",
+      "type": "Int"
+    },
+    {
+      "argument": "state.test_count_on_axis",
+      "field": "test_count_on_axis",
+      "type": "Int"
+    },
+    {
+      "argument": "state.internode_count_within_growth_unit",
+      "field": "internode_count_within_growth_unit",
+      "type": "Int"
+    },
+    {
+      "argument": "state.internode_count_within_cycle",
+      "field": "internode_count_within_cycle",
+      "type": "Int"
+    },
+    {
+      "argument": "state.internode_count_on_axis",
+      "field": "internode_count_on_axis",
+      "type": "Int"
+    },
+    {
+      "argument": "state.phytomer_count_within_zone",
+      "field": "phytomer_count_within_zone",
+      "type": "Int"
+    },
+    {
+      "argument": "state.immediate_branching_order",
+      "field": "immediate_branching_order",
+      "type": "Int"
+    },
+    {
+      "argument": "copy(state.legacy_branching_states)",
+      "field": "legacy_branching_states",
+      "type": "Vector{LegacyBranchingSiteState}"
+    },
+    {
+      "argument": "copy(state.immediate_markov_states)",
+      "field": "immediate_markov_states",
+      "type": "Vector{Union{Nothing,Bool}}"
+    },
+    {
+      "argument": "initial_probabilities",
+      "field": "immediate_markov_initial_probabilities",
+      "type": "Vector{Union{Nothing,Float64}}"
+    },
+    {
+      "argument": "previous_positions",
+      "field": "immediate_markov_previous_positions",
+      "type": "Vector{Union{Nothing,Float64}}"
+    },
+    {
+      "argument": "copy(state.immediate_markov_previous_zone_indices)",
+      "field": "immediate_markov_previous_zone_indices",
+      "type": "Vector{Union{Nothing,Int}}"
+    },
+    {
+      "argument": "copy(state.immediate_semimarkov_states)",
+      "field": "immediate_semimarkov_states",
+      "type": "Vector{ImmediateSemiMarkovState}"
+    },
+    {
+      "argument": "copy(state.delayed_markov_states)",
+      "field": "delayed_markov_states",
+      "type": "Vector{Union{Nothing,DelayedBranchState}}"
+    },
+    {
+      "argument": "state.neoformed_zone_started",
+      "field": "neoformed_zone_started",
+      "type": "Bool"
+    },
+    {
+      "argument": "state.neoformed_test_count",
+      "field": "neoformed_test_count",
+      "type": "Int"
+    },
+    {
+      "argument": "state.growth_unit_node_id",
+      "field": "growth_unit_node_id",
+      "type": "UInt64"
+    },
+    {
+      "argument": "state.cycle_node_id",
+      "field": "cycle_node_id",
+      "type": "UInt64"
+    },
+    {
+      "argument": "state.zone_node_id",
+      "field": "zone_node_id",
+      "type": "UInt64"
+    },
+    {
+      "argument": "state.cycle",
+      "field": "cycle",
+      "type": "Union{Nothing,CycleInitialization}"
+    },
+    {
+      "argument": "state.organ_symbol",
+      "field": "organ_symbol",
+      "type": "Symbol"
+    }
+  ],
+  "helper_sha256": "6a03688d9c8bed22382b770aca14d1174dec698401abddafc7f72642b5ef94f1",
+  "limits": [
+    "No Julia process or tests executed by this auditor.",
+    "Candidate remains external; parent must apply only after before-profile source freeze is released.",
+    "No performance gain claimed before comparable complete before/after processes.",
+    "The helper is private and current-field-specific; future mutable nested fields require review. Constructor arity and tests should fail rather than silently omit a new field.",
+    "Arbitrary failures after MTG/PSE materialization are not claimed globally transactional. The failure regression intentionally injects before materialization."
+  ],
+  "mutable_vector_fields": [
+    "legacy_branching_states",
+    "immediate_markov_states",
+    "immediate_markov_initial_probabilities",
+    "immediate_markov_previous_positions",
+    "immediate_markov_previous_zone_indices",
+    "immediate_semimarkov_states",
+    "delayed_markov_states"
+  ],
+  "nested_immutable_record_fields": {
+    "CycleInitialization": [
+      [
+        "has_neoformed_zone",
+        "Bool"
+      ],
+      [
+        "preformed_test_count",
+        "Int"
+      ],
+      [
+        "preformed_internode_count",
+        "Int"
+      ],
+      [
+        "neoformed_test_lag",
+        "Int"
+      ],
+      [
+        "neoformed_maximum_test_count",
+        "Float64"
+      ],
+      [
+        "neoformed_test_probability",
+        "Float64"
+      ],
+      [
+        "neoformed_elongation_probability",
+        "Float64"
+      ]
+    ],
+    "ImmediateSemiMarkovState": [
+      [
+        "branched",
+        "Union{Nothing,Bool}"
+      ],
+      [
+        "remaining_positions",
+        "Int"
+      ]
+    ],
+    "InitialDormancy": [
+      [
+        "growth_unit_delay",
+        "Int"
+      ],
+      [
+        "test_delay",
+        "Int"
+      ],
+      [
+        "dead",
+        "Bool"
+      ],
+      [
+        "ages_during_growth_unit_delay",
+        "Bool"
+      ]
+    ],
+    "VigorState": [
+      [
+        "reference_age",
+        "Float64"
+      ],
+      [
+        "next_reference_age",
+        "Float64"
+      ],
+      [
+        "remaining_growth_units",
+        "Int"
+      ]
+    ]
+  },
+  "only_possible_same_typed_vector_alias": {
+    "Vector{Union{Nothing,Float64}}": [
+      "immediate_markov_initial_probabilities",
+      "immediate_markov_previous_positions"
+    ]
+  },
+  "schema_version": 1,
+  "script_sha256": "0db2efd9f9d4a9f43e4ee0064d7e48ea164c42aebba6cdde36b0a4fc61ec434d",
+  "semantic_conclusion": "No concrete semantic blocker found. For isbits scheduling type, every field is mapped in order, seven mutable vectors obtain fresh storage and the sole same-typed history-vector alias is preserved. Other stored records contain immutable scalar values. Non-isbits scheduling types retain the original complete deepcopy call. The sole engine replacement remains before unchanged candidate RNG copy/planning/materialization.",
+  "status": "passed_read_only_candidate_review_not_runtime_validation",
+  "test_review": "Five bounded testitems cover full fields on initial/populated Float64/Float32/Rational states, mutation isolation, legal alias, BigFloat fallback, real cycle planning equivalence and a real post-draw pre-materialization failure with retained state/RNG/queue/topology checks. These are read-only source-reviewed, not executed by this auditor."
+}

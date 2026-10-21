@@ -1,0 +1,893 @@
+{
+  "baseline_commit": "b0615ffa676c7da6a20d8dd735ad7afe25d6fd3e",
+  "candidate_source_sha256": "6c0f9ebf300fa884b69572463d23e19a19a3a2209d7dc957d6d33b1ec0f46fe7",
+  "copied_bytes": 4121331,
+  "copied_file_count": 95,
+  "drivers_commit": "195fd70bf5eacaa1d93879c4d57203a933fe9bfe",
+  "existing_generated_files": [
+    {
+      "bytes": 961939,
+      "path": "rauh-report.toml",
+      "producer_run": "replay-rauh",
+      "sha256": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877"
+    },
+    {
+      "bytes": 494591,
+      "path": "merisier-report.toml",
+      "producer_run": "replay-merisier",
+      "sha256": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 20826,
+      "category": "independent_read_only_audit",
+      "path": "audits/copy-candidate-static-independent.json",
+      "sha256": "2d8aee2ac5c369baada2e45cff9a55170737f89806671d60b83114a871c307c2",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/copy-candidate-static-independent.json"
+    },
+    {
+      "bytes": 289542,
+      "category": "independent_final_validation_and_preservation",
+      "path": "audits/final-validation-independent.json",
+      "sha256": "110363bcaff1fe5600e981f7a23e78ab6d183a719165c8b40eb5862904c26fa5",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/final-validation-independent.json"
+    },
+    {
+      "bytes": 22085,
+      "category": "independent_native_functional_validation",
+      "path": "audits/native-merisier-independent.json",
+      "sha256": "b06140da0f3b85ae8081e25c2079ddd6b5eb7c4d26346b75234ec0a692eb46df",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/native-merisier-independent.json"
+    },
+    {
+      "bytes": 16384,
+      "category": "independent_native_functional_validation",
+      "path": "audits/native-rauh-independent.json",
+      "sha256": "37497f61c26be10349a4ce8eb805e6425b67c685fbe7c03681b52b9447070ce0",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/native-rauh-independent.json"
+    },
+    {
+      "bytes": 32667,
+      "category": "independent_native_functional_validation",
+      "path": "audits/native-replay-independent.json",
+      "sha256": "4a61d0ba4d5e24cc3da1587c98ab881b29ed8da97605527b7574c3476a01317e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/native-replay-independent.json"
+    },
+    {
+      "bytes": 63983,
+      "category": "independent_read_only_audit",
+      "path": "audits/production-comparison-independent.json",
+      "sha256": "7a71e92b53a6058d0e7792daccaa4651f9f048bfb5faad324d25e7c6ab0d80e7",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/production-comparison-independent.json"
+    },
+    {
+      "bytes": 26967,
+      "category": "independent_read_only_audit",
+      "path": "audits/production-timing-summary-independent.json",
+      "sha256": "0caf70a0ab9122dff9490b691337cdd31c9ad08283387ff6e38e58cd51a72ddf",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/production-timing-summary-independent.json"
+    },
+    {
+      "bytes": 23,
+      "category": "baseline_environment_and_provenance",
+      "path": "environment/environment-args.json",
+      "sha256": "f7d7bd7b6b849c2e106a43295e0fabdb8056647283b518cbf2a126e16220003f",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/environment-args.json"
+    },
+    {
+      "bytes": 491,
+      "category": "baseline_environment_and_provenance",
+      "path": "environment/environment-result.json",
+      "sha256": "8ead3fea568c888e686f9441e3cd428e6bccb64af813d4f88df9b143b14572be",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/environment-result.json"
+    },
+    {
+      "bytes": 322,
+      "category": "baseline_environment_and_provenance",
+      "path": "environment/provenance-args.json",
+      "sha256": "f4d0a222ff12c2c56fa8991482fbf057cdc023ea4a72b61a2f8cf65d5e46ff94",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/provenance-args.json"
+    },
+    {
+      "bytes": 509,
+      "category": "baseline_environment_and_provenance",
+      "path": "environment/provenance-result.json",
+      "sha256": "bd2e646507f3752cfbdd34108eb445433890f42824ebb2dd2bcd095f0ab51481",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/provenance-result.json"
+    },
+    {
+      "bytes": 521,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/close-args.json",
+      "sha256": "aef56aa45cb541d1b5d1a24f912dc923546fabd8e46d315c8c2c1e7a97e0d312",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/close-result.json",
+      "sha256": "e446c06c1cbb4b160902d4f0d7caf4cfb933e0482a36bef7e6e83fd20d4c2eba",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/close-result.json"
+    },
+    {
+      "bytes": 1046,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/driver-metadata.toml",
+      "sha256": "646a19531d30e860d1ca31895177b390f0f9ce967458de725d4cd3773c961ae9",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/driver-metadata.toml"
+    },
+    {
+      "bytes": 1614,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/launch-args.json",
+      "sha256": "d38431a54569c0ff2895e3e813134d8a61f720aff45bf73dca84ba236621edf7",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/launch-result.json",
+      "sha256": "b18f71de7304b7e1b0bb0ec04bf62dea27c294a9722d4fc1a8ef3125de8040ba",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/launch-result.json"
+    },
+    {
+      "bytes": 315,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/process.log",
+      "sha256": "67cdb559338e9f7f09a5a2feb8ea7634e92b94a57d3e612b24d34dff5b433e1e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/process.log"
+    },
+    {
+      "bytes": 13962,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/source-before.json",
+      "sha256": "d42d10b4174445e93cd16cd80b330008ccdefe0d1d57ebdf63671d1c1007bb2a",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/source-unchanged.json",
+      "sha256": "4b6c8bb35bb20a824e195e98f5f81195045f88fe5d4f3fa79ff29d595e9fcc83",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 25734,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/stage2-bud-states.txt",
+      "sha256": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage2-bud-states.txt"
+    },
+    {
+      "bytes": 3578,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/stage2-copy.toml",
+      "sha256": "165b263589074d926729d7508dab2a0b3be2f4b16078229b536e3d0355108ed9",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage2-copy.toml"
+    },
+    {
+      "bytes": 22444,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/stage2.toml",
+      "sha256": "bbb4846c8749cada99a9da72d140b3c7f3a5b55072dbff5af9750282b69a657a",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage2.toml"
+    },
+    {
+      "bytes": 132581,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/stage3-bud-states.txt",
+      "sha256": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage3-bud-states.txt"
+    },
+    {
+      "bytes": 3606,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/stage3-copy.toml",
+      "sha256": "4c2298a91b44a4fbfac1ae494e8adf885bea34b644e277c4b4aeb227e9b3c52e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage3-copy.toml"
+    },
+    {
+      "bytes": 22488,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-merisier/stage3.toml",
+      "sha256": "1645fcc22f7e77ce4090d4d0301f6f3d4d8a67ac1e42ed1c7805525ff05ff51d",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage3.toml"
+    },
+    {
+      "bytes": 485,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/close-args.json",
+      "sha256": "3c08e162b05cbd47a961fcef8b37454f1710b7d151afafaaffd441d5d0660d46",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/close-result.json",
+      "sha256": "ad7ecefd4826f2a5f8951c1e0ca357855501a2d1610b4570c58fbf5e2da209f0",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/close-result.json"
+    },
+    {
+      "bytes": 1048,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/driver-metadata.toml",
+      "sha256": "595b69ca47c1d0b366cdca57c599f6bd19187edbcc14d4d18edcb22bfeb05deb",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/driver-metadata.toml"
+    },
+    {
+      "bytes": 1538,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/launch-args.json",
+      "sha256": "ed42c5c89ffd13c0c13c2d3ff69f69d89b932b9eb0a7906023c8dca3b1b68358",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/launch-result.json",
+      "sha256": "00e54d57a8c86583c508f3971fa240d242c8e26a555a85731fbe7e1f148ad79e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/launch-result.json"
+    },
+    {
+      "bytes": 300,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/process.log",
+      "sha256": "6f66e3df31428e31e1947a715c6ec1d9e7ce658e7d313a38ea1cc4a9b3b159a5",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/process.log"
+    },
+    {
+      "bytes": 13962,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/source-before.json",
+      "sha256": "d42d10b4174445e93cd16cd80b330008ccdefe0d1d57ebdf63671d1c1007bb2a",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/source-unchanged.json",
+      "sha256": "4b6c8bb35bb20a824e195e98f5f81195045f88fe5d4f3fa79ff29d595e9fcc83",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/source-unchanged.json"
+    },
+    {
+      "bytes": 290555,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/stage2-bud-states.txt",
+      "sha256": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage2-bud-states.txt"
+    },
+    {
+      "bytes": 3635,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/stage2-copy.toml",
+      "sha256": "390df887294123451a1b9c36a403e60b9debef8a800fc6d1fe4b4f4bb3969d86",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage2-copy.toml"
+    },
+    {
+      "bytes": 22539,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/stage2.toml",
+      "sha256": "df23d94328494b9e66e6b35606b512197663dfa1b1481b9e78c4d08ecf6de2d1",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage2.toml"
+    },
+    {
+      "bytes": 1090709,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/stage3-bud-states.txt",
+      "sha256": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage3-bud-states.txt"
+    },
+    {
+      "bytes": 3642,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/stage3-copy.toml",
+      "sha256": "86966e6e6523ad14f6988dd9def7a3e5c6977b1d9f70a1031073ea2144ac91de",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage3-copy.toml"
+    },
+    {
+      "bytes": 22655,
+      "category": "accepted_performance_measurement",
+      "path": "runs/after-rauh/stage3.toml",
+      "sha256": "b4995d7c7ec844e3f6fd7ce8ef6aafaf7231455cc0111d7bd4f0e1ef158b25a4",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage3.toml"
+    },
+    {
+      "bytes": 530,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/close-args.json",
+      "sha256": "774297ee65a04ed53f94d122c57e490d7d5aaf3907fcb87162de08f96f9b2b41",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/close-result.json",
+      "sha256": "90fceb968ae898bec6af718262f1800eba929d2a3bbb6a5dbc9cf31afce1a900",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/close-result.json"
+    },
+    {
+      "bytes": 1039,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/driver-metadata.toml",
+      "sha256": "c61ed59f35fbe2ecc79a4d3488b1547a303b4c34dc3eee52da82d754aa305a00",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/driver-metadata.toml"
+    },
+    {
+      "bytes": 1632,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/launch-args.json",
+      "sha256": "df26db407691ea6acd02368aa039bdcc3466d6b27606d19a4a1a4698d066d963",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/launch-result.json",
+      "sha256": "ac1a18ea061a1b2939924245ae8f641ed63ba91bd9e33c37bdddc0af6878926e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/launch-result.json"
+    },
+    {
+      "bytes": 315,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/process.log",
+      "sha256": "bba31972965f4e34082bd1e8e9e6348fd6bfa2df44bfda90fd82c25c0f5be4c8",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/process.log"
+    },
+    {
+      "bytes": 13859,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/source-before.json",
+      "sha256": "b2c57056c18893456b651dffcc367dd219ba1d0d8cf7e09dcdff422911a2dafd",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/source-unchanged.json",
+      "sha256": "185d0f7c331e34e07dcf6f25d91315ba7dba052314e8f6851feb0215e9b591c1",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 25734,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/stage2-bud-states.txt",
+      "sha256": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage2-bud-states.txt"
+    },
+    {
+      "bytes": 3598,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/stage2-copy.toml",
+      "sha256": "e43db8d614fd7008b364805a4e20a077e0bfeb9af344036410be1c136f3a3c58",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage2-copy.toml"
+    },
+    {
+      "bytes": 22442,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/stage2.toml",
+      "sha256": "76492b1cd9a3f15ea3120ba462da19eab26b71eefd51a7ecaedd79279ea5e467",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage2.toml"
+    },
+    {
+      "bytes": 132581,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/stage3-bud-states.txt",
+      "sha256": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage3-bud-states.txt"
+    },
+    {
+      "bytes": 3612,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/stage3-copy.toml",
+      "sha256": "9979d3e135c93566487e7546d0683b200bc3c64fe8c8403129737db1188c6a06",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage3-copy.toml"
+    },
+    {
+      "bytes": 22476,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-merisier/stage3.toml",
+      "sha256": "321746fc8326fdaf874219d0af420bc710f81cdf9a55671096a9b0501754c1b9",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage3.toml"
+    },
+    {
+      "bytes": 494,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/close-args.json",
+      "sha256": "2ba69a324e58f3e0a64a4fc3c7820178303417e0864e2c5b956c800793b7da84",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/close-result.json",
+      "sha256": "5dcaa19fe7ab96f2fc9698234c0dd51da757207bdb354805ef49714471227ac6",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/close-result.json"
+    },
+    {
+      "bytes": 1047,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/driver-metadata.toml",
+      "sha256": "6d2a0246c10d4f2aa8dc452d27d4dd692b6eb5072aab1c43d1c4d2f258a3e052",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/driver-metadata.toml"
+    },
+    {
+      "bytes": 1556,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/launch-args.json",
+      "sha256": "1432c189a44f93d8960b879dcd26671b61a890a6bda8172eaa0aed7ce403f818",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/launch-result.json",
+      "sha256": "ab2e20931aaad1857d147916855181f016567f8432c2cb9a67e21846476ae0a6",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/launch-result.json"
+    },
+    {
+      "bytes": 300,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/process.log",
+      "sha256": "a0e3bcec22b02740fa017603d926109f21d12c0742da3fde1ad033a75b4b1efc",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/process.log"
+    },
+    {
+      "bytes": 13859,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/source-before.json",
+      "sha256": "b2c57056c18893456b651dffcc367dd219ba1d0d8cf7e09dcdff422911a2dafd",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/source-unchanged.json",
+      "sha256": "185d0f7c331e34e07dcf6f25d91315ba7dba052314e8f6851feb0215e9b591c1",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/source-unchanged.json"
+    },
+    {
+      "bytes": 290555,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/stage2-bud-states.txt",
+      "sha256": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage2-bud-states.txt"
+    },
+    {
+      "bytes": 3639,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/stage2-copy.toml",
+      "sha256": "cccdfb3ca63165a7959b984e0b5d1a722a12b89307bc66d7db005ac0f05fa192",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage2-copy.toml"
+    },
+    {
+      "bytes": 22539,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/stage2.toml",
+      "sha256": "42f0308220deba810b25aea3d03a7adcd379466e7112f6ccea8151a365704f20",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage2.toml"
+    },
+    {
+      "bytes": 1090709,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/stage3-bud-states.txt",
+      "sha256": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage3-bud-states.txt"
+    },
+    {
+      "bytes": 3655,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/stage3-copy.toml",
+      "sha256": "d4367e6d70be8f86e87e22dec90c35b704e60f4ba0d80f259ea7c791ad6ea1b0",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage3-copy.toml"
+    },
+    {
+      "bytes": 22660,
+      "category": "accepted_performance_measurement",
+      "path": "runs/before-rauh/stage3.toml",
+      "sha256": "efc7bb01bf38d691291de56aea5f5cb6de3a69d3139924eed8aad9cf86dac37e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage3.toml"
+    },
+    {
+      "bytes": 458,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/close-args.json",
+      "sha256": "5ec69176c0ba687be6b52cc02a43376ec28ff73fdd5467d48258580f02c0dedc",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/close-result.json",
+      "sha256": "3906eeb5e75ed1c3217d66dd05b9ebf6b68f627ab56182ff2aaaf1482088de79",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/close-result.json"
+    },
+    {
+      "bytes": 1344,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/launch-args.json",
+      "sha256": "1b9989791cf7fad99b5036c672751df4a3846a776433b5b6781165de73f554ea",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/launch-result.json",
+      "sha256": "517d93ab3daaa6f039d48bb29ce5989d260981b46e9fa8c997f118cd9ce908f3",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/launch-result.json"
+    },
+    {
+      "bytes": 35740,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/process.log",
+      "sha256": "bd616c731e0950db42d7310298c5c4ca8c073c6586b6da38108dd7e2074c9683",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/process.log"
+    },
+    {
+      "bytes": 13983,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/source-before.json",
+      "sha256": "3edd5cdbf6ff2660a9a7499152cc93aa4a7dc7b696d888ec192c52766508ae40",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_focused_validation",
+      "path": "runs/focused/source-unchanged.json",
+      "sha256": "58b9afff078f4517cb046f3e056cea080b41e2efd63c3e80d89739d27353f5e7",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/focused/source-unchanged.json"
+    },
+    {
+      "bytes": 503,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/close-args.json",
+      "sha256": "2d5aac0d7d1ea1410e7584923eb446bbf8616a05a9ce68c8785cbbb5ecf5a6ef",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/close-result.json",
+      "sha256": "ef1e9956cf5d04d9de5ca0f438bf91427aa0df37901d4a27fcf9ff46c9edb33c",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/close-result.json"
+    },
+    {
+      "bytes": 1428,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/launch-args.json",
+      "sha256": "fbdaa38e87bcec0cc8c9dba089f60a902abc2d442836c84ebfabf0bb3719e268",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/launch-result.json",
+      "sha256": "058d1744d779a6cad7bd37e8e69d792a12126314b1ace9b44e9e7731d27b9879",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/launch-result.json"
+    },
+    {
+      "bytes": 183893,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/process.log",
+      "sha256": "8fc1c131f0b7db4357bc524c42657e918913dd56ccf4f4ea4341fe865147c6a5",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/process.log"
+    },
+    {
+      "bytes": 13981,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/source-before.json",
+      "sha256": "b7ccd51ca8cf35b1542d2047b69a7833d4605ed41177c10a02f844706e928418",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_complete_package_validation",
+      "path": "runs/global-final/source-unchanged.json",
+      "sha256": "df9c80ea93bc676cfb0f39c455dae9e5c2283ace33e7d83c9be42208b8056674",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/global-final/source-unchanged.json"
+    },
+    {
+      "bytes": 530,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/close-args.json",
+      "sha256": "0ea88042db83c198e6b1f173d1bcc28d4e6c7b299fcfd0980fdb92fadc841ffe",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/close-result.json",
+      "sha256": "1d5ca9f689ed6023a22016510fec814ec1d7de05b0bde669e9447bfd41e085b6",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/close-result.json"
+    },
+    {
+      "bytes": 1478,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/launch-args.json",
+      "sha256": "5c60e64833abc87471387b2e726415283128956c73f3dd3378948e97920b60d4",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/launch-result.json",
+      "sha256": "4106bc320db1062b2a0d5bd9a55c3800fe87379a4b1c0081bc2f14a410118133",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/launch-result.json"
+    },
+    {
+      "bytes": 361,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/process.log",
+      "sha256": "3e98c0e9fdfe57b16f444debb652a458ea9beed184c0b15888cd18736c57234e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/process.log"
+    },
+    {
+      "bytes": 13979,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/source-before.json",
+      "sha256": "1fdd5633167a131d846d15c13bb045f22000b482c6dee7ec6c3ab68bba0a611b",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-merisier/source-unchanged.json",
+      "sha256": "00d26f306e350f99866ad86cd81654f92fb10f9a01f780e1839c0d2165f768d8",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 494,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/close-args.json",
+      "sha256": "c324495168fd51a1aa6ac990fc8585944ed019f6b9d61750e612a5b9b65d97ba",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/close-result.json",
+      "sha256": "74fe109a64b47161afd960ce5d6dc50f46125bb0d28331dade1e718c304c0e24",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/close-result.json"
+    },
+    {
+      "bytes": 1406,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/launch-args.json",
+      "sha256": "45764030b7b3fe8f4610a46c17e4a72dd108962a28e9aae9cb26f0327b7b0f22",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/launch-result.json",
+      "sha256": "093691997890b80b9cff91aa9a4ddaf6db4956dd53976b2ececafb38b79424f8",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/launch-result.json"
+    },
+    {
+      "bytes": 371,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/process.log",
+      "sha256": "9a0f33bb03a2c33f941ff0e2be2f949295ff4600fd8b49f1d6e9260362b5619c",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/process.log"
+    },
+    {
+      "bytes": 13971,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/source-before.json",
+      "sha256": "af58c24a102546a4bd1e5478b651b04acbf46c97d57e882e107fdc8d65ad2b90",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "category": "accepted_native_functional_validation",
+      "path": "runs/replay-rauh/source-unchanged.json",
+      "sha256": "03b7590d768aaf15dd2cf2e620f0e93824acef47b8f17c4efe72aaf22b6dfa6e",
+      "source_path": "archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/source-unchanged.json"
+    }
+  ],
+  "focused": {
+    "assertions_passed": 3993,
+    "elapsed_seconds": 100.402260625,
+    "new_copy_assertions": 387,
+    "process_exitcode": 0,
+    "runner_seconds": 88.589776625,
+    "termsignal": 0,
+    "timed_out": false
+  },
+  "full_perf2_completion_claim": false,
+  "global_validation": {
+    "assertions_broken": 0,
+    "assertions_errored": 0,
+    "assertions_failed": 0,
+    "assertions_passed": 20368,
+    "close_receipt": "runs/global-final/close-result.json",
+    "hard_budget_seconds": 900,
+    "log": "runs/global-final/process.log",
+    "process_exitcode": 0,
+    "runner_seconds": 744.753906834,
+    "scope": "unfiltered default TestItemRunner package-root discovery; separate functional gate, not performance measurement",
+    "snapshot_file_count": 128,
+    "source_inputs_status": "unchanged",
+    "source_unchanged_receipt": "runs/global-final/source-unchanged.json",
+    "status": "completed_passed",
+    "termsignal": 0,
+    "testitem_files": 69,
+    "testsets_started": 477,
+    "timed_out": false,
+    "total_elapsed_seconds": 748.748321125
+  },
+  "global_validation_status": "completed_passed",
+  "independent_audits": {
+    "final_validation": {
+      "baseline_original_files_checked": 1383,
+      "checks_passed": 2146,
+      "only_modified_original_paths": [
+        "src/models/architecture_development.jl",
+        "ROADMAP.md"
+      ],
+      "original_fixture_files_unchanged": 404,
+      "path": "audits/final-validation-independent.json"
+    },
+    "native_replays": {
+      "checks_passed": 279,
+      "differences": 0,
+      "event_actual_fields_scope": "online guards; not retained for independent Python event-field reinspection",
+      "path": "audits/native-replay-independent.json",
+      "retained_field_comparisons": {
+        "merisier": 20590,
+        "rauh": 41877
+      }
+    },
+    "production_comparison": {
+      "checks_passed": 338,
+      "complete_bud_projection_pairs": 4,
+      "extra_diagnostic_plants": 8,
+      "path": "audits/production-comparison-independent.json",
+      "timed_fresh_plants": 64
+    }
+  },
+  "independent_comparison_checks_passed": 338,
+  "kind": "selected_closed_performance_artifacts",
+  "limits": [
+    "Three warm samples per profile/stage/revision and one fresh process per profile/revision.",
+    "Complete bud field projection is from one additional fresh diagnostic plant per profile/stage/revision, not each timed sample.",
+    "Canonical IDs preserve normalized relationships; historical deleted-node identities require direct copy-field tests.",
+    "Micro-copy batches use read-only retained source buds and are not a whole-growth speedup estimate.",
+    "Global and native functional gates are completed and retained separately; broader PERF-2 remains open."
+  ],
+  "manifest_scope": "Selected copied raw run/audit artifacts plus referenced generated reports and repository owners. README and this manifest are not self-inventoried. Global and native functional gates are completed; broader PERF-2 remains open.",
+  "measurement_processes": {
+    "after-merisier": {
+      "elapsed_after_include_seconds": 148.114145583,
+      "harness_include_seconds": 0.242764667,
+      "package_load_seconds": 2.989676625,
+      "process_exitcode": 0,
+      "source_inputs_status": "unchanged",
+      "status": "complete",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "after-rauh": {
+      "elapsed_after_include_seconds": 269.734276584,
+      "harness_include_seconds": 0.234222042,
+      "package_load_seconds": 7.815483958,
+      "process_exitcode": 0,
+      "source_inputs_status": "unchanged",
+      "status": "complete",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "before-merisier": {
+      "elapsed_after_include_seconds": 154.570345084,
+      "harness_include_seconds": 0.2426165,
+      "package_load_seconds": 2.990913,
+      "process_exitcode": 0,
+      "source_inputs_status": "unchanged",
+      "status": "complete",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "before-rauh": {
+      "elapsed_after_include_seconds": 286.482949417,
+      "harness_include_seconds": 0.240192125,
+      "package_load_seconds": 8.883472458,
+      "process_exitcode": 0,
+      "source_inputs_status": "unchanged",
+      "status": "complete",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  },
+  "native_replay_validation_status": "completed_passed",
+  "native_replays": {
+    "merisier": {
+      "matched_events": 123,
+      "physical_object_count": 401,
+      "process_exitcode": 0,
+      "report": "merisier-report.toml",
+      "report_bytes": 494591,
+      "report_sha256": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855",
+      "scope": "functional gate only; prescribed retained shared-uniform stage-two contract; event actual fields checked online",
+      "source_inputs_status": "unchanged",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "timed_out": false,
+      "uniform_count": 229,
+      "zero_draw_count": 108
+    },
+    "rauh": {
+      "matched_events": 219,
+      "physical_object_count": 773,
+      "process_exitcode": 0,
+      "report": "rauh-report.toml",
+      "report_bytes": 961939,
+      "report_sha256": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877",
+      "scope": "functional gate only; prescribed retained shared-uniform stage-two contract; event actual fields checked online",
+      "source_inputs_status": "unchanged",
+      "status": "completed_passed",
+      "termsignal": 0,
+      "timed_out": false,
+      "uniform_count": 414,
+      "zero_draw_count": 308
+    }
+  },
+  "not_copied": [
+    "external_candidate_source_and_patch_drafts",
+    "temporary_or_superseded_files",
+    "all_tracked_source_inventory"
+  ],
+  "original_files_preserved": true,
+  "production_commit": "1ea64c12eda8cf0326a222513dda5a4bcf3e5118",
+  "repository_owners": [
+    {
+      "bytes": 14002,
+      "copied": false,
+      "path": "benchmark/perf1_baseline.jl",
+      "sha256": "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4"
+    },
+    {
+      "bytes": 11100,
+      "copied": false,
+      "path": "benchmark/perf2_compilation.jl",
+      "sha256": "fd0df29372da8eb855858cd2976f3b85b33f7298c8b0f9530d301454ba426057"
+    },
+    {
+      "bytes": 1791,
+      "copied": false,
+      "path": "dev/evidence/perf2-bud-copy-2026-10-21/protocol.json",
+      "sha256": "03bf2b74275491537b4da1ae20326de347d1bb10a34e45e8889ae0204230038d"
+    },
+    {
+      "bytes": 6221,
+      "copied": false,
+      "path": "dev/evidence/perf2-bud-copy-2026-10-21/run-measurements.jl",
+      "sha256": "fd5864896324ce8ce901c4cb12c20a7cebd01a2433f7b44ab08dfbd854fc9189"
+    },
+    {
+      "bytes": 3455,
+      "copied": false,
+      "path": "dev/evidence/perf2-bud-copy-2026-10-21/run-focused-tests.jl",
+      "sha256": "4a9a4b39c11dd48d6a9cf016d9bb0850c53cd6a7fe5365016cfede68181ad9db"
+    },
+    {
+      "bytes": 2542,
+      "copied": false,
+      "path": "dev/evidence/perf2-bud-copy-2026-10-21/run-global-tests.jl",
+      "sha256": "b8a38b5b68f0c499bf12605dac87370897d82e19468b15ec4dd2cc863f5524ed"
+    },
+    {
+      "bytes": 1345,
+      "copied": false,
+      "path": "dev/evidence/perf2-bud-copy-2026-10-21/replay-rauh.jl",
+      "sha256": "619624b5f489cca59e79a841b7cf05be56852b9583268b4cf99c598dd2623d85"
+    },
+    {
+      "bytes": 1167,
+      "copied": false,
+      "path": "dev/evidence/perf2-bud-copy-2026-10-21/replay-merisier.jl",
+      "sha256": "8d0963b162123cb8a106ed672934b5b721d40e099cb1c247ab1b68bda8a3cb11"
+    }
+  ],
+  "schema_version": 1,
+  "source_root": "archive/validation/perf2-bud-copy-2026-10-21"
+}

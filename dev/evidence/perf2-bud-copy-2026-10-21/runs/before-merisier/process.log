@@ -1,0 +1,5 @@
+BUD_COPY_STAGE_BEGIN profile=merisier stage=2
+BUD_COPY_STAGE_COMPLETE profile=merisier stage=2 retained_buds=14 elapsed_seconds=135.460230792
+BUD_COPY_STAGE_BEGIN profile=merisier stage=3
+BUD_COPY_STAGE_COMPLETE profile=merisier stage=3 retained_buds=72 elapsed_seconds=154.570079084
+BUD_COPY_MEASUREMENTS_COMPLETE

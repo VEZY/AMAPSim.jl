@@ -28,5 +28,19 @@
     "native_replay_hard_seconds_per_profile": 180,
     "global_test_hard_seconds": 900
   },
-  "status": "baseline_measurements_in_progress"
+  "status": "validated",
+  "production_commit": "1ea64c1",
+  "focused_assertions_passed": 3993,
+  "new_copy_assertions_passed": 387,
+  "measurement_pairs_completed": 2,
+  "timed_fresh_plants_compared": 64,
+  "extra_fresh_bud_diagnostics_compared": 8,
+  "global_assertions_passed": 20368,
+  "global_elapsed_seconds": 748.748321125,
+  "global_runner_seconds": 744.753906834,
+  "global_timeout": false,
+  "native_profiles_matched": [
+    "rauh_stage2",
+    "merisier_stage2"
+  ]
 }

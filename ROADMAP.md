@@ -625,7 +625,7 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Les profils montrent aussi le chemin d'enregistrement des organes PSE ; une
   éventuelle mise à jour groupée devra préserver son cycle de vie. Les copies
   de buffers CPU et l'extraction publique sont secondaires dans ces six cas.
-  Les copies ciblées et la géométrie incrémentale restent des propositions à
+  Les autres copies ciblées et la géométrie incrémentale restent à
   mesurer ; leur acceptation exige le même état botanique, RNG, outputs et
   maillages, puis un benchmark du parcours complet. Les critères et coûts sont
   dans le [rapport PERF-1](dev/evidence/perf1-2026-10-21/README.md).
@@ -669,6 +669,27 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   reproduit les valeurs café ; seuls les tests et le périmètre du registre ont
   été réconciliés, sans modifier les modèles, tirages, tolérances ou fixtures.
   Voir le [rapport microplante, preuves et limites](dev/evidence/perf2-microplant-2026-10-21/README.md).
+  **Copies ciblées des bourgeons (2026-10-21) :** la préparation d'un événement
+  apical copie les sept vecteurs mutables de l'état, conserve leur alias éventuel
+  et réutilise les enregistrements immuables. Les horloges non `isbits` gardent
+  le `deepcopy` complet ; la copie du RNG et l'ordre de validation restent
+  inchangés. En compilation normale `-O2`, sur trois répétitions chaudes avec
+  états neufs par cas et une paire de processus par profil/révision, la médiane
+  de la seule croissance `advance_to!` passe de **92,05 à 71,44 ms pour Rauh2**,
+  **460,64 à 385,45 ms pour Rauh3**, **18,06 à 13,63 ms pour Merisier2** et
+  **76,45 à 57,55 ms pour Merisier3**, soit **16,3 à 24,7 % de baisse observée**.
+  Les plages individuelles, temps du premier appel et compteurs de compilation
+  sont conservés séparément. Les octets alloués par cette croissance ne baissent
+  que de 0,28 à 0,35 % ; le gain isolé des copies ne s'applique pas à tout le
+  moteur. Les états/RNG/sorties des 64 plantes chronométrées et les champs
+  complets de bourgeons de huit diagnostics frais concordent avant/après,
+  modulo le renommage canonique des identifiants. Les 3 993 assertions ciblées,
+  dont 387 nouvelles, et les rejeux C++/Julia bornés Rauh/Merisier au stade 2
+  passent via Kaimon. La suite Julia globale passe **20 368/20 368 assertions**,
+  sans échec ni erreur, en **748,75 s**, sous le plafond de 900 s, en compilation
+  normale `-O0 --inline=no` avec sources figées. Les fixtures, FPA et précédentes
+  preuves sont préservés. Voir le
+  [rapport copies de bourgeons](dev/evidence/perf2-bud-copy-2026-10-21/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

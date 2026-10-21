@@ -1,0 +1,5 @@
+BUD_COPY_STAGE_BEGIN profile=rauh stage=2
+BUD_COPY_STAGE_COMPLETE profile=rauh stage=2 retained_buds=150 elapsed_seconds=151.37312825
+BUD_COPY_STAGE_BEGIN profile=rauh stage=3
+BUD_COPY_STAGE_COMPLETE profile=rauh stage=3 retained_buds=564 elapsed_seconds=269.733896084
+BUD_COPY_MEASUREMENTS_COMPLETE

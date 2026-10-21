@@ -1,0 +1,949 @@
+{
+  "accepted_comparison_receipt": {
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/production-comparison-independent.json",
+    "sha256": "7a71e92b53a6058d0e7792daccaa4651f9f048bfb5faad324d25e7c6ab0d80e7"
+  },
+  "cases": [
+    {
+      "after": {
+        "bud_text_bytes": 290555,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 1572352,
+              "median": 1572352,
+              "min": 1572352,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 22503,
+              "median": 22503,
+              "min": 22503,
+              "n": 5
+            },
+            "batch_copies": 1500,
+            "batch_ms": {
+              "max": 0.33762499999999995,
+              "median": 0.23516600000000001,
+              "min": 0.23125,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 1048.2346666666667,
+              "median": 1048.2346666666667,
+              "min": 1048.2346666666667,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 225.08333333333334,
+              "median": 156.77733333333333,
+              "min": 154.16666666666666,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 5555232,
+              "median": 5555232,
+              "min": 5555232,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 137213,
+              "median": 137213,
+              "min": 137213,
+              "n": 5
+            },
+            "batch_copies": 1500,
+            "batch_ms": {
+              "max": 112.889292,
+              "median": 112.407834,
+              "min": 110.48120899999999,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3703.488,
+              "median": 3703.488,
+              "min": 3703.488,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 75259.528,
+              "median": 74938.556,
+              "min": 73654.13933333334,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 108.494120593,
+        "first_public_label": "process_first_case",
+        "first_public_ms": 108770.89208300001,
+        "retained_bud_count": 150,
+        "warm_growth_allocated_bytes": {
+          "max": 160149696,
+          "median": 160149696,
+          "min": 160149696,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 74.443375,
+          "median": 71.43783400000001,
+          "min": 71.11191699999999,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 163185784,
+          "median": 163185784,
+          "min": 163185784,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 87.023,
+          "median": 76.61483299999999,
+          "min": 74.639041,
+          "n": 3
+        }
+      },
+      "before": {
+        "bud_text_bytes": 290555,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 5555232,
+              "median": 5555232,
+              "min": 5555232,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 137213,
+              "median": 137213,
+              "min": 137213,
+              "n": 5
+            },
+            "batch_copies": 1500,
+            "batch_ms": {
+              "max": 133.934542,
+              "median": 123.59279099999999,
+              "min": 115.109959,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3703.488,
+              "median": 3703.488,
+              "min": 3703.488,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 89289.69466666666,
+              "median": 82395.194,
+              "min": 76739.97266666667,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 5555232,
+              "median": 5555232,
+              "min": 5555232,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 137213,
+              "median": 137213,
+              "min": 137213,
+              "n": 5
+            },
+            "batch_copies": 1500,
+            "batch_ms": {
+              "max": 131.49045800000002,
+              "median": 121.7715,
+              "min": 119.385375,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3703.488,
+              "median": 3703.488,
+              "min": 3703.488,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 87660.30533333334,
+              "median": 81181.0,
+              "min": 79590.25,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 115.887830258,
+        "first_public_label": "process_first_case",
+        "first_public_ms": 116107.954625,
+        "retained_bud_count": 150,
+        "warm_growth_allocated_bytes": {
+          "max": 160711776,
+          "median": 160711776,
+          "min": 160711776,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 93.743708,
+          "median": 92.054417,
+          "min": 88.860333,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 163747864,
+          "median": 163747864,
+          "min": 163747864,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 123.96745800000001,
+          "median": 99.938208,
+          "min": 94.105291,
+          "n": 3
+        }
+      },
+      "profile": "rauh",
+      "stage": 2
+    },
+    {
+      "after": {
+        "bud_text_bytes": 1090709,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 5914816,
+              "median": 5914816,
+              "min": 5914816,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 84603,
+              "median": 84603,
+              "min": 84603,
+              "n": 5
+            },
+            "batch_copies": 5640,
+            "batch_ms": {
+              "max": 1.129917,
+              "median": 1.034292,
+              "min": 0.868459,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 1048.7262411347517,
+              "median": 1048.7262411347517,
+              "min": 1048.7262411347517,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 200.3398936170213,
+              "median": 183.38510638297873,
+              "min": 153.98209219858157,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 20931136,
+              "median": 20931136,
+              "min": 20931136,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 518703,
+              "median": 518703,
+              "min": 518703,
+              "n": 5
+            },
+            "batch_copies": 5640,
+            "batch_ms": {
+              "max": 425.879875,
+              "median": 419.89583400000004,
+              "min": 415.70491599999997,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3711.1943262411346,
+              "median": 3711.1943262411346,
+              "min": 3711.1943262411346,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 75510.61613475178,
+              "median": 74449.6159574468,
+              "min": 73706.54539007093,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 28.362681791,
+        "first_public_label": "priming_after_prior_case",
+        "first_public_ms": 28806.869,
+        "retained_bud_count": 564,
+        "warm_growth_allocated_bytes": {
+          "max": 683547504,
+          "median": 683547504,
+          "min": 683547504,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 415.851292,
+          "median": 385.4475,
+          "min": 359.724541,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 686583592,
+          "median": 686583592,
+          "min": 686583592,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 374.333167,
+          "median": 361.17175000000003,
+          "min": 360.313917,
+          "n": 3
+        }
+      },
+      "before": {
+        "bud_text_bytes": 1090709,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 20931136,
+              "median": 20931136,
+              "min": 20931136,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 518703,
+              "median": 518703,
+              "min": 518703,
+              "n": 5
+            },
+            "batch_copies": 5640,
+            "batch_ms": {
+              "max": 540.1176250000001,
+              "median": 430.71587500000004,
+              "min": 423.683875,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3711.1943262411346,
+              "median": 3711.1943262411346,
+              "min": 3711.1943262411346,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 95765.53634751773,
+              "median": 76368.06294326241,
+              "min": 75121.25443262412,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 20931136,
+              "median": 20931136,
+              "min": 20931136,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 518703,
+              "median": 518703,
+              "min": 518703,
+              "n": 5
+            },
+            "batch_copies": 5640,
+            "batch_ms": {
+              "max": 791.568166,
+              "median": 433.825833,
+              "min": 424.475958,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3711.1943262411346,
+              "median": 3711.1943262411346,
+              "min": 3711.1943262411346,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 140348.9656028369,
+              "median": 76919.47393617021,
+              "min": 75261.69468085107,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 29.128955041,
+        "first_public_label": "priming_after_prior_case",
+        "first_public_ms": 29650.011833,
+        "retained_bud_count": 564,
+        "warm_growth_allocated_bytes": {
+          "max": 685863696,
+          "median": 685863696,
+          "min": 685863696,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 465.014791,
+          "median": 460.63716700000003,
+          "min": 454.137208,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 688899784,
+          "median": 688899784,
+          "min": 688899784,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 730.357292,
+          "median": 440.099458,
+          "min": 434.78812500000004,
+          "n": 3
+        }
+      },
+      "profile": "rauh",
+      "stage": 3
+    },
+    {
+      "after": {
+        "bud_text_bytes": 25734,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 137840,
+              "median": 137840,
+              "min": 137840,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 2102,
+              "median": 2102,
+              "min": 2102,
+              "n": 5
+            },
+            "batch_copies": 140,
+            "batch_ms": {
+              "max": 0.028959,
+              "median": 0.02425,
+              "min": 0.021124999999999998,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 984.5714285714286,
+              "median": 984.5714285714286,
+              "min": 984.5714285714286,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 206.85,
+              "median": 173.21428571428572,
+              "min": 150.89285714285714,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 437520,
+              "median": 437520,
+              "min": 437520,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 10642,
+              "median": 10642,
+              "min": 10642,
+              "n": 5
+            },
+            "batch_copies": 140,
+            "batch_ms": {
+              "max": 10.045625000000001,
+              "median": 10.003791999999999,
+              "min": 9.786249999999999,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3125.1428571428573,
+              "median": 3125.1428571428573,
+              "min": 3125.1428571428573,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 71754.46428571429,
+              "median": 71455.65714285715,
+              "min": 69901.78571428571,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 106.184099839,
+        "first_public_label": "process_first_case",
+        "first_public_ms": 106234.059375,
+        "retained_bud_count": 14,
+        "warm_growth_allocated_bytes": {
+          "max": 29338008,
+          "median": 29338008,
+          "min": 29338008,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 13.644917,
+          "median": 13.633125,
+          "min": 13.504624999999999,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 34757360,
+          "median": 34740944,
+          "min": 34740944,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 22.439667,
+          "median": 16.778042,
+          "min": 16.682458,
+          "n": 3
+        }
+      },
+      "before": {
+        "bud_text_bytes": 25734,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 437520,
+              "median": 437520,
+              "min": 437520,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 10642,
+              "median": 10642,
+              "min": 10642,
+              "n": 5
+            },
+            "batch_copies": 140,
+            "batch_ms": {
+              "max": 9.9345,
+              "median": 9.875166,
+              "min": 9.627792,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3125.1428571428573,
+              "median": 3125.1428571428573,
+              "min": 3125.1428571428573,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 70960.71428571429,
+              "median": 70536.9,
+              "min": 68769.94285714286,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 437520,
+              "median": 437520,
+              "min": 437520,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 10642,
+              "median": 10642,
+              "min": 10642,
+              "n": 5
+            },
+            "batch_copies": 140,
+            "batch_ms": {
+              "max": 10.010209000000001,
+              "median": 9.842792,
+              "min": 9.743042,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3125.1428571428573,
+              "median": 3125.1428571428573,
+              "min": 3125.1428571428573,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 71501.49285714286,
+              "median": 70305.65714285715,
+              "min": 69593.15714285715,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 110.417199671,
+        "first_public_label": "process_first_case",
+        "first_public_ms": 110705.01725,
+        "retained_bud_count": 14,
+        "warm_growth_allocated_bytes": {
+          "max": 29451048,
+          "median": 29434632,
+          "min": 29434632,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 18.906208,
+          "median": 18.058874999999997,
+          "min": 17.50225,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 34837568,
+          "median": 34837568,
+          "min": 34837568,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 29.209834,
+          "median": 23.420917,
+          "min": 20.145042,
+          "n": 3
+        }
+      },
+      "profile": "merisier",
+      "stage": 2
+    },
+    {
+      "after": {
+        "bud_text_bytes": 132581,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 708928,
+              "median": 708928,
+              "min": 708928,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 10803,
+              "median": 10803,
+              "min": 10803,
+              "n": 5
+            },
+            "batch_copies": 720,
+            "batch_ms": {
+              "max": 0.11445899999999999,
+              "median": 0.105042,
+              "min": 0.10404200000000001,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 984.6222222222223,
+              "median": 984.6222222222223,
+              "min": 984.6222222222223,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 158.97083333333333,
+              "median": 145.89166666666668,
+              "min": 144.50277777777777,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 2256128,
+              "median": 2256128,
+              "min": 2256128,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 55033,
+              "median": 55033,
+              "min": 55033,
+              "n": 5
+            },
+            "batch_copies": 720,
+            "batch_ms": {
+              "max": 51.279459,
+              "median": 50.790791,
+              "min": 50.164,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3133.511111111111,
+              "median": 3133.511111111111,
+              "min": 3133.511111111111,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 71221.47083333334,
+              "median": 70542.76527777778,
+              "min": 69672.22222222222,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 0.160426832,
+        "first_public_label": "priming_after_prior_case",
+        "first_public_ms": 228.854292,
+        "retained_bud_count": 72,
+        "warm_growth_allocated_bytes": {
+          "max": 123088320,
+          "median": 123088320,
+          "min": 123088320,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 61.069375,
+          "median": 57.545666000000004,
+          "min": 57.3855,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 128491256,
+          "median": 128491256,
+          "min": 128491256,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 62.489958,
+          "median": 59.736584,
+          "min": 57.064625,
+          "n": 3
+        }
+      },
+      "before": {
+        "bud_text_bytes": 132581,
+        "copy_batches": {
+          "active_engine_copy": {
+            "batch_allocated_bytes": {
+              "max": 2256128,
+              "median": 2256128,
+              "min": 2256128,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 55033,
+              "median": 55033,
+              "min": 55033,
+              "n": 5
+            },
+            "batch_copies": 720,
+            "batch_ms": {
+              "max": 51.387375,
+              "median": 50.162917,
+              "min": 49.498209,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3133.511111111111,
+              "median": 3133.511111111111,
+              "min": 3133.511111111111,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 71371.35416666667,
+              "median": 69670.71805555555,
+              "min": 68747.5125,
+              "n": 5
+            }
+          },
+          "deepcopy_control": {
+            "batch_allocated_bytes": {
+              "max": 2256128,
+              "median": 2256128,
+              "min": 2256128,
+              "n": 5
+            },
+            "batch_allocation_count": {
+              "max": 55033,
+              "median": 55033,
+              "min": 55033,
+              "n": 5
+            },
+            "batch_copies": 720,
+            "batch_ms": {
+              "max": 51.805791,
+              "median": 51.321625000000004,
+              "min": 49.988667,
+              "n": 5
+            },
+            "bytes_per_copy": {
+              "max": 3133.511111111111,
+              "median": 3133.511111111111,
+              "min": 3133.511111111111,
+              "n": 5
+            },
+            "compilation_seconds": 0,
+            "nanoseconds_per_copy": {
+              "max": 71952.4875,
+              "median": 71280.03472222222,
+              "min": 69428.70416666666,
+              "n": 5
+            }
+          }
+        },
+        "first_public_compile_seconds": 0.154642041,
+        "first_public_label": "priming_after_prior_case",
+        "first_public_ms": 241.42875,
+        "retained_bud_count": 72,
+        "warm_growth_allocated_bytes": {
+          "max": 123433648,
+          "median": 123433648,
+          "min": 123433648,
+          "n": 3
+        },
+        "warm_growth_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_growth_ms": {
+          "max": 93.444125,
+          "median": 76.45275,
+          "min": 75.624791,
+          "n": 3
+        },
+        "warm_public_allocated_bytes": {
+          "max": 128836584,
+          "median": 128836584,
+          "min": 128836584,
+          "n": 3
+        },
+        "warm_public_compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "warm_public_ms": {
+          "max": 90.38279200000001,
+          "median": 79.27408299999999,
+          "min": 78.24575,
+          "n": 3
+        }
+      },
+      "profile": "merisier",
+      "stage": 3
+    }
+  ],
+  "coverage": {
+    "case_pairs": 4,
+    "copy_batches_per_revision_profile_stage": 10,
+    "extra_diagnostic_plants": 8,
+    "full_bud_projection_bytes_exact": true,
+    "full_bud_text_files": 8,
+    "micro_compilation_zero": true,
+    "state_rng_and_output_values_exact": true,
+    "timed_fresh_plants": 64
+  },
+  "created_utc": "2026-10-21T18:45:57.941053+00:00",
+  "limits": [
+    "Three warm public and three warm simulation samples per revision/profile/stage; ranges are observed min/max, not confidence intervals.",
+    "Five warmed batches per implementation and case, with evals1 and10 times the actual retained bud count fresh copies.",
+    "One optimized fresh process per profile/revision; fixed before/after ordering, no statistical replication of cold compilation.",
+    "Stage3 first public case is primed by stage2; cold compilation is separately reported without subtraction.",
+    "Final functional runs may overlap now but all accepted performance processes were already closed.",
+    "No new Julia or simulator execution by this summarizer."
+  ],
+  "schema_version": 1,
+  "status": "descriptive_summary_of_independently_verified_retained_pairs"
+}

@@ -1,0 +1,1175 @@
+{
+  "all_checks_passed": true,
+  "artifact_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/merisier-report.toml": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/rauh-report.toml": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/replay-merisier.jl": "8d0963b162123cb8a106ed672934b5b721d40e099cb1c247ab1b68bda8a3cb11",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/replay-rauh.jl": "619624b5f489cca59e79a841b7cf05be56852b9583268b4cf99c598dd2623d85",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/native-merisier-independent.json": "b06140da0f3b85ae8081e25c2079ddd6b5eb7c4d26346b75234ec0a692eb46df",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/native-rauh-independent.json": "37497f61c26be10349a4ce8eb805e6425b67c685fbe7c03681b52b9447070ce0",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/close-result.json": "1d5ca9f689ed6023a22016510fec814ec1d7de05b0bde669e9447bfd41e085b6",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/process.log": "3e98c0e9fdfe57b16f444debb652a458ea9beed184c0b15888cd18736c57234e",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/source-before.json": "1fdd5633167a131d846d15c13bb045f22000b482c6dee7ec6c3ab68bba0a611b",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-merisier/source-unchanged.json": "00d26f306e350f99866ad86cd81654f92fb10f9a01f780e1839c0d2165f768d8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/close-result.json": "74fe109a64b47161afd960ce5d6dc50f46125bb0d28331dade1e718c304c0e24",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/process.log": "9a0f33bb03a2c33f941ff0e2be2f949295ff4600fd8b49f1d6e9260362b5619c",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/source-before.json": "af58c24a102546a4bd1e5478b651b04acbf46c97d57e882e107fdc8d65ad2b90",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/replay-rauh/source-unchanged.json": "03b7590d768aaf15dd2cf2e620f0e93824acef47b8f17c4efe72aaf22b6dfa6e"
+  },
+  "candidate_source_sha256": "6c0f9ebf300fa884b69572463d23e19a19a3a2209d7dc957d6d33b1ec0f46fe7",
+  "check_count": 279,
+  "checks": [
+    {
+      "name": "parent_auditor_bound",
+      "passed": true
+    },
+    {
+      "name": "rauh.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "rauh.snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "rauh.candidate_source_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.driver_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/compare_reports.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/perf2_compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/README.md",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/perf1_profile.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/perf1_mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:benchmark/perf1_baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:app/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-geometry-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-legacy-corpus-audit.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-perf1-baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-status-ownership.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-categories.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-distribution-evaluation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-perf2-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-output-manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-categorical-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-output-mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-event-queue.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-deterministic-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-legacy-projection.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-grouped-attribute-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-reference-fixtures.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-rauh-stage2-extended-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-quality.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-stage2-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-branching-ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-cpp-mechanisms.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-secondary-growth.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-development-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-developmental-site-characterization.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-cpp-mechanism-regressions.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-physiological-age.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-short-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-coffee-example.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-generation-workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-geometry-reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-primary-insertion-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-interpolated-axillary-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-merisier-stage2-state-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-custom-rng-status.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-parameters.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-coffee-workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-mixed-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-fixture-integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-status-initializer-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-rauh-stage2-state-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-applications.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-legacy-projection-controls.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-rauh-lp23-zero-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-binomial-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/fixture_integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-distribution-preparation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-branching-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-axillary-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-cpp-fixture-integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-toml.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-distribution-uncertainty.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-topology.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-architecture-model.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-attribute-distributions.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-dev-setup.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-output-tables.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-fpa-import.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-organ-lifecycle.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/cpp_fixture_integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-rauh-stage2-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-pruning-clock-rounding.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-residence-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-rauh-stage2-final-state.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-native-templates.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-benchmark-harness.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-development-site-ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-bud-state-copy.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-leaf-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/test-extension-boundaries.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:docs/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:dev/deterministic_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:dev/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/modeling.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/AMAPSim.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/generation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/topology/normalization.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/topology/schema.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/physiological_age.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/toml_exchange.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/templates.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/fpa_import.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/applications.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/categories.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/registry.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/switching.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/native/initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/development/branching.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/development/event_queue.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/development/geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/development/kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/development/site_ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/stochastic/sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/models/architecture_development.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/parameters/legacy_fpa.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/parameters/types.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/parameters/interpolation.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/parameters/legacy_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/geometry/secondary_growth.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/geometry/reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/outputs/mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/outputs/tables.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:src/outputs/manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:reference/legacy/cases/replay_microplant_survival.fpa",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:examples/yearly_light/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:examples/ecophysiology/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:examples/coffee/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:examples/coffee/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/extensions/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/extensions/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/extensions/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.fresh_input:test/extensions/src/AMAPSimExtensionTests.jl",
+      "passed": true
+    },
+    {
+      "name": "rauh.requested_stage2_reached",
+      "passed": true
+    },
+    {
+      "name": "rauh.exact_counts",
+      "passed": true
+    },
+    {
+      "name": "rauh.bounded_scope_not_failure",
+      "passed": true
+    },
+    {
+      "name": "rauh.no_mismatch",
+      "passed": true
+    },
+    {
+      "name": "rauh.new_receipt",
+      "passed": true
+    },
+    {
+      "name": "rauh.field_audit_pass",
+      "passed": true
+    },
+    {
+      "name": "rauh.independent_comparison_pass",
+      "passed": true
+    },
+    {
+      "name": "merisier.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "merisier.snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "merisier.candidate_source_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.driver_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/compare_reports.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/perf2_compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/README.md",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/perf1_profile.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/perf1_mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:benchmark/perf1_baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:app/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-geometry-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-legacy-corpus-audit.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-perf1-baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-status-ownership.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-categories.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-distribution-evaluation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-perf2-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-output-manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-categorical-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-output-mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-event-queue.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-deterministic-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-legacy-projection.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-grouped-attribute-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-reference-fixtures.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-rauh-stage2-extended-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-quality.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-stage2-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-branching-ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-cpp-mechanisms.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-secondary-growth.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-development-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-developmental-site-characterization.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-cpp-mechanism-regressions.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-physiological-age.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-short-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-coffee-example.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-generation-workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-geometry-reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-primary-insertion-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-interpolated-axillary-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-merisier-stage2-state-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-custom-rng-status.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-parameters.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-coffee-workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-mixed-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-fixture-integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-status-initializer-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-rauh-stage2-state-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-applications.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-legacy-projection-controls.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-rauh-lp23-zero-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-binomial-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/fixture_integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-distribution-preparation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-branching-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-axillary-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-cpp-fixture-integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-toml.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-distribution-uncertainty.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-topology.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-architecture-model.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-attribute-distributions.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-dev-setup.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-output-tables.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-fpa-import.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-organ-lifecycle.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/cpp_fixture_integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-rauh-stage2-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-pruning-clock-rounding.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-residence-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-rauh-stage2-final-state.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-native-templates.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-benchmark-harness.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-development-site-ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-bud-state-copy.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-leaf-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/test-extension-boundaries.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:docs/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:dev/deterministic_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:dev/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/modeling.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/AMAPSim.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/generation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/topology/normalization.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/topology/schema.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/physiological_age.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/toml_exchange.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/templates.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/fpa_import.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/applications.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/categories.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/registry.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/switching.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/native/initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/development/branching.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/development/event_queue.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/development/geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/development/kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/development/site_ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/stochastic/sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/models/architecture_development.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/parameters/legacy_fpa.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/parameters/types.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/parameters/interpolation.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/parameters/legacy_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/geometry/secondary_growth.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/geometry/reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/outputs/mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/outputs/tables.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:src/outputs/manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:reference/legacy/cases/replay_microplant_survival.fpa",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:examples/yearly_light/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:examples/ecophysiology/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:examples/coffee/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:examples/coffee/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/extensions/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/extensions/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/extensions/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.fresh_input:test/extensions/src/AMAPSimExtensionTests.jl",
+      "passed": true
+    },
+    {
+      "name": "merisier.requested_stage2_reached",
+      "passed": true
+    },
+    {
+      "name": "merisier.exact_counts",
+      "passed": true
+    },
+    {
+      "name": "merisier.bounded_scope_not_failure",
+      "passed": true
+    },
+    {
+      "name": "merisier.no_mismatch",
+      "passed": true
+    },
+    {
+      "name": "merisier.new_receipt",
+      "passed": true
+    },
+    {
+      "name": "merisier.field_audit_pass",
+      "passed": true
+    },
+    {
+      "name": "merisier.independent_comparison_pass",
+      "passed": true
+    }
+  ],
+  "created_utc": "2026-10-21T18:47:27.438811+00:00",
+  "executed_julia": false,
+  "modified_project_files": false,
+  "parent_auditor_sha256": "2fd3a85196430832792828e7b14cda07f6e694987c74c8e91c538f903a7213b1",
+  "profiles": {
+    "merisier": {
+      "independent_scalar_comparisons": 20590,
+      "matched_events_online_only": 123,
+      "maximum_absolute_time_delta": 0.0,
+      "native_audit_receipt": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/native-merisier-independent.json",
+      "native_audit_sha256": "b06140da0f3b85ae8081e25c2079ddd6b5eb7c4d26346b75234ec0a692eb46df",
+      "process_closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "report_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/merisier-report.toml",
+      "report_sha256": "c692db7bc6bf6a433eb5d6c428a0c109491fb846bf9165b67c843eb78b930855",
+      "retained_physical_rows_compared": 401,
+      "retained_uniform_calls_compared": 229,
+      "retained_zero_draws_compared": 108
+    },
+    "rauh": {
+      "independent_scalar_comparisons": 41877,
+      "matched_events_online_only": 219,
+      "maximum_absolute_time_delta": 0.0,
+      "native_audit_receipt": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/native-rauh-independent.json",
+      "native_audit_sha256": "37497f61c26be10349a4ce8eb805e6425b67c685fbe7c03681b52b9447070ce0",
+      "process_closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "report_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/rauh-report.toml",
+      "report_sha256": "785ff9271e009fe379c1be2335af20b70e6f81fbc6b86efbb0cfb5abd310b877",
+      "retained_physical_rows_compared": 773,
+      "retained_uniform_calls_compared": 414,
+      "retained_zero_draws_compared": 308
+    }
+  },
+  "schema_version": 1,
+  "scope": "Functional ordinary-engine comparisons with existing prescribed C++ uniforms. These concurrent post-benchmark runs supply no performance claim. Event/branch actual fields were compared online and not retained separately; Python independently compares retained calls, zero draws and physical rows only. completed=false is generic bounded scope; requested_stage_completed=true is the completion criterion. Global suite remains a separate gate.",
+  "script_sha256": "223cd804b937c1fd2c3d034664ce71a2f9f8e3d51b0ee552fe1c93a7d89bfaa3",
+  "status": "passed_independent_two_profile_shared_reference_audit"
+}

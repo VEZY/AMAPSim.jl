@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "\"Project: testPath: /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test\\npwd: /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test\\nDev packages:\\n  AMAPSim v0.1.0 => /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test\\nRevise: active\\n\"\n\n\u26a0\ufe0f  Note: println/print/logging calls were removed. Use q=false with a final expression to see values.",
+        "type": "text"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2034 @@
+{
+  "all_checks_passed": true,
+  "artifact_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/run-measurements.jl": "fd5864896324ce8ce901c4cb12c20a7cebd01a2433f7b44ab08dfbd854fc9189",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/close-result.json": "e446c06c1cbb4b160902d4f0d7caf4cfb933e0482a36bef7e6e83fd20d4c2eba",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/driver-metadata.toml": "646a19531d30e860d1ca31895177b390f0f9ce967458de725d4cd3773c961ae9",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/launch-args.json": "d38431a54569c0ff2895e3e813134d8a61f720aff45bf73dca84ba236621edf7",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/process.log": "67cdb559338e9f7f09a5a2feb8ea7634e92b94a57d3e612b24d34dff5b433e1e",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/source-before.json": "d42d10b4174445e93cd16cd80b330008ccdefe0d1d57ebdf63671d1c1007bb2a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/source-unchanged.json": "4b6c8bb35bb20a824e195e98f5f81195045f88fe5d4f3fa79ff29d595e9fcc83",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage2-bud-states.txt": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage2-copy.toml": "165b263589074d926729d7508dab2a0b3be2f4b16078229b536e3d0355108ed9",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage2.toml": "bbb4846c8749cada99a9da72d140b3c7f3a5b55072dbff5af9750282b69a657a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage3-bud-states.txt": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage3-copy.toml": "4c2298a91b44a4fbfac1ae494e8adf885bea34b644e277c4b4aeb227e9b3c52e",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-merisier/stage3.toml": "1645fcc22f7e77ce4090d4d0301f6f3d4d8a67ac1e42ed1c7805525ff05ff51d",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/close-result.json": "ad7ecefd4826f2a5f8951c1e0ca357855501a2d1610b4570c58fbf5e2da209f0",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/driver-metadata.toml": "595b69ca47c1d0b366cdca57c599f6bd19187edbcc14d4d18edcb22bfeb05deb",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/launch-args.json": "ed42c5c89ffd13c0c13c2d3ff69f69d89b932b9eb0a7906023c8dca3b1b68358",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/process.log": "6f66e3df31428e31e1947a715c6ec1d9e7ce658e7d313a38ea1cc4a9b3b159a5",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/source-before.json": "d42d10b4174445e93cd16cd80b330008ccdefe0d1d57ebdf63671d1c1007bb2a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/source-unchanged.json": "4b6c8bb35bb20a824e195e98f5f81195045f88fe5d4f3fa79ff29d595e9fcc83",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage2-bud-states.txt": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage2-copy.toml": "390df887294123451a1b9c36a403e60b9debef8a800fc6d1fe4b4f4bb3969d86",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage2.toml": "df23d94328494b9e66e6b35606b512197663dfa1b1481b9e78c4d08ecf6de2d1",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage3-bud-states.txt": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage3-copy.toml": "86966e6e6523ad14f6988dd9def7a3e5c6977b1d9f70a1031073ea2144ac91de",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/after-rauh/stage3.toml": "b4995d7c7ec844e3f6fd7ce8ef6aafaf7231455cc0111d7bd4f0e1ef158b25a4",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/close-result.json": "90fceb968ae898bec6af718262f1800eba929d2a3bbb6a5dbc9cf31afce1a900",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/driver-metadata.toml": "c61ed59f35fbe2ecc79a4d3488b1547a303b4c34dc3eee52da82d754aa305a00",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/launch-args.json": "df26db407691ea6acd02368aa039bdcc3466d6b27606d19a4a1a4698d066d963",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/process.log": "bba31972965f4e34082bd1e8e9e6348fd6bfa2df44bfda90fd82c25c0f5be4c8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/source-before.json": "b2c57056c18893456b651dffcc367dd219ba1d0d8cf7e09dcdff422911a2dafd",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/source-unchanged.json": "185d0f7c331e34e07dcf6f25d91315ba7dba052314e8f6851feb0215e9b591c1",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage2-bud-states.txt": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage2-copy.toml": "e43db8d614fd7008b364805a4e20a077e0bfeb9af344036410be1c136f3a3c58",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage2.toml": "76492b1cd9a3f15ea3120ba462da19eab26b71eefd51a7ecaedd79279ea5e467",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage3-bud-states.txt": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage3-copy.toml": "9979d3e135c93566487e7546d0683b200bc3c64fe8c8403129737db1188c6a06",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-merisier/stage3.toml": "321746fc8326fdaf874219d0af420bc710f81cdf9a55671096a9b0501754c1b9",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/close-result.json": "5dcaa19fe7ab96f2fc9698234c0dd51da757207bdb354805ef49714471227ac6",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/driver-metadata.toml": "6d2a0246c10d4f2aa8dc452d27d4dd692b6eb5072aab1c43d1c4d2f258a3e052",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/launch-args.json": "1432c189a44f93d8960b879dcd26671b61a890a6bda8172eaa0aed7ce403f818",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/process.log": "a0e3bcec22b02740fa017603d926109f21d12c0742da3fde1ad033a75b4b1efc",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/source-before.json": "b2c57056c18893456b651dffcc367dd219ba1d0d8cf7e09dcdff422911a2dafd",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/source-unchanged.json": "185d0f7c331e34e07dcf6f25d91315ba7dba052314e8f6851feb0215e9b591c1",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage2-bud-states.txt": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage2-copy.toml": "cccdfb3ca63165a7959b984e0b5d1a722a12b89307bc66d7db005ac0f05fa192",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage2.toml": "42f0308220deba810b25aea3d03a7adcd379466e7112f6ccea8151a365704f20",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage3-bud-states.txt": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage3-copy.toml": "d4367e6d70be8f86e87e22dec90c35b704e60f4ba0d80f259ea7c791ad6ea1b0",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-bud-copy-2026-10-21/before-rauh/stage3.toml": "efc7bb01bf38d691291de56aea5f5cb6de3a69d3139924eed8aad9cf86dac37e"
+  },
+  "baseline_source_sha256": "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08",
+  "candidate_source_sha256": "6c0f9ebf300fa884b69572463d23e19a19a3a2209d7dc957d6d33b1ec0f46fe7",
+  "cases": [
+    {
+      "after_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 1572352,
+          "allocation_count": 22503,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.000235166
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 5555232,
+          "allocation_count": 137213,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.112407834
+        }
+      },
+      "after_first_public": {
+        "allocated_bytes": 2212326488,
+        "allocation_count": 37172394,
+        "compile_seconds": 108.494120593,
+        "evals": 1,
+        "gc_seconds": 0.398890751,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 108.770892083
+      },
+      "after_warm_public_median": {
+        "allocated_bytes": 163185784,
+        "allocation_count": 681589,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.076614833
+      },
+      "before_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 5555232,
+          "allocation_count": 137213,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.123592791
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 5555232,
+          "allocation_count": 137213,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.1217715
+        }
+      },
+      "before_first_public": {
+        "allocated_bytes": 2231694360,
+        "allocation_count": 37564564,
+        "compile_seconds": 115.887830258,
+        "evals": 1,
+        "gc_seconds": 0.349376043,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 116.107954625
+      },
+      "before_warm_public_median": {
+        "allocated_bytes": 163747864,
+        "allocation_count": 697807,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.099938208
+      },
+      "exact_every_bud_field_text": true,
+      "exact_public_outputs": true,
+      "exact_rng_and_selected_state": true,
+      "full_bud_projection_bytes": 290555,
+      "full_bud_projection_sha256": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+      "profile": "rauh",
+      "retained_bud_count": 150,
+      "stage": 2,
+      "timer_label": "process-first stage2, stage3 primed by preceding stage2; compilation is separately measured, never subtracted from wall time"
+    },
+    {
+      "after_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 5914816,
+          "allocation_count": 84603,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.001034292
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 20931136,
+          "allocation_count": 518703,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.419895834
+        }
+      },
+      "after_first_public": {
+        "allocated_bytes": 743921736,
+        "allocation_count": 3945829,
+        "compile_seconds": 28.362681791,
+        "evals": 1,
+        "gc_seconds": 0.087218083,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 28.806869
+      },
+      "after_warm_public_median": {
+        "allocated_bytes": 686583592,
+        "allocation_count": 2944866,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.025444417,
+        "recompile_seconds": 0.0,
+        "seconds": 0.36117175
+      },
+      "before_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 20931136,
+          "allocation_count": 518703,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.430715875
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 20931136,
+          "allocation_count": 518703,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.433825833
+        }
+      },
+      "before_first_public": {
+        "allocated_bytes": 746221512,
+        "allocation_count": 4013573,
+        "compile_seconds": 29.128955041,
+        "evals": 1,
+        "gc_seconds": 0.094128874,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 29.650011833
+      },
+      "before_warm_public_median": {
+        "allocated_bytes": 688899784,
+        "allocation_count": 3012612,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.024134875,
+        "recompile_seconds": 0.0,
+        "seconds": 0.440099458
+      },
+      "exact_every_bud_field_text": true,
+      "exact_public_outputs": true,
+      "exact_rng_and_selected_state": true,
+      "full_bud_projection_bytes": 1090709,
+      "full_bud_projection_sha256": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+      "profile": "rauh",
+      "retained_bud_count": 564,
+      "stage": 3,
+      "timer_label": "process-first stage2, stage3 primed by preceding stage2; compilation is separately measured, never subtracted from wall time"
+    },
+    {
+      "after_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 137840,
+          "allocation_count": 2102,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 2.425e-05
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 437520,
+          "allocation_count": 10642,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.010003792
+        }
+      },
+      "after_first_public": {
+        "allocated_bytes": 2112827648,
+        "allocation_count": 37153938,
+        "compile_seconds": 106.184099839,
+        "evals": 1,
+        "gc_seconds": 0.181499917,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 106.234059375
+      },
+      "after_warm_public_median": {
+        "allocated_bytes": 34740944,
+        "allocation_count": 185215,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.016778042
+      },
+      "before_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 437520,
+          "allocation_count": 10642,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.009875166
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 437520,
+          "allocation_count": 10642,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.009842792
+        }
+      },
+      "before_first_public": {
+        "allocated_bytes": 2132040848,
+        "allocation_count": 37532723,
+        "compile_seconds": 110.417199671,
+        "evals": 1,
+        "gc_seconds": 0.335139167,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 110.70501725
+      },
+      "before_warm_public_median": {
+        "allocated_bytes": 34837568,
+        "allocation_count": 188021,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.023420917
+      },
+      "exact_every_bud_field_text": true,
+      "exact_public_outputs": true,
+      "exact_rng_and_selected_state": true,
+      "full_bud_projection_bytes": 25734,
+      "full_bud_projection_sha256": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+      "profile": "merisier",
+      "retained_bud_count": 14,
+      "stage": 2,
+      "timer_label": "process-first stage2, stage3 primed by preceding stage2; compilation is separately measured, never subtracted from wall time"
+    },
+    {
+      "after_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 708928,
+          "allocation_count": 10803,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.000105042
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 2256128,
+          "allocation_count": 55033,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.050790791
+        }
+      },
+      "after_first_public": {
+        "allocated_bytes": 140647544,
+        "allocation_count": 788040,
+        "compile_seconds": 0.160426832,
+        "evals": 1,
+        "gc_seconds": 0.0,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 0.228854292
+      },
+      "after_warm_public_median": {
+        "allocated_bytes": 128491256,
+        "allocation_count": 557367,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.059736584
+      },
+      "before_copy_batch_medians": {
+        "active_engine_copy": {
+          "allocated_bytes": 2256128,
+          "allocation_count": 55033,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.050162917
+        },
+        "deepcopy_control": {
+          "allocated_bytes": 2256128,
+          "allocation_count": 55033,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.051321625
+        }
+      },
+      "before_first_public": {
+        "allocated_bytes": 140992872,
+        "allocation_count": 798974,
+        "compile_seconds": 0.154642041,
+        "evals": 1,
+        "gc_seconds": 0.0,
+        "iteration": 0,
+        "phase": "public_generate_plant",
+        "recompile_seconds": 0.0,
+        "sample_kind": "first_public_call",
+        "seconds": 0.24142875
+      },
+      "before_warm_public_median": {
+        "allocated_bytes": 128836584,
+        "allocation_count": 568301,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.079274083
+      },
+      "exact_every_bud_field_text": true,
+      "exact_public_outputs": true,
+      "exact_rng_and_selected_state": true,
+      "full_bud_projection_bytes": 132581,
+      "full_bud_projection_sha256": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+      "profile": "merisier",
+      "retained_bud_count": 72,
+      "stage": 3,
+      "timer_label": "process-first stage2, stage3 primed by preceding stage2; compilation is separately measured, never subtracted from wall time"
+    }
+  ],
+  "check_count": 338,
+  "checks": [
+    {
+      "name": "before-rauh.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.source_snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.driver_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.actual_flags_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.optimized_mode",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.expected_source_revision",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.metadata_complete",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.complete_case",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.input_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage2.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.complete_case",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.input_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-rauh.stage3.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.source_snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.driver_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.actual_flags_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.optimized_mode",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.expected_source_revision",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.metadata_complete",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.complete_case",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.input_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage2.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.complete_case",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.input_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "before-merisier.stage3.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.source_snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.driver_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.actual_flags_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.optimized_mode",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.expected_source_revision",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.metadata_complete",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.complete_case",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.input_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage2.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.complete_case",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.input_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-rauh.stage3.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.source_snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.driver_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.actual_flags_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.optimized_mode",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.expected_source_revision",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.metadata_complete",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.complete_case",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.input_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage2.four_public_timings",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.complete_case",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.proper_timer_scopes",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.input_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.harness_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.source_metadata_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.four_public_and_four_phase_fresh_results",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.rng_full_serialization_digest",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.rng_ordinary_Xoshiro",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.public3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase0.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase0.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase1.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase1.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase2.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase2.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase3.semantic_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.phase3.fresh_identity_asserted",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.full_bud_projection_bound",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.diagnostic_fresh_plant_equal",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.active_copy_mode",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.ten_copy_batches",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.five_warm_batches:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.copy_batch_size:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.copy_batch_compile_zero:deepcopy_control",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.five_warm_batches:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.copy_batch_size:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.copy_batch_compile_zero:active_engine_copy",
+      "passed": true
+    },
+    {
+      "name": "after-merisier.stage3.four_public_timings",
+      "passed": true
+    },
+    {
+      "detail": [
+        "src/models/architecture_development.jl"
+      ],
+      "name": "rauh.one_common_input_change",
+      "passed": true
+    },
+    {
+      "detail": [
+        "test/test-bud-state-copy.jl"
+      ],
+      "name": "rauh.only_new_unused_test_input",
+      "passed": true
+    },
+    {
+      "name": "rauh.same_driver_and_flags",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage2.all_rng_and_selected_state_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage2.public_output_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage2.all_bud_fields_full_text_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage2.retained_bud_count_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage3.all_rng_and_selected_state_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage3.public_output_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage3.all_bud_fields_full_text_exact",
+      "passed": true
+    },
+    {
+      "name": "rauh.stage3.retained_bud_count_exact",
+      "passed": true
+    },
+    {
+      "detail": [
+        "src/models/architecture_development.jl"
+      ],
+      "name": "merisier.one_common_input_change",
+      "passed": true
+    },
+    {
+      "detail": [
+        "test/test-bud-state-copy.jl"
+      ],
+      "name": "merisier.only_new_unused_test_input",
+      "passed": true
+    },
+    {
+      "name": "merisier.same_driver_and_flags",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage2.all_rng_and_selected_state_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage2.public_output_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage2.all_bud_fields_full_text_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage2.retained_bud_count_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage3.all_rng_and_selected_state_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage3.public_output_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage3.all_bud_fields_full_text_exact",
+      "passed": true
+    },
+    {
+      "name": "merisier.stage3.retained_bud_count_exact",
+      "passed": true
+    }
+  ],
+  "created_utc": "2026-10-21T18:45:11.969712+00:00",
+  "executed_julia": false,
+  "limits": [
+    "Production RNG is ordinary Xoshiro, not prescribed native414/229 streams. Shared-uniform C++ replay acceptance remains a separate gate.",
+    "One fresh process per profile/revision; warm medians use3 generation samples and5 copy batches. No confidence intervals or broad speedup guarantee.",
+    "Stage3 first public call is primed, not process-cold. Package loading/harness inclusion and untimed checks are separate from generation timers.",
+    "Full bud projection compares values, not heap alias graphs; dedicated source-reviewed copy/alias/failure tests provide the alias and transactional coverage.",
+    "No geometry or mesh benchmark in this bounded lot.",
+    "No global-suite result is inferred from this production benchmark audit."
+  ],
+  "method": "Python SHA256/TOML/JSON only. Four closed parent Kaimon processes; exact copied RNG serialization and all public/phase state/output records, extra fresh diagnostic plant, every-bud full projection bytes and five warmed paired copy batches per case.",
+  "modified_project_files": false,
+  "processes": {
+    "after-merisier": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256": "fd5864896324ce8ce901c4cb12c20a7cebd01a2433f7b44ab08dfbd854fc9189",
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/run-measurements.jl"
+      ],
+      "metadata": {
+        "blas_threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 5895904992,
+            "allocation_count": 84942384,
+            "compile_seconds": 116.837063005,
+            "gc_seconds": 1.609687795,
+            "recompile_seconds": 0.0,
+            "seconds": 120.794655833
+          },
+          "stage3": {
+            "allocated_bytes": 7232302768,
+            "allocation_count": 37584949,
+            "compile_seconds": 0.234215291,
+            "gc_seconds": 1.312816966,
+            "recompile_seconds": 0.0,
+            "seconds": 14.24059325
+          }
+        },
+        "elapsed_seconds_after_include": 148.114145583,
+        "hard_budget_seconds": 360,
+        "harness_include": {
+          "allocated_bytes": 28810192,
+          "allocation_count": 506465,
+          "compile_seconds": 0.191226835,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.112092459,
+          "seconds": 0.242764667
+        },
+        "julia": "1.13.1",
+        "package_load": {
+          "allocated_bytes": 205300736,
+          "allocation_count": 3082707,
+          "compile_seconds": 0.006649833,
+          "gc_seconds": 0.142375375,
+          "recompile_seconds": 0.0,
+          "seconds": 2.989676625
+        },
+        "profile": "merisier",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "soft_budget_seconds_after_include": 330.0,
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "status": "complete",
+        "threads": 1
+      },
+      "snapshot_files": 128,
+      "snapshot_sha256": "d42d10b4174445e93cd16cd80b330008ccdefe0d1d57ebdf63671d1c1007bb2a"
+    },
+    "after-rauh": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256": "fd5864896324ce8ce901c4cb12c20a7cebd01a2433f7b44ab08dfbd854fc9189",
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/run-measurements.jl"
+      ],
+      "metadata": {
+        "blas_threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 14041397152,
+            "allocation_count": 125067594,
+            "compile_seconds": 119.081609217,
+            "gc_seconds": 2.122918214,
+            "recompile_seconds": 0.0,
+            "seconds": 138.327929542
+          },
+          "stage3": {
+            "allocated_bytes": 38321926160,
+            "allocation_count": 196899172,
+            "compile_seconds": 28.723221791,
+            "gc_seconds": 4.314259538,
+            "recompile_seconds": 0.0,
+            "seconds": 101.428870958
+          }
+        },
+        "elapsed_seconds_after_include": 269.734276584,
+        "hard_budget_seconds": 360,
+        "harness_include": {
+          "allocated_bytes": 28811520,
+          "allocation_count": 506492,
+          "compile_seconds": 0.186319415,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.11248454,
+          "seconds": 0.234222042
+        },
+        "julia": "1.13.1",
+        "package_load": {
+          "allocated_bytes": 369824960,
+          "allocation_count": 5132950,
+          "compile_seconds": 0.163460832,
+          "gc_seconds": 0.179553792,
+          "recompile_seconds": 0.0,
+          "seconds": 7.815483958
+        },
+        "profile": "rauh",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "soft_budget_seconds_after_include": 330.0,
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "status": "complete",
+        "threads": 1
+      },
+      "snapshot_files": 128,
+      "snapshot_sha256": "d42d10b4174445e93cd16cd80b330008ccdefe0d1d57ebdf63671d1c1007bb2a"
+    },
+    "before-merisier": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256": "fd5864896324ce8ce901c4cb12c20a7cebd01a2433f7b44ab08dfbd854fc9189",
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/run-measurements.jl"
+      ],
+      "metadata": {
+        "blas_threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 5917382720,
+            "allocation_count": 85368527,
+            "compile_seconds": 121.703531545,
+            "gc_seconds": 1.889142039,
+            "recompile_seconds": 0.0,
+            "seconds": 126.113431375
+          },
+          "stage3": {
+            "allocated_bytes": 7234871056,
+            "allocation_count": 37666563,
+            "compile_seconds": 0.2264675,
+            "gc_seconds": 1.392074413,
+            "recompile_seconds": 0.0,
+            "seconds": 14.850538833
+          }
+        },
+        "elapsed_seconds_after_include": 154.570345084,
+        "hard_budget_seconds": 360,
+        "harness_include": {
+          "allocated_bytes": 28810192,
+          "allocation_count": 506465,
+          "compile_seconds": 0.195125249,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.115611917,
+          "seconds": 0.2426165
+        },
+        "julia": "1.13.1",
+        "package_load": {
+          "allocated_bytes": 205724016,
+          "allocation_count": 3088109,
+          "compile_seconds": 0.007505166,
+          "gc_seconds": 0.15269546,
+          "recompile_seconds": 0.0,
+          "seconds": 2.990913
+        },
+        "profile": "merisier",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "soft_budget_seconds_after_include": 330.0,
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "status": "complete",
+        "threads": 1
+      },
+      "snapshot_files": 127,
+      "snapshot_sha256": "b2c57056c18893456b651dffcc367dd219ba1d0d8cf7e09dcdff422911a2dafd"
+    },
+    "before-rauh": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256": "fd5864896324ce8ce901c4cb12c20a7cebd01a2433f7b44ab08dfbd854fc9189",
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-bud-copy-2026-10-21/run-measurements.jl"
+      ],
+      "metadata": {
+        "blas_threads": 1,
+        "cases": {
+          "stage2": {
+            "allocated_bytes": 14066332720,
+            "allocation_count": 125601485,
+            "compile_seconds": 127.119648337,
+            "gc_seconds": 2.282146584,
+            "recompile_seconds": 0.0,
+            "seconds": 148.172581042
+          },
+          "stage3": {
+            "allocated_bytes": 38339194752,
+            "allocation_count": 197440299,
+            "compile_seconds": 29.474997959,
+            "gc_seconds": 4.349419254,
+            "recompile_seconds": 0.0,
+            "seconds": 103.550099375
+          }
+        },
+        "elapsed_seconds_after_include": 286.482949417,
+        "hard_budget_seconds": 360,
+        "harness_include": {
+          "allocated_bytes": 28811216,
+          "allocation_count": 506485,
+          "compile_seconds": 0.19104904,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.114440458,
+          "seconds": 0.240192125
+        },
+        "julia": "1.13.1",
+        "package_load": {
+          "allocated_bytes": 362728224,
+          "allocation_count": 5072441,
+          "compile_seconds": 0.15922608,
+          "gc_seconds": 0.185823249,
+          "recompile_seconds": 0.0,
+          "seconds": 8.883472458
+        },
+        "profile": "rauh",
+        "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "soft_budget_seconds_after_include": 330.0,
+        "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+        "status": "complete",
+        "threads": 1
+      },
+      "snapshot_files": 127,
+      "snapshot_sha256": "b2c57056c18893456b651dffcc367dd219ba1d0d8cf7e09dcdff422911a2dafd"
+    }
+  },
+  "schema_version": 1,
+  "script_sha256": "582254eff2580a4de0ac09261018b7046e86c56fbe92caa862eea598c83fd9d8",
+  "status": "passed_independent_retained_production_and_copy_comparison"
+}

@@ -1,0 +1,145 @@
+complete_bud_projection_bytes = 132581
+complete_bud_projection_path = "stage3-bud-states.txt"
+complete_bud_projection_sha256 = "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6"
+copy_implementation = "targeted"
+output_sha256 = "7ae1f3d3baf48875e3cd22bc434244ef399fc1320e7f3ff1f7c9c0397b1d87ba"
+retained_bud_count = 72
+source_buds_and_rng_unchanged = true
+
+[[copy_measurements]]
+allocated_bytes = 2256128
+allocation_count = 55033
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "deepcopy_control"
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.051032875
+[[copy_measurements]]
+allocated_bytes = 708928
+allocation_count = 10803
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "active_engine_copy"
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.000114459
+[[copy_measurements]]
+allocated_bytes = 2256128
+allocation_count = 55033
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "deepcopy_control"
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.050467541
+[[copy_measurements]]
+allocated_bytes = 708928
+allocation_count = 10803
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "active_engine_copy"
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.00011375
+[[copy_measurements]]
+allocated_bytes = 2256128
+allocation_count = 55033
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "deepcopy_control"
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.051279459
+[[copy_measurements]]
+allocated_bytes = 708928
+allocation_count = 10803
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "active_engine_copy"
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.000104083
+[[copy_measurements]]
+allocated_bytes = 2256128
+allocation_count = 55033
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "deepcopy_control"
+iteration = 4
+recompile_seconds = 0.0
+seconds = 0.050164
+[[copy_measurements]]
+allocated_bytes = 708928
+allocation_count = 10803
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "active_engine_copy"
+iteration = 4
+recompile_seconds = 0.0
+seconds = 0.000105042
+[[copy_measurements]]
+allocated_bytes = 2256128
+allocation_count = 55033
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "deepcopy_control"
+iteration = 5
+recompile_seconds = 0.0
+seconds = 0.050790791
+[[copy_measurements]]
+allocated_bytes = 708928
+allocation_count = 10803
+compile_seconds = 0.0
+copies = 720
+evals = 1
+gc_seconds = 0.0
+implementation = "active_engine_copy"
+iteration = 5
+recompile_seconds = 0.0
+seconds = 0.000104042
+
+[state]
+state_sha256 = "4289e4951dae402bfad788899364ea15e1b471175a552e38f530a241f2eca19c"
+
+    [state.counts]
+    AnnualShoot_count = 72
+    Axis_count = 72
+    Bud_count = 72
+    GrowthCycle_count = 66
+    GrowthUnit_count = 66
+    Internode_count = 162
+    Phytomer_count = 161
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 72
+    development_site_count = 180
+    event_count = 199
+    node_count = 745
+    pending_event_count = 72
+
+    [state.rng_state]
+    byte_count = 91
+    encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+    julia_version = "1.13.1"
+    serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409c2d71192d080a27c09bb46c5755815b3fe09010de52a07249674093274d5a93cbbc1e309dbd5633b8ba54936"
+    sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    type = "Random.Xoshiro"

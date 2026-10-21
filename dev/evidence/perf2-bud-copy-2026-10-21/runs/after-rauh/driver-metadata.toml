@@ -1,0 +1,42 @@
+blas_threads = 1
+elapsed_seconds_after_include = 269.734276584
+hard_budget_seconds = 360
+julia = "1.13.1"
+profile = "rauh"
+project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+soft_budget_seconds_after_include = 330.0
+source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+status = "complete"
+threads = 1
+
+[cases.stage2]
+allocated_bytes = 14041397152
+allocation_count = 125067594
+compile_seconds = 119.081609217
+gc_seconds = 2.122918214
+recompile_seconds = 0.0
+seconds = 138.327929542
+
+[cases.stage3]
+allocated_bytes = 38321926160
+allocation_count = 196899172
+compile_seconds = 28.723221791
+gc_seconds = 4.314259538
+recompile_seconds = 0.0
+seconds = 101.428870958
+
+[harness_include]
+allocated_bytes = 28811520
+allocation_count = 506492
+compile_seconds = 0.186319415
+gc_seconds = 0.0
+recompile_seconds = 0.11248454
+seconds = 0.234222042
+
+[package_load]
+allocated_bytes = 369824960
+allocation_count = 5132950
+compile_seconds = 0.163460832
+gc_seconds = 0.179553792
+recompile_seconds = 0.0
+seconds = 7.815483958

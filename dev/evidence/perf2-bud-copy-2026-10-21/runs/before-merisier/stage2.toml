@@ -1,0 +1,672 @@
+elapsed_seconds_including_untimed_checks = 123.169868667
+engine_phases_requested = true
+first_call_label = "process_first_case"
+geometry_requested = false
+input_path = "test/fixtures/categorical_profile_replay/merisier_stage2/input.fpa"
+input_sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+kind = "perf2_public_generation_compilation"
+mesh_requested = false
+outputs_requested = true
+package_loading_status = "caller_measured_before_harness_include"
+phase_timer_scope = "PERF-1 phases on fresh states AFTER public priming"
+profile = "merisier"
+public_timer_scope = "generate_plant(path;stage,seed,outputs=:none), including FPA parsing; ordinary engine"
+schema_version = 1
+scientific_parity_claim = false
+seed = 1
+soft_budget_seconds = 324.574217333
+stage = 2
+status = "complete"
+untimed_scope = ["GC_before_repetition", "fingerprints", "exact_copied_RNG_serialization", "retained_size", "public_output_extraction", "optional_geometry_and_mesh", "checkpoint_IO"]
+warm_samples_requested = 3
+
+[[measurements]]
+allocated_bytes = 2132040848
+allocation_count = 37532723
+compile_seconds = 110.417199671
+evals = 1
+gc_seconds = 0.335139167
+iteration = 0
+phase = "public_generate_plant"
+recompile_seconds = 0.0
+sample_kind = "first_public_call"
+seconds = 110.70501725
+[[measurements]]
+allocated_bytes = 34837568
+allocation_count = 188021
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "public_generate_plant"
+recompile_seconds = 0.0
+sample_kind = "warm_public"
+seconds = 0.029209834
+[[measurements]]
+allocated_bytes = 34837568
+allocation_count = 188021
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "public_generate_plant"
+recompile_seconds = 0.0
+sample_kind = "warm_public"
+seconds = 0.023420917
+[[measurements]]
+allocated_bytes = 34837568
+allocation_count = 188021
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "public_generate_plant"
+recompile_seconds = 0.0
+sample_kind = "warm_public"
+seconds = 0.020145042
+[[measurements]]
+allocated_bytes = 5191312
+allocation_count = 84490
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "phase_first_after_public_priming"
+seconds = 0.002280166
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "phase_first_after_public_priming"
+seconds = 7.5709e-5
+[[measurements]]
+allocated_bytes = 144312
+allocation_count = 996
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "phase_first_after_public_priming"
+seconds = 0.000461625
+[[measurements]]
+allocated_bytes = 29434632
+allocation_count = 101975
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "phase_first_after_public_priming"
+seconds = 0.017972834
+[[measurements]]
+allocated_bytes = 1317728
+allocation_count = 7935
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "phase_first_after_public_priming"
+seconds = 0.001322
+[[measurements]]
+allocated_bytes = 424608
+allocation_count = 6909
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 0
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "phase_first_after_public_priming"
+seconds = 0.000388167
+[[measurements]]
+allocated_bytes = 5191312
+allocation_count = 84490
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.00222425
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 5.275e-5
+[[measurements]]
+allocated_bytes = 144312
+allocation_count = 996
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.000294125
+[[measurements]]
+allocated_bytes = 29434632
+allocation_count = 101975
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.01750225
+[[measurements]]
+allocated_bytes = 1317728
+allocation_count = 7935
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.0013255
+[[measurements]]
+allocated_bytes = 424608
+allocation_count = 6909
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 1
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.000407333
+[[measurements]]
+allocated_bytes = 5191312
+allocation_count = 84490
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.002281209
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 5.7125e-5
+[[measurements]]
+allocated_bytes = 144312
+allocation_count = 996
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.000361834
+[[measurements]]
+allocated_bytes = 29451048
+allocation_count = 101977
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.018906208
+[[measurements]]
+allocated_bytes = 1317728
+allocation_count = 7935
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.001458333
+[[measurements]]
+allocated_bytes = 424608
+allocation_count = 6909
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 2
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.000387917
+[[measurements]]
+allocated_bytes = 5191312
+allocation_count = 84490
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "parameter_parsing"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.002267334
+[[measurements]]
+allocated_bytes = 33984
+allocation_count = 553
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "topology_initialization"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 6.9208e-5
+[[measurements]]
+allocated_bytes = 144312
+allocation_count = 996
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "model_construction"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.000472208
+[[measurements]]
+allocated_bytes = 29434632
+allocation_count = 101975
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "simulation"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.018058875
+[[measurements]]
+allocated_bytes = 1317728
+allocation_count = 7935
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "observation_tables"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.001331917
+[[measurements]]
+allocated_bytes = 424608
+allocation_count = 6909
+compile_seconds = 0.0
+evals = 1
+gc_seconds = 0.0
+iteration = 3
+phase = "manifest"
+recompile_seconds = 0.0
+sample_kind = "warm_phase"
+seconds = 0.000396042
+
+[package_loading]
+allocated_bytes = 205724016
+allocation_count = 3088109
+compile_seconds = 0.007505166
+gc_seconds = 0.15269546
+recompile_seconds = 0.0
+seconds = 2.990913
+
+[[phase_repetitions]]
+equal_to_public = true
+iteration = 0
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "phase_first_after_public_priming"
+
+    [phase_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [phase_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [phase_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[phase_repetitions]]
+equal_to_public = true
+iteration = 1
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "warm_phase"
+
+    [phase_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [phase_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [phase_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[phase_repetitions]]
+equal_to_public = true
+iteration = 2
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1054612
+sample_kind = "warm_phase"
+
+    [phase_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [phase_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [phase_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[phase_repetitions]]
+equal_to_public = true
+iteration = 3
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "warm_phase"
+
+    [phase_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [phase_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [phase_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+
+[provenance]
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+active_project_sha256 = "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"
+adjacent_manifest_sha256 = "unavailable"
+blas_threads = 1
+compile_enabled = 1
+cpu = "apple-m3"
+harness_sha256 = "fd0df29372da8eb855858cd2976f3b85b33f7298c8b0f9530d301454ba426057"
+inline_enabled = 1
+julia_version = "1.13.1"
+machine = "arm64-apple-darwin27.0.0"
+opt_level = 2
+package_root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+parent_harness_sha256 = "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4"
+threads = 1
+
+    [provenance.package_versions]
+    AMAPSim = "0.1.0"
+    MultiScaleTreeGraph = "0.16.0"
+    PlantGeom = "0.20.0"
+    PlantSimEngine = "0.15.1"
+
+    [provenance.source_files]
+    "Project.toml" = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+    "src/AMAPSim.jl" = "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966"
+    "src/development/branching.jl" = "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48"
+    "src/development/event_queue.jl" = "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+    "src/development/geometry.jl" = "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34"
+    "src/development/kernels.jl" = "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475"
+    "src/development/site_ledger.jl" = "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5"
+    "src/generation.jl" = "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885"
+    "src/geometry/reconstruction.jl" = "707c1d6f5b63c8325bfcd0e3c844317b79e945b45036a6c5a6324a39aa8720e5"
+    "src/geometry/secondary_growth.jl" = "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa"
+    "src/modeling.jl" = "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f"
+    "src/models/architecture_development.jl" = "8c7ef60663e350a9262a915a915958a6f9e5dfcfb77553580e4bb77549f89b08"
+    "src/native/applications.jl" = "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1"
+    "src/native/categories.jl" = "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843"
+    "src/native/fpa_import.jl" = "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf"
+    "src/native/initiation.jl" = "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36"
+    "src/native/physiological_age.jl" = "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0"
+    "src/native/registry.jl" = "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0"
+    "src/native/replacement.jl" = "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3"
+    "src/native/switching.jl" = "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf"
+    "src/native/templates.jl" = "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3"
+    "src/native/toml_exchange.jl" = "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e"
+    "src/outputs/manifest.jl" = "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da"
+    "src/outputs/mtg.jl" = "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c"
+    "src/outputs/tables.jl" = "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd"
+    "src/parameters/interpolation.jl" = "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736"
+    "src/parameters/legacy_fpa.jl" = "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6"
+    "src/parameters/legacy_schema.jl" = "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6"
+    "src/parameters/types.jl" = "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027"
+    "src/stochastic/sampling.jl" = "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd"
+    "src/topology/normalization.jl" = "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56"
+    "src/topology/schema.jl" = "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+
+[[public_repetitions]]
+equal_to_first = true
+iteration = 0
+output_extraction_requested = true
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "first_public_call"
+
+    [public_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [public_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [public_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[public_repetitions]]
+equal_to_first = true
+iteration = 1
+output_extraction_requested = true
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "warm_public"
+
+    [public_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [public_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [public_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[public_repetitions]]
+equal_to_first = true
+iteration = 2
+output_extraction_requested = true
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "warm_public"
+
+    [public_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [public_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [public_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[public_repetitions]]
+equal_to_first = true
+iteration = 3
+output_extraction_requested = true
+output_nonmutation_checked = true
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+retained_state_bytes = 1042324
+sample_kind = "warm_public"
+
+    [public_repetitions.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [public_repetitions.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [public_repetitions.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"

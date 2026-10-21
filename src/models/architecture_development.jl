@@ -2425,6 +2425,24 @@ function _geometry_reference_age(node, fallback::Float64)
     return Float64(value) - 1.0
 end
 
+# Preserve preorder while visiting only the nodes owned by this axis. Nested
+# axes own their whole subtrees, even when intermediate botanical levels are
+# compressed. Keep this query local so topology changes need no separate cache.
+function _axis_owned_nodes(axis, target_symbol::Symbol)
+    owned = typeof(axis)[]
+    pending = typeof(axis)[axis]
+    while !isempty(pending)
+        node = pop!(pending)
+        node !== axis && symbol(node) == AMAPSIM_MTG_SYMBOLS.axis && continue
+        symbol(node) == target_symbol && push!(owned, node)
+        children = MultiScaleTreeGraph.children(node)
+        for i in lastindex(children):-1:firstindex(children)
+            push!(pending, children[i])
+        end
+    end
+    return owned
+end
+
 function _update_axis_dimensions!(
     parent_axis,
     actual_test_count::Integer,
@@ -2446,22 +2464,15 @@ function _update_axis_dimensions!(
     ))
     initial_reference_age = _axis_initial_reference_age(parent_axis)
     scope_totals = Dict{Tuple{Int,Symbol,Bool},Int}()
-    phytomers = traverse(
-        parent_axis,
-        identity;
-        type=typeof(parent_axis),
-        filter_fun=node -> begin
-            symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
-            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
-                parent_axis || return false
-            axis_phytomer_index = get(
-                MultiScaleTreeGraph.node_attributes(node),
-                :AxisPhytomerIndex,
-                nothing,
-            )
-            return axis_phytomer_index isa Integer
-        end,
-    )
+    phytomers = _axis_owned_nodes(parent_axis, AMAPSIM_MTG_SYMBOLS.phytomer)
+    filter!(phytomers) do node
+        axis_phytomer_index = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :AxisPhytomerIndex,
+            nothing,
+        )
+        return axis_phytomer_index isa Integer
+    end
     sort!(phytomers; by=node -> node[:AxisPhytomerIndex])
     for phytomer in phytomers
         organ = only(
@@ -2623,10 +2634,8 @@ function _branch_phyllotaxy(
         bearer_phytomer[:AxisInternodeIndex],
         "bearer axis internode index for phyllotaxy",
     )
-    previous_sites = filter(traverse(bearer_axis, identity)) do node
-        symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer || return false
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === bearer_axis ||
-            return false
+    previous_sites = _axis_owned_nodes(bearer_axis, AMAPSIM_MTG_SYMBOLS.phytomer)
+    filter!(previous_sites) do node
         axis_internode_index = get(
             MultiScaleTreeGraph.node_attributes(node),
             :AxisInternodeIndex,
@@ -2678,22 +2687,15 @@ function _branch_phyllotaxy(
 end
 
 function _update_lateral_insertion_angles!(bearer_axis, parameters)
-    growth_units = traverse(
-        bearer_axis,
-        identity;
-        type=typeof(bearer_axis),
-        filter_fun=node -> begin
-            symbol(node) == AMAPSIM_MTG_SYMBOLS.growth_unit || return false
-            _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
-                bearer_axis || return false
-            physiological_age = get(
-                MultiScaleTreeGraph.node_attributes(node),
-                :PhysiologicalAge,
-                nothing,
-            )
-            return physiological_age isa Real
-        end,
-    )
+    growth_units = _axis_owned_nodes(bearer_axis, AMAPSIM_MTG_SYMBOLS.growth_unit)
+    filter!(growth_units) do node
+        physiological_age = get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :PhysiologicalAge,
+            nothing,
+        )
+        return physiological_age isa Real
+    end
     total_growth_units = length(growth_units)
     child_axes = traverse(
         bearer_axis,
@@ -2764,22 +2766,15 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
                 throw(BoundsError(parameters.lateral_productions, lateral_index))
             parameters.lateral_productions[lateral_index].organ_symbol
         end
-        child_products = traverse(
-            child_axis,
-            identity;
-            type=typeof(child_axis),
-            filter_fun=node -> begin
-                symbol(node) == product_symbol || return false
-                _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) ===
-                    child_axis || return false
-                axis_product_index = get(
-                    MultiScaleTreeGraph.node_attributes(parent(node)),
-                    :AxisInternodeIndex,
-                    nothing,
-                )
-                return axis_product_index isa Integer
-            end,
-        )
+        child_products = _axis_owned_nodes(child_axis, product_symbol)
+        filter!(child_products) do node
+            axis_product_index = get(
+                MultiScaleTreeGraph.node_attributes(parent(node)),
+                :AxisInternodeIndex,
+                nothing,
+            )
+            return axis_product_index isa Integer
+        end
         if !isempty(child_products)
             first_product = argmin(
                 node -> parent(node)[:AxisInternodeIndex],
@@ -3309,15 +3304,23 @@ function _adjacent_axis_phytomer(parent_axis, phytomer, direction)
     )
     adjacent_index = iszero(direction) ? current_index - 1 : current_index + 1
     adjacent_index > 0 || return nothing
-    for candidate in traverse(parent_axis, identity)
-        symbol(candidate) == AMAPSIM_MTG_SYMBOLS.phytomer || continue
-        _ancestor_with_symbol(candidate, AMAPSIM_MTG_SYMBOLS.axis) === parent_axis ||
-            continue
-        get(
-            MultiScaleTreeGraph.node_attributes(candidate),
-            :AxisInternodeIndex,
-            nothing,
-        ) == adjacent_index && return candidate
+    pending = typeof(parent_axis)[parent_axis]
+    while !isempty(pending)
+        candidate = pop!(pending)
+        candidate !== parent_axis &&
+            symbol(candidate) == AMAPSIM_MTG_SYMBOLS.axis && continue
+        if symbol(candidate) == AMAPSIM_MTG_SYMBOLS.phytomer &&
+           get(
+               MultiScaleTreeGraph.node_attributes(candidate),
+               :AxisInternodeIndex,
+               nothing,
+           ) == adjacent_index
+            return candidate
+        end
+        children = MultiScaleTreeGraph.children(candidate)
+        for i in lastindex(children):-1:firstindex(children)
+            push!(pending, children[i])
+        end
     end
     return nothing
 end

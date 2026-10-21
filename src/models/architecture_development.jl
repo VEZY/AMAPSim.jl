@@ -106,6 +106,61 @@ mutable struct ApicalBudState{T<:Real}
     organ_symbol::Symbol
 end
 
+# Stage private state without the generic deepcopy traversal. All nested state
+# records are immutable values; only the seven vector fields need new storage.
+# Preserve a legal alias between the two Float64 history vectors, and retain
+# full deepcopy semantics for generic clocks that may contain mutable data.
+function _copy_apical_bud_state(state::ApicalBudState{T}) where {T<:Real}
+    isbitstype(T) || return deepcopy(state)
+    initial_probabilities = copy(state.immediate_markov_initial_probabilities)
+    previous_positions = state.immediate_markov_previous_positions ===
+                         state.immediate_markov_initial_probabilities ?
+                         initial_probabilities : copy(state.immediate_markov_previous_positions)
+    return ApicalBudState{T}(
+        state.bud_id,
+        state.vigor,
+        state.rhythm,
+        state.previous_polycyclic,
+        state.growth_unit_index,
+        state.maximum_growth_unit_count,
+        state.maximum_reference_age,
+        state.ended,
+        state.initial_dormancy,
+        state.dormancy_growth_unit_delay_remaining,
+        state.dormancy_test_delay_remaining,
+        state.dormancy_test_index_within_growth_unit,
+        state.dormancy_incremental_test_delay,
+        state.dormancy_complete,
+        state.pruning_reference_age,
+        state.growth_unit_test_count,
+        state.time_per_test,
+        state.planned_cycle_count,
+        state.cycle_index,
+        state.test_index_within_growth_unit,
+        state.test_index_within_cycle,
+        state.test_count_on_axis,
+        state.internode_count_within_growth_unit,
+        state.internode_count_within_cycle,
+        state.internode_count_on_axis,
+        state.phytomer_count_within_zone,
+        state.immediate_branching_order,
+        copy(state.legacy_branching_states),
+        copy(state.immediate_markov_states),
+        initial_probabilities,
+        previous_positions,
+        copy(state.immediate_markov_previous_zone_indices),
+        copy(state.immediate_semimarkov_states),
+        copy(state.delayed_markov_states),
+        state.neoformed_zone_started,
+        state.neoformed_test_count,
+        state.growth_unit_node_id,
+        state.cycle_node_id,
+        state.zone_node_id,
+        state.cycle,
+        state.organ_symbol,
+    )
+end
+
 function _legacy_states_from_immediate_observer(states)
     return LegacyBranchingSiteState[
         isnothing(value) ?
@@ -5023,7 +5078,7 @@ function _process_apical_growth_event!(
     parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
     lateral_branching_enabled = _axis_allows_lateral_branching(parent_axis)
     reiteration_context = _axis_reiteration_context(parent_axis)
-    candidate_state = deepcopy(status.bud_states[event.bud_id])
+    candidate_state = _copy_apical_bud_state(status.bud_states[event.bud_id])
     candidate_rng = copy(status.rng)
     immediate_branching_limit = _immediate_branching_limit(
         candidate_state,

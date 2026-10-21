@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "b0615ffa676c7da6a20d8dd735ad7afe25d6fd3e",
+  "scope": "Targeted apical-bud candidate copies on pinned Rauh and Merisier, ordinary StandardSampling/Xoshiro, seed1, stages2/3.",
+  "protocol": {
+    "fresh_child_per_profile_revision": true,
+    "compiler_flags": [
+      "--compile=yes",
+      "-O2"
+    ],
+    "threads": 1,
+    "blas_threads": 1,
+    "stage_order": [
+      2,
+      3
+    ],
+    "warm_public_samples": 3,
+    "warm_phase_samples": 3,
+    "evals": 1,
+    "hard_child_seconds": 360,
+    "soft_driver_seconds_after_include": 330,
+    "measurements_serial": true,
+    "simulation_timer": "advance_to! on fresh topology/model, after public priming; no subtraction of compilation",
+    "first_public_timer": "generate_plant including FPA parsing/construction/growth; package loading measured separately",
+    "complete_bud_validation": "Full canonical field projection on one additional deterministic fresh plant per stage/revision, beside exact RNG/state/output checks on all timed repetitions.",
+    "micro_copy": "Five batches per implementation and stage, ten copies of each retained real bud per batch; source states remain read-only.",
+    "geometry": false,
+    "native_replay_hard_seconds_per_profile": 180,
+    "global_test_hard_seconds": 900
+  },
+  "status": "baseline_measurements_in_progress"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "forced_stop_after_interactive_repl_survived_sigterm",
+  "watchdog_triggered_seconds": 249.01557516597677,
+  "prior_children_seconds": 349.162844917,
+  "cumulative_at_watchdog_trigger_seconds": 598.1784200829768,
+  "target_pid": 79815,
+  "observed_alive_after_sigterm": true,
+  "followup_sigkill_sent": true,
+  "followup_sigkill_confirmed_process_exiting": true,
+  "hard_end_to_end_600_second_limit_certified": false,
+  "new_julia_runs_after_timeout": 0,
+  "note": "SIGTERM did not guarantee termination of this interactive REPL. Current watchdog changed to SIGKILL; no further run validates that change."
+}

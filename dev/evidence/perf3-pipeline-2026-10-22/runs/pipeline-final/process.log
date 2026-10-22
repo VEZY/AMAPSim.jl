@@ -1,0 +1,30 @@
+PIPELINE_BOOT julia=1.13.1 thread=1
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.0 exact=true elapsed=82.8394445
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.25 exact=true elapsed=168.470856417
+ERROR: LoadError: pipeline oracle: full live runtime digest differs at (:rauh, 0.5) (including buds, scheduler and PSE step)
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] demand
+    @ ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl:40 [inlined]
+  [3] verify_live!(oracle::Main.AMAPSimPipelineValidation.PipelineOracle.Oracle, controller::Main.AMAPSimPipelineValidation.AMAPSimGrowthMeasurements.AMAPSimGrowthViewer.AMAPSimInteractiveGrowth.GrowthSession)
+    @ Main.AMAPSimPipelineValidation.PipelineOracle ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl:156
+  [4] macro expansion
+    @ ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:69 [inlined]
+  [5] macro expansion
+    @ ./timing.jl:699 [inlined]
+  [6] run_cycle!(viewer::@NamedTuple{fig::Makie.Figure, figure::Makie.Figure, axis::Makie.Axis3, screen::GLMakie.Screen{GLFW.Window}, controller::Main.AMAPSimPipelineValidation.AMAPSimGrowthMeasurements.AMAPSimGrowthViewer.AMAPSimInteractiveGrowth.GrowthSession, mesh_observable::Observables.Observable{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position,), Tuple{Vector{GeometryBasics.Point{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}, plot::Makie.Mesh{Tuple{GeometryBasics.Mesh{3, Float32, GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}, (:position, :normal), Tuple{Vector{GeometryBasics.Point{3, Float32}}, Vector{GeometryBasics.Vec{3, Float32}}}, Vector{GeometryBasics.NgonFace{3, GeometryBasics.OffsetInteger{-1, UInt32}}}}}}, task::Nothing, controls::@NamedTuple{profile::Makie.Menu, play::Makie.Button, step::Makie.Button, reset::Makie.Button, history::Makie.Menu, fit::Makie.Button}, horizon_label::Makie.Label, count_label::Makie.Label, timing_label::Makie.Label, status_label::Makie.Label, published_frame::Base.RefValue{Any}, fitted_bounds::Base.RefValue{Any}, fitted_generation::Base.RefValue{Int64}, refreshing_history::Base.RefValue{Bool}, pending_reset::Base.RefValue{Union{Nothing, Symbol}}, pending_steps::Base.RefValue{Int64}, pending_frame::Base.RefValue{Any}, close_requested::Base.RefValue{Bool}, screen_destroyed::Base.RefValue{Bool}, listeners::Vector{Any}, publish!::Main.AMAPSimPipelineValidation.AMAPSimGrowthMeasurements.AMAPSimGrowthViewer.var"#21#22"{Base.RefValue{Any}}, close!::Main.AMAPSimPipelineValidation.AMAPSimGrowthMeasurements.AMAPSimGrowthViewer.var"#23#24"{Base.RefValue{Any}}}, oracle::Main.AMAPSimPipelineValidation.PipelineOracle.Oracle, profile::Symbol, cycle::Int64, report::Dict{String, Any}, output::String, hard_seconds::Int64)
+    @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:68
+  [7] run_profile!(profile::Symbol, oracle::Main.AMAPSimPipelineValidation.PipelineOracle.Oracle, report::Dict{String, Any}, output::String, hard_seconds::Int64)
+    @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:112
+  [8] run_validation(; frozen_inputs::String, geometry_receipt::String, output::String, hard_seconds::Int64)
+    @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:213
+  [9] top-level scope
+    @ ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/driver-final.jl:6
+ [10] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [11] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [12] _start()
+    @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/driver-final.jl:6

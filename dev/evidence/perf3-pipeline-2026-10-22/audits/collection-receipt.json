@@ -1,0 +1,81 @@
+{
+  "aggregate_controlled_julia_runtime_seconds": null,
+  "baseline_issue": "Original viewer.close! left a closed screen in ALL_SCREENS; baseline confirms explicit destroy removes it. Candidate worker=false cleanup is observed in failed-run finally blocks; broader worker qualification remains incomplete in partial mode.",
+  "controls_status": "not_completed",
+  "cumulative_clock_at_watchdog_trigger_seconds": 598.1784200829768,
+  "deadline_status": "deadline_triggered_termination_not_certified",
+  "failed_attempts": [
+    "Initial pipeline stopped before frame zero on a repr-dependent full-runtime fingerprint. Runtime diagnosis confirms Main import display qualification. Its zero-frame attempt is excluded from timing summaries.",
+    "Second pipeline stopped after Rauh horizons zero and 0.25 on nonportable Dict repr at 0.5. Both failed frame records are retained as diagnostics and excluded from final timing summaries."
+  ],
+  "final_execution_mode": "Reused Kaimon process already containing AMAPSim; main-thread serial graphics/scientific evaluation. No fresh-startup claim. Watchdog exhausted remaining budget, but SIGTERM failed to stop the interactive process. Later SIGKILL was confirmed. End-to-end 600s limit, task finalizer and LOAD_PATH restoration are not certified.",
+  "frozen_input_binary": {
+    "bytes": 3844536,
+    "original_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin",
+    "retained": false,
+    "sha256": "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+  },
+  "hard_end_to_end_600_second_limit_certified": false,
+  "internal_final_source_guard_completed": false,
+  "manifests_require_explicit_force_stage": [
+    "dev/evidence/perf3-pipeline-2026-10-22/environments/interactive_growth/Manifest.toml",
+    "dev/evidence/perf3-pipeline-2026-10-22/environments/session_active/Manifest-v1.13.toml",
+    "dev/evidence/perf3-pipeline-2026-10-22/environments/session_workspace/Manifest.toml"
+  ],
+  "omitted": "Frozen binary, RPC/config/secrets/tool inventories, unrelated history, redundant core geometry and prior comparison reports.",
+  "pipeline_status": "incomplete_budget_exhausted",
+  "qualification": "No final pipeline timing, controls, PNG, worker-lifecycle or complete end-guard qualification; PERF-3 remains open.",
+  "qualified_final_frame_measurement_count": 0,
+  "raw_interrupted_pipeline_status": "running",
+  "raw_last_attempt_frame_count": 1,
+  "requested_hard_runtime_budget_seconds": 600,
+  "runs": {
+    "baseline-close": {
+      "close_receipt": "(elapsed_seconds = 42.171572917, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "e879c80b53397a7773010aedd9ca136ed0adf605de41b2249c2b8d9e5ce45503",
+      "elapsed_seconds": 42.171572917,
+      "guarded_file_count": 284,
+      "metric_status": "diagnostic_only"
+    },
+    "pipeline": {
+      "close_receipt": "(elapsed_seconds = 115.253457209, running = false, exitcode = 1, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "e864cbcc4c467c49277b25ce971e676429e12b1c9c18de9529c86562f5b74ce0",
+      "elapsed_seconds": 115.253457209,
+      "guarded_file_count": 287,
+      "metric_status": "failed_before_frames_excluded_from_metrics"
+    },
+    "pipeline-final": {
+      "close_receipt": "(elapsed_seconds = 174.054927375, running = false, exitcode = 1, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "60fbf9703d274f26cc4408678e909f55a21a97dcab55435032ab1917b8f42dab",
+      "elapsed_seconds": 174.054927375,
+      "guarded_file_count": 287,
+      "metric_status": "failed_two_frames_excluded_from_metrics"
+    },
+    "runtime-diagnosis": {
+      "close_receipt": "(elapsed_seconds = 17.682887416, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "d8c4207456480b50a479fd0c74e4a2b064539ef0a7ff38c758aa113274d42b7e",
+      "elapsed_seconds": 17.682887416,
+      "guarded_file_count": 179,
+      "metric_status": "diagnostic_only"
+    },
+    "session-final": {
+      "completion": null,
+      "driver_sha256_at_launch": "8902e1f0dd2a5e4c0a881f5b0ab27ed56a56026ad76e71c61d38fa9a4c48e570",
+      "elapsed_seconds": 249.01557516597677,
+      "elapsed_seconds_scope": "watchdog trigger only; process termination was delayed",
+      "guarded_file_count": 750,
+      "metric_status": "incomplete_budget_exhausted_excluded_from_metrics",
+      "mode": "existing Kaimon process; main-thread async task; SIGTERM watchdog triggered but process survived; later SIGKILL confirmed; LOAD_PATH finalizer not observed",
+      "watchdog_result": {
+        "deadline_seconds": 249,
+        "elapsed_seconds": 249.01557516597677,
+        "status": "timed_out",
+        "target_pid": 79815
+      }
+    }
+  },
+  "schema_version": 1,
+  "static_source_guard_at_collection_matches_launch": true,
+  "status": "incomplete_budget_exhausted",
+  "watchdog_current_sigkill_change_validated": false
+}

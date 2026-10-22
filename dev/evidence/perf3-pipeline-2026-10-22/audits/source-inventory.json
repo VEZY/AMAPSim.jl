@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "bytes": 12969,
+      "path": "examples/interactive_growth/viewer.jl",
+      "sha256": "bf1eab3f4ac0d83028806cf4e8ff8a147d3a7e6acf42477a6c4a572feb12eca9"
+    },
+    {
+      "bytes": 20127,
+      "path": "examples/interactive_growth/measure.jl",
+      "sha256": "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355"
+    },
+    {
+      "bytes": 8436,
+      "path": "examples/interactive_growth/engine.jl",
+      "sha256": "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a"
+    },
+    {
+      "bytes": 14100,
+      "path": "examples/interactive_growth/validate_pipeline.jl",
+      "sha256": "3159e9ef0629fe3be617fc6ee21a19d3cacd2760276a5fa272baf83da9cac3ad"
+    },
+    {
+      "bytes": 11416,
+      "path": "examples/interactive_growth/pipeline-controls.jl",
+      "sha256": "1df259c704694d9f0615c5f4797ded46290f3df6de5393d32183b5e7571308ea"
+    },
+    {
+      "bytes": 19500,
+      "path": "examples/interactive_growth/pipeline-oracle.jl",
+      "sha256": "7e440be8c839fc7b768ecbb52b8d9e64ebeefe3ccec597211e24b5ec30146759"
+    },
+    {
+      "bytes": 772,
+      "path": "examples/interactive_growth/Project.toml",
+      "sha256": "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1"
+    },
+    {
+      "bytes": 80380,
+      "path": "examples/interactive_growth/Manifest.toml",
+      "sha256": "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417"
+    }
+  ],
+  "head_at_collection": "15ccb8a960ab61f3e19b2f8a8fc4310719ae7176",
+  "note": "File hashes identify candidate example code, including uncommitted changes; core geometry is referenced through existing source guards.",
+  "schema_version": 1
+}

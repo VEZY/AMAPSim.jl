@@ -809,6 +809,20 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   alias et les tests de prototypes existants concordent. Comparaison complète
   en **252,217 s**, sous un plafond de 420 s. Voir les
   [mesures et limites](dev/evidence/perf3-view-2026-10-22/README.md).
+  **Pipeline complet tenté, non qualifié (2026-10-22) :** la fermeture de
+  l'écran OpenGL possédé est corrigée : GLMakie conservait l'écran fermé dans
+  son registre jusqu'à destruction explicite. Deux essais interrompus passent
+  les gardes de fermeture en mode manuel ; les vrais contrôles du worker restent
+  à exercer. Les premières comparaisons de runtime fondées sur `repr` se sont
+  révélées sensibles aux noms de types et à l'ordre des dictionnaires ; l'outil
+  expérimental compare désormais tous les champs structurellement face à des
+  références indépendantes, avec les gardes figées topologie/attributs/RNG/maillage.
+  La dernière tentative n'accepte que Rauh 0 avant timeout ; aucune trajectoire
+  chaude ni mesure mémoire multi-cycle n'est qualifiée. Le watchdog se déclenche
+  à **598,178 s cumulées**, mais SIGTERM ne termine pas le REPL ; un SIGKILL
+  ultérieur est nécessaire. Le plafond strict de terminaison à 600 s n'est donc
+  pas certifié. Aucun nouveau run Julia après cet arrêt. Voir les
+  [preuves partielles et limites](dev/evidence/perf3-pipeline-2026-10-22/README.md).
   **Suite bornée :** re-mesurer le pipeline interactif complet, la cadence et
   la mémoire sur des frames répétées avant une reconstruction partielle globale.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques

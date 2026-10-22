@@ -1,0 +1,1 @@
+{"ses": "df741517", "e": "(elapsed_seconds=((iszero(perf3pipe_pipeline_finished_ns[]) ? time_ns() : perf3pipe_pipeline_finished_ns[])-perf3pipe_pipeline_started_ns)/1e9,running=process_running(perf3pipe_pipeline_proc),exitcode=perf3pipe_pipeline_proc.exitcode,termsignal=perf3pipe_pipeline_proc.termsignal,timed_out=perf3pipe_pipeline_timeout)", "q": false, "max_output": 1200}

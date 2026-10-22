@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "4-element Vector{Tuple{String, Bool}}:\n (\"pipeline-oracle.jl\", 1)\n (\"pipeline-controls.jl\", 1)\n (\"validate_pipeline.jl\", 1)\n (\"viewer.jl\", 1)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "f33bd8d2"
+  }
+}

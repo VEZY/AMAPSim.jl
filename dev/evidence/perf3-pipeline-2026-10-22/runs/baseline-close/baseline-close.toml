@@ -1,0 +1,10 @@
+after_creation = 1
+after_destroy = 0
+after_existing_close = 1
+before = 0
+glmakie_source = "/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl"
+glmakie_version = "0.13.16"
+open_after_close = false
+seconds = 41.825846542
+status = "confirmed_retained_screen"
+thread_id = 1

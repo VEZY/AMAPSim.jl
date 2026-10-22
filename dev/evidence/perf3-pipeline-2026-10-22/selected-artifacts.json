@@ -1,0 +1,529 @@
+{
+  "artifacts": [
+    {
+      "bytes": 277,
+      "path": "runs/baseline-close/baseline-close.toml",
+      "sha256": "89042ab2f1e08884466a715ccf64a69def312e08e2c8b3b558703870cc9e2bd4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/baseline-close.toml"
+    },
+    {
+      "bytes": 656,
+      "path": "runs/baseline-close/close-args.json",
+      "sha256": "f81d28bb01b981bef061e674a05ed526a49c7c67e7463b5cb3415a77c4742a56",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/close-args.json"
+    },
+    {
+      "bytes": 260,
+      "path": "runs/baseline-close/close-result.json",
+      "sha256": "84ad4135a5d09355ad5ee1ae150aa56f1f63baf18eb67bd79e1956480948de0b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/close-result.json"
+    },
+    {
+      "bytes": 1787,
+      "path": "runs/baseline-close/launch-args.json",
+      "sha256": "b2abfbc72a3cd38012ae880052e38384638fa3bb9c8edfcdb8822bcc7a5912a7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/launch-args.json"
+    },
+    {
+      "bytes": 240,
+      "path": "runs/baseline-close/launch-result.json",
+      "sha256": "b241688af671d18e65f8dcf04664c312d0c7887cb8897565db244707a4864d94",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/launch-result.json"
+    },
+    {
+      "bytes": 360,
+      "path": "runs/baseline-close/process.log",
+      "sha256": "e64a555675a0dd24d7b2f2bfefb69102d6011b99b14dd4b1b7041bcd7cb802d1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/process.log"
+    },
+    {
+      "bytes": 42203,
+      "path": "runs/baseline-close/source-before.json",
+      "sha256": "f505181e336ced393a9a8195ba5bf7f97863a317b7fec2bc151df2a4760ae0e1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/source-before.json"
+    },
+    {
+      "bytes": 419,
+      "path": "runs/baseline-close/status-args.json",
+      "sha256": "fb15118e1b1ef49423ae9c51cd34c4a46d20a44e5b4d44ed2a0e3215c689b09c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close/status-args.json"
+    },
+    {
+      "bytes": 584,
+      "path": "runs/pipeline/close-args.json",
+      "sha256": "da531006b8c8c669c6db2552d7e64a8319b24c2e6ae941d129b03e53120ba66c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/close-args.json"
+    },
+    {
+      "bytes": 261,
+      "path": "runs/pipeline/close-result.json",
+      "sha256": "359833fc98967f5fb00285e35f71d9cf57d92028f2f7cc3b1e7488ddfd048ab2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/close-result.json"
+    },
+    {
+      "bytes": 1626,
+      "path": "runs/pipeline/launch-args.json",
+      "sha256": "a2a032b8c0ba92c9af39dc1eeff43652a2d0aac401e9f7bed31fe4f8a34f58a3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/pipeline/launch-result.json",
+      "sha256": "08a81f0dcf622fead336ef3b66ac7f2df5ce8d4b0e64d36e0cff804e112f454c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/launch-result.json"
+    },
+    {
+      "bytes": 7797,
+      "path": "runs/pipeline/pipeline.toml",
+      "sha256": "b6b4a1ccfe000a85e28b462397fc84166d5c0312dd51f0172dcb67d493d1a8ed",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/pipeline.toml"
+    },
+    {
+      "bytes": 3642,
+      "path": "runs/pipeline/process.log",
+      "sha256": "5687692d45221e5abf026910d18b14c8f8af9156362441b4a78e417695d9a565",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/process.log"
+    },
+    {
+      "bytes": 42676,
+      "path": "runs/pipeline/source-before.json",
+      "sha256": "c5469c1014fdbd39770c5dc74d13bbb922c7f14ad68c093d19631922fe494653",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/source-before.json"
+    },
+    {
+      "bytes": 377,
+      "path": "runs/pipeline/status-args.json",
+      "sha256": "9f647832fa3f8f7458e6ba6c5ada803d1494441f4d5cd4c7c1cf7f219ebe3165",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/status-args.json"
+    },
+    {
+      "bytes": 261,
+      "path": "runs/pipeline/status-result.json",
+      "sha256": "483cb17fbcbf0fe9bac4d80ae6795954bd94cc0a8163c396c6107f5b3a77a287",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline/status-result.json"
+    },
+    {
+      "bytes": 692,
+      "path": "runs/runtime-diagnosis/close-args.json",
+      "sha256": "d94667416c73d57c6757eaeb4253da4f65852057182c70e0f5db843f7033a21a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/close-args.json"
+    },
+    {
+      "bytes": 260,
+      "path": "runs/runtime-diagnosis/close-result.json",
+      "sha256": "b172c2bab78973f6017ae3e66167d4c4b7ea5a334fb11e89b26ed62bb654221c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/close-result.json"
+    },
+    {
+      "bytes": 1858,
+      "path": "runs/runtime-diagnosis/launch-args.json",
+      "sha256": "94cef50c5774d33eb7b80cc24c9432f33b36061963a4e2462d17b0815361b14f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/launch-args.json"
+    },
+    {
+      "bytes": 240,
+      "path": "runs/runtime-diagnosis/launch-result.json",
+      "sha256": "f6525800a40f033c11bd340471589e7cf7ff5b2b7203d38d013cbd91bbc2008a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/launch-result.json"
+    },
+    {
+      "bytes": 49,
+      "path": "runs/runtime-diagnosis/process.log",
+      "sha256": "865f6b25b6dd5090645d43ee7c0f64488d8b56961827b68d79ff33691ba150eb",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/process.log"
+    },
+    {
+      "bytes": 1535259,
+      "path": "runs/runtime-diagnosis/runtime-diagnosis.toml",
+      "sha256": "f589d41f0c6906585243325a2f6b75379cd4116a9317021cf00be2b23820a239",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/runtime-diagnosis.toml"
+    },
+    {
+      "bytes": 27681,
+      "path": "runs/runtime-diagnosis/source-before.json",
+      "sha256": "f8492ef6964e915ebf67780816e340d838daed3600185d127d80620ec575a31b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/source-before.json"
+    },
+    {
+      "bytes": 440,
+      "path": "runs/runtime-diagnosis/status-args.json",
+      "sha256": "a3446ab99449dfc160e9984e655abc49c48a9dbf1277aa36eae30d6bcffcc5ef",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis/status-args.json"
+    },
+    {
+      "bytes": 656,
+      "path": "runs/pipeline-final/close-args.json",
+      "sha256": "2bee8d31bcb7238621c475ae8bcd2296315c52f81884b4a3cb9d08ad8ab2f2af",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/close-args.json"
+    },
+    {
+      "bytes": 261,
+      "path": "runs/pipeline-final/close-result.json",
+      "sha256": "c15ca0b8ff862c2a6eae163758e406b152db67c87b285e22a2b8eed2008abae8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/close-result.json"
+    },
+    {
+      "bytes": 1770,
+      "path": "runs/pipeline-final/launch-args.json",
+      "sha256": "fe134363a40fdc8915cee16da7052fe68b583f4f3a93c3a04f09bc13cee96d2a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/launch-args.json"
+    },
+    {
+      "bytes": 240,
+      "path": "runs/pipeline-final/launch-result.json",
+      "sha256": "02470a4cae618bd8fc839185260057b1870ff0c5af8c8dfa197dfaa2216250f4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/launch-result.json"
+    },
+    {
+      "bytes": 15086,
+      "path": "runs/pipeline-final/pipeline.toml",
+      "sha256": "357184fd22fc06772e1e15103d1ca371204af85a9dbcb30f63644c355da49a44",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/pipeline.toml"
+    },
+    {
+      "bytes": 3993,
+      "path": "runs/pipeline-final/process.log",
+      "sha256": "53caf636bfc3ca0ae653e75e9519c1a2b2cd3284ea528b5debbb610de9018325",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/process.log"
+    },
+    {
+      "bytes": 42688,
+      "path": "runs/pipeline-final/source-before.json",
+      "sha256": "90562c3a58e0762c6367878bda95735f4d769630e08dc9ea5ae9975ff946ae8a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/source-before.json"
+    },
+    {
+      "bytes": 419,
+      "path": "runs/pipeline-final/status-args.json",
+      "sha256": "1fee21c809d95e49abbb16dab2c837ed803ba3a6a320870f52a56aa2e875971a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final/status-args.json"
+    },
+    {
+      "bytes": 280,
+      "path": "runs/session-final/launch-args.json",
+      "sha256": "d8a3054f83651690e5d6da565b8dd2312a93d8867759d50ab9b337b0ff2602dd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/launch-args.json"
+    },
+    {
+      "bytes": 203,
+      "path": "runs/session-final/launch-result.json",
+      "sha256": "f09d48198d7e56c61c58483e2a9112ffa143ce7ac6e86ef4727bdae651188daa",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/launch-result.json"
+    },
+    {
+      "bytes": 147,
+      "path": "runs/session-final/launch-transport.log",
+      "sha256": "7b7da922b5b92a096349d62cda679fa5f6dc21bdbb08f8df99eca93556acc604",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/launch-transport.log"
+    },
+    {
+      "bytes": 9061,
+      "path": "runs/session-final/pipeline.toml",
+      "sha256": "e0369f0d7da8923d72a91028f6e7c969f99a54d250f0ba28e14804394b2bb836",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/pipeline.toml"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/session-final/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/process.log"
+    },
+    {
+      "bytes": 113739,
+      "path": "runs/session-final/source-before.json",
+      "sha256": "65e280b4c9043b78ad64a125b5be435d2e9fedafba804c35ef770969e7df99b1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/source-before.json"
+    },
+    {
+      "bytes": 119,
+      "path": "runs/session-final/watchdog-result.json",
+      "sha256": "671c5960486ae90e3bb31b6ff032b0fb2c28f77f8eef6cf655634fcae94a26c9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-final/watchdog-result.json"
+    },
+    {
+      "bytes": 17015,
+      "path": "drivers/audit-pipeline-partial.py",
+      "sha256": "fadaa1a71bb9c63528f457b4676eb7b0eef194e1bfe4ad4af311a8b1bc5a4435",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/audit-pipeline-partial.py"
+    },
+    {
+      "bytes": 33050,
+      "path": "drivers/audit-pipeline.py",
+      "sha256": "8e3a8b2dd151dd1fa219c1488c02ffbf0f2917d02bbe954ad98c49f23a23a653",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/audit-pipeline.py"
+    },
+    {
+      "bytes": 173,
+      "path": "audits/baseline-close-audit.json",
+      "sha256": "02ef3e121bc497944d6dd7427c98acb93b382e96473881a72e6d0eae521deec1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close-audit.json"
+    },
+    {
+      "bytes": 1270,
+      "path": "drivers/baseline-close.jl",
+      "sha256": "e879c80b53397a7773010aedd9ca136ed0adf605de41b2249c2b8d9e5ce45503",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close.jl"
+    },
+    {
+      "bytes": 115,
+      "path": "audits/budget-before-final.json",
+      "sha256": "d47e2c2e2ecf5ceacb65f839e23f1917138565daee9141eb7e729c6e6ad0f5e7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/budget-before-final.json"
+    },
+    {
+      "bytes": 189,
+      "path": "audits/budget-before-session.json",
+      "sha256": "dbc25c7325a3b4a2be263f88c458a619b9967f205ff0c81c02a4c3a651df0aa6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/budget-before-session.json"
+    },
+    {
+      "bytes": 23376,
+      "path": "drivers/collect-pipeline.py",
+      "sha256": "c6600dc3a0149887572f2cf0db99a73c781ec3fd476126f0022a8bfa62e79992",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/collect-pipeline.py"
+    },
+    {
+      "bytes": 4320,
+      "path": "drivers/diagnose-runtime-repr.jl",
+      "sha256": "476de1c101ee53ba5ca3ac16012a5f9e04a4094eebc926729b5b839f77b10323",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/diagnose-runtime-repr.jl"
+    },
+    {
+      "bytes": 1533,
+      "path": "drivers/diagnose-runtime.jl",
+      "sha256": "d8c4207456480b50a479fd0c74e4a2b064539ef0a7ff38c758aa113274d42b7e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/diagnose-runtime.jl"
+    },
+    {
+      "bytes": 1107,
+      "path": "drivers/driver-final.jl",
+      "sha256": "60fbf9703d274f26cc4408678e909f55a21a97dcab55435032ab1917b8f42dab",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/driver-final.jl"
+    },
+    {
+      "bytes": 808,
+      "path": "drivers/driver.jl",
+      "sha256": "e864cbcc4c467c49277b25ce971e676429e12b1c9c18de9529c86562f5b74ce0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/driver.jl"
+    },
+    {
+      "bytes": 108,
+      "path": "audits/failed-runtime-guard-audit.json",
+      "sha256": "e65f447d6fda271f36cab372eb0419bdf1fe761433c6f3260f1dd5235fccf77a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/failed-runtime-guard-audit.json"
+    },
+    {
+      "bytes": 622,
+      "path": "audits/forced-stop-audit.json",
+      "sha256": "7e559eb4ec15e9ec864fe2213f15094fd8a44efedc6f485f3c01cf4bac35ab3c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/forced-stop-audit.json"
+    },
+    {
+      "bytes": 2859,
+      "path": "drivers/manage-run.py",
+      "sha256": "b97f6215f6c9e74dba9506ebe6e582b32ef1959fcb6564c7d2505f5b627aad3e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/manage-run.py"
+    },
+    {
+      "bytes": 20127,
+      "path": "sources/measure-baseline.jl",
+      "sha256": "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/measure-baseline.jl"
+    },
+    {
+      "bytes": 145305,
+      "path": "audits/partial-audit.json",
+      "sha256": "492e71b432b194abf53753d2e98552109c7f301ab041627bb46ca2bfd0f6b764",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/partial-audit.json"
+    },
+    {
+      "bytes": 11416,
+      "path": "drivers/pipeline-controls.jl",
+      "sha256": "1df259c704694d9f0615c5f4797ded46290f3df6de5393d32183b5e7571308ea",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-controls.jl"
+    },
+    {
+      "bytes": 12743,
+      "path": "sources/pipeline-oracle-before-canonical-runtime.jl",
+      "sha256": "8144e8888ec45ce5249af0e49a59a8f77338d15f8e05ee3a4d638f5d0aab477f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-oracle-before-canonical-runtime.jl"
+    },
+    {
+      "bytes": 12412,
+      "path": "sources/pipeline-oracle-before-runtime-fix.jl",
+      "sha256": "6f52bd153df5f7cdaca9e3f40795d7be72450d13011aea66b631a5fb3d7fd40c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-oracle-before-runtime-fix.jl"
+    },
+    {
+      "bytes": 19500,
+      "path": "drivers/pipeline-oracle.jl",
+      "sha256": "7e440be8c839fc7b768ecbb52b8d9e64ebeefe3ccec597211e24b5ec30146759",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-oracle.jl"
+    },
+    {
+      "bytes": 160,
+      "path": "audits/post-timeout-source-audit.json",
+      "sha256": "ec5e0fa225cb6df4e3eaa8af9cb6c099a9695615e2d7d3ff3b6625b566851350",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/post-timeout-source-audit.json"
+    },
+    {
+      "bytes": 2865,
+      "path": "drivers/run-session-before-force-stop-fix.py",
+      "sha256": "5ae174efcbd94c10a3f43c90712c6c7062641c03fae354c58946a3c80c888388",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/run-session-before-force-stop-fix.py"
+    },
+    {
+      "bytes": 2865,
+      "path": "drivers/run-session.py",
+      "sha256": "cb54ce91b6bc003f515b8d0a1a3e1e2abfce577fea91b5d7dbc18a4153df13bb",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/run-session.py"
+    },
+    {
+      "bytes": 86,
+      "path": "audits/runtime-diagnosis-audit.json",
+      "sha256": "bebc3dc4302ddb1488ef11b2a2f48c8392370eba9f6d73916305f83badb8ab72",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis-audit.json"
+    },
+    {
+      "bytes": 724,
+      "path": "audits/runtime-repr-differences.json",
+      "sha256": "8829b6482decb8f87c99261eb2fb066f695771ae32f940b83dce0c27b363ecb4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-repr-differences.json"
+    },
+    {
+      "bytes": 145,
+      "path": "audits/second-runtime-guard-audit.json",
+      "sha256": "8e3a79e77be9168c8cc49cf31a89cb39e9845c1fdd021ed635f88f2aaa942721",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/second-runtime-guard-audit.json"
+    },
+    {
+      "bytes": 2470,
+      "path": "drivers/session-driver.jl",
+      "sha256": "8902e1f0dd2a5e4c0a881f5b0ab27ed56a56026ad76e71c61d38fa9a4c48e570",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-driver.jl"
+    },
+    {
+      "bytes": 13918,
+      "path": "sources/validate_pipeline-before-runtime-fix.jl",
+      "sha256": "3f939b8891df44a86a8a5cf8cdbd20cebdf869a7f7db901c0509dcee97063d92",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/validate_pipeline-before-runtime-fix.jl"
+    },
+    {
+      "bytes": 13918,
+      "path": "sources/validate_pipeline-before-warm-session.jl",
+      "sha256": "3f939b8891df44a86a8a5cf8cdbd20cebdf869a7f7db901c0509dcee97063d92",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/validate_pipeline-before-warm-session.jl"
+    },
+    {
+      "bytes": 14100,
+      "path": "drivers/validate_pipeline.jl",
+      "sha256": "3159e9ef0629fe3be617fc6ee21a19d3cacd2760276a5fa272baf83da9cac3ad",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/validate_pipeline.jl"
+    },
+    {
+      "bytes": 12563,
+      "path": "sources/viewer-baseline.jl",
+      "sha256": "1ea5b17a0f1bac60711affb3bc13bf7c90806060940907823d9321aeeb381a36",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/viewer-baseline.jl"
+    },
+    {
+      "bytes": 491,
+      "path": "context/investigate-result.json",
+      "sha256": "8ead3fea568c888e686f9441e3cd428e6bccb64af813d4f88df9b143b14572be",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/investigate-result.json"
+    },
+    {
+      "bytes": 336,
+      "path": "context/provenance-result.json",
+      "sha256": "27d70652bb486376a6a5166cb8740fec404d0505520d0358d101237885c6c017",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/provenance-result.json"
+    },
+    {
+      "bytes": 315,
+      "path": "context/parse-result.json",
+      "sha256": "e8941161cfe29c2a9809d839bb293eec4f98e241032bfb5094f51d384bdff7cc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/parse-result.json"
+    },
+    {
+      "bytes": 799,
+      "path": "context/parent-runtime-result.json",
+      "sha256": "8a237d2677f5c1bd57a445584854fdfa51897cbe2b50347c35b030f53ec29f65",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/parent-runtime-result.json"
+    },
+    {
+      "bytes": 2181,
+      "path": "context/parent-warm-state-result.json",
+      "sha256": "91c378b8c919af0349144b1bac0809c0101bb1e233299ba374480ff8ef2241e2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/parent-warm-state-result.json"
+    },
+    {
+      "bytes": 772,
+      "path": "environments/interactive_growth/Project.toml",
+      "sha256": "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+    },
+    {
+      "bytes": 80380,
+      "path": "environments/interactive_growth/Manifest.toml",
+      "sha256": "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml"
+    },
+    {
+      "bytes": 0,
+      "path": "environments/session_active/Manifest-v1.13.toml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Manifest-v1.13.toml"
+    },
+    {
+      "bytes": 1417,
+      "path": "environments/session_active/Project.toml",
+      "sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+    },
+    {
+      "bytes": 1224,
+      "path": "environments/session_workspace/Project.toml",
+      "sha256": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml"
+    },
+    {
+      "bytes": 44563,
+      "path": "environments/session_workspace/Manifest.toml",
+      "sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml"
+    },
+    {
+      "bytes": 69778,
+      "path": "audits/frozen-inputs.bin.toml",
+      "sha256": "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml"
+    },
+    {
+      "bytes": 1680,
+      "path": "audits/source-inventory.json",
+      "sha256": "6ca339f2e86c00fa2413757339ccfaec488973e819219bb9a4c0725999181149",
+      "source_path": "generated by collect-pipeline.py"
+    },
+    {
+      "bytes": 416,
+      "path": "audits/prior-comparison-reference.json",
+      "sha256": "e3ca9d8efc57e9fd479d59570cd9c2ce46e8387211c6005031de3ec460138c42",
+      "source_path": "generated by collect-pipeline.py"
+    },
+    {
+      "bytes": 4999,
+      "path": "audits/collection-receipt.json",
+      "sha256": "df6efd5d1abee22a6039653fcd577a5c7d7b2d72595e500679e9bffa42f8ddfe",
+      "source_path": "generated by collect-pipeline.py"
+    }
+  ],
+  "manifests_require_explicit_force_stage": [
+    "dev/evidence/perf3-pipeline-2026-10-22/environments/interactive_growth/Manifest.toml",
+    "dev/evidence/perf3-pipeline-2026-10-22/environments/session_active/Manifest-v1.13.toml",
+    "dev/evidence/perf3-pipeline-2026-10-22/environments/session_workspace/Manifest.toml"
+  ],
+  "schema_version": 1,
+  "scope": "All selected raw evidence and generated audit receipts; excludes this self-inventory and parent-authored README.",
+  "status": "incomplete_budget_exhausted",
+  "total_artifact_bytes": 2440021
+}

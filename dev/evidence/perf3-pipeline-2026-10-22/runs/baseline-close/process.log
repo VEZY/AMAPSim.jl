@@ -1,0 +1,1 @@
+BASELINE_CLOSE_CONFIRMED Dict{String, Any}("after_existing_close" => 1, "open_after_close" => false, "glmakie_source" => "/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl", "glmakie_version" => "0.13.16", "seconds" => 41.825846542, "after_destroy" => 0, "before" => 0, "status" => "confirmed_retained_screen", "thread_id" => 1, "after_creation" => 1)

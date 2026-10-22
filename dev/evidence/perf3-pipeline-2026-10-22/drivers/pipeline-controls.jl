@@ -1,0 +1,221 @@
+# Include only in a fresh, Kaimon-controlled main-thread graphics child.
+# No model parameters or RNG are authored here: controls invoke the real viewer.
+import TOML
+
+function pipeline_control_rss()
+    current = try
+        parse(Int, strip(read(`ps -o rss= -p $(getpid())`, String))) * 1024
+    catch
+        -1
+    end
+    live = isdefined(Base, :gc_live_bytes) ? Base.gc_live_bytes() : -1
+    return Dict{String,Any}("current_process_rss_bytes" => current,
+        "julia_gc_live_bytes" => live,
+        "process_cumulative_peak_rss_bytes" => Sys.maxrss())
+end
+
+function pipeline_control_gc()
+    GC.gc(true)
+    yield()
+    GC.gc(true)
+    return nothing
+end
+
+function pipeline_control_run(Viewer, profile)
+    GL = Viewer.GLMakie
+    Engine = Viewer.Engine
+    Observables = GL.Observables
+    checks = String[]
+    resets = Dict{String,Any}[]
+    require(condition, label) = condition ? push!(checks, label) :
+        error("pipeline control check failed: " * string(profile) * ": " * label)
+    function waitfor(predicate, label)
+        timedwait(predicate, 15.0; pollint=0.01) == :ok ||
+            error("pipeline control timed out: " * string(profile) * ": " * label)
+    end
+    function ready(v, generation, selected)
+        frame = v.published_frame[]
+        return v.controller.generation == generation && frame !== nothing &&
+            frame.generation == generation && frame.profile == selected &&
+            frame.horizon == 0.0 && v.pending_reset[] === nothing &&
+            !v.controller.busy
+    end
+    function record_reset(v, label)
+        pipeline_control_gc()
+        row = pipeline_control_rss()
+        merge!(row, Dict{String,Any}("label" => label,
+            "profile" => string(v.controller.profile),
+            "generation" => v.controller.generation,
+            "controller_summarysize_bytes" => Base.summarysize(v.controller),
+            "retained_frame_summarysize_bytes" => Base.summarysize(v.controller.frames),
+            "retained_metric_summarysize_bytes" => Base.summarysize(v.controller.metrics),
+            "frames" => length(v.controller.frames),
+            "metrics" => length(v.controller.metrics)))
+        push!(resets, row)
+        require(length(v.controller.frames) <= v.controller.frame_capacity,
+            label * " preserves frame bound")
+        require(length(v.controller.metrics) <= v.controller.metric_capacity,
+            label * " preserves metric bound")
+        return nothing
+    end
+    baseline_screens = Set(GL.ALL_SCREENS)
+    baseline_pool = Set(GL.SCREEN_REUSE_POOL)
+    v = Base.invokelatest(Viewer.create_viewer; profile, visible=false,
+        start_renderloop=false, worker=true, max_horizon=0.5, step=0.25,
+        frame_capacity=2, metric_capacity=3)
+    screen_ref = WeakRef(v.screen)
+    controller_ref = WeakRef(v.controller)
+    evicted_owners_ref = WeakRef(v.published_frame[].face_to_node)
+    old_scene_ref = WeakRef(v.controller.topology.scene)
+    handles = copy(v.listeners)
+    previous_generation = v.controller.generation
+    plot_count = length(v.axis.scene.plots)
+    closed = false
+    report = Dict{String,Any}("profile" => string(profile),
+        "initial_screens" => length(baseline_screens),
+        "initial_reuse_pool" => length(baseline_pool),
+        "reset_memory" => resets)
+    try
+        require(v.task isa Task && !istaskdone(v.task), "real worker task is active")
+        require(length(handles) == 7, "seven viewer-owned callbacks registered")
+        require(length(v.controller.frames) == 1 && length(v.controller.metrics) == 1,
+            "initial capture retained once")
+
+        v.controls.step.clicks[] += 1
+        waitfor(() -> v.published_frame[].horizon == 0.25 &&
+            !v.controller.busy, "step")
+        require(v.controller.live_horizon == 0.25, "Step advances one complete target")
+        require(v.controls.history.selection[] == 2, "history selects latest frame")
+        rng_before = copy(Engine.AMAPSim.PlantSimEngine.model_status(
+            v.controller.model, v.controller.topology.plant).rng)
+        v.controls.history.i_selected[] = 1
+        waitfor(() -> v.published_frame[].horizon == 0.0, "history")
+        require(v.controller.live_horizon == 0.25, "history does not rewind live model")
+        rng_after = copy(Engine.AMAPSim.PlantSimEngine.model_status(
+            v.controller.model, v.controller.topology.plant).rng)
+        require(isequal(rng_before, rng_after), "history preserves complete architecture RNG")
+        v.controls.play.clicks[] += 1
+        waitfor(() -> v.controller.live_horizon == 0.5 &&
+            !v.controller.playing && !v.controller.busy &&
+            v.published_frame[].horizon == 0.5, "play to end")
+        require(length(v.axis.scene.plots) == plot_count, "playback reuses one plot")
+        require(length(v.controller.frames) == 2, "history evicts beyond two frames")
+        pipeline_control_gc()
+        report["evicted_initial_owner_vector_released"] = evicted_owners_ref.value === nothing
+        require(report["evicted_initial_owner_vector_released"], "evicted payload is collectible")
+
+        # Invoke the actual Reset button, preserving the accepted profile/seed.
+        generation = v.controller.generation
+        v.controls.reset.clicks[] += 1
+        waitfor(() -> ready(v, generation + 1, profile), "Reset button")
+        require(v.controller.next_index == 1 && !v.controller.playing,
+            "Reset starts a fresh stopped run")
+        require(length(v.controller.frames) == 1 && length(v.controller.metrics) == 1,
+            "Reset drops prior frame and metric history")
+        record_reset(v, "reset_button")
+        report["original_scene_released_after_reset"] = old_scene_ref.value === nothing
+
+        # Manual pause after a complete asynchronous scientific step.
+        v.controls.play.clicks[] += 1
+        waitfor(() -> v.controller.live_horizon >= 0.25 &&
+            !v.controller.busy, "play before pause")
+        require(v.controller.playing, "Play remains active before terminal target")
+        v.controls.play.clicks[] += 1
+        require(!v.controller.playing && v.controls.play.label[] == "Play",
+            "Pause callback acknowledges stopped playback")
+        accepted = v.controller.live_horizon
+        sleep(0.18)
+        require(v.controller.live_horizon == accepted && !v.controller.busy,
+            "Pause retains the accepted complete-step boundary")
+
+        # Exercise menu index -> selection -> registered profile callback.
+        alternate = profile === :rauh ? :merisier : :rauh
+        generation = v.controller.generation
+        v.controls.profile.i_selected[] = alternate === :rauh ? 1 : 2
+        waitfor(() -> ready(v, generation + 1, alternate), "profile menu")
+        require(v.controller.profile === alternate, "profile menu rebuilds selected model")
+        require(length(v.axis.scene.plots) == plot_count, "profile change keeps one plot")
+        record_reset(v, "profile_menu")
+        generation = v.controller.generation
+        v.controls.profile.i_selected[] = profile === :rauh ? 1 : 2
+        waitfor(() -> ready(v, generation + 1, profile), "profile menu return")
+        record_reset(v, "profile_menu_return")
+
+        generation = v.controller.generation
+        for i in 1:10
+            Base.invokelatest(Viewer.request_reset!, v, isodd(i) ? alternate : profile)
+        end
+        waitfor(() -> ready(v, generation + 1, profile), "coalesced resets")
+        require(v.controller.generation == generation + 1,
+            "ten queued reset requests coalesce to latest")
+        record_reset(v, "coalesced_reset_requests")
+        require(v.controller.generation > previous_generation,
+            "all reset generations advance monotonically")
+    finally
+        Base.invokelatest(Viewer.close!, v)
+        waitfor(() -> istaskdone(v.task), "worker closure")
+        closed = true
+    end
+    require(closed && istaskdone(v.task) && !istaskfailed(v.task),
+        "worker terminates without failure")
+    require(v.controller.closed && !v.controller.playing && !v.controller.busy,
+        "controller closed and idle")
+    require(isempty(v.controller.frames) && isempty(v.controller.metrics),
+        "closed controller clears bounded histories")
+    require(isempty(v.listeners), "owned listener handles cleared")
+    require(all(handles) do handle
+        all(entry -> last(entry) !== handle.f, Observables.listeners(handle.observable))
+    end, "every owned callback is disconnected")
+    require(!isopen(v.screen), "screen is closed")
+    require(!(v.screen in GL.ALL_SCREENS) && !(v.screen in GL.SCREEN_REUSE_POOL),
+        "owned screen removed from global screen registries")
+    require(Set(GL.ALL_SCREENS) == baseline_screens &&
+        Set(GL.SCREEN_REUSE_POOL) == baseline_pool,
+        "unrelated screen registries preserved exactly")
+    require(v.screen.scene === nothing && isempty(v.screen.renderlist) &&
+        isempty(v.screen.cache) && isempty(v.screen.cache2plot),
+        "screen scene and render caches cleared")
+    require(v.screen.rendertask === nothing, "screen has no render task")
+    report["makie_current_figure_retains_owned_closed_figure"] =
+        GL.Makie.current_figure() === v.figure
+    report["checks"] = checks
+    report["check_count"] = length(checks)
+    report["status"] = "passed"
+    empty!(handles) # Callback closures must not pin the viewer during weak checks.
+    return report, (; screen=screen_ref, controller=controller_ref)
+end
+
+function validate_pipeline_controls(Viewer, output)
+    Threads.threadid() == 1 || error("pipeline controls require Kaimon mt=true/thread 1")
+    started = time_ns()
+    profiles = Dict{String,Any}[]
+    for profile in (:rauh, :merisier)
+        # Function boundary releases timed values, controller/viewer locals and
+        # callbacks before full-GC collectability observations are taken.
+        row, refs = Base.invokelatest(pipeline_control_run, Viewer, profile)
+        pipeline_control_gc()
+        row["screen_collectible_after_scope"] = refs.screen.value === nothing
+        row["controller_collectible_after_scope"] = refs.controller.value === nothing
+        row["post_scope_memory"] = pipeline_control_rss()
+        push!(profiles, row)
+        println("PIPELINE_CONTROLS profile=", profile, " checks=", row["check_count"])
+        flush(stdout)
+    end
+    report = Dict{String,Any}("status" => "passed", "profiles" => profiles,
+        "check_count" => sum(row["check_count"] for row in profiles),
+        "elapsed_seconds" => (time_ns() - started) / 1e9,
+        "limits" => [
+            "Two short worker lifecycles, not long-term leak or GPU-memory qualification.",
+            "Buttons and menu indices invoke real Observable callbacks; no manual usability claim.",
+            "Pause is cooperative between complete scientific steps.",
+            "RSS is current ps RSS in KiB converted to bytes; maxrss is a separate cumulative peak.",
+            "Makie retains its latest current Figure; this bounded global retention is reported and not cleared by the helper.",
+            "Post-scope WeakRefs are observations; registry, task, callback and bounded-history assertions are the required lifecycle gates.",
+        ])
+    open(output, "w") do io
+        TOML.print(io, report; sorted=true)
+    end
+    println("PIPELINE_CONTROLS_COMPLETE checks=", report["check_count"])
+    flush(stdout)
+    return report
+end

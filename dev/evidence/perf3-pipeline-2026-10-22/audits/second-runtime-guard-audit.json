@@ -1,0 +1,6 @@
+{
+  "status": "stopped_first_nonportable_runtime_repr",
+  "source_unchanged_at_close": true,
+  "frames_before_stop": 2,
+  "guarded_files": 287
+}

@@ -1,0 +1,125 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+amapsim_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+elapsed_seconds_including_module_load = 113.506343416
+error = "pipeline oracle: full live runtime digest differs at (:rauh, 0.0) (including buds, scheduler and PSE step)"
+frames = []
+geometry_seed = 0
+glmakie_source = "/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl"
+glmakie_version = "0.13.16"
+hard_process_budget_seconds = 557
+inline_enabled = 1
+julia_version = "1.13.1"
+limits = ["One bounded serial GL pilot, two warm repetitions per horizon, descriptive p95; not a frame-rate guarantee.", "Frame timers exclude oracles, full-GC memory observations, report I/O and screenshots.", "Nested engine/core timers overlap. colorbuffer renders, synchronizes and reads pixels back; it is not pure GPU time or input-to-screen latency.", "Current RSS and GC live bytes include compiler, GL caches and validation fixtures. Cumulative peak RSS never measures current retention; VRAM is not measured.", "Workers and actual Observable controls are checked separately from manual serial frame measurements.", "Actual capture geometry RNG is internal; unchanged geometry source retains preceding104pair qualification, plus new reference RNG checks.", "Makie's latest CURRENT_FIGURE may retain its final display mesh; this single-global-object retention is distinguished from accumulation across resets."]
+opt_level = 2
+plantgeom_source = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl"
+profile_order = ["rauh", "merisier"]
+schema_version = 1
+seed = 1
+source_files_unchanged = true
+status = "failed"
+targets = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+thread_id = 1
+threads = 1
+warm_cycles_per_profile = 2
+
+[memory_after_oracle_load]
+cumulative_peak_rss_bytes = 0x4d0ac000
+current_rss_bytes = 1292402688
+current_rss_source = "macOS ps RSS KiB * 1024"
+julia_gc_live_bytes = 179726640
+
+    [memory_after_oracle_load.full_gc_observation]
+    allocated_bytes = 112
+    allocation_count = 3
+    compile_seconds = 0.0
+    gc_seconds = 0.262821459
+    recompile_seconds = 0.0
+    seconds = 0.262883167
+
+[module_loading]
+allocated_bytes = 1631052464
+allocation_count = 24338985
+compile_seconds = 6.693196172
+gc_seconds = 0.842964085
+recompile_seconds = 5.124338708
+seconds = 33.560811458
+
+[oracle]
+cached_numeric_mesh_payload_bytes = 0
+diagnostic_timer_scope = "all oracle calls must remain outside simulation, geometry, publication and synchronized-render timers"
+frame_check_count = 0
+frozen_input_scenes_retained_as_fixtures = 26
+frozen_inputs_sha256 = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+frozen_metadata_sha256 = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+frozen_scene_count = 26
+geometry_rng_scope = "new reference reconstruction plus preceding 104 exact pairs; actual display capture RNG is internal and not observed directly"
+independent_reference_reconstructions = 0
+julia_version = "1.13.1"
+live_check_count = 0
+preceding_comparison_sha256 = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"
+prior_exact_pair_count = 104
+reference_cache_contains_scenes = false
+
+[oracle_preparation_outside_frame_timers]
+allocated_bytes = 3048769248
+allocation_count = 25132712
+compile_seconds = 16.466826748
+gc_seconds = 0.631239293
+recompile_seconds = 0.0
+seconds = 24.511836042
+
+[profiles.rauh]
+cycles = []
+frame_capacity = 2
+metric_capacity = 16
+profile = "rauh"
+renderloop = false
+screens_before = 0
+worker = false
+
+    [profiles.rauh.cleanup]
+    controller_closed = true
+    listeners_disconnected = true
+    screen_destroyed = true
+    screens_after = 0
+
+    [profiles.rauh.create_viewer]
+    allocated_bytes = 7366573416
+    allocation_count = 130940361
+    compile_seconds = 50.592253292
+    gc_seconds = 1.413255334
+    recompile_seconds = 6.383642087
+    seconds = 51.378447417
+
+    [profiles.rauh.opengl_context]
+    renderer = "Apple M3 Max"
+    vendor = "Apple"
+    version = "4.1 Metal - 91.7"
+
+[source_sha256_after]
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml" = "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml" = "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl" = "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/measure.jl" = "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl" = "1df259c704694d9f0615c5f4797ded46290f3df6de5393d32183b5e7571308ea"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl" = "6f52bd153df5f7cdaca9e3f40795d7be72450d13011aea66b631a5fb3d7fd40c"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl" = "3f939b8891df44a86a8a5cf8cdbd20cebdf869a7f7db901c0509dcee97063d92"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl" = "bf1eab3f4ac0d83028806cf4e8ff8a147d3a7e6acf42477a6c4a572feb12eca9"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin" = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml" = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml" = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"
+
+[source_sha256_before]
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml" = "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml" = "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl" = "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/measure.jl" = "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl" = "1df259c704694d9f0615c5f4797ded46290f3df6de5393d32183b5e7571308ea"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl" = "6f52bd153df5f7cdaca9e3f40795d7be72450d13011aea66b631a5fb3d7fd40c"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl" = "3f939b8891df44a86a8a5cf8cdbd20cebdf869a7f7db901c0509dcee97063d92"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl" = "bf1eab3f4ac0d83028806cf4e8ff8a147d3a7e6acf42477a6c4a572feb12eca9"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin" = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml" = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml" = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"
+
+[warm_positive_horizon_summaries]

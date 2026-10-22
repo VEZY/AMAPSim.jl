@@ -1,0 +1,3870 @@
+{
+  "audit_status": "passed_partial_evidence_audit",
+  "qualification_status": "incomplete_not_qualified",
+  "check_count": 937,
+  "checks": [
+    {
+      "name": "new partial audit output",
+      "passed": true
+    },
+    {
+      "name": "frozen bytes and receipt pin",
+      "passed": true
+    },
+    {
+      "name": "preceding exact comparison pin",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close RPC succeeded",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close running",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close exitcode",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close termsignal",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close timed_out",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close parent elapsed present",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/baseline-close parent elapsed finite positive",
+      "passed": true
+    },
+    {
+      "name": "baseline-close nonempty",
+      "passed": true
+    },
+    {
+      "name": "baseline-close driver nonempty",
+      "passed": true
+    },
+    {
+      "name": "original screen retention reproduced",
+      "passed": true
+    },
+    {
+      "name": "baseline close source witness",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline RPC succeeded",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline running",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline exitcode",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline termsignal",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline timed_out",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline parent elapsed present",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline parent elapsed finite positive",
+      "passed": true
+    },
+    {
+      "name": "first strict-runtime failure nonempty",
+      "passed": true
+    },
+    {
+      "name": "first strict-runtime failure driver nonempty",
+      "passed": true
+    },
+    {
+      "name": "first pipeline fails before measured frames",
+      "passed": true
+    },
+    {
+      "name": "first failure at-close witness",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis RPC succeeded",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis running",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis exitcode",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis termsignal",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis timed_out",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis parent elapsed present",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/runtime-diagnosis parent elapsed finite positive",
+      "passed": true
+    },
+    {
+      "name": "Main repr diagnosis nonempty",
+      "passed": true
+    },
+    {
+      "name": "Main repr diagnosis driver nonempty",
+      "passed": true
+    },
+    {
+      "name": "Main import restores exact original runtime hash",
+      "passed": true
+    },
+    {
+      "name": "diagnosis leaves source fullRNG and step unchanged",
+      "passed": true
+    },
+    {
+      "name": "parameter repr changes explicitly recorded",
+      "passed": true
+    },
+    {
+      "name": "first status repr difference exactly type qualification",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final RPC succeeded",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final running",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final exitcode",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final termsignal",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final timed_out",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final parent elapsed present",
+      "passed": true
+    },
+    {
+      "name": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/pipeline-final parent elapsed finite positive",
+      "passed": true
+    },
+    {
+      "name": "second strict-runtime failure nonempty",
+      "passed": true
+    },
+    {
+      "name": "second strict-runtime failure driver nonempty",
+      "passed": true
+    },
+    {
+      "name": "second pipeline fails after two strict accepted frames",
+      "passed": true
+    },
+    {
+      "name": "second failure at-close source witness",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict strict historic runtime digest",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict full architecture RNG bytes",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict architecture RNG SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict complete bytes match SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict exact independently reconstructed display buffers",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict reference geometry RNG matches preceding104pairs",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict reference geometry complete bytes match SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict real capture geometry RNG scope explicit",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict coherent counts",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict numeric buffer digest present",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid simulation metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid snapshot_copy metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid geometry metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid mesh metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid cpu_buffers metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid engine_call_including_nested_core_phases metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid publication_call metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid publisher_reported_phase metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) original-strict valid synchronized_render_and_readback metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict strict historic runtime digest",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict full architecture RNG bytes",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict architecture RNG SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict complete bytes match SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict exact independently reconstructed display buffers",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict reference geometry RNG matches preceding104pairs",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict reference geometry complete bytes match SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict real capture geometry RNG scope explicit",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict coherent counts",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict numeric buffer digest present",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid simulation metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid snapshot_copy metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid geometry metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid mesh metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid cpu_buffers metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid engine_call_including_nested_core_phases metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid publication_call metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid publisher_reported_phase metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.25) original-strict valid synchronized_render_and_readback metric",
+      "passed": true
+    },
+    {
+      "name": "first failed report source hashes stable",
+      "passed": true
+    },
+    {
+      "name": "first failed internal nonempty",
+      "passed": true
+    },
+    {
+      "name": "first manual viewer owned-screen cleanup checked",
+      "passed": true
+    },
+    {
+      "name": "second failed report source hashes stable",
+      "passed": true
+    },
+    {
+      "name": "second failed internal nonempty",
+      "passed": true
+    },
+    {
+      "name": "second manual viewer owned-screen cleanup checked",
+      "passed": true
+    },
+    {
+      "name": "existing-session watchdog timeout recorded",
+      "passed": true
+    },
+    {
+      "name": "watchdog trigger occurs at deadline",
+      "passed": true
+    },
+    {
+      "name": "no successful session completion",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate nonempty",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/compare_reports.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf2_compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf3_geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_profile.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/app/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/app/amapsim.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-axis-owned.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-legacy-corpus-audit.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-perf1-baseline.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-status-ownership.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-categories.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-distribution-evaluation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-perf2-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-output-manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-categorical-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-output-mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-event-queue.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-deterministic-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-legacy-projection.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-grouped-attribute-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-reference-fixtures.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-rauh-stage2-extended-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-quality.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-stage2-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-branching-ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-cpp-mechanisms.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-euler-fastpath.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-secondary-growth.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-development-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-developmental-site-characterization.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-cpp-mechanism-regressions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-view-attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-physiological-age.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-short-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-example.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-generation-workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-axis-owned-traversal.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-primary-insertion-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-interpolated-axillary-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-merisier-stage2-state-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-custom-rng-status.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-parameters.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-coffee-workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-mixed-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-fixture-integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-status-initializer-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-rauh-stage2-state-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-applications.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-legacy-projection-controls.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-rauh-lp23-zero-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-binomial-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixture_integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-distribution-preparation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-branching-kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-axillary-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-cpp-fixture-integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-toml.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-distribution-uncertainty.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-topology.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-architecture-model.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-attribute-distributions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-dev-setup.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-output-tables.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-fpa-import.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-organ-lifecycle.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/cpp_fixture_integrity.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-rauh-stage2-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-pruning-clock-rounding.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-residence-profile-replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-rauh-stage2-final-state.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-templates.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-benchmark-harness.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-development-site-ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-bud-state-copy.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-leaf-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-extension-boundaries.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/ext/AMAPSimBonitoExt.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/ext/AMAPSimMakieExt.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/check_static_export.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/make.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/run_deterministic_replay_tests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/short_profile_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/refresh_legacy_baselines.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/residence_profile_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/coffee_ci.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/distribution_uncertainty.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/rauh_lp23_zero_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/rauh_stage2_final_state.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/setup.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/binomial_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/record_environment.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evaluate_distribution_validation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/audit_legacy_fpa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/deterministic_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/merisier_stage2_state_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/rauh_stage2_state_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/prepare_distribution_validation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/compare_legacy_mechanisms.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/capture_observation_contract.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/mixed_replay.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/modeling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/normalization.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/schema.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/toml_exchange.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/templates.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/fpa_import.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/applications.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/categories.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/registry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/switching.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/event_queue.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/site_ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/stochastic/sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_fpa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/secondary_growth.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/tables.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/yearly_light/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/yearly_light/run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/ecophysiology/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/ecophysiology/run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/driver.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/workflow.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/coffee_report.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/coffee_profile.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/coffee_validation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/coffee_traits_geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/test_controller.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/measure.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/coffee/geometry/coffee_leaf_reference.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/ecophysiology/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/docs/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/extensions/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/extensions/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/extensions/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/extensions/src/AMAPSimExtensionTests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/app/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/app/src/AMAPSimApp.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/test/glmakie_refimages.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/test/unit_tests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/test/isolated_tests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/experiments/cuda_interop.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/experiments/shaderabstr.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/precompiles.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/postprocessing.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/picking.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/events.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/gl_backend.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/display.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glwindow.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/screen.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/rendering.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/plot-primitives.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/AbstractGPUArray.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLUniforms.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLInfo.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLTexture.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLExtendedFunctions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLBuffer.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/shaderabstraction.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLTypes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLUtils.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLRender.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLShader.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLAbstraction.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLAbstraction/GLRenderObject.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/surface.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/voxel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/image_like.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/particles.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/lines.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/GLMakie/r7t5p/src/glshaders/visualize_interface.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/precompile/shared-precompile.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/updating.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/ray_casting.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/record.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/boundingboxes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/pipeline.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/deprecated.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/specapi.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/issues.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/ext/MakieDynamicQuantitiesExt.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/Makie.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/precompiles.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/compute-plots.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/event-recorder.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/richtext.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/coretypes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/figureplotting.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/colorsampler.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/recipes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/scenes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/figures.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/conversion.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/deprecated.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/bezier.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/tick_format.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/conversions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/lighting.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/display.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/types.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_plots.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/float32-scaling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/specapi.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/shorthands.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/ffmpeg-util.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interfaces.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/backend-functionality.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/recording.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/patterns.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/theming.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/documentation/docstringextension.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/documentation/documentation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/arc.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/scatterlines.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/error_and_rangebars.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/voxels.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/editabletext.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/raincloud.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/barplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/timeseries.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/buffers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/streamplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/bracket.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/waterfall.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/tricontour.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/ablines.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/text.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/pathtext.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/contourf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/stem.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/stairs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/datashader.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/hvspan.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/pie.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/spy.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/poly.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/tooltip.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/textlabel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/triplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/series.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/contours.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/axis.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/volumeslices.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/tricontourf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/annotation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/convenience_functions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/band.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/wireframe.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/arrows.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/hvlines.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/voronoiplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/camera/old_camera3d.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/camera/stagecamera.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/camera/camera.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/camera/projection_math.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/camera/camera3d.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/camera/camera2d.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/dim-converts/unitful-integration.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/dim-converts/dim-converts.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/dim-converts/dynamic-quantities-integration.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/dim-converts/categorical-integration.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/dim-converts/dates-integration.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/utilities.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/projection_utils.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/Plane.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/timing.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/stable-hashing.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/texture_atlas.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/utilities/quaternions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/layouting/data_limits.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/layouting/boundingbox.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/layouting/text_boundingbox.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/layouting/text_layouting.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/layouting/transformation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/themes/theme_light.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/themes/theme_minimal.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/themes/theme_black.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/themes/theme_ggplot2.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/themes/theme_latexfonts.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/themes/theme_dark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/interactive_api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/ray_casting.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/observables.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/liftmacro.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/iodevices.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/events.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/interaction/inspector.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/interactions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/MakieLayout.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/mousestatemachine.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/defaultattributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/roundedrect.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/types.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/geometrybasics_extension.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/lineaxis.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/crossbar.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/violin.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/density.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/hexbin.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/distributions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/ecdf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/conversions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/dendrogram.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/hist.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/stats/boxplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/jl_rasterizer/main.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/jl_rasterizer/bmp.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/slidergrid.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/checkbox.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/button.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/textbox.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/menu.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/slider.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/axis3d.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/label.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/scene.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/legend.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/axis.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/polaraxis.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/box.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/intervalslider.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/toggle.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/blocks/colorbar.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/ticklocators/linear.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/makielayout/ticklocators/wilkinson.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/makiecore_examples/lines.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/src/basic_recipes/makiecore_examples/scatter.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/dim-converts.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/convert_attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/recipe_projections.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/cameras.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/convert_arguments.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/conversions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/float32convert.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/projection_math.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/conversions/transformations.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/DataInspector.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/EditableText.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/Axis3.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/pick_tracking.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/MouseStateMachine.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/camera_controls.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/events.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/interactivity/Axis.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/SceneLike/makielayout.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/SceneLike/scenes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/SceneLike/figures.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/SceneLike/PolarAxis.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/Plane.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/observables.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/showoff.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/timing.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/bezier.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/datetime_ticks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/texture_atlas.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/quaternions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/isolated/patterns.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/barplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/deterministic_order.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/bracket.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/tricontour.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/text.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/contourf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/primitives.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/datashader.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/poly.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/volumeslices.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/hist.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/statistical_tests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/arrows.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/inherited_attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/voronoiplot.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/Makie/dVJIx/test/plots/generic_attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/benchmark/scene_units.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/benchmark/source_owner_map.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/benchmark/scene_ownership.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-scene-units.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-geometry-convention.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-write_ops.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-manual-transform-helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-write_opf-growth-roundtrip.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-growth-plantsimengine-ext.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-read_ops_gwa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-prototype-api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-growth-api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-procedural-visual-regression.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-scene-placement.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-read_ops.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-refmesh.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-procedural-geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-amap-visual-regression.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-read_gwa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-amap-reconstruction-core.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-write_opf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-read_ops_file.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-scene-ownership.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-makie-recipes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-growth-plantsimengine-run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-source-owner-map.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-read_opf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-write-cache-sanitization.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-write_gwa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-topology-reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-meshes-interop.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-simplify_geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-extrusion-mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/test/test-plots-recipe.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/PlantGeomMakie.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/PlantGeomPlantSimEngineExt.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/PlantGeomMeshesInterop.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/docs/make_logo.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/docs/make.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/mesh_simplification.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/structs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/equality.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/plantviz.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/deprecated.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/geometry_backend.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/tapering.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/gwa/read_gwa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/gwa/write_gwa.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/plots_recipes/plots_recipe.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/growth/growth_api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/meshes/scene_merge.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/meshes/summary_coordinates.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/meshes/extrusion.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/meshes/transformations.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/colors/colors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/colors/get_mtg_color.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/colors/get_color_type.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/opf/reference_meshes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/opf/mtg_recipe_helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/opf/read_opf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/opf/write_opf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/opf/diagram.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/scene_boundary.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/scene_units.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/write_ops.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/scene_geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/read_ops.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/read_ops_file.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/ops/scene_helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/reconstruction/conventions.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/reconstruction/amap_reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/reconstruction/prototypes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/geometry/materialize.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/geometry/types.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/geometry/metadata.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/geometry/pointmaps.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/docs/src/getting_started/tree_demo_helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/mtg_tree_recipe.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/RefMeshes_recipes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/opf_recipe.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/colorbar.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/script_graph_makie.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/opf/meshes_to_makie.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/opf/scene_mesh.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/ext/makie_recipes/opf/plot_opf.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/initial_status_preparation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-selector-resolution-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/prepare_full_performance_project.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-status-registry-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-organ-lifecycle-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-PSE-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-distributed-output-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-xpalm.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-multirate-buffer-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/performance_regression.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-plantbiophysics.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-immutable-scenario-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test-hard-call-path-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/adaptive_selectors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-output-targets-api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-temporal-reducers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-configuration-errors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-hard-calls.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-previous-timestep-views.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-process-generation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-environment-sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-unified-model-object-api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-numerical-parity.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-agent-skill.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-TimeStepTable.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-api-stabilization.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-display.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-adaptive-selectors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-manual-many-input-filter.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-fitting.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-maespa-model-example.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-output-boundaries.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-runtime-matrix.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-lifecycle.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-conversion.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-output-datetime.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-contract.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-initialization.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-multirate-integration.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-output-destination-declarations.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-templates.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-environment-traits.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-particles.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-distributed-output-runtime.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-performance.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-Status.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-initializers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-temporal.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-toy_models.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-initial-status-preparation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-environment-backends.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-time-validation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-updates.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-graph-view.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-authoring-api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-graph-editor-extension.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-source-compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-two-plant-allocation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-status-type-runtime.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-binding-inference.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-bound-many.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-model-object-id.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/test-statistics.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/ext/PlantSimEngineGraphEditorExt.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/check_static_export.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/model_source.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/make.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/bonito_rendering.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyAssimGrowthModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyCBiomassModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyCDemandModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyCAllocationModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyRUEGrowthModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyAssimModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyModelDeveloper.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToySoilModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/dummy.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyLAIModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyAdvancedControl.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/two_plant_allocation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToySpatialEnvironment.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyLeafSurfaceModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/maespa_model_example.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyLightPartitioningModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyMaintenanceRespirationModel.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/Beer.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/ToyDegreeDays.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model_api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/input_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/scenario_source.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/authoring.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/Abstract_model_structs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/examples_import.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/authoring_interface.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/ModelSpec.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/variables_wrappers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/model_discovery.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/output_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/PlantSimEngine.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/variable_contracts.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/visualization/model_graph_editor_api.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/visualization/model_graph_view.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/component_models/Status.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/component_models/RefVector.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/component_models/TimeStepTable.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/traits/table_traits.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/processes/process_generation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/processes/models_inputs_outputs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/time/multirate.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/output_targets.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/source_compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/display.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/scenario_dsl.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/selectors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/environment_bindings.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/bound_many.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/status_conversion.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/runtime_outputs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/evaluation/statistics.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/evaluation/fit.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/time/runtime/clocks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/time/runtime/output_export.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/time/runtime/environment_backends.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/time/runtime/environment_sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/harness.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/oracles.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/scripts/check-examples.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/model-tests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/minimal-model.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/adapter-model.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/coupling-patterns.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/lifecycle-output.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/alternative-model.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/assets/runtime-patterns.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/generic-julia/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/src/TwoProcessFixture.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/src/scenario.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/src/signal_response/process.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/src/signal_response/LinearResponse.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/src/signal_supply/process.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/two-process-package/src/signal_supply/ConstantSignal.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/generic-julia/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/skills/plantsimengine/evaluations/fixtures/generic-julia/src/GenericJuliaFixture.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/.github/scripts/configure_local_sources.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/.github/scripts/test_configure_local_sources.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/plantbiophysics_subsample/FvCB.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/plantbiophysics_subsample/Monteith.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/examples/plantbiophysics_subsample/Tuzet.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/src/guides/time/teaching_models.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/docs/src/guides/data/observed_lai.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/test/fixtures/graph_editor_e2e_server.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/release_baselines/xpalm/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/release_baselines/xpalm/run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/release_baselines/plantbiophysics/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/benchmark/release_baselines/plantbiophysics/run.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/benchmark/benchmarks.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/benchmark/test-row-mutation-topology-benchmark.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/benchmark/write_mtg_streaming.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/benchmark/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-transform.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-traverse.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-nodes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-read_mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-mutation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-columnar.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-write_mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-summary.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-conversion.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-caching.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-descendants.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-compatibility.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-ancestors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-delete-prune.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/test/test-insert_node.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/docs/make.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/docs/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/MultiScaleTreeGraph.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/write_mtg/write_mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/AbstractNodeMTG.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/ColumnTable.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/read_MTG/parse_mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/read_MTG/expand_node.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/read_MTG/read_MTG.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/read_MTG/parse_section.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/read_MTG/utils-string.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/read_MTG/strip_comments.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/print_MTG/print.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/conversion/MetaGraph.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/conversion/Tables.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/select.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/indexing.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/node_funs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/append_attributes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/nleaves.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/caching.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/summary.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/delete_nodes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/equality.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/mutation_helpers.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/prune.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/transform.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/insert_nodes.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/ancestors.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/mutation.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/get_node.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/descendants.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/check_filters.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/pipe_model.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/columnarize.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/filter/filter-funs.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/benchmark/test/runtests.jl",
+      "passed": true
+    },
+    {
+      "name": "post-stop current candidate driver unchanged",
+      "passed": true
+    },
+    {
+      "name": "last report explicitly incomplete",
+      "passed": true
+    },
+    {
+      "name": "no in-process final source guard",
+      "passed": true
+    },
+    {
+      "name": "no controls or completed cycles recorded",
+      "passed": true
+    },
+    {
+      "name": "existing process serial-driver scope retained",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal nonempty",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/measure.jl",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml",
+      "passed": true
+    },
+    {
+      "name": "recorded pre-run internal /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml",
+      "passed": true
+    },
+    {
+      "name": "frozen input source and initial recorded hashes match current bytes",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical exact status",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical canonical runtime matches independent biology reference",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical all status properties represented",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical historical repr scope explicit",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical frozen attributes fingerprint present",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical full architecture RNG byte equality",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical architecture RNG SHA equality",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical complete bytes match SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical exact independently reconstructed display buffers",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical reference geometry RNG matches preceding104pairs",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical reference geometry complete bytes match SHA",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical real capture geometry RNG scope explicit",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical coherent counts",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical numeric buffer digest present",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid simulation metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid snapshot_copy metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid geometry metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid mesh metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid cpu_buffers metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid engine_call_including_nested_core_phases metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid publication_call metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid publisher_reported_phase metric",
+      "passed": true
+    },
+    {
+      "name": "('rauh', 0.0) canonical valid synchronized_render_and_readback metric",
+      "passed": true
+    },
+    {
+      "name": "only accepted canonical frame is empty initial Rauh",
+      "passed": true
+    },
+    {
+      "name": "empty frame display digest agrees with prior strict attempt",
+      "passed": true
+    },
+    {
+      "name": "post-stop byte equality witness is not an end guard",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/event_queue.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/site_ledger.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/secondary_growth.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/modeling.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/applications.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/categories.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/fpa_import.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/initiation.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/registry.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/replacement.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/switching.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/templates.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/toml_exchange.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/manifest.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/mtg.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/tables.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_fpa.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_schema.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/stochastic/sampling.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/normalization.jl",
+      "passed": true
+    },
+    {
+      "name": "scientific core unchanged /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/schema.jl",
+      "passed": true
+    },
+    {
+      "name": "prior four-child budget agrees with receipts",
+      "passed": true
+    },
+    {
+      "name": "planned watchdog fits600s trigger ledger",
+      "passed": true
+    },
+    {
+      "name": "cumulative watchdog trigger below600s",
+      "passed": true
+    },
+    {
+      "name": "SIGTERM survival and forced SIGKILL explicitly recorded",
+      "passed": true
+    },
+    {
+      "name": "actual hard deadline explicitly uncertified",
+      "passed": true
+    },
+    {
+      "name": "forced-stop trigger ledger agrees",
+      "passed": true
+    },
+    {
+      "name": "target process no longer executing",
+      "passed": true
+    },
+    {
+      "name": "executed watchdog SIGTERM version preserved",
+      "passed": true
+    },
+    {
+      "name": "future watchdog fix labeled unvalidated",
+      "passed": true
+    },
+    {
+      "name": "current measured source committed viewer.jl",
+      "passed": true
+    },
+    {
+      "name": "current measured source committed measure.jl",
+      "passed": true
+    },
+    {
+      "name": "current measured source committed engine.jl",
+      "passed": true
+    },
+    {
+      "name": "current measured source committed pipeline-oracle.jl",
+      "passed": true
+    },
+    {
+      "name": "current measured source committed pipeline-controls.jl",
+      "passed": true
+    },
+    {
+      "name": "current measured source committed validate_pipeline.jl",
+      "passed": true
+    }
+  ],
+  "scientific_core_changed": false,
+  "candidate_source_sha256": {
+    "viewer.jl": "bf1eab3f4ac0d83028806cf4e8ff8a147d3a7e6acf42477a6c4a572feb12eca9",
+    "measure.jl": "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355",
+    "engine.jl": "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a",
+    "pipeline-oracle.jl": "7e440be8c839fc7b768ecbb52b8d9e64ebeefe3ccec597211e24b5ec30146759",
+    "pipeline-controls.jl": "1df259c704694d9f0615c5f4797ded46290f3df6de5393d32183b5e7571308ea",
+    "validate_pipeline.jl": "3159e9ef0629fe3be617fc6ee21a19d3cacd2760276a5fa272baf83da9cac3ad"
+  },
+  "candidate_revision": "15ccb8a960ab61f3e19b2f8a8fc4310719ae7176",
+  "source_publication_state_at_audit": "measured source bytes independently match candidate git commit; remote publication is verified separately by the parent",
+  "executions": {
+    "baseline_close": 42.171572917,
+    "first_failed_pilot": 115.253457209,
+    "repr_diagnosis": 17.682887416,
+    "second_failed_pilot": 174.054927375,
+    "session_watchdog_trigger": 249.01557516597677
+  },
+  "prior_completed_child_seconds": 349.16284491700003,
+  "cumulative_seconds_at_watchdog_trigger_only": 598.1784200829768,
+  "actual_time_to_process_termination_seconds": "not_recorded",
+  "hard_end_to_end_600_second_limit_certified": false,
+  "termination": {
+    "observed_alive_after_sigterm": true,
+    "later_sigkill_confirmed": true,
+    "current_process_state": "Z",
+    "ps_exit_code": 0,
+    "successful_in_process_cleanup": false,
+    "load_path_restoration_confirmed": false
+  },
+  "current_candidate_accepted_frames": [
+    {
+      "profile": "rauh",
+      "horizon": 0.0,
+      "trajectory": 0,
+      "canonical_runtime": true,
+      "mesh_sha256": "4ee612d2daea3625c2378f5e3da233597ec32bb3894a4bba0ca6ab5e9a2411dd",
+      "vertices": 0,
+      "faces": 0,
+      "architecture_rng_sha256": "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e",
+      "reference_geometry_rng_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    }
+  ],
+  "earlier_strict_attempt_accepted_frames": [
+    {
+      "profile": "rauh",
+      "horizon": 0.0,
+      "trajectory": 0,
+      "canonical_runtime": false,
+      "mesh_sha256": "4ee612d2daea3625c2378f5e3da233597ec32bb3894a4bba0ca6ab5e9a2411dd",
+      "vertices": 0,
+      "faces": 0,
+      "architecture_rng_sha256": "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e",
+      "reference_geometry_rng_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    },
+    {
+      "profile": "rauh",
+      "horizon": 0.25,
+      "trajectory": 0,
+      "canonical_runtime": false,
+      "mesh_sha256": "d4548e547666211b6fc7ca8b85a3241926813068b139c1344550a603fc2c165a",
+      "vertices": 112,
+      "faces": 112,
+      "architecture_rng_sha256": "97ae8312748f59c1691a913d684804d2d95c884a1ddce46db5ec187ca385eea2",
+      "reference_geometry_rng_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    }
+  ],
+  "requested_complete_frames": 78,
+  "current_complete_frames": 1,
+  "current_nonempty_complete_frames": 0,
+  "warm_frames_accepted": 0,
+  "real_worker_controls_qualified": false,
+  "repeated_cycle_memory_qualified": false,
+  "manual_worker_false_cleanup_verified_on_two_earlier_failures": true,
+  "post_timeout_source_guard_count": 750,
+  "final_in_process_source_guard_completed": false,
+  "historical_source_resolutions": {
+    "baseline": {
+      "current_identical": 283,
+      "preserved_archive_copy": 1,
+      "baseline_git": 0
+    },
+    "first_failure": {
+      "current_identical": 285,
+      "preserved_archive_copy": 2,
+      "baseline_git": 0
+    },
+    "diagnosis": {
+      "current_identical": 177,
+      "preserved_archive_copy": 2,
+      "baseline_git": 0
+    },
+    "second_failure": {
+      "current_identical": 285,
+      "preserved_archive_copy": 2,
+      "baseline_git": 0
+    }
+  },
+  "initial_repr_diagnosis": {
+    "exact_after_digest_matches_historical": true,
+    "status_repr_removed_text": ".AMAPSim",
+    "common_prefix": 90,
+    "common_suffix": 753675,
+    "parameters_repr_unchanged": false,
+    "source_rng_and_step_unchanged": true
+  },
+  "limits": [
+    "An evidence audit passing does not mean the requested complete pipeline validation passed. Only one empty initial Rauh frame passes the final canonical oracle; no final Merisier, warm-cycle or worker-control qualification was reached.",
+    "Two earlier strict accepted Rauh checkpoints (0 and0.25) belong to a failed run and prove only those specific display buffers, architecture RNG and runtime hashes. Their timings are not presented as a successful performance benchmark.",
+    "The first raw-repr failure is diagnosed exactly as type qualification. The second combined repr mismatch remains unresolved as an encoding artifact versus deeper runtime differences; the replacement independent canonical-runtime oracle still needs validation beyond horizon0.",
+    "The watchdog sent SIGTERM at249.015575s, cumulative598.178420s, but the interactive REPL survived. A later SIGKILL was needed. Trigger time is not stop time; the strict600s end-to-end limit is not certified.",
+    "Current source bytes match launch snapshots after the forced stop. This is a post-stop witness, not the in-process final guard or orderly cleanup, neither of which completed.",
+    "The later SIGKILL watchdog implementation has not been exercised by a new Julia run. No new Julia process or evaluation is launched by this audit.",
+    "No latency gain, FPS, repeated-frame memory bound, VRAM measurement, leak-free behavior, visual parity or completed editor qualification is claimed."
+  ]
+}

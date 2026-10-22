@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "[kaimon] auto-imported AMAPSim \u2014 a freshly connected session's Main starts empty; `using`/`import` once at session start (idempotent) to make this explicit.\n(amap_source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", amap_version = v\"0.1.0\", pg_source = \"/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl\", pg_version = v\"0.20.0\", pse_source = \"/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/PlantSimEngine.jl\", pse_version = v\"0.15.1\", opt = 2, inline = 1, threads = 14, threadid = 1, load_path = [\"@\", \"@v#.#\", \"@stdlib\", \"/Users/rvezy/.julia/packages/KaimonGate/YvD3m\"])",
+        "type": "text"
+      }
+    ],
+    "eval_id": "4bb54297"
+  }
+}

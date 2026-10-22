@@ -85,3 +85,14 @@ for the recorded environment, per-horizon timings, screenshots and limits.
 The subsequent [geometry optimization](../../dev/evidence/perf3-geometry-2026-10-22/README.md)
 compares exact reconstruction before and after avoiding identity-rotation
 exceptions. Its geometry timings are separate from the earlier GL frame results.
+
+## Experimental complete-pipeline validator
+
+`validate_pipeline.jl` prepares frozen-state/runtime/mesh/RNG checks, separated
+frame timings and repeated-cycle memory/lifecycle observations. Its complete
+Rauh/Merisier run is **not yet qualified**. The current experiment did not obtain
+warm trajectories or a multi-cycle memory result, and its original interactive
+REPL watchdog did not guarantee termination at the requested hard deadline.
+Use the [partial evidence and remaining work](../../dev/evidence/perf3-pipeline-2026-10-22/README.md)
+to distinguish the confirmed screen-cleanup correction from the incomplete pilot.
+The regular viewer/controller remain the example's entry point.

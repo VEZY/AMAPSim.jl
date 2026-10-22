@@ -1,0 +1,1 @@
+{"ses": "df741517", "e": "global perf3_pipeline_task=@async Base.include(Main,\"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-22/session-driver.jl\");(pid=getpid(),thread=Threads.threadid(),started=true)", "q": false, "mt": true, "max_output": 1000}

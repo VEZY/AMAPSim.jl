@@ -1,0 +1,6 @@
+{
+  "authorized_seconds": 600,
+  "actual_prior_children_seconds": 349.162844917,
+  "remaining_hard_seconds": 249,
+  "mode": "reuse_existing_Kaimon_session_main_thread; external watchdog"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(julia = \"1.13.1\", source = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", parent_pid = 79815, child_pid = 83947, running = true, deadline_seconds = 360)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "6b94d66e"
+  }
+}

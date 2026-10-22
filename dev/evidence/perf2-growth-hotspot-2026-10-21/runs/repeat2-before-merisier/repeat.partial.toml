@@ -1,0 +1,914 @@
+status = "running"
+
+[[measurements]]
+allocated_bytes = 5420516352
+allocation_count = 95919986
+compile_seconds = 115.203782624
+gc_seconds = 1.05723275
+iteration = 0
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "discarded_warmup"
+scope = "public_generate_plant"
+seconds = 115.262725584
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34744016
+allocation_count = 185222
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 1
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.02183175
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34776848
+allocation_count = 185226
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 2
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.017845542
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34744016
+allocation_count = 185222
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 3
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.016190375
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34744016
+allocation_count = 185222
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 4
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.018222167
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34776848
+allocation_count = 185226
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 5
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.020557792
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34744016
+allocation_count = 185222
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 6
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.017880584
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34776848
+allocation_count = 185226
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 7
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.017278084
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34744016
+allocation_count = 185222
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 8
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.018807083
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34776848
+allocation_count = 185226
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 9
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.018181708
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34744016
+allocation_count = 185222
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 10
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.017631166
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 34776848
+allocation_count = 185226
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 11
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "public_generate_plant"
+seconds = 0.017309417
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29907496
+allocation_count = 109666
+compile_seconds = 0.006641541
+gc_seconds = 0.0
+iteration = 0
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "discarded_warmup"
+scope = "simulation"
+seconds = 0.020755875
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 1
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.01530475
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29357496
+allocation_count = 99178
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 2
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.023505917
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 3
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.021269583
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 4
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.014898959
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29357496
+allocation_count = 99178
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 5
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.015457
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 6
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.014483
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 7
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.017053625
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 8
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.014957875
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 9
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.013939916
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29357496
+allocation_count = 99178
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 10
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.0164015
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"
+[[measurements]]
+allocated_bytes = 29341080
+allocation_count = 99176
+compile_seconds = 0.0
+gc_seconds = 0.0
+iteration = 11
+output_sha256 = "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e"
+recompile_seconds = 0.0
+sample_kind = "warm_fresh_state"
+scope = "simulation"
+seconds = 0.014568709
+
+    [measurements.state]
+    state_sha256 = "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+
+        [measurements.state.counts]
+        AnnualShoot_count = 14
+        Axis_count = 14
+        Bud_count = 14
+        GrowthCycle_count = 13
+        GrowthUnit_count = 13
+        Internode_count = 38
+        Phytomer_count = 37
+        Plant_count = 1
+        Scene_count = 1
+        Zone_count = 15
+        development_site_count = 46
+        event_count = 55
+        node_count = 160
+        pending_event_count = 14
+
+        [measurements.state.rng_state]
+        byte_count = 91
+        encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+        julia_version = "1.13.1"
+        serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936"
+        sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+        type = "Random.Xoshiro"

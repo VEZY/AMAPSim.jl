@@ -1,0 +1,49 @@
+REPEAT_BEGIN scope=public_generate_plant iteration=0 elapsed_seconds=0.353616292
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=0
+REPEAT_BEGIN scope=public_generate_plant iteration=1 elapsed_seconds=124.005929375
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=1
+REPEAT_BEGIN scope=public_generate_plant iteration=2 elapsed_seconds=124.470608334
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=2
+REPEAT_BEGIN scope=public_generate_plant iteration=3 elapsed_seconds=124.919216042
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=3
+REPEAT_BEGIN scope=public_generate_plant iteration=4 elapsed_seconds=125.365911292
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=4
+REPEAT_BEGIN scope=public_generate_plant iteration=5 elapsed_seconds=125.813782084
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=5
+REPEAT_BEGIN scope=public_generate_plant iteration=6 elapsed_seconds=126.389451542
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=6
+REPEAT_BEGIN scope=public_generate_plant iteration=7 elapsed_seconds=126.864856792
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=7
+REPEAT_BEGIN scope=public_generate_plant iteration=8 elapsed_seconds=127.325103625
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=8
+REPEAT_BEGIN scope=public_generate_plant iteration=9 elapsed_seconds=127.7893875
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=9
+REPEAT_BEGIN scope=public_generate_plant iteration=10 elapsed_seconds=128.249803667
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=10
+REPEAT_BEGIN scope=public_generate_plant iteration=11 elapsed_seconds=128.712067167
+REPEAT_SAMPLE_COMPLETE scope=public_generate_plant iteration=11
+REPEAT_BEGIN scope=simulation iteration=0 elapsed_seconds=129.1771105
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=0
+REPEAT_BEGIN scope=simulation iteration=1 elapsed_seconds=132.497585709
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=1
+REPEAT_BEGIN scope=simulation iteration=2 elapsed_seconds=132.967256625
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=2
+REPEAT_BEGIN scope=simulation iteration=3 elapsed_seconds=133.47417975
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=3
+REPEAT_BEGIN scope=simulation iteration=4 elapsed_seconds=133.978357584
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=4
+REPEAT_BEGIN scope=simulation iteration=5 elapsed_seconds=134.435756834
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=5
+REPEAT_BEGIN scope=simulation iteration=6 elapsed_seconds=134.90085275
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=6
+REPEAT_BEGIN scope=simulation iteration=7 elapsed_seconds=135.360223667
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=7
+REPEAT_BEGIN scope=simulation iteration=8 elapsed_seconds=135.821740542
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=8
+REPEAT_BEGIN scope=simulation iteration=9 elapsed_seconds=136.276572542
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=9
+REPEAT_BEGIN scope=simulation iteration=10 elapsed_seconds=136.746202292
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=10
+REPEAT_BEGIN scope=simulation iteration=11 elapsed_seconds=137.219229334
+REPEAT_SAMPLE_COMPLETE scope=simulation iteration=11
+REPEAT_COMPLETE elapsed_seconds=137.734981084

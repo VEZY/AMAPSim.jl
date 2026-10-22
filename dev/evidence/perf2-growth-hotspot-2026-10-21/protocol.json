@@ -58,7 +58,7 @@
   "supplemental_merisier2": {
     "trigger": "initial simulation median13.972416ms->16.156208ms, while public median17.571ms->17.474ms",
     "resumed_date": "2026-10-22",
-    "original_repeat_attempt": "240s hard timeout in Julia driver inlining/type inference before a complete row; retained separately, not used as timing data",
+    "original_repeat_attempt": "240s hard timeout in Julia driver inlining/type inference before writing a complete measurement report; retained separately, not used as timing data",
     "warm_samples_per_scope": 11,
     "scopes": [
       "public_generate_plant",

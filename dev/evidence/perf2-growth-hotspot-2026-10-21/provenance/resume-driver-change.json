@@ -1,0 +1,5 @@
+{
+  "old_sha256": "97d71ab8daf1019e08ed96e8445b7564835a38bce3a2a74da3aef0ab1d8437f5",
+  "new_sha256": "24fed39e22c71d2ca2de4a9f543e1bb274f56a8db3dc22e5d88327f6a4331097",
+  "reason": "previous240s timer fired during driver inlining/type inference; add invokelatest barriers and per-sample checkpoints; no production change"
+}

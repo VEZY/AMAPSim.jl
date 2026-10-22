@@ -1,0 +1,89 @@
+MEASURE_BEGIN profile=rauh stage=2
+MEASURE_COMPLETE profile=rauh stage=2
+MEASURE_BEGIN profile=rauh stage=3
+MEASURE_COMPLETE profile=rauh stage=3
+
+[69619] signal 15: Terminated: 15
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-growth-hotspot-2026-10-21/run-measurements.jl:60
+kevent at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+append_module_names at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/module.c:1983
+ijl_module_names at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/module.c:2045
+#unsorted_names#4 at ./runtime_internals.jl:124 [inlined]
+unsorted_names at ./runtime_internals.jl:124 [inlined]
+make_typealias at ./show.jl:637
+show_typealias at ./show.jl:818
+_show_type at ./show.jl:983
+show at ./show.jl:978
+jfptr_show_27173.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+show_typeparams at ./show.jl:735
+show_datatype at ./show.jl:1231
+show_datatype at ./show.jl:1139 [inlined]
+_show_type at ./show.jl:986
+show at ./show.jl:978
+jfptr_show_27173.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+show_typeparams at ./show.jl:735
+show_datatype at ./show.jl:1231
+show_datatype at ./show.jl:1139 [inlined]
+_show_type at ./show.jl:986
+show at ./show.jl:978
+jfptr_show_27173.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+show_at_namedtuple at ./show.jl:1244
+unknown function (ip: 0x17735c263) at (unknown file)
+show_datatype at ./show.jl:1217
+show_datatype at ./show.jl:1139 [inlined]
+_show_type at ./show.jl:986
+show at ./show.jl:978
+jfptr_show_27173.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+show_typeparams at ./show.jl:735
+show_datatype at ./show.jl:1231
+show_datatype at ./show.jl:1139 [inlined]
+_show_type at ./show.jl:986
+show at ./show.jl:978 [inlined]
+#sprint#429 at ./strings/io.jl:109
+sprint at ./strings/io.jl:104 [inlined]
+#print_type_bicolor#505 at ./show.jl:2659 [inlined]
+print_type_bicolor at ./show.jl:2658
+jfptr_print_type_bicolor_62034.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+#show_tuple_as_call#499 at ./show.jl:2526
+show_tuple_as_call at ./show.jl:2493 [inlined]
+show_spec_sig at ./stacktraces.jl:330
+show_spec_linfo at ./stacktraces.jl:289
+#sprint#429 at ./strings/io.jl:111 [inlined]
+sprint at ./strings/io.jl:104 [inlined]
+tree_format at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:1042
+print_tree at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:1254
+tree at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:1290
+print_group at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:389
+#print#5 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:289
+print at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:271 [inlined]
+print at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:271 [inlined]
+print at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Profile/src/Profile.jl:271
+#8 at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_profile.jl:38 [inlined]
+#open#324 at ./io.jl:429 [inlined]
+open at ./io.jl:426 [inlined]
+#profile_case#1 at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_profile.jl:37
+profile_case at /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf1_profile.jl:18
+unknown function (ip: 0x1772500af) at (unknown file)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/julia.h:2318 [inlined]
+do_call at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:123
+eval_stmt_value at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:194 [inlined]
+eval_body at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:675
+jl_interpret_toplevel_thunk at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:884
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:742
+jl_eval_toplevel_stmts at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:585
+jl_toplevel_eval_flex at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:683
+ijl_toplevel_eval at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:754 [inlined]
+ijl_toplevel_eval_in at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3033
+_include at ./loading.jl:3093
+include at ./Base.jl:309
+exec_options at ./client.jl:344
+_start at ./client.jl:577
+jfptr__start_40164.1 at /Users/rvezy/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/julia.h:2318 [inlined]
+true_main at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jlapi.c:985
+jl_repl_entrypoint at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/jlapi.c:1152
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 588854080 (Pool: 587696630; Big: 1157450); GC: 1225

@@ -1,0 +1,1092 @@
+GLOBAL_TEST_BOOT epoch_seconds=1.792659910051951e9 Julia=1.13.1
+GLOBAL_TEST_DISCOVERY_BEGIN epoch_seconds=1.792659916053143e9 elapsed_seconds=6.001428584 project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl runner_version=1.3.2 runner_source=/Users/rvezy/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl threads=1 compile_enabled=1 opt_level=0 inline=0
+GLOBAL_TESTSET_START index=1 epoch_seconds=1.792659926421778e9 elapsed_seconds=16.369996834 kind=container parent="<root>" current="AMAPSim"
+GLOBAL_TESTSET_START index=2 epoch_seconds=1.792659926449826e9 elapsed_seconds=16.398045375 kind=container parent="AMAPSim" current="test"
+GLOBAL_TESTSET_START index=3 epoch_seconds=1.792659926449946e9 elapsed_seconds=16.398164667 kind=container parent="test" current="test-architecture-model.jl"
+GLOBAL_TESTSET_START index=4 epoch_seconds=1.792659926451161e9 elapsed_seconds=16.399379709 kind=testitem parent="test-architecture-model.jl" current="ArchitectureDevelopment has an explicit direct model contract"
+GLOBAL_TESTSET_START index=5 epoch_seconds=1.792659926842324e9 elapsed_seconds=16.790540709 kind=testitem parent="test-architecture-model.jl" current="Lateral child state preserves the declared organ symbol without changing draws"
+GLOBAL_TESTSET_START index=6 epoch_seconds=1.792659947596814e9 elapsed_seconds=37.544902459 kind=testitem parent="test-architecture-model.jl" current="Legacy branching states keep mode-specific C++ meanings"
+GLOBAL_TESTSET_START index=7 epoch_seconds=1.792659947794169e9 elapsed_seconds=37.742256334 kind=testitem parent="test-architecture-model.jl" current="Architecture whorl sampling interleaves child-state RNG"
+GLOBAL_TESTSET_START index=8 epoch_seconds=1.792659948099674e9 elapsed_seconds=38.04775925 kind=testitem parent="test-architecture-model.jl" current="Internode-borne delayed planners reject non-Internode products explicitly"
+GLOBAL_TESTSET_START index=9 epoch_seconds=1.792659953308449e9 elapsed_seconds=43.256502292 kind=testitem parent="test-architecture-model.jl" current="build_model composes required increments and diagnostics"
+GLOBAL_TESTSET_START index=10 epoch_seconds=1.792659956911329e9 elapsed_seconds=46.859360459 kind=testitem parent="test-architecture-model.jl" current="build_model keeps several plant queues and increments independent"
+GLOBAL_TESTSET_START index=11 epoch_seconds=1.79265995708218e9 elapsed_seconds=47.030210167 kind=testitem parent="test-architecture-model.jl" current="ArchitectureCoordinator merges private queues chronologically"
+GLOBAL_TESTSET_START index=12 epoch_seconds=1.792659958694131e9 elapsed_seconds=48.642151459 kind=testitem parent="test-architecture-model.jl" current="ArchitectureCoordinator hard-calls observers after every event"
+GLOBAL_TESTSET_START index=13 epoch_seconds=1.792659960560344e9 elapsed_seconds=50.508352292 kind=testitem parent="test-architecture-model.jl" current="ArchitectureCoordinator can follow a same-step increment producer"
+GLOBAL_TESTSET_START index=14 epoch_seconds=1.79265996168524e9 elapsed_seconds=51.633241667 kind=testitem parent="test-architecture-model.jl" current="MTG lifecycle additions join later applications"
+GLOBAL_TESTSET_START index=15 epoch_seconds=1.792659964248295e9 elapsed_seconds=54.196281292 kind=testitem parent="test-architecture-model.jl" current="ArchitectureDevelopment rejects unsupported events transactionally"
+GLOBAL_TESTSET_START index=16 epoch_seconds=1.792659964283354e9 elapsed_seconds=54.231339917 kind=testitem parent="test-architecture-model.jl" current="build_model rejects botanical parameter restarts before status mutation"
+GLOBAL_TESTSET_START index=17 epoch_seconds=1.792659964459576e9 elapsed_seconds=54.407560959 kind=testitem parent="test-architecture-model.jl" current="Apical events grow a deterministic unbranched MTG"
+GLOBAL_TESTSET_START index=18 epoch_seconds=1.792659964687763e9 elapsed_seconds=54.635746542 kind=testitem parent="test-architecture-model.jl" current="Meristem differentiation preserves stable axis age and growth-unit snapshots"
+GLOBAL_TESTSET_START index=19 epoch_seconds=1.792659965816839e9 elapsed_seconds=55.764815334 kind=testitem parent="test-architecture-model.jl" current="Initial growth-unit dormancy delays live apical growth"
+GLOBAL_TESTSET_START index=20 epoch_seconds=1.792659965874556e9 elapsed_seconds=55.822532 kind=testitem parent="test-architecture-model.jl" current="Initial test dormancy uses aggregate and aging schedules"
+GLOBAL_TESTSET_START index=21 epoch_seconds=1.792659965911308e9 elapsed_seconds=55.859283709 kind=testitem parent="test-architecture-model.jl" current="Fatal initial dormancy ends an unsprouted axis"
+GLOBAL_TESTSET_START index=22 epoch_seconds=1.792659965945312e9 elapsed_seconds=55.893287334 kind=testitem parent="test-architecture-model.jl" current="Early cycle completion preserves the growth-unit time horizon"
+GLOBAL_TESTSET_START index=23 epoch_seconds=1.792659966727465e9 elapsed_seconds=56.675435667 kind=testitem parent="test-architecture-model.jl" current="Immediate Markov branching creates and schedules a whorl"
+GLOBAL_TESTSET_START index=24 epoch_seconds=1.792659969110547e9 elapsed_seconds=59.05850275 kind=testitem parent="test-architecture-model.jl" current="Immediate depth limit stops the first over-limit child event"
+GLOBAL_TESTSET_START index=25 epoch_seconds=1.792659969460112e9 elapsed_seconds=59.408065875 kind=testitem parent="test-architecture-model.jl" current="Emitted child axes select one stable category from bearer context"
+GLOBAL_TESTSET_START index=26 epoch_seconds=1.792659974020697e9 elapsed_seconds=63.968622584 kind=testitem parent="test-architecture-model.jl" current="Live internode dimensions mature through PlantGeom attributes"
+GLOBAL_TESTSET_START index=27 epoch_seconds=1.792659974081841e9 elapsed_seconds=64.029765917 kind=testitem parent="test-architecture-model.jl" current="Nature-zero order limit stays fixed at the bearer initial age"
+GLOBAL_TESTSET_START index=28 epoch_seconds=1.792659978981591e9 elapsed_seconds=68.929486042 kind=testitem parent="test-architecture-model.jl" current="Maximum reiteration order inhibits a qualifying immediate whorl"
+GLOBAL_TESTSET_START index=29 epoch_seconds=1.792659979005897e9 elapsed_seconds=68.953791459 kind=testitem parent="test-architecture-model.jl" current="Immediate semi-Markov branching retains positional residence"
+GLOBAL_TESTSET_START index=30 epoch_seconds=1.792659979047124e9 elapsed_seconds=68.995018084 kind=testitem parent="test-architecture-model.jl" current="Immediate Markov state resets at growth-unit boundaries"
+GLOBAL_TESTSET_START index=31 epoch_seconds=1.792659979083464e9 elapsed_seconds=69.031358167 kind=testitem parent="test-architecture-model.jl" current="Immediate Markov state resets when initial probability changes"
+GLOBAL_TESTSET_START index=32 epoch_seconds=1.79265997915914e9 elapsed_seconds=69.107033917 kind=testitem parent="test-architecture-model.jl" current="Immediate Markov previous site follows every realized internode"
+GLOBAL_TESTSET_START index=33 epoch_seconds=1.792659979191597e9 elapsed_seconds=69.139490417 kind=testitem parent="test-architecture-model.jl" current="Immediate semi-Markov residence resets at growth-unit boundaries"
+GLOBAL_TESTSET_START index=34 epoch_seconds=1.792659979246372e9 elapsed_seconds=69.194265042 kind=testitem parent="test-architecture-model.jl" current="Live insertion angle matures as the bearer extends"
+GLOBAL_TESTSET_START index=35 epoch_seconds=1.792659979281081e9 elapsed_seconds=69.228974459 kind=testitem parent="test-architecture-model.jl" current="Live sympodial boundaries retain topology mode and maturing angle"
+GLOBAL_TESTSET_START index=36 epoch_seconds=1.792659980079659e9 elapsed_seconds=70.027547459 kind=testitem parent="test-architecture-model.jl" current="PlantGeom bridge reconstructs branched axes without compounding insertion"
+GLOBAL_TESTSET_START index=37 epoch_seconds=1.792659982127548e9 elapsed_seconds=72.075422917 kind=testitem parent="test-architecture-model.jl" current="Floating apical windows prune branches and pending events"
+GLOBAL_TESTSET_START index=38 epoch_seconds=1.792659982368627e9 elapsed_seconds=72.316500834 kind=testitem parent="test-architecture-model.jl" current="Floating apical cleanup removes same-production delayed branches"
+GLOBAL_TESTSET_START index=39 epoch_seconds=1.792659982473231e9 elapsed_seconds=72.421104417 kind=testitem parent="test-architecture-model.jl" current="Delayed Markov branching scans a completed growth unit"
+GLOBAL_TESTSET_START index=40 epoch_seconds=1.792659982644181e9 elapsed_seconds=72.592052917 kind=testitem parent="test-architecture-model.jl" current="Basal scans preserve exact predecessor codes according to topology scope"
+GLOBAL_TESTSET_START index=41 epoch_seconds=1.792659982700343e9 elapsed_seconds=72.648215 kind=testitem parent="test-architecture-model.jl" current="Branching reset topology uses the one-based growth-unit age"
+GLOBAL_TESTSET_START index=42 epoch_seconds=1.792659983917361e9 elapsed_seconds=73.865225709 kind=testitem parent="test-architecture-model.jl" current="Outer branching nature uses one-based age while child nature uses reference age"
+GLOBAL_TESTSET_START index=43 epoch_seconds=1.792659984238754e9 elapsed_seconds=74.18661625 kind=testitem parent="test-architecture-model.jl" current="Zero type-1 jump gives delayed Markov growth-unit coordinates"
+GLOBAL_TESTSET_START index=44 epoch_seconds=1.792659984334858e9 elapsed_seconds=74.282719792 kind=testitem parent="test-architecture-model.jl" current="Delayed Markov resets against an ineligible physical middle site"
+GLOBAL_TESTSET_START index=45 epoch_seconds=1.792659984457378e9 elapsed_seconds=74.405239084 kind=testitem parent="test-architecture-model.jl" current="Delayed branches start at the theoretical growth-unit end"
+GLOBAL_TESTSET_START index=46 epoch_seconds=1.7926599844879e9 elapsed_seconds=74.4357605 kind=testitem parent="test-architecture-model.jl" current="Lateral productions keep independent site occupancy"
+GLOBAL_TESTSET_START index=47 epoch_seconds=1.79265998465877e9 elapsed_seconds=74.606630167 kind=testitem parent="test-architecture-model.jl" current="Delayed semi-Markov residence spans a completed growth-unit scan"
+GLOBAL_TESTSET_START index=48 epoch_seconds=1.79265998478149e9 elapsed_seconds=74.729349125 kind=testitem parent="test-architecture-model.jl" current="Delayed semi-Markov scans zero-occurrence sites outside the emission window"
+GLOBAL_TESTSET_START index=49 epoch_seconds=1.79265998482394e9 elapsed_seconds=74.771798792 kind=testitem parent="test-architecture-model.jl" current="Zero-occurrence Markov scans still reset the shared branching state"
+GLOBAL_TESTSET_START index=50 epoch_seconds=1.792659984851964e9 elapsed_seconds=74.799822375 kind=testitem parent="test-architecture-model.jl" current="Traumatic semi-Markov zero occurrence skips child initialization RNG"
+GLOBAL_TESTSET_START index=51 epoch_seconds=1.792659985117813e9 elapsed_seconds=75.065670417 kind=testitem parent="test-architecture-model.jl" current="Cycle-delayed branches materialize at an internal cycle boundary"
+GLOBAL_TESTSET_START index=52 epoch_seconds=1.792659985273452e9 elapsed_seconds=75.221308209 kind=testitem parent="test-architecture-model.jl" current="Cycle-delayed semi-Markov flag preserves the inactive source path"
+GLOBAL_TESTSET_START index=53 epoch_seconds=1.792659985297397e9 elapsed_seconds=75.245253 kind=testitem parent="test-architecture-model.jl" current="Immediate branching on a lethal site precedes traumatic branching"
+GLOBAL_TESTSET_START index=54 epoch_seconds=1.79265998532499e9 elapsed_seconds=75.272846042 kind=testitem parent="test-architecture-model.jl" current="An immediate Markov decision occupies a site without an axillary slot"
+GLOBAL_TESTSET_START index=55 epoch_seconds=1.792659985356469e9 elapsed_seconds=75.304324875 kind=testitem parent="test-architecture-model.jl" current="Traumatic Markov branches use the theoretical growth-unit end"
+GLOBAL_TESTSET_START index=56 epoch_seconds=1.792659985534981e9 elapsed_seconds=75.482835167 kind=testitem parent="test-architecture-model.jl" current="Traumatic semi-Markov branches preserve the source death scan"
+GLOBAL_TESTSET_START index=57 epoch_seconds=1.792659985631791e9 elapsed_seconds=75.579644625 kind=testitem parent="test-architecture-model.jl" current="Apical mortality ends the current axis without rescheduling"
+GLOBAL_TESTSET_START index=58 epoch_seconds=1.792659985669296e9 elapsed_seconds=75.61714925 kind=testitem parent="test-architecture-model.jl" current="Cycle-end mortality records unrealized tests without phytomers"
+GLOBAL_TESTSET_START index=59 epoch_seconds=1.792659985947927e9 elapsed_seconds=75.895779209 kind=testitem parent="test-architecture-model.jl" current="A bud may die in the cycle-end mortality tail"
+GLOBAL_TESTSET_START index=60 epoch_seconds=1.79265998612635e9 elapsed_seconds=76.074200709 kind=testitem parent="test-architecture-model.jl" current="Neoformed apical events create the second cycle zone"
+GLOBAL_TESTSET_START index=61 epoch_seconds=1.792659986532827e9 elapsed_seconds=76.4806755 kind=testitem parent="test-architecture-model.jl" current="Neoformed entry may end without a phytomer"
+GLOBAL_TESTSET_START index=62 epoch_seconds=1.792659986570727e9 elapsed_seconds=76.518575125 kind=testitem parent="test-architecture-model.jl" current="Coordinated botanical growth keeps plant state private"
+GLOBAL_TESTSET_START index=63 epoch_seconds=1.792659987412377e9 elapsed_seconds=77.360219875 kind=testitem parent="test-architecture-model.jl" current="Event tables retain deterministic multi-plant identity"
+GLOBAL_TESTSET_START index=64 epoch_seconds=1.792659987649325e9 elapsed_seconds=77.597166459 kind=testitem parent="test-architecture-model.jl" current="Apical growth ends at the configured growth-unit limit"
+GLOBAL_TESTSET_START index=65 epoch_seconds=1.792659987669331e9 elapsed_seconds=77.61717225 kind=testitem parent="test-architecture-model.jl" current="Total pruning removes an ended axis and cancels descendant events"
+GLOBAL_TESTSET_START index=66 epoch_seconds=1.792659987846665e9 elapsed_seconds=77.794505292 kind=testitem parent="test-architecture-model.jl" current="Progressive pruning removes terminal growth units before the axis"
+GLOBAL_TESTSET_START index=67 epoch_seconds=1.792659988011486e9 elapsed_seconds=77.959324625 kind=testitem parent="test-architecture-model.jl" current="Progressive pruning refreshes surviving canonical axis counts"
+GLOBAL_TESTSET_START index=68 epoch_seconds=1.792659989305879e9 elapsed_seconds=79.25371 kind=testitem parent="test-architecture-model.jl" current="Invalid preformation is rejected before graph mutation"
+GLOBAL_TESTSET_START index=69 epoch_seconds=1.792659989324633e9 elapsed_seconds=79.272463834 kind=container parent="test" current="test-attribute-distributions.jl"
+GLOBAL_TESTSET_START index=70 epoch_seconds=1.792659989324699e9 elapsed_seconds=79.272529459 kind=testitem parent="test-attribute-distributions.jl" current="Attribute distributions use independent reproducible AMAPSim streams"
+GLOBAL_TESTSET_START index=71 epoch_seconds=1.792659989648051e9 elapsed_seconds=79.59588025 kind=container parent="test" current="test-axillary-profile-replay.jl"
+GLOBAL_TESTSET_START index=72 epoch_seconds=1.792659989648146e9 elapsed_seconds=79.595975167 kind=testitem parent="test-axillary-profile-replay.jl" current="Axillary replay supplies Float32 Bernoulli decisions only in its declared scope"
+GLOBAL_TESTSET_START index=73 epoch_seconds=1.792659990377078e9 elapsed_seconds=80.324902667 kind=testitem parent="test-axillary-profile-replay.jl" current="Axillary replay follows the original slot loop and isolates successful candidate copies"
+GLOBAL_TESTSET_START index=74 epoch_seconds=1.792659990970465e9 elapsed_seconds=80.918285167 kind=testitem parent="test-axillary-profile-replay.jl" current="Axillary replay rejects changed probability, context, order, and unsupported requests before consumption"
+GLOBAL_TESTSET_START index=75 epoch_seconds=1.792659991150022e9 elapsed_seconds=81.097841959 kind=testitem parent="test-axillary-profile-replay.jl" current="Axillary replay parsing is explicitly opt in and binds sixteen numeric columns"
+GLOBAL_TESTSET_START index=76 epoch_seconds=1.792659991288947e9 elapsed_seconds=81.236765959 kind=testitem parent="test-axillary-profile-replay.jl" current="Axillary callback observation fails closed outside the retained bearer contract"
+GLOBAL_TESTSET_START index=77 epoch_seconds=1.792659991518955e9 elapsed_seconds=81.466772792 kind=testitem parent="test-axillary-profile-replay.jl" current="Authentic axillary fixture binds the complete source trace and the interleaved call partitions"
+GLOBAL_TESTSET_START index=78 epoch_seconds=1.792659991818628e9 elapsed_seconds=81.766443292 kind=testitem parent="test-axillary-profile-replay.jl" current="Authentic Merisier replay matches stage one with the source axillary decisions"
+GLOBAL_TESTSET_START index=79 epoch_seconds=1.79265999985037e9 elapsed_seconds=89.798135709 kind=testitem parent="test-axillary-profile-replay.jl" current="Authentic axillary replay stops at the first changed context or result without feeding it back"
+GLOBAL_TESTSET_START index=80 epoch_seconds=1.792660001039471e9 elapsed_seconds=90.98722925 kind=container parent="test" current="test-axis-owned-traversal.jl"
+GLOBAL_TESTSET_START index=81 epoch_seconds=1.792660001039548e9 elapsed_seconds=90.987306792 kind=testitem parent="test-axis-owned-traversal.jl" current="Axis-owned selection preserves preorder across nested and compressed topology"
+GLOBAL_TESTSET_START index=82 epoch_seconds=1.792660001079185e9 elapsed_seconds=91.026943125 kind=testitem parent="test-axis-owned-traversal.jl" current="Axis-owned selections retain live node references with independent result storage"
+GLOBAL_TESTSET_START index=83 epoch_seconds=1.792660001083368e9 elapsed_seconds=91.031125792 kind=testitem parent="test-axis-owned-traversal.jl" current="Axis-owned selections follow cached topology mutations and detached axes"
+GLOBAL_TESTSET_START index=84 epoch_seconds=1.79266000113691e9 elapsed_seconds=91.084667792 kind=testitem parent="test-axis-owned-traversal.jl" current="Physical neighbors preserve direction, ownership and first-preorder ties"
+GLOBAL_TESTSET_START index=85 epoch_seconds=1.792660001144291e9 elapsed_seconds=91.092049042 kind=container parent="test" current="test-benchmark-harness.jl"
+GLOBAL_TESTSET_START index=86 epoch_seconds=1.792660001144341e9 elapsed_seconds=91.092099167 kind=testitem parent="test-benchmark-harness.jl" current="Benchmark reports include deterministic workload metadata"
+GLOBAL_TESTSET_START index=87 epoch_seconds=1.79266001886553e9 elapsed_seconds=108.813178792 kind=testitem parent="test-benchmark-harness.jl" current="Opt-in coffee benchmarks declare direct native Leaf workloads lazily"
+GLOBAL_TESTSET_START index=88 epoch_seconds=1.792660020268269e9 elapsed_seconds=110.215908625 kind=testitem parent="test-benchmark-harness.jl" current="Benchmark comparison enforces reviewed budgets and comparability"
+GLOBAL_TESTSET_START index=89 epoch_seconds=1.792660021516314e9 elapsed_seconds=111.463945834 kind=container parent="test" current="test-binomial-replay.jl"
+GLOBAL_TESTSET_START index=90 epoch_seconds=1.792660021516369e9 elapsed_seconds=111.464000875 kind=testitem parent="test-binomial-replay.jl" current="Positive binomial replay consumes each declared legacy Bernoulli trial"
+GLOBAL_TESTSET_START index=91 epoch_seconds=1.792660021613227e9 elapsed_seconds=111.560858917 kind=testitem parent="test-binomial-replay.jl" current="Binomial replay rejects unexpected laws incomplete tapes and hidden draws"
+GLOBAL_TESTSET_START index=92 epoch_seconds=1.792660021728858e9 elapsed_seconds=111.676489375 kind=testitem parent="test-binomial-replay.jl" current="Binomial replay copies isolate tape cursor trial and aggregate logs"
+GLOBAL_TESTSET_START index=93 epoch_seconds=1.792660021775947e9 elapsed_seconds=111.723577209 kind=testitem parent="test-binomial-replay.jl" current="Shared binomial tapes reproduce independent C++ preformation branches and their bearers"
+GLOBAL_TESTSET_START index=94 epoch_seconds=1.792660026155563e9 elapsed_seconds=116.103167 kind=testitem parent="test-binomial-replay.jl" current="Actual preformation microplant rejects missing and surplus binomial tape entries"
+GLOBAL_TESTSET_START index=95 epoch_seconds=1.792660026214123e9 elapsed_seconds=116.16172675 kind=container parent="test" current="test-branching-kernels.jl"
+GLOBAL_TESTSET_START index=96 epoch_seconds=1.792660026214205e9 elapsed_seconds=116.161808 kind=testitem parent="test-branching-kernels.jl" current="Immediate Markov branching preserves state probabilities"
+GLOBAL_TESTSET_START index=97 epoch_seconds=1.79266002627618e9 elapsed_seconds=116.223783042 kind=testitem parent="test-branching-kernels.jl" current="Immediate semi-Markov branching tracks and caps residence"
+GLOBAL_TESTSET_START index=98 epoch_seconds=1.792660026336966e9 elapsed_seconds=116.284568084 kind=testitem parent="test-branching-kernels.jl" current="Delayed Markov branching preserves three-state transition rows"
+GLOBAL_TESTSET_START index=99 epoch_seconds=1.79266002641454e9 elapsed_seconds=116.362142125 kind=testitem parent="test-branching-kernels.jl" current="Cycle-delayed Markov branching uses its dedicated surfaces"
+GLOBAL_TESTSET_START index=100 epoch_seconds=1.792660026449349e9 elapsed_seconds=116.396950709 kind=testitem parent="test-branching-kernels.jl" current="Traumatic Markov branching uses its dedicated surfaces"
+GLOBAL_TESTSET_START index=101 epoch_seconds=1.79266002648593e9 elapsed_seconds=116.433531625 kind=testitem parent="test-branching-kernels.jl" current="Traumatic semi-Markov branching preserves the source stock behavior"
+GLOBAL_TESTSET_START index=102 epoch_seconds=1.792660026531163e9 elapsed_seconds=116.478764 kind=testitem parent="test-branching-kernels.jl" current="Cycle-delayed branch initialization uses its dedicated vigor law"
+GLOBAL_TESTSET_START index=103 epoch_seconds=1.792660026570357e9 elapsed_seconds=116.517957709 kind=testitem parent="test-branching-kernels.jl" current="Traumatic branch initialization uses its dedicated vigor law"
+GLOBAL_TESTSET_START index=104 epoch_seconds=1.792660026611133e9 elapsed_seconds=116.55873375 kind=testitem parent="test-branching-kernels.jl" current="Reiteration classification uses child vigor and parent order"
+GLOBAL_TESTSET_START index=105 epoch_seconds=1.792660026629909e9 elapsed_seconds=116.577509875 kind=testitem parent="test-branching-kernels.jl" current="Delayed branch initialization preserves type-specific vigor laws"
+GLOBAL_TESTSET_START index=106 epoch_seconds=1.792660026677208e9 elapsed_seconds=116.624808667 kind=testitem parent="test-branching-kernels.jl" current="Delayed semi-Markov branching tracks three-state residence"
+GLOBAL_TESTSET_START index=107 epoch_seconds=1.792660026747911e9 elapsed_seconds=116.6955105 kind=testitem parent="test-branching-kernels.jl" current="Immediate production windows retain legacy position offsets"
+GLOBAL_TESTSET_START index=108 epoch_seconds=1.792660026766862e9 elapsed_seconds=116.714462167 kind=testitem parent="test-branching-kernels.jl" current="Immediate branching state resets on the configured topology unit"
+GLOBAL_TESTSET_START index=109 epoch_seconds=1.792660026815508e9 elapsed_seconds=116.763107959 kind=testitem parent="test-branching-kernels.jl" current="Floating apical windows expire only current-scope branches"
+GLOBAL_TESTSET_START index=110 epoch_seconds=1.792660026823364e9 elapsed_seconds=116.770963542 kind=testitem parent="test-branching-kernels.jl" current="Axillary whorls retain independently sampled slot identities"
+GLOBAL_TESTSET_START index=111 epoch_seconds=1.792660026838657e9 elapsed_seconds=116.786256167 kind=testitem parent="test-branching-kernels.jl" current="Immediate child initialization preserves signed vigor jumps"
+GLOBAL_TESTSET_START index=112 epoch_seconds=1.792660026872569e9 elapsed_seconds=116.820168542 kind=container parent="test" current="test-branching-ledger.jl"
+GLOBAL_TESTSET_START index=113 epoch_seconds=1.792660026872632e9 elapsed_seconds=116.820231084 kind=testitem parent="test-branching-ledger.jl" current="Branching ledger stages production updates and isolates abandoned events"
+GLOBAL_TESTSET_START index=114 epoch_seconds=1.792660026927317e9 elapsed_seconds=116.874915459 kind=testitem parent="test-branching-ledger.jl" current="Branching ledger tombstones prevent removed sites from returning"
+GLOBAL_TESTSET_START index=115 epoch_seconds=1.792660026981969e9 elapsed_seconds=116.929567209 kind=testitem parent="test-branching-ledger.jl" current="Branching ledger patch matches deep-copy staging across shared mechanism states"
+GLOBAL_TESTSET_START index=116 epoch_seconds=1.792660027013653e9 elapsed_seconds=116.961251334 kind=testitem parent="test-branching-ledger.jl" current="Branching ledger preparation allocation does not grow with plant size"
+GLOBAL_TESTSET_START index=117 epoch_seconds=1.792660027148681e9 elapsed_seconds=117.096278417 kind=container parent="test" current="test-bud-state-copy.jl"
+GLOBAL_TESTSET_START index=118 epoch_seconds=1.792660027148754e9 elapsed_seconds=117.09635175 kind=testitem parent="test-bud-state-copy.jl" current="Targeted bud copies retain every field and generic inline clock type"
+GLOBAL_TESTSET_START index=119 epoch_seconds=1.792660027555729e9 elapsed_seconds=117.503323917 kind=testitem parent="test-bud-state-copy.jl" current="Bud candidate histories isolate mutations and preserve deliberate internal aliases"
+GLOBAL_TESTSET_START index=120 epoch_seconds=1.792660027640876e9 elapsed_seconds=117.588470459 kind=testitem parent="test-bud-state-copy.jl" current="Non-inline bud clock storage keeps the complete deepcopy fallback"
+GLOBAL_TESTSET_START index=121 epoch_seconds=1.792660027843014e9 elapsed_seconds=117.790607375 kind=testitem parent="test-bud-state-copy.jl" current="Real cycle preparation agrees with the original deep candidate and copied RNG"
+GLOBAL_TESTSET_START index=122 epoch_seconds=1.792660027887945e9 elapsed_seconds=117.835537792 kind=testitem parent="test-bud-state-copy.jl" current="Failed real preformation abandons the staged bud and RNG before materialization"
+GLOBAL_TESTSET_START index=123 epoch_seconds=1.792660028957656e9 elapsed_seconds=118.9052425 kind=container parent="test" current="test-categorical-profile-replay.jl"
+GLOBAL_TESTSET_START index=124 epoch_seconds=1.792660028957754e9 elapsed_seconds=118.905340292 kind=testitem parent="test-categorical-profile-replay.jl" current="Categorical replay admits only a separate twenty-column native reference"
+GLOBAL_TESTSET_START index=125 epoch_seconds=1.792660029312809e9 elapsed_seconds=119.260392625 kind=testitem parent="test-categorical-profile-replay.jl" current="Native signed cumulative transition selects sequential crossings and maps the actual family"
+GLOBAL_TESTSET_START index=126 epoch_seconds=1.792660029636993e9 elapsed_seconds=119.584574667 kind=testitem parent="test-categorical-profile-replay.jl" current="Categorical native Float32 ties advance without a last-state fallback"
+GLOBAL_TESTSET_START index=127 epoch_seconds=1.792660029712309e9 elapsed_seconds=119.659890959 kind=testitem parent="test-categorical-profile-replay.jl" current="Categorical context and complete source vector are checked before the uniform"
+GLOBAL_TESTSET_START index=128 epoch_seconds=1.792660029823179e9 elapsed_seconds=119.770759875 kind=testitem parent="test-categorical-profile-replay.jl" current="Categorical candidate copies isolate cursors logs and scopes while the first stop is sticky"
+GLOBAL_TESTSET_START index=129 epoch_seconds=1.792660029843108e9 elapsed_seconds=119.790688625 kind=testitem parent="test-categorical-profile-replay.jl" current="Categorical twenty-column parser keeps earlier tape formats exclusive"
+GLOBAL_TESTSET_START index=130 epoch_seconds=1.79266002997516e9 elapsed_seconds=119.92274025 kind=testitem parent="test-categorical-profile-replay.jl" current="Independent categorical source fixture retains the complete native stage and exact stream partitions"
+GLOBAL_TESTSET_START index=131 epoch_seconds=1.792660030465731e9 elapsed_seconds=120.413308417 kind=testitem parent="test-categorical-profile-replay.jl" current="Native Merisier FPA and actual delayed kernel reproduce one isolated categorical call"
+GLOBAL_TESTSET_START index=132 epoch_seconds=1.792660031464185e9 elapsed_seconds=121.411755625 kind=container parent="test" current="test-coffee-example.jl"
+GLOBAL_TESTSET_START index=133 epoch_seconds=1.792660031464267e9 elapsed_seconds=121.411837917 kind=testitem parent="test-coffee-example.jl" current="Coffee maps only its validated foliar program to native Leaf"
+GLOBAL_TESTSET_START index=134 epoch_seconds=1.792660032277556e9 elapsed_seconds=122.225121959 kind=testitem parent="test-coffee-example.jl" current="Coffee source split keeps responsibilities explicit"
+GLOBAL_TESTSET_START index=135 epoch_seconds=1.792660032751181e9 elapsed_seconds=122.698744 kind=testitem parent="test-coffee-example.jl" current="Coffee split main smoke records every source and artifact"
+GLOBAL_TESTSET_START index=136 epoch_seconds=1.792660094283375e9 elapsed_seconds=184.23055775 kind=testitem parent="test-coffee-example.jl" current="Coffee SVG provenance contract is deterministic and TOML-safe"
+GLOBAL_TESTSET_START index=137 epoch_seconds=1.792660095090941e9 elapsed_seconds=185.03811925 kind=testitem parent="test-coffee-example.jl" current="Coffee foliar events emit native Leaves without changing H1 scheduling"
+GLOBAL_TESTSET_START index=138 epoch_seconds=1.792660098444278e9 elapsed_seconds=188.391435625 kind=testitem parent="test-coffee-example.jl" current="Coffee H3 uses direct native Leaf products"
+GLOBAL_TESTSET_START index=139 epoch_seconds=1.792660103785951e9 elapsed_seconds=193.733075667 kind=testitem parent="test-coffee-example.jl" current="Direct coffee continuation H1 to H3 matches a fresh H3"
+GLOBAL_TESTSET_START index=140 epoch_seconds=1.792660132600223e9 elapsed_seconds=222.547169459 kind=testitem parent="test-coffee-example.jl" current="Coffee direct Leaf OPF round-trip preserves native ownership"
+GLOBAL_TESTSET_START index=141 epoch_seconds=1.792660135259654e9 elapsed_seconds=225.206584584 kind=testitem parent="test-coffee-example.jl" current="Standalone coffee example preserves architecture and shared leaf geometry"
+GLOBAL_TESTSET_START index=142 epoch_seconds=1.792660393666587e9 elapsed_seconds=483.611922334 kind=testitem parent="test-coffee-example.jl" current="Coffee primary-pair variability is idempotent"
+GLOBAL_TESTSET_START index=143 epoch_seconds=1.792660394268797e9 elapsed_seconds=484.214130667 kind=container parent="test" current="test-coffee-workflow.jl"
+GLOBAL_TESTSET_START index=144 epoch_seconds=1.792660394268927e9 elapsed_seconds=484.214257709 kind=testitem parent="test-coffee-workflow.jl" current="Coffee scientific workflow keeps declarations separate from runtime"
+GLOBAL_TESTSET_START index=145 epoch_seconds=1.792660440007673e9 elapsed_seconds=529.952721917 kind=container parent="test" current="test-cpp-fixture-integrity.jl"
+GLOBAL_TESTSET_START index=146 epoch_seconds=1.792660440007816e9 elapsed_seconds=529.952864167 kind=testitem parent="test-cpp-fixture-integrity.jl" current="Independent C++ fixture ledger preserves provenance and observability"
+GLOBAL_TESTSET_START index=147 epoch_seconds=1.792660440488936e9 elapsed_seconds=530.433981709 kind=testitem parent="test-cpp-fixture-integrity.jl" current="Independent C++ fixture ledger rejects changed bytes and incomplete evidence"
+GLOBAL_TESTSET_START index=148 epoch_seconds=1.792660440814855e9 elapsed_seconds=530.759898209 kind=testitem parent="test-cpp-fixture-integrity.jl" current="Independent C++ fixture ledger rejects circular or undeclared expectations"
+GLOBAL_TESTSET_START index=149 epoch_seconds=1.792660440991501e9 elapsed_seconds=530.93654325 kind=testitem parent="test-cpp-fixture-integrity.jl" current="Independent C++ fixture ledger confines fixture and tool paths"
+GLOBAL_TESTSET_START index=150 epoch_seconds=1.792660441123891e9 elapsed_seconds=531.068932334 kind=testitem parent="test-cpp-fixture-integrity.jl" current="Known C++ geometry residuals remain bounded and cannot waive event differences"
+GLOBAL_TESTSET_START index=151 epoch_seconds=1.79266044135906e9 elapsed_seconds=531.304100084 kind=container parent="test" current="test-cpp-mechanism-regressions.jl"
+GLOBAL_TESTSET_START index=152 epoch_seconds=1.792660441359138e9 elapsed_seconds=531.304178292 kind=testitem parent="test-cpp-mechanism-regressions.jl" current="Same-time fatal pruning consumes the selected event exactly once"
+GLOBAL_TESTSET_START index=153 epoch_seconds=1.792660444474093e9 elapsed_seconds=534.419114625 kind=testitem parent="test-cpp-mechanism-regressions.jl" current="Traumatic birth uses the theoretical GU end even after early mortality"
+GLOBAL_TESTSET_START index=154 epoch_seconds=1.792660444571774e9 elapsed_seconds=534.516795375 kind=testitem parent="test-cpp-mechanism-regressions.jl" current="Capped later cycles retain the historical extra test budget"
+GLOBAL_TESTSET_START index=155 epoch_seconds=1.792660446419236e9 elapsed_seconds=536.364245084 kind=testitem parent="test-cpp-mechanism-regressions.jl" current="Mortality in a later cycle tail preserves the scheduled GU end"
+GLOBAL_TESTSET_START index=156 epoch_seconds=1.792660447273932e9 elapsed_seconds=537.218936167 kind=container parent="test" current="test-cpp-mechanisms.jl"
+GLOBAL_TESTSET_START index=157 epoch_seconds=1.792660447274034e9 elapsed_seconds=537.219037709 kind=testitem parent="test-cpp-mechanisms.jl" current="Mechanism observations preserve semantic identity and unavailable data"
+GLOBAL_TESTSET_START index=158 epoch_seconds=1.792660447945467e9 elapsed_seconds=537.890466667 kind=testitem parent="test-cpp-mechanisms.jl" current="Independent C++ mechanism fixtures retain exact semantic comparisons"
+GLOBAL_TESTSET_START index=159 epoch_seconds=1.79266045054912e9 elapsed_seconds=540.494103917 kind=testitem parent="test-cpp-mechanisms.jl" current="Mechanism comparator never tolerates missing events or exact timing changes"
+GLOBAL_TESTSET_START index=160 epoch_seconds=1.792660450668301e9 elapsed_seconds=540.61328425 kind=container parent="test" current="test-custom-rng-status.jl"
+GLOBAL_TESTSET_START index=161 epoch_seconds=1.792660450668392e9 elapsed_seconds=540.613374584 kind=testitem parent="test-custom-rng-status.jl" current="Custom factories share a retained RNG slot while preserving per-plant stream ownership"
+GLOBAL_TESTSET_START index=162 epoch_seconds=1.792660451457205e9 elapsed_seconds=541.402182792 kind=testitem parent="test-custom-rng-status.jl" current="Default concrete RNG storage and custom Xoshiro storage keep identical ordinary development"
+GLOBAL_TESTSET_START index=163 epoch_seconds=1.792660452856412e9 elapsed_seconds=542.80138125 kind=container parent="test" current="test-deterministic-replay.jl"
+GLOBAL_TESTSET_START index=164 epoch_seconds=1.792660452856557e9 elapsed_seconds=542.801526375 kind=testitem parent="test-deterministic-replay.jl" current="Uniform replay accepts only its declared law and consumes no hidden random source"
+GLOBAL_TESTSET_START index=165 epoch_seconds=1.792660452998993e9 elapsed_seconds=542.943961792 kind=testitem parent="test-deterministic-replay.jl" current="Replay RNG copies isolate transactional cursors logs and tape storage"
+GLOBAL_TESTSET_START index=166 epoch_seconds=1.792660453021435e9 elapsed_seconds=542.966402917 kind=testitem parent="test-deterministic-replay.jl" current="Bernoulli tapes drive the actual one-dispatch survival microplant"
+GLOBAL_TESTSET_START index=167 epoch_seconds=1.792660455362384e9 elapsed_seconds=545.307338375 kind=testitem parent="test-deterministic-replay.jl" current="Actual microplant replay rejects short and surplus tapes and preserves deterministic endpoints"
+GLOBAL_TESTSET_START index=168 epoch_seconds=1.792660455589089e9 elapsed_seconds=545.534041292 kind=testitem parent="test-deterministic-replay.jl" current="RNG factory is called before initialization and receives normalized per-plant seeds"
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+GLOBAL_TESTSET_START index=169 epoch_seconds=1.792660456584335e9 elapsed_seconds=546.529281417 kind=testitem parent="test-deterministic-replay.jl" current="Omitted RNG factory preserves ordinary generation events structure and random state"
+GLOBAL_TESTSET_START index=170 epoch_seconds=1.7926604569724e9 elapsed_seconds=546.917344459 kind=testitem parent="test-deterministic-replay.jl" current="The same retained uniform tapes reproduce independent C++ microplant observations"
+GLOBAL_TESTSET_START index=171 epoch_seconds=1.79266045706759e9 elapsed_seconds=547.012533167 kind=container parent="test" current="test-dev-setup.jl"
+GLOBAL_TESTSET_START index=172 epoch_seconds=1.792660457067654e9 elapsed_seconds=547.012597125 kind=testitem parent="test-dev-setup.jl" current="Development setup provisions only missing pinned checkouts"
+Initialized empty Git repository in /private/var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_DCFbDc/FixturePackage-source/.git/
+[main (root-commit) 22a7ba2] initial
+ 1 file changed, 3 insertions(+)
+ create mode 100644 Project.toml
+Cloning into '/var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_DCFbDc/FixturePackage'...
+done.
+HEAD is now at 22a7ba2 initial
+GLOBAL_TESTSET_START index=173 epoch_seconds=1.792660457450626e9 elapsed_seconds=547.395567084 kind=testitem parent="test-dev-setup.jl" current="Environment evidence records the complete active Julia graph"
+GLOBAL_TESTSET_START index=174 epoch_seconds=1.792660458181812e9 elapsed_seconds=548.126748459 kind=container parent="test" current="test-development-kernels.jl"
+GLOBAL_TESTSET_START index=175 epoch_seconds=1.792660458181875e9 elapsed_seconds=548.126810917 kind=testitem parent="test-development-kernels.jl" current="Growth-unit timing preserves the legacy equations"
+GLOBAL_TESTSET_START index=176 epoch_seconds=1.79266045820593e9 elapsed_seconds=548.150866792 kind=testitem parent="test-development-kernels.jl" current="Ended-axis geometry horizon follows the legacy output clock"
+GLOBAL_TESTSET_START index=177 epoch_seconds=1.792660458217799e9 elapsed_seconds=548.162735042 kind=testitem parent="test-development-kernels.jl" current="Polycyclism follows the two-state legacy automaton"
+GLOBAL_TESTSET_START index=178 epoch_seconds=1.792660458256164e9 elapsed_seconds=548.20109975 kind=testitem parent="test-development-kernels.jl" current="Shifted counts preserve binodec standard-sampling semantics"
+GLOBAL_TESTSET_START index=179 epoch_seconds=1.792660458268064e9 elapsed_seconds=548.213000125 kind=testitem parent="test-development-kernels.jl" current="Cycle initialization preserves legacy preformation and neoformation"
+GLOBAL_TESTSET_START index=180 epoch_seconds=1.792660458477915e9 elapsed_seconds=548.42284975 kind=testitem parent="test-development-kernels.jl" current="Vigor differentiation advances residence and signed jumps"
+GLOBAL_TESTSET_START index=181 epoch_seconds=1.792660458534593e9 elapsed_seconds=548.479527334 kind=testitem parent="test-development-kernels.jl" current="Neoformed tests preserve entry and resampled stopping laws"
+GLOBAL_TESTSET_START index=182 epoch_seconds=1.792660458556587e9 elapsed_seconds=548.501521 kind=testitem parent="test-development-kernels.jl" current="Initial dormancy preserves the active legacy law branches"
+GLOBAL_TESTSET_START index=183 epoch_seconds=1.792660458601141e9 elapsed_seconds=548.546074834 kind=testitem parent="test-development-kernels.jl" current="Cycle-tail mortality fills tests after the first death"
+GLOBAL_TESTSET_START index=184 epoch_seconds=1.792660458629393e9 elapsed_seconds=548.574326542 kind=testitem parent="test-development-kernels.jl" current="Progressive pruning uses the coefficient fractional part"
+GLOBAL_TESTSET_START index=185 epoch_seconds=1.792660458660398e9 elapsed_seconds=548.605331917 kind=testitem parent="test-development-kernels.jl" current="Mortality position and survival preserve topology counting modes"
+GLOBAL_TESTSET_START index=186 epoch_seconds=1.792660458691997e9 elapsed_seconds=548.636930542 kind=container parent="test" current="test-development-site-ledger.jl"
+GLOBAL_TESTSET_START index=187 epoch_seconds=1.79266045869208e9 elapsed_seconds=548.637013209 kind=testitem parent="test-development-site-ledger.jl" current="Developmental ledger mirrors realized, failed, and cycle-tail tests"
+GLOBAL_TESTSET_START index=188 epoch_seconds=1.792660459144059e9 elapsed_seconds=549.088989709 kind=testitem parent="test-development-site-ledger.jl" current="Developmental ledger preserves bearer provenance and scalar type"
+GLOBAL_TESTSET_START index=189 epoch_seconds=1.792660463387255e9 elapsed_seconds=553.33215925 kind=testitem parent="test-development-site-ledger.jl" current="Bud counters author node-independent developmental-site batches"
+GLOBAL_TESTSET_START index=190 epoch_seconds=1.792660463518727e9 elapsed_seconds=553.463630209 kind=testitem parent="test-development-site-ledger.jl" current="Realized main tests keep their rank before cycle-tail fills"
+GLOBAL_TESTSET_START index=191 epoch_seconds=1.792660463755192e9 elapsed_seconds=553.700094 kind=container parent="test" current="test-developmental-site-characterization.jl"
+GLOBAL_TESTSET_START index=192 epoch_seconds=1.792660463755325e9 elapsed_seconds=553.700227 kind=testitem parent="test-developmental-site-characterization.jl" current="Developmental attempts distinguish realized, failed, and cycle-tail sites"
+GLOBAL_TESTSET_START index=193 epoch_seconds=1.792660463936707e9 elapsed_seconds=553.88160775 kind=testitem parent="test-developmental-site-characterization.jl" current="Branch mechanisms retain event order, bearer identity, and geometry inputs"
+GLOBAL_TESTSET_START index=194 epoch_seconds=1.79266046412179e9 elapsed_seconds=554.066689917 kind=testitem parent="test-developmental-site-characterization.jl" current="Nature-two multiplicity remains general while the coffee rule stays scoped"
+GLOBAL_TESTSET_START index=195 epoch_seconds=1.792660465684477e9 elapsed_seconds=555.629367667 kind=container parent="test" current="test-distribution-evaluation.jl"
+GLOBAL_TESTSET_START index=196 epoch_seconds=1.792660465684583e9 elapsed_seconds=555.629472584 kind=testitem parent="test-distribution-evaluation.jl" current="Distribution cohort adapter reads unpaired plants and excludes technical repeats from N"
+GLOBAL_TESTSET_START index=197 epoch_seconds=1.792660466972463e9 elapsed_seconds=556.917344917 kind=testitem parent="test-distribution-evaluation.jl" current="Numerical distribution criteria never confer scientific acceptance on a proposal"
+GLOBAL_TESTSET_START index=198 epoch_seconds=1.792660467111131e9 elapsed_seconds=557.056012709 kind=testitem parent="test-distribution-evaluation.jl" current="Pending distribution proposals block holdout before opening downstream evidence"
+GLOBAL_TESTSET_START index=199 epoch_seconds=1.792660467150982e9 elapsed_seconds=557.095862917 kind=testitem parent="test-distribution-evaluation.jl" current="Distribution observations reject missing duplicate and incompatible identities"
+GLOBAL_TESTSET_START index=200 epoch_seconds=1.792660467480668e9 elapsed_seconds=557.42554775 kind=testitem parent="test-distribution-evaluation.jl" current="Distribution preflight binds retained artifacts counts status and repeat identity"
+GLOBAL_TESTSET_START index=201 epoch_seconds=1.792660467886949e9 elapsed_seconds=557.831825459 kind=testitem parent="test-distribution-evaluation.jl" current="Distribution adapter refuses contaminated or unpinned proposals and execution options"
+GLOBAL_TESTSET_START index=202 epoch_seconds=1.792660467961753e9 elapsed_seconds=557.906629209 kind=container parent="test" current="test-distribution-preparation.jl"
+GLOBAL_TESTSET_START index=203 epoch_seconds=1.792660467961826e9 elapsed_seconds=557.906701709 kind=testitem parent="test-distribution-preparation.jl" current="Retired distribution proposal contract emits only a synthetic blocked plan"
+GLOBAL_TESTSET_START index=204 epoch_seconds=1.792660469189495e9 elapsed_seconds=559.134363625 kind=testitem parent="test-distribution-preparation.jl" current="Distribution preparation is portable without the ignored historical manifest"
+GLOBAL_TESTSET_START index=205 epoch_seconds=1.792660470410929e9 elapsed_seconds=560.3557905 kind=testitem parent="test-distribution-preparation.jl" current="Historical distribution evidence stays pinned to its original sources"
+GLOBAL_TESTSET_START index=206 epoch_seconds=1.79266047072436e9 elapsed_seconds=560.669219292 kind=testitem parent="test-distribution-preparation.jl" current="Distribution preparation rejects contamination and implicit execution"
+GLOBAL_TESTSET_START index=207 epoch_seconds=1.79266047143388e9 elapsed_seconds=561.378735542 kind=testitem parent="test-distribution-preparation.jl" current="Distribution preparation rejects changed identity and observation contracts"
+GLOBAL_TESTSET_START index=208 epoch_seconds=1.792660474447594e9 elapsed_seconds=564.3924305 kind=testitem parent="test-distribution-preparation.jl" current="Distribution sample budget records uncertainty rather than claiming power"
+GLOBAL_TESTSET_START index=209 epoch_seconds=1.792660474464402e9 elapsed_seconds=564.409238459 kind=container parent="test" current="test-distribution-uncertainty.jl"
+GLOBAL_TESTSET_START index=210 epoch_seconds=1.792660474464496e9 elapsed_seconds=564.409332042 kind=testitem parent="test-distribution-uncertainty.jl" current="Welch ratio contrasts match independent coefficient-specific R oracles"
+GLOBAL_TESTSET_START index=211 epoch_seconds=1.792660474562554e9 elapsed_seconds=564.507389167 kind=testitem parent="test-distribution-uncertainty.jl" current="Welch inference is invariant to common positive scale and observation order"
+GLOBAL_TESTSET_START index=212 epoch_seconds=1.792660474581947e9 elapsed_seconds=564.526782084 kind=testitem parent="test-distribution-uncertainty.jl" current="Empirical CDF handles ties symmetrically and DKW has known finite-N radii"
+GLOBAL_TESTSET_START index=213 epoch_seconds=1.792660474617894e9 elapsed_seconds=564.562729292 kind=testitem parent="test-distribution-uncertainty.jl" current="Quantile bands use the left empirical inverse with honest support and tail bounds"
+GLOBAL_TESTSET_START index=214 epoch_seconds=1.792660474648567e9 elapsed_seconds=564.593402125 kind=testitem parent="test-distribution-uncertainty.jl" current="Quantile ratio bounds retain discrete uncertainty and reject zero reference denominators"
+GLOBAL_TESTSET_START index=215 epoch_seconds=1.792660474733462e9 elapsed_seconds=564.67829575 kind=testitem parent="test-distribution-uncertainty.jl" current="Uncertainty decisions require declared assumptions and every gate"
+GLOBAL_TESTSET_START index=216 epoch_seconds=1.79266047483899e9 elapsed_seconds=564.783823375 kind=testitem parent="test-distribution-uncertainty.jl" current="Uncertainty inputs cannot drop invalid samples or accept invalid criteria"
+GLOBAL_TESTSET_START index=217 epoch_seconds=1.792660475129529e9 elapsed_seconds=565.074361125 kind=container parent="test" current="test-event-queue.jl"
+GLOBAL_TESTSET_START index=218 epoch_seconds=1.792660475129667e9 elapsed_seconds=565.074498834 kind=testitem parent="test-event-queue.jl" current="Bud events use deterministic time, priority, and insertion ordering"
+GLOBAL_TESTSET_START index=219 epoch_seconds=1.792660475236455e9 elapsed_seconds=565.181286375 kind=testitem parent="test-event-queue.jl" current="Legacy scheduler retains process order across bud actions"
+GLOBAL_TESTSET_START index=220 epoch_seconds=1.792660475255755e9 elapsed_seconds=565.200585834 kind=testitem parent="test-event-queue.jl" current="Bud event cancellation and rescheduling are explicit"
+GLOBAL_TESTSET_START index=221 epoch_seconds=1.792660475281698e9 elapsed_seconds=565.226529084 kind=testitem parent="test-event-queue.jl" current="Bud event queues validate inputs and keep independent counters"
+GLOBAL_TESTSET_START index=222 epoch_seconds=1.792660475389759e9 elapsed_seconds=565.334589375 kind=container parent="test" current="test-extension-boundaries.jl"
+GLOBAL_TESTSET_START index=223 epoch_seconds=1.79266047538985e9 elapsed_seconds=565.334679875 kind=testitem parent="test-extension-boundaries.jl" current="Makie remains outside the AMAPSim core load path"
+GLOBAL_TESTSET_START index=224 epoch_seconds=1.79266047539983e9 elapsed_seconds=565.34466025 kind=container parent="test" current="test-fixture-integrity.jl"
+GLOBAL_TESTSET_START index=225 epoch_seconds=1.79266047539991e9 elapsed_seconds=565.344739625 kind=testitem parent="test-fixture-integrity.jl" current="Fixture ledger snapshots prove evidence is immutable"
+GLOBAL_TESTSET_START index=226 epoch_seconds=1.792660475775364e9 elapsed_seconds=565.72019175 kind=testitem parent="test-fixture-integrity.jl" current="Historical fixture snapshots ignore independently owned sibling corpora"
+GLOBAL_TESTSET_START index=227 epoch_seconds=1.792660476063382e9 elapsed_seconds=566.008208459 kind=testitem parent="test-fixture-integrity.jl" current="Historical fixture ledger still rejects missing extra and changed owned evidence"
+GLOBAL_TESTSET_START index=228 epoch_seconds=1.792660476439251e9 elapsed_seconds=566.384075292 kind=container parent="test" current="test-generation-workflow.jl"
+GLOBAL_TESTSET_START index=229 epoch_seconds=1.792660476439363e9 elapsed_seconds=566.384186209 kind=testitem parent="test-generation-workflow.jl" current="Public advancement validates and reaches exact horizons"
+GLOBAL_TESTSET_START index=230 epoch_seconds=1.792660476563654e9 elapsed_seconds=566.508477167 kind=testitem parent="test-generation-workflow.jl" current="Public advancement validates every plant before mutation"
+GLOBAL_TESTSET_START index=231 epoch_seconds=1.792660476959931e9 elapsed_seconds=566.904751209 kind=testitem parent="test-generation-workflow.jl" current="Stage generation exposes reproducible ordinary runtime state"
+GLOBAL_TESTSET_START index=232 epoch_seconds=1.792660477604099e9 elapsed_seconds=567.54891525 kind=testitem parent="test-generation-workflow.jl" current="Generated plants delegate parameter, geometry, and output workflows"
+GLOBAL_TESTSET_START index=233 epoch_seconds=1.79266047897013e9 elapsed_seconds=568.914938042 kind=testitem parent="test-generation-workflow.jl" current="Generated plants keep mode-8 light direction explicit"
+GLOBAL_TESTSET_START index=234 epoch_seconds=1.792660479584677e9 elapsed_seconds=569.529481667 kind=container parent="test" current="test-geometry-kernels.jl"
+GLOBAL_TESTSET_START index=235 epoch_seconds=1.792660479584764e9 elapsed_seconds=569.529568417 kind=testitem parent="test-geometry-kernels.jl" current="Internode dimensions preserve legacy maturation and position factors"
+GLOBAL_TESTSET_START index=236 epoch_seconds=1.792660479649222e9 elapsed_seconds=569.59402575 kind=testitem parent="test-geometry-kernels.jl" current="Insertion-mode-one randomness shares one centered axis draw"
+GLOBAL_TESTSET_START index=237 epoch_seconds=1.792660479659249e9 elapsed_seconds=569.604052459 kind=testitem parent="test-geometry-kernels.jl" current="Remaining insertion scalar laws preserve source angle formulas"
+GLOBAL_TESTSET_START index=238 epoch_seconds=1.792660479683725e9 elapsed_seconds=569.628528459 kind=testitem parent="test-geometry-kernels.jl" current="Normal-axis frames preserve source insertion modes one and six"
+GLOBAL_TESTSET_START index=239 epoch_seconds=1.792660479785795e9 elapsed_seconds=569.730598542 kind=testitem parent="test-geometry-kernels.jl" current="Plagiotropic frames preserve reviewed legacy insertion sequences"
+GLOBAL_TESTSET_START index=240 epoch_seconds=1.792660479826316e9 elapsed_seconds=569.771118459 kind=testitem parent="test-geometry-kernels.jl" current="Light-directed insertion returns a proper source-mode-eight frame"
+GLOBAL_TESTSET_START index=241 epoch_seconds=1.792660479847943e9 elapsed_seconds=569.792745959 kind=testitem parent="test-geometry-kernels.jl" current="Negative diameter evolution uses current growth-unit controls"
+GLOBAL_TESTSET_START index=242 epoch_seconds=1.792660479901098e9 elapsed_seconds=569.845900125 kind=testitem parent="test-geometry-kernels.jl" current="Internode dimension inputs reject invalid geometry coordinates"
+GLOBAL_TESTSET_START index=243 epoch_seconds=1.792660479931695e9 elapsed_seconds=569.876497709 kind=testitem parent="test-geometry-kernels.jl" current="Phyllotaxy accumulates before phase and whorl rotation"
+GLOBAL_TESTSET_START index=244 epoch_seconds=1.792660479965366e9 elapsed_seconds=569.910168542 kind=testitem parent="test-geometry-kernels.jl" current="Branch insertion angle matures with legacy clamping"
+GLOBAL_TESTSET_START index=245 epoch_seconds=1.792660479986e9 elapsed_seconds=569.930801625 kind=testitem parent="test-geometry-kernels.jl" current="Sympodial transitions retain sign mode and angle maturation"
+GLOBAL_TESTSET_START index=246 epoch_seconds=1.792660480013207e9 elapsed_seconds=569.958008625 kind=testitem parent="test-geometry-kernels.jl" current="Mechanical bending preserves the legacy target and reversal laws"
+GLOBAL_TESTSET_START index=247 epoch_seconds=1.792660480044498e9 elapsed_seconds=569.989299834 kind=testitem parent="test-geometry-kernels.jl" current="Single-internode bending preserves the signed legacy shortcut"
+GLOBAL_TESTSET_START index=248 epoch_seconds=1.792660480050401e9 elapsed_seconds=569.99520225 kind=testitem parent="test-geometry-kernels.jl" current="Terminal straightening preserves initialization and boundary state"
+GLOBAL_TESTSET_START index=249 epoch_seconds=1.792660480075425e9 elapsed_seconds=570.02022675 kind=container parent="test" current="test-geometry-reconstruction.jl"
+GLOBAL_TESTSET_START index=250 epoch_seconds=1.792660480075499e9 elapsed_seconds=570.020300167 kind=testitem parent="test-geometry-reconstruction.jl" current="PlantGeom reconstruction preserves AMAPSim topology and placement"
+GLOBAL_TESTSET_START index=251 epoch_seconds=1.792660480128673e9 elapsed_seconds=570.073473792 kind=testitem parent="test-geometry-reconstruction.jl" current="Borne branches deviate the next bearer internode after pruning"
+Issue in function #76 for node #3.
+GLOBAL_TESTSET_START index=252 epoch_seconds=1.792660481754603e9 elapsed_seconds=571.699393792 kind=testitem parent="test-geometry-reconstruction.jl" current="Parameterized geometry supports omitted modular containers"
+GLOBAL_TESTSET_START index=253 epoch_seconds=1.792660482047403e9 elapsed_seconds=571.992192167 kind=testitem parent="test-geometry-reconstruction.jl" current="Geometry rejects inconsistent lateral bearer identities"
+GLOBAL_TESTSET_START index=254 epoch_seconds=1.792660482105085e9 elapsed_seconds=572.049874542 kind=testitem parent="test-geometry-reconstruction.jl" current="Insertion modes two and five use and persist source plagiotropic frames"
+GLOBAL_TESTSET_START index=255 epoch_seconds=1.792660482460588e9 elapsed_seconds=572.405374709 kind=testitem parent="test-geometry-reconstruction.jl" current="Imported ended axes synthesize explicit projection metadata"
+GLOBAL_TESTSET_START index=256 epoch_seconds=1.792660483066977e9 elapsed_seconds=573.011759417 kind=testitem parent="test-geometry-reconstruction.jl" current="Insertion mode eight uses and persists an explicit light direction"
+GLOBAL_TESTSET_START index=257 epoch_seconds=1.792660483279797e9 elapsed_seconds=573.224578375 kind=testitem parent="test-geometry-reconstruction.jl" current="Mechanical bending transports frames sequentially and persists as MTG angles"
+GLOBAL_TESTSET_START index=258 epoch_seconds=1.792660483699331e9 elapsed_seconds=573.644110542 kind=testitem parent="test-geometry-reconstruction.jl" current="Nature-two one-internode bending uses the signed shortcut"
+GLOBAL_TESTSET_START index=259 epoch_seconds=1.792660483734395e9 elapsed_seconds=573.679174209 kind=testitem parent="test-geometry-reconstruction.jl" current="Planar and spatial sympodial reconstruction persist direction draws"
+GLOBAL_TESTSET_START index=260 epoch_seconds=1.79266048396118e9 elapsed_seconds=573.905957625 kind=testitem parent="test-geometry-reconstruction.jl" current="Insertion modes one, three, four, six, and seven persist reconstructable frames"
+GLOBAL_TESTSET_START index=261 epoch_seconds=1.792660484257554e9 elapsed_seconds=574.202329917 kind=container parent="test" current="test-grouped-attribute-sampling.jl"
+GLOBAL_TESTSET_START index=262 epoch_seconds=1.792660484257639e9 elapsed_seconds=574.202414584 kind=testitem parent="test-grouped-attribute-sampling.jl" current="Grouped attribute distributions share one draw and persist derived values"
+GLOBAL_TESTSET_START index=263 epoch_seconds=1.792660484350779e9 elapsed_seconds=574.29555425 kind=testitem parent="test-grouped-attribute-sampling.jl" current="Grouped attribute substreams and validation are stable"
+GLOBAL_TESTSET_START index=264 epoch_seconds=1.792660484519669e9 elapsed_seconds=574.464443 kind=container parent="test" current="test-interpolated-axillary-profile-replay.jl"
+GLOBAL_TESTSET_START index=265 epoch_seconds=1.792660484519763e9 elapsed_seconds=574.4645365 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Interpolated axillary replay requires a separate explicit origin and leaves earlier guards strict"
+GLOBAL_TESTSET_START index=266 epoch_seconds=1.792660485113555e9 elapsed_seconds=575.058324959 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Interpolated axillary probabilities are calculated then compared in Float32 before drawing"
+GLOBAL_TESTSET_START index=267 epoch_seconds=1.792660485186743e9 elapsed_seconds=575.13151225 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Interpolated axillary replay uses the native strict Float32 threshold at its boundary"
+GLOBAL_TESTSET_START index=268 epoch_seconds=1.79266048523863e9 elapsed_seconds=575.183399084 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Interpolated replay isolates candidate copies and rejects context or request drift"
+GLOBAL_TESTSET_START index=269 epoch_seconds=1.792660485327147e9 elapsed_seconds=575.271915709 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Interpolated tape parsing requires normalized active Float32 probabilities and finite budgets"
+GLOBAL_TESTSET_START index=270 epoch_seconds=1.792660485411782e9 elapsed_seconds=575.3565505 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Authentic interpolated fixture retains the source prefix and the incomplete next dispatch"
+GLOBAL_TESTSET_START index=271 epoch_seconds=1.792660485675877e9 elapsed_seconds=575.6206445 kind=testitem parent="test-interpolated-axillary-profile-replay.jl" current="Native Merisier parameter interpolation reproduces two retained isolated axillary calls"
+GLOBAL_TESTSET_START index=272 epoch_seconds=1.792660486222996e9 elapsed_seconds=576.167762417 kind=container parent="test" current="test-leaf-geometry.jl"
+GLOBAL_TESTSET_START index=273 epoch_seconds=1.792660486223087e9 elapsed_seconds=576.167849792 kind=testitem parent="test-leaf-geometry.jl" current="Direct developmental Leaves own geometry without Nature inference"
+GLOBAL_TESTSET_START index=274 epoch_seconds=1.792660487329282e9 elapsed_seconds=577.274038459 kind=testitem parent="test-leaf-geometry.jl" current="Direct Leaf cleanup is bounded to the requested Plant"
+GLOBAL_TESTSET_START index=275 epoch_seconds=1.792660487541358e9 elapsed_seconds=577.486113709 kind=container parent="test" current="test-legacy-corpus-audit.jl"
+GLOBAL_TESTSET_START index=276 epoch_seconds=1.792660487541438e9 elapsed_seconds=577.486193209 kind=testitem parent="test-legacy-corpus-audit.jl" current="Legacy corpus audit separates parsing, case declarations and resource inventory"
+FPA audit: 3/5 parsed; 7 listed cases; 1 missing files; 3 malformed list lines.
+FPA audit: 3/5 parsed; 7 listed cases; 1 missing files; 3 malformed list lines.
+GLOBAL_TESTSET_START index=277 epoch_seconds=1.792660489307094e9 elapsed_seconds=579.251838834 kind=testitem parent="test-legacy-corpus-audit.jl" current="Legacy corpus audit reports absent case lists and does not follow symbolic files"
+GLOBAL_TESTSET_START index=278 epoch_seconds=1.792660489502986e9 elapsed_seconds=579.447728875 kind=container parent="test" current="test-legacy-projection-controls.jl"
+GLOBAL_TESTSET_START index=279 epoch_seconds=1.792660489503054e9 elapsed_seconds=579.447796792 kind=testitem parent="test-legacy-projection-controls.jl" current="Legacy export projection matches independent archived C and Z controls"
+GLOBAL_TESTSET_START index=280 epoch_seconds=1.792660508763333e9 elapsed_seconds=598.707957875 kind=container parent="test" current="test-legacy-projection.jl"
+GLOBAL_TESTSET_START index=281 epoch_seconds=1.792660508764125e9 elapsed_seconds=598.708749375 kind=testitem parent="test-legacy-projection.jl" current="Legacy export suppresses single-child levels without changing native counts"
+GLOBAL_TESTSET_START index=282 epoch_seconds=1.792660508798757e9 elapsed_seconds=598.7433805 kind=testitem parent="test-legacy-projection.jl" current="Legacy export scans empty and hidden containers before visibility"
+GLOBAL_TESTSET_START index=283 epoch_seconds=1.792660508938738e9 elapsed_seconds=598.883361625 kind=testitem parent="test-legacy-projection.jl" current="Legacy export matches authenticated deterministic global U controls"
+GLOBAL_TESTSET_START index=284 epoch_seconds=1.792660509007442e9 elapsed_seconds=598.952064834 kind=container parent="test" current="test-merisier-stage2-state-replay.jl"
+GLOBAL_TESTSET_START index=285 epoch_seconds=1.792660509007514e9 elapsed_seconds=598.95213675 kind=testitem parent="test-merisier-stage2-state-replay.jl" current="Independent Merisier zero-draw evidence and initial Cycle135 checkpoint retain native scope"
+GLOBAL_TESTSET_START index=286 epoch_seconds=1.792660511694817e9 elapsed_seconds=601.639423084 kind=testitem parent="test-merisier-stage2-state-replay.jl" current="Genuine Merisier signed legacy CDF shortcut observes actual bearer and preserves zero U"
+GLOBAL_TESTSET_START index=287 epoch_seconds=1.792660513636118e9 elapsed_seconds=603.580711959 kind=testitem parent="test-merisier-stage2-state-replay.jl" current="Categorical lane observes original analytic Cycle135 zero-draw shortcuts without enabling Rauh"
+GLOBAL_TESTSET_START index=288 epoch_seconds=1.792660514385133e9 elapsed_seconds=604.329722834 kind=testitem parent="test-merisier-stage2-state-replay.jl" current="Merisier zero-only cycle context is transactional and cannot consume a new stochastic law"
+GLOBAL_TESTSET_START index=289 epoch_seconds=1.792660514461635e9 elapsed_seconds=604.406224542 kind=container parent="test" current="test-mixed-replay.jl"
+GLOBAL_TESTSET_START index=290 epoch_seconds=1.792660514461722e9 elapsed_seconds=604.406310959 kind=testitem parent="test-mixed-replay.jl" current="Mixed replay observes call context and preserves the declared law order"
+GLOBAL_TESTSET_START index=291 epoch_seconds=1.792660514813718e9 elapsed_seconds=604.758305084 kind=testitem parent="test-mixed-replay.jl" current="Mixed replay rejects context drift wrong laws and incomplete consumption"
+GLOBAL_TESTSET_START index=292 epoch_seconds=1.792660515054833e9 elapsed_seconds=604.999418125 kind=testitem parent="test-mixed-replay.jl" current="Mixed replay copies use the candidate RNG and isolate context checked logs"
+GLOBAL_TESTSET_START index=293 epoch_seconds=1.792660515069454e9 elapsed_seconds=605.014039292 kind=testitem parent="test-mixed-replay.jl" current="Mixed replay reads the thirteen exact numeric tape columns"
+GLOBAL_TESTSET_START index=294 epoch_seconds=1.792660515187333e9 elapsed_seconds=605.131917709 kind=testitem parent="test-mixed-replay.jl" current="Mixed tapes reproduce C++ draws events and two active child dispatches"
+GLOBAL_TESTSET_START index=295 epoch_seconds=1.792660521141647e9 elapsed_seconds=611.086194792 kind=testitem parent="test-mixed-replay.jl" current="Actual mixed replay cannot obtain its context from the expected tape"
+GLOBAL_TESTSET_START index=296 epoch_seconds=1.792660521350511e9 elapsed_seconds=611.295057459 kind=container parent="test" current="test-native-applications.jl"
+GLOBAL_TESTSET_START index=297 epoch_seconds=1.792660521350599e9 elapsed_seconds=611.2951455 kind=testitem parent="test-native-applications.jl" current="Botanical applications lower directly to PlantSimEngine ModelSpec"
+GLOBAL_TESTSET_START index=298 epoch_seconds=1.792660521488263e9 elapsed_seconds=611.432809209 kind=testitem parent="test-native-applications.jl" current="Bearer-aware selectors preserve property ownership and targets"
+GLOBAL_TESTSET_START index=299 epoch_seconds=1.792660523007516e9 elapsed_seconds=612.952052 kind=testitem parent="test-native-applications.jl" current="Application names and selector forms fail before compilation"
+GLOBAL_TESTSET_START index=300 epoch_seconds=1.792660523061841e9 elapsed_seconds=613.006376792 kind=container parent="test" current="test-native-categories.jl"
+GLOBAL_TESTSET_START index=301 epoch_seconds=1.792660523061945e9 elapsed_seconds=613.006480292 kind=testitem parent="test-native-categories.jl" current="Axis categories are stable user-defined botanical identities"
+GLOBAL_TESTSET_START index=302 epoch_seconds=1.792660523092179e9 elapsed_seconds=613.036714459 kind=testitem parent="test-native-categories.jl" current="Axis category definitions reject ambiguous catalogs and ages"
+GLOBAL_TESTSET_START index=303 epoch_seconds=1.792660523129116e9 elapsed_seconds=613.073651584 kind=container parent="test" current="test-native-fpa-import.jl"
+GLOBAL_TESTSET_START index=304 epoch_seconds=1.7926605231292e9 elapsed_seconds=613.073735417 kind=testitem parent="test-native-fpa-import.jl" current="FPA import owns neutral categories and preserves provenance"
+GLOBAL_TESTSET_START index=305 epoch_seconds=1.792660523575245e9 elapsed_seconds=613.519777875 kind=testitem parent="test-native-fpa-import.jl" current="Representative FPA imports reproduce legacy development exactly"
+GLOBAL_TESTSET_START index=306 epoch_seconds=1.792660529328893e9 elapsed_seconds=619.273389917 kind=container parent="test" current="test-native-initiation.jl"
+GLOBAL_TESTSET_START index=307 epoch_seconds=1.792660529328998e9 elapsed_seconds=619.273495459 kind=testitem parent="test-native-initiation.jl" current="Axis category initiation models receive explicit botanical context"
+GLOBAL_TESTSET_START index=308 epoch_seconds=1.79266052938188e9 elapsed_seconds=619.326376917 kind=testitem parent="test-native-initiation.jl" current="Plant templates retain reusable category-initiation models"
+GLOBAL_TESTSET_START index=309 epoch_seconds=1.792660529426864e9 elapsed_seconds=619.371361084 kind=container parent="test" current="test-native-physiological-age.jl"
+GLOBAL_TESTSET_START index=310 epoch_seconds=1.792660529426946e9 elapsed_seconds=619.371442542 kind=testitem parent="test-native-physiological-age.jl" current="Native axis and meristem ages have explicit scale-specific state"
+GLOBAL_TESTSET_START index=311 epoch_seconds=1.792660529558758e9 elapsed_seconds=619.503254417 kind=testitem parent="test-native-physiological-age.jl" current="Legacy physiological-age aliases remain readable but explicit"
+GLOBAL_TESTSET_START index=312 epoch_seconds=1.792660529577156e9 elapsed_seconds=619.5216515 kind=container parent="test" current="test-native-replacement.jl"
+GLOBAL_TESTSET_START index=313 epoch_seconds=1.792660529577229e9 elapsed_seconds=619.521724459 kind=testitem parent="test-native-replacement.jl" current="Switching models change behavior without rebuilding applications"
+GLOBAL_TESTSET_START index=314 epoch_seconds=1.792660533057599e9 elapsed_seconds=623.002073167 kind=testitem parent="test-native-replacement.jl" current="Template and plant replacements are immutable and contract checked"
+GLOBAL_TESTSET_START index=315 epoch_seconds=1.792660533533339e9 elapsed_seconds=623.477809875 kind=testitem parent="test-native-replacement.jl" current="Plant and object replacements preserve scope transactionally"
+GLOBAL_TESTSET_START index=316 epoch_seconds=1.792660539052946e9 elapsed_seconds=628.99738375 kind=testitem parent="test-native-replacement.jl" current="Model replacement preserves distributed output declarations"
+GLOBAL_TESTSET_START index=317 epoch_seconds=1.792660541174465e9 elapsed_seconds=631.118889459 kind=container parent="test" current="test-native-templates.jl"
+GLOBAL_TESTSET_START index=318 epoch_seconds=1.792660541174589e9 elapsed_seconds=631.119012875 kind=testitem parent="test-native-templates.jl" current="Native plant templates lower with botanical initialization metadata"
+GLOBAL_TESTSET_START index=319 epoch_seconds=1.792660541321718e9 elapsed_seconds=631.266141542 kind=testitem parent="test-native-templates.jl" current="Native parameterized botanical seeds are rejected before status attachment"
+GLOBAL_TESTSET_START index=320 epoch_seconds=1.792660542823991e9 elapsed_seconds=632.768404959 kind=testitem parent="test-native-templates.jl" current="Heterogeneous scenes share templates but keep state and overrides local"
+GLOBAL_TESTSET_START index=321 epoch_seconds=1.792660546184488e9 elapsed_seconds=636.128882209 kind=testitem parent="test-native-templates.jl" current="Native scene definitions reject ambiguous composition early"
+GLOBAL_TESTSET_START index=322 epoch_seconds=1.792660546865151e9 elapsed_seconds=636.809540584 kind=container parent="test" current="test-native-toml.jl"
+GLOBAL_TESTSET_START index=323 epoch_seconds=1.792660546865261e9 elapsed_seconds=636.809649792 kind=testitem parent="test-native-toml.jl" current="Model registry enforces stable references and parameter schemas"
+GLOBAL_TESTSET_START index=324 epoch_seconds=1.792660547611137e9 elapsed_seconds=637.555521209 kind=testitem parent="test-native-toml.jl" current="Heterogeneous native scenes round-trip byte-stably through TOML"
+GLOBAL_TESTSET_START index=325 epoch_seconds=1.792660551480501e9 elapsed_seconds=641.424862125 kind=testitem parent="test-native-toml.jl" current="Native TOML rejects code, unknown models, and invalid schema data"
+GLOBAL_TESTSET_START index=326 epoch_seconds=1.79266055166643e9 elapsed_seconds=641.6107895 kind=container parent="test" current="test-organ-lifecycle.jl"
+GLOBAL_TESTSET_START index=327 epoch_seconds=1.792660551666504e9 elapsed_seconds=641.610863209 kind=testitem parent="test-organ-lifecycle.jl" current="Organ lifespans produce explicit, validated lifecycle states"
+GLOBAL_TESTSET_START index=328 epoch_seconds=1.792660551781949e9 elapsed_seconds=641.726307959 kind=testitem parent="test-organ-lifecycle.jl" current="Geometry excludes abscised organs while snapshots preserve them"
+GLOBAL_TESTSET_START index=329 epoch_seconds=1.792660552004883e9 elapsed_seconds=641.949240584 kind=container parent="test" current="test-output-manifest.jl"
+GLOBAL_TESTSET_START index=330 epoch_seconds=1.792660552004944e9 elapsed_seconds=641.949300834 kind=testitem parent="test-output-manifest.jl" current="Run manifests preserve deterministic model and output provenance"
+GLOBAL_TESTSET_START index=331 epoch_seconds=1.792660552687001e9 elapsed_seconds=642.631354334 kind=testitem parent="test-output-manifest.jl" current="Run manifests summarize direct native Leaf geometry"
+GLOBAL_TESTSET_START index=332 epoch_seconds=1.792660552938242e9 elapsed_seconds=642.882593167 kind=testitem parent="test-output-manifest.jl" current="Run manifests stratify legacy-visible structure by global branch order"
+GLOBAL_TESTSET_START index=333 epoch_seconds=1.792660553451224e9 elapsed_seconds=643.395571917 kind=container parent="test" current="test-output-mtg.jl"
+GLOBAL_TESTSET_START index=334 epoch_seconds=1.792660553451299e9 elapsed_seconds=643.3956475 kind=testitem parent="test-output-mtg.jl" current="High-level MTG plant output is overwrite-safe and round-trippable"
+GLOBAL_TESTSET_START index=335 epoch_seconds=1.792660553563717e9 elapsed_seconds=643.508064875 kind=testitem parent="test-output-mtg.jl" current="Plant output discovers topology and attributes added after caching"
+GLOBAL_TESTSET_START index=336 epoch_seconds=1.792660553638425e9 elapsed_seconds=643.582772459 kind=testitem parent="test-output-mtg.jl" current="Sparse MTG output remaps only topology-local node references"
+GLOBAL_TESTSET_START index=337 epoch_seconds=1.792660553999652e9 elapsed_seconds=643.943997542 kind=testitem parent="test-output-mtg.jl" current="Canonical node identities and bending references reject I/O transactionally"
+GLOBAL_TESTSET_START index=338 epoch_seconds=1.792660554130745e9 elapsed_seconds=644.07508925 kind=testitem parent="test-output-mtg.jl" current="Legacy runtime scaffold normalization stays outside Phytomer"
+GLOBAL_TESTSET_START index=339 epoch_seconds=1.792660554667928e9 elapsed_seconds=644.61226875 kind=testitem parent="test-output-mtg.jl" current="Plant-file migration is explicit, transactional, and source preserving"
+GLOBAL_TESTSET_START index=340 epoch_seconds=1.792660555441518e9 elapsed_seconds=645.385854209 kind=testitem parent="test-output-mtg.jl" current="Legacy native MTG normalization is explicit and botanical"
+GLOBAL_TESTSET_START index=341 epoch_seconds=1.79266055574865e9 elapsed_seconds=645.692984459 kind=testitem parent="test-output-mtg.jl" current="Metamer is import-only and future schemas are rejected"
+GLOBAL_TESTSET_START index=342 epoch_seconds=1.792660555784862e9 elapsed_seconds=645.729195834 kind=testitem parent="test-output-mtg.jl" current="Canonical modular levels may be skipped but never reordered"
+GLOBAL_TESTSET_START index=343 epoch_seconds=1.792660555927277e9 elapsed_seconds=645.871610417 kind=testitem parent="test-output-mtg.jl" current="Canonical historical ranks are monotonic but may contain holes"
+GLOBAL_TESTSET_START index=344 epoch_seconds=1.792660555971867e9 elapsed_seconds=645.91619975 kind=testitem parent="test-output-mtg.jl" current="Canonical schema validation rejects invalid output transactionally"
+GLOBAL_TESTSET_START index=345 epoch_seconds=1.792660556036903e9 elapsed_seconds=645.981235209 kind=testitem parent="test-output-mtg.jl" current="High-level plant output rejects unsupported or ambiguous formats"
+GLOBAL_TESTSET_START index=346 epoch_seconds=1.792660556073209e9 elapsed_seconds=646.017540917 kind=testitem parent="test-output-mtg.jl" current="OPF rejects geometric runtime scaffolds transactionally"
+GLOBAL_TESTSET_START index=347 epoch_seconds=1.792660556109736e9 elapsed_seconds=646.05406825 kind=testitem parent="test-output-mtg.jl" current="High-level OPF output embeds centimetre geometry and round-trips"
+GLOBAL_TESTSET_START index=348 epoch_seconds=1.792660556249327e9 elapsed_seconds=646.19365825 kind=testitem parent="test-output-mtg.jl" current="OPF retains inactive native Leaves without geometry"
+GLOBAL_TESTSET_START index=349 epoch_seconds=1.792660556298686e9 elapsed_seconds=646.243016834 kind=container parent="test" current="test-output-tables.jl"
+GLOBAL_TESTSET_START index=350 epoch_seconds=1.792660556298743e9 elapsed_seconds=646.243073209 kind=testitem parent="test-output-tables.jl" current="Snapshot tables flatten deterministic multi-plant MTG rows"
+GLOBAL_TESTSET_START index=351 epoch_seconds=1.792660556749375e9 elapsed_seconds=646.69370275 kind=testitem parent="test-output-tables.jl" current="Plant summaries report fixed structural and state metrics"
+GLOBAL_TESTSET_START index=352 epoch_seconds=1.792660556795247e9 elapsed_seconds=646.739574834 kind=testitem parent="test-output-tables.jl" current="Legacy MTG candidates exclude empty own growth units and zones"
+GLOBAL_TESTSET_START index=353 epoch_seconds=1.792660556813041e9 elapsed_seconds=646.757368875 kind=testitem parent="test-output-tables.jl" current="Snapshot geometry inclusion is explicit"
+GLOBAL_TESTSET_START index=354 epoch_seconds=1.792660557274806e9 elapsed_seconds=647.219130625 kind=testitem parent="test-output-tables.jl" current="Geometry tables expose deterministic coordinates without objects"
+GLOBAL_TESTSET_START index=355 epoch_seconds=1.792660557595249e9 elapsed_seconds=647.539572 kind=container parent="test" current="test-parameters.jl"
+GLOBAL_TESTSET_START index=356 epoch_seconds=1.792660557595317e9 elapsed_seconds=647.539639375 kind=testitem parent="test-parameters.jl" current="Parameter interpolation preserves legacy boundaries"
+GLOBAL_TESTSET_START index=357 epoch_seconds=1.792660557626792e9 elapsed_seconds=647.571114042 kind=testitem parent="test-parameters.jl" current="Parameter constructors reject invalid grids and modes"
+GLOBAL_TESTSET_START index=358 epoch_seconds=1.792660557651214e9 elapsed_seconds=647.595536959 kind=testitem parent="test-parameters.jl" current="Legacy mode 2 preserves its source code and evaluates linearly"
+GLOBAL_TESTSET_START index=359 epoch_seconds=1.792660557665375e9 elapsed_seconds=647.609696959 kind=testitem parent="test-parameters.jl" current="Version-2 schema covers every lateral-zone offset"
+GLOBAL_TESTSET_START index=360 epoch_seconds=1.792660557788008e9 elapsed_seconds=647.732329375 kind=testitem parent="test-parameters.jl" current="Full synthetic version-2 file parses and round-trips"
+GLOBAL_TESTSET_START index=361 epoch_seconds=1.792660558029909e9 elapsed_seconds=647.974228625 kind=testitem parent="test-parameters.jl" current="Version-2 curves and surfaces may span physical lines"
+GLOBAL_TESTSET_START index=362 epoch_seconds=1.792660558303753e9 elapsed_seconds=648.248071209 kind=testitem parent="test-parameters.jl" current="Legacy parser preserves duplicate curve positions"
+GLOBAL_TESTSET_START index=363 epoch_seconds=1.792660558325587e9 elapsed_seconds=648.269905292 kind=testitem parent="test-parameters.jl" current="Version-2 dormancy trials retain their signed law selector"
+GLOBAL_TESTSET_START index=364 epoch_seconds=1.792660558379904e9 elapsed_seconds=648.324222584 kind=testitem parent="test-parameters.jl" current="Version-2 sympody probabilities retain their signed planar mode"
+GLOBAL_TESTSET_START index=365 epoch_seconds=1.792660558459674e9 elapsed_seconds=648.403992584 kind=testitem parent="test-parameters.jl" current="Version-2 parser reports source-aware validation errors"
+GLOBAL_TESTSET_START index=366 epoch_seconds=1.792660558517065e9 elapsed_seconds=648.46138225 kind=container parent="test" current="test-perf1-baseline.jl"
+GLOBAL_TESTSET_START index=367 epoch_seconds=1.792660558517162e9 elapsed_seconds=648.461479292 kind=testitem parent="test-perf1-baseline.jl" current="PERF-1 fingerprint distinguishes semantics while remapping runtime identities"
+GLOBAL_TESTSET_START index=368 epoch_seconds=1.792660559135319e9 elapsed_seconds=649.079632459 kind=testitem parent="test-perf1-baseline.jl" current="PERF-1 direct state selection includes physical attributes without extracting output tables"
+GLOBAL_TESTSET_START index=369 epoch_seconds=1.792660560014091e9 elapsed_seconds=649.958398375 kind=testitem parent="test-perf1-baseline.jl" current="PERF-1 records one evaluation and portable partial checkpoints without launching engines"
+GLOBAL_TESTSET_START index=370 epoch_seconds=1.792660560080024e9 elapsed_seconds=650.024331209 kind=container parent="test" current="test-perf2-compilation.jl"
+GLOBAL_TESTSET_START index=371 epoch_seconds=1.792660560080095e9 elapsed_seconds=650.024401792 kind=testitem parent="test-perf2-compilation.jl" current="PERF-2 retains exact copied RNG bytes without consuming the live stream"
+GLOBAL_TESTSET_START index=372 epoch_seconds=1.792660560348463e9 elapsed_seconds=650.292768792 kind=testitem parent="test-perf2-compilation.jl" current="PERF-2 equality includes full RNG state and outputs while excluding timing metadata"
+GLOBAL_TESTSET_START index=373 epoch_seconds=1.792660560391633e9 elapsed_seconds=650.33593825 kind=testitem parent="test-perf2-compilation.jl" current="PERF-2 rejects unreviewed workloads before launching any generation"
+GLOBAL_TESTSET_START index=374 epoch_seconds=1.792660560651459e9 elapsed_seconds=650.595762625 kind=container parent="test" current="test-primary-insertion-geometry.jl"
+GLOBAL_TESTSET_START index=375 epoch_seconds=1.792660560651536e9 elapsed_seconds=650.595839834 kind=testitem parent="test-primary-insertion-geometry.jl" current="Primary ordinary insertion preserves zero angle and source 45-degree geometry"
+GLOBAL_TESTSET_START index=376 epoch_seconds=1.792660560972079e9 elapsed_seconds=650.916381334 kind=testitem parent="test-primary-insertion-geometry.jl" current="Primary insertion maturation counts empty and projected growth units"
+GLOBAL_TESTSET_START index=377 epoch_seconds=1.792660561106275e9 elapsed_seconds=651.050576459 kind=container parent="test" current="test-pruning-clock-rounding.jl"
+GLOBAL_TESTSET_START index=378 epoch_seconds=1.792660561106378e9 elapsed_seconds=651.050678834 kind=testitem parent="test-pruning-clock-rounding.jl" current="Initial pruning reproduces the native Float32 clock and staged lag arithmetic"
+GLOBAL_TESTSET_START index=379 epoch_seconds=1.792660561177334e9 elapsed_seconds=651.121635042 kind=testitem parent="test-pruning-clock-rounding.jl" current="Initial pruning preserves zero-lag retrograde dates and selects death versus end in source precision"
+GLOBAL_TESTSET_START index=380 epoch_seconds=1.79266056121088e9 elapsed_seconds=651.155180334 kind=testitem parent="test-pruning-clock-rounding.jl" current="Initial pruning keeps the inactive native sentinel in the minimum"
+GLOBAL_TESTSET_START index=381 epoch_seconds=1.792660561215467e9 elapsed_seconds=651.159767584 kind=testitem parent="test-pruning-clock-rounding.jl" current="Initial pruning compares the rounded total against the existing unrounded progressive date"
+GLOBAL_TESTSET_START index=382 epoch_seconds=1.792660561227113e9 elapsed_seconds=651.171413042 kind=testitem parent="test-pruning-clock-rounding.jl" current="Initial pruning validates delays before narrowing and rejects nonfinite native results"
+GLOBAL_TESTSET_START index=383 epoch_seconds=1.792660561342129e9 elapsed_seconds=651.286429042 kind=testitem parent="test-pruning-clock-rounding.jl" current="The native event queue retains the promoted pruning date without clamping"
+GLOBAL_TESTSET_START index=384 epoch_seconds=1.79266056134629e9 elapsed_seconds=651.290589584 kind=container parent="test" current="test-quality.jl"
+GLOBAL_TESTSET_START index=385 epoch_seconds=1.792660561346325e9 elapsed_seconds=651.290624375 kind=testitem parent="test-quality.jl" current="Package quality checks"
+GLOBAL_TESTSET_START index=386 epoch_seconds=1.792660575000081e9 elapsed_seconds=664.94429675 kind=container parent="test" current="test-rauh-lp23-zero-replay.jl"
+GLOBAL_TESTSET_START index=387 epoch_seconds=1.792660575000217e9 elapsed_seconds=664.944431917 kind=testitem parent="test-rauh-lp23-zero-replay.jl" current="Independent native LP2 LP3 zero-draw supplement authenticates its ordered partitions"
+GLOBAL_TESTSET_START index=388 epoch_seconds=1.7926605761545e9 elapsed_seconds=666.098708459 kind=testitem parent="test-rauh-lp23-zero-replay.jl" current="Genuine Rauh LP2 LP3 native checkpoints use unmodified groups and actual bearer nodes"
+GLOBAL_TESTSET_START index=389 epoch_seconds=1.792660578925625e9 elapsed_seconds=668.869816042 kind=testitem parent="test-rauh-lp23-zero-replay.jl" current="LP2 LP3 zero-draw comparison is a strict opt-in carried by candidate copies"
+GLOBAL_TESTSET_START index=390 epoch_seconds=1.792660580857914e9 elapsed_seconds=670.802092875 kind=testitem parent="test-rauh-lp23-zero-replay.jl" current="Authored LP2 LP3 ownership checkpoints observe original endpoint results without a draw"
+GLOBAL_TESTSET_START index=391 epoch_seconds=1.792660580920315e9 elapsed_seconds=670.864493459 kind=testitem parent="test-rauh-lp23-zero-replay.jl" current="LP2 LP3 context ambiguity and stochastic requests stop before any uniform"
+GLOBAL_TESTSET_START index=392 epoch_seconds=1.792660581151573e9 elapsed_seconds=671.095750625 kind=container parent="test" current="test-rauh-stage2-extended-profile-replay.jl"
+GLOBAL_TESTSET_START index=393 epoch_seconds=1.792660581151668e9 elapsed_seconds=671.095844959 kind=testitem parent="test-rauh-stage2-extended-profile-replay.jl" current="Extended Rauh capacity requires its explicit stage two origin and source budgets"
+GLOBAL_TESTSET_START index=394 epoch_seconds=1.792660581458011e9 elapsed_seconds=671.40218625 kind=testitem parent="test-rauh-stage2-extended-profile-replay.jl" current="Extended Rauh constructor and transactional copies retain only the reviewed capacity"
+GLOBAL_TESTSET_START index=395 epoch_seconds=1.792660582009455e9 elapsed_seconds=671.953627584 kind=testitem parent="test-rauh-stage2-extended-profile-replay.jl" current="Extended Rauh tape text and row bounds remain finite while earlier readers stay at256"
+GLOBAL_TESTSET_START index=396 epoch_seconds=1.792660582582108e9 elapsed_seconds=672.526276792 kind=testitem parent="test-rauh-stage2-extended-profile-replay.jl" current="Independent extended Rauh source retains the previous raw prefix and reaches its own stage boundary"
+GLOBAL_TESTSET_START index=397 epoch_seconds=1.792660583543367e9 elapsed_seconds=673.487529167 kind=testitem parent="test-rauh-stage2-extended-profile-replay.jl" current="Actual Rauh vigor kernels cross source calls255 through257 and reject a changed query before the third draw"
+GLOBAL_TESTSET_START index=398 epoch_seconds=1.792660584703912e9 elapsed_seconds=674.648067 kind=container parent="test" current="test-rauh-stage2-final-state.jl"
+GLOBAL_TESTSET_START index=399 epoch_seconds=1.792660584703996e9 elapsed_seconds=674.648150792 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Finalizer callback uses a real tiny model and preserves portable failure receipts"
+GLOBAL_TESTSET_START index=400 epoch_seconds=1.792660586247185e9 elapsed_seconds=676.19133075 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Final attachment follows the physical internode rank across a failed-test gap"
+GLOBAL_TESTSET_START index=401 epoch_seconds=1.792660586380332e9 elapsed_seconds=676.324477542 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Final MTG projection uses real container ranks and emission time without guessing primary birth"
+GLOBAL_TESTSET_START index=402 epoch_seconds=1.79266058640782e9 elapsed_seconds=676.351965375 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Final MTG retains empty lateral axes with original construction identities and bearer links"
+GLOBAL_TESTSET_START index=403 epoch_seconds=1.792660586447198e9 elapsed_seconds=676.391343084 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Final MTG comparison reports the first differing field and refuses incomplete native records"
+GLOBAL_TESTSET_START index=404 epoch_seconds=1.792660586457866e9 elapsed_seconds=676.402010792 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Final MTG keeps empty zones and failed developmental positions without fabricating phytomers"
+GLOBAL_TESTSET_START index=405 epoch_seconds=1.792660586516088e9 elapsed_seconds=676.460232709 kind=testitem parent="test-rauh-stage2-final-state.jl" current="Final physical reference is authenticated separately from Julia observations"
+GLOBAL_TESTSET_START index=406 epoch_seconds=1.792660586710468e9 elapsed_seconds=676.654610959 kind=container parent="test" current="test-rauh-stage2-profile-replay.jl"
+GLOBAL_TESTSET_START index=407 epoch_seconds=1.792660586710538e9 elapsed_seconds=676.654681125 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Rauh stage two requires a separate origin and one-trial preformation lane"
+GLOBAL_TESTSET_START index=408 epoch_seconds=1.792660587082388e9 elapsed_seconds=677.026528875 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Rauh native preformation trial preserves the original count and shift kernel"
+GLOBAL_TESTSET_START index=409 epoch_seconds=1.792660587344013e9 elapsed_seconds=677.288152 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Rauh trial Float32 ties and actual rounding are guarded before consuming uniforms"
+GLOBAL_TESTSET_START index=410 epoch_seconds=1.792660587402954e9 elapsed_seconds=677.3470935 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Rauh preformation compares actual context count and probability before its draw"
+GLOBAL_TESTSET_START index=411 epoch_seconds=1.792660587520751e9 elapsed_seconds=677.464889125 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Rauh candidate copies isolate scopes and preserve deterministic shortcuts and strict next-law stops"
+GLOBAL_TESTSET_START index=412 epoch_seconds=1.792660587610714e9 elapsed_seconds=677.55485225 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Independent Rauh stage-two fixture retains the bounded source prefix and pending child call"
+GLOBAL_TESTSET_START index=413 epoch_seconds=1.792660588157736e9 elapsed_seconds=678.101869875 kind=testitem parent="test-rauh-stage2-profile-replay.jl" current="Native Rauh FPA and real cycle preparation reproduce an isolated preformation call"
+GLOBAL_TESTSET_START index=414 epoch_seconds=1.792660589534236e9 elapsed_seconds=679.478362 kind=container parent="test" current="test-rauh-stage2-state-replay.jl"
+GLOBAL_TESTSET_START index=415 epoch_seconds=1.7926605895343e9 elapsed_seconds=679.478425584 kind=testitem parent="test-rauh-stage2-state-replay.jl" current="Actual second-GU preparation observes the current GU at the native preformation phase"
+GLOBAL_TESTSET_START index=416 epoch_seconds=1.792660592057702e9 elapsed_seconds=682.001812209 kind=testitem parent="test-rauh-stage2-state-replay.jl" current="Other actual lateral zero-draw shortcuts remain explicitly uncompared and cannot open a random law"
+GLOBAL_TESTSET_START index=417 epoch_seconds=1.792660594752275e9 elapsed_seconds=684.696368292 kind=testitem parent="test-rauh-stage2-state-replay.jl" current="Ordered Rauh zero-draw evidence is tied to the independent raw and source partitions"
+GLOBAL_TESTSET_START index=418 epoch_seconds=1.792660595342282e9 elapsed_seconds=685.286371709 kind=testitem parent="test-rauh-stage2-state-replay.jl" current="Actual Rauh delayed kernel observes its neoformed zero-draw state and rejects changed context"
+GLOBAL_TESTSET_START index=419 epoch_seconds=1.792660598296937e9 elapsed_seconds=688.241008417 kind=testitem parent="test-rauh-stage2-state-replay.jl" current="Actual Rauh first preparation observes five deterministic internodes without another uniform"
+GLOBAL_TESTSET_START index=420 epoch_seconds=1.792660599495225e9 elapsed_seconds=689.439289459 kind=testitem parent="test-rauh-stage2-state-replay.jl" current="Zero-draw copies and missing-call boundaries stop before a further uniform"
+GLOBAL_TESTSET_START index=421 epoch_seconds=1.792660600090201e9 elapsed_seconds=690.034261209 kind=container parent="test" current="test-reference-fixtures.jl"
+GLOBAL_TESTSET_START index=422 epoch_seconds=1.792660600090292e9 elapsed_seconds=690.034352709 kind=testitem parent="test-reference-fixtures.jl" current="Reference fixture index pins self-contained immutable bundles"
+GLOBAL_TESTSET_START index=423 epoch_seconds=1.79266060023493e9 elapsed_seconds=690.178990084 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic unbranched fixture preserves exact trace and topology"
+GLOBAL_TESTSET_START index=424 epoch_seconds=1.792660600736615e9 elapsed_seconds=690.680671584 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic immediate fixture preserves exact whorl trace and topology"
+GLOBAL_TESTSET_START index=425 epoch_seconds=1.792660601061951e9 elapsed_seconds=691.006005459 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic delayed fixture branches only at growth-unit completion"
+GLOBAL_TESTSET_START index=426 epoch_seconds=1.792660601088148e9 elapsed_seconds=691.032202084 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic cycle-delayed fixture branches at an internal cycle boundary"
+GLOBAL_TESTSET_START index=427 epoch_seconds=1.792660601735914e9 elapsed_seconds=691.679963584 kind=testitem parent="test-reference-fixtures.jl" current="Historical traumatic input branches with corrected source timing"
+GLOBAL_TESTSET_START index=428 epoch_seconds=1.792660601759088e9 elapsed_seconds=691.703137625 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic dormancy fixture delays and resumes apical growth"
+GLOBAL_TESTSET_START index=429 epoch_seconds=1.792660601830274e9 elapsed_seconds=691.77432325 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic semi-Markov fixture pins the selected branching model"
+GLOBAL_TESTSET_START index=430 epoch_seconds=1.792660601853472e9 elapsed_seconds=691.797521625 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic progressive-pruning fixture removes growth units then the axis"
+GLOBAL_TESTSET_START index=431 epoch_seconds=1.792660602132592e9 elapsed_seconds=692.07664025 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic failed-test fixture keeps a private attempt without a phytomer"
+GLOBAL_TESTSET_START index=432 epoch_seconds=1.792660602465354e9 elapsed_seconds=692.409399417 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic mortality fixture prunes the dead axis at the same time"
+GLOBAL_TESTSET_START index=433 epoch_seconds=1.792660602510129e9 elapsed_seconds=692.454174917 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic two-plant fixture preserves independent streams and results"
+GLOBAL_TESTSET_START index=434 epoch_seconds=1.792660603253756e9 elapsed_seconds=693.19779725 kind=testitem parent="test-reference-fixtures.jl" current="Synthetic coupled two-plant fixture observes and modifies each event"
+GLOBAL_TESTSET_START index=435 epoch_seconds=1.792660606328644e9 elapsed_seconds=696.272665792 kind=container parent="test" current="test-residence-profile-replay.jl"
+GLOBAL_TESTSET_START index=436 epoch_seconds=1.792660606328749e9 elapsed_seconds=696.272771125 kind=testitem parent="test-residence-profile-replay.jl" current="Residence boundary compares pending context before supplying another uniform"
+GLOBAL_TESTSET_START index=437 epoch_seconds=1.792660607331887e9 elapsed_seconds=697.275903209 kind=testitem parent="test-residence-profile-replay.jl" current="Simple immediate organ birth time also anchors its first scheduled dispatch"
+GLOBAL_TESTSET_START index=438 epoch_seconds=1.792660607786148e9 elapsed_seconds=697.730161 kind=testitem parent="test-residence-profile-replay.jl" current="Terminal immediate organs use the post-growth interval until the physiological age cap"
+GLOBAL_TESTSET_START index=439 epoch_seconds=1.792660613632229e9 elapsed_seconds=703.576206334 kind=testitem parent="test-residence-profile-replay.jl" current="Residence replay supplies actual uniforms to both original initialization calls"
+GLOBAL_TESTSET_START index=440 epoch_seconds=1.792660613720147e9 elapsed_seconds=703.664123584 kind=testitem parent="test-residence-profile-replay.jl" current="Residence candidate copies preserve stream and construction identity on abandonment"
+GLOBAL_TESTSET_START index=441 epoch_seconds=1.792660613821405e9 elapsed_seconds=703.765380542 kind=testitem parent="test-residence-profile-replay.jl" current="Residence replay fails at actual context drift and keeps the first diagnostic"
+GLOBAL_TESTSET_START index=442 epoch_seconds=1.792660614278654e9 elapsed_seconds=704.222627084 kind=testitem parent="test-residence-profile-replay.jl" current="Residence tape and sequential event comparison reject malformed and missing observations"
+GLOBAL_TESTSET_START index=443 epoch_seconds=1.792660614456558e9 elapsed_seconds=704.400529959 kind=testitem parent="test-residence-profile-replay.jl" current="Authentic Rauh residence replay checks a completed event before a bounded stop"
+GLOBAL_TESTSET_START index=444 epoch_seconds=1.792660622136373e9 elapsed_seconds=712.080297792 kind=testitem parent="test-residence-profile-replay.jl" current="Authentic Rauh lateral birth replay matches the completed source stage one"
+GLOBAL_TESTSET_START index=445 epoch_seconds=1.792660623137827e9 elapsed_seconds=713.081744542 kind=testitem parent="test-residence-profile-replay.jl" current="Authentic Merisier residence replay preserves its incomplete source boundary"
+GLOBAL_TESTSET_START index=446 epoch_seconds=1.792660627650042e9 elapsed_seconds=717.593932459 kind=testitem parent="test-residence-profile-replay.jl" current="Authentic Merisier lateral birth replay stops before the unprovided Bernoulli draw"
+GLOBAL_TESTSET_START index=447 epoch_seconds=1.792660628461762e9 elapsed_seconds=718.405647542 kind=container parent="test" current="test-sampling.jl"
+GLOBAL_TESTSET_START index=448 epoch_seconds=1.792660628461855e9 elapsed_seconds=718.405740084 kind=testitem parent="test-sampling.jl" current="Standard sampling validates and preserves deterministic RNG branches"
+GLOBAL_TESTSET_START index=449 epoch_seconds=1.792660628567714e9 elapsed_seconds=718.511598542 kind=testitem parent="test-sampling.jl" current="Standard sampling has the expected distribution properties"
+GLOBAL_TESTSET_START index=450 epoch_seconds=1.792660628883404e9 elapsed_seconds=718.827286667 kind=container parent="test" current="test-secondary-growth.jl"
+GLOBAL_TESTSET_START index=451 epoch_seconds=1.792660628883489e9 elapsed_seconds=718.827371584 kind=testitem parent="test-secondary-growth.jl" current="Pipe-model secondary growth preserves compatible Internode demand"
+GLOBAL_TESTSET_START index=452 epoch_seconds=1.792660628928156e9 elapsed_seconds=718.87203875 kind=testitem parent="test-secondary-growth.jl" current="Development refreshes the stored pipe-model primary diameter"
+GLOBAL_TESTSET_START index=453 epoch_seconds=1.792660628950925e9 elapsed_seconds=718.894807375 kind=testitem parent="test-secondary-growth.jl" current="Pipe-model counts direct developmental Leaf demand through its bearer axis"
+GLOBAL_TESTSET_START index=454 epoch_seconds=1.792660628994452e9 elapsed_seconds=718.938333917 kind=container parent="test" current="test-short-profile-replay.jl"
+GLOBAL_TESTSET_START index=455 epoch_seconds=1.792660628994577e9 elapsed_seconds=718.938458792 kind=testitem parent="test-short-profile-replay.jl" current="Legacy residence endpoint consumption preserves public standard sampling"
+GLOBAL_TESTSET_START index=456 epoch_seconds=1.792660629138907e9 elapsed_seconds=719.082787875 kind=testitem parent="test-short-profile-replay.jl" current="Authentic Rauh and Merisier replays match the independently captured first checkpoint"
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+GLOBAL_TESTSET_START index=457 epoch_seconds=1.79266063023892e9 elapsed_seconds=720.182793959 kind=testitem parent="test-short-profile-replay.jl" current="Short profile replay reads the exact pre-event shared uniform"
+GLOBAL_TESTSET_START index=458 epoch_seconds=1.792660630305296e9 elapsed_seconds=720.249169625 kind=testitem parent="test-short-profile-replay.jl" current="Short profile replay observes the production endpoint draw and stops at a match"
+GLOBAL_TESTSET_START index=459 epoch_seconds=1.79266063038737e9 elapsed_seconds=720.331243167 kind=testitem parent="test-short-profile-replay.jl" current="Short profile replay rejects unsupported requests and invalid reference data"
+GLOBAL_TESTSET_START index=460 epoch_seconds=1.792660630597366e9 elapsed_seconds=720.541238542 kind=container parent="test" current="test-stage2-profile-replay.jl"
+GLOBAL_TESTSET_START index=461 epoch_seconds=1.792660630597455e9 elapsed_seconds=720.541327292 kind=testitem parent="test-stage2-profile-replay.jl" current="Authentic Merisier stage-two source retains pruning dispatches and lifetime-safe identities"
+GLOBAL_TESTSET_START index=462 epoch_seconds=1.792660631218305e9 elapsed_seconds=721.162173292 kind=testitem parent="test-stage2-profile-replay.jl" current="Stage two admission requires explicit matching source and terminal horizons"
+GLOBAL_TESTSET_START index=463 epoch_seconds=1.79266063129842e9 elapsed_seconds=721.24228725 kind=testitem parent="test-stage2-profile-replay.jl" current="Stage two rejects invalid requests before reading inputs or initializing a model"
+GLOBAL_TESTSET_START index=464 epoch_seconds=1.792660631514887e9 elapsed_seconds=721.458753584 kind=testitem parent="test-stage2-profile-replay.jl" current="Stage two retains the existing finite sixteen-column tape budget"
+GLOBAL_TESTSET_START index=465 epoch_seconds=1.792660631566551e9 elapsed_seconds=721.510416792 kind=testitem parent="test-stage2-profile-replay.jl" current="Stage two admission preserves the two completed historical stage-one replay modes"
+GLOBAL_TESTSET_START index=466 epoch_seconds=1.79266064103646e9 elapsed_seconds=730.980267209 kind=testitem parent="test-stage2-profile-replay.jl" current="Authentic Rauh stage-two reference retains its source unsupported boundary"
+GLOBAL_TESTSET_START index=467 epoch_seconds=1.792660641156142e9 elapsed_seconds=731.099949042 kind=testitem parent="test-stage2-profile-replay.jl" current="Authentic Rauh stage-two replay matches the prefix then stops at the unreviewed Julia request"
+GLOBAL_TESTSET_START index=468 epoch_seconds=1.792660641717178e9 elapsed_seconds=731.660981667 kind=testitem parent="test-stage2-profile-replay.jl" current="Authentic Merisier stage-two replay reaches first pruning with the native clock rounding"
+GLOBAL_TESTSET_START index=469 epoch_seconds=1.792660642459453e9 elapsed_seconds=732.403252084 kind=container parent="test" current="test-status-initializer-compilation.jl"
+GLOBAL_TESTSET_START index=470 epoch_seconds=1.792660642459547e9 elapsed_seconds=732.403345334 kind=testitem parent="test-status-initializer-compilation.jl" current="Stable status initializer retains scalar function and dictionary plant specifications"
+GLOBAL_TESTSET_START index=471 epoch_seconds=1.792660643643504e9 elapsed_seconds=733.587295042 kind=testitem parent="test-status-initializer-compilation.jl" current="Status initializer invokes the factory once before real botanical random draws"
+GLOBAL_TESTSET_START index=472 epoch_seconds=1.792660644051316e9 elapsed_seconds=733.995105 kind=testitem parent="test-status-initializer-compilation.jl" current="Retained category initiation callback still selects emitted axes through ordinary development"
+GLOBAL_TESTSET_START index=473 epoch_seconds=1.792660645869901e9 elapsed_seconds=735.813678834 kind=testitem parent="test-status-initializer-compilation.jl" current="Pre-initialization specification failures preserve the source topology and allow a clean retry"
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+GLOBAL_TESTSET_START index=474 epoch_seconds=1.792660646141963e9 elapsed_seconds=736.085738917 kind=container parent="test" current="test-status-ownership.jl"
+GLOBAL_TESTSET_START index=475 epoch_seconds=1.792660646142043e9 elapsed_seconds=736.0858185 kind=testitem parent="test-status-ownership.jl" current="PlantSimEngine Status is registry-owned, never an MTG attribute"
+Issue in function #_objects_from_mtg##2 for node #2.
+GLOBAL_TESTSET_START index=476 epoch_seconds=1.792660646424379e9 elapsed_seconds=736.368153167 kind=container parent="test" current="test-topology.jl"
+GLOBAL_TESTSET_START index=477 epoch_seconds=1.792660646424469e9 elapsed_seconds=736.368243459 kind=testitem parent="test-topology.jl" current="Initial AMAPSim topology fixes symbols, scales, links, and IDs"
+GLOBAL_TESTSET_START index=478 epoch_seconds=1.792660646487932e9 elapsed_seconds=736.431706084 kind=testitem parent="test-topology.jl" current="Canonical Phytomers accept exactly one declared botanical product"
+GLOBAL_TESTSET_START index=479 epoch_seconds=1.79266064658898e9 elapsed_seconds=736.532753417 kind=testitem parent="test-topology.jl" current="Several initial plants share one scene and monotonic IDs"
+GLOBAL_TESTSET_START index=480 epoch_seconds=1.792660646596556e9 elapsed_seconds=736.540329584 kind=testitem parent="test-topology.jl" current="Initial AMAPSim topology round-trips through MTG"
+GLOBAL_TESTSET_START index=481 epoch_seconds=1.792660646651102e9 elapsed_seconds=736.59487475 kind=testitem parent="test-topology.jl" current="Initial AMAPSim topology rejects invalid construction inputs"
+GLOBAL_TESTSET_START index=482 epoch_seconds=1.792660646733236e9 elapsed_seconds=736.67700825 kind=testitem parent="test-topology.jl" current="Parameter-aware topology construction uses initialization values"
+Test Summary:                                                                                                     |  Pass  Total      Time
+AMAPSim                                                                                                           | 20408  20408  12m00.3s
+  test                                                                                                            | 20408  20408  12m00.3s
+    test-architecture-model.jl                                                                                    |  1929   1929   1m02.9s
+      ArchitectureDevelopment has an explicit direct model contract                                               |    10     10      0.4s
+      Lateral child state preserves the declared organ symbol without changing draws                              |  1116   1116     20.8s
+      Legacy branching states keep mode-specific C++ meanings                                                     |    84     84      0.2s
+      Architecture whorl sampling interleaves child-state RNG                                                     |     5      5      0.3s
+      Internode-borne delayed planners reject non-Internode products explicitly                                   |     9      9      5.2s
+      build_model composes required increments and diagnostics                                                    |     6      6      3.6s
+      build_model keeps several plant queues and increments independent                                           |     5      5      0.2s
+      ArchitectureCoordinator merges private queues chronologically                                               |     5      5      1.6s
+      ArchitectureCoordinator hard-calls observers after every event                                              |    13     13      1.9s
+      ArchitectureCoordinator can follow a same-step increment producer                                           |     2      2      1.1s
+      MTG lifecycle additions join later applications                                                             |     7      7      2.6s
+      ArchitectureDevelopment rejects unsupported events transactionally                                          |     4      4      0.0s
+      build_model rejects botanical parameter restarts before status mutation                                     |    10     10      0.2s
+      Apical events grow a deterministic unbranched MTG                                                           |    38     38      0.2s
+      Meristem differentiation preserves stable axis age and growth-unit snapshots                                |     7      7      1.1s
+      Initial growth-unit dormancy delays live apical growth                                                      |    22     22      0.1s
+      Initial test dormancy uses aggregate and aging schedules                                                    |    13     13      0.0s
+      Fatal initial dormancy ends an unsprouted axis                                                              |     8      8      0.0s
+      Early cycle completion preserves the growth-unit time horizon                                               |     3      3      0.8s
+      Immediate Markov branching creates and schedules a whorl                                                    |    54     54      2.4s
+      Immediate depth limit stops the first over-limit child event                                                |    17     17      0.3s
+      Emitted child axes select one stable category from bearer context                                           |    16     16      4.6s
+      Live internode dimensions mature through PlantGeom attributes                                               |    12     12      0.1s
+      Nature-zero order limit stays fixed at the bearer initial age                                               |    10     10      4.9s
+      Maximum reiteration order inhibits a qualifying immediate whorl                                             |     8      8      0.0s
+      Immediate semi-Markov branching retains positional residence                                                |    11     11      0.0s
+      Immediate Markov state resets at growth-unit boundaries                                                     |     4      4      0.0s
+      Immediate Markov state resets when initial probability changes                                              |     7      7      0.1s
+      Immediate Markov previous site follows every realized internode                                             |    12     12      0.0s
+      Immediate semi-Markov residence resets at growth-unit boundaries                                            |     3      3      0.1s
+      Live insertion angle matures as the bearer extends                                                          |     4      4      0.0s
+      Live sympodial boundaries retain topology mode and maturing angle                                           |    13     13      0.8s
+      PlantGeom bridge reconstructs branched axes without compounding insertion                                   |    23     23      2.0s
+      Floating apical windows prune branches and pending events                                                   |    17     17      0.2s
+      Floating apical cleanup removes same-production delayed branches                                            |     8      8      0.1s
+      Delayed Markov branching scans a completed growth unit                                                      |    26     26      0.2s
+      Basal scans preserve exact predecessor codes according to topology scope                                    |     4      4      0.1s
+      Branching reset topology uses the one-based growth-unit age                                                 |     4      4      1.2s
+      Outer branching nature uses one-based age while child nature uses reference age                             |     4      4      0.3s
+      Zero type-1 jump gives delayed Markov growth-unit coordinates                                               |     2      2      0.1s
+      Delayed Markov resets against an ineligible physical middle site                                            |     3      3      0.1s
+      Delayed branches start at the theoretical growth-unit end                                                   |     5      5      0.0s
+      Lateral productions keep independent site occupancy                                                         |    17     17      0.2s
+      Delayed semi-Markov residence spans a completed growth-unit scan                                            |    10     10      0.1s
+      Delayed semi-Markov scans zero-occurrence sites outside the emission window                                 |    11     11      0.0s
+      Zero-occurrence Markov scans still reset the shared branching state                                         |     4      4      0.0s
+      Traumatic semi-Markov zero occurrence skips child initialization RNG                                        |     7      7      0.3s
+      Cycle-delayed branches materialize at an internal cycle boundary                                            |    24     24      0.2s
+      Cycle-delayed semi-Markov flag preserves the inactive source path                                           |     4      4      0.0s
+      Immediate branching on a lethal site precedes traumatic branching                                           |     8      8      0.0s
+      An immediate Markov decision occupies a site without an axillary slot                                       |     7      7      0.0s
+      Traumatic Markov branches use the theoretical growth-unit end                                               |    25     25      0.2s
+      Traumatic semi-Markov branches preserve the source death scan                                               |    17     17      0.1s
+      Apical mortality ends the current axis without rescheduling                                                 |    21     21      0.0s
+      Cycle-end mortality records unrealized tests without phytomers                                              |    21     21      0.3s
+      A bud may die in the cycle-end mortality tail                                                               |    18     18      0.2s
+      Neoformed apical events create the second cycle zone                                                        |    12     12      0.4s
+      Neoformed entry may end without a phytomer                                                                  |    14     14      0.0s
+      Coordinated botanical growth keeps plant state private                                                      |    11     11      0.8s
+      Event tables retain deterministic multi-plant identity                                                      |     8      8      0.2s
+      Apical growth ends at the configured growth-unit limit                                                      |     9      9      0.0s
+      Total pruning removes an ended axis and cancels descendant events                                           |    20     20      0.2s
+      Progressive pruning removes terminal growth units before the axis                                           |    11     11      0.2s
+      Progressive pruning refreshes surviving canonical axis counts                                               |     9      9      1.3s
+      Invalid preformation is rejected before graph mutation                                                      |     7      7      0.0s
+    test-attribute-distributions.jl                                                                               |    10     10      0.3s
+      Attribute distributions use independent reproducible AMAPSim streams                                        |    10     10      0.3s
+    test-axillary-profile-replay.jl                                                                               |  1651   1651     11.4s
+      Axillary replay supplies Float32 Bernoulli decisions only in its declared scope                             |    22     22      0.7s
+      Axillary replay follows the original slot loop and isolates successful candidate copies                     |    22     22      0.6s
+      Axillary replay rejects changed probability, context, order, and unsupported requests before consumption    |    36     36      0.2s
+      Axillary replay parsing is explicitly opt in and binds sixteen numeric columns                              |     5      5      0.1s
+      Axillary callback observation fails closed outside the retained bearer contract                             |    15     15      0.2s
+      Authentic axillary fixture binds the complete source trace and the interleaved call partitions              |   650    650      0.3s
+      Authentic Merisier replay matches stage one with the source axillary decisions                              |   861    861      8.0s
+      Authentic axillary replay stops at the first changed context or result without feeding it back              |    40     40      1.2s
+    test-axis-owned-traversal.jl                                                                                  |    40     40      0.1s
+      Axis-owned selection preserves preorder across nested and compressed topology                               |    18     18      0.0s
+      Axis-owned selections retain live node references with independent result storage                           |     3      3      0.0s
+      Axis-owned selections follow cached topology mutations and detached axes                                    |    12     12      0.1s
+      Physical neighbors preserve direction, ownership and first-preorder ties                                    |     7      7      0.0s
+    test-benchmark-harness.jl                                                                                     |   142    142     20.4s
+      Benchmark reports include deterministic workload metadata                                                   |    57     57     17.7s
+      Opt-in coffee benchmarks declare direct native Leaf workloads lazily                                        |    14     14      1.4s
+      Benchmark comparison enforces reviewed budgets and comparability                                            |    71     71      1.2s
+        undeclared AMAPSim revision                                                                               |     2      2      0.0s
+        incorrect candidate endpoint                                                                              |     2      2      0.0s
+        no-op transition                                                                                          |     2      2      0.0s
+        unknown source                                                                                            |     2      2      0.0s
+        dirty transition endpoint                                                                                 |     2      2      0.0s
+        unavailable transition endpoint                                                                           |     2      2      0.0s
+        changed package version                                                                                   |     2      2      0.0s
+        changed manifest                                                                                          |     2      2      0.0s
+    test-binomial-replay.jl                                                                                       |   424    424      4.7s
+      Positive binomial replay consumes each declared legacy Bernoulli trial                                      |    59     59      0.1s
+      Binomial replay rejects unexpected laws incomplete tapes and hidden draws                                   |    75     75      0.1s
+      Binomial replay copies isolate tape cursor trial and aggregate logs                                         |    29     29      0.0s
+      Shared binomial tapes reproduce independent C++ preformation branches and their bearers                     |   255    255      4.4s
+        success0                                                                                                  |    54     54      2.3s
+        success1                                                                                                  |    73     73      0.5s
+        success2                                                                                                  |   103    103      1.5s
+      Actual preformation microplant rejects missing and surplus binomial tape entries                            |     6      6      0.1s
+    test-branching-kernels.jl                                                                                     |   199    199      0.7s
+      Immediate Markov branching preserves state probabilities                                                    |    25     25      0.1s
+      Immediate semi-Markov branching tracks and caps residence                                                   |    17     17      0.1s
+      Delayed Markov branching preserves three-state transition rows                                              |    21     21      0.1s
+      Cycle-delayed Markov branching uses its dedicated surfaces                                                  |    12     12      0.0s
+      Traumatic Markov branching uses its dedicated surfaces                                                      |    12     12      0.0s
+      Traumatic semi-Markov branching preserves the source stock behavior                                         |    14     14      0.0s
+      Cycle-delayed branch initialization uses its dedicated vigor law                                            |    11     11      0.0s
+      Traumatic branch initialization uses its dedicated vigor law                                                |    11     11      0.0s
+      Reiteration classification uses child vigor and parent order                                                |     6      6      0.0s
+      Delayed branch initialization preserves type-specific vigor laws                                            |    14     14      0.0s
+      Delayed semi-Markov branching tracks three-state residence                                                  |    15     15      0.1s
+      Immediate production windows retain legacy position offsets                                                 |     7      7      0.0s
+      Immediate branching state resets on the configured topology unit                                            |     6      6      0.0s
+      Floating apical windows expire only current-scope branches                                                  |     9      9      0.0s
+      Axillary whorls retain independently sampled slot identities                                                |     6      6      0.0s
+      Immediate child initialization preserves signed vigor jumps                                                 |    13     13      0.0s
+    test-branching-ledger.jl                                                                                      |    34     34      0.3s
+      Branching ledger stages production updates and isolates abandoned events                                    |    17     17      0.1s
+      Branching ledger tombstones prevent removed sites from returning                                            |     9      9      0.1s
+      Branching ledger patch matches deep-copy staging across shared mechanism states                             |     4      4      0.0s
+      Branching ledger preparation allocation does not grow with plant size                                       |     4      4      0.1s
+    test-bud-state-copy.jl                                                                                        |   387    387      1.8s
+      Targeted bud copies retain every field and generic inline clock type                                        |   330    330      0.4s
+      Bud candidate histories isolate mutations and preserve deliberate internal aliases                          |    21     21      0.1s
+      Non-inline bud clock storage keeps the complete deepcopy fallback                                           |    15     15      0.2s
+      Real cycle preparation agrees with the original deep candidate and copied RNG                               |     7      7      0.0s
+      Failed real preformation abandons the staged bud and RNG before materialization                             |    14     14      1.1s
+    test-categorical-profile-replay.jl                                                                            |   378    378      2.5s
+      Categorical replay admits only a separate twenty-column native reference                                    |    16     16      0.4s
+      Native signed cumulative transition selects sequential crossings and maps the actual family                 |    27     27      0.3s
+      Categorical native Float32 ties advance without a last-state fallback                                       |    12     12      0.1s
+      Categorical context and complete source vector are checked before the uniform                               |    24     24      0.1s
+      Categorical candidate copies isolate cursors logs and scopes while the first stop is sticky                 |    11     11      0.0s
+      Categorical twenty-column parser keeps earlier tape formats exclusive                                       |     3      3      0.1s
+      Independent categorical source fixture retains the complete native stage and exact stream partitions        |   269    269      0.5s
+      Native Merisier FPA and actual delayed kernel reproduce one isolated categorical call                       |    16     16      1.0s
+    test-coffee-example.jl                                                                                        |  2173   2173   6m02.8s
+      Coffee maps only its validated foliar program to native Leaf                                                |    34     34      0.8s
+      Coffee source split keeps responsibilities explicit                                                         |    20     20      0.5s
+      Coffee split main smoke records every source and artifact                                                   |    42     42   1m01.5s
+      Coffee SVG provenance contract is deterministic and TOML-safe                                               |    42     42      0.8s
+      Coffee foliar events emit native Leaves without changing H1 scheduling                                      |  1807   1807      3.4s
+      Coffee H3 uses direct native Leaf products                                                                  |    30     30      5.3s
+      Direct coffee continuation H1 to H3 matches a fresh H3                                                      |    14     14     28.8s
+      Coffee direct Leaf OPF round-trip preserves native ownership                                                |     6      6      2.7s
+      Standalone coffee example preserves architecture and shared leaf geometry                                   |   172    172   4m18.4s
+      Coffee primary-pair variability is idempotent                                                               |     6      6      0.6s
+    test-coffee-workflow.jl                                                                                       |   121    121     45.7s
+      Coffee scientific workflow keeps declarations separate from runtime                                         |   121    121     45.7s
+    test-cpp-fixture-integrity.jl                                                                                 |    49     49      1.4s
+      Independent C++ fixture ledger preserves provenance and observability                                       |     5      5      0.5s
+      Independent C++ fixture ledger rejects changed bytes and incomplete evidence                                |    19     19      0.3s
+      Independent C++ fixture ledger rejects circular or undeclared expectations                                  |     9      9      0.2s
+      Independent C++ fixture ledger confines fixture and tool paths                                              |     5      5      0.1s
+      Known C++ geometry residuals remain bounded and cannot waive event differences                              |    11     11      0.2s
+    test-cpp-mechanism-regressions.jl                                                                             |    97     97      5.9s
+      Same-time fatal pruning consumes the selected event exactly once                                            |    25     25      3.1s
+      Traumatic birth uses the theoretical GU end even after early mortality                                      |    30     30      0.1s
+      Capped later cycles retain the historical extra test budget                                                 |    32     32      1.8s
+      Mortality in a later cycle tail preserves the scheduled GU end                                              |    10     10      0.9s
+    test-cpp-mechanisms.jl                                                                                        |    92     92      3.4s
+      Mechanism observations preserve semantic identity and unavailable data                                      |    25     25      0.7s
+      Independent C++ mechanism fixtures retain exact semantic comparisons                                        |    54     54      2.6s
+        cycle-delayed-forced                                                                                      |     2      2      0.6s
+        cycle-delayed-forced-cap                                                                                  |     2      2      0.1s
+        cycle-delayed-forced-cap-second-seed                                                                      |     2      2      0.0s
+        cycle-delayed-forced-second-seed                                                                          |     2      2      0.0s
+        geometry-lateral45                                                                                        |     2      2      0.4s
+        geometry-lateral45-second-seed                                                                            |     2      2      0.0s
+        synthetic_death_total_pruning_stage1                                                                      |     2      2      0.0s
+        synthetic_death_total_pruning_stage1-second-seed                                                          |     2      2      0.0s
+        synthetic_delayed_stage1                                                                                  |     2      2      0.0s
+        synthetic_delayed_stage1-second-seed                                                                      |     2      2      0.0s
+        synthetic_dormancy_stage3                                                                                 |     2      2      0.1s
+        synthetic_dormancy_stage3-second-seed                                                                     |     2      2      0.0s
+        synthetic_failed_test_stage1                                                                              |     2      2      0.3s
+        synthetic_failed_test_stage1-second-seed                                                                  |     2      2      0.0s
+        synthetic_immediate_semimarkov_stage1                                                                     |     2      2      0.0s
+        synthetic_immediate_semimarkov_stage1-second-seed                                                         |     2      2      0.0s
+        synthetic_immediate_stage1                                                                                |     2      2      0.0s
+        synthetic_immediate_stage1-second-seed                                                                    |     2      2      0.0s
+        synthetic_progressive_pruning_stage5                                                                      |     2      2      0.2s
+        synthetic_progressive_pruning_stage5-second-seed                                                          |     2      2      0.0s
+        synthetic_traumatic_stage1                                                                                |     2      2      0.1s
+        synthetic_traumatic_stage1-second-seed                                                                    |     2      2      0.0s
+        synthetic_unbranched_stage1                                                                               |     2      2      0.0s
+        synthetic_unbranched_stage1-second-seed                                                                   |     2      2      0.0s
+        traumatic-tail-mortality-stage1                                                                           |     2      2      0.0s
+        traumatic-tail-mortality-stage1-second-seed                                                               |     2      2      0.0s
+      Mechanism comparator never tolerates missing events or exact timing changes                                 |    13     13      0.1s
+    test-custom-rng-status.jl                                                                                     |   111    111      2.2s
+      Custom factories share a retained RNG slot while preserving per-plant stream ownership                      |    91     91      0.8s
+      Default concrete RNG storage and custom Xoshiro storage keep identical ordinary development                 |    20     20      1.4s
+    test-deterministic-replay.jl                                                                                  |   244    244      4.2s
+      Uniform replay accepts only its declared law and consumes no hidden random source                           |    51     51      0.1s
+      Replay RNG copies isolate transactional cursors logs and tape storage                                       |    25     25      0.0s
+      Bernoulli tapes drive the actual one-dispatch survival microplant                                           |    28     28      2.3s
+      Actual microplant replay rejects short and surplus tapes and preserves deterministic endpoints              |    17     17      0.2s
+      RNG factory is called before initialization and receives normalized per-plant seeds                         |    12     12      1.0s
+      Omitted RNG factory preserves ordinary generation events structure and random state                         |    11     11      0.4s
+      The same retained uniform tapes reproduce independent C++ microplant observations                           |   100    100      0.1s
+        u025                                                                                                      |    38     38      0.0s
+        u075                                                                                                      |    38     38      0.0s
+    test-dev-setup.jl                                                                                             |    21     21      1.1s
+      Development setup provisions only missing pinned checkouts                                                  |    13     13      0.4s
+      Environment evidence records the complete active Julia graph                                                |     8      8      0.7s
+    test-development-kernels.jl                                                                                   |   106    106      0.5s
+      Growth-unit timing preserves the legacy equations                                                           |     8      8      0.0s
+      Ended-axis geometry horizon follows the legacy output clock                                                 |    10     10      0.0s
+      Polycyclism follows the two-state legacy automaton                                                          |     6      6      0.0s
+      Shifted counts preserve binodec standard-sampling semantics                                                 |     9      9      0.0s
+      Cycle initialization preserves legacy preformation and neoformation                                         |    14     14      0.2s
+      Vigor differentiation advances residence and signed jumps                                                   |     9      9      0.1s
+      Neoformed tests preserve entry and resampled stopping laws                                                  |    10     10      0.0s
+      Initial dormancy preserves the active legacy law branches                                                   |     9      9      0.0s
+      Cycle-tail mortality fills tests after the first death                                                      |    10     10      0.0s
+      Progressive pruning uses the coefficient fractional part                                                    |     9      9      0.0s
+      Mortality position and survival preserve topology counting modes                                            |    12     12      0.0s
+    test-development-site-ledger.jl                                                                               |   162    162      5.1s
+      Developmental ledger mirrors realized, failed, and cycle-tail tests                                         |    80     80      0.5s
+      Developmental ledger preserves bearer provenance and scalar type                                            |    25     25      4.2s
+      Bud counters author node-independent developmental-site batches                                             |    22     22      0.1s
+      Realized main tests keep their rank before cycle-tail fills                                                 |    35     35      0.2s
+    test-developmental-site-characterization.jl                                                                   |   163    163      1.9s
+      Developmental attempts distinguish realized, failed, and cycle-tail sites                                   |    56     56      0.2s
+      Branch mechanisms retain event order, bearer identity, and geometry inputs                                  |    89     89      0.2s
+      Nature-two multiplicity remains general while the coffee rule stays scoped                                  |    18     18      1.6s
+    test-distribution-evaluation.jl                                                                               |    58     58      2.3s
+      Distribution cohort adapter reads unpaired plants and excludes technical repeats from N                     |    16     16      1.3s
+      Numerical distribution criteria never confer scientific acceptance on a proposal                            |     5      5      0.1s
+      Pending distribution proposals block holdout before opening downstream evidence                             |     6      6      0.0s
+      Distribution observations reject missing duplicate and incompatible identities                              |    12     12      0.3s
+      Distribution preflight binds retained artifacts counts status and repeat identity                           |    14     14      0.4s
+      Distribution adapter refuses contaminated or unpinned proposals and execution options                       |     5      5      0.1s
+    test-distribution-preparation.jl                                                                              |    89     89      6.5s
+      Retired distribution proposal contract emits only a synthetic blocked plan                                  |    26     26      1.2s
+      Distribution preparation is portable without the ignored historical manifest                                |    13     13      1.2s
+      Historical distribution evidence stays pinned to its original sources                                       |     5      5      0.3s
+      Distribution preparation rejects contamination and implicit execution                                       |    18     18      0.7s
+      Distribution preparation rejects changed identity and observation contracts                                 |    19     19      3.0s
+      Distribution sample budget records uncertainty rather than claiming power                                   |     8      8      0.0s
+    test-distribution-uncertainty.jl                                                                              |   285    285      0.7s
+      Welch ratio contrasts match independent coefficient-specific R oracles                                      |    45     45      0.1s
+      Welch inference is invariant to common positive scale and observation order                                 |    36     36      0.0s
+      Empirical CDF handles ties symmetrically and DKW has known finite-N radii                                   |    34     34      0.0s
+      Quantile bands use the left empirical inverse with honest support and tail bounds                           |    49     49      0.0s
+      Quantile ratio bounds retain discrete uncertainty and reject zero reference denominators                    |    18     18      0.1s
+      Uncertainty decisions require declared assumptions and every gate                                           |    36     36      0.1s
+      Uncertainty inputs cannot drop invalid samples or accept invalid criteria                                   |    67     67      0.3s
+    test-event-queue.jl                                                                                           |    38     38      0.3s
+      Bud events use deterministic time, priority, and insertion ordering                                         |     8      8      0.1s
+      Legacy scheduler retains process order across bud actions                                                   |    13     13      0.0s
+      Bud event cancellation and rescheduling are explicit                                                        |    10     10      0.0s
+      Bud event queues validate inputs and keep independent counters                                              |     7      7      0.1s
+    test-extension-boundaries.jl                                                                                  |     3      3      0.0s
+      Makie remains outside the AMAPSim core load path                                                            |     3      3      0.0s
+    test-fixture-integrity.jl                                                                                     |    25     25      1.0s
+      Fixture ledger snapshots prove evidence is immutable                                                        |    11     11      0.4s
+      Historical fixture snapshots ignore independently owned sibling corpora                                     |     5      5      0.3s
+      Historical fixture ledger still rejects missing extra and changed owned evidence                            |     9      9      0.4s
+    test-generation-workflow.jl                                                                                   |    82     82      3.1s
+      Public advancement validates and reaches exact horizons                                                     |    37     37      0.1s
+      Public advancement validates every plant before mutation                                                    |     6      6      0.4s
+      Stage generation exposes reproducible ordinary runtime state                                                |    22     22      0.6s
+      Generated plants delegate parameter, geometry, and output workflows                                         |    14     14      1.4s
+      Generated plants keep mode-8 light direction explicit                                                       |     3      3      0.6s
+    test-geometry-kernels.jl                                                                                      |   148    148      0.5s
+      Internode dimensions preserve legacy maturation and position factors                                        |     6      6      0.1s
+      Insertion-mode-one randomness shares one centered axis draw                                                 |     6      6      0.0s
+      Remaining insertion scalar laws preserve source angle formulas                                              |    23     23      0.0s
+      Normal-axis frames preserve source insertion modes one and six                                              |    20     20      0.1s
+      Plagiotropic frames preserve reviewed legacy insertion sequences                                            |    12     12      0.0s
+      Light-directed insertion returns a proper source-mode-eight frame                                           |    11     11      0.0s
+      Negative diameter evolution uses current growth-unit controls                                               |     2      2      0.1s
+      Internode dimension inputs reject invalid geometry coordinates                                              |     4      4      0.0s
+      Phyllotaxy accumulates before phase and whorl rotation                                                      |     8      8      0.0s
+      Branch insertion angle matures with legacy clamping                                                         |     7      7      0.0s
+      Sympodial transitions retain sign mode and angle maturation                                                 |    14     14      0.0s
+      Mechanical bending preserves the legacy target and reversal laws                                            |    13     13      0.0s
+      Single-internode bending preserves the signed legacy shortcut                                               |     7      7      0.0s
+      Terminal straightening preserves initialization and boundary state                                          |    15     15      0.0s
+    test-geometry-reconstruction.jl                                                                               |   339    339      4.2s
+      PlantGeom reconstruction preserves AMAPSim topology and placement                                           |    20     20      0.1s
+      Borne branches deviate the next bearer internode after pruning                                              |   125    125      1.6s
+      Parameterized geometry supports omitted modular containers                                                  |    46     46      0.3s
+      Geometry rejects inconsistent lateral bearer identities                                                     |     3      3      0.1s
+      Insertion modes two and five use and persist source plagiotropic frames                                     |    21     21      0.4s
+      Imported ended axes synthesize explicit projection metadata                                                 |    20     20      0.6s
+      Insertion mode eight uses and persists an explicit light direction                                          |    12     12      0.2s
+      Mechanical bending transports frames sequentially and persists as MTG angles                                |    16     16      0.4s
+      Nature-two one-internode bending uses the signed shortcut                                                   |     3      3      0.0s
+      Planar and spatial sympodial reconstruction persist direction draws                                         |    28     28      0.2s
+      Insertion modes one, three, four, six, and seven persist reconstructable frames                             |    45     45      0.3s
+    test-grouped-attribute-sampling.jl                                                                            |    17     17      0.3s
+      Grouped attribute distributions share one draw and persist derived values                                   |     8      8      0.1s
+      Grouped attribute substreams and validation are stable                                                      |     9      9      0.2s
+    test-interpolated-axillary-profile-replay.jl                                                                  |  2451   2451      1.7s
+      Interpolated axillary replay requires a separate explicit origin and leaves earlier guards strict           |    16     16      0.6s
+      Interpolated axillary probabilities are calculated then compared in Float32 before drawing                  |    33     33      0.1s
+      Interpolated axillary replay uses the native strict Float32 threshold at its boundary                       |     9      9      0.1s
+      Interpolated replay isolates candidate copies and rejects context or request drift                          |    42     42      0.1s
+      Interpolated tape parsing requires normalized active Float32 probabilities and finite budgets               |     9      9      0.1s
+      Authentic interpolated fixture retains the source prefix and the incomplete next dispatch                   |  2320   2320      0.3s
+      Native Merisier parameter interpolation reproduces two retained isolated axillary calls                     |    22     22      0.5s
+    test-leaf-geometry.jl                                                                                         |    71     71      1.3s
+      Direct developmental Leaves own geometry without Nature inference                                           |    65     65      1.1s
+      Direct Leaf cleanup is bounded to the requested Plant                                                       |     6      6      0.2s
+    test-legacy-corpus-audit.jl                                                                                   |    55     55      2.0s
+      Legacy corpus audit separates parsing, case declarations and resource inventory                             |    47     47      1.8s
+      Legacy corpus audit reports absent case lists and does not follow symbolic files                            |     8      8      0.2s
+    test-legacy-projection-controls.jl                                                                            |    56     56     19.3s
+      Legacy export projection matches independent archived C and Z controls                                      |    56     56     19.3s
+    test-legacy-projection.jl                                                                                     |    66     66      0.2s
+      Legacy export suppresses single-child levels without changing native counts                                 |    17     17      0.0s
+      Legacy export scans empty and hidden containers before visibility                                           |    19     19      0.1s
+      Legacy export matches authenticated deterministic global U controls                                         |    30     30      0.1s
+    test-merisier-stage2-state-replay.jl                                                                          |   108    108      5.5s
+      Independent Merisier zero-draw evidence and initial Cycle135 checkpoint retain native scope                 |    30     30      2.7s
+      Genuine Merisier signed legacy CDF shortcut observes actual bearer and preserves zero U                     |    26     26      1.9s
+      Categorical lane observes original analytic Cycle135 zero-draw shortcuts without enabling Rauh              |    39     39      0.7s
+      Merisier zero-only cycle context is transactional and cannot consume a new stochastic law                   |    13     13      0.1s
+    test-mixed-replay.jl                                                                                          |   844    844      6.9s
+      Mixed replay observes call context and preserves the declared law order                                     |    98     98      0.4s
+      Mixed replay rejects context drift wrong laws and incomplete consumption                                    |    89     89      0.2s
+      Mixed replay copies use the candidate RNG and isolate context checked logs                                  |    15     15      0.0s
+      Mixed replay reads the thirteen exact numeric tape columns                                                  |     5      5      0.1s
+      Mixed tapes reproduce C++ draws events and two active child dispatches                                      |   628    628      6.0s
+        all_survive                                                                                               |   203    203      4.2s
+        parent_child_die                                                                                          |   203    203      0.8s
+        cycle_tail_child_dies                                                                                     |   197    197      0.8s
+      Actual mixed replay cannot obtain its context from the expected tape                                        |     9      9      0.2s
+    test-native-applications.jl                                                                                   |    24     24      1.7s
+      Botanical applications lower directly to PlantSimEngine ModelSpec                                           |    10     10      0.1s
+      Bearer-aware selectors preserve property ownership and targets                                              |     4      4      1.5s
+      Application names and selector forms fail before compilation                                                |    10     10      0.1s
+    test-native-categories.jl                                                                                     |    16     16      0.1s
+      Axis categories are stable user-defined botanical identities                                                |     8      8      0.0s
+      Axis category definitions reject ambiguous catalogs and ages                                                |     8      8      0.0s
+    test-native-fpa-import.jl                                                                                     |    36     36      6.2s
+      FPA import owns neutral categories and preserves provenance                                                 |    21     21      0.4s
+      Representative FPA imports reproduce legacy development exactly                                             |    15     15      5.8s
+    test-native-initiation.jl                                                                                     |    10     10      0.1s
+      Axis category initiation models receive explicit botanical context                                          |     7      7      0.1s
+      Plant templates retain reusable category-initiation models                                                  |     3      3      0.0s
+    test-native-physiological-age.jl                                                                              |    28     28      0.2s
+      Native axis and meristem ages have explicit scale-specific state                                            |    22     22      0.1s
+      Legacy physiological-age aliases remain readable but explicit                                               |     6      6      0.0s
+    test-native-replacement.jl                                                                                    |    43     43     11.6s
+      Switching models change behavior without rebuilding applications                                            |    12     12      3.5s
+      Template and plant replacements are immutable and contract checked                                          |    15     15      0.5s
+      Plant and object replacements preserve scope transactionally                                                |     9      9      5.5s
+      Model replacement preserves distributed output declarations                                                 |     7      7      2.1s
+    test-native-templates.jl                                                                                      |    55     55      5.7s
+      Native plant templates lower with botanical initialization metadata                                         |    14     14      0.1s
+      Native parameterized botanical seeds are rejected before status attachment                                  |    11     11      1.5s
+      Heterogeneous scenes share templates but keep state and overrides local                                     |    18     18      3.4s
+      Native scene definitions reject ambiguous composition early                                                 |    12     12      0.7s
+    test-native-toml.jl                                                                                           |    46     46      4.8s
+      Model registry enforces stable references and parameter schemas                                             |    16     16      0.7s
+      Heterogeneous native scenes round-trip byte-stably through TOML                                             |    21     21      3.9s
+      Native TOML rejects code, unknown models, and invalid schema data                                           |     9      9      0.2s
+    test-organ-lifecycle.jl                                                                                       |    22     22      0.3s
+      Organ lifespans produce explicit, validated lifecycle states                                                |    12     12      0.1s
+      Geometry excludes abscised organs while snapshots preserve them                                             |    10     10      0.2s
+    test-output-manifest.jl                                                                                       |   142    142      1.4s
+      Run manifests preserve deterministic model and output provenance                                            |    98     98      0.7s
+      Run manifests summarize direct native Leaf geometry                                                         |    10     10      0.3s
+      Run manifests stratify legacy-visible structure by global branch order                                      |    34     34      0.5s
+    test-output-mtg.jl                                                                                            |   388    388      2.8s
+      High-level MTG plant output is overwrite-safe and round-trippable                                           |    15     15      0.1s
+      Plant output discovers topology and attributes added after caching                                          |    13     13      0.1s
+      Sparse MTG output remaps only topology-local node references                                                |   104    104      0.4s
+      Canonical node identities and bending references reject I/O transactionally                                 |    44     44      0.1s
+      Legacy runtime scaffold normalization stays outside Phytomer                                                |     5      5      0.5s
+      Plant-file migration is explicit, transactional, and source preserving                                      |    60     60      0.8s
+      Legacy native MTG normalization is explicit and botanical                                                   |    24     24      0.3s
+      Metamer is import-only and future schemas are rejected                                                      |     5      5      0.0s
+      Canonical modular levels may be skipped but never reordered                                                 |    10     10      0.1s
+      Canonical historical ranks are monotonic but may contain holes                                              |    19     19      0.0s
+      Canonical schema validation rejects invalid output transactionally                                          |    48     48      0.1s
+      High-level plant output rejects unsupported or ambiguous formats                                            |     5      5      0.0s
+      OPF rejects geometric runtime scaffolds transactionally                                                     |     6      6      0.0s
+      High-level OPF output embeds centimetre geometry and round-trips                                            |    18     18      0.1s
+      OPF retains inactive native Leaves without geometry                                                         |    12     12      0.0s
+    test-output-tables.jl                                                                                         |   123    123      1.3s
+      Snapshot tables flatten deterministic multi-plant MTG rows                                                  |    17     17      0.5s
+      Plant summaries report fixed structural and state metrics                                                   |    54     54      0.0s
+      Legacy MTG candidates exclude empty own growth units and zones                                              |     6      6      0.0s
+      Snapshot geometry inclusion is explicit                                                                     |     4      4      0.5s
+      Geometry tables expose deterministic coordinates without objects                                            |    42     42      0.3s
+    test-parameters.jl                                                                                            |    83     83      0.9s
+      Parameter interpolation preserves legacy boundaries                                                         |    13     13      0.0s
+      Parameter constructors reject invalid grids and modes                                                       |     4      4      0.0s
+      Legacy mode 2 preserves its source code and evaluates linearly                                              |     5      5      0.0s
+      Version-2 schema covers every lateral-zone offset                                                           |     6      6      0.1s
+      Full synthetic version-2 file parses and round-trips                                                        |    25     25      0.2s
+      Version-2 curves and surfaces may span physical lines                                                       |     6      6      0.3s
+      Legacy parser preserves duplicate curve positions                                                           |     7      7      0.0s
+      Version-2 dormancy trials retain their signed law selector                                                  |     2      2      0.1s
+      Version-2 sympody probabilities retain their signed planar mode                                             |     6      6      0.1s
+      Version-2 parser reports source-aware validation errors                                                     |     9      9      0.1s
+    test-perf1-baseline.jl                                                                                        |    34     34      1.6s
+      PERF-1 fingerprint distinguishes semantics while remapping runtime identities                               |     6      6      0.6s
+      PERF-1 direct state selection includes physical attributes without extracting output tables                 |    15     15      0.9s
+      PERF-1 records one evaluation and portable partial checkpoints without launching engines                    |    13     13      0.1s
+    test-perf2-compilation.jl                                                                                     |    19     19      0.6s
+      PERF-2 retains exact copied RNG bytes without consuming the live stream                                     |     7      7      0.3s
+      PERF-2 equality includes full RNG state and outputs while excluding timing metadata                         |     3      3      0.0s
+      PERF-2 rejects unreviewed workloads before launching any generation                                         |     9      9      0.3s
+    test-primary-insertion-geometry.jl                                                                            |    25     25      0.5s
+      Primary ordinary insertion preserves zero angle and source 45-degree geometry                               |    21     21      0.3s
+      Primary insertion maturation counts empty and projected growth units                                        |     4      4      0.1s
+    test-pruning-clock-rounding.jl                                                                                |    63     63      0.2s
+      Initial pruning reproduces the native Float32 clock and staged lag arithmetic                               |    11     11      0.1s
+      Initial pruning preserves zero-lag retrograde dates and selects death versus end in source precision        |    12     12      0.0s
+      Initial pruning keeps the inactive native sentinel in the minimum                                           |     5      5      0.0s
+      Initial pruning compares the rounded total against the existing unrounded progressive date                  |     8      8      0.0s
+      Initial pruning validates delays before narrowing and rejects nonfinite native results                      |    23     23      0.1s
+      The native event queue retains the promoted pruning date without clamping                                   |     4      4      0.0s
+    test-quality.jl                                                                                               |   298    298     13.7s
+      Package quality checks                                                                                      |   298    298     13.7s
+        Method ambiguity                                                                                          |     1      1      4.6s
+        Unbound type parameters                                                                                   |     1      1      0.1s
+        Undefined exports                                                                                         |     1      1      0.0s
+        Compare Project.toml and test/Project.toml                                                                |     1      1      0.0s
+        Stale dependencies                                                                                        |     1      1      3.4s
+        Compat bounds                                                                                             |     4      4      0.1s
+        Piracy                                                                                                    |     1      1      0.1s
+        Persistent tasks                                                                                          |     1      1      4.2s
+    test-rauh-lp23-zero-replay.jl                                                                                 |   121    121      6.2s
+      Independent native LP2 LP3 zero-draw supplement authenticates its ordered partitions                        |    12     12      1.2s
+      Genuine Rauh LP2 LP3 native checkpoints use unmodified groups and actual bearer nodes                       |    36     36      2.8s
+      LP2 LP3 zero-draw comparison is a strict opt-in carried by candidate copies                                 |    17     17      1.9s
+      Authored LP2 LP3 ownership checkpoints observe original endpoint results without a draw                     |    28     28      0.1s
+      LP2 LP3 context ambiguity and stochastic requests stop before any uniform                                   |    28     28      0.2s
+    test-rauh-stage2-extended-profile-replay.jl                                                                   |   101    101      3.6s
+      Extended Rauh capacity requires its explicit stage two origin and source budgets                            |    22     22      0.3s
+      Extended Rauh constructor and transactional copies retain only the reviewed capacity                        |    11     11      0.6s
+      Extended Rauh tape text and row bounds remain finite while earlier readers stay at256                       |     8      8      0.6s
+      Independent extended Rauh source retains the previous raw prefix and reaches its own stage boundary         |    42     42      1.0s
+      Actual Rauh vigor kernels cross source calls255 through257 and reject a changed query before the third draw |    18     18      1.2s
+    test-rauh-stage2-final-state.jl                                                                               |    77     77      2.0s
+      Finalizer callback uses a real tiny model and preserves portable failure receipts                           |    28     28      1.5s
+      Final attachment follows the physical internode rank across a failed-test gap                               |     4      4      0.1s
+      Final MTG projection uses real container ranks and emission time without guessing primary birth             |    15     15      0.0s
+      Final MTG retains empty lateral axes with original construction identities and bearer links                 |    11     11      0.0s
+      Final MTG comparison reports the first differing field and refuses incomplete native records                |     3      3      0.0s
+      Final MTG keeps empty zones and failed developmental positions without fabricating phytomers                |     8      8      0.1s
+      Final physical reference is authenticated separately from Julia observations                                |     8      8      0.2s
+    test-rauh-stage2-profile-replay.jl                                                                            |   436    436      2.8s
+      Rauh stage two requires a separate origin and one-trial preformation lane                                   |    17     17      0.4s
+      Rauh native preformation trial preserves the original count and shift kernel                                |    10     10      0.3s
+      Rauh trial Float32 ties and actual rounding are guarded before consuming uniforms                           |    23     23      0.1s
+      Rauh preformation compares actual context count and probability before its draw                             |    27     27      0.1s
+      Rauh candidate copies isolate scopes and preserve deterministic shortcuts and strict next-law stops         |    30     30      0.1s
+      Independent Rauh stage-two fixture retains the bounded source prefix and pending child call                 |   310    310      0.5s
+      Native Rauh FPA and real cycle preparation reproduce an isolated preformation call                          |    19     19      1.4s
+    test-rauh-stage2-state-replay.jl                                                                              |   113    113     10.6s
+      Actual second-GU preparation observes the current GU at the native preformation phase                       |    20     20      2.5s
+      Other actual lateral zero-draw shortcuts remain explicitly uncompared and cannot open a random law          |    24     24      2.7s
+      Ordered Rauh zero-draw evidence is tied to the independent raw and source partitions                        |    12     12      0.6s
+      Actual Rauh delayed kernel observes its neoformed zero-draw state and rejects changed context               |    28     28      3.0s
+      Actual Rauh first preparation observes five deterministic internodes without another uniform                |    16     16      1.2s
+      Zero-draw copies and missing-call boundaries stop before a further uniform                                  |    13     13      0.6s
+    test-reference-fixtures.jl                                                                                    |   449    449      6.2s
+      Reference fixture index pins self-contained immutable bundles                                               |   123    123      0.1s
+      Synthetic unbranched fixture preserves exact trace and topology                                             |    22     22      0.5s
+      Synthetic immediate fixture preserves exact whorl trace and topology                                        |    22     22      0.3s
+      Synthetic delayed fixture branches only at growth-unit completion                                           |    22     22      0.0s
+      Synthetic cycle-delayed fixture branches at an internal cycle boundary                                      |    30     30      0.6s
+      Historical traumatic input branches with corrected source timing                                            |    10     10      0.0s
+      Synthetic dormancy fixture delays and resumes apical growth                                                 |    25     25      0.1s
+      Synthetic semi-Markov fixture pins the selected branching model                                             |    22     22      0.0s
+      Synthetic progressive-pruning fixture removes growth units then the axis                                    |    25     25      0.3s
+      Synthetic failed-test fixture keeps a private attempt without a phytomer                                    |    33     33      0.3s
+      Synthetic mortality fixture prunes the dead axis at the same time                                           |    29     29      0.0s
+      Synthetic two-plant fixture preserves independent streams and results                                       |    40     40      0.7s
+      Synthetic coupled two-plant fixture observes and modifies each event                                        |    46     46      3.1s
+    test-residence-profile-replay.jl                                                                              |   387    387     22.1s
+      Residence boundary compares pending context before supplying another uniform                                |    48     48      1.0s
+      Simple immediate organ birth time also anchors its first scheduled dispatch                                 |    30     30      0.5s
+        Nature0                                                                                                   |    10     10      0.4s
+        Nature1                                                                                                   |    10     10      0.0s
+        Nature2                                                                                                   |    10     10      0.0s
+      Terminal immediate organs use the post-growth interval until the physiological age cap                      |    36     36      5.8s
+        maximum_units                                                                                             |    12     12      4.8s
+        mortality                                                                                                 |    12     12      1.0s
+        maximum_age                                                                                               |    12     12      0.0s
+      Residence replay supplies actual uniforms to both original initialization calls                             |    13     13      0.1s
+      Residence candidate copies preserve stream and construction identity on abandonment                         |    24     24      0.1s
+      Residence replay fails at actual context drift and keeps the first diagnostic                               |    61     61      0.5s
+      Residence tape and sequential event comparison reject malformed and missing observations                    |    16     16      0.2s
+      Authentic Rauh residence replay checks a completed event before a bounded stop                              |    60     60      7.7s
+      Authentic Rauh lateral birth replay matches the completed source stage one                                  |    35     35      1.0s
+      Authentic Merisier residence replay preserves its incomplete source boundary                                |    24     24      4.5s
+      Authentic Merisier lateral birth replay stops before the unprovided Bernoulli draw                          |    40     40      0.8s
+    test-sampling.jl                                                                                              |    30     30      0.4s
+      Standard sampling validates and preserves deterministic RNG branches                                        |    24     24      0.1s
+      Standard sampling has the expected distribution properties                                                  |     6      6      0.3s
+    test-secondary-growth.jl                                                                                      |    37     37      0.1s
+      Pipe-model secondary growth preserves compatible Internode demand                                           |    13     13      0.0s
+      Development refreshes the stored pipe-model primary diameter                                                |     4      4      0.0s
+      Pipe-model counts direct developmental Leaf demand through its bearer axis                                  |    20     20      0.0s
+    test-short-profile-replay.jl                                                                                  |   307    307      1.6s
+      Legacy residence endpoint consumption preserves public standard sampling                                    |    27     27      0.1s
+      Authentic Rauh and Merisier replays match the independently captured first checkpoint                       |   150    150      1.1s
+        rauh_initialization                                                                                       |    66     66      0.6s
+        merisier_initialization                                                                                   |    66     66      0.4s
+      Short profile replay reads the exact pre-event shared uniform                                               |    23     23      0.1s
+      Short profile replay observes the production endpoint draw and stops at a match                             |    24     24      0.1s
+      Short profile replay rejects unsupported requests and invalid reference data                                |    83     83      0.2s
+    test-stage2-profile-replay.jl                                                                                 |  3380   3380     11.9s
+      Authentic Merisier stage-two source retains pruning dispatches and lifetime-safe identities                 |  2066   2066      0.6s
+      Stage two admission requires explicit matching source and terminal horizons                                 |    22     22      0.1s
+      Stage two rejects invalid requests before reading inputs or initializing a model                            |    14     14      0.2s
+      Stage two retains the existing finite sixteen-column tape budget                                            |     4      4      0.1s
+      Stage two admission preserves the two completed historical stage-one replay modes                           |    25     25      9.5s
+      Authentic Rauh stage-two reference retains its source unsupported boundary                                  |  1209   1209      0.1s
+      Authentic Rauh stage-two replay matches the prefix then stops at the unreviewed Julia request               |    20     20      0.6s
+      Authentic Merisier stage-two replay reaches first pruning with the native clock rounding                    |    20     20      0.7s
+    test-status-initializer-compilation.jl                                                                        |   108    108      3.7s
+      Stable status initializer retains scalar function and dictionary plant specifications                       |    78     78      1.2s
+      Status initializer invokes the factory once before real botanical random draws                              |     9      9      0.4s
+      Retained category initiation callback still selects emitted axes through ordinary development               |     9      9      1.8s
+      Pre-initialization specification failures preserve the source topology and allow a clean retry              |    12     12      0.3s
+    test-status-ownership.jl                                                                                      |    20     20      0.3s
+      PlantSimEngine Status is registry-owned, never an MTG attribute                                             |    20     20      0.3s
+    test-topology.jl                                                                                              |   119    119      0.3s
+      Initial AMAPSim topology fixes symbols, scales, links, and IDs                                              |    30     30      0.1s
+      Canonical Phytomers accept exactly one declared botanical product                                           |    40     40      0.1s
+      Several initial plants share one scene and monotonic IDs                                                    |     5      5      0.0s
+      Initial AMAPSim topology round-trips through MTG                                                            |    13     13      0.1s
+      Initial AMAPSim topology rejects invalid construction inputs                                                |     7      7      0.1s
+      Parameter-aware topology construction uses initialization values                                            |    24     24      0.0s
+GLOBAL_TEST_COUNTS Test.TestCounts(true, 0, 0, 0, 0, 20408, 0, 0, 0, "12m00.3s")
+GLOBAL_TEST_COMPLETE seconds=729.810237083 allocated_bytes=457098918864 gc_seconds=60.738378782 testsets_started=482 elapsed_seconds=736.822888334
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_yTy87O/jl_xce0Xg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_nGM7fx/jl_IHRMDY
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_ocRJNq/jl_wdgsrV
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_Xe6730/jl_AFdQ3H
+┌ Warning: Ignoring incompatible compat entry `SHA = "0.7"` in "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml".
+│ SHA is a non-upgradable standard library with version 1.0.0 in the current Julia version.
+│ Fix by setting compat to "0.7, 1" to mark support of the current version 1.0.0.
+└ @ Pkg.Operations ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Pkg/src/Operations.jl:490
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_mP14y0/jl_ZMHRZb
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_ifqtwV/jl_XfikmX
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_ifqtwV/jl_1wlML4
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_MBFd0G/jl_KvsICc
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_qYri1V/jl_0IAO7z
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_eZdXy3/jl_EEaDbH
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_2EIBG0/jl_z4B27U
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_2EIBG0/jl_UBbtKY
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_JnjcnU/jl_ew7R72
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_hwmpX1/sparse-copy-oracle.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_hwmpX1/jl_yB3E2w
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_r0YLYx/invalid-read.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_21j0bl/legacy-scaffold.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_21j0bl/jl_cavtOj
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/legacy.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/jl_OHDn2x
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/jl_GP4ltt
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/legacy-without-extension
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/jl_DvYBNG
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/previous-v0.2.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/jl_ijcY1x
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/v0.2-count-conflict.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/v0.2-age-conflict.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/future.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_7FS98v/jl_jhK1b3
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_Lld0Cl/legacy.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_Lld0Cl/jl_mNxRIn
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_pb6tki/metamer.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_pb6tki/future.mtg
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_i6wVWk/jl_3ZOHvo
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_i6wVWk/jl_kVvEdK
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_WJN4HS/jl_BGQVQ2
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_emGjWs/jl_IP1NR0
+┌ Warning: Assignment to `rng` in soft scope is ambiguous because a global variable by the same name exists: `rng` will be treated as a new local. Disambiguate by using `local rng` to suppress this warning or `global rng` to assign to the existing global variable.
+└ @ ~/Documents/dev/AMAPSim/AMAPSim.jl/test/test-residence-profile-replay.jl:353
+┌ Warning: Assignment to `public_rng` in soft scope is ambiguous because a global variable by the same name exists: `public_rng` will be treated as a new local. Disambiguate by using `local public_rng` to suppress this warning or `global public_rng` to assign to the existing global variable.
+└ @ ~/Documents/dev/AMAPSim/AMAPSim.jl/test/test-short-profile-replay.jl:108
+┌ Warning: Assignment to `legacy_rng` in soft scope is ambiguous because a global variable by the same name exists: `legacy_rng` will be treated as a new local. Disambiguate by using `local legacy_rng` to suppress this warning or `global legacy_rng` to assign to the existing global variable.
+└ @ ~/Documents/dev/AMAPSim/AMAPSim.jl/test/test-short-profile-replay.jl:109
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_yhArqJ

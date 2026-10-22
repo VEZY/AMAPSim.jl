@@ -1,0 +1,904 @@
+{
+  "archive_root": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21",
+  "artifact_count": 149,
+  "artifacts": [
+    {
+      "bytes": 494,
+      "relative_path": "runs/before-rauh/close-args.json",
+      "sha256": "443982c9aee06348702548943079e70eed4cd05411c5e55f4acbdc64999eb21a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/before-rauh/close-result.json",
+      "sha256": "24cc3f41f92264fbc46a7d7c47a17991b506db9949d40882a4952b0a485f8f6d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/close-result.json"
+    },
+    {
+      "bytes": 1580,
+      "relative_path": "runs/before-rauh/launch-args.json",
+      "sha256": "290bd7ef629dde6290e971e567c88697a3fd3598d0ec2250ca35e00d72c967d6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "runs/before-rauh/launch-result.json",
+      "sha256": "966995949f5636b2dcf45b46ddb96d6f66cb68713a9d4b19351d85276d5d76ed",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/launch-result.json"
+    },
+    {
+      "bytes": 971,
+      "relative_path": "runs/before-rauh/metadata.toml",
+      "sha256": "2507a034e39b574feeb817c3f5a767c15ffec206766ff535738897d5a4f21aab",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/metadata.toml"
+    },
+    {
+      "bytes": 8136,
+      "relative_path": "runs/before-rauh/process.log",
+      "sha256": "cd837d1b114347cfb09c6caf942d27585c6eb770e5ffa1ea681769833bfaf7ff",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/process.log"
+    },
+    {
+      "bytes": 129899,
+      "relative_path": "runs/before-rauh/profile/cpu-flat.txt",
+      "sha256": "6ae47781a3300765e3b973e99b10a5c3e8b4a710c2d9a856e97eeff86da85377",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/profile/cpu-flat.txt"
+    },
+    {
+      "bytes": 258879,
+      "relative_path": "runs/before-rauh/profile/cpu-tree.txt",
+      "sha256": "b14893b8f4ec6f570e8359914d9b43847ba7737487b9672d108fb1b6577cd0c8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/profile/cpu-tree.txt"
+    },
+    {
+      "bytes": 13974,
+      "relative_path": "runs/before-rauh/source-before.json",
+      "sha256": "91393eccbdcb24b57fe67c91887e3bce42b538e02111718b621f01233b163981",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "runs/before-rauh/source-unchanged.json",
+      "sha256": "e42eef0d64ae229c8ecea1dacb8bb63574478b7d4df2ee033ba28dc50270acd7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/source-unchanged.json"
+    },
+    {
+      "bytes": 290555,
+      "relative_path": "runs/before-rauh/stage2-buds.txt",
+      "sha256": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/stage2-buds.txt"
+    },
+    {
+      "bytes": 1118,
+      "relative_path": "runs/before-rauh/stage2-diagnostic.toml",
+      "sha256": "d02276a7b1414c29fa00b008a610c0e7bda0e88142a0114d05d4b9a2b1833195",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/stage2-diagnostic.toml"
+    },
+    {
+      "bytes": 31093,
+      "relative_path": "runs/before-rauh/stage2.toml",
+      "sha256": "d8d6e960d2c383d72ba80c97e054106cc8c749b9c23620e57c543007542c1a27",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/stage2.toml"
+    },
+    {
+      "bytes": 1090709,
+      "relative_path": "runs/before-rauh/stage3-buds.txt",
+      "sha256": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/stage3-buds.txt"
+    },
+    {
+      "bytes": 1121,
+      "relative_path": "runs/before-rauh/stage3-diagnostic.toml",
+      "sha256": "bbcda058b655295b6dd9a4a8680346a0cc64f9254ad8dcbc45a2d1ba358cc02a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/stage3-diagnostic.toml"
+    },
+    {
+      "bytes": 31307,
+      "relative_path": "runs/before-rauh/stage3.toml",
+      "sha256": "96f0231c0a7c7e56efaab2fd7f4fbeacfc831a9fd19ca2d9a01ac1e4d711df14",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/stage3.toml"
+    },
+    {
+      "bytes": 251,
+      "relative_path": "runs/before-rauh/status-args.json",
+      "sha256": "6379c2a61bb1e5c3a8ce41513e01da88f0e6a9a75c1323e1cafe8d3709a6de4d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-rauh/status-args.json"
+    },
+    {
+      "bytes": 530,
+      "relative_path": "runs/before-merisier/close-args.json",
+      "sha256": "dbacc88d42e3365dcd52ce208209ec2479e89b71773c01f9bfdd5995df098977",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/before-merisier/close-result.json",
+      "sha256": "666376519e97974ab111e608ff0f8f12a7a8a05a8cccda910e4564858d123ef6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/close-result.json"
+    },
+    {
+      "bytes": 1656,
+      "relative_path": "runs/before-merisier/launch-args.json",
+      "sha256": "7837a09a18ecff6f3aef4429d04c95da4d3f0d4e488b9c38b8885bbba827b9d6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "runs/before-merisier/launch-result.json",
+      "sha256": "d960842110fc87d9122fda75fe3c1440873d5f034437845131ecb0a496712891",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/launch-result.json"
+    },
+    {
+      "bytes": 968,
+      "relative_path": "runs/before-merisier/metadata.toml",
+      "sha256": "c81731eb33c99c5bb2c677d1008d5b4f86e125222f49823db560386e362beffe",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/metadata.toml"
+    },
+    {
+      "bytes": 178,
+      "relative_path": "runs/before-merisier/process.log",
+      "sha256": "1b5707b45870b02bc401f655e8f67d74a8a2c360a1304cf3219d189beee746b9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/process.log"
+    },
+    {
+      "bytes": 61207,
+      "relative_path": "runs/before-merisier/profile/cpu-flat.txt",
+      "sha256": "656e199f213834bb97cac8a1ced148e8a0ae0d3c9d817eda4652226d326eea47",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/profile/cpu-flat.txt"
+    },
+    {
+      "bytes": 90440,
+      "relative_path": "runs/before-merisier/profile/cpu-tree.txt",
+      "sha256": "8285930ede2e8124f96191cbdea0c00633df71332e7d173187cfa26a8a458eb5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/profile/cpu-tree.txt"
+    },
+    {
+      "bytes": 38774,
+      "relative_path": "runs/before-merisier/profile/profile.toml",
+      "sha256": "a9155e3cbfab681232b400a59cefee7f9f373e9a2502baa19ea6cb93d74806e0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/profile/profile.toml"
+    },
+    {
+      "bytes": 13974,
+      "relative_path": "runs/before-merisier/source-before.json",
+      "sha256": "91393eccbdcb24b57fe67c91887e3bce42b538e02111718b621f01233b163981",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "runs/before-merisier/source-unchanged.json",
+      "sha256": "e42eef0d64ae229c8ecea1dacb8bb63574478b7d4df2ee033ba28dc50270acd7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 25734,
+      "relative_path": "runs/before-merisier/stage2-buds.txt",
+      "sha256": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage2-buds.txt"
+    },
+    {
+      "bytes": 1108,
+      "relative_path": "runs/before-merisier/stage2-diagnostic.toml",
+      "sha256": "8d6ecd2ce9e6145bda29436f8e20862f45bd9f1d472a0362485a32462af81596",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage2-diagnostic.toml"
+    },
+    {
+      "bytes": 30959,
+      "relative_path": "runs/before-merisier/stage2.toml",
+      "sha256": "273b80c060ebbb7871b05898c5bd941cc3b63a5e31b9f53d880818d04163200d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage2.toml"
+    },
+    {
+      "bytes": 132581,
+      "relative_path": "runs/before-merisier/stage3-buds.txt",
+      "sha256": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage3-buds.txt"
+    },
+    {
+      "bytes": 1112,
+      "relative_path": "runs/before-merisier/stage3-diagnostic.toml",
+      "sha256": "dca3dd418fc042f2049f73afb5d129713dc798d03e290a800cdc4937a37ce4a7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage3-diagnostic.toml"
+    },
+    {
+      "bytes": 31032,
+      "relative_path": "runs/before-merisier/stage3.toml",
+      "sha256": "d89b4b5d8d4b4aaedca641893a72497e05d0b1162d2ee1bd6e1f19b6f7667b71",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage3.toml"
+    },
+    {
+      "bytes": 267,
+      "relative_path": "runs/before-merisier/status-args.json",
+      "sha256": "604d3c7045eb9ba7c5647833f96b4e8cb03c379460e69e25883b7105252ece8a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/status-args.json"
+    },
+    {
+      "bytes": 485,
+      "relative_path": "runs/after-rauh/close-args.json",
+      "sha256": "06e2886b8183a12374942165a740cbe6c9cda3b847908a5926ad9f5dbbed4839",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/after-rauh/close-result.json",
+      "sha256": "8e58ba5ec48e1698907bcdbf105c0174337303a6288aaccbb3323b2a58621e17",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/close-result.json"
+    },
+    {
+      "bytes": 1562,
+      "relative_path": "runs/after-rauh/launch-args.json",
+      "sha256": "9000a1fe0a2287a4c26c046207c443d8244399605a058fb3f8a5ff7f9f343569",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "runs/after-rauh/launch-result.json",
+      "sha256": "91c08793cf8872fb191ab5f04847e9746f12747846808a8357e85639ddd10294",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/launch-result.json"
+    },
+    {
+      "bytes": 972,
+      "relative_path": "runs/after-rauh/metadata.toml",
+      "sha256": "4346005a409536c53ef3e9b641262a0dd2819e3ed640d4181e2c8c999dc224f9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/metadata.toml"
+    },
+    {
+      "bytes": 162,
+      "relative_path": "runs/after-rauh/process.log",
+      "sha256": "a77b8b954f1b738865624ec93e11daa3540eecaa75680a3bd04940cd370088dd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/process.log"
+    },
+    {
+      "bytes": 116662,
+      "relative_path": "runs/after-rauh/profile/cpu-flat.txt",
+      "sha256": "a3a683e4938a6d38141ef6b1c3ac75596a577fb5820f719fa234ae34efd9c0e2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/profile/cpu-flat.txt"
+    },
+    {
+      "bytes": 216611,
+      "relative_path": "runs/after-rauh/profile/cpu-tree.txt",
+      "sha256": "ef6733a70a365493babd8271b307af6dec64e9deda51d05e8311fc4b4d81d10d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/profile/cpu-tree.txt"
+    },
+    {
+      "bytes": 76256,
+      "relative_path": "runs/after-rauh/profile/profile.toml",
+      "sha256": "3930cbf91e6ef4337f5448a79e8501aa117b45180a082e4deedc955243194feb",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/profile/profile.toml"
+    },
+    {
+      "bytes": 14083,
+      "relative_path": "runs/after-rauh/source-before.json",
+      "sha256": "a1a23a8da4199c671fa09f1d694c70482968921af5e1d50aeabd0d84d1362454",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "runs/after-rauh/source-unchanged.json",
+      "sha256": "aa880101d4732e177ee3c5037a910522df6bc22e5edfbea2fce7bd35a5e7fbda",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/source-unchanged.json"
+    },
+    {
+      "bytes": 290555,
+      "relative_path": "runs/after-rauh/stage2-buds.txt",
+      "sha256": "dc26b55160432789fd72cdbbceac496962b14f77f81dd31950d764284e43da56",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/stage2-buds.txt"
+    },
+    {
+      "bytes": 1118,
+      "relative_path": "runs/after-rauh/stage2-diagnostic.toml",
+      "sha256": "d02276a7b1414c29fa00b008a610c0e7bda0e88142a0114d05d4b9a2b1833195",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/stage2-diagnostic.toml"
+    },
+    {
+      "bytes": 31103,
+      "relative_path": "runs/after-rauh/stage2.toml",
+      "sha256": "6938fc9b59d57d8ce772c76dd800c45a1828251162bfccb3ac384e527f00900f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/stage2.toml"
+    },
+    {
+      "bytes": 1090709,
+      "relative_path": "runs/after-rauh/stage3-buds.txt",
+      "sha256": "332b5e12f2a5b5fc866579a813a72c0856cb3f0ddf3fe8e671bee16ebf8f063a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/stage3-buds.txt"
+    },
+    {
+      "bytes": 1121,
+      "relative_path": "runs/after-rauh/stage3-diagnostic.toml",
+      "sha256": "bbcda058b655295b6dd9a4a8680346a0cc64f9254ad8dcbc45a2d1ba358cc02a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/stage3-diagnostic.toml"
+    },
+    {
+      "bytes": 31282,
+      "relative_path": "runs/after-rauh/stage3.toml",
+      "sha256": "b24a35cbeca41d0706b9d4be5b43c02c6c864511a8aaed1e38102c0a9643347d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/stage3.toml"
+    },
+    {
+      "bytes": 247,
+      "relative_path": "runs/after-rauh/status-args.json",
+      "sha256": "f98edf237e7a067f12393e2183238716d28ae050a0c805c880045f9a4728cf77",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-rauh/status-args.json"
+    },
+    {
+      "bytes": 521,
+      "relative_path": "runs/after-merisier/close-args.json",
+      "sha256": "abdf4232fbe00ef72ded9901d00a15e1f455830e40363540877394acb52f32b2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/after-merisier/close-result.json",
+      "sha256": "5d85d57869c34e3e01c798f4992e2aada3c855a56702cab87ca2f21b9dea5183",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/close-result.json"
+    },
+    {
+      "bytes": 1638,
+      "relative_path": "runs/after-merisier/launch-args.json",
+      "sha256": "70886507306a9fa7bd0515922d394ccf550d525e8248cd6bca6203784e1e9de2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "runs/after-merisier/launch-result.json",
+      "sha256": "bfdb76ccf047f60f47f118b12165fa070c4d272be7825ebf623cfb5496ce17df",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/launch-result.json"
+    },
+    {
+      "bytes": 970,
+      "relative_path": "runs/after-merisier/metadata.toml",
+      "sha256": "9cd1d9e3d77f28213da61c441a1f64e02df7de942823e4705e5c6378bc86b5dd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/metadata.toml"
+    },
+    {
+      "bytes": 178,
+      "relative_path": "runs/after-merisier/process.log",
+      "sha256": "1b5707b45870b02bc401f655e8f67d74a8a2c360a1304cf3219d189beee746b9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/process.log"
+    },
+    {
+      "bytes": 57107,
+      "relative_path": "runs/after-merisier/profile/cpu-flat.txt",
+      "sha256": "dacdba04ae9210e22aecb1a4bd346edf8c7a7b63fe2f14d8d014751801a8dd69",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/profile/cpu-flat.txt"
+    },
+    {
+      "bytes": 79847,
+      "relative_path": "runs/after-merisier/profile/cpu-tree.txt",
+      "sha256": "a13a3fcd12d725441ae91bfe783ce14e13eec108d8ed0f976bca0b80e20bc807",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/profile/cpu-tree.txt"
+    },
+    {
+      "bytes": 36452,
+      "relative_path": "runs/after-merisier/profile/profile.toml",
+      "sha256": "09a66101ad9412b1f3617588c170a75f842fb7486b723bae0a00069bab200107",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/profile/profile.toml"
+    },
+    {
+      "bytes": 14083,
+      "relative_path": "runs/after-merisier/source-before.json",
+      "sha256": "a1a23a8da4199c671fa09f1d694c70482968921af5e1d50aeabd0d84d1362454",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "runs/after-merisier/source-unchanged.json",
+      "sha256": "aa880101d4732e177ee3c5037a910522df6bc22e5edfbea2fce7bd35a5e7fbda",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 25734,
+      "relative_path": "runs/after-merisier/stage2-buds.txt",
+      "sha256": "af16f021918a6232952410c8c03fb0a6b15742c79bd43ee13bcd1624cf2f3764",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage2-buds.txt"
+    },
+    {
+      "bytes": 1108,
+      "relative_path": "runs/after-merisier/stage2-diagnostic.toml",
+      "sha256": "8d6ecd2ce9e6145bda29436f8e20862f45bd9f1d472a0362485a32462af81596",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage2-diagnostic.toml"
+    },
+    {
+      "bytes": 30953,
+      "relative_path": "runs/after-merisier/stage2.toml",
+      "sha256": "718a432f1d244660144f5b2b672a11119ca151c76153e1368b6114226d54ada8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage2.toml"
+    },
+    {
+      "bytes": 132581,
+      "relative_path": "runs/after-merisier/stage3-buds.txt",
+      "sha256": "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage3-buds.txt"
+    },
+    {
+      "bytes": 1112,
+      "relative_path": "runs/after-merisier/stage3-diagnostic.toml",
+      "sha256": "dca3dd418fc042f2049f73afb5d129713dc798d03e290a800cdc4937a37ce4a7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage3-diagnostic.toml"
+    },
+    {
+      "bytes": 31030,
+      "relative_path": "runs/after-merisier/stage3.toml",
+      "sha256": "728f3f62e893e8e092dd676c8388394a5d18bf3b14d8b6251d5f68e0985f70d1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage3.toml"
+    },
+    {
+      "bytes": 263,
+      "relative_path": "runs/after-merisier/status-args.json",
+      "sha256": "f765ef37abfd69e70fe4ad1eb7315e930c1166dbc8e16dc145c986cc9b1e8a36",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/status-args.json"
+    },
+    {
+      "bytes": 602,
+      "relative_path": "runs/repeat2-before-merisier/close-args.json",
+      "sha256": "963b85e5593d3f930d03dcbeeb78dcc0e348ee02be7b5e8c8605b4008150d4c4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/repeat2-before-merisier/close-result.json",
+      "sha256": "5a6b955c59f23fecc63e94260716b606961b23b911156036b87a95f632a79888",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/close-result.json"
+    },
+    {
+      "bytes": 1804,
+      "relative_path": "runs/repeat2-before-merisier/launch-args.json",
+      "sha256": "696498e1fff4608f08fe044ec842d979f8dca54f21c63cb5e530ef067ee0c011",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/launch-args.json"
+    },
+    {
+      "bytes": 335,
+      "relative_path": "runs/repeat2-before-merisier/launch-result.json",
+      "sha256": "f65cc130f759d647d1650f717f6267296c6f06d6bc041abfd0316de0519a3ac5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/launch-result.json"
+    },
+    {
+      "bytes": 3286,
+      "relative_path": "runs/repeat2-before-merisier/process.log",
+      "sha256": "d23dd02df502e9cb11dcfb738229507911b151da916f575ea220527041d19869",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/process.log"
+    },
+    {
+      "bytes": 32806,
+      "relative_path": "runs/repeat2-before-merisier/repeat.partial.toml",
+      "sha256": "5ee1e855ce200960ec716eb61ff5e1503171e0e11563bad627f2e946735501b2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/repeat.partial.toml"
+    },
+    {
+      "bytes": 37187,
+      "relative_path": "runs/repeat2-before-merisier/repeat.toml",
+      "sha256": "9b5235f32e15d0aeae541170b5be93a81756e0def6bb36d2eaba9038856edce0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/repeat.toml"
+    },
+    {
+      "bytes": 14091,
+      "relative_path": "runs/repeat2-before-merisier/source-before.json",
+      "sha256": "6d5d77ef770be6ffef5b396e51109e5b7bfa612c7de423c6828bd3c1a13c7332",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "runs/repeat2-before-merisier/source-unchanged.json",
+      "sha256": "80ef81d785c3ee43d5f2fe65427708917a6388d1bcaf6adf612ef34f29e28e0f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 299,
+      "relative_path": "runs/repeat2-before-merisier/status-args.json",
+      "sha256": "9f046769a598513c17d8e65932eda45f310e4827c151be173e7f5a8fcf6e2af5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/status-args.json"
+    },
+    {
+      "bytes": 593,
+      "relative_path": "runs/repeat2-after-merisier/close-args.json",
+      "sha256": "0ca45cadbdc0f22c44eb5df8d7a0a5f389fb97d7b7909a460a1e5ded2a369d60",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/repeat2-after-merisier/close-result.json",
+      "sha256": "a7cd74b3ec6df4cf844e194707d83cbc74a54261a7252909f664b05800118789",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/close-result.json"
+    },
+    {
+      "bytes": 1786,
+      "relative_path": "runs/repeat2-after-merisier/launch-args.json",
+      "sha256": "3c41cec230856557588e6e14a60b4079678cc8589ad397d4dfb01b926ed3e01c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "runs/repeat2-after-merisier/launch-result.json",
+      "sha256": "d2bcd62cef94765f1e581438e530c5b324a74b6379864cbc62a835d04fb89793",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/launch-result.json"
+    },
+    {
+      "bytes": 3281,
+      "relative_path": "runs/repeat2-after-merisier/process.log",
+      "sha256": "a3ab2e55ea190f9a571778c9707070b63637dd773fd7c7464dfab112f4e76d86",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/process.log"
+    },
+    {
+      "bytes": 32808,
+      "relative_path": "runs/repeat2-after-merisier/repeat.partial.toml",
+      "sha256": "a3eec04c270f587b4b75b96247e4a5625610341c51bf3d4636bd1d8dd44830d8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/repeat.partial.toml"
+    },
+    {
+      "bytes": 37189,
+      "relative_path": "runs/repeat2-after-merisier/repeat.toml",
+      "sha256": "64cd90d2fc3c249571de5aec083d347fc6326d7583ac21e3a6762ecf9989a382",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/repeat.toml"
+    },
+    {
+      "bytes": 14091,
+      "relative_path": "runs/repeat2-after-merisier/source-before.json",
+      "sha256": "e44a730ee2888a90f0ad1a0652b4e61afb31624cc0c4bfc3202fb1e66f338421",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "runs/repeat2-after-merisier/source-unchanged.json",
+      "sha256": "030ea0812d7e85791d5d40d4db576bf68b57ff2a8a0e2f1fadd4a2a82b6dbf95",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 295,
+      "relative_path": "runs/repeat2-after-merisier/status-args.json",
+      "sha256": "4d6388e28325b7b0108d24b828396aa4ab28a3d7e725951b4efdf939d9043fa7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/status-args.json"
+    },
+    {
+      "bytes": 593,
+      "relative_path": "runs/repeat-before-merisier/close-args.json",
+      "sha256": "d0d2345d5bcc0db84087e75e4b342ac1ed3573cc13324d18020904594731509f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "runs/repeat-before-merisier/close-result.json",
+      "sha256": "cbd8a6fbc873644e8e733c9813347b244db10beb99a2773f1cb63c1da70b24fd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/close-result.json"
+    },
+    {
+      "bytes": 1786,
+      "relative_path": "runs/repeat-before-merisier/launch-args.json",
+      "sha256": "f903ed12d3c4c5b977f1dc021628e39a2819970da8aa3db046f53a713f65e40b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "runs/repeat-before-merisier/launch-result.json",
+      "sha256": "3d84f9e328af1650e5c898086fe7271c97535df6b361128076ba0f7f8ac66bbd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/launch-result.json"
+    },
+    {
+      "bytes": 11491,
+      "relative_path": "runs/repeat-before-merisier/process.log",
+      "sha256": "fc43299d7c667fd1a5e3da509fc8c2412e6a958728fab513826da8c4ae7d6ecd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/process.log"
+    },
+    {
+      "bytes": 14091,
+      "relative_path": "runs/repeat-before-merisier/source-before.json",
+      "sha256": "fbbc9ae918db9ebc92aa7144de8556081308387238550d81b2d88d4518df59a7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/source-before.json"
+    },
+    {
+      "bytes": 295,
+      "relative_path": "runs/repeat-before-merisier/status-args.json",
+      "sha256": "7ddb390d6ba6e1b779e909eb195e3de8307ef0cfb129679b821e3c6be1ab3f58",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/status-args.json"
+    },
+    {
+      "bytes": 458,
+      "relative_path": "validation/focused/close-args.json",
+      "sha256": "dc4de1ddd27e1bf445531ad92b2dc52ab1b11e569fd5bc233ee05c77437701c7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "validation/focused/close-result.json",
+      "sha256": "22877d33406e9d939448e98a87704430d6e9acf7e02da4877b063caf97714b9b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/close-result.json"
+    },
+    {
+      "bytes": 1362,
+      "relative_path": "validation/focused/launch-args.json",
+      "sha256": "8cf9a070f45d028bfc5b2cc0c12abf5f9d828d40daa03213c5007043f225f047",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "validation/focused/launch-result.json",
+      "sha256": "bfa10dabeb3d2f84ffa6f74eef63400b0d86831d64f1d8c671822c2deb9db47b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/launch-result.json"
+    },
+    {
+      "bytes": 33689,
+      "relative_path": "validation/focused/process.log",
+      "sha256": "553d8029a866c6c8853ea94341ed73352f56885fc7740dd2ae07cc2528d95671",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/process.log"
+    },
+    {
+      "bytes": 14104,
+      "relative_path": "validation/focused/source-before.json",
+      "sha256": "aea4853822de26b2f5ea7b64d1b310c917d845e79c83e897d01991d0fa7be974",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "validation/focused/source-unchanged.json",
+      "sha256": "507a9926d66840b09070670b56d770792206bebaa192cf84ecd74a3a62bd6215",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/source-unchanged.json"
+    },
+    {
+      "bytes": 235,
+      "relative_path": "validation/focused/status-args.json",
+      "sha256": "f34276ba17feba7eddaf48401c45731847662c53dfcdc830a203f4abc63d1d06",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/focused/status-args.json"
+    },
+    {
+      "bytes": 503,
+      "relative_path": "validation/global-final/close-args.json",
+      "sha256": "45573d69e7784ae280d941ea1c3e5f8ab0923e4cfa1c01b059d9fb50ba08d88e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "validation/global-final/close-result.json",
+      "sha256": "7cc8dd2ae7f61a43cd79a73c8a6771cd409bc406510b63b737f028132f191ec0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/close-result.json"
+    },
+    {
+      "bytes": 1446,
+      "relative_path": "validation/global-final/launch-args.json",
+      "sha256": "8e9a9e2ae44da1a4b8e6540c7289da5edd8dc1c86b5eae2bd8edfbda34ebb995",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "validation/global-final/launch-result.json",
+      "sha256": "80600c5c6e5f6597f91dd46a0d867d276737a65b1f7f5a1c29aa10c98186267d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/launch-result.json"
+    },
+    {
+      "bytes": 185686,
+      "relative_path": "validation/global-final/process.log",
+      "sha256": "6ac5c25af5e1b3923f508aedb994516d0cd8ce0ed43ebeb2ea7c9f2894613217",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/process.log"
+    },
+    {
+      "bytes": 14102,
+      "relative_path": "validation/global-final/source-before.json",
+      "sha256": "6934faee3767c7ce79474f76c37d7e9ba7d6da7c37569ba1450b6704f61a651f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "validation/global-final/source-unchanged.json",
+      "sha256": "dcda9ddd2d26e213014d31634f003c801754e280d0358762904eeda030a7c42f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/source-unchanged.json"
+    },
+    {
+      "bytes": 255,
+      "relative_path": "validation/global-final/status-args.json",
+      "sha256": "89cbba87f135be64e1d2e610525e3fe59bb89803e945bf9a01c0134be6ffd686",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/global-final/status-args.json"
+    },
+    {
+      "bytes": 494,
+      "relative_path": "validation/replay-rauh/close-args.json",
+      "sha256": "032f28d262000b3978e502c1ccb58a7445eb9de5ec65f93569be680195015a54",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "validation/replay-rauh/close-result.json",
+      "sha256": "c90614d9fc2d076141f847a23f1a6b42a66a7c5296f943318a9409f5fd0da9f3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/close-result.json"
+    },
+    {
+      "bytes": 1424,
+      "relative_path": "validation/replay-rauh/launch-args.json",
+      "sha256": "5a9267223d5c63051214d49399ff18aa6e500ef5ac7f2989aaf0297b861780e7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "validation/replay-rauh/launch-result.json",
+      "sha256": "5af8c95a89953301cbf97fe2140ac33775881bde1523e2ea218170a344dc258f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/launch-result.json"
+    },
+    {
+      "bytes": 371,
+      "relative_path": "validation/replay-rauh/process.log",
+      "sha256": "ade8bebf091160c549d6d3d8b8780484f3228af07a64096f89360bbada366473",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/process.log"
+    },
+    {
+      "bytes": 14092,
+      "relative_path": "validation/replay-rauh/source-before.json",
+      "sha256": "929af2f37216b092696cee7e727374d1ed379998c7d4e46752a340ad2e7c2a06",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "validation/replay-rauh/source-unchanged.json",
+      "sha256": "ca14d021cc9908b4a8f893968fb3c80aec6d51d020da35852ae3b328de56269d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/source-unchanged.json"
+    },
+    {
+      "bytes": 251,
+      "relative_path": "validation/replay-rauh/status-args.json",
+      "sha256": "4cb978c7e52e59a9c3c831ccd7cc4de730eb3184b260b3505384e6b84887bd75",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-rauh/status-args.json"
+    },
+    {
+      "bytes": 530,
+      "relative_path": "validation/replay-merisier/close-args.json",
+      "sha256": "cadb14b946ca7c9b68f2803f24a035d740ce995e225203cfcc0979fdfd7bdaf2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "relative_path": "validation/replay-merisier/close-result.json",
+      "sha256": "68fafec2276cbeaf120d475e6bd2667a5c77a94ba5033597c55f55ba8dd3cda2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/close-result.json"
+    },
+    {
+      "bytes": 1496,
+      "relative_path": "validation/replay-merisier/launch-args.json",
+      "sha256": "cd4c27b58d210afd05df859448f470e4476b7a673070dcf2b4d45343c9ec98bf",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/launch-args.json"
+    },
+    {
+      "bytes": 336,
+      "relative_path": "validation/replay-merisier/launch-result.json",
+      "sha256": "ba71d782ac07e3cf466a02a509cf05c38f3b09c80e7ee9d9fc3c0e02f7e7cce2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/launch-result.json"
+    },
+    {
+      "bytes": 361,
+      "relative_path": "validation/replay-merisier/process.log",
+      "sha256": "94e31659ab3f31137f1316dce069985bf3622c79e4d97540495a5b8e0ba6e7e2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/process.log"
+    },
+    {
+      "bytes": 14100,
+      "relative_path": "validation/replay-merisier/source-before.json",
+      "sha256": "de74254d022ae5dd5e2567b0464c085a2d8dc67fe7988d271994a0248bc62234",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/source-before.json"
+    },
+    {
+      "bytes": 164,
+      "relative_path": "validation/replay-merisier/source-unchanged.json",
+      "sha256": "92e2f6a59943d0fb4d7e8ef097eaee3d9b4c355fa8f0b02d3d01536a9e9f5d47",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/source-unchanged.json"
+    },
+    {
+      "bytes": 267,
+      "relative_path": "validation/replay-merisier/status-args.json",
+      "sha256": "455c732931e06ee46d40dc7838750da92c8417fe011d8fc6325859a0a6cc21bd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/replay-merisier/status-args.json"
+    },
+    {
+      "bytes": 204503,
+      "relative_path": "provenance/initial.json",
+      "sha256": "f58853d789f2625e398127b06348f486ca4b1a694fc9d2e4f1a15c5d6130b73b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/initial.json"
+    },
+    {
+      "bytes": 491,
+      "relative_path": "provenance/environment.json",
+      "sha256": "8ead3fea568c888e686f9441e3cd428e6bccb64af813d4f88df9b143b14572be",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/environment.json"
+    },
+    {
+      "bytes": 509,
+      "relative_path": "provenance/provenance.json",
+      "sha256": "bf71e96c53cbe56a697b2dcf8682d63c0207137d3b8a9842e7e3f0b1567b6a91",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/provenance.json"
+    },
+    {
+      "bytes": 491,
+      "relative_path": "provenance/resume-environment.json",
+      "sha256": "8ead3fea568c888e686f9441e3cd428e6bccb64af813d4f88df9b143b14572be",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/resume-environment.json"
+    },
+    {
+      "bytes": 599,
+      "relative_path": "provenance/resume-provenance.json",
+      "sha256": "b36982c5be415853b796526935d3beb35cac4ee3752ad8d589b0203ede81b93e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/resume-provenance.json"
+    },
+    {
+      "bytes": 325,
+      "relative_path": "provenance/resume-driver-change.json",
+      "sha256": "9bf5972947a15aa582029a9c9cfca92374bfadd1f35bdc700539d8ae96aad334",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/resume-driver-change.json"
+    },
+    {
+      "bytes": 2813,
+      "relative_path": "runs/repeat-before-merisier/interrupted-driver.jl",
+      "sha256": "97d71ab8daf1019e08ed96e8445b7564835a38bce3a2a74da3aef0ab1d8437f5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-interrupted-driver.jl"
+    },
+    {
+      "bytes": 223839,
+      "relative_path": "audits/measurements-independent.json",
+      "sha256": "01b0e86705c6f2d438c11ebecfad62f442ef4efcb7f4608801b773713a54f257",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/measurements-independent.json"
+    },
+    {
+      "bytes": 83437,
+      "relative_path": "audits/repeat2-independent.json",
+      "sha256": "2e14aef2a9c9c6ba7306e02159114efb3624211323ca4829409ffa36df1e0db9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-independent.json"
+    },
+    {
+      "bytes": 581659,
+      "relative_path": "audits/final-validation-independent.json",
+      "sha256": "5c9b846ffff345a265d27558e6d7b2512adff80c5cfdce08984578e13b6a3dd4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/final-validation-independent.json"
+    },
+    {
+      "bytes": 16419,
+      "relative_path": "audits/final-validation-independent-native-rauh.json",
+      "sha256": "8ee475eee466982c5aee2e1aed6246e6850dba4898aec788d3a9465a5160271b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/final-validation-independent-native-rauh.json"
+    },
+    {
+      "bytes": 22120,
+      "relative_path": "audits/final-validation-independent-native-merisier.json",
+      "sha256": "b8f8e84aa10e6278a128e5009a1409c51f0f04280cf08be47f5f0eea67cbbe57",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/final-validation-independent-native-merisier.json"
+    },
+    {
+      "bytes": 23915,
+      "relative_path": "audits/scripts/audit-measurements.py",
+      "sha256": "bf4662745b19c04323b1089799cf10c10bff6d157a55547426455939f422dfad",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/audit-measurements.py"
+    },
+    {
+      "bytes": 19566,
+      "relative_path": "audits/scripts/audit-repeat.py",
+      "sha256": "99f344d19d14b65680746980c253db4178172fa69581f810db43915c0d035a13",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/audit-repeat.py"
+    },
+    {
+      "bytes": 28645,
+      "relative_path": "audits/scripts/audit-final.py",
+      "sha256": "2a838c95bb303fe7d9e079921f99da2b52323f6f124515f8cacb59700f98d1a7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/audit-final.py"
+    },
+    {
+      "bytes": 3183,
+      "relative_path": "audits/scripts/prepare-run.py",
+      "sha256": "18e52850684c65e70a12f04ff6880ee79cf5132971ef4453721c5cf61feca962",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/prepare-run.py"
+    },
+    {
+      "bytes": 780,
+      "relative_path": "audits/scripts/verify-run-inputs.py",
+      "sha256": "e70b696b0e90927a4ff1fcc040f6a09b8cfea79f0c3d52668c2c3188ac0062a4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/verify-run-inputs.py"
+    },
+    {
+      "bytes": 2830,
+      "relative_path": "audits/scripts/collect-evidence.py",
+      "sha256": "8b242e35b1f1ee017bdc0dffc00a2de5aa622a0ff5e48b85160d73d8253a4cff",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/collect-evidence.py"
+    },
+    {
+      "bytes": 17108,
+      "relative_path": "audits/scripts/audit-native-replay-reports.py",
+      "sha256": "2fd3a85196430832792828e7b14cda07f6e694987c74c8e91c538f903a7213b1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-compilation-2026-10-21/audit-native-replay-reports.py"
+    }
+  ],
+  "bytes": 6311787,
+  "collector_sha256": "8b242e35b1f1ee017bdc0dffc00a2de5aa622a0ff5e48b85160d73d8253a4cff",
+  "schema_version": 1,
+  "selection": "Completed main timings, functional gates, supplemental pair, prior interrupted driver attempt and independent audit receipts; partial/failed profiling classified in README. No experimental architecture snapshots copied."
+}

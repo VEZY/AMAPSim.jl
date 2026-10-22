@@ -690,6 +690,34 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   normale `-O0 --inline=no` avec sources figées. Les fixtures, FPA et précédentes
   preuves sont préservés. Voir le
   [rapport copies de bourgeons](dev/evidence/perf2-bud-copy-2026-10-21/README.md).
+  **Parcours locaux de croissance (2026-10-21/22) :** les profils CPU chauds
+  montrent des parcours répétés d'axes pendant la mise à jour des dimensions,
+  la phyllotaxie et la recherche des voisins physiques. Ces recherches coupent
+  désormais les sous-arbres des autres axes ; la recherche d'un voisin s'arrête
+  au premier résultat, en conservant l'ordre de parcours et les références aux
+  nœuds. Aucun index persistant ni nouvelle règle RNG n'est introduit. Sur une
+  paire de processus neufs par profil/révision, cinq répétitions chaudes avec
+  états neufs en `-O2` donnent **70,856 → 68,332 ms pour Rauh2 (-3,6 %)**,
+  **460,085 → 302,445 ms pour Rauh3 (-34,3 %)** et **72,383 → 53,510 ms pour
+  Merisier3 (-26,1 %)**. Merisier2 passe initialement de **13,972 à 16,156 ms
+  (+15,6 %)** ; une paire supplémentaire de onze répétitions donne
+  **15,305 → 15,389 ms (+0,55 %)**, donc une croissance pratiquement stable,
+  sans gain confirmé pour ce cas ni cause établie de l'écart entre les paires.
+  Les deux distributions sont conservées séparément. Les octets alloués par
+  la croissance diminuent de 1,17 à 3,47 %, les allocations de 4,71 à 11,96 %.
+  États sélectionnés, RNG complets, sorties et projections complètes des
+  bourgeons concordent ; les audits indépendants passent 652 et 246 contrôles.
+  Les **2 811 assertions ciblées**, dont 40 nouvelles, et les rejeux C++/Julia
+  bornés Rauh/Merisier au stade 2 passent via Kaimon jusqu'aux MTG partagés
+  finaux, sans premier écart. La suite globale passe
+  **20 408/20 408 assertions**, sans échec ni erreur, en **736,82 s** sous le
+  plafond de 900 s, avec sources figées en compilation normale `-O0 --inline=no`.
+  Le processus Rauh avant optimisation a atteint
+  son plafond de 360 s pendant le profilage final, après les mesures et
+  diagnostics complets ; son arbre CPU partiel et le profil d'allocations absent
+  ne sont pas présentés comme validés. Les mesures individuelles, le périmètre
+  RNG, les preuves et limites sont dans le
+  [rapport des parcours locaux](dev/evidence/perf2-growth-hotspot-2026-10-21/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

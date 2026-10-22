@@ -1,0 +1,30 @@
+bud_count = 72
+bud_projection_sha256 = "e6c222a6ab999d20f3056902f4f9e572376736aee009f64da0fcd9d19868acc6"
+output_sha256 = "7ae1f3d3baf48875e3cd22bc434244ef399fc1320e7f3ff1f7c9c0397b1d87ba"
+
+[state]
+state_sha256 = "4289e4951dae402bfad788899364ea15e1b471175a552e38f530a241f2eca19c"
+
+    [state.counts]
+    AnnualShoot_count = 72
+    Axis_count = 72
+    Bud_count = 72
+    GrowthCycle_count = 66
+    GrowthUnit_count = 66
+    Internode_count = 162
+    Phytomer_count = 161
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 72
+    development_site_count = 180
+    event_count = 199
+    node_count = 745
+    pending_event_count = 72
+
+    [state.rng_state]
+    byte_count = 91
+    encoding = "Julia Serialization of copy(rng), hex; same Julia version comparison only"
+    julia_version = "1.13.1"
+    serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409c2d71192d080a27c09bb46c5755815b3fe09010de52a07249674093274d5a93cbbc1e309dbd5633b8ba54936"
+    sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    type = "Random.Xoshiro"

@@ -1,0 +1,5 @@
+MEASURE_BEGIN profile=merisier stage=2
+MEASURE_COMPLETE profile=merisier stage=2
+MEASURE_BEGIN profile=merisier stage=3
+MEASURE_COMPLETE profile=merisier stage=3
+DRIVER_COMPLETE

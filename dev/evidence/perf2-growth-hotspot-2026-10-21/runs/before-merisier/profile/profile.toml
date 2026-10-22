@@ -1,0 +1,936 @@
+allocation_profile_compile_seconds = 0.0
+allocation_profile_seconds = 0.378537083
+allocation_sample_count = 503
+allocation_sample_rate = 0.001
+allocation_sampled_bytes = 47369
+allocation_state_equal = true
+cpu_delay_seconds = 0.001
+kind = "sampled_production_simulation_profile"
+limitation = "CPU inclusive stack counts overlap; sampled allocation sizes are observed samples, not exact totals. Profiler timings are excluded from baseline. A dynamic call barrier avoids recompiling a large inlined runner in the profiler."
+profile = "merisier"
+schema_version = 1
+seed = 1
+stage = 3
+state_sha256 = "4289e4951dae402bfad788899364ea15e1b471175a552e38f530a241f2eca19c"
+
+[[allocation_frames]]
+label = "#_physical_branching_site#334 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3366"
+sampled_allocations = 2
+sampled_bytes = 10584
+[[allocation_frames]]
+label = "_record_immediate_markov_site! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1016"
+sampled_allocations = 1
+sampled_bytes = 10576
+[[allocation_frames]]
+label = "_branch_phyllotaxy @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2626"
+sampled_allocations = 13
+sampled_bytes = 5768
+[[allocation_frames]]
+label = "ColumnarAttrs @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:241"
+sampled_allocations = 5
+sampled_bytes = 2640
+[[allocation_frames]]
+label = "_application_target_template_key @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:1928"
+sampled_allocations = 19
+sampled_bytes = 1520
+[[allocation_frames]]
+label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:476"
+sampled_allocations = 81
+sampled_bytes = 1456
+[[allocation_frames]]
+label = "getproperty @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl:105"
+sampled_allocations = 5
+sampled_bytes = 1360
+[[allocation_frames]]
+label = "node_mtg @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:425"
+sampled_allocations = 35
+sampled_bytes = 1120
+[[allocation_frames]]
+label = "#_register_object_without_lifecycle!#86 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1311"
+sampled_allocations = 2
+sampled_bytes = 904
+[[allocation_frames]]
+label = "_validate_organ_attributes @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1371"
+sampled_allocations = 9
+sampled_bytes = 816
+[[allocation_frames]]
+label = "_to_columnar_attrs @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:128"
+sampled_allocations = 9
+sampled_bytes = 800
+[[allocation_frames]]
+label = "_refresh_environment_bindings_for_objects @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/environment_bindings.jl:643"
+sampled_allocations = 4
+sampled_bytes = 464
+[[allocation_frames]]
+label = "#_register_object_without_lifecycle!#86 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1310"
+sampled_allocations = 4
+sampled_bytes = 464
+[[allocation_frames]]
+label = "ApicalBudState @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:66"
+sampled_allocations = 1
+sampled_bytes = 448
+[[allocation_frames]]
+label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:490"
+sampled_allocations = 40
+sampled_bytes = 440
+[[allocation_frames]]
+label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:482"
+sampled_allocations = 17
+sampled_bytes = 408
+[[allocation_frames]]
+label = "iterate @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:824"
+sampled_allocations = 15
+sampled_bytes = 392
+[[allocation_frames]]
+label = "traverse_no_filter @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:94"
+sampled_allocations = 3
+sampled_bytes = 368
+[[allocation_frames]]
+label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1390"
+sampled_allocations = 3
+sampled_bytes = 368
+[[allocation_frames]]
+label = "traverse_ @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:222"
+sampled_allocations = 2
+sampled_bytes = 328
+[[allocation_frames]]
+label = "#_axis_initial_physiological_age#22 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:93"
+sampled_allocations = 8
+sampled_bytes = 268
+[[allocation_frames]]
+label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1384"
+sampled_allocations = 3
+sampled_bytes = 240
+[[allocation_frames]]
+label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1391"
+sampled_allocations = 3
+sampled_bytes = 232
+[[allocation_frames]]
+label = "#_update_axis_dimensions!#272 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2497"
+sampled_allocations = 16
+sampled_bytes = 224
+[[allocation_frames]]
+label = "Status @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/component_models/Status.jl:71"
+sampled_allocations = 12
+sampled_bytes = 192
+[[allocation_frames]]
+label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2126"
+sampled_allocations = 7
+sampled_bytes = 192
+[[allocation_frames]]
+label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:466"
+sampled_allocations = 6
+sampled_bytes = 184
+[[allocation_frames]]
+label = "reparent_object! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1587"
+sampled_allocations = 2
+sampled_bytes = 176
+[[allocation_frames]]
+label = "internode_dimensions @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:100"
+sampled_allocations = 11
+sampled_bytes = 176
+[[allocation_frames]]
+label = "_application_target_template_key @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:1932"
+sampled_allocations = 2
+sampled_bytes = 160
+[[allocation_frames]]
+label = "_instance_roots_in_subtree @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1507"
+sampled_allocations = 4
+sampled_bytes = 160
+[[allocation_frames]]
+label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1392"
+sampled_allocations = 2
+sampled_bytes = 152
+[[allocation_frames]]
+label = "_build_apical_bud_state @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:617"
+sampled_allocations = 5
+sampled_bytes = 150
+[[allocation_frames]]
+label = "#_remove_axis_subtree!#289 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2861"
+sampled_allocations = 1
+sampled_bytes = 144
+[[allocation_frames]]
+label = "_status_data! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1356"
+sampled_allocations = 1
+sampled_bytes = 144
+[[allocation_frames]]
+label = "_append_default_row! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:375"
+sampled_allocations = 2
+sampled_bytes = 130
+[[allocation_frames]]
+label = "_plan_initial_pruning @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2951"
+sampled_allocations = 1
+sampled_bytes = 128
+[[allocation_frames]]
+label = "_record_added_objects! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1230"
+sampled_allocations = 8
+sampled_bytes = 128
+[[allocation_frames]]
+label = "#add_organ!#89 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1476"
+sampled_allocations = 3
+sampled_bytes = 120
+[[allocation_frames]]
+label = "_status_data! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1344"
+sampled_allocations = 9
+sampled_bytes = 120
+[[allocation_frames]]
+label = "_lifecycle_object_snapshot @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1215"
+sampled_allocations = 1
+sampled_bytes = 120
+[[allocation_frames]]
+label = "#advance_vigor#91 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl:1057"
+sampled_allocations = 2
+sampled_bytes = 105
+[[allocation_frames]]
+label = "internode_dimensions @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:127"
+sampled_allocations = 6
+sampled_bytes = 96
+[[allocation_frames]]
+label = "#_update_axis_dimensions!#272 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2448"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_frames]]
+label = "_update_lateral_insertion_angles! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2788"
+sampled_allocations = 5
+sampled_bytes = 80
+[[allocation_frames]]
+label = "_BranchingSiteLedgerPatch @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1045"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_frames]]
+label = "_apply_growth_attrs! @ /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/growth/growth_api.jl:46"
+sampled_allocations = 5
+sampled_bytes = 80
+[[allocation_frames]]
+label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5216"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_frames]]
+label = "_branch_phyllotaxy @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2655"
+sampled_allocations = 4
+sampled_bytes = 64
+[[allocation_frames]]
+label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5301"
+sampled_allocations = 3
+sampled_bytes = 64
+[[allocation_frames]]
+label = "#traverse#77 @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:171"
+sampled_allocations = 2
+sampled_bytes = 64
+[[allocation_frames]]
+label = "internode_dimensions @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:131"
+sampled_allocations = 2
+sampled_bytes = 64
+[[allocation_frames]]
+label = "_plan_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1741"
+sampled_allocations = 3
+sampled_bytes = 64
+[[allocation_frames]]
+label = "_copy_apical_bud_state @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:119"
+sampled_allocations = 2
+sampled_bytes = 50
+[[allocation_frames]]
+label = "traverse_no_filter @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:99"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_frames]]
+label = "#_plan_immediate_branches!#265 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1455"
+sampled_allocations = 2
+sampled_bytes = 48
+[[allocation_frames]]
+label = "valueat @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl:0"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_frames]]
+label = "_update_lateral_insertion_angles! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2784"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_frames]]
+label = "valueat @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl:163"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_frames]]
+label = "LifecycleObjectSnapshot @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:303"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_frames]]
+label = "traverse_no_filter @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:98"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_frames]]
+label = "_process_pruning_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4961"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_frames]]
+label = "#_read_explicit_or_legacy_age#21 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:64"
+sampled_allocations = 1
+sampled_bytes = 46
+[[allocation_frames]]
+label = "_cycle_parameter @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl:204"
+sampled_allocations = 1
+sampled_bytes = 41
+[[allocation_frames]]
+label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2213"
+sampled_allocations = 1
+sampled_bytes = 40
+[[allocation_frames]]
+label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:473"
+sampled_allocations = 4
+sampled_bytes = 40
+[[allocation_frames]]
+label = "_copy_apical_bud_state @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:116"
+sampled_allocations = 1
+sampled_bytes = 34
+[[allocation_frames]]
+label = "_lifecycle_object_snapshot @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1210"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4758"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "NodeAttrRef @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:228"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_register_mtg_object_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:268"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_frames]]
+label = "#_plan_immediate_branches!#265 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1311"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_frames]]
+label = "prune! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/prune.jl:26"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3133"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_descendant_ids @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/selectors.jl:515"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_geometry_reference_age @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2425"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_instance_for_object @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1263"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_frames]]
+label = "Object @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:49"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_set_status_source_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1036"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_refresh_environment_bindings_for_objects @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/environment_bindings.jl:627"
+sampled_allocations = 4
+sampled_bytes = 32
+[[allocation_frames]]
+label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4763"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3727"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_frames]]
+label = "sample_categorical @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/stochastic/sampling.jl:551"
+sampled_allocations = 1
+sampled_bytes = 24
+[[allocation_frames]]
+label = "_materialize_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4696"
+sampled_allocations = 1
+sampled_bytes = 24
+[[allocation_frames]]
+label = "#262 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1051"
+sampled_allocations = 1
+sampled_bytes = 18
+[[allocation_frames]]
+label = "_normalized_organ_symbol @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl:146"
+sampled_allocations = 1
+sampled_bytes = 18
+[[allocation_frames]]
+label = "#_register_object_without_lifecycle!#86 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1312"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_materialize_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4659"
+sampled_allocations = 2
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#sample_delayed_branch_initialization#117 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl:1165"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_push_index! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:940"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_refresh_environment_bindings_for_objects @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/environment_bindings.jl:637"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "valueat @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl:161"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_axis_initial_reference_age @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3540"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_register_mtg_object_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:269"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3612"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3791"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "valueat @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl:160"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#sample_immediate_branch_initialization#124 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl:1540"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_extend_compiled_scene#258 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:3575"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_update_lateral_insertion_angles! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2744"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#initialize_cycle#70 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl:327"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3706"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_axis_growth_units @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2905"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3653"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_apply_growth_attrs! @ /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/growth/growth_api.jl:45"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_register_object_without_lifecycle!#86 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1304"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_application_target_template_label @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:1916"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_plan_immediate_branches!#265 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1391"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "node_id @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:411"
+sampled_allocations = 2
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_mark_environment_bindings_dirty! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:844"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_new_application_targets @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:1999"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_add_column_internal! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:341"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "_get_value @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:403"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3715"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_frames]]
+label = "#initialize_cycle#70 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl:353"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_frames]]
+label = "reparent_object! @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/registry_topology.jl:1607"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_frames]]
+label = "#sample_immediate_branch_initialization#124 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl:1513"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_frames]]
+label = "#_extend_compiled_scene#258 @ /Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/composite_model/compilation.jl:3241"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_frames]]
+label = "#_plan_delayed_branches!#336 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3750"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_frames]]
+label = "_prepare_cycle! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:905"
+sampled_allocations = 1
+sampled_bytes = 5
+
+[[allocation_types]]
+label = "AMAPSim.LateralProductionZone{AMAPSim.ParameterGroup{@NamedTuple{delayed_type_1_minimum_jump::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_count::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_probabili"
+sampled_allocations = 2
+sampled_bytes = 10584
+[[allocation_types]]
+label = "Tuple{AMAPSim.LateralProductionZone{AMAPSim.ParameterGroup{@NamedTuple{delayed_type_1_minimum_jump::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_count::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_pro"
+sampled_allocations = 1
+sampled_bytes = 10576
+[[allocation_types]]
+label = "Profile.Allocs.BufferType"
+sampled_allocations = 1
+sampled_bytes = 4144
+[[allocation_types]]
+label = "Memory{Any}"
+sampled_allocations = 10
+sampled_bytes = 3696
+[[allocation_types]]
+label = "Memory{Symbol}"
+sampled_allocations = 6
+sampled_bytes = 1648
+[[allocation_types]]
+label = "PlantSimEngine.var\"#_application_target_template_key##0#_application_target_template_key##1\"{PlantSimEngine.SelectorCandidateIndex{Tuple{}, Dict{Symbol, Tuple{Int64}}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Set{Plan"
+sampled_allocations = 19
+sampled_bytes = 1520
+[[allocation_types]]
+label = "Memory{PlantSimEngine.ObjectId}"
+sampled_allocations = 5
+sampled_bytes = 1336
+[[allocation_types]]
+label = "MultiScaleTreeGraph.NodeMTG"
+sampled_allocations = 35
+sampled_bytes = 1120
+[[allocation_types]]
+label = "@NamedTuple{nature::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_count::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_probability::AMAPSim.ParameterCurve{Float64, Interpolations.Extrapolation{Float64, 1, Interpolations.GriddedInt"
+sampled_allocations = 1
+sampled_bytes = 976
+[[allocation_types]]
+label = "Float64"
+sampled_allocations = 71
+sampled_bytes = 968
+[[allocation_types]]
+label = "@NamedTuple{ZonePhytomerIndex::Int64, GrowthUnitPhytomerIndex::Int64, CyclePhytomerIndex::Int64, AxisPhytomerIndex::Int64, LegacyZoneTestIndex::Int64, LegacyGrowthUnitTestIndex::Int64, LegacyCycleTestIndex::Int64, LegacyAxisTestIndex::Int64"
+sampled_allocations = 6
+sampled_bytes = 672
+[[allocation_types]]
+label = "Tuple{Tuple{Symbol, PlantSimEngine.ObjectId{Int64}}, Tuple{Symbol, Symbol}, Tuple{Symbol, Nothing}, Tuple{Symbol, Nothing}}"
+sampled_allocations = 14
+sampled_bytes = 672
+[[allocation_types]]
+label = "Tuple{Symbol, Symbol}"
+sampled_allocations = 32
+sampled_bytes = 512
+[[allocation_types]]
+label = "AMAPSim.ApicalBudState{Float64}"
+sampled_allocations = 1
+sampled_bytes = 448
+[[allocation_types]]
+label = "Memory{Union{}}"
+sampled_allocations = 3
+sampled_bytes = 432
+[[allocation_types]]
+label = "PlantSimEngine.ObjectId{Int64}"
+sampled_allocations = 36
+sampled_bytes = 432
+[[allocation_types]]
+label = "AMAPSim.ParameterCurve{Float64, Nothing}"
+sampled_allocations = 4
+sampled_bytes = 384
+[[allocation_types]]
+label = "Memory{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 3
+sampled_bytes = 376
+[[allocation_types]]
+label = "Tuple{Symbol, Nothing}"
+sampled_allocations = 46
+sampled_bytes = 368
+[[allocation_types]]
+label = "AMAPSim.var\"#_branch_phyllotaxy##0#_branch_phyllotaxy##1\"{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, Int64}"
+sampled_allocations = 11
+sampled_bytes = 352
+[[allocation_types]]
+label = "Dict{Symbol, Any}"
+sampled_allocations = 3
+sampled_bytes = 240
+[[allocation_types]]
+label = "String"
+sampled_allocations = 7
+sampled_bytes = 230
+[[allocation_types]]
+label = "Pair{Symbol, Float64}"
+sampled_allocations = 9
+sampled_bytes = 224
+[[allocation_types]]
+label = "Tuple{Symbol, PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 14
+sampled_bytes = 224
+[[allocation_types]]
+label = "Tuple{PlantSimEngine.ObjectId{Int64}, Symbol, Symbol}"
+sampled_allocations = 9
+sampled_bytes = 216
+[[allocation_types]]
+label = "Tuple{PlantSimEngine.ObjectId{Int64}, Symbol, PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 8
+sampled_bytes = 192
+[[allocation_types]]
+label = "IOBuffer"
+sampled_allocations = 3
+sampled_bytes = 192
+[[allocation_types]]
+label = "Pair{Symbol, Int64}"
+sampled_allocations = 7
+sampled_bytes = 192
+[[allocation_types]]
+label = "Memory{UInt8}"
+sampled_allocations = 6
+sampled_bytes = 176
+[[allocation_types]]
+label = "Memory{UInt64}"
+sampled_allocations = 2
+sampled_bytes = 168
+[[allocation_types]]
+label = "@NamedTuple{Order::Int64, ReiterationOrder::Int64, DevelopmentSiteCount::Int64, PhytomerCount::Int64, InitialPhyllotaxyAngle::Float64, Phyllotaxy::Float64, Nature::Int64, State::String, BirthTime::Float64, BranchingType::String, LateralProd"
+sampled_allocations = 1
+sampled_bytes = 160
+[[allocation_types]]
+label = "PlantSimEngine.SelectorCandidateIndex{Tuple{}, Dict{Symbol, Tuple{Int64}}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Set{PlantSimEngine.ObjectId}, Dict{Symbol, Set{Union{Symbol, PlantSimEngine.ObjectId}}}, Dict{Any, An"
+sampled_allocations = 2
+sampled_bytes = 160
+[[allocation_types]]
+label = "Pair{PlantSimEngine.ObjectId{Int64}, NTuple{15, PlantSimEngine.ObjectId{Int64}}}"
+sampled_allocations = 1
+sampled_bytes = 144
+[[allocation_types]]
+label = "Tuple{Tuple{Dict{PlantSimEngine.ObjectId, Vector{Int64}}, PlantSimEngine.ObjectId{Int64}}, Tuple{Dict{Symbol, Vector{Int64}}, Symbol}, Tuple{Dict{Symbol, Vector{Int64}}, Nothing}, Tuple{Dict{Symbol, Vector{Int64}}, Nothing}}"
+sampled_allocations = 3
+sampled_bytes = 144
+[[allocation_types]]
+label = "@NamedTuple{CycleIndex::Int64, DevelopmentSiteCount::Int64, PhytomerCount::Int64, BirthTime::Float64, SympodialTransition::Bool, SympodialPlanar::Bool}"
+sampled_allocations = 3
+sampled_bytes = 144
+[[allocation_types]]
+label = "AMAPSim.ParameterCurve{Float64, Interpolations.Extrapolation{Float64, 1, Interpolations.GriddedInterpolation{Float64, 1, Vector{Float64}, Interpolations.Gridded{Interpolations.Constant{Interpolations.Previous, Interpolations.Throw{Interpola"
+sampled_allocations = 1
+sampled_bytes = 128
+[[allocation_types]]
+label = "PlantSimEngine.Status{(:ZonePhytomerIndex, :CyclePhytomerIndex, :AxisInternodeIndex, :LegacyCycleTestIndex, :GrowthUnitInternodeIndex, :AxisPhytomerIndex, :LegacyZoneTestIndex, :LegacyGrowthUnitTestIndex, :LegacyAxisTestIndex, :BirthTime, :"
+sampled_allocations = 1
+sampled_bytes = 128
+[[allocation_types]]
+label = "@NamedTuple{GrowthUnitIndex::Int64, DevelopmentSiteCount::Int64, PhytomerCount::Int64, PhysiologicalAge::Float64, BirthTime::Float64, SympodialTransition::Bool, SympodialPlanar::Bool}"
+sampled_allocations = 2
+sampled_bytes = 128
+[[allocation_types]]
+label = "@NamedTuple{Length::Float64, Width::Float64, Thickness::Float64, GeometryPosition::Int64, IndexFromTheoreticalEnd::Int64}"
+sampled_allocations = 3
+sampled_bytes = 128
+[[allocation_types]]
+label = "NTuple{15, PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 1
+sampled_bytes = 120
+[[allocation_types]]
+label = "Memory{Union{Nothing, Float64}}"
+sampled_allocations = 3
+sampled_bytes = 102
+[[allocation_types]]
+label = "Vector{PlantSimEngine.ObjectId}"
+sampled_allocations = 3
+sampled_bytes = 96
+[[allocation_types]]
+label = "Int64"
+sampled_allocations = 12
+sampled_bytes = 96
+[[allocation_types]]
+label = "Tuple{Pair{Symbol, Float64}, Int64}"
+sampled_allocations = 4
+sampled_bytes = 96
+[[allocation_types]]
+label = "Vector{Int64}"
+sampled_allocations = 3
+sampled_bytes = 96
+[[allocation_types]]
+label = "Base.RefValue{Int64}"
+sampled_allocations = 6
+sampled_bytes = 96
+[[allocation_types]]
+label = "@NamedTuple{scale::Symbol, kind::Nothing, species::Nothing, name::Nothing, parent::PlantSimEngine.ObjectId{Int64}, geometry::Nothing, status::PlantSimEngine.Status{(:GrowthUnitIndex, :PhysiologicalAge, :BirthTime, :node, :PhytomerCount, :Sy"
+sampled_allocations = 1
+sampled_bytes = 88
+[[allocation_types]]
+label = "Memory{Union{Nothing, Bool}}"
+sampled_allocations = 1
+sampled_bytes = 82
+[[allocation_types]]
+label = "Dict{PlantSimEngine.ObjectId, Nothing}"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_types]]
+label = "Dict{UInt64, Vector{AMAPSim.LegacyBranchingSiteState}}"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_types]]
+label = "@NamedTuple{floating_cleanup::@NamedTuple{axis_ids::Vector{Int64}, bud_ids::Vector{UInt64}, phytomer_ids::Vector{UInt64}, cancelled_event_count::Int64}, immediate_branches::Vector{NamedTuple}, cycle_delayed_branches::Vector{NamedTuple}, tra"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_types]]
+label = "Dict{Tuple{Int64, Symbol, Bool}, Int64}"
+sampled_allocations = 1
+sampled_bytes = 80
+[[allocation_types]]
+label = "Tuple{Pair{Symbol, Int64}, Int64}"
+sampled_allocations = 3
+sampled_bytes = 72
+[[allocation_types]]
+label = "NTuple{8, Symbol}"
+sampled_allocations = 1
+sampled_bytes = 64
+[[allocation_types]]
+label = "Vector{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 2
+sampled_bytes = 64
+[[allocation_types]]
+label = "AMAPSim.InternodeDimensions{Float64}"
+sampled_allocations = 2
+sampled_bytes = 64
+[[allocation_types]]
+label = "Vector{NamedTuple}"
+sampled_allocations = 2
+sampled_bytes = 64
+[[allocation_types]]
+label = "Memory{AMAPSim.LegacyBranchingSiteState}"
+sampled_allocations = 3
+sampled_bytes = 54
+[[allocation_types]]
+label = "Memory{Float64}"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_types]]
+label = "Base.RefValue{Float64}"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_types]]
+label = "Tuple{Float64, Int64}"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_types]]
+label = "Random.Xoshiro"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_types]]
+label = "Tuple{Int64, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_types]]
+label = "Memory{Union{Nothing, String}}"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_types]]
+label = "Memory{PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 2
+sampled_bytes = 48
+[[allocation_types]]
+label = "@NamedTuple{YInsertionAngle::Float64, InsertionPositionFromTip::Int64}"
+sampled_allocations = 3
+sampled_bytes = 48
+[[allocation_types]]
+label = "@NamedTuple{ZoneIndex::Int64, ZoneKind::String, DevelopmentSiteCount::Int64, PhytomerCount::Int64}"
+sampled_allocations = 1
+sampled_bytes = 48
+[[allocation_types]]
+label = "NTuple{5, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 1
+sampled_bytes = 40
+[[allocation_types]]
+label = "Tuple{Float64, Float64, Float64, Int64, Int64}"
+sampled_allocations = 1
+sampled_bytes = 40
+[[allocation_types]]
+label = "Vector{Any}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Tuple{Dict{Symbol, Vector{Int64}}, Symbol}"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_types]]
+label = "@NamedTuple{AnnualShootIndex::Int64, BirthTime::Float64}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Tuple{Dict{Symbol, Vector{Int64}}, Nothing}"
+sampled_allocations = 4
+sampled_bytes = 32
+[[allocation_types]]
+label = "Vector{MultiScaleTreeGraph.Node}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Vector{AMAPSim.ImmediateSemiMarkovState}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Pair{Symbol, Bool}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Vector{Union{Nothing, AMAPSim.DelayedBranchState}}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "MultiScaleTreeGraph.NodeAttrRef"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "AMAPSim._BranchingSiteLedgerPatch"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Vector{PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "@NamedTuple{current_reference_age::Float64, growth_unit_ended::Bool}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Set{Int64}"
+sampled_allocations = 2
+sampled_bytes = 32
+[[allocation_types]]
+label = "Vector{Union{Nothing, Int64}}"
+sampled_allocations = 1
+sampled_bytes = 32
+[[allocation_types]]
+label = "Core.SimpleVector"
+sampled_allocations = 1
+sampled_bytes = 24
+[[allocation_types]]
+label = "Tuple{String, Float64, String}"
+sampled_allocations = 1
+sampled_bytes = 24
+[[allocation_types]]
+label = "AMAPSim.SympodialTransition"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Tuple{Dict{PlantSimEngine.ObjectId, Vector{Int64}}, PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "AMAPSim.DelayedBranchState"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "AMAPSim.var\"#_axis_growth_units##0#_axis_growth_units##1\"{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Set{PlantSimEngine.ObjectId}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Base.Generator{Tuple{PlantSimEngine.Object}, PlantSimEngine.var\"#_record_added_objects!##0#_record_added_objects!##1\"}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Set{Union{Symbol, PlantSimEngine.ObjectId}}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Set{Union{}}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "@NamedTuple{counting_unit_override::Int64}"
+sampled_allocations = 2
+sampled_bytes = 16
+[[allocation_types]]
+label = "AMAPSim.var\"#340#341\"{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Memory{Nothing}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Base.RefValue{String}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Tuple{PlantSimEngine.ObjectId{Int64}}"
+sampled_allocations = 2
+sampled_bytes = 16
+[[allocation_types]]
+label = "Base.RefValue{Bool}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "Base.RefValue{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+sampled_allocations = 1
+sampled_bytes = 16
+[[allocation_types]]
+label = "@NamedTuple{InitialPhysiologicalAge::Float64}"
+sampled_allocations = 1
+sampled_bytes = 8
+[[allocation_types]]
+label = "Tuple{Bool, AMAPSim.SympodialTransition, AMAPSim.SympodialTransition}"
+sampled_allocations = 1
+sampled_bytes = 5
+
+[[cpu_repetitions]]
+compile_seconds = 0.0
+iteration = 1
+seconds_with_sampler = 0.098961959
+state_equal = true
+[[cpu_repetitions]]
+compile_seconds = 0.0
+iteration = 2
+seconds_with_sampler = 0.093897208
+state_equal = true
+[[cpu_repetitions]]
+compile_seconds = 0.0
+iteration = 3
+seconds_with_sampler = 0.109322667
+state_equal = true
+
+[state_counts]
+AnnualShoot_count = 72
+Axis_count = 72
+Bud_count = 72
+GrowthCycle_count = 66
+GrowthUnit_count = 66
+Internode_count = 162
+Phytomer_count = 161
+Plant_count = 1
+Scene_count = 1
+Zone_count = 72
+development_site_count = 180
+event_count = 199
+node_count = 745
+pending_event_count = 72

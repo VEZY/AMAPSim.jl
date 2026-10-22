@@ -1,0 +1,2605 @@
+{
+  "all_checks_passed": true,
+  "artifact_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-growth-hotspot-2026-10-21/run-merisier2-repeat.jl": "24fed39e22c71d2ca2de4a9f543e1bb274f56a8db3dc22e5d88327f6a4331097",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/categorical_profile_replay/merisier_stage2/input.fpa": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/source-before.json": "a1a23a8da4199c671fa09f1d694c70482968921af5e1d50aeabd0d84d1362454",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/after-merisier/stage2.toml": "718a432f1d244660144f5b2b672a11119ca151c76153e1368b6114226d54ada8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/source-before.json": "91393eccbdcb24b57fe67c91887e3bce42b538e02111718b621f01233b163981",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/before-merisier/stage2.toml": "273b80c060ebbb7871b05898c5bd941cc3b63a5e31b9f53d880818d04163200d",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/measurements-independent.json": "01b0e86705c6f2d438c11ebecfad62f442ef4efcb7f4608801b773713a54f257",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/close-result.json": "cbd8a6fbc873644e8e733c9813347b244db10beb99a2773f1cb63c1da70b24fd",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/launch-args.json": "f903ed12d3c4c5b977f1dc021628e39a2819970da8aa3db046f53a713f65e40b",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/launch-result.json": "3d84f9e328af1650e5c898086fe7271c97535df6b361128076ba0f7f8ac66bbd",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/process.log": "fc43299d7c667fd1a5e3da509fc8c2412e6a958728fab513826da8c4ae7d6ecd",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier/source-before.json": "fbbc9ae918db9ebc92aa7144de8556081308387238550d81b2d88d4518df59a7",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-interrupted-driver.jl": "97d71ab8daf1019e08ed96e8445b7564835a38bce3a2a74da3aef0ab1d8437f5",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/close-result.json": "a7cd74b3ec6df4cf844e194707d83cbc74a54261a7252909f664b05800118789",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/launch-args.json": "3c41cec230856557588e6e14a60b4079678cc8589ad397d4dfb01b926ed3e01c",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/process.log": "a3ab2e55ea190f9a571778c9707070b63637dd773fd7c7464dfab112f4e76d86",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/repeat.partial.toml": "a3eec04c270f587b4b75b96247e4a5625610341c51bf3d4636bd1d8dd44830d8",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/repeat.toml": "64cd90d2fc3c249571de5aec083d347fc6326d7583ac21e3a6762ecf9989a382",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/source-before.json": "e44a730ee2888a90f0ad1a0652b4e61afb31624cc0c4bfc3202fb1e66f338421",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-after-merisier/source-unchanged.json": "030ea0812d7e85791d5d40d4db576bf68b57ff2a8a0e2f1fadd4a2a82b6dbf95",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/close-result.json": "5a6b955c59f23fecc63e94260716b606961b23b911156036b87a95f632a79888",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/launch-args.json": "696498e1fff4608f08fe044ec842d979f8dca54f21c63cb5e530ef067ee0c011",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/process.log": "d23dd02df502e9cb11dcfb738229507911b151da916f575ea220527041d19869",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/repeat.partial.toml": "5ee1e855ce200960ec716eb61ff5e1503171e0e11563bad627f2e946735501b2",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/repeat.toml": "9b5235f32e15d0aeae541170b5be93a81756e0def6bb36d2eaba9038856edce0",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/source-before.json": "6d5d77ef770be6ffef5b396e51109e5b7bfa612c7de423c6828bd3c1a13c7332",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat2-before-merisier/source-unchanged.json": "80ef81d785c3ee43d5f2fe65427708917a6388d1bcaf6adf612ef34f29e28e0f",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/resume-driver-change.json": "9bf5972947a15aa582029a9c9cfca92374bfadd1f35bdc700539d8ae96aad334"
+  },
+  "check_count": 246,
+  "checks": [
+    {
+      "name": "interrupted_driver_bytes_preserved",
+      "passed": true
+    },
+    {
+      "name": "repaired_driver_differs_from_interrupted",
+      "passed": true
+    },
+    {
+      "name": "original_measurement_audit_passed",
+      "passed": true
+    },
+    {
+      "name": "performance_input_still_pinned",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.driver_finished",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.driver_elapsed_within_hard_budget",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.driver_bytes_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.repaired_driver_matches_recorded_change",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.actual_flags_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.optimized_single_thread_mode",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.complete_case",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.provenance_files_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.harness_and_project_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.original_report_bound_by_main_audit",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.source_matches_original_revision",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.same_package_versions_as_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.same_machine_as_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.original_input_matches",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.harness_and_dependency_inputs_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.last_checkpoint_matches_completed_rows",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.all_twenty_four_progress_markers",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.twenty_four_rows",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.iterations_and_labels",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.0.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.0.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.0.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.1.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.1.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.1.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.1.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.2.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.2.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.2.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.2.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.3.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.3.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.3.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.3.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.4.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.4.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.4.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.4.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.5.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.5.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.5.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.5.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.6.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.6.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.6.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.6.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.7.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.7.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.7.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.7.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.8.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.8.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.8.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.8.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.9.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.9.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.9.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.9.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.10.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.10.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.10.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.10.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.11.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.11.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.11.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.11.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.public_generate_plant.original_five_warm_samples_retained",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.iterations_and_labels",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.0.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.0.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.0.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.1.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.1.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.1.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.1.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.2.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.2.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.2.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.2.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.3.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.3.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.3.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.3.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.4.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.4.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.4.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.4.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.5.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.5.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.5.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.5.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.6.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.6.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.6.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.6.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.7.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.7.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.7.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.7.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.8.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.8.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.8.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.8.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.9.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.9.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.9.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.9.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.10.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.10.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.10.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.10.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.11.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.11.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.11.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.11.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-before-merisier.simulation.original_five_warm_samples_retained",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.closed_clean",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.driver_finished",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.driver_elapsed_within_hard_budget",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.snapshot_stable",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.driver_bytes_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.repaired_driver_matches_recorded_change",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.actual_flags_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.optimized_single_thread_mode",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.complete_case",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.runtime_identity",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.provenance_files_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.harness_and_project_bound",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.original_report_bound_by_main_audit",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.source_matches_original_revision",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.same_package_versions_as_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.same_machine_as_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.original_input_matches",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.harness_and_dependency_inputs_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.last_checkpoint_matches_completed_rows",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.all_twenty_four_progress_markers",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.twenty_four_rows",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.iterations_and_labels",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.0.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.0.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.0.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.1.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.1.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.1.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.1.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.2.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.2.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.2.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.2.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.3.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.3.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.3.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.3.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.4.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.4.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.4.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.4.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.5.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.5.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.5.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.5.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.6.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.6.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.6.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.6.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.7.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.7.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.7.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.7.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.8.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.8.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.8.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.8.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.9.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.9.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.9.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.9.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.10.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.10.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.10.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.10.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.11.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.11.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.11.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.11.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.public_generate_plant.original_five_warm_samples_retained",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.iterations_and_labels",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.0.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.0.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.0.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.1.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.1.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.1.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.1.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.2.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.2.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.2.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.2.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.3.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.3.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.3.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.3.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.4.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.4.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.4.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.4.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.5.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.5.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.5.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.5.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.6.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.6.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.6.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.6.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.7.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.7.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.7.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.7.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.8.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.8.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.8.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.8.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.9.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.9.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.9.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.9.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.10.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.10.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.10.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.10.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.11.exact_rng_serialization_valid",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.11.state_and_outputs_exactly_match_original",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.11.metrics_finite_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.11.warm_compile_and_recompile_zero",
+      "passed": true
+    },
+    {
+      "name": "repeat2-after-merisier.simulation.original_five_warm_samples_retained",
+      "passed": true
+    },
+    {
+      "name": "repeat_driver_and_flags_identical",
+      "passed": true
+    },
+    {
+      "detail": [
+        "src/models/architecture_development.jl"
+      ],
+      "name": "repeat_only_architecture_source_changed",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "name": "repeat_no_removed_snapshot_inputs",
+      "passed": true
+    },
+    {
+      "name": "repeat_cross_revision_every_state_and_output_exact",
+      "passed": true
+    }
+  ],
+  "comparisons": {
+    "public_generate_plant": {
+      "original_after": {
+        "allocated_bytes": {
+          "max": 34412672,
+          "median": 34396256,
+          "min": 34396256,
+          "samples": [
+            34396256,
+            34396256,
+            34412672,
+            34396256,
+            34396256
+          ]
+        },
+        "allocation_count": {
+          "max": 180548,
+          "median": 180546,
+          "min": 180546,
+          "samples": [
+            180546,
+            180546,
+            180548,
+            180546,
+            180546
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.026905791,
+          "median": 0.017474458,
+          "min": 0.016680708,
+          "samples": [
+            0.026905791,
+            0.017474458,
+            0.018641125,
+            0.016680708,
+            0.017376791
+          ]
+        }
+      },
+      "original_before": {
+        "allocated_bytes": {
+          "max": 34757360,
+          "median": 34740944,
+          "min": 34740944,
+          "samples": [
+            34740944,
+            34740944,
+            34740944,
+            34757360,
+            34740944
+          ]
+        },
+        "allocation_count": {
+          "max": 185217,
+          "median": 185215,
+          "min": 185215,
+          "samples": [
+            185215,
+            185215,
+            185215,
+            185217,
+            185215
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.022676542,
+          "median": 0.0175705,
+          "min": 0.01685925,
+          "samples": [
+            0.022676542,
+            0.0175705,
+            0.016866125,
+            0.01685925,
+            0.018263042
+          ]
+        }
+      },
+      "original_median_change_percent": {
+        "allocated_bytes": -0.9921664765355831,
+        "allocation_count": -2.5208541424830644,
+        "compile_seconds": null,
+        "gc_seconds": null,
+        "recompile_seconds": null,
+        "seconds": -0.546609373666096
+      },
+      "repeat_after": {
+        "allocated_bytes": {
+          "max": 34396256,
+          "median": 34396256,
+          "min": 34396256,
+          "samples": [
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256,
+            34396256
+          ]
+        },
+        "allocation_count": {
+          "max": 180546,
+          "median": 180546,
+          "min": 180546,
+          "samples": [
+            180546,
+            180546,
+            180546,
+            180546,
+            180546,
+            180546,
+            180546,
+            180546,
+            180546,
+            180546,
+            180546
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.021335666,
+          "median": 0.017088875,
+          "min": 0.015665625,
+          "samples": [
+            0.021335666,
+            0.017165542,
+            0.016704917,
+            0.015665625,
+            0.016484125,
+            0.016808084,
+            0.017088875,
+            0.01786125,
+            0.019304333,
+            0.017570292,
+            0.016290834
+          ]
+        }
+      },
+      "repeat_before": {
+        "allocated_bytes": {
+          "max": 34776848,
+          "median": 34744016,
+          "min": 34744016,
+          "samples": [
+            34744016,
+            34776848,
+            34744016,
+            34744016,
+            34776848,
+            34744016,
+            34776848,
+            34744016,
+            34776848,
+            34744016,
+            34776848
+          ]
+        },
+        "allocation_count": {
+          "max": 185226,
+          "median": 185222,
+          "min": 185222,
+          "samples": [
+            185222,
+            185226,
+            185222,
+            185222,
+            185226,
+            185222,
+            185226,
+            185222,
+            185226,
+            185222,
+            185226
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.02183175,
+          "median": 0.017880584,
+          "min": 0.016190375,
+          "samples": [
+            0.02183175,
+            0.017845542,
+            0.016190375,
+            0.018222167,
+            0.020557792,
+            0.017880584,
+            0.017278084,
+            0.018807083,
+            0.018181708,
+            0.017631166,
+            0.017309417
+          ]
+        }
+      },
+      "repeat_median_change_percent": {
+        "allocated_bytes": -1.0009205613996985,
+        "allocation_count": -2.5245381218213847,
+        "compile_seconds": null,
+        "gc_seconds": null,
+        "recompile_seconds": null,
+        "seconds": -4.427758064277998
+      }
+    },
+    "simulation": {
+      "original_after": {
+        "allocated_bytes": {
+          "max": 29009736,
+          "median": 28993320,
+          "min": 28993320,
+          "samples": [
+            28993320,
+            29009736,
+            29009736,
+            28993320,
+            28993320
+          ]
+        },
+        "allocation_count": {
+          "max": 94502,
+          "median": 94500,
+          "min": 94500,
+          "samples": [
+            94500,
+            94502,
+            94502,
+            94500,
+            94500
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.021481084,
+          "median": 0.016156208,
+          "min": 0.014855959,
+          "samples": [
+            0.015672,
+            0.014855959,
+            0.021481084,
+            0.016156208,
+            0.01623425
+          ]
+        }
+      },
+      "original_before": {
+        "allocated_bytes": {
+          "max": 29338008,
+          "median": 29338008,
+          "min": 29338008,
+          "samples": [
+            29338008,
+            29338008,
+            29338008,
+            29338008,
+            29338008
+          ]
+        },
+        "allocation_count": {
+          "max": 99169,
+          "median": 99169,
+          "min": 99169,
+          "samples": [
+            99169,
+            99169,
+            99169,
+            99169,
+            99169
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.014343041,
+          "median": 0.013972416,
+          "min": 0.013823417,
+          "samples": [
+            0.014047625,
+            0.014343041,
+            0.013823417,
+            0.013924417,
+            0.013972416
+          ]
+        }
+      },
+      "original_median_change_percent": {
+        "allocated_bytes": -1.1748854932482122,
+        "allocation_count": -4.708124514717305,
+        "compile_seconds": null,
+        "gc_seconds": null,
+        "recompile_seconds": null,
+        "seconds": 15.62930848895423
+      },
+      "repeat_after": {
+        "allocated_bytes": {
+          "max": 29009736,
+          "median": 28993320,
+          "min": 28993320,
+          "samples": [
+            28993320,
+            29009736,
+            28993320,
+            28993320,
+            28993320,
+            28993320,
+            28993320,
+            28993320,
+            28993320,
+            28993320,
+            28993320
+          ]
+        },
+        "allocation_count": {
+          "max": 94502,
+          "median": 94500,
+          "min": 94500,
+          "samples": [
+            94500,
+            94502,
+            94500,
+            94500,
+            94500,
+            94500,
+            94500,
+            94500,
+            94500,
+            94500,
+            94500
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.023548292,
+          "median": 0.015388917,
+          "min": 0.014299583,
+          "samples": [
+            0.014299583,
+            0.015412625,
+            0.015313375,
+            0.01641725,
+            0.015179375,
+            0.015388917,
+            0.015578459,
+            0.015080167,
+            0.023548292,
+            0.017537792,
+            0.014420875
+          ]
+        }
+      },
+      "repeat_before": {
+        "allocated_bytes": {
+          "max": 29357496,
+          "median": 29341080,
+          "min": 29341080,
+          "samples": [
+            29341080,
+            29357496,
+            29341080,
+            29341080,
+            29357496,
+            29341080,
+            29341080,
+            29341080,
+            29341080,
+            29357496,
+            29341080
+          ]
+        },
+        "allocation_count": {
+          "max": 99178,
+          "median": 99176,
+          "min": 99176,
+          "samples": [
+            99176,
+            99178,
+            99176,
+            99176,
+            99178,
+            99176,
+            99176,
+            99176,
+            99176,
+            99178,
+            99176
+          ]
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "seconds": {
+          "max": 0.023505917,
+          "median": 0.01530475,
+          "min": 0.013939916,
+          "samples": [
+            0.01530475,
+            0.023505917,
+            0.021269583,
+            0.014898959,
+            0.015457,
+            0.014483,
+            0.017053625,
+            0.014957875,
+            0.013939916,
+            0.0164015,
+            0.014568709
+          ]
+        }
+      },
+      "repeat_median_change_percent": {
+        "allocated_bytes": -1.1852324454314611,
+        "allocation_count": -4.714850367024281,
+        "compile_seconds": null,
+        "gc_seconds": null,
+        "recompile_seconds": null,
+        "seconds": 0.5499403779872125
+      }
+    }
+  },
+  "created_utc": "2026-10-22T09:05:32.465161+00:00",
+  "driver_change": {
+    "new_sha256": "24fed39e22c71d2ca2de4a9f543e1bb274f56a8db3dc22e5d88327f6a4331097",
+    "old_sha256": "97d71ab8daf1019e08ed96e8445b7564835a38bce3a2a74da3aef0ab1d8437f5",
+    "reason": "previous240s timer fired during driver inlining/type inference; add invokelatest barriers and per-sample checkpoints; no production change"
+  },
+  "executed_julia": false,
+  "failed_original_supplemental_attempt": {
+    "closure": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(running = false, exitcode = 0, termsignal = 15, timed_out = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "dcde8447"
+      }
+    },
+    "closure_present": true,
+    "completed_measurement_report_present": false,
+    "completion_marker_present": false,
+    "folder": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf2-growth-hotspot-2026-10-21/repeat-before-merisier",
+    "included_in_timing_summaries": false,
+    "limitation": "Signal-time stack contains compiler inlining/type inference. No complete timed result is available; this attempt is neither a successful repeat nor evidence of a growth runtime regression.",
+    "source_guard_present": false,
+    "status": "signal15_no_completed_measurement_receipt"
+  },
+  "limits": [
+    "This supplemental pair was selected after the original five-sample pair showed a Merisier stage2 growth regression. Both original and repeat distributions remain visible; no pooled favorable-only conclusion is authorized.",
+    "One additional successful serial process pair after a failed orchestration attempt, pre-existing package caches, no confidence intervals or portable performance guarantee. The incomplete attempt is retained and excluded because it produced no complete result, not because its timings were unfavorable.",
+    "All 11 warm rows per scope are included; the declared first row per scope is discarded regardless of timing. No profiler or retained-size traversal in the supplemental driver. Repaired driver uses Base.invokelatest barriers to avoid driver compilation; identical dispatch overhead is included for both supplemental revisions, while original main timings used their original harness. These are separate descriptive process pairs, not pooled interchangeable samples.",
+    "Growth timer covers advance_to! on a newly built model; public timer includes parameter parsing/build/growth. State/output/RNG controls and explicit pre-operation GC are outside timers; GC during operation remains inside.",
+    "Same-version serialized ordinary Xoshiro and selected semantic/output hashes are checked. Supplemental run does not add all-bud projection or heap-alias comparisons; main run owns complete bud projection evidence.",
+    "Source-stability receipts assert files unchanged during each child. Original candidate/baseline source bindings come from original source snapshots; source bytes are not reconstructed by this audit.",
+    "No native prescribed-uniform replay, global-test or scientific parity conclusion is inferred from these timing records."
+  ],
+  "method": "Retained JSON/TOML/SHA256 only; one supplemental bounded clean process pair; 24 records per revision: one discarded warmup and 11 fresh timed repetitions per public/growth scope. All copied full RNG/state/output records compare exactly against the original main measurement records.",
+  "modified_project_files": false,
+  "original_results_retained_separately": true,
+  "processes": {
+    "repeat2-after-merisier": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256": "24fed39e22c71d2ca2de4a9f543e1bb274f56a8db3dc22e5d88327f6a4331097",
+      "elapsed_seconds_after_include": 142.636390958,
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-growth-hotspot-2026-10-21/run-merisier2-repeat.jl"
+      ],
+      "provenance": {
+        "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "active_project_sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+        "adjacent_manifest_sha256": "unavailable",
+        "blas_threads": 1,
+        "compile_enabled": 1,
+        "cpu": "apple-m3",
+        "harness_sha256": "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4",
+        "inline_enabled": 1,
+        "julia_version": "1.13.1",
+        "machine": "arm64-apple-darwin27.0.0",
+        "opt_level": 2,
+        "package_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+        "package_versions": {
+          "AMAPSim": "0.1.0",
+          "MultiScaleTreeGraph": "0.16.0",
+          "PlantGeom": "0.20.0",
+          "PlantSimEngine": "0.15.1"
+        },
+        "source_files": {
+          "Project.toml": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+          "src/AMAPSim.jl": "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966",
+          "src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+          "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+          "src/development/geometry.jl": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+          "src/development/kernels.jl": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+          "src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+          "src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+          "src/geometry/reconstruction.jl": "707c1d6f5b63c8325bfcd0e3c844317b79e945b45036a6c5a6324a39aa8720e5",
+          "src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+          "src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+          "src/models/architecture_development.jl": "e97fe3c0a07dbc5123b086b4cd7a7ad11866083017ff99d9dadaefc96c91d907",
+          "src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+          "src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+          "src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+          "src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+          "src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+          "src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+          "src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+          "src/native/switching.jl": "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf",
+          "src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+          "src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+          "src/outputs/manifest.jl": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+          "src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+          "src/outputs/tables.jl": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+          "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+          "src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+          "src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+          "src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+          "src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+          "src/topology/normalization.jl": "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56",
+          "src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+        },
+        "threads": 1
+      },
+      "snapshot_file_count": 129,
+      "source_sha256": "e97fe3c0a07dbc5123b086b4cd7a7ad11866083017ff99d9dadaefc96c91d907",
+      "status": "closed_clean_complete",
+      "timings": {
+        "public_generate_plant": {
+          "discarded_warmup": {
+            "allocated_bytes": 5411246512,
+            "allocation_count": 95729527,
+            "compile_seconds": 119.726966,
+            "gc_seconds": 1.212842166,
+            "iteration": 0,
+            "output_sha256": "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e",
+            "recompile_seconds": 0.0,
+            "sample_kind": "discarded_warmup",
+            "scope": "public_generate_plant",
+            "seconds": 119.798552333,
+            "state": {
+              "counts": {
+                "AnnualShoot_count": 14,
+                "Axis_count": 14,
+                "Bud_count": 14,
+                "GrowthCycle_count": 13,
+                "GrowthUnit_count": 13,
+                "Internode_count": 38,
+                "Phytomer_count": 37,
+                "Plant_count": 1,
+                "Scene_count": 1,
+                "Zone_count": 15,
+                "development_site_count": 46,
+                "event_count": 55,
+                "node_count": 160,
+                "pending_event_count": 14
+              },
+              "rng_state": {
+                "byte_count": 91,
+                "encoding": "Julia Serialization of copy(rng), hex; same Julia version comparison only",
+                "julia_version": "1.13.1",
+                "serialized_hex": "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936",
+                "sha256": "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112",
+                "type": "Random.Xoshiro"
+              },
+              "state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+            }
+          },
+          "warm": {
+            "allocated_bytes": {
+              "max": 34396256,
+              "median": 34396256,
+              "min": 34396256,
+              "samples": [
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256,
+                34396256
+              ]
+            },
+            "allocation_count": {
+              "max": 180546,
+              "median": 180546,
+              "min": 180546,
+              "samples": [
+                180546,
+                180546,
+                180546,
+                180546,
+                180546,
+                180546,
+                180546,
+                180546,
+                180546,
+                180546,
+                180546
+              ]
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "seconds": {
+              "max": 0.021335666,
+              "median": 0.017088875,
+              "min": 0.015665625,
+              "samples": [
+                0.021335666,
+                0.017165542,
+                0.016704917,
+                0.015665625,
+                0.016484125,
+                0.016808084,
+                0.017088875,
+                0.01786125,
+                0.019304333,
+                0.017570292,
+                0.016290834
+              ]
+            }
+          }
+        },
+        "simulation": {
+          "discarded_warmup": {
+            "allocated_bytes": 29543320,
+            "allocation_count": 104988,
+            "compile_seconds": 0.00689,
+            "gc_seconds": 0.0,
+            "iteration": 0,
+            "output_sha256": "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e",
+            "recompile_seconds": 0.0,
+            "sample_kind": "discarded_warmup",
+            "scope": "simulation",
+            "seconds": 0.021149042,
+            "state": {
+              "counts": {
+                "AnnualShoot_count": 14,
+                "Axis_count": 14,
+                "Bud_count": 14,
+                "GrowthCycle_count": 13,
+                "GrowthUnit_count": 13,
+                "Internode_count": 38,
+                "Phytomer_count": 37,
+                "Plant_count": 1,
+                "Scene_count": 1,
+                "Zone_count": 15,
+                "development_site_count": 46,
+                "event_count": 55,
+                "node_count": 160,
+                "pending_event_count": 14
+              },
+              "rng_state": {
+                "byte_count": 91,
+                "encoding": "Julia Serialization of copy(rng), hex; same Julia version comparison only",
+                "julia_version": "1.13.1",
+                "serialized_hex": "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936",
+                "sha256": "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112",
+                "type": "Random.Xoshiro"
+              },
+              "state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+            }
+          },
+          "warm": {
+            "allocated_bytes": {
+              "max": 29009736,
+              "median": 28993320,
+              "min": 28993320,
+              "samples": [
+                28993320,
+                29009736,
+                28993320,
+                28993320,
+                28993320,
+                28993320,
+                28993320,
+                28993320,
+                28993320,
+                28993320,
+                28993320
+              ]
+            },
+            "allocation_count": {
+              "max": 94502,
+              "median": 94500,
+              "min": 94500,
+              "samples": [
+                94500,
+                94502,
+                94500,
+                94500,
+                94500,
+                94500,
+                94500,
+                94500,
+                94500,
+                94500,
+                94500
+              ]
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "seconds": {
+              "max": 0.023548292,
+              "median": 0.015388917,
+              "min": 0.014299583,
+              "samples": [
+                0.014299583,
+                0.015412625,
+                0.015313375,
+                0.01641725,
+                0.015179375,
+                0.015388917,
+                0.015578459,
+                0.015080167,
+                0.023548292,
+                0.017537792,
+                0.014420875
+              ]
+            }
+          }
+        }
+      }
+    },
+    "repeat2-before-merisier": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256": "24fed39e22c71d2ca2de4a9f543e1bb274f56a8db3dc22e5d88327f6a4331097",
+      "elapsed_seconds_after_include": 137.734981084,
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf2-growth-hotspot-2026-10-21/run-merisier2-repeat.jl"
+      ],
+      "provenance": {
+        "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+        "active_project_sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+        "adjacent_manifest_sha256": "unavailable",
+        "blas_threads": 1,
+        "compile_enabled": 1,
+        "cpu": "apple-m3",
+        "harness_sha256": "711cca312491bd87315e3395de797121d0523e96fe476aab63abdc6dc2a3b9d4",
+        "inline_enabled": 1,
+        "julia_version": "1.13.1",
+        "machine": "arm64-apple-darwin27.0.0",
+        "opt_level": 2,
+        "package_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+        "package_versions": {
+          "AMAPSim": "0.1.0",
+          "MultiScaleTreeGraph": "0.16.0",
+          "PlantGeom": "0.20.0",
+          "PlantSimEngine": "0.15.1"
+        },
+        "source_files": {
+          "Project.toml": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+          "src/AMAPSim.jl": "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966",
+          "src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+          "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+          "src/development/geometry.jl": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+          "src/development/kernels.jl": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+          "src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+          "src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+          "src/geometry/reconstruction.jl": "707c1d6f5b63c8325bfcd0e3c844317b79e945b45036a6c5a6324a39aa8720e5",
+          "src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+          "src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+          "src/models/architecture_development.jl": "6c0f9ebf300fa884b69572463d23e19a19a3a2209d7dc957d6d33b1ec0f46fe7",
+          "src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+          "src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+          "src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+          "src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+          "src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+          "src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+          "src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+          "src/native/switching.jl": "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf",
+          "src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+          "src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+          "src/outputs/manifest.jl": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+          "src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+          "src/outputs/tables.jl": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+          "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+          "src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+          "src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+          "src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+          "src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+          "src/topology/normalization.jl": "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56",
+          "src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+        },
+        "threads": 1
+      },
+      "snapshot_file_count": 129,
+      "source_sha256": "6c0f9ebf300fa884b69572463d23e19a19a3a2209d7dc957d6d33b1ec0f46fe7",
+      "status": "closed_clean_complete",
+      "timings": {
+        "public_generate_plant": {
+          "discarded_warmup": {
+            "allocated_bytes": 5420516352,
+            "allocation_count": 95919986,
+            "compile_seconds": 115.203782624,
+            "gc_seconds": 1.05723275,
+            "iteration": 0,
+            "output_sha256": "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e",
+            "recompile_seconds": 0.0,
+            "sample_kind": "discarded_warmup",
+            "scope": "public_generate_plant",
+            "seconds": 115.262725584,
+            "state": {
+              "counts": {
+                "AnnualShoot_count": 14,
+                "Axis_count": 14,
+                "Bud_count": 14,
+                "GrowthCycle_count": 13,
+                "GrowthUnit_count": 13,
+                "Internode_count": 38,
+                "Phytomer_count": 37,
+                "Plant_count": 1,
+                "Scene_count": 1,
+                "Zone_count": 15,
+                "development_site_count": 46,
+                "event_count": 55,
+                "node_count": 160,
+                "pending_event_count": 14
+              },
+              "rng_state": {
+                "byte_count": 91,
+                "encoding": "Julia Serialization of copy(rng), hex; same Julia version comparison only",
+                "julia_version": "1.13.1",
+                "serialized_hex": "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936",
+                "sha256": "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112",
+                "type": "Random.Xoshiro"
+              },
+              "state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+            }
+          },
+          "warm": {
+            "allocated_bytes": {
+              "max": 34776848,
+              "median": 34744016,
+              "min": 34744016,
+              "samples": [
+                34744016,
+                34776848,
+                34744016,
+                34744016,
+                34776848,
+                34744016,
+                34776848,
+                34744016,
+                34776848,
+                34744016,
+                34776848
+              ]
+            },
+            "allocation_count": {
+              "max": 185226,
+              "median": 185222,
+              "min": 185222,
+              "samples": [
+                185222,
+                185226,
+                185222,
+                185222,
+                185226,
+                185222,
+                185226,
+                185222,
+                185226,
+                185222,
+                185226
+              ]
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "seconds": {
+              "max": 0.02183175,
+              "median": 0.017880584,
+              "min": 0.016190375,
+              "samples": [
+                0.02183175,
+                0.017845542,
+                0.016190375,
+                0.018222167,
+                0.020557792,
+                0.017880584,
+                0.017278084,
+                0.018807083,
+                0.018181708,
+                0.017631166,
+                0.017309417
+              ]
+            }
+          }
+        },
+        "simulation": {
+          "discarded_warmup": {
+            "allocated_bytes": 29907496,
+            "allocation_count": 109666,
+            "compile_seconds": 0.006641541,
+            "gc_seconds": 0.0,
+            "iteration": 0,
+            "output_sha256": "6c736d5fe3827b8c4726f9dfa8e744a30ab291f0e9c416b29737834d8c052d8e",
+            "recompile_seconds": 0.0,
+            "sample_kind": "discarded_warmup",
+            "scope": "simulation",
+            "seconds": 0.020755875,
+            "state": {
+              "counts": {
+                "AnnualShoot_count": 14,
+                "Axis_count": 14,
+                "Bud_count": 14,
+                "GrowthCycle_count": 13,
+                "GrowthUnit_count": 13,
+                "Internode_count": 38,
+                "Phytomer_count": 37,
+                "Plant_count": 1,
+                "Scene_count": 1,
+                "Zone_count": 15,
+                "development_site_count": 46,
+                "event_count": 55,
+                "node_count": 160,
+                "pending_event_count": 14
+              },
+              "rng_state": {
+                "byte_count": 91,
+                "encoding": "Julia Serialization of copy(rng), hex; same Julia version comparison only",
+                "julia_version": "1.13.1",
+                "serialized_hex": "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44098cba24ddde17a10f09dfd4d118402c9ecf095f662a7396c7079009a50283239b6ec98709dbd5633b8ba54936",
+                "sha256": "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112",
+                "type": "Random.Xoshiro"
+              },
+              "state_sha256": "2a6ee88b9153f7c96b6a34a34fff218f11388ac21c63db67d9061532e00ce335"
+            }
+          },
+          "warm": {
+            "allocated_bytes": {
+              "max": 29357496,
+              "median": 29341080,
+              "min": 29341080,
+              "samples": [
+                29341080,
+                29357496,
+                29341080,
+                29341080,
+                29357496,
+                29341080,
+                29341080,
+                29341080,
+                29341080,
+                29357496,
+                29341080
+              ]
+            },
+            "allocation_count": {
+              "max": 99178,
+              "median": 99176,
+              "min": 99176,
+              "samples": [
+                99176,
+                99178,
+                99176,
+                99176,
+                99178,
+                99176,
+                99176,
+                99176,
+                99176,
+                99178,
+                99176
+              ]
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "samples": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "seconds": {
+              "max": 0.023505917,
+              "median": 0.01530475,
+              "min": 0.013939916,
+              "samples": [
+                0.01530475,
+                0.023505917,
+                0.021269583,
+                0.014898959,
+                0.015457,
+                0.014483,
+                0.017053625,
+                0.014957875,
+                0.013939916,
+                0.0164015,
+                0.014568709
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "run_prefix": "repeat2",
+  "schema_version": 1,
+  "script_sha256": "99f344d19d14b65680746980c253db4178172fa69581f810db43915c0d035a13",
+  "source_snapshot_differences": {
+    "added": [],
+    "changed": [
+      "src/models/architecture_development.jl"
+    ],
+    "removed": []
+  },
+  "status": "passed_independent_merisier_stage2_repeat"
+}

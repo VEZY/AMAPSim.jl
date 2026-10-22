@@ -1,0 +1,230 @@
+FOCUSED_TEST_BOOT epoch_seconds=1.79261383941208e9 Julia=1.13.1
+FOCUSED_TEST_ENV project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml source=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl runner_version=1.3.2 threads=1 compile_enabled=1 opt_level=0 inline=0
+FOCUSED_TEST_COPY file="test-axis-owned-traversal.jl" bytes=7702 sha256=aea0b53bab62a5b76291a58a93b829e40e94a567567942428773922e4137d643
+FOCUSED_TEST_COPY file="test-architecture-model.jl" bytes=183393 sha256=0c3eb36232a3ea99b82488c4e3f9e40cd4a3e6d50283d40376fbdb3189e91d36
+FOCUSED_TEST_COPY file="test-geometry-reconstruction.jl" bytes=76090 sha256=b1cdbc8bb5b347a57c757808fd8556951f375cf97e355f306f47b60068485b59
+FOCUSED_TEST_COPY file="test-primary-insertion-geometry.jl" bytes=5798 sha256=fc556c7507a46210b3840a37a2f8caa42d9941ad0de9c8b0921860acc145c61d
+FOCUSED_TEST_COPY file="test-secondary-growth.jl" bytes=11800 sha256=df5eeb4bc9c21ffa1c9aed22f0fc442d1946b5d6ed8894d04f65a877cf029baf
+FOCUSED_TEST_COPY file="test-bud-state-copy.jl" bytes=12544 sha256=947370ac225c31ec65083eb05e5b4655c0ff66b5ce5c3627bf568bb99662fbd4
+FOCUSED_TEST_COPY file="test-branching-ledger.jl" bytes=6940 sha256=8ee9756907818d118d9d3e95b85bb0be35f1f47f5a8263e301efa096e4b43a4d
+FOCUSED_TEST_COPY file="test-status-ownership.jl" bytes=2932 sha256=5c43aabc8851b0209fe789fec5860ed9d46a0159dc26736d2f7d1c52d1edd344
+FOCUSED_TEST_DISCOVERY_BEGIN files=8 elapsed_seconds=9.828912
+FOCUSED_TESTSET_START epoch_seconds=1.792613850648568e9 elapsed_seconds=11.236489875 parent="<root>" current="AMAPSim"
+FOCUSED_TESTSET_START epoch_seconds=1.792613850671357e9 elapsed_seconds=11.25927875 parent="AMAPSim" current="test-architecture-model.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613850672398e9 elapsed_seconds=11.260318916 parent="test-architecture-model.jl" current="ArchitectureDevelopment has an explicit direct model contract"
+FOCUSED_TESTSET_START epoch_seconds=1.792613851025173e9 elapsed_seconds=11.613091208 parent="test-architecture-model.jl" current="Lateral child state preserves the declared organ symbol without changing draws"
+FOCUSED_TESTSET_START epoch_seconds=1.792613869654261e9 elapsed_seconds=30.242032333 parent="test-architecture-model.jl" current="Legacy branching states keep mode-specific C++ meanings"
+FOCUSED_TESTSET_START epoch_seconds=1.792613869813495e9 elapsed_seconds=30.401265916 parent="test-architecture-model.jl" current="Architecture whorl sampling interleaves child-state RNG"
+FOCUSED_TESTSET_START epoch_seconds=1.79261387008773e9 elapsed_seconds=30.675498541 parent="test-architecture-model.jl" current="Internode-borne delayed planners reject non-Internode products explicitly"
+FOCUSED_TESTSET_START epoch_seconds=1.792613874881214e9 elapsed_seconds=35.468944625 parent="test-architecture-model.jl" current="build_model composes required increments and diagnostics"
+FOCUSED_TESTSET_START epoch_seconds=1.79261387813708e9 elapsed_seconds=38.724784708 parent="test-architecture-model.jl" current="build_model keeps several plant queues and increments independent"
+FOCUSED_TESTSET_START epoch_seconds=1.792613878302924e9 elapsed_seconds=38.890627666 parent="test-architecture-model.jl" current="ArchitectureCoordinator merges private queues chronologically"
+FOCUSED_TESTSET_START epoch_seconds=1.792613879783873e9 elapsed_seconds=40.371564458 parent="test-architecture-model.jl" current="ArchitectureCoordinator hard-calls observers after every event"
+FOCUSED_TESTSET_START epoch_seconds=1.792613881635893e9 elapsed_seconds=42.223570583 parent="test-architecture-model.jl" current="ArchitectureCoordinator can follow a same-step increment producer"
+FOCUSED_TESTSET_START epoch_seconds=1.792613882685987e9 elapsed_seconds=43.27365575 parent="test-architecture-model.jl" current="MTG lifecycle additions join later applications"
+FOCUSED_TESTSET_START epoch_seconds=1.79261388521808e9 elapsed_seconds=45.805728875 parent="test-architecture-model.jl" current="ArchitectureDevelopment rejects unsupported events transactionally"
+FOCUSED_TESTSET_START epoch_seconds=1.792613885253993e9 elapsed_seconds=45.841641333 parent="test-architecture-model.jl" current="build_model rejects botanical parameter restarts before status mutation"
+FOCUSED_TESTSET_START epoch_seconds=1.792613885423184e9 elapsed_seconds=46.010831541 parent="test-architecture-model.jl" current="Apical events grow a deterministic unbranched MTG"
+FOCUSED_TESTSET_START epoch_seconds=1.792613885643876e9 elapsed_seconds=46.231521458 parent="test-architecture-model.jl" current="Meristem differentiation preserves stable axis age and growth-unit snapshots"
+FOCUSED_TESTSET_START epoch_seconds=1.792613886673781e9 elapsed_seconds=47.261418333 parent="test-architecture-model.jl" current="Initial growth-unit dormancy delays live apical growth"
+FOCUSED_TESTSET_START epoch_seconds=1.792613886729686e9 elapsed_seconds=47.317322666 parent="test-architecture-model.jl" current="Initial test dormancy uses aggregate and aging schedules"
+FOCUSED_TESTSET_START epoch_seconds=1.792613886793405e9 elapsed_seconds=47.381041375 parent="test-architecture-model.jl" current="Fatal initial dormancy ends an unsprouted axis"
+FOCUSED_TESTSET_START epoch_seconds=1.792613886822612e9 elapsed_seconds=47.410248666 parent="test-architecture-model.jl" current="Early cycle completion preserves the growth-unit time horizon"
+FOCUSED_TESTSET_START epoch_seconds=1.792613887452505e9 elapsed_seconds=48.040136625 parent="test-architecture-model.jl" current="Immediate Markov branching creates and schedules a whorl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613889403811e9 elapsed_seconds=49.99142675 parent="test-architecture-model.jl" current="Immediate depth limit stops the first over-limit child event"
+FOCUSED_TESTSET_START epoch_seconds=1.792613889700937e9 elapsed_seconds=50.288550291 parent="test-architecture-model.jl" current="Emitted child axes select one stable category from bearer context"
+FOCUSED_TESTSET_START epoch_seconds=1.792613893762018e9 elapsed_seconds=54.349599916 parent="test-architecture-model.jl" current="Live internode dimensions mature through PlantGeom attributes"
+FOCUSED_TESTSET_START epoch_seconds=1.792613893816745e9 elapsed_seconds=54.404326666 parent="test-architecture-model.jl" current="Nature-zero order limit stays fixed at the bearer initial age"
+FOCUSED_TESTSET_START epoch_seconds=1.792613898350132e9 elapsed_seconds=58.937677583 parent="test-architecture-model.jl" current="Maximum reiteration order inhibits a qualifying immediate whorl"
+FOCUSED_TESTSET_START epoch_seconds=1.79261389837047e9 elapsed_seconds=58.958015416 parent="test-architecture-model.jl" current="Immediate semi-Markov branching retains positional residence"
+FOCUSED_TESTSET_START epoch_seconds=1.79261389840655e9 elapsed_seconds=58.994095125 parent="test-architecture-model.jl" current="Immediate Markov state resets at growth-unit boundaries"
+FOCUSED_TESTSET_START epoch_seconds=1.792613898438799e9 elapsed_seconds=59.026343375 parent="test-architecture-model.jl" current="Immediate Markov state resets when initial probability changes"
+FOCUSED_TESTSET_START epoch_seconds=1.792613898505408e9 elapsed_seconds=59.092952416 parent="test-architecture-model.jl" current="Immediate Markov previous site follows every realized internode"
+FOCUSED_TESTSET_START epoch_seconds=1.79261389853432e9 elapsed_seconds=59.121863833 parent="test-architecture-model.jl" current="Immediate semi-Markov residence resets at growth-unit boundaries"
+FOCUSED_TESTSET_START epoch_seconds=1.792613898552977e9 elapsed_seconds=59.14052025 parent="test-architecture-model.jl" current="Live insertion angle matures as the bearer extends"
+FOCUSED_TESTSET_START epoch_seconds=1.792613898585949e9 elapsed_seconds=59.173492375 parent="test-architecture-model.jl" current="Live sympodial boundaries retain topology mode and maturing angle"
+FOCUSED_TESTSET_START epoch_seconds=1.792613899413083e9 elapsed_seconds=60.000619625 parent="test-architecture-model.jl" current="PlantGeom bridge reconstructs branched axes without compounding insertion"
+FOCUSED_TESTSET_START epoch_seconds=1.792613901363762e9 elapsed_seconds=61.951283791 parent="test-architecture-model.jl" current="Floating apical windows prune branches and pending events"
+FOCUSED_TESTSET_START epoch_seconds=1.792613901649902e9 elapsed_seconds=62.2374215 parent="test-architecture-model.jl" current="Floating apical cleanup removes same-production delayed branches"
+FOCUSED_TESTSET_START epoch_seconds=1.792613901756371e9 elapsed_seconds=62.34388975 parent="test-architecture-model.jl" current="Delayed Markov branching scans a completed growth unit"
+FOCUSED_TESTSET_START epoch_seconds=1.792613901926488e9 elapsed_seconds=62.514005708 parent="test-architecture-model.jl" current="Basal scans preserve exact predecessor codes according to topology scope"
+FOCUSED_TESTSET_START epoch_seconds=1.792613901981996e9 elapsed_seconds=62.56951325 parent="test-architecture-model.jl" current="Branching reset topology uses the one-based growth-unit age"
+FOCUSED_TESTSET_START epoch_seconds=1.792613903192964e9 elapsed_seconds=63.780471 parent="test-architecture-model.jl" current="Outer branching nature uses one-based age while child nature uses reference age"
+FOCUSED_TESTSET_START epoch_seconds=1.792613903518028e9 elapsed_seconds=64.105532458 parent="test-architecture-model.jl" current="Zero type-1 jump gives delayed Markov growth-unit coordinates"
+FOCUSED_TESTSET_START epoch_seconds=1.792613903640868e9 elapsed_seconds=64.228372 parent="test-architecture-model.jl" current="Delayed Markov resets against an ineligible physical middle site"
+FOCUSED_TESTSET_START epoch_seconds=1.792613903729366e9 elapsed_seconds=64.316869291 parent="test-architecture-model.jl" current="Delayed branches start at the theoretical growth-unit end"
+FOCUSED_TESTSET_START epoch_seconds=1.792613903759941e9 elapsed_seconds=64.347444 parent="test-architecture-model.jl" current="Lateral productions keep independent site occupancy"
+FOCUSED_TESTSET_START epoch_seconds=1.792613903927146e9 elapsed_seconds=64.514646958 parent="test-architecture-model.jl" current="Delayed semi-Markov residence spans a completed growth-unit scan"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904048261e9 elapsed_seconds=64.635761708 parent="test-architecture-model.jl" current="Delayed semi-Markov scans zero-occurrence sites outside the emission window"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904104653e9 elapsed_seconds=64.692152416 parent="test-architecture-model.jl" current="Zero-occurrence Markov scans still reset the shared branching state"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904132325e9 elapsed_seconds=64.719825208 parent="test-architecture-model.jl" current="Traumatic semi-Markov zero occurrence skips child initialization RNG"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904401468e9 elapsed_seconds=64.988965416 parent="test-architecture-model.jl" current="Cycle-delayed branches materialize at an internal cycle boundary"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904536928e9 elapsed_seconds=65.124424541 parent="test-architecture-model.jl" current="Cycle-delayed semi-Markov flag preserves the inactive source path"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904559769e9 elapsed_seconds=65.147265208 parent="test-architecture-model.jl" current="Immediate branching on a lethal site precedes traumatic branching"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904585459e9 elapsed_seconds=65.172955333 parent="test-architecture-model.jl" current="An immediate Markov decision occupies a site without an axillary slot"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904628072e9 elapsed_seconds=65.215567833 parent="test-architecture-model.jl" current="Traumatic Markov branches use the theoretical growth-unit end"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904806669e9 elapsed_seconds=65.394163791 parent="test-architecture-model.jl" current="Traumatic semi-Markov branches preserve the source death scan"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904902764e9 elapsed_seconds=65.490257583 parent="test-architecture-model.jl" current="Apical mortality ends the current axis without rescheduling"
+FOCUSED_TESTSET_START epoch_seconds=1.792613904938359e9 elapsed_seconds=65.525852041 parent="test-architecture-model.jl" current="Cycle-end mortality records unrealized tests without phytomers"
+FOCUSED_TESTSET_START epoch_seconds=1.792613905173281e9 elapsed_seconds=65.760772333 parent="test-architecture-model.jl" current="A bud may die in the cycle-end mortality tail"
+FOCUSED_TESTSET_START epoch_seconds=1.792613905326271e9 elapsed_seconds=65.913760958 parent="test-architecture-model.jl" current="Neoformed apical events create the second cycle zone"
+FOCUSED_TESTSET_START epoch_seconds=1.792613905710589e9 elapsed_seconds=66.298076375 parent="test-architecture-model.jl" current="Neoformed entry may end without a phytomer"
+FOCUSED_TESTSET_START epoch_seconds=1.792613905749091e9 elapsed_seconds=66.336578 parent="test-architecture-model.jl" current="Coordinated botanical growth keeps plant state private"
+FOCUSED_TESTSET_START epoch_seconds=1.792613906624446e9 elapsed_seconds=67.211926458 parent="test-architecture-model.jl" current="Event tables retain deterministic multi-plant identity"
+FOCUSED_TESTSET_START epoch_seconds=1.792613906863218e9 elapsed_seconds=67.450696291 parent="test-architecture-model.jl" current="Apical growth ends at the configured growth-unit limit"
+FOCUSED_TESTSET_START epoch_seconds=1.792613906883085e9 elapsed_seconds=67.470563041 parent="test-architecture-model.jl" current="Total pruning removes an ended axis and cancels descendant events"
+FOCUSED_TESTSET_START epoch_seconds=1.79261390706435e9 elapsed_seconds=67.651826625 parent="test-architecture-model.jl" current="Progressive pruning removes terminal growth units before the axis"
+FOCUSED_TESTSET_START epoch_seconds=1.792613907221405e9 elapsed_seconds=67.808880041 parent="test-architecture-model.jl" current="Progressive pruning refreshes surviving canonical axis counts"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908457024e9 elapsed_seconds=69.044489708 parent="test-architecture-model.jl" current="Invalid preformation is rejected before graph mutation"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908474989e9 elapsed_seconds=69.062454625 parent="AMAPSim" current="test-axis-owned-traversal.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908475054e9 elapsed_seconds=69.062519791 parent="test-axis-owned-traversal.jl" current="Axis-owned selection preserves preorder across nested and compressed topology"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908513278e9 elapsed_seconds=69.100743541 parent="test-axis-owned-traversal.jl" current="Axis-owned selections retain live node references with independent result storage"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908517112e9 elapsed_seconds=69.104577041 parent="test-axis-owned-traversal.jl" current="Axis-owned selections follow cached topology mutations and detached axes"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908570568e9 elapsed_seconds=69.158033125 parent="test-axis-owned-traversal.jl" current="Physical neighbors preserve direction, ownership and first-preorder ties"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908578532e9 elapsed_seconds=69.165996416 parent="AMAPSim" current="test-branching-ledger.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908578584e9 elapsed_seconds=69.166048541 parent="test-branching-ledger.jl" current="Branching ledger stages production updates and isolates abandoned events"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908633691e9 elapsed_seconds=69.221154958 parent="test-branching-ledger.jl" current="Branching ledger tombstones prevent removed sites from returning"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908689477e9 elapsed_seconds=69.276940958 parent="test-branching-ledger.jl" current="Branching ledger patch matches deep-copy staging across shared mechanism states"
+FOCUSED_TESTSET_START epoch_seconds=1.79261390872235e9 elapsed_seconds=69.30981325 parent="test-branching-ledger.jl" current="Branching ledger preparation allocation does not grow with plant size"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908855204e9 elapsed_seconds=69.442666333 parent="AMAPSim" current="test-bud-state-copy.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613908855301e9 elapsed_seconds=69.442763416 parent="test-bud-state-copy.jl" current="Targeted bud copies retain every field and generic inline clock type"
+FOCUSED_TESTSET_START epoch_seconds=1.792613909294168e9 elapsed_seconds=69.881626791 parent="test-bud-state-copy.jl" current="Bud candidate histories isolate mutations and preserve deliberate internal aliases"
+FOCUSED_TESTSET_START epoch_seconds=1.792613909375529e9 elapsed_seconds=69.962986875 parent="test-bud-state-copy.jl" current="Non-inline bud clock storage keeps the complete deepcopy fallback"
+FOCUSED_TESTSET_START epoch_seconds=1.792613909572284e9 elapsed_seconds=70.159740666 parent="test-bud-state-copy.jl" current="Real cycle preparation agrees with the original deep candidate and copied RNG"
+FOCUSED_TESTSET_START epoch_seconds=1.79261390961591e9 elapsed_seconds=70.203366291 parent="test-bud-state-copy.jl" current="Failed real preformation abandons the staged bud and RNG before materialization"
+FOCUSED_TESTSET_START epoch_seconds=1.792613911248622e9 elapsed_seconds=71.836066083 parent="AMAPSim" current="test-geometry-reconstruction.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.79261391124871e9 elapsed_seconds=71.836153416 parent="test-geometry-reconstruction.jl" current="PlantGeom reconstruction preserves AMAPSim topology and placement"
+FOCUSED_TESTSET_START epoch_seconds=1.792613911550532e9 elapsed_seconds=72.137973083 parent="test-geometry-reconstruction.jl" current="Borne branches deviate the next bearer internode after pruning"
+Issue in function #76 for node #3.
+FOCUSED_TESTSET_START epoch_seconds=1.79261391632915e9 elapsed_seconds=76.916553125 parent="test-geometry-reconstruction.jl" current="Parameterized geometry supports omitted modular containers"
+FOCUSED_TESTSET_START epoch_seconds=1.792613916905822e9 elapsed_seconds=77.493221083 parent="test-geometry-reconstruction.jl" current="Geometry rejects inconsistent lateral bearer identities"
+FOCUSED_TESTSET_START epoch_seconds=1.79261391695012e9 elapsed_seconds=77.537518958 parent="test-geometry-reconstruction.jl" current="Insertion modes two and five use and persist source plagiotropic frames"
+FOCUSED_TESTSET_START epoch_seconds=1.792613917529959e9 elapsed_seconds=78.117352916 parent="test-geometry-reconstruction.jl" current="Imported ended axes synthesize explicit projection metadata"
+FOCUSED_TESTSET_START epoch_seconds=1.792613918122932e9 elapsed_seconds=78.710321708 parent="test-geometry-reconstruction.jl" current="Insertion mode eight uses and persists an explicit light direction"
+FOCUSED_TESTSET_START epoch_seconds=1.792613918718446e9 elapsed_seconds=79.305831125 parent="test-geometry-reconstruction.jl" current="Mechanical bending transports frames sequentially and persists as MTG angles"
+FOCUSED_TESTSET_START epoch_seconds=1.792613919144891e9 elapsed_seconds=79.732272166 parent="test-geometry-reconstruction.jl" current="Nature-two one-internode bending uses the signed shortcut"
+FOCUSED_TESTSET_START epoch_seconds=1.792613919181361e9 elapsed_seconds=79.768742166 parent="test-geometry-reconstruction.jl" current="Planar and spatial sympodial reconstruction persist direction draws"
+FOCUSED_TESTSET_START epoch_seconds=1.792613919683529e9 elapsed_seconds=80.270906166 parent="test-geometry-reconstruction.jl" current="Insertion modes one, three, four, six, and seven persist reconstructable frames"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920012492e9 elapsed_seconds=80.59986725 parent="AMAPSim" current="test-primary-insertion-geometry.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920012576e9 elapsed_seconds=80.599950583 parent="test-primary-insertion-geometry.jl" current="Primary ordinary insertion preserves zero angle and source 45-degree geometry"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920424119e9 elapsed_seconds=81.011489916 parent="test-primary-insertion-geometry.jl" current="Primary insertion maturation counts empty and projected growth units"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920451703e9 elapsed_seconds=81.039074416 parent="AMAPSim" current="test-secondary-growth.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920451777e9 elapsed_seconds=81.039148125 parent="test-secondary-growth.jl" current="Pipe-model secondary growth preserves compatible Internode demand"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920840811e9 elapsed_seconds=81.428179166 parent="test-secondary-growth.jl" current="Development refreshes the stored pipe-model primary diameter"
+FOCUSED_TESTSET_START epoch_seconds=1.79261392088835e9 elapsed_seconds=81.475717375 parent="test-secondary-growth.jl" current="Pipe-model counts direct developmental Leaf demand through its bearer axis"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920922692e9 elapsed_seconds=81.510059166 parent="AMAPSim" current="test-status-ownership.jl"
+FOCUSED_TESTSET_START epoch_seconds=1.792613920922757e9 elapsed_seconds=81.5101245 parent="test-status-ownership.jl" current="PlantSimEngine Status is registry-owned, never an MTG attribute"
+Issue in function #_objects_from_mtg##2 for node #2.
+Test Summary:                                                                          | Pass  Total     Time
+AMAPSim                                                                                | 2811   2811  1m10.9s
+  test-architecture-model.jl                                                           | 1929   1929    57.8s
+    ArchitectureDevelopment has an explicit direct model contract                      |   10     10     0.4s
+    Lateral child state preserves the declared organ symbol without changing draws     | 1116   1116    18.6s
+    Legacy branching states keep mode-specific C++ meanings                            |   84     84     0.2s
+    Architecture whorl sampling interleaves child-state RNG                            |    5      5     0.3s
+    Internode-borne delayed planners reject non-Internode products explicitly          |    9      9     4.8s
+    build_model composes required increments and diagnostics                           |    6      6     3.3s
+    build_model keeps several plant queues and increments independent                  |    5      5     0.2s
+    ArchitectureCoordinator merges private queues chronologically                      |    5      5     1.5s
+    ArchitectureCoordinator hard-calls observers after every event                     |   13     13     1.9s
+    ArchitectureCoordinator can follow a same-step increment producer                  |    2      2     1.1s
+    MTG lifecycle additions join later applications                                    |    7      7     2.5s
+    ArchitectureDevelopment rejects unsupported events transactionally                 |    4      4     0.0s
+    build_model rejects botanical parameter restarts before status mutation            |   10     10     0.2s
+    Apical events grow a deterministic unbranched MTG                                  |   38     38     0.2s
+    Meristem differentiation preserves stable axis age and growth-unit snapshots       |    7      7     1.0s
+    Initial growth-unit dormancy delays live apical growth                             |   22     22     0.1s
+    Initial test dormancy uses aggregate and aging schedules                           |   13     13     0.1s
+    Fatal initial dormancy ends an unsprouted axis                                     |    8      8     0.0s
+    Early cycle completion preserves the growth-unit time horizon                      |    3      3     0.6s
+    Immediate Markov branching creates and schedules a whorl                           |   54     54     2.0s
+    Immediate depth limit stops the first over-limit child event                       |   17     17     0.3s
+    Emitted child axes select one stable category from bearer context                  |   16     16     4.1s
+    Live internode dimensions mature through PlantGeom attributes                      |   12     12     0.1s
+    Nature-zero order limit stays fixed at the bearer initial age                      |   10     10     4.5s
+    Maximum reiteration order inhibits a qualifying immediate whorl                    |    8      8     0.0s
+    Immediate semi-Markov branching retains positional residence                       |   11     11     0.0s
+    Immediate Markov state resets at growth-unit boundaries                            |    4      4     0.0s
+    Immediate Markov state resets when initial probability changes                     |    7      7     0.1s
+    Immediate Markov previous site follows every realized internode                    |   12     12     0.0s
+    Immediate semi-Markov residence resets at growth-unit boundaries                   |    3      3     0.0s
+    Live insertion angle matures as the bearer extends                                 |    4      4     0.0s
+    Live sympodial boundaries retain topology mode and maturing angle                  |   13     13     0.8s
+    PlantGeom bridge reconstructs branched axes without compounding insertion          |   23     23     2.0s
+    Floating apical windows prune branches and pending events                          |   17     17     0.3s
+    Floating apical cleanup removes same-production delayed branches                   |    8      8     0.1s
+    Delayed Markov branching scans a completed growth unit                             |   26     26     0.2s
+    Basal scans preserve exact predecessor codes according to topology scope           |    4      4     0.1s
+    Branching reset topology uses the one-based growth-unit age                        |    4      4     1.2s
+    Outer branching nature uses one-based age while child nature uses reference age    |    4      4     0.3s
+    Zero type-1 jump gives delayed Markov growth-unit coordinates                      |    2      2     0.1s
+    Delayed Markov resets against an ineligible physical middle site                   |    3      3     0.1s
+    Delayed branches start at the theoretical growth-unit end                          |    5      5     0.0s
+    Lateral productions keep independent site occupancy                                |   17     17     0.2s
+    Delayed semi-Markov residence spans a completed growth-unit scan                   |   10     10     0.1s
+    Delayed semi-Markov scans zero-occurrence sites outside the emission window        |   11     11     0.1s
+    Zero-occurrence Markov scans still reset the shared branching state                |    4      4     0.0s
+    Traumatic semi-Markov zero occurrence skips child initialization RNG               |    7      7     0.3s
+    Cycle-delayed branches materialize at an internal cycle boundary                   |   24     24     0.1s
+    Cycle-delayed semi-Markov flag preserves the inactive source path                  |    4      4     0.0s
+    Immediate branching on a lethal site precedes traumatic branching                  |    8      8     0.0s
+    An immediate Markov decision occupies a site without an axillary slot              |    7      7     0.0s
+    Traumatic Markov branches use the theoretical growth-unit end                      |   25     25     0.2s
+    Traumatic semi-Markov branches preserve the source death scan                      |   17     17     0.1s
+    Apical mortality ends the current axis without rescheduling                        |   21     21     0.0s
+    Cycle-end mortality records unrealized tests without phytomers                     |   21     21     0.2s
+    A bud may die in the cycle-end mortality tail                                      |   18     18     0.2s
+    Neoformed apical events create the second cycle zone                               |   12     12     0.4s
+    Neoformed entry may end without a phytomer                                         |   14     14     0.0s
+    Coordinated botanical growth keeps plant state private                             |   11     11     0.9s
+    Event tables retain deterministic multi-plant identity                             |    8      8     0.2s
+    Apical growth ends at the configured growth-unit limit                             |    9      9     0.0s
+    Total pruning removes an ended axis and cancels descendant events                  |   20     20     0.2s
+    Progressive pruning removes terminal growth units before the axis                  |   11     11     0.2s
+    Progressive pruning refreshes surviving canonical axis counts                      |    9      9     1.2s
+    Invalid preformation is rejected before graph mutation                             |    7      7     0.0s
+  test-axis-owned-traversal.jl                                                         |   40     40     0.1s
+    Axis-owned selection preserves preorder across nested and compressed topology      |   18     18     0.0s
+    Axis-owned selections retain live node references with independent result storage  |    3      3     0.0s
+    Axis-owned selections follow cached topology mutations and detached axes           |   12     12     0.1s
+    Physical neighbors preserve direction, ownership and first-preorder ties           |    7      7     0.0s
+  test-branching-ledger.jl                                                             |   34     34     0.3s
+    Branching ledger stages production updates and isolates abandoned events           |   17     17     0.1s
+    Branching ledger tombstones prevent removed sites from returning                   |    9      9     0.1s
+    Branching ledger patch matches deep-copy staging across shared mechanism states    |    4      4     0.0s
+    Branching ledger preparation allocation does not grow with plant size              |    4      4     0.1s
+  test-bud-state-copy.jl                                                               |  387    387     2.4s
+    Targeted bud copies retain every field and generic inline clock type               |  330    330     0.4s
+    Bud candidate histories isolate mutations and preserve deliberate internal aliases |   21     21     0.1s
+    Non-inline bud clock storage keeps the complete deepcopy fallback                  |   15     15     0.2s
+    Real cycle preparation agrees with the original deep candidate and copied RNG      |    7      7     0.0s
+    Failed real preformation abandons the staged bud and RNG before materialization    |   14     14     1.6s
+  test-geometry-reconstruction.jl                                                      |  339    339     8.8s
+    PlantGeom reconstruction preserves AMAPSim topology and placement                  |   20     20     0.3s
+    Borne branches deviate the next bearer internode after pruning                     |  125    125     4.8s
+    Parameterized geometry supports omitted modular containers                         |   46     46     0.6s
+    Geometry rejects inconsistent lateral bearer identities                            |    3      3     0.0s
+    Insertion modes two and five use and persist source plagiotropic frames            |   21     21     0.6s
+    Imported ended axes synthesize explicit projection metadata                        |   20     20     0.6s
+    Insertion mode eight uses and persists an explicit light direction                 |   12     12     0.6s
+    Mechanical bending transports frames sequentially and persists as MTG angles       |   16     16     0.4s
+    Nature-two one-internode bending uses the signed shortcut                          |    3      3     0.0s
+    Planar and spatial sympodial reconstruction persist direction draws                |   28     28     0.5s
+    Insertion modes one, three, four, six, and seven persist reconstructable frames    |   45     45     0.3s
+  test-primary-insertion-geometry.jl                                                   |   25     25     0.4s
+    Primary ordinary insertion preserves zero angle and source 45-degree geometry      |   21     21     0.4s
+    Primary insertion maturation counts empty and projected growth units               |    4      4     0.0s
+  test-secondary-growth.jl                                                             |   37     37     0.5s
+    Pipe-model secondary growth preserves compatible Internode demand                  |   13     13     0.4s
+    Development refreshes the stored pipe-model primary diameter                       |    4      4     0.0s
+    Pipe-model counts direct developmental Leaf demand through its bearer axis         |   20     20     0.0s
+  test-status-ownership.jl                                                             |   20     20     0.6s
+    PlantSimEngine Status is registry-owned, never an MTG attribute                    |   20     20     0.6s
+FOCUSED_TEST_COUNTS Test.TestCounts(true, 0, 0, 0, 0, 2811, 0, 0, 0, "1m10.9s")
+FOCUSED_TEST_COMPLETE seconds=72.309485541 allocated_bytes=13306916576 gc_seconds=1.542882542 source_test_bytes_unchanged=true elapsed_seconds=82.212469541
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_kGcfWq/jl_3hAs9g
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_aoSgBV/jl_nxQDmO
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_2PkOkg/jl_LuZ6PR
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_RO5crO/jl_b2aeyG
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_RO5crO/jl_IWTEwz
+[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_gpduo1/jl_ckzJWx

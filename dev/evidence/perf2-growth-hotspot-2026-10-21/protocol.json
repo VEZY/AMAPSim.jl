@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "b9cebd1a18d21bf2fa4e243e1f2fc43de37a78a3",
+  "candidate_commit": "1351d8c977ec9306d50acae22dad8b9bc7421933",
+  "candidate_source_sha256": "e97fe3c0a07dbc5123b086b4cd7a7ad11866083017ff99d9dadaefc96c91d907",
+  "profiles": [
+    "rauh",
+    "merisier"
+  ],
+  "stages": [
+    2,
+    3
+  ],
+  "seed": 1,
+  "rng": "ordinary Xoshiro/StandardSampling in measurements; native shared tape in separate functional gates",
+  "warm_samples_per_scope": 5,
+  "processes": "one serial fresh Kaimon-controlled child per profile and revision",
+  "flags": [
+    "--startup-file=no",
+    "--threads=1",
+    "--gcthreads=1",
+    "--compile=yes",
+    "-O2"
+  ],
+  "measurement_driver_sha256": "b719a605521343dc232051fba9154df30fdebf93b49a76a41d5468743ce77a95",
+  "bud_projection": "one extra fresh plant per stage/revision, all fields; canonical IDs, no claim on every PSE cache or heap alias graph",
+  "timers": "public generate_plant includes parsing/topology/build/growth; independent fresh phased growth advance_to! excludes setup; neither is wall minus compilation",
+  "outside_timers": [
+    "pre-sample GC",
+    "fingerprints",
+    "exact RNG serialization",
+    "output extraction",
+    "retained size",
+    "diagnostic plants",
+    "report IO",
+    "sampled CPU/allocation profiling"
+  ],
+  "geometry": "ordinary growth dimensional updates included; optional full geometry/mesh reconstruction disabled",
+  "per_measurement_child_hard_seconds": 360,
+  "measurement_soft_seconds_after_include": 330,
+  "focused_hard_seconds": 240,
+  "native_replay_hard_seconds_each": 180,
+  "global_hard_seconds": 900,
+  "functional_flags": [
+    "--compile=yes",
+    "-O0",
+    "--inline=no"
+  ],
+  "acceptance": [
+    "same selected botanical state/event/ledger/queue/horizon and complete serialized RNG",
+    "same public outputs and all diagnostic bud-field projection text",
+    "focused regression tests",
+    "native shared-stream C++/Julia stage2 final MTG first-divergence guards",
+    "full package tests",
+    "no changes to historical fixtures/FPA/proofs"
+  ],
+  "profiling_limit": "Before Rauh timed scopes and diagnostics complete; 360s deadline interrupts trailing profiler text/allocations. Complete CPU flat retained; partial tree and absent allocations do not constitute completed profiling. No extra ensemble or retries.",
+  "supplemental_merisier2": {
+    "trigger": "initial simulation median13.972416ms->16.156208ms, while public median17.571ms->17.474ms",
+    "resumed_date": "2026-10-22",
+    "original_repeat_attempt": "240s hard timeout in Julia driver inlining/type inference before a complete row; retained separately, not used as timing data",
+    "warm_samples_per_scope": 11,
+    "scopes": [
+      "public_generate_plant",
+      "simulation"
+    ],
+    "discarded_iteration": 0,
+    "hard_seconds_each": 240,
+    "soft_seconds_after_include": 210,
+    "revisions": "same b9cebd1 baseline and1351d8c candidate; one serial fresh process per revision",
+    "driver_change": "invokelatest barriers in measurement orchestration only; ordinary production O2 with inlining; same driver bytes and included dispatch overhead on both revisions",
+    "selection_policy": "retain original five-sample distributions and supplemental eleven-sample distributions separately; exclude only explicit warmup row0; do not pool or select favorable iterations",
+    "verification": "same exact serialized RNG, selected botanical/event/ledger/queue state and public outputs as initial case; zero warm compilation/recompilation required"
+  }
+}

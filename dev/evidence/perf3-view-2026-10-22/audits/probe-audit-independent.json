@@ -1,0 +1,995 @@
+{
+  "attribute": {
+    "adversarial_column_order_exact_all_cases": true,
+    "frozen_column_order_exact_by_case": {
+      "reference": true,
+      "singlepass": true,
+      "unbound": false
+    },
+    "rows": [
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 486912,
+            "median_allocation_count": 13176,
+            "median_ms": 1.9407079999999999,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 634656,
+            "median_allocation_count": 13662,
+            "median_ms": 1.524791,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 668784,
+            "median_allocation_count": 15403,
+            "median_ms": 1.6091250000000001,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -2.25140712945591,
+            "median_paired_byte_reduction_percent": -23.24870388356155,
+            "median_paired_speedup": 1.229388896336442,
+            "pair_count": 15
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.57285803627267,
+            "median_paired_byte_reduction_percent": -29.544615132073922,
+            "median_paired_speedup": 1.1593878803561515,
+            "pair_count": 15
+          }
+        },
+        "horizon": "pooled_1_2_3",
+        "phase": "copy",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 58928,
+            "median_allocation_count": 1599,
+            "median_ms": 0.184833,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 69872,
+            "median_allocation_count": 1635,
+            "median_ms": 0.166083,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 74496,
+            "median_allocation_count": 1864,
+            "median_ms": 0.167083,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -2.25140712945591,
+            "median_paired_byte_reduction_percent": -18.571816453977736,
+            "median_paired_speedup": 1.1051624324195015,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.57285803627267,
+            "median_paired_byte_reduction_percent": -26.418680423567743,
+            "median_paired_speedup": 1.0892789811051993,
+            "pair_count": 5
+          }
+        },
+        "horizon": 1.0,
+        "phase": "copy",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 486912,
+            "median_allocation_count": 13176,
+            "median_ms": 1.9407079999999999,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 634656,
+            "median_allocation_count": 13662,
+            "median_ms": 1.524791,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 668784,
+            "median_allocation_count": 15403,
+            "median_ms": 1.6091250000000001,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -3.6885245901639343,
+            "median_paired_byte_reduction_percent": -30.343059936908517,
+            "median_paired_speedup": 1.2723330607276668,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.901942926533092,
+            "median_paired_byte_reduction_percent": -37.35212933753943,
+            "median_paired_speedup": 1.1707965509205314,
+            "pair_count": 5
+          }
+        },
+        "horizon": 2.0,
+        "phase": "copy",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 2339296,
+            "median_allocation_count": 74117,
+            "median_ms": 7.99625,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 2883152,
+            "median_allocation_count": 69474,
+            "median_ms": 6.5478749999999994,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 3030432,
+            "median_allocation_count": 77133,
+            "median_ms": 6.827459,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": 6.264419768744013,
+            "median_paired_byte_reduction_percent": -23.24870388356155,
+            "median_paired_speedup": 1.2073955290838632,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -4.069241874333824,
+            "median_paired_byte_reduction_percent": -29.544615132073922,
+            "median_paired_speedup": 1.1762490261750382,
+            "pair_count": 5
+          }
+        },
+        "horizon": 3.0,
+        "phase": "copy",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1312368,
+            "median_allocation_count": 17169,
+            "median_ms": 2.810667,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.007343208,
+            "median_allocated_bytes": 1294256,
+            "median_allocation_count": 17442,
+            "median_ms": 2.3487080000000002,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1001840,
+            "median_allocation_count": 17715,
+            "median_ms": 2.363708,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 15,
+            "median_paired_allocation_reduction_percent": 0.0,
+            "median_paired_byte_reduction_percent": 1.3801007034612243,
+            "median_paired_speedup": 1.1468208879569486,
+            "pair_count": 15
+          },
+          "unbound": {
+            "fewer_byte_pairs": 15,
+            "median_paired_allocation_reduction_percent": 0.4061738424045491,
+            "median_paired_byte_reduction_percent": 23.66165587701011,
+            "median_paired_speedup": 1.1689514947302126,
+            "pair_count": 15
+          }
+        },
+        "horizon": "pooled_1_2_3",
+        "phase": "attach",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 195040,
+            "median_allocation_count": 2462,
+            "median_ms": 0.322583,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 177952,
+            "median_allocation_count": 2462,
+            "median_ms": 0.317625,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 133328,
+            "median_allocation_count": 2452,
+            "median_ms": 0.30275,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 0.0,
+            "median_paired_byte_reduction_percent": 8.761279737489746,
+            "median_paired_speedup": 1.0752766666666667,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 0.4061738424045491,
+            "median_paired_byte_reduction_percent": 31.640689089417556,
+            "median_paired_speedup": 1.0655094962840626,
+            "pair_count": 5
+          }
+        },
+        "horizon": 1.0,
+        "phase": "attach",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1312368,
+            "median_allocation_count": 17169,
+            "median_ms": 2.810667,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1294256,
+            "median_allocation_count": 17442,
+            "median_ms": 2.3487080000000002,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1001840,
+            "median_allocation_count": 17715,
+            "median_ms": 2.363708,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": -1.5900751354184868,
+            "median_paired_byte_reduction_percent": 1.3801007034612243,
+            "median_paired_speedup": 1.1975151109509343,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": -3.1801502708369735,
+            "median_paired_byte_reduction_percent": 23.66165587701011,
+            "median_paired_speedup": 1.1869927105412812,
+            "pair_count": 5
+          }
+        },
+        "horizon": 2.0,
+        "phase": "attach",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 5409952,
+            "median_allocation_count": 94594,
+            "median_ms": 11.940332999999999,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.007343208,
+            "median_allocated_bytes": 5390832,
+            "median_allocation_count": 89228,
+            "median_ms": 10.421417,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 4251504,
+            "median_allocation_count": 91384,
+            "median_ms": 10.263792,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 5.672664228175148,
+            "median_paired_byte_reduction_percent": 0.3534227290741212,
+            "median_paired_speedup": 1.168579118005707,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 3.3934499016850963,
+            "median_paired_byte_reduction_percent": 21.413276864563677,
+            "median_paired_speedup": 1.1689514947302126,
+            "pair_count": 5
+          }
+        },
+        "horizon": 3.0,
+        "phase": "attach",
+        "profile": "rauh"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 67456,
+            "median_allocation_count": 1818,
+            "median_ms": 0.295292,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 77488,
+            "median_allocation_count": 1851,
+            "median_ms": 0.229416,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 83040,
+            "median_allocation_count": 2122,
+            "median_ms": 0.233333,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -2.2222222222222223,
+            "median_paired_byte_reduction_percent": -18.321428571428573,
+            "median_paired_speedup": 1.266998171596521,
+            "pair_count": 15
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.72167216721672,
+            "median_paired_byte_reduction_percent": -26.214285714285715,
+            "median_paired_speedup": 1.2385668040649471,
+            "pair_count": 15
+          }
+        },
+        "horizon": "pooled_1_2_3",
+        "phase": "copy",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 44800,
+            "median_allocation_count": 1215,
+            "median_ms": 0.148292,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 53008,
+            "median_allocation_count": 1242,
+            "median_ms": 0.117958,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 56544,
+            "median_allocation_count": 1417,
+            "median_ms": 0.127833,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -2.2222222222222223,
+            "median_paired_byte_reduction_percent": -18.321428571428573,
+            "median_paired_speedup": 1.2227421923239414,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.625514403292183,
+            "median_paired_byte_reduction_percent": -26.214285714285715,
+            "median_paired_speedup": 1.1266319319679003,
+            "pair_count": 5
+          }
+        },
+        "horizon": 1.0,
+        "phase": "copy",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 67456,
+            "median_allocation_count": 1818,
+            "median_ms": 0.295292,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 77488,
+            "median_allocation_count": 1851,
+            "median_ms": 0.229416,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 83040,
+            "median_allocation_count": 2122,
+            "median_ms": 0.233333,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -1.8151815181518152,
+            "median_paired_byte_reduction_percent": -14.871916508538899,
+            "median_paired_speedup": 1.2857180341633647,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.72167216721672,
+            "median_paired_byte_reduction_percent": -23.10246679316888,
+            "median_paired_speedup": 1.2615805802412452,
+            "pair_count": 5
+          }
+        },
+        "horizon": 2.0,
+        "phase": "copy",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 387328,
+            "median_allocation_count": 10498,
+            "median_ms": 1.62175,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 497680,
+            "median_allocation_count": 10861,
+            "median_ms": 1.2895,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 525424,
+            "median_allocation_count": 12271,
+            "median_ms": 1.285417,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -3.457801485997333,
+            "median_paired_byte_reduction_percent": -28.490581625908792,
+            "median_paired_speedup": 1.2592089957347807,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 0,
+            "median_paired_allocation_reduction_percent": -16.888931224995236,
+            "median_paired_byte_reduction_percent": -35.6535029742234,
+            "median_paired_speedup": 1.2575423498442158,
+            "pair_count": 5
+          }
+        },
+        "horizon": 3.0,
+        "phase": "copy",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 243520,
+            "median_allocation_count": 2882,
+            "median_ms": 0.44616700000000004,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 230192,
+            "median_allocation_count": 2885,
+            "median_ms": 0.37483299999999997,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 173056,
+            "median_allocation_count": 2853,
+            "median_ms": 0.378542,
+            "recompilation_seconds_total": 0.0,
+            "records": 15
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 15,
+            "median_paired_allocation_reduction_percent": -0.1040943789035392,
+            "median_paired_byte_reduction_percent": 5.473061760840999,
+            "median_paired_speedup": 1.2012181139413507,
+            "pair_count": 15
+          },
+          "unbound": {
+            "fewer_byte_pairs": 15,
+            "median_paired_allocation_reduction_percent": 0.407955124936257,
+            "median_paired_byte_reduction_percent": 28.829273103856398,
+            "median_paired_speedup": 1.1742876076872102,
+            "pair_count": 15
+          }
+        },
+        "horizon": "pooled_1_2_3",
+        "phase": "attach",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 162224,
+            "median_allocation_count": 1961,
+            "median_ms": 0.261916,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 149408,
+            "median_allocation_count": 1961,
+            "median_ms": 0.217083,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 115456,
+            "median_allocation_count": 1953,
+            "median_ms": 0.229084,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 0.0,
+            "median_paired_byte_reduction_percent": 7.900187395206628,
+            "median_paired_speedup": 1.204971579649257,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 0.407955124936257,
+            "median_paired_byte_reduction_percent": 28.829273103856398,
+            "median_paired_speedup": 1.155133413559414,
+            "pair_count": 5
+          }
+        },
+        "horizon": 1.0,
+        "phase": "attach",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 243520,
+            "median_allocation_count": 2882,
+            "median_ms": 0.44616700000000004,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 230192,
+            "median_allocation_count": 2885,
+            "median_ms": 0.37483299999999997,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 173056,
+            "median_allocation_count": 2853,
+            "median_ms": 0.378542,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": -0.1040943789035392,
+            "median_paired_byte_reduction_percent": 5.473061760840999,
+            "median_paired_speedup": 1.2114274890417867,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": 1.0062456627342125,
+            "median_paired_byte_reduction_percent": 28.93561103810775,
+            "median_paired_speedup": 1.1742876076872102,
+            "pair_count": 5
+          }
+        },
+        "horizon": 2.0,
+        "phase": "attach",
+        "profile": "merisier"
+      },
+      {
+        "cases": {
+          "reference": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1068416,
+            "median_allocation_count": 13902,
+            "median_ms": 2.405584,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "singlepass": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 1033936,
+            "median_allocation_count": 14079,
+            "median_ms": 2.058792,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          },
+          "unbound": {
+            "compilation_seconds_total": 0.0,
+            "gc_seconds_total": 0.0,
+            "median_allocated_bytes": 791824,
+            "median_allocation_count": 14266,
+            "median_ms": 2.011791,
+            "recompilation_seconds_total": 0.0,
+            "records": 5
+          }
+        },
+        "comparisons_to_reference": {
+          "singlepass": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": -1.273198100992663,
+            "median_paired_byte_reduction_percent": 3.227207379896969,
+            "median_paired_speedup": 1.1432579586408516,
+            "pair_count": 5
+          },
+          "unbound": {
+            "fewer_byte_pairs": 5,
+            "median_paired_allocation_reduction_percent": -2.618328298086606,
+            "median_paired_byte_reduction_percent": 25.88804360848209,
+            "median_paired_speedup": 1.20046387439042,
+            "pair_count": 5
+          }
+        },
+        "horizon": 3.0,
+        "phase": "attach",
+        "profile": "merisier"
+      }
+    ],
+    "scope": "copying and representative attachment only, no geometry or RNG draws",
+    "unbound_changed_column_order_state_count": 6
+  },
+  "baseline_head": "fddd2ac88183ac92d6ad67ed7f989f1e2b2ebe33",
+  "baseline_reconstruction_sha256": "5292d8b827c5a1c235c737aa42a56054a6ccd5e827825e741cac30b1a5903658",
+  "check_count": 90,
+  "construction": {
+    "merisier": {
+      "cases": {
+        "columnar_implicit_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 821968,
+          "median_allocation_count": 13995,
+          "median_ms": 2.2168330000000003,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        },
+        "columnar_known_root_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 821968,
+          "median_allocation_count": 13995,
+          "median_ms": 2.1029579999999997,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        },
+        "dict_implicit_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 1230752,
+          "median_allocation_count": 13766,
+          "median_ms": 2.519709,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        },
+        "dict_known_root_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 1230752,
+          "median_allocation_count": 13766,
+          "median_ms": 2.463709,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        }
+      },
+      "comparisons_to_dict_implicit_id": {
+        "columnar_implicit_id": {
+          "fewer_byte_pairs": 3,
+          "median_paired_allocation_reduction_percent": -1.6635188144704345,
+          "median_paired_byte_reduction_percent": 33.214164998309975,
+          "median_paired_speedup": 1.1457407932848347,
+          "pair_count": 3
+        },
+        "columnar_known_root_id": {
+          "fewer_byte_pairs": 3,
+          "median_paired_allocation_reduction_percent": -1.6635188144704345,
+          "median_paired_byte_reduction_percent": 33.214164998309975,
+          "median_paired_speedup": 1.1981737153095784,
+          "pair_count": 3
+        },
+        "dict_known_root_id": {
+          "fewer_byte_pairs": 0,
+          "median_paired_allocation_reduction_percent": 0.0,
+          "median_paired_byte_reduction_percent": 0.0,
+          "median_paired_speedup": 1.020251456115686,
+          "pair_count": 3
+        }
+      },
+      "node_count": 161,
+      "shape_and_sorted_attributes_exact": true
+    },
+    "rauh": {
+      "cases": {
+        "columnar_implicit_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 4339280,
+          "median_allocation_count": 92781,
+          "median_ms": 11.112957999999999,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        },
+        "columnar_known_root_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 4339280,
+          "median_allocation_count": 92781,
+          "median_ms": 11.46375,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        },
+        "dict_implicit_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 6582736,
+          "median_allocation_count": 96904,
+          "median_ms": 12.668624999999999,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        },
+        "dict_known_root_id": {
+          "compilation_seconds_total": 0.0,
+          "gc_seconds_total": 0.0,
+          "median_allocated_bytes": 6582736,
+          "median_allocation_count": 96904,
+          "median_ms": 13.938,
+          "recompilation_seconds_total": 0.0,
+          "records": 3
+        }
+      },
+      "comparisons_to_dict_implicit_id": {
+        "columnar_implicit_id": {
+          "fewer_byte_pairs": 3,
+          "median_paired_allocation_reduction_percent": 4.254726327086601,
+          "median_paired_byte_reduction_percent": 34.08090496109824,
+          "median_paired_speedup": 1.146018702279806,
+          "pair_count": 3
+        },
+        "columnar_known_root_id": {
+          "fewer_byte_pairs": 3,
+          "median_paired_allocation_reduction_percent": 4.254726327086601,
+          "median_paired_byte_reduction_percent": 34.08090496109824,
+          "median_paired_speedup": 1.1559974783655222,
+          "pair_count": 3
+        },
+        "dict_known_root_id": {
+          "fewer_byte_pairs": 0,
+          "median_paired_allocation_reduction_percent": 0.0,
+          "median_paired_byte_reduction_percent": 0.0,
+          "median_paired_speedup": 0.9716531431329332,
+          "pair_count": 3
+        }
+      },
+      "node_count": 772,
+      "shape_and_sorted_attributes_exact": true
+    }
+  },
+  "limitations": [
+    "Attribute probe groups cases rather than alternating order; timings are diagnostic.",
+    "Construction shape oracle sorts attribute keys, so its exactness does not itself establish column iteration order.",
+    "Attribute probe detects changed column key iteration order for unbound staging on all six frozen states; adversarial cases alone preserve order.",
+    "Construction probe augments eight keys and preserves actual parent connectivity, but omits bending/insertion.",
+    "Merisier constructor allocation count rises despite fewer allocated bytes.",
+    "Known-root IDs show no allocation benefit in this bounded probe; timing differences remain noisy."
+  ],
+  "runs": {
+    "attribute-probe-final": {
+      "clean_close": true,
+      "driver": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-copy-probe.jl",
+      "driver_sha256": "3e12c770099652cab983bdac2faf52013ca17a5cd9b9107d87dbd6c00ff4b764",
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline",
+        "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-copy-probe.jl"
+      ],
+      "process_elapsed_seconds": 8.02734275,
+      "source_guard_count": 283,
+      "source_guards_match_at_audit": true
+    },
+    "construction-probe": {
+      "clean_close": true,
+      "driver": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-construction-probe.jl",
+      "driver_sha256": "c6561ea8e54e3cb3744aa6760f6c479efd9746f3564ed1e85de89b5baaa5d2fe",
+      "flags": [
+        "--startup-file=no",
+        "--threads=1",
+        "--gcthreads=1",
+        "--compile=yes",
+        "-O2",
+        "--project=/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline",
+        "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-construction-probe.jl"
+      ],
+      "process_elapsed_seconds": 7.819342417,
+      "source_guard_count": 283,
+      "source_guards_match_at_audit": true
+    }
+  },
+  "scope": "attribute copy and constructor microprobes only; no full geometry, RNG or display validation",
+  "status": "passed"
+}

@@ -1,0 +1,56 @@
+{
+  "comparison_status": "passed_exact_comparison",
+  "omitted": "Frozen 3.7 MiB binary, RPC transport, secrets/config, tool/schema inventories, unrelated historical outputs and generated artifacts.",
+  "runs": {
+    "attribute-probe": {
+      "close_receipt": "(elapsed_seconds = 1.28180725, running = false, exitcode = 1, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "29b02c7b6c224559c6b51b70b7ba0a3565420dfe3d9d48ca6463069530f83454",
+      "metric_status": "setup_failure_excluded_from_metrics",
+      "source_guard_count": 283
+    },
+    "attribute-probe-final": {
+      "close_receipt": "(elapsed_seconds = 8.02734275, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "3e12c770099652cab983bdac2faf52013ca17a5cd9b9107d87dbd6c00ff4b764",
+      "metric_status": "completed",
+      "source_guard_count": 283
+    },
+    "baseline-tests": {
+      "close_receipt": "(elapsed_seconds = 9.107791042, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "5a8d05b037434471f1db0ae152d1bbce9f9e56edf0ff46f666e4ddc93c79cfc2",
+      "metric_status": "completed",
+      "source_guard_count": 175
+    },
+    "comparison": {
+      "close_receipt": "(elapsed_seconds = 252.217448208, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "b757054811ff173191413dfe4e293ac9fea6952f2733fcd1a361edf15c00685c",
+      "metric_status": "completed",
+      "source_guard_count": 284
+    },
+    "construction-probe": {
+      "close_receipt": "(elapsed_seconds = 7.819342417, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "c6561ea8e54e3cb3744aa6760f6c479efd9746f3564ed1e85de89b5baaa5d2fe",
+      "metric_status": "completed",
+      "source_guard_count": 283
+    },
+    "controller": {
+      "close_receipt": "(elapsed_seconds = 51.779266709, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "bf51dde547b8181a9d1ae6d63645a7daa86a919b5b0535fce083994c7b68aca4",
+      "metric_status": "completed",
+      "source_guard_count": 284
+    },
+    "focused": {
+      "close_receipt": "(elapsed_seconds = 103.411497834, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "189c40ae744bce724832737e8b3ff530a21e1da000b96e21019508317a5fc5ee",
+      "metric_status": "completed",
+      "source_guard_count": 284
+    },
+    "profile": {
+      "close_receipt": "(elapsed_seconds = 40.068738625, running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "driver_sha256_at_launch": "e956b66684e30bd05af7eaa272c16c270b383d6f718228f0c6dd8ef3d108d737",
+      "metric_status": "completed",
+      "source_guard_count": 283
+    }
+  },
+  "schema_version": 1,
+  "setup_failure": "Initial attribute probe failed at its header before measurements; preserved separately and excluded from metrics."
+}

@@ -1,0 +1,16 @@
+ERROR: LoadError: cannot document the following expression:
+
+using AMAPSim, Random, Serialization, SHA, TOML, Statistics
+
+Stacktrace:
+ [1] error(::String, ::String)
+   @ Base ./error.jl:54
+ [2] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-copy-probe.jl:1
+ [3] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [4] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [5] _start()
+   @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-copy-probe.jl:1

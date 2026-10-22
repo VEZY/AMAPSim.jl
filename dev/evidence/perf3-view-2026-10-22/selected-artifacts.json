@@ -1,0 +1,617 @@
+{
+  "artifacts": [
+    {
+      "bytes": 668,
+      "path": "runs/attribute-probe/close-args.json",
+      "sha256": "909158562b9d0b7a4df96935ff961f12fbb5d64e44b81c46edbdb0448cecef50",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/close-args.json"
+    },
+    {
+      "bytes": 258,
+      "path": "runs/attribute-probe/close-result.json",
+      "sha256": "6c1aa8c6f99cad9cdd15f2bbc8e79cd15b490128e5f9e74e3e8153e1b80a7309",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/close-result.json"
+    },
+    {
+      "bytes": 1818,
+      "path": "runs/attribute-probe/launch-args.json",
+      "sha256": "4554c3daf75b8c9bf5ed71dd7710a50124434470e5cab27408a5f6f030373ec9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/attribute-probe/launch-result.json",
+      "sha256": "54f36f5ad265f20f9604b9e234faa2559d15cf063ad8e8db427d1c2d9c57c514",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/launch-result.json"
+    },
+    {
+      "bytes": 605,
+      "path": "runs/attribute-probe/process.log",
+      "sha256": "285f85df66dec8dfedd5ba0e6c1c729c10ff9389dfad2094943f1efa103cd5f0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/process.log"
+    },
+    {
+      "bytes": 42062,
+      "path": "runs/attribute-probe/source-before.json",
+      "sha256": "7b84c9701b96aba532443119c80d59000edd71c978b9fb69f59287a6d0e9982b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/source-before.json"
+    },
+    {
+      "bytes": 426,
+      "path": "runs/attribute-probe/status-args.json",
+      "sha256": "29037b31e2c4ae1de7ba060b50eb4a2df0812b14a2fbd2470a0f13bfb505011f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/status-args.json"
+    },
+    {
+      "bytes": 258,
+      "path": "runs/attribute-probe/status-result.json",
+      "sha256": "3c06325badd97b924e7bc301bcb5ffc49f2df890a6be674626494fccf464a9bd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe/status-result.json"
+    },
+    {
+      "bytes": 53906,
+      "path": "runs/attribute-probe-final/attribute-copy-probe.toml",
+      "sha256": "1385c230e21f0a122a621f747d39d405df366562aa0ae771e4a47045aa8a79cc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/attribute-copy-probe.toml"
+    },
+    {
+      "bytes": 740,
+      "path": "runs/attribute-probe-final/close-args.json",
+      "sha256": "35d4c941b005316f0363e8cbc99f753e5f567a696f3f79297f65ed1f2a2224a0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/close-args.json"
+    },
+    {
+      "bytes": 258,
+      "path": "runs/attribute-probe-final/close-result.json",
+      "sha256": "67ad357bc6870c6f9d742d8c3d6bfb0a9c2b975acb27c891db28b1539431e2ab",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/close-result.json"
+    },
+    {
+      "bytes": 1956,
+      "path": "runs/attribute-probe-final/launch-args.json",
+      "sha256": "d62b96147d39725f026f641c72c3e4707174b88d8788129ac64ed9fe31712825",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/attribute-probe-final/launch-result.json",
+      "sha256": "0ec904d4e92df5558ed7773c97d44759002da165bfe9917ccbe2a9be9fa97396",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/launch-result.json"
+    },
+    {
+      "bytes": 375,
+      "path": "runs/attribute-probe-final/process.log",
+      "sha256": "df29c3ad2bee25533a36fc349bf6b500f5d3b48a8560463a6826aacb59b81513",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/process.log"
+    },
+    {
+      "bytes": 42062,
+      "path": "runs/attribute-probe-final/source-before.json",
+      "sha256": "9dc0e21fc2869c1f7771c8b913da7f58d71619fe144029f41ebe02cab8e526df",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/source-before.json"
+    },
+    {
+      "bytes": 468,
+      "path": "runs/attribute-probe-final/status-args.json",
+      "sha256": "04bdd707c04a132bd41f9a0da66811c85dc984b250bc1f900eb34d200eb8b002",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-probe-final/status-args.json"
+    },
+    {
+      "bytes": 656,
+      "path": "runs/baseline-tests/close-args.json",
+      "sha256": "2a226fc9e46223627bdbc74fa84e731f5541e90a358d028caf766eef90e3ce86",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/close-args.json"
+    },
+    {
+      "bytes": 259,
+      "path": "runs/baseline-tests/close-result.json",
+      "sha256": "da63c7e19b460122ed874ef6929ed2b995e68af06671c91f8d8b7cb1a6df8255",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/close-result.json"
+    },
+    {
+      "bytes": 1755,
+      "path": "runs/baseline-tests/launch-args.json",
+      "sha256": "027a1221990b9967b636c05cbb82ec93d8f16c3796833b31b4be607ca8edbbac",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/baseline-tests/launch-result.json",
+      "sha256": "3b47bfbcc934dd02928c554b5763cd7f25f95d8c3fc6faa6990097c15f1d475d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/launch-result.json"
+    },
+    {
+      "bytes": 641,
+      "path": "runs/baseline-tests/process.log",
+      "sha256": "e25c8420f91776f6d09f6b3a52c111a6d5ddea020ae2644697cf97abe98f1f0f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/process.log"
+    },
+    {
+      "bytes": 26989,
+      "path": "runs/baseline-tests/source-before.json",
+      "sha256": "2ecfde0a97cc59859e69b76988e6e151a79905def44fe04ef47f2a4733757645",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/source-before.json"
+    },
+    {
+      "bytes": 419,
+      "path": "runs/baseline-tests/status-args.json",
+      "sha256": "e70e8a50fa7dbc73cad6c0ed7c92314b1311db03c0c9f5f4e39b9b45859acbfa",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/status-args.json"
+    },
+    {
+      "bytes": 259,
+      "path": "runs/baseline-tests/status-result.json",
+      "sha256": "ad5913b880a824b7ce5ed828c9f38e441eeb9b6191c028734e10c920a4abc8a9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-tests/status-result.json"
+    },
+    {
+      "bytes": 608,
+      "path": "runs/comparison/close-args.json",
+      "sha256": "7bb2c527a110e715d3f7a5c8b091c8a572f95ef70bf0cf5622529ac55a63a2c1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/close-args.json"
+    },
+    {
+      "bytes": 261,
+      "path": "runs/comparison/close-result.json",
+      "sha256": "c09f060da9644e0625a0a0c575528d41250f0b2570f44b3f1ec4b5a17a2703f5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/close-result.json"
+    },
+    {
+      "bytes": 481963,
+      "path": "runs/comparison/comparison.toml",
+      "sha256": "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml"
+    },
+    {
+      "bytes": 1690,
+      "path": "runs/comparison/launch-args.json",
+      "sha256": "56fb097627512f0d3dba844b427e83e1e552798f710bc3eb5a256afcbec29f42",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/comparison/launch-result.json",
+      "sha256": "05a589ed58abcbb14c7ec70d7f89b91767192dfb340ade5636d2b3114b2fd97d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/launch-result.json"
+    },
+    {
+      "bytes": 2870,
+      "path": "runs/comparison/process.log",
+      "sha256": "e322ae023d9b251123bce3ca7ab8990d8af08ab06ea88cdf1c613cfdd1eb9de6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/process.log"
+    },
+    {
+      "bytes": 42195,
+      "path": "runs/comparison/source-before.json",
+      "sha256": "e86f5eea660fe52a92c6adc09fb777143acfff47fa773ebe3c14a8efd20a6a75",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/source-before.json"
+    },
+    {
+      "bytes": 391,
+      "path": "runs/comparison/status-args.json",
+      "sha256": "268aaeeb0203b7a3c9018f6af6d88a050ead1eca74f1b839aa0576721a74c2f2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/status-args.json"
+    },
+    {
+      "bytes": 704,
+      "path": "runs/construction-probe/close-args.json",
+      "sha256": "61f29dcf1bc182b81d5d4c5b3a80ddcf0fabdb10b489e150d1d1f49aeffe9ed2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/close-args.json"
+    },
+    {
+      "bytes": 259,
+      "path": "runs/construction-probe/close-result.json",
+      "sha256": "73d2e64d5316a981cdba64ba444c52ec64f6f2a1a259dd676192de18097b18dd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/close-result.json"
+    },
+    {
+      "bytes": 1890,
+      "path": "runs/construction-probe/launch-args.json",
+      "sha256": "380445d5395d002b9f98e3ed7cdc48e992b9000fe81ece4abdcd7e15fe1d984a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/construction-probe/launch-result.json",
+      "sha256": "a52a314a22984345590059c864ceca416b36b1ee7f7e04a24efaa7dfda7e4ef2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/launch-result.json"
+    },
+    {
+      "bytes": 98,
+      "path": "runs/construction-probe/process.log",
+      "sha256": "e48fdb319cc765705836c194ca056af18eca70295763f6fef0d36b0197d3ca3c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/process.log"
+    },
+    {
+      "bytes": 42068,
+      "path": "runs/construction-probe/source-before.json",
+      "sha256": "101edbc5a2fc6dd8d0c15df504c45708c3f64027fec65bd155e63f5abdef3161",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/source-before.json"
+    },
+    {
+      "bytes": 447,
+      "path": "runs/construction-probe/status-args.json",
+      "sha256": "43edd326d485771490e4742f6f3ffa6f9772d452bd738ad9cd6f95c00a35e632",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/status-args.json"
+    },
+    {
+      "bytes": 259,
+      "path": "runs/construction-probe/status-result.json",
+      "sha256": "b139a96d4f6277f1838228da74f1f27514b9bcb5f03dd4e066a18e8629ec0435",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/status-result.json"
+    },
+    {
+      "bytes": 9740,
+      "path": "runs/construction-probe/view-construction-probe.toml",
+      "sha256": "7424b3823dd5ab7e459e9d51001d785cf284771b1eac11cf48c2c21da30b3454",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/construction-probe/view-construction-probe.toml"
+    },
+    {
+      "bytes": 608,
+      "path": "runs/controller/close-args.json",
+      "sha256": "f34985cc168b022ea91ffda0ca8c8282f573d2dce8e346de20cc5e30a24b20a3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/close-args.json"
+    },
+    {
+      "bytes": 260,
+      "path": "runs/controller/close-result.json",
+      "sha256": "77300ad78564dc18f491fa0bbee7bf3743d8940c0cb3a14ffd718369c8fa7ff3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/close-result.json"
+    },
+    {
+      "bytes": 1660,
+      "path": "runs/controller/launch-args.json",
+      "sha256": "12a4706aa922b40539570e12ac8b14785fb0191f0fc94963c08445462da6fa77",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/controller/launch-result.json",
+      "sha256": "4fd192417568693750dca3b769807b3e662aa5c04f8d7a00f0ee2445a7fa7726",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/launch-result.json"
+    },
+    {
+      "bytes": 150,
+      "path": "runs/controller/process.log",
+      "sha256": "8b01ea56f41992e26778d60ef359f95c58e8af6550a8b296ff22d7ba0467a64e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/process.log"
+    },
+    {
+      "bytes": 42176,
+      "path": "runs/controller/source-before.json",
+      "sha256": "502318e76b6c0fab8c87f75c52950092d2183635bb887ef8b83ce1ddc6d0c68b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/source-before.json"
+    },
+    {
+      "bytes": 391,
+      "path": "runs/controller/status-args.json",
+      "sha256": "676b5abb9497420d6a19aa34eab47b2bfe679c18a4ad1bd68a663e0060d931cc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/status-args.json"
+    },
+    {
+      "bytes": 288,
+      "path": "runs/controller/status-result.json",
+      "sha256": "49a8192c368f97a26d9cb4457334b0644925813becaa29b46d3c682fba64f709",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller/status-result.json"
+    },
+    {
+      "bytes": 572,
+      "path": "runs/focused/close-args.json",
+      "sha256": "f678c23024931a947d003d22b28c4d107247011dc9382b933833b972a1859cf4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/close-args.json"
+    },
+    {
+      "bytes": 261,
+      "path": "runs/focused/close-result.json",
+      "sha256": "7554effe694311bcc5845e1898ca9a295c8db576acdca18d1d50fba1363cd644",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/close-result.json"
+    },
+    {
+      "bytes": 1588,
+      "path": "runs/focused/launch-args.json",
+      "sha256": "e92158480896e40bc94dbabd99a00e8dc3288dee1666b35ce622fa38104b4730",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/focused/launch-result.json",
+      "sha256": "f00de40729c18ed3c3bb44c2107b08c3f553849f13b9218ba583d9e8230da6d1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/launch-result.json"
+    },
+    {
+      "bytes": 39078,
+      "path": "runs/focused/process.log",
+      "sha256": "353c4a70a72ba840e79514b838c6b0a60e65fe2120c2e2e76530bfe13ad66779",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/process.log"
+    },
+    {
+      "bytes": 42170,
+      "path": "runs/focused/source-before.json",
+      "sha256": "e8bfbf204deb8dd8cd7aa3847a5e504144f9e3233da88539b24ebbd199b47824",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/source-before.json"
+    },
+    {
+      "bytes": 370,
+      "path": "runs/focused/status-args.json",
+      "sha256": "bb2b19470c614cfc3d1f1c633f8837efa34f03016a0546d8a5511b5a94026ea4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/status-args.json"
+    },
+    {
+      "bytes": 288,
+      "path": "runs/focused/status-result.json",
+      "sha256": "cd4732660674383c0b03d7ec1f30267a2a6ff5046a061b489d811a6e821a5b0d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused/status-result.json"
+    },
+    {
+      "bytes": 572,
+      "path": "runs/profile/close-args.json",
+      "sha256": "cc3e92bfe323e98e24129f058d58089cd59cbde6bfa72236a49ea51b3eb190b4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/close-args.json"
+    },
+    {
+      "bytes": 260,
+      "path": "runs/profile/close-result.json",
+      "sha256": "6518f1de9ee31fb9cf47c34cf86621e61e5677f1f93d377a4c7bdbbff737a58c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/close-result.json"
+    },
+    {
+      "bytes": 1630,
+      "path": "runs/profile/launch-args.json",
+      "sha256": "8a8878988bdf76341bca68a7912a9cce6c06455b113ced2d47fbc1d13c094bb7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/profile/launch-result.json",
+      "sha256": "1a447ce21df8b91395311a100c28f2aa52c994d2f019578e94f9477650b8bd76",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/launch-result.json"
+    },
+    {
+      "bytes": 3061,
+      "path": "runs/profile/merisier-profile.txt",
+      "sha256": "13d59b27e2bb253c8ff79d810b901d22e651fd99f34a29a7d9134df4f1a227c6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/merisier-profile.txt"
+    },
+    {
+      "bytes": 427,
+      "path": "runs/profile/process.log",
+      "sha256": "77b1ef9b7cd0ab16143f6abc00b301403b438758fed4a67215897792409b0f38",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/process.log"
+    },
+    {
+      "bytes": 9388,
+      "path": "runs/profile/rauh-profile.txt",
+      "sha256": "847dd304391bcfc14aa6053dca19cee849d43f9eff63f289ce7467edcac281b4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/rauh-profile.txt"
+    },
+    {
+      "bytes": 42054,
+      "path": "runs/profile/source-before.json",
+      "sha256": "11ea243161a09fb729b2f49de606f06dfd3ea5872bf53483f3c629f727d74167",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/source-before.json"
+    },
+    {
+      "bytes": 370,
+      "path": "runs/profile/status-args.json",
+      "sha256": "168b1cae5123d92af8dbf5531ffee00b59b8f16418ea57b5f816bdec397ed48d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/status-args.json"
+    },
+    {
+      "bytes": 260,
+      "path": "runs/profile/status-result.json",
+      "sha256": "9b35508babfecae614fe06f55b5facc4a83fea31802b4e9f10ef0ad56154e5ef",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile/status-result.json"
+    },
+    {
+      "bytes": 8812,
+      "path": "drivers/attribute-copy-probe-before-header-fix.jl",
+      "sha256": "29b02c7b6c224559c6b51b70b7ba0a3565420dfe3d9d48ca6463069530f83454",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-copy-probe-before-header-fix.jl"
+    },
+    {
+      "bytes": 8810,
+      "path": "drivers/attribute-copy-probe.jl",
+      "sha256": "3e12c770099652cab983bdac2faf52013ca17a5cd9b9107d87dbd6c00ff4b764",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/attribute-copy-probe.jl"
+    },
+    {
+      "bytes": 9642,
+      "path": "drivers/audit-probes.py",
+      "sha256": "72c6b18fa2231185f9299d294c3f60ec76c1da98aec0e27de66efee58183621a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/audit-probes.py"
+    },
+    {
+      "bytes": 18851,
+      "path": "drivers/audit-view-comparison.py",
+      "sha256": "928f811967275e68b243f6cd1698863e51c79d590ba087ba143a8fe22c1e8a9f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/audit-view-comparison.py"
+    },
+    {
+      "bytes": 430,
+      "path": "drivers/baseline-copy-tests.jl",
+      "sha256": "5a8d05b037434471f1db0ae152d1bbce9f9e56edf0ff46f666e4ddc93c79cfc2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-copy-tests.jl"
+    },
+    {
+      "bytes": 97086,
+      "path": "sources/baseline-reconstruction.jl",
+      "sha256": "5292d8b827c5a1c235c737aa42a56054a6ccd5e827825e741cac30b1a5903658",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/baseline-reconstruction.jl"
+    },
+    {
+      "bytes": 12255,
+      "path": "drivers/collect-view-evidence.py",
+      "sha256": "84b57ce315d70414223a411e182e36ca5a907bf3f4668bca59fb95c82e3e6a36",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/collect-view-evidence.py"
+    },
+    {
+      "bytes": 761,
+      "path": "drivers/compare.jl",
+      "sha256": "b757054811ff173191413dfe4e293ac9fea6952f2733fcd1a361edf15c00685c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/compare.jl"
+    },
+    {
+      "bytes": 232,
+      "path": "drivers/controller-tests.jl",
+      "sha256": "bf51dde547b8181a9d1ae6d63645a7daa86a919b5b0535fce083994c7b68aca4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/controller-tests.jl"
+    },
+    {
+      "bytes": 799,
+      "path": "audits/diagnostic-close-audit.json",
+      "sha256": "7833992efed8759c8f4b7a76cec21d04dde31f2dccd8fa5253b35b196b167885",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/diagnostic-close-audit.json"
+    },
+    {
+      "bytes": 3532,
+      "path": "drivers/focused-tests.jl",
+      "sha256": "189c40ae744bce724832737e8b3ff530a21e1da000b96e21019508317a5fc5ee",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/focused-tests.jl"
+    },
+    {
+      "bytes": 2859,
+      "path": "drivers/manage-run.py",
+      "sha256": "36ee5aa4f386cf62b7153cd78ad4534817753fd80c211ac6ea8990d6f00b1d6f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/manage-run.py"
+    },
+    {
+      "bytes": 35744,
+      "path": "audits/probe-audit-independent.json",
+      "sha256": "ca15614d2e9d4769752f81f0ab2802c5ead66943d89cac24da7fd700c38fe007",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/probe-audit-independent.json"
+    },
+    {
+      "bytes": 1011,
+      "path": "drivers/profile-geometry.jl",
+      "sha256": "e956b66684e30bd05af7eaa272c16c270b383d6f718228f0c6dd8ef3d108d737",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/profile-geometry.jl"
+    },
+    {
+      "bytes": 5708,
+      "path": "drivers/test-geometry-view-attributes.jl",
+      "sha256": "8cacb8e24607d379ad400f3c75d2367d48daf45991a38d5b89645f0d234a432d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/test-geometry-view-attributes.jl"
+    },
+    {
+      "bytes": 358424,
+      "path": "audits/view-comparison-independent.json",
+      "sha256": "29a9a4eb14821ed77ce53315ddfe4b43b1128b134cfa4d78e203bdf9df08cb0f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-comparison-independent.json"
+    },
+    {
+      "bytes": 8282,
+      "path": "drivers/view-construction-probe.jl",
+      "sha256": "c6561ea8e54e3cb3744aa6760f6c479efd9746f3564ed1e85de89b5baaa5d2fe",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-construction-probe.jl"
+    },
+    {
+      "bytes": 3532,
+      "path": "experiments/view-construction-review.md",
+      "sha256": "dc39071e31682734678688ed4a93aae4c2901120defe7d44d706b910698d8633",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-construction-review.md"
+    },
+    {
+      "bytes": 336,
+      "path": "context/provenance-result.json",
+      "sha256": "c016a209b908c0848370e53626cdef2f05afba73e8a75a99bb6ecb7b37f248d6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/provenance-result.json"
+    },
+    {
+      "bytes": 491,
+      "path": "context/investigate-result.json",
+      "sha256": "8ead3fea568c888e686f9441e3cd428e6bccb64af813d4f88df9b143b14572be",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/investigate-result.json"
+    },
+    {
+      "bytes": 0,
+      "path": "environments/test-project/Manifest-v1.13.toml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Manifest-v1.13.toml"
+    },
+    {
+      "bytes": 1417,
+      "path": "environments/test-project/Project.toml",
+      "sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+    },
+    {
+      "bytes": 80384,
+      "path": "environments/measured/Manifest.toml",
+      "sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline/Manifest.toml"
+    },
+    {
+      "bytes": 881,
+      "path": "environments/measured/Project.toml",
+      "sha256": "f61af39d03f4d5c8aa5a1e8657a255ffe09deb199276a831fb4a8ddc44998f85",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline/Project.toml"
+    },
+    {
+      "bytes": 1224,
+      "path": "environments/package-workspace/Project.toml",
+      "sha256": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml"
+    },
+    {
+      "bytes": 44563,
+      "path": "environments/package-workspace/Manifest.toml",
+      "sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml"
+    },
+    {
+      "bytes": 69778,
+      "path": "audits/frozen-inputs.bin.toml",
+      "sha256": "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml"
+    },
+    {
+      "bytes": 97258,
+      "path": "sources/candidate-reconstruction.jl",
+      "sha256": "a5d5c3f22d8ef4f06dcffe589204147da96d82ba0fc7e0db741735a7a92d6a6a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl"
+    },
+    {
+      "bytes": 33040,
+      "path": "sources/candidate-perf3_geometry.jl",
+      "sha256": "96b7a5b1284f50fe1858f75085ae695eb5db03de4ff65ca81496a1ad76bcf274",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf3_geometry.jl"
+    },
+    {
+      "bytes": 5708,
+      "path": "sources/test-geometry-view-attributes.jl",
+      "sha256": "8cacb8e24607d379ad400f3c75d2367d48daf45991a38d5b89645f0d234a432d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-view-attributes.jl"
+    },
+    {
+      "bytes": 27851,
+      "path": "sources/test-benchmark-harness.jl",
+      "sha256": "ccd45e9acab1ef13bd8c3530c1de5121bb75996656d35de9daf56faf5c2ad43d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-benchmark-harness.jl"
+    },
+    {
+      "bytes": 19763,
+      "path": "audits/source-inventory.json",
+      "sha256": "f67e6a9a68bc1fab46f7f313034ff557afcc51c096937bf703b1da62898a60f8",
+      "source_path": "generated by collect-view-evidence.py"
+    },
+    {
+      "bytes": 1781,
+      "path": "audits/environment-inventory.json",
+      "sha256": "d0d2de6f4a0669b3be135aa4d7dc2ef4b36615b5a7c02c78e70055c1750b1086",
+      "source_path": "generated by collect-view-evidence.py"
+    },
+    {
+      "bytes": 2989,
+      "path": "audits/collection-receipt.json",
+      "sha256": "f9b554a158d004c685f09759f7fc50d0f65bfc76b8a5ad2bbf23d1348734fddb",
+      "source_path": "generated by collect-view-evidence.py"
+    }
+  ],
+  "manifests_require_explicit_force_stage": [
+    "dev/evidence/perf3-view-2026-10-22/environments/test-project/Manifest-v1.13.toml",
+    "dev/evidence/perf3-view-2026-10-22/environments/measured/Manifest.toml",
+    "dev/evidence/perf3-view-2026-10-22/environments/package-workspace/Manifest.toml"
+  ],
+  "schema_version": 1,
+  "total_artifact_bytes": 1916325
+}

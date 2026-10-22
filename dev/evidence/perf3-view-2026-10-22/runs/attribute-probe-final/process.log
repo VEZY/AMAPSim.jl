@@ -1,0 +1,7 @@
+ATTRIBUTE_PROBE profile=rauh horizon=1.0 organs=30
+ATTRIBUTE_PROBE profile=rauh horizon=2.0 organs=196
+ATTRIBUTE_PROBE profile=rauh horizon=3.0 organs=773
+ATTRIBUTE_PROBE profile=merisier horizon=1.0 organs=23
+ATTRIBUTE_PROBE profile=merisier horizon=2.0 organs=38
+ATTRIBUTE_PROBE profile=merisier horizon=3.0 organs=162
+ATTRIBUTE_PROBE_COMPLETE rows=180 seconds=4.650751834

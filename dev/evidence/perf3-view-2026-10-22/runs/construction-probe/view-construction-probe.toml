@@ -1,0 +1,323 @@
+amapsim_path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+driver_sha256 = "c6561ea8e54e3cb3744aa6760f6c479efd9746f3564ed1e85de89b5baaa5d2fe"
+elapsed_seconds_excluding_initial_imports = 3.565918417
+inputs_sha256 = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+julia_version = "1.13.1"
+max_nodes_per_profile = 1000
+mtg_path = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+scope = "constructor microprobe, not full geometry"
+source_files_unchanged = true
+status = "passed"
+
+[[profiles]]
+exact_all_variants = true
+expected_view_sha256 = "5d3d2fabaf64de9de573cc84b5b534ad1ff2ce028006fe40cb1921eaa77305fa"
+horizon = 3.0
+node_count = 772
+profile = "rauh"
+source_sha256_before = "6f42569ceec003dbc54b34a4e4d9028da86b5d17b71e61110dfc38186f419c21"
+source_unchanged = true
+
+    [[profiles.priming]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.013340917
+    variant = "dict_implicit_id"
+    [[profiles.priming]]
+    allocated_bytes = 7417856
+    allocation_count = 145503
+    compile_seconds = 0.040167959
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.051599292
+    variant = "columnar_implicit_id"
+    [[profiles.priming]]
+    allocated_bytes = 6735392
+    allocation_count = 99744
+    compile_seconds = 0.005371792
+    gc_seconds = 0.066157
+    recompile_seconds = 0.0
+    seconds = 0.084951208
+    variant = "dict_known_root_id"
+    [[profiles.priming]]
+    allocated_bytes = 4450672
+    allocation_count = 94740
+    compile_seconds = 0.00578575
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.016864542
+    variant = "columnar_known_root_id"
+
+    [[profiles.warm]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.01446775
+    variant = "dict_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 4339280
+    allocation_count = 92781
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.011112958
+    variant = "columnar_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.014354125
+    variant = "dict_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 4339280
+    allocation_count = 92781
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.01155675
+    variant = "columnar_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 4339280
+    allocation_count = 92781
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.01146375
+    variant = "columnar_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.013938
+    variant = "dict_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 4339280
+    allocation_count = 92781
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.011616792
+    variant = "columnar_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.012668625
+    variant = "dict_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.012606875
+    variant = "dict_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 4339280
+    allocation_count = 92781
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.011000584
+    variant = "columnar_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 6582736
+    allocation_count = 96904
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.012974666
+    variant = "dict_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 4339280
+    allocation_count = 92781
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.010905625
+    variant = "columnar_known_root_id"
+[[profiles]]
+exact_all_variants = true
+expected_view_sha256 = "d74c597e4d7420accf3e29d470687a8176cacaaee0a925c1d5b62ef7f01e5e80"
+horizon = 3.0
+node_count = 161
+profile = "merisier"
+source_sha256_before = "f038d00982224307a90ee933ba6f896a26655295cb99268576e76a1553ae9c40"
+source_unchanged = true
+
+    [[profiles.priming]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002664
+    variant = "dict_implicit_id"
+    [[profiles.priming]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002118
+    variant = "columnar_implicit_id"
+    [[profiles.priming]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0025495
+    variant = "dict_known_root_id"
+    [[profiles.priming]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00213225
+    variant = "columnar_known_root_id"
+
+    [[profiles.warm]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.002470917
+    variant = "dict_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.002234708
+    variant = "columnar_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.002463709
+    variant = "dict_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.002078083
+    variant = "columnar_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.002102958
+    variant = "columnar_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.002443875
+    variant = "dict_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.002111583
+    variant = "columnar_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.002519709
+    variant = "dict_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.002539916
+    variant = "dict_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.002216833
+    variant = "columnar_implicit_id"
+    [[profiles.warm]]
+    allocated_bytes = 1230752
+    allocation_count = 13766
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.0024895
+    variant = "dict_known_root_id"
+    [[profiles.warm]]
+    allocated_bytes = 821968
+    allocation_count = 13995
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.00211475
+    variant = "columnar_known_root_id"
+
+[source_sha256_after]
+"/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl" = "a802d1f7b509e1587edabeefbdfe2f0a90fe5b96305638cbe82bc89c244f14f4"
+"/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl" = "869b11d4b708d10d8213b042cf88624851170467fb65f663bbe439fffa955172"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl" = "5292d8b827c5a1c235c737aa42a56054a6ccd5e827825e741cac30b1a5903658"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-construction-probe.jl" = "c6561ea8e54e3cb3744aa6760f6c479efd9746f3564ed1e85de89b5baaa5d2fe"
+
+[source_sha256_before]
+"/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl" = "a802d1f7b509e1587edabeefbdfe2f0a90fe5b96305638cbe82bc89c244f14f4"
+"/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl" = "869b11d4b708d10d8213b042cf88624851170467fb65f663bbe439fffa955172"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl" = "5292d8b827c5a1c235c737aa42a56054a6ccd5e827825e741cac30b1a5903658"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/view-construction-probe.jl" = "c6561ea8e54e3cb3744aa6760f6c479efd9746f3564ed1e85de89b5baaa5d2fe"

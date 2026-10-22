@@ -1,0 +1,2895 @@
+amapsim_root = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+input_sha256 = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+julia = "1.13.1"
+mtg_root = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+mtg_version = "0.16.0"
+samples = 5
+scope = "copying and representative attachment only, no geometry or RNG draws"
+seconds = 4.650751834
+source_scenes_unchanged = true
+
+[adversarial_column_order_exact]
+reference = true
+singlepass = true
+unbound = true
+
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1599
+    bytes = 58928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000193333
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 195040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0004195
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1599
+    bytes = 58928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000184833
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 195040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000329375
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1599
+    bytes = 58928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000184875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 195040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000317416
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1599
+    bytes = 58928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000184792
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 195040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000322084
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1599
+    bytes = 58928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000182
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 195040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000322583
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1635
+    bytes = 69872
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000153334
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 177952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000370917
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1635
+    bytes = 69872
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000215292
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 177952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000365625
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1635
+    bytes = 69872
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000166083
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 177952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000317625
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1635
+    bytes = 69872
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000167208
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 177952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00029625
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1635
+    bytes = 69872
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000164709
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2462
+    bytes = 177952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1864
+    bytes = 74496
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000163083
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2452
+    bytes = 133328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000286875
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1864
+    bytes = 74496
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000161917
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2452
+    bytes = 133328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000289875
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1864
+    bytes = 74496
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000175167
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2452
+    bytes = 133328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000306542
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1864
+    bytes = 74496
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000215334
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2452
+    bytes = 133328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000347459
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1864
+    bytes = 74496
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000167083
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 30
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2452
+    bytes = 133328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00030275
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 13176
+    bytes = 486912
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001883958
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 17169
+    bytes = 1312368
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002803834
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 13176
+    bytes = 486912
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001981584
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 17169
+    bytes = 1312368
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002810667
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 13176
+    bytes = 486912
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001940042
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 17169
+    bytes = 1312368
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00287
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 13176
+    bytes = 486912
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001940708
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 17169
+    bytes = 1312368
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0027625
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 13176
+    bytes = 486912
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001945
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 17169
+    bytes = 1312368
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002907417
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 13662
+    bytes = 634656
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001521375
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 17442
+    bytes = 1294256
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002348708
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 13662
+    bytes = 634656
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001539167
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 17442
+    bytes = 1294256
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002340084
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 13662
+    bytes = 634656
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001524791
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 17442
+    bytes = 1294256
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002333792
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 13662
+    bytes = 634656
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001534833
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 17442
+    bytes = 1294256
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002408833
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 13662
+    bytes = 634656
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001523958
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 17442
+    bytes = 1294256
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002427875
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 15403
+    bytes = 668784
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001609125
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 17715
+    bytes = 1001840
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002664416
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 15403
+    bytes = 668784
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001601209
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 17715
+    bytes = 1001840
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002363708
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 15403
+    bytes = 668784
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001673333
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 17715
+    bytes = 1001840
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002417875
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 15403
+    bytes = 668784
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001714666
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 17715
+    bytes = 1001840
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002328667
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 15403
+    bytes = 668784
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001583166
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 196
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 17715
+    bytes = 1001840
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002315375
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 74117
+    bytes = 2339296
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.008024375
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 94594
+    bytes = 5409952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.012418292
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 74117
+    bytes = 2339296
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.008030792
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 94594
+    bytes = 5409952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011997875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 74117
+    bytes = 2339296
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.007983583
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 94594
+    bytes = 5409952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011940333
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 74117
+    bytes = 2339296
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00799625
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 94594
+    bytes = 5409952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011885083
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 74117
+    bytes = 2339296
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.007905875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 94594
+    bytes = 5409952
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011744417
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 69474
+    bytes = 2883152
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006527125
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 89228
+    bytes = 5390832
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010421417
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 69474
+    bytes = 2883152
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006836125
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 89228
+    bytes = 5390832
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010499875
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 69474
+    bytes = 2883152
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006673459
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 89228
+    bytes = 5390832
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010208666
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 69474
+    bytes = 2883152
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006502584
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 89228
+    bytes = 5390832
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010170542
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 69474
+    bytes = 2883152
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006547875
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 89228
+    bytes = 5390832
+    compile_seconds = 0.0
+    gc_seconds = 0.007343208
+    recompile_seconds = 0.0
+    seconds = 0.018062417
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 77133
+    bytes = 3030432
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00717
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 1
+
+    [rows.metric]
+    allocations = 91384
+    bytes = 4251504
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010379458
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 77133
+    bytes = 3030432
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006827459
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 2
+
+    [rows.metric]
+    allocations = 91384
+    bytes = 4251504
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010263792
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 77133
+    bytes = 3030432
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006761792
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 3
+
+    [rows.metric]
+    allocations = 91384
+    bytes = 4251504
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010087584
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 77133
+    bytes = 3030432
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006705292
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 4
+
+    [rows.metric]
+    allocations = 91384
+    bytes = 4251504
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010179625
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "copy"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 77133
+    bytes = 3030432
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.006867333
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 773
+phase = "attach"
+profile = "rauh"
+repetition = 5
+
+    [rows.metric]
+    allocations = 91384
+    bytes = 4251504
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010418584
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1215
+    bytes = 44800
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000151875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 162224
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000261916
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1215
+    bytes = 44800
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000148292
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 162224
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000258417
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1215
+    bytes = 44800
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000145708
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 162224
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000389125
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1215
+    bytes = 44800
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0001505
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 162224
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000265334
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1215
+    bytes = 44800
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000138875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 162224
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000255333
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1242
+    bytes = 53008
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000117917
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 149408
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000218042
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1242
+    bytes = 53008
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000117042
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 149408
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000214459
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1242
+    bytes = 53008
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000120083
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 149408
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000231333
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1242
+    bytes = 53008
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000123084
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 149408
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000217083
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1242
+    bytes = 53008
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000117958
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1961
+    bytes = 149408
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000215917
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1417
+    bytes = 56544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000122625
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1953
+    bytes = 115456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000213917
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1417
+    bytes = 56544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0001255
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1953
+    bytes = 115456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000229084
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1417
+    bytes = 56544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000134208
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1953
+    bytes = 115456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000299125
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1417
+    bytes = 56544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000133584
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1953
+    bytes = 115456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00024525
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1417
+    bytes = 56544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000127833
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 1.0
+node_count = 23
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1953
+    bytes = 115456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000221042
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1818
+    bytes = 67456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000323083
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2882
+    bytes = 243520
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000454083
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1818
+    bytes = 67456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000294
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2882
+    bytes = 243520
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000476875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1818
+    bytes = 67456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00031275
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2882
+    bytes = 243520
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000443
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1818
+    bytes = 67456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000291166
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2882
+    bytes = 243520
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000446167
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1818
+    bytes = 67456
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000295292
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2882
+    bytes = 243520
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000444792
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 1851
+    bytes = 77488
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000231875
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2885
+    bytes = 230192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000374833
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 1851
+    bytes = 77488
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000228666
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2885
+    bytes = 230192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000376458
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 1851
+    bytes = 77488
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000258125
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2885
+    bytes = 230192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000389875
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 1851
+    bytes = 77488
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000229416
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2885
+    bytes = 230192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000370167
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 1851
+    bytes = 77488
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000224
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2885
+    bytes = 230192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000366917
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2122
+    bytes = 83040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000233333
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 2853
+    bytes = 173056
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000402709
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2122
+    bytes = 83040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000233041
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 2853
+    bytes = 173056
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000378542
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2122
+    bytes = 83040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000230667
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 2853
+    bytes = 173056
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00037725
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2122
+    bytes = 83040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000235083
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 2853
+    bytes = 173056
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000373459
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2122
+    bytes = 83040
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000234542
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 2.0
+node_count = 38
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 2853
+    bytes = 173056
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000381583
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 10498
+    bytes = 387328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00169725
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 13902
+    bytes = 1068416
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002331
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 10498
+    bytes = 387328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001542208
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 13902
+    bytes = 1068416
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002358875
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 10498
+    bytes = 387328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00150425
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 13902
+    bytes = 1068416
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002437291
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 10498
+    bytes = 387328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00162375
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 13902
+    bytes = 1068416
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002405584
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 10498
+    bytes = 387328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00162175
+[[rows]]
+case = "reference"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 13902
+    bytes = 1068416
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002412125
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 10861
+    bytes = 497680
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00123475
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 14079
+    bytes = 1033936
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002058792
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 10861
+    bytes = 497680
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001365334
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 14079
+    bytes = 1033936
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002063292
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 10861
+    bytes = 497680
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00130425
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 14079
+    bytes = 1033936
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002189583
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 10861
+    bytes = 497680
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0012895
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 14079
+    bytes = 1033936
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002008459
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 10861
+    bytes = 497680
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00126175
+[[rows]]
+case = "singlepass"
+column_order_exact = true
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 14079
+    bytes = 1033936
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002036584
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 12271
+    bytes = 525424
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001285417
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 1
+
+    [rows.metric]
+    allocations = 14266
+    bytes = 791824
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001937917
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 12271
+    bytes = 525424
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001400459
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 2
+
+    [rows.metric]
+    allocations = 14266
+    bytes = 791824
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002011791
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 12271
+    bytes = 525424
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001278666
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 3
+
+    [rows.metric]
+    allocations = 14266
+    bytes = 791824
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002030291
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 12271
+    bytes = 525424
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001291209
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 4
+
+    [rows.metric]
+    allocations = 14266
+    bytes = 791824
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001920209
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "copy"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 12271
+    bytes = 525424
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001271167
+[[rows]]
+case = "unbound"
+column_order_exact = false
+horizon = 3.0
+node_count = 162
+phase = "attach"
+profile = "merisier"
+repetition = 5
+
+    [rows.metric]
+    allocations = 14266
+    bytes = 791824
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002213375

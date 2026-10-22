@@ -1,0 +1,6 @@
+Test Summary:                                                                         | Pass  Total  Time
+AMAPSim                                                                               |   45     45  3.6s
+  test-geometry-view-attributes.jl                                                    |   45     45  3.6s
+    Geometry attribute copies isolate containers while retaining payload identity     |   28     28  0.7s
+    Disposable geometry views assign fresh contiguous IDs independently of source IDs |   17     17  2.9s
+BASELINE_VIEW_TESTS_COMPLETE counts=Test.TestCounts(true, 0, 0, 0, 0, 45, 0, 0, 0, "3.6s") seconds=4.726656875

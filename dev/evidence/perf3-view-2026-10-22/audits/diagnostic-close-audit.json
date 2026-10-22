@@ -1,0 +1,22 @@
+{
+  "profile": {
+    "guarded_files": 283,
+    "source_and_driver_unchanged_at_close": true,
+    "source_before_sha256": "11ea243161a09fb729b2f49de606f06dfd3ea5872bf53483f3c629f727d74167"
+  },
+  "attribute-probe-final": {
+    "guarded_files": 283,
+    "source_and_driver_unchanged_at_close": true,
+    "source_before_sha256": "9dc0e21fc2869c1f7771c8b913da7f58d71619fe144029f41ebe02cab8e526df"
+  },
+  "construction-probe": {
+    "guarded_files": 283,
+    "source_and_driver_unchanged_at_close": true,
+    "source_before_sha256": "101edbc5a2fc6dd8d0c15df504c45708c3f64027fec65bd155e63f5abdef3161"
+  },
+  "baseline-tests": {
+    "guarded_files": 175,
+    "source_and_driver_unchanged_at_close": true,
+    "source_before_sha256": "2ecfde0a97cc59859e69b76988e6e151a79905def44fe04ef47f2a4733757645"
+  }
+}

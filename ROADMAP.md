@@ -792,8 +792,25 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   plus que le gain brut de maillage, avant recherche/éviction. Ce prototype
   ne justifie pas un cache de production sur ces petits tubes ; clés moins
   coûteuses et géométries plus grandes restent à étudier.
-  **Suite bornée :** profiler une réduction ciblée de la construction de la
-  vue et de ses copies d'attributs avant une reconstruction partielle globale.
+  **Construction de la vue livrée (2026-10-22) :** chaque organe prépare ses
+  attributs dans un conteneur colonnaire neuf et détaché, directement rattaché au
+  nœud ; la seconde copie du dictionnaire et son pré-parcours sont supprimés.
+  Les IDs utilisent la racine connue de la vue. Attributs arbitraires, identité
+  des valeurs mutables, absences et suppressions avant rattachement sont conservés.
+  Les 104 paires concordent exactement, RNG complet inclus ; 3 138 assertions
+  ciblées et 149 contrôles du visualiseur passent via Kaimon. Audit indépendant :
+  2 884 contrôles. Les 156 mesures chaudes ont des compteurs de compilation nuls.
+  Médianes groupées **10,341→10,003 ms Rauh / 2,703→2,479 ms Merisier** ;
+  les octets baissent dans chaque paire chaude non nulle, avec une réduction
+  appariée médiane de **4,645 % / 3,436 %**. Le nombre d'allocations augmente légèrement
+  (**+0,329 % / +0,356 %** en médiane appariée), et certaines paires sont plus
+  lentes : aucun gain uniforme ni de compilation annoncé. L'ordre interne des
+  colonnes de la vue peut changer ; les sorties géométriques complètes, les
+  alias et les tests de prototypes existants concordent. Comparaison complète
+  en **252,217 s**, sous un plafond de 420 s. Voir les
+  [mesures et limites](dev/evidence/perf3-view-2026-10-22/README.md).
+  **Suite bornée :** re-mesurer le pipeline interactif complet, la cadence et
+  la mémoire sur des frames répétées avant une reconstruction partielle globale.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
   (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
   des exports/lumière et des déformations physiques. Les dépendances inconnues,

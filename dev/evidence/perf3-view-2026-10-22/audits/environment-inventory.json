@@ -1,0 +1,55 @@
+{
+  "manifests_require_explicit_force_stage": [
+    "dev/evidence/perf3-view-2026-10-22/environments/test-project/Manifest-v1.13.toml",
+    "dev/evidence/perf3-view-2026-10-22/environments/measured/Manifest.toml",
+    "dev/evidence/perf3-view-2026-10-22/environments/package-workspace/Manifest.toml"
+  ],
+  "note": "A zero-byte versioned test Manifest is retained as observed; the isolated measured environment is labeled measured.",
+  "projects": [
+    {
+      "files": [
+        {
+          "bytes": 0,
+          "name": "Manifest-v1.13.toml",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 1417,
+          "name": "Project.toml",
+          "sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e"
+        }
+      ],
+      "label": "test-project",
+      "original_project_directory": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test",
+      "used_by_runs": [
+        "baseline-tests",
+        "focused",
+        "controller"
+      ]
+    },
+    {
+      "files": [
+        {
+          "bytes": 80384,
+          "name": "Manifest.toml",
+          "sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0"
+        },
+        {
+          "bytes": 881,
+          "name": "Project.toml",
+          "sha256": "f61af39d03f4d5c8aa5a1e8657a255ffe09deb199276a831fb4a8ddc44998f85"
+        }
+      ],
+      "label": "measured",
+      "original_project_directory": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline",
+      "used_by_runs": [
+        "profile",
+        "attribute-probe",
+        "attribute-probe-final",
+        "construction-probe",
+        "comparison"
+      ]
+    }
+  ],
+  "schema_version": 1
+}

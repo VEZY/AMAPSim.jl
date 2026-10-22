@@ -1801,12 +1801,12 @@
       "source_sha256": "885082907d8045afef4cc5c9d28f65b8ec38e1008f0ad7f7f0f11d43a3453af9"
     },
     {
-      "bytes": 1965,
+      "bytes": 2040,
       "gzip": false,
       "path": "drivers/collect-upstream.py",
-      "sha256": "75c3fac243c7f524636b7d56f58e8b2534d9ab7c2255de2d3b7f4ad677edc771",
+      "sha256": "07e505f4bb957010f6c19f78b6a3df6e7e3ae5327babbbc68a18525d190ad3a1",
       "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/collect-upstream.py",
-      "source_sha256": "75c3fac243c7f524636b7d56f58e8b2534d9ab7c2255de2d3b7f4ad677edc771"
+      "source_sha256": "07e505f4bb957010f6c19f78b6a3df6e7e3ae5327babbbc68a18525d190ad3a1"
     },
     {
       "bytes": 33891,
@@ -1847,22 +1847,6 @@
       "sha256": "76ed72ee0972f11ffd35e893d142107639ecab57b4195e588b04161a0ca179f2",
       "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/investigate-xpalm-result.json",
       "source_sha256": "76ed72ee0972f11ffd35e893d142107639ecab57b4195e588b04161a0ca179f2"
-    },
-    {
-      "bytes": 5595,
-      "gzip": false,
-      "path": "audits/kaimon-allowed-projects.json",
-      "sha256": "d6038d61659beb4d5ff5ebccd1d45b9e1cbf1d068de80e6fd0ae63f310fea25a",
-      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/kaimon-allowed-projects.json",
-      "source_sha256": "d6038d61659beb4d5ff5ebccd1d45b9e1cbf1d068de80e6fd0ae63f310fea25a"
-    },
-    {
-      "bytes": 6791,
-      "gzip": false,
-      "path": "audits/kaimon-resources.json",
-      "sha256": "4b78c8e7622b10593126ea322f64338013e115fdcc66ee00030ee6ef14fe63d7",
-      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/kaimon-resources.json",
-      "source_sha256": "4b78c8e7622b10593126ea322f64338013e115fdcc66ee00030ee6ef14fe63d7"
     },
     {
       "bytes": 2568,

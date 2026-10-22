@@ -19,7 +19,7 @@ for folder in sorted(arc.iterdir()):
 for p in sorted((arc/'environments').rglob('*')):
  if p.is_file():keep(p,Path('environments')/p.relative_to(arc/'environments'))
 for p in sorted(arc.glob('*')):
- if p.is_file() and p.suffix in ('.jl','.py','.json','.toml'):
+ if p.is_file() and p.name not in ('kaimon-allowed-projects.json','kaimon-resources.json') and p.suffix in ('.jl','.py','.json','.toml'):
   keep(p,Path('drivers' if p.suffix in ('.jl','.py') else 'audits')/p.name)
 # Reuse the previously committed frozen input receipt rather than duplicate its3.7MiB binary.
 keep(arc.parent/'perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml',Path('audits/frozen-inputs.bin.toml'))

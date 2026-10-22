@@ -1,0 +1,11 @@
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-check_units.jl"
+└   elapsed = 7.075555541
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-mesh-merge.jl"
+└   elapsed = 7.755580833
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-geometry-events.jl"
+└   elapsed = 17.196478208
+Test Summary:                            | Pass  Total     Time
+PERF-3 upstream VPalm bounded validation |  179    179  1m06.5s

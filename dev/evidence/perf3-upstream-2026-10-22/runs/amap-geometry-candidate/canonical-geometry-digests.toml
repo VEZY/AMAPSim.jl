@@ -1,0 +1,2296 @@
+comparison_sha256 = "6963bb199b92d6607780e758496ca5394fc536bef7f721294569b36888d5fcb7"
+julia_version = "1.13.1"
+plantgeom_source = "/private/tmp/perf3-plantgeom-upstream/src/PlantGeom.jl"
+plantgeom_version = "0.20.0"
+prepared_inputs_sha256 = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+schema_version = 1
+status = "passed_exact_comparison"
+
+[[pairs]]
+horizon = 0.0
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.0
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.0
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.0
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.25
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+[[pairs]]
+horizon = 0.25
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+[[pairs]]
+horizon = 0.25
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+[[pairs]]
+horizon = 0.25
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "7f0be90e8ac29b7c2dabbbd7bb9cf3739735626b09d937000100d7906d3a883b"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "47570cee6606714f15acd3874c9a507a2adbf25ffd883c8c77e298ef821a6f0e"
+    merged_mesh_sha256 = "8ae0f76d61fbc9577e4cc89b6d78099b6d5b7eb5266b8e0102ae114d4a67b97e"
+    per_owner_mesh_sha256 = "fcd0ef399c6616170a2e269a6b89bd5aec04f3169efb46731f665e8c58e8b697"
+    persisted_attributes_sha256 = "a1a2c61c206f1d5d3790672eb581ad4825702cc3607991212093969b96f5c1e5"
+    semantic_sha256 = "907b7c9b45c6b45e4781cc2a9376710637783b8ceb00854c3fe00d2fbdb90d89"
+[[pairs]]
+horizon = 0.5
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+[[pairs]]
+horizon = 0.5
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+[[pairs]]
+horizon = 0.5
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+[[pairs]]
+horizon = 0.5
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "d384c330a6b186bd2805bf0dbe466d2c28a456595570fd423372316e8619b859"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "87dccf15105884509ced7919f3ff394e46565146fb03c0c139cfcb6a6a0fa548"
+    merged_mesh_sha256 = "1788a2e71a45b1ef10f317a2ae957be290beda39ad825d1883d731540d15d6f0"
+    per_owner_mesh_sha256 = "42f4a4e09712597832bf8340ad510f27bbb35866c4997db7c4a60f26267fb8be"
+    persisted_attributes_sha256 = "bea6b04ef5eb15a1bc3c3643eafcd87084581686814d61fd5f9c1b6e967e690a"
+    semantic_sha256 = "2ca4487bd05f05ca91fe5443e1a0b5dcc8fb3a940af617ac9e996a513222d72e"
+[[pairs]]
+horizon = 0.75
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 0.75
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 0.75
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 0.75
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 1.0
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 1.0
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 1.0
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 1.0
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ad19a6b983316b82e1cbbdf6453c5be7c874607c76b68621e5cd191277328236"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "7d9c8f950e579572a9a495068974ffc1976e4d6d308ee308fa1293ccde40e0af"
+    merged_mesh_sha256 = "4257277622d2ce1910d7c0cd71eee9d743aa6f6abbb0b7489b1077a429c789b4"
+    per_owner_mesh_sha256 = "995912e51a0aa1f570475747316d135b431228eab8cb97a4f0991db5553171e4"
+    persisted_attributes_sha256 = "7666e0bfa0ad93673104c3d6d7554e6fcbc581434c731d404587854b74ba47ac"
+    semantic_sha256 = "c726f46370aaa1ff81c8a4a0a3333d5ca135772a936853ad595230fd96efa69c"
+[[pairs]]
+horizon = 1.25
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+[[pairs]]
+horizon = 1.25
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+[[pairs]]
+horizon = 1.25
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+[[pairs]]
+horizon = 1.25
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "74b3c987c04d3434de6ccd21786ca15a4b0d73338f44434eb8e0b4a374879ca9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "ee862296153e6503a82502d9a06c5737a4941ed9bd6373832d040629ea3e6461"
+    merged_mesh_sha256 = "cc45e40a68f3aec0bb150b23bb29a0c8e93ac95208df725227a8a1600b1197bd"
+    per_owner_mesh_sha256 = "431fafffcb7784f94c12be2386560109b5148f1c072a3594037ee9c462effa60"
+    persisted_attributes_sha256 = "ee832901263e0f42b9d6c69d2d7af5e8a26a6a36337a22c9cd2c8a38f4548b3e"
+    semantic_sha256 = "4945a513c51e902e297f7e87daa5a73b7ce6c453b03bbd4a47b0269c0bc904bc"
+[[pairs]]
+horizon = 1.5
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+[[pairs]]
+horizon = 1.5
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+[[pairs]]
+horizon = 1.5
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+[[pairs]]
+horizon = 1.5
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "30eb9787fae846b803dc07be2d78a725a80b1173adf539a9ac67c6dd942baab1"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "72eb340fceeff16436023f3479d2dc734b7ee1e325ca095f76cef32c33622368"
+    merged_mesh_sha256 = "569cd9731232b5b5365acdbcff9bf74c7a9996fc569d0d5314fa888e40edcb9d"
+    per_owner_mesh_sha256 = "276e1f6186b5e69cb276da46d1e9fa7fefb28dab560210314d4c014304ee6207"
+    persisted_attributes_sha256 = "0a26c146b7634860f06197cd980ffb559bb8823df2c64a7a55a8d9678cad2043"
+    semantic_sha256 = "0303914eadc5629856a5f97f64306cc01d5c1e95f89eddefb0562bc74dbfcb37"
+[[pairs]]
+horizon = 1.75
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 1.75
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 1.75
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 1.75
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 2.0
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 2.0
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 2.0
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 2.0
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "ee1017deb17fa2a4f1fb9d10ee739a4eab32e5f3bbd926e3cfe7762f2b483620"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "958f2f561776e071f8c03d85d12f6ca2ee0a67528ed6751e28ddb527d09f2777"
+    merged_mesh_sha256 = "9859505b71e9c3329cda37c621018286a4dc4bc53be95fd10e8912f6d422f52f"
+    per_owner_mesh_sha256 = "cd248512045571231ba8de5e9e16ed8204ed98e4b4ddd04688629f9b28b58561"
+    persisted_attributes_sha256 = "5f2b45f57fbecfe60a4d6059d3daab314d838bf06080a588a24983f2a2a4b6b9"
+    semantic_sha256 = "74a986e940ed25d473386693d70ebf50305e0559065b1ec82dac2c8627c0c008"
+[[pairs]]
+horizon = 2.25
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+[[pairs]]
+horizon = 2.25
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+[[pairs]]
+horizon = 2.25
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+[[pairs]]
+horizon = 2.25
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c5da8d092bb0032774b0683df8d84a6fa96ae1b21c1f7526eaad23c2552eafe9"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "d2126a721243e0ad4d1e37b1a45efe9257d59b8e2bf97c6b63f9efca82e8f9d3"
+    merged_mesh_sha256 = "e36159ae65d07342ea2750909773483e0ff2e49a14b96613481c7fd534a72626"
+    per_owner_mesh_sha256 = "49f692d3c025cb38c5fa7c0c738a8583edfbb34a06854f173f188cede09f2820"
+    persisted_attributes_sha256 = "2e5166270160ba347eb2c140e23318a4ef045afb296bf3630854a1fa68084891"
+    semantic_sha256 = "3fcca62e48707f8aa18ddd788cd198dd6a97325785a40dbfc0028ac5331dfb27"
+[[pairs]]
+horizon = 2.5
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+[[pairs]]
+horizon = 2.5
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+[[pairs]]
+horizon = 2.5
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+[[pairs]]
+horizon = 2.5
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "a3088760ee675d0694df17c018629a38c37e583104ab52dfe18eada15c4f0727"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "92b6474a1927e853f3c07c0f7b30b78015dac61daf7f614b91dbf81bd36e410f"
+    merged_mesh_sha256 = "b5800d1103b0a386708d5c69b05ec39f620a0658e4fd8f3bf19a1b5eb2a4a8e4"
+    per_owner_mesh_sha256 = "13016bb9b3eeb92698f8c0319d0f057b70ac7c790f79d809387b424ccf862375"
+    persisted_attributes_sha256 = "b4fe3cc4c84c8385d0179bc968a15d0fb9119428f417d1b288c1a4b7a01f7feb"
+    semantic_sha256 = "f8427954b7f9a6f78d143cc99e510a12219a44c5d969bfc8c418f0b7ce32e4a5"
+[[pairs]]
+horizon = 2.75
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 2.75
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 2.75
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 2.75
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 3.0
+profile = "rauh"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 3.0
+profile = "rauh"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 3.0
+profile = "rauh"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 3.0
+profile = "rauh"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "c1a9951c9f137335ab48b1f0089aa42fd2a0debbd099e208b8bd7d724b0aa566"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "9566d5634a6e908924ef0697b3a5229dca8c1737c88b1f83655c5ac102f8d99c"
+    merged_mesh_sha256 = "d10e9b3cdca2995a0f632f103a26b082a16f2687741f17788083caca78495e3a"
+    per_owner_mesh_sha256 = "d3355b5e8152f8f19cd50317baec1bf4034a1a6ef343bda89944f80aa542e862"
+    persisted_attributes_sha256 = "547a0c0ff1c68f232cbc5abe9c8dc44f521416a0417d16adf5eef6aba39b2745"
+    semantic_sha256 = "1f762fbce46791c99b9b395ddb63f83a92e88d7e7281fb3d9957a3cdc33f91e5"
+[[pairs]]
+horizon = 0.0
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.0
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.0
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.0
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    geometry_table_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    merged_mesh_sha256 = "c4adf35f2c1f7490c1defa60cda8ba0bd9630632d88d153e8297236cab580360"
+    per_owner_mesh_sha256 = "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43"
+    persisted_attributes_sha256 = "633e32ac018b2e2bec6ecae97c92b80de8e5715ba26e483056248d9f0b06432c"
+    semantic_sha256 = "9fe852e58addd7592f74540905d2a34b1fe82650016b7d97613385471c6882b8"
+[[pairs]]
+horizon = 0.25
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.25
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.25
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.25
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.5
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.5
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.5
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.5
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.75
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.75
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.75
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 0.75
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 1.0
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 1.0
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 1.0
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 1.0
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "dd4e47f8f0c8fc3c2d7ae2c45fe93b6f413e5837360f2416e2296bea88ea2070"
+    geometry_rng_sha256 = "ee33fa959d843e8689754c1142934e880c48336639485983a1f42a8bba8e6ed6"
+    geometry_table_sha256 = "51c8df2c3f19c8cfb745981a5124b88b59474ff7708c8abaa8dd9936040c4184"
+    merged_mesh_sha256 = "67763ec8cadb8276b5513b16212fcbc79dade07402a351bf543c74d6b959793c"
+    per_owner_mesh_sha256 = "d89fe7811339010d73918957fe48e3a9172547fdcd46bfadc99c71db449f45e5"
+    persisted_attributes_sha256 = "8f1f9a8a49b6b03233ec2effc766071c0ebcf0a99995b750a4b9c398236dbc3d"
+    semantic_sha256 = "38cd1678b5ac89186f8212dd0409a9a20b9fd4062414483af45b4499ecfdc2e2"
+[[pairs]]
+horizon = 1.25
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.25
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.25
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.25
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.5
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.5
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.5
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.5
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.75
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.75
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.75
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 1.75
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 2.0
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 2.0
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 2.0
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 2.0
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "204236990021c76cf478a02df1d3145587310e5dfd83f5a0622df188586c399c"
+    geometry_rng_sha256 = "6d2ffd7761da1a5a3661d3225cbb43ea602e9f292a7c0a08ee82d34ea79c5565"
+    geometry_table_sha256 = "c52782ad547208c60e16326103cd041821c6ea9b4cab64a186142e27292cec7b"
+    merged_mesh_sha256 = "ce260ddc13ccacf1600bd08ffd3df33f3fc3a611a6c67fa0d430fa5daf312d22"
+    per_owner_mesh_sha256 = "33066965621983c6a009d0a4fd23ced5f2bc75b6c3ccab9de15c34f304968b35"
+    persisted_attributes_sha256 = "c57b89b663b19ee434be010958789ee3157ece0b5f79d1521725b838f7be484f"
+    semantic_sha256 = "199d0a5c6cd9193041d6a7e786816ca7c9211842d804a85e0822f4cbf07c52e4"
+[[pairs]]
+horizon = 2.25
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.25
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.25
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.25
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.5
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.5
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.5
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.5
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.75
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.75
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.75
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 2.75
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 3.0
+profile = "merisier"
+repetition = 0
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 3.0
+profile = "merisier"
+repetition = 1
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 3.0
+profile = "merisier"
+repetition = 2
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+[[pairs]]
+horizon = 3.0
+profile = "merisier"
+repetition = 3
+
+    [pairs.candidate]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"
+
+    [pairs.reference]
+    geometry_objects_sha256 = "9143947663f3541c4a2d3484fba85fcf2b5d8031a5ce730b1b0a5e364797c5ee"
+    geometry_rng_sha256 = "bfcb55ffba39faf9169f60c1b7c53b521245de79ec6a978d52d1e2927d6cef91"
+    geometry_table_sha256 = "02efb8a1432feb459dd6453de6aa24f08becd9878bf51209aebd5552052a4703"
+    merged_mesh_sha256 = "6ac1808a6f3cba27f4bddf63c1de2ac20696f6f37faa8bf9f1390f3dbf998e01"
+    per_owner_mesh_sha256 = "49052e5148798cc7c7cc1bda0898ee7d063e520c226c008b4acb8a038ece85a1"
+    persisted_attributes_sha256 = "7b3d754eb32274be0b7d1588d99668dc53dcd200121b4e1e90ec23c3fc037282"
+    semantic_sha256 = "9a64c22243b9a60b3d6373c251534ea5445553b1f0bd773eef1cc2a8917a7a9e"

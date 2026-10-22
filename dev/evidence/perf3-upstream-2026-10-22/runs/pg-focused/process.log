@@ -1,0 +1,26 @@
+PROVENANCE (julia = "1.13.1", project = "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/pg/Project.toml", source = "/private/tmp/perf3-plantgeom-upstream/src/PlantGeom.jl", pg = v"0.20.0", mtg = v"0.16.0")
+PG_FOCUSED_START file=test-transformation-matrix.jl elapsed_seconds=5.07546
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused.jl:15
+
+PG reconstruction and IO contracts: Error During Test at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused.jl:15
+  Got exception outside of a @test
+  SystemError: opening file "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/test-transformation-matrix.jl": No such file or directory
+  Stacktrace:
+   [1] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:310
+   [2] macro expansion
+     @ ~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused.jl:18 [inlined]
+   [3] macro expansion
+     @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] top-level scope
+     @ ~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused.jl:16
+   [5] include(mod::Module, _path::String)
+     @ Base ./Base.jl:309
+   [6] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:344
+   [7] _start()
+     @ Base ./client.jl:577
+Test Summary:                      | Error  Total  Time
+PG reconstruction and IO contracts |     1      1  0.6s
+RNG of the outermost testset: Random.Xoshiro(0xddc9b4cfbc133856, 0xcf0ccea6b23d6899, 0x4127bd5bdd0f8421, 0x7c6462b4ed3533a4, 0xf7758681a08d7042)

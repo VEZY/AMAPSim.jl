@@ -1,0 +1,47 @@
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-check_units.jl"
+└   elapsed = 5.801835292
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-mesh-merge.jl"
+└   elapsed = 6.3110205
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-bend.jl"
+└   elapsed = 15.747159667
+┌ Warning: Maximum bending angle: 3.142842022610046e8 kg m⁻¹ Pa⁻¹ s⁻²°. Hypothesis of small displacements not verified for bending.
+└ @ XPalm.VPalm /private/tmp/perf3-xpalm-validation/src/vpalm/biomechanics/complete/bend.jl:454
+┌ Warning: Maximum torsion angle: 7.4575809268660555e6 N m⁻² Pa⁻¹°. Hypothesis of small displacements not verified for torsion.
+└ @ XPalm.VPalm /private/tmp/perf3-xpalm-validation/src/vpalm/biomechanics/complete/bend.jl:530
+[ Info: Final torsion angle at the tip: -0.6000000000000001°°
+┌ Info: VPalm validation phase
+│   file = "test-vpalm-geometry-events.jl"
+└   elapsed = 18.53221925
+ERROR: LoadError: Some tests did not pass: 201 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-validation.jl:243
+
+bend works: Test Failed at /private/tmp/perf3-xpalm-validation/test/test-vpalm-bend.jl:144
+  Expression: _warmed_bend_allocations(df, elastic_modulus, shear_modulus, pas, Ncalc, Nboucle) <= 900000
+   Evaluated: 114973256 <= 900000
+  Stacktrace:
+   [1] top-level scope
+     @ /private/tmp/perf3-xpalm-validation/test/test-vpalm-bend.jl:81
+   [2] macro expansion
+     @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [3] macro expansion
+     @ /private/tmp/perf3-xpalm-validation/test/test-vpalm-bend.jl:144 [inlined]
+   [4] macro expansion
+     @ ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Test/src/Test.jl:758 [inlined]
+Test Summary:                                                    | Pass  Fail  Total     Time
+PERF-3 upstream VPalm bounded validation                         |  201     1    202  1m13.1s
+  check_unit macro                                               |    8            8     0.2s
+  local leaflet mesh contract                                    |   10           10     0.9s
+  leaflet parent-pose transformation contract                    |    1            1     0.1s
+  mockup mesh is conserved across merge scales                   |   17           17     8.4s
+  bend works                                                     |   15     1     16     2.4s
+  forced bend angle limit is signed and independent of verbosity |    5            5     0.2s
+  unbend                                                         |    2            2     0.2s
+  event-driven geometry properties                               |   21           21     0.1s
+  repeated pruning is structurally idempotent                    |    9            9    51.7s
+  leaflet unfolding stops after the rank-2 update                |   21           21     1.7s
+  rachis biomechanics workspace is exact and reusable            |   16           16     1.9s
+  integrated VPalm leaf lifecycle is topology-stable             |   44           44     2.4s
+RNG of the outermost testset: Xoshiro(0x20caec8efd14747d, 0xcc404972920e7c1e, 0xecc922cf918a1c88, 0xaf9458c69f16f23b, 0xf287e462e493171c)

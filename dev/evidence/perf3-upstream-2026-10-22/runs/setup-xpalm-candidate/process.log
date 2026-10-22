@@ -1,0 +1,171 @@
+    Updating `~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-candidate/Project.toml`
+  [150eb455] + CoordinateTransformations v0.6.4
+  [5c1252a2] + GeometryBasics v0.5.13
+  [a98d9a8b] + Interpolations v0.16.3
+  [dd4a991b] + MultiScaleTreeGraph v0.16.0
+  [bac558e1] + OrderedCollections v2.0.3
+  [5edaa67e] + PlantGeom v0.20.0 `/private/tmp/perf3-plantgeom-upstream`
+  [4630fe09] + PlantMeteo v0.9.1
+  [9a576370] + PlantSimEngine v0.15.1
+  [6038ab10] + Rotations v1.7.1
+  [860ef19b] + StableRNGs v1.1.0
+  [10745b16] + Statistics v1.11.5
+  [bd369af6] + Tables v1.14.0
+  [1986cc42] + Unitful v1.29.0
+  [6b523e1e] + XPalm v0.7.0 `/private/tmp/perf3-xpalm-validation`
+  [ddb6d928] + YAML v0.4.17
+  [ade2ca70] ~ Dates ⇒ v1.11.0
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.13.0
+  [9a3f8284] ~ Random ⇒ v1.11.0
+  [ea8e919c] ~ SHA ⇒ v1.0.0
+  [fa267f1f] ~ TOML ⇒ v1.0.3
+  [8dfed614] ~ Test ⇒ v1.11.0
+    Updating `~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-candidate/Manifest.toml`
+  [1520ce14] + AbstractTrees v0.4.5
+  [79e6a3ab] + Adapt v4.7.4
+  [dce04be8] + ArgCheck v2.5.0
+  [ec485272] + ArnoldiMethod v0.4.0
+  [13072b0f] + AxisAlgorithms v1.1.0
+  [fa961155] + CEnum v1.0.0
+  [336ed68f] + CSV v1.1.0
+  [d360d2e6] + ChainRulesCore v1.26.4
+  [da1fd8a2] + CodeTracking v3.0.2
+  [6309b1aa] + CodecInflate64 v0.1.3
+  [944b1d66] + CodecZlib v0.7.9
+  [35d6a980] + ColorSchemes v3.31.0
+  [3da002f7] + ColorTypes v0.12.4
+  [c3611d14] + ColorVectorSpace v0.11.0
+  [5ae59095] + Colors v0.13.3
+  [34da2185] + Compat v4.18.1
+  [150eb455] + CoordinateTransformations v0.6.4
+  [a8cc5b0e] + Crayons v4.2.0
+  [9a962f9c] + DataAPI v1.16.0
+  [a93c6f00] + DataFrames v1.8.2
+  [48204bd6] + DataStrings v1.1.0
+  [864edb3b] + DataStructures v0.19.6
+  [e2d170a0] + DataValueInterfaces v1.0.0
+  [8bb1440f] + DelimitedFiles v1.9.1
+  [41ac09f5] + Durations v1.4.1
+  [4e289a0a] + EnumX v1.0.7
+  [8f5d6c58] + EzXML v1.2.3
+⌅ [53c48c17] + FixedPointNumbers v0.8.6
+  [5c1252a2] + GeometryBasics v0.5.13
+  [86223c79] + Graphs v1.15.0
+  [cd3eb016] + HTTP v2.11.2
+  [eafb193a] + Highlights v0.6.3
+  [d25df0c9] + Inflate v0.1.5
+⌅ [842dd82b] + InlineStrings v1.4.6
+  [0c81fc1b] + InputBuffers v1.1.1
+  [a98d9a8b] + Interpolations v0.16.3
+  [41ab1584] + InvertedIndices v1.3.1
+  [82899510] + IteratorInterfaceExtensions v1.0.0
+  [692b3bcd] + JLLWrappers v1.8.0
+  [682c06a0] + JSON v1.11.0
+  [b964fa9f] + LaTeXStrings v1.4.1
+  [1914dd2f] + MacroTools v0.5.16
+  [fa8bd995] + MetaGraphsNext v0.8.0
+  [e1d29d7a] + Missings v1.2.0
+  [dd4a991b] + MultiScaleTreeGraph v0.16.0
+  [af6c499f] + MutableNamedTuples v0.1.3
+  [1c23619d] + MyterialColors v0.3.0
+  [6fe1bfb0] + OffsetArrays v1.17.0
+  [bac558e1] + OrderedCollections v2.0.3
+  [d96e819e] + Parameters v0.13.1
+  [69de0a69] + Parsers v3.0.0
+  [5edaa67e] + PlantGeom v0.20.0 `/private/tmp/perf3-plantgeom-upstream`
+  [4630fe09] + PlantMeteo v0.9.1
+  [9a576370] + PlantSimEngine v0.15.1
+  [2dfb63ee] + PooledArrays v1.4.3
+  [aea7be01] + PrecompileTools v1.3.4
+  [21216c6a] + Preferences v1.6.1
+  [08abe8d2] + PrettyTables v3.5.0
+  [33c8b6b6] + ProgressLogging v0.1.6
+  [94ee1d12] + Quaternions v0.7.7
+  [c84ed2f1] + Ratios v0.4.5
+  [c1ae055f] + RealDot v0.1.0
+  [3cdcf5f2] + RecipesBase v1.4.0
+  [189a3867] + Reexport v1.2.2
+  [ae029012] + Requires v1.3.1
+  [802f3686] + Reseau v1.6.1
+  [6038ab10] + Rotations v1.7.1
+  [91c51154] + SentinelArrays v1.4.10
+  [699a6c99] + SimpleTraits v0.9.6
+  [a2af1166] + SortingAlgorithms v1.2.3
+  [860ef19b] + StableRNGs v1.1.0
+  [90137ffa] + StaticArrays v1.9.24
+  [1e83bf80] + StaticArraysCore v1.4.4
+  [10745b16] + Statistics v1.11.5
+  [69024149] + StringEncodings v0.3.7
+  [892a3eda] + StringManipulation v0.6.1
+  [ec057cc2] + StructUtils v2.10.0
+  [ab02a1b2] + TableOperations v1.2.0
+  [3783bdb8] + TableTraits v1.0.1
+  [bd369af6] + Tables v1.14.0
+  [62fd8b95] + TensorCore v0.1.1
+  [22787eb5] + Term v2.2.1
+  [3bb67fe8] + TranscodingStreams v0.11.3
+  [f42328cb] + TreeSitter v0.3.2
+  [5c2747f8] + URIs v1.7.1
+  [3a884ed6] + UnPack v1.0.2
+  [1cfade01] + UnicodeFun v0.4.1
+  [1986cc42] + Unitful v1.29.0
+  [efce3f68] + WoodburyMatrices v1.1.0
+⌅ [fdbf4ff8] + XLSX v0.12.4
+  [72c71f33] + XML v0.4.6
+  [6b523e1e] + XPalm v0.7.0 `/private/tmp/perf3-xpalm-validation`
+  [ddb6d928] + YAML v0.4.17
+  [49080126] + ZipArchives v2.6.1
+⌅ [5ae413db] + EarCut_jll v2.2.4+0
+  [94ce4f54] + Libiconv_jll v1.18.0+0
+  [02c8fc9c] + XML2_jll v2.15.4+0
+  [695101d5] + tree_sitter_jll v0.26.9+0
+  [52be201e] + tree_sitter_julia_jll v0.25.0+0
+  [0dad84c5] + ArgTools v1.1.2
+  [56f22d72] + Artifacts v1.11.0
+  [2a0f44e3] + Base64 v1.11.0
+  [ade2ca70] ~ Dates ⇒ v1.11.0
+  [8ba89e20] + Distributed v1.11.0
+  [f43a241f] + Downloads v1.7.0
+  [7b1f6079] + FileWatching v1.11.0
+  [9fa8497b] + Future v1.11.0
+  [b77e0a4c] + InteractiveUtils v1.11.0
+  [ac6e5ff7] + JuliaSyntaxHighlighting v1.12.0
+  [b27032c2] + LibCURL v1.0.0
+  [76f85450] + LibGit2 v1.11.0
+  [8f399da3] + Libdl v1.11.0
+  [37e2e46d] ~ LinearAlgebra ⇒ v1.13.0
+  [56ddb016] + Logging v1.11.0
+  [d6f4376e] + Markdown v1.11.0
+  [a63ad114] + Mmap v1.11.0
+  [ca575930] + NetworkOptions v1.3.0
+  [44cfe95a] + Pkg v1.13.0
+  [de0858da] + Printf v1.11.0
+  [3fa0cd96] + REPL v1.11.0
+  [9a3f8284] ~ Random ⇒ v1.11.0
+  [ea8e919c] ~ SHA ⇒ v1.0.0
+  [9e88b42a] + Serialization v1.11.0
+  [1a1011a3] + SharedArrays v1.11.0
+  [6462fe0b] + Sockets v1.11.0
+  [2f01184e] + SparseArrays v1.13.0
+  [f489334b] + StyledStrings v1.11.0
+  [fa267f1f] ~ TOML ⇒ v1.0.3
+  [a4e569a6] + Tar v1.10.0
+  [8dfed614] ~ Test ⇒ v1.11.0
+  [cf7118a7] + UUIDs v1.11.0
+  [4ec0a83e] + Unicode v1.11.0
+  [e66e0078] + CompilerSupportLibraries_jll v1.5.5+2
+  [deac9b47] + LibCURL_jll v8.18.0+1
+  [e37daf67] + LibGit2_jll v1.9.1+0
+  [29816b5a] + LibSSH2_jll v1.11.104+0
+  [14a3606d] + MozillaCACerts_jll v2026.8.13
+  [4536629a] + OpenBLAS_jll v0.3.30+0
+  [458c3c95] + OpenSSL_jll v3.5.6+0
+  [efcefdf7] + PCRE2_jll v10.46.0+0
+  [bea87d4a] + SuiteSparse_jll v7.10.1+0
+  [83775a58] + Zlib_jll v1.3.1+2
+  [3161d3a3] + Zstd_jll v1.5.7+1
+  [8e850b90] + libblastrampoline_jll v5.15.0+0
+  [8e850ede] + nghttp2_jll v1.67.1+0
+  [3f19e933] + p7zip_jll v17.8.2+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`
+SETUP_COMPLETE project=/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-candidate/Project.toml seconds=43.231649333

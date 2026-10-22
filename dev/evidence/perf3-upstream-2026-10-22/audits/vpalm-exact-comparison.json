@@ -1,0 +1,17 @@
+{
+  "canonical_signatures_exact": true,
+  "source_files": [
+    {
+      "path": "archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/vpalm-signatures.toml",
+      "sha256": "b44756cc9214f3251a0e04e5454e356ee012a070e966dee506c9f9c56cad0c0f"
+    },
+    {
+      "path": "archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/vpalm-signatures.toml",
+      "sha256": "b44756cc9214f3251a0e04e5454e356ee012a070e966dee506c9f9c56cad0c0f"
+    }
+  ],
+  "manifest_differences": [
+    "PlantGeom"
+  ],
+  "scope": "small static and dynamic ranks2,3,4; raw canonical vertices/faces/owner attrs/units/identity and complete explicit RNG state; headless"
+}

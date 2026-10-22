@@ -1,0 +1,29 @@
+ERROR: LoadError: ArgumentError: Unable to automatically determine remote for main repo.
+> `repo` is set but makedocs is not in a Git repository. You should configure `remotes` instead,
+with the appropriate local path pointing to the repository root.
+  repo: Documenter.Remotes.GitHub("VEZY", "PlantGeom.jl")
+Stacktrace:
+  [1] interpret_repo_and_remotes(; root::String, repo::Documenter.Remotes.GitHub, remotes::Dict{Any, Any})
+    @ Documenter ~/.julia/packages/Documenter/13nbQ/src/documents.jl:711
+  [2] Documenter.Document(; root::String, source::String, build::String, workdir::Symbol, format::MarkdownVitepress, clean::Bool, doctest::Bool, linkcheck::Bool, linkcheck_ignore::Vector{Any}, linkcheck_timeout::Int64, linkcheck_useragent::String, checkdocs::Symbol, checkdocs_ignored_modules::Vector{Module}, doctestfilters::Vector{Regex}, warnonly::Vector{Symbol}, modules::Vector{Module}, pages::Vector{Pair{String, Any}}, pagesonly::Bool, expandfirst::Vector{String}, plugins::Vector{Documenter.Plugin}, repo::Documenter.Remotes.GitHub, remotes::Dict{Any, Any}, sitename::String, authors::String, version::String, highlightsig::Bool, draft::Bool, meta::Dict{Symbol, Any}, treat_markdown_warnings_as_error::Bool, others::@Kwargs{})
+    @ Documenter ~/.julia/packages/Documenter/13nbQ/src/documents.jl:474
+  [3] makedocs(; debug::Bool, format::MarkdownVitepress, kwargs::@Kwargs{modules::Vector{Module}, authors::String, repo::Documenter.Remotes.GitHub, sitename::String, pages::Vector{Pair{String, Any}}})
+    @ Documenter ~/.julia/packages/Documenter/13nbQ/src/makedocs.jl:275
+  [4] top-level scope
+    @ /private/tmp/perf3-plantgeom-upstream/docs/make.jl:13
+  [5] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base ./loading.jl:3033
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base ./loading.jl:3043
+  [8] top-level scope
+    @ ~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs.jl:10
+  [9] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [10] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [11] _start()
+    @ Base ./client.jl:577
+in expression starting at /private/tmp/perf3-plantgeom-upstream/docs/make.jl:13
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs.jl:10

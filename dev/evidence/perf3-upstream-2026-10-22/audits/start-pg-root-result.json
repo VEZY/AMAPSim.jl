@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "Session started. Session key: 16db0c15",
+        "type": "text"
+      }
+    ]
+  }
+}

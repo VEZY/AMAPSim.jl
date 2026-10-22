@@ -1,0 +1,24 @@
+┌ Warning: Unable to determine HTML(edit_link = ...) from remote HEAD branch, defaulting to "master".
+│ Calling `git remote` failed with an exception. Set JULIA_DEBUG=Documenter to see the error.
+│ Unless this is due to a configuration error, the relevant variable should be set explicitly.
+└ @ Documenter ~/.julia/packages/Documenter/13nbQ/src/utilities/utilities.jl:952
+[ Info: SetupBuildDirectory: setting up build directory.
+[ Info: Doctest: running doctests.
+[ Info: ExpandTemplates: expanding markdown templates.
+[ Info: CrossReferences: building cross-references.
+[ Info: CheckDocument: running document checks.
+[ Info: Populate: populating indices.
+[ Info: RenderDocument: rendering document.
+[ Info: HTMLWriter: rendering HTML pages.
+┌ Warning: Unable to determine the repository root URL for the navbar link.
+│ This can happen when a string is passed to the `repo` keyword of `makedocs`.
+│ 
+│ To remove this warning, either pass a Remotes.Remote object to `repo` to completely
+│ specify the remote repository, or explicitly set the remote URL by setting `repolink`
+│ via `makedocs(format = HTML(repolink = "..."), ...)`.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/13nbQ/src/html/HTMLWriter.jl:835
+┌ Warning: Cannot extract version for inventory from /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/Project.toml: no such file
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/13nbQ/src/html/write_inventory.jl:89
+┌ Warning: Please set `inventory_version` in the `HTML()` options passed to `makedocs`.
+└ @ Documenter.HTMLWriter ~/.julia/packages/Documenter/13nbQ/src/html/write_inventory.jl:98
+PG_DOCS_MIGRATION_COMPLETE seconds=5.069699708 source_sha256=cb29dcf8a6ecc4cbf66ab66bd2ae03d6f94d1ccca88c8f886449eec7a35f330b full_site=false deployment=false

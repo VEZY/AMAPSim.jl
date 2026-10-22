@@ -1,0 +1,155 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "resources": [
+      {
+        "description": "Julia 1.13.1 (PID 48680) | Project: /Users/rvezy/Documents/dev/PlantSimEngine | Session: 3b3718db",
+        "mimeType": "application/json",
+        "name": "3b3718db",
+        "title": "PR223 ancestor regression \u2014 PlantSimEngine",
+        "uri": "repl://3b3718db"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 62159) | Project: /Users/rvezy/Documents/dev/maespa | Session: 0838f6d9",
+        "mimeType": "application/json",
+        "name": "0838f6d9",
+        "title": "MAESPA profile export development \u2014 maespa",
+        "uri": "repl://0838f6d9"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 96228) | Project: /Users/rvezy/Documents/dev/PlantSimEngine/docs | Session: 8debc92c",
+        "mimeType": "application/json",
+        "name": "8debc92c",
+        "title": "docs \u2014 docs",
+        "uri": "repl://8debc92c"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 89654) | Project: /Users/rvezy/Documents/dev/PlantBiophysics | Session: bc4ef4a0",
+        "mimeType": "application/json",
+        "name": "bc4ef4a0",
+        "title": "PlantBiophysics benchmarks \u2014 PlantBiophysics",
+        "uri": "repl://bc4ef4a0"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 4457) | Project: /Users/rvezy/Documents/cirad/Articles_Rapports_Communications/Confe\u0301rences/2026_fspm/vezy_digital_twins/demo | Session: e38755bb",
+        "mimeType": "application/json",
+        "name": "e38755bb",
+        "title": "FSPM Neodur demo \u2014 demo",
+        "uri": "repl://e38755bb"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 22625) | Project: /private/tmp/archimedlight-cache-fixed-diffuse | Session: f855fcfd",
+        "mimeType": "application/json",
+        "name": "f855fcfd",
+        "title": "ArchimedLight fixed diffuse cache \u2014 archimedlight-cache-fixed-diffuse",
+        "uri": "repl://f855fcfd"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 28214) | Project: /Users/rvezy/Documents/dev/XPalm/test | Session: b60beb87",
+        "mimeType": "application/json",
+        "name": "b60beb87",
+        "title": "test \u2014 test",
+        "uri": "repl://b60beb87"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 76266) | Project: /private/tmp/maespa-understorey-cadence.0ZRIoW/test | Session: 992b1d66",
+        "mimeType": "application/json",
+        "name": "992b1d66",
+        "title": "MAESPA understorey cadence qualification \u2014 test",
+        "uri": "repl://992b1d66"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 79815) | Project: /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test | Session: df741517",
+        "mimeType": "application/json",
+        "name": "df741517",
+        "title": "AMAPSim deterministic replay \u2014 test",
+        "uri": "repl://df741517"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 11012) | Project: /private/tmp/maespa-leaf-composition.HbXwps/test | Session: f2732cce",
+        "mimeType": "application/json",
+        "name": "f2732cce",
+        "title": "MAESPA native leaf composition qualification \u2014 test",
+        "uri": "repl://f2732cce"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 65382) | Project: /private/tmp/maespa-scene-visualization.bhwm4x/visualization | Session: f90c851f",
+        "mimeType": "application/json",
+        "name": "f90c851f",
+        "title": "MAESPA isolated Cairo qualification \u2014 visualization",
+        "uri": "repl://f90c851f"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 15213) | Project: /Users/rvezy/Documents/dev/maespa/docs | Session: 0dc7d9da",
+        "mimeType": "application/json",
+        "name": "0dc7d9da",
+        "title": "MAESPA production documentation qualification \u2014 docs",
+        "uri": "repl://0dc7d9da"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 42425) | Project: /Users/rvezy/Documents/dev/maespa/test | Session: 4af0ba8c",
+        "mimeType": "application/json",
+        "name": "4af0ba8c",
+        "title": "MAESPA soil output validation \u2014 test",
+        "uri": "repl://4af0ba8c"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 64826) | Project: /private/tmp/maespa-pb-hybrid.wm1eBR/test/plantbiophysics | Session: 432f89be",
+        "mimeType": "application/json",
+        "name": "432f89be",
+        "title": "MAESPA isolated PB hybrid qualification \u2014 plantbiophysics",
+        "uri": "repl://432f89be"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 30809) | Project: /private/tmp/archimedlight-docs-live-wheat/docs | Session: 664a99a2",
+        "mimeType": "application/json",
+        "name": "664a99a2",
+        "title": "docs-2 \u2014 docs",
+        "uri": "repl://664a99a2"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 67460) | Project: /Users/rvezy/.codex/worktrees/release-benchmarks/ArchimedLight/benchmark | Session: 410c7e4f",
+        "mimeType": "application/json",
+        "name": "410c7e4f",
+        "title": "ArchimedLight release CPU benchmarks \u2014 benchmark",
+        "uri": "repl://410c7e4f"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 21200) | Project: /Users/rvezy/.codex/worktrees/docs-applications/ArchimedLight/docs | Session: 79ecd90c",
+        "mimeType": "application/json",
+        "name": "79ecd90c",
+        "title": "ArchimedLight applications docs \u2014 docs",
+        "uri": "repl://79ecd90c"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 53844) | Project: /Users/rvezy/.codex/worktrees/maespa-spatial-viewer/maespa/test | Session: 1b037cb7",
+        "mimeType": "application/json",
+        "name": "1b037cb7",
+        "title": "MAESPA spatial viewer tests \u2014 test",
+        "uri": "repl://1b037cb7"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 65658) | Project: /Users/rvezy/.codex/worktrees/maespa-spatial-viewer/maespa/test/visualization | Session: 100ae0db",
+        "mimeType": "application/json",
+        "name": "100ae0db",
+        "title": "MAESPA spatial viewer rendering \u2014 visualization",
+        "uri": "repl://100ae0db"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 64519) | Project: /Users/rvezy/Documents/dev/ArchimedLight/test | Session: 279024d9",
+        "mimeType": "application/json",
+        "name": "279024d9",
+        "title": "ArchimedLight perpendicular prototype \u2014 test",
+        "uri": "repl://279024d9"
+      },
+      {
+        "description": "Julia 1.13.1 (PID 73445) | Project: /Users/rvezy/Documents/dev/ArchimedLight | Session: f69ff2ff",
+        "mimeType": "application/json",
+        "name": "f69ff2ff",
+        "title": "ArchimedLight factorization \u2014 ArchimedLight",
+        "uri": "repl://f69ff2ff"
+      }
+    ]
+  }
+}

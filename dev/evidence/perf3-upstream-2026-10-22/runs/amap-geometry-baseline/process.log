@@ -1,0 +1,34 @@
+UPSTREAM_AMAP_ENV Julia=1.13.1 AMAPSim=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl PlantGeom=/Users/rvezy/Documents/dev/PlantGeom/src/PlantGeom.jl PlantGeom_version=0.20.0
+WARNING: Detected access to binding `AMAPSim._perf3_reference_build_geometry!` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+PERF3_GEOMETRY profile=rauh horizon=0.0 pairs=4 exact=true elapsed_seconds=37.416663417
+PERF3_GEOMETRY profile=rauh horizon=0.25 pairs=4 exact=true elapsed_seconds=45.226249958
+PERF3_GEOMETRY profile=rauh horizon=0.5 pairs=4 exact=true elapsed_seconds=47.600441792
+PERF3_GEOMETRY profile=rauh horizon=0.75 pairs=4 exact=true elapsed_seconds=50.172287375
+PERF3_GEOMETRY profile=rauh horizon=1.0 pairs=4 exact=true elapsed_seconds=52.790887667
+PERF3_GEOMETRY profile=rauh horizon=1.25 pairs=4 exact=true elapsed_seconds=57.607489458
+PERF3_GEOMETRY profile=rauh horizon=1.5 pairs=4 exact=true elapsed_seconds=63.821557625
+PERF3_GEOMETRY profile=rauh horizon=1.75 pairs=4 exact=true elapsed_seconds=70.319568625
+PERF3_GEOMETRY profile=rauh horizon=2.0 pairs=4 exact=true elapsed_seconds=76.850887792
+PERF3_GEOMETRY profile=rauh horizon=2.25 pairs=4 exact=true elapsed_seconds=93.672448583
+PERF3_GEOMETRY profile=rauh horizon=2.5 pairs=4 exact=true elapsed_seconds=113.933093375
+PERF3_GEOMETRY profile=rauh horizon=2.75 pairs=4 exact=true elapsed_seconds=134.838969542
+PERF3_GEOMETRY profile=rauh horizon=3.0 pairs=4 exact=true elapsed_seconds=156.164089667
+PERF3_GEOMETRY profile=merisier horizon=0.0 pairs=4 exact=true elapsed_seconds=182.607382292
+PERF3_GEOMETRY profile=merisier horizon=0.25 pairs=4 exact=true elapsed_seconds=188.493515583
+PERF3_GEOMETRY profile=merisier horizon=0.5 pairs=4 exact=true elapsed_seconds=192.326586083
+PERF3_GEOMETRY profile=merisier horizon=0.75 pairs=4 exact=true elapsed_seconds=196.175825792
+PERF3_GEOMETRY profile=merisier horizon=1.0 pairs=4 exact=true elapsed_seconds=199.981102917
+PERF3_GEOMETRY profile=merisier horizon=1.25 pairs=4 exact=true elapsed_seconds=204.161499667
+PERF3_GEOMETRY profile=merisier horizon=1.5 pairs=4 exact=true elapsed_seconds=208.438386042
+PERF3_GEOMETRY profile=merisier horizon=1.75 pairs=4 exact=true elapsed_seconds=212.697475
+PERF3_GEOMETRY profile=merisier horizon=2.0 pairs=4 exact=true elapsed_seconds=217.011289792
+PERF3_GEOMETRY profile=merisier horizon=2.25 pairs=4 exact=true elapsed_seconds=224.486066417
+PERF3_GEOMETRY profile=merisier horizon=2.5 pairs=4 exact=true elapsed_seconds=231.873956292
+PERF3_GEOMETRY profile=merisier horizon=2.75 pairs=4 exact=true elapsed_seconds=239.092899083
+PERF3_GEOMETRY profile=merisier horizon=3.0 pairs=4 exact=true elapsed_seconds=246.349882458
+UPSTREAM_AMAP_COMPLETE pairs=104 seconds=257.595822542

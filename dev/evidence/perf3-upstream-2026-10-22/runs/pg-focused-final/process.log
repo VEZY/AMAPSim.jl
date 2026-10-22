@@ -1,0 +1,26 @@
+PROVENANCE (julia = "1.13.1", project = "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/pg/Project.toml", source = "/private/tmp/perf3-plantgeom-upstream/src/PlantGeom.jl", pg = v"0.20.0", mtg = v"0.16.0")
+PG_FOCUSED_START file=test-transformation-matrix.jl elapsed_seconds=1.56003725
+PG_FOCUSED_START file=test-reconstruction-numeric-aliases.jl elapsed_seconds=1.98059225
+PG_FOCUSED_START file=test-manual-transform-helpers.jl elapsed_seconds=4.564822791
+PG_FOCUSED_START file=test-geometry-convention.jl elapsed_seconds=4.740407875
+PG_FOCUSED_START file=test-topology-reconstruction.jl elapsed_seconds=5.113045958
+PG_FOCUSED_START file=test-amap-reconstruction-core.jl elapsed_seconds=7.538737291
+Issue in function #76 for node #2.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+PG_FOCUSED_START file=test-read_opf.jl elapsed_seconds=8.50750925
+PG_FOCUSED_START file=test-read_ops_file.jl elapsed_seconds=10.265036041
+PG_FOCUSED_START file=test-read_ops.jl elapsed_seconds=10.804037583
+PG_FOCUSED_START file=test-read_ops_gwa.jl elapsed_seconds=18.656273666
+PG_FOCUSED_START file=test-write_opf.jl elapsed_seconds=19.43126675
+PG_FOCUSED_START file=test-write_ops.jl elapsed_seconds=21.282329458
+PG_FOCUSED_START file=test-scene-placement.jl elapsed_seconds=23.488221916
+PG_FOCUSED_START file=test-scene-units.jl elapsed_seconds=28.310903083
+PG_FOCUSED_START file=test-explicit-terrain-reconstruction.jl elapsed_seconds=31.121504291
+Test Summary:                      | Pass  Total   Time
+PG reconstruction and IO contracts |  535    535  30.5s
+PG_FOCUSED_COUNTS Test.TestCounts(true, 0, 0, 0, 0, 535, 0, 0, 0, "30.5s")
+PG_FOCUSED_COMPLETE seconds=32.202583875

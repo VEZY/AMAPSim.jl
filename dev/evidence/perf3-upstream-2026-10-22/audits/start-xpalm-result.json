@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "Session already running for this project (session key: b60beb87).",
+        "type": "text"
+      }
+    ]
+  }
+}

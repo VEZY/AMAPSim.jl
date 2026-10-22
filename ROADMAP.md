@@ -755,6 +755,40 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   de latence complète n'est déduit de ces mesures géométriques. Les contrôles
   dans la durée et la comparaison WGLMakie restent ouverts. Voir le
   [rapport avant/après](dev/evidence/perf3-geometry-2026-10-22/README.md).
+  **Correction amont et migration (2026-10-22) :**
+  [PlantGeom PR #177](https://github.com/VEZY/PlantGeom.jl/pull/177) traite à la
+  source les dérivées `UniformScaling` sans exception. Sur les mêmes 26 états,
+  104 paires par version et 1 456 comparaisons entre versions concordent
+  exactement, RNG complet inclus. Sans adaptation AMAP, les médianes passent
+  de **72,567 à 10,285 ms pour Rauh** et de **15,962 à 2,266 ms pour Merisier**.
+  Ce résultat retrouve le gain de l'adaptation déjà poussée ; il ne constitue
+  pas un gain supplémentaire de ce facteur sur l'AMAP optimisé actuel.
+  Les 312 mesures chaudes ont des compteurs de compilation/recompilation nuls.
+  Les 1 285 assertions de la suite PlantGeom, 2 879 assertions AMAP par version,
+  179 contrôles VPalm plus 23 contrôles de flexion par version passent via Kaimon.
+  Les petites géométries VPalm statiques et dynamiques 2→3→4 sont identiques.
+  La documentation complète atteint son plafond de 600 s ; seule la nouvelle
+  section de migration est compilée séparément avec succès en 5,070 s.
+  Le contrat numérique devient explicite : ignorer absent/`nothing`/`missing`,
+  retenir le premier alias numérique fourni dans l'ordre du mapping et rejeter
+  une valeur fournie invalide. Aucun mode historique. AMAP garde sa dépendance
+  publiée et son adaptation jusqu'à revue/release amont, puis les migrera dans
+  un lot ciblé. Fusion, version et release restent à la main de l'utilisateur.
+  Voir les [preuves et limites](dev/evidence/perf3-upstream-2026-10-22/README.md).
+  **Prochain prototype borné :** profiler d'abord un helper axial réutilisant
+  les parcours MTG existants : départ sur un axe latéral, sélection distincte
+  des arrêts aux branches, niveaux intermédiaires/comprimés, ordre, profondeur
+  et caches froids/chauds. Ne pas transposer silencieusement l'appartenance
+  axiale AMAP aux feuilles VPalm attachées par `+`. Aucun code MTG modifié ici.
+  Ensuite, tester dans PlantGeom la réutilisation des maillages locaux
+  déterministes, en gardant l'évaluation des poses aléatoires et l'ordre RNG.
+  Les invalidations couvrent forme/prototype, dimensions/unités, pose/supports,
+  topologie/propriétaires, options et contraintes ; dépendances inconnues,
+  courbure couplée ou allométrie déclenchent un recalcul plus large ou complet.
+  PlantGeom porte ces dépendances scientifiques, les exports/lumière et les
+  déformations physiques ; l'extension visuelle porte les buffers GPU, le vent
+  purement visuel et la cadence d'affichage. Reconstruction partielle et modèles
+  physiques de vent restent des prototypes à préparer, pas des features livrées.
 
 Le compromis Task 13 v3 déjà accepté reste acquis. Les anciens gains sont des
 diagnostics datés, non une baseline actuelle ni une obligation de parité de

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(parent_pid = 28214, child_pid = 45405, running = true, deadline_seconds = 180)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "d4129983"
+  }
+}

@@ -1,0 +1,2062 @@
+{
+  "artifacts": [
+    {
+      "bytes": 514,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/close-args.json",
+      "sha256": "96b828a57fb7d63cbf2a121069b236e8bd75400079321af186897a5c688c0abf",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/close-args.json",
+      "source_sha256": "96b828a57fb7d63cbf2a121069b236e8bd75400079321af186897a5c688c0abf"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/close-result.json",
+      "sha256": "7a83e76793aef1acc15bcfa157efd6513babe63727feb4ed55a0548b7b5719ee",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/close-result.json",
+      "source_sha256": "7a83e76793aef1acc15bcfa157efd6513babe63727feb4ed55a0548b7b5719ee"
+    },
+    {
+      "bytes": 1622,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/launch-args.json",
+      "sha256": "477adb2c5c707c8200dad8d939c4d72f8580d83cb5530ec8dd7fa6ae2a719e60",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/launch-args.json",
+      "source_sha256": "477adb2c5c707c8200dad8d939c4d72f8580d83cb5530ec8dd7fa6ae2a719e60"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/launch-result.json",
+      "sha256": "683a9c0d9c4637583bf1da40253c2a6fe70614c274047d313c102603d9e9c4d7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/launch-result.json",
+      "source_sha256": "683a9c0d9c4637583bf1da40253c2a6fe70614c274047d313c102603d9e9c4d7"
+    },
+    {
+      "bytes": 32756,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/process.log",
+      "sha256": "b29f7ed85cc18c1bdab7dea992f0fefcfb17d9e11459a5eb1a740b5b349cd7b2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/process.log",
+      "source_sha256": "b29f7ed85cc18c1bdab7dea992f0fefcfb17d9e11459a5eb1a740b5b349cd7b2"
+    },
+    {
+      "bytes": 41924,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/source-before.json",
+      "sha256": "46e8605821199cdd92261f0234f24e5f27ed69cdd3012d10453077238ec483e2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/source-before.json",
+      "source_sha256": "46e8605821199cdd92261f0234f24e5f27ed69cdd3012d10453077238ec483e2"
+    },
+    {
+      "bytes": 267,
+      "gzip": false,
+      "path": "runs/amap-focused-baseline/status-args.json",
+      "sha256": "a4ff47b033b81b35139a9a1e571637a49bf5b7c30f5342188d18ea5af3991393",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-baseline/status-args.json",
+      "source_sha256": "a4ff47b033b81b35139a9a1e571637a49bf5b7c30f5342188d18ea5af3991393"
+    },
+    {
+      "bytes": 523,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/close-args.json",
+      "sha256": "281182b63973918a1a5bf73d6633299ad1993f369eb7f9466508ac650fd1bf23",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/close-args.json",
+      "source_sha256": "281182b63973918a1a5bf73d6633299ad1993f369eb7f9466508ac650fd1bf23"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/close-result.json",
+      "sha256": "e1691fa0dd4bad0f5fcfe3999d273d52f1f30150b21ae446ce79a319d70b8481",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/close-result.json",
+      "source_sha256": "e1691fa0dd4bad0f5fcfe3999d273d52f1f30150b21ae446ce79a319d70b8481"
+    },
+    {
+      "bytes": 1641,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/launch-args.json",
+      "sha256": "0d329355e3f4bceaea2b92d0967065f31eeaafe15adf494199a5c8fba5618358",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/launch-args.json",
+      "source_sha256": "0d329355e3f4bceaea2b92d0967065f31eeaafe15adf494199a5c8fba5618358"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/launch-result.json",
+      "sha256": "d10343096b0ced3f6c0829a6eb95963cf4c306dfb73ccb68e07a89f507e0c96d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/launch-result.json",
+      "source_sha256": "d10343096b0ced3f6c0829a6eb95963cf4c306dfb73ccb68e07a89f507e0c96d"
+    },
+    {
+      "bytes": 33390,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/process.log",
+      "sha256": "a96580df4848343bc8b4622d12e843e3b5f90db360259a2d825ab3cb87b20c85",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/process.log",
+      "source_sha256": "a96580df4848343bc8b4622d12e843e3b5f90db360259a2d825ab3cb87b20c85"
+    },
+    {
+      "bytes": 42093,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/source-before.json",
+      "sha256": "f20276d482dccfc004880470d3b647a95856fb3f1072cfba89d8eb1ca922bd60",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/source-before.json",
+      "source_sha256": "f20276d482dccfc004880470d3b647a95856fb3f1072cfba89d8eb1ca922bd60"
+    },
+    {
+      "bytes": 271,
+      "gzip": false,
+      "path": "runs/amap-focused-candidate/status-args.json",
+      "sha256": "4a6bbd6dda5be92e20aa25cc03b7edf6f753bf7781c17dd0f7366f744894a3c4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused-candidate/status-args.json",
+      "source_sha256": "4a6bbd6dda5be92e20aa25cc03b7edf6f753bf7781c17dd0f7366f744894a3c4"
+    },
+    {
+      "bytes": 148923,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/canonical-geometry-digests.toml",
+      "sha256": "68d7840c8bff38d1fa032705118cdcc509fc88a7fad567de5869e6e305f245da",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/canonical-geometry-digests.toml",
+      "source_sha256": "68d7840c8bff38d1fa032705118cdcc509fc88a7fad567de5869e6e305f245da"
+    },
+    {
+      "bytes": 523,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/close-args.json",
+      "sha256": "4b2c2e7a4f4a3bc6a1e109e228a7125e090fb63213b69ae1f9601f5bcb18ef5e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/close-args.json",
+      "source_sha256": "4b2c2e7a4f4a3bc6a1e109e228a7125e090fb63213b69ae1f9601f5bcb18ef5e"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/close-result.json",
+      "sha256": "400529a5ab5bc17bee00008f48adad33f64d0a0a389e46843ea27e5c617b73fe",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/close-result.json",
+      "source_sha256": "400529a5ab5bc17bee00008f48adad33f64d0a0a389e46843ea27e5c617b73fe"
+    },
+    {
+      "bytes": 481759,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/comparison.toml",
+      "sha256": "28e971ebe078f9496d23ad9aee1beb719f59d5cc606abc6be7563849a46ff707",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/comparison.toml",
+      "source_sha256": "28e971ebe078f9496d23ad9aee1beb719f59d5cc606abc6be7563849a46ff707"
+    },
+    {
+      "bytes": 1619,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/launch-args.json",
+      "sha256": "04740fc8de81f2518a3d3b87666af356956bf878aeb1674ef4f2f8bcd8db1a7a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/launch-args.json",
+      "source_sha256": "04740fc8de81f2518a3d3b87666af356956bf878aeb1674ef4f2f8bcd8db1a7a"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/launch-result.json",
+      "sha256": "61c73850694918e41756ff7316403fac5dc822ed57599b52008f9ee9a7d07527",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/launch-result.json",
+      "source_sha256": "61c73850694918e41756ff7316403fac5dc822ed57599b52008f9ee9a7d07527"
+    },
+    {
+      "bytes": 3080,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/process.log",
+      "sha256": "45d9502b72135e9275eb7183f2e623cb05266dc25916918431bafcecf501690a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/process.log",
+      "source_sha256": "45d9502b72135e9275eb7183f2e623cb05266dc25916918431bafcecf501690a"
+    },
+    {
+      "bytes": 41902,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/source-before.json",
+      "sha256": "b5ea7057fa619222202a90d37d4acb242228ef183405cd5f70b4033eac2e3785",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/source-before.json",
+      "source_sha256": "b5ea7057fa619222202a90d37d4acb242228ef183405cd5f70b4033eac2e3785"
+    },
+    {
+      "bytes": 271,
+      "gzip": false,
+      "path": "runs/amap-geometry-baseline/status-args.json",
+      "sha256": "589fed7dd1df3587247f8353e40520f47107a48413eb61c6493783c25fd99c29",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-baseline/status-args.json",
+      "source_sha256": "589fed7dd1df3587247f8353e40520f47107a48413eb61c6493783c25fd99c29"
+    },
+    {
+      "bytes": 148924,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/canonical-geometry-digests.toml",
+      "sha256": "5e1ffd32de90122ec27bf2276d97f37a989c61d451764ce78b373e484137316b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/canonical-geometry-digests.toml",
+      "source_sha256": "5e1ffd32de90122ec27bf2276d97f37a989c61d451764ce78b373e484137316b"
+    },
+    {
+      "bytes": 532,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/close-args.json",
+      "sha256": "7cdcd786b68ec5bb937a041aed09cc4b7221deaeefc0fc03bf5e9670d65fb08b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/close-args.json",
+      "source_sha256": "7cdcd786b68ec5bb937a041aed09cc4b7221deaeefc0fc03bf5e9670d65fb08b"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/close-result.json",
+      "sha256": "b09627362b35b6727e3498a2a553fba439bf2abc4c70281688241a7d1053c6e6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/close-result.json",
+      "source_sha256": "b09627362b35b6727e3498a2a553fba439bf2abc4c70281688241a7d1053c6e6"
+    },
+    {
+      "bytes": 481841,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/comparison.toml",
+      "sha256": "6963bb199b92d6607780e758496ca5394fc536bef7f721294569b36888d5fcb7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/comparison.toml",
+      "source_sha256": "6963bb199b92d6607780e758496ca5394fc536bef7f721294569b36888d5fcb7"
+    },
+    {
+      "bytes": 1638,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/launch-args.json",
+      "sha256": "cc56016612ed0476d33eda9394a50075636ebdb48e90d6c02fc0c7eee27399dc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/launch-args.json",
+      "source_sha256": "cc56016612ed0476d33eda9394a50075636ebdb48e90d6c02fc0c7eee27399dc"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/launch-result.json",
+      "sha256": "ce28e933dd5c71fc3f087b60bab127ee7762632578043c237984822836c26af3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/launch-result.json",
+      "source_sha256": "ce28e933dd5c71fc3f087b60bab127ee7762632578043c237984822836c26af3"
+    },
+    {
+      "bytes": 3074,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/process.log",
+      "sha256": "3dd3f4f6207f5512a2b00b2e6ff1d77a244d1fd0d342be20b4f8f42284b0cbc6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/process.log",
+      "source_sha256": "3dd3f4f6207f5512a2b00b2e6ff1d77a244d1fd0d342be20b4f8f42284b0cbc6"
+    },
+    {
+      "bytes": 42071,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/source-before.json",
+      "sha256": "748f07ed22007c494a0c9ccffe876ae75c7f1ba2bf3cc35c155bdee6231b71dd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/source-before.json",
+      "source_sha256": "748f07ed22007c494a0c9ccffe876ae75c7f1ba2bf3cc35c155bdee6231b71dd"
+    },
+    {
+      "bytes": 275,
+      "gzip": false,
+      "path": "runs/amap-geometry-candidate/status-args.json",
+      "sha256": "ccac6d8bdbfc560cd1574f4e08d73a34298dfb2db8785a6437cfa8540096ae80",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-geometry-candidate/status-args.json",
+      "source_sha256": "ccac6d8bdbfc560cd1574f4e08d73a34298dfb2db8785a6437cfa8540096ae80"
+    },
+    {
+      "bytes": 388,
+      "gzip": false,
+      "path": "runs/pg-docs/close-args.json",
+      "sha256": "e752ea0ab6a5655937eaeb464e851daff8cce901c64ed3dec7d69fa93c5d3a59",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/close-args.json",
+      "source_sha256": "e752ea0ab6a5655937eaeb464e851daff8cce901c64ed3dec7d69fa93c5d3a59"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-docs/close-result.json",
+      "sha256": "d98cdfd0ad4ddffb328206c94364fdbdce6e7d019773b47310b3b78d98e56887",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/close-result.json",
+      "source_sha256": "d98cdfd0ad4ddffb328206c94364fdbdce6e7d019773b47310b3b78d98e56887"
+    },
+    {
+      "bytes": 1349,
+      "gzip": false,
+      "path": "runs/pg-docs/launch-args.json",
+      "sha256": "a9227ac3d99906319b0bb1d1aad0a34714ea249605917720fdbdea19f12ac930",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/launch-args.json",
+      "source_sha256": "a9227ac3d99906319b0bb1d1aad0a34714ea249605917720fdbdea19f12ac930"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/pg-docs/launch-result.json",
+      "sha256": "c860d7601769fb982fff6e8cbfbf1c5493816a2e7fb491f585ae7fbdf8dbad25",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/launch-result.json",
+      "source_sha256": "c860d7601769fb982fff6e8cbfbf1c5493816a2e7fb491f585ae7fbdf8dbad25"
+    },
+    {
+      "bytes": 2418,
+      "gzip": false,
+      "path": "runs/pg-docs/process.log",
+      "sha256": "6e80653e1db8274e48467740b12f4e02a725b3fa0bbfc7895aae37ff759d2dd6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/process.log",
+      "source_sha256": "6e80653e1db8274e48467740b12f4e02a725b3fa0bbfc7895aae37ff759d2dd6"
+    },
+    {
+      "bytes": 15605,
+      "gzip": false,
+      "path": "runs/pg-docs/source-before.json",
+      "sha256": "a2663f7d9a0cc4c336c7c02a7f4d07a1d9fd43bbb7bcfc6e0a37b16d17717867",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/source-before.json",
+      "source_sha256": "a2663f7d9a0cc4c336c7c02a7f4d07a1d9fd43bbb7bcfc6e0a37b16d17717867"
+    },
+    {
+      "bytes": 211,
+      "gzip": false,
+      "path": "runs/pg-docs/status-args.json",
+      "sha256": "331785e86f845803a88cad5c2a5d3585b3f04b7d10b42c60e4efad0b68065029",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs/status-args.json",
+      "source_sha256": "331785e86f845803a88cad5c2a5d3585b3f04b7d10b42c60e4efad0b68065029"
+    },
+    {
+      "bytes": 442,
+      "gzip": false,
+      "path": "runs/pg-docs-final/close-args.json",
+      "sha256": "605500834efb1d34cfcc711a6b1242d6678af4b3c47b70b1d5f4813d1a61941d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/close-args.json",
+      "source_sha256": "605500834efb1d34cfcc711a6b1242d6678af4b3c47b70b1d5f4813d1a61941d"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-docs-final/close-result.json",
+      "sha256": "9a0acf55a23ab5d1683d692b06245b40f3085bdba74ea0fb92296b234ccac527",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/close-result.json",
+      "source_sha256": "9a0acf55a23ab5d1683d692b06245b40f3085bdba74ea0fb92296b234ccac527"
+    },
+    {
+      "bytes": 1457,
+      "gzip": false,
+      "path": "runs/pg-docs-final/launch-args.json",
+      "sha256": "a849d4d1178b8d624645cd34a128f9a87f52bad7e4b2fdff3a34a1226c27d6c4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/launch-args.json",
+      "source_sha256": "a849d4d1178b8d624645cd34a128f9a87f52bad7e4b2fdff3a34a1226c27d6c4"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/pg-docs-final/launch-result.json",
+      "sha256": "605331c6b1d2e6d3bb3d8d12b584e4ec1d6a2a8c173dd797bad3490ef44c79ca",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/launch-result.json",
+      "source_sha256": "605331c6b1d2e6d3bb3d8d12b584e4ec1d6a2a8c173dd797bad3490ef44c79ca"
+    },
+    {
+      "bytes": 541,
+      "gzip": false,
+      "path": "runs/pg-docs-final/process.log",
+      "sha256": "dcaea0638b010893f683824fb81a40c605174f0bd16fce6a076aaf741e5a8bfa",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/process.log",
+      "source_sha256": "dcaea0638b010893f683824fb81a40c605174f0bd16fce6a076aaf741e5a8bfa"
+    },
+    {
+      "bytes": 15605,
+      "gzip": false,
+      "path": "runs/pg-docs-final/source-before.json",
+      "sha256": "7a7eec04a20eee346ac77921f7c632a2e8b910e27c138abc3e2e99b242cd8f6c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/source-before.json",
+      "source_sha256": "7a7eec04a20eee346ac77921f7c632a2e8b910e27c138abc3e2e99b242cd8f6c"
+    },
+    {
+      "bytes": 235,
+      "gzip": false,
+      "path": "runs/pg-docs-final/status-args.json",
+      "sha256": "9426f5ea05647eb830a5050218d3e7181e66a7989f8805251768065ab2707295",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/status-args.json",
+      "source_sha256": "9426f5ea05647eb830a5050218d3e7181e66a7989f8805251768065ab2707295"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-docs-final/status-result.json",
+      "sha256": "94731443d5f91f7584136b161d4944ddf64bc1abab843d765aef44a1a440a093",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-final/status-result.json",
+      "source_sha256": "94731443d5f91f7584136b161d4944ddf64bc1abab843d765aef44a1a440a093"
+    },
+    {
+      "bytes": 478,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/close-args.json",
+      "sha256": "e6395aaf1a1dc077b6d06a205a09d1cb5f8daea0c1cbf8110d7509f29eb71597",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/close-args.json",
+      "source_sha256": "e6395aaf1a1dc077b6d06a205a09d1cb5f8daea0c1cbf8110d7509f29eb71597"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/close-result.json",
+      "sha256": "860968a775fb87af9eb1fb64c710e85ab29ce4ca8f8dd11441d335389d67eb4d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/close-result.json",
+      "source_sha256": "860968a775fb87af9eb1fb64c710e85ab29ce4ca8f8dd11441d335389d67eb4d"
+    },
+    {
+      "bytes": 1520,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/launch-args.json",
+      "sha256": "3e93220dad57adce3da860dc98052f99d363d273ef0087c33eddd9911169a2fd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/launch-args.json",
+      "source_sha256": "3e93220dad57adce3da860dc98052f99d363d273ef0087c33eddd9911169a2fd"
+    },
+    {
+      "bytes": 240,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/launch-result.json",
+      "sha256": "022a7287d10d9594de55d40467d040efa67ba127ae9c987664b1fe27a19c2ba1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/launch-result.json",
+      "source_sha256": "022a7287d10d9594de55d40467d040efa67ba127ae9c987664b1fe27a19c2ba1"
+    },
+    {
+      "bytes": 1858,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/process.log",
+      "sha256": "9174d7c371a10a3496492f7929e4bc398b6d181c5c88ffcc3481763595921e9f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/process.log",
+      "source_sha256": "9174d7c371a10a3496492f7929e4bc398b6d181c5c88ffcc3481763595921e9f"
+    },
+    {
+      "bytes": 15767,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/source-before.json",
+      "sha256": "5ccb809c91399b7b845de575b12f1a1a43fb27614bacb2cbd364548ac0f54d85",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/source-before.json",
+      "source_sha256": "5ccb809c91399b7b845de575b12f1a1a43fb27614bacb2cbd364548ac0f54d85"
+    },
+    {
+      "bytes": 251,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/status-args.json",
+      "sha256": "f3557e8bc429423825ab612efadbbf8e537464982e2181546652e5e0cbd33309",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/status-args.json",
+      "source_sha256": "f3557e8bc429423825ab612efadbbf8e537464982e2181546652e5e0cbd33309"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-docs-migration/status-result.json",
+      "sha256": "d15fe76c10d27d22751acbcef6a2e76a6cd294cc9f5c2843497d17de5b26f8b1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration/status-result.json",
+      "source_sha256": "d15fe76c10d27d22751acbcef6a2e76a6cd294cc9f5c2843497d17de5b26f8b1"
+    },
+    {
+      "bytes": 415,
+      "gzip": false,
+      "path": "runs/pg-focused/close-args.json",
+      "sha256": "3bc2f6dc3ec73c05473bfb20dd205cbe095af3f2a77343807386432788ed3f25",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/close-args.json",
+      "source_sha256": "3bc2f6dc3ec73c05473bfb20dd205cbe095af3f2a77343807386432788ed3f25"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-focused/close-result.json",
+      "sha256": "9be79b11aa13c09f723f0d5dd559adfff33773b2f1018ba3de3926041b0e01b8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/close-result.json",
+      "source_sha256": "9be79b11aa13c09f723f0d5dd559adfff33773b2f1018ba3de3926041b0e01b8"
+    },
+    {
+      "bytes": 1406,
+      "gzip": false,
+      "path": "runs/pg-focused/launch-args.json",
+      "sha256": "1f1f3ccccafe4c18b8548d50c2d308a3ec4e8b60589ffa82b6c70ac69a561a65",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/launch-args.json",
+      "source_sha256": "1f1f3ccccafe4c18b8548d50c2d308a3ec4e8b60589ffa82b6c70ac69a561a65"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/pg-focused/launch-result.json",
+      "sha256": "b76001c89064b3d3be18d0ef883de6f617100d961c25abd1840a24b138df12de",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/launch-result.json",
+      "source_sha256": "b76001c89064b3d3be18d0ef883de6f617100d961c25abd1840a24b138df12de"
+    },
+    {
+      "bytes": 1818,
+      "gzip": false,
+      "path": "runs/pg-focused/process.log",
+      "sha256": "3b7bcb9fc462fd48abaf6337a66e13879bd499bcde098eae0e0813cbc6406a15",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/process.log",
+      "source_sha256": "3b7bcb9fc462fd48abaf6337a66e13879bd499bcde098eae0e0813cbc6406a15"
+    },
+    {
+      "bytes": 15611,
+      "gzip": false,
+      "path": "runs/pg-focused/source-before.json",
+      "sha256": "0725177a64fb9f6d0309258147c655c93abcd9ec0e5acb0cbeed64614dda876f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/source-before.json",
+      "source_sha256": "0725177a64fb9f6d0309258147c655c93abcd9ec0e5acb0cbeed64614dda876f"
+    },
+    {
+      "bytes": 223,
+      "gzip": false,
+      "path": "runs/pg-focused/status-args.json",
+      "sha256": "44a55d57452ed111d00833d001ec00fe03fdccfd37fe039e74e4bd81382c60c4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused/status-args.json",
+      "source_sha256": "44a55d57452ed111d00833d001ec00fe03fdccfd37fe039e74e4bd81382c60c4"
+    },
+    {
+      "bytes": 469,
+      "gzip": false,
+      "path": "runs/pg-focused-final/close-args.json",
+      "sha256": "f68cc1492fa95ea8922393effca53a04366d47df7f1a910556213ca2f2473f68",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/close-args.json",
+      "source_sha256": "f68cc1492fa95ea8922393effca53a04366d47df7f1a910556213ca2f2473f68"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-focused-final/close-result.json",
+      "sha256": "8bffe5757cced36eb14fc8f8bb8d3565a631260b015cb60831fb6a310eb1dcf6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/close-result.json",
+      "source_sha256": "8bffe5757cced36eb14fc8f8bb8d3565a631260b015cb60831fb6a310eb1dcf6"
+    },
+    {
+      "bytes": 1514,
+      "gzip": false,
+      "path": "runs/pg-focused-final/launch-args.json",
+      "sha256": "84485ee22260117a8214b5cbfe5e7caeeb6332162ee1ac71b6dddb8c0e2beeb5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/launch-args.json",
+      "source_sha256": "84485ee22260117a8214b5cbfe5e7caeeb6332162ee1ac71b6dddb8c0e2beeb5"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/pg-focused-final/launch-result.json",
+      "sha256": "4d21906393fa9044ba7aa7279244c451d63a0d557e4cb29a86c5841bfbcbeef7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/launch-result.json",
+      "source_sha256": "4d21906393fa9044ba7aa7279244c451d63a0d557e4cb29a86c5841bfbcbeef7"
+    },
+    {
+      "bytes": 1836,
+      "gzip": false,
+      "path": "runs/pg-focused-final/process.log",
+      "sha256": "f373177abbdab78953215805efb88f0c367d69893b022df3d295e33144468903",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/process.log",
+      "source_sha256": "f373177abbdab78953215805efb88f0c367d69893b022df3d295e33144468903"
+    },
+    {
+      "bytes": 15611,
+      "gzip": false,
+      "path": "runs/pg-focused-final/source-before.json",
+      "sha256": "3211e4a62d7e027975559e78a682de568140a5ff5e4ef3720fe7d1c6675e2557",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/source-before.json",
+      "source_sha256": "3211e4a62d7e027975559e78a682de568140a5ff5e4ef3720fe7d1c6675e2557"
+    },
+    {
+      "bytes": 247,
+      "gzip": false,
+      "path": "runs/pg-focused-final/status-args.json",
+      "sha256": "2639f2588438de77192b70d242bdd21cda87f5423ca3d18622963f9be1f020e1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-final/status-args.json",
+      "source_sha256": "2639f2588438de77192b70d242bdd21cda87f5423ca3d18622963f9be1f020e1"
+    },
+    {
+      "bytes": 388,
+      "gzip": false,
+      "path": "runs/pg-full/close-args.json",
+      "sha256": "a97c0cbf30390e5e56f2b1f84a009dd1e8a1b643d824185fc2bd92bd7069f3ac",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/close-args.json",
+      "source_sha256": "a97c0cbf30390e5e56f2b1f84a009dd1e8a1b643d824185fc2bd92bd7069f3ac"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-full/close-result.json",
+      "sha256": "6f0c8077031d9802103da0532745aa1b61b95590629a5908b4449fdf9bb3ccb6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/close-result.json",
+      "source_sha256": "6f0c8077031d9802103da0532745aa1b61b95590629a5908b4449fdf9bb3ccb6"
+    },
+    {
+      "bytes": 1349,
+      "gzip": false,
+      "path": "runs/pg-full/launch-args.json",
+      "sha256": "5caf796f430bc8f6aceec3ef5b169fa0f38ee194630ea1137c1272948f81f866",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/launch-args.json",
+      "source_sha256": "5caf796f430bc8f6aceec3ef5b169fa0f38ee194630ea1137c1272948f81f866"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/pg-full/launch-result.json",
+      "sha256": "f5537b3f2db04101a9b620187c480519a21d2f03ea218f38246dea7934065e03",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/launch-result.json",
+      "source_sha256": "f5537b3f2db04101a9b620187c480519a21d2f03ea218f38246dea7934065e03"
+    },
+    {
+      "bytes": 8284,
+      "gzip": false,
+      "path": "runs/pg-full/process.log",
+      "sha256": "9f463acaa69bc5179bb27b76ec118e3824b2c13b6f88291c064ad6def742100e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/process.log",
+      "source_sha256": "9f463acaa69bc5179bb27b76ec118e3824b2c13b6f88291c064ad6def742100e"
+    },
+    {
+      "bytes": 15605,
+      "gzip": false,
+      "path": "runs/pg-full/source-before.json",
+      "sha256": "be78f19a9f52bca17075dae41303f52ce880a95e88a433f2c51b541da417b872",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/source-before.json",
+      "source_sha256": "be78f19a9f52bca17075dae41303f52ce880a95e88a433f2c51b541da417b872"
+    },
+    {
+      "bytes": 211,
+      "gzip": false,
+      "path": "runs/pg-full/status-args.json",
+      "sha256": "91139a504dd32e17d8ed6ee7e11c26a73ddb4a52cfd3b9cd1ee7c4b2ec6cea5d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full/status-args.json",
+      "source_sha256": "91139a504dd32e17d8ed6ee7e11c26a73ddb4a52cfd3b9cd1ee7c4b2ec6cea5d"
+    },
+    {
+      "bytes": 478,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/close-args.json",
+      "sha256": "53be1fd67ba852345155caa4a9379cd74e9f7718365fc34486de9a21e22eeb5e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/close-args.json",
+      "source_sha256": "53be1fd67ba852345155caa4a9379cd74e9f7718365fc34486de9a21e22eeb5e"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/close-result.json",
+      "sha256": "c8e72f5860153b595e1f10952113f1ba2eacfa1f5e0cffa089dde206d6fe2a23",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/close-result.json",
+      "source_sha256": "c8e72f5860153b595e1f10952113f1ba2eacfa1f5e0cffa089dde206d6fe2a23"
+    },
+    {
+      "bytes": 1512,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/launch-args.json",
+      "sha256": "33fe7a1051482f36c0c0cabf126725a3613b74e228d6a91d153729ce75b14cee",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/launch-args.json",
+      "source_sha256": "33fe7a1051482f36c0c0cabf126725a3613b74e228d6a91d153729ce75b14cee"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/launch-result.json",
+      "sha256": "b172c2035a0d1118a9b48eb44f9ef6208d4b720f9c1c2d214f79b0a7f4f17a43",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/launch-result.json",
+      "source_sha256": "b172c2035a0d1118a9b48eb44f9ef6208d4b720f9c1c2d214f79b0a7f4f17a43"
+    },
+    {
+      "bytes": 13473,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/process.log",
+      "sha256": "05d3550a4177ed21598e52e866b5bab3bd2cc392becaec1392a1f50689558cd2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/process.log",
+      "source_sha256": "05d3550a4177ed21598e52e866b5bab3bd2cc392becaec1392a1f50689558cd2"
+    },
+    {
+      "bytes": 15586,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/source-before.json",
+      "sha256": "07992819ff8e92ff54a600208363a81ab69d6144278529a43b09e3557bff9ebe",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/source-before.json",
+      "source_sha256": "07992819ff8e92ff54a600208363a81ab69d6144278529a43b09e3557bff9ebe"
+    },
+    {
+      "bytes": 251,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/status-args.json",
+      "sha256": "83efc971683c038daa8c208cbf17509d95a6d06fd4c150d3cf964812e6ba152b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/status-args.json",
+      "source_sha256": "83efc971683c038daa8c208cbf17509d95a6d06fd4c150d3cf964812e6ba152b"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/pg-full-optimized/status-result.json",
+      "sha256": "aa6d9c588559dcc3ac4b741e9d9f9f7d634ed38a6aeb9eef7c12419567dda3f4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full-optimized/status-result.json",
+      "source_sha256": "aa6d9c588559dcc3ac4b741e9d9f9f7d634ed38a6aeb9eef7c12419567dda3f4"
+    },
+    {
+      "bytes": 496,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/close-args.json",
+      "sha256": "3ee44c7fb995b8785b7691a7a8841c8af40d650c04ae00198436e2947a5a51de",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/close-args.json",
+      "source_sha256": "3ee44c7fb995b8785b7691a7a8841c8af40d650c04ae00198436e2947a5a51de"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/close-result.json",
+      "sha256": "b4ae4d675e63e283a43274f5631d9b6eac9d173836b5060f8288eaf5dfeed41a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/close-result.json",
+      "source_sha256": "b4ae4d675e63e283a43274f5631d9b6eac9d173836b5060f8288eaf5dfeed41a"
+    },
+    {
+      "bytes": 1440,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/launch-args.json",
+      "sha256": "98aee4749f15726f5802d6a643bc7573ab1b7f64d5cdf329f8c7382f4970cdf8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/launch-args.json",
+      "source_sha256": "98aee4749f15726f5802d6a643bc7573ab1b7f64d5cdf329f8c7382f4970cdf8"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/launch-result.json",
+      "sha256": "29cdf7a715e2ffebb518f0be24807064ec4e04cc7d1d837c00d333323690f480",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/launch-result.json",
+      "source_sha256": "29cdf7a715e2ffebb518f0be24807064ec4e04cc7d1d837c00d333323690f480"
+    },
+    {
+      "bytes": 923,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/process.log",
+      "sha256": "18166a782c5b2bfcb41562e23d3176b02f8a9b98b7d8866774d69afde8bd8197",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/process.log",
+      "source_sha256": "18166a782c5b2bfcb41562e23d3176b02f8a9b98b7d8866774d69afde8bd8197"
+    },
+    {
+      "bytes": 569,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/source-before.json",
+      "sha256": "2f71918b5977ceb59a7b7b4d73ac8466555c2265abb68793c564d71d88d38922",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/source-before.json",
+      "source_sha256": "2f71918b5977ceb59a7b7b4d73ac8466555c2265abb68793c564d71d88d38922"
+    },
+    {
+      "bytes": 259,
+      "gzip": false,
+      "path": "runs/setup-amap-baseline/status-args.json",
+      "sha256": "ac112c8fa49fb79e4c3481b3680f10174986d193e680b7cd32eaa7229e29753e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-baseline/status-args.json",
+      "source_sha256": "ac112c8fa49fb79e4c3481b3680f10174986d193e680b7cd32eaa7229e29753e"
+    },
+    {
+      "bytes": 505,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/close-args.json",
+      "sha256": "a957f06afc632fdb04bb91467c2147fc64eb920b69cf2a899a6bcb380e7d44dd",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/close-args.json",
+      "source_sha256": "a957f06afc632fdb04bb91467c2147fc64eb920b69cf2a899a6bcb380e7d44dd"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/close-result.json",
+      "sha256": "e3738f68050ee8c002770bc34b8c3cfc1b800fe758e937e532b76388944982d6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/close-result.json",
+      "source_sha256": "e3738f68050ee8c002770bc34b8c3cfc1b800fe758e937e532b76388944982d6"
+    },
+    {
+      "bytes": 1458,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/launch-args.json",
+      "sha256": "0cdd86c31a03b79072340597f00170aac4208e7fa2cfff745abc9833350a4ff5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/launch-args.json",
+      "source_sha256": "0cdd86c31a03b79072340597f00170aac4208e7fa2cfff745abc9833350a4ff5"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/launch-result.json",
+      "sha256": "8633819d8a3a36e86c17aa4848641fa702dc865d676c4145babd622ff8d8bd92",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/launch-result.json",
+      "source_sha256": "8633819d8a3a36e86c17aa4848641fa702dc865d676c4145babd622ff8d8bd92"
+    },
+    {
+      "bytes": 926,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/process.log",
+      "sha256": "182356e171b9db3512efee854bb799c172cfad4b0609be421b6494c8eee934ef",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/process.log",
+      "source_sha256": "182356e171b9db3512efee854bb799c172cfad4b0609be421b6494c8eee934ef"
+    },
+    {
+      "bytes": 570,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/source-before.json",
+      "sha256": "355d05dc99aa003392e065bae8f4e5819942d11f15485c618f46f6f1a133c15d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/source-before.json",
+      "source_sha256": "355d05dc99aa003392e065bae8f4e5819942d11f15485c618f46f6f1a133c15d"
+    },
+    {
+      "bytes": 263,
+      "gzip": false,
+      "path": "runs/setup-amap-candidate/status-args.json",
+      "sha256": "dd5c69b6a9c8c0b8b5715ea0a71500ebf2845102ec23a8f3f5de68f44b2d26fc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-amap-candidate/status-args.json",
+      "source_sha256": "dd5c69b6a9c8c0b8b5715ea0a71500ebf2845102ec23a8f3f5de68f44b2d26fc"
+    },
+    {
+      "bytes": 397,
+      "gzip": false,
+      "path": "runs/setup-pg/close-args.json",
+      "sha256": "3443e41aa7f82052254932bc6b836d3ce05ca1448b1a3f11c285821a8d6196f0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/close-args.json",
+      "source_sha256": "3443e41aa7f82052254932bc6b836d3ce05ca1448b1a3f11c285821a8d6196f0"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-pg/close-result.json",
+      "sha256": "5c10e5c39ecac1021b95648326e6477a0762cc42c8dc872e75ed23f06301e551",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/close-result.json",
+      "source_sha256": "5c10e5c39ecac1021b95648326e6477a0762cc42c8dc872e75ed23f06301e551"
+    },
+    {
+      "bytes": 1242,
+      "gzip": false,
+      "path": "runs/setup-pg/launch-args.json",
+      "sha256": "533ea8a33dddbfd990917cd0ddd956e1727792be17c0bd579791a8b3c099f56f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/launch-args.json",
+      "source_sha256": "533ea8a33dddbfd990917cd0ddd956e1727792be17c0bd579791a8b3c099f56f"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-pg/launch-result.json",
+      "sha256": "25e1cbfd0d549b6447e4b65d6f1e2eadf476c994adb921756fa1c5dfee4368c2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/launch-result.json",
+      "source_sha256": "25e1cbfd0d549b6447e4b65d6f1e2eadf476c994adb921756fa1c5dfee4368c2"
+    },
+    {
+      "bytes": 15786,
+      "gzip": false,
+      "path": "runs/setup-pg/process.log",
+      "sha256": "2a2d5c14ba256aee014ab13196b425b626f074891cc4188147a5d228cf33c12b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/process.log",
+      "source_sha256": "2a2d5c14ba256aee014ab13196b425b626f074891cc4188147a5d228cf33c12b"
+    },
+    {
+      "bytes": 558,
+      "gzip": false,
+      "path": "runs/setup-pg/source-before.json",
+      "sha256": "48005a80132677c61c4afd00e6bb8ca227831ad018e0f63345f3ddae39bb2925",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/source-before.json",
+      "source_sha256": "48005a80132677c61c4afd00e6bb8ca227831ad018e0f63345f3ddae39bb2925"
+    },
+    {
+      "bytes": 215,
+      "gzip": false,
+      "path": "runs/setup-pg/status-args.json",
+      "sha256": "a14d416d18ba5fbf0f165081473b5afab8b288c57c0a3745e651a9d4a6421ba2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/status-args.json",
+      "source_sha256": "a14d416d18ba5fbf0f165081473b5afab8b288c57c0a3745e651a9d4a6421ba2"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-pg/status-result.json",
+      "sha256": "6166f86752e12434150a208cf4ac2b8c3b3881b112b011e7a3d6226878e98ec9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-pg/status-result.json",
+      "source_sha256": "6166f86752e12434150a208cf4ac2b8c3b3881b112b011e7a3d6226878e98ec9"
+    },
+    {
+      "bytes": 505,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/close-args.json",
+      "sha256": "8f99491e8b06e3490ef0a4df412e094ab2934e98b3a875fb80e646251e6195f6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/close-args.json",
+      "source_sha256": "8f99491e8b06e3490ef0a4df412e094ab2934e98b3a875fb80e646251e6195f6"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/close-result.json",
+      "sha256": "00da4180aa21adabdea9dae3b2f6e2471fa91781dd47e87e0e2d454fd11980ce",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/close-result.json",
+      "source_sha256": "00da4180aa21adabdea9dae3b2f6e2471fa91781dd47e87e0e2d454fd11980ce"
+    },
+    {
+      "bytes": 1593,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/launch-args.json",
+      "sha256": "18b6646af39c287073266542b4f897b5c1cf9fcf19627c0df017589d9318b2dc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/launch-args.json",
+      "source_sha256": "18b6646af39c287073266542b4f897b5c1cf9fcf19627c0df017589d9318b2dc"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/launch-result.json",
+      "sha256": "65e8e6ae89967cdec6a89d4910e722d5787aac026cba7d8b1ad7432686e279ba",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/launch-result.json",
+      "source_sha256": "65e8e6ae89967cdec6a89d4910e722d5787aac026cba7d8b1ad7432686e279ba"
+    },
+    {
+      "bytes": 6486,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/process.log",
+      "sha256": "8dbcc121f046cb5f818e73031e8036b0c47b63cc270408c2c96367dbdba8724b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/process.log",
+      "source_sha256": "8dbcc121f046cb5f818e73031e8036b0c47b63cc270408c2c96367dbdba8724b"
+    },
+    {
+      "bytes": 570,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/source-before.json",
+      "sha256": "4c2432a2552efb739dd73ff7a8cc3ab0ca313a5f7d2961524ac2c92818e24c6d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/source-before.json",
+      "source_sha256": "4c2432a2552efb739dd73ff7a8cc3ab0ca313a5f7d2961524ac2c92818e24c6d"
+    },
+    {
+      "bytes": 263,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline/status-args.json",
+      "sha256": "c7cd17f95f5569d9a57c11985051c4fa455ff2f8517f613e9c8b341ca2685b85",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline/status-args.json",
+      "source_sha256": "c7cd17f95f5569d9a57c11985051c4fa455ff2f8517f613e9c8b341ca2685b85"
+    },
+    {
+      "bytes": 559,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/close-args.json",
+      "sha256": "9455e1b9a1281d53cb2dabb247440a5f15fd86cfe7d2a8883672860488a9c878",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/close-args.json",
+      "source_sha256": "9455e1b9a1281d53cb2dabb247440a5f15fd86cfe7d2a8883672860488a9c878"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/close-result.json",
+      "sha256": "4392174b85ab8f8cdbe765fc58f51fce0075a07fb73598a0ab27413c45fb7ba3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/close-result.json",
+      "source_sha256": "4392174b85ab8f8cdbe765fc58f51fce0075a07fb73598a0ab27413c45fb7ba3"
+    },
+    {
+      "bytes": 1701,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/launch-args.json",
+      "sha256": "8b39e5428d20c82ff8f3ae6feb72a91f14b7f5847b7437bfab2a337e87bcd5d2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/launch-args.json",
+      "source_sha256": "8b39e5428d20c82ff8f3ae6feb72a91f14b7f5847b7437bfab2a337e87bcd5d2"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/launch-result.json",
+      "sha256": "d167831b9400bec4a38420d872bbdb635ad97b37c6c1f42e177bf85c7c222e5b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/launch-result.json",
+      "source_sha256": "d167831b9400bec4a38420d872bbdb635ad97b37c6c1f42e177bf85c7c222e5b"
+    },
+    {
+      "bytes": 490,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/process.log",
+      "sha256": "4c6547df9ff8e77e734a202952a97c121d700e148c49a4c0e608578d5762c400",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/process.log",
+      "source_sha256": "4c6547df9ff8e77e734a202952a97c121d700e148c49a4c0e608578d5762c400"
+    },
+    {
+      "bytes": 570,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/source-before.json",
+      "sha256": "4c2432a2552efb739dd73ff7a8cc3ab0ca313a5f7d2961524ac2c92818e24c6d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/source-before.json",
+      "source_sha256": "4c2432a2552efb739dd73ff7a8cc3ab0ca313a5f7d2961524ac2c92818e24c6d"
+    },
+    {
+      "bytes": 287,
+      "gzip": false,
+      "path": "runs/setup-xpalm-baseline-final/status-args.json",
+      "sha256": "25a6f096ec698f0db8cdd29060716004ef327986cc5d0baf3ee57fe83263ee61",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-baseline-final/status-args.json",
+      "source_sha256": "25a6f096ec698f0db8cdd29060716004ef327986cc5d0baf3ee57fe83263ee61"
+    },
+    {
+      "bytes": 514,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/close-args.json",
+      "sha256": "ec864fb89da72f0dad3251e2c0cbad2490277aca366bb02ffc23caceed3755d0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/close-args.json",
+      "source_sha256": "ec864fb89da72f0dad3251e2c0cbad2490277aca366bb02ffc23caceed3755d0"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/close-result.json",
+      "sha256": "80077f169bc740d01c6e79539c4ce040ee579d007be82070c55de336c032344e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/close-result.json",
+      "source_sha256": "80077f169bc740d01c6e79539c4ce040ee579d007be82070c55de336c032344e"
+    },
+    {
+      "bytes": 1612,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/launch-args.json",
+      "sha256": "7c79cb6d771b0e95dc5c1b9024dc986fc59677ea70eff9d0a8c4439b9014686f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/launch-args.json",
+      "source_sha256": "7c79cb6d771b0e95dc5c1b9024dc986fc59677ea70eff9d0a8c4439b9014686f"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/launch-result.json",
+      "sha256": "36b233658dc17b23dafbe3dfbd28497eb00482fcae9f50408d120032c431edfe",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/launch-result.json",
+      "source_sha256": "36b233658dc17b23dafbe3dfbd28497eb00482fcae9f50408d120032c431edfe"
+    },
+    {
+      "bytes": 6514,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/process.log",
+      "sha256": "efbac095b50394995a6125c84b35a77c5bee2d163df937b22ec5d909384da01a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/process.log",
+      "source_sha256": "efbac095b50394995a6125c84b35a77c5bee2d163df937b22ec5d909384da01a"
+    },
+    {
+      "bytes": 571,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/source-before.json",
+      "sha256": "50be281c1875116eac7c3c14ec74db682f767146555c468c5c8ae9e818b1347c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/source-before.json",
+      "source_sha256": "50be281c1875116eac7c3c14ec74db682f767146555c468c5c8ae9e818b1347c"
+    },
+    {
+      "bytes": 267,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate/status-args.json",
+      "sha256": "566689816e520870b24ceee06e37dd4fe2ff38bc0775c135e66eea277a2e8bd9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate/status-args.json",
+      "source_sha256": "566689816e520870b24ceee06e37dd4fe2ff38bc0775c135e66eea277a2e8bd9"
+    },
+    {
+      "bytes": 568,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/close-args.json",
+      "sha256": "239ca0f9075646f521deedfe1d0322adce55e865e56f5d4a09b180444a7a78e2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/close-args.json",
+      "source_sha256": "239ca0f9075646f521deedfe1d0322adce55e865e56f5d4a09b180444a7a78e2"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/close-result.json",
+      "sha256": "b9d316e216ac3f8f0dfa3027a44e2118a882be800acc58d9abbbdadbcbedbbea",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/close-result.json",
+      "source_sha256": "b9d316e216ac3f8f0dfa3027a44e2118a882be800acc58d9abbbdadbcbedbbea"
+    },
+    {
+      "bytes": 1720,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/launch-args.json",
+      "sha256": "47b9d376cc6fd36a8ae6012c6b710ef4a63bfad4269be9ca67d4805816cd8e1c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/launch-args.json",
+      "source_sha256": "47b9d376cc6fd36a8ae6012c6b710ef4a63bfad4269be9ca67d4805816cd8e1c"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/launch-result.json",
+      "sha256": "10a620823daa6053df78ae9c1146ae650e254c54fff1f0a840cbea676b271cc3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/launch-result.json",
+      "source_sha256": "10a620823daa6053df78ae9c1146ae650e254c54fff1f0a840cbea676b271cc3"
+    },
+    {
+      "bytes": 493,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/process.log",
+      "sha256": "25d1bdcdb3b2024f7defed293b719d6a7f9b147ef9739698980beda233df9bc5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/process.log",
+      "source_sha256": "25d1bdcdb3b2024f7defed293b719d6a7f9b147ef9739698980beda233df9bc5"
+    },
+    {
+      "bytes": 571,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/source-before.json",
+      "sha256": "50be281c1875116eac7c3c14ec74db682f767146555c468c5c8ae9e818b1347c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/source-before.json",
+      "source_sha256": "50be281c1875116eac7c3c14ec74db682f767146555c468c5c8ae9e818b1347c"
+    },
+    {
+      "bytes": 291,
+      "gzip": false,
+      "path": "runs/setup-xpalm-candidate-final/status-args.json",
+      "sha256": "c2984a488980c3f186c3913e3f09eeae79a5243e53d429d525b0473559989b6e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup-xpalm-candidate-final/status-args.json",
+      "source_sha256": "c2984a488980c3f186c3913e3f09eeae79a5243e53d429d525b0473559989b6e"
+    },
+    {
+      "bytes": 451,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/close-args.json",
+      "sha256": "9e21ca958771a3b8c2cd284757166de3b30a5347039b97ac444e83df5bb19036",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/close-args.json",
+      "source_sha256": "9e21ca958771a3b8c2cd284757166de3b30a5347039b97ac444e83df5bb19036"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/close-result.json",
+      "sha256": "405dc468b0ca4538b3586b28c726224e30c8962e254d5c8f5a82f2abd852abe4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/close-result.json",
+      "source_sha256": "405dc468b0ca4538b3586b28c726224e30c8962e254d5c8f5a82f2abd852abe4"
+    },
+    {
+      "bytes": 1496,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/launch-args.json",
+      "sha256": "1bd6d1da6650172fa0524ca82c26c21b503ed84775f2a094555e78b49780ed8d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/launch-args.json",
+      "source_sha256": "1bd6d1da6650172fa0524ca82c26c21b503ed84775f2a094555e78b49780ed8d"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/launch-result.json",
+      "sha256": "35f4eda5cbea4910c2dec144f89a06aa09f1f3dae2497fa53050a1df82802393",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/launch-result.json",
+      "source_sha256": "35f4eda5cbea4910c2dec144f89a06aa09f1f3dae2497fa53050a1df82802393"
+    },
+    {
+      "bytes": 1018,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/process.log",
+      "sha256": "18318ca8829dbedf0015ad0686d34c24f4be8bd28de75f3a8ff8bdcbd16eeca9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/process.log",
+      "source_sha256": "18318ca8829dbedf0015ad0686d34c24f4be8bd28de75f3a8ff8bdcbd16eeca9"
+    },
+    {
+      "bytes": 29499,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/source-before.json",
+      "sha256": "8b3dc0d36a806f2be72cb0f334679ad14632af2d178099b318081dbd1113802c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/source-before.json",
+      "source_sha256": "8b3dc0d36a806f2be72cb0f334679ad14632af2d178099b318081dbd1113802c"
+    },
+    {
+      "bytes": 239,
+      "gzip": false,
+      "path": "runs/vpalm-baseline/status-args.json",
+      "sha256": "55f907834f6930157d62ba0aac270906a34a1162625365aee55985983b05c9ad",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline/status-args.json",
+      "source_sha256": "55f907834f6930157d62ba0aac270906a34a1162625365aee55985983b05c9ad"
+    },
+    {
+      "bytes": 505,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/close-args.json",
+      "sha256": "b3e4f30a1f74a160ee23e26fb4b52115f4eb177c04a9fd10c1a470619ace6220",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/close-args.json",
+      "source_sha256": "b3e4f30a1f74a160ee23e26fb4b52115f4eb177c04a9fd10c1a470619ace6220"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/close-result.json",
+      "sha256": "1aca57e9d891e269d2cf58f4bae2d65af95f4ff26a2f12cb9ba2c391c1acfde7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/close-result.json",
+      "source_sha256": "1aca57e9d891e269d2cf58f4bae2d65af95f4ff26a2f12cb9ba2c391c1acfde7"
+    },
+    {
+      "bytes": 1604,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/launch-args.json",
+      "sha256": "76e436b0b638e0a6d49f050bebc28597a9355c71b0fbc7e48a292a5b8e4d5132",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/launch-args.json",
+      "source_sha256": "76e436b0b638e0a6d49f050bebc28597a9355c71b0fbc7e48a292a5b8e4d5132"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/launch-result.json",
+      "sha256": "cd4ea31904a7d790acc3edb2827fad152475851bf93f172cf5b61d3549f1e05b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/launch-result.json",
+      "source_sha256": "cd4ea31904a7d790acc3edb2827fad152475851bf93f172cf5b61d3549f1e05b"
+    },
+    {
+      "bytes": 3340,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/process.log",
+      "sha256": "5adf5210d411392cbf4d260fe96c6785412bd68e847ca18cf61e7b28028bfec8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/process.log",
+      "source_sha256": "5adf5210d411392cbf4d260fe96c6785412bd68e847ca18cf61e7b28028bfec8"
+    },
+    {
+      "bytes": 29499,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/source-before.json",
+      "sha256": "8b3dc0d36a806f2be72cb0f334679ad14632af2d178099b318081dbd1113802c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/source-before.json",
+      "source_sha256": "8b3dc0d36a806f2be72cb0f334679ad14632af2d178099b318081dbd1113802c"
+    },
+    {
+      "bytes": 263,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/status-args.json",
+      "sha256": "dd371cb10ee07fd87be1caf3967a1d4b319a45d5dff789d5aab64f0ec2d76a11",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/status-args.json",
+      "source_sha256": "dd371cb10ee07fd87be1caf3967a1d4b319a45d5dff789d5aab64f0ec2d76a11"
+    },
+    {
+      "bytes": 78558,
+      "gzip": false,
+      "path": "runs/vpalm-baseline-final/vpalm-metadata.toml",
+      "sha256": "48801a73ecf8911ba6cc92de4d20e8fdf363929a7a55605107ba7438e92d17be",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-baseline-final/vpalm-metadata.toml",
+      "source_sha256": "48801a73ecf8911ba6cc92de4d20e8fdf363929a7a55605107ba7438e92d17be"
+    },
+    {
+      "bytes": 496,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/close-args.json",
+      "sha256": "6a2c9265b5f5b6cf9e11c4baca9631317ca6a07c2c77e1f57c54e6c5fcbdd4c3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/close-args.json",
+      "source_sha256": "6a2c9265b5f5b6cf9e11c4baca9631317ca6a07c2c77e1f57c54e6c5fcbdd4c3"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/close-result.json",
+      "sha256": "b8c80a2c92c7ad3d7516b6036cd7313e7aed88c36ec302c7d6fd2a8634af7c27",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/close-result.json",
+      "source_sha256": "b8c80a2c92c7ad3d7516b6036cd7313e7aed88c36ec302c7d6fd2a8634af7c27"
+    },
+    {
+      "bytes": 1563,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/launch-args.json",
+      "sha256": "33895b9727b22fabba7e4e408dc29ff56abd2fb812e677515c14aad1e8135e5f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/launch-args.json",
+      "source_sha256": "33895b9727b22fabba7e4e408dc29ff56abd2fb812e677515c14aad1e8135e5f"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/launch-result.json",
+      "sha256": "5dd1cb0a2804a086ca16f0468587ec2f1ebb7795e140fbe352a66297e3760310",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/launch-result.json",
+      "source_sha256": "5dd1cb0a2804a086ca16f0468587ec2f1ebb7795e140fbe352a66297e3760310"
+    },
+    {
+      "bytes": 683,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/process.log",
+      "sha256": "d3f31e9f256a48c7a5cf3aac2b200c278fba1f60c3c31bdf7db5cceb65f6932d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/process.log",
+      "source_sha256": "d3f31e9f256a48c7a5cf3aac2b200c278fba1f60c3c31bdf7db5cceb65f6932d"
+    },
+    {
+      "bytes": 44502,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/source-before.json",
+      "sha256": "742f4ea8661df4c7660a04fc7c3fd32ca0333a3d4ac3d507652cab40a8f4ebb7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/source-before.json",
+      "source_sha256": "742f4ea8661df4c7660a04fc7c3fd32ca0333a3d4ac3d507652cab40a8f4ebb7"
+    },
+    {
+      "bytes": 259,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/status-args.json",
+      "sha256": "a0eddc808f33105cc05d8ec8cc217bd1ffa2f6e90dbe7a5a073a855c619dd811",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/status-args.json",
+      "source_sha256": "a0eddc808f33105cc05d8ec8cc217bd1ffa2f6e90dbe7a5a073a855c619dd811"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline/status-result.json",
+      "sha256": "4dfe66923f0406e466d4cc3d44ab68d8a27a207374115093c2a436e13a537396",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline/status-result.json",
+      "source_sha256": "4dfe66923f0406e466d4cc3d44ab68d8a27a207374115093c2a436e13a537396"
+    },
+    {
+      "bytes": 550,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/close-args.json",
+      "sha256": "8c89e0ad970ec71d60eed6cb386154630ea817f86d45094ab257ccd8795d583f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/close-args.json",
+      "source_sha256": "8c89e0ad970ec71d60eed6cb386154630ea817f86d45094ab257ccd8795d583f"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/close-result.json",
+      "sha256": "6ef580058735a7015e6bba5276cbb7f5fe74e49dd361edb8e300c4a7bcc251e0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/close-result.json",
+      "source_sha256": "6ef580058735a7015e6bba5276cbb7f5fe74e49dd361edb8e300c4a7bcc251e0"
+    },
+    {
+      "bytes": 1671,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/launch-args.json",
+      "sha256": "0596a867b1ec7fc1300c0c65230765ff60742d152bd9817c7daf1afd3add434d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/launch-args.json",
+      "source_sha256": "0596a867b1ec7fc1300c0c65230765ff60742d152bd9817c7daf1afd3add434d"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/launch-result.json",
+      "sha256": "dcbe9469285965355944171b3b970ecdcd01e30e2b43056afc9ef1f1160162f6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/launch-result.json",
+      "source_sha256": "dcbe9469285965355944171b3b970ecdcd01e30e2b43056afc9ef1f1160162f6"
+    },
+    {
+      "bytes": 959,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/process.log",
+      "sha256": "6d20436234dc8740dfc9001f4d0c0f2beb45068abb6f5770e4bae355b38421b8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/process.log",
+      "source_sha256": "6d20436234dc8740dfc9001f4d0c0f2beb45068abb6f5770e4bae355b38421b8"
+    },
+    {
+      "bytes": 44502,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/source-before.json",
+      "sha256": "fcf6b87f5101cabacfd73a5cb9cd6d772da0524ce995db16c11ed5fa7ae6fcbf",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/source-before.json",
+      "source_sha256": "fcf6b87f5101cabacfd73a5cb9cd6d772da0524ce995db16c11ed5fa7ae6fcbf"
+    },
+    {
+      "bytes": 283,
+      "gzip": false,
+      "path": "runs/vpalm-bend-baseline-final/status-args.json",
+      "sha256": "cc37b0206ec10e77349ec8d0fe2365e4eaa0ce029fb447cf8559fb1356b7b2c6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-baseline-final/status-args.json",
+      "source_sha256": "cc37b0206ec10e77349ec8d0fe2365e4eaa0ce029fb447cf8559fb1356b7b2c6"
+    },
+    {
+      "bytes": 505,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/close-args.json",
+      "sha256": "a66e9b1daea8b64f69aab6a5c86a79dfd3549e5f2489918fa5303f76e4ed1f17",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/close-args.json",
+      "source_sha256": "a66e9b1daea8b64f69aab6a5c86a79dfd3549e5f2489918fa5303f76e4ed1f17"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/close-result.json",
+      "sha256": "c744adede255fbf6c2de477504154fc70c324db6f0f03fecf0e954982dbee33f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/close-result.json",
+      "source_sha256": "c744adede255fbf6c2de477504154fc70c324db6f0f03fecf0e954982dbee33f"
+    },
+    {
+      "bytes": 1582,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/launch-args.json",
+      "sha256": "688bcce63c449f44f1fee633dbab05856c887f9e44f5f67a262177937877a717",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/launch-args.json",
+      "source_sha256": "688bcce63c449f44f1fee633dbab05856c887f9e44f5f67a262177937877a717"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/launch-result.json",
+      "sha256": "13ca423e10fd767023744527aeb2fea13501053d43d3996dbd10ea4ea607d4fe",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/launch-result.json",
+      "source_sha256": "13ca423e10fd767023744527aeb2fea13501053d43d3996dbd10ea4ea607d4fe"
+    },
+    {
+      "bytes": 960,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/process.log",
+      "sha256": "38a2c51421a7b524c36d49ec0ce5765ca3757e907a4e510ae08fa84d55088ba7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/process.log",
+      "source_sha256": "38a2c51421a7b524c36d49ec0ce5765ca3757e907a4e510ae08fa84d55088ba7"
+    },
+    {
+      "bytes": 44671,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/source-before.json",
+      "sha256": "ecdcf8f20f05d77c534a4db4b7ef0d04376d862b23e72c0e21797b6cec9c342d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/source-before.json",
+      "source_sha256": "ecdcf8f20f05d77c534a4db4b7ef0d04376d862b23e72c0e21797b6cec9c342d"
+    },
+    {
+      "bytes": 263,
+      "gzip": false,
+      "path": "runs/vpalm-bend-candidate/status-args.json",
+      "sha256": "87cb8d21bbe24d0c9a53a7775be35a120d92c83b2a1688b57a5f2bf19aa046e5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-candidate/status-args.json",
+      "source_sha256": "87cb8d21bbe24d0c9a53a7775be35a120d92c83b2a1688b57a5f2bf19aa046e5"
+    },
+    {
+      "bytes": 460,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/close-args.json",
+      "sha256": "a94df5c18fb80efb00230d8b305fb3354f642cb248eeb0e986ff93d0ab490eb4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/close-args.json",
+      "source_sha256": "a94df5c18fb80efb00230d8b305fb3354f642cb248eeb0e986ff93d0ab490eb4"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/close-result.json",
+      "sha256": "57f1ba8f4f6c56f221e1552af150048281e6b2eb9f600361ebe850e50365a220",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/close-result.json",
+      "source_sha256": "57f1ba8f4f6c56f221e1552af150048281e6b2eb9f600361ebe850e50365a220"
+    },
+    {
+      "bytes": 1515,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/launch-args.json",
+      "sha256": "3ecd049eb0ca5fee186b03ea70507a3878f30197cc64d60c3a50ddadad2b9965",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/launch-args.json",
+      "source_sha256": "3ecd049eb0ca5fee186b03ea70507a3878f30197cc64d60c3a50ddadad2b9965"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/launch-result.json",
+      "sha256": "f34abbc401bc5ea2d32ccb63faa180c10334b3cee01839e88d586d484c8a6813",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/launch-result.json",
+      "source_sha256": "f34abbc401bc5ea2d32ccb63faa180c10334b3cee01839e88d586d484c8a6813"
+    },
+    {
+      "bytes": 1018,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/process.log",
+      "sha256": "18318ca8829dbedf0015ad0686d34c24f4be8bd28de75f3a8ff8bdcbd16eeca9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/process.log",
+      "source_sha256": "18318ca8829dbedf0015ad0686d34c24f4be8bd28de75f3a8ff8bdcbd16eeca9"
+    },
+    {
+      "bytes": 44541,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/source-before.json",
+      "sha256": "a7cfe487c8186e06830a2b578fc02e5897cb1239d0b5de15f9e4f16929f393b1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/source-before.json",
+      "source_sha256": "a7cfe487c8186e06830a2b578fc02e5897cb1239d0b5de15f9e4f16929f393b1"
+    },
+    {
+      "bytes": 243,
+      "gzip": false,
+      "path": "runs/vpalm-candidate/status-args.json",
+      "sha256": "a359c402a67d6e193d76e0d75eca55aec2f85425951ec0ff1eb648173f2e4867",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate/status-args.json",
+      "source_sha256": "a359c402a67d6e193d76e0d75eca55aec2f85425951ec0ff1eb648173f2e4867"
+    },
+    {
+      "bytes": 514,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/close-args.json",
+      "sha256": "48301a57b56e8161e0a44373b265fb28b2c4dad79f7dab3fb8f4c15405440492",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/close-args.json",
+      "source_sha256": "48301a57b56e8161e0a44373b265fb28b2c4dad79f7dab3fb8f4c15405440492"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/close-result.json",
+      "sha256": "097a64dfd089e27f6a1c24ba0c5428f2c20a58246fd5300370ded99406df8a09",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/close-result.json",
+      "source_sha256": "097a64dfd089e27f6a1c24ba0c5428f2c20a58246fd5300370ded99406df8a09"
+    },
+    {
+      "bytes": 1623,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/launch-args.json",
+      "sha256": "4363a6af553616c1111185d088982b56d44b561fa24a914a6d0512564a170749",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/launch-args.json",
+      "source_sha256": "4363a6af553616c1111185d088982b56d44b561fa24a914a6d0512564a170749"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/launch-result.json",
+      "sha256": "3f9736b994c35bd27705192b603b603ba011f984eb9b2cc9a1113ef44a58813a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/launch-result.json",
+      "source_sha256": "3f9736b994c35bd27705192b603b603ba011f984eb9b2cc9a1113ef44a58813a"
+    },
+    {
+      "bytes": 3342,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/process.log",
+      "sha256": "6df5d5dccc78a20bcfeb03ec848d0ed17e8bbaadcf45f7fdfb96416a018c9897",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/process.log",
+      "source_sha256": "6df5d5dccc78a20bcfeb03ec848d0ed17e8bbaadcf45f7fdfb96416a018c9897"
+    },
+    {
+      "bytes": 44541,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/source-before.json",
+      "sha256": "a7cfe487c8186e06830a2b578fc02e5897cb1239d0b5de15f9e4f16929f393b1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/source-before.json",
+      "source_sha256": "a7cfe487c8186e06830a2b578fc02e5897cb1239d0b5de15f9e4f16929f393b1"
+    },
+    {
+      "bytes": 267,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/status-args.json",
+      "sha256": "de80f7589663bb08d03a8bf994bb6ee74de2ada3bbcc24fba1dd69e190ffc489",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/status-args.json",
+      "source_sha256": "de80f7589663bb08d03a8bf994bb6ee74de2ada3bbcc24fba1dd69e190ffc489"
+    },
+    {
+      "bytes": 78647,
+      "gzip": false,
+      "path": "runs/vpalm-candidate-final/vpalm-metadata.toml",
+      "sha256": "16fe5b0ff339ef3325944029e4293594348c84dd40bafdbd3b5fb01146c0f4d3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-candidate-final/vpalm-metadata.toml",
+      "source_sha256": "16fe5b0ff339ef3325944029e4293594348c84dd40bafdbd3b5fb01146c0f4d3"
+    },
+    {
+      "bytes": 550,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/close-args.json",
+      "sha256": "95f794e670448c2d25f8988a535544e60f992e406d7f83f8296439659ab2a181",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/close-args.json",
+      "source_sha256": "95f794e670448c2d25f8988a535544e60f992e406d7f83f8296439659ab2a181"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/close-result.json",
+      "sha256": "80cfa4c745e54a87d1f7cbd3840998fd24ec3263c40aa18fa3e91d7706fc60db",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/close-result.json",
+      "source_sha256": "80cfa4c745e54a87d1f7cbd3840998fd24ec3263c40aa18fa3e91d7706fc60db"
+    },
+    {
+      "bytes": 1694,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/launch-args.json",
+      "sha256": "5bb448d4fba40a3b754ae92cb01c1eeea5b41cb509081886a418a9b846d28092",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/launch-args.json",
+      "source_sha256": "5bb448d4fba40a3b754ae92cb01c1eeea5b41cb509081886a418a9b846d28092"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/launch-result.json",
+      "sha256": "f7ea00bcdca632b1c69a373e6b5088a9c407bc576bbc3f6761bee83aaf4e1a69",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/launch-result.json",
+      "source_sha256": "f7ea00bcdca632b1c69a373e6b5088a9c407bc576bbc3f6761bee83aaf4e1a69"
+    },
+    {
+      "bytes": 438,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/process.log",
+      "sha256": "1083bc5daeba5c947013279f59b42ff9a25d02bb81a5cc6ae12211f1f548f6b7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/process.log",
+      "source_sha256": "1083bc5daeba5c947013279f59b42ff9a25d02bb81a5cc6ae12211f1f548f6b7"
+    },
+    {
+      "bytes": 44533,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/source-before.json",
+      "sha256": "06a98cff00e6411466237a8df96d7887cea3666599f2ec8577aa40f3b4a529b8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/source-before.json",
+      "source_sha256": "06a98cff00e6411466237a8df96d7887cea3666599f2ec8577aa40f3b4a529b8"
+    },
+    {
+      "bytes": 283,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/status-args.json",
+      "sha256": "271b4abe553ed774e9870da416485fb7ce0beb3aa24c85823f94d0b224242836",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/status-args.json",
+      "source_sha256": "271b4abe553ed774e9870da416485fb7ce0beb3aa24c85823f94d0b224242836"
+    },
+    {
+      "bytes": 256,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/status-result.json",
+      "sha256": "aaefa62f153c841151d19c15cb896715fe67288d5a6405cd3720a1c9ca8ec12f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/status-result.json",
+      "source_sha256": "aaefa62f153c841151d19c15cb896715fe67288d5a6405cd3720a1c9ca8ec12f"
+    },
+    {
+      "bytes": 78325,
+      "gzip": false,
+      "path": "runs/vpalm-functional-baseline/vpalm-metadata.toml",
+      "sha256": "dad3da75d06bcdfed7d65b3bcdbc9621b16ae2b33f113a76763318bd34cd561e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/vpalm-metadata.toml",
+      "source_sha256": "dad3da75d06bcdfed7d65b3bcdbc9621b16ae2b33f113a76763318bd34cd561e"
+    },
+    {
+      "bytes": 135871,
+      "gzip": true,
+      "path": "runs/vpalm-functional-baseline/vpalm-signatures.toml.gz",
+      "sha256": "9a3020e613d7b0708e330babef8d4c59dc7c317fa12a8a0daf0cd39a910349c3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-baseline/vpalm-signatures.toml",
+      "source_sha256": "b44756cc9214f3251a0e04e5454e356ee012a070e966dee506c9f9c56cad0c0f"
+    },
+    {
+      "bytes": 559,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/close-args.json",
+      "sha256": "86313a7634b6c95c46512adc148ae3ff462d5618f091c195377c0dbe5a45ff1b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/close-args.json",
+      "source_sha256": "86313a7634b6c95c46512adc148ae3ff462d5618f091c195377c0dbe5a45ff1b"
+    },
+    {
+      "bytes": 228,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/close-result.json",
+      "sha256": "73fa35353f8f1664bc5656adb6068048989925929b97f16f99ffaed9a88842dc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/close-result.json",
+      "source_sha256": "73fa35353f8f1664bc5656adb6068048989925929b97f16f99ffaed9a88842dc"
+    },
+    {
+      "bytes": 1713,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/launch-args.json",
+      "sha256": "d09518af55eb89341e48aeb1eec57d0db62aa36596b96bbafde098abee0bfb47",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/launch-args.json",
+      "source_sha256": "d09518af55eb89341e48aeb1eec57d0db62aa36596b96bbafde098abee0bfb47"
+    },
+    {
+      "bytes": 241,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/launch-result.json",
+      "sha256": "b89249d8265d4063de96740f4eca3c65e91de28d1702bb3c551b269ab3d5ad20",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/launch-result.json",
+      "source_sha256": "b89249d8265d4063de96740f4eca3c65e91de28d1702bb3c551b269ab3d5ad20"
+    },
+    {
+      "bytes": 438,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/process.log",
+      "sha256": "c29130877e40bb625a410a867fec80ac6ccada6f8a7810fdef8ca06d8344ca1c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/process.log",
+      "source_sha256": "c29130877e40bb625a410a867fec80ac6ccada6f8a7810fdef8ca06d8344ca1c"
+    },
+    {
+      "bytes": 44702,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/source-before.json",
+      "sha256": "cf2997a14dc6dbaab2e7896ed3f1362e91ad70b671bf38fe5c8bc5ad9832b23b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/source-before.json",
+      "source_sha256": "cf2997a14dc6dbaab2e7896ed3f1362e91ad70b671bf38fe5c8bc5ad9832b23b"
+    },
+    {
+      "bytes": 287,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/status-args.json",
+      "sha256": "4d1aa4869109a3c6798aadff66edf4165ece575b95460cfefc840ea5fc74dc62",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/status-args.json",
+      "source_sha256": "4d1aa4869109a3c6798aadff66edf4165ece575b95460cfefc840ea5fc74dc62"
+    },
+    {
+      "bytes": 256,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/status-result.json",
+      "sha256": "bdbf758ab26090018b1e1908e9684494a708a247e17dc2f49646ac9de0c54f52",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/status-result.json",
+      "source_sha256": "bdbf758ab26090018b1e1908e9684494a708a247e17dc2f49646ac9de0c54f52"
+    },
+    {
+      "bytes": 78410,
+      "gzip": false,
+      "path": "runs/vpalm-functional-candidate/vpalm-metadata.toml",
+      "sha256": "9adab1ccb838d84571fffe1fe8935aab2e377c16d99584ea8e81717484d86e5c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/vpalm-metadata.toml",
+      "source_sha256": "9adab1ccb838d84571fffe1fe8935aab2e377c16d99584ea8e81717484d86e5c"
+    },
+    {
+      "bytes": 135871,
+      "gzip": true,
+      "path": "runs/vpalm-functional-candidate/vpalm-signatures.toml.gz",
+      "sha256": "9a3020e613d7b0708e330babef8d4c59dc7c317fa12a8a0daf0cd39a910349c3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-functional-candidate/vpalm-signatures.toml",
+      "source_sha256": "b44756cc9214f3251a0e04e5454e356ee012a070e966dee506c9f9c56cad0c0f"
+    },
+    {
+      "bytes": 80384,
+      "gzip": false,
+      "path": "environments/amap-baseline/Manifest.toml",
+      "sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline/Manifest.toml",
+      "source_sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0"
+    },
+    {
+      "bytes": 881,
+      "gzip": false,
+      "path": "environments/amap-baseline/Project.toml",
+      "sha256": "f61af39d03f4d5c8aa5a1e8657a255ffe09deb199276a831fb4a8ddc44998f85",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline/Project.toml",
+      "source_sha256": "f61af39d03f4d5c8aa5a1e8657a255ffe09deb199276a831fb4a8ddc44998f85"
+    },
+    {
+      "bytes": 80385,
+      "gzip": false,
+      "path": "environments/amap-candidate/Manifest.toml",
+      "sha256": "a7461b71b448e063b89002cb50c28982a3da97f26027d110f176b402d1ea8c02",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Manifest.toml",
+      "source_sha256": "a7461b71b448e063b89002cb50c28982a3da97f26027d110f176b402d1ea8c02"
+    },
+    {
+      "bytes": 882,
+      "gzip": false,
+      "path": "environments/amap-candidate/Project.toml",
+      "sha256": "89f85573f10dd3091ad206628731e84f95355b73bb95e901a565fb153ccb6838",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Project.toml",
+      "source_sha256": "89f85573f10dd3091ad206628731e84f95355b73bb95e901a565fb153ccb6838"
+    },
+    {
+      "bytes": 44571,
+      "gzip": false,
+      "path": "environments/amap-test-baseline/Manifest.toml",
+      "sha256": "9077f4ef05fcc3a76f3b7543153d872d86afc057ab7a0b21d68fa94122180c19",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-test-baseline/Manifest.toml",
+      "source_sha256": "9077f4ef05fcc3a76f3b7543153d872d86afc057ab7a0b21d68fa94122180c19"
+    },
+    {
+      "bytes": 1461,
+      "gzip": false,
+      "path": "environments/amap-test-baseline/Project.toml",
+      "sha256": "d8c73f990736306d783bba178d35885bd5c9193dafa846c3c51a721abdc6bc57",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-test-baseline/Project.toml",
+      "source_sha256": "d8c73f990736306d783bba178d35885bd5c9193dafa846c3c51a721abdc6bc57"
+    },
+    {
+      "bytes": 44572,
+      "gzip": false,
+      "path": "environments/amap-test-candidate/Manifest.toml",
+      "sha256": "fa7df5a618cacff5b468b3e367b21455e29cab08ee7489924825e99c586a6929",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-test-candidate/Manifest.toml",
+      "source_sha256": "fa7df5a618cacff5b468b3e367b21455e29cab08ee7489924825e99c586a6929"
+    },
+    {
+      "bytes": 1461,
+      "gzip": false,
+      "path": "environments/amap-test-candidate/Project.toml",
+      "sha256": "d8c73f990736306d783bba178d35885bd5c9193dafa846c3c51a721abdc6bc57",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-test-candidate/Project.toml",
+      "source_sha256": "d8c73f990736306d783bba178d35885bd5c9193dafa846c3c51a721abdc6bc57"
+    },
+    {
+      "bytes": 108200,
+      "gzip": false,
+      "path": "environments/pg/Manifest.toml",
+      "sha256": "5538fa91406147065600f72db5d5fadb2c7c25c7bd2c8b959ca69521ad298318",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/pg/Manifest.toml",
+      "source_sha256": "5538fa91406147065600f72db5d5fadb2c7c25c7bd2c8b959ca69521ad298318"
+    },
+    {
+      "bytes": 1437,
+      "gzip": false,
+      "path": "environments/pg/Project.toml",
+      "sha256": "78e0029dad98d014aa883706e0be228b479a14e37bc9531f9abb399c986605b1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/pg/Project.toml",
+      "source_sha256": "78e0029dad98d014aa883706e0be228b479a14e37bc9531f9abb399c986605b1"
+    },
+    {
+      "bytes": 33782,
+      "gzip": false,
+      "path": "environments/xpalm-baseline/Manifest.toml",
+      "sha256": "9a6a662d2ff76f6ca7e4930b98aacd13d280870d9ab24a1a5033dc027dfdd8c8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-baseline/Manifest.toml",
+      "source_sha256": "9a6a662d2ff76f6ca7e4930b98aacd13d280870d9ab24a1a5033dc027dfdd8c8"
+    },
+    {
+      "bytes": 1412,
+      "gzip": false,
+      "path": "environments/xpalm-baseline/Project.toml",
+      "sha256": "feb89029fc0b59f367eddf48b527026079650fd099c006e01bc669a721100623",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-baseline/Project.toml",
+      "source_sha256": "feb89029fc0b59f367eddf48b527026079650fd099c006e01bc669a721100623"
+    },
+    {
+      "bytes": 33783,
+      "gzip": false,
+      "path": "environments/xpalm-candidate/Manifest.toml",
+      "sha256": "ea69178acc1aead54970a7def69d62da8425b9ee7324e89615551fd9c4ea7835",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-candidate/Manifest.toml",
+      "source_sha256": "ea69178acc1aead54970a7def69d62da8425b9ee7324e89615551fd9c4ea7835"
+    },
+    {
+      "bytes": 1413,
+      "gzip": false,
+      "path": "environments/xpalm-candidate/Project.toml",
+      "sha256": "4a15a83e18d4caa98f6169e1e20b3d839bddb0f91c8b82f8ccace99b142f6ed5",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/xpalm-candidate/Project.toml",
+      "source_sha256": "4a15a83e18d4caa98f6169e1e20b3d839bddb0f91c8b82f8ccace99b142f6ed5"
+    },
+    {
+      "bytes": 3400,
+      "gzip": false,
+      "path": "drivers/amap-focused.jl",
+      "sha256": "64bb61014bf4bdbd0f87be1217ff2810250155a28dcdbf5fc334770245daa446",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-focused.jl",
+      "source_sha256": "64bb61014bf4bdbd0f87be1217ff2810250155a28dcdbf5fc334770245daa446"
+    },
+    {
+      "bytes": 2851,
+      "gzip": false,
+      "path": "drivers/amap-upstream.jl",
+      "sha256": "0344ed6e09688a7b1f23f469465c3ed181a36ef1793246613a7cf2f9b8087ced",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/amap-upstream.jl",
+      "source_sha256": "0344ed6e09688a7b1f23f469465c3ed181a36ef1793246613a7cf2f9b8087ced"
+    },
+    {
+      "bytes": 4393,
+      "gzip": false,
+      "path": "audits/audit-console.json",
+      "sha256": "94cb27d31cfd5154690c1e984bcb566494983b742e3418627cffb603cf3b0ecf",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/audit-console.json",
+      "source_sha256": "94cb27d31cfd5154690c1e984bcb566494983b742e3418627cffb603cf3b0ecf"
+    },
+    {
+      "bytes": 15256,
+      "gzip": false,
+      "path": "drivers/audit-independent.py",
+      "sha256": "6b7f56ed32bc0b1a7eee0316cfec901cfa72997482ca2544ac9adff70d46584b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/audit-independent.py",
+      "source_sha256": "6b7f56ed32bc0b1a7eee0316cfec901cfa72997482ca2544ac9adff70d46584b"
+    },
+    {
+      "bytes": 6218,
+      "gzip": false,
+      "path": "drivers/audit-upstream.py",
+      "sha256": "885082907d8045afef4cc5c9d28f65b8ec38e1008f0ad7f7f0f11d43a3453af9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/audit-upstream.py",
+      "source_sha256": "885082907d8045afef4cc5c9d28f65b8ec38e1008f0ad7f7f0f11d43a3453af9"
+    },
+    {
+      "bytes": 1965,
+      "gzip": false,
+      "path": "drivers/collect-upstream.py",
+      "sha256": "75c3fac243c7f524636b7d56f58e8b2534d9ab7c2255de2d3b7f4ad677edc771",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/collect-upstream.py",
+      "source_sha256": "75c3fac243c7f524636b7d56f58e8b2534d9ab7c2255de2d3b7f4ad677edc771"
+    },
+    {
+      "bytes": 33891,
+      "gzip": false,
+      "path": "audits/independent-audit.json",
+      "sha256": "8ac27e2d308e4a746754ebef457c8015122f5b4e03232ef61b3da0e56fbd7156",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/independent-audit.json",
+      "source_sha256": "8ac27e2d308e4a746754ebef457c8015122f5b4e03232ef61b3da0e56fbd7156"
+    },
+    {
+      "bytes": 23,
+      "gzip": false,
+      "path": "audits/investigate-pg-args.json",
+      "sha256": "405e1bb4a29f1a4af6f1f2b464db7a6610ad40f0cd0d10eab8a942a86d0eadc6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/investigate-pg-args.json",
+      "source_sha256": "405e1bb4a29f1a4af6f1f2b464db7a6610ad40f0cd0d10eab8a942a86d0eadc6"
+    },
+    {
+      "bytes": 387,
+      "gzip": false,
+      "path": "audits/investigate-pg-result.json",
+      "sha256": "65add1895beab96bab443da8e975546b1edb53ea4cf8dc274ae53624e3a5b4d0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/investigate-pg-result.json",
+      "source_sha256": "65add1895beab96bab443da8e975546b1edb53ea4cf8dc274ae53624e3a5b4d0"
+    },
+    {
+      "bytes": 23,
+      "gzip": false,
+      "path": "audits/investigate-xpalm-args.json",
+      "sha256": "ccd8ef7cacda4dacfa1421779779a228ae21e1fdf13b63c7a1e3d2e97fe7f307",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/investigate-xpalm-args.json",
+      "source_sha256": "ccd8ef7cacda4dacfa1421779779a228ae21e1fdf13b63c7a1e3d2e97fe7f307"
+    },
+    {
+      "bytes": 662,
+      "gzip": false,
+      "path": "audits/investigate-xpalm-result.json",
+      "sha256": "76ed72ee0972f11ffd35e893d142107639ecab57b4195e588b04161a0ca179f2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/investigate-xpalm-result.json",
+      "source_sha256": "76ed72ee0972f11ffd35e893d142107639ecab57b4195e588b04161a0ca179f2"
+    },
+    {
+      "bytes": 5595,
+      "gzip": false,
+      "path": "audits/kaimon-allowed-projects.json",
+      "sha256": "d6038d61659beb4d5ff5ebccd1d45b9e1cbf1d068de80e6fd0ae63f310fea25a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/kaimon-allowed-projects.json",
+      "source_sha256": "d6038d61659beb4d5ff5ebccd1d45b9e1cbf1d068de80e6fd0ae63f310fea25a"
+    },
+    {
+      "bytes": 6791,
+      "gzip": false,
+      "path": "audits/kaimon-resources.json",
+      "sha256": "4b78c8e7622b10593126ea322f64338013e115fdcc66ee00030ee6ef14fe63d7",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/kaimon-resources.json",
+      "source_sha256": "4b78c8e7622b10593126ea322f64338013e115fdcc66ee00030ee6ef14fe63d7"
+    },
+    {
+      "bytes": 2568,
+      "gzip": false,
+      "path": "drivers/manage-run.py",
+      "sha256": "f4cfa045e246a7caaf0a3c9e48fef2b1a26ba1e4cb92307ff27bbe743faa288f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/manage-run.py",
+      "source_sha256": "f4cfa045e246a7caaf0a3c9e48fef2b1a26ba1e4cb92307ff27bbe743faa288f"
+    },
+    {
+      "bytes": 547,
+      "gzip": false,
+      "path": "drivers/pg-docs-before-root-fix.jl",
+      "sha256": "9f0885a23d32cf7b87cbcda13d86cf87b0a993a36a7d9ee79095bc55769c2650",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-before-root-fix.jl",
+      "source_sha256": "9f0885a23d32cf7b87cbcda13d86cf87b0a993a36a7d9ee79095bc55769c2650"
+    },
+    {
+      "bytes": 1244,
+      "gzip": false,
+      "path": "drivers/pg-docs-migration.jl",
+      "sha256": "6ddc38f37a4357ea5dd88d214ce0604835811e8c78968cc24242943e38ec616d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs-migration.jl",
+      "source_sha256": "6ddc38f37a4357ea5dd88d214ce0604835811e8c78968cc24242943e38ec616d"
+    },
+    {
+      "bytes": 972,
+      "gzip": false,
+      "path": "drivers/pg-docs.jl",
+      "sha256": "5bcb47b19bcb023ce8a91e26c3e9e5fee172036e36620711179d00bf0b1a8415",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-docs.jl",
+      "source_sha256": "5bcb47b19bcb023ce8a91e26c3e9e5fee172036e36620711179d00bf0b1a8415"
+    },
+    {
+      "bytes": 1290,
+      "gzip": false,
+      "path": "drivers/pg-focused-before-path-fix.jl",
+      "sha256": "9dc2bcd894a2133f7c4d65157fcf30cb3f42a6509502f9b871136220e6b41c0f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused-before-path-fix.jl",
+      "source_sha256": "9dc2bcd894a2133f7c4d65157fcf30cb3f42a6509502f9b871136220e6b41c0f"
+    },
+    {
+      "bytes": 1325,
+      "gzip": false,
+      "path": "drivers/pg-focused.jl",
+      "sha256": "1bafa2492068ddb5812bc60d8bbb178e93c7493b58356e272ee29db70d4ea6b2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-focused.jl",
+      "source_sha256": "1bafa2492068ddb5812bc60d8bbb178e93c7493b58356e272ee29db70d4ea6b2"
+    },
+    {
+      "bytes": 283,
+      "gzip": false,
+      "path": "drivers/pg-full.jl",
+      "sha256": "81373dadbb3005f64366813bea86cfdf9f357598fad2d89d0ededb0773bc406b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/pg-full.jl",
+      "source_sha256": "81373dadbb3005f64366813bea86cfdf9f357598fad2d89d0ededb0773bc406b"
+    },
+    {
+      "bytes": 1363,
+      "gzip": false,
+      "path": "audits/repository-provenance.json",
+      "sha256": "6e669890eb4025cf8f01e17a9f6c482f71981095fb974d1cd7e547013801577a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/repository-provenance.json",
+      "source_sha256": "6e669890eb4025cf8f01e17a9f6c482f71981095fb974d1cd7e547013801577a"
+    },
+    {
+      "bytes": 183,
+      "gzip": false,
+      "path": "drivers/setup.jl",
+      "sha256": "8777fe132b1d2c6e41cfa869ca5da9521bf0190cf40709903fb1cf1de0283fab",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup.jl",
+      "source_sha256": "8777fe132b1d2c6e41cfa869ca5da9521bf0190cf40709903fb1cf1de0283fab"
+    },
+    {
+      "bytes": 101,
+      "gzip": false,
+      "path": "audits/start-pg-root-args.json",
+      "sha256": "7b73c696c2d18a0fb9b964dc9eb25d760d361bb29d7bc79f22dcb485fa2e7595",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/start-pg-root-args.json",
+      "source_sha256": "7b73c696c2d18a0fb9b964dc9eb25d760d361bb29d7bc79f22dcb485fa2e7595"
+    },
+    {
+      "bytes": 173,
+      "gzip": false,
+      "path": "audits/start-pg-root-result.json",
+      "sha256": "d4e831dd86a704aa667ff53acd14663c35a06012154ffcb6d86bf1aceebd1ce3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/start-pg-root-result.json",
+      "source_sha256": "d4e831dd86a704aa667ff53acd14663c35a06012154ffcb6d86bf1aceebd1ce3"
+    },
+    {
+      "bytes": 109,
+      "gzip": false,
+      "path": "audits/start-pg-session-args.json",
+      "sha256": "f0b7f29cdf2df0de59368746b507dc0577de0ca7cdf9359adc64e944442ac28e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/start-pg-session-args.json",
+      "source_sha256": "f0b7f29cdf2df0de59368746b507dc0577de0ca7cdf9359adc64e944442ac28e"
+    },
+    {
+      "bytes": 291,
+      "gzip": false,
+      "path": "audits/start-pg-session-result.json",
+      "sha256": "07ecac668243657157a856488ba9d20d6a8f10ce1f2bdf48dd8e3313767c45eb",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/start-pg-session-result.json",
+      "source_sha256": "07ecac668243657157a856488ba9d20d6a8f10ce1f2bdf48dd8e3313767c45eb"
+    },
+    {
+      "bytes": 104,
+      "gzip": false,
+      "path": "audits/start-xpalm-args.json",
+      "sha256": "9a8bfd01f4dd8332127bbfdd5e197bfbdf553add120fb70c7d564d899f019464",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/start-xpalm-args.json",
+      "source_sha256": "9a8bfd01f4dd8332127bbfdd5e197bfbdf553add120fb70c7d564d899f019464"
+    },
+    {
+      "bytes": 200,
+      "gzip": false,
+      "path": "audits/start-xpalm-result.json",
+      "sha256": "148b0db4c5257a3cb0d3e1a99c363e7d44b88246b029e9bbad5db3e2ebbd50c6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/start-xpalm-result.json",
+      "source_sha256": "148b0db4c5257a3cb0d3e1a99c363e7d44b88246b029e9bbad5db3e2ebbd50c6"
+    },
+    {
+      "bytes": 9251,
+      "gzip": false,
+      "path": "audits/upstream-audit.json",
+      "sha256": "eef8008d3409eab29ad528071c0ab3b176441330e571327968fa52387df1d54d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/upstream-audit.json",
+      "source_sha256": "eef8008d3409eab29ad528071c0ab3b176441330e571327968fa52387df1d54d"
+    },
+    {
+      "bytes": 12842,
+      "gzip": false,
+      "path": "drivers/vpalm-before-compiler-partition.jl",
+      "sha256": "0bffbcac2badeafb2c8bdd3753fb0f9d6621a143ff1ab804147ffc95d3092893",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-before-compiler-partition.jl",
+      "source_sha256": "0bffbcac2badeafb2c8bdd3753fb0f9d6621a143ff1ab804147ffc95d3092893"
+    },
+    {
+      "bytes": 450,
+      "gzip": false,
+      "path": "drivers/vpalm-bend-before-provenance-fix.jl",
+      "sha256": "9c1245c144278487bd197f183a6b5fd6b21d963cc9acd35d6a717c1da877d482",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend-before-provenance-fix.jl",
+      "source_sha256": "9c1245c144278487bd197f183a6b5fd6b21d963cc9acd35d6a717c1da877d482"
+    },
+    {
+      "bytes": 455,
+      "gzip": false,
+      "path": "drivers/vpalm-bend.jl",
+      "sha256": "6badaa5bd240bc4cf8399ec194b35deb09eb248f4659c965b0977febeed627d1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-bend.jl",
+      "source_sha256": "6badaa5bd240bc4cf8399ec194b35deb09eb248f4659c965b0977febeed627d1"
+    },
+    {
+      "bytes": 676,
+      "gzip": false,
+      "path": "audits/vpalm-exact-comparison.json",
+      "sha256": "187794b7c647aa990f9333e235949c375f2a81a067aa2c23f38f9da864c5364f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-exact-comparison.json",
+      "source_sha256": "187794b7c647aa990f9333e235949c375f2a81a067aa2c23f38f9da864c5364f"
+    },
+    {
+      "bytes": 12816,
+      "gzip": false,
+      "path": "drivers/vpalm-validation.jl",
+      "sha256": "cb3c6c36dbaf60f1381272cf5bc7d6e4faf17b9fcc28c3eec8b67865c8fad532",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/vpalm-validation.jl",
+      "source_sha256": "cb3c6c36dbaf60f1381272cf5bc7d6e4faf17b9fcc28c3eec8b67865c8fad532"
+    },
+    {
+      "bytes": 1315,
+      "gzip": false,
+      "path": "audits/xpalm-baseline-project-before-csv.toml",
+      "sha256": "d293d50173e3fc63ade6481f56163a3eccd731c108ccf147dd8d5f3405680775",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/xpalm-baseline-project-before-csv.toml",
+      "source_sha256": "d293d50173e3fc63ade6481f56163a3eccd731c108ccf147dd8d5f3405680775"
+    },
+    {
+      "bytes": 1316,
+      "gzip": false,
+      "path": "audits/xpalm-candidate-project-before-csv.toml",
+      "sha256": "f84e07e986096a2f25c4c5fb7a4067708bced7df4eded18c7e877ebd97364821",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/xpalm-candidate-project-before-csv.toml",
+      "source_sha256": "f84e07e986096a2f25c4c5fb7a4067708bced7df4eded18c7e877ebd97364821"
+    },
+    {
+      "bytes": 69778,
+      "gzip": false,
+      "path": "audits/frozen-inputs.bin.toml",
+      "sha256": "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml",
+      "source_sha256": "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+    }
+  ],
+  "omitted": "Frozen input3.7MiB binary is local and reproducible via previous PERF-3 driver. VPalm JLS is redundant with complete losslessly compressed canonical TOML. Generated documentation site and node outputs are excluded.",
+  "schema_version": 1
+}

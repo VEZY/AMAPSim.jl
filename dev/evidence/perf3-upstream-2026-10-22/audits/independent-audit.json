@@ -1,0 +1,1104 @@
+{
+  "artifacts": {
+    "amap-geometry-baseline/canonical-geometry-digests.toml": {
+      "bytes": 148923,
+      "sha256": "68d7840c8bff38d1fa032705118cdcc509fc88a7fad567de5869e6e305f245da"
+    },
+    "amap-geometry-baseline/close-args.json": {
+      "bytes": 523,
+      "sha256": "4b2c2e7a4f4a3bc6a1e109e228a7125e090fb63213b69ae1f9601f5bcb18ef5e"
+    },
+    "amap-geometry-baseline/close-result.json": {
+      "bytes": 228,
+      "sha256": "400529a5ab5bc17bee00008f48adad33f64d0a0a389e46843ea27e5c617b73fe"
+    },
+    "amap-geometry-baseline/comparison.toml": {
+      "bytes": 481759,
+      "sha256": "28e971ebe078f9496d23ad9aee1beb719f59d5cc606abc6be7563849a46ff707"
+    },
+    "amap-geometry-baseline/launch-args.json": {
+      "bytes": 1619,
+      "sha256": "04740fc8de81f2518a3d3b87666af356956bf878aeb1674ef4f2f8bcd8db1a7a"
+    },
+    "amap-geometry-baseline/launch-result.json": {
+      "bytes": 241,
+      "sha256": "61c73850694918e41756ff7316403fac5dc822ed57599b52008f9ee9a7d07527"
+    },
+    "amap-geometry-baseline/process.log": {
+      "bytes": 3080,
+      "sha256": "45d9502b72135e9275eb7183f2e623cb05266dc25916918431bafcecf501690a"
+    },
+    "amap-geometry-baseline/source-before.json": {
+      "bytes": 41902,
+      "sha256": "b5ea7057fa619222202a90d37d4acb242228ef183405cd5f70b4033eac2e3785"
+    },
+    "amap-geometry-baseline/status-args.json": {
+      "bytes": 271,
+      "sha256": "589fed7dd1df3587247f8353e40520f47107a48413eb61c6493783c25fd99c29"
+    },
+    "amap-geometry-candidate/canonical-geometry-digests.toml": {
+      "bytes": 148924,
+      "sha256": "5e1ffd32de90122ec27bf2276d97f37a989c61d451764ce78b373e484137316b"
+    },
+    "amap-geometry-candidate/close-args.json": {
+      "bytes": 532,
+      "sha256": "7cdcd786b68ec5bb937a041aed09cc4b7221deaeefc0fc03bf5e9670d65fb08b"
+    },
+    "amap-geometry-candidate/close-result.json": {
+      "bytes": 228,
+      "sha256": "b09627362b35b6727e3498a2a553fba439bf2abc4c70281688241a7d1053c6e6"
+    },
+    "amap-geometry-candidate/comparison.toml": {
+      "bytes": 481841,
+      "sha256": "6963bb199b92d6607780e758496ca5394fc536bef7f721294569b36888d5fcb7"
+    },
+    "amap-geometry-candidate/launch-args.json": {
+      "bytes": 1638,
+      "sha256": "cc56016612ed0476d33eda9394a50075636ebdb48e90d6c02fc0c7eee27399dc"
+    },
+    "amap-geometry-candidate/launch-result.json": {
+      "bytes": 241,
+      "sha256": "ce28e933dd5c71fc3f087b60bab127ee7762632578043c237984822836c26af3"
+    },
+    "amap-geometry-candidate/process.log": {
+      "bytes": 3074,
+      "sha256": "3dd3f4f6207f5512a2b00b2e6ff1d77a244d1fd0d342be20b4f8f42284b0cbc6"
+    },
+    "amap-geometry-candidate/source-before.json": {
+      "bytes": 42071,
+      "sha256": "748f07ed22007c494a0c9ccffe876ae75c7f1ba2bf3cc35c155bdee6231b71dd"
+    },
+    "amap-geometry-candidate/status-args.json": {
+      "bytes": 275,
+      "sha256": "ccac6d8bdbfc560cd1574f4e08d73a34298dfb2db8785a6437cfa8540096ae80"
+    },
+    "audit-independent.py": {
+      "bytes": 15256,
+      "sha256": "6b7f56ed32bc0b1a7eee0316cfec901cfa72997482ca2544ac9adff70d46584b"
+    },
+    "environments/amap-baseline/Manifest.toml": {
+      "bytes": 80384,
+      "sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0"
+    },
+    "environments/amap-candidate/Manifest.toml": {
+      "bytes": 80385,
+      "sha256": "a7461b71b448e063b89002cb50c28982a3da97f26027d110f176b402d1ea8c02"
+    },
+    "environments/amap-test-baseline/Manifest.toml": {
+      "bytes": 44571,
+      "sha256": "9077f4ef05fcc3a76f3b7543153d872d86afc057ab7a0b21d68fa94122180c19"
+    },
+    "environments/amap-test-candidate/Manifest.toml": {
+      "bytes": 44572,
+      "sha256": "fa7df5a618cacff5b468b3e367b21455e29cab08ee7489924825e99c586a6929"
+    },
+    "environments/xpalm-baseline/Manifest.toml": {
+      "bytes": 33782,
+      "sha256": "9a6a662d2ff76f6ca7e4930b98aacd13d280870d9ab24a1a5033dc027dfdd8c8"
+    },
+    "environments/xpalm-candidate/Manifest.toml": {
+      "bytes": 33783,
+      "sha256": "ea69178acc1aead54970a7def69d62da8425b9ee7324e89615551fd9c4ea7835"
+    }
+  },
+  "candidate_git_commit": "abd4da38726b8753f055bf559b2a92c10ee71981",
+  "changed_plantgeom_source_files": [
+    "geometry_backend.jl",
+    "reconstruction/conventions.jl"
+  ],
+  "checks_passed": 13030,
+  "cross_environment_exact_digest_checks": 1456,
+  "derived": {
+    "merisier": {
+      "geometry": {
+        "baseline": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 9415984,
+              "median": 2095600.0,
+              "minimum": 1367872,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 128764,
+              "median": 28847.0,
+              "minimum": 18703,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.001727375,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 11.241709,
+              "median": 2.63125,
+              "minimum": 1.836708,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.011241709,
+              "median": 0.00263125,
+              "minimum": 0.001836708,
+              "n": 36
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 9339088,
+              "median": 2081424.0,
+              "minimum": 1358976,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 127299,
+              "median": 28503.0,
+              "minimum": 18494,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.009818834,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 67.770417,
+              "median": 15.962166499999999,
+              "minimum": 9.058,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.067770417,
+              "median": 0.0159621665,
+              "minimum": 0.009058,
+              "n": 36
+            }
+          }
+        },
+        "candidate": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 9426448,
+              "median": 2098128.0,
+              "minimum": 1369440,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 129088,
+              "median": 28923.0,
+              "minimum": 18749,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.001309875,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 10.447333,
+              "median": 2.3431249999999997,
+              "minimum": 1.439791,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.010447333,
+              "median": 0.0023431249999999997,
+              "minimum": 0.001439791,
+              "n": 36
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 9381424,
+              "median": 2087504.0,
+              "minimum": 1362656,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 127625,
+              "median": 28579.0,
+              "minimum": 18540,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.0,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 8.773291,
+              "median": 2.2662085000000003,
+              "minimum": 1.4175,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.008773291,
+              "median": 0.0022662085,
+              "minimum": 0.0014175,
+              "n": 36
+            }
+          }
+        }
+      },
+      "horizon_3": {
+        "baseline": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 9415984,
+              "median": 9415968,
+              "minimum": 9318560,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 128764,
+              "median": 128763,
+              "minimum": 128752,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.0,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 9.431708,
+              "median": 9.328667000000001,
+              "minimum": 8.943792,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.009431708,
+              "median": 0.009328667,
+              "minimum": 0.008943792,
+              "n": 3
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 9257008,
+              "median": 9256992,
+              "minimum": 9256992,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 127289,
+              "median": 127288,
+              "minimum": 127288,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.0,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 65.96525,
+              "median": 64.7535,
+              "minimum": 63.035042,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.06596525,
+              "median": 0.0647535,
+              "minimum": 0.063035042,
+              "n": 3
+            }
+          }
+        },
+        "candidate": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 9426448,
+              "median": 9426448,
+              "minimum": 9327936,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 129088,
+              "median": 129088,
+              "minimum": 129075,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.0,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 8.915125,
+              "median": 8.905417,
+              "minimum": 8.582292,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.008915125,
+              "median": 0.008905417,
+              "minimum": 0.008582292,
+              "n": 3
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 9381424,
+              "median": 9282928,
+              "minimum": 9282928,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 127625,
+              "median": 127613,
+              "minimum": 127613,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.0,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 8.660625,
+              "median": 8.244875,
+              "minimum": 8.080583,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.008660625,
+              "median": 0.008244875,
+              "minimum": 0.008080583,
+              "n": 3
+            }
+          }
+        }
+      },
+      "matched_workload_ratio_released_no_adapter_over_upstream_no_adapter": {
+        "maximum": 13.53939061305941,
+        "median": 6.8184541271019015,
+        "minimum": 4.0269729762703586,
+        "n": 36
+      },
+      "sums_of_12_reconstructions": {
+        "baseline": {
+          "candidate": {
+            "rows": [
+              {
+                "allocated_bytes": 51256240,
+                "allocation_count": 705224,
+                "repetition": 1,
+                "seconds": 0.055110998
+              },
+              {
+                "allocated_bytes": 51403936,
+                "allocation_count": 705239,
+                "repetition": 2,
+                "seconds": 0.057516375
+              },
+              {
+                "allocated_bytes": 51141312,
+                "allocation_count": 705209,
+                "repetition": 3,
+                "seconds": 0.059857667
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 51403936,
+                "median": 51256240,
+                "minimum": 51141312,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 705239,
+                "median": 705224,
+                "minimum": 705209,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.059857667,
+                "median": 0.057516375,
+                "minimum": 0.055110998,
+                "n": 3
+              }
+            }
+          },
+          "reference": {
+            "rows": [
+              {
+                "allocated_bytes": 50888112,
+                "allocation_count": 697155,
+                "repetition": 1,
+                "seconds": 0.359289875
+              },
+              {
+                "allocated_bytes": 50795024,
+                "allocation_count": 697146,
+                "repetition": 2,
+                "seconds": 0.36405046
+              },
+              {
+                "allocated_bytes": 50790704,
+                "allocation_count": 697144,
+                "repetition": 3,
+                "seconds": 0.369620999
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 50888112,
+                "median": 50795024,
+                "minimum": 50790704,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 697155,
+                "median": 697146,
+                "minimum": 697144,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.369620999,
+                "median": 0.36405046,
+                "minimum": 0.359289875,
+                "n": 3
+              }
+            }
+          }
+        },
+        "candidate": {
+          "candidate": {
+            "rows": [
+              {
+                "allocated_bytes": 51381120,
+                "allocation_count": 707016,
+                "repetition": 1,
+                "seconds": 0.050951250000000003
+              },
+              {
+                "allocated_bytes": 51296976,
+                "allocation_count": 707005,
+                "repetition": 2,
+                "seconds": 0.052324165
+              },
+              {
+                "allocated_bytes": 51184128,
+                "allocation_count": 706992,
+                "repetition": 3,
+                "seconds": 0.058618459
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 51381120,
+                "median": 51296976,
+                "minimum": 51184128,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 707016,
+                "median": 707005,
+                "minimum": 706992,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.058618459,
+                "median": 0.052324165,
+                "minimum": 0.050951250000000003,
+                "n": 3
+              }
+            }
+          },
+          "reference": {
+            "rows": [
+              {
+                "allocated_bytes": 50932352,
+                "allocation_count": 698928,
+                "repetition": 1,
+                "seconds": 0.049776168
+              },
+              {
+                "allocated_bytes": 51112928,
+                "allocation_count": 698950,
+                "repetition": 2,
+                "seconds": 0.049343499
+              },
+              {
+                "allocated_bytes": 51114000,
+                "allocation_count": 698950,
+                "repetition": 3,
+                "seconds": 0.049857584
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 51114000,
+                "median": 51112928,
+                "minimum": 50932352,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 698950,
+                "median": 698950,
+                "minimum": 698928,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.049857584,
+                "median": 0.049776168,
+                "minimum": 0.049343499,
+                "n": 3
+              }
+            }
+          }
+        }
+      },
+      "within_upstream_ratio_no_adapter_over_adapter": {
+        "maximum": 1.1648425378454312,
+        "median": 0.9681154780815069,
+        "minimum": 0.39227714862731,
+        "n": 36
+      },
+      "workload": "36 nonzero warm frozen-scene reconstructions per environment; 3 observations at each of 12 horizons"
+    },
+    "rauh": {
+      "geometry": {
+        "baseline": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 45012144,
+              "median": 10959528.0,
+              "minimum": 461168,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 664773,
+              "median": 153151.5,
+              "minimum": 6159,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.007791667,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 51.91675,
+              "median": 10.456979,
+              "minimum": 1.084375,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.05191675,
+              "median": 0.010456979,
+              "minimum": 0.001084375,
+              "n": 36
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 44704512,
+              "median": 10839400.0,
+              "minimum": 458176,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 657284,
+              "median": 151430.0,
+              "minimum": 6086,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.012697667,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 314.036792,
+              "median": 72.56716700000001,
+              "minimum": 3.3787499999999997,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.314036792,
+              "median": 0.072567167,
+              "minimum": 0.00337875,
+              "n": 36
+            }
+          }
+        },
+        "candidate": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 45062880,
+              "median": 10922000.0,
+              "minimum": 461776,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 666322,
+              "median": 153525.5,
+              "minimum": 6175,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.09718975,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 131.623459,
+              "median": 10.515791499999999,
+              "minimum": 0.705291,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.131623459,
+              "median": 0.0105157915,
+              "minimum": 0.000705291,
+              "n": 36
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 44830192,
+              "median": 10869816.0,
+              "minimum": 459456,
+              "n": 36
+            },
+            "allocation_count": {
+              "maximum": 658827,
+              "median": 151811.0,
+              "minimum": 6102,
+              "n": 36
+            },
+            "gc_seconds": {
+              "maximum": 0.013109625,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 36
+            },
+            "milliseconds": {
+              "maximum": 55.523999999999994,
+              "median": 10.284749999999999,
+              "minimum": 0.696041,
+              "n": 36
+            },
+            "seconds": {
+              "maximum": 0.055524,
+              "median": 0.01028475,
+              "minimum": 0.000696041,
+              "n": 36
+            }
+          }
+        }
+      },
+      "horizon_3": {
+        "baseline": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 45010144,
+              "median": 45010144,
+              "minimum": 45010048,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 664773,
+              "median": 664773,
+              "minimum": 664767,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.007791667,
+              "median": 0.00313775,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 51.91675,
+              "median": 44.081042000000004,
+              "minimum": 43.54875,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.05191675,
+              "median": 0.044081042,
+              "minimum": 0.04354875,
+              "n": 3
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 44704512,
+              "median": 44704432,
+              "minimum": 44704416,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 657284,
+              "median": 657279,
+              "minimum": 657278,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.002798125,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 314.036792,
+              "median": 292.53249999999997,
+              "minimum": 292.518208,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.314036792,
+              "median": 0.2925325,
+              "minimum": 0.292518208,
+              "n": 3
+            }
+          }
+        },
+        "candidate": {
+          "candidate": {
+            "allocated_bytes": {
+              "maximum": 45062880,
+              "median": 45061792,
+              "minimum": 45059632,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 666322,
+              "median": 666321,
+              "minimum": 666314,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.003083875,
+              "median": 0.0,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 45.768917,
+              "median": 44.844167,
+              "minimum": 42.38525,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.045768917,
+              "median": 0.044844167,
+              "minimum": 0.04238525,
+              "n": 3
+            }
+          },
+          "reference": {
+            "allocated_bytes": {
+              "maximum": 44829200,
+              "median": 44829200,
+              "minimum": 44829184,
+              "n": 3
+            },
+            "allocation_count": {
+              "maximum": 658826,
+              "median": 658826,
+              "minimum": 658825,
+              "n": 3
+            },
+            "gc_seconds": {
+              "maximum": 0.013109625,
+              "median": 0.005538333,
+              "minimum": 0.0,
+              "n": 3
+            },
+            "milliseconds": {
+              "maximum": 55.523999999999994,
+              "median": 48.36475,
+              "minimum": 43.030334,
+              "n": 3
+            },
+            "seconds": {
+              "maximum": 0.055524,
+              "median": 0.04836475,
+              "minimum": 0.043030334,
+              "n": 3
+            }
+          }
+        }
+      },
+      "matched_workload_ratio_released_no_adapter_over_upstream_no_adapter": {
+        "maximum": 7.79776618815246,
+        "median": 6.466261383568298,
+        "minimum": 3.756038913290524,
+        "n": 36
+      },
+      "sums_of_12_reconstructions": {
+        "baseline": {
+          "candidate": {
+            "rows": [
+              {
+                "allocated_bytes": 215079888,
+                "allocation_count": 3122654,
+                "repetition": 1,
+                "seconds": 0.203810001
+              },
+              {
+                "allocated_bytes": 214709424,
+                "allocation_count": 3122650,
+                "repetition": 2,
+                "seconds": 0.21080216799999998
+              },
+              {
+                "allocated_bytes": 215102752,
+                "allocation_count": 3122663,
+                "repetition": 3,
+                "seconds": 0.21598916699999998
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 215102752,
+                "median": 215079888,
+                "minimum": 214709424,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 3122663,
+                "median": 3122654,
+                "minimum": 3122650,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.21598916699999998,
+                "median": 0.21080216799999998,
+                "minimum": 0.203810001,
+                "n": 3
+              }
+            }
+          },
+          "reference": {
+            "rows": [
+              {
+                "allocated_bytes": 213558032,
+                "allocation_count": 3087350,
+                "repetition": 1,
+                "seconds": 1.443905959
+              },
+              {
+                "allocated_bytes": 213542768,
+                "allocation_count": 3087353,
+                "repetition": 2,
+                "seconds": 1.423426541
+              },
+              {
+                "allocated_bytes": 213169056,
+                "allocation_count": 3087347,
+                "repetition": 3,
+                "seconds": 1.443847206
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 213558032,
+                "median": 213542768,
+                "minimum": 213169056,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 3087353,
+                "median": 3087350,
+                "minimum": 3087347,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 1.443905959,
+                "median": 1.443847206,
+                "minimum": 1.423426541,
+                "n": 3
+              }
+            }
+          }
+        },
+        "candidate": {
+          "candidate": {
+            "rows": [
+              {
+                "allocated_bytes": 214930864,
+                "allocation_count": 3130073,
+                "repetition": 1,
+                "seconds": 0.335484416
+              },
+              {
+                "allocated_bytes": 214851152,
+                "allocation_count": 3130083,
+                "repetition": 2,
+                "seconds": 0.226851417
+              },
+              {
+                "allocated_bytes": 215238944,
+                "allocation_count": 3130079,
+                "repetition": 3,
+                "seconds": 0.213855667
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 215238944,
+                "median": 214930864,
+                "minimum": 214851152,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 3130083,
+                "median": 3130079,
+                "minimum": 3130073,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.335484416,
+                "median": 0.226851417,
+                "minimum": 0.213855667,
+                "n": 3
+              }
+            }
+          },
+          "reference": {
+            "rows": [
+              {
+                "allocated_bytes": 213768224,
+                "allocation_count": 3094789,
+                "repetition": 1,
+                "seconds": 0.222859543
+              },
+              {
+                "allocated_bytes": 214148544,
+                "allocation_count": 3094800,
+                "repetition": 2,
+                "seconds": 0.217190167
+              },
+              {
+                "allocated_bytes": 214155008,
+                "allocation_count": 3094789,
+                "repetition": 3,
+                "seconds": 0.21275829300000001
+              }
+            ],
+            "summary": {
+              "allocated_bytes": {
+                "maximum": 214155008,
+                "median": 214148544,
+                "minimum": 213768224,
+                "n": 3
+              },
+              "allocation_count": {
+                "maximum": 3094800,
+                "median": 3094789,
+                "minimum": 3094789,
+                "n": 3
+              },
+              "seconds": {
+                "maximum": 0.222859543,
+                "median": 0.217190167,
+                "minimum": 0.21275829300000001,
+                "n": 3
+              }
+            }
+          }
+        }
+      },
+      "within_upstream_ratio_no_adapter_over_adapter": {
+        "maximum": 1.608313012296972,
+        "median": 0.9950979729086198,
+        "minimum": 0.2825012523033603,
+        "n": 36
+      },
+      "workload": "36 nonzero warm frozen-scene reconstructions per environment; 3 observations at each of 12 horizons"
+    }
+  },
+  "limits": [
+    "One process per PlantGeom source revision; cross-process matched-workload ratios are descriptive, without process-level replication or confidence intervals.",
+    "Geometry timers exclude copying, validation, mesh materialization and display. Reconstruction sums are not complete biological simulation trajectories.",
+    "All seven exact same-version Julia digests and full geometry RNG bytes agree across environments; Python verifies retained outputs and provenance without deserializing Julia objects.",
+    "The registered and unreleased PlantGeom sources both report version 0.20.0; source paths, hashes and Git commit identify the candidate change.",
+    "No new GL/display, interactive response-time, visual C++ parity or long-duration memory claim follows from these data."
+  ],
+  "manifest_differences": {
+    "amap": {
+      "baseline_sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0",
+      "candidate_sha256": "a7461b71b448e063b89002cb50c28982a3da97f26027d110f176b402d1ea8c02",
+      "dependency_records": [
+        "PlantGeom"
+      ],
+      "plantgeom_paths": [
+        "/Users/rvezy/Documents/dev/PlantGeom",
+        "/private/tmp/perf3-plantgeom-upstream"
+      ],
+      "top_level_fields": [
+        "project_hash"
+      ]
+    },
+    "amap-test": {
+      "baseline_sha256": "9077f4ef05fcc3a76f3b7543153d872d86afc057ab7a0b21d68fa94122180c19",
+      "candidate_sha256": "fa7df5a618cacff5b468b3e367b21455e29cab08ee7489924825e99c586a6929",
+      "dependency_records": [
+        "PlantGeom"
+      ],
+      "plantgeom_paths": [
+        "/Users/rvezy/Documents/dev/PlantGeom",
+        "/private/tmp/perf3-plantgeom-upstream"
+      ],
+      "top_level_fields": []
+    },
+    "xpalm": {
+      "baseline_sha256": "9a6a662d2ff76f6ca7e4930b98aacd13d280870d9ab24a1a5033dc027dfdd8c8",
+      "candidate_sha256": "ea69178acc1aead54970a7def69d62da8425b9ee7324e89615551fd9c4ea7835",
+      "dependency_records": [
+        "PlantGeom"
+      ],
+      "plantgeom_paths": [
+        "/Users/rvezy/Documents/dev/PlantGeom",
+        "/private/tmp/perf3-plantgeom-upstream"
+      ],
+      "top_level_fields": [
+        "project_hash"
+      ]
+    }
+  },
+  "pairs_per_environment": 104,
+  "runs": {
+    "baseline": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "compact_sha256": "68d7840c8bff38d1fa032705118cdcc509fc88a7fad567de5869e6e305f245da",
+      "external_source_files": 282,
+      "hard_budget_seconds": 420,
+      "internal_source_files": 160,
+      "plantgeom_source": "/Users/rvezy/Documents/dev/PlantGeom/src/PlantGeom.jl",
+      "plantgeom_version": "0.20.0",
+      "raw_report_sha256": "28e971ebe078f9496d23ad9aee1beb719f59d5cc606abc6be7563849a46ff707",
+      "wrapper_seconds": 257.595822542
+    },
+    "candidate": {
+      "closure": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "compact_sha256": "5e1ffd32de90122ec27bf2276d97f37a989c61d451764ce78b373e484137316b",
+      "external_source_files": 282,
+      "hard_budget_seconds": 420,
+      "internal_source_files": 160,
+      "plantgeom_source": "/private/tmp/perf3-plantgeom-upstream/src/PlantGeom.jl",
+      "plantgeom_version": "0.20.0",
+      "raw_report_sha256": "6963bb199b92d6607780e758496ca5394fc536bef7f721294569b36888d5fcb7",
+      "wrapper_seconds": 259.785534875
+    }
+  },
+  "schema_version": 1,
+  "status": "passed_independent_cross_plantgeom_geometry_audit",
+  "warm_geometry_records_with_zero_compilation_and_recompilation": 312
+}

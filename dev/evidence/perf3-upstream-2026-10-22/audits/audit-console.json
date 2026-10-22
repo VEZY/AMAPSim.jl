@@ -1,0 +1,150 @@
+{
+  "geometry": {
+    "cross_version_exact_digest_checks": 1456,
+    "pairs_per_environment": 104,
+    "warm_compile_recompile_zero": true,
+    "summary": {
+      "rauh": {
+        "released": {
+          "reference": {
+            "milliseconds": {
+              "median": 72.567167,
+              "minimum": 3.3787499999999997,
+              "maximum": 314.036792
+            },
+            "median_allocated_bytes": 10839400.0,
+            "median_allocation_count": 151430.0
+          },
+          "candidate": {
+            "milliseconds": {
+              "median": 10.456979,
+              "minimum": 1.084375,
+              "maximum": 51.91675
+            },
+            "median_allocated_bytes": 10959528.0,
+            "median_allocation_count": 153151.5
+          }
+        },
+        "upstream": {
+          "reference": {
+            "milliseconds": {
+              "median": 10.28475,
+              "minimum": 0.696041,
+              "maximum": 55.523999999999994
+            },
+            "median_allocated_bytes": 10869816.0,
+            "median_allocation_count": 151811.0
+          },
+          "candidate": {
+            "milliseconds": {
+              "median": 10.5157915,
+              "minimum": 0.705291,
+              "maximum": 131.623459
+            },
+            "median_allocated_bytes": 10922000.0,
+            "median_allocation_count": 153525.5
+          }
+        },
+        "upstream_effect_no_amap_adapter_ratio_median": 6.466261383568298,
+        "upstream_adapter_speedup_ratio_median": 0.9950979729086198,
+        "horizon3_ms": {
+          "released": {
+            "reference": {
+              "median": 292.53249999999997,
+              "minimum": 292.518208,
+              "maximum": 314.036792
+            },
+            "candidate": {
+              "median": 44.081042000000004,
+              "minimum": 43.54875,
+              "maximum": 51.91675
+            }
+          },
+          "upstream": {
+            "reference": {
+              "median": 48.36475,
+              "minimum": 43.030334,
+              "maximum": 55.523999999999994
+            },
+            "candidate": {
+              "median": 44.844167,
+              "minimum": 42.38525,
+              "maximum": 45.768917
+            }
+          }
+        }
+      },
+      "merisier": {
+        "released": {
+          "reference": {
+            "milliseconds": {
+              "median": 15.9621665,
+              "minimum": 9.058,
+              "maximum": 67.770417
+            },
+            "median_allocated_bytes": 2081424.0,
+            "median_allocation_count": 28503.0
+          },
+          "candidate": {
+            "milliseconds": {
+              "median": 2.63125,
+              "minimum": 1.836708,
+              "maximum": 11.241709
+            },
+            "median_allocated_bytes": 2095600.0,
+            "median_allocation_count": 28847.0
+          }
+        },
+        "upstream": {
+          "reference": {
+            "milliseconds": {
+              "median": 2.2662085000000003,
+              "minimum": 1.4175,
+              "maximum": 8.773291
+            },
+            "median_allocated_bytes": 2087504.0,
+            "median_allocation_count": 28579.0
+          },
+          "candidate": {
+            "milliseconds": {
+              "median": 2.3431249999999997,
+              "minimum": 1.439791,
+              "maximum": 10.447333
+            },
+            "median_allocated_bytes": 2098128.0,
+            "median_allocation_count": 28923.0
+          }
+        },
+        "upstream_effect_no_amap_adapter_ratio_median": 6.8184541271019015,
+        "upstream_adapter_speedup_ratio_median": 0.9681154780815069,
+        "horizon3_ms": {
+          "released": {
+            "reference": {
+              "median": 64.7535,
+              "minimum": 63.035042,
+              "maximum": 65.96525
+            },
+            "candidate": {
+              "median": 9.328667000000001,
+              "minimum": 8.943792,
+              "maximum": 9.431708
+            }
+          },
+          "upstream": {
+            "reference": {
+              "median": 8.244875,
+              "minimum": 8.080583,
+              "maximum": 8.660625
+            },
+            "candidate": {
+              "median": 8.905417,
+              "minimum": 8.582292,
+              "maximum": 8.915125
+            }
+          }
+        }
+      }
+    }
+  },
+  "successful_runs": 11
+}

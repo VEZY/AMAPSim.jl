@@ -1,0 +1,15 @@
+{
+  "driver": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup.jl",
+  "driver_sha256": "8777fe132b1d2c6e41cfa869ca5da9521bf0190cf40709903fb1cf1de0283fab",
+  "flags": [
+    "--startup-file=no",
+    "--threads=1",
+    "--gcthreads=1",
+    "--compile=yes",
+    "-O0",
+    "--project=/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate",
+    "--inline=no",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/setup.jl"
+  ],
+  "guard_sha256": {}
+}

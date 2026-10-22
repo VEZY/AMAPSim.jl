@@ -1,0 +1,248 @@
+{
+  "baseline_source_identical_registered_0_20_0": true,
+  "geometry": {
+    "cross_version_exact_digest_checks": 1456,
+    "pairs_per_environment": 104,
+    "summary": {
+      "merisier": {
+        "horizon3_ms": {
+          "released": {
+            "candidate": {
+              "maximum": 9.431708,
+              "median": 9.328667000000001,
+              "minimum": 8.943792
+            },
+            "reference": {
+              "maximum": 65.96525,
+              "median": 64.7535,
+              "minimum": 63.035042
+            }
+          },
+          "upstream": {
+            "candidate": {
+              "maximum": 8.915125,
+              "median": 8.905417,
+              "minimum": 8.582292
+            },
+            "reference": {
+              "maximum": 8.660625,
+              "median": 8.244875,
+              "minimum": 8.080583
+            }
+          }
+        },
+        "released": {
+          "candidate": {
+            "median_allocated_bytes": 2095600.0,
+            "median_allocation_count": 28847.0,
+            "milliseconds": {
+              "maximum": 11.241709,
+              "median": 2.63125,
+              "minimum": 1.836708
+            }
+          },
+          "reference": {
+            "median_allocated_bytes": 2081424.0,
+            "median_allocation_count": 28503.0,
+            "milliseconds": {
+              "maximum": 67.770417,
+              "median": 15.9621665,
+              "minimum": 9.058
+            }
+          }
+        },
+        "upstream": {
+          "candidate": {
+            "median_allocated_bytes": 2098128.0,
+            "median_allocation_count": 28923.0,
+            "milliseconds": {
+              "maximum": 10.447333,
+              "median": 2.3431249999999997,
+              "minimum": 1.439791
+            }
+          },
+          "reference": {
+            "median_allocated_bytes": 2087504.0,
+            "median_allocation_count": 28579.0,
+            "milliseconds": {
+              "maximum": 8.773291,
+              "median": 2.2662085000000003,
+              "minimum": 1.4175
+            }
+          }
+        },
+        "upstream_adapter_speedup_ratio_median": 0.9681154780815069,
+        "upstream_effect_no_amap_adapter_ratio_median": 6.8184541271019015
+      },
+      "rauh": {
+        "horizon3_ms": {
+          "released": {
+            "candidate": {
+              "maximum": 51.91675,
+              "median": 44.081042000000004,
+              "minimum": 43.54875
+            },
+            "reference": {
+              "maximum": 314.036792,
+              "median": 292.53249999999997,
+              "minimum": 292.518208
+            }
+          },
+          "upstream": {
+            "candidate": {
+              "maximum": 45.768917,
+              "median": 44.844167,
+              "minimum": 42.38525
+            },
+            "reference": {
+              "maximum": 55.523999999999994,
+              "median": 48.36475,
+              "minimum": 43.030334
+            }
+          }
+        },
+        "released": {
+          "candidate": {
+            "median_allocated_bytes": 10959528.0,
+            "median_allocation_count": 153151.5,
+            "milliseconds": {
+              "maximum": 51.91675,
+              "median": 10.456979,
+              "minimum": 1.084375
+            }
+          },
+          "reference": {
+            "median_allocated_bytes": 10839400.0,
+            "median_allocation_count": 151430.0,
+            "milliseconds": {
+              "maximum": 314.036792,
+              "median": 72.567167,
+              "minimum": 3.3787499999999997
+            }
+          }
+        },
+        "upstream": {
+          "candidate": {
+            "median_allocated_bytes": 10922000.0,
+            "median_allocation_count": 153525.5,
+            "milliseconds": {
+              "maximum": 131.623459,
+              "median": 10.5157915,
+              "minimum": 0.705291
+            }
+          },
+          "reference": {
+            "median_allocated_bytes": 10869816.0,
+            "median_allocation_count": 151811.0,
+            "milliseconds": {
+              "maximum": 55.523999999999994,
+              "median": 10.28475,
+              "minimum": 0.696041
+            }
+          }
+        },
+        "upstream_adapter_speedup_ratio_median": 0.9950979729086198,
+        "upstream_effect_no_amap_adapter_ratio_median": 6.466261383568298
+      }
+    },
+    "warm_compile_recompile_zero": true
+  },
+  "limits": [
+    "Same-process paired observations within each environment, one separate process per PlantGeom version; no process-level confidence intervals.",
+    "No new GL/render FPS or visual C++ parity claim.",
+    "Full PlantGeom docs build reached its 600s cap during ExpandTemplates; package doctest and automated visual regression tests passed.",
+    "VPalm is focused headless small static/dynamic contracts, not full package, visual or long-duration qualification."
+  ],
+  "manifest_differences": {
+    "amap": [
+      "PlantGeom"
+    ],
+    "amap-test": [
+      "PlantGeom"
+    ],
+    "xpalm": [
+      "PlantGeom"
+    ]
+  },
+  "schema_version": 1,
+  "successful_runs": {
+    "amap-focused-baseline": {
+      "driver_sha256": "64bb61014bf4bdbd0f87be1217ff2810250155a28dcdbf5fc334770245daa446",
+      "guarded_files": 282,
+      "process_log_sha256": "b29f7ed85cc18c1bdab7dea992f0fefcfb17d9e11459a5eb1a740b5b349cd7b2",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "amap-focused-candidate": {
+      "driver_sha256": "64bb61014bf4bdbd0f87be1217ff2810250155a28dcdbf5fc334770245daa446",
+      "guarded_files": 282,
+      "process_log_sha256": "a96580df4848343bc8b4622d12e843e3b5f90db360259a2d825ab3cb87b20c85",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "amap-geometry-baseline": {
+      "driver_sha256": "0344ed6e09688a7b1f23f469465c3ed181a36ef1793246613a7cf2f9b8087ced",
+      "guarded_files": 282,
+      "process_log_sha256": "45d9502b72135e9275eb7183f2e623cb05266dc25916918431bafcecf501690a",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "amap-geometry-candidate": {
+      "driver_sha256": "0344ed6e09688a7b1f23f469465c3ed181a36ef1793246613a7cf2f9b8087ced",
+      "guarded_files": 282,
+      "process_log_sha256": "3dd3f4f6207f5512a2b00b2e6ff1d77a244d1fd0d342be20b4f8f42284b0cbc6",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "pg-docs-migration": {
+      "driver_sha256": "6ddc38f37a4357ea5dd88d214ce0604835811e8c78968cc24242943e38ec616d",
+      "guarded_files": 108,
+      "process_log_sha256": "9174d7c371a10a3496492f7929e4bc398b6d181c5c88ffcc3481763595921e9f",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "pg-focused-final": {
+      "driver_sha256": "1bafa2492068ddb5812bc60d8bbb178e93c7493b58356e272ee29db70d4ea6b2",
+      "guarded_files": 107,
+      "process_log_sha256": "f373177abbdab78953215805efb88f0c367d69893b022df3d295e33144468903",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "pg-full-optimized": {
+      "driver_sha256": "81373dadbb3005f64366813bea86cfdf9f357598fad2d89d0ededb0773bc406b",
+      "guarded_files": 107,
+      "process_log_sha256": "05d3550a4177ed21598e52e866b5bab3bd2cc392becaec1392a1f50689558cd2",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "vpalm-bend-baseline-final": {
+      "driver_sha256": "6badaa5bd240bc4cf8399ec194b35deb09eb248f4659c965b0977febeed627d1",
+      "guarded_files": 302,
+      "process_log_sha256": "6d20436234dc8740dfc9001f4d0c0f2beb45068abb6f5770e4bae355b38421b8",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "vpalm-bend-candidate": {
+      "driver_sha256": "6badaa5bd240bc4cf8399ec194b35deb09eb248f4659c965b0977febeed627d1",
+      "guarded_files": 302,
+      "process_log_sha256": "38a2c51421a7b524c36d49ec0ce5765ca3757e907a4e510ae08fa84d55088ba7",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "vpalm-functional-baseline": {
+      "driver_sha256": "cb3c6c36dbaf60f1381272cf5bc7d6e4faf17b9fcc28c3eec8b67865c8fad532",
+      "guarded_files": 302,
+      "process_log_sha256": "1083bc5daeba5c947013279f59b42ff9a25d02bb81a5cc6ae12211f1f548f6b7",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    },
+    "vpalm-functional-candidate": {
+      "driver_sha256": "cb3c6c36dbaf60f1381272cf5bc7d6e4faf17b9fcc28c3eec8b67865c8fad532",
+      "guarded_files": 302,
+      "process_log_sha256": "c29130877e40bb625a410a867fec80ac6ccada6f8a7810fdef8ca06d8344ca1c",
+      "receipt": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+      "sources_unchanged": true
+    }
+  },
+  "vpalm_canonical_signatures_exact": true
+}

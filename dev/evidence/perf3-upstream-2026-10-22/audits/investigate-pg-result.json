@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "\"Project: PlantGeom v0.20.0Path: /Users/rvezy/Documents/dev/PlantGeom\\npwd: /Users/rvezy/Documents/dev/PlantGeom\\nRevise: active\\n\"\n\n\u26a0\ufe0f  Note: println/print/logging calls were removed. Use q=false with a final expression to see values.",
+        "type": "text"
+      }
+    ]
+  }
+}

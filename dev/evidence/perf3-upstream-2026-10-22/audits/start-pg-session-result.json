@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "No response to the approval prompt within 50s, so no session was started. Ask the user to approve the prompt in their client, then call start_session again.",
+        "type": "text"
+      }
+    ]
+  }
+}

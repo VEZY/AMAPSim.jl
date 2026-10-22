@@ -1,0 +1,38 @@
+{
+  "amap": {
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+    "head": "e07b5477c552b798b99cd71be65da8ed19dd648a",
+    "branch": "canonical-botanical-mtg",
+    "status": "## canonical-botanical-mtg...origin/canonical-botanical-mtg"
+  },
+  "pg_main": {
+    "path": "/Users/rvezy/Documents/dev/PlantGeom",
+    "head": "2933d88b3acb2261f9591d4257b0024434095ea0",
+    "branch": "main",
+    "status": "## main...origin/main"
+  },
+  "pg_candidate": {
+    "path": "/private/tmp/perf3-plantgeom-upstream",
+    "head": "abd4da38726b8753f055bf559b2a92c10ee71981",
+    "branch": "codex/perf3-reconstruction-contract",
+    "status": "## codex/perf3-reconstruction-contract...origin/codex/perf3-reconstruction-contract"
+  },
+  "xpalm_main": {
+    "path": "/Users/rvezy/Documents/dev/XPalm",
+    "head": "5795bb0984516830c3ffb6fd1d2ca57f54f9e8cd",
+    "branch": "main",
+    "status": "## main...origin/main [behind 7]"
+  },
+  "xpalm_validation": {
+    "path": "/private/tmp/perf3-xpalm-validation",
+    "head": "857d378b531c092ab6ecdec40f0067d735d2afc7",
+    "branch": "",
+    "status": "## HEAD (no branch)"
+  },
+  "mtg_main": {
+    "path": "/Users/rvezy/Documents/dev/MultiScaleTreeGraph",
+    "head": "2213282d4fd7f65823a802527556260b3cf49d61",
+    "branch": "master",
+    "status": "## master...origin/master [behind 4]\n?? TEMP_0_17_CLEANUP_GOAL.md"
+  }
+}

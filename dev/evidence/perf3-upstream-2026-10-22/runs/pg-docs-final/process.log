@@ -1,0 +1,11 @@
+[ Info: SetupBuildDirectory: setting up build directory.
+[ Info: Doctest: running doctests.
+[ Info: ExpandTemplates: expanding markdown templates.
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "stem"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "leaf"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164

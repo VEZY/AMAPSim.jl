@@ -1,0 +1,13 @@
+┌ Warning: Maximum bending angle: 3.142842022610046e8 kg m⁻¹ Pa⁻¹ s⁻²°. Hypothesis of small displacements not verified for bending.
+└ @ XPalm.VPalm /private/tmp/perf3-xpalm-validation/src/vpalm/biomechanics/complete/bend.jl:454
+┌ Warning: Maximum torsion angle: 7.4575809268660555e6 N m⁻² Pa⁻¹°. Hypothesis of small displacements not verified for torsion.
+└ @ XPalm.VPalm /private/tmp/perf3-xpalm-validation/src/vpalm/biomechanics/complete/bend.jl:530
+[ Info: Final torsion angle at the tip: -0.6000000000000001°°
+VPALM_BEND PlantGeom=/Users/rvezy/Documents/dev/PlantGeom/src/PlantGeom.jl
+Test Summary: | Pass  Total  Time
+bend works    |   16     16  4.2s
+Test Summary:                                                  | Pass  Total  Time
+forced bend angle limit is signed and independent of verbosity |    5      5  1.2s
+Test Summary: | Pass  Total  Time
+unbend        |    2      2  0.2s
+VPALM_BEND_COMPLETE seconds=10.969600917

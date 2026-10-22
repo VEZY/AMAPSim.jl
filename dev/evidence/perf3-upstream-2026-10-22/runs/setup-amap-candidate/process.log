@@ -1,0 +1,7 @@
+┌ Warning: Ignoring incompatible compat entry `SHA = "0.7.0"` in "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml".
+│ SHA is a non-upgradable standard library with version 1.0.0 in the current Julia version.
+│ Fix by setting compat to "0.7.0, 1" to mark support of the current version 1.0.0.
+└ @ Pkg.Operations ~/.julia/juliaup/julia-1.13.1+0.aarch64.apple.darwin14/share/julia/stdlib/v1.13/Pkg/src/Operations.jl:490
+     Project No packages added to or removed from `~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Project.toml`
+    Manifest No packages added to or removed from `~/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Manifest.toml`
+SETUP_COMPLETE project=/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Project.toml seconds=43.760232125

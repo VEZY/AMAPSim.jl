@@ -1,0 +1,219 @@
+
+[pid 32818] Waiting for background task / IO / timer to finish:
+ Handle type        uv_handle_t->data
+ timer              0x7627dc5000->0x12def6e50
+This means that a package has started a background task or event source that has not finished running. For precompilation to complete successfully, the event source needs to be closed explicitly. See the developer documentation on fixing precompilation hangs for more help.
+
+  1 dependency had output during precompilation:
+┌ Bonito
+│  [Output was shown above]
+└  
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "leaf"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "base_ref"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "base_ref"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "stem"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "leaf"
+│   length_axis = :x
+└ @ PlantGeom /private/tmp/perf3-plantgeom-upstream/src/reconstruction/prototypes.jl:164
+[ Info: SetupBuildDirectory: setting up build directory.
+[ Info: Doctest: running doctests.
+[ Info: Skipped ExpandTemplates step (doctest only).
+[ Info: Skipped CrossReferences step (doctest only).
+[ Info: Skipped CheckDocument step (doctest only).
+[ Info: Skipped Populate step (doctest only).
+[ Info: Skipped RenderDocument step (doctest only).
+Test Summary: | Pass  Total  Time
+Read OPF      |    8      8  0.5s
+Test Summary: | Pass  Total   Time
+OPF files     |  102    102  10.7s
+Test Summary: | Pass  Total  Time
+OPS files     |  132    132  8.9s
+Test Summary:                                     | Pass  Total  Time
+write_opf: skips transient scene cache attributes |    5      5  0.1s
+Test Summary:                                                                  | Pass  Total  Time
+legacy OPF boundary: strips deliberately injected PlantSimEngine runtime attrs |   14     14  0.2s
+Test Summary:                                                            | Pass  Total  Time
+write_ops: skips transient scene cache attributes in emitted OPF objects |    6      6  0.5s
+Test Summary:                              | Pass  Total  Time
+make_scene: configurable MTG encoding type |    3      3  1.5s
+Test Summary:                                       | Pass  Total  Time
+make_scene: path adders use scene MTG encoding type |    3      3  1.0s
+Test Summary:                                        | Pass  Total  Time
+make_scene: repeated objects receive unique node ids |   11     11  2.1s
+Test Summary:                           | Pass  Total  Time
+scene placement: deprecated pos keyword |    2      2  0.5s
+Test Summary:                                       | Pass  Total  Time
+place_in_scene!: mixed scene round-trip through OPS |   14     14  2.4s
+Test Summary:                                             | Pass  Total  Time
+scene ownership: Scene roots are geometry-free containers |    2      2  0.1s
+Test Summary:                                      | Pass  Total  Time
+scene ownership: duplicate raw ids remain distinct |    8      8  0.5s
+Test Summary:                                                   | Pass  Total  Time
+scene ownership: repeated instancing receives a fresh namespace |    2      2  0.3s
+Test Summary:                                                        | Pass  Total  Time
+scene ownership: compatibility builders continue existing namespaces |    3      3  0.1s
+Test Summary:                                         | Pass  Total  Time
+scene ownership: shared RefMesh does not own identity |    2      2  0.1s
+Test Summary:                                           | Pass  Total  Time
+scene ownership: compound geometry resolves to its Leaf |    4      4  0.8s
+Test Summary:                                            | Pass  Total  Time
+scene ownership: compound mappings survive re-instancing |    4      4  0.8s
+Test Summary:                                          | Pass  Total  Time
+scene ownership: retained resolver covers new geometry |    4      4  0.0s
+Test Summary:                                                | Pass  Total  Time
+scene ownership: cascaded resolvers use intrinsic source ids |    4      4  0.3s
+Test Summary:                                               | Pass  Total  Time
+scene ownership: fallback is established before relabelling |    3      3  0.2s
+Issue in function #217 for node #2.
+Issue in function #_ensure_source_ownership_before_relabel!##0 for node #2.
+Issue in function #217 for node #3.
+Test Summary:                                                 | Pass  Total  Time
+scene ownership: detached stamps require their root namespace |    9      9  0.0s
+Test Summary:                                                      | Pass  Total  Time
+scene ownership: direct concatenation rebases duplicate namespaces |    2      2  0.1s
+Issue in function #217 for node #3.
+Issue in function #_ensure_source_ownership_before_relabel!##0 for node #3.
+Test Summary:                                           | Pass  Total  Time
+scene ownership: cross-instance reparenting is rejected |    6      6  0.0s
+Test Summary:                                                 | Pass  Total  Time
+scene ownership: same-instance reparenting preserves identity |    2      2  0.0s
+Issue in function #217 for node #3.
+Test Summary:                                                          | Pass  Total  Time
+scene ownership: rejected compound reparenting preserves owner anchors |    4      4  0.0s
+Issue in function #217 for node #3.
+Issue in function #_ensure_source_ownership_before_relabel!##0 for node #3.
+Issue in function #217 for node #3.
+Test Summary:                                            | Pass  Total  Time
+scene ownership: moved owner anchor rejects new geometry |   10     10  0.0s
+Test Summary:                                             | Pass  Total  Time
+scene ownership: failed collision rebase is transactional |    7      7  0.3s
+Test Summary:                                            | Pass  Total  Time
+scene ownership: collision rebase rejects foreign stamps |    4      4  0.0s
+Issue in function #249 for node #2.
+Issue in function #249 for node #2.
+Issue in function #249 for node #2.
+Issue in function #217 for node #2.
+Test Summary:                                                 | Pass  Total  Time
+scene ownership: resolver validation and private OPF metadata |   10     10  0.8s
+Test Summary:                                                            | Pass  Total  Time
+scene ownership: a valid maximal namespace does not overflow preparation |    8      8  0.0s
+Test Summary:                                            | Pass  Total  Time
+scene ownership: compatibility and independent retention |   12     12  0.1s
+Test Summary:                                         | Pass  Total  Time
+PlantSimEngine source-owner map: exact scene identity |   31     31  4.7s
+Test Summary:                                          | Pass  Total  Time
+PlantSimEngine source-owner map: raw mesh owner anchor |   15     15  1.2s
+Test Summary:                                    | Pass  Total  Time
+PlantSimEngine source-owner map: compound organs |   18     18  0.8s
+Test Summary:                                                | Pass  Total  Time
+PlantSimEngine source-owner map: explicit roots and resolver |   26     26  1.4s
+Test Summary:                                                          | Pass  Total  Time
+PlantSimEngine source-owner map: lifecycle freshness and atomic errors |   49     49  2.0s
+Test Summary:                        | Pass  Total  Time
+SceneUnits: validation and accessors |    8      8  0.1s
+Test Summary:                                          | Pass  Total  Time
+Scene units: historical constructors default to metres |    4      4  0.0s
+Test Summary:                                                 | Pass  Total  Time
+prepare_scene unit metadata does not rescale numeric geometry |    9      9  0.7s
+Test Summary:                                                  | Pass  Total  Time
+add_object! unit conversion order covers every geometry source |   12     12  1.5s
+Test Summary:                                    | Pass  Total  Time
+add_object! converts metres to centimetre scenes |    1      1  0.3s
+Test Summary:                                               | Pass  Total  Time
+same-unit and unspecified paths add no transformation layer |    4      4  0.1s
+Test Summary:                                         | Pass  Total  Time
+later geometry is already expressed in the scene unit |    3      3  0.4s
+Test Summary:                                           | Pass  Total  Time
+invalid source units leave builder and source unchanged |    6      6  0.0s
+Test Summary:                                            | Pass  Total  Time
+OPF metre defaults and explicit legacy centimetres agree |    2      2  0.5s
+Test Summary:                                               | Pass  Total  Time
+GWA coordinates stay raw until an explicit scene conversion |    3      3  0.1s
+Test Summary:                                     | Pass  Total  Time
+OPS removes placement but retains unit conversion |    1      1  0.7s
+Test Summary: | Pass  Total   Time
+Makie recipes |   75     75  18.7s
+Test Summary:    | Pass  Total  Time
+Plots.jl recipes |    6      6  1.0s
+Test Summary:            | Pass  Total  Time
+merge_children_geometry! |   23     23  1.2s
+Test Summary:  | Pass  Total  Time
+Extrusion Mesh |   52     52  0.6s
+Test Summary:               | Pass  Total  Time
+procedural geometry sources |   14     14  0.5s
+Test Summary:                                 | Pass  Total  Time
+geometry transform replacement stays concrete |    5      5  0.2s
+Test Summary:                | Pass  Total  Time
+point mapped geometry source |    5      5  0.0s
+Test Summary:                       | Pass  Total  Time
+rational bezier cereal leaf helpers |   10     10  0.1s
+Test Summary:                                             | Pass  Total  Time
+cereal leaf point mapping responds to base angle and bend |    7      7  0.1s
+Test Summary:                         | Pass  Total  Time
+lamina twist roll map and composition |   12     12  0.1s
+Test Summary:                                         | Pass  Total  Time
+point map frame applies dimensions before deformation |    6      6  0.1s
+Test Summary:                        | Pass  Total  Time
+biomechanical bending transformation |    7      7  0.4s
+Test Summary:                       | Pass  Total  Time
+biomechanical segment-chain bending |    6      6  0.3s
+Test Summary:            | Pass  Total  Time
+manual transform helpers |   11     11  0.2s
+Test Summary:                                                      | Pass  Total  Time
+transformation matrices preserve derivative and fallback contracts |   22     22  0.2s
+Test Summary:                                                    | Pass  Total  Time
+explicit organs retain world coordinates beside inclined terrain |   30     30  2.0s
+Test Summary:                         | Pass  Total  Time
+reconstruction numeric alias contract |   71     71  1.5s
+Test Summary:                         | Pass  Total  Time
+procedural geometry visual regression |    4      4  5.1s
+Test Summary:               | Pass  Total  Time
+Growth API (structure-only) |   26     26  0.2s
+Test Summary:                                               | Pass  Total  Time
+Growth API internode/leaf pair semantics and legacy wrapper |    9      9  0.2s
+Test Summary:                                    | Pass  Total  Time
+Growth API geometry rebuild + prototype_selector |    6      6  0.6s
+Test Summary:        | Pass  Total  Time
+Prototype API basics |    7      7  0.4s
+Test Summary:                         | Pass  Total  Time
+RawMeshPrototype ignores size scaling |    2      2  0.2s
+Test Summary:                 | Pass  Total  Time
+Prototype selector resolution |    1      1  0.4s
+Test Summary:                     | Pass  Total  Time
+Growth API writes prototype attrs |    2      2  0.1s
+Test Summary:        | Pass  Total  Time
+geometry conventions |   12     12  0.2s
+Test Summary:           | Pass  Total  Time
+topology reconstruction |   24     24  4.7s
+Issue in function #76 for node #2.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Issue in function #76 for node #1.
+Test Summary:            | Pass  Total  Time
+amap reconstruction core |   97     97  1.5s
+Test Summary:          | Pass  Total  Time
+amap visual regression |    5      5  1.8s
+Test Summary:                       | Pass  Total  Time
+Growth API PlantSimEngine extension |   54     54  0.9s
+Test Summary:                        | Pass  Total   Time
+Growth API PlantSimEngine simulation |   54     54  12.0s
+Test Summary:  | Pass  Total   Time
+Meshes interop |   17     17  40.5s
+Test Summary: | Pass  Total  Time
+Doctests      |    1      1  4.9s
+PG_FULL_COMPLETE seconds=234.5963395

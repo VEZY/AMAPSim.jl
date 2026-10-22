@@ -1863,10 +1863,25 @@ function _build_geometry_view(
         NodeMTG(:/, :AMAPSimGeometry, 1, 0),
         (Schema="AMAPSim.jl geometry view",),
     )
-    axes = filter(traverse(scope, identity)) do node
+    source_nodes = traverse(scope, identity)
+    axes = filter(source_nodes) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.axis
     end
     sort!(axes; by=node_id)
+
+    # PlantGeom 0.20 converts an absent Euler rotation through an identity
+    # derivative (`I`) whose unsized Matrix conversion throws before falling
+    # back to basis vectors. An explicit zero rotation avoids that exception.
+    # Apply it only to this disposable view, with default prototypes and no
+    # Euler attributes anywhere in scope: introducing a column otherwise could
+    # shadow an existing lowercase alias on another view node.
+    neutral_euler = organ_prototypes === nothing && all(source_nodes) do node
+        attributes = MultiScaleTreeGraph.node_attributes(node)
+        all((:XEuler, :x_euler, :xeuler, :YEuler, :y_euler, :yeuler,
+             :ZEuler, :z_euler, :zeuler)) do name
+            !haskey(attributes, name)
+        end
+    end
 
     pending = copy(axes)
     processed_axes = Set{Int}()
@@ -1926,6 +1941,7 @@ function _build_geometry_view(
                 organ_kind = owner_contract.organ_kind
                 geometry_symbol = owner_contract.geometry_symbol
                 attributes = _geometry_attribute_copy(source_organ)
+                neutral_euler && (attributes[:ZEuler] = 0.0)
                 if position == 1 && bearer_id === nothing
                     attributes[:GeometryPrimaryInitialFrame] = true
                 end

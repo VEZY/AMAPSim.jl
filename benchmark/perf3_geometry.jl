@@ -1,7 +1,7 @@
 """Bounded, exact A/B reconstruction measurements; run through Kaimon only.
 
 The caller must enforce a hard child-process deadline (at most 600 seconds).
-This driver loads three renamed reference functions from a byte-pinned copy of
+This driver loads four renamed reference functions from a byte-pinned copy of
 the pre-optimization source. It never replaces a production method or launches
 a Julia process. All geometry calls receive fresh copies of one live snapshot.
 """
@@ -32,6 +32,7 @@ const INPUTS = (
      "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"),
 )
 const REFERENCE_NAMES = Dict(
+    :_geometry_attribute_copy => :_perf3_reference_geometry_attribute_copy,
     :_axis_geometry_products => :_perf3_reference_axis_geometry_products,
     :_build_geometry_view => :_perf3_reference_build_geometry_view,
     :build_geometry! => :_perf3_reference_build_geometry!,
@@ -145,13 +146,13 @@ function load_reference(baseline_source; baseline_revision=BASELINE_REVISION,
             definitions[name] = definition
         else
             normalized_expression(entry) in current_expressions ||
-                error("shared reconstruction $(declaration_label(entry, name)) changed outside the three reference functions")
+                error("shared reconstruction $(declaration_label(entry, name)) changed outside the four reference functions")
             shared += 1
         end
     end
     Set(keys(definitions)) == Set(keys(REFERENCE_NAMES)) ||
-        error("reference must contain exactly the three requested functions")
-    for name in (:_axis_geometry_products, :_build_geometry_view, :build_geometry!)
+        error("reference must contain exactly the four requested functions")
+    for name in (:_geometry_attribute_copy, :_axis_geometry_products, :_build_geometry_view, :build_geometry!)
         alias = REFERENCE_NAMES[name]
         isdefined(AMAPSim, alias) && error("reference alias already exists; use a fresh Kaimon child")
         Core.eval(AMAPSim, renamed_reference(definitions[name]))
@@ -448,7 +449,7 @@ Geometry timers exclude copy, fingerprints, mesh materialization and report I/O.
 No timings are obtained by subtracting reported compiler time from wall time.
 Optional `baseline_revision` and `baseline_source_sha256` pin a later source
 for another optimization; defaults retain the original baseline.
-The same three renamed functions and unchanged-helper checks still apply.
+The same four renamed functions and unchanged-helper checks still apply.
 The controlling Kaimon process must enforce the declared hard deadline.
 """
 function run_comparison(;
@@ -491,6 +492,7 @@ function run_comparison(;
     report = Dict{String,Any}(
         "schema_version" => 1, "kind" => "perf3_exact_geometry_comparison", "status" => "running",
         "baseline_revision" => baseline_revision, "baseline_source" => baseline_source,
+        "reference_functions" => sort!(string.(collect(keys(REFERENCE_NAMES)))),
         "baseline_source_sha256" => baseline_source_sha256,
         "julia_version" => string(VERSION), "machine" => Sys.MACHINE,
         "cpu_model" => first(Sys.cpu_info()).model,

@@ -128,9 +128,10 @@ function parsed_entries(path)
 end
 
 """Install aliases only, while checking that shared baseline helpers are intact."""
-function load_reference(baseline_source)
-    sha(baseline_source) == BASELINE_SOURCE_SHA256 ||
-        error("reference source is not the pinned $BASELINE_REVISION reconstruction")
+function load_reference(baseline_source; baseline_revision=BASELINE_REVISION,
+    baseline_source_sha256=BASELINE_SOURCE_SHA256)
+    sha(baseline_source) == baseline_source_sha256 ||
+        error("reference source is not the pinned $baseline_revision reconstruction")
     current = joinpath(pkgdir(AMAPSim), "src", "geometry", "reconstruction.jl")
     baseline_entries = parsed_entries(baseline_source)
     current_expressions = Set(normalized_expression(entry) for entry in parsed_entries(current))
@@ -445,12 +446,17 @@ snapshots at seed 1, spacing 0.25, for Rauh then Merisier. Each horizon gets one
 declared first/priming pair and at most three warm pairs with alternating order.
 Geometry timers exclude copy, fingerprints, mesh materialization and report I/O.
 No timings are obtained by subtracting reported compiler time from wall time.
+Optional `baseline_revision` and `baseline_source_sha256` pin a later source
+for another optimization; defaults retain the original baseline.
+The same three renamed functions and unchanged-helper checks still apply.
 The controlling Kaimon process must enforce the declared hard deadline.
 """
 function run_comparison(;
     baseline_source::AbstractString,
     output::AbstractString,
     prepared_inputs::Union{Nothing,AbstractString}=nothing,
+    baseline_revision::AbstractString=BASELINE_REVISION,
+    baseline_source_sha256::AbstractString=BASELINE_SOURCE_SHA256,
     samples::Integer=3,
     max_horizon::Real=3.0,
     soft_seconds::Real=500.0,
@@ -484,8 +490,8 @@ function run_comparison(;
     started = time_ns()
     report = Dict{String,Any}(
         "schema_version" => 1, "kind" => "perf3_exact_geometry_comparison", "status" => "running",
-        "baseline_revision" => BASELINE_REVISION, "baseline_source" => baseline_source,
-        "baseline_source_sha256" => BASELINE_SOURCE_SHA256,
+        "baseline_revision" => baseline_revision, "baseline_source" => baseline_source,
+        "baseline_source_sha256" => baseline_source_sha256,
         "julia_version" => string(VERSION), "machine" => Sys.MACHINE,
         "cpu_model" => first(Sys.cpu_info()).model,
         "active_project" => something(Base.active_project(), "unavailable"),
@@ -541,7 +547,8 @@ function run_comparison(;
             report["sample_scope"] = "fresh copies of frozen incremental scenes; full source/runtime/RNG guard ran in preparation; this child guards scenes and parameters"
             entries
         end
-        reference_loading = @timed load_reference(baseline_source)
+        reference_loading = @timed load_reference(baseline_source;
+            baseline_revision, baseline_source_sha256)
         reference, shared = reference_loading.value
         report["reference_loading"] = metric(reference_loading)
         report["unchanged_shared_declarations"] = shared

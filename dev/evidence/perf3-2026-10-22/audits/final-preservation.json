@@ -1,0 +1,78 @@
+{
+  "authorized_baseline_changes": [
+    {
+      "baseline_git_blob": "36252c677fcee2fa00d7bfef38328ff497589912",
+      "current_git_blob": "5d28a5a742589ee291ef79d96036880815d4e64a",
+      "current_sha256": "4840778c9761c87b2571ed21926669d6089f66ea8ec8a9275a7b41bc4b17f484",
+      "path": "ROADMAP.md"
+    },
+    {
+      "baseline_git_blob": "f1c984aead4253e3c6fc976d77e6cf8f42576961",
+      "current_git_blob": "1ca10172085784613c01d395380625d5156c7877",
+      "current_sha256": "2494f0711735fb115a0301bc4d80426b0ac201de23b25c402960932710eed06a",
+      "path": "docs/src/65-interactive-visualization.md"
+    }
+  ],
+  "baseline": "1ec8b1b1befba4554f8b26c146fef7ca156c53e7",
+  "baseline_blobs_checked": 1652,
+  "copied_artifacts_verified": 78,
+  "final_measurement_source_inputs_unchanged": 58,
+  "independent_audit_checks": 3711,
+  "independent_audit_sha256": "acb470c5c6da0cc3351f4f5adbb6c2db915ded0354bbbe6824d01c2aa61a9c8c",
+  "local_links_checked": [
+    {
+      "file": "examples/interactive_growth/README.md",
+      "target": "../../dev/evidence/perf3-2026-10-22/README.md"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "../../../examples/interactive_growth/README.md"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "../../../examples/interactive_growth/measure.jl"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "runs/measurements-final/measurements.toml"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "audits/perf3-independent.json"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "runs/measurements-final/rauh-stage3.png"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "runs/measurements-final/merisier-stage3.png"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "runs/controller-tests-final/process.log"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "runs/measurements-final/ui-validation.toml"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "selected-artifacts.json"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "artifact-inventory.json"
+    },
+    {
+      "file": "dev/evidence/perf3-2026-10-22/README.md",
+      "target": "audits/final-preservation.json"
+    }
+  ],
+  "parsed_existing_artifacts": {
+    "json": 52,
+    "toml": 4
+  },
+  "scope": "Final baseline/source/bundle consistency check after documentation updates; not a new scientific or graphical run.",
+  "status": "passed_final_preservation_and_bundle_check"
+}

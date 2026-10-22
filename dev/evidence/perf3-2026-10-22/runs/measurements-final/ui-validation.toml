@@ -1,0 +1,5 @@
+check_count = 27
+checks = ["Step button advances one complete target", "history selects published frame", "history does not rewind live model", "history preserves architecture RNG", "playback reuses one plot", "ten queued requests coalesce to latest", "stale generation cannot publish", "reset 1 keeps plot count", "reset 1 frame bound", "reset 1 metric bound", "reset 2 keeps plot count", "reset 2 frame bound", "reset 2 metric bound", "reset 3 keeps plot count", "reset 3 frame bound", "reset 3 metric bound", "reset 4 keeps plot count", "reset 4 frame bound", "reset 4 metric bound", "reset 5 keeps plot count", "reset 5 frame bound", "reset 5 metric bound", "pause stops at completed boundary", "pause acknowledges playback flag", "worker terminates cleanly", "listeners disconnected", "screen closed without reuse"]
+limits = ["Short lifecycle smoke, not a long-term leak or VRAM test.", "Cancellation is cooperative between complete steps.", "Buttons and menus exercise their registered Observable callbacks; this is not a manual usability trial."]
+reset_controller_summarysize_bytes = [591660, 392276, 591652, 392276, 591652]
+status = "passed"

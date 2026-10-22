@@ -1,0 +1,8 @@
+{
+  "tested_sources_unchanged": true,
+  "unrelated_changed_files_not_loaded_by_controller_tests": [
+    "examples/interactive_growth/measure.jl"
+  ],
+  "input_scope": "all core and benchmark diagnostics, engine, controller tests, Project and Manifest inputs",
+  "driver_sha256": "66cdfbd1d796a0d6dbef1e14647986652d760c096b9813bf55f3b7dfca3b1520"
+}

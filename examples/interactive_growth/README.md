@@ -1,0 +1,83 @@
+# Interactive Rauh and Merisier growth
+
+Explore the two protected FPA profiles with a forward-growing simulation and
+a small history of detached 3D captures. The development coordinate is AMAPsim's
+virtual developmental horizon, not days or calibrated biological time. Spatial
+coordinates retain the historical FPA length units (legacy centimetres); the
+viewer does not rescale the plant.
+
+Use the optional environment in this directory; GLMakie is not a core AMAPSim
+dependency. Start Julia through Kaimon with this project active and instantiate
+its dependencies. Run OpenGL calls on the main thread (`mt=true` in Kaimon):
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl"))
+using .AMAPSimGrowthViewer
+viewer = create_viewer()
+```
+
+The controls select Rauh or Merisier, start/pause growth, advance one step,
+restart from the same seed, and select one of the retained captures. A past
+capture changes the display only: the live simulation never rewinds. Reset and
+profile changes build a fresh simulation. Pause is cooperative between complete
+steps; it cannot interrupt an architecture event or geometry reconstruction.
+
+The default run uses seed 1, horizons `0:0.25:3`, eight internode sides, four
+retained frames and at most 64 controller metric records. The first horizon can
+be empty. The camera can rotate, pan and zoom; use Fit to frame a new plant.
+
+## What is measured
+
+Each complete capture records separate elapsed time, Julia compilation
+counters and allocated bytes for:
+
+- Simulation advancement.
+- Copying the live scene for observation.
+- Geometry reconstruction on that copy, with a fresh `Xoshiro(0)` per capture.
+- Materializing and merging the PlantGeom mesh and face–organ map.
+- Copying display buffers into a detached mesh.
+
+The viewer updates one persistent mesh plot. Publication timing includes
+synchronous host callbacks; it does not prove that a frame has reached the
+screen. The benchmark also measures `GLMakie.colorbuffer(screen)`, which renders,
+synchronizes and reads the framebuffer back to CPU memory. This is an explicit
+render-plus-readback cost, not pure GPU time or interactive input-to-screen
+latency. The readback includes another render and must not be added to a
+separately measured render as if they were disjoint operations.
+
+Reconstruction can write geometry attributes and draw records, so it runs on
+a copy of the live MTG. Displaying a frame never gives Makie the simulation's
+source tree or architecture RNG. Each frame's independent geometry seed makes
+the final mesh independent of how many intermediate frames were displayed.
+
+## Validation and measurements
+
+The standalone controller checks run through Kaimon in this environment:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_controller.jl"))
+```
+
+For the bounded graphics measurement, include the measurement module on the
+main thread and call its runner:
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "measure.jl"))
+AMAPSimGrowthMeasurements.run_measurements(; output="/absolute/path/measurements.toml")
+```
+
+Use a new
+controlled process for process-first measurements. Imports, first calls and
+warm trajectories are kept distinct; a single process does not characterize
+cold-start variability.
+
+The dated evidence report records the actual driver, backend, renderer,
+screen size, per-horizon measurements, correctness checks and limits. This
+example is an initial PERF-3 prototype, not a completed editor or a guaranteed
+frame-rate budget. WGLMakie comparison and longer stress tests remain separate
+roadmap work.
+
+See the [measured PERF-3 pilot](../../dev/evidence/perf3-2026-10-22/README.md)
+for the recorded environment, per-horizon timings, screenshots and limits.

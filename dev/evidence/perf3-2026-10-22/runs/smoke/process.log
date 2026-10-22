@@ -1,0 +1,2 @@
+PROVENANCE Julia=1.13.1 project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml AMAPSim=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl PSE=/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/PlantSimEngine.jl version=0.15.1
+SMOKE_COMPLETE horizon=0.25 triangles=352 elapsed_seconds=65.675483834

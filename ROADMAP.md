@@ -725,6 +725,23 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   répétés. Découpler fréquence d'affichage et cadence biologique.
   **Acceptation :** budgets mesurés respectés aux tailles annoncées, caches bornés
   et absence de croissance mémoire inexpliquée.
+  **Premier pilote interactif (2026-10-22) :** l'exemple optionnel
+  [Rauh/Merisier](examples/interactive_growth/README.md) sépare croissance,
+  copie du MTG, reconstruction, assemblage/copie du maillage, publication des
+  contrôles et rendu GL synchronisé avec relecture du framebuffer. En `-O2`,
+  trois trajectoires neuves chaudes `0:0.25:3` donnent des sommes médianes de
+  pipelines de **3,237 s pour Rauh** et **0,858 s pour Merisier**, dont
+  **2,588 s et 0,632 s de reconstruction** ; les colonnes se recouvrent et ne
+  s'additionnent pas. Les 104 frames incluent 78 observations chaudes ; leurs
+  702 métriques chronométrées gardent des compteurs de compilation nuls.
+  Le driver et les contrôles UI terminent en **320,119 s**, sous le plafond
+  de 600 s. Les 149 assertions du contrôleur et 27 contrôles UI passent via
+  Kaimon, avec quatre captures et au plus 13 métriques retenues sur les 64
+  autorisées. La relecture inclut un rendu et son transfert CPU ; elle ne mesure
+  ni le seul GPU ni la latence d'une action à l'écran. Géométrie incrémentale,
+  budgets de latence, stabilité RAM/VRAM dans la durée et comparaison WGLMakie
+  restent ouverts. Voir les
+  [mesures, plages et limites](dev/evidence/perf3-2026-10-22/README.md).
 
 Le compromis Task 13 v3 déjà accepté reste acquis. Les anciens gains sont des
 diagnostics datés, non une baseline actuelle ni une obligation de parité de
@@ -740,6 +757,17 @@ microbenchmarks. Références : [benchmarks](benchmark/README.md) et
   sous réserve des mesures. Réutiliser PlantGeom et un seul contrôleur scientifique.
   **Acceptation :** run direct et incrémental équivalents ; le slider sélectionne
   une capture sans modifier horizon vivant, RNG, événements ou système de fichiers.
+  **Prototype GLMakie (2026-10-22) :** choix Rauh/Merisier, lecture/pause,
+  pas suivant, reset à graine identique et menu de captures récentes fonctionnent
+  sur un maillage détaché et un plot persistant. La sélection passée préserve
+  horizon vivant et RNG ; reset/changement de profil créent une simulation neuve,
+  et les demandes en attente gardent la plus récente. Les contrôles vérifient
+  l'équivalence botanique/RNG direct-incrémental et la géométrie finale directe,
+  avec fermeture propre du worker, des callbacks et de l'écran. Les captures
+  Rauh3/Merisier3 ont été inspectées sans revendiquer la parité visuelle C++.
+  Il s'agit d'un exemple interactif ; comparaison WGLMakie/Bonito, budgets dans
+  la durée et parcours d'édition complet restent à réaliser. Voir le
+  [rapport du prototype](dev/evidence/perf3-2026-10-22/README.md).
 - [ ] **UI-2 — construire le noyau d'édition (P1 ; peut avancer avec UI-1).**
   Descripteurs stables, unités/domaines, scalaires, courbes, surfaces irrégulières,
   probabilités et angles ; patches versionnés liés au FPA source, diff, reset

@@ -74,3 +74,33 @@ owned by the corresponding PlantSimEngine simulation, call
 scene or plant node to [`visualize`](@ref). See [Getting started](@ref
 getting-started) for the current simulation boundary and [Geometry
 kernels](@ref geometry-kernels) for the reconstruction options.
+
+## Progressive growth example
+
+The optional GLMakie example in `examples/interactive_growth` advances the
+protected Rauh and Merisier FPA profiles on a short developmental grid. It
+provides Play/Pause, Step, Reset, profile selection, camera controls and a
+bounded history of detached frames. Selecting history does not rewind the
+live simulation.
+
+Use that directory's project in a Kaimon session. On the main thread
+(`mt=true`), load the viewer:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl"))
+viewer = AMAPSimGrowthViewer.create_viewer()
+```
+
+The first call compiles simulation and geometry code. Warm timings are
+recorded separately for growth, the detached scene copy, geometry, mesh
+assembly, display buffers and publication. The graphics pilot additionally
+measures synchronized OpenGL rendering with CPU framebuffer readback; this
+is not a pure GPU or input-to-screen latency measurement.
+
+Geometry reconstruction writes attributes, so the viewer rebuilds a copy of
+the MTG with its own fixed geometry seed. The architecture RNG and live tree
+remain owned by the simulation. The example README describes the controls,
+validation script and bounded measurement driver. Its development coordinate
+is virtual model time, not calendar time. This first prototype does not settle
+the planned WGLMakie comparison or the editor's broader lifecycle requirements.

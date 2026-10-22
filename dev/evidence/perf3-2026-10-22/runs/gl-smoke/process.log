@@ -1,0 +1,2 @@
+GL_PROVENANCE Julia=1.13.1 project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml AMAPSim=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl PSE=0.15.1 GLMakie=0.13.16 Makie=0.24.16 backend=/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl thread=1
+GL_SMOKE_COMPLETE horizon=0.25 image_size=(820, 1100) triangles=352 elapsed_seconds=216.270279916

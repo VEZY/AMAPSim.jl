@@ -1,0 +1,19 @@
+ERROR: LoadError: a shared reconstruction declaration changed outside the three reference functions
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] load_reference(baseline_source::String)
+   @ Main.AMAPSimPerf3Geometry ~/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf3_geometry.jl:122
+ [3] macro expansion
+   @ ./timing.jl:699 [inlined]
+ [4] run_comparison(; baseline_source::String, output::String, prepared_inputs::String, samples::Int64, max_horizon::Float64, soft_seconds::Float64, hard_seconds::Float64)
+   @ Main.AMAPSimPerf3Geometry ~/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf3_geometry.jl:520
+ [5] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/compare.jl:6
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [8] _start()
+   @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/compare.jl:6

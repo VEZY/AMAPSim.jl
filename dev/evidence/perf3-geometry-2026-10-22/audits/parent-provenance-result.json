@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(pid = 79815, version = \"1.13.1\", project = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml\", amapsim = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\")",
+        "type": "text"
+      }
+    ],
+    "eval_id": "07ce9d86"
+  }
+}

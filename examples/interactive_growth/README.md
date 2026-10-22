@@ -81,3 +81,7 @@ roadmap work.
 
 See the [measured PERF-3 pilot](../../dev/evidence/perf3-2026-10-22/README.md)
 for the recorded environment, per-horizon timings, screenshots and limits.
+
+The subsequent [geometry optimization](../../dev/evidence/perf3-geometry-2026-10-22/README.md)
+compares exact reconstruction before and after avoiding identity-rotation
+exceptions. Its geometry timings are separate from the earlier GL frame results.

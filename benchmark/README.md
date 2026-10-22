@@ -187,3 +187,40 @@ These figures are directional single-machine diagnostics, not replicated
 statistical estimates or causal evidence. They are not general regression
 thresholds. Reopen Task 13 performance only if evidence reveals a leak or a
 material complete-pipeline regression.
+
+## Bounded PERF-3 geometry comparison
+
+`perf3_geometry.jl` compares reconstruction against the pinned `9c53fb1`
+reference on Rauh and Merisier, with exact unrounded geometry and complete RNG
+checks. Run it through Kaimon-controlled children with enforced process timers.
+The dated [protocol and evidence](../dev/evidence/perf3-geometry-2026-10-22/README.md)
+record the actual launch flags, caps and results.
+
+First use `--compile=yes -O0 --inline=no` in the optional
+`examples/interactive_growth` environment, with a 180-second process cap:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "benchmark", "perf3_geometry.jl"))
+AMAPSimPerf3Geometry.prepare_inputs(; output="/absolute/path/frozen-inputs.bin")
+```
+
+Then use a fresh `--compile=yes -O2` child, with inlining and a 420-second cap:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "benchmark", "perf3_geometry.jl"))
+AMAPSimPerf3Geometry.run_comparison(;
+    baseline_source=joinpath(pkgdir(AMAPSim), "dev", "evidence",
+        "perf3-geometry-2026-10-22", "sources", "baseline-reconstruction.jl"),
+    prepared_inputs="/absolute/path/frozen-inputs.bin",
+    output="/absolute/path/comparison.toml",
+    samples=3, soft_seconds=360.0, hard_seconds=420.0,
+)
+```
+
+Use one Julia/GC/BLAS thread and unchanged source files until the children close.
+Each call receives a fresh copy and `Xoshiro(0)`; the first pair at every horizon
+primes the implementations and is excluded from warm summaries. Geometry
+timers exclude copying, exact validation and mesh materialization. This driver
+does not measure display or complete interactive frame latency.

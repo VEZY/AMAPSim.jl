@@ -742,6 +742,19 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   budgets de latence, stabilité RAM/VRAM dans la durée et comparaison WGLMakie
   restent ouverts. Voir les
   [mesures, plages et limites](dev/evidence/perf3-2026-10-22/README.md).
+  **Reconstruction optimisée (2026-10-22) :** une rotation Euler nulle dans la
+  seule vue temporaire évite le chemin d'exception de PlantGeom 0.20 pour les
+  rotations absentes. Les alias Euler existants et prototypes personnalisés
+  conservent le chemin ordinaire. Sur 26 états figés `0:0.25:3`, 104 paires
+  référence/optimisation concordent exactement (géométrie non arrondie,
+  attributs, propriétaires, RNG complet). Les médianes chaudes de reconstruction
+  passent de **80,00 à 11,37 ms sur Rauh** et de **16,31 à 2,80 ms sur Merisier**,
+  avec environ **0,7 % d'octets alloués en plus**. Les 2 695 assertions ciblées
+  et 149 contrôles du visualiseur passent via Kaimon ; comparaison finale en
+  278,002 s sous un plafond de 420 s. Aucun nouveau temps de rendu ni budget
+  de latence complète n'est déduit de ces mesures géométriques. Les contrôles
+  dans la durée et la comparaison WGLMakie restent ouverts. Voir le
+  [rapport avant/après](dev/evidence/perf3-geometry-2026-10-22/README.md).
 
 Le compromis Task 13 v3 déjà accepté reste acquis. Les anciens gains sont des
 diagnostics datés, non une baseline actuelle ni une obligation de parité de

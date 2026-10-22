@@ -1,0 +1,1 @@
+{"ses": "df741517", "e": "(pid=getpid(),version=string(VERSION),project=Base.active_project(),amapsim=isdefined(Main,:AMAPSim) ? pathof(AMAPSim) : nothing)", "q": false, "max_output": 1000}

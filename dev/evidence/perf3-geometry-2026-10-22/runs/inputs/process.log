@@ -1,0 +1,27 @@
+PERF3_PREPARE profile=rauh horizon=0.0 snapshots=1 elapsed_seconds=15.907715125
+PERF3_PREPARE profile=rauh horizon=0.25 snapshots=2 elapsed_seconds=23.942319084
+PERF3_PREPARE profile=rauh horizon=0.5 snapshots=3 elapsed_seconds=25.261781334
+PERF3_PREPARE profile=rauh horizon=0.75 snapshots=4 elapsed_seconds=27.388555334
+PERF3_PREPARE profile=rauh horizon=1.0 snapshots=5 elapsed_seconds=28.774904792
+PERF3_PREPARE profile=rauh horizon=1.25 snapshots=6 elapsed_seconds=30.953139792
+PERF3_PREPARE profile=rauh horizon=1.5 snapshots=7 elapsed_seconds=32.758295167
+PERF3_PREPARE profile=rauh horizon=1.75 snapshots=8 elapsed_seconds=34.70600575
+PERF3_PREPARE profile=rauh horizon=2.0 snapshots=9 elapsed_seconds=36.413749417
+PERF3_PREPARE profile=rauh horizon=2.25 snapshots=10 elapsed_seconds=42.324093
+PERF3_PREPARE profile=rauh horizon=2.5 snapshots=11 elapsed_seconds=46.867333375
+PERF3_PREPARE profile=rauh horizon=2.75 snapshots=12 elapsed_seconds=50.882765709
+PERF3_PREPARE profile=rauh horizon=3.0 snapshots=13 elapsed_seconds=54.59615775
+PERF3_PREPARE profile=merisier horizon=0.0 snapshots=14 elapsed_seconds=60.078891209
+PERF3_PREPARE profile=merisier horizon=0.25 snapshots=15 elapsed_seconds=65.806712542
+PERF3_PREPARE profile=merisier horizon=0.5 snapshots=16 elapsed_seconds=67.486229
+PERF3_PREPARE profile=merisier horizon=0.75 snapshots=17 elapsed_seconds=69.300978667
+PERF3_PREPARE profile=merisier horizon=1.0 snapshots=18 elapsed_seconds=70.98999375
+PERF3_PREPARE profile=merisier horizon=1.25 snapshots=19 elapsed_seconds=72.859860875
+PERF3_PREPARE profile=merisier horizon=1.5 snapshots=20 elapsed_seconds=74.953359
+PERF3_PREPARE profile=merisier horizon=1.75 snapshots=21 elapsed_seconds=76.964843
+PERF3_PREPARE profile=merisier horizon=2.0 snapshots=22 elapsed_seconds=78.829676542
+PERF3_PREPARE profile=merisier horizon=2.25 snapshots=23 elapsed_seconds=81.306638209
+PERF3_PREPARE profile=merisier horizon=2.5 snapshots=24 elapsed_seconds=83.325809292
+PERF3_PREPARE profile=merisier horizon=2.75 snapshots=25 elapsed_seconds=85.381834334
+PERF3_PREPARE profile=merisier horizon=3.0 snapshots=26 elapsed_seconds=87.894269709
+PREPARE_DRIVER_COMPLETE seconds=100.5584095

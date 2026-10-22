@@ -1,0 +1,96 @@
+{
+  "allowed_existing_changes": [
+    {
+      "baseline_blob": "5d28a5a742589ee291ef79d96036880815d4e64a",
+      "current_blob": "19fa2cbb3d40eeb458cef5b1f9a81c8f985cd7f6",
+      "path": "ROADMAP.md",
+      "sha256": "06b68138ea46bd641058a892ec6b6966e9e42b740042c91a9fe5b08eff1d0a01"
+    },
+    {
+      "baseline_blob": "8640b201c09cfee4da55cb6379cca22eb9f9b17b",
+      "current_blob": "18af0954fc18653c505d7699e67222e8b11de727",
+      "path": "benchmark/README.md",
+      "sha256": "07b9b52925c5648cc34ce24482e4d85df081abc81e7182d1fa4231bdbb890c2d"
+    },
+    {
+      "baseline_blob": "3cfd6f26e8a266b10f5f2ebb23af6f2948f1bcb2",
+      "current_blob": "9b3af57b1c6e2135af9e65a029abdc527bdbdeaa",
+      "path": "examples/interactive_growth/README.md",
+      "sha256": "adb7c8522314cdcb4218e1482407bee27cd6f78ff8c3c8e67ff073226f2d6a0d"
+    },
+    {
+      "baseline_blob": "edacd8ef7d1cfb43690f75a447814a70e373ded4",
+      "current_blob": "e4444209cebc47bc2dcd385bf8004bd2598f3844",
+      "path": "src/geometry/reconstruction.jl",
+      "sha256": "104a993537a9a5adcf8229b187ff8d33296cb7f380c06a27aa8e672d6a29804c"
+    }
+  ],
+  "baseline": "9c53fb1e049602c26a036015e6d81b217597a59f",
+  "baseline_blobs_checked": 1742,
+  "copied_artifacts_verified": 78,
+  "local_links": [
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "runs/profile/process.log"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "../../../benchmark/perf3_geometry.jl"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "sources/baseline-reconstruction.jl"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "runs/comparison-final/comparison.toml"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "audits/geometry-independent.json"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "runs/focused-final/process.log"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "runs/controller/process.log"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "audits/validation-final.json"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "runs/inputs/frozen-inputs.bin.toml"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "../perf3-2026-10-22/README.md"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "selected-artifacts.json"
+    },
+    {
+      "file": "dev/evidence/perf3-geometry-2026-10-22/README.md",
+      "target": "artifact-inventory.json"
+    },
+    {
+      "file": "examples/interactive_growth/README.md",
+      "target": "../../dev/evidence/perf3-2026-10-22/README.md"
+    },
+    {
+      "file": "examples/interactive_growth/README.md",
+      "target": "../../dev/evidence/perf3-geometry-2026-10-22/README.md"
+    }
+  ],
+  "measured_runtime_source_inputs_unchanged": 158,
+  "parsed_artifact_counts": {
+    "json": 57,
+    "toml": 3
+  },
+  "scope": "Final source/bundle preservation after documentation edits; validation runs closed before those documentation edits.",
+  "status": "passed_final_preservation"
+}

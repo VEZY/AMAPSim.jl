@@ -1,0 +1,41 @@
+{
+  "geometry-profile": {
+    "close": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "log_sha256": "f769d3cebabf67a8398bf788c843157e2596f79b8d535fbe0a2af42cc3a42b05",
+    "guard_sha256_sha256": "155622021e641697a995cfb2eb48c76a373bce6f8d8a0058c7b6b96820b17eb9"
+  },
+  "axial-probe": {
+    "close": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard_sha256_sha256": "595db938ccf0ced3db828c91f50d78cc2bf211682a1afde0761beda8ab3aa191"
+  },
+  "local-mesh-probe": {
+    "close": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "log_sha256": "32a08f0a73561cd2b0bdd5af323f88bb1eed3107ffd5184e3a93914e44632eb0",
+    "guard_sha256_sha256": "216795daa9664cd1fa2ebfabfff2f89408a626a2c68ebe4308419aa26d2c1688"
+  },
+  "focused": {
+    "close": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "log_sha256": "35426fa2d7ee7efb5bd678275d6c927f02165c4fb40af0eddf1d0ce1f229cd05",
+    "guard_sha256_sha256": "03033248448b8cb2a7f0fdad93e6c9882c0b640e8ddde4cf0abe252a03a28e24",
+    "sources_still_unchanged": true
+  },
+  "controller": {
+    "close": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "log_sha256": "1d814a5d6836b2eb1190a3509caf9e9085e20173e4caa50cc43ce56bdb38c8df",
+    "guard_sha256_sha256": "72da261a3af9c3c94468e10cdca5566a30fbf6a45906127d2e44dee47bfbb946",
+    "sources_still_unchanged": true
+  },
+  "comparison": {
+    "close": "(running = false, exitcode = 0, termsignal = 0, timed_out = false)",
+    "log_sha256": "be21afa57040549363a9cc07a75bda4ddf246fdc5d0f82e58a14f02ace928066",
+    "guard_sha256_sha256": "2dc42381698213e71f2ab05c668e3115efaa69554808d3bd3b4680dff3ceeed0",
+    "sources_still_unchanged": true
+  },
+  "notes": [
+    "First3 diagnostics guarded atclose before intentional production edits; see diagnostic-close-audit.json.",
+    "One concurrent pair of correctness children only; profiling/probes/main measured comparison ran sequentially.",
+    "No public API/dependency change or persistent cache is installed.",
+    "Shared architecture Symbol helper executes candidate code inboth A/B sides; its behavior is separately checked by focused tests."
+  ]
+}

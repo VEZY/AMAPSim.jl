@@ -776,20 +776,31 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   publiée et son adaptation jusqu'à revue/release amont, puis les migrera dans
   un lot ciblé. Fusion, version et release restent à la main de l'utilisateur.
   Voir les [preuves et limites](dev/evidence/perf3-upstream-2026-10-22/README.md).
-  **Prochain prototype borné :** profiler d'abord un helper axial réutilisant
-  les parcours MTG existants : départ sur un axe latéral, sélection distincte
-  des arrêts aux branches, niveaux intermédiaires/comprimés, ordre, profondeur
-  et caches froids/chauds. Ne pas transposer silencieusement l'appartenance
-  axiale AMAP aux feuilles VPalm attachées par `+`. Aucun code MTG modifié ici.
-  Ensuite, tester dans PlantGeom la réutilisation des maillages locaux
-  déterministes, en gardant l'évaluation des poses aléatoires et l'ordre RNG.
-  Les invalidations couvrent forme/prototype, dimensions/unités, pose/supports,
-  topologie/propriétaires, options et contraintes ; dépendances inconnues,
-  courbure couplée ou allométrie déclenchent un recalcul plus large ou complet.
-  PlantGeom porte ces dépendances scientifiques, les exports/lumière et les
-  déformations physiques ; l'extension visuelle porte les buffers GPU, le vent
-  purement visuel et la cadence d'affichage. Reconstruction partielle et modèles
-  physiques de vent restent des prototypes à préparer, pas des features livrées.
+  **Parcours axial livré (2026-10-22) :** le sélecteur géométrique réutilise
+  le helper privé d'appartenance à l'axe, avec sélection mixte Internode/Leaf.
+  Il garde les feuilles `+`, les niveaux comprimés et les erreurs existantes,
+  en arrêtant les sous-arbres aux axes imbriqués. Aucun nouveau helper public
+  MTG ni cache. Les 104 paires concordent exactement, RNG complet inclus ;
+  3 093 assertions ciblées et 149 contrôles du visualiseur passent via Kaimon.
+  Les octets alloués baissent dans chaque paire chaude non nulle : réductions
+  appariées médianes **1,924 % Rauh / 1,493 % Merisier**. Les temps restent
+  modestes et bruités : médianes groupées **10,500→10,872 ms** et
+  **2,671→2,654 ms** ; aucun gain uniforme annoncé. Voir les
+  [mesures et preuves](dev/evidence/perf3-axial-2026-10-22/README.md).
+  **Réutilisation locale évaluée :** 216 comparaisons exactes sur des tubes
+  sous trois poses. Malgré de nombreux doublons, la clé conservatrice coûte
+  plus que le gain brut de maillage, avant recherche/éviction. Ce prototype
+  ne justifie pas un cache de production sur ces petits tubes ; clés moins
+  coûteuses et géométries plus grandes restent à étudier.
+  **Suite bornée :** profiler une réduction ciblée de la construction de la
+  vue et de ses copies d'attributs avant une reconstruction partielle globale.
+  PlantGeom reste propriétaire des dépendances et invalidations scientifiques
+  (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
+  des exports/lumière et des déformations physiques. Les dépendances inconnues,
+  courbures couplées ou allométries imposent un recalcul plus large ou complet.
+  L'extension visuelle porte les buffers GPU, le vent purement visuel et la
+  cadence d'affichage. Reconstruction partielle et modèles physiques de vent
+  restent à prototyper ; comparaisons WGLMakie et contrôles dans la durée ouverts.
 
 Le compromis Task 13 v3 déjà accepté reste acquis. Les anciens gains sont des
 diagnostics datés, non une baseline actuelle ni une obligation de parité de

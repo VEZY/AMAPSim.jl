@@ -1,0 +1,462 @@
+{
+  "artifacts": [
+    {
+      "bytes": 523,
+      "path": "runs/geometry-profile/close-args.json",
+      "sha256": "a2c453758748c1bbba253e4db8b445ae32a9813339e85ed195a338383f45d289",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/geometry-profile/close-result.json",
+      "sha256": "963189c871956f857ced48ad5b2c44032c7957f3b72ef345ab34f043136a5520",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/close-result.json"
+    },
+    {
+      "bytes": 1593,
+      "path": "runs/geometry-profile/launch-args.json",
+      "sha256": "224a079aa39e975c9beb5b584b52f8531dee2a62906c0054e51025854bc3651d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/geometry-profile/launch-result.json",
+      "sha256": "3c174e7f8591a3a64c86931b3b7e205746b1d694fffc47f58303bb2f0c628092",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/launch-result.json"
+    },
+    {
+      "bytes": 3057,
+      "path": "runs/geometry-profile/merisier-profile.txt",
+      "sha256": "7124426a576f3007e5701c4a3d4d4841b7b1bf0cb6c966f8f60bf64903179e34",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/merisier-profile.txt"
+    },
+    {
+      "bytes": 445,
+      "path": "runs/geometry-profile/process.log",
+      "sha256": "f769d3cebabf67a8398bf788c843157e2596f79b8d535fbe0a2af42cc3a42b05",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/process.log"
+    },
+    {
+      "bytes": 9511,
+      "path": "runs/geometry-profile/rauh-profile.txt",
+      "sha256": "32de3edd8809559780d72e496365a8563301ca34654a0ce00a44f84246e9d4c3",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/rauh-profile.txt"
+    },
+    {
+      "bytes": 42071,
+      "path": "runs/geometry-profile/source-before.json",
+      "sha256": "155622021e641697a995cfb2eb48c76a373bce6f8d8a0058c7b6b96820b17eb9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/source-before.json"
+    },
+    {
+      "bytes": 271,
+      "path": "runs/geometry-profile/status-args.json",
+      "sha256": "6fc5e31eae72b87058d08644e980063a107858b1c2a5c4500419ee3f2284cb09",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/status-args.json"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/geometry-profile/status-result.json",
+      "sha256": "243deaeac24e321aad210b6beb74f1332bb9d2fc05af1a697bbeb10b2158b13e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/geometry-profile/status-result.json"
+    },
+    {
+      "bytes": 80026,
+      "path": "runs/axial-probe/axial-probe.toml",
+      "sha256": "cdfafee8d307a329fc27a2419a89bd0ff3bb27f9d546dd10b918a8d5abb2e212",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/axial-probe.toml"
+    },
+    {
+      "bytes": 478,
+      "path": "runs/axial-probe/close-args.json",
+      "sha256": "2daffd921f1d19f0f488e6e22015ef21feb7b5104de30d9a74b6071f456a8ee9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/axial-probe/close-result.json",
+      "sha256": "c424d84f16e98bfb1dd8090e9e44ce905f1c97fead6eff12089908ec0b223338",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/close-result.json"
+    },
+    {
+      "bytes": 1496,
+      "path": "runs/axial-probe/launch-args.json",
+      "sha256": "201eed413e2d2d5c07179a4738875add98a54d364444928c9e195d6b8d7d4c58",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/launch-args.json"
+    },
+    {
+      "bytes": 240,
+      "path": "runs/axial-probe/launch-result.json",
+      "sha256": "6acc4d489cdc4bedbbb7edf32ba9965083dfd44f2b24f3feb631a38a4872b356",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/launch-result.json"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/axial-probe/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/process.log"
+    },
+    {
+      "bytes": 42061,
+      "path": "runs/axial-probe/source-before.json",
+      "sha256": "595db938ccf0ced3db828c91f50d78cc2bf211682a1afde0761beda8ab3aa191",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/source-before.json"
+    },
+    {
+      "bytes": 251,
+      "path": "runs/axial-probe/status-args.json",
+      "sha256": "f348fd451a42b1a892a522c142ed5f200ad388b318c6184532086c038b411cf1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/status-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/axial-probe/status-result.json",
+      "sha256": "a1926a1984073133033a6d5840841c8bf6546d866b5baaa9456b5400a4a89f52",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe/status-result.json"
+    },
+    {
+      "bytes": 523,
+      "path": "runs/local-mesh-probe/close-args.json",
+      "sha256": "44a6caf90e9af7eaeaaecc16a0fb3a44398d64d792ddd02ab81252ca6835c49e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/local-mesh-probe/close-result.json",
+      "sha256": "d16ab8de30dd239b67ce2e892250be5b0045ac46c36c750be8a11acdc44045c9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/close-result.json"
+    },
+    {
+      "bytes": 1593,
+      "path": "runs/local-mesh-probe/launch-args.json",
+      "sha256": "36d59c7ecaa4066727a9b9cd0bd632975fb01a29a93f33f21158e37f786451c2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/launch-args.json"
+    },
+    {
+      "bytes": 241,
+      "path": "runs/local-mesh-probe/launch-result.json",
+      "sha256": "67327f18c9e37e8efb6e43cf58673792ce4866c81c7fc690ade644439ecac971",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/launch-result.json"
+    },
+    {
+      "bytes": 200859,
+      "path": "runs/local-mesh-probe/local-mesh-probe.toml",
+      "sha256": "70bb8498790cf587e586b6ebe9e1dc65572f28d23a277ef3a75086ace728612a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/local-mesh-probe.toml"
+    },
+    {
+      "bytes": 196,
+      "path": "runs/local-mesh-probe/process.log",
+      "sha256": "32a08f0a73561cd2b0bdd5af323f88bb1eed3107ffd5184e3a93914e44632eb0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/process.log"
+    },
+    {
+      "bytes": 42071,
+      "path": "runs/local-mesh-probe/source-before.json",
+      "sha256": "216795daa9664cd1fa2ebfabfff2f89408a626a2c68ebe4308419aa26d2c1688",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/source-before.json"
+    },
+    {
+      "bytes": 271,
+      "path": "runs/local-mesh-probe/status-args.json",
+      "sha256": "bf9e85b95d12e46f81dc6f80f90f234c84b7d100b19663c20ba00cc82c0b0c35",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/status-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/local-mesh-probe/status-result.json",
+      "sha256": "d8f182170295ef86313a714e8edd6ef76185ec5eb22fdf26f2a343c024958ba0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe/status-result.json"
+    },
+    {
+      "bytes": 442,
+      "path": "runs/focused/close-args.json",
+      "sha256": "da40d3d9a496c9325ab12d8551b7fa2a3b5856829e7c005935669eb439e4157d",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/focused/close-result.json",
+      "sha256": "d89cbfc219ee74038699b75c468c99c8312dbabddb4db5cee489c789fff90c25",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/close-result.json"
+    },
+    {
+      "bytes": 1388,
+      "path": "runs/focused/launch-args.json",
+      "sha256": "1256660b081a84768c4c63deb3f053a6b55528fab21a59b75bccc936efec1f9f",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/launch-args.json"
+    },
+    {
+      "bytes": 239,
+      "path": "runs/focused/launch-result.json",
+      "sha256": "0e4ac4d7f8d677f88533ce66009a90c7bec17a3402a7369e6d6f71c288cb7733",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/launch-result.json"
+    },
+    {
+      "bytes": 38071,
+      "path": "runs/focused/process.log",
+      "sha256": "35426fa2d7ee7efb5bd678275d6c927f02165c4fb40af0eddf1d0ce1f229cd05",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/process.log"
+    },
+    {
+      "bytes": 26979,
+      "path": "runs/focused/source-before.json",
+      "sha256": "03033248448b8cb2a7f0fdad93e6c9882c0b640e8ddde4cf0abe252a03a28e24",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/source-before.json"
+    },
+    {
+      "bytes": 235,
+      "path": "runs/focused/status-args.json",
+      "sha256": "1408a503187c5bcde4b14fe3ce1ef562f3dbe0c4a70885c5038a42171c92ea9c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/status-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/focused/status-result.json",
+      "sha256": "0149314a557f1265599ed241d2f2c94a9676a69c1035d68d04f366c5ab93a40c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused/status-result.json"
+    },
+    {
+      "bytes": 469,
+      "path": "runs/controller/close-args.json",
+      "sha256": "74dde5b7382286bc8d87a82dae584079c8a38d06e006a68f28a95de7b6f789a2",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/controller/close-result.json",
+      "sha256": "ae8dba59b084240aa34291e6de20c19477d02036555170c1b1a4550029e055ac",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/close-result.json"
+    },
+    {
+      "bytes": 1445,
+      "path": "runs/controller/launch-args.json",
+      "sha256": "7e93aa7a805d74e5f29901b1550f046ffd4c9296e69c123499e4239c059fc1df",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/launch-args.json"
+    },
+    {
+      "bytes": 239,
+      "path": "runs/controller/launch-result.json",
+      "sha256": "493f467b18b5d8aca1f33cdfad1660d9a8fa047dee8f80ea4a60e2edec006615",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/launch-result.json"
+    },
+    {
+      "bytes": 150,
+      "path": "runs/controller/process.log",
+      "sha256": "1d814a5d6836b2eb1190a3509caf9e9085e20173e4caa50cc43ce56bdb38c8df",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/process.log"
+    },
+    {
+      "bytes": 26985,
+      "path": "runs/controller/source-before.json",
+      "sha256": "72da261a3af9c3c94468e10cdca5566a30fbf6a45906127d2e44dee47bfbb946",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/source-before.json"
+    },
+    {
+      "bytes": 247,
+      "path": "runs/controller/status-args.json",
+      "sha256": "59de84125cb430bde1e6abc6b2824a943b6534ea3b90a119a3dcdb9a525836c0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/status-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/controller/status-result.json",
+      "sha256": "e2a9b5e1bb4b50780f530e1768e380cfcdc45790a5060fc55b6fd72be06e6ab8",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller/status-result.json"
+    },
+    {
+      "bytes": 469,
+      "path": "runs/comparison/close-args.json",
+      "sha256": "208a0cceea632593af6d29257e6f7081ce9bb80cf75b18490b33d808d941defc",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/close-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/comparison/close-result.json",
+      "sha256": "227f6bab377af0350e7e24f073c06c5651fc5e749171a868e43e3f09704487b6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/close-result.json"
+    },
+    {
+      "bytes": 481850,
+      "path": "runs/comparison/comparison.toml",
+      "sha256": "062b366abff19e341bdb7d14cf305fa3562db63d15193f871a23b232bd2c3c4b",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/comparison.toml"
+    },
+    {
+      "bytes": 1481,
+      "path": "runs/comparison/launch-args.json",
+      "sha256": "6aa6665e68004cfb7eddf0270fa8368418b13a46b911ffa67111508302aacff4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/launch-args.json"
+    },
+    {
+      "bytes": 240,
+      "path": "runs/comparison/launch-result.json",
+      "sha256": "074fd75856652bc697be8dc3b32ca30c8bb1b7942cff35a8a3227723e06c1590",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/launch-result.json"
+    },
+    {
+      "bytes": 3001,
+      "path": "runs/comparison/process.log",
+      "sha256": "be21afa57040549363a9cc07a75bda4ddf246fdc5d0f82e58a14f02ace928066",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/process.log"
+    },
+    {
+      "bytes": 42050,
+      "path": "runs/comparison/source-before.json",
+      "sha256": "2dc42381698213e71f2ab05c668e3115efaa69554808d3bd3b4680dff3ceeed0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/source-before.json"
+    },
+    {
+      "bytes": 247,
+      "path": "runs/comparison/status-args.json",
+      "sha256": "258792ec2e880b3677831757aa91c1e7086cd5a392c7724fc36734396a4bd855",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/status-args.json"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/comparison/status-result.json",
+      "sha256": "7388e5b208dbc55a5fbf2a3edc255cc2a6c7686098b89d0fe7cf9011b5486d65",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/comparison/status-result.json"
+    },
+    {
+      "bytes": 20769,
+      "path": "drivers/audit-axial-comparison.py",
+      "sha256": "afe9e5d81e052cfbc6ba01f8081ee6cd07a1f273f82f522954c5e8da80f6a940",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/audit-axial-comparison.py"
+    },
+    {
+      "bytes": 8791,
+      "path": "drivers/audit-local-mesh.py",
+      "sha256": "c48746903670bb39489c7ed51127e7bc0ae39f6912c1965f6a8b5bf6a0fe6c7a",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/audit-local-mesh.py"
+    },
+    {
+      "bytes": 10520,
+      "path": "drivers/axial-probe.jl",
+      "sha256": "b3f1787d7373b4f2a7f6b05372e4151b37607110ed3c52288ad648c094eac929",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-probe.jl"
+    },
+    {
+      "bytes": 96789,
+      "path": "sources/baseline-reconstruction.jl",
+      "sha256": "104a993537a9a5adcf8229b187ff8d33296cb7f380c06a27aa8e672d6a29804c",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/baseline-reconstruction.jl"
+    },
+    {
+      "bytes": 1965,
+      "path": "drivers/collect-evidence.py",
+      "sha256": "d4eba721dc88619459a425f6e6028752f9f408c9e7db43caa2b60188f1e3d7e0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/collect-evidence.py"
+    },
+    {
+      "bytes": 932,
+      "path": "drivers/compare-axial.jl",
+      "sha256": "a32d14e91ebdef14d2cc2c32a4f9e3423be011aca6c6a321ee8d877da31c8c18",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/compare-axial.jl"
+    },
+    {
+      "bytes": 232,
+      "path": "drivers/controller-tests.jl",
+      "sha256": "bf51dde547b8181a9d1ae6d63645a7daa86a919b5b0535fce083994c7b68aca4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/controller-tests.jl"
+    },
+    {
+      "bytes": 3496,
+      "path": "drivers/focused-tests.jl",
+      "sha256": "2a0c3a7ac33c37c2c01b25ad90c10a706104c25c7c970ec9c38610469954e77e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/focused-tests.jl"
+    },
+    {
+      "bytes": 11799,
+      "path": "drivers/local-mesh-probe.jl",
+      "sha256": "8226383e71df0644f65b46945e41f48a71f4c72b894c831a2af6f4cc6cf78337",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-probe.jl"
+    },
+    {
+      "bytes": 2574,
+      "path": "drivers/manage-run.py",
+      "sha256": "bce9172caab70b0e6ba2d4fa11d58f779a73d7d8e5db7e189abe7c76939793d4",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/manage-run.py"
+    },
+    {
+      "bytes": 1011,
+      "path": "drivers/profile-geometry.jl",
+      "sha256": "e956b66684e30bd05af7eaa272c16c270b383d6f718228f0c6dd8ef3d108d737",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/profile-geometry.jl"
+    },
+    {
+      "bytes": 358,
+      "path": "audits/diagnostic-close-audit.json",
+      "sha256": "7923c5bb5719d82617a380111796e8a6f762d64275b6a9501d294f15ff51c157",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/diagnostic-close-audit.json"
+    },
+    {
+      "bytes": 12223,
+      "path": "audits/local-mesh-independent.json",
+      "sha256": "9a7ab0798f07a667eac4d37f5a2e1258e245d9ea0c036454df6fb8dc07313d60",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-independent.json"
+    },
+    {
+      "bytes": 221931,
+      "path": "audits/axial-comparison-independent.json",
+      "sha256": "ca26e79065c675d678f4115681e82b9e7d822a943d97520378f613782ecb3ef1",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/axial-comparison-independent.json"
+    },
+    {
+      "bytes": 2295,
+      "path": "audits/validation-receipt.json",
+      "sha256": "b9b8ac29831d52f74204f60aa2b0317d500ea6a7537921bb2194465d72504cf9",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/validation-receipt.json"
+    },
+    {
+      "bytes": 7001,
+      "path": "experiments/local-mesh-reuse-design.md",
+      "sha256": "cb1fe6f32a8f2e243f02bf7c6a776cb1cb29265a10963120e4c848ad47dcc0f6",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-cache-2026-10-22/local-mesh-reuse-design.md"
+    },
+    {
+      "bytes": 80384,
+      "path": "environments/amap-baseline/Manifest.toml",
+      "sha256": "f319b5ba6358b4b0ccc821223f558474dd168ba12860b9dedbb46f82dc99b3b0",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline/Manifest.toml"
+    },
+    {
+      "bytes": 881,
+      "path": "environments/amap-baseline/Project.toml",
+      "sha256": "f61af39d03f4d5c8aa5a1e8657a255ffe09deb199276a831fb4a8ddc44998f85",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-baseline/Project.toml"
+    },
+    {
+      "bytes": 80385,
+      "path": "environments/amap-candidate/Manifest.toml",
+      "sha256": "a7461b71b448e063b89002cb50c28982a3da97f26027d110f176b402d1ea8c02",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Manifest.toml"
+    },
+    {
+      "bytes": 882,
+      "path": "environments/amap-candidate/Project.toml",
+      "sha256": "89f85573f10dd3091ad206628731e84f95355b73bb95e901a565fb153ccb6838",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-upstream-2026-10-22/environments/amap-candidate/Project.toml"
+    },
+    {
+      "bytes": 1417,
+      "path": "environments/test-workspace/Project.toml",
+      "sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+    },
+    {
+      "bytes": 44563,
+      "path": "environments/test-workspace/Manifest.toml",
+      "sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml"
+    },
+    {
+      "bytes": 69778,
+      "path": "audits/frozen-inputs.bin.toml",
+      "sha256": "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca",
+      "source_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml"
+    }
+  ],
+  "omitted": "No repeated3.7MiB frozen binary. Source is pinned by receipt and benchmark regenerates it. Unrelated Kaimon tool/session inventories stay local.",
+  "schema_version": 1
+}

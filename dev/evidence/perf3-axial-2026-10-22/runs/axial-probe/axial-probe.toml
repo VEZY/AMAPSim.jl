@@ -1,0 +1,3087 @@
+amapsim_path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+architecture_rng_payload_unchanged = true
+driver_sha256 = "b3f1787d7373b4f2a7f6b05372e4151b37607110ed3c52288ad648c094eac929"
+elapsed_seconds_excluding_imports = 39.965007
+inputs_sha256 = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+julia_version = "1.13.1"
+mtg_path = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+samples = 3
+schema_version = 1
+scope = "read-only selection only, not full reconstruction"
+source_scene_parameters_unchanged = true
+status = "passed"
+
+[fixture]
+assertions = 6
+depth_cache_consistent = false
+depth_one_cached = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+depth_one_cold = [2]
+
+[[snapshots]]
+architecture_rng_sha256 = "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e"
+axis_count = 1
+exact_axis_product_order = true
+horizon = 0.0
+owned_pruned_visits = 7
+product_count = 0
+profile = "rauh"
+sequence_sha256 = "4f2a010f66ef539f7f7b71ca2ca63315c6026a19964237635db6da439330893a"
+source_unchanged = true
+whole_subtree_visits = 7
+
+    [[snapshots.priming]]
+    allocated_bytes = 2432
+    allocation_count = 50
+    compile_seconds = 0.001428667
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001461583
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 6992
+    allocation_count = 145
+    compile_seconds = 0.004714124
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004747
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 1904
+    allocation_count = 35
+    compile_seconds = 0.0012325
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001261541
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 6.375e-6
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.667e-6
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 9.17e-7
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 5.41e-7
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 5.42e-7
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.292e-6
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.17e-7
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 4.59e-7
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 6.25e-7
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "97ae8312748f59c1691a913d684804d2d95c884a1ddce46db5ec187ca385eea2"
+axis_count = 2
+exact_axis_product_order = true
+horizon = 0.25
+owned_pruned_visits = 32
+product_count = 7
+profile = "rauh"
+sequence_sha256 = "e58cd197f07a7d85db8d23891cb04c7073bc1f1892cb646d034556b8dd6c4f34"
+source_unchanged = true
+whole_subtree_visits = 39
+
+    [[snapshots.priming]]
+    allocated_bytes = 3632
+    allocation_count = 96
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.042e-6
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 7024
+    allocation_count = 163
+    compile_seconds = 0.004439666
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004455458
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 1632
+    allocation_count = 46
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.25e-6
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 3632
+    allocation_count = 96
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 8.333e-6
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 2016
+    allocation_count = 51
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 4.958e-6
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 1632
+    allocation_count = 46
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 5.458e-6
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 1632
+    allocation_count = 46
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 5.125e-6
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 2016
+    allocation_count = 51
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 4.583e-6
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 3632
+    allocation_count = 96
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 6.541e-6
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 3632
+    allocation_count = 96
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 5.958e-6
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 2016
+    allocation_count = 51
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 4.667e-6
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 1632
+    allocation_count = 46
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 5.083e-6
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "e764ac876eca8c7aa4de74766a26b101441f25dbb9756521082dc81aa202ce1d"
+axis_count = 8
+exact_axis_product_order = true
+horizon = 0.5
+owned_pruned_visits = 98
+product_count = 19
+profile = "rauh"
+sequence_sha256 = "da8ea923545206cb52a8f03818106253d8ba92c72bc5b6c82152aef74c80a8be"
+source_unchanged = true
+whole_subtree_visits = 147
+
+    [[snapshots.priming]]
+    allocated_bytes = 11840
+    allocation_count = 318
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.6958e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 5456
+    allocation_count = 141
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.25e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 4400
+    allocation_count = 124
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.3917e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 11840
+    allocation_count = 318
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.6333e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 5456
+    allocation_count = 141
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.075e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 4400
+    allocation_count = 124
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.1875e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 4400
+    allocation_count = 124
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.1667e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5456
+    allocation_count = 141
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.0542e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 11840
+    allocation_count = 318
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.525e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 11840
+    allocation_count = 318
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.475e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 5456
+    allocation_count = 141
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.0666e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 4400
+    allocation_count = 124
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.2042e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+axis_count = 30
+exact_axis_product_order = true
+horizon = 0.75
+owned_pruned_visits = 221
+product_count = 29
+profile = "rauh"
+sequence_sha256 = "b4d77219b6b9e576328c57b52b490f2a3167780bfba29d5d59c1181a73e9efaa"
+source_unchanged = true
+whole_subtree_visits = 339
+
+    [[snapshots.priming]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.1625e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.0083e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.75e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 3.3083e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.8708e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.1333e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.0875e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.7875e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.95e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.9458e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.775e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.0917e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+axis_count = 30
+exact_axis_product_order = true
+horizon = 1.0
+owned_pruned_visits = 221
+product_count = 29
+profile = "rauh"
+sequence_sha256 = "b4d77219b6b9e576328c57b52b490f2a3167780bfba29d5d59c1181a73e9efaa"
+source_unchanged = true
+whole_subtree_visits = 339
+
+    [[snapshots.priming]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.7625e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.575e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.6125e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 3.8958e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.0333e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.1708e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.1e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.7958e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 3.575e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 30096
+    allocation_count = 760
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 3.5791e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 10320
+    allocation_count = 284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.8625e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 7888
+    allocation_count = 240
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.1625e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "86885b7c7e67edcd890a4818e0a1689d14952a70bf8be7203f52c0dddffed3e5"
+axis_count = 71
+exact_axis_product_order = true
+horizon = 1.25
+owned_pruned_visits = 673
+product_count = 123
+profile = "rauh"
+sequence_sha256 = "3b2bce3c558272cefa0ea2f5d1fb8b2c4b3335435c7a2241eedd0a4e24419e36"
+source_unchanged = true
+whole_subtree_visits = 1331
+
+    [[snapshots.priming]]
+    allocated_bytes = 113408
+    allocation_count = 2663
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000121166
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 38160
+    allocation_count = 1033
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.075e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 30048
+    allocation_count = 908
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.7042e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 113408
+    allocation_count = 2663
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000119416
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 38160
+    allocation_count = 1033
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 7.6375e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 30048
+    allocation_count = 908
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 8.4541e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 30048
+    allocation_count = 908
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 8.3916e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 38160
+    allocation_count = 1033
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 7.6917e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 113408
+    allocation_count = 2663
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000117792
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 113408
+    allocation_count = 2663
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000118917
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 38160
+    allocation_count = 1033
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 7.7208e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 30048
+    allocation_count = 908
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 8.3667e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "d375ae854259ac8d83fa2a2520fe363a7987b01e4966c8c85d1402fb4896567a"
+axis_count = 110
+exact_axis_product_order = true
+horizon = 1.5
+owned_pruned_visits = 1030
+product_count = 183
+profile = "rauh"
+sequence_sha256 = "fe96c05df0a69fcabde60854634f09ca40d409e4de6bd8b51de3f73cf68b4f25"
+source_unchanged = true
+whole_subtree_visits = 2207
+
+    [[snapshots.priming]]
+    allocated_bytes = 168560
+    allocation_count = 4328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0001785
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 58368
+    allocation_count = 1657
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0001195
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 46656
+    allocation_count = 1466
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000124625
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 168560
+    allocation_count = 4328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000177834
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 58368
+    allocation_count = 1657
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000110875
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 46656
+    allocation_count = 1466
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000137208
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 46656
+    allocation_count = 1466
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000128334
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 58368
+    allocation_count = 1657
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000115875
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 168560
+    allocation_count = 4328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.0002005
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 168560
+    allocation_count = 4328
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000192625
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 58368
+    allocation_count = 1657
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000109542
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 46656
+    allocation_count = 1466
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000121375
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+axis_count = 150
+exact_axis_product_order = true
+horizon = 1.75
+owned_pruned_visits = 1226
+product_count = 195
+profile = "rauh"
+sequence_sha256 = "48ab334388680171fba66cfd369bf7605047bcc8f8df4ecd745235b39aaf937a"
+source_unchanged = true
+whole_subtree_visits = 2605
+
+    [[snapshots.priming]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000210917
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000126125
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000140167
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000206333
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000125125
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000137375
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000141084
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000129833
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000210542
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000212667
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000126
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.00013975
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+axis_count = 150
+exact_axis_product_order = true
+horizon = 2.0
+owned_pruned_visits = 1226
+product_count = 195
+profile = "rauh"
+sequence_sha256 = "48ab334388680171fba66cfd369bf7605047bcc8f8df4ecd745235b39aaf937a"
+source_unchanged = true
+whole_subtree_visits = 2605
+
+    [[snapshots.priming]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000205625
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000126708
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000140417
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000204791
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000124667
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000138125
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.00013625
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000123375
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.00021325
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 193120
+    allocation_count = 5178
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000206042
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 67568
+    allocation_count = 1918
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000124584
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 53680
+    allocation_count = 1683
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000137208
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "4c70e4e446974433526a4ed7bc232e57e5e22792bce3d812baeee277c45b40bd"
+axis_count = 401
+exact_axis_product_order = true
+horizon = 2.25
+owned_pruned_visits = 3553
+product_count = 628
+profile = "rauh"
+sequence_sha256 = "41402334cd70f99cfbe8e9fa07fe2641190e95f8c0585541c4172ffad3ef6f32"
+source_unchanged = true
+whole_subtree_visits = 9163
+
+    [[snapshots.priming]]
+    allocated_bytes = 729808
+    allocation_count = 17618
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000680209
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 222848
+    allocation_count = 6761
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000395792
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 181616
+    allocation_count = 6108
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000434833
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 729808
+    allocation_count = 17618
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.0006855
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 222848
+    allocation_count = 6761
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000396916
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 181616
+    allocation_count = 6108
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000430667
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 181616
+    allocation_count = 6108
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000445
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 222848
+    allocation_count = 6761
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000407791
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 729808
+    allocation_count = 17618
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000689542
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 729808
+    allocation_count = 17618
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000713667
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 222848
+    allocation_count = 6761
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.0004045
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 181616
+    allocation_count = 6108
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000439625
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "0372317449afaadd6d6d9015e804718f37c155d7d3a8aaddf7cc45c62e41738a"
+axis_count = 497
+exact_axis_product_order = true
+horizon = 2.5
+owned_pruned_visits = 4333
+product_count = 754
+profile = "rauh"
+sequence_sha256 = "c5361973757d5d619f89f79bb96cf53439761fc9e6d10111f2ab17a77a75dad1"
+source_unchanged = true
+whole_subtree_visits = 11299
+
+    [[snapshots.priming]]
+    allocated_bytes = 856736
+    allocation_count = 21798
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000844167
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 270128
+    allocation_count = 8391
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000503083
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 221216
+    allocation_count = 7594
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000550959
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 856736
+    allocation_count = 21798
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000832792
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 270128
+    allocation_count = 8391
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000472125
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 221216
+    allocation_count = 7594
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000526125
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 221216
+    allocation_count = 7594
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000540583
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 270128
+    allocation_count = 8391
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000488417
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 856736
+    allocation_count = 21798
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000831084
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 856736
+    allocation_count = 21798
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000809542
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 270128
+    allocation_count = 8391
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000480416
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 221216
+    allocation_count = 7594
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000529083
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+axis_count = 564
+exact_axis_product_order = true
+horizon = 2.75
+owned_pruned_visits = 4658
+product_count = 772
+profile = "rauh"
+sequence_sha256 = "e83f0510417803348da449ebec1c4ce0bce32413053cc37492eabb2703aefa83"
+source_unchanged = true
+whole_subtree_visits = 11997
+
+    [[snapshots.priming]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000871625
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000496625
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000564542
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000895667
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000509166
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000565542
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.00055975
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000517292
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000892542
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000861792
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000490833
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.00053875
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+axis_count = 564
+exact_axis_product_order = true
+horizon = 3.0
+owned_pruned_visits = 4658
+product_count = 772
+profile = "rauh"
+sequence_sha256 = "e83f0510417803348da449ebec1c4ce0bce32413053cc37492eabb2703aefa83"
+source_unchanged = true
+whole_subtree_visits = 11997
+
+    [[snapshots.priming]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000863792
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000496208
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000547667
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000842459
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000491875
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000552667
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000543083
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000492292
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000844875
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 934576
+    allocation_count = 23273
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000867958
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 283616
+    allocation_count = 8838
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000492667
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 231040
+    allocation_count = 7967
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000567792
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e"
+axis_count = 1
+exact_axis_product_order = true
+horizon = 0.0
+owned_pruned_visits = 7
+product_count = 0
+profile = "merisier"
+sequence_sha256 = "4f2a010f66ef539f7f7b71ca2ca63315c6026a19964237635db6da439330893a"
+source_unchanged = true
+whole_subtree_visits = 7
+
+    [[snapshots.priming]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.875e-6
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.583e-6
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.417e-6
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.25e-6
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 5.83e-7
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 7.09e-7
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 5.0e-7
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 3.75e-7
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 9.17e-7
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 704
+    allocation_count = 20
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 8.33e-7
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 272
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 5.0e-7
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 160
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 5.42e-7
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "c4f1f0d48d62a4a5173301daf8fd6acd8f4089eb00e0b958c84697e811ab4810"
+axis_count = 10
+exact_axis_product_order = true
+horizon = 0.25
+owned_pruned_visits = 118
+product_count = 22
+profile = "merisier"
+sequence_sha256 = "6aad94fcc88dff6a4ce21441f75a101b41c455d0dba7415083c76b2609a1b9f7"
+source_unchanged = true
+whole_subtree_visits = 181
+
+    [[snapshots.priming]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.0542e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.5167e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.5625e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.975e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.3042e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.425e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.425e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.2459e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.9083e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.8583e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.2541e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.3916e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "c4f1f0d48d62a4a5173301daf8fd6acd8f4089eb00e0b958c84697e811ab4810"
+axis_count = 10
+exact_axis_product_order = true
+horizon = 0.5
+owned_pruned_visits = 118
+product_count = 22
+profile = "merisier"
+sequence_sha256 = "6aad94fcc88dff6a4ce21441f75a101b41c455d0dba7415083c76b2609a1b9f7"
+source_unchanged = true
+whole_subtree_visits = 181
+
+    [[snapshots.priming]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.0125e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.425e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.5041e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.8125e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.2291e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.3167e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.3334e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.2125e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.7792e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.7667e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.1959e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.3542e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "c4f1f0d48d62a4a5173301daf8fd6acd8f4089eb00e0b958c84697e811ab4810"
+axis_count = 10
+exact_axis_product_order = true
+horizon = 0.75
+owned_pruned_visits = 118
+product_count = 22
+profile = "merisier"
+sequence_sha256 = "6aad94fcc88dff6a4ce21441f75a101b41c455d0dba7415083c76b2609a1b9f7"
+source_unchanged = true
+whole_subtree_visits = 181
+
+    [[snapshots.priming]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.9583e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.3875e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.525e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.8458e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.2292e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.3583e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.3667e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.1875e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.7667e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.725e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.2375e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.3625e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "c4f1f0d48d62a4a5173301daf8fd6acd8f4089eb00e0b958c84697e811ab4810"
+axis_count = 10
+exact_axis_product_order = true
+horizon = 1.0
+owned_pruned_visits = 118
+product_count = 22
+profile = "merisier"
+sequence_sha256 = "6aad94fcc88dff6a4ce21441f75a101b41c455d0dba7415083c76b2609a1b9f7"
+source_unchanged = true
+whole_subtree_visits = 181
+
+    [[snapshots.priming]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.8875e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.325e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.4958e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.7625e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.225e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 1.3667e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.2959e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.1542e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 1.7542e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 13920
+    allocation_count = 385
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.7458e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 6336
+    allocation_count = 165
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.1917e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 5056
+    allocation_count = 144
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 1.325e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+axis_count = 14
+exact_axis_product_order = true
+horizon = 1.25
+owned_pruned_visits = 171
+product_count = 37
+profile = "merisier"
+sequence_sha256 = "20e77b1410981afdf6060b432f1357dd0b879a7ac1cbeba7c727253526d6b67b"
+source_unchanged = true
+whole_subtree_visits = 247
+
+    [[snapshots.priming]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.1416e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.3208e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.475e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 3.7541e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.8458e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.35e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.3083e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.1125e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.9667e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.9083e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.1125e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.3125e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+axis_count = 14
+exact_axis_product_order = true
+horizon = 1.5
+owned_pruned_visits = 171
+product_count = 37
+profile = "merisier"
+sequence_sha256 = "20e77b1410981afdf6060b432f1357dd0b879a7ac1cbeba7c727253526d6b67b"
+source_unchanged = true
+whole_subtree_visits = 247
+
+    [[snapshots.priming]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.2541e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.3084e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.4667e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 3.2833e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.2333e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.7208e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.7291e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.1667e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 3.1958e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 3.2167e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.2125e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.3916e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+axis_count = 14
+exact_axis_product_order = true
+horizon = 1.75
+owned_pruned_visits = 171
+product_count = 37
+profile = "merisier"
+sequence_sha256 = "20e77b1410981afdf6060b432f1357dd0b879a7ac1cbeba7c727253526d6b67b"
+source_unchanged = true
+whole_subtree_visits = 247
+
+    [[snapshots.priming]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.1083e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.45e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.5209e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 3.0208e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.2125e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.3667e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.325e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.1584e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.9375e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.95e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.1833e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.3375e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "cb0ec1b8f7b51edef5e03e9706b5236d6be22f8eb2e74c06f1d7e2852f307112"
+axis_count = 14
+exact_axis_product_order = true
+horizon = 2.0
+owned_pruned_visits = 171
+product_count = 37
+profile = "merisier"
+sequence_sha256 = "20e77b1410981afdf6060b432f1357dd0b879a7ac1cbeba7c727253526d6b67b"
+source_unchanged = true
+whole_subtree_visits = 247
+
+    [[snapshots.priming]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.1917e-5
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.4542e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.55e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 3.05e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.2459e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 2.4333e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.3917e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 2.1709e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 3.0417e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 24496
+    allocation_count = 564
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.9334e-5
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 9856
+    allocation_count = 270
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.1709e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 8320
+    allocation_count = 244
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 2.3375e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+axis_count = 72
+exact_axis_product_order = true
+horizon = 2.25
+owned_pruned_visits = 814
+product_count = 161
+profile = "merisier"
+sequence_sha256 = "660c71a9df948246385f70287f7d7e8add22608d19dc0588785ca23fe3182fe7"
+source_unchanged = true
+whole_subtree_visits = 1794
+
+    [[snapshots.priming]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000191833
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000102666
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000107333
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000157208
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 9.725e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000109625
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000104459
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 9.6667e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.0001555
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000151458
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.3e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.9166e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+axis_count = 72
+exact_axis_product_order = true
+horizon = 2.5
+owned_pruned_visits = 814
+product_count = 161
+profile = "merisier"
+sequence_sha256 = "660c71a9df948246385f70287f7d7e8add22608d19dc0588785ca23fe3182fe7"
+source_unchanged = true
+whole_subtree_visits = 1794
+
+    [[snapshots.priming]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00014425
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.4041e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000101167
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000142833
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 9.2167e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 9.9459e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 9.9125e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 8.9959e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000142875
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000142625
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.0208e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.8625e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+axis_count = 72
+exact_axis_product_order = true
+horizon = 2.75
+owned_pruned_visits = 814
+product_count = 161
+profile = "merisier"
+sequence_sha256 = "660c71a9df948246385f70287f7d7e8add22608d19dc0588785ca23fe3182fe7"
+source_unchanged = true
+whole_subtree_visits = 1794
+
+    [[snapshots.priming]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000144125
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.3042e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.9917e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000147166
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 8.7833e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 9.8958e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 9.9e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 8.7334e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.000142083
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000141708
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 8.925e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.7625e-5
+    variant = "generic_single_query"
+[[snapshots]]
+architecture_rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+axis_count = 72
+exact_axis_product_order = true
+horizon = 3.0
+owned_pruned_visits = 814
+product_count = 161
+profile = "merisier"
+sequence_sha256 = "660c71a9df948246385f70287f7d7e8add22608d19dc0588785ca23fe3182fe7"
+source_unchanged = true
+whole_subtree_visits = 1794
+
+    [[snapshots.priming]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000143542
+    variant = "whole_subtree"
+    [[snapshots.priming]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.2459e-5
+    variant = "owned_mixed_query"
+    [[snapshots.priming]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.9958e-5
+    variant = "generic_single_query"
+
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.000143708
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 9.1333e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 1
+    seconds = 0.0001
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 9.975e-5
+    variant = "generic_single_query"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 8.925e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 2
+    seconds = 0.00014325
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 143584
+    allocation_count = 3418
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 0.000141625
+    variant = "whole_subtree"
+    [[snapshots.warm]]
+    allocated_bytes = 48176
+    allocation_count = 1345
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 8.9625e-5
+    variant = "owned_mixed_query"
+    [[snapshots.warm]]
+    allocated_bytes = 39472
+    allocation_count = 1205
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    sample = 3
+    seconds = 9.975e-5
+    variant = "generic_single_query"

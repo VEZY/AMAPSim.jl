@@ -224,3 +224,11 @@ Each call receives a fresh copy and `Xoshiro(0)`; the first pair at every horizo
 primes the implementations and is excluded from warm summaries. Geometry
 timers exclude copying, exact validation and mesh materialization. This driver
 does not measure display or complete interactive frame latency.
+
+To isolate a later optimization, pass the saved pre-change source together with
+its exact commit and SHA256 using `baseline_revision` and
+`baseline_source_sha256`. The supplied digest is checked before reference
+functions are installed. Defaults keep the original `9c53fb1` baseline; the
+same three renamed functions and unchanged shared-helper checks apply.
+See the [axial selection experiment](../dev/evidence/perf3-axial-2026-10-22/README.md)
+for a later pinned reference and the separate local-mesh reuse experiment.

@@ -1,0 +1,5 @@
+ 18.576406 seconds (21.55 M allocations: 1.135 GiB, 1.44% gc time, 99.72% compilation time)
+ 12.508085 seconds (1.20 M allocations: 65.975 MiB, 0.13% gc time, 99.92% compilation time)
+PROFILE_COMPLETE rauh elapsed=39.187699708
+PROFILE_COMPLETE merisier elapsed=39.933574166
+GEOMETRY_PROFILE_COMPLETE seconds=39.933751291 pg=/private/tmp/perf3-plantgeom-upstream/src/PlantGeom.jl amap=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl

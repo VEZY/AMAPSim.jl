@@ -250,8 +250,9 @@ end
 
 function _geometry_attribute_copy(node)
     source_attributes = MultiScaleTreeGraph.node_attributes(node)
-    copied = Dict{Symbol,Any}()
-    sizehint!(copied, length(source_attributes))
+    # A fresh, unbound container is attached directly by Node; staging in a
+    # Dict would copy every pair again during columnar attribute binding.
+    copied = MultiScaleTreeGraph.ColumnarAttrs()
     for (name, value) in pairs(source_attributes)
         value === nothing && continue
         attribute = Symbol(name)
@@ -2257,6 +2258,7 @@ function _build_geometry_view(
 
                 axis_index = _axis_internode_index(source_organ, position - 1)
                 view_internode = Node(
+                    MultiScaleTreeGraph.new_id(view),
                     view_parent,
                     NodeMTG(view_link, geometry_symbol, axis_index, 1),
                     attributes,

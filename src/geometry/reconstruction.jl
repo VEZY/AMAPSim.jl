@@ -276,15 +276,21 @@ end
 
 function _axis_geometry_products(axis)
     organ_is_active(axis) || return Node[]
-    products = filter(traverse(axis, identity)) do node
-        node_symbol = symbol(node)
-        node_symbol in (
+    candidates = if symbol(axis) == AMAPSIM_MTG_SYMBOLS.axis
+        _axis_owned_nodes(axis, (
             AMAPSIM_MTG_SYMBOLS.internode,
             AMAPSIM_MTG_SYMBOLS.leaf,
-        ) || return false
-        _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis || return false
-        return organ_is_active(node)
+        ))
+    else
+        # Retain the former validation of non-axis scopes, including the
+        # missing-ancestor error for an orphan drawable organ.
+        filter(traverse(axis, identity)) do node
+            symbol(node) in (AMAPSIM_MTG_SYMBOLS.internode,
+                AMAPSIM_MTG_SYMBOLS.leaf) || return false
+            return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
+        end
     end
+    products = filter(organ_is_active, candidates)
     scaffold_count = count(products) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode &&
             _is_runtime_scaffold(node)

@@ -2428,13 +2428,14 @@ end
 # Preserve preorder while visiting only the nodes owned by this axis. Nested
 # axes own their whole subtrees, even when intermediate botanical levels are
 # compressed. Keep this query local so topology changes need no separate cache.
-function _axis_owned_nodes(axis, target_symbol::Symbol)
+function _axis_owned_nodes(axis, target::Union{Symbol,Tuple{Vararg{Symbol}}})
+    target_symbols = target isa Symbol ? (target,) : target
     owned = typeof(axis)[]
     pending = typeof(axis)[axis]
     while !isempty(pending)
         node = pop!(pending)
         node !== axis && symbol(node) == AMAPSIM_MTG_SYMBOLS.axis && continue
-        symbol(node) == target_symbol && push!(owned, node)
+        symbol(node) in target_symbols && push!(owned, node)
         children = MultiScaleTreeGraph.children(node)
         for i in lastindex(children):-1:firstindex(children)
             push!(pending, children[i])

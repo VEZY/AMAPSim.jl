@@ -108,6 +108,15 @@ function disconnect_listeners!(viewer)
     return nothing
 end
 
+# close(screen; reuse=false) still retains the screen in GLMakie's registry.
+# This viewer owns its window, so release its context/resources exactly once.
+function destroy_owned_screen!(viewer)
+    viewer.screen_destroyed[] && return nothing
+    viewer.screen_destroyed[] = true
+    GLMakie.destroy!(viewer.screen)
+    return nothing
+end
+
 """Request cooperative shutdown; an executing scientific step may finish first."""
 function close!(viewer; close_screen=true)
     viewer.close_requested[] = true
@@ -116,7 +125,7 @@ function close!(viewer; close_screen=true)
         Engine.close!(viewer.controller)
         disconnect_listeners!(viewer)
     end
-    close_screen && isopen(viewer.screen) && close(viewer.screen; reuse=false)
+    (close_screen || viewer.task === nothing) && destroy_owned_screen!(viewer)
     return nothing
 end
 
@@ -185,6 +194,7 @@ function worker_loop(viewer)
     finally
         controller.closed || Engine.close!(controller)
         disconnect_listeners!(viewer)
+        destroy_owned_screen!(viewer)
     end
     return nothing
 end
@@ -253,7 +263,7 @@ function create_viewer(; profile::Symbol=:rauh, visible=true, start_renderloop=t
         fitted_generation=Ref(0), refreshing_history=Ref(false),
         pending_reset=Ref{Union{Nothing,Symbol}}(nothing),
         pending_steps=Ref(0), pending_frame=Ref{Any}(nothing),
-        close_requested=Ref(false), listeners=Any[],
+        close_requested=Ref(false), screen_destroyed=Ref(false), listeners=Any[],
         publish! = frame -> publish!(handle[], frame),
         close! = () -> close!(handle[]))
     handle[] = viewer

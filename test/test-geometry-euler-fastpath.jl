@@ -67,16 +67,36 @@
         prior_euler = euler_state(scene)
         actual_rng = Xoshiro(47)
         reference_rng = Xoshiro(47)
-        build_geometry!(scene; rng=actual_rng)
+        actual_error = try
+            build_geometry!(scene; rng=actual_rng)
+            nothing
+        catch exception
+            exception
+        end
         # An empty explicit prototype dictionary retains the same default
         # internode prototype while exercising ordinary attribute resolution.
-        build_geometry!(
-            reference;
-            rng=reference_rng,
-            organ_prototypes=Dict{Symbol,PlantGeom.AbstractMeshPrototype}(),
-        )
-        @test isequal(geometry_state(scene), geometry_state(reference))
+        reference_error = try
+            build_geometry!(
+                reference;
+                rng=reference_rng,
+                organ_prototypes=Dict{Symbol,PlantGeom.AbstractMeshPrototype}(),
+            )
+            nothing
+        catch exception
+            exception
+        end
+        # Ordinary PlantGeom behavior is the reference, including explicit
+        # validation errors. Unexpected identical exceptions must still fail.
+        @test actual_error === nothing || actual_error isa ArgumentError
+        @test reference_error === nothing || reference_error isa ArgumentError
+        @test typeof(actual_error) === typeof(reference_error)
+        if actual_error === nothing && reference_error === nothing
+            @test isequal(geometry_state(scene), geometry_state(reference))
+        elseif actual_error isa ArgumentError && reference_error isa ArgumentError
+            @test sprint(showerror, actual_error) == sprint(showerror, reference_error)
+        end
         @test isequal(euler_state(scene), prior_euler)
+        @test isequal(euler_state(reference), prior_euler)
         @test rng_state(actual_rng) == rng_state(reference_rng)
         return scene
     end

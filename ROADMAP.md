@@ -770,8 +770,9 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   La documentation complète atteint son plafond de 600 s ; seule la nouvelle
   section de migration est compilée séparément avec succès en 5,070 s.
   Le contrat numérique devient explicite : ignorer absent/`nothing`/`missing`,
-  retenir le premier alias numérique fourni dans l'ordre du mapping et rejeter
-  une valeur fournie invalide. Aucun mode historique. AMAP garde sa dépendance
+  la première valeur fournie dans l'ordre du mapping doit être numérique, sinon
+  erreur. Après une valeur valide, les alias suivants ne sont pas inspectés.
+  Aucun mode historique. AMAP garde sa dépendance
   publiée et son adaptation jusqu'à revue/release amont, puis les migrera dans
   un lot ciblé. Fusion, version et release restent à la main de l'utilisateur.
   Voir les [preuves et limites](dev/evidence/perf3-upstream-2026-10-22/README.md).

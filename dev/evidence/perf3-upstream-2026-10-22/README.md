@@ -19,14 +19,15 @@ PlantGeom branch `codex/perf3-reconstruction-contract`, head `abd4da3`:
   throwing; preserve unsupported, wrong-size and nonfinite fallback behavior.
   Include identity, translation, general affine and large-coordinate tests.
 - `9c16fa7`: skip absent/`nothing`/`missing` numeric aliases; the first supplied
-  numeric alias in mapping order wins. Invalid supplied values raise an explicit
-  error before any fallback or order override. Document priority and migration.
+  value in mapping order must be numeric, otherwise it raises an explicit
+  error before any fallback or order override. Once valid, lower-priority
+  aliases are not inspected. Document priority and migration.
   Existing numeric conversion, units, boolean/text parsers and finite-value
   policies remain unchanged. There is no historical alias mode.
 - `abd4da3`: protect strict explicit endpoints next to inclined terrain, scene
   units/placement, raw mesh coordinates and OPF/OPS round trips.
 
-Baseline PlantGeom is `2933d88`; all its Julia source files are byte-identical
+Baseline PlantGeom is `2933d88`; all `.jl` files under its `src/` are byte-identical
 with registered 0.20.0. AMAPSim production source is unchanged from `0278e59`;
 `e07b547` adapts its existing Euler test to compare both successful and explicit
 error outcomes against ordinary PlantGeom reconstruction, while checking source

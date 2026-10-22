@@ -88,6 +88,7 @@ function GrowthSession(profile::Symbol=:rauh; seed=1, max_horizon=3.0, step=0.25
     checked_options(profile, seed, max_horizon, step, frame_capacity, metric_capacity)
     horizon, delta = Float64(max_horizon), Float64(step)
     targets = [min(i * delta, horizon) for i in 1:ceil(Int,horizon / delta)]
+    targets[end] = horizon # Include events exactly at an inexact floating endpoint.
     parameters, topology, model, simulation = initialize(profile, UInt64(seed))
     return GrowthSession(profile, UInt64(seed), horizon, delta, Int(frame_capacity),
         Int(metric_capacity), parameters, topology, model, simulation, targets, 1,

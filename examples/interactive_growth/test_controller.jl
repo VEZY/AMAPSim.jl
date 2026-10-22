@@ -230,6 +230,17 @@ architecture_record(result::AMAPSim.GeneratedPlant) =
         end
     end
 
+    @testset "Inexact decimal endpoint is included" begin
+        session = Growth.GrowthSession(:rauh; max_horizon=0.9, step=0.3)
+        try
+            @test last(session.targets) == 0.9
+            @test length(session.targets) == 3
+            @test issorted(session.targets)
+        finally
+            Growth.close!(session)
+        end
+    end
+
     @testset "Cancellation, reset and closure preserve accepted boundaries" begin
         session = Growth.GrowthSession(
             :merisier; seed=7, max_horizon=1.0, step=0.5,

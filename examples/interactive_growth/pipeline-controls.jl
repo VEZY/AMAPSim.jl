@@ -38,7 +38,32 @@ end
 
 Base.@noinline function pipeline_viewer_weakrefs(viewer)
     return (screen=WeakRef(viewer.screen), controller=WeakRef(viewer.controller),
-        source_scene=WeakRef(viewer.controller.topology.scene))
+        source_scene=WeakRef(viewer.controller.topology.scene),
+        figure_scene=WeakRef(viewer.figure.scene))
+end
+
+Base.@noinline function pipeline_viewer_lifetimes(GL, refs)
+    current = GL.Makie.current_figure()
+    return Dict{String,Any}(
+        "controller_collected"=>refs.controller.value === nothing,
+        "source_scene_collected"=>refs.source_scene.value === nothing,
+        "figure_scene_collected"=>refs.figure_scene.value === nothing,
+        "screen_collected"=>refs.screen.value === nothing,
+        "current_figure_is_owned"=>current !== nothing && current.scene === refs.figure_scene.value,
+    )
+end
+
+# The latest Figure strongly owns backend callbacks referencing a destroyed
+# Screen. Replace only our own closed Figure, using ordinary Makie construction;
+# never clear or replace an unrelated current Figure. No GL screen is created.
+Base.@noinline function pipeline_replace_owned_figure!(GL, refs)
+    return lock(GL.Makie.CURRENT_FIGURE_LOCK) do
+        current = GL.Makie.current_figure()
+        owned = current !== nothing && current.scene === refs.figure_scene.value
+        owned && GL.Figure(; size=(16,16))
+        return Dict("replaced_owned_current_figure"=>owned,
+            "unrelated_current_figure_preserved"=>!owned)
+    end
 end
 
 Base.@noinline function pipeline_scene_weakref(controller)

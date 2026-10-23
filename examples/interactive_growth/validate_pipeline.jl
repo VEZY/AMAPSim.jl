@@ -92,7 +92,8 @@ function run_cycle!(viewer, oracle, profile, cycle, report, output, hard_seconds
 end
 
 function run_profile!(profile, oracle, report, output, hard_seconds)
-    baseline_screens = length(GL.ALL_SCREENS)
+    baseline_screens = Set(GL.ALL_SCREENS)
+    baseline_pool = Set(GL.SCREEN_REUSE_POOL)
     creation = @timed Base.invokelatest(Viewer.create_viewer; profile,
         visible=false, start_renderloop=false, worker=false,
         seed=1, max_horizon=3.0, step=0.25, frame_capacity=2, metric_capacity=16)
@@ -101,7 +102,7 @@ function run_profile!(profile, oracle, report, output, hard_seconds)
     refs = pipeline_viewer_weakrefs(viewer)
     result = Dict{String,Any}("profile"=>string(profile),"create_viewer"=>M.metric(creation),
         "opengl_context"=>M.context_info(),"frame_capacity"=>2,"metric_capacity"=>16,
-        "cycles"=>Dict{String,Any}[],"screens_before"=>baseline_screens,
+        "cycles"=>Dict{String,Any}[],"screens_before"=>length(baseline_screens),
         "worker"=>false,"renderloop"=>false)
     report["profiles"][string(profile)] = result
     try
@@ -145,10 +146,15 @@ function run_profile!(profile, oracle, report, output, hard_seconds)
             "close failed to clear the controller histories")
         require(isempty(viewer.listeners) && !isopen(viewer.screen) && viewer.screen_destroyed[],
             "close failed to release callbacks/window")
-        require(length(GL.ALL_SCREENS) == baseline_screens && !(viewer.screen in GL.SCREEN_REUSE_POOL),
+        require(Set(GL.ALL_SCREENS) == baseline_screens && Set(GL.SCREEN_REUSE_POOL) == baseline_pool &&
+            !(viewer.screen in GL.SCREEN_REUSE_POOL),
             "close retains the owned GL screen")
+        require(viewer.screen.scene === nothing && isempty(viewer.screen.renderlist) &&
+            isempty(viewer.screen.cache) && isempty(viewer.screen.cache2plot) &&
+            viewer.screen.rendertask === nothing, "close retains render resources or task")
         result["cleanup"] = Dict("controller_closed"=>true,"listeners_disconnected"=>true,
-            "screen_destroyed"=>true,"screens_after"=>length(GL.ALL_SCREENS))
+            "screen_destroyed"=>true,"screens_after"=>length(GL.ALL_SCREENS),
+            "render_resources_released"=>true,"unrelated_screen_registries_preserved"=>true)
     end
     return refs
 end
@@ -204,7 +210,7 @@ function run_validation(; frozen_inputs, geometry_receipt, output, hard_seconds=
             "Current RSS and GC live bytes include compiler, GL caches and validation fixtures. Cumulative peak RSS never measures current retention; VRAM is not measured.",
             "Workers and actual Observable controls are checked separately from manual serial frame measurements.",
             "Actual capture geometry RNG is internal; unchanged geometry source retains preceding104pair qualification, plus new reference RNG checks.",
-            "Makie's latest CURRENT_FIGURE may retain its final display mesh; this single-global-object retention is distinguished from accumulation across resets."])
+            "Makie's latest CURRENT_FIGURE may retain its destroyed Screen via backend callbacks. Resources release immediately; old Figure scene and Screen must collect after guarded replacement of the owned current Figure."])
     paths = [joinpath(@__DIR__,n) for n in ("validate_pipeline.jl","pipeline-oracle.jl",
         "pipeline-controls.jl","measure.jl","viewer.jl","engine.jl","Project.toml","Manifest.toml")]
     push!(paths, frozen_inputs, frozen_inputs*".toml", geometry_receipt)
@@ -221,11 +227,25 @@ function run_validation(; frozen_inputs, geometry_receipt, output, hard_seconds=
             check_deadline(hard_seconds,"create viewer")
             refs=Base.invokelatest(run_profile!,profile,oracle,report,output,hard_seconds)
             memory=memory_snapshot()
-            require(pipeline_weakref_collected(refs.controller) && pipeline_weakref_collected(refs.source_scene),
+            closed=pipeline_viewer_lifetimes(GL,refs)
+            result=report["profiles"][string(profile)]
+            result["memory_after_close_before_figure_replacement"] = memory
+            result["lifetimes_after_close"] = closed
+            M.checkpoint(report,output)
+            require(closed["controller_collected"] && closed["source_scene_collected"],
                 "closed profile retains its live controller/scene")
-            require(pipeline_weakref_collected(refs.screen), "closed profile retains its destroyed GL screen")
-            report["profiles"][string(profile)]["memory_after_close_and_release"] = memory
-            report["profiles"][string(profile)]["closed_controller_scene_screen_collected"] = true
+            require(closed["screen_collected"] || closed["current_figure_is_owned"],
+                "destroyed screen retained independently of owned current Figure")
+            result["figure_replacement"] = pipeline_replace_owned_figure!(GL,refs)
+            result["memory_after_close_and_release"] = memory_snapshot()
+            released=pipeline_viewer_lifetimes(GL,refs)
+            result["lifetimes_after_figure_replacement"] = released
+            M.checkpoint(report,output)
+            require(all(released[name] for name in ("controller_collected","source_scene_collected",
+                "figure_scene_collected","screen_collected")),
+                "closed profile retains Figure/Screen/controller/scene after current Figure replacement")
+            result["closed_controller_scene_screen_collected"] = true
+            result["closed_figure_scene_screen_collected_after_replacement"] = true
             M.checkpoint(report,output)
         end
         check_deadline(hard_seconds,"controls")

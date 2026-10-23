@@ -1,0 +1,555 @@
+{
+  "amapsim_source_commit": "ca100a4af6b327fa86f6d44bfe5c0ea10ff2d6a9",
+  "amapsim_branch": "canonical-botanical-mtg",
+  "plantgeom_base": "2933d88b3acb2261f9591d4257b0024434095ea0",
+  "plantgeom_final_commit": "5a3d5b06503c51f1b77ec5b90fd9fb4e15e15be8",
+  "plantgeom_branch": "codex/amapsim-incremental-geometry",
+  "plantgeom_main_untouched": true,
+  "initial_plantgeom_prototype_commit": "b565d228d36838c16facc1cc9c2bb4ea86b654c5",
+  "initial_accepted_audit": "audits/audit-initial.json",
+  "final_audit": "audits/audit-final.json",
+  "raw_archive": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23",
+  "artifacts": [
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl",
+      "target": "drivers/comparison.jl",
+      "sha256": "4d35aa7e5caafa1ac014446863896aea991101e028cf109d98c5d708841d5221"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/benchmark-driver.jl",
+      "target": "drivers/benchmark-driver.jl",
+      "sha256": "4058058485c921995220179ea4c11a1b6cbab7e8c4b556e03c318e128dfa740c"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/benchmark-driver-tuned.jl",
+      "target": "drivers/benchmark-driver-tuned.jl",
+      "sha256": "e21b67ab81d40a29d98b53c0b8a1ce4fb9e6c654bc61e682b640ac6207d50ad5"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests.jl",
+      "target": "drivers/focused-tests.jl",
+      "sha256": "9b39636d45c9f15aa89ed795ce07eda3032a57bc1d2a714ddd8bbdc856759c51"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-tests.jl",
+      "target": "drivers/cache-tests.jl",
+      "sha256": "145016bf6f2c0c3b45f4a70348f988b7f3b4b93c8e209d204d5ee44a999e845a"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression.jl",
+      "target": "drivers/plantgeom-regression.jl",
+      "sha256": "dcc1502204678877869ed5ca21c381f807d54751434d4f350f081026232a1d50"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility-tests.jl",
+      "target": "drivers/compatibility-tests.jl",
+      "sha256": "83ffa1627fc588ddc7dbd5df03ea72aad020b45955d8d9cbc272dad03482ff6f"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe.jl",
+      "target": "drivers/count-probe.jl",
+      "sha256": "7e379e84f2a80ccbd75a84079bae5f41e2294a247d53fd673379b590aa307bb6"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/manage-run.py",
+      "target": "drivers/manage-run.py",
+      "sha256": "35c5d0adb94552c11bcb06963d3b5b4adefbf08c61e35ff1cc397ae101e60ba1"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/audit-comparison.py",
+      "target": "drivers/audit-comparison.py",
+      "sha256": "bc210de9dde9d62502b9f2728406d73f373d4d0fc50afee52c697c23d508f442"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/collect-evidence.py",
+      "target": "drivers/collect-evidence.py",
+      "sha256": "12b4788d59cd4d9da4e88190dc6ae6eafd53822b9231e6b806a907b77d08c912"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/kaimon-environment.json",
+      "target": "audits/kaimon-environment.json",
+      "sha256": "8ead3fea568c888e686f9441e3cd428e6bccb64af813d4f88df9b143b14572be"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/environment-rebase.json",
+      "target": "audits/environment-rebase.json",
+      "sha256": "b2faa8a9793acabb5b227602afc2fb0b52325f6d3c37902893871c7395d15a9a"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/audit-initial.json",
+      "target": "audits/audit-initial.json",
+      "sha256": "6af07d5e015ba2f928ea367d8185554cf3dd96de4c9e4a5c3c2e157a583f32c8"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/summary-initial.md",
+      "target": "audits/summary-initial.md",
+      "sha256": "4fab164b6fd9c2b794a7dc675711223fa6dce5a73d7e4fb85ea28adff8168e36"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/audit-final.json",
+      "target": "audits/audit-final.json",
+      "sha256": "a259b326ecd59aca4cb83d96ef70d849b039b0b0e68a8e4a72a6d4cf4a4eb55d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/summary-final.md",
+      "target": "audits/summary-final.md",
+      "sha256": "e99c2e44a2cbeec241178acdb4af1b135f38e580739531544f984a5af2cf2be5"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/environment/Manifest.toml",
+      "target": "environment/Manifest.toml",
+      "sha256": "a90fbe885d10eff10b55eb088bbf8241f04b5d8f51141cad14b7167ee4bb8138"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/environment/Project.toml",
+      "target": "environment/Project.toml",
+      "sha256": "515f4668f6f0d260b4b2f9014a2baa9fe7dccb87e2b08910c7614c5b9b779bee"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/close-args.json",
+      "target": "runs/cache-final/close-args.json",
+      "sha256": "ef73946dfb69a9a57bdbfeca2f921034c82a630ebc17bbdbf3066c52d3edd459"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/close-result.json",
+      "target": "runs/cache-final/close-result.json",
+      "sha256": "c961304b718d8ea73557803541ba4fefad57f4d8b0c9df1503b1d43ace612072"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/launch-args.json",
+      "target": "runs/cache-final/launch-args.json",
+      "sha256": "45e5f14c810d2edfb6594f149fe59fe9f9fa4aaaffa7295811211e42565b5433"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/launch-result.json",
+      "target": "runs/cache-final/launch-result.json",
+      "sha256": "68b3ce67e5188ad84a3762b579e6e1970201bba16996a5f4d383b19f4cce8030"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/process.log",
+      "target": "runs/cache-final/process.log",
+      "sha256": "ccffad58513280fefc37ca7d9d2c8b9c2eaf3cc69dfe93bdb910272c189e4ffd"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/source-after.json",
+      "target": "runs/cache-final/source-after.json",
+      "sha256": "959fc4c45d57652422807edcc5c15c1178ac7ba69cb8e21b208c6fcaf3d99804"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/source-before.json",
+      "target": "runs/cache-final/source-before.json",
+      "sha256": "166ac71bb1b11c8e00b1226e2c729fec362c38f23dde6e8b3d8550a9fa82a319"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/status-args.json",
+      "target": "runs/cache-final/status-args.json",
+      "sha256": "8108624eadd151b11b390612045318979b277b55437469d8acfd888ac3411a7e"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/cache-final/tests.toml",
+      "target": "runs/cache-final/tests.toml",
+      "sha256": "a680dbabd24dada0b5b005dfb7bd95cf99f517583ff51d277b71f9419163dc8d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/close-args.json",
+      "target": "runs/comparison/close-args.json",
+      "sha256": "80dd21ed5ba2bf6945af48d253f7be397e34213c5becb69bbed668b787bc47f5"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/close-result.json",
+      "target": "runs/comparison/close-result.json",
+      "sha256": "3abb4612f6a407f18ab171a5847ff18e1343894ef3809980f6990a8cc7fb41b8"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/comparison.toml",
+      "target": "runs/comparison/comparison.toml",
+      "sha256": "fbc597ebae6d82c23b29a7bdb58eeac6240b2c0945ffd994e9f843611fc360c0"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/comparison.toml.partial",
+      "target": "runs/comparison/comparison.toml.partial",
+      "sha256": "a16fa48bbe7bda677a6a432de4c2f79d0e5afb1f30f548d9b67eda6f458aa619"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/failed-comparison.jl",
+      "target": "runs/comparison/failed-comparison.jl",
+      "sha256": "dbb7d26013139c82e2fd4f3469216428c17aa3838f10eb0882254cada68daf84"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/launch-args.json",
+      "target": "runs/comparison/launch-args.json",
+      "sha256": "fecd6e1674b5b1b929c90c587cb471e6f76d695c5ceecc50562e8c25ae62215b"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/launch-result.json",
+      "target": "runs/comparison/launch-result.json",
+      "sha256": "7caf600b55d5c3e132dbb226b8f10fc1a400657704c425b5d24b6964f97e9ba9"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/process.log",
+      "target": "runs/comparison/process.log",
+      "sha256": "7b9630c149129b8092d0165158e6910487248e8f611503093f99996ab42d50b0"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/source-after.json",
+      "target": "runs/comparison/source-after.json",
+      "sha256": "d3b11c8fe4eff02338678b9904de7029127440fa2bba39f7a400c74caeab9219"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/source-before.json",
+      "target": "runs/comparison/source-before.json",
+      "sha256": "4a8f5d524eae17a38888e79c37a69de6cc72e19a8a2fcaf25d60cde54b793ed4"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/status-01.json",
+      "target": "runs/comparison/status-01.json",
+      "sha256": "49e1cb01237a5a34a77b14a24f5ec012ad8e5e8617f05ee449f459bb5499f917"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison/status-args.json",
+      "target": "runs/comparison/status-args.json",
+      "sha256": "e0c08644ac030318adac1af8d551856235cff7b077d2d703febfa9c2640b6773"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/close-args.json",
+      "target": "runs/comparison-final/close-args.json",
+      "sha256": "467b2c3fdd571e29098e7321c8402014e8899c7a69ed627e67aae37f125c03ff"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/close-result.json",
+      "target": "runs/comparison-final/close-result.json",
+      "sha256": "73e9c0497214c06044291f0826fcee9f17e61baae4b2c31d7a21a245cb24cc36"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/comparison.toml",
+      "target": "runs/comparison-final/comparison.toml",
+      "sha256": "fffab6880011bdde6c149ee46a56e9b15774c9f91a975487cdecb1e79aea3f49"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/launch-args.json",
+      "target": "runs/comparison-final/launch-args.json",
+      "sha256": "07744cf1d14f03c91453d4faf79fff7e7a728f1c84e8b4cc39b01df776ee2969"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/launch-result.json",
+      "target": "runs/comparison-final/launch-result.json",
+      "sha256": "227ab3090b8eac24713aa2aa8e70f4b5dae2e576f81abddb8c0a5b14d3b66920"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/process.log",
+      "target": "runs/comparison-final/process.log",
+      "sha256": "a52e9c826139d32b58c8617e2bd74059836af5f6d94c2aefbaaeabde710739c6"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/source-after.json",
+      "target": "runs/comparison-final/source-after.json",
+      "sha256": "d3b11c8fe4eff02338678b9904de7029127440fa2bba39f7a400c74caeab9219"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/source-before.json",
+      "target": "runs/comparison-final/source-before.json",
+      "sha256": "4a8f5d524eae17a38888e79c37a69de6cc72e19a8a2fcaf25d60cde54b793ed4"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-final/status-args.json",
+      "target": "runs/comparison-final/status-args.json",
+      "sha256": "f95eaa6807f15d422604411b03827fb748cbc986011563aba865769570b6d1a2"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/close-args.json",
+      "target": "runs/comparison-tuned/close-args.json",
+      "sha256": "7cf9dd9458b7b82c607c227970a7c3087cdf8289d82867442840cf9e11070713"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/close-result.json",
+      "target": "runs/comparison-tuned/close-result.json",
+      "sha256": "ad1050dc498b733fd5ec47a7f7787b5f5e208d74ab0e28fab2822dcc6e93f271"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/comparison.toml",
+      "target": "runs/comparison-tuned/comparison.toml",
+      "sha256": "51d5fb94f69b7a52d9b9b304b90c080ad517c77abe1a8c1239d1a177b52d0e1a"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/launch-args.json",
+      "target": "runs/comparison-tuned/launch-args.json",
+      "sha256": "87991ab96607b9ec5c145b7b19dfd343aa3fa426cf604beaae34a23368f434ee"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/launch-result.json",
+      "target": "runs/comparison-tuned/launch-result.json",
+      "sha256": "bc5bc2b29678016bed1268f2d59a78c7b64372064bd1786cd49fe4e15c6c63b8"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/process.log",
+      "target": "runs/comparison-tuned/process.log",
+      "sha256": "ad48e4eb88318c7a6893bbd403c197aff193bb76c930e9bb407235f132bdf3ea"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/source-after.json",
+      "target": "runs/comparison-tuned/source-after.json",
+      "sha256": "951066ba91cdad1a2428ed96b569f5957709941977b6fc3059a42f768a5f2643"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/source-before.json",
+      "target": "runs/comparison-tuned/source-before.json",
+      "sha256": "cf0131cf140ba08cee7a9f731dfc685c7d5680511c11f61a5d001a80fcebc8be"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/status-01.json",
+      "target": "runs/comparison-tuned/status-01.json",
+      "sha256": "07832ff8633b90f2127c56f61f5205d0d329605e29f0dfd6f18cdb01b13b4852"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison-tuned/status-args.json",
+      "target": "runs/comparison-tuned/status-args.json",
+      "sha256": "66124d1721fe70f9a050a4b91852201f3effe803cf39cb8144b08eb9c5ce2858"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/close-args.json",
+      "target": "runs/compatibility/close-args.json",
+      "sha256": "5168fd57e766e1ea67e464863efbdc9dc1702bda1f39d6d84ec0559801a94f94"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/close-result.json",
+      "target": "runs/compatibility/close-result.json",
+      "sha256": "58046f0ec449516757650945595c4770e0e98f1814e12e422f424759a833b1e7"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/launch-args.json",
+      "target": "runs/compatibility/launch-args.json",
+      "sha256": "5a42e175c8fc86b0afc3c038ae429f11923efcda2f0151b2841334af69f3ac0c"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/launch-result.json",
+      "target": "runs/compatibility/launch-result.json",
+      "sha256": "e3d9bdda30c34f1e0d793ce2ac9a321dbb7b23eab8c59a82e2717e23d2a7fc52"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/process.log",
+      "target": "runs/compatibility/process.log",
+      "sha256": "a305cab6b0219edf83fba3151f216b37e7ac43958d8d07f91bcc3ad900963571"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/source-after.json",
+      "target": "runs/compatibility/source-after.json",
+      "sha256": "34533c96c6840b669f70c85325400201b144ee347fe39e410af419cc3ea028c4"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/source-before.json",
+      "target": "runs/compatibility/source-before.json",
+      "sha256": "18a32168e2a1a9f87deefd7c8d94cbdc65b795c46c80dda8d0e2e74aa6e13153"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/status-01.json",
+      "target": "runs/compatibility/status-01.json",
+      "sha256": "58a0da90230e59444c6bbb64f97f5e735edbb1b8285376af962baa5872f6879d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/status-args.json",
+      "target": "runs/compatibility/status-args.json",
+      "sha256": "cf10cee6dde325553b0f96bc328d3f5f6364e476097d7b7007a827351b1d3697"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/compatibility/tests.toml",
+      "target": "runs/compatibility/tests.toml",
+      "sha256": "a287840f685dd4d7ac2d2e3a7e0f2f7f997e0fbb92cf7660d6677f20a10c5dc1"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/close-args.json",
+      "target": "runs/count-probe/close-args.json",
+      "sha256": "f2cad5bcda5ddc70e59efce2edecc2279ef51f086db7004d6abf2e4d1464cc70"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/close-result.json",
+      "target": "runs/count-probe/close-result.json",
+      "sha256": "751fe6be449f88aaf3a531f86114749133f64f47e73c9dd9a8b9bdeed5d0f58d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/count-probe.toml",
+      "target": "runs/count-probe/count-probe.toml",
+      "sha256": "f71eeba1ccdcc688974100bb311f64ff1f6a56c3f42af3f3d144ed6b87ec9124"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/launch-args.json",
+      "target": "runs/count-probe/launch-args.json",
+      "sha256": "22f08ca8656e86234642f70c90e90fd164af7604d3c2ca3bdc66cebb313ffdfd"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/launch-result.json",
+      "target": "runs/count-probe/launch-result.json",
+      "sha256": "ddb66aa2ab8eba8de1acf67eb382a476f44742b6dbe93eddbb21f8f1b81da006"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/process.log",
+      "target": "runs/count-probe/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/reference-materialization_cache.jl",
+      "target": "runs/count-probe/reference-materialization_cache.jl",
+      "sha256": "940c8f3b94b009ea27ba8e983334e640bb8c9385f9fdfeff52a07cd31a00f961"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/source-before.json",
+      "target": "runs/count-probe/source-before.json",
+      "sha256": "39e855e18c5186d9740163f639f6206975b7c6b7a2aab235b7f885a41b08ccb1"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/status-01.json",
+      "target": "runs/count-probe/status-01.json",
+      "sha256": "a8597f79cc8747602e3dd38310c0a9adf4fd4611d9ccb01d61859c34de113752"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/count-probe/status-args.json",
+      "target": "runs/count-probe/status-args.json",
+      "sha256": "ba8ff7707e371c8470d072ddad534ce5a1fde7e45f5d1844d5d4f50cd2f3dbff"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/close-args.json",
+      "target": "runs/focused-final/close-args.json",
+      "sha256": "e33ba766546d5697f484406c69e2acc48813e73fc99c9c25e9ebbea8fba0b46d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/close-result.json",
+      "target": "runs/focused-final/close-result.json",
+      "sha256": "48a0a0dab7c77b8e83691134b71d465e6bcc561e356e28941a88512b7ceaf162"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/launch-args.json",
+      "target": "runs/focused-final/launch-args.json",
+      "sha256": "ff6aac553a5d2e6d19c7a449f263f24884c854afb36018df706d9bf9183d8c6a"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/launch-result.json",
+      "target": "runs/focused-final/launch-result.json",
+      "sha256": "fb5597dd005198aa4af011d91d7c70406d30a547ea90090725506ea37c5e1fd7"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/process.log",
+      "target": "runs/focused-final/process.log",
+      "sha256": "8fa94d5869e723003a40d393b1b00f447031e49fc59a4f45eefca390773e5b78"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/source-after.json",
+      "target": "runs/focused-final/source-after.json",
+      "sha256": "d3b11c8fe4eff02338678b9904de7029127440fa2bba39f7a400c74caeab9219"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/source-before.json",
+      "target": "runs/focused-final/source-before.json",
+      "sha256": "ecadac270670f09d43f78411c6789c8b613fec3cc26f1320d35bc607e054d119"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/status-args.json",
+      "target": "runs/focused-final/status-args.json",
+      "sha256": "abca61c05a62c54c7e7ed65a5e2d426ec1feb6edfda95e215899878077fb5f26"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-final/tests.toml",
+      "target": "runs/focused-final/tests.toml",
+      "sha256": "c391eff1b246802a5ea1461da81790015cd8bce9b08a7da5c863b0cf725b3de5"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/close-args.json",
+      "target": "runs/focused-tests/close-args.json",
+      "sha256": "9a5d5fa26372eadd35f4634c16328aa28d1390613d2fc0e972f21e60b413b949"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/close-result.json",
+      "target": "runs/focused-tests/close-result.json",
+      "sha256": "f156ffa131e390f89f54ba4482aac2980f8e2d6d28b2a360960546224e39fd25"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/launch-args.json",
+      "target": "runs/focused-tests/launch-args.json",
+      "sha256": "4501b109138e10f083cdeb8d7dbabed2e6df8c054e9f5a38beca3ef156dc086d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/launch-result.json",
+      "target": "runs/focused-tests/launch-result.json",
+      "sha256": "7f7c78e397664789232a3e6bebcf01755a1a9933e4d1b236e9c1443b7dc0266c"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/process.log",
+      "target": "runs/focused-tests/process.log",
+      "sha256": "80f1d46c25849a4412b0ceb2d9c4614cad60320eb6eed5851329ed5a48b2374c"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/source-after.json",
+      "target": "runs/focused-tests/source-after.json",
+      "sha256": "83d8d753c793355a5e4c2212db0c7a2fd690ae75da5061d47d4caca70c5221b0"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/source-before.json",
+      "target": "runs/focused-tests/source-before.json",
+      "sha256": "f1ca85b57036c57fa3d8d7217996eef04a836d3f61dde3f89010d74c09a8dd69"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/status-01.json",
+      "target": "runs/focused-tests/status-01.json",
+      "sha256": "534e153f3c4c8d2ae713c31e5499899d72b0f76f958d3a717764c5c8c807191f"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/status-02.json",
+      "target": "runs/focused-tests/status-02.json",
+      "sha256": "960d805443d74ed79869ed8133986d278e12e083c4aa479d94ddef8915315895"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/status-args.json",
+      "target": "runs/focused-tests/status-args.json",
+      "sha256": "4f7a1668f5210218b04031093e5dda25cd1a814aed57c91607629ef22ca3cbb7"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/focused-tests/tests.toml",
+      "target": "runs/focused-tests/tests.toml",
+      "sha256": "49978e93c4925629f5d99b23c2fd85987f0ca7c1b2049039089d1f750014f231"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/close-args.json",
+      "target": "runs/plantgeom-regression/close-args.json",
+      "sha256": "9e9b24d6ee352839f7c49ef7c9149f1938c9e87391940ce34b8ac5dde8b2ad3e"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/close-result.json",
+      "target": "runs/plantgeom-regression/close-result.json",
+      "sha256": "bd7c07521b3ebdef4c7a8201a9bbcefb277e399027ae6502e49c26bd77e85d5f"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/launch-args.json",
+      "target": "runs/plantgeom-regression/launch-args.json",
+      "sha256": "4a27007592d6eccca77db204dda9505d26b7b88cc23a1fa06466eaa4424ed0fd"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/launch-result.json",
+      "target": "runs/plantgeom-regression/launch-result.json",
+      "sha256": "df083bfc89727adc24698f00ebdc22b0df02e1987c6c1dd31f72cd50a7626113"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/process.log",
+      "target": "runs/plantgeom-regression/process.log",
+      "sha256": "3805cc734927305e6bff0cc29df08aba1be91180a12b8dc0dabe92e4e9c1e59d"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/source-after.json",
+      "target": "runs/plantgeom-regression/source-after.json",
+      "sha256": "951066ba91cdad1a2428ed96b569f5957709941977b6fc3059a42f768a5f2643"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/source-before.json",
+      "target": "runs/plantgeom-regression/source-before.json",
+      "sha256": "e2a72237e6a4361be343282aee93a99f16b42fccea0af313203277a30e688892"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/status-args.json",
+      "target": "runs/plantgeom-regression/status-args.json",
+      "sha256": "2ddfd5fd323ab7a2614cd23a639fc9845e93b0aebb291cc8f96c4982e5461bcf"
+    },
+    {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/plantgeom-regression/tests.toml",
+      "target": "runs/plantgeom-regression/tests.toml",
+      "sha256": "8b2bcea06d184bc7b6a8f5d383ea6b67b3845f9cc6bb99144e372d4736cd667f"
+    }
+  ],
+  "plantgeom_patch_sha256": "156bf7497cb4154d58f3e28338c9d1e7d4bcc07628002a7646bce615ec76101f"
+}

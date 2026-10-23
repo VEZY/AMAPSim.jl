@@ -1,0 +1,21 @@
+Test Summary:          | Pass  Total  Time
+test-extrusion-mesh.jl |   52     52  0.9s
+Test Summary:               | Pass  Total  Time
+test-procedural-geometry.jl |   72     72  2.6s
+Issue in function #219 for node #2.
+Issue in function #_ensure_source_ownership_before_relabel!##0 for node #2.
+Issue in function #219 for node #3.
+Issue in function #219 for node #3.
+Issue in function #_ensure_source_ownership_before_relabel!##0 for node #3.
+Issue in function #219 for node #3.
+Issue in function #219 for node #3.
+Issue in function #_ensure_source_ownership_before_relabel!##0 for node #3.
+Issue in function #219 for node #3.
+Issue in function #251 for node #2.
+Issue in function #251 for node #2.
+Issue in function #251 for node #2.
+Issue in function #219 for node #2.
+Test Summary:           | Pass  Total  Time
+test-scene-ownership.jl |  110    110  5.1s
+Test Summary:            | Pass  Total  Time
+Retained cache footprint |   10     10  6.3s

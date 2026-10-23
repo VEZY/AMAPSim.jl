@@ -899,9 +899,29 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Cette validation finale porte sur Rauh 2 → 2,25 et ne répète pas le protocole
   GL des 78 frames. Voir les
   [mesures ciblées et limites](dev/evidence/perf3-rauh-latency-2026-10-23/README.md).
-  **Suite :** choisir un prototype de reconstruction partielle à partir de ces
-  mesures ; stabilité mémoire prolongée, WGLMakie et validation visuelle
-  scientifique restent ouverts. **PERF-3 reste ouvert** pour ce périmètre.
+  **Prototype incrémental PlantGeom évalué (2026-10-23) :** un cache optionnel
+  réutilise les maillages d'organes strictement identiques ; la reconstruction
+  complète des repères, les hooks, les tirages et la fusion finale restent exécutés.
+  Les 78 paires O2 Rauh/Merisier concordent exactement, RNG complet inclus, avec
+  312 compteurs chauds de compilation/recompilation nuls et six cycles de collecte
+  des nœuds/caches. L'audit indépendant passe 9 364 contrôles, dont la comparaison
+  aux 26 états historiques acceptés ; 589 assertions ciblées passent via Kaimon.
+  **Résultat négatif sur le temps :** les clés et recherches coûtent plus que
+  ces petits tubes. La matérialisation ralentit dans les 24 paires chaudes de
+  chaque profil ; le temps géométrie + maillage augmente de **4,12 % / 4,97 %**
+  en médiane appariée. Les octets baissent de **0,43 % / 7,90 %** en médiane
+  appariée, avec des résultats mixtes Rauh (13/24 paires améliorées). Le cache
+  reste **expérimental et désactivé par défaut**. Au stade 2,25 Rauh, 618 organes
+  sur 628 sont invalidés. Empreinte retenue au stade 3 : 1,09 / 0,21 Mio ;
+  `empty!` libère les entrées mais conserve une capacité de dictionnaire bornée.
+  Neuf processus, essai de rapport TOML échoué et sonde compris, terminent en
+  **688,872 s / 900 s**. La dépendance publiée reste inchangée ; l'option utilise
+  une branche PlantGeom isolée. Voir les
+  [mesures, preuves et limites](dev/evidence/perf3-incremental-2026-10-23/README.md).
+  **Suite :** prototyper les dépendances/invalidation des repères et sous-arbres
+  pour éviter une partie de la reconstruction, en conservant un repli complet.
+  Stabilité mémoire prolongée, WGLMakie et validation visuelle scientifique
+  restent ouverts. **PERF-3 reste ouvert** pour ce périmètre.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
   (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
   des exports/lumière et des déformations physiques. Les dépendances inconnues,

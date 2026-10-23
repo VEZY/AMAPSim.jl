@@ -86,6 +86,41 @@ The subsequent [geometry optimization](../../dev/evidence/perf3-geometry-2026-10
 compares exact reconstruction before and after avoiding identity-rotation
 exceptions. Its geometry timings are separate from the earlier GL frame results.
 
+## Experimental organ mesh reuse
+
+The `codex/amapsim-incremental-geometry` PlantGeom branch provides an opt-in
+per-organ mesh cache. With that checkout loaded in your Kaimon environment,
+the headless controller can enable it explicitly:
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "engine.jl"))
+controller = AMAPSimInteractiveGrowth.GrowthSession(:rauh; reuse_meshes=true)
+frame = AMAPSimInteractiveGrowth.step!(controller)
+AMAPSimInteractiveGrowth.close!(controller)
+```
+
+The ordinary controller and viewer keep uncached materialization by default.
+Every capture still reconstructs the complete detached geometry with its usual
+random draws. Only meshes with exactly unchanged final tube inputs and affine
+transformations are reused; final merging and display-buffer copies still run.
+The controller clears its owned cache on reset, empty captures and close. An
+installed PlantGeom without this experimental API rejects the opt-in before
+initializing the simulation.
+
+Focused lifecycle and exact mesh checks can run independently of OpenGL:
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_mesh_reuse.jl"))
+AMAPSimInteractiveMeshReuseTests.run_tests()
+```
+
+See the [bounded comparison](../../dev/evidence/perf3-incremental-2026-10-23/README.md)
+for before/after measurements, complete geometry RNG checks and cache retention.
+The prototype passes exact checks but increases geometry-plus-mesh time on these
+small Rauh/Merisier tubes. It remains an experimental option; partial frame and
+subtree reconstruction is the next performance question.
+
 ## Experimental complete-pipeline validator
 
 `validate_pipeline.jl` prepares frozen-state/runtime/mesh/RNG checks, separated

@@ -1,0 +1,79 @@
+INCREMENTAL_PAIR profile=rauh cycle=0 horizon=0.0 pairs=1 cache=Dict{String, Any}("last" => Dict{String, Any}("fallbacks" => 0, "misses" => 0, "evictions" => 0, "hits" => 0), "total" => Dict{String, Any}("fallbacks" => 0, "misses" => 0, "evictions" => 0, "hits" => 0), "entries" => 0) elapsed_seconds=32.272666834
+ERROR: LoadError: type `Tuple{String, String}` is not a valid TOML type, pass a conversion function to `TOML.print`
+Stacktrace:
+   [1] error(s::String)
+     @ Base ./error.jl:44
+   [2] to_toml_value(f::Function, value::Tuple{String, String})
+     @ Base.TOML.Printer ./toml/printer.jl:63
+   [3] print_table(f::Function, io::IOStream, a::Dict{String, Any}, ks::Vector{String}; indent::Int64, first_block::Bool, sorted::Bool, inline_tables::IdSet{Dict{String}}, by::Function)
+     @ Base.TOML.Printer ./toml/printer.jl:205
+   [4] #invokelatest_gr#232
+     @ ./reflection.jl:1350 [inlined]
+   [5] invokelatest_gr
+     @ ./reflection.jl:1342 [inlined]
+   [6] print_table(f::Function, io::IOStream, a::Dict{String, Any}, ks::Vector{String}; indent::Int64, first_block::Bool, sorted::Bool, inline_tables::IdSet{Dict{String}}, by::Function)
+     @ Base.TOML.Printer ./toml/printer.jl:252
+ ┌ [7] print_table
+ │   @ ./toml/printer.jl:182 [inlined]
+ ╰──── repeated 2 times
+   [9] print
+     @ ./toml/printer.jl:268 [inlined]
+  [10] #checkpoint##0
+     @ ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:46 [inlined]
+  [11] #open#324
+     @ ./io.jl:429 [inlined]
+  [12] open
+     @ ./io.jl:426 [inlined]
+  [13] checkpoint(report::Dict{String, Any}, output::String)
+     @ Main.AMAPSimIncrementalGeometryComparison ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:45
+  [14] run_comparison(; output::String, prepared_inputs::String, expected_plantgeom_root::String, soft_seconds::Float64, hard_seconds::Float64)
+     @ Main.AMAPSimIncrementalGeometryComparison ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:285
+  [15] top-level scope
+     @ ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/benchmark-driver.jl:4
+  [16] include(mod::Module, _path::String)
+     @ Base ./Base.jl:309
+  [17] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:344
+  [18] _start()
+     @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/benchmark-driver.jl:4
+
+caused by: type `Tuple{String, String}` is not a valid TOML type, pass a conversion function to `TOML.print`
+Stacktrace:
+   [1] error(s::String)
+     @ Base ./error.jl:44
+   [2] to_toml_value(f::Function, value::Tuple{String, String})
+     @ Base.TOML.Printer ./toml/printer.jl:63
+   [3] print_table(f::Function, io::IOStream, a::Dict{String, Any}, ks::Vector{String}; indent::Int64, first_block::Bool, sorted::Bool, inline_tables::IdSet{Dict{String}}, by::Function)
+     @ Base.TOML.Printer ./toml/printer.jl:205
+   [4] #invokelatest_gr#232
+     @ ./reflection.jl:1350 [inlined]
+   [5] invokelatest_gr
+     @ ./reflection.jl:1342 [inlined]
+   [6] print_table(f::Function, io::IOStream, a::Dict{String, Any}, ks::Vector{String}; indent::Int64, first_block::Bool, sorted::Bool, inline_tables::IdSet{Dict{String}}, by::Function)
+     @ Base.TOML.Printer ./toml/printer.jl:252
+ ┌ [7] print_table
+ │   @ ./toml/printer.jl:182 [inlined]
+ ╰──── repeated 2 times
+   [9] print
+     @ ./toml/printer.jl:268 [inlined]
+  [10] #checkpoint##0
+     @ ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:46 [inlined]
+  [11] #open#324
+     @ ./io.jl:429 [inlined]
+  [12] open
+     @ ./io.jl:426 [inlined]
+  [13] checkpoint(report::Dict{String, Any}, output::String)
+     @ Main.AMAPSimIncrementalGeometryComparison ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:45
+  [14] run_cycle!(report::Dict{String, Any}, output::String, entries::Vector{NamedTuple}, profile::Symbol, cycle::Int64, started::UInt64, soft_seconds::Float64)
+     @ Main.AMAPSimIncrementalGeometryComparison ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:172
+  [15] run_comparison(; output::String, prepared_inputs::String, expected_plantgeom_root::String, soft_seconds::Float64, hard_seconds::Float64)
+     @ Main.AMAPSimIncrementalGeometryComparison ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/comparison.jl:264
+  [16] top-level scope
+     @ ~/Documents/dev/AMAPSim/archive/validation/perf3-incremental-2026-10-23/benchmark-driver.jl:4
+  [17] include(mod::Module, _path::String)
+     @ Base ./Base.jl:309
+  [18] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:344
+  [19] _start()
+     @ Base ./client.jl:577

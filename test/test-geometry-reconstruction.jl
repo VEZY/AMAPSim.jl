@@ -1896,6 +1896,10 @@ end
     plagiotropic_frame = frame(plagiotropic_internode)
     up = [0.0, 0.0, 1.0]
     expected_secondary = up - dot(up, plagiotropic_direction) * plagiotropic_direction
+    if sum(abs2, expected_secondary) < 1.0e-4
+        expected_secondary = [1.0, 0.0, 0.0]
+    end
+    expected_secondary -= dot(expected_secondary, plagiotropic_direction) .* plagiotropic_direction
     expected_secondary /= norm(expected_secondary)
 
     @test plagiotropic_axis[:GeometryRandomDraw] ≈ expected_draw
@@ -1905,22 +1909,28 @@ end
     @test plagiotropic_internode[:GeometryPlagiotropy] === true
     expected_plagiotropic_bearer =
         AMAPSim._condition_bearer_frame(frame(plagiotropic_bearer))
-    @test frame(plagiotropic_internode) ≈ secondary_up_insertion_frame(
+    @test frame(plagiotropic_internode) ≈ AMAPSim._legacy_relative_insertion_frame(
         expected_plagiotropic_bearer,
         expected.insertion_angle,
         expected.phyllotaxy,
+        6,
     ) atol=1.0e-12
-    # Source INSER6 applies the ordinary insertion rotations to its own
-    # bearer, then levels the secondary axis without changing the direction.
-    # Separate mode-1 and mode-6 trees need not share a primary-axis frame.
-    ci, si = cos(expected.insertion_angle), sin(expected.insertion_angle)
-    cp, sp = cos(expected.phyllotaxy), sin(expected.phyllotaxy)
-    expected_plagiotropic_direction =
-        ci * expected_plagiotropic_bearer[:, 1] -
-        si * cp * expected_plagiotropic_bearer[:, 2] -
-        si * sp * expected_plagiotropic_bearer[:, 3]
-    @test plagiotropic_direction ≈ expected_plagiotropic_direction atol=1.0e-12
-    @test plagiotropic_secondary ≈ expected_secondary atol=1.0e-12
+    # This fixture has no near-vertical guard. An independent closed-form
+    # direction evaluates its proper bearer basis and trigonometric inputs in
+    # Float32. The two source matrix rotations can round differently from this
+    # collapsed expression; four Float32 epsilons bound those operations here.
+    @test max(abs(expected_plagiotropic_bearer[1, 1]),
+        abs(expected_plagiotropic_bearer[2, 1])) >= 1.0e-4
+    source_angle = Float32(expected.insertion_angle)
+    source_phase = Float32(expected.phyllotaxy)
+    ci, si = Float32(cos(Float64(source_angle))), Float32(sin(Float64(source_angle)))
+    cp, sp = Float32(cos(Float64(source_phase))), Float32(sin(Float64(source_phase)))
+    bearer32 = Float32.(expected_plagiotropic_bearer)
+    expected_plagiotropic_direction = Float64.(
+        ci * bearer32[:, 1] - si * cp * bearer32[:, 2] - si * sp * bearer32[:, 3])
+    expected_plagiotropic_direction /= norm(expected_plagiotropic_direction)
+    @test norm(plagiotropic_direction - expected_plagiotropic_direction) <= 4eps(Float32)
+    @test dot(plagiotropic_secondary, expected_secondary) > 1 - 1.0e-10
 
     build_geometry!(plagiotropic_topology)
     @test frame(plagiotropic_internode) ≈ plagiotropic_frame atol=1.0e-12

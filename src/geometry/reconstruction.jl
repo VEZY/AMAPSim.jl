@@ -990,19 +990,19 @@ function _proper_legacy_geometry_frame(direction, transverse)
     return _geometry_frame3(hcat(main, secondary, normal), "legacy geometry frame")
 end
 
-function _legacy_primary_insertion_frame(frame, insertion::Real, phyllotaxy::Real,
+function _legacy_relative_insertion_frame(frame, insertion::Real, phyllotaxy::Real,
     mode::Integer)
-    mode in (1, 6) || throw(ArgumentError("primary insertion requires mode 1 or 6"))
+    mode in (1, 6) || throw(ArgumentError("legacy relative insertion requires mode 1 or 6"))
     all(isfinite, (insertion, phyllotaxy)) || throw(ArgumentError(
-        "primary insertion angles must be finite",
+        "legacy relative insertion angles must be finite",
     ))
-    current = Float32.(_geometry_frame3(frame, "primary reference frame"))
+    current = Float32.(_geometry_frame3(frame, "insertion reference frame"))
     reference_main = copy(current[:, 1])
     if abs(reference_main[1]) < 1.0e-4 && abs(reference_main[2]) < 1.0e-4
         reference_main[1] = Float32(1.0e-4)
     end
-    # initGeomtry uses separate current/reference matrices: the guard changes
-    # rotation axes, not the initial current main itself.
+    # Primary and lateral insertions use separate current/reference matrices:
+    # the guard changes rotation axes, not the initial current main itself.
     reference_normal = current[:, 3]
     inserted = hcat((_legacy_bending_rotate(
         _legacy_bending_rotate(current[:, column], reference_normal, -Float32(insertion)),
@@ -1329,10 +1329,11 @@ function _bearing_deviation_child_frame(
             realized.phyllotaxy,
         )
     elseif mode == 6
-        return secondary_up_insertion_frame(
+        return _legacy_relative_insertion_frame(
             bearer,
             realized.insertion_angle,
             realized.phyllotaxy,
+            6,
         )
     end
     light_direction === nothing && throw(ArgumentError(
@@ -1539,7 +1540,7 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
     end
     primary = get(attributes, :GeometryPrimaryInitialFrame, false) === true
     frame, realized_phyllotaxy = if primary && mode in (1, 6)
-        (_legacy_primary_insertion_frame(bearer_frame, insertion, phyllotaxy, mode), nothing)
+        (_legacy_relative_insertion_frame(bearer_frame, insertion, phyllotaxy, mode), nothing)
     elseif mode == 1
         (
             normal_axis_insertion_frame(
@@ -1574,10 +1575,11 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
         )
     elseif mode == 6
         (
-            secondary_up_insertion_frame(
+            _legacy_relative_insertion_frame(
                 bearer_frame,
                 insertion,
                 phyllotaxy,
+                6,
             ),
             nothing,
         )

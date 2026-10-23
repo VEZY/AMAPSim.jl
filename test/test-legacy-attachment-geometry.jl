@@ -216,7 +216,7 @@ end
         (6, [0.8997118472189298, 0.29242381450706945, 0.32404768890247654],
             [-0.3091027698590859, 0.951028641874387, 2.7403991020857883e-9]),
     )
-        actual = AMAPSim._legacy_primary_insertion_frame(initial, insertion, phyllotaxy, mode)
+        actual = AMAPSim._legacy_relative_insertion_frame(initial, insertion, phyllotaxy, mode)
         @test actual ≈ hcat(main, secondary, normal) atol=1.0e-7 rtol=0.0
         @test actual' * actual ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
         @test det(actual) ≈ 1.0 atol=1.0e-10

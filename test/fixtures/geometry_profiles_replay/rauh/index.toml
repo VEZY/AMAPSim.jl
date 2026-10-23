@@ -1,0 +1,54 @@
+"architecture_uniform_count" = 414
+"architecture_uniform_tape_path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/uniforms.txt"
+"architecture_uniform_tape_sha256" = "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+"expected_data_origin" = "native_cpp_geometry_profile_source"
+"geometry_organ_count" = 195
+"geometry_rng_contract" = "conditional comparison with native effective axis Alea inputs; no raw cross-language RNG identity"
+"geometry_uniform_count" = 289
+"input_path" = "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa"
+"input_sha256" = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+"kind" = "native_geometry_profiles_replay_reference"
+"profile" = "rauh"
+"repeated_capture_byteidentical" = true
+"repeated_capture_raw_sha256" = "5159a708b01e3551962eb16258fc4cd2598a0127654f6e7d3e7e8d6f701b0af2"
+"schema_version" = 1
+"source_architecture_prefix_byteidentical" = true
+"source_capture_raw_sha256" = "5159a708b01e3551962eb16258fc4cd2598a0127654f6e7d3e7e8d6f701b0af2"
+"stage" = 2
+"status" = "independent_cpp_capture_no_julia_acceptance_implied"
+
+[["artifacts"]]
+"path" = "reference.toml"
+"sha256" = "f399ba863ed9a389762f68ba864c09b4b78db40535364556b047f565eff5bdb9"
+
+[["artifacts"]]
+"path" = "geometry.jsonl"
+"sha256" = "03947efaaf1b127528fcd95d79558996b6becec87e407dd93b87a1382da550af"
+
+[["artifacts"]]
+"path" = "capture-manifest.json"
+"sha256" = "4a72de9e6bfcb4f2d2fb8a57208ea43896ea881eac99a42aeb8230308762df7b"
+
+[["artifacts"]]
+"path" = "process-status.json"
+"sha256" = "6206d377f46bb772dc9e224005bc55de2267e803abad80bdf5c4eaa778a32fb0"
+
+[["artifacts"]]
+"path" = "geometry-build-manifest.json"
+"sha256" = "e8bd80fcd5dc98a2d43077fb33e5457801043e78f635cf63f4c5cd6f2e962e76"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/capture_geometry_profiles.py"
+"sha256" = "21bb1d74aef1dfd917520a896323a983243e3a15e04c702ed35a697376fbddf9"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/publish_geometry_profiles.py"
+"sha256" = "98f016b86553f4351c4fb0b14a8ef19774441ea6c1db6bcb9046971f19d33c11"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/geometry_profiles_observer.hpp"
+"sha256" = "a3a5104f43251ec54e4232e4bceeb58475d002f97dac41a6ccc19e3ba90c2b04"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/geometry_profiles_observer.cpp"
+"sha256" = "db3f4fbc0d7d26284449049d65e4f429edadceafd3d72c5924e0a7e8d3c018e4"

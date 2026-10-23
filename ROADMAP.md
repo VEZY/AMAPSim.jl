@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour : **20 octobre 2026**. Ce document est l'unique feuille de route
+Mise à jour : **23 octobre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -550,20 +550,32 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   imposés établit une parité bornée des mécanismes, sans prétendre à lui seul
   démontrer l'équivalence globale des distributions de plantes.
 - [ ] **PAR-4 — terminer la comparaison géométrique globale (P0 ; peut avancer
-  avec PAR-2/PAR-3).** Expliquer les 627 positions Rauh sans géométrie Julia,
-  l'écart d'enveloppe atteignant 70,807 cm et les différences de maillage.
-  **Acceptation :** causes localisées ; correspondance des organes, coordonnées,
-  enveloppes et tessellation évaluées séparément selon des critères justifiés.
-  Une tolérance ne doit pas masquer une position ou un organe manquant.
-  Les petits cas PAR-2 ajoutent un résidu distinct : la perturbation historique
-  du repère presque vertical produit 32 chemins de coordonnées connus sur
-  10 cas, vues dupliquées incluses, en unités natives du modèle. Leur cause et
-  leurs bornes sont démontrées ; la reconstruction Julia conserve des repères
-  orthonormaux. Ce choix et son effet global restent à évaluer ici.
-  Le nouveau cas C++ d'insertion valide le mode ordinaire 1, angle primaire
-  inclus. Les autres modes primaires restent hors de ce contrat ; le mode 6
-  n'applique pas encore cet angle. Son test local vérifie la rotation sur son
-  propre porteur, sans établir sa parité C++ complète.
+  avec PAR-2/PAR-3).** Comparer séparément correspondance des organes,
+  coordonnées, repères, dimensions, enveloppes et tessellation ; une tolérance
+  ne doit pas masquer un organe ou une géométrie manquants. Les anciens écarts
+  agrégés (627 positions Rauh et 70,807 cm d'enveloppe) ne constituent pas une
+  comparaison à organes et état architectural alignés.
+  **Qualification bornée du 23 octobre :** références géométriques C++ natives
+  indépendantes, capturées deux fois à l'identique au stade 2. Les **195 cônes
+  Rauh et 105 cônes Merisier** correspondent tous aux entre-nœuds Julia, sans
+  organe supplémentaire ni géométrie absente dans ce périmètre. Longueurs et
+  diamètres passent les seuils déclarés ; les coordonnées et repères divergent
+  encore, avec un résidu maximal de **0,676 cm / 38,926 cm** sur les extrémités.
+  La perturbation C++ des directions presque verticales et sa réinitialisation
+  du repère après flexion sont localisées ; cette dernière explique les deux
+  grands écarts Merisier (axes 59/64). Aucune correction scientifique ni
+  normalisation des sorties n'est introduite dans ce lot.
+  Les préfixes architecturaux restent exactement les 414/229 tirages partagés.
+  La géométrie est conditionnée par les entrées aléatoires effectives observées
+  dans les sous-flux MT natifs ; aucune égalité globale des RNG géométriques
+  n'est revendiquée. **51 assertions** de comparateur/intégrité passent via
+  Kaimon. Les figures partagent caméra et limites ; elles montrent les lignes
+  centrales, sans simuler une tessellation C++ indisponible. Autres types
+  géométriques, feuilles et maillages natifs restent hors de cette validation.
+  Voir [comparaison, figures et limites](dev/parity/README.md) et
+  [causes des écarts](dev/parity/KNOWN_DIFFERENCES.md). PAR-4 reste ouvert :
+  fixer explicitement la compatibilité des repères presque verticaux, puis
+  reprendre ces cas avant d'élargir la validation visuelle.
 - [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
   un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
   utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.

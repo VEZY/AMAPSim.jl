@@ -1,0 +1,5228 @@
+"architecture_uniform_count" = 414
+"architecture_uniform_tape_sha256" = "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+"expected_data_origin" = "native_cpp_geometry_profile_source"
+"geometry_rng_status" = "native_full_draw_trace_and_effective_inputs"
+"geometry_uniform_count" = 289
+"input_sha256" = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+"profile" = "rauh"
+"schema_version" = 1
+"stage" = 2
+
+[["artifacts"]]
+"path" = "geometry.jsonl"
+"sha256" = "03947efaaf1b127528fcd95d79558996b6becec87e407dd93b87a1382da550af"
+
+[["artifacts"]]
+"path" = "capture-manifest.json"
+"sha256" = "4a72de9e6bfcb4f2d2fb8a57208ea43896ea881eac99a42aeb8230308762df7b"
+
+[["artifacts"]]
+"path" = "process-status.json"
+"sha256" = "6206d377f46bb772dc9e224005bc55de2267e803abad80bdf5c4eaa778a32fb0"
+
+[["artifacts"]]
+"path" = "geometry-build-manifest.json"
+"sha256" = "e8bd80fcd5dc98a2d43077fb33e5457801043e78f635cf63f4c5cd6f2e962e76"
+
+[["axes"]]
+"axis_id" = 1
+"bearer_test_index_zero_based" = 0
+"birth_time" = 0
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 2
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 0
+"physiological_age_initial" = 1
+"realized_count" = 34
+"test_count" = 34
+
+[["axes"]]
+"axis_id" = 162
+"bearer_test_index_zero_based" = 33
+"birth_time" = 1.6400000000000006
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 161
+"bearer_test_index_zero_based" = 22
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 160
+"bearer_test_index_zero_based" = 23
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 159
+"bearer_test_index_zero_based" = 24
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 158
+"bearer_test_index_zero_based" = 25
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 157
+"bearer_test_index_zero_based" = 26
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 156
+"bearer_test_index_zero_based" = 27
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 155
+"bearer_test_index_zero_based" = 28
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 154
+"bearer_test_index_zero_based" = 29
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 153
+"bearer_test_index_zero_based" = 30
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 152
+"bearer_test_index_zero_based" = 31
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 61
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 151
+"bearer_test_index_zero_based" = 32
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 61
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 150
+"bearer_test_index_zero_based" = 33
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 61
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 149
+"bearer_test_index_zero_based" = 32
+"birth_time" = 1.6000000000000005
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 148
+"bearer_test_index_zero_based" = 31
+"birth_time" = 1.5600000000000005
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 147
+"bearer_test_index_zero_based" = 30
+"birth_time" = 1.5200000000000005
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 146
+"bearer_test_index_zero_based" = 29
+"birth_time" = 1.4800000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 118
+"bearer_test_index_zero_based" = 28
+"birth_time" = 1.4400000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 114
+"bearer_test_index_zero_based" = 27
+"birth_time" = 1.4000000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 110
+"bearer_test_index_zero_based" = 26
+"birth_time" = 1.3600000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 106
+"bearer_test_index_zero_based" = 25
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 87
+"bearer_test_index_zero_based" = 24
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 80
+"bearer_test_index_zero_based" = 23
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 73
+"bearer_test_index_zero_based" = 22
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 1
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 29
+"bearer_test_index_zero_based" = 4
+"birth_time" = 1
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 78
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 28
+"bearer_test_index_zero_based" = 3
+"birth_time" = 1
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 78
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 27
+"bearer_test_index_zero_based" = 2
+"birth_time" = 1
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 78
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 26
+"bearer_test_index_zero_based" = 1
+"birth_time" = 1
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 78
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 25
+"bearer_test_index_zero_based" = 0
+"birth_time" = 1
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 78
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 24
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 6
+"test_count" = 6
+
+[["axes"]]
+"axis_id" = 23
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 6
+"test_count" = 6
+
+[["axes"]]
+"axis_id" = 22
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 6
+"test_count" = 6
+
+[["axes"]]
+"axis_id" = 21
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 6
+"test_count" = 6
+
+[["axes"]]
+"axis_id" = 20
+"bearer_test_index_zero_based" = 9
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 6
+"test_count" = 6
+
+[["axes"]]
+"axis_id" = 19
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 76
+"realized_count" = 6
+"test_count" = 6
+
+[["axes"]]
+"axis_id" = 18
+"bearer_test_index_zero_based" = 11
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 71
+"realized_count" = 9
+"test_count" = 9
+
+[["axes"]]
+"axis_id" = 17
+"bearer_test_index_zero_based" = 12
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 71
+"realized_count" = 9
+"test_count" = 9
+
+[["axes"]]
+"axis_id" = 16
+"bearer_test_index_zero_based" = 13
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 71
+"realized_count" = 9
+"test_count" = 9
+
+[["axes"]]
+"axis_id" = 15
+"bearer_test_index_zero_based" = 14
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 61
+"realized_count" = 13
+"test_count" = 13
+
+[["axes"]]
+"axis_id" = 14
+"bearer_test_index_zero_based" = 15
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 61
+"realized_count" = 13
+"test_count" = 13
+
+[["axes"]]
+"axis_id" = 13
+"bearer_test_index_zero_based" = 16
+"birth_time" = 1
+"death" = 0
+"end_unit" = 6
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 1
+"physiological_age_initial" = 61
+"realized_count" = 13
+"test_count" = 13
+
+[["axes"]]
+"axis_id" = 36
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 24
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 35
+"bearer_test_index_zero_based" = 4
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 24
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 34
+"bearer_test_index_zero_based" = 3
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 24
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 33
+"bearer_test_index_zero_based" = 2
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 24
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 32
+"bearer_test_index_zero_based" = 1
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 24
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 31
+"bearer_test_index_zero_based" = 0
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 24
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 42
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 23
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 41
+"bearer_test_index_zero_based" = 4
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 23
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 40
+"bearer_test_index_zero_based" = 3
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 23
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 39
+"bearer_test_index_zero_based" = 2
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 23
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 38
+"bearer_test_index_zero_based" = 1
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 23
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 37
+"bearer_test_index_zero_based" = 0
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 23
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 48
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 22
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 47
+"bearer_test_index_zero_based" = 4
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 22
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 46
+"bearer_test_index_zero_based" = 3
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 22
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 45
+"bearer_test_index_zero_based" = 2
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 22
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 44
+"bearer_test_index_zero_based" = 1
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 22
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 43
+"bearer_test_index_zero_based" = 0
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 22
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 54
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 21
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 53
+"bearer_test_index_zero_based" = 4
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 21
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 52
+"bearer_test_index_zero_based" = 3
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 21
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 51
+"bearer_test_index_zero_based" = 2
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 21
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 50
+"bearer_test_index_zero_based" = 1
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 21
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 49
+"bearer_test_index_zero_based" = 0
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 21
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 60
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 20
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 59
+"bearer_test_index_zero_based" = 4
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 20
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 58
+"bearer_test_index_zero_based" = 3
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 20
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 57
+"bearer_test_index_zero_based" = 2
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 20
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 56
+"bearer_test_index_zero_based" = 1
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 20
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 55
+"bearer_test_index_zero_based" = 0
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 20
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 66
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 19
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 65
+"bearer_test_index_zero_based" = 4
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 19
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 64
+"bearer_test_index_zero_based" = 3
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 19
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 63
+"bearer_test_index_zero_based" = 2
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 19
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 62
+"bearer_test_index_zero_based" = 1
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 19
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 61
+"bearer_test_index_zero_based" = 0
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 1
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 19
+"physiological_age_initial" = 78
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 92
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 18
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 91
+"bearer_test_index_zero_based" = 5
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 18
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 90
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 18
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 89
+"bearer_test_index_zero_based" = 7
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 18
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 88
+"bearer_test_index_zero_based" = 8
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 18
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 81
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 18
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 74
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 18
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 67
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 18
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 97
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 17
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 96
+"bearer_test_index_zero_based" = 5
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 17
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 95
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 17
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 94
+"bearer_test_index_zero_based" = 7
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 17
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 93
+"bearer_test_index_zero_based" = 8
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 17
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 82
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 17
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 75
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 17
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 68
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 17
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 102
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 16
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 101
+"bearer_test_index_zero_based" = 5
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 16
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 100
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 16
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 99
+"bearer_test_index_zero_based" = 7
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 16
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 98
+"bearer_test_index_zero_based" = 8
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 16
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 83
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 16
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 76
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 16
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 69
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 16
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 127
+"bearer_test_index_zero_based" = 12
+"birth_time" = 1.4800000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 126
+"bearer_test_index_zero_based" = 5
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 125
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 124
+"bearer_test_index_zero_based" = 7
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 123
+"bearer_test_index_zero_based" = 8
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 122
+"bearer_test_index_zero_based" = 9
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 121
+"bearer_test_index_zero_based" = 10
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 120
+"bearer_test_index_zero_based" = 11
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 119
+"bearer_test_index_zero_based" = 12
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 15
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 115
+"bearer_test_index_zero_based" = 11
+"birth_time" = 1.4400000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 111
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1.4000000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 107
+"bearer_test_index_zero_based" = 9
+"birth_time" = 1.3600000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 103
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 84
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 77
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 70
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 15
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 136
+"bearer_test_index_zero_based" = 12
+"birth_time" = 1.4800000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 135
+"bearer_test_index_zero_based" = 5
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 134
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 133
+"bearer_test_index_zero_based" = 7
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 132
+"bearer_test_index_zero_based" = 8
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 131
+"bearer_test_index_zero_based" = 9
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 130
+"bearer_test_index_zero_based" = 10
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 129
+"bearer_test_index_zero_based" = 11
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 128
+"bearer_test_index_zero_based" = 12
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 14
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 116
+"bearer_test_index_zero_based" = 11
+"birth_time" = 1.4400000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 112
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1.4000000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 108
+"bearer_test_index_zero_based" = 9
+"birth_time" = 1.3600000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 104
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 85
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 78
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 71
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 14
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 145
+"bearer_test_index_zero_based" = 12
+"birth_time" = 1.4800000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 144
+"bearer_test_index_zero_based" = 5
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 143
+"bearer_test_index_zero_based" = 6
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 142
+"bearer_test_index_zero_based" = 7
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 141
+"bearer_test_index_zero_based" = 8
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 140
+"bearer_test_index_zero_based" = 9
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 139
+"bearer_test_index_zero_based" = 10
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 76
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 138
+"bearer_test_index_zero_based" = 11
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 137
+"bearer_test_index_zero_based" = 12
+"birth_time" = 2
+"death" = 0
+"end_unit" = 2
+"growth_unit_count" = 0
+"lateral_production_index_zero_based" = 0
+"mechanism_source_code" = 2
+"nature" = 0
+"parent_axis_id" = 13
+"physiological_age_initial" = 71
+"realized_count" = 0
+"test_count" = 0
+
+[["axes"]]
+"axis_id" = 117
+"bearer_test_index_zero_based" = 11
+"birth_time" = 1.4400000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 113
+"bearer_test_index_zero_based" = 10
+"birth_time" = 1.4000000000000004
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 109
+"bearer_test_index_zero_based" = 9
+"birth_time" = 1.3600000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 105
+"bearer_test_index_zero_based" = 8
+"birth_time" = 1.3200000000000003
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 86
+"bearer_test_index_zero_based" = 7
+"birth_time" = 1.2800000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 79
+"bearer_test_index_zero_based" = 6
+"birth_time" = 1.2400000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axes"]]
+"axis_id" = 72
+"bearer_test_index_zero_based" = 5
+"birth_time" = 1.2000000000000002
+"death" = 1
+"end_unit" = 7
+"growth_unit_count" = 1
+"lateral_production_index_zero_based" = 2
+"mechanism_source_code" = 1
+"nature" = 2
+"parent_axis_id" = 13
+"physiological_age_initial" = 80
+"realized_count" = 1
+"test_count" = 1
+
+[["axis_random_draws"]]
+"alea_call_index" = 1
+"axis_id" = 1
+"draw_index" = 4
+"draw_ordinal" = 4
+"stream_index" = 4
+"value" = 0.7609995603561401
+
+[["axis_random_draws"]]
+"alea_call_index" = 2
+"axis_id" = 25
+"draw_index" = 8
+"draw_ordinal" = 4
+"stream_index" = 5
+"value" = 0.36286669969558716
+
+[["axis_random_draws"]]
+"alea_call_index" = 3
+"axis_id" = 26
+"draw_index" = 12
+"draw_ordinal" = 4
+"stream_index" = 6
+"value" = 0.45999792218208313
+
+[["axis_random_draws"]]
+"alea_call_index" = 4
+"axis_id" = 27
+"draw_index" = 16
+"draw_ordinal" = 4
+"stream_index" = 7
+"value" = 0.933619499206543
+
+[["axis_random_draws"]]
+"alea_call_index" = 5
+"axis_id" = 28
+"draw_index" = 20
+"draw_ordinal" = 4
+"stream_index" = 8
+"value" = 0.9522928595542908
+
+[["axis_random_draws"]]
+"alea_call_index" = 6
+"axis_id" = 29
+"draw_index" = 24
+"draw_ordinal" = 4
+"stream_index" = 9
+"value" = 0.9153243899345398
+
+[["axis_random_draws"]]
+"alea_call_index" = 7
+"axis_id" = 24
+"draw_index" = 28
+"draw_ordinal" = 4
+"stream_index" = 10
+"value" = 0.9345940351486206
+
+[["axis_random_draws"]]
+"alea_call_index" = 8
+"axis_id" = 36
+"draw_index" = 32
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 9
+"axis_id" = 23
+"draw_index" = 36
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 10
+"axis_id" = 42
+"draw_index" = 40
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 11
+"axis_id" = 22
+"draw_index" = 44
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 12
+"axis_id" = 48
+"draw_index" = 48
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 13
+"axis_id" = 21
+"draw_index" = 52
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 14
+"axis_id" = 54
+"draw_index" = 56
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 15
+"axis_id" = 20
+"draw_index" = 60
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 16
+"axis_id" = 60
+"draw_index" = 64
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 17
+"axis_id" = 19
+"draw_index" = 68
+"draw_ordinal" = 4
+"stream_index" = 15
+"value" = 0.47762852907180786
+
+[["axis_random_draws"]]
+"alea_call_index" = 18
+"axis_id" = 66
+"draw_index" = 72
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 19
+"axis_id" = 18
+"draw_index" = 76
+"draw_ordinal" = 4
+"stream_index" = 16
+"value" = 0.22313721477985382
+
+[["axis_random_draws"]]
+"alea_call_index" = 20
+"axis_id" = 67
+"draw_index" = 80
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 21
+"axis_id" = 74
+"draw_index" = 84
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 22
+"axis_id" = 81
+"draw_index" = 88
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 23
+"axis_id" = 92
+"draw_index" = 92
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 24
+"axis_id" = 17
+"draw_index" = 96
+"draw_ordinal" = 4
+"stream_index" = 17
+"value" = 0.3820038437843323
+
+[["axis_random_draws"]]
+"alea_call_index" = 25
+"axis_id" = 68
+"draw_index" = 100
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 26
+"axis_id" = 75
+"draw_index" = 104
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 27
+"axis_id" = 82
+"draw_index" = 108
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 28
+"axis_id" = 97
+"draw_index" = 112
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 29
+"axis_id" = 16
+"draw_index" = 116
+"draw_ordinal" = 4
+"stream_index" = 18
+"value" = 0.7367402911186218
+
+[["axis_random_draws"]]
+"alea_call_index" = 30
+"axis_id" = 69
+"draw_index" = 120
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 31
+"axis_id" = 76
+"draw_index" = 124
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 32
+"axis_id" = 83
+"draw_index" = 128
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 33
+"axis_id" = 102
+"draw_index" = 132
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 34
+"axis_id" = 15
+"draw_index" = 136
+"draw_ordinal" = 4
+"stream_index" = 19
+"value" = 0.6544792652130127
+
+[["axis_random_draws"]]
+"alea_call_index" = 35
+"axis_id" = 70
+"draw_index" = 140
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 36
+"axis_id" = 77
+"draw_index" = 144
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 37
+"axis_id" = 84
+"draw_index" = 148
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 38
+"axis_id" = 103
+"draw_index" = 152
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 39
+"axis_id" = 107
+"draw_index" = 156
+"draw_ordinal" = 4
+"stream_index" = 15
+"value" = 0.47762852907180786
+
+[["axis_random_draws"]]
+"alea_call_index" = 40
+"axis_id" = 111
+"draw_index" = 160
+"draw_ordinal" = 4
+"stream_index" = 16
+"value" = 0.22313721477985382
+
+[["axis_random_draws"]]
+"alea_call_index" = 41
+"axis_id" = 115
+"draw_index" = 164
+"draw_ordinal" = 4
+"stream_index" = 17
+"value" = 0.3820038437843323
+
+[["axis_random_draws"]]
+"alea_call_index" = 42
+"axis_id" = 127
+"draw_index" = 168
+"draw_ordinal" = 4
+"stream_index" = 18
+"value" = 0.7367402911186218
+
+[["axis_random_draws"]]
+"alea_call_index" = 43
+"axis_id" = 14
+"draw_index" = 172
+"draw_ordinal" = 4
+"stream_index" = 20
+"value" = 0.7405186295509338
+
+[["axis_random_draws"]]
+"alea_call_index" = 44
+"axis_id" = 71
+"draw_index" = 176
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 45
+"axis_id" = 78
+"draw_index" = 180
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 46
+"axis_id" = 85
+"draw_index" = 184
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 47
+"axis_id" = 104
+"draw_index" = 188
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 48
+"axis_id" = 108
+"draw_index" = 192
+"draw_ordinal" = 4
+"stream_index" = 15
+"value" = 0.47762852907180786
+
+[["axis_random_draws"]]
+"alea_call_index" = 49
+"axis_id" = 112
+"draw_index" = 196
+"draw_ordinal" = 4
+"stream_index" = 16
+"value" = 0.22313721477985382
+
+[["axis_random_draws"]]
+"alea_call_index" = 50
+"axis_id" = 116
+"draw_index" = 200
+"draw_ordinal" = 4
+"stream_index" = 17
+"value" = 0.3820038437843323
+
+[["axis_random_draws"]]
+"alea_call_index" = 51
+"axis_id" = 136
+"draw_index" = 204
+"draw_ordinal" = 4
+"stream_index" = 18
+"value" = 0.7367402911186218
+
+[["axis_random_draws"]]
+"alea_call_index" = 52
+"axis_id" = 13
+"draw_index" = 208
+"draw_ordinal" = 4
+"stream_index" = 21
+"value" = 0.5346007347106934
+
+[["axis_random_draws"]]
+"alea_call_index" = 53
+"axis_id" = 72
+"draw_index" = 212
+"draw_ordinal" = 4
+"stream_index" = 11
+"value" = 0.9568032026290894
+
+[["axis_random_draws"]]
+"alea_call_index" = 54
+"axis_id" = 79
+"draw_index" = 216
+"draw_ordinal" = 4
+"stream_index" = 12
+"value" = 0.7520252466201782
+
+[["axis_random_draws"]]
+"alea_call_index" = 55
+"axis_id" = 86
+"draw_index" = 220
+"draw_ordinal" = 4
+"stream_index" = 13
+"value" = 0.3465593159198761
+
+[["axis_random_draws"]]
+"alea_call_index" = 56
+"axis_id" = 105
+"draw_index" = 224
+"draw_ordinal" = 4
+"stream_index" = 14
+"value" = 0.9494792222976685
+
+[["axis_random_draws"]]
+"alea_call_index" = 57
+"axis_id" = 109
+"draw_index" = 228
+"draw_ordinal" = 4
+"stream_index" = 15
+"value" = 0.47762852907180786
+
+[["axis_random_draws"]]
+"alea_call_index" = 58
+"axis_id" = 113
+"draw_index" = 232
+"draw_ordinal" = 4
+"stream_index" = 16
+"value" = 0.22313721477985382
+
+[["axis_random_draws"]]
+"alea_call_index" = 59
+"axis_id" = 117
+"draw_index" = 236
+"draw_ordinal" = 4
+"stream_index" = 17
+"value" = 0.3820038437843323
+
+[["axis_random_draws"]]
+"alea_call_index" = 60
+"axis_id" = 145
+"draw_index" = 240
+"draw_ordinal" = 4
+"stream_index" = 18
+"value" = 0.7367402911186218
+
+[["axis_random_draws"]]
+"alea_call_index" = 61
+"axis_id" = 73
+"draw_index" = 244
+"draw_ordinal" = 4
+"stream_index" = 27
+"value" = 0.3693050146102905
+
+[["axis_random_draws"]]
+"alea_call_index" = 62
+"axis_id" = 80
+"draw_index" = 248
+"draw_ordinal" = 4
+"stream_index" = 28
+"value" = 0.8133420348167419
+
+[["axis_random_draws"]]
+"alea_call_index" = 63
+"axis_id" = 87
+"draw_index" = 252
+"draw_ordinal" = 4
+"stream_index" = 29
+"value" = 0.31668782234191895
+
+[["axis_random_draws"]]
+"alea_call_index" = 64
+"axis_id" = 106
+"draw_index" = 256
+"draw_ordinal" = 4
+"stream_index" = 30
+"value" = 0.07945756614208221
+
+[["axis_random_draws"]]
+"alea_call_index" = 65
+"axis_id" = 110
+"draw_index" = 260
+"draw_ordinal" = 4
+"stream_index" = 31
+"value" = 0.2784554064273834
+
+[["axis_random_draws"]]
+"alea_call_index" = 66
+"axis_id" = 114
+"draw_index" = 264
+"draw_ordinal" = 4
+"stream_index" = 32
+"value" = 0.8426581621170044
+
+[["axis_random_draws"]]
+"alea_call_index" = 67
+"axis_id" = 118
+"draw_index" = 268
+"draw_ordinal" = 4
+"stream_index" = 33
+"value" = 0.14313113689422607
+
+[["axis_random_draws"]]
+"alea_call_index" = 68
+"axis_id" = 146
+"draw_index" = 272
+"draw_ordinal" = 4
+"stream_index" = 34
+"value" = 0.32620325684547424
+
+[["axis_random_draws"]]
+"alea_call_index" = 69
+"axis_id" = 147
+"draw_index" = 276
+"draw_ordinal" = 4
+"stream_index" = 35
+"value" = 0.0209945198148489
+
+[["axis_random_draws"]]
+"alea_call_index" = 70
+"axis_id" = 148
+"draw_index" = 280
+"draw_ordinal" = 4
+"stream_index" = 36
+"value" = 0.46542203426361084
+
+[["axis_random_draws"]]
+"alea_call_index" = 71
+"axis_id" = 149
+"draw_index" = 284
+"draw_ordinal" = 4
+"stream_index" = 37
+"value" = 0.7651175260543823
+
+[["axis_random_draws"]]
+"alea_call_index" = 72
+"axis_id" = 162
+"draw_index" = 288
+"draw_ordinal" = 4
+"stream_index" = 38
+"value" = 0.563365638256073
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 0
+"base" = [0, 0, 0]
+"diameter_bottom" = 4.460000038146973
+"diameter_top" = 4.460000038146973
+"frame_main" = [0, 0, 1]
+"frame_normal" = [0, 1, 0]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0, 0, 5]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 1
+"base" = [0, 0, 5]
+"diameter_bottom" = 4.460000038146973
+"diameter_top" = 4.340000152587891
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.0004999999655410647, 0, 10]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 2
+"base" = [0.0004999999655410647, 0, 10]
+"diameter_bottom" = 4.340000152587891
+"diameter_top" = 4.220000267028809
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.0009999999310821295, 0, 15]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 3
+"base" = [0.0009999999310821295, 0, 15]
+"diameter_bottom" = 4.220000267028809
+"diameter_top" = 4.100000381469727
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.0014999998966231942, 0, 20]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 4
+"base" = [0.0014999998966231942, 0, 20]
+"diameter_bottom" = 4.100000381469727
+"diameter_top" = 3.9800000190734863
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.001999999862164259, 0, 25]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 5
+"base" = [0.001999999862164259, 0, 25]
+"diameter_bottom" = 3.9800000190734863
+"diameter_top" = 3.8600001335144043
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.0024999999441206455, 0, 30]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 6
+"base" = [0.0024999999441206455, 0, 30]
+"diameter_bottom" = 3.8600001335144043
+"diameter_top" = 3.7400002479553223
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.003000000026077032, 0, 35]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 7
+"base" = [0.003000000026077032, 0, 35]
+"diameter_bottom" = 3.7400002479553223
+"diameter_top" = 3.619999885559082
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.0035000001080334187, 0, 40]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 8
+"base" = [0.0035000001080334187, 0, 40]
+"diameter_bottom" = 3.619999885559082
+"diameter_top" = 3.5
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.004000000189989805, 0, 45]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 9
+"base" = [0.004000000189989805, 0, 45]
+"diameter_bottom" = 3.5
+"diameter_top" = 3.379999876022339
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.004500000271946192, 0, 50]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 10
+"base" = [0.004500000271946192, 0, 50]
+"diameter_bottom" = 3.379999876022339
+"diameter_top" = 3.259999990463257
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.005000000353902578, 0, 55]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 11
+"base" = [0.005000000353902578, 0, 55]
+"diameter_bottom" = 3.259999990463257
+"diameter_top" = 3.1399998664855957
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.005500000435858965, 0, 60]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 12
+"base" = [0.005500000435858965, 0, 60]
+"diameter_bottom" = 3.1399998664855957
+"diameter_top" = 3.0199999809265137
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.0060000005178153515, 0, 65]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 13
+"base" = [0.0060000005178153515, 0, 65]
+"diameter_bottom" = 3.0199999809265137
+"diameter_top" = 2.9000000953674316
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.006500000599771738, 0, 70]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 14
+"base" = [0.006500000599771738, 0, 70]
+"diameter_bottom" = 2.9000000953674316
+"diameter_top" = 2.7799999713897705
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.007000000681728125, 0, 75]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 15
+"base" = [0.007000000681728125, 0, 75]
+"diameter_bottom" = 2.7799999713897705
+"diameter_top" = 2.6600000858306885
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.007500000763684511, 0, 80]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 16
+"base" = [0.007500000763684511, 0, 80]
+"diameter_bottom" = 2.6600000858306885
+"diameter_top" = 2.5399999618530273
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.00800000037997961, 0, 85]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 17
+"base" = [0.00800000037997961, 0, 85]
+"diameter_bottom" = 2.5399999618530273
+"diameter_top" = 2.4200000762939453
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.008500000461935997, 0, 90]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 18
+"base" = [0.008500000461935997, 0, 90]
+"diameter_bottom" = 2.4200000762939453
+"diameter_top" = 2.3000001907348633
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.009000000543892384, 0, 95]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 19
+"base" = [0.009000000543892384, 0, 95]
+"diameter_bottom" = 2.3000001907348633
+"diameter_top" = 2.180000066757202
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.00950000062584877, 0, 100]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 20
+"base" = [0.00950000062584877, 0, 100]
+"diameter_bottom" = 2.180000066757202
+"diameter_top" = 2.059999942779541
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.010000000707805157, 0, 105]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 21
+"base" = [0.010000000707805157, 0, 105]
+"diameter_bottom" = 2.059999942779541
+"diameter_top" = 1.9399999380111694
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.010500000789761543, 0, 110]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 22
+"base" = [0.010500000789761543, 0, 110]
+"diameter_bottom" = 1.9399999380111694
+"diameter_top" = 1.8199999332427979
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.01100000087171793, 0, 115]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 23
+"base" = [0.01100000087171793, 0, 115]
+"diameter_bottom" = 1.8199999332427979
+"diameter_top" = 1.7000000476837158
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.011500000953674316, 0, 120]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 24
+"base" = [0.011500000953674316, 0, 120]
+"diameter_bottom" = 1.7000000476837158
+"diameter_top" = 1.5800000429153442
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.012000001035630703, 0, 125]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 25
+"base" = [0.012000001035630703, 0, 125]
+"diameter_bottom" = 1.5800000429153442
+"diameter_top" = 1.4600000381469727
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.01250000111758709, 0, 130]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 26
+"base" = [0.01250000111758709, 0, 130]
+"diameter_bottom" = 1.4600000381469727
+"diameter_top" = 1.340000033378601
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.013000001199543476, 0, 135]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 27
+"base" = [0.013000001199543476, 0, 135]
+"diameter_bottom" = 1.340000033378601
+"diameter_top" = 1.2200000286102295
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.013500001281499863, 0, 140]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 28
+"base" = [0.013500001281499863, 0, 140]
+"diameter_bottom" = 1.2200000286102295
+"diameter_top" = 1.100000023841858
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.01400000136345625, 0, 145]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 29
+"base" = [0.01400000136345625, 0, 145]
+"diameter_bottom" = 1.100000023841858
+"diameter_top" = 0.9800000190734863
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.014500001445412636, 0, 150]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 30
+"base" = [0.014500001445412636, 0, 150]
+"diameter_bottom" = 0.9800000190734863
+"diameter_top" = 0.8600000143051147
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.015000001527369022, 0, 155]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 31
+"base" = [0.015000001527369022, 0, 155]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.7400000095367432
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.015500001609325409, 0, 160]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 32
+"base" = [0.015500001609325409, 0, 160]
+"diameter_bottom" = 0.7400000095367432
+"diameter_top" = 0.6200000047683716
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.01600000075995922, 0, 165]
+
+[["organs"]]
+"axis_id" = 1
+"axis_internode_index_zero_based" = 33
+"base" = [0.01600000075995922, 0, 165]
+"diameter_bottom" = 0.6200000047683716
+"diameter_top" = 0.5
+"frame_main" = [9.999999747378752e-05, 0, 1]
+"frame_normal" = [-3.371138745933422e-08, 1, 9.999999747378752e-05]
+"frame_secondary" = [1, 0, 0]
+"length" = 5
+"tip" = [0.016499999910593033, 0, 170]
+
+[["organs"]]
+"axis_id" = 25
+"axis_internode_index_zero_based" = 0
+"base" = [0.0004999999655410647, 0, 5]
+"diameter_bottom" = 8
+"diameter_top" = 8
+"frame_main" = [-0.8660256266593933, 0, 0.49999967217445374]
+"frame_normal" = [0, 1, 0]
+"frame_secondary" = [0.49999967217445374, 0, 0.8660256266593933]
+"length" = 12
+"tip" = [-10.391807556152344, 0, 10.999996185302734]
+
+[["organs"]]
+"axis_id" = 26
+"axis_internode_index_zero_based" = 0
+"base" = [0.0004999999655410647, 0, 10]
+"diameter_bottom" = 8
+"diameter_top" = 8
+"frame_main" = [0.7050663232803345, -0.5029436945915222, 0.49992913007736206]
+"frame_normal" = [-0.5807021856307983, -0.8141160607337952, 0.00015807020827196538]
+"frame_secondary" = [-0.40685033798217773, 0.2903711497783661, 0.8661162853240967]
+"length" = 12
+"tip" = [8.461296081542969, -6.0353240966796875, 15.999149322509766]
+
+[["organs"]]
+"axis_id" = 27
+"axis_internode_index_zero_based" = 0
+"base" = [0.0009999999310821295, 0, 15]
+"diameter_bottom" = 8
+"diameter_top" = 8
+"frame_main" = [-0.2818547189235687, 0.8188590407371521, 0.5000278949737549]
+"frame_normal" = [0.9455179572105408, 0.3255700469017029, 5.4482043196912855e-06]
+"frame_secondary" = [0.1627614051103592, -0.4727049767971039, 0.8660593628883362]
+"length" = 12
+"tip" = [-3.381256580352783, 9.826308250427246, 21.000335693359375]
+
+[["organs"]]
+"axis_id" = 28
+"axis_internode_index_zero_based" = 0
+"base" = [0.0014999998966231942, 0, 20]
+"diameter_bottom" = 8
+"diameter_top" = 8
+"frame_main" = [-0.24596017599105835, -0.8303489685058594, 0.5000243186950684]
+"frame_normal" = [-0.9588205218315125, 0.28401267528533936, 0.0001958820503205061]
+"frame_secondary" = [0.14215132594108582, 0.479302316904068, 0.8660613894462585]
+"length" = 12
+"tip" = [-2.9500222206115723, -9.964187622070312, 26.00029182434082]
+
+[["organs"]]
+"axis_id" = 29
+"axis_internode_index_zero_based" = 0
+"base" = [0.001999999862164259, 0, 25]
+"diameter_bottom" = 8
+"diameter_top" = 8
+"frame_main" = [0.6825162768363953, 0.5331417918205261, 0.4999314248561859]
+"frame_normal" = [0.6156644821166992, -0.788008451461792, 3.843355807475746e-05]
+"frame_secondary" = [-0.39390242099761963, -0.3077104389667511, 0.8661150336265564]
+"length" = 12
+"tip" = [8.192194938659668, 6.397701263427734, 30.999176025390625]
+
+[["organs"]]
+"axis_id" = 24
+"axis_internode_index_zero_based" = 0
+"base" = [0.0024999999441206455, 0, 30]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.4500000476837158
+"frame_main" = [-0.9990524053573608, -0.04352356866002083, 9.927547944243997e-05]
+"frame_normal" = [-0.043623462319374084, 0.9990480542182922, 0.00010436234151711687]
+"frame_secondary" = [3.819859102804912e-06, -0.00010432873386889696, 1]
+"length" = 3
+"tip" = [-2.994657039642334, -0.13057070970535278, 30.00029754638672]
+
+[["organs"]]
+"axis_id" = 24
+"axis_internode_index_zero_based" = 1
+"base" = [-2.994657039642334, -0.13057070970535278, 30.00029754638672]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.3600000143051147
+"frame_main" = [-0.964989960193634, -0.04203963279724121, 0.2588959038257599]
+"frame_normal" = [-0.04352356493473053, 0.9990524053573608, -4.470348358154297e-08]
+"frame_secondary" = [0.2586505711078644, 0.0112680708989501, 0.9659051895141602]
+"length" = 3
+"tip" = [-5.889626979827881, -0.2566896080970764, 30.77698516845703]
+
+[["organs"]]
+"axis_id" = 24
+"axis_internode_index_zero_based" = 2
+"base" = [-5.889626979827881, -0.2566896080970764, 30.77698516845703]
+"diameter_bottom" = 1.3600000143051147
+"diameter_top" = 1.2699999809265137
+"frame_main" = [-0.8651748895645142, -0.03769119456410408, 0.5000517964363098]
+"frame_normal" = [-0.04352360963821411, 0.9990523457527161, -4.470348358154297e-08]
+"frame_secondary" = [0.49957793951034546, 0.021764026954770088, 0.865995466709137]
+"length" = 3
+"tip" = [-8.485151290893555, -0.36976319551467896, 32.27714157104492]
+
+[["organs"]]
+"axis_id" = 24
+"axis_internode_index_zero_based" = 3
+"base" = [-8.485151290893555, -0.36976319551467896, 32.27714157104492]
+"diameter_bottom" = 1.2699999809265137
+"diameter_top" = 1.1799999475479126
+"frame_main" = [-0.7064084410667419, -0.030774544924497604, 0.7071350812911987]
+"frame_normal" = [-0.043523550033569336, 0.9990523457527161, -5.960464477539063e-08]
+"frame_secondary" = [0.706464946269989, 0.030777007341384888, 0.7070784568786621]
+"length" = 3
+"tip" = [-10.604376792907715, -0.46208682656288147, 34.3985481262207]
+
+[["organs"]]
+"axis_id" = 24
+"axis_internode_index_zero_based" = 4
+"base" = [-10.604376792907715, -0.46208682656288147, 34.3985481262207]
+"diameter_bottom" = 1.1799999475479126
+"diameter_top" = 1.090000033378601
+"frame_main" = [-0.49950867891311646, -0.021760990843176842, 0.8660356402397156]
+"frame_normal" = [-0.04352341592311859, 0.9990525245666504, -2.980232238769531e-07]
+"frame_secondary" = [0.8652150630950928, 0.03769290819764137, 0.49998214840888977]
+"length" = 3
+"tip" = [-12.102903366088867, -0.5273697972297668, 36.99665451049805]
+
+[["organs"]]
+"axis_id" = 24
+"axis_internode_index_zero_based" = 5
+"base" = [-12.102903366088867, -0.5273697972297668, 36.99665451049805]
+"diameter_bottom" = 1.090000033378601
+"diameter_top" = 1
+"frame_main" = [-0.2585732638835907, -0.01126467902213335, 0.9659260511398315]
+"frame_normal" = [-0.04352334514260292, 0.9990524649620056, -6.258487701416016e-07]
+"frame_secondary" = [0.9650108218193054, 0.042040448635816574, 0.2588178813457489]
+"length" = 3
+"tip" = [-12.878623008728027, -0.5611638426780701, 39.894432067871094]
+
+[["organs"]]
+"axis_id" = 36
+"axis_internode_index_zero_based" = 0
+"base" = [-13.263799667358398, -0.5917209982872009, 39.79096603393555]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.962928831577301, -0.07639241218566895, -0.25871312618255615]
+"frame_normal" = [-0.07908494770526886, 0.9968679547309875, -4.470348358154297e-08]
+"frame_secondary" = [-0.2579028308391571, -0.020460307598114014, 0.9659541845321655]
+"length" = 30
+"tip" = [-42.15166473388672, -2.883493423461914, 32.029571533203125]
+
+[["organs"]]
+"axis_id" = 23
+"axis_internode_index_zero_based" = 0
+"base" = [0.003000000026077032, 0, 35]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.4500000476837158
+"frame_main" = [0.8386186361312866, -0.5447190999984741, -8.44916285132058e-05]
+"frame_normal" = [-0.5446352362632751, -0.8386731147766113, 0.00015446351608261466]
+"frame_secondary" = [0.00023888573923613876, 2.908362148446031e-05, 1]
+"length" = 3
+"tip" = [2.5188558101654053, -1.6341572999954224, 34.99974822998047]
+
+[["organs"]]
+"axis_id" = 23
+"axis_internode_index_zero_based" = 1
+"base" = [2.5188558101654053, -1.6341572999954224, 34.99974822998047]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.3600000143051147
+"frame_main" = [0.810058057308197, -0.5261677503585815, 0.2587539255619049]
+"frame_normal" = [-0.5447190999984741, -0.8386186957359314, -5.960464477539063e-08]
+"frame_secondary" = [-0.21699588000774384, 0.14094820618629456, 0.9659432768821716]
+"length" = 3
+"tip" = [4.949029922485352, -3.212660551071167, 35.77600860595703]
+
+[["organs"]]
+"axis_id" = 23
+"axis_internode_index_zero_based" = 2
+"base" = [4.949029922485352, -3.212660551071167, 35.77600860595703]
+"diameter_bottom" = 1.3600000143051147
+"diameter_top" = 1.2699999809265137
+"frame_main" = [0.7262861728668213, -0.4717543125152588, 0.4999563992023468]
+"frame_normal" = [-0.5447191596031189, -0.8386186361312866, -5.960464477539063e-08]
+"frame_secondary" = [-0.4192727506160736, 0.27233579754829407, 0.8660506010055542]
+"length" = 3
+"tip" = [7.1278886795043945, -4.627923488616943, 37.27587890625]
+
+[["organs"]]
+"axis_id" = 23
+"axis_internode_index_zero_based" = 3
+"base" = [7.1278886795043945, -4.627923488616943, 37.27587890625]
+"diameter_bottom" = 1.2699999809265137
+"diameter_top" = 1.1799999475479126
+"frame_main" = [0.5930126905441284, -0.38518741726875305, 0.7070832252502441]
+"frame_normal" = [-0.5447191596031189, -0.8386185765266418, -2.9802322387695312e-08]
+"frame_secondary" = [-0.5929731130599976, 0.38516172766685486, 0.7071303129196167]
+"length" = 3
+"tip" = [8.906927108764648, -5.7834858894348145, 39.39712905883789]
+
+[["organs"]]
+"axis_id" = 23
+"axis_internode_index_zero_based" = 4
+"base" = [8.906927108764648, -5.7834858894348145, 39.39712905883789]
+"diameter_bottom" = 1.1799999475479126
+"diameter_top" = 1.090000033378601
+"frame_main" = [0.41932111978530884, -0.2723672389984131, 0.8660172820091248]
+"frame_normal" = [-0.5447190999984741, -0.8386185169219971, -1.1920928955078125e-07]
+"frame_secondary" = [-0.7262581586837769, 0.4717361629009247, 0.5000140070915222]
+"length" = 3
+"tip" = [10.16489028930664, -6.600587844848633, 41.995182037353516]
+
+[["organs"]]
+"axis_id" = 23
+"axis_internode_index_zero_based" = 5
+"base" = [10.16489028930664, -6.600587844848633, 41.995182037353516]
+"diameter_bottom" = 1.090000033378601
+"diameter_top" = 1
+"frame_main" = [0.21704982221126556, -0.14098325371742249, 0.9659260511398315]
+"frame_normal" = [-0.5447190999984741, -0.8386186361312866, -1.6391277313232422e-07]
+"frame_secondary" = [-0.8100435733795166, 0.5261583924293518, 0.258818119764328]
+"length" = 3
+"tip" = [10.8160400390625, -7.023537635803223, 44.89295959472656]
+
+[["organs"]]
+"axis_id" = 42
+"axis_internode_index_zero_based" = 0
+"base" = [11.14736270904541, -7.2223334312438965, 44.789493560791016]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.8282967209815979, -0.4969830811023712, -0.25871291756629944]
+"frame_normal" = [-0.5144996643066406, -0.857490599155426, -2.2351747119842003e-08]
+"frame_secondary" = [0.22184382379055023, -0.13310764729976654, 0.9659543037414551]
+"length" = 30
+"tip" = [35.99626541137695, -22.131826400756836, 37.028106689453125]
+
+[["organs"]]
+"axis_id" = 22
+"axis_internode_index_zero_based" = 0
+"base" = [0.0035000001080334187, 0, 40]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.4500000476837158
+"frame_main" = [-0.3664129078388214, 0.9304524064064026, 3.601153730414808e-05]
+"frame_normal" = [0.9304157495498657, 0.3665059506893158, 6.958423000469338e-06]
+"frame_secondary" = [-2.9958006052765995e-05, 5.69738658668939e-05, 1]
+"length" = 3
+"tip" = [-1.0957387685775757, 2.7913572788238525, 40.00010681152344]
+
+[["organs"]]
+"axis_id" = 22
+"axis_internode_index_zero_based" = 1
+"base" = [-1.0957387685775757, 2.7913572788238525, 40.00010681152344]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.3600000143051147
+"frame_main" = [-0.3539249300956726, 0.8987410664558411, 0.2588469982147217]
+"frame_normal" = [0.9304524064064026, 0.366412878036499, -5.960464477539063e-08]
+"frame_secondary" = [0.09484487771987915, -0.24084480106830597, 0.9659183025360107]
+"length" = 3
+"tip" = [-2.1575136184692383, 5.487580299377441, 40.776649475097656]
+
+[["organs"]]
+"axis_id" = 22
+"axis_internode_index_zero_based" = 2
+"base" = [-2.1575136184692383, 5.487580299377441, 40.776649475097656]
+"diameter_bottom" = 1.3600000143051147
+"diameter_top" = 1.2699999809265137
+"frame_main" = [-0.3173188865184784, 0.8057852387428284, 0.5000189542770386]
+"frame_normal" = [0.9304523468017578, 0.3664129078388214, -5.960464477539063e-08]
+"frame_secondary" = [0.18321341276168823, -0.4652438163757324, 0.8660144209861755]
+"length" = 3
+"tip" = [-3.1094703674316406, 7.904935836791992, 42.27670669555664]
+
+[["organs"]]
+"axis_id" = 22
+"axis_internode_index_zero_based" = 3
+"base" = [-3.1094703674316406, 7.904935836791992, 42.27670669555664]
+"diameter_bottom" = 1.2699999809265137
+"diameter_top" = 1.1799999475479126
+"frame_main" = [-0.2590892016887665, 0.6579194068908691, 0.7071172595024109]
+"frame_normal" = [0.9304523468017578, 0.3664129078388214, -2.9802322387695312e-08]
+"frame_secondary" = [0.2590968906879425, -0.6579389572143555, 0.70709627866745]
+"length" = 3
+"tip" = [-3.886737823486328, 9.878694534301758, 44.3980598449707]
+
+[["organs"]]
+"axis_id" = 22
+"axis_internode_index_zero_based" = 4
+"base" = [-3.886737823486328, 9.878694534301758, 44.3980598449707]
+"diameter_bottom" = 1.1799999475479126
+"diameter_top" = 1.090000033378601
+"frame_main" = [-0.18320398032665253, 0.4652199149131775, 0.8660292625427246]
+"frame_normal" = [0.930452287197113, 0.3664129674434662, 5.960464477539063e-08]
+"frame_secondary" = [0.31732428073883057, -0.8057989478111267, 0.49999338388442993]
+"length" = 3
+"tip" = [-4.436349868774414, 11.274353981018066, 46.99614715576172]
+
+[["organs"]]
+"axis_id" = 22
+"axis_internode_index_zero_based" = 5
+"base" = [-4.436349868774414, 11.274353981018066, 46.99614715576172]
+"diameter_bottom" = 1.090000033378601
+"diameter_top" = 1
+"frame_main" = [-0.09483440220355988, 0.24081817269325256, 0.9659260511398315]
+"frame_normal" = [0.9304525256156921, 0.366412878036499, -3.725290298461914e-07]
+"frame_secondary" = [0.3539278209209442, -0.8987482786178589, 0.25881803035736084]
+"length" = 3
+"tip" = [-4.720852851867676, 11.996809005737305, 49.893924713134766]
+
+[["organs"]]
+"axis_id" = 48
+"axis_internode_index_zero_based" = 0
+"base" = [-4.875146865844727, 12.351051330566406, 49.79045867919922]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.38573023676872253, 0.8855956792831421, -0.2587130069732666]
+"frame_normal" = [0.9168092012405396, 0.3993256688117981, -5.21540641784668e-08]
+"frame_secondary" = [-0.10331075638532639, 0.23719051480293274, 0.9659542441368103]
+"length" = 30
+"tip" = [-16.447053909301758, 38.918922424316406, 42.02906799316406]
+
+[["organs"]]
+"axis_id" = 21
+"axis_internode_index_zero_based" = 0
+"base" = [0.004000000189989805, 0, 45]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.4500000476837158
+"frame_main" = [-0.24201321601867676, -0.970272958278656, 2.357156336074695e-05]
+"frame_normal" = [-0.9702971577644348, 0.24191617965698242, 0.0001970297162188217]
+"frame_secondary" = [0.00017271604156121612, -0.00012185024388600141, 1]
+"length" = 3
+"tip" = [-0.7220396399497986, -2.9108188152313232, 45.00007247924805]
+
+[["organs"]]
+"axis_id" = 21
+"axis_internode_index_zero_based" = 1
+"base" = [-0.7220396399497986, -2.9108188152313232, 45.00007247924805]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.3600000143051147
+"frame_main" = [-0.2337656319141388, -0.9372069239616394, 0.25883737206459045]
+"frame_normal" = [-0.9702728986740112, 0.24201317131519318, -5.21540641784668e-08]
+"frame_secondary" = [0.06264206767082214, 0.2511428892612457, 0.9659208655357361]
+"length" = 3
+"tip" = [-1.4233365058898926, -5.722439765930176, 45.77658462524414]
+
+[["organs"]]
+"axis_id" = 21
+"axis_internode_index_zero_based" = 2
+"base" = [-1.4233365058898926, -5.722439765930176, 45.77658462524414]
+"diameter_bottom" = 1.3600000143051147
+"diameter_top" = 1.2699999809265137
+"frame_main" = [-0.20958785712718964, -0.8402740359306335, 0.5000123977661133]
+"frame_normal" = [-0.970272958278656, 0.2420131415128708, 0]
+"frame_secondary" = [0.12100961059331894, 0.48514848947525024, 0.8660182356834412]
+"length" = 3
+"tip" = [-2.05210018157959, -8.243261337280273, 47.2766227722168]
+
+[["organs"]]
+"axis_id" = 21
+"axis_internode_index_zero_based" = 3
+"base" = [-2.05210018157959, -8.243261337280273, 47.2766227722168]
+"diameter_bottom" = 1.2699999809265137
+"diameter_top" = 1.1799999475479126
+"frame_main" = [-0.1711275279521942, -0.6860798597335815, 0.7071137428283691]
+"frame_normal" = [-0.970272958278656, 0.24201323091983795, -8.940696716308594e-08]
+"frame_secondary" = [0.17113089561462402, 0.6860933303833008, 0.7070997953414917]
+"length" = 3
+"tip" = [-2.5654826164245605, -10.30150032043457, 49.39796447753906]
+
+[["organs"]]
+"axis_id" = 21
+"axis_internode_index_zero_based" = 4
+"base" = [-2.5654826164245605, -10.30150032043457, 49.39796447753906]
+"diameter_bottom" = 1.1799999475479126
+"diameter_top" = 1.090000033378601
+"frame_main" = [-0.12100553512573242, -0.4851321280002594, 0.8660280108451843]
+"frame_normal" = [-0.9702730178833008, 0.24201327562332153, -8.940696716308594e-08]
+"frame_secondary" = [0.20959025621414185, 0.8402835726737976, 0.4999954402446747]
+"length" = 3
+"tip" = [-2.928499221801758, -11.75689697265625, 51.99604797363281]
+
+[["organs"]]
+"axis_id" = 21
+"axis_internode_index_zero_based" = 5
+"base" = [-2.928499221801758, -11.75689697265625, 51.99604797363281]
+"diameter_bottom" = 1.090000033378601
+"diameter_top" = 1
+"frame_main" = [-0.06263749301433563, -0.2511245906352997, 0.9659259915351868]
+"frame_normal" = [-0.9702730178833008, 0.24201321601867676, -1.1920928955078125e-07]
+"frame_secondary" = [0.2337668538093567, 0.9372119307518005, 0.2588183879852295]
+"length" = 3
+"tip" = [-3.1164116859436035, -12.510271072387695, 54.89382553100586]
+
+[["organs"]]
+"axis_id" = 54
+"axis_internode_index_zero_based" = 0
+"base" = [-3.1965084075927734, -12.888264656066895, 54.79035949707031]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.200238436460495, -0.9449720978736877, -0.25871291756629944]
+"frame_normal" = [-0.9782782793045044, 0.20729604363441467, -2.2351745343485163e-08]
+"frame_secondary" = [-0.05363013222813606, -0.2530931532382965, 0.9659543037414551]
+"length" = 30
+"tip" = [-9.20366096496582, -41.2374267578125, 47.02897262573242]
+
+[["organs"]]
+"axis_id" = 20
+"axis_internode_index_zero_based" = 0
+"base" = [0.004500000271946192, 0, 50]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.4500000476837158
+"frame_main" = [0.7604667544364929, 0.6493768692016602, -7.667643512832001e-05]
+"frame_normal" = [0.6494529247283936, -0.7604018449783325, 3.5054712498094887e-05]
+"frame_secondary" = [0.00011155947140650824, 0.00014142660074867308, 1]
+"length" = 3
+"tip" = [2.285900115966797, 1.9481306076049805, 49.99977111816406]
+
+[["organs"]]
+"axis_id" = 20
+"axis_internode_index_zero_based" = 1
+"base" = [2.285900115966797, 1.9481306076049805, 49.99977111816406]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.3600000143051147
+"frame_main" = [0.7345665693283081, 0.627260148525238, 0.25875991582870483]
+"frame_normal" = [0.6493768692016602, -0.7604668140411377, -3.725290298461914e-08]
+"frame_secondary" = [-0.1967783272266388, -0.1680326908826828, 0.9659416675567627]
+"length" = 3
+"tip" = [4.489599704742432, 3.82991099357605, 50.77605056762695]
+
+[["organs"]]
+"axis_id" = 20
+"axis_internode_index_zero_based" = 2
+"base" = [4.489599704742432, 3.82991099357605, 50.77605056762695]
+"diameter_bottom" = 1.3600000143051147
+"diameter_top" = 1.2699999809265137
+"frame_main" = [0.658600926399231, 0.5623916983604431, 0.49996039271354675]
+"frame_normal" = [0.6493768095970154, -0.7604666948318481, -7.450580596923828e-08]
+"frame_secondary" = [-0.3802032768726349, -0.3246627151966095, 0.8660482168197632]
+"length" = 3
+"tip" = [6.465402603149414, 5.517086029052734, 52.27593231201172]
+
+[["organs"]]
+"axis_id" = 20
+"axis_internode_index_zero_based" = 3
+"base" = [6.465402603149414, 5.517086029052734, 52.27593231201172]
+"diameter_bottom" = 1.2699999809265137
+"diameter_top" = 1.1799999475479126
+"frame_main" = [0.5377475023269653, 0.45919269323349, 0.707085371017456]
+"frame_normal" = [0.6493769288063049, -0.7604667544364929, -2.9802322387695312e-08]
+"frame_secondary" = [-0.537714958190918, -0.45916488766670227, 0.7071282267570496]
+"length" = 3
+"tip" = [8.078644752502441, 6.8946638107299805, 54.39719009399414]
+
+[["organs"]]
+"axis_id" = 20
+"axis_internode_index_zero_based" = 4
+"base" = [8.078644752502441, 6.8946638107299805, 54.39719009399414]
+"diameter_bottom" = 1.1799999475479126
+"diameter_top" = 1.090000033378601
+"frame_main" = [0.380243182182312, 0.32469677925109863, 0.8660179972648621]
+"frame_normal" = [0.6493768095970154, -0.7604668140411377, -1.4901161193847656e-07]
+"frame_secondary" = [-0.6585779190063477, -0.5623720288276672, 0.5000127553939819]
+"length" = 3
+"tip" = [9.219374656677246, 7.8687543869018555, 56.995243072509766]
+
+[["organs"]]
+"axis_id" = 20
+"axis_internode_index_zero_based" = 5
+"base" = [9.219374656677246, 7.8687543869018555, 56.995243072509766]
+"diameter_bottom" = 1.090000033378601
+"diameter_top" = 1
+"frame_main" = [0.19682282209396362, 0.1680707037448883, 0.9659259915351868]
+"frame_normal" = [0.6493768692016602, -0.7604667544364929, -4.470348358154297e-08]
+"frame_secondary" = [-0.734554648399353, -0.6272499561309814, 0.2588184177875519]
+"length" = 3
+"tip" = [9.809843063354492, 8.372966766357422, 59.89302062988281]
+
+[["organs"]]
+"axis_id" = 60
+"axis_internode_index_zero_based" = 0
+"base" = [10.094552993774414, 8.634184837341309, 59.789554595947266]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.7117650508880615, 0.6530376672744751, -0.2587130069732666]
+"frame_normal" = [0.6760544180870056, -0.7368517518043518, -7.450582373280668e-09]
+"frame_secondary" = [0.19063304364681244, 0.1749040186405182, 0.9659542441368103]
+"length" = 30
+"tip" = [31.4475040435791, 28.22531509399414, 52.02816390991211]
+
+[["organs"]]
+"axis_id" = 19
+"axis_internode_index_zero_based" = 0
+"base" = [0.005000000353902578, 0, 55]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.4500000476837158
+"frame_main" = [-0.9962028861045837, -0.08706232160329819, 9.899053111439571e-05]
+"frame_normal" = [-0.08716193586587906, 0.9961941838264465, 0.00010871618724195287]
+"frame_secondary" = [8.462386176688597e-06, -0.00010842495248652995, 1]
+"length" = 3
+"tip" = [-2.9836084842681885, -0.26118695735931396, 55.00029754638672]
+
+[["organs"]]
+"axis_id" = 19
+"axis_internode_index_zero_based" = 1
+"base" = [-2.9836084842681885, -0.26118695735931396, 55.00029754638672]
+"diameter_bottom" = 1.4500000476837158
+"diameter_top" = 1.3600000143051147
+"frame_main" = [-0.9622377157211304, -0.08409395813941956, 0.2588956654071808]
+"frame_normal" = [-0.0870622843503952, 0.9962029457092285, -5.960464477539063e-08]
+"frame_secondary" = [0.25791263580322266, 0.022540057078003883, 0.9659052491188049]
+"length" = 3
+"tip" = [-5.870321273803711, -0.513468861579895, 55.77698516845703]
+
+[["organs"]]
+"axis_id" = 19
+"axis_internode_index_zero_based" = 2
+"base" = [-5.870321273803711, -0.513468861579895, 55.77698516845703]
+"diameter_bottom" = 1.3600000143051147
+"diameter_top" = 1.2699999809265137
+"frame_main" = [-0.8627074360847473, -0.07539558410644531, 0.500051736831665]
+"frame_normal" = [-0.08706218004226685, 0.9962030649185181, -1.341104507446289e-07]
+"frame_secondary" = [0.49815306067466736, 0.043535664677619934, 0.865995466709137]
+"length" = 3
+"tip" = [-8.458443641662598, -0.739655613899231, 57.27714157104492]
+
+[["organs"]]
+"axis_id" = 19
+"axis_internode_index_zero_based" = 3
+"base" = [-8.458443641662598, -0.739655613899231, 57.27714157104492]
+"diameter_bottom" = 1.2699999809265137
+"diameter_top" = 1.1799999475479126
+"frame_main" = [-0.7043936252593994, -0.06155988574028015, 0.7071351408958435]
+"frame_normal" = [-0.0870622992515564, 0.996202826499939, -8.940696716308594e-08]
+"frame_secondary" = [0.7044500708580017, 0.061564818024635315, 0.7070783972740173]
+"length" = 3
+"tip" = [-10.571624755859375, -0.924335241317749, 59.3985481262207]
+
+[["organs"]]
+"axis_id" = 19
+"axis_internode_index_zero_based" = 4
+"base" = [-10.571624755859375, -0.924335241317749, 59.3985481262207]
+"diameter_bottom" = 1.1799999475479126
+"diameter_top" = 1.090000033378601
+"frame_main" = [-0.4980838894844055, -0.043529607355594635, 0.8660356998443604]
+"frame_normal" = [-0.08706213533878326, 0.9962030053138733, -3.5762786865234375e-07]
+"frame_secondary" = [0.8627473711967468, 0.07539905607700348, 0.4999820291996002]
+"length" = 3
+"tip" = [-12.065876007080078, -1.0549240112304688, 61.99665451049805]
+
+[["organs"]]
+"axis_id" = 19
+"axis_internode_index_zero_based" = 5
+"base" = [-12.065876007080078, -1.0549240112304688, 61.99665451049805]
+"diameter_bottom" = 1.090000033378601
+"diameter_top" = 1
+"frame_main" = [-0.25783559679985046, -0.022533297538757324, 0.9659260511398315]
+"frame_normal" = [-0.08706216514110565, 0.9962028861045837, -3.427267074584961e-07]
+"frame_secondary" = [0.9622583389282227, 0.08409564942121506, 0.25881803035736084]
+"length" = 3
+"tip" = [-12.839383125305176, -1.1225239038467407, 64.8944320678711]
+
+[["organs"]]
+"axis_id" = 66
+"axis_internode_index_zero_based" = 0
+"base" = [-13.222860336303711, -1.169853925704956, 64.79096984863281]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9586797952651978, -0.11832399666309357, -0.2587130665779114]
+"frame_normal" = [-0.12249444425106049, 0.9924691915512085, -5.215405707303944e-08]
+"frame_secondary" = [-0.25676479935646057, -0.03169091418385506, 0.9659541845321655]
+"length" = 30
+"tip" = [-41.983253479003906, -4.719573974609375, 57.029579162597656]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 0
+"base" = [0.005500000435858965, 0, 60]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8600000143051147
+"frame_main" = [0.7462205290794373, -0.4395792782306671, 0.49992504715919495]
+"frame_normal" = [-0.5075325965881348, -0.8616325855255127, 0.00015075324336066842]
+"frame_secondary" = [-0.4306108057498932, 0.25379678606987, 0.8661187291145325]
+"length" = 3
+"tip" = [2.244161605834961, -1.3187378644943237, 61.49977493286133]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 1
+"base" = [2.244161605834961, -1.3187378644943237, 61.49977493286133]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8149999976158142
+"frame_main" = [0.7004014849662781, -0.4125884473323822, 0.5824161767959595]
+"frame_normal" = [-0.5075570940971375, -0.8616182208061218, -5.960464477539063e-08]
+"frame_secondary" = [-0.5018203854560852, 0.2956094443798065, 0.8128907680511475]
+"length" = 3
+"tip" = [4.34536600112915, -2.5565032958984375, 63.24702453613281]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 2
+"base" = [4.34536600112915, -2.5565032958984375, 63.24702453613281]
+"diameter_bottom" = 0.8149999976158142
+"diameter_top" = 0.7699999809265137
+"frame_main" = [0.6478356719017029, -0.3816232979297638, 0.6592971086502075]
+"frame_normal" = [-0.5075570940971375, -0.861618161201477, -1.1920928955078125e-07]
+"frame_secondary" = [-0.568062424659729, 0.33463090658187866, 0.7518824934959412]
+"length" = 3
+"tip" = [6.288872718811035, -3.7013731002807617, 65.22491455078125]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 3
+"base" = [6.288872718811035, -3.7013731002807617, 65.22491455078125]
+"diameter_bottom" = 0.7699999809265137
+"diameter_top" = 0.7250000238418579
+"frame_main" = [0.5890294909477234, -0.34698206186294556, 0.7298271656036377]
+"frame_normal" = [-0.5075570344924927, -0.8616182208061218, -5.960464477539063e-08]
+"frame_secondary" = [-0.6288323402404785, 0.3704289197921753, 0.6836317181587219]
+"length" = 3
+"tip" = [8.055961608886719, -4.742319107055664, 67.41439819335938]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 4
+"base" = [8.055961608886719, -4.742319107055664, 67.41439819335938]
+"diameter_bottom" = 0.7250000238418579
+"diameter_top" = 0.6800000071525574
+"frame_main" = [0.5245493054389954, -0.3089984655380249, 0.7933270931243896]
+"frame_normal" = [-0.5075569152832031, -0.861618161201477, 2.9802322387695312e-08]
+"frame_secondary" = [-0.6835449934005737, 0.40265873074531555, 0.6087956428527832]
+"length" = 3
+"tip" = [9.629610061645508, -5.669314384460449, 69.79438018798828]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 5
+"base" = [9.629610061645508, -5.669314384460449, 69.79438018798828]
+"diameter_bottom" = 0.6800000071525574
+"diameter_top" = 0.6349999904632568
+"frame_main" = [0.45501643419265747, -0.26803839206695557, 0.8491852283477783]
+"frame_normal" = [-0.5075569748878479, -0.861618161201477, -1.4901161193847656e-07]
+"frame_secondary" = [-0.7316734790802002, 0.43100985884666443, 0.5280950665473938]
+"length" = 3
+"tip" = [10.994659423828125, -6.4734296798706055, 72.34193420410156]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 6
+"base" = [10.994659423828125, -6.4734296798706055, 72.34193420410156]
+"diameter_bottom" = 0.6349999904632568
+"diameter_top" = 0.5899999737739563
+"frame_main" = [0.38110047578811646, -0.22449639439582825, 0.8968634009361267]
+"frame_normal" = [-0.5075570940971375, -0.8616182208061218, -2.980232238769531e-07]
+"frame_secondary" = [-0.772753894329071, 0.45520928502082825, 0.4423074722290039]
+"length" = 3
+"tip" = [12.137960433959961, -7.146918773651123, 75.03252410888672]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 7
+"base" = [12.137960433959961, -7.146918773651123, 75.03252410888672]
+"diameter_bottom" = 0.5899999737739563
+"diameter_top" = 0.5450000166893005
+"frame_main" = [0.30351340770721436, -0.17879189550876617, 0.9359022378921509]
+"frame_normal" = [-0.5075569152832031, -0.8616182208061218, 1.1920928955078125e-07]
+"frame_secondary" = [-0.8063903450965881, 0.47502371668815613, 0.35225987434387207]
+"length" = 3
+"tip" = [13.048501014709473, -7.683294296264648, 77.8402328491211]
+
+[["organs"]]
+"axis_id" = 18
+"axis_internode_index_zero_based" = 8
+"base" = [13.048501014709473, -7.683294296264648, 77.8402328491211]
+"diameter_bottom" = 0.5450000166893005
+"diameter_top" = 0.5
+"frame_main" = [0.22300280630588531, -0.13136518001556396, 0.965925931930542]
+"frame_normal" = [-0.5075569152832031, -0.8616182804107666, 7.450580596923828e-08]
+"frame_secondary" = [-0.8322593569755554, 0.4902624487876892, 0.25881871581077576]
+"length" = 3
+"tip" = [13.717509269714355, -8.07738971710205, 80.7380142211914]
+
+[["organs"]]
+"axis_id" = 67
+"axis_internode_index_zero_based" = 0
+"base" = [11.184203147888184, -6.576444625854492, 72.20785522460938]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.803412914276123, -0.4396006464958191, -0.4015955328941345]
+"frame_normal" = [-0.4800092279911041, -0.8772634863853455, -4.470348713425665e-08]
+"frame_secondary" = [0.3523050844669342, -0.19276954233646393, 0.915817141532898]
+"length" = 30
+"tip" = [35.286590576171875, -19.76446533203125, 60.15998840332031]
+
+[["organs"]]
+"axis_id" = 74
+"axis_internode_index_zero_based" = 0
+"base" = [12.1515531539917, -6.9170660972595215, 75.08428192138672]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.014967495575547218, 0.9928428530693054, 0.11848677694797516]
+"frame_normal" = [0.9998863935470581, -0.01507377065718174, -5.308536898951388e-08]
+"frame_secondary" = [-0.0017860331572592258, -0.11847340315580368, 0.9929556250572205]
+"length" = 30
+"tip" = [12.600578308105469, 22.86821937561035, 78.63888549804688]
+
+[["organs"]]
+"axis_id" = 81
+"axis_internode_index_zero_based" = 0
+"base" = [13.071348190307617, -7.894757270812988, 77.79242706298828]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.10666878521442413, -0.9710920453071594, -0.21354645490646362]
+"frame_normal" = [-0.9940211772918701, -0.10918735712766647, -2.980232594040899e-08]
+"frame_secondary" = [0.023316580802202225, -0.2122696489095688, 0.976932942867279]
+"length" = 30
+"tip" = [16.271411895751953, -37.02751922607422, 71.38603210449219]
+
+[["organs"]]
+"axis_id" = 92
+"axis_internode_index_zero_based" = 0
+"base" = [13.885817527770996, -7.9721760749816895, 80.71346282958984]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.831097424030304, 0.5312613844871521, -0.1644338220357895]
+"frame_normal" = [0.5385925769805908, -0.8425663709640503, -4.4703490686970326e-08]
+"frame_secondary" = [0.1385463923215866, 0.08856283128261566, 0.9863881468772888]
+"length" = 30
+"tip" = [38.81874084472656, 7.965665340423584, 75.78044891357422]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 0
+"base" = [0.0060000005178153515, 0, 65]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8600000143051147
+"frame_main" = [-0.352154403924942, 0.7911715507507324, 0.5000348687171936]
+"frame_normal" = [0.9135425090789795, 0.40674325823783875, 8.645754860481247e-06]
+"frame_secondary" = [0.2033437192440033, -0.4567270576953888, 0.8660553097724915]
+"length" = 3
+"tip" = [-1.0504631996154785, 2.3735146522521973, 66.50010681152344]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 1
+"base" = [-1.0504631996154785, 2.3735146522521973, 66.50010681152344]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8149999976158142
+"frame_main" = [-0.33052951097488403, 0.7425877451896667, 0.5825064182281494]
+"frame_normal" = [0.9135874509811401, 0.406642347574234, -5.960464477539063e-08]
+"frame_secondary" = [0.23687177896499634, -0.5321705341339111, 0.8128260970115662]
+"length" = 3
+"tip" = [-2.0420517921447754, 4.601277828216553, 68.24762725830078]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 2
+"base" = [-2.0420517921447754, 4.601277828216553, 68.24762725830078]
+"diameter_bottom" = 0.8149999976158142
+"diameter_top" = 0.7699999809265137
+"frame_main" = [-0.3057217299938202, 0.6868531107902527, 0.659368634223938]
+"frame_normal" = [0.9135873913764954, 0.4066423177719116, 0]
+"frame_secondary" = [0.2681271731853485, -0.6023908853530884, 0.7518197894096375]
+"length" = 3
+"tip" = [-2.959217071533203, 6.661837100982666, 70.2257308959961]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 3
+"base" = [-2.959217071533203, 6.661837100982666, 70.2257308959961]
+"diameter_bottom" = 0.7699999809265137
+"diameter_top" = 0.7250000238418579
+"frame_main" = [-0.27797001600265503, 0.6245043277740479, 0.7298814058303833]
+"frame_normal" = [0.9135873317718506, 0.40664243698120117, 8.940696716308594e-08]
+"frame_secondary" = [0.2968006730079651, -0.6668104529380798, 0.683573842048645]
+"length" = 3
+"tip" = [-3.7931270599365234, 8.53534984588623, 72.41537475585938]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 4
+"base" = [-3.7931270599365234, 8.53534984588623, 72.41537475585938]
+"diameter_bottom" = 0.7250000238418579
+"diameter_top" = 0.6800000071525574
+"frame_main" = [-0.24754156172275543, 0.5561419725418091, 0.7933658361434937]
+"frame_normal" = [0.9135874509811401, 0.40664225816726685, -8.940696716308594e-08]
+"frame_secondary" = [0.3226161003112793, -0.7248090505599976, 0.6087450981140137]
+"length" = 3
+"tip" = [-4.535751819610596, 10.203775405883789, 74.79547119140625]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 5
+"base" = [-4.535751819610596, 10.203775405883789, 74.79547119140625]
+"diameter_bottom" = 0.6800000071525574
+"diameter_top" = 0.6349999904632568
+"frame_main" = [-0.21472936868667603, 0.4824241101741791, 0.8492103815078735]
+"frame_normal" = [0.9135874509811401, 0.4066423773765564, -2.9802322387695312e-08]
+"frame_secondary" = [0.34532487392425537, -0.775827944278717, 0.5280546545982361]
+"length" = 3
+"tip" = [-5.1799397468566895, 11.651047706604004, 77.34310150146484]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 6
+"base" = [-5.1799397468566895, 11.651047706604004, 77.34310150146484]
+"diameter_bottom" = 0.6349999904632568
+"diameter_top" = 0.5899999737739563
+"frame_main" = [-0.17984941601753235, 0.4040607213973999, 0.8968774080276489]
+"frame_normal" = [0.9135873317718506, 0.4066423177719116, 8.940696716308594e-08]
+"frame_secondary" = [0.3647082448005676, -0.8193758726119995, 0.44227927923202515]
+"length" = 3
+"tip" = [-5.719488143920898, 12.863229751586914, 80.03373718261719]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 7
+"base" = [-5.719488143920898, 12.863229751586914, 80.03373718261719]
+"diameter_bottom" = 0.5899999737739563
+"diameter_top" = 0.5450000166893005
+"frame_main" = [-0.1432376354932785, 0.3218064308166504, 0.9359079599380493]
+"frame_normal" = [0.9135875701904297, 0.4066423177719116, -2.086162567138672e-07]
+"frame_secondary" = [0.38057979941368103, -0.8550338745117188, 0.3522445857524872]
+"length" = 3
+"tip" = [-6.149200916290283, 13.828649520874023, 82.84146118164062]
+
+[["organs"]]
+"axis_id" = 17
+"axis_internode_index_zero_based" = 8
+"base" = [-6.149200916290283, 13.828649520874023, 82.84146118164062]
+"diameter_bottom" = 0.5450000166893005
+"diameter_top" = 0.5
+"frame_main" = [-0.10524651408195496, 0.23645323514938354, 0.9659259915351868]
+"frame_normal" = [0.9135873913764954, 0.4066423773765564, 7.450580596923828e-08]
+"frame_secondary" = [0.3927863836288452, -0.8824578523635864, 0.25881847739219666]
+"length" = 3
+"tip" = [-6.464940547943115, 14.538009643554688, 85.73924255371094]
+
+[["organs"]]
+"axis_id" = 68
+"axis_internode_index_zero_based" = 0
+"base" = [-5.274415969848633, 11.844996452331543, 77.20903778076172]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.39873039722442627, 0.8244708776473999, -0.40157419443130493]
+"frame_normal" = [0.9002478718757629, 0.4353777766227722, -1.1920927533992653e-07]
+"frame_secondary" = [-0.17483650147914886, 0.36151647567749023, 0.9158264398574829]
+"length" = 30
+"tip" = [-17.236328125, 36.579124450683594, 65.16181182861328]
+
+[["organs"]]
+"axis_id" = 75
+"axis_internode_index_zero_based" = 0
+"base" = [-5.864034652709961, 12.684000968933105, 80.08549499511719]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.5887540578842163, -0.7995826005935669, 0.11847507208585739]
+"frame_normal" = [-0.8052539825439453, 0.592930018901825, -3.632158751543102e-08]
+"frame_secondary" = [0.07024740427732468, 0.09540249407291412, 0.9929570555686951]
+"length" = 30
+"tip" = [-23.526657104492188, -11.30347728729248, 83.6397476196289]
+
+[["organs"]]
+"axis_id" = 82
+"axis_internode_index_zero_based" = 0
+"base" = [-6.04498815536499, 14.014062881469727, 82.79365539550781]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.47715282440185547, 0.8524819016456604, -0.21354122459888458]
+"frame_normal" = [0.872609555721283, -0.4884185194969177, -8.568164844291459e-08]
+"frame_secondary" = [0.10429759323596954, 0.18633821606636047, 0.976934015750885]
+"length" = 30
+"tip" = [8.269596099853516, 39.58852005004883, 76.38742065429688]
+
+[["organs"]]
+"axis_id" = 97
+"axis_internode_index_zero_based" = 0
+"base" = [-6.663059234619141, 14.550106048583984, 85.71469116210938]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9851102828979492, 0.05019292235374451, -0.16443364322185516]
+"frame_normal" = [0.05088559538125992, 0.9987044930458069, -3.3527616238870905e-08]
+"frame_secondary" = [-0.16422058641910553, 0.008367297239601612, 0.9863881468772888]
+"length" = 30
+"tip" = [-36.21636962890625, 16.055892944335938, 80.78168487548828]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 0
+"base" = [0.006500000599771738, 0, 70]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8600000143051147
+"frame_main" = [-0.1726507544517517, -0.8486311435699463, 0.500016987323761]
+"frame_normal" = [-0.9799261093139648, 0.19936102628707886, 0.00019799261644948274]
+"frame_secondary" = [0.09983468055725098, 0.4898605942726135, 0.8660656213760376]
+"length" = 3
+"tip" = [-0.5114522576332092, -2.545893430709839, 71.50005340576172]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 1
+"base" = [-0.5114522576332092, -2.545893430709839, 71.50005340576172]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8149999976158142
+"frame_main" = [-0.16204887628555298, -0.7965196967124939, 0.5824916958808899]
+"frame_normal" = [-0.9799259305000305, 0.19936217367649078, 0]
+"frame_secondary" = [0.11612681299448013, 0.5707986950874329, 0.8128366470336914]
+"length" = 3
+"tip" = [-0.9975988864898682, -4.935452461242676, 73.24752807617188]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 2
+"base" = [-0.9975988864898682, -4.935452461242676, 73.24752807617188]
+"diameter_bottom" = 0.8149999976158142
+"diameter_top" = 0.7699999809265137
+"frame_main" = [-0.14988645911216736, -0.7367377281188965, 0.6593570113182068]
+"frame_normal" = [-0.9799258708953857, 0.19936218857765198, -5.960464477539063e-08]
+"frame_secondary" = [0.1314508318901062, 0.6461210250854492, 0.751829981803894]
+"length" = 3
+"tip" = [-1.4472582340240479, -7.145665645599365, 75.22560119628906]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 3
+"base" = [-1.4472582340240479, -7.145665645599365, 75.22560119628906]
+"diameter_bottom" = 0.7699999809265137
+"diameter_top" = 0.7250000238418579
+"frame_main" = [-0.1362806260585785, -0.6698609590530396, 0.7298725843429565]
+"frame_normal" = [-0.9799258708953857, 0.19936221837997437, -1.1920928955078125e-07]
+"frame_secondary" = [0.14550895988941193, 0.7152210474014282, 0.68358314037323]
+"length" = 3
+"tip" = [-1.856100082397461, -9.155248641967773, 77.41522216796875]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 4
+"base" = [-1.856100082397461, -9.155248641967773, 77.41522216796875]
+"diameter_bottom" = 0.7250000238418579
+"diameter_top" = 0.6800000071525574
+"frame_main" = [-0.12136240303516388, -0.5965333580970764, 0.7933595180511475]
+"frame_normal" = [-0.9799259305000305, 0.19936226308345795, -2.086162567138672e-07]
+"frame_secondary" = [0.1581658571958542, 0.7774335741996765, 0.6087532639503479]
+"length" = 3
+"tip" = [-2.220187187194824, -10.944849014282227, 79.79530334472656]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 5
+"base" = [-2.220187187194824, -10.944849014282227, 79.79530334472656]
+"diameter_bottom" = 0.6800000071525574
+"diameter_top" = 0.6349999904632568
+"frame_main" = [-0.10527543723583221, -0.5174610614776611, 0.8492061495780945]
+"frame_normal" = [-0.9799258708953857, 0.19936206936836243, 5.960464477539063e-08]
+"frame_secondary" = [0.16929954290390015, 0.8321591019630432, 0.5280615091323853]
+"length" = 3
+"tip" = [-2.536013603210449, -12.497232437133789, 82.3429183959961]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 6
+"base" = [-2.536013603210449, -12.497232437133789, 82.3429183959961]
+"diameter_bottom" = 0.6349999904632568
+"diameter_top" = 0.5899999737739563
+"frame_main" = [-0.08817467838525772, -0.43340563774108887, 0.8968750238418579]
+"frame_normal" = [-0.9799259305000305, 0.19936208426952362, -5.960464477539063e-08]
+"frame_secondary" = [0.17880289256572723, 0.8788710832595825, 0.4422840178012848]
+"length" = 3
+"tip" = [-2.800537586212158, -13.797449111938477, 85.0335464477539]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 7
+"base" = [-2.800537586212158, -13.797449111938477, 85.0335464477539]
+"diameter_bottom" = 0.5899999737739563
+"diameter_top" = 0.5450000166893005
+"frame_main" = [-0.07022479176521301, -0.34517645835876465, 0.9359069466590881]
+"frame_normal" = [-0.9799258708953857, 0.1993621587753296, -2.384185791015625e-07]
+"frame_secondary" = [0.18658435344696045, 0.9171194434165955, 0.3522472381591797]
+"length" = 3
+"tip" = [-3.01121187210083, -14.832978248596191, 87.84127044677734]
+
+[["organs"]]
+"axis_id" = 16
+"axis_internode_index_zero_based" = 8
+"base" = [-3.01121187210083, -14.832978248596191, 87.84127044677734]
+"diameter_bottom" = 0.5450000166893005
+"diameter_top" = 0.5
+"frame_main" = [-0.05159863084554672, -0.2536231577396393, 0.9659259915351868]
+"frame_normal" = [-0.9799259305000305, 0.1993621587753296, -5.21540641784668e-07]
+"frame_secondary" = [0.19256900250911713, 0.9465360045433044, 0.2588181793689728]
+"length" = 3
+"tip" = [-3.1660077571868896, -15.593847274780273, 90.73905181884766]
+
+[["organs"]]
+"axis_id" = 69
+"axis_internode_index_zero_based" = 0
+"base" = [-2.571702003479004, -12.709994316101074, 82.20885467529297]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.15406128764152527, -0.9027737975120544, -0.40157777070999146]
+"frame_normal" = [-0.9857492446899414, 0.16822142899036407, -1.4901162970204496e-08]
+"frame_secondary" = [-0.06755392998456955, -0.3958548903465271, 0.9158249497413635]
+"length" = 30
+"tip" = [-7.193540573120117, -39.793209075927734, 70.1615219116211]
+
+[["organs"]]
+"axis_id" = 76
+"axis_internode_index_zero_based" = 0
+"base" = [-2.578787088394165, -13.735452651977539, 85.0853042602539]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.9436026811599731, 0.30915573239326477, 0.1184769719839096]
+"frame_normal" = [0.3113486170768738, -0.9502958059310913, -4.8428766774577525e-08]
+"frame_secondary" = [-0.11258819699287415, -0.036887649446725845, 0.992956817150116]
+"length" = 30
+"tip" = [25.729293823242188, -4.460781097412109, 88.63961029052734]
+
+[["organs"]]
+"axis_id" = 83
+"axis_internode_index_zero_based" = 0
+"base" = [-3.203713893890381, -14.923431396484375, 87.79346466064453]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.883449912071228, -0.4170324504375458, -0.21354210376739502]
+"frame_normal" = [-0.4268789291381836, 0.9043088555335999, -4.8428766774577525e-08]
+"frame_secondary" = [-0.19310806691646576, -0.09115664660930634, 0.9769338965415955]
+"length" = 30
+"tip" = [-29.707212448120117, -27.434406280517578, 81.38719940185547]
+
+[["organs"]]
+"axis_id" = 102
+"axis_internode_index_zero_based" = 0
+"base" = [-3.0117270946502686, -15.718727111816406, 90.7145004272461]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.77291339635849, -0.6128346920013428, -0.16443392634391785]
+"frame_normal" = [-0.6212915778160095, -0.7835794687271118, -6.332991375757047e-08]
+"frame_secondary" = [0.1288471519947052, -0.10216150432825089, 0.986388087272644]
+"length" = 30
+"tip" = [20.175676345825195, -34.10376739501953, 85.78147888183594]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 0
+"base" = [0.007000000681728125, 0, 75]
+"diameter_bottom" = 1.0399999618530273
+"diameter_top" = 1.0399999618530273
+"frame_main" = [0.36576947569847107, 0.3409929573535919, 0.8659887909889221]
+"frame_normal" = [0.6820052862167358, -0.7313472628593445, 3.179947816533968e-05]
+"frame_secondary" = [-0.6333128213882446, -0.5905631184577942, 0.5001501441001892]
+"length" = 4
+"tip" = [1.4700778722763062, 1.3639718294143677, 78.46395874023438]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 1
+"base" = [1.4700778722763062, 1.3639718294143677, 78.46395874023438]
+"diameter_bottom" = 1.0399999618530273
+"diameter_top" = 0.9950000047683716
+"frame_main" = [0.3518604338169098, 0.32802605628967285, 0.8766944408416748]
+"frame_normal" = [0.6818992495536804, -0.7314460277557373, 0]
+"frame_secondary" = [-0.641254723072052, -0.5978172421455383, 0.481047660112381]
+"length" = 4
+"tip" = [2.8775196075439453, 2.6760759353637695, 81.97073364257812]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 2
+"base" = [2.8775196075439453, 2.6760759353637695, 81.97073364257812]
+"diameter_bottom" = 0.9950000047683716
+"diameter_top" = 0.9500000476837158
+"frame_main" = [0.3377838134765625, 0.3149029612541199, 0.8869826793670654]
+"frame_normal" = [0.6818992495536804, -0.7314460277557373, -5.960464477539063e-08]
+"frame_secondary" = [-0.6487799882888794, -0.6048328280448914, 0.4618026316165924]
+"length" = 4
+"tip" = [4.228654861450195, 3.935687780380249, 85.51866149902344]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 3
+"base" = [4.228654861450195, 3.935687780380249, 85.51866149902344]
+"diameter_bottom" = 0.9500000476837158
+"diameter_top" = 0.9050000309944153
+"frame_main" = [0.32354632019996643, 0.301629900932312, 0.8968484997749329]
+"frame_normal" = [0.6818993091583252, -0.7314460277557373, -1.1920928955078125e-07]
+"frame_secondary" = [-0.6559962630271912, -0.6115603446960449, 0.4423378109931946]
+"length" = 4
+"tip" = [5.5228400230407715, 5.142207145690918, 89.1060562133789]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 4
+"base" = [5.5228400230407715, 5.142207145690918, 89.1060562133789]
+"diameter_bottom" = 0.9050000309944153
+"diameter_top" = 0.8600000143051147
+"frame_main" = [0.30915477871894836, 0.28821319341659546, 0.9062871932983398]
+"frame_normal" = [0.6818993091583252, -0.7314460873603821, -2.9802322387695312e-08]
+"frame_secondary" = [-0.6629002690315247, -0.6179965734481812, 0.4226624369621277]
+"length" = 4
+"tip" = [6.759459018707275, 6.295060157775879, 92.731201171875]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 5
+"base" = [6.759459018707275, 6.295060157775879, 92.731201171875]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8149999976158142
+"frame_main" = [0.2946160137653351, 0.27465924620628357, 0.9152942895889282]
+"frame_normal" = [0.68189936876297, -0.7314460277557373, 1.7881393432617188e-07]
+"frame_secondary" = [-0.6694884300231934, -0.6241384744644165, 0.40278589725494385]
+"length" = 4
+"tip" = [7.937922954559326, 7.393697261810303, 96.39237976074219]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 6
+"base" = [7.937922954559326, 7.393697261810303, 96.39237976074219]
+"diameter_bottom" = 0.8149999976158142
+"diameter_top" = 0.7699999809265137
+"frame_main" = [0.2799369692802429, 0.2609745264053345, 0.923865556716919]
+"frame_normal" = [0.6818991899490356, -0.7314460277557373, 5.960464477539063e-08]
+"frame_secondary" = [-0.6757578253746033, -0.629983127117157, 0.38271719217300415]
+"length" = 4
+"tip" = [9.057670593261719, 8.43759536743164, 100.08784484863281]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 7
+"base" = [9.057670593261719, 8.43759536743164, 100.08784484863281]
+"diameter_bottom" = 0.7699999809265137
+"diameter_top" = 0.7250000238418579
+"frame_main" = [0.2651246190071106, 0.2471655011177063, 0.9319968819618225]
+"frame_normal" = [0.6818992495536804, -0.7314461469650269, -1.4901161193847656e-07]
+"frame_secondary" = [-0.6817055344581604, -0.6355279684066772, 0.3624662458896637]
+"length" = 4
+"tip" = [10.118168830871582, 9.426257133483887, 103.81583404541016]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 8
+"base" = [10.118168830871582, 9.426257133483887, 103.81583404541016]
+"diameter_bottom" = 0.7250000238418579
+"diameter_top" = 0.6800000071525574
+"frame_main" = [0.2501859962940216, 0.23323877155780792, 0.9396843910217285]
+"frame_normal" = [0.6818991303443909, -0.7314462661743164, -2.980232238769531e-07]
+"frame_secondary" = [-0.6873286366462708, -0.6407700181007385, 0.34204262495040894]
+"length" = 4
+"tip" = [11.118912696838379, 10.359211921691895, 107.57456970214844]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 9
+"base" = [11.118912696838379, 10.359211921691895, 107.57456970214844]
+"diameter_bottom" = 0.6800000071525574
+"diameter_top" = 0.6349999904632568
+"frame_main" = [0.2351282387971878, 0.2192009687423706, 0.9469243884086609]
+"frame_normal" = [0.6818990707397461, -0.731446385383606, -4.470348358154297e-07]
+"frame_secondary" = [-0.6926243901252747, -0.6457068920135498, 0.3214561343193054]
+"length" = 4
+"tip" = [12.059425354003906, 11.236015319824219, 111.36226654052734]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 10
+"base" = [12.059425354003906, 11.236015319824219, 111.36226654052734]
+"diameter_bottom" = 0.6349999904632568
+"diameter_top" = 0.5899999737739563
+"frame_main" = [0.21995848417282104, 0.20505878329277039, 0.9537134170532227]
+"frame_normal" = [0.6818990111351013, -0.7314463257789612, -2.980232238769531e-07]
+"frame_secondary" = [-0.6975901126861572, -0.6503362655639648, 0.3007168769836426]
+"length" = 4
+"tip" = [12.93925952911377, 12.05625057220459, 115.1771240234375]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 11
+"base" = [12.93925952911377, 12.05625057220459, 115.1771240234375]
+"diameter_bottom" = 0.5899999737739563
+"diameter_top" = 0.5450000166893005
+"frame_main" = [0.20468398928642273, 0.19081895053386688, 0.960048258304596]
+"frame_normal" = [0.6818990707397461, -0.7314462661743164, -2.384185791015625e-07]
+"frame_secondary" = [-0.7022237181663513, -0.6546559929847717, 0.2798343300819397]
+"length" = 4
+"tip" = [13.75799560546875, 12.819526672363281, 119.01731872558594]
+
+[["organs"]]
+"axis_id" = 15
+"axis_internode_index_zero_based" = 12
+"base" = [13.75799560546875, 12.819526672363281, 119.01731872558594]
+"diameter_bottom" = 0.5450000166893005
+"diameter_top" = 0.5
+"frame_main" = [0.18931199610233307, 0.1764882504940033, 0.965925931930542]
+"frame_normal" = [0.6818990707397461, -0.7314463257789612, -1.341104507446289e-07]
+"frame_secondary" = [-0.7065230011940002, -0.6586639881134033, 0.2588185966014862]
+"length" = 4
+"tip" = [14.515243530273438, 13.525479316711426, 122.88101959228516]
+
+[["organs"]]
+"axis_id" = 70
+"axis_internode_index_zero_based" = 0
+"base" = [8.149120330810547, 7.604520797729492, 96.2611312866211]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.6673578023910522, 0.6647786498069763, -0.335712730884552]
+"frame_normal" = [0.7057364583015442, -0.7084745168685913, -2.2351743567128324e-08]
+"frame_secondary" = [0.23784387111663818, 0.2369246929883957, 0.9419644474983215]
+"length" = 30
+"tip" = [28.16985511779785, 27.547880172729492, 86.18975067138672]
+
+[["organs"]]
+"axis_id" = 77
+"axis_internode_index_zero_based" = 0
+"base" = [8.765973091125488, 8.509232521057129, 100.15599060058594]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9766284823417664, 0.19437287747859955, 0.09173865616321564]
+"frame_normal" = [0.1951959729194641, 0.9807642698287964, -4.0046877813892934e-08]
+"frame_secondary" = [0.08997396379709244, -0.01790701225399971, 0.9957831501960754]
+"length" = 30
+"tip" = [-20.532882690429688, 14.340418815612793, 102.90814971923828]
+
+[["organs"]]
+"axis_id" = 84
+"axis_internode_index_zero_based" = 0
+"base" = [10.39620304107666, 9.376826286315918, 103.74984741210938]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.9616137742996216, -0.1677049696445465, -0.21719598770141602]
+"frame_normal" = [-0.17180626094341278, -0.985130786895752, -6.332992796842518e-08]
+"frame_secondary" = [0.2139665186405182, -0.03731565177440643, 0.9761279821395874]
+"length" = 30
+"tip" = [39.2446174621582, 4.345677375793457, 97.23397064208984]
+
+[["organs"]]
+"axis_id" = 103
+"axis_internode_index_zero_based" = 0
+"base" = [11.061201095581055, 10.620377540588379, 107.52511596679688]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.2140195071697235, 0.9584147930145264, -0.18877707421779633]
+"frame_normal" = [0.9759625792503357, 0.2179381102323532, -6.332992086299782e-08]
+"frame_secondary" = [-0.041141726076602936, 0.184239462018013, 0.9820199608802795]
+"length" = 30
+"tip" = [4.640615940093994, 39.37282180786133, 101.86180114746094]
+
+[["organs"]]
+"axis_id" = 107
+"axis_internode_index_zero_based" = 0
+"base" = [12.118290901184082, 10.992485046386719, 111.40402221679688]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.19843967258930206, -0.9794122576713562, 0.037059538066387177]
+"frame_normal" = [-0.980085551738739, -0.19857606291770935, -4.4004980992440323e-08]
+"frame_secondary" = [-0.007359141018241644, 0.03632153570652008, 0.9993130564689636]
+"length" = 30
+"tip" = [18.071481704711914, -18.389883041381836, 112.51580810546875]
+
+[["organs"]]
+"axis_id" = 111
+"axis_internode_index_zero_based" = 0
+"base" = [13.092784881591797, 12.220906257629395, 115.10630798339844]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.6547667384147644, 0.7016217112541199, -0.2810829281806946]
+"frame_normal" = [0.7310969829559326, -0.6822736263275146, -5.960464477539063e-08]
+"frame_secondary" = [0.19177547097206116, 0.20549888908863068, 0.9596834778785706]
+"length" = 30
+"tip" = [32.73578643798828, 33.26955795288086, 106.67382049560547]
+
+[["organs"]]
+"axis_id" = 115
+"axis_internode_index_zero_based" = 0
+"base" = [13.544626235961914, 12.825689315795898, 119.06158447265625]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9989184141159058, -0.002705254824832082, 0.046418447047472]
+"frame_normal" = [-0.0027081549633294344, 0.9999963641166687, -4.470347292340193e-08]
+"frame_secondary" = [0.04641829803586006, 0.00012570929538924247, 0.9989221096038818]
+"length" = 30
+"tip" = [-16.42292594909668, 12.744531631469727, 120.45413970947266]
+
+[["organs"]]
+"axis_id" = 127
+"axis_internode_index_zero_based" = 0
+"base" = [14.709121704101562, 13.487432479858398, 122.8499755859375]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.9626456499099731, -0.19593116641044617, -0.18688072264194489]
+"frame_normal" = [-0.19944481551647186, -0.9799091219902039, -5.5879347371501353e-08]
+"frame_secondary" = [0.18312615156173706, -0.03727240860462189, 0.9823826551437378]
+"length" = 30
+"tip" = [43.58849334716797, 7.609497547149658, 117.2435531616211]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 0
+"base" = [0.007500000763684511, 0, 80]
+"diameter_bottom" = 1.0399999618530273
+"diameter_top" = 1.0399999618530273
+"frame_main" = [-0.495636910200119, -0.06525633484125137, 0.8660749197006226]
+"frame_normal" = [-0.13053922355175018, 0.9914431571960449, 0.00011305391672067344]
+"frame_secondary" = [0.8586218357086182, 0.11299411952495575, 0.5000008940696716]
+"length" = 4
+"tip" = [-1.9750475883483887, -0.2610253393650055, 83.46430206298828]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 1
+"base" = [-1.9750475883483887, -0.2610253393650055, 83.46430206298828]
+"diameter_bottom" = 1.0399999618530273
+"diameter_top" = 0.9950000047683716
+"frame_main" = [-0.47679442167282104, -0.06277550011873245, 0.8767703771591187]
+"frame_normal" = [-0.1305350959300995, 0.9914437532424927, 0]
+"frame_secondary" = [0.8692684769630432, 0.11444924771785736, 0.4809092879295349]
+"length" = 4
+"tip" = [-3.882225275039673, -0.5121273398399353, 86.97138214111328]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 2
+"base" = [-3.882225275039673, -0.5121273398399353, 86.97138214111328]
+"diameter_bottom" = 0.9950000047683716
+"diameter_top" = 0.9500000476837158
+"frame_main" = [-0.4577251672744751, -0.06026481091976166, 0.8870489001274109]
+"frame_normal" = [-0.13053512573242188, 0.9914435744285583, 8.940696716308594e-08]
+"frame_secondary" = [0.8794589638710022, 0.1157909408211708, 0.4616755247116089]
+"length" = 4
+"tip" = [-5.713126182556152, -0.7531865835189819, 90.51957702636719]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 3
+"base" = [-5.713126182556152, -0.7531865835189819, 90.51957702636719]
+"diameter_bottom" = 0.9500000476837158
+"diameter_top" = 0.9050000309944153
+"frame_main" = [-0.4384382665157318, -0.057725463062524796, 0.8969056010246277]
+"frame_normal" = [-0.1305350512266159, 0.9914436340332031, -2.9802322387695312e-08]
+"frame_secondary" = [0.8892313838005066, 0.11707758158445358, 0.4422220289707184]
+"length" = 4
+"tip" = [-7.466879367828369, -0.9840884208679199, 94.1072006225586]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 4
+"base" = [-7.466879367828369, -0.9840884208679199, 94.1072006225586]
+"diameter_bottom" = 0.9050000309944153
+"diameter_top" = 0.8600000143051147
+"frame_main" = [-0.41894280910491943, -0.05515865981578827, 0.9063356518745422]
+"frame_normal" = [-0.13053515553474426, 0.9914435744285583, 2.086162567138672e-07]
+"frame_secondary" = [0.8985807299613953, 0.11830852925777435, 0.42255857586860657]
+"length" = 4
+"tip" = [-9.142650604248047, -1.2047231197357178, 97.7325439453125]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 5
+"base" = [-9.142650604248047, -1.2047231197357178, 97.7325439453125]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8149999976158142
+"frame_main" = [-0.3992481529712677, -0.05256563052535057, 0.9153347611427307]
+"frame_normal" = [-0.1305350959300995, 0.9914435744285583, 1.4901161193847656e-07]
+"frame_secondary" = [0.9075027704238892, 0.11948322504758835, 0.40269386768341064]
+"length" = 4
+"tip" = [-10.739643096923828, -1.4149856567382812, 101.39388275146484]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 6
+"base" = [-10.739643096923828, -1.4149856567382812, 101.39388275146484]
+"diameter_bottom" = 0.8149999976158142
+"diameter_top" = 0.7699999809265137
+"frame_main" = [-0.3793635964393616, -0.049947600811719894, 0.9238985776901245]
+"frame_normal" = [-0.13053494691848755, 0.9914437532424927, -2.384185791015625e-07]
+"frame_secondary" = [0.9159934520721436, 0.1206011101603508, 0.3826373517513275]
+"length" = 4
+"tip" = [-12.257097244262695, -1.6147760152816772, 105.0894775390625]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 7
+"base" = [-12.257097244262695, -1.6147760152816772, 105.0894775390625]
+"diameter_bottom" = 0.7699999809265137
+"diameter_top" = 0.7250000238418579
+"frame_main" = [-0.35929858684539795, -0.04730581119656563, 0.9320229291915894]
+"frame_normal" = [-0.13053497672080994, 0.9914438128471375, -2.086162567138672e-07]
+"frame_secondary" = [0.9240483641624451, 0.12166164815425873, 0.3623991906642914]
+"length" = 4
+"tip" = [-13.694292068481445, -1.8039993047714233, 108.81756591796875]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 8
+"base" = [-13.694292068481445, -1.8039993047714233, 108.81756591796875]
+"diameter_bottom" = 0.7250000238418579
+"diameter_top" = 0.6800000071525574
+"frame_main" = [-0.33906272053718567, -0.04464152455329895, 0.9397040009498596]
+"frame_normal" = [-0.1305350661277771, 0.9914436936378479, 2.9802322387695312e-08]
+"frame_secondary" = [0.9316635727882385, 0.12266427278518677, 0.3419889211654663]
+"length" = 4
+"tip" = [-15.050542831420898, -1.9825654029846191, 112.57638549804688]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 9
+"base" = [-15.050542831420898, -1.9825654029846191, 112.57638549804688]
+"diameter_bottom" = 0.6800000071525574
+"diameter_top" = 0.6349999904632568
+"frame_main" = [-0.31866559386253357, -0.04195600748062134, 0.946938157081604]
+"frame_normal" = [-0.13053512573242188, 0.9914436936378479, 1.4901161193847656e-07]
+"frame_secondary" = [0.9388359189033508, 0.12360858917236328, 0.3214159607887268]
+"length" = 4
+"tip" = [-16.325204849243164, -2.1503894329071045, 116.3641357421875]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 10
+"base" = [-16.325204849243164, -2.1503894329071045, 116.3641357421875]
+"diameter_bottom" = 0.6349999904632568
+"diameter_top" = 0.5899999737739563
+"frame_main" = [-0.2981169521808624, -0.039250537753105164, 0.9537220597267151]
+"frame_normal" = [-0.13053497672080994, 0.9914437532424927, -3.2782554626464844e-07]
+"frame_secondary" = [0.9455617666244507, 0.12449412792921066, 0.3006894290447235]
+"length" = 4
+"tip" = [-17.51767349243164, -2.30739164352417, 120.17902374267578]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 11
+"base" = [-17.51767349243164, -2.30739164352417, 120.17902374267578]
+"diameter_bottom" = 0.5899999737739563
+"diameter_top" = 0.5450000166893005
+"frame_main" = [-0.27742648124694824, -0.0365263968706131, 0.9600523114204407]
+"frame_normal" = [-0.13053502142429352, 0.9914438128471375, -1.7881393432617188e-07]
+"frame_secondary" = [0.9518378973007202, 0.1253204494714737, 0.2798205614089966]
+"length" = 4
+"tip" = [-18.62738037109375, -2.4534971714019775, 124.01923370361328]
+
+[["organs"]]
+"axis_id" = 14
+"axis_internode_index_zero_based" = 12
+"base" = [-18.62738037109375, -2.4534971714019775, 124.01923370361328]
+"diameter_bottom" = 0.5450000166893005
+"diameter_top" = 0.5
+"frame_main" = [-0.25660407543182373, -0.033784884959459305, 0.965925931930542]
+"frame_normal" = [-0.1305350512266159, 0.9914435744285583, 7.450580596923828e-08]
+"frame_secondary" = [0.9576610922813416, 0.12608712911605835, 0.25881868600845337]
+"length" = 4
+"tip" = [-19.653797149658203, -2.588636636734009, 127.8829345703125]
+
+[["organs"]]
+"axis_id" = 71
+"axis_internode_index_zero_based" = 0
+"base" = [-11.034013748168945, -1.464022159576416, 101.2626724243164]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9293398857116699, -0.15380817651748657, -0.3356642425060272]
+"frame_normal" = [-0.1632814258337021, 0.9865795373916626, -2.9802322387695312e-08]
+"frame_secondary" = [-0.33115944266319275, -0.05480775237083435, 0.9419817328453064]
+"length" = 30
+"tip" = [-38.914207458496094, -6.078267574310303, 91.1927490234375]
+
+[["organs"]]
+"axis_id" = 78
+"axis_internode_index_zero_based" = 0
+"base" = [-12.0611572265625, -1.8424323797225952, 105.15762329101562]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.682417094707489, -0.725188136100769, 0.09170065075159073]
+"frame_normal" = [-0.7282565832138062, -0.6853045225143433, -4.9360085796479325e-08]
+"frame_secondary" = [-0.06284290552139282, 0.06678163260221481, 0.9957866072654724]
+"length" = 30
+"tip" = [8.411355972290039, -23.59807586669922, 107.90864562988281]
+
+[["organs"]]
+"axis_id" = 85
+"axis_internode_index_zero_based" = 0
+"base" = [-13.891963958740234, -1.6023218631744385, 108.75160217285156]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.6855547428131104, 0.6948748826980591, -0.21717184782028198]
+"frame_normal" = [0.711864709854126, 0.7023166418075562, -5.587935447692871e-08]
+"frame_secondary" = [-0.15252342820167542, 0.1545969843864441, 0.976133406162262]
+"length" = 30
+"tip" = [-34.4586067199707, 19.243925094604492, 102.2364501953125]
+
+[["organs"]]
+"axis_id" = 104
+"axis_internode_index_zero_based" = 0
+"base" = [-15.155176162719727, -2.228717565536499, 112.52693176269531]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.3821541965007782, -0.9046147465705872, -0.1887601912021637]
+"frame_normal" = [-0.9211744666099548, 0.38914990425109863, -4.097820038850841e-08]
+"frame_secondary" = [-0.07345598936080933, -0.17388103902339935, 0.9820232391357422]
+"length" = 30
+"tip" = [-26.619802474975586, -29.36716079711914, 106.86412811279297]
+
+[["organs"]]
+"axis_id" = 108
+"axis_internode_index_zero_based" = 0
+"base" = [-16.23172950744629, -1.917936086654663, 116.40589141845703]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.4071161448955536, 0.9126249551773071, 0.03704354912042618]
+"frame_normal" = [0.9132517576217651, -0.40739575028419495, -4.365575634324159e-08]
+"frame_secondary" = [-0.015091379173099995, -0.03383007273077965, 0.9993136525154114]
+"length" = 30
+"tip" = [-4.018244743347168, 25.460811614990234, 117.51719665527344]
+
+[["organs"]]
+"axis_id" = 112
+"axis_internode_index_zero_based" = 0
+"base" = [-17.738271713256836, -2.3523197174072266, 120.10822296142578]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9404659271240234, -0.19111409783363342, -0.28106820583343506]
+"frame_normal" = [-0.19914203882217407, 0.9799706935882568, -6.70552182668871e-08]
+"frame_secondary" = [-0.27543866634368896, -0.05597248300909996, 0.9596877694129944]
+"length" = 30
+"tip" = [-45.952247619628906, -8.085742950439453, 111.67617797851562]
+
+[["organs"]]
+"axis_id" = 116
+"axis_internode_index_zero_based" = 0
+"base" = [-18.457229614257812, -2.5823915004730225, 124.0634994506836]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.8148990273475647, -0.5777419805526733, 0.0464106984436512]
+"frame_normal" = [-0.5783651471138, -0.8157780170440674, -4.3306485508765036e-08]
+"frame_secondary" = [-0.037860844284296036, 0.02684234455227852, 0.9989224672317505]
+"length" = 30
+"tip" = [5.989740371704102, -19.91465187072754, 125.45581817626953]
+
+[["organs"]]
+"axis_id" = 136
+"axis_internode_index_zero_based" = 0
+"base" = [-19.789562225341797, -2.445096254348755, 127.85189056396484]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.6700308322906494, 0.7184249758720398, -0.18688040971755981]
+"frame_normal" = [0.7313086986541748, 0.6820465922355652, -3.725290653733282e-08]
+"frame_secondary" = [-0.12746112048625946, 0.13666722178459167, 0.9823827147483826]
+"length" = 30
+"tip" = [-39.89048767089844, 19.10765266418457, 122.24547576904297]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 0
+"base" = [0.00800000037997961, 0, 85]
+"diameter_bottom" = 1.0399999618530273
+"diameter_top" = 1.0399999618530273
+"frame_main" = [0.441557914018631, -0.23474083840847015, 0.8659811615943909]
+"frame_normal" = [-0.46945786476135254, -0.8829548954963684, 0.00014694579294882715]
+"frame_secondary" = [-0.7645435929298401, 0.4065830707550049, 0.5001632571220398]
+"length" = 4
+"tip" = [1.7742316722869873, -0.9389633536338806, 88.46392822265625]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 1
+"base" = [1.7742316722869873, -0.9389633536338806, 88.46392822265625]
+"diameter_bottom" = 1.0399999618530273
+"diameter_top" = 0.9950000047683716
+"frame_main" = [0.424766480922699, -0.22581417858600616, 0.87668776512146]
+"frame_normal" = [-0.469409704208374, -0.882980465888977, -1.1920928955078125e-07]
+"frame_secondary" = [-0.7740982174873352, 0.41152575612068176, 0.4810597598552704]
+"length" = 4
+"tip" = [3.473297595977783, -1.8422200679779053, 91.9706802368164]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 2
+"base" = [3.473297595977783, -1.8422200679779053, 91.9706802368164]
+"diameter_bottom" = 0.9950000047683716
+"diameter_top" = 0.9500000476837158
+"frame_main" = [0.4077727198600769, -0.21677997708320618, 0.8869768381118774]
+"frame_normal" = [-0.4694097936153412, -0.882980465888977, -8.940696716308594e-08]
+"frame_secondary" = [-0.783183217048645, 0.41635558009147644, 0.46181386709213257]
+"length" = 4
+"tip" = [5.104388236999512, -2.7093400955200195, 95.51858520507812]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 3
+"base" = [5.104388236999512, -2.7093400955200195, 95.51858520507812]
+"diameter_bottom" = 0.9500000476837158
+"diameter_top" = 0.9050000309944153
+"frame_main" = [0.3905847668647766, -0.20764252543449402, 0.8968434929847717]
+"frame_normal" = [-0.46940988302230835, -0.8829804062843323, -2.682209014892578e-07]
+"frame_secondary" = [-0.7918952703475952, 0.4209870994091034, 0.44234785437583923]
+"length" = 4
+"tip" = [6.666727066040039, -3.539910316467285, 99.10595703125]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 4
+"base" = [6.666727066040039, -3.539910316467285, 99.10595703125]
+"diameter_bottom" = 0.9050000309944153
+"diameter_top" = 0.8600000143051147
+"frame_main" = [0.3732107877731323, -0.1984061747789383, 0.9062829613685608]
+"frame_normal" = [-0.4694098234176636, -0.882980465888977, -2.086162567138672e-07]
+"frame_secondary" = [-0.8002301454544067, 0.42541804909706116, 0.42267143726348877]
+"length" = 4
+"tip" = [8.159570693969727, -4.333535194396973, 102.73108673095703]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 5
+"base" = [8.159570693969727, -4.333535194396973, 102.73108673095703]
+"diameter_bottom" = 0.8600000143051147
+"diameter_top" = 0.8149999976158142
+"frame_main" = [0.3556590676307678, -0.18907533586025238, 0.9152907729148865]
+"frame_normal" = [-0.4694097936153412, -0.882980465888977, -5.960464477539063e-08]
+"frame_secondary" = [-0.8081839084625244, 0.42964643239974976, 0.4027937650680542]
+"length" = 4
+"tip" = [9.582206726074219, -5.089836597442627, 106.39225006103516]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 6
+"base" = [9.582206726074219, -5.089836597442627, 106.39225006103516]
+"diameter_bottom" = 0.8149999976158142
+"diameter_top" = 0.7699999809265137
+"frame_main" = [0.33793795108795166, -0.17965443432331085, 0.9238626956939697]
+"frame_normal" = [-0.469409704208374, -0.882980465888977, -2.086162567138672e-07]
+"frame_secondary" = [-0.8157527446746826, 0.43367013335227966, 0.38272395730018616]
+"length" = 4
+"tip" = [10.933958053588867, -5.808454513549805, 110.08769989013672]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 7
+"base" = [10.933958053588867, -5.808454513549805, 110.08769989013672]
+"diameter_bottom" = 0.7699999809265137
+"diameter_top" = 0.7250000238418579
+"frame_main" = [0.32005587220191956, -0.17014798521995544, 0.931994616985321]
+"frame_normal" = [-0.4694097936153412, -0.882980465888977, -1.1920928955078125e-07]
+"frame_secondary" = [-0.8229330778121948, 0.43748739361763, 0.3624720871448517]
+"length" = 4
+"tip" = [12.214181900024414, -6.489046573638916, 113.81568145751953]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 8
+"base" = [12.214181900024414, -6.489046573638916, 113.81568145751953]
+"diameter_bottom" = 0.7250000238418579
+"diameter_top" = 0.6800000071525574
+"frame_main" = [0.3020213842391968, -0.1605604887008667, 0.93968266248703]
+"frame_normal" = [-0.46940988302230835, -0.882980465888977, -3.2782554626464844e-07]
+"frame_secondary" = [-0.8297215700149536, 0.4410962462425232, 0.3420473337173462]
+"length" = 4
+"tip" = [13.42226791381836, -7.131288528442383, 117.57440948486328]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 9
+"base" = [13.42226791381836, -7.131288528442383, 117.57440948486328]
+"diameter_bottom" = 0.6800000071525574
+"diameter_top" = 0.6349999904632568
+"frame_main" = [0.2838430106639862, -0.15089653432369232, 0.9469231963157654]
+"frame_normal" = [-0.4694099724292755, -0.8829804062843323, -4.470348358154297e-07]
+"frame_secondary" = [-0.8361147046089172, 0.4444950819015503, 0.32145965099334717]
+"length" = 4
+"tip" = [14.557640075683594, -7.734874725341797, 121.36209869384766]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 10
+"base" = [14.557640075683594, -7.734874725341797, 121.36209869384766]
+"diameter_bottom" = 0.6349999904632568
+"diameter_top" = 0.5899999737739563
+"frame_main" = [0.26552948355674744, -0.14116069674491882, 0.9537127017974854]
+"frame_normal" = [-0.46940988302230835, -0.8829804062843323, -4.172325134277344e-07]
+"frame_secondary" = [-0.8421096801757812, 0.44768208265304565, 0.30071911215782166]
+"length" = 4
+"tip" = [15.619757652282715, -8.299517631530762, 125.17694854736328]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 11
+"base" = [15.619757652282715, -8.299517631530762, 125.17694854736328]
+"diameter_bottom" = 0.5899999737739563
+"diameter_top" = 0.5450000166893005
+"frame_main" = [0.2470894753932953, -0.13135762512683868, 0.9600480198860168]
+"frame_normal" = [-0.4694099724292755, -0.882980465888977, -8.046627044677734e-07]
+"frame_secondary" = [-0.847703754901886, 0.4506559669971466, 0.27983495593070984]
+"length" = 4
+"tip" = [16.608116149902344, -8.82494831085205, 129.0171356201172]
+
+[["organs"]]
+"axis_id" = 13
+"axis_internode_index_zero_based" = 12
+"base" = [16.608116149902344, -8.82494831085205, 129.0171356201172]
+"diameter_bottom" = 0.5450000166893005
+"diameter_top" = 0.5
+"frame_main" = [0.22853176295757294, -0.12149198353290558, 0.9659259915351868]
+"frame_normal" = [-0.4694097936153412, -0.8829804062843323, -3.427267074584961e-07]
+"frame_secondary" = [-0.8528937697410583, 0.4534150958061218, 0.25881826877593994]
+"length" = 4
+"tip" = [17.52224349975586, -9.31091594696045, 132.88084411621094]
+
+[["organs"]]
+"axis_id" = 72
+"axis_internode_index_zero_based" = 0
+"base" = [9.850329399108887, -5.220834732055664, 106.26100158691406]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.8459147810935974, -0.41439396142959595, -0.3357170522212982]
+"frame_normal" = [-0.43992599844932556, -0.8980340957641602, -5.21540641784668e-08]
+"frame_secondary" = [0.3014853894710541, -0.14769066870212555, 0.9419628977775574]
+"length" = 30
+"tip" = [35.2277717590332, -17.652652740478516, 96.18949127197266]
+
+[["organs"]]
+"axis_id" = 79
+"axis_internode_index_zero_based" = 0
+"base" = [10.90666675567627, -5.509331226348877, 110.15585327148438]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.13436798751354218, 0.9866756200790405, 0.09174170345067978]
+"frame_normal" = [0.9908542633056641, 0.13493701815605164, -4.563479905073109e-08]
+"frame_secondary" = [0.012379355728626251, -0.0909026712179184, 0.9957828521728516]
+"length" = 30
+"tip" = [6.875627040863037, 24.090938568115234, 112.9081039428711]
+
+[["organs"]]
+"axis_id" = 86
+"axis_internode_index_zero_based" = 0
+"base" = [12.258020401000977, -6.768016338348389, 113.74969482421875]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.1547039896249771, -0.9637902975082397, -0.21719805896282196]
+"frame_normal" = [-0.9873610138893127, -0.15848742425441742, -4.470348358154297e-08]
+"frame_secondary" = [0.034423165023326874, -0.21445287764072418, 0.976127564907074]
+"length" = 30
+"tip" = [16.899139404296875, -35.681724548339844, 107.23374938964844]
+
+[["organs"]]
+"axis_id" = 105
+"axis_internode_index_zero_based" = 0
+"base" = [13.650386810302734, -6.991647720336914, 117.52495574951172]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.8364166617393494, 0.514557957649231, -0.1887785643339157]
+"frame_normal" = [0.5239793658256531, -0.85173100233078, -6.705521116145974e-08]
+"frame_secondary" = [0.1607886403799057, 0.09891609847545624, 0.9820196628570557]
+"length" = 30
+"tip" = [38.742889404296875, 8.445091247558594, 111.86160278320312]
+
+[["organs"]]
+"axis_id" = 109
+"axis_internode_index_zero_based" = 0
+"base" = [14.346570014953613, -7.869863510131836, 121.40386199951172]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.8613400459289551, -0.5066753625869751, 0.037060778588056564]
+"frame_normal" = [-0.5070236325263977, 0.8619322180747986, -4.5401954196222505e-08]
+"frame_secondary" = [0.0319439098238945, 0.0187907125800848, 0.9993129968643188]
+"length" = 30
+"tip" = [-11.493632316589355, -23.070125579833984, 122.51568603515625]
+
+[["organs"]]
+"axis_id" = 113
+"axis_internode_index_zero_based" = 0
+"base" = [15.825445175170898, -8.391030311584473, 125.10614013671875]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.8766475915908813, -0.3904879093170166, -0.28108420968055725]
+"frame_normal" = [-0.40689247846603394, -0.9134761095046997, -5.21540641784668e-08]
+"frame_secondary" = [0.256763756275177, -0.11437107622623444, 0.9596831202507019]
+"length" = 30
+"tip" = [42.12487030029297, -20.105667114257812, 116.67361450195312]
+
+[["organs"]]
+"axis_id" = 117
+"axis_internode_index_zero_based" = 0
+"base" = [16.544435501098633, -8.621210098266602, 129.0614013671875]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.32796740531921387, 0.9435479044914246, 0.04641884192824364]
+"frame_normal" = [0.9445661902427673, 0.32832127809524536, -4.6798927400004686e-08]
+"frame_secondary" = [0.015240318141877651, -0.04384572431445122, 0.9989221096038818]
+"length" = 30
+"tip" = [6.705413818359375, 19.685226440429688, 130.45396423339844]
+
+[["organs"]]
+"axis_id" = 145
+"axis_internode_index_zero_based" = 0
+"base" = [17.549428939819336, -9.506612777709961, 132.84979248046875]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.128350630402565, -0.9739619493484497, -0.18688063323497772]
+"frame_normal" = [-0.9914281964302063, -0.13065242767333984, -5.5879340266073996e-08]
+"frame_secondary" = [0.024416405707597733, -0.1852787882089615, 0.9823826551437378]
+"length" = 30
+"tip" = [21.399948120117188, -38.72547149658203, 127.24337005615234]
+
+[["organs"]]
+"axis_id" = 73
+"axis_internode_index_zero_based" = 0
+"base" = [-0.3418715298175812, 0.6367619037628174, 115.00003814697266]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.48187634348869324, 0.8695334196090698, -0.1081986278295517]
+"frame_normal" = [0.874668300151825, 0.48472195863723755, -4.0046870708465576e-08]
+"frame_secondary" = [-0.05244624614715576, 0.09463789314031601, 0.9941293597221375]
+"length" = 30
+"tip" = [-14.798161506652832, 26.72276496887207, 111.75408172607422]
+
+[["organs"]]
+"axis_id" = 80
+"axis_internode_index_zero_based" = 0
+"base" = [-0.06540989130735397, -0.6756366491317749, 120.00000762939453]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.11244919896125793, -0.98774653673172, -0.10822176188230515]
+"frame_normal" = [-0.9935820698738098, 0.11311357468366623, -3.9115551686563776e-08]
+"frame_secondary" = [-0.012241342104971409, -0.10752715915441513, 0.9941267967224121]
+"length" = 30
+"tip" = [-3.4388859272003174, -30.308032989501953, 116.75335693359375]
+
+[["organs"]]
+"axis_id" = 87
+"axis_internode_index_zero_based" = 0
+"base" = [0.4349323809146881, 0.4696298837661743, 124.99995422363281]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.665256917476654, 0.7387223839759827, -0.10827086865901947]
+"frame_normal" = [0.7430906891822815, -0.6691907644271851, -4.8428766774577525e-08]
+"frame_secondary" = [0.07245388627052307, 0.08045509457588196, 0.9941214323043823]
+"length" = 30
+"tip" = [20.392641067504883, 22.63129997253418, 121.7518310546875]
+
+[["organs"]]
+"axis_id" = 106
+"axis_internode_index_zero_based" = 0
+"base" = [-0.5576547384262085, -0.12641054391860962, 130.00006103515625]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9705645442008972, -0.2151840776205063, -0.10816783457994461]
+"frame_normal" = [-0.21645410358905792, 0.9762928485870361, -4.097820038850841e-08]
+"frame_secondary" = [-0.10560346394777298, -0.023413365706801414, 0.9941326379776001]
+"length" = 30
+"tip" = [-29.674591064453125, -6.58193302154541, 126.7550277709961]
+
+[["organs"]]
+"axis_id" = 110
+"axis_internode_index_zero_based" = 0
+"base" = [0.5063987374305725, -0.20941267907619476, 134.9999542236328]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.9151055812835693, -0.3884018063545227, -0.10828661918640137]
+"frame_normal" = [-0.3906991481781006, -0.9205183982849121, -4.470348002882929e-08]
+"frame_secondary" = [0.09967983514070511, -0.042307499796152115, 0.9941197037696838]
+"length" = 30
+"tip" = [27.959566116333008, -11.861466407775879, 131.75135803222656]
+
+[["organs"]]
+"axis_id" = 114
+"axis_internode_index_zero_based" = 0
+"base" = [-0.24143914878368378, 0.4161130487918854, 140.00003051757812]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.5193573236465454, 0.8476801514625549, -0.10819629579782486]
+"frame_normal" = [0.8526857495307922, 0.5224241018295288, -4.563480615615845e-08]
+"frame_secondary" = [-0.05652435123920441, 0.09225743263959885, 0.9941295981407166]
+"length" = 30
+"tip" = [-15.822158813476562, 25.84651756286621, 136.75413513183594]
+
+[["organs"]]
+"axis_id" = 118
+"axis_internode_index_zero_based" = 0
+"base" = [-0.01664525456726551, -0.43893152475357056, 145]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.06925000250339508, -0.9917116165161133, -0.10822460055351257]
+"frame_normal" = [-0.9975708723068237, 0.06965915858745575, -4.470348713425665e-08]
+"frame_secondary" = [-0.0075388336554169655, -0.10796171426773071, 0.9941264986991882]
+"length" = 30
+"tip" = [-2.0941452980041504, -30.19028091430664, 141.75326538085938]
+
+[["organs"]]
+"axis_id" = 146
+"axis_internode_index_zero_based" = 0
+"base" = [0.26386845111846924, 0.3024555742740631, 149.99996948242188]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.6323981285095215, 0.7670401334762573, -0.10826879739761353]
+"frame_normal" = [0.7715757489204407, -0.6361375451087952, -4.377216100692749e-08]
+"frame_secondary" = [0.06887385249137878, 0.08353757858276367, 0.9941216707229614]
+"length" = 30
+"tip" = [19.235811233520508, 23.31365966796875, 146.7519073486328]
+
+[["organs"]]
+"axis_id" = 147
+"axis_internode_index_zero_based" = 0
+"base" = [-0.3172752559185028, -0.08904585987329483, 155.00003051757812]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.9602497220039368, -0.2573327422142029, -0.10816851258277893]
+"frame_normal" = [-0.2588515281677246, 0.9659171104431152, -4.563480615615845e-08]
+"frame_secondary" = [-0.10448183119297028, -0.02799958735704422, 0.9941325783729553]
+"length" = 30
+"tip" = [-29.124767303466797, -7.809028148651123, 151.75497436523438]
+
+[["organs"]]
+"axis_id" = 148
+"axis_internode_index_zero_based" = 0
+"base" = [0.29276007413864136, -0.10364780575037003, 159.99996948242188]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [0.9311798810958862, -0.3481059670448303, -0.10828767716884613]
+"frame_normal" = [-0.35016506910324097, -0.9366880059242249, -4.377215745421381e-08]
+"frame_secondary" = [0.10143179446458817, -0.037918571382761, 0.9941196441650391]
+"length" = 30
+"tip" = [28.22815704345703, -10.54682731628418, 156.7513427734375]
+
+[["organs"]]
+"axis_id" = 149
+"axis_internode_index_zero_based" = 0
+"base" = [-0.12266350537538528, 0.20561236143112183, 165.00001525878906]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.5558522343635559, 0.8242101669311523, -0.10819400101900101]
+"frame_normal" = [0.8290770053863525, 0.5591344237327576, -3.725290298461914e-08]
+"frame_secondary" = [-0.06049498915672302, 0.08970114588737488, 0.9941298365592957]
+"length" = 30
+"tip" = [-16.79823112487793, 24.931917190551758, 161.7541961669922]
+
+[["organs"]]
+"axis_id" = 162
+"axis_internode_index_zero_based" = 0
+"base" = [0.01128923986107111, -0.19993211328983307, 170]
+"diameter_bottom" = 30
+"diameter_top" = 30
+"frame_main" = [-0.025911588221788406, -0.993788480758667, -0.10822732746601105]
+"frame_normal" = [-0.9996602535247803, 0.026064705103635788, -4.284084198502569e-08]
+"frame_secondary" = [-0.0028209108859300613, -0.10819054394960403, 0.9941262006759644]
+"length" = 30
+"tip" = [-0.7660583853721619, -30.013586044311523, 166.753173828125]
+
+["provenance"]
+"architecture_prefix_byteidentical" = true
+"architecture_reference_raw_sha256" = "fde480eab32705dd9752694ae0c32996ce36343d9b9406ad626d8f252e6f1bbe"
+"architecture_uniform_count" = 414
+"architecture_uniform_tape_sha256" = "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+"binary_sha256" = "29740338c3d1ac1a0ab9981a871b8ebdebda79cf48ea1e1bfaeca3191853b395"
+"build_manifest_sha256" = "e8bd80fcd5dc98a2d43077fb33e5457801043e78f635cf63f4c5cd6f2e962e76"
+"expected_data_origin" = "native_cpp_geometry_profile_source"
+"final_discarded_geometry_uniform_count" = 1
+"full_raw_sha256" = "5159a708b01e3551962eb16258fc4cd2598a0127654f6e7d3e7e8d6f701b0af2"
+"geometry_alea_call_count" = 72
+"geometry_effective_inputs_imposed" = false
+"geometry_equations_changed" = false
+"geometry_raw_sha256" = "03947efaaf1b127528fcd95d79558996b6becec87e407dd93b87a1382da550af"
+"geometry_rng_contract" = "native MT streams unchanged; all native geometry draws observed; fourth Float32 computeAlea value is the effective axis input"
+"geometry_rng_counter_after" = 1
+"geometry_rng_counter_before" = 624
+"geometry_rng_stream_after" = 0
+"geometry_rng_stream_before" = 0
+"geometry_uniform_count" = 289
+"header_sha256" = "a3a5104f43251ec54e4232e4bceeb58475d002f97dac41a6ccc19e3ba90c2b04"
+"image_sha256" = "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8"
+"instrumented_source_tree_sha256" = "e176ef4b62e76d9f29ed0efb1649e32379e4aa2aa960a79dc59398ab78c67d61"
+"limitations" = ["independent instrumented historical source, not archived binary identity", "no cross-language raw RNG state equivalence claimed", "no native tessellated vertices/faces exported; actual cones and full frames only"]
+"native_geometry_float_precision" = "Float32 frames/endpoints/diameters; length getter double"
+"observer_sha256" = "db3f4fbc0d7d26284449049d65e4f429edadceafd3d72c5924e0a7e8d3c018e4"
+"parameter_sha256" = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+"platform" = "linux/arm64"
+"producer_sha256" = "21bb1d74aef1dfd917520a896323a983243e3a15e04c702ed35a697376fbddf9"
+"profile" = "rauh"
+"publisher_sha256" = "98f016b86553f4351c4fb0b14a8ef19774441ea6c1db6bcb9046971f19d33c11"
+"repeated_full_native_capture_byteidentical" = true
+"requested_stage" = 2
+"seed" = 1
+"source_tree_sha256" = "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+"units" = "native historical FPA length units; no conversion"

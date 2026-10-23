@@ -1,0 +1,41 @@
+"asset_count" = 3
+"case_count" = 3
+"kind" = "authored_cpp_symbol_mesh_reference"
+"owner_count" = 0
+"schema_version" = 1
+
+[["artifacts"]]
+"path" = "authored_inputs.toml"
+"sha256" = "9c523f9ee0c20bd58ee4b13f37cedf8cb562e2a21e906280f019e311bcba3765"
+
+[["artifacts"]]
+"path" = "reference.toml"
+"sha256" = "dd6e48c073c546c1989e5e5ea45c36eb6fdfd992eefd10c85d5e2a3c88c36b9f"
+
+[["artifacts"]]
+"path" = "inventory.toml"
+"sha256" = "83d740e61433bda944079e132820a4f69fb7244f8470cf80bb93c77fb63d1658"
+
+[["artifacts"]]
+"path" = "native_meshes.jsonl"
+"sha256" = "432ed2725f9b57de96864cadccf068d943dad3ce97d7e0993f054559533cdc9b"
+
+[["artifacts"]]
+"path" = "provenance.json"
+"sha256" = "e04b6ad639b15e17d2d9b37c5a5b722670401e96ab1bc1584847acdc34e99277"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/capture_authored_symbol_meshes.py"
+"sha256" = "25b06de932dc53dad7431e90803c01005872485a9ccebd780e17654b204e9b22"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/smb_symbol_observer.cpp"
+"sha256" = "1d0bc9c765ed93c517eaa680b3cb39210398c8e2777f1d0e473ad33bad22e6d3"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/capture_mechanisms.py"
+"sha256" = "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+
+[["tools"]]
+"path" = "reference/legacy/cpp/extract_mechanisms.py"
+"sha256" = "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"

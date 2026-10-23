@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "authored_inputs.toml": "9c523f9ee0c20bd58ee4b13f37cedf8cb562e2a21e906280f019e311bcba3765",
+    "inventory.toml": "83d740e61433bda944079e132820a4f69fb7244f8470cf80bb93c77fb63d1658",
+    "native_meshes.jsonl": "432ed2725f9b57de96864cadccf068d943dad3ce97d7e0993f054559533cdc9b",
+    "reference.toml": "dd6e48c073c546c1989e5e5ea45c36eb6fdfd992eefd10c85d5e2a3c88c36b9f"
+  },
+  "asset_count": 3,
+  "binary_sha256": "e545b9e9c67b71ef328f0c7e2a101d2f9bc16ae1d1a5b389fe8893cd390f50b4",
+  "case_count": 3,
+  "cumulative_process_seconds": 1.2500337081146426,
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "native_sources": {
+    "VitisPlugins/OutputObj/ObjFormat.cpp": "486ce23b89bfe2110d25ee0f80cde3d95bff71e49cee1b25d65f9a2b4a7d8c12",
+    "VitisPlugins/OutputObj/Symbole.h": "6e1a916aafa5ba885591dc8e22e1b76ec5f4faad26793ec898fe78f0f032ca7a",
+    "VitisPlugins/OutputObj/common.cpp": "0cfe7e52dbf8428efd5f0776d23ff95b3d143310053b9164fbee6c64e7ab2655",
+    "VitisPlugins/OutputObj/common.h": "1f244a3e84decbc73069dae4897c97f8d4f760e4894d00395cb3aa0d771e23c3"
+  },
+  "owner_count": 0,
+  "process_budget_seconds": 30,
+  "random_draws": 0,
+  "redistribution_scope": "only entirely authored geometric inputs and their independent native observations",
+  "schema_version": 1,
+  "tools": [
+    {
+      "path": "reference/legacy/cpp/capture_authored_symbol_meshes.py",
+      "sha256": "25b06de932dc53dad7431e90803c01005872485a9ccebd780e17654b204e9b22"
+    },
+    {
+      "path": "reference/legacy/cpp/smb_symbol_observer.cpp",
+      "sha256": "1d0bc9c765ed93c517eaa680b3cb39210398c8e2777f1d0e473ad33bad22e6d3"
+    },
+    {
+      "path": "reference/legacy/cpp/capture_mechanisms.py",
+      "sha256": "0c22c56a0eb32589bbfbb616eb6c8b11d1a8bc5879edf12363089bedd3031d9b"
+    },
+    {
+      "path": "reference/legacy/cpp/extract_mechanisms.py",
+      "sha256": "058c7b3b4a685696466a284d52349e4e28aa6d0728697b62f43bf7fa1420660b"
+    }
+  ],
+  "two_identical_materializations_per_case": true
+}

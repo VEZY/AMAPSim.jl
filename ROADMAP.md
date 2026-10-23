@@ -559,36 +559,36 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   indépendantes, capturées deux fois à l'identique au stade 2. Les **195 cônes
   Rauh et 105 cônes Merisier** correspondent tous aux entre-nœuds Julia, sans
   organe supplémentaire ni géométrie absente dans ce périmètre. Longueurs et
-  diamètres passent les seuils déclarés. Après la correction des repères presque
-  verticaux (`e7fe847`), **`2e19e29` corrige les attaches radiales et les
-  insertions primaires des modes 1 et 6** : garde sur l'angle nominal, décalage
-  `0,4 × diamètre supérieur du porteur`, propagation aux descendants et
-  phyllotaxie primaire randomisée persistée. Le primaire Merisier est en mode 1
-  à l'âge 1 ; son écart de phase précédent ne provenait donc pas du mode 6.
+  diamètres passent les seuils déclarés. Après les corrections des repères presque
+  verticaux (`e7fe847`), des attaches radiales et des primaires (`2e19e29`),
+  **`780595e` applique aussi la garde native aux latérales du mode 6 et aux
+  enfants virtuels utilisés pour la déviation du porteur**. Le calcul partagé
+  conserve une référence séparée du repère courant, les opérations Float32 et
+  le recalage vers le haut, puis respecte le contrat orthonormal PlantGeom.
+  Huit petits cas C++ supplémentaires couvrent les deux composantes horizontales,
+  les seuils Float32 et l'insertion nulle ; ils distinguent l'effet de la garde
+  des derniers arrondis de produits matriciels.
   À tirages et entrées identiques, le résidu maximal des extrémités passe de
-  **0,675637 à 0,004419 cm pour Rauh**, et de **0,222385 à 0,004069 cm pour
-  Merisier**, par rapport à `41c0a71`. Les repères natifs Float32 sont projetés
-  vers le contrat orthonormal PlantGeom. La petite garde de direction appliquée
-  à une référence séparée reste absente sur les latérales du mode 6 ; la
-  propagation de repères C++ bruts légèrement obliques diffère aussi. Coordonnées
-  et repères ne passent donc pas encore tous les seuils, conservés à
-  `atol=rtol=1e-6` sans élargissement. Les petits oracles C++ indépendants couvrent
-  flexion presque verticale, insertion primaire et décalage radial.
+  **0,00441928 à 0,00441885 cm pour Rauh**, et de **0,00406865 à 0,00334410 cm
+  pour Merisier**, par rapport à `2ce00c8`. Les anciens écarts Z des axes
+  Merisier 59/64 sont corrigés à environ 0,0000011/0,0000139 cm. Les plus grands
+  écarts restants sont cohérents avec la propagation de repères C++ légèrement
+  obliques et leur projection vers des repères propres dans Julia ; leur
+  attribution complète reste ouverte. Coordonnées et repères ne passent pas
+  encore tous les seuils, conservés à `atol=rtol=1e-6` sans élargissement.
   Les préfixes architecturaux restent exactement les 414/229 tirages partagés,
   avec MTG final conforme aux mêmes références. Les états RNG architecturaux
   complets sont identiques avant/après géométrie, ainsi que le RNG géométrique
   Julia ; les entrées natives conditionnelles sont inchangées. Cela ne vaut pas
-  égalité globale des sous-flux RNG C++/Julia. **1 036 assertions ciblées** passent
-  via Kaimon : 699 géométriques, 286 contrôleur/éditeur et 51 comparateur/intégrité.
-  Les cinq tentatives, premier passage de tests corrigé inclus, totalisent
-  **294,924 s / 600 s**, sans dépassement. Aucune nouvelle suite complète,
-  validation de l'interface graphique ni mesure de performance optimisée n'est
-  revendiquée. Les figures régénérées et inspectées partagent caméra et limites ;
-  elles montrent les lignes centrales, sans tessellation C++ inventée.
+  égalité globale des sous-flux RNG C++/Julia. **1 129 assertions ciblées**
+  passent via Kaimon, en **264,826 s / 600 s** cumulées sur les processus
+  contrôlés. Les figures ont été régénérées et inspectées. Ce lot ne répète pas
+  la suite complète, les tests de l'interface graphique ni les mesures optimisées.
+  Les figures partagent caméra et limites et montrent les lignes centrales.
   Voir [comparaison, figures et validation](dev/parity/README.md) et
   [causes des écarts](dev/parity/KNOWN_DIFFERENCES.md). PAR-4 reste ouvert pour
-  la garde latérale et les limites de repères restantes, puis les autres types
-  géométriques, feuilles et maillages natifs.
+  les différences de repères restantes, puis les autres types géométriques,
+  feuilles et maillages natifs.
 - [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
   un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
   utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.

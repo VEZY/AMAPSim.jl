@@ -1,15 +1,16 @@
 date = "2026-10-23"
-core_commit = "2e19e29884200e4b7377b96d18ccf3aba5719279"
+core_commit = "780595e15a3cd9820812c4ba95c955bc8a3aa44e"
 status = "focused_tests_passed_geometry_residuals_remain"
 julia_execution = "Kaimon 35d42da5; controlled children, one Julia thread, O0, no inlining"
 full_package_suite_rerun = false
 performance_qualification = false
 numerical_thresholds_unchanged = true
 final_source_guards_unchanged = true
-final_assertions = 1036
-geometry_regression_assertions = 699
+final_assertions = 1129
+geometry_regression_assertions = 792
 native_vertical_frame_assertions_included = 38
 primary_attachment_assertions_included = 146
+lateral_mode_six_assertions_included = 92
 controller_editor_assertions = 286
 graphics_assertions = 0
 comparator_fixture_assertions = 51
@@ -19,40 +20,35 @@ final_physical_mtg_matches_native = true
 architecture_rng_unchanged_during_geometry = true
 geometry_rng_equal_to_baseline_and_unchanged = true
 global_cross_language_geometry_rng_parity_claim = false
-baseline_commit = "41c0a718e3221766f9e6a50db84462172aaf5248"
-maximum_endpoint_error_before = [0.6756366491317749, 0.22238487363055368]
-maximum_endpoint_error_after = [0.004419283399978546, 0.004068651950280611]
+baseline_commit = "2ce00c82ac32b3053ffec18e9b6ecc7d4a0b67b6"
+maximum_endpoint_error_before = [0.004419283399978546, 0.004068651950280611]
+maximum_endpoint_error_after = [0.004418845202030397, 0.0033440998228457808]
 geometry_unit = "native historical FPA centimetres"
 
 [budget]
 limit_seconds = 600
-all_attempts_child_seconds = 294.92432129
-attempts = 5
+all_attempts_child_seconds = 264.825973251
+attempts = 4
 timed_out_attempts = 0
-note = "First focused test attempt had two failures: Float32 expectation and duplicate stored-frame plagiotropy projection. Both fixed; final tests and both real comparisons passed on guarded final sources. Figures rendered separately without repeating the graphical editor workflow."
+note = "Initial focused test attempt had two virtual-child angle expectation failures: rad2deg does not invert the historical FPA conversion factor 0.0174533. Resolved parsed angles and an explicit conversion assertion fixed the tests; production sources stayed unchanged across the real-profile comparison and final test pass. All attempts included."
 
-[children."candidate"]
-seconds = 74.767031333
-exitcode = 0
-timed_out = false
-
-[children."tests"]
-seconds = 36.189057
-exitcode = 1
-timed_out = false
-
-[children."tests-final"]
-seconds = 74.969252833
-exitcode = 0
-timed_out = false
-
-[children."comparison-final"]
-seconds = 68.320085708
+[children."comparison"]
+seconds = 74.578605042
 exitcode = 0
 timed_out = false
 
 [children."plots"]
-seconds = 40.678894416
+seconds = 39.838424709
+exitcode = 0
+timed_out = false
+
+[children."tests"]
+seconds = 43.855683625
+exitcode = 1
+timed_out = false
+
+[children."tests-final"]
+seconds = 106.553259875
 exitcode = 0
 timed_out = false
 
@@ -65,23 +61,32 @@ GLMakie = "0.13.16"
 Distributions = "0.25.132"
 
 [tested_sources_sha256]
-"src/geometry/reconstruction.jl" = "7189147f8c8c2eed0fe99f203dd6fd28705aeae300a5e25a702ef4c2bf472028"
+"src/geometry/reconstruction.jl" = "4f75629f5320252d2d4de448e55e8225708ef52f1a170705cc7b26812c85b5cc"
 "dev/geometry_parity.jl" = "58ff1eb820b135178d50267127174ca3aa509693f1e710372db954eefe56b7b0"
 "dev/parity/test_geometry_parity.jl" = "287f2bfee7ebc6d7a2e4438d90c4111cbe516f3ab92558ac8505fca0cb4e9ee7"
-"test/test-legacy-attachment-geometry.jl" = "ffd22d85cf0418819510b739ed79a24dde93b9447950f9bfb3a89402b67bd1b4"
+"test/test-lateral-six-geometry.jl" = "8d5d00c6de0c7f07f0f76f67d0751b51d2351e8473d8f9c08443309b556d277c"
+"test/test-legacy-attachment-geometry.jl" = "099e23cdd82617d8633488ce6c67a7bd6dc03f51579b7d58cc070f50df97f2ee"
 "test/test-primary-insertion-geometry.jl" = "fd93f4216041deab061cafe279db3c8bbe9708f478f60a664e1360b7dec2aa16"
 "test/test-legacy-vertical-geometry.jl" = "fec6dbaa7a7f6301f9b7f75d2ad80c9024cf813f60cb42451f67542147a57411"
 "test/test-geometry-kernels.jl" = "b5f86ba6869c174b624e5a765724d51fb685ac83becfbef67ce27649e9998ba9"
-"test/test-geometry-reconstruction.jl" = "42f7152a2355da85d83d09660e955b90c5de1018120750c6ecf6a8fda2d95240"
+"test/test-geometry-reconstruction.jl" = "16ea5ca2c1986b4f0f840da519483f55ecdb4592ea87e909843feaa0551302ff"
 
 [report_artifacts_sha256]
-"dev/parity/results/merisier/merisier-comparison.toml" = "eb40520dd5b8151d9cde88f33131319880a1ac3e9b4c7272b069fd746ac7e4a2"
-"dev/parity/results/merisier/merisier-geometry.png" = "e470d11302c8e70e06bb18685cf9b0f742f054e68f7f215b2b5ae00390ccd847"
-"dev/parity/results/rauh/rauh-comparison.toml" = "35b7fe38b59d13df98a7403639e2de6bd6ebf2660a803e725c7b4639ab75d482"
-"dev/parity/results/rauh/rauh-geometry.png" = "b1f31f8fa97ca131139b6c7b69e371bee03d34d4f5e944da94355def73a79b0d"
+"dev/parity/results/merisier/merisier-comparison.toml" = "f8fbd9dd881d50f4dfe05eb9986fc7c393c5e1fd4d9899677bec88d42c4384d9"
+"dev/parity/results/merisier/merisier-geometry.png" = "419f1391112ab6de0e8fc0c3b56bf0343483c01c96015ebc0b1185ec8ec8eb17"
+"dev/parity/results/rauh/rauh-comparison.toml" = "ac24faf0cdb0f9b5d06d074dbaf1eccb3b32b92ac6cafc7f55e779b012ac4392"
+"dev/parity/results/rauh/rauh-geometry.png" = "08cd68f14c768654f2c7f208a11b82168562d974dd1db086c202cd0c05ebb422"
+
+[native_oracle]
+additional_cases = 8
+native_repetitions = 2
+repeated_raw_identical = true
+random_draws = 0
+"lateral_six_provenance.json" = "4febd25aed119353685826343bc357d1eb111051887563b4a9625de90d5804a5"
+"lateral_six_cases.toml" = "a31ad5e646b5b68f040038182206e812c0acc750874d3c18d056e6aa16a57701"
 
 [architecture_rng_observations]
-rauh_serialized_bytes = 2078593
-rauh_before_and_after_sha256 = "4bc49c2e110e7bd4f11153f9840dda6cba91fc3eeb67b4c21eae07c7432f69fb"
-merisier_serialized_bytes = 1162527
-merisier_before_and_after_sha256 = "4d3e8f7bc72f6d9e161c7cfc019cc8144c3413a93246f939cf577f1933b330d3"
+rauh_serialized_bytes = 2078609
+rauh_before_and_after_sha256 = "115f1b6f7c88ce9c0a81e178c4a63dbfb97e0bf711f70f44f7576ca82ddb9ea3"
+merisier_serialized_bytes = 1162591
+merisier_before_and_after_sha256 = "68330f65b97e00e0676dd483f4ff80c30ae60a4f06ef0f34643ca66c99f4269c"

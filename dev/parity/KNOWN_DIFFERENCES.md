@@ -1,46 +1,73 @@
 # Known geometry differences
 
-This qualification leaves production geometry unchanged. Full cone coverage and
-close dimensions do not establish coordinate or frame parity; PAR-4 stays open.
-The native reference uses the historical source tree
+The stage-two rerun includes the legacy near-vertical bending correction. Cone
+coverage is complete and dimensions agree within the diagnostic thresholds;
+coordinate and frame residuals still leave PAR-4 open. The native source tree is
 `30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`.
-Line numbers below refer to that external tree, not to copied simulation code.
+Native line numbers below refer to that external tree.
 
-## Near-vertical bearer frames
+## Corrected bending rule and proper-frame boundary
 
-In `VitisModels/AmapSimMod/GeomBrancAMAP.cpp`, ordinary bending calls
-`axeInsertionOn(currentTriedron, currentTriedron, 8, ...)` at line 789. The
-single-internode `SimpleImmediateOrgan` path uses the same mode at line 1077.
-Mode 8 rotates the direction and then calls `determine_plagio` toward world up
-(lines 468–478). `determine_plagio` (lines 104–131) delegates to
-`VitisCore/Include/UtilMath.h::projection_plan` (lines 191–220), which forces the
-secondary vector to `(1, 0, 0)` when the projected vector has squared norm below
-`0.0001`. This is an explicit legacy threshold rule.
+`GeomBrancAMAP.cpp::axeInsertionOn` changes the reference main X component to
+`Float32(0.0001)` when both horizontal components have magnitude below `0.0001`
+(lines 325–329). Ordinary bending passes the same matrix as current and reference
+(line 789), so the guard also perturbs the current main direction. The
+single-internode path uses the same mode at line 1077. Even a zero bend runs
+this guard and subsequent frame releveling.
 
-Julia's `_transport_gravity_bending_frame` in
-[`reconstruction.jl`](../../src/geometry/reconstruction.jl) rotates the existing
-complete frame. It preserves the transverse phase instead of applying that
-legacy post-bending reset. At Merisier stage 2, bearer axes 10 and 11 approach
-vertical at internode index 18. C++ consequently resets both secondary vectors
-to global X. Their single-internode Nature-2 children, axes 64 and 59 respectively,
-then receive effectively the same insertion frame. They also share the same
-observed fourth native `computeAlea` value, `0.1140751838684082` from stream 24.
-Julia retains their different bearer phases; the observed child azimuth
-residuals are approximately 95.46° and 178.57°. This explains the large paired
-tip residuals despite a much closer whole-plant centerline envelope. The native
-owner IDs use the same architectural observer map, rather than display numbers.
+Mode 8 (lines 468–478) constructs its pre-bend frame using the default light
+vector `(0, 0, 100)`, rotates the current frame, then calls `determine_plagio`
+toward unit world up. `determine_plagio` (lines 104–131) uses
+`UtilMath.h::projection_plan` (lines 191–220): when the unnormalized projection's
+squared norm is below `0.0001`, its secondary falls back to global X. The light
+magnitude therefore matters before bending. Previously Julia transported the
+old transverse phase instead of applying this final reset. Near-vertical
+Merisier bearers 10/11 then gave their Nature-2 children 64/59 markedly different
+azimuths despite the same native effective random input.
 
-## Near-vertical direction perturbation
+[`_legacy_gravity_bending_frame`](../../src/geometry/reconstruction.jl) now
+implements that guard, Float32 rotation order and releveling. It then normalizes
+the main and projects the secondary perpendicular to it to satisfy PlantGeom's
+proper orthonormal frame contract. Native fallback secondary/normal vectors can
+be skewed: preserving their raw components would violate that contract. The
+[compact native oracle](../../test/fixtures/legacy_vertical_geometry/) retains
+raw native observations and separately derived proper-boundary expectations;
+the [focused regression](../../test/test-legacy-vertical-geometry.jl) tests the
+boundary, strict thresholds, zero-angle behavior and bearer-to-child phase.
 
-Before applying any insertion mode, `axeInsertionOn` checks both horizontal
-components of its reference direction. If both magnitudes are below `0.0001`,
-it sets the X component to `0.0001` (`GeomBrancAMAP.cpp`, lines 325–329). In bending
-calls the current/reference matrices alias, so this also perturbs the current
-direction. Rauh's second 5-unit segment consequently ends at native X ≈ 0.0005
-rather than approximately zero in Julia. Subsequent support coordinates can
-accumulate this difference.
+The maximum Merisier endpoint component residual falls from 38.925875 to
+0.222385 native units; Rauh changes from 0.675881 to 0.675637. Thresholds remain
+`atol=rtol=1e-6`. These changes do not establish complete geometric parity.
 
-Neither difference is corrected or normalized away by this report. A future
-change needs a focused near-vertical bearer/child test, a review of the intended
-legacy compatibility policy, and renewed geometry/visual checks. No alteration
-of native poses, coordinate fitting, or relaxed threshold is used to claim parity.
+## Remaining primary insertion mode 6
+
+Native `initGeomtry` applies `axeInsertionOn` to primary axes too
+(`GeomBrancAMAP.cpp`, lines 161–191); it only skips the bearer lookup.
+`computeInsertAnglePhy` supplies nominal primary phyllotaxy zero (lines 513–516),
+but mode 6 adds `π × aleas × (0.5 − alea)`, rotates around the guarded reference
+main/normal and relevels toward world up (lines 446–453).
+
+Julia's primary initialization in
+[`reconstruction.jl`](../../src/geometry/reconstruction.jl) currently handles
+insertion type 1 only. Merisier's first native secondary is approximately
+`(0.917130, −0.398588, 0.00000829)`, while Julia starts along X. This identifies a
+remaining insertion mechanism; the bending correction does not add it. The
+corrected maximum frame component residual remains 0.398588.
+
+## Remaining radial attachment position
+
+Native `initGeomtry` calls `computeInsertTranslation` when insertion type is not
+1 and the insertion angle is nonzero (`GeomBrancAMAP.cpp`, lines 199–204).
+`GeomBrancCone.cpp` (lines 140–155) attaches at the bearer tip plus the normalized
+projection of the child's main into the bearer plane, scaled by
+`0.4 × bearer_top_diameter`. `UtilMath.h::projection_mat` (lines 222–226) uses the
+raw native normal, despite normalizing an unused copy.
+
+Julia currently sets `InsertionMode="CENTER"` for the corresponding lateral
+attachment in [`reconstruction.jl`](../../src/geometry/reconstruction.jl).
+Native Rauh axis 80, attached to primary internode index 23, has an attachment
+offset norm of 0.680000010, matching `0.4 × diameter = 0.680000019`. Its Y offset
+is −0.675636649, equal to the corrected maximum coordinate component residual.
+Merisier axis 15 at primary index 17 similarly has offset norm 0.231280017.
+These source rules and observations identify the next attachment work; no
+coordinate fitting, native-pose injection or threshold relaxation is used here.

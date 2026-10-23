@@ -8,49 +8,61 @@ are under `test/fixtures/geometry_profiles_replay/`.
 
 ## Stage-two qualification, 2026-10-23
 
-The comparisons completed against independent instrumented C++ source, with
-**complete cone coverage and close dimensions, but unresolved coordinate/frame
-differences**. This is not a geometric parity pass. The native observations are
-not an assertion of archived-binary identity.
+The legacy near-vertical bending correction substantially reduces the Merisier
+endpoint discrepancy. **Coordinate and frame parity remain unresolved**; this
+is a bounded qualification against instrumented historical C++ source, not a
+claim of archived-binary identity or global AMAPsim parity.
 
-| Profile | Matched cones | Maximum endpoint component error | Maximum length/diameter error | Maximum centerline-envelope edge error |
+| Profile | Matched cones | Maximum endpoint error, before → corrected | Maximum frame component error, before → corrected | Corrected maximum length/diameter error |
 | --- | ---: | ---: | ---: | ---: |
-| Rauh | 195 / 195 | 0.675881 | 3.815 × 10⁻⁷ | 0.376982 |
-| Merisier | 105 / 105 | 38.925875 | 1.068 × 10⁻⁷ | 0.082245 |
+| Rauh | 195 / 195 | 0.675881 → 0.675637 | 0.000238321 → 0.000140989 | 3.815 × 10⁻⁷ |
+| Merisier | 105 / 105 | 38.925875 → 0.222385 | 1.999689 → 0.398588 | 1.068 × 10⁻⁷ |
 
-All lengths above use native historical FPA units, with no conversion. No
-internode is missing or lacks coordinates within this cone-only scope. All
-585/315 length/diameter observations lie within the declared diagnostic
-thresholds. Endpoint vectors exceed those thresholds in 387/390 Rauh and
-209/210 Merisier observations. The small Merisier envelope residual therefore
-does **not** establish correct positions of individual organs.
+“Before” is commit `c2d96a4a60b20eddfad61ce69f60e5833c95777c`; the corrected
+column is the `e7fe847` rerun with the same native architecture tapes and
+geometry inputs. Endpoint errors and dimensions use native FPA units, with no
+conversion; frame errors are dimensionless. All 585/315 dimension observations
+remain within the declared diagnostic thresholds. Endpoint vectors exceed
+those thresholds in 306/390 Rauh and 209/210 Merisier observations. Corrected
+maximum centerline-envelope edge errors are 0.377050 and 0.083885, respectively.
+A close envelope does not establish correct individual organ coordinates.
 
 The [Rauh report](results/rauh/rauh-comparison.toml) and
 [Merisier report](results/merisier/merisier-comparison.toml) retain exact residual
 maxima, first divergences, worst samples and complete organ observations. Both
-absolute and relative diagnostic thresholds are `1e-6`; they label errors and
-are not adjusted to accept the outputs. Actual final tube frames, after bending,
-are measured from their transformed local basis rather than stored pre-bending
-insertion attributes. Their maximum dimensionless component errors are `0.000238321` and
-`1.999689` respectively. The independent nontrivial rotation/scale/translation
-test verifies that observation contract.
+absolute and relative diagnostic thresholds remain `1e-6`; they label errors
+and were not widened. Final tube frames are measured from their transformed
+local basis after bending, rather than stored pre-bending insertion attributes.
+An independent rotation/scale/translation test checks that observation contract.
 
-[Known differences](KNOWN_DIFFERENCES.md) trace two mechanisms: the historical
-near-vertical direction perturbation, and post-bending projection/reset of a
-nearly vertical bearer's transverse frame. Merisier's largest discrepancies
-belong to Nature-2 axes 59 and 64; their bearers' different transverse phases
-lead to markedly different child azimuths. Production geometry is unchanged.
-These findings do not retroactively qualify an older comparison on another
-trajectory or complete PAR-4.
+[`_legacy_gravity_bending_frame`](../../src/geometry/reconstruction.jl) now
+reproduces the guarded near-vertical main perturbation, native Float32 bending
+operations and post-bending gravity releveling, including at zero bend angle.
+It normalizes the result into a proper orthonormal PlantGeom frame: native
+fallback frames can be skewed, so raw frame-entry identity is not the boundary
+contract. The small [native frame oracle](../../test/fixtures/legacy_vertical_geometry/)
+keeps raw C++ observations separate from the independently derived proper frame.
+[Known differences](KNOWN_DIFFERENCES.md) documents this boundary and the
+remaining primary mode-6 insertion and radial attachment mechanisms. PAR-4
+remains open.
 
 The conditional geometry inputs comprise 72/43 native effective axis values.
-The Julia fallback RNG remains unchanged in both cases. Native receipts retain
-289/173 actual geometry uniform draws, including a final discarded draw that
-advances the native caller stream. Thus this is **not** raw global RNG parity;
-the 414/229-uniform architectural prefixes remain byte-identical to their
-existing native references. Native captures repeat byte-identically. The
-CI-discoverable wrapper passes 51 assertions: 35 comparator contracts plus 16
-native-fixture checks. Real replay completion is separate from these fast tests.
+The full actual architecture ReplayRNG is serialized immediately before and
+after detached geometry construction: all 2,078,573/1,162,659 bytes are unchanged,
+without invoking its copy callback. The Julia fallback RNG is also unchanged.
+The existing 414/229-uniform architectural prefixes and final physical MTG
+checks still match their native references. Native receipts separately retain
+289/173 geometry draws, including a final discarded draw that advances the
+native caller stream. This is **not raw global C++/Julia RNG parity**. Native
+captures repeat byte-identically. The CI-discoverable comparator wrapper has
+passed 51 assertions: 35 pure contracts plus 16 native-fixture checks. These
+fast checks are distinct from completing the two real architecture replays.
+
+The [current validation receipt](validation.toml) records **913 focused assertions**
+(553 geometry, including 38 native-frame checks; 286 controller/editor; 23 graphical;
+51 comparator/fixture checks). All four Julia attempts, including the interrupted
+diagnostic baseline, total **377.034 s within 600 s**. This is not a fresh full
+package-suite run or an optimized performance measurement.
 
 Paired canonical 3D views use the same camera and union bounds. They show
 centerlines, not native tessellation or rendered organ radii:
@@ -66,6 +78,7 @@ dependencies used by the existing replay tools, including Distributions.
 GLMakie is optional and needed only for the static figure, on the main thread.
 
 ```julia
+using AMAPSim
 include("dev/geometry_parity.jl")
 reference = joinpath(pkgdir(AMAPSim), "test", "fixtures",
     "geometry_profiles_replay", "rauh", "reference.toml")

@@ -73,10 +73,12 @@ AMAPSimParameterEditorTests.run_tests()
 
 ![FPA baseline and edited candidate with shared camera](editor-preview.png)
 
-The [current validation receipt](validation.toml) records the focused checks,
+The [editor milestone validation receipt](validation.toml) records the focused checks,
 environment, source hashes and cumulative Kaimon child budget. The final checks
 cover 149 controller, 137 editor, 23 graphical and 51 geometry-comparator
 assertions. This is not a fresh full-package or performance qualification.
+The subsequent [near-vertical geometry correction](../../dev/parity/README.md)
+reruns the controller/editor and graphical checks with the corrected core.
 
 ## What is measured
 

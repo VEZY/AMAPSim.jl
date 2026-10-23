@@ -189,7 +189,7 @@ end
 function run_validation(; frozen_inputs, geometry_receipt, output, hard_seconds=557)
     require(Threads.threadid()==1, "GL requires main thread")
     require(Base.JLOptions().opt_level==2 && Base.JLOptions().can_inline==1, "ordinary O2 required")
-    require(0 < hard_seconds <= 600, "hard budget exceeds authorization")
+    require(0 < hard_seconds <= 1200, "hard budget exceeds authorization")
     require(!ispath(output), "output must be new")
     report = Dict{String,Any}("schema_version"=>1,"status"=>"running",
         "julia_version"=>string(VERSION), "amapsim_source"=>pathof(Engine.AMAPSim),

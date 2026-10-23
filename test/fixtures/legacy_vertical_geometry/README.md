@@ -24,6 +24,7 @@ was built with the image SHA in the receipt using:
 ```sh
 g++ -std=gnu++11 -O0 -fpermissive -DSTATIC_LIB \
   -I/native/VitisCore/Include -I/native/VitisCore/Utilities \
+  -I/native/VitisModels/digR \
   /work/oracle.cpp /native/VitisCore/Vector.cpp /native/VitisCore/Matrix.cpp \
   /native/VitisCore/Archive.cpp /native/VitisCore/VitisObject.cpp \
   -o /work/oracle

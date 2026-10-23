@@ -559,32 +559,36 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   indépendantes, capturées deux fois à l'identique au stade 2. Les **195 cônes
   Rauh et 105 cônes Merisier** correspondent tous aux entre-nœuds Julia, sans
   organe supplémentaire ni géométrie absente dans ce périmètre. Longueurs et
-  diamètres passent les seuils déclarés. Le correctif **`e7fe847`** reproduit
-  la garde de direction presque verticale et le recalage après flexion, même
-  à angle zéro, avec l'arithmétique Float32 et la lumière native de norme 100.
-  Le repère est ensuite rendu orthonormal pour PlantGeom ; la déformation des
-  repères C++ bruts n'est pas propagée. Six petits cas de flexion C++ indépendants
-  et les seuils sont protégés par 38 assertions dédiées.
-  À tirages et entrées identiques, le résidu maximal des extrémités Merisier
-  passe de **38,926 à 0,222 cm** ; Rauh passe de **0,675881 à 0,675637 cm**.
-  Les résidus restants sont localisés : attache radiale native des branches
-  (`0,4 × diamètre supérieur du porteur`) et insertion initiale primaire du
-  mode 6. Coordonnées et repères ne passent donc pas encore tous les seuils,
-  conservés à `atol=rtol=1e-6` sans élargissement.
+  diamètres passent les seuils déclarés. Après la correction des repères presque
+  verticaux (`e7fe847`), **`2e19e29` corrige les attaches radiales et les
+  insertions primaires des modes 1 et 6** : garde sur l'angle nominal, décalage
+  `0,4 × diamètre supérieur du porteur`, propagation aux descendants et
+  phyllotaxie primaire randomisée persistée. Le primaire Merisier est en mode 1
+  à l'âge 1 ; son écart de phase précédent ne provenait donc pas du mode 6.
+  À tirages et entrées identiques, le résidu maximal des extrémités passe de
+  **0,675637 à 0,004419 cm pour Rauh**, et de **0,222385 à 0,004069 cm pour
+  Merisier**, par rapport à `41c0a71`. Les repères natifs Float32 sont projetés
+  vers le contrat orthonormal PlantGeom. La petite garde de direction appliquée
+  à une référence séparée reste absente sur les latérales du mode 6 ; la
+  propagation de repères C++ bruts légèrement obliques diffère aussi. Coordonnées
+  et repères ne passent donc pas encore tous les seuils, conservés à
+  `atol=rtol=1e-6` sans élargissement. Les petits oracles C++ indépendants couvrent
+  flexion presque verticale, insertion primaire et décalage radial.
   Les préfixes architecturaux restent exactement les 414/229 tirages partagés,
   avec MTG final conforme aux mêmes références. Les états RNG architecturaux
   complets sont identiques avant/après géométrie, ainsi que le RNG géométrique
   Julia ; les entrées natives conditionnelles sont inchangées. Cela ne vaut pas
-  égalité globale des sous-flux RNG C++/Julia. **913 assertions ciblées** passent
-  via Kaimon, dont 553 géométriques, 286 contrôleur/éditeur, 23 graphiques et 51
-  de comparateur/intégrité. Les quatre tentatives, diagnostic interrompu inclus,
-  totalisent **377,034 s / 600 s**. Aucune nouvelle suite complète ni mesure de
-  performance optimisée n'est revendiquée. Les figures partagent caméra et
-  limites ; elles montrent les lignes centrales, sans tessellation C++ inventée.
+  égalité globale des sous-flux RNG C++/Julia. **1 036 assertions ciblées** passent
+  via Kaimon : 699 géométriques, 286 contrôleur/éditeur et 51 comparateur/intégrité.
+  Les cinq tentatives, premier passage de tests corrigé inclus, totalisent
+  **294,924 s / 600 s**, sans dépassement. Aucune nouvelle suite complète,
+  validation de l'interface graphique ni mesure de performance optimisée n'est
+  revendiquée. Les figures régénérées et inspectées partagent caméra et limites ;
+  elles montrent les lignes centrales, sans tessellation C++ inventée.
   Voir [comparaison, figures et validation](dev/parity/README.md) et
   [causes des écarts](dev/parity/KNOWN_DIFFERENCES.md). PAR-4 reste ouvert pour
-  corriger les attaches radiales et le mode primaire 6, puis élargir aux autres
-  types géométriques, feuilles et maillages natifs.
+  la garde latérale et les limites de repères restantes, puis les autres types
+  géométriques, feuilles et maillages natifs.
 - [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
   un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
   utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.

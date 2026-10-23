@@ -1,48 +1,59 @@
 date = "2026-10-23"
-core_commit = "e7fe847cf1ed349f7dd3afd12b0c72ebc9d18b6e"
+core_commit = "2e19e29884200e4b7377b96d18ccf3aba5719279"
 status = "focused_tests_passed_geometry_residuals_remain"
 julia_execution = "Kaimon 35d42da5; controlled children, one Julia thread, O0, no inlining"
 full_package_suite_rerun = false
 performance_qualification = false
 numerical_thresholds_unchanged = true
 final_source_guards_unchanged = true
-final_assertions = 913
-geometry_regression_assertions = 553
-native_frame_assertions_included = 38
+final_assertions = 1036
+geometry_regression_assertions = 699
+native_vertical_frame_assertions_included = 38
+primary_attachment_assertions_included = 146
 controller_editor_assertions = 286
-graphics_assertions = 23
+graphics_assertions = 0
 comparator_fixture_assertions = 51
+paired_figures_regenerated_and_inspected = true
 architecture_uniform_counts = [414, 229]
 final_physical_mtg_matches_native = true
 architecture_rng_unchanged_during_geometry = true
 geometry_rng_equal_to_baseline_and_unchanged = true
 global_cross_language_geometry_rng_parity_claim = false
-baseline_commit = "c2d96a4"
-maximum_endpoint_error_before = [0.6758810640657664, 38.92587544166198]
-maximum_endpoint_error_after = [0.6756366491317749, 0.22238487363055368]
+baseline_commit = "41c0a718e3221766f9e6a50db84462172aaf5248"
+maximum_endpoint_error_before = [0.6756366491317749, 0.22238487363055368]
+maximum_endpoint_error_after = [0.004419283399978546, 0.004068651950280611]
 geometry_unit = "native historical FPA centimetres"
 
 [budget]
 limit_seconds = 600
-all_attempts_child_seconds = 377.034389125
-attempts = 4
-timed_out_attempts = 1
-note = "The fresh diagnostic baseline hit its cap before completing a profile; before values come from the published c2d96a4 reports. An opaque RNG serialization barrier then kept the final validation bounded."
+all_attempts_child_seconds = 294.92432129
+attempts = 5
+timed_out_attempts = 0
+note = "First focused test attempt had two failures: Float32 expectation and duplicate stored-frame plagiotropy projection. Both fixed; final tests and both real comparisons passed on guarded final sources. Figures rendered separately without repeating the graphical editor workflow."
 
-[children.baseline]
-seconds = 138.313599042
-timed_out = true
-
-[children.candidate]
-seconds = 80.229346333
+[children."candidate"]
+seconds = 74.767031333
+exitcode = 0
 timed_out = false
 
-[children.tests]
-seconds = 77.340293625
+[children."tests"]
+seconds = 36.189057
+exitcode = 1
 timed_out = false
 
-[children.graphics]
-seconds = 81.151150125
+[children."tests-final"]
+seconds = 74.969252833
+exitcode = 0
+timed_out = false
+
+[children."comparison-final"]
+seconds = 68.320085708
+exitcode = 0
+timed_out = false
+
+[children."plots"]
+seconds = 40.678894416
+exitcode = 0
 timed_out = false
 
 [environment]
@@ -54,14 +65,23 @@ GLMakie = "0.13.16"
 Distributions = "0.25.132"
 
 [tested_sources_sha256]
-"src/geometry/reconstruction.jl" = "c06c98731d857326809c6eb876ad3bb08f3fb46183921590acce93d445b9f565"
+"src/geometry/reconstruction.jl" = "7189147f8c8c2eed0fe99f203dd6fd28705aeae300a5e25a702ef4c2bf472028"
 "dev/geometry_parity.jl" = "58ff1eb820b135178d50267127174ca3aa509693f1e710372db954eefe56b7b0"
+"dev/parity/test_geometry_parity.jl" = "287f2bfee7ebc6d7a2e4438d90c4111cbe516f3ab92558ac8505fca0cb4e9ee7"
+"test/test-legacy-attachment-geometry.jl" = "ffd22d85cf0418819510b739ed79a24dde93b9447950f9bfb3a89402b67bd1b4"
+"test/test-primary-insertion-geometry.jl" = "fd93f4216041deab061cafe279db3c8bbe9708f478f60a664e1360b7dec2aa16"
 "test/test-legacy-vertical-geometry.jl" = "fec6dbaa7a7f6301f9b7f75d2ad80c9024cf813f60cb42451f67542147a57411"
 "test/test-geometry-kernels.jl" = "b5f86ba6869c174b624e5a765724d51fb685ac83becfbef67ce27649e9998ba9"
 "test/test-geometry-reconstruction.jl" = "42f7152a2355da85d83d09660e955b90c5de1018120750c6ecf6a8fda2d95240"
 
 [report_artifacts_sha256]
-"dev/parity/results/merisier/merisier-comparison.toml" = "751cbe3ddc785f81266fce72b92e968c5ae744fae33a509f9aa05f67a209d41a"
-"dev/parity/results/merisier/merisier-geometry.png" = "a80e0507ae016be3654b0c63a71dea3a79a31dccd1fc62900573fe6d27f798bb"
-"dev/parity/results/rauh/rauh-comparison.toml" = "df667f6a383eaa5d33eae0cf9c600b68f93787e6b462a6e131bb2b4cf7a479e6"
-"dev/parity/results/rauh/rauh-geometry.png" = "0631c3f2f0cb8f3c32367778079584544cb327c1e79cc33c3f4c63c3593bac5e"
+"dev/parity/results/merisier/merisier-comparison.toml" = "eb40520dd5b8151d9cde88f33131319880a1ac3e9b4c7272b069fd746ac7e4a2"
+"dev/parity/results/merisier/merisier-geometry.png" = "e470d11302c8e70e06bb18685cf9b0f742f054e68f7f215b2b5ae00390ccd847"
+"dev/parity/results/rauh/rauh-comparison.toml" = "35b7fe38b59d13df98a7403639e2de6bd6ebf2660a803e725c7b4639ab75d482"
+"dev/parity/results/rauh/rauh-geometry.png" = "b1f31f8fa97ca131139b6c7b69e371bee03d34d4f5e944da94355def73a79b0d"
+
+[architecture_rng_observations]
+rauh_serialized_bytes = 2078593
+rauh_before_and_after_sha256 = "4bc49c2e110e7bd4f11153f9840dda6cba91fc3eeb67b4c21eae07c7432f69fb"
+merisier_serialized_bytes = 1162527
+merisier_before_and_after_sha256 = "4d3e8f7bc72f6d9e161c7cfc019cc8144c3413a93246f939cf577f1933b330d3"

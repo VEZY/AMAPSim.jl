@@ -1,73 +1,96 @@
-# Known geometry differences
+# Geometry compatibility and remaining differences
 
-The stage-two rerun includes the legacy near-vertical bending correction. Cone
-coverage is complete and dimensions agree within the diagnostic thresholds;
-coordinate and frame residuals still leave PAR-4 open. The native source tree is
+The current stage-two rerun includes near-vertical bending, primary insertion
+randomization and radial attachment corrections. Cone coverage is complete and
+dimensions meet the diagnostic thresholds. Coordinate/frame residuals and the
+unobserved geometry kinds still leave PAR-4 open. The native source tree is
 `30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`.
 Native line numbers below refer to that external tree.
 
-## Corrected bending rule and proper-frame boundary
+## Corrected near-vertical bending
 
-`GeomBrancAMAP.cpp::axeInsertionOn` changes the reference main X component to
+`GeomBrancAMAP.cpp::axeInsertionOn` changes reference main X to
 `Float32(0.0001)` when both horizontal components have magnitude below `0.0001`
-(lines 325–329). Ordinary bending passes the same matrix as current and reference
-(line 789), so the guard also perturbs the current main direction. The
-single-internode path uses the same mode at line 1077. Even a zero bend runs
-this guard and subsequent frame releveling.
+(lines 325–329). Bending aliases current/reference matrices, including at zero
+angle. Mode 8 (lines 468–478) constructs a pre-bend frame using the default light
+`(0, 0, 100)`, rotates, then relevels toward unit up. `determine_plagio`
+(lines 104–131) uses `UtilMath.h::projection_plan` (lines 191–220), which falls
+back to global X when the unnormalized projection's squared norm is below
+`0.0001`. The pre-bend light magnitude therefore matters.
 
-Mode 8 (lines 468–478) constructs its pre-bend frame using the default light
-vector `(0, 0, 100)`, rotates the current frame, then calls `determine_plagio`
-toward unit world up. `determine_plagio` (lines 104–131) uses
-`UtilMath.h::projection_plan` (lines 191–220): when the unnormalized projection's
-squared norm is below `0.0001`, its secondary falls back to global X. The light
-magnitude therefore matters before bending. Previously Julia transported the
-old transverse phase instead of applying this final reset. Near-vertical
-Merisier bearers 10/11 then gave their Nature-2 children 64/59 markedly different
-azimuths despite the same native effective random input.
+[`_legacy_gravity_bending_frame`](../../src/geometry/reconstruction.jl) follows
+this Float32 sequence, then projects the result to a proper PlantGeom frame.
+The [bending oracle](../../test/fixtures/legacy_vertical_geometry/) retains raw
+C++ vectors separately from its independently derived proper-frame expectations.
 
-[`_legacy_gravity_bending_frame`](../../src/geometry/reconstruction.jl) now
-implements that guard, Float32 rotation order and releveling. It then normalizes
-the main and projects the secondary perpendicular to it to satisfy PlantGeom's
-proper orthonormal frame contract. Native fallback secondary/normal vectors can
-be skewed: preserving their raw components would violate that contract. The
-[compact native oracle](../../test/fixtures/legacy_vertical_geometry/) retains
-raw native observations and separately derived proper-boundary expectations;
-the [focused regression](../../test/test-legacy-vertical-geometry.jl) tests the
-boundary, strict thresholds, zero-angle behavior and bearer-to-child phase.
-
-The maximum Merisier endpoint component residual falls from 38.925875 to
-0.222385 native units; Rauh changes from 0.675881 to 0.675637. Thresholds remain
-`atol=rtol=1e-6`. These changes do not establish complete geometric parity.
-
-## Remaining primary insertion mode 6
+## Corrected primary randomization, modes 1 and 6
 
 Native `initGeomtry` applies `axeInsertionOn` to primary axes too
 (`GeomBrancAMAP.cpp`, lines 161–191); it only skips the bearer lookup.
-`computeInsertAnglePhy` supplies nominal primary phyllotaxy zero (lines 513–516),
-but mode 6 adds `π × aleas × (0.5 − alea)`, rotates around the guarded reference
-main/normal and relevels toward world up (lines 446–453).
+`computeInsertAnglePhy` supplies nominal primary phyllotaxy zero (lines 513–516).
+Modes 1 and 6 still add `π × aleas × (0.5 − alea)` to that phase and randomize
+insertion (lines 362–373 and 446–453). Mode 6 additionally relevels toward up.
 
-Julia's primary initialization in
-[`reconstruction.jl`](../../src/geometry/reconstruction.jl) currently handles
-insertion type 1 only. Merisier's first native secondary is approximately
-`(0.917130, −0.398588, 0.00000829)`, while Julia starts along X. This identifies a
-remaining insertion mechanism; the bending correction does not add it. The
-corrected maximum frame component residual remains 0.398588.
+The Merisier FPA resolves **mode 1 for its age-1 primary**, and mode 6 for age-601
+axes. Its primary's native effective value is `0.7609995603561401` with amplitude
+`0.5`; omitting that randomized phase explained its initial secondary vector's
+0.398588 component error. This was not evidence that the primary used mode 6.
 
-## Remaining radial attachment position
+Julia now supports both primary modes through
+`_legacy_primary_insertion_frame` in
+[`reconstruction.jl`](../../src/geometry/reconstruction.jl), including the
+native separate-reference direction guard and Float32 rotations. The effective
+value is persisted; when absent, a dedicated RNG copy supplies it without
+advancing the caller's existing lateral stream. The compact
+[primary/attachment oracle](../../test/fixtures/legacy_attachment_primary/)
+contains independently captured primary cases for each mode.
 
-Native `initGeomtry` calls `computeInsertTranslation` when insertion type is not
-1 and the insertion angle is nonzero (`GeomBrancAMAP.cpp`, lines 199–204).
-`GeomBrancCone.cpp` (lines 140–155) attaches at the bearer tip plus the normalized
-projection of the child's main into the bearer plane, scaled by
-`0.4 × bearer_top_diameter`. `UtilMath.h::projection_mat` (lines 222–226) uses the
-raw native normal, despite normalizing an unused copy.
+## Corrected radial attachment position
 
-Julia currently sets `InsertionMode="CENTER"` for the corresponding lateral
-attachment in [`reconstruction.jl`](../../src/geometry/reconstruction.jl).
-Native Rauh axis 80, attached to primary internode index 23, has an attachment
-offset norm of 0.680000010, matching `0.4 × diameter = 0.680000019`. Its Y offset
-is −0.675636649, equal to the corrected maximum coordinate component residual.
-Merisier axis 15 at primary index 17 similarly has offset norm 0.231280017.
-These source rules and observations identify the next attachment work; no
-coordinate fitting, native-pose injection or threshold relaxation is used here.
+Native `initGeomtry` applies `computeBending` before attachment. It calls
+`computeInsertTranslation` when insertion mode is not 1 and the **nominal**
+insertion angle is nonzero (`GeomBrancAMAP.cpp`, lines 192–204).
+`GeomBrancCone.cpp` (lines 140–155) adds the normalized child-main projection in
+the bearer plane, scaled by `0.4 × bearer_top_diameter`, to the bearer tip.
+`UtilMath.h::projection_mat` (lines 222–226) uses its raw input normal despite
+normalizing an unused copy.
+
+Julia records that nominal gate as `GeometryRadialAttachment` and computes the
+offset from the child's captured source frame after bending, before its own Euler
+transforms, and the bearer's final geometry frame including Euler/world rotations.
+A temporary-view pass applies each cumulative translation once and carries it
+through successors and nested axes. It uses the bearer's top diameter, not the child's width or bearer
+basal width. No absolute attachment offset is persisted, so stored-only rebuilds
+respond to changed dimensions and plant origin. The
+[focused tests](../../test/test-legacy-attachment-geometry.jl) cover the native
+frames/offset, randomized controls, exact mesh persistence, caller RNG, changed
+dimensions/origin and clearing the gate when nominal insertion becomes zero.
+
+## Remaining numerical and observation scope
+
+Against commit `41c0a71`, maximum endpoint component errors fall from
+0.675637 to 0.00441928 for Rauh and from 0.222385 to 0.00406865 for Merisier,
+in native FPA units. Maximum frame component errors are 0.000140989 and
+0.000184601. Diagnostic thresholds remain `atol=rtol=1e-6`; many observations
+still exceed them.
+
+The largest remaining Merisier Z residuals on Nature-2 axes 59/64 trace to the
+small separate-reference main-X guard at `GeomBrancAMAP.cpp`, lines 325–329.
+The corrected primary path applies it; lateral mode 6 still uses the existing
+strict proper-frame public insertion helper without that perturbation. An
+analytic calculation with the native guarded rotation accounts for nearly all
+of these children's remaining Z-direction differences. This is a distinct small
+legacy mechanism still to implement, rather than a generic roundoff label.
+
+Rauh's axis-66 residual is consistent with propagation of a native skew
+transverse frame: primary internode index 10 retains an approximately `1e-4`
+normal-Z component in C++, whereas the proper boundary removes it before later
+branches inherit the frame. Native fallback transverse frames can be skewed;
+Julia preserves their main direction and phase through an orthonormal boundary
+instead of propagating that skew. Float32 source arithmetic and accumulation
+also differ from subsequent Julia placement. The measured residuals bound these
+two stage-two cases without separately attributing every remaining component.
+
+Native non-cone geometry, leaves and tessellated mesh identity remain unobserved.
+Conditional shared effective geometry inputs and unchanged Julia RNG states do
+not establish raw global C++/Julia RNG parity.

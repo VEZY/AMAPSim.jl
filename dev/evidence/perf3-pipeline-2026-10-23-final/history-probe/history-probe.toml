@@ -1,0 +1,56 @@
+length = 2
+retained_indices = [7, 8, 11, 12]
+scope = "pure GrowthFrame bounded history, no GL or biology"
+
+[[rows]]
+index = 0
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 1
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 2
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 3
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 4
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 5
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 6
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 7
+owners_retained = true
+vertices_retained = true
+[[rows]]
+index = 8
+owners_retained = true
+vertices_retained = true
+[[rows]]
+index = 9
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 10
+owners_retained = false
+vertices_retained = false
+[[rows]]
+index = 11
+owners_retained = true
+vertices_retained = true
+[[rows]]
+index = 12
+owners_retained = true
+vertices_retained = true

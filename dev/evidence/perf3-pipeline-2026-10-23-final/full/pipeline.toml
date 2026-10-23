@@ -1,0 +1,1937 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+amapsim_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+elapsed_seconds_including_module_load = 256.629365541
+error = "pipeline validation: evicted display buffers remain strongly referenced: 2 vertex vectors, 2 owner vectors"
+execution_scope = "serial manual driver on main thread; available Julia threads recorded separately"
+geometry_seed = 0
+glmakie_source = "/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl"
+glmakie_version = "0.13.16"
+hard_validation_budget_seconds = 560
+inline_enabled = 1
+julia_version = "1.13.1"
+limits = ["One bounded serial GL pilot, two warm repetitions per horizon, descriptive p95; not a frame-rate guarantee.", "Frame timers exclude oracles, full-GC memory observations, report I/O and screenshots.", "Nested engine/core timers overlap. colorbuffer renders, synchronizes and reads pixels back; it is not pure GPU time or input-to-screen latency.", "Current RSS and GC live bytes include compiler, GL caches and validation fixtures. Cumulative peak RSS never measures current retention; VRAM is not measured.", "Workers and actual Observable controls are checked separately from manual serial frame measurements.", "Actual capture geometry RNG is internal; unchanged geometry source retains preceding104pair qualification, plus new reference RNG checks.", "Makie's latest CURRENT_FIGURE may retain its destroyed Screen via backend callbacks. Resources release immediately; old Figure scene and Screen must collect after guarded replacement of the owned current Figure."]
+load_path = ["@", "@v#.#", "@stdlib", "/Users/rvezy/.julia/packages/KaimonGate/YvD3m"]
+opt_level = 2
+plantgeom_source = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl"
+profile_order = ["rauh", "merisier"]
+schema_version = 1
+seed = 1
+source_files_unchanged = true
+status = "failed"
+targets = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+thread_id = 1
+threads = 1
+warm_cycles_per_profile = 2
+
+[[frames]]
+engine_call_scope = "capture_initial_frame"
+engine_pipeline_elapsed_seconds = 0.002074416
+frame_index = 0
+frame_pipeline_elapsed_seconds = 0.860061667
+horizon = 0.0
+image_size = [1640, 2200]
+mesh_faces = 0
+mesh_vertices = 0
+node_count = 9
+profile = "rauh"
+retained_frames = 1
+retained_metric_records = 1
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 240
+    allocation_count = 7
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 6.709e-6
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 86064
+    allocation_count = 798
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001278042
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 176
+    allocation_count = 5
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.333e-6
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 65776
+    allocation_count = 990
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000748
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 157664
+    allocation_count = 1908
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002094708
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 0.0
+    mesh_sha256 = "4ee612d2daea3625c2378f5e3da233597ec32bb3894a4bba0ca6ab5e9a2411dd"
+    node_count = 9
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 0
+    vertex_count = 0
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440941176adbde29a2f609bf2661597b160a2d092c528885a2c99b2909159bdeac9913560709dbd5633b8ba54936"
+    architecture_rng_sha256 = "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e"
+    canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "5d24f3ee87d7be95fc03b511acdd1df34ca726bac24c66863873aa1187373a61"
+    historical_raw_runtime_repr_matches = true
+    historical_raw_runtime_repr_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+    horizon = 0.0
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+    simulation_step = 1
+    source_runtime_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1086816
+    allocation_count = 15693
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001448167
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1085152
+    allocation_count = 15665
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00143625
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 303487808
+    allocation_count = 3254640
+    compile_seconds = 0.699265376
+    gc_seconds = 0.037199417
+    recompile_seconds = 0.0
+    seconds = 0.792219375
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 403379072
+    allocation_count = 4052754
+    compile_seconds = 0.086935166
+    gc_seconds = 0.048494166
+    recompile_seconds = 0.0
+    seconds = 1.16994375
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 83.781751667
+frame_index = 1
+frame_pipeline_elapsed_seconds = 84.235799542
+horizon = 0.25
+image_size = [1640, 2200]
+mesh_faces = 112
+mesh_vertices = 112
+node_count = 33
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 2
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 20408496
+    allocation_count = 348790
+    compile_seconds = 0.058343417
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.058365458
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 137723872
+    allocation_count = 2383277
+    compile_seconds = 2.704789916
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.71067975
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 115562032
+    allocation_count = 2048299
+    compile_seconds = 0.674844666
+    gc_seconds = 0.031287125
+    recompile_seconds = 0.0
+    seconds = 0.675419292
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 660901856
+    allocation_count = 11354263
+    compile_seconds = 80.289568173
+    gc_seconds = 0.116385624
+    recompile_seconds = 0.0
+    seconds = 80.303964083
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 5487920
+    allocation_count = 105315
+    compile_seconds = 0.031309251
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.033270291
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 941479312
+    allocation_count = 16266512
+    compile_seconds = 83.772499465
+    gc_seconds = 0.147672749
+    recompile_seconds = 0.0
+    seconds = 83.795429375
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 0.25
+    mesh_sha256 = "d4548e547666211b6fc7ca8b85a3241926813068b139c1344550a603fc2c165a"
+    node_count = 33
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 112
+    vertex_count = 112
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44093d8b494545b7d6e3095cf4cd69716645c7090878af4b619b4d0b0994bd06c55567966309dbd5633b8ba54936"
+    architecture_rng_sha256 = "97ae8312748f59c1691a913d684804d2d95c884a1ddce46db5ec187ca385eea2"
+    canonical_runtime_sha256 = "490b2f0defae1b775e44d839eecb25fc954c8a405e6d21f286b2052d9a273191"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "ab9be220daeb30c39baedfed17423d4003232f2e061449217b6f952f455f7f71"
+    historical_raw_runtime_repr_matches = true
+    historical_raw_runtime_repr_sha256 = "639917dcc3aca71c8997643908b00692f4a57b90d4389757d580812221a51633"
+    horizon = 0.25
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "490b2f0defae1b775e44d839eecb25fc954c8a405e6d21f286b2052d9a273191"
+    simulation_step = 2
+    source_runtime_sha256 = "639917dcc3aca71c8997643908b00692f4a57b90d4389757d580812221a51633"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 115769840
+    allocation_count = 1839084
+    compile_seconds = 0.28831425
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.294061291
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 115768176
+    allocation_count = 1839056
+    compile_seconds = 0.28831425
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.294049417
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 30058224
+    allocation_count = 285963
+    compile_seconds = 0.068202042
+    gc_seconds = 0.027744291
+    recompile_seconds = 0.0
+    seconds = 0.146237167
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 746235936
+    allocation_count = 7931867
+    compile_seconds = 0.283030041
+    gc_seconds = 0.102499042
+    recompile_seconds = 0.0
+    seconds = 2.238535208
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.008832125
+frame_index = 2
+frame_pipeline_elapsed_seconds = 0.048664375
+horizon = 0.5
+image_size = [1640, 2200]
+mesh_faces = 304
+mesh_vertices = 304
+node_count = 93
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 3
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 27504
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.625e-6
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 1126256
+    allocation_count = 15491
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002558375
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 250400
+    allocation_count = 1629
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.5958e-5
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 5779216
+    allocation_count = 25504
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004155791
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 405376
+    allocation_count = 8221
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001995
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 7596032
+    allocation_count = 50978
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.008847875
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 0.5
+    mesh_sha256 = "228aed94faab30fecf416e00c374e879bb551849698451543e02e28fa60d7a8b"
+    node_count = 93
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 304
+    vertex_count = 304
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440905ab7884aeae5be409a80dd9b9cfa26ab509a7257ce358a51a22098f70dc7f39df933309dbd5633b8ba54936"
+    architecture_rng_sha256 = "e764ac876eca8c7aa4de74766a26b101441f25dbb9756521082dc81aa202ce1d"
+    canonical_runtime_sha256 = "1019fbbe115310cdb08e916ac2703e659c5632619d42226973221a13885fa1b4"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "c1b966438187613436a20ba73028b3e008e5da8120ad2fb025684311318ebe73"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "0576d4c856590dd16d3b3217c0b6f0fd412cc8cdfed22dbc7384d3a27be86853"
+    horizon = 0.5
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "1019fbbe115310cdb08e916ac2703e659c5632619d42226973221a13885fa1b4"
+    simulation_step = 3
+    source_runtime_sha256 = "82fdd87c76a5ab31d52e3c0172a0c5766b595604f46e34ff83f071876bc2eb4b"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 2952704
+    allocation_count = 46755
+    compile_seconds = 0.006046167
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011160834
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 2951040
+    allocation_count = 46727
+    compile_seconds = 0.006046167
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011149417
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 838192
+    allocation_count = 9242
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.028607875
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 764686544
+    allocation_count = 7975570
+    compile_seconds = 0.002291291
+    gc_seconds = 0.068556334
+    recompile_seconds = 0.0
+    seconds = 1.985968834
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 3.873168791
+frame_index = 3
+frame_pipeline_elapsed_seconds = 3.91205575
+horizon = 0.75
+image_size = [1640, 2200]
+mesh_faces = 464
+mesh_vertices = 464
+node_count = 194
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 4
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 41328
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.166e-6
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 1710800
+    allocation_count = 23693
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002951583
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 372592
+    allocation_count = 2439
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.1458e-5
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 38432648
+    allocation_count = 451320
+    compile_seconds = 3.857924046
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.867845834
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 564832
+    allocation_count = 12053
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002252375
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 41135272
+    allocation_count = 489642
+    compile_seconds = 3.857924046
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.873189625
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 0.75
+    mesh_sha256 = "b8206d6d672763d0265c7df1b5395663571d5be5663cb3f20775f731de04150f"
+    node_count = 194
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 464
+    vertex_count = 464
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+    architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+    canonical_runtime_sha256 = "6c7b4012cca700031afe7c7636362ce413bc578298cd2a5a6ee5feb8354962ef"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "0bb5c602f4a8aca9a67441a2807b8d63c1c1191f62374346baaee2f7171b1b01"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "2dde5b09ef603ef5814393b326896fcca704b6520cb247dfd99d096f6fc47210"
+    horizon = 0.75
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "6c7b4012cca700031afe7c7636362ce413bc578298cd2a5a6ee5feb8354962ef"
+    simulation_step = 4
+    source_runtime_sha256 = "984bf0c331605bba88aee7f0ee035eb8ff8508e1a9f5c219a1020d09d46865fd"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 2610848
+    allocation_count = 40225
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004684916
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 2609184
+    allocation_count = 40197
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0046795
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 900176
+    allocation_count = 9426
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.034144625
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 862996440
+    allocation_count = 8665052
+    compile_seconds = 0.007468251
+    gc_seconds = 0.290521375
+    recompile_seconds = 0.0
+    seconds = 2.375212084
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.005116792
+frame_index = 4
+frame_pipeline_elapsed_seconds = 0.033252667
+horizon = 1.0
+image_size = [1640, 2200]
+mesh_faces = 464
+mesh_vertices = 464
+node_count = 194
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 5
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 41328
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.125e-6
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 1710800
+    allocation_count = 23693
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00269575
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 372592
+    allocation_count = 2439
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.3875e-5
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 2640
+    allocation_count = 81
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.075e-5
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 564832
+    allocation_count = 12053
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00223575
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 2704608
+    allocation_count = 38400
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005123708
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 1.0
+    mesh_sha256 = "b8206d6d672763d0265c7df1b5395663571d5be5663cb3f20775f731de04150f"
+    node_count = 194
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 464
+    vertex_count = 464
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+    architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+    canonical_runtime_sha256 = "fe282634a0772f16e223762c80c65e4b10ba5d7bbe5b732d545d2662b08874d4"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "0bb5c602f4a8aca9a67441a2807b8d63c1c1191f62374346baaee2f7171b1b01"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "b9ad9fb40f7ac71fe93a11756868ccef978d6adf5d46e3dbcbc820794dbd3437"
+    horizon = 1.0
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "fe282634a0772f16e223762c80c65e4b10ba5d7bbe5b732d545d2662b08874d4"
+    simulation_step = 5
+    source_runtime_sha256 = "9869c187d8d0e36a34436699daae845ddcc166c0d06c06fe3d412a7c727cc903"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1773568
+    allocation_count = 26409
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002052666
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1771904
+    allocation_count = 26381
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002048375
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 334736
+    allocation_count = 2403
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.026045417
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 849102992
+    allocation_count = 8615255
+    compile_seconds = 0.0
+    gc_seconds = 0.049098498
+    recompile_seconds = 0.0
+    seconds = 2.107215792
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.652308666
+frame_index = 5
+frame_pipeline_elapsed_seconds = 0.703950625
+horizon = 1.25
+image_size = [1640, 2200]
+mesh_faces = 1968
+mesh_vertices = 1968
+node_count = 605
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 6
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 164208
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 8.666e-6
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 6540672
+    allocation_count = 94008
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.008444583
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 1550816
+    allocation_count = 10081
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00026625
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 105423656
+    allocation_count = 1074876
+    compile_seconds = 0.59322142
+    gc_seconds = 0.013487708
+    recompile_seconds = 0.0
+    seconds = 0.63993325
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 1976080
+    allocation_count = 41779
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003609208
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 115681448
+    allocation_count = 1220890
+    compile_seconds = 0.59322142
+    gc_seconds = 0.013487708
+    recompile_seconds = 0.0
+    seconds = 0.652318042
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 1.25
+    mesh_sha256 = "35f2998b96a04a0b5156a47b85ae09f29cc0dc92f8f3f2a3d8a64222b1a3c71d"
+    node_count = 605
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 1968
+    vertex_count = 1968
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44094719fd7f84ff296b09c673ae5d29378c2e09965a317c36ff0d120973fb18a2381ee92c09dbd5633b8ba54936"
+    architecture_rng_sha256 = "86885b7c7e67edcd890a4818e0a1689d14952a70bf8be7203f52c0dddffed3e5"
+    canonical_runtime_sha256 = "117502fbf5f305bb2a69e3a988d759571e4588c2ef61d76da952adbdb58112bb"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "1614b50cf45ce25ccddb14f8abbc6c176af805fb91bc2743604aa86b81f100f6"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "b9a7169b7ae38cadb529928cf6d95e17b3c74664232e8d6944bbeec2d4e63c0c"
+    horizon = 1.25
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "117502fbf5f305bb2a69e3a988d759571e4588c2ef61d76da952adbdb58112bb"
+    simulation_step = 6
+    source_runtime_sha256 = "57c095ac832d06103dfea4af41b0a5f58c448eb418b7bf532b08429244040ef7"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 2600624
+    allocation_count = 40010
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005188625
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 2598960
+    allocation_count = 39982
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005178375
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 945344
+    allocation_count = 9575
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.046394709
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 1146030152
+    allocation_count = 11490826
+    compile_seconds = 0.035978916
+    gc_seconds = 0.110883793
+    recompile_seconds = 0.0
+    seconds = 2.6202325
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.04158425
+frame_index = 6
+frame_pipeline_elapsed_seconds = 0.064762708
+horizon = 1.5
+image_size = [1640, 2200]
+mesh_faces = 2928
+mesh_vertices = 2928
+node_count = 923
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 7
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 287088
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.1375e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 9847136
+    allocation_count = 144004
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010507291
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 2354368
+    allocation_count = 15015
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000356916
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 46756128
+    allocation_count = 195551
+    compile_seconds = 0.0
+    gc_seconds = 0.003521167
+    recompile_seconds = 0.0
+    seconds = 0.026119458
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 3010096
+    allocation_count = 69821
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004544125
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 62280832
+    allocation_count = 424537
+    compile_seconds = 0.0
+    gc_seconds = 0.003521167
+    recompile_seconds = 0.0
+    seconds = 0.041592917
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 1.5
+    mesh_sha256 = "cd02213e22979796a6aefc289de11d90161a9056e453b8b53ed8c9691416c6f8"
+    node_count = 923
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 2928
+    vertex_count = 2928
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409a1e55425c0da780d092a239236734d2c4109c74e854f3726fe3209ab2e351d88de6c2a09dbd5633b8ba54936"
+    architecture_rng_sha256 = "d375ae854259ac8d83fa2a2520fe363a7987b01e4966c8c85d1402fb4896567a"
+    canonical_runtime_sha256 = "026942342de24587e92c5cec98c98d2f6c62a852ed3a0127f273fba98ca89c8b"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "80b5f5c8117c2d43a6dfa00957798e2b2eba211703abfc5f738b3fffe50f7147"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "2d45b534819e89cd4d5bd5d457ef65c535fa5c0becdc01ddb182b6725e34c9ca"
+    horizon = 1.5
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "026942342de24587e92c5cec98c98d2f6c62a852ed3a0127f273fba98ca89c8b"
+    simulation_step = 7
+    source_runtime_sha256 = "0f640b8b33dedddf3757c077aaa34a2e83b7fdc686a54a753977905e50d0c5b5"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1785808
+    allocation_count = 26519
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002187875
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1784144
+    allocation_count = 26491
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002182375
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 426016
+    allocation_count = 1976
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.020944458
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 1349469712
+    allocation_count = 13433086
+    compile_seconds = 0.0
+    gc_seconds = 0.085276706
+    recompile_seconds = 0.0
+    seconds = 2.887606375
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.035813958
+frame_index = 7
+frame_pipeline_elapsed_seconds = 0.064841541
+horizon = 1.75
+image_size = [1640, 2200]
+mesh_faces = 3120
+mesh_vertices = 3120
+node_count = 1079
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 8
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 291184
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.25e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 10611360
+    allocation_count = 154566
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011132917
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 2473920
+    allocation_count = 16003
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003755
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 30225664
+    allocation_count = 102808
+    compile_seconds = 0.0
+    gc_seconds = 0.004897167
+    recompile_seconds = 0.0
+    seconds = 0.019065708
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 3749920
+    allocation_count = 90085
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005181375
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 47378064
+    allocation_count = 363608
+    compile_seconds = 0.0
+    gc_seconds = 0.004897167
+    recompile_seconds = 0.0
+    seconds = 0.035822458
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 1.75
+    mesh_sha256 = "251c28fd2d1811d411725ff22c12afdffa52b6097e65fc99f057b76144691958"
+    node_count = 1079
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 3120
+    vertex_count = 3120
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440923f3919b2b0bb17309f0d1aedf989e7bce09b7af3b160dd0414009ea1da32d54ac06cc09dbd5633b8ba54936"
+    architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+    canonical_runtime_sha256 = "a599d74aa7ae00a9b40cf7a4c4c444758d28dca43c2ebccb88f006f3d37365f3"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "c45226f446d8dfcc60cb128024c1038651bc44227b73ffdec6571a65247032fa"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "444ae045cf94ab61648de07fae816cfe13b9ed5cb1d3544fe14adebb450e56a7"
+    horizon = 1.75
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "a599d74aa7ae00a9b40cf7a4c4c444758d28dca43c2ebccb88f006f3d37365f3"
+    simulation_step = 8
+    source_runtime_sha256 = "344015352ed7d58b012e492546415a6565010a3ce92679b1dd1805af414b22f6"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 2609696
+    allocation_count = 40174
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0047625
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 2608032
+    allocation_count = 40146
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004757458
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 1103584
+    allocation_count = 8922
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.024221041
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 1499810944
+    allocation_count = 14572499
+    compile_seconds = 0.0
+    gc_seconds = 0.282269585
+    recompile_seconds = 0.0
+    seconds = 3.369960917
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.016732375
+frame_index = 8
+frame_pipeline_elapsed_seconds = 0.044042917
+horizon = 2.0
+image_size = [1640, 2200]
+mesh_faces = 3120
+mesh_vertices = 3120
+node_count = 1079
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 9
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 291184
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.6166e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 10611344
+    allocation_count = 154565
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010892167
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 2473920
+    allocation_count = 16003
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000366125
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 4896
+    allocation_count = 222
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000164042
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 3749920
+    allocation_count = 90085
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005249542
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 17157264
+    allocation_count = 261020
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.016739875
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 2.0
+    mesh_sha256 = "251c28fd2d1811d411725ff22c12afdffa52b6097e65fc99f057b76144691958"
+    node_count = 1079
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 3120
+    vertex_count = 3120
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440923f3919b2b0bb17309f0d1aedf989e7bce09b7af3b160dd0414009ea1da32d54ac06cc09dbd5633b8ba54936"
+    architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+    canonical_runtime_sha256 = "2a2c80a628ec5cbd7188acce1e66f57e7589d1a517d3a0f2e89573f2d0699cb6"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "c45226f446d8dfcc60cb128024c1038651bc44227b73ffdec6571a65247032fa"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "e2fbaa9eb194c9a1381443f205be7920cbd8189b3a648e5a0575a3c89ebd42d2"
+    horizon = 2.0
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "2a2c80a628ec5cbd7188acce1e66f57e7589d1a517d3a0f2e89573f2d0699cb6"
+    simulation_step = 9
+    source_runtime_sha256 = "edce7fc972cbc180e07e67bd59ba06da057f487b2c575aae84e0ad5407b0a87d"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1785296
+    allocation_count = 26567
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002128542
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1783632
+    allocation_count = 26539
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002123084
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 336784
+    allocation_count = 2411
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.02513675
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 1469590000
+    allocation_count = 14469912
+    compile_seconds = 0.0
+    gc_seconds = 0.085509331
+    recompile_seconds = 0.0
+    seconds = 3.213119875
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 28.244806708
+frame_index = 9
+frame_pipeline_elapsed_seconds = 28.304608666
+horizon = 2.25
+image_size = [1640, 2200]
+mesh_faces = 10048
+mesh_vertices = 10048
+node_count = 3155
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 10
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 835952
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.0292e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 32897488
+    allocation_count = 500702
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.03589
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 7821616
+    allocation_count = 51882
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001656375
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 378577776
+    allocation_count = 2313972
+    compile_seconds = 27.976055583
+    gc_seconds = 0.056118166
+    recompile_seconds = 0.0
+    seconds = 28.195424667
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 9792928
+    allocation_count = 244770
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011642209
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 430046352
+    allocation_count = 3111477
+    compile_seconds = 27.976055583
+    gc_seconds = 0.056118166
+    recompile_seconds = 0.0
+    seconds = 28.244851917
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 2.25
+    mesh_sha256 = "da248c9410efd591bef74eecd18cbb626fb3a31477a2b250965435b5acca6ec0"
+    node_count = 3155
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 10048
+    vertex_count = 10048
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440924d9672916e74663092cc994120fd3b7d70923256bece38070f0099ab7adb31ab4d02409dbd5633b8ba54936"
+    architecture_rng_sha256 = "4c70e4e446974433526a4ed7bc232e57e5e22792bce3d812baeee277c45b40bd"
+    canonical_runtime_sha256 = "d721616e2fe2cd5fe3264d9b6d96ba9e597c77ce069f9642060d3073567c6268"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "0e11b1b1fdd2ac80fba66be3eb1bdc3380733282d995fc79d228b718a4ec9d49"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "908278ed7eba1407ec542eb5cf74f8d9806d52b62e9567828204015704173c1b"
+    horizon = 2.25
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "d721616e2fe2cd5fe3264d9b6d96ba9e597c77ce069f9642060d3073567c6268"
+    simulation_step = 10
+    source_runtime_sha256 = "c221a60aead57e74923a34dd32e8a39e729cf18f0aacbb16f6d7b5fec2f7e59b"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1807648
+    allocation_count = 26682
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004284375
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1805984
+    allocation_count = 26654
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004278334
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 876336
+    allocation_count = 3284
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.055324333
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 3167542448
+    allocation_count = 30200270
+    compile_seconds = 0.060924208
+    gc_seconds = 0.605379541
+    recompile_seconds = 0.0
+    seconds = 6.09040025
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.13256425
+frame_index = 10
+frame_pipeline_elapsed_seconds = 0.181948875
+horizon = 2.5
+image_size = [1640, 2200]
+mesh_faces = 12064
+mesh_vertices = 12064
+node_count = 3839
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 11
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 983408
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.9084e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 40747584
+    allocation_count = 622325
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.043000334
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 9545296
+    allocation_count = 62596
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001993625
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 134460000
+    allocation_count = 595454
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0730615
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 11921472
+    allocation_count = 319081
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.014268458
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 197778048
+    allocation_count = 1599606
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.132582292
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 2.5
+    mesh_sha256 = "d824e94ef36d27f69eb37166e56b43386e826002b2511c4384c48bacd8009689"
+    node_count = 3839
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 12064
+    vertex_count = 12064
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440980ef3a27ee18f8cc096188568262cace2c09a651420155f5943009161e32218616d02709dbd5633b8ba54936"
+    architecture_rng_sha256 = "0372317449afaadd6d6d9015e804718f37c155d7d3a8aaddf7cc45c62e41738a"
+    canonical_runtime_sha256 = "a728decccaa79de9fb16c86657175532bd9fb3ffac56c0569394fd2826f4b576"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "303641cbff6640052d2b471802420e144fa20a011c16c4ecde5a13f2b035aff8"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "843641914e8e215970c80f56af2e876bb17e9147f0f5bf20b735addb2a5a80a6"
+    horizon = 2.5
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "a728decccaa79de9fb16c86657175532bd9fb3ffac56c0569394fd2826f4b576"
+    simulation_step = 11
+    source_runtime_sha256 = "de40a8615d10b89e5822347e8818ad6ee1291a33e833f510899e9073f4bf5b8d"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 2623120
+    allocation_count = 40445
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005889417
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 2621456
+    allocation_count = 40417
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005872792
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 1781360
+    allocation_count = 9349
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.043394291
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 3505950512
+    allocation_count = 34920378
+    compile_seconds = 0.0
+    gc_seconds = 0.231219831
+    recompile_seconds = 0.0
+    seconds = 6.348336666
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.088618875
+frame_index = 11
+frame_pipeline_elapsed_seconds = 0.173196667
+horizon = 2.75
+image_size = [1640, 2200]
+mesh_faces = 12352
+mesh_vertices = 12352
+node_count = 4097
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 12
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 1065328
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.5333e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 41814912
+    allocation_count = 641230
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.040282541
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 9837168
+    allocation_count = 64126
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001556958
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 52289056
+    allocation_count = 197940
+    compile_seconds = 0.0
+    gc_seconds = 0.006081083
+    recompile_seconds = 0.0
+    seconds = 0.0324885
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 13985152
+    allocation_count = 391475
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.014072833
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 119111904
+    allocation_count = 1294921
+    compile_seconds = 0.0
+    gc_seconds = 0.006081083
+    recompile_seconds = 0.0
+    seconds = 0.088635167
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 2.75
+    mesh_sha256 = "ac57d0b717d98ef424290c40f1c05610c73ef0fdbb625865038f522087350398"
+    node_count = 4097
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 12352
+    vertex_count = 12352
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409f811d31b7db2714d094ede028ad904c6a209645e24c9a7bfa84a095f12ef0d0c2c798b09dbd5633b8ba54936"
+    architecture_rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+    canonical_runtime_sha256 = "532ab19de1f15ebd9718f7ef06e587fddfcb10bcfccfcded42feb327fc838e9c"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "10565246f24a2cf6dae7bda2ce77a386c2f3b386dfc94f914b325da8ba428bb9"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "fbcdc4016141820a89d3d39ccecb271dc5deec68085cdbc2fca49cf69de28883"
+    horizon = 2.75
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "532ab19de1f15ebd9718f7ef06e587fddfcb10bcfccfcded42feb327fc838e9c"
+    simulation_step = 12
+    source_runtime_sha256 = "aa0aec9332bdeed0ce11f275afa75a3f63a0b22d034e36d89d3f8316d4726e07"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1798208
+    allocation_count = 26606
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002336584
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1796544
+    allocation_count = 26578
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002324625
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 1281104
+    allocation_count = 1989
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.08215825
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 3685087280
+    allocation_count = 36329374
+    compile_seconds = 0.0
+    gc_seconds = 0.458413084
+    recompile_seconds = 0.0
+    seconds = 7.034248
+[[frames]]
+engine_call_scope = "advance_and_capture_frame"
+engine_pipeline_elapsed_seconds = 0.056074042
+frame_index = 12
+frame_pipeline_elapsed_seconds = 0.15966575
+horizon = 3.0
+image_size = [1640, 2200]
+mesh_faces = 12352
+mesh_vertices = 12352
+node_count = 4097
+profile = "rauh"
+retained_frames = 2
+retained_metric_records = 13
+sample_kind = "first_profile_trajectory"
+trajectory = 0
+
+    [frames.core_phases.cpu_buffers]
+    allocated_bytes = 1065328
+    allocation_count = 16
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.1959e-5
+
+    [frames.core_phases.geometry]
+    allocated_bytes = 41813840
+    allocation_count = 641224
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.039920458
+
+    [frames.core_phases.mesh]
+    allocated_bytes = 9837168
+    allocation_count = 64126
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001619167
+
+    [frames.core_phases.simulation]
+    allocated_bytes = 11520
+    allocation_count = 636
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000414292
+
+    [frames.core_phases.snapshot_copy]
+    allocated_bytes = 13985152
+    allocation_count = 391475
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.013945542
+
+    [frames.engine_call_including_nested_core_phases]
+    allocated_bytes = 66833296
+    allocation_count = 1097611
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.056089292
+
+    [frames.exact_display_buffers]
+    actual_capture_geometry_rng_directly_observed = false
+    first_reference_for_horizon = true
+    horizon = 3.0
+    mesh_sha256 = "ac57d0b717d98ef424290c40f1c05610c73ef0fdbb625865038f522087350398"
+    node_count = 4097
+    profile = "rauh"
+    reference_geometry_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409df3f619804a92fdb094057192dc43dd74809ea778adc52bc498c09e80524c014b811190989c65daf8018a222"
+    reference_geometry_rng_sha256 = "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3"
+    status = "exact_frame_match"
+    triangle_count = 12352
+    vertex_count = 12352
+
+    [frames.exact_live_state]
+    architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409f811d31b7db2714d094ede028ad904c6a209645e24c9a7bfa84a095f12ef0d0c2c798b09dbd5633b8ba54936"
+    architecture_rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+    canonical_runtime_sha256 = "8c4674bb444175b85d230160ad8474052aedea207572ee0a2a271eb41430ee2b"
+    canonical_runtime_status_property_count = 16
+    frozen_source_attributes_sha256 = "10565246f24a2cf6dae7bda2ce77a386c2f3b386dfc94f914b325da8ba428bb9"
+    historical_raw_runtime_repr_matches = false
+    historical_raw_runtime_repr_sha256 = "cd759a1f4a6db0460a3c9d1cfedcc0ed32c8dc39bbf1c5b92ae33fad40429980"
+    horizon = 3.0
+    profile = "rauh"
+    reference_canonical_runtime_sha256 = "8c4674bb444175b85d230160ad8474052aedea207572ee0a2a271eb41430ee2b"
+    simulation_step = 13
+    source_runtime_sha256 = "f2a8ccc7ece4a30f0d3dcede47af6ab7ecd32aa8af721b10fd3ca0decf74fb88"
+    status = "exact_live_match"
+
+    [frames.publication_call]
+    allocated_bytes = 1788336
+    allocation_count = 26553
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002201916
+
+    [frames.publisher_reported_phase]
+    allocated_bytes = 1786672
+    allocation_count = 26525
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002192917
+
+    [frames.synchronized_render_and_readback]
+    allocated_bytes = 336784
+    allocation_count = 2411
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.10131125
+
+    [frames.validation_outside_frame_timers]
+    allocated_bytes = 3632809680
+    allocation_count = 36132076
+    compile_seconds = 0.0
+    gc_seconds = 0.425387461
+    recompile_seconds = 0.0
+    seconds = 6.936128709
+
+[memory_after_oracle_load]
+cumulative_peak_rss_bytes = 0x595d4000
+current_rss_bytes = 1295908864
+current_rss_source = "macOS ps RSS KiB * 1024"
+julia_gc_live_bytes = 176341312
+
+    [memory_after_oracle_load.full_gc_observation]
+    allocated_bytes = 192
+    allocation_count = 4
+    compile_seconds = 0.0
+    gc_seconds = 0.263847999
+    recompile_seconds = 0.0
+    seconds = 0.263983125
+
+[module_loading]
+allocated_bytes = 208898528
+allocation_count = 3006049
+compile_seconds = 0.181393287
+gc_seconds = 0.184425
+recompile_seconds = 0.09349346
+seconds = 3.376786625
+
+[oracle]
+cached_numeric_mesh_payload_bytes = 1897472
+diagnostic_timer_scope = "all oracle calls must remain outside simulation, geometry, publication and synchronized-render timers"
+frame_check_count = 13
+frozen_input_scenes_retained_as_fixtures = 26
+frozen_inputs_sha256 = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+frozen_metadata_sha256 = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+frozen_scene_count = 26
+geometry_rng_scope = "new reference reconstruction plus preceding 104 exact pairs; actual display capture RNG is internal and not observed directly"
+historical_raw_runtime_repr_scope = "informational only; printing qualification and dictionary iteration order are not portable scientific-state encodings"
+independent_reference_reconstructions = 13
+independent_runtime_checkpoints = 13
+independent_runtime_controllers = 0
+julia_version = "1.13.1"
+live_check_count = 14
+preceding_comparison_sha256 = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"
+prior_exact_pair_count = 104
+reference_cache_contains_scenes = false
+runtime_oracle_scope = "all status properties, complete RNG and PSE step against independent unobserved incremental controllers; recursive struct fields preserved, unordered dictionary entries sorted, Node references represented by ID"
+
+[oracle_preparation_outside_frame_timers]
+allocated_bytes = 3050566592
+allocation_count = 25169181
+compile_seconds = 16.867349089
+gc_seconds = 0.577461837
+recompile_seconds = 0.0
+seconds = 24.990633083
+
+[profiles.rauh]
+frame_capacity = 2
+metric_capacity = 16
+profile = "rauh"
+renderloop = false
+screens_before = 0
+worker = false
+
+    [profiles.rauh.cleanup]
+    controller_closed = true
+    listeners_disconnected = true
+    render_resources_released = true
+    screen_destroyed = true
+    screens_after = 0
+    unrelated_screen_registries_preserved = true
+
+    [profiles.rauh.create_viewer]
+    allocated_bytes = 7426016792
+    allocation_count = 131979956
+    compile_seconds = 50.459068421
+    gc_seconds = 1.212858752
+    recompile_seconds = 5.412945667
+    seconds = 50.881855667
+
+    [[profiles.rauh.cycles]]
+    cycle = 0
+    evicted_buffer_pairs_collected = 9
+    plot_count = 1
+    previous_live_scene_collected = true
+    retained_retired_owner_vectors = 2
+    retained_retired_vertex_vectors = 2
+    sample_kind = "first_profile_priming"
+
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 0
+        horizon = 0.0
+        owner_count = 0
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 0
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 1
+        horizon = 0.25
+        owner_count = 112
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 112
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 2
+        horizon = 0.5
+        owner_count = 304
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 304
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 3
+        horizon = 0.75
+        owner_count = 464
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 464
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 4
+        horizon = 1.0
+        owner_count = 464
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 464
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 5
+        horizon = 1.25
+        owner_count = 1968
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 1968
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 6
+        horizon = 1.5
+        owner_count = 2928
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 2928
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 7
+        horizon = 1.75
+        owner_count = 3120
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = true
+        retired = true
+        vertex_count = 3120
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = true
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 8
+        horizon = 2.0
+        owner_count = 3120
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = true
+        retired = true
+        vertex_count = 3120
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = true
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 9
+        horizon = 2.25
+        owner_count = 10048
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 10048
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 10
+        horizon = 2.5
+        owner_count = 12064
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        retired = true
+        vertex_count = 12064
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 11
+        horizon = 2.75
+        owner_count = 12352
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = true
+        retired = false
+        vertex_count = 12352
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = true
+        [[profiles.rauh.cycles.buffer_lifetimes_after_gc]]
+        frame_index = 12
+        horizon = 3.0
+        owner_count = 12352
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = true
+        retired = false
+        vertex_count = 12352
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = true
+
+        [profiles.rauh.cycles.initial_live_guard]
+        architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440941176adbde29a2f609bf2661597b160a2d092c528885a2c99b2909159bdeac9913560709dbd5633b8ba54936"
+        architecture_rng_sha256 = "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e"
+        canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+        canonical_runtime_status_property_count = 16
+        frozen_source_attributes_sha256 = "5d24f3ee87d7be95fc03b511acdd1df34ca726bac24c66863873aa1187373a61"
+        historical_raw_runtime_repr_matches = true
+        historical_raw_runtime_repr_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+        horizon = 0.0
+        profile = "rauh"
+        reference_canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+        simulation_step = 1
+        source_runtime_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+        status = "exact_live_match"
+
+        [profiles.rauh.cycles.memory_after_cycle]
+        controller_summarysize_bytes = 13875584
+        cumulative_peak_rss_bytes = 0x87da8000
+        current_rss_bytes = 2261499904
+        current_rss_source = "macOS ps RSS KiB * 1024"
+        julia_gc_live_bytes = 298902528
+        retained_frames = 2
+        retained_metric_records = 13
+
+            [profiles.rauh.cycles.memory_after_cycle.full_gc_observation]
+            allocated_bytes = 192
+            allocation_count = 4
+            compile_seconds = 0.0
+            gc_seconds = 0.439280335
+            recompile_seconds = 0.0
+            seconds = 0.439403958
+
+        [profiles.rauh.cycles.reset]
+        allocated_bytes = 6056008
+        allocation_count = 102397
+        compile_seconds = 0.025978542
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.031206459
+
+    [profiles.rauh.opengl_context]
+    renderer = "Apple M3 Max"
+    vendor = "Apple"
+    version = "4.1 Metal - 91.7"
+
+[source_sha256_after]
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml" = "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml" = "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl" = "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/measure.jl" = "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl" = "8e3868af1bc4bf15f7dca042b3243442d57779ee6ebd709df26d91599ae1e564"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl" = "9b174e843fc88cc05e7c087c1cb7cbb2d7e6dbc2d57a494d35489de9b1102dab"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl" = "817614cd4a3b2b5d44628bf2bbf9afbac3a578cf5ea9bd9805d2351a255d4b07"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl" = "2ebc49a63e9ed9918d41fd14f179d8e2394629c161884227eef6addbdccbb042"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin" = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml" = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml" = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"
+
+[source_sha256_before]
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml" = "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml" = "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl" = "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/measure.jl" = "4cdc618df7f6786f92d99a5642ca87d9f675ab856fa7dd494cd2eea9fb962355"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl" = "8e3868af1bc4bf15f7dca042b3243442d57779ee6ebd709df26d91599ae1e564"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl" = "9b174e843fc88cc05e7c087c1cb7cbb2d7e6dbc2d57a494d35489de9b1102dab"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl" = "817614cd4a3b2b5d44628bf2bbf9afbac3a578cf5ea9bd9805d2351a255d4b07"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl" = "2ebc49a63e9ed9918d41fd14f179d8e2394629c161884227eef6addbdccbb042"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin" = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml" = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml" = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"
+
+[warm_positive_horizon_summaries]

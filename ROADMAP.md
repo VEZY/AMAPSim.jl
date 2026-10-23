@@ -844,9 +844,29 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   ce contrat doit être clarifié avant de reprendre les 78 frames O2.
   **PERF-3 reste ouvert** ; aucune stabilité RSS/VRAM ni performance O2 chaude
   nouvelle n'est annoncée. Voir les [résultats et limites de la reprise](dev/evidence/perf3-pipeline-2026-10-23/README.md).
-  **Suite bornée :** clarifier la rétention de la dernière Figure/Screen, puis
-  reprendre le pipeline O2 complet avec un précontrôle plus court, avant une
-  reconstruction partielle globale.
+  **Clarification et tentative finale (2026-10-23) :** le test séparé confirme
+  que l'ancienne Figure et son Screen détruit sont collectés après remplacement
+  de la Figure courante. Le validateur garde la libération immédiate des
+  ressources/contrôleurs/scènes, puis exige la collecte Figure/Screen après
+  remplacement conditionnel de sa seule Figure. Une autre rétention est
+  reproduite sans rendu ni biologie : `push!`/`popfirst!` laisse deux anciennes
+  frames dans la mémoire sous-jacente du Vector sous Julia 1.13.1. L'historique
+  utilise désormais une fenêtre stable ; quatre capacités sont vérifiées et
+  les deux cycles Rauh complets collectent chacun leurs 11 paires de buffers
+  évincées, y compris celles des horizons 1,75 et 2 qui restaient retenues.
+  Le formatage textuel redondant du runtime est supprimé ; tous les champs
+  structurels, paramètres, attributs et RNG restent comparés exactement.
+  La tentative finale accepte **36/78 frames O2 Rauh**, dont 23 chaudes et
+  21 à horizon positif ; leurs 184 mesures de phases ont une compilation nulle.
+  Les 13 états de référence, RNG complets et géométries concordent avec le
+  premier essai. Arrêt au budget avant Merisier, les contrôles et les gardes
+  Figure/Screen intégrées de fin de profil. Le test Figure séparé passe, mais
+  **la validation globale des 78 frames reste incomplète**. Les cinq processus
+  sont terminés en **595,266 s cumulées** sous 600 s. Voir les
+  [preuves et mesures partielles finales](dev/evidence/perf3-pipeline-2026-10-23-final/README.md).
+  **Suite bornée :** reprendre directement les 78 frames O2 avec l'historique
+  et l'observateur corrigés, dans un nouveau budget dédié au protocole complet,
+  avant une reconstruction partielle globale.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
   (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
   des exports/lumière et des déformations physiques. Les dépendances inconnues,

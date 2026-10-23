@@ -1,0 +1,49 @@
+{
+  "scope": "Cumulative actual validation child lifetimes including child startup/imports and teardown; controller startup/editing/analysis excluded.",
+  "authorized_seconds": 600,
+  "runs": [
+    {
+      "run": "figure-probe",
+      "elapsed_seconds": 31.04925525,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 0,
+      "termsignal": 0
+    },
+    {
+      "run": "full",
+      "elapsed_seconds": 261.352929375,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 1,
+      "termsignal": 0
+    },
+    {
+      "run": "history-probe",
+      "elapsed_seconds": 4.661786916,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 0,
+      "termsignal": 0
+    },
+    {
+      "run": "correction-smoke",
+      "elapsed_seconds": 23.084242375,
+      "running": false,
+      "timed_out": true,
+      "exitcode": 0,
+      "termsignal": 9
+    },
+    {
+      "run": "final",
+      "elapsed_seconds": 275.117606125,
+      "running": false,
+      "timed_out": true,
+      "exitcode": 0,
+      "termsignal": 9
+    }
+  ],
+  "total_seconds": 595.265820041,
+  "all_children_terminated": true,
+  "full_78_frame_qualification": false
+}

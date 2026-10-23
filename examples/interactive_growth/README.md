@@ -101,9 +101,17 @@ pass. These O0 diagnostics do not provide new optimized performance estimates.
 All validation children terminate within 571.378 cumulative seconds, below the
 600-second child budget.
 
-The latest closed Makie Figure still retains its destroyed Screen object;
-resource/registry cleanup and controller collection pass. The full validator's
-immediate Screen-object collection requirement must be reconciled with this
-observation before its next complete run. Long-term RSS/VRAM stability and the
-full optimized repeated-cycle measurements remain open. The regular
-viewer/controller remain the example's entry point.
+The [subsequent attempt](../../dev/evidence/perf3-pipeline-2026-10-23-final/README.md)
+confirms that replacing the latest closed Figure releases its old Figure/Screen.
+The validator now distinguishes immediate resource/controller cleanup from strict
+Figure/Screen collection after guarded replacement of its owned Figure.
+
+It also reproduces and fixes a separate bounded-history retention problem in
+Julia 1.13.1 Vector backing storage. The final O2 attempt accepts 36 exact Rauh
+frames and two complete memory cycles before its deadline. Across 23 warm
+frames, all 184 phase records have zero compilation counters. Merisier and the
+repeated controls are not reached: **the full 78-frame qualification remains
+incomplete**. All five children terminate within 595.266 cumulative seconds,
+below the new 600-second budget. Long-term RSS/VRAM stability and the complete
+two-profile performance measurements remain open. The regular viewer/controller
+remain the example's entry point.

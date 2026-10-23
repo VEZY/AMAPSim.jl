@@ -1,0 +1,133 @@
+{
+  "accepted_frames": 36,
+  "artifact_sha256": {
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/correction-smoke/correction-smoke.toml": "914a688b9dd54a887679d55acfa0c308c40ed2961db990901163d432e7479bfb",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/figure-probe/figure-probe.toml": "d9a253eb797c1785120d1e94d88ef5b487b30556b70cb88b002591a13d9a5584",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/final/pipeline.toml": "965b30b3021f1af66f4dddae181074d2ec6ad71243962b8e4ad341ea7a8b9869",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/full/pipeline.toml": "8b44afb9fba96a04c1fe44b8bb52510dfe277bc6463b667f90f8a9cd27d450ec",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/history-probe/history-probe.toml": "3b44af37684242e3edc0e227bfe8ddefe7d0e61af48dafae95c5d6dea288101b"
+  },
+  "authorized_budget_seconds": 600,
+  "baseline13_scientific_frames_unchanged": true,
+  "checks": 4195,
+  "completed_memory_cycles": 2,
+  "controls_reached": false,
+  "correction_smoke": {
+    "observer_equivalence_rows": 1,
+    "passed_history_capacities": 4,
+    "status": "running"
+  },
+  "cumulative_child_seconds": 595.265820041,
+  "current_scientific_source_files_verified": 95,
+  "external_receipts": {
+    "correction-smoke": {
+      "elapsed_seconds": 23.084242375,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/correction-smoke/close-result.json",
+      "running": false,
+      "sha256": "e2a4c5fc31e68426935ac403994dba2c5d45bb4833f4ed45de515b11f34cb823",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    "figure-probe": {
+      "elapsed_seconds": 31.04925525,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/figure-probe/close-result.json",
+      "running": false,
+      "sha256": "c732413477607754c8ed15085dc2151c9d5813ee71a7249126a3e581ff3270d0",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "final": {
+      "elapsed_seconds": 275.117606125,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/final/close-result.json",
+      "running": false,
+      "sha256": "130307dcd587afe86b9435c9df99931ae62f0c7bc4e5126d596fd435c4c64a4d",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    "full": {
+      "elapsed_seconds": 261.352929375,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/full/close-result.json",
+      "running": false,
+      "sha256": "eeb8b4086096b00ba1c18edd65993389713410800386203c6b496a1464a0f4c1",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "history-probe": {
+      "elapsed_seconds": 4.661786916,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23-final/history-probe/close-result.json",
+      "running": false,
+      "sha256": "bec3dba2242dce20dbd8c9973174636da9787854afa4b52d003768e794290299",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  },
+  "failures": [],
+  "full_qualified": false,
+  "independent_checkpoints": 13,
+  "limits": [
+    "Passing audits internal consistency of incomplete evidence, not completion of the requested78-frame pilot.",
+    "All observed frame science/runtime/full architecture RNG comparisons are exact; no unobserved Merisier frames are inferred.",
+    "Geometry capture RNG is internal; only independent reference RNG and preceding104-pair source qualification are directly recorded.",
+    "Main-profile delayed Figure/Screen collectability gates were not reached; separate O0 replacement probes provide bounded evidence.",
+    "Allfive child start-to-termination clocks sum below600s; human/tool orchestration idle time is outside this child-runtime budget.",
+    "Correction smoke stopped bySIGKILL and remains running-status partial, despite four completed history capacity checks."
+  ],
+  "live_checks": 39,
+  "main_profile_delayed_figure_gc_gates_reached": false,
+  "missing_frames": 42,
+  "missing_merisier_frames": 39,
+  "partial_third_cycle_frames": 10,
+  "separate_figure_probe": {
+    "cases": 2,
+    "opt_level": 0,
+    "status": "passed_replacement_collection"
+  },
+  "source_timeline": [
+    {
+      "added_files": 0,
+      "after": "full",
+      "before": "figure-probe",
+      "changed_files": [
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl"
+      ],
+      "excluded_files": 0,
+      "shared_files": 287
+    },
+    {
+      "added_files": 0,
+      "after": "history-probe",
+      "before": "full",
+      "changed_files": [],
+      "excluded_files": 108,
+      "shared_files": 179
+    },
+    {
+      "added_files": 108,
+      "after": "correction-smoke",
+      "before": "history-probe",
+      "changed_files": [
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl",
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl"
+      ],
+      "excluded_files": 0,
+      "shared_files": 179
+    },
+    {
+      "added_files": 0,
+      "after": "final",
+      "before": "correction-smoke",
+      "changed_files": [],
+      "excluded_files": 0,
+      "shared_files": 287
+    }
+  ],
+  "status": "passed_partial_evidence_audit",
+  "warm_frames": 23,
+  "warm_positive_frames": 21
+}

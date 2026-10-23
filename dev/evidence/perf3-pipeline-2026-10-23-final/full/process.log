@@ -1,0 +1,32 @@
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.0 exact=true elapsed=88.949148708
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.25 exact=true elapsed=175.43658625
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.5 exact=true elapsed=177.472940291
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.75 exact=true elapsed=183.762004166
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.0 exact=true elapsed=185.90432775
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.25 exact=true elapsed=189.230412916
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.5 exact=true elapsed=192.1848845
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.75 exact=true elapsed=195.621946875
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.0 exact=true elapsed=198.881768791
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.25 exact=true elapsed=233.279532541
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.5 exact=true elapsed=239.812545541
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.75 exact=true elapsed=247.02282025
+PIPELINE_FRAME profile=rauh cycle=0 horizon=3.0 exact=true elapsed=254.121760833
+ERROR: LoadError: pipeline validation: evicted display buffers remain strongly referenced: 2 vertex vectors, 2 owner vectors
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] require
+   @ ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:40 [inlined]
+ [3] run_profile!(profile::Symbol, oracle::Main.AMAPSimPipelineValidation.PipelineOracle.Oracle, report::Dict{String, Any}, output::String, hard_seconds::Int64)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:132
+ [4] run_validation(; frozen_inputs::String, geometry_receipt::String, output::String, hard_seconds::Int64)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:228
+ [5] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-final/driver.jl:5
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [8] _start()
+   @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-final/driver.jl:5

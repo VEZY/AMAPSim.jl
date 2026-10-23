@@ -1,5 +1,10 @@
 # PERF-3 retry: exact short cycles and real controls
 
+For the later Figure-ownership clarification, bounded-history correction and
+36-frame O2 attempt, see the [subsequent evidence](../perf3-pipeline-2026-10-23-final/README.md).
+The 78-frame qualification remains incomplete; the results below retain their
+original scope.
+
 The retry qualifies **18 exact short frames and six manual memory cycles** on
 Rauh and Merisier, plus **74 actual worker/control checks** after correcting
 frame retention across worker suspension. It does **not** qualify the complete

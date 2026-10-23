@@ -1,0 +1,62 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+elapsed_seconds_including_imports = 30.657596625
+julia_version = "1.13.1"
+opt_level = 0
+replacement_current_figure_preserved = true
+status = "passed_replacement_collection"
+threads = 1
+
+[[rows]]
+profile = "rauh"
+
+    [rows.after_close_current]
+    controller_collected = true
+    current_figure_is_closed_figure = true
+    figure_collected = false
+    screen_collected = false
+    screen_registry_count = 0
+    source_scene_collected = true
+
+    [rows.after_next_viewer]
+    controller_collected = true
+    current_figure_is_closed_figure = false
+    figure_collected = true
+    screen_collected = true
+    screen_registry_count = 0
+    source_scene_collected = true
+
+    [rows.cleanup]
+    callbacks_empty = true
+    controller_closed = true
+    pool_removed = true
+    registry_preserved = true
+    render_caches_empty = true
+    screen_closed = true
+    screen_destroyed = true
+[[rows]]
+profile = "merisier"
+
+    [rows.after_close_current]
+    controller_collected = true
+    current_figure_is_closed_figure = true
+    figure_collected = false
+    screen_collected = false
+    screen_registry_count = 0
+    source_scene_collected = true
+
+    [rows.after_next_figure]
+    controller_collected = true
+    current_figure_is_closed_figure = false
+    figure_collected = true
+    screen_collected = true
+    screen_registry_count = 0
+    source_scene_collected = true
+
+    [rows.cleanup]
+    callbacks_empty = true
+    controller_closed = true
+    pool_removed = true
+    registry_preserved = true
+    render_caches_empty = true
+    screen_closed = true
+    screen_destroyed = true

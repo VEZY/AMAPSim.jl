@@ -1,0 +1,30 @@
+status = "running"
+
+[[histories]]
+capacity = 1
+exact_order_and_identity = true
+length = 1
+retained_indices = [12]
+[[histories]]
+capacity = 2
+exact_order_and_identity = true
+length = 2
+retained_indices = [11, 12]
+[[histories]]
+capacity = 4
+exact_order_and_identity = true
+length = 4
+retained_indices = [9, 10, 11, 12]
+[[histories]]
+capacity = 16
+exact_order_and_identity = true
+length = 13
+retained_indices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+[[observer_equivalence]]
+exact_source_parameters_rng_step_projection = true
+full_canonical_runtime_unchanged = true
+horizon = 0.0
+new_observation_seconds = 0.206615125
+old_observation_seconds = 2.040561208
+profile = "rauh"

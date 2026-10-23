@@ -524,14 +524,19 @@ function _axis_geometry_random_draw(
     randomness_ratio::Real,
     lateral::Bool,
     rng::AbstractRNG,
-    required::Bool=false,
+    required::Bool=false;
+    primary_insertion::Bool=false,
 )
-    (!lateral || (!required && iszero(randomness_ratio))) && return nothing
+    ((!lateral && !primary_insertion) ||
+     (!required && iszero(randomness_ratio))) && return nothing
     attributes = MultiScaleTreeGraph.node_attributes(axis)
     draw = get(attributes, :GeometryRandomDraw, nothing)
     if draw === nothing
+        # Primary insertion has its own persisted geometric realization.
+        # Fork it without advancing the caller's existing lateral draw stream.
+        draw_rng = lateral ? rng : deepcopy(rng)
         for _ in 1:4
-            draw = rand(rng)
+            draw = rand(draw_rng)
         end
         axis[:GeometryRandomDraw] = draw
     end
@@ -599,6 +604,7 @@ function _axis_bending_spec(
         lateral,
         rng,
         insertion_mode == 7,
+        primary_insertion=insertion_mode in (1, 6),
     )
     young_multiplier = _axis_bending_random_multiplier(
         randomness_ratio,
@@ -878,6 +884,9 @@ function _stored_frame_orientation_hook(node, _rotation, length_axis)
     length_axis == :x || throw(ArgumentError(
         "AMAPSim persisted geometry frames require PlantGeom's local +X length axis",
     ))
+    # The stored absolute insertion frame already includes source plagiotropy.
+    # Reapplying PlantGeom's projection would round the frame a second time.
+    MultiScaleTreeGraph.node_attributes(node)[:Plagiotropy] = false
     return frame
 end
 
@@ -966,14 +975,42 @@ function _legacy_gravity_bending_frame(frame, angle::Real)
         vector_order=true)
     bent = _legacy_bending_rotate(main, normal, Float32(angle))
     secondary = Float64.(_legacy_bending_secondary(bent, 1.0f0))
-    main = Float64.(bent)
+    return _proper_legacy_geometry_frame(bent, secondary)
+end
+
+function _proper_legacy_geometry_frame(direction, transverse)
+    main = Float64.(direction)
+    secondary = Float64.(transverse)
     main /= LinearAlgebra.norm(main)
     # Preserve the native main direction and transverse phase while satisfying
     # PlantGeom's proper-frame contract. Native fallback frames can be skewed.
     secondary -= LinearAlgebra.dot(secondary, main) * main
     secondary /= LinearAlgebra.norm(secondary)
     normal = LinearAlgebra.cross(main, secondary)
-    return _geometry_frame3(hcat(main, secondary, normal), "legacy bending frame")
+    return _geometry_frame3(hcat(main, secondary, normal), "legacy geometry frame")
+end
+
+function _legacy_primary_insertion_frame(frame, insertion::Real, phyllotaxy::Real,
+    mode::Integer)
+    mode in (1, 6) || throw(ArgumentError("primary insertion requires mode 1 or 6"))
+    all(isfinite, (insertion, phyllotaxy)) || throw(ArgumentError(
+        "primary insertion angles must be finite",
+    ))
+    current = Float32.(_geometry_frame3(frame, "primary reference frame"))
+    reference_main = copy(current[:, 1])
+    if abs(reference_main[1]) < 1.0e-4 && abs(reference_main[2]) < 1.0e-4
+        reference_main[1] = Float32(1.0e-4)
+    end
+    # initGeomtry uses separate current/reference matrices: the guard changes
+    # rotation axes, not the initial current main itself.
+    reference_normal = current[:, 3]
+    inserted = hcat((_legacy_bending_rotate(
+        _legacy_bending_rotate(current[:, column], reference_normal, -Float32(insertion)),
+        reference_main, Float32(phyllotaxy),
+    ) for column in 1:3)...)
+    secondary = mode == 6 ? _legacy_bending_secondary(inserted[:, 1], 1.0f0) :
+                inserted[:, 2]
+    return _proper_legacy_geometry_frame(inserted[:, 1], secondary)
 end
 
 function _bearer_deviation_random_draw(rng::AbstractRNG)
@@ -1403,9 +1440,9 @@ end
 function _source_frame_orientation_hook(
     frame_hook,
     bending_hook,
-    bearer_deviation_hook,
+    bearer_deviation_hook;
+    realized_frames=IdDict{Any,Matrix{Float64}}(),
 )
-    realized_frames = IdDict{Any,Matrix{Float64}}()
     return function (node, rotation, length_axis)
         attributes = MultiScaleTreeGraph.node_attributes(node)
         primary_initial_value = get(
@@ -1500,7 +1537,10 @@ function _dynamic_frame_orientation_hook(node, _rotation, length_axis)
     else
         _rotation
     end
-    frame, realized_phyllotaxy = if mode == 1
+    primary = get(attributes, :GeometryPrimaryInitialFrame, false) === true
+    frame, realized_phyllotaxy = if primary && mode in (1, 6)
+        (_legacy_primary_insertion_frame(bearer_frame, insertion, phyllotaxy, mode), nothing)
+    elseif mode == 1
         (
             normal_axis_insertion_frame(
                 bearer_frame,
@@ -1874,6 +1914,65 @@ function _sympodial_orientation!(attributes, rng, policy)
     return nothing
 end
 
+function _legacy_radial_attachment_offset(bearer_direction, child_direction,
+    top_diameter::Real)
+    isfinite(top_diameter) && top_diameter >= 0 || throw(ArgumentError(
+        "radial attachment requires a finite nonnegative bearer top diameter",
+    ))
+    bearer = Float32.(_geometry_direction3(bearer_direction, "bearer direction"))
+    child = Float32.(_geometry_direction3(child_direction, "child direction"))
+    # Native projection_mat uses the raw normal despite normalizing an unused
+    # copy. Its result is normalized before applying 0.4 * bearer top diameter.
+    projection = child[1]*bearer[1] + child[2]*bearer[2] + child[3]*bearer[3]
+    radial = child - bearer * projection
+    magnitude = sqrt(radial[1]^2 + radial[2]^2 + radial[3]^2)
+    magnitude > 1.0e-10 && (radial /= magnitude)
+    return Float64.(radial * (0.4f0 * Float32(top_diameter)))
+end
+
+function _apply_radial_attachments!(view, frames)
+    translations = IdDict{Any,NTuple{3,Float64}}()
+    zero_translation = (0.0, 0.0, 0.0)
+    for node in traverse(view, identity)
+        bearer = parent(node)
+        inherited = get(translations, bearer, zero_translation)
+        enabled = get(MultiScaleTreeGraph.node_attributes(node), :GeometryRadialAttachment, false)
+        enabled === nothing || ismissing(enabled) || enabled isa Bool ||
+            throw(ArgumentError("GeometryRadialAttachment must be a boolean"))
+        addition = zero_translation
+        if enabled === true
+            bearer !== nothing && haskey(frames, bearer) && haskey(frames, node) ||
+                throw(ArgumentError("radial attachment requires realized bearer and child frames"))
+            addition = Tuple(_legacy_radial_attachment_offset(
+                _radial_bearer_direction(bearer, frames[bearer]),
+                frames[node][:, 1], _geometry_width(bearer),
+            ))
+        end
+        total = ntuple(i -> inherited[i] + addition[i], 3)
+        translations[node] = total
+        all(iszero, total) || PlantGeom.transform_mesh!(
+            node, PlantGeom.Translation(total...),
+        )
+    end
+    return view
+end
+
+function _radial_bearer_direction(node, source_frame)
+    # The source child attaches before its own sympodial/Euler rotation, but
+    # its bearer's geometry is already final. Recover that final main even
+    # from a zero-length tube using the two transverse transformed directions.
+    transform = node[:geometry].transformation
+    origin = transform([0.0, 0.0, 0.0])
+    main = collect(transform([1.0, 0.0, 0.0]) - origin)
+    if iszero(LinearAlgebra.norm(main))
+        secondary = collect(transform([0.0, 1.0, 0.0]) - origin)
+        normal = collect(transform([0.0, 0.0, 1.0]) - origin)
+        main = LinearAlgebra.cross(secondary, normal)
+    end
+    magnitude = LinearAlgebra.norm(main)
+    return iszero(magnitude) ? source_frame[:, 1] : main / magnitude
+end
+
 function _build_geometry_view(
     scope,
     internode_sides::Int,
@@ -1977,6 +2076,7 @@ function _build_geometry_view(
                     nothing,
                 )
                 if parameters !== nothing
+                    pop!(attributes, :GeometryRadialAttachment, nothing)
                     pop!(attributes, :GeometryInsertionAngle, nothing)
                     pop!(attributes, :GeometryPhyllotaxy, nothing)
                     pop!(attributes, :GeometryInsertionMode, nothing)
@@ -1986,14 +2086,15 @@ function _build_geometry_view(
                 end
                 if position == 1 && bearer_id === nothing &&
                    parameters !== nothing &&
-                   bending_specs[axis_id].insertion_type == 1
-                    # GeomBrancAMAP::initGeomtry applies ordinary insertion to
-                    # the primary axis as well as laterals. computeBranc
+                   bending_specs[axis_id].insertion_type in (1, 6)
+                    # GeomBrancAMAP::initGeomtry applies insertion to the
+                    # primary axis as well as laterals. computeBranc
                     # counts empty and projected GUs (source lines 617-629),
                     # then computeInsertAngle subtracts the first organ's
                     # current GU index (line 541), not its realized rank.
                     # A hierarchy omitting GU containers keeps the existing
-                    # single-scope fallback. Primary phyllotaxy starts at zero.
+                    # single-scope fallback. Nominal primary phyllotaxy is zero;
+                    # source modes 1 and 6 still randomize its realized value.
                     insertion_position = if symbol(growth_unit_owner[source_organ]) ==
                                             AMAPSIM_MTG_SYMBOLS.growth_unit
                         _bearer_deviation_position_from_tip(axis, source_organ)
@@ -2005,17 +2106,23 @@ function _build_geometry_view(
                         _bending_axis_initial_reference_age(axis),
                         insertion_position,
                     )
+                    spec = bending_specs[axis_id]
+                    realized = spec.geometry_random_draw === nothing ?
+                        (insertion_angle=Float64(insertion_angle), phyllotaxy=0.0) :
+                        randomized_insertion_angles(insertion_angle, 0.0,
+                            spec.randomness_ratio, spec.geometry_random_draw)
                     attributes[:Phyllotaxy] = 0.0
-                    attributes[:GeometryInsertionAngle] = insertion_angle
-                    attributes[:GeometryPhyllotaxy] = 0.0
-                    attributes[:GeometryInsertionMode] = 1
-                    attributes[:GeometryPlagiotropy] = false
+                    attributes[:GeometryInsertionAngle] = realized.insertion_angle
+                    attributes[:GeometryPhyllotaxy] = realized.phyllotaxy
+                    attributes[:GeometryInsertionMode] = spec.insertion_type
+                    attributes[:GeometryPlagiotropy] = spec.insertion_type == 6
                     frame_result = _FrameResultCell(nothing)
                     attributes[:FrameResultCell] = frame_result
                     push!(frame_results, (source_organ, frame_result))
                     push!(
                         realized_insertion_results,
-                        (source_organ, insertion_angle, 0.0, 1, false),
+                        (source_organ, realized.insertion_angle, realized.phyllotaxy,
+                            spec.insertion_type, spec.insertion_type == 6),
                     )
                 end
                 if position == 1 && bearer_id !== nothing
@@ -2053,6 +2160,11 @@ function _build_geometry_view(
                         end
                     else
                         spec = bending_specs[axis_id]
+                        nominal_angle = get(attributes, :YInsertionAngle, 0.0)
+                        nominal_angle isa Real && isfinite(nominal_angle) ||
+                            throw(ArgumentError("nominal insertion angle must be finite and real"))
+                        attributes[:GeometryRadialAttachment] =
+                            spec.insertion_type != 1 && !iszero(Float32(nominal_angle))
                         if spec.insertion_type == 3
                             attributes[:YInsertionAngle] = 0.0
                             attributes[:Phyllotaxy] = 0.0
@@ -2338,10 +2450,12 @@ function _build_geometry_view(
             light_direction,
         )
     end
+    realized_frames = IdDict{Any,Matrix{Float64}}()
     frame_hook = _source_frame_orientation_hook(
         source_frame_hook,
         source_bending_hook,
         bearer_deviation_hook,
+        realized_frames=realized_frames,
     )
     # The composed hook applies the native bending sequence once, including
     # its zero-angle guard. Disable PlantGeom's additional bending stage.
@@ -2362,6 +2476,10 @@ function _build_geometry_view(
         root_align=true,
         bump_scene=false,
     )
+    # BORDER runs before the source frame/bending hooks in PlantGeom. Apply
+    # native radial placement afterwards, translating each view node once and
+    # inheriting offsets through successors and nested lateral axes.
+    _apply_radial_attachments!(view, realized_frames)
     return (
         view,
         source_by_view,
@@ -2425,7 +2543,9 @@ persisted as `GravityBendingAngle`, so a later call without
 insertion modes 1 through 8,
 the source's shared geometry-and-bending draw is persisted as
 `GeometryRandomDraw`
-on each randomized lateral axis. The realized `GeometryInsertionAngle` and
+on each randomized axis. Primary modes 1 and 6 use that persisted input too;
+when absent, it is drawn once from a dedicated RNG copy so the caller's lateral
+draw sequence stays unchanged. The realized `GeometryInsertionAngle` and
 `GeometryPhyllotaxy`, the mode, and the post-insertion plagiotropy flag are
 stored on its first internode, so both parameter-free and later parameter-aware
 reconstructions reproduce the same frame. Mode 3 stores zero angles because the
@@ -2530,12 +2650,15 @@ function build_geometry!(
                 :GeometryInsertionMode,
                 :GeometryPlagiotropy,
                 :GravityBendingAngle,
+                :GeometryRadialAttachment,
             )
                 _clear_geometry_attribute_value!(source_attributes, name)
             end
             _clear_geometry_frame_attribute_values!(source_attributes)
             _clear_geometry_light_direction_attribute_values!(source_attributes)
         end
+        radial = get(MultiScaleTreeGraph.node_attributes(view_organ), :GeometryRadialAttachment, nothing)
+        radial === nothing || ismissing(radial) || (source_organ[:GeometryRadialAttachment] = radial)
     end
     if parameters !== nothing
         for (source_organ, result) in bending_results

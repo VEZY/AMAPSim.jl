@@ -122,7 +122,12 @@ end
     build_geometry!(topology; parameters)
     @test topology.internode[:GeometryInsertionAngle] ≈ expected_angle atol=1.0e-12
     frame = AMAPSim._geometry_frame_from_attributes(node_attributes(topology.internode))
-    @test frame[:, 1] ≈ [-sin(expected_angle), 0.0, cos(expected_angle)] atol=1.0e-12
+    # Native insertion stores Float32 trigonometric components before the
+    # proper-frame boundary. Retain a strict comparison to that arithmetic.
+    native_angle = Float64(Float32(expected_angle))
+    expected_direction = Float64[Float32(-sin(native_angle)), 0.0, Float32(cos(native_angle))]
+    expected_direction /= sqrt(sum(abs2, expected_direction))
+    @test frame[:, 1] ≈ expected_direction atol=1.0e-12
     geometry = topology.internode[:geometry]
     tip = collect(geometry.transformation(last(geometry.path)))
     build_geometry!(topology)

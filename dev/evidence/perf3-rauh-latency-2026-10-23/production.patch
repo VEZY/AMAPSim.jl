@@ -1,0 +1,58 @@
+diff --git a/src/models/architecture_development.jl b/src/models/architecture_development.jl
+index b5e73bb..e214b84 100644
+--- a/src/models/architecture_development.jl
++++ b/src/models/architecture_development.jl
+@@ -2463,7 +2463,9 @@ function _update_axis_dimensions!(
+         theoretical_test_count,
+         "theoretical geometry test count cannot be smaller than the realized count",
+     ))
+-    initial_reference_age = _axis_initial_reference_age(parent_axis)
++    # These helpers already return Float64 ages and Int ranks. Keep that
++    # contract visible across heterogeneous MTG attributes and dynamic calls.
++    initial_reference_age = _axis_initial_reference_age(parent_axis)::Float64
+     scope_totals = Dict{Tuple{Int,Symbol,Bool},Int}()
+     phytomers = _axis_owned_nodes(parent_axis, AMAPSIM_MTG_SYMBOLS.phytomer)
+     filter!(phytomers) do node
+@@ -2484,21 +2486,21 @@ function _update_axis_dimensions!(
+         reference_age = _geometry_reference_age(
+             phytomer,
+             initial_reference_age,
+-        )
++        )::Float64
+         topology_position = _geometry_position_for_phytomer(
+             phytomer,
+             parent_axis,
+             parameters,
+             reference_age,
+             scope_totals,
+-        )
++        )::Int
+         index_from_end = Base.Checked.checked_sub(
+             theoretical_test_count,
+             _validate_development_count(
+                 phytomer[:LegacyAxisTestIndex],
+                 "axis test index for organ geometry",
+             ),
+-        )
++        )::Int
+         dimensions = internode_dimensions(
+             parameters,
+             initial_reference_age,
+@@ -2733,7 +2735,7 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
+             growth_unit_index,
+             "bearer growth-unit index must be one-based",
+         ))
+-        position_from_tip = scope_count - (growth_unit_index - 1) - 2
++        position_from_tip = (scope_count - (growth_unit_index - 1) - 2)::Int
+         get(
+             MultiScaleTreeGraph.node_attributes(child_axis),
+             :BranchingType,
+@@ -2741,7 +2743,7 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
+         ) == "immediate" && (position_from_tip += 1)
+         angle = branch_insertion_angle(
+             parameters,
+-            _axis_initial_reference_age(child_axis),
++            _axis_initial_reference_age(child_axis)::Float64,
+             position_from_tip,
+         )
+         PlantGeom.set_growth_attributes!(

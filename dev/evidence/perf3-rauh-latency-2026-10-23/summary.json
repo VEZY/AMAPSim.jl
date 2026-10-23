@@ -1,0 +1,412 @@
+{
+  "status": "passed",
+  "checks": 6838,
+  "cumulative_child_seconds": 768.265357751,
+  "budget_seconds": 900.0,
+  "initial_planned_budget_seconds": 600.0,
+  "initial_planned_budget_exceeded": true,
+  "final_qualification_scope": "Rauh2\u21922.25 only with exact state before/after; no final later-horizon or geometry/render performance claim",
+  "horizons": [
+    {
+      "horizon": 2.25,
+      "metrics": {
+        "seconds": {
+          "before": {
+            "n": 5,
+            "min": 0.167264833,
+            "median": 0.171987792,
+            "p95": 0.1747751578,
+            "max": 0.174827041,
+            "raw": [
+              0.167264833,
+              0.170327458,
+              0.171987792,
+              0.174567625,
+              0.174827041
+            ]
+          },
+          "after": {
+            "n": 5,
+            "min": 0.135992208,
+            "median": 0.145133459,
+            "p95": 0.1501186836,
+            "max": 0.150804292,
+            "raw": [
+              0.135992208,
+              0.143687083,
+              0.145133459,
+              0.14737625,
+              0.150804292
+            ]
+          },
+          "median_change_percent": -15.61409253977748
+        },
+        "compile_seconds": {
+          "before": {
+            "n": 5,
+            "min": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0,
+            "raw": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "after": {
+            "n": 5,
+            "min": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0,
+            "raw": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "median_change_percent": null
+        },
+        "recompile_seconds": {
+          "before": {
+            "n": 5,
+            "min": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0,
+            "raw": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "after": {
+            "n": 5,
+            "min": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0,
+            "raw": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "median_change_percent": null
+        },
+        "allocated_bytes": {
+          "before": {
+            "n": 5,
+            "min": 320457600,
+            "median": 321244128,
+            "p95": 321244128.0,
+            "max": 321244128,
+            "raw": [
+              320457600,
+              320981952,
+              321244128,
+              321244128,
+              321244128
+            ]
+          },
+          "after": {
+            "n": 5,
+            "min": 259958000,
+            "median": 260220176,
+            "p95": 260220176.0,
+            "max": 260220176,
+            "raw": [
+              259958000,
+              259958000,
+              260220176,
+              260220176,
+              260220176
+            ]
+          },
+          "median_change_percent": -18.99612994638147
+        },
+        "allocation_count": {
+          "before": {
+            "n": 5,
+            "min": 1313086,
+            "median": 1313092,
+            "p95": 1313092.0,
+            "max": 1313092,
+            "raw": [
+              1313086,
+              1313090,
+              1313092,
+              1313092,
+              1313092
+            ]
+          },
+          "after": {
+            "n": 5,
+            "min": 1302221,
+            "median": 1302223,
+            "p95": 1302223.0,
+            "max": 1302223,
+            "raw": [
+              1302221,
+              1302221,
+              1302223,
+              1302223,
+              1302223
+            ]
+          },
+          "median_change_percent": -0.8277409351363008
+        },
+        "gc_seconds": {
+          "before": {
+            "n": 5,
+            "min": 0.023968958,
+            "median": 0.025251084,
+            "p95": 0.0263429418,
+            "max": 0.026472875,
+            "raw": [
+              0.023968958,
+              0.02418071,
+              0.025251084,
+              0.025823209,
+              0.026472875
+            ]
+          },
+          "after": {
+            "n": 5,
+            "min": 0.01300475,
+            "median": 0.021697625,
+            "p95": 0.0224914492,
+            "max": 0.022674999,
+            "raw": [
+              0.01300475,
+              0.020061458,
+              0.021697625,
+              0.02175725,
+              0.022674999
+            ]
+          },
+          "median_change_percent": -14.072500808282129
+        }
+      }
+    }
+  ],
+  "cold_metrics": {
+    "scope": "Different driver scopes; counters recorded separately, never subtracted from wall time or treated as a first-call optimization comparison.",
+    "before": {
+      "package_load": {
+        "allocated_bytes": 212075456,
+        "allocation_count": 3318209,
+        "compile_seconds": 0.00750325,
+        "gc_seconds": 0.138128293,
+        "recompile_seconds": 0.0,
+        "seconds": 3.440459375
+      },
+      "harness_include": {
+        "allocated_bytes": 43258496,
+        "allocation_count": 799222,
+        "compile_seconds": 0.249335294,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.129931707,
+        "seconds": 0.429698708
+      },
+      "first_fresh_setup": {
+        "allocated_bytes": 4129497384,
+        "allocation_count": 74119921,
+        "compile_seconds": 23.360079916,
+        "gc_seconds": 0.734695292,
+        "recompile_seconds": 0.0,
+        "seconds": 23.374664792
+      },
+      "first_target_after_earlier_quarter_steps": {
+        "allocated_bytes": 378318944,
+        "allocation_count": 2314066,
+        "compile_seconds": 27.58816629,
+        "gc_seconds": 0.051374541,
+        "recompile_seconds": 0.0,
+        "seconds": 27.791818917
+      }
+    },
+    "after": {
+      "package_load": {
+        "allocated_bytes": 205550144,
+        "allocation_count": 3232529,
+        "compile_seconds": 0.009983209,
+        "gc_seconds": 0.154849833,
+        "recompile_seconds": 0.0,
+        "seconds": 3.048371708
+      },
+      "harness_include": {
+        "allocated_bytes": 44222752,
+        "allocation_count": 818970,
+        "compile_seconds": 0.26625979,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.138914166,
+        "seconds": 0.465542833
+      },
+      "first_fresh_preparation_through2": {
+        "allocated_bytes": 4941929768,
+        "allocation_count": 86750317,
+        "compile_seconds": 99.940611006,
+        "gc_seconds": 0.867987127,
+        "recompile_seconds": 0.0,
+        "seconds": 100.206727917
+      },
+      "first_target_after_earlier_quarter_steps": {
+        "allocated_bytes": 317544480,
+        "allocation_count": 2303190,
+        "compile_seconds": 27.824427671,
+        "gc_seconds": 0.060117875,
+        "recompile_seconds": 0.0,
+        "seconds": 28.018107125
+      }
+    }
+  },
+  "focused_functional_tests": {
+    "report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/focused/focused.toml",
+    "sha256": "7f44ac825aca0fd040db238efbc195ced8a15b92e6020268b284f079c2208e1b",
+    "status": "passed",
+    "assertions_passed": 857,
+    "file_count": 5,
+    "test_source_sha256": {
+      "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-axis-owned-traversal.jl": "aea0b53bab62a5b76291a58a93b829e40e94a567567942428773922e4137d643",
+      "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-branching-kernels.jl": "137483421f4760f06efae8aabc4e608500f1de6b30724da2085d1f98e949fa70",
+      "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-bud-state-copy.jl": "947370ac225c31ec65083eb05e5b4655c0ff66b5ce5c3627bf568bb99662fbd4",
+      "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-kernels.jl": "6871796d90db462ba4b4050c23c0095238c2787a4de45ed11a2248b9502511b9",
+      "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-parameters.jl": "4f1e56bd78df7d4844361fd380864f6fbc3b932afe5471d960c3a8affedc3902"
+    },
+    "opt_level": 0,
+    "inline_enabled": 0,
+    "scope": "Functional regression tests only; O0 timing is never pooled with O2 performance measurements",
+    "process_receipt": {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/focused/close-result.json",
+      "sha256": "eba536fb2c7835554c43428bd5ffaf73f77003ee1a0b4179aaa3911bc819c12c",
+      "elapsed_seconds": 27.447101208,
+      "running": false,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    }
+  },
+  "unselected_diagnostic_runs": [
+    {
+      "report": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/after/measurements.toml",
+      "sha256": "57b32b5c37e3dca5246aef303239206db4106795ce255c252dba80a014b1655d",
+      "qualification": "complete full-grid diagnostic candidate, unselected; timings not pooled",
+      "production_sources_changed": [
+        "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl"
+      ],
+      "target_metrics": {
+        "seconds": {
+          "n": 5,
+          "min": 0.150980708,
+          "median": 0.156873583,
+          "p95": 0.1609065252,
+          "max": 0.161715792,
+          "raw": [
+            0.150980708,
+            0.15583025,
+            0.156873583,
+            0.157669458,
+            0.161715792
+          ]
+        },
+        "compile_seconds": {
+          "n": 5,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "raw": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recompile_seconds": {
+          "n": 5,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0,
+          "raw": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "allocated_bytes": {
+          "n": 5,
+          "min": 320457600,
+          "median": 321244128,
+          "p95": 321244128.0,
+          "max": 321244128,
+          "raw": [
+            320457600,
+            320719776,
+            321244128,
+            321244128,
+            321244128
+          ]
+        },
+        "allocation_count": {
+          "n": 5,
+          "min": 1313086,
+          "median": 1313092,
+          "p95": 1313092.0,
+          "max": 1313092,
+          "raw": [
+            1313086,
+            1313088,
+            1313092,
+            1313092,
+            1313092
+          ]
+        },
+        "gc_seconds": {
+          "n": 5,
+          "min": 0.015445125,
+          "median": 0.021321291,
+          "p95": 0.0222555096,
+          "max": 0.022299668,
+          "raw": [
+            0.015445125,
+            0.019549208,
+            0.021321291,
+            0.022078876,
+            0.022299668
+          ]
+        }
+      },
+      "allocation_profile_scope": "observed samples from unselected inline-only candidate, not original disjoint shares"
+    }
+  ],
+  "qualification_counts": {
+    "original_timed_checkpoint_rows": 78,
+    "original_structurally_guarded_checkpoint_rows": 28,
+    "final_priming_target_samples": 1,
+    "final_warm_target_samples": 5,
+    "final_exact_boundary_state_checks": 12,
+    "final_non_rng_private_fields_per_checkpoint": 16
+  },
+  "limits": [
+    "Five fresh warm trajectories per revision in one process pair; descriptive statistics only.",
+    "First-use compilation, package load, diagnostics, explicit GC, setup, report IO and profiling are separate.",
+    "Allocation samples are observed samples; inclusive CPU stacks overlap; neither is exact disjoint byte attribution.",
+    "Headless architecture measurement; this does not rerun rendering or geometry performance.",
+    "Final candidate uses a narrower driver with identical quarter-step biological preparation and identical timed advance call, but fewer untimed canonical diagnostics and potentially different GC/heap history. Allocation volume/count is the primary comparison; timing differences are descriptive and not attributed entirely to the production patch.",
+    "Original child exited 1 after all 78 measurement rows and their declared scientific guards completed. Its trailing profiling protocol stopped before the allocation sampler; raw failed status is preserved. Completed CPU files and external post-exit source guards are qualified separately. No original allocation-profile type/source shares are claimed."
+  ]
+}

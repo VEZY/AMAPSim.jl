@@ -1,0 +1,9 @@
+{
+  "baseline_commit": "dc66af9",
+  "production_commit": "fe62ed0",
+  "protected_file_count": 287,
+  "changed_production_files": [
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl"
+  ],
+  "scope": "Six scalar type assertions and a comment; original parameter accessor restored; scientific values and RNG unchanged in the target validation."
+}

@@ -108,6 +108,15 @@ RNG remains internal; exact display buffers and reference RNG checks supplement
 the preceding reconstruction qualification. Long-term RSS/VRAM stability and
 scientific visual review remain separate work.
 
+A subsequent [Rauh latency optimization](../../dev/evidence/perf3-rauh-latency-2026-10-23/README.md)
+reduces median simulation allocations for the 2 → 2.25 transition by 19.0%
+(306.362 → 248.165 MiB). Five warm fresh-state measurements have no compilation;
+complete runtime/RNG states match before and after every measured transition,
+and 857 focused assertions pass. The median time falls from 171.988 to 145.133 ms,
+with the documented differences in untimed diagnostic history. This is a targeted
+headless comparison; the complete GL protocol above was validated on the preceding
+revision and has not been rerun for these scalar type assertions.
+
 The earlier attempts below preserve the failure and correction history.
 
 The [bounded retry](../../dev/evidence/perf3-pipeline-2026-10-23/README.md)

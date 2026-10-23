@@ -884,8 +884,23 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   des états historiques acceptés. Compilation, temps par étape, allocations
   et mémoire sont détaillés dans les
   [preuves complètes et leurs limites](dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md).
-  **Suite :** exploiter ces mesures pour choisir un prototype de reconstruction
-  partielle ; stabilité mémoire prolongée, WGLMakie et validation visuelle
+  **Pic de latence Rauh 2 → 2,25 réduit (2026-10-23) :** les copies de gros
+  paramètres aux appels dynamiques sont ciblées par six assertions locales de
+  types scalaires déjà garantis. Sur cinq états neufs chauds, les allocations
+  médianes passent de **306,362 à 248,165 Mio (-19,0 %)** ; le nombre d'allocations
+  diminue de 0,83 %. Le temps médian passe de **171,988 à 145,133 ms (-15,6 %)**,
+  comparaison descriptive dont l'historique de diagnostics hors timer diffère.
+  Les compteurs de compilation chauds sont nuls ; les douze états complets
+  avant/après transition et RNG complets concordent exactement. **857 assertions
+  ciblées passent via Kaimon**. L'essai `@inline` sans gain d'allocations est
+  écarté ; le profilage initial incomplet et une tentative interrompue avant
+  mesure sont conservés. Le plafond cumulé initial de 600 s a été relevé
+  explicitement à 900 s ; les cinq processus terminent en **768,265 s**.
+  Cette validation finale porte sur Rauh 2 → 2,25 et ne répète pas le protocole
+  GL des 78 frames. Voir les
+  [mesures ciblées et limites](dev/evidence/perf3-rauh-latency-2026-10-23/README.md).
+  **Suite :** choisir un prototype de reconstruction partielle à partir de ces
+  mesures ; stabilité mémoire prolongée, WGLMakie et validation visuelle
   scientifique restent ouverts. **PERF-3 reste ouvert** pour ce périmètre.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
   (forme, dimensions/unités, poses/supports, topologie, options/contraintes),

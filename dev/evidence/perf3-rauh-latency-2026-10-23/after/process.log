@@ -1,0 +1,7 @@
+RAUH_LATENCY_TRAJECTORY label=after iteration=0 checkpoints=13 elapsed=174.412869708
+RAUH_LATENCY_TRAJECTORY label=after iteration=1 checkpoints=13 elapsed=179.690709125
+RAUH_LATENCY_TRAJECTORY label=after iteration=2 checkpoints=13 elapsed=185.055401416
+RAUH_LATENCY_TRAJECTORY label=after iteration=3 checkpoints=13 elapsed=190.336504666
+RAUH_LATENCY_TRAJECTORY label=after iteration=4 checkpoints=13 elapsed=195.573026875
+RAUH_LATENCY_TRAJECTORY label=after iteration=5 checkpoints=13 elapsed=200.812827375
+RAUH_LATENCY_COMPLETE label=after checkpoints=78 elapsed=207.285962458

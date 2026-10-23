@@ -1,0 +1,1 @@
+{"ses": "35d42da5", "e": "(elapsed_seconds=((iszero(perf3rauh_focused_finished_ns[]) ? time_ns() : perf3rauh_focused_finished_ns[])-perf3rauh_focused_started_ns)/1e9,running=process_running(perf3rauh_focused_proc),exitcode=perf3rauh_focused_proc.exitcode,termsignal=perf3rauh_focused_proc.termsignal,timed_out=perf3rauh_focused_timeout)", "q": false, "max_output": 1200}

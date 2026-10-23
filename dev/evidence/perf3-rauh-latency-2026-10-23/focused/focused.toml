@@ -1,0 +1,29 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml"
+elapsed_seconds_including_startup = 26.989882667
+inline_enabled = 0
+julia_version = "1.13.1"
+opt_level = 0
+source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+status = "passed"
+test_files_unchanged = true
+test_seconds = 16.656746083
+threads = 1
+
+[counts]
+broken = 0
+cumulative_broken = 0
+cumulative_errors = 0
+cumulative_fails = 0
+cumulative_passes = 857
+customized = true
+duration = "15.9s"
+errors = 0
+fails = 0
+passes = 0
+
+[test_source_sha256]
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-axis-owned-traversal.jl" = "aea0b53bab62a5b76291a58a93b829e40e94a567567942428773922e4137d643"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-branching-kernels.jl" = "137483421f4760f06efae8aabc4e608500f1de6b30724da2085d1f98e949fa70"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-bud-state-copy.jl" = "947370ac225c31ec65083eb05e5b4655c0ff66b5ce5c3627bf568bb99662fbd4"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-geometry-kernels.jl" = "6871796d90db462ba4b4050c23c0095238c2787a4de45ed11a2248b9502511b9"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-parameters.jl" = "4f1e56bd78df7d4844361fd380864f6fbc3b932afe5471d960c3a8affedc3902"

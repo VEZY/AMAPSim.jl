@@ -1,0 +1,73 @@
+{
+  "initial_planned_budget_seconds": 600.0,
+  "initial_planned_budget_exceeded": true,
+  "budget_seconds": 900.0,
+  "cumulative_child_seconds": 768.265357751,
+  "child_receipts": [
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/after/close-result.json",
+      "sha256": "947a20036a58bbe211d16efaea48858448fd3480318df017722756cce1c5871d",
+      "elapsed_seconds": 207.576140875,
+      "running": false,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/before/close-result.json",
+      "sha256": "639c86da91ddca3e0e9ffbea19bca7999ad089f9f97f327427938cc8a12764f3",
+      "elapsed_seconds": 218.915978292,
+      "running": false,
+      "exitcode": 1,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/final/close-result.json",
+      "sha256": "297cf9f10e0776767ad8b668e71c383b35da5183508994606c554c99ce3dca25",
+      "elapsed_seconds": 151.076523792,
+      "running": false,
+      "exitcode": 0,
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/final2/close-result.json",
+      "sha256": "7d0ed721ec94ae2b5ab049e8f329f276ae4f9d0c8022b2e8e1e20597a4baa11a",
+      "elapsed_seconds": 163.249613584,
+      "running": false,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/focused/close-result.json",
+      "sha256": "eba536fb2c7835554c43428bd5ffaf73f77003ee1a0b4179aaa3911bc819c12c",
+      "elapsed_seconds": 27.447101208,
+      "running": false,
+      "exitcode": 0,
+      "termsignal": 0,
+      "timed_out": false
+    }
+  ],
+  "earlier_unsuccessful_attempts": [
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/before/close-result.json",
+      "sha256": "639c86da91ddca3e0e9ffbea19bca7999ad089f9f97f327427938cc8a12764f3",
+      "elapsed_seconds": 218.915978292,
+      "running": false,
+      "exitcode": 1,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/final/close-result.json",
+      "sha256": "297cf9f10e0776767ad8b668e71c383b35da5183508994606c554c99ce3dca25",
+      "elapsed_seconds": 151.076523792,
+      "running": false,
+      "exitcode": 0,
+      "termsignal": 9,
+      "timed_out": true
+    }
+  ]
+}

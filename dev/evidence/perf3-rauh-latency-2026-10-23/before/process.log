@@ -1,0 +1,27 @@
+RAUH_LATENCY_TRAJECTORY label=before iteration=0 checkpoints=13 elapsed=169.808839458
+RAUH_LATENCY_TRAJECTORY label=before iteration=1 checkpoints=13 elapsed=175.259294166
+RAUH_LATENCY_TRAJECTORY label=before iteration=2 checkpoints=13 elapsed=180.943768541
+RAUH_LATENCY_TRAJECTORY label=before iteration=3 checkpoints=13 elapsed=186.440350041
+RAUH_LATENCY_TRAJECTORY label=before iteration=4 checkpoints=13 elapsed=191.900249166
+RAUH_LATENCY_TRAJECTORY label=before iteration=5 checkpoints=13 elapsed=197.3897935
+ERROR: LoadError: soft budget before profile preparation
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] check_budget(report::Dict{String, Any}, phase::String)
+   @ Main.RauhLatency ~/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/measure.jl:29
+ [3] prepared_transition(report::Dict{String, Any})
+   @ Main.RauhLatency ~/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/measure.jl:98
+ [4] profile_transition!(report::Dict{String, Any}, output_dir::String, historical::Dict{Float64, Any}, frozen::Dict{Float64, Dict{String, Any}}, references::Dict{Float64, Any})
+   @ Main.RauhLatency ~/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/measure.jl:128
+ [5] run(; output_dir::String, label::String, baseline::String, hard_seconds::Int64, boot_ns::UInt64, loading::Dict{String, Any}, inclusion::Dict{String, Any})
+   @ Main.RauhLatency ~/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/measure.jl:213
+ [6] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/driver.jl:6
+ [7] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [8] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [9] _start()
+   @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-rauh-latency-2026-10-23/driver.jl:6

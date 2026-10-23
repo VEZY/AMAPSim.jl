@@ -1,0 +1,9 @@
+diff --git a/src/parameters/types.jl b/src/parameters/types.jl
+--- a/src/parameters/types.jl
++++ b/src/parameters/types.jl
+@@ -103,4 +103,4 @@
+-function Base.getproperty(group::ParameterGroup, name::Symbol)
++@inline function Base.getproperty(group::ParameterGroup, name::Symbol)
+     name === :values && return getfield(group, :values)
+     return getproperty(getfield(group, :values), name)
+ end

@@ -1,0 +1,57 @@
+Test Summary:                                                                          | Pass  Total   Time
+AMAPSim                                                                                |  857    857  15.9s
+  test-axis-owned-traversal.jl                                                         |   40     40   0.6s
+    Axis-owned selection preserves preorder across nested and compressed topology      |   18     18   0.4s
+    Axis-owned selections retain live node references with independent result storage  |    3      3   0.1s
+    Axis-owned selections follow cached topology mutations and detached axes           |   12     12   0.1s
+    Physical neighbors preserve direction, ownership and first-preorder ties           |    7      7   0.1s
+  test-branching-kernels.jl                                                            |  199    199   1.3s
+    Immediate Markov branching preserves state probabilities                           |   25     25   0.4s
+    Immediate semi-Markov branching tracks and caps residence                          |   17     17   0.2s
+    Delayed Markov branching preserves three-state transition rows                     |   21     21   0.1s
+    Cycle-delayed Markov branching uses its dedicated surfaces                         |   12     12   0.0s
+    Traumatic Markov branching uses its dedicated surfaces                             |   12     12   0.0s
+    Traumatic semi-Markov branching preserves the source stock behavior                |   14     14   0.0s
+    Cycle-delayed branch initialization uses its dedicated vigor law                   |   11     11   0.0s
+    Traumatic branch initialization uses its dedicated vigor law                       |   11     11   0.0s
+    Reiteration classification uses child vigor and parent order                       |    6      6   0.0s
+    Delayed branch initialization preserves type-specific vigor laws                   |   14     14   0.1s
+    Delayed semi-Markov branching tracks three-state residence                         |   15     15   0.1s
+    Immediate production windows retain legacy position offsets                        |    7      7   0.0s
+    Immediate branching state resets on the configured topology unit                   |    6      6   0.1s
+    Floating apical windows expire only current-scope branches                         |    9      9   0.0s
+    Axillary whorls retain independently sampled slot identities                       |    6      6   0.0s
+    Immediate child initialization preserves signed vigor jumps                        |   13     13   0.0s
+  test-bud-state-copy.jl                                                               |  387    387  10.7s
+    Targeted bud copies retain every field and generic inline clock type               |  330    330   1.6s
+    Bud candidate histories isolate mutations and preserve deliberate internal aliases |   21     21   0.1s
+    Non-inline bud clock storage keeps the complete deepcopy fallback                  |   15     15   0.2s
+    Real cycle preparation agrees with the original deep candidate and copied RNG      |    7      7   0.3s
+    Failed real preformation abandons the staged bud and RNG before materialization    |   14     14   8.6s
+  test-geometry-kernels.jl                                                             |  148    148   1.9s
+    Internode dimensions preserve legacy maturation and position factors               |    6      6   0.1s
+    Insertion-mode-one randomness shares one centered axis draw                        |    6      6   0.0s
+    Remaining insertion scalar laws preserve source angle formulas                     |   23     23   0.0s
+    Normal-axis frames preserve source insertion modes one and six                     |   20     20   1.2s
+    Plagiotropic frames preserve reviewed legacy insertion sequences                   |   12     12   0.1s
+    Light-directed insertion returns a proper source-mode-eight frame                  |   11     11   0.0s
+    Negative diameter evolution uses current growth-unit controls                      |    2      2   0.1s
+    Internode dimension inputs reject invalid geometry coordinates                     |    4      4   0.0s
+    Phyllotaxy accumulates before phase and whorl rotation                             |    8      8   0.1s
+    Branch insertion angle matures with legacy clamping                                |    7      7   0.1s
+    Sympodial transitions retain sign mode and angle maturation                        |   14     14   0.1s
+    Mechanical bending preserves the legacy target and reversal laws                   |   13     13   0.1s
+    Single-internode bending preserves the signed legacy shortcut                      |    7      7   0.0s
+    Terminal straightening preserves initialization and boundary state                 |   15     15   0.0s
+  test-parameters.jl                                                                   |   83     83   1.3s
+    Parameter interpolation preserves legacy boundaries                                |   13     13   0.1s
+    Parameter constructors reject invalid grids and modes                              |    4      4   0.0s
+    Legacy mode 2 preserves its source code and evaluates linearly                     |    5      5   0.0s
+    Version-2 schema covers every lateral-zone offset                                  |    6      6   0.2s
+    Full synthetic version-2 file parses and round-trips                               |   25     25   0.7s
+    Version-2 curves and surfaces may span physical lines                              |    6      6   0.2s
+    Legacy parser preserves duplicate curve positions                                  |    7      7   0.0s
+    Version-2 dormancy trials retain their signed law selector                         |    2      2   0.0s
+    Version-2 sympody probabilities retain their signed planar mode                    |    6      6   0.0s
+    Version-2 parser reports source-aware validation errors                            |    9      9   0.0s
+RAUH_FOCUSED_COMPLETE Test.TestCounts(true, 0, 0, 0, 0, 857, 0, 0, 0, "15.9s") seconds=26.989882667

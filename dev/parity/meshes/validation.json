@@ -1,0 +1,172 @@
+{
+  "AMAPSim_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+  "Julia": "1.13.1",
+  "Julia_child_budget_seconds": 600,
+  "Julia_child_seconds_including_all_attempts": 163.108261832,
+  "Julia_children": [
+    {
+      "child_wall_seconds": 8.39441875,
+      "exitcode": 0,
+      "name": "orientation-smoke",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 7.452524208,
+      "exitcode": 1,
+      "name": "convergence",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 9.953844542,
+      "exitcode": 1,
+      "name": "convergence-fixed",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 35.959720458,
+      "exitcode": 0,
+      "name": "tests",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 5.692547833,
+      "exitcode": 0,
+      "name": "qualification",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 37.463346791,
+      "exitcode": 0,
+      "name": "tests-final",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 6.21064725,
+      "exitcode": 0,
+      "name": "authored-qualification",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 29.973732792,
+      "exitcode": 0,
+      "name": "plots",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 7.351992083,
+      "exitcode": 1,
+      "name": "qualification-final",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 8.139730042,
+      "exitcode": 0,
+      "name": "diagnostics",
+      "timed_out": false
+    },
+    {
+      "child_wall_seconds": 6.515757083,
+      "exitcode": 0,
+      "name": "qualification-receipt",
+      "timed_out": false
+    }
+  ],
+  "PlantGeom_path": "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8",
+  "PlantGeom_version": "0.20.0",
+  "assertions_passed": 863,
+  "automatic_symbol_binding_validated": false,
+  "baseline_commit": "4e70e5979fd0a30c4ad598e9c3a3a5a8283228b3",
+  "claims_excluded": [
+    "full package suite",
+    "new performance benchmark",
+    "unconditional DTA-to-Leaf binding",
+    "production SMB import",
+    "end-to-end native whole-plant leaf mesh parity",
+    "global C++/Julia RNG equivalence",
+    "native GPU tessellation",
+    "textures/materials"
+  ],
+  "code_commit": "febbf109ae3ae878eac4ecb595adee31ad391b86",
+  "date": "2026-10-23",
+  "earlier_attempts": "Two convergence attempts failed on missing test imports; optional diagnostics in qualification-final failed on its generated module header after the native report completed. Fixed tests pass in tests-final; corrected diagnostics and independent final qualification both exit zero. No timeout; all attempts count toward budget.",
+  "evidence_policy": "Tools, authored oracle meshes, hashes and scalar diagnostics are committed. Original resources, real raw meshes, figures derived from them and native sources/builds remain external per reference/legacy/README.md.",
+  "execution": "Kaimon session 35d42da5; controlled fresh child processes; single Julia/GC thread; -O0 --inline=no --compile=yes; no standalone Julia launched outside Kaimon",
+  "external_paired_figure": "/private/tmp/amapsim-mesh-20261023/plots/native-symbol-pairs.png",
+  "external_protected_outputs": "/private/tmp/amapsim-mesh-20261023/native-reference",
+  "global_mesh_parity": false,
+  "known_broken_orientation_and_signed_volume_gates": 44,
+  "native_GPU_tessellation_observed": false,
+  "native_process_budget_seconds": 300,
+  "native_process_seconds": 144.90069199894788,
+  "polygon_audit_output_sha256": "3503b86dfcce9d98a0fe0d680ccd7397b2a1a02e78ff02c12fac820ced8faee7",
+  "polygon_audit_repeat_byteidentical": true,
+  "polygon_audit_script_sha256": "ae51fa2c52b917cfe667ef91ca20c8201b0fb91c6aac76812a6229c1810be2ca",
+  "polygon_audit_synthetic_controls_passed": 4,
+  "production_SMB_importer_implemented": false,
+  "production_julia_sha256": {
+    "src/AMAPSim.jl": "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966",
+    "src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+    "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+    "src/development/geometry.jl": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+    "src/development/kernels.jl": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+    "src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+    "src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+    "src/geometry/reconstruction.jl": "4f75629f5320252d2d4de448e55e8225708ef52f1a170705cc7b26812c85b5cc",
+    "src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+    "src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+    "src/models/architecture_development.jl": "bcfb286f18966311c82b57e9ff6c7d08b9e266252007d6aa58e1a98766c5115d",
+    "src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+    "src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+    "src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+    "src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+    "src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+    "src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+    "src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+    "src/native/switching.jl": "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf",
+    "src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+    "src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+    "src/outputs/manifest.jl": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+    "src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+    "src/outputs/tables.jl": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+    "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+    "src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+    "src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+    "src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+    "src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+    "src/topology/normalization.jl": "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56",
+    "src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+  },
+  "schema_version": 1,
+  "status": "partial_scientific_qualification_known_winding_failure",
+  "targeted_tests": {
+    "PlantGeom": "0.20.0",
+    "PlantGeom_path": "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8",
+    "compile_seconds": 28.298988545,
+    "counts": "Test.TestCounts(true, 0, 0, 0, 0, 863, 0, 0, 44, \"28.2s\")",
+    "julia": "1.13.1",
+    "seconds": 30.89843325,
+    "status": "regressions_passed_check_explicit_known_broken_gates",
+    "test_sources_unchanged": true
+  },
+  "test_environment_manifest_sha256": "e3cd89fe392a48cc203c3f517f839ff8cde77905a323166b69657dd9d85fdfb3",
+  "test_errors": 0,
+  "test_files_sha256": {
+    "dev/mesh_qualification.jl": "7fa974c906b7ed95795e1bf2719f14bd15350a1273f468cd643ed7ef221651d1",
+    "test/test-architecture-model.jl": "0c3eb36232a3ea99b82488c4e3f9e40cd4a3e6d50283d40376fbdb3189e91d36",
+    "test/test-geometry-axis-owned.jl": "0a89d8c20be19936667925cc018a9509c5f8a2da7ad8ed4cb55ff93508f39019",
+    "test/test-geometry-euler-fastpath.jl": "ad6c9061a6fce93b26d92015b5923ba9982c0b57f9a93ec7d8fff0d6958625b3",
+    "test/test-geometry-view-attributes.jl": "8cacb8e24607d379ad400f3c75d2367d48daf45991a38d5b89645f0d234a432d",
+    "test/test-leaf-geometry.jl": "038c5b49ca877eac947ffa3e80a53466181b73ef744f049ebdc4f2fb091ac5fa",
+    "test/test-mesh-tessellation-convergence.jl": "65f72aa091d9b79032030f97acba89d10cb765de74f50a457c7efef0b9e0c205",
+    "test/test-native-mesh-qualification.jl": "1b058cac8538376d12b20d5b8c47747d8d6c7e695806f460be36b6ca36bd4279"
+  },
+  "unchanged_contracts": {
+    "Julia_leaf_rebuild_and_abscission_RNG_tests_passed": true,
+    "geometry_arrays_identical_after_fixture_metadata_refresh": true,
+    "native_architecture_and_geometry_capture_byteidentical": true,
+    "native_observer_random_draws": 0,
+    "production_src_diff_from_baseline_empty": true,
+    "test_source_guards_unchanged": true
+  },
+  "unexpected_failures": 0
+}

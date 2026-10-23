@@ -1,0 +1,58 @@
+{
+  "binding_contract": "Owner keys, native carrier classes and symbol identifiers are observed. Resource names and organ labels use the explicitly selected bundled same-profile DTA/FCA catalog. Merisier bundled FPA differs numerically from frozen replay FPA. This is not automatic runtime binding or canonical Leaf identity.",
+  "carrier_types": {
+    "12GeomElemCone": 300
+  },
+  "conditional_dta_labels": {
+    "entre-noeud": 260,
+    "feuille": 40
+  },
+  "conditional_resources": {
+    "entn105": 136,
+    "fentn105": 65,
+    "feulit2": 54,
+    "feumeri2": 40,
+    "fleu101": 5
+  },
+  "nature_used_to_infer_leaf": false,
+  "owner_count": 300,
+  "profiles": [
+    {
+      "all_carrier_count": 195,
+      "architecture_byteidentical": true,
+      "binary_sha256": "ff0e0da5ade3863a349795a84af8e7eaeb31684239350d35288933ef128fd9c4",
+      "cone_carrier_count": 195,
+      "dta_sha256": "7737822c9c1adf5c728ea59b2afa592c42fb316dfac17a4dff22e930c3469e18",
+      "fca_sha256": "07b76e27fb26f39c1005d045f9ea26a7d0b4cd97adc94c60c2c8fbd5bbe3f1b8",
+      "full_capture_sha256": "0488ffe1b1175e793b2e1302da28013d8606558d20a1ec100047aa03355cecc6",
+      "geometry_byteidentical": true,
+      "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+      "instrumented_source_tree_sha256": "e176ef4b62e76d9f29ed0efb1649e32379e4aa2aa960a79dc59398ab78c67d61",
+      "other_carrier_count": 0,
+      "parent_build_manifest_sha256": "67201dba1df6cd35f7aec98c09d6ffc7e4c0af9ffd172acffae3bc290fe1e6c1",
+      "profile": "rauh",
+      "repeated_capture_identical": true,
+      "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+      "uniforms_sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+    },
+    {
+      "all_carrier_count": 105,
+      "architecture_byteidentical": true,
+      "binary_sha256": "a8bca197dad2cee1585c19350c9fecabc19a17e8fa7e443066a405361874c92f",
+      "cone_carrier_count": 105,
+      "dta_sha256": "007d4846a27bbe7f63b0551a8084cdcd9531b14a7d07b6721089eca5c221865b",
+      "fca_sha256": "955ca153d780adf3ae198960b066b0ccf6361cbfc206f8147c774189fd23868a",
+      "full_capture_sha256": "3caae49a6d3cb795435bfcfa8db487e4dc030dcc472cda058a49d30b7bce6e1c",
+      "geometry_byteidentical": true,
+      "input_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+      "instrumented_source_tree_sha256": "867a1d8396d3094f501be68b24a684e6b72640efdbb2752ad12ff986439226ee",
+      "other_carrier_count": 0,
+      "parent_build_manifest_sha256": "59eadf4d6162499d7db04ddb1f002564e9101b75b6682bf8c0d1113d6caae783",
+      "profile": "merisier",
+      "repeated_capture_identical": true,
+      "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+      "uniforms_sha256": "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19"
+    }
+  ],
+  "source_sha256": "ed681a40e03c8eab26d883ac9d47a7233fe5617cdb33ab0937363b540f8b7cb8"
+}

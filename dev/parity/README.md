@@ -19,7 +19,9 @@ working geometry path; it does not declare global historical geometry parity.
 | Small numerical and frame-convention differences | Maximum endpoint component errors are 0.04419 mm / 0.03344 mm; frame-component errors are 1.410e-4 / 1.506e-4. Identified causes include Float32 arithmetic and conditioning raw skew frames into proper PlantGeom frames. Attribution is not exhaustive. | Accept these measured residuals for the two stage-two cases; keep the unchanged diagnostic thresholds and their failing labels visible. Do not pursue bitwise identity. |
 | Implemented and exercised mechanisms | Dimensions, primary modes 1/6, radial placement, bending and lateral mode-6 actual/virtual insertion have independent reference checks; other lateral modes, sympodial and bearer-deviation paths also have focused regression coverage. | Keep the tests and model rules. Kernel coverage is distinct from native whole-profile coverage. |
 | Missing implementation outside the accepted cases | Parameter-aware primary initialization only dispatches modes 1 and 6. Nontrivial primary modes 2/4/5/7/8 still need integration; mode 3 is straight. | Add independent small cases and implementation when expanding to a profile that requires them. This is a genuine compatibility task, not a numerical residual. |
-| Missing observations and qualification | The native observer exports cones, not leaves, other geometry kinds or tessellated vertices/faces. These two replays contain no nonzero bearer-deviation records. Other profiles/horizons remain unqualified. | Extend observation for a concrete target. Julia leaf geometry and bearer deviation already exist; missing observations do not establish missing implementations. |
+| Leaf/native mesh qualification | [The mesh extension](meshes/README.md) validates genuine Julia `Leaf` surfaces/lifecycle and six native symbol vertex transformations under shared explicit placement inputs. The 300 observed carriers are cones; resource/leaf labels depend on an explicitly selected DTA catalog, whose bundled Merisier FPA differs from the frozen replay. | Accept these bounded checks, without claiming production SMB/DTA binding or whole-plant leaf mesh parity. Native GPU tessellation remains unobserved; concave/nonplanar polygons require a surface contract. |
+| Confirmed surface defect | PlantGeom 0.20.0 emits inward tube faces/caps and negative closed signed volumes. The mesh suite reports **863 passes + 44 known broken expectations**, not complete surface qualification. | Correct winding in PlantGeom and revalidate before orientation-sensitive coupling/release; retain area/topology checks and explicit failing gates. |
+| Other observations still missing | These two replays contain no nonzero bearer-deviation records. Other profiles/horizons remain unqualified. | Extend observation for a concrete target. Bearer deviation already exists; missing native observations do not establish missing implementation. |
 | Work before release | Temporary production emulation of historical rounding, epsilon guards and numerical fallbacks remains in place. | Apply the [recorded cleanup policy](KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation), preserve model rules and RNG contracts, then repeat bounded mechanism/degeneracy checks and inspect Rauh/Merisier geometry. Not completed by this review. |
 
 The stop criterion combines **195/195 + 105/105 cone owners**, no missing or
@@ -30,16 +32,21 @@ states during geometry, independent native mechanism oracles, and the existing
 comparisons do not all pass `1e-6`; acceptance here is an explicit scope decision,
 not a wider tolerance or proof that every remaining discrepancy is explained.
 
-The next priority is **COUP-6 then COUP-1**: verify wrapper variable contracts,
+The confirmed tube winding defect is the next surface correction; imported
+polygons also need a deterministic cleanup/triangulation contract. These gates
+matter before orientation-sensitive light/physiology qualification. In parallel,
+the next contract priority remains **COUP-6 then COUP-1**: verify wrapper variable contracts,
 then define a growth intent before organ creation, its identity, carbon demand
 and time/unit conventions. Allocation and realization follow in COUP-2. Existing
 after-event callbacks do not provide that pre-creation decision. UI-2/UI-3 can
 advance through small editor improvements without waiting for universal geometry
 parity. Compound leaves and textured realism remain separate extension work.
 
-This assessment reuses the authenticated reports and validation receipt below.
-It changes documentation only: no new simulation, full suite, graphical-editor
-run, performance benchmark or release validation is claimed.
+The original cone assessment reuses the authenticated reports and receipt below.
+The [mesh extension](meshes/README.md) adds a separate targeted Kaimon validation:
+163.108 s of Julia children within 600 s, plus 144.901 s of native capture/build
+processes within 300 s. No new full suite, graphical-editor run, performance
+benchmark or release validation is claimed.
 
 ## Stage-two qualification, 2026-10-23
 
@@ -162,9 +169,11 @@ first outside-threshold observation and complete native/Julia organ rows for
 recomputation. Figures use identical limits and camera, with no coordinate fit,
 rescaling or alignment. They show centerlines rather than invented native meshes.
 
-The native observer exports cones. Other historical geometry kinds, native leaf
-coverage and actual tessellated native vertices/faces are unobserved. A small
-endpoint residual is not proof of matching tessellation or global AMAPsim parity.
+This original observer exports cones. The [mesh extension](meshes/README.md)
+separately observes native symbol vertices/polygons and conditional leaf labels;
+it does not qualify automatic resource binding or native GPU tessellation.
+Other carrier classes remain unobserved. A small endpoint residual is not
+proof of matching surfaces or global AMAPsim parity.
 
 Fast comparator contracts and native fixture integrity are CI-discoverable in
 `test/test-geometry-profile-comparator.jl`. To run the standalone contracts

@@ -1,0 +1,623 @@
+{
+  "Julia": "1.13.1",
+  "PlantGeom": "0.20.0",
+  "area_unit": "m^2",
+  "cases": [
+    {
+      "asset_name": "entn105",
+      "comparison": {
+        "actual_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 10,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 4.181106655566986e-19,
+          "oriented_volume_of_declared_fan": 0.00015765421558444265,
+          "polygon_count": 10,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.01310777397982652,
+          "topology": {
+            "boundary_edges": 12,
+            "collapsed_index_edges": 0,
+            "edge_count": 21,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 12,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "area_absolute_error": 2.1207004728684975e-10,
+        "authored_polygon_index_and_winding_identity": false,
+        "coordinate_comparison": {
+          "available": true,
+          "compared_vectors": 12,
+          "declared_atol": 1e-06,
+          "exact_vector_count": 0,
+          "maximum_component_error": 1.6391277293803519e-09,
+          "within_declared_atol": true
+        },
+        "declared_fan_triangle_index_and_winding_identity": true,
+        "geometric_normal_comparison": {
+          "available": true,
+          "compared_vectors": 10,
+          "exact_vector_count": 2,
+          "maximum_component_error": 3.010544968873319e-08
+        },
+        "global_native_mesh_parity_claim": false,
+        "native_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 10,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 1.818988158182431e-18,
+          "oriented_volume_of_declared_fan": 0.00015765421833620962,
+          "polygon_count": 5,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.013107774191896567,
+          "topology": {
+            "boundary_edges": 12,
+            "collapsed_index_edges": 0,
+            "edge_count": 16,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 12,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "stored_normal_comparison": {
+          "available": false,
+          "reason": "stored normal attributes not jointly observed"
+        },
+        "triangulation_scope": "authored native polygon records and declared fan only; native GPU tessellation unobserved"
+      },
+      "dta_label": "entre-noeud",
+      "forward_native_normal_formula_residual": {
+        "available": true,
+        "compared_vectors": 12,
+        "exact_vector_count": 2,
+        "maximum_component_error": 2.5291248761938334e-08
+      },
+      "geometric_vertex_vs_native_stored_normal_residual": {
+        "available": true,
+        "compared_vectors": 12,
+        "exact_vector_count": 0,
+        "maximum_component_error": 0.61803641502915
+      },
+      "name": "rauh-entn105",
+      "native_stored_normal_statistics": {
+        "count": 12,
+        "maximum_length_error_from_unit": 2.6576282063928147e-08,
+        "zero_count": 0
+      },
+      "normal_contract": "native stored normals are normalized A*n then export permutation, without inverse-transpose or taper Jacobian; surface normals are recomputed from actual fan triangles and compared separately",
+      "owner_context": {
+        "axis_id": 1,
+        "axis_internode_index_zero_based": 0,
+        "profile": "rauh"
+      },
+      "production_SMB_importer_claim": false,
+      "resource_sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+      "scope": "actual_profile_representative",
+      "shared_placement_input": true,
+      "texture_parity_claim": false,
+      "uv_source_count": 12
+    },
+    {
+      "asset_name": "fleu101",
+      "comparison": {
+        "actual_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 14,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 1.5328823935496996e-17,
+          "oriented_volume_of_declared_fan": -0.00018880015229585858,
+          "polygon_count": 14,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.009830614555084483,
+          "topology": {
+            "boundary_edges": 28,
+            "collapsed_index_edges": 0,
+            "edge_count": 35,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 24,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "area_absolute_error": 1.3935005059584338e-10,
+        "authored_polygon_index_and_winding_identity": false,
+        "coordinate_comparison": {
+          "available": true,
+          "compared_vectors": 24,
+          "declared_atol": 1e-06,
+          "exact_vector_count": 0,
+          "maximum_component_error": 9.266005490671247e-09,
+          "within_declared_atol": true
+        },
+        "declared_fan_triangle_index_and_winding_identity": true,
+        "geometric_normal_comparison": {
+          "available": true,
+          "compared_vectors": 14,
+          "exact_vector_count": 2,
+          "maximum_component_error": 2.3960899703245886e-07
+        },
+        "global_native_mesh_parity_claim": false,
+        "native_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 14,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 7.181563460498297e-08,
+          "oriented_volume_of_declared_fan": -0.00018880016032247728,
+          "polygon_count": 7,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.009830614694434534,
+          "topology": {
+            "boundary_edges": 28,
+            "collapsed_index_edges": 0,
+            "edge_count": 28,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 24,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "stored_normal_comparison": {
+          "available": false,
+          "reason": "stored normal attributes not jointly observed"
+        },
+        "triangulation_scope": "authored native polygon records and declared fan only; native GPU tessellation unobserved"
+      },
+      "dta_label": "entre-noeud",
+      "forward_native_normal_formula_residual": {
+        "available": true,
+        "compared_vectors": 24,
+        "exact_vector_count": 4,
+        "maximum_component_error": 6.369612981504957e-08
+      },
+      "geometric_vertex_vs_native_stored_normal_residual": {
+        "available": true,
+        "compared_vectors": 24,
+        "exact_vector_count": 0,
+        "maximum_component_error": 2.0
+      },
+      "name": "rauh-fleu101",
+      "native_stored_normal_statistics": {
+        "count": 24,
+        "maximum_length_error_from_unit": 5.091952726132831e-08,
+        "zero_count": 0
+      },
+      "normal_contract": "native stored normals are normalized A*n then export permutation, without inverse-transpose or taper Jacobian; surface normals are recomputed from actual fan triangles and compared separately",
+      "owner_context": {
+        "axis_id": 25,
+        "axis_internode_index_zero_based": 0,
+        "profile": "rauh"
+      },
+      "production_SMB_importer_claim": false,
+      "resource_sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+      "scope": "actual_profile_representative",
+      "shared_placement_input": true,
+      "texture_parity_claim": false,
+      "uv_source_count": 24
+    },
+    {
+      "asset_name": "feulit2",
+      "comparison": {
+        "actual_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 2,
+          "derived_triangle_count": 6,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 1.4201094170607244e-17,
+          "oriented_volume_of_declared_fan": -0.0032241689095494357,
+          "polygon_count": 6,
+          "repeated_index_polygons": 2,
+          "surface_area": 0.02202821597852522,
+          "topology": {
+            "boundary_edges": 7,
+            "collapsed_index_edges": 2,
+            "edge_count": 11,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 2
+          },
+          "vertex_count": 6,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "area_absolute_error": 2.086429466696682e-10,
+        "authored_polygon_index_and_winding_identity": false,
+        "coordinate_comparison": {
+          "available": true,
+          "compared_vectors": 6,
+          "declared_atol": 1e-06,
+          "exact_vector_count": 0,
+          "maximum_component_error": 2.4044995328154073e-08,
+          "within_declared_atol": true
+        },
+        "declared_fan_triangle_index_and_winding_identity": true,
+        "geometric_normal_comparison": {
+          "available": true,
+          "compared_vectors": 6,
+          "exact_vector_count": 2,
+          "maximum_component_error": 1.628562521505117e-07
+        },
+        "global_native_mesh_parity_claim": false,
+        "native_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 2,
+          "derived_triangle_count": 6,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 2.1191149232097893e-09,
+          "oriented_volume_of_declared_fan": -0.003224168875869509,
+          "polygon_count": 3,
+          "repeated_index_polygons": 2,
+          "surface_area": 0.022028215769882273,
+          "topology": {
+            "boundary_edges": 8,
+            "collapsed_index_edges": 2,
+            "edge_count": 10,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 6,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "stored_normal_comparison": {
+          "available": false,
+          "reason": "stored normal attributes not jointly observed"
+        },
+        "triangulation_scope": "authored native polygon records and declared fan only; native GPU tessellation unobserved"
+      },
+      "dta_label": "entre-noeud",
+      "forward_native_normal_formula_residual": {
+        "available": true,
+        "compared_vectors": 6,
+        "exact_vector_count": 0,
+        "maximum_component_error": 1.9421967700772313e-08
+      },
+      "geometric_vertex_vs_native_stored_normal_residual": {
+        "available": true,
+        "compared_vectors": 6,
+        "exact_vector_count": 0,
+        "maximum_component_error": 1.632446085385002
+      },
+      "name": "rauh-feulit2",
+      "native_stored_normal_statistics": {
+        "count": 6,
+        "maximum_length_error_from_unit": 1.7418585573913958e-08,
+        "zero_count": 0
+      },
+      "normal_contract": "native stored normals are normalized A*n then export permutation, without inverse-transpose or taper Jacobian; surface normals are recomputed from actual fan triangles and compared separately",
+      "owner_context": {
+        "axis_id": 36,
+        "axis_internode_index_zero_based": 0,
+        "profile": "rauh"
+      },
+      "production_SMB_importer_claim": false,
+      "resource_sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+      "scope": "actual_profile_representative",
+      "shared_placement_input": true,
+      "texture_parity_claim": false,
+      "uv_source_count": 6
+    },
+    {
+      "asset_name": "fentn105",
+      "comparison": {
+        "actual_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 10,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 7.581018337288325e-19,
+          "oriented_volume_of_declared_fan": 1.6581671037395016e-07,
+          "polygon_count": 10,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.00013442817348488525,
+          "topology": {
+            "boundary_edges": 20,
+            "collapsed_index_edges": 0,
+            "edge_count": 25,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 20,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "area_absolute_error": 8.859094501826453e-12,
+        "authored_polygon_index_and_winding_identity": false,
+        "coordinate_comparison": {
+          "available": true,
+          "compared_vectors": 20,
+          "declared_atol": 1e-06,
+          "exact_vector_count": 0,
+          "maximum_component_error": 4.3804839269800944e-10,
+          "within_declared_atol": true
+        },
+        "declared_fan_triangle_index_and_winding_identity": true,
+        "geometric_normal_comparison": {
+          "available": true,
+          "compared_vectors": 10,
+          "exact_vector_count": 0,
+          "maximum_component_error": 6.297711863112454e-08
+        },
+        "global_native_mesh_parity_claim": false,
+        "native_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 10,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 1.1365016853843477e-10,
+          "oriented_volume_of_declared_fan": 1.6581673089896055e-07,
+          "polygon_count": 5,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.00013442818234397975,
+          "topology": {
+            "boundary_edges": 20,
+            "collapsed_index_edges": 0,
+            "edge_count": 20,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 20,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "stored_normal_comparison": {
+          "available": false,
+          "reason": "stored normal attributes not jointly observed"
+        },
+        "triangulation_scope": "authored native polygon records and declared fan only; native GPU tessellation unobserved"
+      },
+      "dta_label": "entre-noeud",
+      "forward_native_normal_formula_residual": {
+        "available": true,
+        "compared_vectors": 20,
+        "exact_vector_count": 0,
+        "maximum_component_error": 3.181277252739534e-08
+      },
+      "geometric_vertex_vs_native_stored_normal_residual": {
+        "available": true,
+        "compared_vectors": 20,
+        "exact_vector_count": 0,
+        "maximum_component_error": 0.6152204531113358
+      },
+      "name": "merisier-fentn105",
+      "native_stored_normal_statistics": {
+        "count": 20,
+        "maximum_length_error_from_unit": 2.618761052453067e-08,
+        "zero_count": 0
+      },
+      "normal_contract": "native stored normals are normalized A*n then export permutation, without inverse-transpose or taper Jacobian; surface normals are recomputed from actual fan triangles and compared separately",
+      "owner_context": {
+        "axis_id": 1,
+        "axis_internode_index_zero_based": 0,
+        "profile": "merisier"
+      },
+      "production_SMB_importer_claim": false,
+      "resource_sha256": "58c937f77a2a99e43ed940f3f640fc48f0179493ad83c13e4a2eceaa7c7e7335",
+      "scope": "actual_profile_representative",
+      "shared_placement_input": true,
+      "texture_parity_claim": false,
+      "uv_source_count": 20
+    },
+    {
+      "asset_name": "feumeri2",
+      "comparison": {
+        "actual_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 26,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 7.459885462205706e-18,
+          "oriented_volume_of_declared_fan": 0.00039686716545525217,
+          "polygon_count": 26,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.0073456216665270715,
+          "topology": {
+            "boundary_edges": 54,
+            "collapsed_index_edges": 0,
+            "edge_count": 66,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 54,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "area_absolute_error": 5.457950298312642e-10,
+        "authored_polygon_index_and_winding_identity": false,
+        "coordinate_comparison": {
+          "available": true,
+          "compared_vectors": 54,
+          "declared_atol": 1e-06,
+          "exact_vector_count": 0,
+          "maximum_component_error": 1.4999180730779216e-08,
+          "within_declared_atol": true
+        },
+        "declared_fan_triangle_index_and_winding_identity": true,
+        "geometric_normal_comparison": {
+          "available": true,
+          "compared_vectors": 26,
+          "exact_vector_count": 0,
+          "maximum_component_error": 2.7812142427086073e-05
+        },
+        "global_native_mesh_parity_claim": false,
+        "native_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 0,
+          "derived_triangle_count": 26,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 0.002312519566272806,
+          "oriented_volume_of_declared_fan": 0.0003968671490460653,
+          "polygon_count": 14,
+          "repeated_index_polygons": 0,
+          "surface_area": 0.007345622212322101,
+          "topology": {
+            "boundary_edges": 54,
+            "collapsed_index_edges": 0,
+            "edge_count": 54,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 0
+          },
+          "vertex_count": 54,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "stored_normal_comparison": {
+          "available": false,
+          "reason": "stored normal attributes not jointly observed"
+        },
+        "triangulation_scope": "authored native polygon records and declared fan only; native GPU tessellation unobserved"
+      },
+      "dta_label": "feuille",
+      "forward_native_normal_formula_residual": {
+        "available": true,
+        "compared_vectors": 54,
+        "exact_vector_count": 0,
+        "maximum_component_error": 8.155511277418981e-08
+      },
+      "geometric_vertex_vs_native_stored_normal_residual": {
+        "available": true,
+        "compared_vectors": 54,
+        "exact_vector_count": 0,
+        "maximum_component_error": 1.9435295748155699
+      },
+      "name": "merisier-feumeri2",
+      "native_stored_normal_statistics": {
+        "count": 54,
+        "maximum_length_error_from_unit": 6.341469227510999e-08,
+        "zero_count": 0
+      },
+      "normal_contract": "native stored normals are normalized A*n then export permutation, without inverse-transpose or taper Jacobian; surface normals are recomputed from actual fan triangles and compared separately",
+      "owner_context": {
+        "axis_id": 13,
+        "axis_internode_index_zero_based": 0,
+        "profile": "merisier"
+      },
+      "production_SMB_importer_claim": false,
+      "resource_sha256": "676a2890bee16d5618200b661737bfcb1786de98c57fe8dea43cd47d498769f3",
+      "scope": "actual_profile_representative",
+      "shared_placement_input": true,
+      "texture_parity_claim": false,
+      "uv_source_count": 54
+    },
+    {
+      "asset_name": "frumeri",
+      "comparison": {
+        "actual_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 19,
+          "derived_triangle_count": 106,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 5.573007655933012e-19,
+          "oriented_volume_of_declared_fan": 4.226167435255085e-06,
+          "polygon_count": 106,
+          "repeated_index_polygons": 19,
+          "surface_area": 0.0031609326323853424,
+          "topology": {
+            "boundary_edges": 10,
+            "collapsed_index_edges": 2,
+            "edge_count": 137,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 21
+          },
+          "vertex_count": 50,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "area_absolute_error": 4.109317157385828e-10,
+        "authored_polygon_index_and_winding_identity": false,
+        "coordinate_comparison": {
+          "available": true,
+          "compared_vectors": 50,
+          "declared_atol": 1e-06,
+          "exact_vector_count": 0,
+          "maximum_component_error": 1.788139347702611e-08,
+          "within_declared_atol": true
+        },
+        "declared_fan_triangle_index_and_winding_identity": true,
+        "geometric_normal_comparison": {
+          "available": true,
+          "compared_vectors": 106,
+          "exact_vector_count": 19,
+          "maximum_component_error": 3.302587551368141e-05
+        },
+        "global_native_mesh_parity_claim": false,
+        "native_metrics": {
+          "area_unit": "m^2",
+          "degenerate_triangles": 19,
+          "derived_triangle_count": 106,
+          "geometric_normal_contract": "cross product of declared fan triangle edges; zero for collapsed triangles",
+          "maximum_polygon_nonplanarity": 0.006139611390813515,
+          "oriented_volume_of_declared_fan": 4.226167352474906e-06,
+          "polygon_count": 51,
+          "repeated_index_polygons": 19,
+          "surface_area": 0.003160933043317058,
+          "topology": {
+            "boundary_edges": 11,
+            "collapsed_index_edges": 2,
+            "edge_count": 102,
+            "inconsistent_shared_edge_orientation": 0,
+            "nonmanifold_edges": 2
+          },
+          "vertex_count": 50,
+          "volume_interpretation": "open_surface_not_a_solid_volume"
+        },
+        "stored_normal_comparison": {
+          "available": false,
+          "reason": "stored normal attributes not jointly observed"
+        },
+        "triangulation_scope": "authored native polygon records and declared fan only; native GPU tessellation unobserved"
+      },
+      "dta_label": "fruit",
+      "forward_native_normal_formula_residual": {
+        "available": true,
+        "compared_vectors": 50,
+        "exact_vector_count": 6,
+        "maximum_component_error": 9.227082642393469e-08
+      },
+      "geometric_vertex_vs_native_stored_normal_residual": {
+        "available": true,
+        "compared_vectors": 50,
+        "exact_vector_count": 0,
+        "maximum_component_error": 1.4564995142984087
+      },
+      "name": "standalone-frumeri",
+      "native_stored_normal_statistics": {
+        "count": 50,
+        "maximum_length_error_from_unit": 1.0,
+        "zero_count": 6
+      },
+      "normal_contract": "native stored normals are normalized A*n then export permutation, without inverse-transpose or taper Jacobian; surface normals are recomputed from actual fan triangles and compared separately",
+      "owner_context": {
+        "axis_id": 0,
+        "axis_internode_index_zero_based": -1,
+        "profile": "merisier_resource_only"
+      },
+      "production_SMB_importer_claim": false,
+      "resource_sha256": "9886910e3c5b47cdb4c32aa1cf09bb2d6f2cea559cdd3c3d6ecf22cdfd72d86e",
+      "scope": "standalone_native_asset",
+      "shared_placement_input": true,
+      "texture_parity_claim": false,
+      "uv_source_count": 50
+    }
+  ],
+  "compile_seconds": 1.908030501,
+  "fixture_sha256": "62f2834f55585ea9c15551e62ee381af21db0b7a6a7c330956c5c8998beb7ca3",
+  "geometry_source": "PlantGeom.PointMappedGeometry from source SMB vertices + public AffineMap",
+  "global_native_mesh_parity_claim": false,
+  "integrity": {
+    "all_recorded_pins_verified": true,
+    "artifacts": 2,
+    "companion_index_counts": {
+      "artifacts": 4,
+      "tools": 9
+    },
+    "index_sha256": "a5c1e7bb70123c822d25b25be72ea2a5c7f91df67e37da79b60a851392c0b457",
+    "tools": 9
+  },
+  "length_unit": "m",
+  "native_GPU_triangulation_observed": false,
+  "portable_summary_contract": "No raw source/output vertices, polygons, UVs, normals, placement matrices or resource bytes are included. Bounds are omitted too.",
+  "previous_capture_geometry_identical": true,
+  "schema_version": 1,
+  "scientific_scope": "native asset materialization under shared explicit taper and placement inputs; architecture pose and production asset import remain separate",
+  "seconds": 2.047931416,
+  "status": "completed_check_individual_gates"
+}

@@ -4,10 +4,44 @@ The current stage-two rerun includes near-vertical bending, primary insertion
 randomization, radial attachment and lateral-mode-6 direction-guard corrections.
 Cone coverage is complete and dimensions meet the diagnostic thresholds. The
 bounded stage-two milestone is accepted; global PAR-4 remains partial for
-primary-mode integration and the unobserved geometry scope. See the
+primary-mode integration, tube orientation and native surface/import contracts. See the
 [decision and remaining scope](README.md#par-4-decision-and-remaining-scope). The native source tree is
 `30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`.
 Native line numbers below refer to that external tree.
+
+## Leaf surfaces, native symbols and tessellation
+
+The [mesh extension](meshes/README.md) adds **863 passing targeted assertions
+and 44 explicit known broken expectations**. Real Julia `Leaf` owners pass
+surface, normal, one-sided area, merged-owner, rebuild, abscission and RNG checks.
+Six historical symbol meshes pass vertex-transform checks against original
+`Symbole::read` / `CalculerPoints`: maximum component error 2.4045e-8 m, under
+shared source vertices, taper and placement inputs. This does not validate a
+production importer, automatic DTA binding or independently reconstructed poses.
+All 300 observed profile carriers are cones. Conditional DTA labels identify
+40 `feuille` supports using a selected bundled catalog; its Merisier FPA differs
+numerically from the frozen replay. Those labels do not establish canonical
+`Leaf` identity, and Nature 2 is never interpreted as a leaf.
+
+**A genuine dependency defect remains:** PlantGeom 0.20.0 emits inward tube
+triangles and caps, yielding negative closed signed volumes. Analytic area,
+boundary topology and area convergence pass; outward normals and outward-volume
+convergence fail. The 44 markers retain those failed expectations without
+flipping triangles or taking absolute volumes. Fix this in PlantGeom and
+revalidate before orientation-sensitive coupling/release.
+
+Original native polygons are observed; GPU tessellation is not. Portable fan
+triangles agree under shared inputs but some source polygons are nonplanar,
+concave or degenerate. For example Merisier `feumeri2` changes chosen-fan area
+by 0.0894% when all quad diagonals are switched. A deterministic import/cleanup/
+triangulation contract is still required. Historical stored normals are
+normalized forward `A*n` shading attributes, separate from geometric surface
+normals and inverse-transpose/Jacobian transport.
+
+Real assets, raw meshes and their figures remain external under the legacy
+resource policy. The committed CI fixture contains three entirely authored
+shapes processed independently by the original C++ parser; compact scalar
+results and hashes document the real-resource checks.
 
 ## Release policy: remove temporary numerical emulation
 
@@ -141,8 +175,9 @@ do not establish support for those primary configurations. This is a real
 compatibility gap outside the accepted Rauh/Merisier cases, to cover with small
 independent cases before expanding to an affected FPA profile.
 
-The native cone observer's lack of leaf/other-kind/tessellated output is a
-separate observation gap, not evidence that Julia cannot create leaves. Likewise,
+The original cone observer is now supplemented by native symbol polygon and
+vertex observations, with the conditional binding and triangulation limits
+described above. This does not observe other native carrier classes. Likewise,
 nonzero bearer deviation is implemented and tested synthetically, but these two
 native profile receipts have zero bearer-deviation records. Their shared inputs
 do not qualify that complete nonzero path, or all profiles and horizons.
@@ -178,6 +213,8 @@ instead of propagating that skew. Float32 source arithmetic and accumulation
 also differ from subsequent Julia placement. The measured residuals bound these
 two stage-two cases without separately attributing every remaining component.
 
-Native non-cone geometry, leaves and tessellated mesh identity remain unobserved.
+Other native carrier classes and native renderer tessellation remain unobserved;
+the bounded symbol-backend qualification above does not establish whole-profile
+leaf mesh identity or production resource binding.
 Conditional shared effective geometry inputs and unchanged Julia RNG states do
 not establish raw global C++/Julia RNG parity.

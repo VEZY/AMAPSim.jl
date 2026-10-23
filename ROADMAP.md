@@ -557,8 +557,8 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages
   imposés établit une parité bornée des mécanismes, sans prétendre à lui seul
   démontrer l'équivalence globale des distributions de plantes.
-- [ ] **PAR-4 — qualification géométrique (tranche P0 terminée ; couverture
-  globale partielle, compléments P2).** **Tranche bornée acceptée le 23 octobre :**
+- [ ] **PAR-4 — qualification géométrique (tranche porteurs P0 terminée ;
+  surfaces partielles, correction des normales P1).** **Tranche bornée acceptée le 23 octobre :**
   cônes Rauh/Merisier au stade 2, à état architectural et entrées géométriques
   alignés. Cette campagne est clôturée ; la case globale reste ouverte pour
   les fonctionnalités et observations hors de ce périmètre.
@@ -585,13 +585,35 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   les sympodes et la déviation du porteur existent. Traiter les autres primaires
   avec de petits cas indépendants lorsqu'un nouveau profil les exige ; ce n'est
   pas un résidu numérique des deux cas acceptés.
-  **Couverture à compléter :** feuilles et autres géométries natives, maillages
-  tessellés, déviation non nulle du porteur de bout en bout et autres profils /
-  horizons. Les feuilles Julia et les déviations existent déjà ; leur absence
-  de l'observation native actuelle n'établit pas un mécanisme manquant.
-  Ces compléments ne bloquent ni UI-2/UI-3 ni le cadrage COUP-6/COUP-1. Les feuilles
-  composées restent EXT-1 et le réalisme texturé EXT-4, sans devenir des conditions
-  rétroactives de cette validation. Aucun nouvel ensemble bruteforce n'est requis.
+  **Feuilles et maillages — extension du 23 octobre :** les vrais propriétaires
+  `Leaf` Julia passent les contrôles de surface, normales, aire par propriétaire,
+  reconstruction, abscission et RNG. Les 300 porteurs natifs restent des cônes ;
+  cinq symboles sélectionnés et un fruit autonome sont maintenant observés par
+  le parseur C++ original. Le backend PlantGeom reproduit leurs sommets à
+  **2,4045e-8 m** au maximum, sous les mêmes entrées de placement et de taper.
+  Les labels DTA (dont 40 supports `feuille`) dépendent d'un catalogue choisi ;
+  le FPA Merisier associé diffère du FPA gelé du rejeu. Ce résultat n'établit
+  ni une identité botanique `Leaf`, ni un import SMB/DTA automatique en production,
+  ni la parité des poses ou des surfaces de toute la plante. Aucune feuille
+  n'est déduite de Nature 2. Trois formes entièrement créées pour les tests
+  fournissent une référence C++ redistribuable et hermétique.
+  **Défaut confirmé à corriger (P1) :** PlantGeom 0.20.0 oriente les faces et
+  bouchons des tubes vers l'intérieur, avec volumes fermés signés négatifs.
+  Aires et topologie passent ; les normales sortantes et volumes attendus
+  restent en échec. La suite ciblée compte **863 réussites et 44 échecs connus**,
+  avec **163,108 s / 600 s** de processus Julia via Kaimon, tous essais inclus ;
+  captures/compilation C++ : **144,901 s / 300 s**. Corriger PlantGeom puis
+  revalider avant de qualifier un couplage sensible à l'orientation ou une release.
+  **Surfaces natives encore partielles :** polygones observés, mais tessellation
+  GPU historique non observée ; certains polygones non plans, concaves ou
+  dégénérés exigent un contrat explicite de nettoyage/triangulation avant d'en
+  exploiter les aires et normales. Les ressources réelles et figures restent
+  externes ; outils, formes créées pour les tests et diagnostics scalaires sont
+  conservés dans le [bilan maillages](dev/parity/meshes/README.md).
+  **Autres compléments :** déviation non nulle du porteur de bout en bout et
+  autres profils/horizons. Ces limites ne bloquent ni UI-2/UI-3 ni le cadrage
+  COUP-6/COUP-1. Les feuilles composées restent EXT-1 et le réalisme texturé
+  EXT-4. Aucun nouvel ensemble bruteforce n'est requis.
   **Décision de release :** l'identité numérique ou bit à bit avec le C++ n'est
   pas un objectif du package publié. Lorsque la validation de référence bornée
   sera jugée suffisante, supprimer avant release le code de production ajouté

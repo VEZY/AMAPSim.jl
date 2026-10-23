@@ -1,0 +1,57 @@
+{
+  "all_profile_architecture_and_geometry_byteidentical": true,
+  "artifacts": {
+    "inventory.toml": "ed681a40e03c8eab26d883ac9d47a7233fe5617cdb33ab0937363b540f8b7cb8",
+    "native_meshes.jsonl": "ffc15e21fa46f0be4113a7617ac27ad661fbe807ad953b33a087a5061dd8f6b1",
+    "reference.toml": "62f2834f55585ea9c15551e62ee381af21db0b7a6a7c330956c5c8998beb7ca3"
+  },
+  "asset_count": 6,
+  "capture_time_publisher_sha256": "e6bac1ca89cd51ce1210337475d1646d01d661cf87d500fa22b4b924d7dd6c99",
+  "capture_time_tools": {
+    "capture_geometry_profiles.py": "21bb1d74aef1dfd917520a896323a983243e3a15e04c702ed35a697376fbddf9",
+    "capture_symbol_meshes.py": "0bf06661132c7fe8374d8bd573de040a8629883e52bc13e0143b08fc3a2dd257",
+    "geometry_profiles_observer.cpp": "db3f4fbc0d7d26284449049d65e4f429edadceafd3d72c5924e0a7e8d3c018e4",
+    "geometry_profiles_observer.hpp": "a3a5104f43251ec54e4232e4bceeb58475d002f97dac41a6ccc19e3ba90c2b04",
+    "smb_symbol_observer.cpp": "1d0bc9c765ed93c517eaa680b3cb39210398c8e2777f1d0e473ad33bad22e6d3",
+    "symbol_inventory_observer.cpp": "81cb77a9f0112695ddb9764fc8843ddd544fd9dcd190201cd3e06fa663c055ed"
+  },
+  "case_count": 6,
+  "cumulative_process_seconds": 143.65065829083323,
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "native_sources": {
+    "VitisCore/PlantBuilder.cpp": "1a4eb44e132b9565f3b3da688cf9c3324958bcda9e8f6269e40ed90c1bad695f",
+    "VitisModels/AmapSimMod/Include/AmapSimMod.h": "8150b4b3f427445a1da5de6dc6fa3b8a8bcd4702f384d55015ccee254bcf000a",
+    "VitisPlugins/OutputObj/ObjFormat.cpp": "486ce23b89bfe2110d25ee0f80cde3d95bff71e49cee1b25d65f9a2b4a7d8c12",
+    "VitisPlugins/OutputObj/Symbole.h": "6e1a916aafa5ba885591dc8e22e1b76ec5f4faad26793ec898fe78f0f032ca7a",
+    "VitisPlugins/OutputObj/common.cpp": "0cfe7e52dbf8428efd5f0776d23ff95b3d143310053b9164fbee6c64e7ab2655",
+    "VitisPlugins/OutputObj/common.h": "1f244a3e84decbc73069dae4897c97f8d4f760e4894d00395cb3aa0d771e23c3"
+  },
+  "original_capture_artifacts": {
+    "inventory.toml": "ed681a40e03c8eab26d883ac9d47a7233fe5617cdb33ab0937363b540f8b7cb8",
+    "native_meshes.jsonl": "ffc15e21fa46f0be4113a7617ac27ad661fbe807ad953b33a087a5061dd8f6b1",
+    "reference.toml": "97dd806d2c176423af30d6395621d3feac312c3e9a26feae5fe3928cd966d8b0"
+  },
+  "owner_count": 300,
+  "owner_counts_by_dta_label": {
+    "entre-noeud": 260,
+    "feuille": 40
+  },
+  "post_capture_tool_changes": [
+    "Only guards rejecting repository destinations were added to the real-asset capture and publisher after capture. Native equations, input resources, commands and observations are unchanged. Capture-time tool hashes are retained separately."
+  ],
+  "process_budget_seconds": 300,
+  "profile_count": 2,
+  "publisher_sha256": "2b0de2d0a5d6cc5ad25c2637272f083389dadf47fdc7395e016fc5ab7ed00e98",
+  "random_draws_by_observers": 0,
+  "schema_version": 1,
+  "smb_binary_sha256": "e545b9e9c67b71ef328f0c7e2a101d2f9bc16ae1d1a5b389fe8893cd390f50b4",
+  "tools": {
+    "capture_geometry_profiles.py": "21bb1d74aef1dfd917520a896323a983243e3a15e04c702ed35a697376fbddf9",
+    "capture_symbol_meshes.py": "3b7efd29df4463c2d6324f4cb66b3f20d7f93685847fa0fcdc05aef7b8fe4772",
+    "geometry_profiles_observer.cpp": "db3f4fbc0d7d26284449049d65e4f429edadceafd3d72c5924e0a7e8d3c018e4",
+    "geometry_profiles_observer.hpp": "a3a5104f43251ec54e4232e4bceeb58475d002f97dac41a6ccc19e3ba90c2b04",
+    "smb_symbol_observer.cpp": "1d0bc9c765ed93c517eaa680b3cb39210398c8e2777f1d0e473ad33bad22e6d3",
+    "symbol_inventory_observer.cpp": "81cb77a9f0112695ddb9764fc8843ddd544fd9dcd190201cd3e06fa663c055ed"
+  },
+  "two_identical_materializations_per_case": true
+}

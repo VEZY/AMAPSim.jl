@@ -171,7 +171,9 @@ function stable_recursive_runtime(value)
         end
         sort!(entries; by=entry -> repr(entry.key))
         return (kind=runtime_type(value), key_type=string(keytype(value)),
-            value_type=string(valtype(value)), entries=entries)
+            value_type=string(valtype(value)),
+            ordering=value isa AMAPSim.PriorityQueue ? stable_recursive_runtime(value.o) : nothing,
+            entries=entries)
     elseif value isa NamedTuple
         return (kind=:named_tuple, fields=Any[
             (name=name, value=stable_recursive_runtime(getproperty(value, name)))
@@ -187,7 +189,8 @@ function stable_recursive_runtime(value)
             for name in names]
         # Empty singleton structs can carry their value in type parameters,
         # e.g. Val{true}; retain that information as well.
-        return (kind=runtime_type(value), singleton_type=isempty(names) ? string(typeof(value)) : "",
+        return (kind=runtime_type(value), concrete_type=string(typeof(value)),
+            singleton_type=isempty(names) ? string(typeof(value)) : "",
             fields=fields)
     end
     error("pipeline oracle: unsupported canonical runtime value $(typeof(value))")

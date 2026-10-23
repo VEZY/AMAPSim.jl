@@ -1,0 +1,40 @@
+date = "2026-10-23"
+status = "focused_validation_passed"
+julia = "1.13.1"
+execution = "Kaimon 35d42da5; controlled children, one Julia thread, O0, no inlining"
+full_package_suite_rerun = false
+final_source_guards_unchanged = true
+controller_assertions = 149
+editor_assertions = 137
+graphics_assertions = 23
+geometry_comparator_and_fixture_assertions = 51
+unique_final_assertions = 360
+child_budget_seconds = 600
+all_attempts_child_seconds = 466.874753750
+all_attempts_count = 10
+failed_attempts_count = 3
+timed_out_children = 0
+geometry_qualification_commit = "c2d96a4"
+geometry_qualification_completed = true
+global_geometry_parity = false
+architecture_replay_uniforms = [414, 229]
+global_geometry_rng_parity_claim = false
+notes = "All attempts include imports, compilation, three corrected setup/editor-validation failures, reruns and teardown. This is functional validation, not a performance benchmark."
+
+[dependencies]
+PlantGeom = "0.20.0"
+PlantSimEngine = "0.15.1"
+MultiScaleTreeGraph = "0.16.0"
+GLMakie = "0.13.16"
+
+[final_children]
+geometry_seconds = 75.537868083
+graphics_seconds = 70.082883375
+controller_editor_seconds = 54.176768042
+
+[tested_sources_sha256]
+"engine.jl" = "2d8626df9db57b56c203bc4af921786933021d074cb4fa082cf3cfcf247f56ac"
+"editor.jl" = "04958e7e428099593f93f1c5189a4246f582bd440b03a5467d48bedc89c0ec38"
+"viewer.jl" = "37aa948d93c397e1be9bb9dbb873ccfd2a334a02855be7ab7ea0611ac90a2db8"
+"test_controller.jl" = "bc0dd62137d1b20224859c6be2790eec104925b387294e57561a3d177d74d65a"
+"test_editor.jl" = "d0c4f2aa2601bd8ec87f750268e2bd32c0d00a60b3aeaf7295084eb27d2845aa"

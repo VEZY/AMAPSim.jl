@@ -3,12 +3,14 @@ module AMAPSimGrowthViewer
 
 include("engine.jl")
 import .AMAPSimInteractiveGrowth
+include("editor.jl")
+import .AMAPSimParameterEditor
 using GLMakie
 
 const Engine = AMAPSimInteractiveGrowth
 const GB = Engine.GB
 
-export create_viewer, publish!, close!
+export create_viewer, create_editor_viewer, publish!, close!, request_editor!, editor_iteration!
 
 coordinate(value) = string(round(value; digits=3))
 milliseconds(frame, phase) = round(1000 * frame.metrics[phase]["seconds"]; digits=1)
@@ -318,6 +320,280 @@ function create_viewer(; profile::Symbol=:rauh, visible=true, start_renderloop=t
         opened || close!(viewer; close_screen=false)
     end)
     publish!(viewer, initial)
+    return viewer
+end
+
+const Editor = AMAPSimParameterEditor
+
+function editor_control_values(viewer)
+    controls = viewer.controls
+    return (fpa=strip(controls.fpa.displayed_string[]),
+        patch=strip(controls.patch.displayed_string[]),
+        length_scale=strip(controls.length_scale.displayed_string[]),
+        diameter_scale=strip(controls.diameter_scale.displayed_string[]),
+        seed=strip(controls.seed.displayed_string[]),
+        horizon=strip(controls.horizon.displayed_string[]))
+end
+
+"""Queue one editor operation for its sole worker, snapshotting the visible inputs."""
+function request_editor!(viewer, action::Symbol)
+    viewer.close_requested[] && return false
+    if viewer.busy[] || viewer.pending[] !== nothing
+        viewer.status_label.text[] = "An operation is running. Wait before requesting another."
+        return false
+    end
+    action in (:open, :run, :reset_draft, :accept, :save, :load, :fit) ||
+        throw(ArgumentError("unknown editor action"))
+    viewer.pending[] = (action=action, values=editor_control_values(viewer))
+    viewer.status_label.text[] = action === :run ? "Running baseline and draft…" : "Working…"
+    return true
+end
+
+function set_editor_controls!(viewer)
+    state, controls = viewer.state, viewer.controls
+    controls.fpa.stored_string[] = state.baseline.path
+    controls.fpa.displayed_string[] = state.baseline.path
+    for (control, value) in ((controls.length_scale, state.draft.length_scale),
+        (controls.diameter_scale, state.draft.diameter_scale),
+        (controls.seed, state.settings.seed), (controls.horizon, state.settings.horizon))
+        control.stored_string[] = string(value)
+        control.displayed_string[] = string(value)
+    end
+    return nothing
+end
+
+function set_visible_draft!(state, values)
+    seed = tryparse(UInt64, values.seed)
+    seed === nothing && throw(ArgumentError("seed must be a nonnegative integer"))
+    horizon = tryparse(Float64, values.horizon)
+    horizon === nothing && throw(ArgumentError("development horizon must be a number"))
+    Editor.set_draft!(state; length_scale=values.length_scale,
+        diameter_scale=values.diameter_scale, seed, horizon)
+    return nothing
+end
+
+function fit_editor!(viewer)
+    frames = [run.frame for run in (viewer.state.baseline_run, viewer.state.candidate)
+        if run !== nothing]
+    bounds = filter(!isnothing, frame_bounds.(frames))
+    isempty(bounds) && return nothing
+    padded = ntuple(3) do dimension
+        low = minimum(bound[dimension][1] for bound in bounds)
+        high = maximum(bound[dimension][2] for bound in bounds)
+        center = (low + high) / 2
+        radius = max(0.65 * (high - low), 0.5)
+        (center - radius, center + radius)
+    end
+    for axis in viewer.axes
+        limits!(axis, padded[1]..., padded[2]..., padded[3]...)
+    end
+    return nothing
+end
+
+function refresh_editor!(viewer; fit=false)
+    state = viewer.state
+    for (observable, run) in zip(viewer.meshes, (state.baseline_run, state.candidate))
+        observable[] = run === nothing ? Engine.empty_mesh() : run.frame.mesh
+    end
+    candidate = state.candidate
+    viewer.run_label.text[] = candidate === nothing ?
+        "No simulated draft. Choose Run to compare at the same horizon." :
+        "Shown: horizon $(coordinate(candidate.settings.horizon)), seed $(candidate.settings.seed) · " *
+        "draft length ×$(candidate.edits.length_scale), diameter ×$(candidate.edits.diameter_scale)"
+    accepted = state.accepted
+    viewer.accepted_label.text[] = accepted === nothing ? "Accepted: none" :
+        "Accepted: horizon $(coordinate(accepted.settings.horizon)), seed $(accepted.settings.seed) · " *
+        "length ×$(accepted.edits.length_scale), diameter ×$(accepted.edits.diameter_scale)"
+    fit && fit_editor!(viewer)
+    return nothing
+end
+
+"""Execute one queued editor action; failed input/run preserves the accepted result."""
+Base.@noinline function editor_iteration!(viewer)
+    viewer.pending[] === nothing && return nothing
+    operation = viewer.pending[]
+    viewer.pending[] = nothing
+    viewer.busy[] = true
+    try
+        state, action, values = viewer.state, operation.action, operation.values
+        if action === :open
+            Editor.open_fpa!(state, values.fpa)
+            set_editor_controls!(viewer)
+            refresh_editor!(viewer)
+            viewer.status_label.text[] = "FPA opened. Set multipliers, then Run."
+        elseif action === :run
+            set_visible_draft!(state, values)
+            Editor.run_draft!(state)
+            viewer.close_requested[] || refresh_editor!(viewer; fit=true)
+            viewer.status_label.text[] = "Run complete. Compare, then Accept to save it."
+        elseif action === :reset_draft
+            Editor.reset_draft!(state)
+            set_editor_controls!(viewer)
+            viewer.status_label.text[] = "Draft reset. Run again to update the comparison."
+        elseif action === :accept
+            set_visible_draft!(state, values)
+            Editor.accept!(state)
+            refresh_editor!(viewer)
+            viewer.status_label.text[] = "Candidate accepted. Save accepted patch to keep it."
+        elseif action === :save
+            Editor.save_patch!(state, values.patch)
+            viewer.status_label.text[] = "Accepted patch saved. The source FPA is unchanged."
+        elseif action === :load
+            Editor.load_patch!(state, values.patch)
+            set_editor_controls!(viewer)
+            refresh_editor!(viewer)
+            viewer.status_label.text[] = "Patch loaded into the draft. Run to reproduce it."
+        elseif action === :fit
+            fit_editor!(viewer)
+            viewer.status_label.text[] = "Both views use the same spatial limits."
+        end
+    catch error
+        viewer.status_label.text[] = "Could not complete: " * sprint(showerror, error)
+    finally
+        viewer.busy[] = false
+        viewer.close_requested[] && viewer.task === nothing && release_editor!(viewer)
+    end
+    return nothing
+end
+
+function release_editor!(viewer)
+    viewer.closed[] && return nothing
+    viewer.closed[] = true
+    viewer.pending[] = nothing
+    viewer.state.baseline_run = viewer.state.candidate = viewer.state.accepted = nothing
+    viewer.state.baseline = nothing
+    foreach(mesh -> mesh[] = Engine.empty_mesh(), viewer.meshes)
+    disconnect_listeners!(viewer)
+    destroy_owned_screen!(viewer)
+    return nothing
+end
+
+function close_editor!(viewer; close_screen=true)
+    viewer.close_requested[] = true
+    viewer.pending[] = nothing
+    viewer.task === nothing && !viewer.busy[] && release_editor!(viewer)
+    # The worker releases observables before destroying their GL resources.
+    # An executing run completes cooperatively before that cleanup.
+    return nothing
+end
+
+function editor_worker_loop(viewer)
+    try
+        while !viewer.close_requested[] && isopen(viewer.screen)
+            editor_iteration!(viewer)
+            sleep(0.025)
+        end
+    finally
+        release_editor!(viewer)
+    end
+    return nothing
+end
+
+"""
+    create_editor_viewer(; path=..., seed=1, horizon=1.0, visible=true,
+                          start_renderloop=true, worker=true)
+
+Open the small FPA editor on Kaimon's main thread. Two positive dimensionless
+multipliers scale the initial-organ length/diameter curves; historical length
+units are centimetres. Baseline and candidate are fresh runs at the same seed
+and development horizon. Patches preserve base-file SHA256 and accepted edits.
+The existing `create_viewer` remains the progressive-growth example.
+"""
+function create_editor_viewer(; path=joinpath(pkgdir(Engine.AMAPSim), Engine.INPUTS[:rauh]),
+    seed=1, horizon=1.0, visible=true, start_renderloop=true, worker=true)
+    state = Editor.EditorState(; seed, horizon)
+    Editor.open_fpa!(state, path)
+    figure = Figure(; size=(1280, 940), backgroundcolor=:white)
+    Label(figure[1, 1], "AMAPSim · compare a parameter draft";
+        fontsize=23, halign=:left)
+    source_bar = figure[2, 1] = GridLayout()
+    Label(source_bar[1, 1:2], "FPA file"; halign=:left)
+    # Fixed-width fields must tell the layout their width. Otherwise their
+    # viewport can extend into the labels/buttons of adjacent grid cells.
+    fpa = Textbox(source_bar[2, 1]; stored_string=state.baseline.path,
+        width=1060, tellwidth=true, halign=:left)
+    open_button = Button(source_bar[2, 2]; label="Open FPA")
+    edit_bar = figure[3, 1] = GridLayout()
+    Label(edit_bar[1, 1], "Initial organ length ×")
+    length_scale = Textbox(edit_bar[1, 2]; stored_string="1.0", width=90)
+    Label(edit_bar[1, 3], "Initial organ diameter ×")
+    diameter_scale = Textbox(edit_bar[1, 4]; stored_string="1.0", width=90)
+    Label(edit_bar[1, 5], "Seed")
+    seed_control = Textbox(edit_bar[1, 6]; stored_string=string(seed), width=90)
+    Label(edit_bar[1, 7], "Horizon (0, 3]")
+    horizon_control = Textbox(edit_bar[1, 8]; stored_string=string(horizon), width=90)
+    panels = figure[4, 1] = GridLayout()
+    baseline_axis = Axis3(panels[1, 1]; title="Baseline FPA", aspect=:data,
+        xlabel="x (cm)", ylabel="y (cm)", zlabel="z (cm)")
+    candidate_axis = Axis3(panels[1, 2]; title="Last simulated draft", aspect=:data,
+        xlabel="x (cm)", ylabel="y (cm)", zlabel="z (cm)")
+    for axis in (baseline_axis, candidate_axis)
+        limits!(axis, -1.0, 1.0, -1.0, 1.0, 0.0, 2.0)
+    end
+    meshes = (Observable(Engine.empty_mesh()), Observable(Engine.empty_mesh()))
+    plots = (mesh!(baseline_axis, meshes[1]; color=:forestgreen),
+        mesh!(candidate_axis, meshes[2]; color=:darkorange))
+    actions = figure[5, 1] = GridLayout()
+    run = Button(actions[1, 1]; label="Run baseline + draft")
+    reset_draft = Button(actions[1, 2]; label="Reset draft")
+    accept = Button(actions[1, 3]; label="Accept candidate")
+    fit = Button(actions[1, 4]; label="Fit both views")
+    patch_bar = figure[6, 1] = GridLayout()
+    Label(patch_bar[1, 1:3], "Patch (.toml)"; halign=:left)
+    patch = Textbox(patch_bar[2, 1]; stored_string=joinpath(pwd(), "amapsim-edits.toml"),
+        width=850, tellwidth=true, halign=:left)
+    save = Button(patch_bar[2, 2]; label="Save accepted patch")
+    load = Button(patch_bar[2, 3]; label="Load patch")
+    run_label = Label(figure[7, 1], ""; halign=:left)
+    accepted_label = Label(figure[8, 1], "Accepted: none"; halign=:left)
+    status_label = Label(figure[9, 1], "FPA opened. Set multipliers, then Run."; halign=:left)
+    Label(figure[10, 1],
+        "Multipliers preserve curve shapes and scale all physiological ages. " *
+        "Horizon is model development time. Loading a patch stages a draft; Run reproduces it.";
+        fontsize=12, color=:gray35, halign=:left, word_wrap=true)
+    screen = GLMakie.Screen(; visible, start_renderloop, title="AMAPSim parameter comparison")
+    display(screen, figure)
+    handle = Ref{Any}(nothing)
+    task = worker ? @async(begin
+        while handle[] === nothing
+            yield()
+        end
+        editor_worker_loop(handle[])
+    end) : nothing
+    controls = (; fpa, open=open_button, length_scale, diameter_scale,
+        seed=seed_control, horizon=horizon_control, run, reset_draft, accept, fit, patch, save, load)
+    viewer = (; fig=figure, figure, screen, state, axes=(baseline_axis, candidate_axis),
+        meshes, plots, controls, run_label, accepted_label, status_label,
+        pending=Ref{Any}(nothing), busy=Ref(false), closed=Ref(false),
+        close_requested=Ref(false), screen_destroyed=Ref(false), listeners=Any[], task,
+        request! = action -> request_editor!(handle[], action),
+        close! = () -> close_editor!(handle[]))
+    handle[] = viewer
+    for (button, action) in ((open_button, :open), (run, :run), (reset_draft, :reset_draft),
+        (accept, :accept), (fit, :fit), (save, :save), (load, :load))
+        push!(viewer.listeners, on(button.clicks) do _
+            request_editor!(viewer, action)
+        end)
+    end
+    # Keep zoom/pan synchronized too: independent target limits would display
+    # the two plants at different scales after an ordinary camera interaction.
+    syncing = Ref(false)
+    for name in (:azimuth, :elevation, :targetlimits), (from, to) in
+        ((baseline_axis, candidate_axis), (candidate_axis, baseline_axis))
+        push!(viewer.listeners, on(getproperty(from, name)) do value
+            syncing[] && return
+            syncing[] = true
+            try
+                getproperty(to, name)[] = value
+            finally
+                syncing[] = false
+            end
+        end)
+    end
+    push!(viewer.listeners, on(events(figure).window_open) do opened
+        opened || close_editor!(viewer; close_screen=false)
+    end)
+    refresh_editor!(viewer)
     return viewer
 end
 

@@ -76,7 +76,7 @@ validation de performance, fusion, publication ou parité historique complète.
 | Exemple coffee | Fait | Leaves natives, géométrie, cycle de vie, croissance radiale, provenance et ensemble de seeds. Démonstrateur documenté, sans calibration générale de l'espèce ni calendrier validé. |
 | Lumière dynamique | Partiel | Exemple de croissance avec actualisation géométrique et lumineuse ; correspondance propriétaire botanique/rendu. Couplage à sens unique avec calendrier exploratoire. |
 | Photosynthèse et allocation | Partiel | ArchimedLight → conversion explicite d'aire → FvCB/Medlyn → gain de carbone → allocation par fractions. Une heure sur une architecture figée ; aucune rétroaction sur sa croissance. |
-| Interface | Partiel | Éditeur Bonito de composition de scène et rendu Makie. Éditeur botanique, simulation progressive et comparaison interactive restent à développer. |
+| Interface | Partiel | Éditeur Bonito de scène, visualiseur de croissance GLMakie et petite boucle FPA → édition longueur/diamètre → comparaison → patch reproductible. Édition générale et comparaison WGLMakie restent ouvertes. |
 | Validation et performance | Partiel | Douze fixtures synthétiques préservées et 26 cas mécanistes C++ indépendants, hachés et rejouables hors ligne ; tests, CI, documentation et benchmarks avec provenance. Parité globale et budgets temps réel restent ouverts. |
 | Dette de conception | Fait | Chantier local clôturé dans l'historique du projet : identité/statut, mutations MTG, contrats et migrations ont été traités. Ne pas rouvrir les anciens problèmes sans régression démontrée. |
 | Dépendances enregistrées | Fait | Migration intégrée localement (`415922a`), environnements résolus sans siblings et validations Kaimon conservées dans les preuves BASE-1. |
@@ -951,6 +951,13 @@ microbenchmarks. Références : [benchmarks](benchmark/README.md) et
   et undo/redo. Le TOML natif de scène ne sérialise pas tous ces paramètres.
   **Acceptation :** copies sans aliasing ; saisie invalide préserve le candidat
   accepté ; save/reload détecte un changement de base et reproduit les edits.
+  **Première tranche utilisable (23 octobre) :** deux multiplicateurs positifs
+  sans dimension sur les courbes de longueur/diamètre initiaux, copies possédées,
+  reset du draft et patches TOML versionnés liés au SHA256 du FPA, sans writer
+  FPA. Le rechargement vérifie les octets avant parsing ; une opération invalide
+  conserve le candidat accepté. **137 assertions** couvrent le workflow, les
+  deux profils et la reproduction géométrie/RNG après réouverture via Kaimon.
+  Courbes point par point, autres paramètres et undo/redo restent ouverts.
 - [ ] **UI-3 — livrer la boucle d'ajustement manuel (P1/P2 ; après UI-1/UI-2).**
   Parcours guidé : ouvrir FPA, choisir portée botanique, éditer, simuler, explorer,
   comparer à horizon égal, accepter et sauvegarder. Séparer baseline, draft et
@@ -963,6 +970,14 @@ microbenchmarks. Références : [benchmarks](benchmark/README.md) et
   et des cibles/captures strictement postérieures à l'horizon vivant. Une capture
   antérieure manquante exige un nouveau run.
   Les frames circulent en mémoire, sans OPF intermédiaires ni reprise depuis une image.
+  **Première boucle GLMakie (23 octobre) :** ouvrir FPA → régler longueur et
+  diamètre → simuler baseline/draft à seed et horizon égaux → comparer →
+  accepter → sauvegarder/recharger un patch. Baseline, draft, dernier run et
+  candidat accepté sont distincts. Un worker sérialise les demandes ; les deux
+  vues partagent limites et caméra. **23 vérifications graphiques** passent via
+  Kaimon, fermeture et libération des ressources incluses. Une fermeture attend
+  la fin du run courant ; annulation fine et édition botanique générale restent
+  ouvertes. Usage et aperçu dans le [guide interactif](examples/interactive_growth/README.md).
 - [ ] **UI-4 — relier sélection botanique et 3D (P2 ; après UI-3).** Picking,
   visibilité/isolation et accès aux paramètres par organe/axe/catégorie, avec
   correspondance bidirectionnelle entre arbre botanique et rendu. Réutiliser

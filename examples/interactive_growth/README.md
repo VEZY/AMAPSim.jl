@@ -27,6 +27,57 @@ The default run uses seed 1, horizons `0:0.25:3`, eight internode sides, four
 retained frames and at most 64 controller metric records. The first horizon can
 be empty. The camera can rotate, pan and zoom; use Fit to frame a new plant.
 
+## Small FPA parameter editor
+
+The same optional GLMakie environment provides a separate comparison window.
+Start it through Kaimon on the main thread (`mt=true`):
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl"))
+editor = AMAPSimGrowthViewer.create_editor_viewer()
+```
+
+Enter an FPA path and choose **Open FPA**, then set the initial-organ length and
+diameter multipliers. Both multipliers are dimensionless, finite and strictly
+positive. They scale every value of the two existing physiological-age curves;
+positions, interpolation and original FPA records are retained. Lengths use
+historical centimetres. This small editor does not edit individual curve points.
+
+**Run baseline + draft** builds fresh independent simulations with the same seed
+and developmental horizon (`0 < horizon <= 3`). The two 3D panes share spatial
+limits and camera angles. Editing inputs leaves the last complete comparison
+visible. A rejected value or failed simulation preserves the accepted result.
+
+Choose **Accept candidate** after inspecting the result, then **Save accepted
+patch** to write a versioned TOML patch. Saving records the accepted run, even
+when the visible draft has since changed; the accepted multipliers, seed and
+horizon remain displayed separately. The patch identifies the source FPA by
+path and SHA256 and never rewrites it. **Load patch** checks the source bytes and
+stages the saved edits, seed and horizon; choose **Run** to reproduce the result.
+Changes to the base FPA require reopening it. Patch paths currently refer to the
+original local FPA location.
+
+One worker serializes editor actions. Close with `editor.close!()`; an executing
+run finishes before its owned resources are released. The progressive-growth
+window above remains available through `create_viewer`. This is a small UI-2/UI-3
+slice; general parameter editing, undo/redo, calibration and full visual parity
+with historical AMAPsim are separate work.
+
+Headless workflow checks use the same optional environment without OpenGL:
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_editor.jl"))
+AMAPSimParameterEditorTests.run_tests()
+```
+
+![FPA baseline and edited candidate with shared camera](editor-preview.png)
+
+The [current validation receipt](validation.toml) records the focused checks,
+environment, source hashes and cumulative Kaimon child budget. The final checks
+cover 149 controller, 137 editor, 23 graphical and 51 geometry-comparator
+assertions. This is not a fresh full-package or performance qualification.
+
 ## What is measured
 
 Each complete capture records separate elapsed time, Julia compilation

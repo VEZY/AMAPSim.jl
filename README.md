@@ -7,6 +7,10 @@ The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces
 the superseded temporary plans, which have been removed from the repository.
 
+The optional [interactive example](examples/interactive_growth/README.md) shows
+progressive Rauh/Merisier growth and a small FPA editor: compare length/diameter
+edits at the same seed and horizon, then save a reproducible parameter patch.
+
 The package is under active implementation. Its current API reads and validates
 version-2 AMAPSim parameter files while preserving their legacy positional
 indices, source values, and file hash:

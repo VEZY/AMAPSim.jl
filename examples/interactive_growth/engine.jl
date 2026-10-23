@@ -7,6 +7,7 @@ import MultiScaleTreeGraph as MTG
 const GB = PlantGeom.GeometryBasics
 
 export GrowthSession, GrowthFrame, capture!, step!, reset!, cancel!, close!, select_frame
+export session_from_parameters
 
 const INPUTS = Dict(
     :rauh => "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa",
@@ -76,11 +77,34 @@ end
 
 function initialize(profile, seed)
     parameters = Base.invokelatest(read_parameters, joinpath(pkgdir(AMAPSim), INPUTS[profile]))
+    return initialize_parameters(parameters, seed)
+end
+
+function initialize_parameters(parameters, seed)
     topology = Base.invokelatest(build_initial_topology, parameters; stage=0)
     model = Base.invokelatest(build_model, topology;
         parameters, seed, development_increment=0.0)
     simulation = Base.invokelatest(advance_to!, model, 0.0; outputs=:none)
     return parameters, topology, model, simulation
+end
+
+"""Create a fresh editor-owned run from an independent parameter copy.
+
+The bounded editor captures and closes this run; ordinary profile sessions and
+their reset semantics remain unchanged. Frames carry `profile=:custom` because
+the parameters can come from any FPA. Recreate a custom run with this factory
+instead of resetting it to a predefined fixture.
+"""
+function session_from_parameters(parameters::AMAPSim.AMAPSimParameters; seed=1,
+    max_horizon=1.0, step=max_horizon, frame_capacity=1, metric_capacity=1)
+    checked_options(:rauh, seed, max_horizon, step, frame_capacity, metric_capacity)
+    horizon, delta = Float64(max_horizon), Float64(step)
+    targets = [min(i * delta, horizon) for i in 1:ceil(Int, horizon / delta)]
+    targets[end] = horizon
+    owned, topology, model, simulation = initialize_parameters(deepcopy(parameters), UInt64(seed))
+    return GrowthSession(:custom, UInt64(seed), horizon, delta, Int(frame_capacity),
+        Int(metric_capacity), owned, topology, model, simulation, targets, 1,
+        0.0, GrowthFrame[], Dict{String,Any}[], 1, false, false, false)
 end
 
 function GrowthSession(profile::Symbol=:rauh; seed=1, max_horizon=3.0, step=0.25,
@@ -188,6 +212,9 @@ cancel!(session::GrowthSession) = (session.playing=false; nothing)
 
 function reset!(session::GrowthSession; profile=session.profile, seed=session.seed)
     available(session)
+    profile === :custom && throw(ArgumentError(
+        "custom-parameter runs must be recreated with session_from_parameters",
+    ))
     checked_options(profile, seed, session.max_horizon, session.step,
         session.frame_capacity, session.metric_capacity)
     # Build first, preserving the last accepted session if initialization fails.

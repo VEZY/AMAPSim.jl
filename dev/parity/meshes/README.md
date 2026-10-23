@@ -1,16 +1,18 @@
 # Leaf, native symbol and tessellation qualification
 
-**2026-10-23: partial qualification.** Julia leaf surfaces and the native
-symbol vertex transformations pass their bounded checks. Surface orientation
-of generated tubes fails under registered **PlantGeom 0.20.0**. Historical
-polygon boundaries are observed, but native renderer tessellation is not.
-These are separate findings; this report does not declare global mesh parity.
+**2026-10-23: partial native qualification; tube winding corrected.** Julia
+leaf surfaces and native symbol vertex transformations pass their bounded
+checks. The tube defect found in registered **PlantGeom 0.20.0** is corrected
+in commit **`5483584`**, [PlantGeom PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179).
+Historical polygon boundaries are observed, but native renderer tessellation
+is not. This report does not declare global mesh parity.
 
-The targeted Kaimon suite has **863 passing assertions, 44 known broken gates,
-zero unexpected failures and zero errors**. The 44 markers concern outward
-tube faces/caps, positive signed volume and its convergence. They remain
-explicit failed scientific expectations, not 44 additional passing checks.
-No production code, architectural rule or random stream was changed.
+Current Kaimon checks on that corrected source pass **644 PlantGeom assertions
+and 907 AMAPSim assertions, with no failures or known broken gates**. The
+previous released-source baseline had 863 passes and 44 known broken gates;
+its [receipt](validation.json) remains explicitly distinct. Those 44 expectations
+were promoted to strict tests in an external copy for the candidate validation.
+AMAPSim production code, architectural rules and random streams are unchanged.
 
 ## What is accepted
 
@@ -50,24 +52,52 @@ implements a production SMB importer nor independently reconstructs the
 AMAPSim pose or catalog binding. The earlier stage-two cone/pose comparison
 remains a separate qualification with its recorded residuals.
 
-## Confirmed tube orientation defect
+## Tube orientation corrected and revalidated
 
-The emitted `ExtrudedTubeGeometry` triangles point **inward**, including caps,
-in the registered PlantGeom version. A closed 4 cm long, 2 cm diameter tube
-with eight sides has area 30.1485939209 cm² but signed volume
-**−11.3137084990 cm³**. This is a winding defect, not a small C++ coordinate
-residual. Taking an absolute volume or reversing triangles only in the
-comparator would conceal it; neither is used to pass the gates.
+The extrusion embeds local section Y on `-v`, reflecting the profile. The fix
+chooses triangle winding from the signed XY section area and the first
+noncollapsed width/height scale parity. It corrects closed CCW profiles while
+preserving already outward CW profiles, constant scale reflections, vertices,
+diagonals and the authored orientation of open surfaces. Convex center-fan
+caps remain the same triangulation. Concave, nonplanar or self-intersecting
+sweeps are outside that validity guarantee.
 
-[tessellation.json](tessellation.json) records 16 cylinder/frustum cases.
-At 32 sides, area errors relative to the smooth surface are below **0.28%**
-for all four open/closed configurations, down from 9.97–15.86% at four sides.
-Closed volumes remain negative; their outward-volume expectations fail.
-Open-surface volume sums are recorded diagnostically and have no solid-volume
-interpretation. Tube orientation must be corrected in PlantGeom and these
-markers removed after revalidation, before accepting orientation-sensitive
-light/physiology coupling or release geometry. This task validates and
-localizes the defect; it does not patch a dependency cache or another repo.
+Fresh baseline/candidate replays qualify all **195 Rauh + 105 Merisier**
+stage-two tube owners, first open and then capped. Every owner is regular in
+these cases. Native final MTGs and the 414/229-uniform traces match. Vertices,
+per-triangle areas, dimensions, final poses and owners are exactly unchanged;
+faces reverse, geometric normals reverse and become outward, and each closed
+volume becomes positive and opposite to its baseline value. Analytic polygonal
+frustum areas/volumes and edge topology are checked separately for every owner.
+
+| Profile | Open area (cm²), unchanged | Capped area (cm²), unchanged | Sum of signed organ volumes (cm³), before → corrected |
+| --- | ---: | ---: | ---: |
+| Rauh | 152546.642589 | 222243.752080 | −1034841.510319 → +1034841.510319 |
+| Merisier | 48593.575517 | 66943.022895 | −201624.850280 → +201624.850280 |
+
+These volumes are **sums of individual closed organs**, not a union volume of
+the plant. Complete RNG bytes remain unchanged within every reconstruction;
+fallback RNG hashes also match between processes. The callback-bearing replay
+RNG includes a model graph: its cross-process serialization hashes differ and
+are not used as a canonical stream comparison. Full primitive draw/call/
+zero-draw/final-state traces are compared exactly. The scene invalidation
+counter is checked separately: exactly +1 per nonempty reconstruction, with
+the same values before/after the fix.
+
+[winding-profiles.json](winding-profiles.json) records the paired profile
+metrics and RNG receipts; [winding-validation.json](winding-validation.json)
+records provenance, code/environment hashes and all attempts. Updated
+[tessellation.json](tessellation.json) contains 16 corrected cylinder/frustum
+cases, with outward sides/caps and positive closed volumes. At 32 sides, area
+errors relative to the smooth surface remain below **0.28%**; signed-volume
+convergence now passes too. Open-surface volume sums remain diagnostics.
+
+The fix is **pushed but not merged or released**; its version string is still
+0.20.0. No registered cache or AMAPSim dependency manifest was patched. The
+checked-in 44 broken markers still describe the released dependency. Remove
+them when integrating a validated corrected dependency; the candidate run
+replaced exactly six source markers in its external test copy, covering those
+44 strict expectations. That executed copy is hashed in the receipt.
 
 ## Native polygons are not a unique triangulated surface
 
@@ -132,26 +162,32 @@ Relevant entry points:
 - [`mesh_polygon_audit.py`](../../mesh_polygon_audit.py):
   `--reference /external/reference.toml --output /external/polygon-audit.json`;
   emits derived diagnostics only.
+- [`tube_winding_validation.jl`](../../tube_winding_validation.jl):
+  `AMAPSimTubeWindingValidation.run(external_output)` with the old dependency,
+  then `run(new_external_output; baseline=external_output)` with the corrected
+  source. Run each in a fresh Kaimon-controlled child with pinned dependencies.
 - [`test-native-mesh-qualification.jl`](../../../test/test-native-mesh-qualification.jl)
   and [`test-mesh-tessellation-convergence.jl`](../../../test/test-mesh-tessellation-convergence.jl):
   new TestItems picked up by the existing package runner.
 
-All Julia child attempts total **163.108 s / 600 s**, including three failed
-setup/report-generation attempts subsequently corrected. Native capture/build
-processes total **144.901 s / 300 s**, including the authored oracle. No timeout.
-The successful final test child took 37.463 s; its measured test body was
-30.898 s including 28.299 s attributed to compilation. These are validation
-timings, not a performance benchmark. No fresh full-package, GUI or release
-validation is claimed.
+The winding campaign totals **261.651 s / 600 s**, including one harness
+failure that initially treated the scene invalidation counter as botanical
+state. Focused test children took 9.526/38.104 s; successful baseline/candidate
+profile children took 72.182/80.785 s. Both profile runs separate measured
+compile time from total validation time in their receipt. No timeout. These
+are validation timings, not a performance benchmark. The earlier native
+asset campaign's 163.108 s Julia and 144.901 s native capture/build remain
+separate. No fresh full-package, GUI, documentation-build or release validation
+is claimed.
 
 ## Next decision
 
-Retain these bounded checks and the prior cone qualification. First correct
-the PlantGeom tube winding and repeat its area/topology/normal/volume checks.
+Retain these bounded checks and the prior cone qualification. Integrate the
+validated PlantGeom correction and remove the released-dependency broken markers.
 Define deterministic cleanup/triangulation for imported nonplanar, concave or
 degenerate polygons before exposing their areas/normals to functional models.
 Production SMB/DTA binding is a distinct implementation task. COUP-6/COUP-1
-contract design and UI work can proceed while those surface gates remain
-open; full orientation-sensitive coupling needs them resolved. Primary modes
+contract design and UI work can proceed; full orientation-sensitive coupling
+must use the corrected dependency and an explicit surface contract. Primary modes
 2/4/5/7/8, nonzero bearer-deviation whole-profile checks and other horizons
 retain their previous separate scope.

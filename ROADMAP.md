@@ -558,7 +558,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   imposés établit une parité bornée des mécanismes, sans prétendre à lui seul
   démontrer l'équivalence globale des distributions de plantes.
 - [ ] **PAR-4 — qualification géométrique (tranche porteurs P0 terminée ;
-  surfaces partielles, correction des normales P1).** **Tranche bornée acceptée le 23 octobre :**
+  surfaces partielles, intégration de la correction des normales P1).** **Tranche bornée acceptée le 23 octobre :**
   cônes Rauh/Merisier au stade 2, à état architectural et entrées géométriques
   alignés. Cette campagne est clôturée ; la case globale reste ouverte pour
   les fonctionnalités et observations hors de ce périmètre.
@@ -597,13 +597,22 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   ni la parité des poses ou des surfaces de toute la plante. Aucune feuille
   n'est déduite de Nature 2. Trois formes entièrement créées pour les tests
   fournissent une référence C++ redistribuable et hermétique.
-  **Défaut confirmé à corriger (P1) :** PlantGeom 0.20.0 oriente les faces et
-  bouchons des tubes vers l'intérieur, avec volumes fermés signés négatifs.
-  Aires et topologie passent ; les normales sortantes et volumes attendus
-  restent en échec. La suite ciblée compte **863 réussites et 44 échecs connus**,
-  avec **163,108 s / 600 s** de processus Julia via Kaimon, tous essais inclus ;
-  captures/compilation C++ : **144,901 s / 300 s**. Corriger PlantGeom puis
-  revalider avant de qualifier un couplage sensible à l'orientation ou une release.
+  **Orientation corrigée et revalidée (intégration P1) :** le commit PlantGeom
+  `5483584` ([PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179)) corrige les
+  faces et bouchons selon le sens du profil fermé et la parité des échelles.
+  Sommets, diagonales et profils ouverts préservés. **644 assertions PlantGeom
+  et 907 assertions AMAPSim strictes passent**, avec **261,651 s / 600 s** de
+  processus Julia via Kaimon, tous essais inclus. Les 195/105 vrais porteurs sont
+  comparés ouverts puis bouchés : sommets et aires identiques, normales sortantes
+  et volumes fermés positifs, traces 414/229 tirages et MTG final identiques.
+  Chaque reconstruction préserve les octets complets des RNG. Le compteur de
+  version géométrique est vérifié séparément (+1 par reconstruction).
+  Le correctif est poussé mais **pas fusionné ni publié** ; le numéro de version
+  reste 0.20.0. Les 44 marqueurs d'échec connu restent pour la dépendance publiée,
+  et ont été rendus stricts dans une copie externe pour valider le candidat.
+  Intégrer la dépendance corrigée puis retirer ces marqueurs avant de qualifier
+  un couplage sensible à l'orientation ou une release. Les [preuves actuelles](dev/parity/meshes/winding-validation.json)
+  distinguent explicitement version publiée et source corrigée.
   **Surfaces natives encore partielles :** polygones observés, mais tessellation
   GPU historique non observée ; certains polygones non plans, concaves ou
   dégénérés exigent un contrat explicite de nettoyage/triangulation avant d'en

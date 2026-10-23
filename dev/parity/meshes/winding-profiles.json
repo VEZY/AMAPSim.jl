@@ -1,0 +1,192 @@
+{
+  "RNG_scope": "The actual replay RNG carries callbacks and a complete model graph. Full serialized bytes are required unchanged within each reconstruction. Cross-process callback-graph hashes differ and are not treated as canonical RNG state; complete primitive draws/calls/zero-draw/final-state traces are compared by isequal. Fallback RNG states also match across processes.",
+  "area_unit": "cm^2",
+  "external_after_archive_sha256": "f71eb1c787994d5289615ec637df45eece61b0db7e3a71c0ba931eb74b5db3ac",
+  "external_before_archive_sha256": "f44df57df16188a43e9469943448b9f6d5538fcb032eaa734a1d94f28b95e09a",
+  "length_unit": "cm",
+  "limits": [
+    "Two existing stage-two architecture tapes only",
+    "No new native tessellation observation",
+    "No global C++/Julia raw RNG parity",
+    "No new production SMB importer"
+  ],
+  "profiles": {
+    "merisier": {
+      "after": {
+        "closed": {
+          "area_cm2": 66943.02289473792,
+          "regular_owners": 105,
+          "signed_organ_volume_sum_cm3": 201624.850279552
+        },
+        "input_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+        "open": {
+          "area_cm2": 48593.5755173944,
+          "degenerate_triangles": 0
+        },
+        "owners": 105,
+        "physical_mtg_unchanged": true,
+        "rng": {
+          "closed_architecture_sha256": "7365ec4997476bc31703bed8da9922a1fe43ff17da5f2b6e8260f6c3ce5a9423",
+          "closed_architecture_unchanged": true,
+          "closed_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "closed_fallback_unchanged": true,
+          "open_architecture": {
+            "after_sha256": "7365ec4997476bc31703bed8da9922a1fe43ff17da5f2b6e8260f6c3ce5a9423",
+            "before_sha256": "7365ec4997476bc31703bed8da9922a1fe43ff17da5f2b6e8260f6c3ce5a9423",
+            "kind": "complete_actual_replay_rng_serialization_without_copy_callback",
+            "serialized_bytes": 1162606,
+            "unchanged": true
+          },
+          "open_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "open_fallback_unchanged": true
+        },
+        "scene_versions": {
+          "after_closed": 292,
+          "after_open": 291,
+          "before": 290
+        },
+        "shared_replay_unchanged": true,
+        "strict_baseline_comparison": true,
+        "uniforms": 229,
+        "uniforms_sha256": "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19"
+      },
+      "all_regular_closed_owners_positive_volume_and_outward_normals": true,
+      "before": {
+        "closed": {
+          "area_cm2": 66943.02289473792,
+          "regular_owners": 105,
+          "signed_organ_volume_sum_cm3": -201624.850279552
+        },
+        "input_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+        "open": {
+          "area_cm2": 48593.5755173944,
+          "degenerate_triangles": 0
+        },
+        "owners": 105,
+        "physical_mtg_unchanged": true,
+        "rng": {
+          "closed_architecture_sha256": "49e4490b7406c76ac9c26fc35e2a5cd1ff84f67460d903e73a120ae4789f8024",
+          "closed_architecture_unchanged": true,
+          "closed_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "closed_fallback_unchanged": true,
+          "open_architecture": {
+            "after_sha256": "49e4490b7406c76ac9c26fc35e2a5cd1ff84f67460d903e73a120ae4789f8024",
+            "before_sha256": "49e4490b7406c76ac9c26fc35e2a5cd1ff84f67460d903e73a120ae4789f8024",
+            "kind": "complete_actual_replay_rng_serialization_without_copy_callback",
+            "serialized_bytes": 1162526,
+            "unchanged": true
+          },
+          "open_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "open_fallback_unchanged": true
+        },
+        "scene_versions": {
+          "after_closed": 292,
+          "after_open": 291,
+          "before": 290
+        },
+        "shared_replay_unchanged": true,
+        "strict_baseline_comparison": false,
+        "uniforms": 229,
+        "uniforms_sha256": "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19"
+      },
+      "callback_graph_cross_process_hash_equal": false,
+      "complete_architecture_RNG_bytes_unchanged_within_each_rebuild": true,
+      "complete_replay_trace_and_physical_MTG_isequal": true,
+      "face_indices_exactly_reversed": true,
+      "fallback_RNG_bytes_unchanged_and_cross_process_hashes_equal": true,
+      "nondegenerate_geometric_normals_equal_to_negatives": true,
+      "vertices_and_per_triangle_areas_exactly_equal": true
+    },
+    "rauh": {
+      "after": {
+        "closed": {
+          "area_cm2": 222243.7520797642,
+          "regular_owners": 195,
+          "signed_organ_volume_sum_cm3": 1034841.510319152
+        },
+        "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+        "open": {
+          "area_cm2": 152546.6425890291,
+          "degenerate_triangles": 0
+        },
+        "owners": 195,
+        "physical_mtg_unchanged": true,
+        "rng": {
+          "closed_architecture_sha256": "9fe44f5388c026d3e3e8c5c7ca7765bc0db8198087e594b2225694e74aa506a2",
+          "closed_architecture_unchanged": true,
+          "closed_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "closed_fallback_unchanged": true,
+          "open_architecture": {
+            "after_sha256": "9fe44f5388c026d3e3e8c5c7ca7765bc0db8198087e594b2225694e74aa506a2",
+            "before_sha256": "9fe44f5388c026d3e3e8c5c7ca7765bc0db8198087e594b2225694e74aa506a2",
+            "kind": "complete_actual_replay_rng_serialization_without_copy_callback",
+            "serialized_bytes": 2078620,
+            "unchanged": true
+          },
+          "open_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "open_fallback_unchanged": true
+        },
+        "scene_versions": {
+          "after_closed": 509,
+          "after_open": 508,
+          "before": 507
+        },
+        "shared_replay_unchanged": true,
+        "strict_baseline_comparison": true,
+        "uniforms": 414,
+        "uniforms_sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+      },
+      "all_regular_closed_owners_positive_volume_and_outward_normals": true,
+      "before": {
+        "closed": {
+          "area_cm2": 222243.7520797642,
+          "regular_owners": 195,
+          "signed_organ_volume_sum_cm3": -1034841.510319152
+        },
+        "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+        "open": {
+          "area_cm2": 152546.6425890291,
+          "degenerate_triangles": 0
+        },
+        "owners": 195,
+        "physical_mtg_unchanged": true,
+        "rng": {
+          "closed_architecture_sha256": "06797a9640344d8676920700806938041c11f879881fa15b7e05d95bdc9e9761",
+          "closed_architecture_unchanged": true,
+          "closed_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "closed_fallback_unchanged": true,
+          "open_architecture": {
+            "after_sha256": "06797a9640344d8676920700806938041c11f879881fa15b7e05d95bdc9e9761",
+            "before_sha256": "06797a9640344d8676920700806938041c11f879881fa15b7e05d95bdc9e9761",
+            "kind": "complete_actual_replay_rng_serialization_without_copy_callback",
+            "serialized_bytes": 2078680,
+            "unchanged": true
+          },
+          "open_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "open_fallback_unchanged": true
+        },
+        "scene_versions": {
+          "after_closed": 509,
+          "after_open": 508,
+          "before": 507
+        },
+        "shared_replay_unchanged": true,
+        "strict_baseline_comparison": false,
+        "uniforms": 414,
+        "uniforms_sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+      },
+      "callback_graph_cross_process_hash_equal": false,
+      "complete_architecture_RNG_bytes_unchanged_within_each_rebuild": true,
+      "complete_replay_trace_and_physical_MTG_isequal": true,
+      "face_indices_exactly_reversed": true,
+      "fallback_RNG_bytes_unchanged_and_cross_process_hashes_equal": true,
+      "nondegenerate_geometric_normals_equal_to_negatives": true,
+      "vertices_and_per_triangle_areas_exactly_equal": true
+    }
+  },
+  "schema_version": 1,
+  "source_guards_unchanged": true,
+  "validator_sha256": "bc05c188884682dea70b493c9e4db318c30c826f79dbdfe58ccf2a4e22d934da",
+  "volume_scope": "Sum of per-organ closed mesh volumes; not plant union volume.",
+  "volume_unit": "cm^3"
+}

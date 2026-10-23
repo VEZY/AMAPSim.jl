@@ -20,7 +20,7 @@ working geometry path; it does not declare global historical geometry parity.
 | Implemented and exercised mechanisms | Dimensions, primary modes 1/6, radial placement, bending and lateral mode-6 actual/virtual insertion have independent reference checks; other lateral modes, sympodial and bearer-deviation paths also have focused regression coverage. | Keep the tests and model rules. Kernel coverage is distinct from native whole-profile coverage. |
 | Missing implementation outside the accepted cases | Parameter-aware primary initialization only dispatches modes 1 and 6. Nontrivial primary modes 2/4/5/7/8 still need integration; mode 3 is straight. | Add independent small cases and implementation when expanding to a profile that requires them. This is a genuine compatibility task, not a numerical residual. |
 | Leaf/native mesh qualification | [The mesh extension](meshes/README.md) validates genuine Julia `Leaf` surfaces/lifecycle and six native symbol vertex transformations under shared explicit placement inputs. The 300 observed carriers are cones; resource/leaf labels depend on an explicitly selected DTA catalog, whose bundled Merisier FPA differs from the frozen replay. | Accept these bounded checks, without claiming production SMB/DTA binding or whole-plant leaf mesh parity. Native GPU tessellation remains unobserved; concave/nonplanar polygons require a surface contract. |
-| Confirmed surface defect | PlantGeom 0.20.0 emits inward tube faces/caps and negative closed signed volumes. The mesh suite reports **863 passes + 44 known broken expectations**, not complete surface qualification. | Correct winding in PlantGeom and revalidate before orientation-sensitive coupling/release; retain area/topology checks and explicit failing gates. |
+| Tube winding corrected | Registered PlantGeom 0.20.0 emits inward tube faces/caps. Commit `5483584` fixes closed-profile orientation. The corrected source passes **644 PlantGeom + 907 AMAPSim assertions**, plus paired open/capped checks on all 195/105 profile owners. Vertices, areas, MTGs and RNG contracts are preserved; normals and signed volumes reverse correctly. | [PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179) is pushed, not merged/released. Integrate the corrected dependency before orientation-sensitive coupling; remove the 44 checked-in old-version markers then. [Current receipts](meshes/winding-validation.json). |
 | Other observations still missing | These two replays contain no nonzero bearer-deviation records. Other profiles/horizons remain unqualified. | Extend observation for a concrete target. Bearer deviation already exists; missing native observations do not establish missing implementation. |
 | Work before release | Temporary production emulation of historical rounding, epsilon guards and numerical fallbacks remains in place. | Apply the [recorded cleanup policy](KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation), preserve model rules and RNG contracts, then repeat bounded mechanism/degeneracy checks and inspect Rauh/Merisier geometry. Not completed by this review. |
 
@@ -32,8 +32,9 @@ states during geometry, independent native mechanism oracles, and the existing
 comparisons do not all pass `1e-6`; acceptance here is an explicit scope decision,
 not a wider tolerance or proof that every remaining discrepancy is explained.
 
-The confirmed tube winding defect is the next surface correction; imported
-polygons also need a deterministic cleanup/triangulation contract. These gates
+The tube winding correction is implemented and revalidated on its upstream
+branch; its dependency integration remains. Imported polygons also need a
+deterministic cleanup/triangulation contract. These gates
 matter before orientation-sensitive light/physiology qualification. In parallel,
 the next contract priority remains **COUP-6 then COUP-1**: verify wrapper variable contracts,
 then define a growth intent before organ creation, its identity, carbon demand
@@ -43,9 +44,9 @@ advance through small editor improvements without waiting for universal geometry
 parity. Compound leaves and textured realism remain separate extension work.
 
 The original cone assessment reuses the authenticated reports and receipt below.
-The [mesh extension](meshes/README.md) adds a separate targeted Kaimon validation:
-163.108 s of Julia children within 600 s, plus 144.901 s of native capture/build
-processes within 300 s. No new full suite, graphical-editor run, performance
+The [mesh extension](meshes/README.md) records separate Kaimon campaigns: native
+asset qualification (163.108 s Julia / 600 s plus 144.901 s native / 300 s) and
+the winding correction (261.651 s Julia / 600 s, all attempts). No new full suite, graphical-editor run, performance
 benchmark or release validation is claimed.
 
 ## Stage-two qualification, 2026-10-23

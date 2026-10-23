@@ -4,15 +4,17 @@ The current stage-two rerun includes near-vertical bending, primary insertion
 randomization, radial attachment and lateral-mode-6 direction-guard corrections.
 Cone coverage is complete and dimensions meet the diagnostic thresholds. The
 bounded stage-two milestone is accepted; global PAR-4 remains partial for
-primary-mode integration, tube orientation and native surface/import contracts. See the
+primary-mode integration, corrected-dependency integration and native surface/import contracts. See the
 [decision and remaining scope](README.md#par-4-decision-and-remaining-scope). The native source tree is
 `30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`.
 Native line numbers below refer to that external tree.
 
 ## Leaf surfaces, native symbols and tessellation
 
-The [mesh extension](meshes/README.md) adds **863 passing targeted assertions
-and 44 explicit known broken expectations**. Real Julia `Leaf` owners pass
+The [mesh extension](meshes/README.md) initially recorded **863 passing assertions
+and 44 known broken expectations** with the released dependency. The corrected
+source now passes **644 PlantGeom + 907 AMAPSim strict assertions**, plus actual
+195/105-owner before/after profile checks. Real Julia `Leaf` owners pass
 surface, normal, one-sided area, merged-owner, rebuild, abscission and RNG checks.
 Six historical symbol meshes pass vertex-transform checks against original
 `Symbole::read` / `CalculerPoints`: maximum component error 2.4045e-8 m, under
@@ -23,12 +25,18 @@ All 300 observed profile carriers are cones. Conditional DTA labels identify
 numerically from the frozen replay. Those labels do not establish canonical
 `Leaf` identity, and Nature 2 is never interpreted as a leaf.
 
-**A genuine dependency defect remains:** PlantGeom 0.20.0 emits inward tube
-triangles and caps, yielding negative closed signed volumes. Analytic area,
-boundary topology and area convergence pass; outward normals and outward-volume
-convergence fail. The 44 markers retain those failed expectations without
-flipping triangles or taking absolute volumes. Fix this in PlantGeom and
-revalidate before orientation-sensitive coupling/release.
+**The dependency defect is corrected on its upstream branch:** registered
+PlantGeom 0.20.0 emits inward tube triangles/caps and negative closed volumes.
+Commit `5483584`, [PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179), chooses
+winding from local XY section order and constant signed scale parity. It
+preserves vertices, diagonals and open-profile orientation. All 300 real
+Rauh/Merisier owners now have outward geometric normals and positive capped
+volumes, with exact unchanged vertices/areas, native final MTGs and complete
+primitive replay traces. Each reconstruction preserves complete RNG bytes.
+The existing 44 markers remain for the released dependency, and were promoted
+to strict expectations only in an authenticated external test copy. Integrate
+the corrected dependency and remove those markers before accepting that path
+for orientation-sensitive coupling/release. No merge or release is included.
 
 Original native polygons are observed; GPU tessellation is not. Portable fan
 triangles agree under shared inputs but some source polygons are nonplanar,

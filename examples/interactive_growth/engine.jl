@@ -101,8 +101,14 @@ function available(session)
 end
 
 function bounded_push!(items, value, capacity)
-    push!(items, value)
-    length(items) > capacity && popfirst!(items)
+    # Keep a stable backing window once full. Repeated push!/popfirst! can
+    # retain vacated pointer-containing slots when Julia recenters a Vector.
+    if length(items) == capacity
+        capacity > 1 && copyto!(items, 1, items, 2, capacity - 1)
+        items[end] = value
+    else
+        push!(items, value)
+    end
     return value
 end
 

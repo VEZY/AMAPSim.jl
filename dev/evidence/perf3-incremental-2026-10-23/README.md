@@ -120,6 +120,11 @@ of the same cache checks:
 | Ordinary controller with registered PlantGeom 0.20.0 | 149 | [compatibility](runs/compatibility/tests.toml) |
 | Registered provenance / unsupported opt-in rejection | 3 + 1 | [compatibility](runs/compatibility/tests.toml) |
 
+The 54 live cached-controller checks use the first accepted PlantGeom prototype,
+before its counter-only simplification; the AMAPSim controller is unchanged.
+The final PlantGeom counters are covered by the 138 cache assertions and all
+78 final exact geometry comparisons.
+
 Six cycles collect every detached candidate node with a populated cache, then
 clear all entries and collect the cache object. Entries never exceed current
 geometry owners. Peak observed entries: 772/161. Per-trajectory totals are

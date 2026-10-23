@@ -938,8 +938,28 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   aucun des 628 / 161 repères n'est réutilisé. Le prototype reste
   **expérimental et désactivé par défaut**, sur une branche PlantGeom isolée.
   Voir les [mesures, preuves et limites](dev/evidence/perf3-partial-2026-10-23/README.md).
-  **Suite :** évaluer une vue persistante et un journal explicite des changements
-  avec générations d'invalidation, pour éviter les copies et scans de clés.
+  **Vue persistante : premier gain ciblé (2026-10-23).** Un prototype limité
+  aux benchmarks réutilise la racine, les nœuds temporaires et leurs lignes
+  d'attributs liées. Il remplit directement ces lignes, évitant le conteneur
+  intermédiaire et sa recopie ; liens, repères, hooks et géométries restent
+  entièrement reconstruits. Sur **Rauh 2 → 2,25**, les deux essais chauds
+  réduisent le temps et les octets au stade cible et sur les deux frames,
+  construction du tampon incluse. Merisier n'est lancé qu'après ce résultat.
+  Au stade 2,25, les changements médians appariés temps / octets sont
+  **-5,65 % / -3,53 %** sur Rauh et **-7,35 % / -3,64 %** sur Merisier.
+  Sur les deux frames, ils sont **-5,37 % / -3,29 %** et
+  **-6,48 % / -3,42 %**, construction incluse. Les **12 paires de frames**
+  concordent exactement, RNG géométrique complet inclus ; les 48 mesures de
+  phase chaudes et huit mesures de constructeur n'ont aucune compilation.
+  L'audit passe **1 855 contrôles**. Les deux processus Kaimon terminent
+  normalement en **153,710 s / 240 s**. Les sources de production restent
+  inchangées et le prototype n'est pas intégré au contrôleur. Deux essais
+  chauds constituent une porte de rentabilité courte, pas une qualification
+  statistique ou générale. Le tampon conserve sa capacité maximale après
+  vidage. Voir les [mesures et limites](dev/evidence/perf3-persistent-2026-10-23/README.md).
+  **Suite :** confirmer ce gain sur quelques transitions avec croissance et
+  élagage avant une intégration au contrôleur ; le journal explicite des
+  changements et les générations d'invalidation restent à évaluer.
   Sauter des sous-arbres complets demandera un contrat explicite pour les
   effets des hooks et les tirages, avec un repli complet conservé.
   Stabilité mémoire prolongée, WGLMakie et validation visuelle scientifique

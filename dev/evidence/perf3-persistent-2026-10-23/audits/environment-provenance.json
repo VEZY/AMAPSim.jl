@@ -1,0 +1,13 @@
+{
+  "active_original_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth",
+  "copied_verbatim_not_relocated": {
+    "Project.toml": {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+      "sha256": "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1"
+    },
+    "Manifest.toml": {
+      "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml",
+      "sha256": "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417"
+    }
+  }
+}

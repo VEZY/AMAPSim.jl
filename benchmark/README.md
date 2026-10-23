@@ -1,5 +1,11 @@
 # AMAPSim benchmarks
 
+The [short persistent-view experiment](../dev/evidence/perf3-persistent-2026-10-23/README.md)
+compares reusable temporary node/attribute storage with ordinary reconstruction
+on Rauh and Merisier at horizons 2.0 and 2.25. Its isolated prototype is
+[`persistent_geometry_view.jl`](persistent_geometry_view.jl); it is separate
+from the ordinary suite below and does not change production methods.
+
 This workspace measures performance without adding BenchmarkTools to the
 AMAPSim package. Resolve registered dependencies once from the package root,
 then run it through a Kaimon session connected to `benchmark/`:

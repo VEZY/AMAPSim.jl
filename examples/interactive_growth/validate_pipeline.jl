@@ -105,6 +105,7 @@ function run_profile!(profile, oracle, report, output, hard_seconds)
         "cycles"=>Dict{String,Any}[],"screens_before"=>length(baseline_screens),
         "worker"=>false,"renderloop"=>false)
     report["profiles"][string(profile)] = result
+    all_buffer_refs = Any[]
     try
         for cycle in 0:2
             check_deadline(hard_seconds, "reset")
@@ -114,31 +115,43 @@ function run_profile!(profile, oracle, report, output, hard_seconds)
             # Observe through a function barrier, without rooting the targets in
             # this multi-cycle caller. Persist every horizon before a strict gate
             # can fail, so ownership and rendering retention remain distinguishable.
-            lifetimes = pipeline_buffer_lifetimes(sample.buffers, controller.frame_capacity)
+            lifetimes = pipeline_buffer_lifetimes(sample.buffers, controller.frame_capacity, viewer)
             retired = filter(row -> row["retired"], lifetimes)
             retained_vertices = count(row -> row["vertices_retained"], retired)
             retained_owners = count(row -> row["owners_retained"], retired)
             previous_scene_collected = pipeline_weakref_collected(sample.previous_scene)
+            previous_buffers_collected = pipeline_all_buffers_collected(all_buffer_refs)
+            cache_rows = filter(row -> row["vertices_retained"], retired)
+            qualified_cache = retained_vertices <= 1 && all(row ->
+                row["vertices_is_current_plot_positions"] &&
+                row["vertices_is_current_shader_positions"] &&
+                row["vertices_equal_current_published_positions"], cache_rows)
             sample.record["memory_after_cycle"] = memory
             sample.record["buffer_lifetimes_after_gc"] = lifetimes
             sample.record["retained_retired_vertex_vectors"] = retained_vertices
             sample.record["retained_retired_owner_vectors"] = retained_owners
+            sample.record["retained_vertices_are_bounded_current_render_cache"] = qualified_cache
+            sample.record["previous_cycle_buffer_pairs_observed"] = length(all_buffer_refs)
+            sample.record["all_previous_cycle_buffers_collected"] = previous_buffers_collected
             sample.record["evicted_buffer_pairs_collected"] = count(row ->
                 !row["vertices_retained"] && !row["owners_retained"], retired)
             sample.record["previous_live_scene_collected"] = previous_scene_collected
             sample.record["plot_count"] = length(viewer.axis.scene.plots)
             push!(result["cycles"], sample.record)
             M.checkpoint(report, output)
-            require(retained_vertices == 0 && retained_owners == 0,
-                "evicted display buffers remain strongly referenced: " *
+            require(qualified_cache && retained_owners == 0,
+                "evicted display buffers exceed the active equal-coordinate render cache: " *
                 string(retained_vertices) * " vertex vectors, " * string(retained_owners) * " owner vectors")
+            require(previous_buffers_collected, "reset retains buffers from preceding cycles")
             require(previous_scene_collected, "reset retains preceding live scene")
+            append!(all_buffer_refs, sample.buffers)
         end
         png = joinpath(dirname(output),string(profile)*"-stage3.png")
         # Save pixels from the owned screen, avoiding a separate save-only GL screen.
         pixels=Base.invokelatest(GL.colorbuffer,viewer.screen)
         Base.invokelatest(GL.save,png,pixels)
-        refs=pipeline_viewer_weakrefs(viewer)
+        refs=merge(pipeline_viewer_weakrefs(viewer),
+            (frame_buffers=all_buffer_refs,plot_positions=pipeline_plot_positions_weakref(viewer)))
         result["diagnostic_png_outside_timers"] = png
     finally
         Base.invokelatest(Viewer.close!, viewer)
@@ -210,6 +223,7 @@ function run_validation(; frozen_inputs, geometry_receipt, output, hard_seconds=
             "Current RSS and GC live bytes include compiler, GL caches and validation fixtures. Cumulative peak RSS never measures current retention; VRAM is not measured.",
             "Workers and actual Observable controls are checked separately from manual serial frame measurements.",
             "Actual capture geometry RNG is internal; unchanged geometry source retains preceding104pair qualification, plus new reference RNG checks.",
+            "An equal-coordinate render cache may own at most one retired vertex vector, identical to both current plot and shader positions and equal to published coordinates. Every retired owner vector, all preceding-cycle buffers after reset, and all frame/plot buffers after Figure replacement must collect.",
             "Makie's latest CURRENT_FIGURE may retain its destroyed Screen via backend callbacks. Resources release immediately; old Figure scene and Screen must collect after guarded replacement of the owned current Figure."])
     paths = [joinpath(@__DIR__,n) for n in ("validate_pipeline.jl","pipeline-oracle.jl",
         "pipeline-controls.jl","measure.jl","viewer.jl","engine.jl","Project.toml","Manifest.toml")]
@@ -239,10 +253,13 @@ function run_validation(; frozen_inputs, geometry_receipt, output, hard_seconds=
             result["figure_replacement"] = pipeline_replace_owned_figure!(GL,refs)
             result["memory_after_close_and_release"] = memory_snapshot()
             released=pipeline_viewer_lifetimes(GL,refs)
+            released["all_frame_buffers_collected"] = pipeline_all_buffers_collected(refs.frame_buffers)
+            released["plot_and_shader_positions_collected"] = pipeline_plot_positions_collected(refs.plot_positions)
             result["lifetimes_after_figure_replacement"] = released
             M.checkpoint(report,output)
             require(all(released[name] for name in ("controller_collected","source_scene_collected",
-                "figure_scene_collected","screen_collected")),
+                "figure_scene_collected","screen_collected","all_frame_buffers_collected",
+                "plot_and_shader_positions_collected")),
                 "closed profile retains Figure/Screen/controller/scene after current Figure replacement")
             result["closed_controller_scene_screen_collected"] = true
             result["closed_figure_scene_screen_collected_after_replacement"] = true

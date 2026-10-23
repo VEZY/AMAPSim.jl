@@ -72,7 +72,26 @@ end
 
 Base.@noinline pipeline_weakref_collected(ref) = ref.value === nothing
 
-Base.@noinline function pipeline_buffer_lifetimes(refs, retained_capacity)
+# Observe backend arrays only in a short scope: equal-valued published meshes
+# may reuse the first positions array in Makie's ComputePipeline nodes.
+Base.@noinline function pipeline_plot_positions_weakref(viewer)
+    return (positions=WeakRef(viewer.plot[:positions][]),
+        shader_positions=WeakRef(viewer.plot[:positions_transformed_f32c][]))
+end
+
+Base.@noinline function pipeline_all_buffers_collected(refs)
+    return all(ref -> ref.vertices.value === nothing && ref.owners.value === nothing, refs)
+end
+
+Base.@noinline function pipeline_plot_positions_collected(refs)
+    return refs.positions.value === nothing && refs.shader_positions.value === nothing
+end
+
+Base.@noinline function pipeline_buffer_lifetimes(refs, retained_capacity, viewer)
+    positions = viewer.plot[:positions][]
+    shader_positions = viewer.plot[:positions_transformed_f32c][]
+    # GeometryBasics exposes mesh position as the coordinates vertex attribute.
+    current = viewer.published_frame[].mesh.position
     retired_count=max(0,length(refs)-retained_capacity)
     rows=Dict{String,Any}[]
     for (index,ref) in enumerate(refs)
@@ -80,6 +99,9 @@ Base.@noinline function pipeline_buffer_lifetimes(refs, retained_capacity)
             "retired"=>index<=retired_count,
             "vertices_retained"=>ref.vertices.value !== nothing,
             "owners_retained"=>ref.owners.value !== nothing,
+            "vertices_is_current_plot_positions"=>ref.vertices.value !== nothing && ref.vertices.value === positions,
+            "vertices_is_current_shader_positions"=>ref.vertices.value !== nothing && ref.vertices.value === shader_positions,
+            "vertices_equal_current_published_positions"=>ref.vertices.value !== nothing && isequal(ref.vertices.value,current),
             "vertex_type"=>ref.vertex_type,"owner_type"=>ref.owner_type,
             "vertices_mutable"=>ref.vertices_mutable,"owners_mutable"=>ref.owners_mutable,
             "vertex_count"=>ref.vertex_count,"owner_count"=>ref.owner_count))

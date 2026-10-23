@@ -1,6 +1,0 @@
-Test Summary:                    | Pass  Total  Time
-Registered dependency provenance |    3      3  0.1s
-Test Summary:                            | Pass  Total   Time
-Ordinary registered PlantGeom controller |  149    149  45.9s
-Test Summary:                    | Pass  Total  Time
-Interactive mesh reuse lifecycle |    1      1  0.0s

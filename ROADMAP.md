@@ -899,79 +899,14 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Cette validation finale porte sur Rauh 2 → 2,25 et ne répète pas le protocole
   GL des 78 frames. Voir les
   [mesures ciblées et limites](dev/evidence/perf3-rauh-latency-2026-10-23/README.md).
-  **Prototype incrémental PlantGeom évalué (2026-10-23) :** un cache optionnel
-  réutilise les maillages d'organes strictement identiques ; la reconstruction
-  complète des repères, les hooks, les tirages et la fusion finale restent exécutés.
-  Les 78 paires O2 Rauh/Merisier concordent exactement, RNG complet inclus, avec
-  312 compteurs chauds de compilation/recompilation nuls et six cycles de collecte
-  des nœuds/caches. L'audit indépendant passe 9 364 contrôles, dont la comparaison
-  aux 26 états historiques acceptés ; 589 assertions ciblées passent via Kaimon.
-  **Résultat négatif sur le temps :** les clés et recherches coûtent plus que
-  ces petits tubes. La matérialisation ralentit dans les 24 paires chaudes de
-  chaque profil ; le temps géométrie + maillage augmente de **4,12 % / 4,97 %**
-  en médiane appariée. Les octets baissent de **0,43 % / 7,90 %** en médiane
-  appariée, avec des résultats mixtes Rauh (13/24 paires améliorées). Le cache
-  reste **expérimental et désactivé par défaut**. Au stade 2,25 Rauh, 618 organes
-  sur 628 sont invalidés. Empreinte retenue au stade 3 : 1,09 / 0,21 Mio ;
-  `empty!` libère les entrées mais conserve une capacité de dictionnaire bornée.
-  Neuf processus, essai de rapport TOML échoué et sonde compris, terminent en
-  **688,872 s / 900 s**. La dépendance publiée reste inchangée ; l'option utilise
-  une branche PlantGeom isolée. Voir les
-  [mesures, preuves et limites](dev/evidence/perf3-incremental-2026-10-23/README.md).
-  **Prototype de réutilisation des repères évalué (2026-10-23) :** PlantGeom
-  conserve des entrées locales et les poses des supports pour invalider les
-  repères et leurs descendants dépendants. Le cache optionnel réutilise les
-  calculs avant/après hooks ; la traversée, les hooks, les constructeurs,
-  la vue temporaire AMAPSim et la fusion des maillages restent exécutés.
-  Les cas non pris en charge suivent le chemin complet. Les **78 paires O2**
-  Rauh/Merisier concordent exactement, géométrie et RNG complet inclus, ainsi
-  qu'avec les 26 états historiques acceptés. Les 312 mesures de phase chaudes
-  n'ont aucune compilation/recompilation ; six cycles confirment la collecte
-  des nœuds avec cache peuplé et la remise à zéro des entrées. Passent via
-  Kaimon : **60 assertions PlantGeom + 44 AMAPSim ciblées**, 355 assertions
-  de non-régression PlantGeom et 158 contrôles de compatibilité avec PlantGeom
-  publié. L'audit indépendant passe **9 834 contrôles** ; les sept processus
-  totalisent **732,971 s / 900 s**, imports et essais initiaux compris.
-  **Résultat négatif sur ces plantes :** après une révision bornée des clés,
-  le temps géométrie + maillage augmente encore de **63,42 % / 53,45 %**
-  en médiane appariée et les octets de **17,61 % / 7,73 %**. Au stade 2,25,
-  aucun des 628 / 161 repères n'est réutilisé. Le prototype reste
-  **expérimental et désactivé par défaut**, sur une branche PlantGeom isolée.
-  Voir les [mesures, preuves et limites](dev/evidence/perf3-partial-2026-10-23/README.md).
-  **Vue persistante : premier gain ciblé (2026-10-23).** Un prototype limité
-  aux benchmarks réutilise la racine, les nœuds temporaires et leurs lignes
-  d'attributs liées. Il remplit directement ces lignes, évitant le conteneur
-  intermédiaire et sa recopie ; liens, repères, hooks et géométries restent
-  entièrement reconstruits. Sur **Rauh 2 → 2,25**, les deux essais chauds
-  réduisent le temps et les octets au stade cible et sur les deux frames,
-  construction du tampon incluse. Merisier n'est lancé qu'après ce résultat.
-  Au stade 2,25, les changements médians appariés temps / octets sont
-  **-5,65 % / -3,53 %** sur Rauh et **-7,35 % / -3,64 %** sur Merisier.
-  Sur les deux frames, ils sont **-5,37 % / -3,29 %** et
-  **-6,48 % / -3,42 %**, construction incluse. Les **12 paires de frames**
-  concordent exactement, RNG géométrique complet inclus ; les 48 mesures de
-  phase chaudes et huit mesures de constructeur n'ont aucune compilation.
-  L'audit passe **1 855 contrôles**. Les deux processus Kaimon terminent
-  normalement en **153,710 s / 240 s**. Les sources de production restent
-  inchangées et le prototype n'est pas intégré au contrôleur. Deux essais
-  chauds constituent une porte de rentabilité courte, pas une qualification
-  statistique ou générale. Le tampon conserve sa capacité maximale après
-  vidage. Voir les [mesures et limites](dev/evidence/perf3-persistent-2026-10-23/README.md).
-  **Suite :** confirmer ce gain sur quelques transitions avec croissance et
-  élagage avant une intégration au contrôleur ; le journal explicite des
-  changements et les générations d'invalidation restent à évaluer.
-  Sauter des sous-arbres complets demandera un contrat explicite pour les
-  effets des hooks et les tirages, avec un repli complet conservé.
-  Stabilité mémoire prolongée, WGLMakie et validation visuelle scientifique
-  restent ouverts. **PERF-3 reste ouvert** pour ce périmètre.
-  PlantGeom reste propriétaire des dépendances et invalidations scientifiques
-  (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
-  des exports/lumière et des déformations physiques. Les dépendances inconnues,
-  courbures couplées ou allométries imposent un recalcul plus large ou complet.
-  L'extension visuelle porte les buffers GPU, le vent purement visuel et la
-  cadence d'affichage. Évitement de la traversée de sous-arbres et modèles
-  physiques de vent restent à prototyper ; comparaisons WGLMakie et contrôles
-  dans la durée ouverts.
+  Les prototypes de cache de maillage, de cache de repères et de vue persistante
+  ne sont pas retenus : code, options, tests dédiés et preuves de ces expériences
+  ont été supprimés. La reconstruction complète reste le chemin unique.
+  Les optimisations simples déjà intégrées sont conservées. Les micro-optimisations
+  supplémentaires cessent d'être prioritaires ; la suite porte sur **PAR-4**, puis
+  sur une première boucle d'édition **UI-2/UI-3** dans le visualiseur existant.
+  Stabilité mémoire prolongée et comparaison WGLMakie restent des travaux ouverts ;
+  **PERF-3 reste ouvert** pour ce périmètre, sans nouvelle campagne de caches.
 
 Le compromis Task 13 v3 déjà accepté reste acquis. Les anciens gains sont des
 diagnostics datés, non une baseline actuelle ni une obligation de parité de

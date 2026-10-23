@@ -1863,7 +1863,8 @@ function _build_geometry_view(
     policy::AbstractSamplingPolicy,
     parameters::Union{Nothing,AMAPSimParameters},
     light_direction,
-    organ_prototypes::Union{Nothing,AbstractDict},
+    organ_prototypes::Union{Nothing,AbstractDict};
+    reconstruction_cache=nothing,
 )
     parameters === nothing || _resolve_bearer_deviation_random_draw!(scope, rng)
     view = Node(
@@ -2326,6 +2327,8 @@ function _build_geometry_view(
     )
     # The composed frame hook applies bending to all three frame axes. Leaving
     # PlantGeom's bending stage disabled avoids its generic world-up rephasing.
+    cache_options = reconstruction_cache === nothing ? NamedTuple() :
+                    (; reconstruction_cache)
     PlantGeom.rebuild_geometry!(
         view,
         prototypes;
@@ -2342,6 +2345,7 @@ function _build_geometry_view(
         warn_missing=false,
         root_align=true,
         bump_scene=false,
+        cache_options...,
     )
     return (
         view,
@@ -2356,7 +2360,8 @@ end
 """
     build_geometry!(plant; internode_sides=8, cap_ends=false,
                     rng=Xoshiro(0), policy=StandardSampling(), parameters=nothing,
-                    light_direction=nothing, organ_prototypes=nothing)
+                    light_direction=nothing, organ_prototypes=nothing,
+                    reconstruction_cache=nothing)
 
 Build PlantGeom geometry for every realized AMAPSim woody internode and native
 leaf below `plant`. The simulation's multiscale botanical hierarchy is left
@@ -2369,6 +2374,12 @@ placement. Parameter-derived
 initialization internodes marked `RuntimeScaffold=true` retain their topology
 and truncated-node attributes but are excluded because the legacy AMAPSim seed
 contains no developed internode geometry.
+
+An optional experimental PlantGeom `ReconstructionFrameCache` reuses unchanged
+frame calculations while all geometry sampling, orientation hooks and prototype
+builders still run. Keep a separate cache for each plant, and call `empty!` on
+it when restarting that plant. The default requires no experimental PlantGeom
+API.
 
 Pass an `organ_prototypes` dictionary to opt into organ-specific geometry.
 The supported keys are `:Internode` and `:Leaf`. When a `:Leaf` prototype is
@@ -2445,7 +2456,17 @@ function build_geometry!(
     parameters::Union{Nothing,AMAPSimParameters}=nothing,
     light_direction=nothing,
     organ_prototypes::Union{Nothing,AbstractDict}=nothing,
+    reconstruction_cache=nothing,
 )
+    if reconstruction_cache !== nothing
+        isdefined(PlantGeom, :ReconstructionFrameCache) || throw(ArgumentError(
+            "reconstruction_cache requires PlantGeom's experimental ReconstructionFrameCache API",
+        ))
+        reconstruction_cache isa getfield(PlantGeom, :ReconstructionFrameCache) ||
+            throw(ArgumentError(
+                "reconstruction_cache must be a PlantGeom.ReconstructionFrameCache",
+            ))
+    end
     internode_sides >= 3 || throw(DomainError(
         internode_sides,
         "internode_sides must be at least three",
@@ -2476,7 +2497,8 @@ function build_geometry!(
         policy,
         parameters,
         resolved_light_direction,
-        organ_prototypes,
+        organ_prototypes;
+        reconstruction_cache,
     )
     for (view_organ, source_organ) in source_by_view
         geometry = get(

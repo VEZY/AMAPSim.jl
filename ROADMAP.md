@@ -864,9 +864,29 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   **la validation globale des 78 frames reste incomplète**. Les cinq processus
   sont terminés en **595,266 s cumulées** sous 600 s. Voir les
   [preuves et mesures partielles finales](dev/evidence/perf3-pipeline-2026-10-23-final/README.md).
-  **Suite bornée :** reprendre directement les 78 frames O2 avec l'historique
-  et l'observateur corrigés, dans un nouveau budget dédié au protocole complet,
-  avant une reconstruction partielle globale.
+  **Protocole complet validé (2026-10-23, budget dédié 1 200 s) :**
+  **78/78 frames O2 Rauh/Merisier** passent sur `0:0,25:3`, trois trajectoires
+  par profil, avec 84 contrôles de l'état vivant et 26 références indépendantes.
+  États, RNG d'architecture complets et buffers d'affichage concordent ; le RNG
+  géométrique interne garde la qualification indirecte déjà documentée.
+  Les 52 frames chaudes, dont 48 à horizon positif, ont **416 mesures de phases
+  sans compilation ni recompilation**. Six cycles mémoire et **74 contrôles
+  interactifs réels** passent, avec libération complète après fermeture et
+  remplacement de la Figure. Un cache de coordonnées identiques Merisier est
+  qualifié séparément : au plus un ancien vecteur, identique aux positions
+  actives du plot et du shader, de valeurs égales à la frame courante ; aucun
+  ancien vecteur propriétaire ne reste, tous les buffers précédents sont
+  collectés après reset. Cette propriété ne masque pas l'ancien bug d'historique.
+  Le processus complet termine normalement en **462,774 s**. Le premier essai
+  arrêté sur l'ancienne garde mémoire, la sonde ciblée et la reprise complète
+  totalisent **911,224 s / 1 200 s**. L'audit indépendant passe **10 787 contrôles**,
+  dont les 287 fichiers protégés inchangés pendant la reprise et la concordance
+  des états historiques acceptés. Compilation, temps par étape, allocations
+  et mémoire sont détaillés dans les
+  [preuves complètes et leurs limites](dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md).
+  **Suite :** exploiter ces mesures pour choisir un prototype de reconstruction
+  partielle ; stabilité mémoire prolongée, WGLMakie et validation visuelle
+  scientifique restent ouverts. **PERF-3 reste ouvert** pour ce périmètre.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
   (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
   des exports/lumière et des déformations physiques. Les dépendances inconnues,

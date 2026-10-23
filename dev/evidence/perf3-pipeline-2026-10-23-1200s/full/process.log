@@ -1,0 +1,71 @@
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.0 exact=true elapsed=84.503432084
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.25 exact=true elapsed=167.675911209
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.5 exact=true elapsed=169.226259375
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.75 exact=true elapsed=174.691102667
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.0 exact=true elapsed=176.504083792
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.25 exact=true elapsed=179.026742584
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.5 exact=true elapsed=181.192413709
+PIPELINE_FRAME profile=rauh cycle=0 horizon=1.75 exact=true elapsed=183.510546125
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.0 exact=true elapsed=185.967923542
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.25 exact=true elapsed=217.065901875
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.5 exact=true elapsed=221.817175209
+PIPELINE_FRAME profile=rauh cycle=0 horizon=2.75 exact=true elapsed=226.718265334
+PIPELINE_FRAME profile=rauh cycle=0 horizon=3.0 exact=true elapsed=231.338166167
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.0 exact=true elapsed=234.564264625
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.25 exact=true elapsed=235.192886542
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.5 exact=true elapsed=235.861875917
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.75 exact=true elapsed=236.578148417
+PIPELINE_FRAME profile=rauh cycle=1 horizon=1.0 exact=true elapsed=237.275565709
+PIPELINE_FRAME profile=rauh cycle=1 horizon=1.25 exact=true elapsed=238.143583125
+PIPELINE_FRAME profile=rauh cycle=1 horizon=1.5 exact=true elapsed=239.114327917
+PIPELINE_FRAME profile=rauh cycle=1 horizon=1.75 exact=true elapsed=240.159769709
+PIPELINE_FRAME profile=rauh cycle=1 horizon=2.0 exact=true elapsed=241.234963417
+PIPELINE_FRAME profile=rauh cycle=1 horizon=2.25 exact=true elapsed=243.391173792
+PIPELINE_FRAME profile=rauh cycle=1 horizon=2.5 exact=true elapsed=245.532668167
+PIPELINE_FRAME profile=rauh cycle=1 horizon=2.75 exact=true elapsed=247.740628375
+PIPELINE_FRAME profile=rauh cycle=1 horizon=3.0 exact=true elapsed=249.917799917
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.0 exact=true elapsed=252.273185334
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.25 exact=true elapsed=252.933520292
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.5 exact=true elapsed=253.598354167
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.75 exact=true elapsed=254.310338
+PIPELINE_FRAME profile=rauh cycle=2 horizon=1.0 exact=true elapsed=255.025302209
+PIPELINE_FRAME profile=rauh cycle=2 horizon=1.25 exact=true elapsed=255.889717
+PIPELINE_FRAME profile=rauh cycle=2 horizon=1.5 exact=true elapsed=256.858859584
+PIPELINE_FRAME profile=rauh cycle=2 horizon=1.75 exact=true elapsed=257.908753334
+PIPELINE_FRAME profile=rauh cycle=2 horizon=2.0 exact=true elapsed=258.9575115
+PIPELINE_FRAME profile=rauh cycle=2 horizon=2.25 exact=true elapsed=260.893168084
+PIPELINE_FRAME profile=rauh cycle=2 horizon=2.5 exact=true elapsed=263.293364584
+PIPELINE_FRAME profile=rauh cycle=2 horizon=2.75 exact=true elapsed=265.512536459
+PIPELINE_FRAME profile=rauh cycle=2 horizon=3.0 exact=true elapsed=267.728134875
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.0 exact=true elapsed=297.264166959
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.25 exact=true elapsed=379.78214175
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.5 exact=true elapsed=382.511518875
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.75 exact=true elapsed=385.17509775
+PIPELINE_FRAME profile=merisier cycle=0 horizon=1.0 exact=true elapsed=388.043669167
+PIPELINE_FRAME profile=merisier cycle=0 horizon=1.25 exact=true elapsed=391.369099
+PIPELINE_FRAME profile=merisier cycle=0 horizon=1.5 exact=true elapsed=394.148273834
+PIPELINE_FRAME profile=merisier cycle=0 horizon=1.75 exact=true elapsed=397.0676945
+PIPELINE_FRAME profile=merisier cycle=0 horizon=2.0 exact=true elapsed=399.755190959
+PIPELINE_FRAME profile=merisier cycle=0 horizon=2.25 exact=true elapsed=402.963452084
+PIPELINE_FRAME profile=merisier cycle=0 horizon=2.5 exact=true elapsed=406.240546125
+PIPELINE_FRAME profile=merisier cycle=0 horizon=2.75 exact=true elapsed=409.2919935
+PIPELINE_FRAME profile=merisier cycle=0 horizon=3.0 exact=true elapsed=412.385894167
+ERROR: LoadError: pipeline validation: evicted display buffers remain strongly referenced: 1 vertex vectors, 0 owner vectors
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] require
+   @ ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:40 [inlined]
+ [3] run_profile!(profile::Symbol, oracle::Main.AMAPSimPipelineValidation.PipelineOracle.Oracle, report::Dict{String, Any}, output::String, hard_seconds::Int64)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:132
+ [4] run_validation(; frozen_inputs::String, geometry_receipt::String, output::String, hard_seconds::Int64)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl:228
+ [5] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/driver.jl:5
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [8] _start()
+   @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/driver.jl:5

@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+    "sha256": "bd01618d965c7cc44ff908601ebd76ac93dab34afc92808f6c11d66eee2492e1",
+    "prior_snapshot": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23/environment/graphics/Project.toml",
+    "prior_snapshot_identical": true
+  },
+  {
+    "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Manifest.toml",
+    "sha256": "b95a68e2d7305756a361873b84d064999bdf50d21c08a41dcd64ebdb19872417",
+    "prior_snapshot": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23/environment/graphics/Manifest.toml",
+    "prior_snapshot_identical": true
+  },
+  {
+    "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml",
+    "sha256": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+    "prior_snapshot": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23/environment/root/Project.toml",
+    "prior_snapshot_identical": true
+  },
+  {
+    "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml",
+    "sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+    "prior_snapshot": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23/environment/root/Manifest.toml",
+    "prior_snapshot_identical": true
+  },
+  {
+    "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/Project.toml",
+    "sha256": "61cca6ee4758e003ddfd1e6bd1635f9a1b998ba9eddb3238491f951c4aacdf3e",
+    "prior_snapshot": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/dev/evidence/perf3-pipeline-2026-10-23/environment/kaimon-controller/Project.toml",
+    "prior_snapshot_identical": true
+  }
+]

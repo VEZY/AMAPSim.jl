@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(elapsed_seconds = 105.457605125, running = true, exitcode = -9223372036854775808, termsignal = -2147483648, timed_out = false)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "2a9c721f"
+  }
+}

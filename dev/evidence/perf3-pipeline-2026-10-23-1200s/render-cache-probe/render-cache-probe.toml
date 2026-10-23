@@ -1,0 +1,195 @@
+elapsed_seconds_including_imports = 29.375639875
+scope = "synthetic equal-coordinate frames through the real publisher/readback; no biological advancement"
+status = "passed_bounded_render_cache"
+
+[after_reset]
+plot_positions_equal_current = true
+plot_shader_same_object = true
+
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 0
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 1
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 2
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 3
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 4
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 5
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 6
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 7
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 8
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 9
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 10
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 11
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[after_reset.rows]]
+    equal_current_positions = false
+    index = 12
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+
+[before_reset]
+plot_positions_equal_current = true
+plot_shader_same_object = true
+
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 0
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 1
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 2
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 3
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 4
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 5
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 6
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 7
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 8
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = true
+    index = 9
+    is_plot_positions = true
+    is_shader_positions = true
+    owners_retained = false
+    vertices_retained = true
+    [[before_reset.rows]]
+    equal_current_positions = false
+    index = 10
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = false
+    vertices_retained = false
+    [[before_reset.rows]]
+    equal_current_positions = true
+    index = 11
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = true
+    vertices_retained = true
+    [[before_reset.rows]]
+    equal_current_positions = true
+    index = 12
+    is_plot_positions = false
+    is_shader_positions = false
+    owners_retained = true
+    vertices_retained = true

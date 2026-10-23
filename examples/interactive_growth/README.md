@@ -90,7 +90,25 @@ exceptions. Its geometry timings are separate from the earlier GL frame results.
 
 `validate_pipeline.jl` prepares frozen-state/runtime/mesh/RNG checks, separated
 frame timings and repeated-cycle memory/lifecycle observations. The complete
-78-frame O2 Rauh/Merisier protocol is **not yet qualified**.
+**78-frame O2 Rauh/Merisier protocol passes** in the
+[dedicated 1200-second validation](../../dev/evidence/perf3-pipeline-2026-10-23-1200s/README.md):
+84 live-state checks, exact architecture RNG and display buffers, six memory
+cycles and all 74 real-control checks. Across the 52 warm frames, all 416
+core/outer phase records have zero compile and recompile counters. The final
+child terminates normally in 462.774 s; the first failed attempt, cache probe
+and completed run total 911.224 s within the authorized 1200 s budget.
+
+Memory checks distinguish the two-frame history from one active equal-coordinate
+render-cache vector, qualified by identity with both plot and shader positions.
+Every retired owner vector and every preceding-cycle buffer collects after
+reset; all frame buffers and the owned Figure/Screen collect after close and
+guarded Figure replacement. Per-stage timing, allocations, first-use compilation
+and full-GC memory observations are in the linked report. Actual capture geometry
+RNG remains internal; exact display buffers and reference RNG checks supplement
+the preceding reconstruction qualification. Long-term RSS/VRAM stability and
+scientific visual review remain separate work.
+
+The earlier attempts below preserve the failure and correction history.
 
 The [bounded retry](../../dev/evidence/perf3-pipeline-2026-10-23/README.md)
 accepts 13 exact Rauh frames through horizon 3 in O2 before a buffer-collection
@@ -110,8 +128,8 @@ It also reproduces and fixes a separate bounded-history retention problem in
 Julia 1.13.1 Vector backing storage. The final O2 attempt accepts 36 exact Rauh
 frames and two complete memory cycles before its deadline. Across 23 warm
 frames, all 184 phase records have zero compilation counters. Merisier and the
-repeated controls are not reached: **the full 78-frame qualification remains
-incomplete**. All five children terminate within 595.266 cumulative seconds,
-below the new 600-second budget. Long-term RSS/VRAM stability and the complete
-two-profile performance measurements remain open. The regular viewer/controller
-remain the example's entry point.
+repeated controls are not reached in that attempt, so its qualification is
+incomplete. All five children terminate within 595.266 cumulative seconds,
+below its 600-second budget. The later dedicated run above completes the
+two-profile measurements. The regular viewer/controller remain the example's
+entry point.

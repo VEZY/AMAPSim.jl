@@ -1,0 +1,16 @@
+{
+  "previous_corrected_snapshot": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-final/final/source-before.json",
+  "protected_file_count": 287,
+  "first_attempt_changed_files": [
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl"
+  ],
+  "final_attempt_changed_files": [
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl"
+  ],
+  "first_to_final_attempt_changed_files": [
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl"
+  ],
+  "scope": "Budget ceiling and strict render-cache lifetime observer only; no engine, viewer, scientific source, geometry, dependencies, FPA fixture or RNG change."
+}

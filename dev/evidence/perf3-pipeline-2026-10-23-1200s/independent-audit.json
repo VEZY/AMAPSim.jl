@@ -1,0 +1,118 @@
+{
+  "authorized_budget_seconds": 1200,
+  "baseline_pipeline": {
+    "compared_frames": 13,
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-final/full/pipeline.toml",
+    "qualification": "Prior failed memory gate remains failed; only accepted scientific frame records are compared.",
+    "sha256": "8b44afb9fba96a04c1fe44b8bb52510dfe277bc6463b667f90f8a9cd27d450ec",
+    "status": "failed"
+  },
+  "checks": 10787,
+  "cumulative_child_seconds": 911.223712417,
+  "current_external_sources_verified": true,
+  "earlier_attempts": [
+    {
+      "compared_frames": 52,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/full/pipeline.toml",
+      "qualification": "Earlier lifecycle failure remains failed; only accepted scientific rows are compared.",
+      "sha256": "ab44133599c765b92ce7f5d6f5086f930b90c3934ef729fcf2efd32ed0e4474e",
+      "status": "failed"
+    }
+  ],
+  "external_launch_sha256": "9dc7aad341c06decc4c94df3de3bf73f5a45d39626c19b3d7959d4c8e2b8dfcc",
+  "external_process_receipts": [
+    {
+      "elapsed_seconds": 418.683894125,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/full/close-result.json",
+      "running": false,
+      "sha256": "65690484d9ed356c5b9a9472c8277f18278378eed95470c5f92681078e45e4b7",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 29.765727209,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/render-cache-probe/close-result.json",
+      "running": false,
+      "sha256": "fa715924031fbb43a8607349fbf93d5e27786ee06815d0236bd43a11b9e43d26",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 462.774091083,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/full2/close-result.json",
+      "running": false,
+      "sha256": "cc3f7c7e64f4cd0414c8bf411cfd34ba005097a49db6de6defe314e39602915a",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  ],
+  "external_source_guard_file_count": 287,
+  "failures": [],
+  "figure_probe": null,
+  "frames": 78,
+  "limits": [
+    "The audit validates receipt integrity and deterministic assertions, not visual scientific plausibility.",
+    "Memory values are observations over three cycles; no long-duration RAM or VRAM stability claim.",
+    "At most one retired coordinate vector may remain only when identical to both current plot/shader positions and equal to published geometry; owner vectors always collect. All prior-cycle vectors collect after reset and all trajectory vectors collect after close/Figure replacement.",
+    "Display geometry RNG remains internal; reference bytes and the prior exact-comparison contract qualify its unchanged source.",
+    "Budget sums external child start-to-observed-termination clocks, excluding human/tool orchestration idle time."
+  ],
+  "memory_cycles": {
+    "merisier": [
+      {
+        "controller_summarysize_bytes": 3158126,
+        "current_rss_bytes": 2015821824,
+        "cycle": 0,
+        "julia_gc_live_bytes": 303542520
+      },
+      {
+        "controller_summarysize_bytes": 3158126,
+        "current_rss_bytes": 2004353024,
+        "cycle": 1,
+        "julia_gc_live_bytes": 303712008
+      },
+      {
+        "controller_summarysize_bytes": 3158126,
+        "current_rss_bytes": 2079768576,
+        "cycle": 2,
+        "julia_gc_live_bytes": 303854280
+      }
+    ],
+    "rauh": [
+      {
+        "controller_summarysize_bytes": 13675232,
+        "current_rss_bytes": 2494234624,
+        "cycle": 0,
+        "julia_gc_live_bytes": 297844304
+      },
+      {
+        "controller_summarysize_bytes": 13675232,
+        "current_rss_bytes": 2274164736,
+        "cycle": 1,
+        "julia_gc_live_bytes": 299174256
+      },
+      {
+        "controller_summarysize_bytes": 13675232,
+        "current_rss_bytes": 2349875200,
+        "cycle": 2,
+        "julia_gc_live_bytes": 299318224
+      }
+    ]
+  },
+  "pipeline_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/full2/pipeline.toml",
+  "pipeline_sha256": "30cb28ea7c7745a7d77f9719f17733c883e97bf510deb3b9aa24abcfdac0cde3",
+  "render_cache_probe": {
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/render-cache-probe/render-cache-probe.toml",
+    "qualification": "Synthetic duplicate coordinates through the real publisher/readback; all old buffers collect after reset.",
+    "sha256": "3fca6003c98c922eda82fb31693069d6b416f7a2ed92cab2f1c19243893d4e29",
+    "status": "passed_bounded_render_cache"
+  },
+  "scientific_checkpoint_count": 26,
+  "scientific_preflight": null,
+  "status": "passed_independent_audit",
+  "warm_frames": 52,
+  "warm_positive_horizon_frames": 48
+}

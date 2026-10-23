@@ -1,0 +1,4779 @@
+{
+  "all_cycle_resets": {
+    "merisier": [
+      {
+        "cycle": 0,
+        "measurement": {
+          "allocated_bytes": 5446904,
+          "allocation_count": 86818,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.003133375
+        }
+      },
+      {
+        "cycle": 1,
+        "measurement": {
+          "allocated_bytes": 5446904,
+          "allocation_count": 86818,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.00563875
+        }
+      },
+      {
+        "cycle": 2,
+        "measurement": {
+          "allocated_bytes": 5446904,
+          "allocation_count": 86818,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.005685791
+        }
+      }
+    ],
+    "rauh": [
+      {
+        "cycle": 0,
+        "measurement": {
+          "allocated_bytes": 6056008,
+          "allocation_count": 102397,
+          "compile_seconds": 0.024177708,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.029605
+        }
+      },
+      {
+        "cycle": 1,
+        "measurement": {
+          "allocated_bytes": 3080056,
+          "allocation_count": 46694,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.002301667
+        }
+      },
+      {
+        "cycle": 2,
+        "measurement": {
+          "allocated_bytes": 3080056,
+          "allocation_count": 46694,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.002820541
+        }
+      }
+    ]
+  },
+  "budget": {
+    "actual_cumulative_seconds": 911.2237124169999,
+    "full": {
+      "elapsed_seconds": 462.774091083,
+      "exitcode": 0,
+      "running": false,
+      "termsignal": 0,
+      "timed_out": false
+    },
+    "inner_soft_deadline_seconds": 747,
+    "limit_seconds": 1200,
+    "processes": {
+      "full": {
+        "elapsed_seconds": 418.683894125,
+        "exitcode": 1,
+        "running": false,
+        "termsignal": 0,
+        "timed_out": false
+      },
+      "full2": {
+        "elapsed_seconds": 462.774091083,
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0,
+        "timed_out": false
+      },
+      "render-cache-probe": {
+        "elapsed_seconds": 29.765727209,
+        "exitcode": 0,
+        "running": false,
+        "termsignal": 0,
+        "timed_out": false
+      }
+    },
+    "scope": "three Kaimon-controlled children; imports, validation, render/readback, reports and teardown included"
+  },
+  "close_memory": [
+    {
+      "after_figure_replacement": {
+        "lifetimes": {
+          "all_frame_buffers_collected": true,
+          "controller_collected": true,
+          "current_figure_is_owned": false,
+          "figure_scene_collected": true,
+          "plot_and_shader_positions_collected": true,
+          "screen_collected": true,
+          "source_scene_collected": true
+        },
+        "memory": {
+          "cumulative_peak_rss_bytes": 2498592768,
+          "current_rss_bytes": 2351710208,
+          "current_rss_source": "macOS ps RSS KiB * 1024",
+          "full_gc_observation": {
+            "allocated_bytes": 4338384,
+            "allocation_count": 79410,
+            "compile_seconds": 0.054253875,
+            "gc_seconds": 0.416913209,
+            "recompile_seconds": 0.040018375,
+            "seconds": 0.473971167
+          },
+          "julia_gc_live_bytes": 264802568
+        }
+      },
+      "before_figure_replacement": {
+        "lifetimes": {
+          "controller_collected": true,
+          "current_figure_is_owned": true,
+          "figure_scene_collected": false,
+          "screen_collected": false,
+          "source_scene_collected": true
+        },
+        "memory": {
+          "cumulative_peak_rss_bytes": 2498592768,
+          "current_rss_bytes": 2349514752,
+          "current_rss_source": "macOS ps RSS KiB * 1024",
+          "full_gc_observation": {
+            "allocated_bytes": 0,
+            "allocation_count": 0,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.419754792,
+            "recompile_seconds": 0.0,
+            "seconds": 0.419819083
+          },
+          "julia_gc_live_bytes": 283956024
+        }
+      },
+      "cleanup": {
+        "controller_closed": true,
+        "listeners_disconnected": true,
+        "render_resources_released": true,
+        "screen_destroyed": true,
+        "screens_after": 0,
+        "unrelated_screen_registries_preserved": true
+      },
+      "profile": "rauh",
+      "replacement": {
+        "replaced_owned_current_figure": true,
+        "unrelated_current_figure_preserved": false
+      }
+    },
+    {
+      "after_figure_replacement": {
+        "lifetimes": {
+          "all_frame_buffers_collected": true,
+          "controller_collected": true,
+          "current_figure_is_owned": false,
+          "figure_scene_collected": true,
+          "plot_and_shader_positions_collected": true,
+          "screen_collected": true,
+          "source_scene_collected": true
+        },
+        "memory": {
+          "cumulative_peak_rss_bytes": 2554920960,
+          "current_rss_bytes": 2091728896,
+          "current_rss_source": "macOS ps RSS KiB * 1024",
+          "full_gc_observation": {
+            "allocated_bytes": 618880,
+            "allocation_count": 11909,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.420961791,
+            "recompile_seconds": 0.0,
+            "seconds": 0.42305
+          },
+          "julia_gc_live_bytes": 270698240
+        }
+      },
+      "before_figure_replacement": {
+        "lifetimes": {
+          "controller_collected": true,
+          "current_figure_is_owned": true,
+          "figure_scene_collected": false,
+          "screen_collected": false,
+          "source_scene_collected": true
+        },
+        "memory": {
+          "cumulative_peak_rss_bytes": 2554920960,
+          "current_rss_bytes": 2090172416,
+          "current_rss_source": "macOS ps RSS KiB * 1024",
+          "full_gc_observation": {
+            "allocated_bytes": 0,
+            "allocation_count": 0,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.430082251,
+            "recompile_seconds": 0.0,
+            "seconds": 0.430141625
+          },
+          "julia_gc_live_bytes": 299547904
+        }
+      },
+      "cleanup": {
+        "controller_closed": true,
+        "listeners_disconnected": true,
+        "render_resources_released": true,
+        "screen_destroyed": true,
+        "screens_after": 0,
+        "unrelated_screen_registries_preserved": true
+      },
+      "profile": "merisier",
+      "replacement": {
+        "replaced_owned_current_figure": true,
+        "unrelated_current_figure_preserved": false
+      }
+    }
+  ],
+  "control_post_scope": [
+    {
+      "controller_collectible_after_scope": true,
+      "memory": {
+        "current_process_rss_bytes": 2104328192,
+        "julia_gc_live_bytes": 278847488,
+        "process_cumulative_peak_rss_bytes": 2554920960
+      },
+      "profile": "rauh",
+      "screen_collectible_after_scope": false
+    },
+    {
+      "controller_collectible_after_scope": true,
+      "memory": {
+        "current_process_rss_bytes": 2104852480,
+        "julia_gc_live_bytes": 278832688,
+        "process_cumulative_peak_rss_bytes": 2554920960
+      },
+      "profile": "merisier",
+      "screen_collectible_after_scope": false
+    }
+  ],
+  "control_reset_memory": [
+    {
+      "controller_summarysize_bytes": 392276,
+      "current_process_rss_bytes": 2117500928,
+      "frames": 1,
+      "generation": 2,
+      "julia_gc_live_bytes": 279997000,
+      "label": "reset_button",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "rauh",
+      "retained_frame_summarysize_bytes": 3590,
+      "retained_metric_summarysize_bytes": 3262,
+      "starting_profile": "rauh"
+    },
+    {
+      "controller_summarysize_bytes": 591660,
+      "current_process_rss_bytes": 2117730304,
+      "frames": 1,
+      "generation": 3,
+      "julia_gc_live_bytes": 280254648,
+      "label": "profile_menu",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "merisier",
+      "retained_frame_summarysize_bytes": 3594,
+      "retained_metric_summarysize_bytes": 3266,
+      "starting_profile": "rauh"
+    },
+    {
+      "controller_summarysize_bytes": 392276,
+      "current_process_rss_bytes": 2117795840,
+      "frames": 1,
+      "generation": 4,
+      "julia_gc_live_bytes": 280012632,
+      "label": "profile_menu_return",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "rauh",
+      "retained_frame_summarysize_bytes": 3590,
+      "retained_metric_summarysize_bytes": 3262,
+      "starting_profile": "rauh"
+    },
+    {
+      "controller_summarysize_bytes": 392268,
+      "current_process_rss_bytes": 2117910528,
+      "frames": 1,
+      "generation": 5,
+      "julia_gc_live_bytes": 280015672,
+      "label": "coalesced_reset_requests",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "rauh",
+      "retained_frame_summarysize_bytes": 3582,
+      "retained_metric_summarysize_bytes": 3254,
+      "starting_profile": "rauh"
+    },
+    {
+      "controller_summarysize_bytes": 591660,
+      "current_process_rss_bytes": 2119516160,
+      "frames": 1,
+      "generation": 2,
+      "julia_gc_live_bytes": 280301992,
+      "label": "reset_button",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "merisier",
+      "retained_frame_summarysize_bytes": 3594,
+      "retained_metric_summarysize_bytes": 3266,
+      "starting_profile": "merisier"
+    },
+    {
+      "controller_summarysize_bytes": 392276,
+      "current_process_rss_bytes": 2119516160,
+      "frames": 1,
+      "generation": 3,
+      "julia_gc_live_bytes": 280060568,
+      "label": "profile_menu",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "rauh",
+      "retained_frame_summarysize_bytes": 3590,
+      "retained_metric_summarysize_bytes": 3262,
+      "starting_profile": "merisier"
+    },
+    {
+      "controller_summarysize_bytes": 591660,
+      "current_process_rss_bytes": 2119516160,
+      "frames": 1,
+      "generation": 4,
+      "julia_gc_live_bytes": 280306952,
+      "label": "profile_menu_return",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "merisier",
+      "retained_frame_summarysize_bytes": 3594,
+      "retained_metric_summarysize_bytes": 3266,
+      "starting_profile": "merisier"
+    },
+    {
+      "controller_summarysize_bytes": 591652,
+      "current_process_rss_bytes": 2119516160,
+      "frames": 1,
+      "generation": 5,
+      "julia_gc_live_bytes": 280307912,
+      "label": "coalesced_reset_requests",
+      "metrics": 1,
+      "process_cumulative_peak_rss_bytes": 2554920960,
+      "profile": "merisier",
+      "retained_frame_summarysize_bytes": 3586,
+      "retained_metric_summarysize_bytes": 3258,
+      "starting_profile": "merisier"
+    }
+  ],
+  "cycle_memory": [
+    {
+      "all_previous_cycle_buffers_collected": true,
+      "cycle": 0,
+      "evicted_buffer_pairs_collected": 11,
+      "memory": {
+        "controller_summarysize_bytes": 13675232,
+        "cumulative_peak_rss_bytes": 2498592768,
+        "current_rss_bytes": 2494234624,
+        "current_rss_source": "macOS ps RSS KiB * 1024",
+        "full_gc_observation": {
+          "allocated_bytes": 192,
+          "allocation_count": 4,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.425786374,
+          "recompile_seconds": 0.0,
+          "seconds": 0.425912791
+        },
+        "julia_gc_live_bytes": 297844304,
+        "retained_frames": 2,
+        "retained_metric_records": 13
+      },
+      "plot_count": 1,
+      "previous_cycle_buffer_pairs_observed": 0,
+      "previous_live_scene_collected": true,
+      "profile": "rauh",
+      "retained_retired_owner_vectors": 0,
+      "retained_retired_vertex_vectors": 0,
+      "retained_vertices_are_bounded_current_render_cache": true
+    },
+    {
+      "all_previous_cycle_buffers_collected": true,
+      "cycle": 1,
+      "evicted_buffer_pairs_collected": 11,
+      "memory": {
+        "controller_summarysize_bytes": 13675232,
+        "cumulative_peak_rss_bytes": 2498592768,
+        "current_rss_bytes": 2274164736,
+        "current_rss_source": "macOS ps RSS KiB * 1024",
+        "full_gc_observation": {
+          "allocated_bytes": 0,
+          "allocation_count": 0,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.428657791,
+          "recompile_seconds": 0.0,
+          "seconds": 0.428717375
+        },
+        "julia_gc_live_bytes": 299174256,
+        "retained_frames": 2,
+        "retained_metric_records": 13
+      },
+      "plot_count": 1,
+      "previous_cycle_buffer_pairs_observed": 13,
+      "previous_live_scene_collected": true,
+      "profile": "rauh",
+      "retained_retired_owner_vectors": 0,
+      "retained_retired_vertex_vectors": 0,
+      "retained_vertices_are_bounded_current_render_cache": true
+    },
+    {
+      "all_previous_cycle_buffers_collected": true,
+      "cycle": 2,
+      "evicted_buffer_pairs_collected": 11,
+      "memory": {
+        "controller_summarysize_bytes": 13675232,
+        "cumulative_peak_rss_bytes": 2498592768,
+        "current_rss_bytes": 2349875200,
+        "current_rss_source": "macOS ps RSS KiB * 1024",
+        "full_gc_observation": {
+          "allocated_bytes": 0,
+          "allocation_count": 0,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.435428916,
+          "recompile_seconds": 0.0,
+          "seconds": 0.435494542
+        },
+        "julia_gc_live_bytes": 299318224,
+        "retained_frames": 2,
+        "retained_metric_records": 13
+      },
+      "plot_count": 1,
+      "previous_cycle_buffer_pairs_observed": 26,
+      "previous_live_scene_collected": true,
+      "profile": "rauh",
+      "retained_retired_owner_vectors": 0,
+      "retained_retired_vertex_vectors": 0,
+      "retained_vertices_are_bounded_current_render_cache": true
+    },
+    {
+      "all_previous_cycle_buffers_collected": true,
+      "cycle": 0,
+      "evicted_buffer_pairs_collected": 10,
+      "memory": {
+        "controller_summarysize_bytes": 3158126,
+        "cumulative_peak_rss_bytes": 2554920960,
+        "current_rss_bytes": 2015821824,
+        "current_rss_source": "macOS ps RSS KiB * 1024",
+        "full_gc_observation": {
+          "allocated_bytes": 80,
+          "allocation_count": 2,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.416192249,
+          "recompile_seconds": 0.0,
+          "seconds": 0.416294334
+        },
+        "julia_gc_live_bytes": 303542520,
+        "retained_frames": 2,
+        "retained_metric_records": 13
+      },
+      "plot_count": 1,
+      "previous_cycle_buffer_pairs_observed": 0,
+      "previous_live_scene_collected": true,
+      "profile": "merisier",
+      "retained_retired_owner_vectors": 0,
+      "retained_retired_vertex_vectors": 1,
+      "retained_vertices_are_bounded_current_render_cache": true
+    },
+    {
+      "all_previous_cycle_buffers_collected": true,
+      "cycle": 1,
+      "evicted_buffer_pairs_collected": 10,
+      "memory": {
+        "controller_summarysize_bytes": 3158126,
+        "cumulative_peak_rss_bytes": 2554920960,
+        "current_rss_bytes": 2004353024,
+        "current_rss_source": "macOS ps RSS KiB * 1024",
+        "full_gc_observation": {
+          "allocated_bytes": 0,
+          "allocation_count": 0,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.438836417,
+          "recompile_seconds": 0.0,
+          "seconds": 0.438896209
+        },
+        "julia_gc_live_bytes": 303712008,
+        "retained_frames": 2,
+        "retained_metric_records": 13
+      },
+      "plot_count": 1,
+      "previous_cycle_buffer_pairs_observed": 13,
+      "previous_live_scene_collected": true,
+      "profile": "merisier",
+      "retained_retired_owner_vectors": 0,
+      "retained_retired_vertex_vectors": 1,
+      "retained_vertices_are_bounded_current_render_cache": true
+    },
+    {
+      "all_previous_cycle_buffers_collected": true,
+      "cycle": 2,
+      "evicted_buffer_pairs_collected": 10,
+      "memory": {
+        "controller_summarysize_bytes": 3158126,
+        "cumulative_peak_rss_bytes": 2554920960,
+        "current_rss_bytes": 2079768576,
+        "current_rss_source": "macOS ps RSS KiB * 1024",
+        "full_gc_observation": {
+          "allocated_bytes": 0,
+          "allocation_count": 0,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.449269709,
+          "recompile_seconds": 0.0,
+          "seconds": 0.449323792
+        },
+        "julia_gc_live_bytes": 303854280,
+        "retained_frames": 2,
+        "retained_metric_records": 13
+      },
+      "plot_count": 1,
+      "previous_cycle_buffer_pairs_observed": 26,
+      "previous_live_scene_collected": true,
+      "profile": "merisier",
+      "retained_retired_owner_vectors": 0,
+      "retained_retired_vertex_vectors": 1,
+      "retained_vertices_are_bounded_current_render_cache": true
+    }
+  ],
+  "driver_elapsed_including_initial_imports": 462.432358833,
+  "elapsed_seconds_including_module_load": 458.965705458,
+  "execution": {
+    "active_project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+    "amapsim_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+    "glmakie_source": "/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl",
+    "glmakie_version": "0.13.16",
+    "inline_enabled": 1,
+    "opt_level": 2,
+    "plantgeom_source": "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl",
+    "scope": "serial manual driver on main thread; available Julia threads recorded separately",
+    "thread_id": 1,
+    "threads": 1
+  },
+  "first_attempt_comparison": {
+    "accepted_frames": 52,
+    "compared_fields": [
+      "horizon",
+      "node_count",
+      "mesh_vertices",
+      "mesh_faces",
+      "exact_live_state",
+      "exact_display_buffers"
+    ],
+    "original_error": "pipeline validation: evicted display buffers remain strongly referenced: 1 vertex vectors, 0 owner vectors",
+    "original_status": "failed",
+    "status": "exact_accepted_records_agree"
+  },
+  "julia_version": "1.13.1",
+  "memory_after_controls": {
+    "cumulative_peak_rss_bytes": 2554920960,
+    "current_rss_bytes": 2105032704,
+    "current_rss_source": "macOS ps RSS KiB * 1024",
+    "full_gc_observation": {
+      "allocated_bytes": 0,
+      "allocation_count": 0,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.427610417,
+      "recompile_seconds": 0.0,
+      "seconds": 0.427688208
+    },
+    "julia_gc_live_bytes": 278835728
+  },
+  "memory_after_oracle_load": {
+    "cumulative_peak_rss_bytes": 1414070272,
+    "current_rss_bytes": 1326989312,
+    "current_rss_source": "macOS ps RSS KiB * 1024",
+    "full_gc_observation": {
+      "allocated_bytes": 192,
+      "allocation_count": 4,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.267139167,
+      "recompile_seconds": 0.0,
+      "seconds": 0.267282708
+    },
+    "julia_gc_live_bytes": 176360480
+  },
+  "memory_maxima": {
+    "control_cumulative_peak_rss_bytes": 2554920960,
+    "control_current_rss_bytes": 2119516160,
+    "cumulative_peak_rss_bytes": 2554920960,
+    "current_rss_bytes": 2494234624,
+    "julia_gc_live_bytes": 303854280
+  },
+  "oracle": {
+    "cached_numeric_mesh_payload_bytes": 2348032,
+    "diagnostic_timer_scope": "all oracle calls must remain outside simulation, geometry, publication and synchronized-render timers",
+    "frame_check_count": 78,
+    "frozen_input_scenes_retained_as_fixtures": 26,
+    "frozen_inputs_sha256": "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667",
+    "frozen_metadata_sha256": "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca",
+    "frozen_scene_count": 26,
+    "geometry_rng_scope": "new reference reconstruction plus preceding 104 exact pairs; actual display capture RNG is internal and not observed directly",
+    "historical_raw_runtime_repr_scope": "historical digest retained as provenance only; redundant raw status printing is not observed; complete runtime fields use the canonical structural encoding",
+    "independent_reference_reconstructions": 26,
+    "independent_runtime_checkpoints": 26,
+    "independent_runtime_controllers": 0,
+    "julia_version": "1.13.1",
+    "live_check_count": 84,
+    "preceding_comparison_sha256": "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7",
+    "prior_exact_pair_count": 104,
+    "reference_cache_contains_scenes": false,
+    "runtime_oracle_scope": "all status properties, complete RNG and PSE step against independent unobserved incremental controllers; recursive struct fields preserved, unordered dictionary entries sorted, Node references represented by ID"
+  },
+  "render_cache_probe": {
+    "after_reset": {
+      "plot_positions_equal_current": true,
+      "plot_shader_same_object": true,
+      "rows": [
+        {
+          "equal_current_positions": false,
+          "index": 0,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 1,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 2,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 3,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 4,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 5,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 6,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 7,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 8,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 9,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 10,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 11,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 12,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        }
+      ]
+    },
+    "before_reset": {
+      "plot_positions_equal_current": true,
+      "plot_shader_same_object": true,
+      "rows": [
+        {
+          "equal_current_positions": false,
+          "index": 0,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 1,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 2,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 3,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 4,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 5,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 6,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 7,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": false,
+          "index": 8,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": true,
+          "index": 9,
+          "is_plot_positions": true,
+          "is_shader_positions": true,
+          "owners_retained": false,
+          "vertices_retained": true
+        },
+        {
+          "equal_current_positions": false,
+          "index": 10,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": false,
+          "vertices_retained": false
+        },
+        {
+          "equal_current_positions": true,
+          "index": 11,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": true,
+          "vertices_retained": true
+        },
+        {
+          "equal_current_positions": true,
+          "index": 12,
+          "is_plot_positions": false,
+          "is_shader_positions": false,
+          "owners_retained": true,
+          "vertices_retained": true
+        }
+      ]
+    },
+    "elapsed_seconds_including_imports": 29.375639875,
+    "scope": "synthetic equal-coordinate frames through the real publisher/readback; no biological advancement",
+    "status": "passed_bounded_render_cache"
+  },
+  "schema_version": 1,
+  "shape": {
+    "all_frames": 78,
+    "control_check_count": 74,
+    "cycle_memory_observations": 6,
+    "frames_per_profile": 39,
+    "warm_frames_including_zero": 52,
+    "warm_positive_frames": 48,
+    "warm_positive_per_profile": 24,
+    "warm_stage3_per_profile": 2
+  },
+  "source_files_unchanged": true,
+  "startup_and_priming": {
+    "operations": {
+      "independent_oracle_preparation": {
+        "allocated_bytes": 3050566432,
+        "allocation_count": 25169172,
+        "compile_seconds": 16.710619486,
+        "gc_seconds": 0.587214582,
+        "recompile_seconds": 0.0,
+        "seconds": 24.790599083
+      },
+      "merisier:create_viewer": {
+        "allocated_bytes": 228623160,
+        "allocation_count": 3910058,
+        "compile_seconds": 22.206908667,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 22.352293667
+      },
+      "merisier:priming_reset": {
+        "allocated_bytes": 5446904,
+        "allocation_count": 86818,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.003133375
+      },
+      "module_loading": {
+        "allocated_bytes": 208791024,
+        "allocation_count": 3004579,
+        "compile_seconds": 0.178812788,
+        "gc_seconds": 0.190339251,
+        "recompile_seconds": 0.092567834,
+        "seconds": 3.2918345
+      },
+      "rauh:create_viewer": {
+        "allocated_bytes": 7427953912,
+        "allocation_count": 132017797,
+        "compile_seconds": 49.061612404,
+        "gc_seconds": 1.204054461,
+        "recompile_seconds": 4.990796497,
+        "seconds": 49.467068
+      },
+      "rauh:priming_reset": {
+        "allocated_bytes": 6056008,
+        "allocation_count": 102397,
+        "compile_seconds": 0.024177708,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.029605
+      }
+    },
+    "priming_frames_by_profile": {
+      "merisier": {
+        "engine_pipeline_elapsed_seconds": {
+          "max": 79.810046,
+          "median": 0.011357709,
+          "min": 0.001779125,
+          "p95_nearest_rank": 79.810046,
+          "samples": 13,
+          "sum": 80.636986751
+        },
+        "frame_pipeline_elapsed_seconds": {
+          "max": 79.86629225,
+          "median": 0.0356815,
+          "min": 0.027604708,
+          "p95_nearest_rank": 79.86629225,
+          "samples": 13,
+          "sum": 81.010527082
+        },
+        "phases": {
+          "cpu_buffers": {
+            "allocated_bytes": {
+              "max": 221552,
+              "median": 48496,
+              "min": 240,
+              "p95_nearest_rank": 221552,
+              "samples": 13,
+              "sum": 1217072
+            },
+            "allocation_count": {
+              "max": 16,
+              "median": 16,
+              "min": 7,
+              "p95_nearest_rank": 16,
+              "samples": 13,
+              "sum": 199
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 2.9709e-05,
+              "median": 8.417e-06,
+              "min": 2.459e-06,
+              "p95_nearest_rank": 2.9709e-05,
+              "samples": 13,
+              "sum": 0.00016821
+            }
+          },
+          "engine_call_including_nested_core_phases": {
+            "allocated_bytes": {
+              "max": 174947104,
+              "median": 3131888,
+              "min": 157664,
+              "p95_nearest_rank": 174947104,
+              "samples": 13,
+              "sum": 360827200
+            },
+            "allocation_count": {
+              "max": 2772468,
+              "median": 44317,
+              "min": 1908,
+              "p95_nearest_rank": 2772468,
+              "samples": 13,
+              "sum": 4275232
+            },
+            "compile_seconds": {
+              "max": 79.782599374,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 79.782599374,
+              "samples": 13,
+              "sum": 80.44579754
+            },
+            "gc_seconds": {
+              "max": 0.058123875,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.058123875,
+              "samples": 13,
+              "sum": 0.070853959
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 79.81007975,
+              "median": 0.011371875,
+              "min": 0.001787625,
+              "p95_nearest_rank": 79.81007975,
+              "samples": 13,
+              "sum": 80.637119375
+            }
+          },
+          "geometry": {
+            "allocated_bytes": {
+              "max": 8854176,
+              "median": 2004496,
+              "min": 86064,
+              "p95_nearest_rank": 8854176,
+              "samples": 13,
+              "sum": 51182656
+            },
+            "allocation_count": {
+              "max": 125915,
+              "median": 28274,
+              "min": 798,
+              "p95_nearest_rank": 125915,
+              "samples": 13,
+              "sum": 738004
+            },
+            "compile_seconds": {
+              "max": 1.819510625,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 1.819510625,
+              "samples": 13,
+              "sum": 1.819510625
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 1.825579291,
+              "median": 0.002997292,
+              "min": 0.001101167,
+              "p95_nearest_rank": 1.825579291,
+              "samples": 13,
+              "sum": 1.883062624
+            }
+          },
+          "mesh": {
+            "allocated_bytes": {
+              "max": 2044208,
+              "median": 467584,
+              "min": 176,
+              "p95_nearest_rank": 2044208,
+              "samples": 13,
+              "sum": 11215600
+            },
+            "allocation_count": {
+              "max": 13222,
+              "median": 3091,
+              "min": 5,
+              "p95_nearest_rank": 13222,
+              "samples": 13,
+              "sum": 72745
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "gc_seconds": {
+              "max": 0.006382209,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.006382209,
+              "samples": 13,
+              "sum": 0.006382209
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.006489417,
+              "median": 0.000118625,
+              "min": 3.75e-07,
+              "p95_nearest_rank": 0.006489417,
+              "samples": 13,
+              "sum": 0.008772209
+            }
+          },
+          "publication_call": {
+            "allocated_bytes": {
+              "max": 2607552,
+              "median": 1778064,
+              "min": 1084688,
+              "p95_nearest_rank": 2607552,
+              "samples": 13,
+              "sum": 24684672
+            },
+            "allocation_count": {
+              "max": 40201,
+              "median": 26544,
+              "min": 15671,
+              "p95_nearest_rank": 40201,
+              "samples": 13,
+              "sum": 370261
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.006383417,
+              "median": 0.002174375,
+              "min": 0.001241541,
+              "p95_nearest_rank": 0.006383417,
+              "samples": 13,
+              "sum": 0.037046667
+            }
+          },
+          "simulation": {
+            "allocated_bytes": {
+              "max": 170129824,
+              "median": 2544,
+              "min": 0,
+              "p95_nearest_rank": 170129824,
+              "samples": 13,
+              "sum": 282957456
+            },
+            "allocation_count": {
+              "max": 2694548,
+              "median": 75,
+              "min": 0,
+              "p95_nearest_rank": 2694548,
+              "samples": 13,
+              "sum": 3154037
+            },
+            "compile_seconds": {
+              "max": 77.963088749,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 77.963088749,
+              "samples": 13,
+              "sum": 78.626286915
+            },
+            "gc_seconds": {
+              "max": 0.058123875,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.058123875,
+              "samples": 13,
+              "sum": 0.06447175
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 77.981357625,
+              "median": 0.00012175,
+              "min": 0.0,
+              "p95_nearest_rank": 77.981357625,
+              "samples": 13,
+              "sum": 78.710285333
+            }
+          },
+          "snapshot_copy": {
+            "allocated_bytes": {
+              "max": 2411088,
+              "median": 595376,
+              "min": 65776,
+              "p95_nearest_rank": 2411088,
+              "samples": 13,
+              "sum": 14065520
+            },
+            "allocation_count": {
+              "max": 53683,
+              "median": 12738,
+              "min": 990,
+              "p95_nearest_rank": 53683,
+              "samples": 13,
+              "sum": 308662
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.004019167,
+              "median": 0.002222333,
+              "min": 0.000659917,
+              "p95_nearest_rank": 0.004019167,
+              "samples": 13,
+              "sum": 0.034278293
+            }
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": {
+              "max": 22232304,
+              "median": 334160,
+              "min": 202432,
+              "p95_nearest_rank": 22232304,
+              "samples": 13,
+              "sum": 27181968
+            },
+            "allocation_count": {
+              "max": 14178,
+              "median": 2403,
+              "min": 1674,
+              "p95_nearest_rank": 14178,
+              "samples": 13,
+              "sum": 60077
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.049702209,
+              "median": 0.022243792,
+              "min": 0.019107041,
+              "p95_nearest_rank": 0.049702209,
+              "samples": 13,
+              "sum": 0.335758749
+            }
+          }
+        },
+        "samples": 13,
+        "shape": {
+          "mesh_faces": {
+            "max": 2576,
+            "median": 592,
+            "min": 0,
+            "p95_nearest_rank": 2576,
+            "samples": 13,
+            "sum": 14080
+          },
+          "mesh_vertices": {
+            "max": 2576,
+            "median": 592,
+            "min": 0,
+            "p95_nearest_rank": 2576,
+            "samples": 13,
+            "sum": 14080
+          },
+          "node_count": {
+            "max": 745,
+            "median": 160,
+            "min": 9,
+            "p95_nearest_rank": 745,
+            "samples": 13,
+            "sum": 4073
+          }
+        },
+        "supplementary_scopes": {
+          "publisher_reported_phase": {
+            "allocated_bytes": {
+              "max": 2605888,
+              "median": 1776400,
+              "min": 1083024,
+              "p95_nearest_rank": 2605888,
+              "samples": 13,
+              "sum": 24663040
+            },
+            "allocation_count": {
+              "max": 40173,
+              "median": 26516,
+              "min": 15643,
+              "p95_nearest_rank": 40173,
+              "samples": 13,
+              "sum": 369897
+            },
+            "compile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.006359084,
+              "median": 0.002169208,
+              "min": 0.001237708,
+              "p95_nearest_rank": 0.006359084,
+              "samples": 13,
+              "sum": 0.036959417
+            }
+          },
+          "validation_outside_frame_timers": {
+            "allocated_bytes": {
+              "max": 1427501352,
+              "median": 1111116640,
+              "min": 589712448,
+              "p95_nearest_rank": 1427501352,
+              "samples": 13,
+              "sum": 14849583120
+            },
+            "allocation_count": {
+              "max": 16780487,
+              "median": 13104917,
+              "min": 6392574,
+              "p95_nearest_rank": 16780487,
+              "samples": 13,
+              "sum": 175703261
+            },
+            "compile_seconds": {
+              "max": 0.016005292,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.016005292,
+              "samples": 13,
+              "sum": 0.016005292
+            },
+            "gc_seconds": {
+              "max": 0.401979001,
+              "median": 0.089958958,
+              "min": 0.041528335,
+              "p95_nearest_rank": 0.401979001,
+              "samples": 13,
+              "sum": 1.9978422169999999
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 3.231296542,
+              "median": 2.893236666,
+              "min": 1.481761083,
+              "p95_nearest_rank": 3.231296542,
+              "samples": 13,
+              "sum": 36.200571665
+            }
+          }
+        }
+      },
+      "rauh": {
+        "engine_pipeline_elapsed_seconds": {
+          "max": 81.391183875,
+          "median": 0.065613708,
+          "min": 0.001891291,
+          "p95_nearest_rank": 81.391183875,
+          "samples": 13,
+          "sum": 113.38426829299999
+        },
+        "frame_pipeline_elapsed_seconds": {
+          "max": 81.759132417,
+          "median": 0.107979041,
+          "min": 0.027105708,
+          "p95_nearest_rank": 81.759132417,
+          "samples": 13,
+          "sum": 114.89431533300001
+        },
+        "phases": {
+          "cpu_buffers": {
+            "allocated_bytes": {
+              "max": 20408496,
+              "median": 291184,
+              "min": 240,
+              "p95_nearest_rank": 20408496,
+              "samples": 13,
+              "sum": 25502576
+            },
+            "allocation_count": {
+              "max": 348790,
+              "median": 16,
+              "min": 7,
+              "p95_nearest_rank": 348790,
+              "samples": 13,
+              "sum": 348973
+            },
+            "compile_seconds": {
+              "max": 0.056206792,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.056206792,
+              "samples": 13,
+              "sum": 0.056206792
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.056229084,
+              "median": 1.175e-05,
+              "min": 3.791e-06,
+              "p95_nearest_rank": 0.056229084,
+              "samples": 13,
+              "sum": 0.056436665
+            }
+          },
+          "engine_call_including_nested_core_phases": {
+            "allocated_bytes": {
+              "max": 941662800,
+              "median": 62133264,
+              "min": 157664,
+              "p95_nearest_rank": 941662800,
+              "samples": 13,
+              "sum": 2049683888
+            },
+            "allocation_count": {
+              "max": 16267405,
+              "median": 489645,
+              "min": 1908,
+              "p95_nearest_rank": 16267405,
+              "samples": 13,
+              "sum": 26224432
+            },
+            "compile_seconds": {
+              "max": 81.382113996,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 81.382113996,
+              "samples": 13,
+              "sum": 112.51990521100001
+            },
+            "gc_seconds": {
+              "max": 0.176208917,
+              "median": 0.006413583,
+              "min": 0.0,
+              "p95_nearest_rank": 0.176208917,
+              "samples": 13,
+              "sum": 0.37471820899999997
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 81.403632625,
+              "median": 0.065625083,
+              "min": 0.0019015,
+              "p95_nearest_rank": 81.403632625,
+              "samples": 13,
+              "sum": 113.396816207
+            }
+          },
+          "geometry": {
+            "allocated_bytes": {
+              "max": 137724960,
+              "median": 10611344,
+              "min": 86064,
+              "p95_nearest_rank": 137724960,
+              "samples": 13,
+              "sum": 337285904
+            },
+            "allocation_count": {
+              "max": 2383278,
+              "median": 154565,
+              "min": 798,
+              "p95_nearest_rank": 2383278,
+              "samples": 13,
+              "sum": 5399569
+            },
+            "compile_seconds": {
+              "max": 2.631707083,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 2.631707083,
+              "samples": 13,
+              "sum": 2.631707083
+            },
+            "gc_seconds": {
+              "max": 0.012600875,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.012600875,
+              "samples": 13,
+              "sum": 0.012600875
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 2.639078792,
+              "median": 0.010422083,
+              "min": 0.00118075,
+              "p95_nearest_rank": 2.639078792,
+              "samples": 13,
+              "sum": 2.842734915
+            }
+          },
+          "mesh": {
+            "allocated_bytes": {
+              "max": 115536352,
+              "median": 2473920,
+              "min": 176,
+              "p95_nearest_rank": 115536352,
+              "samples": 13,
+              "sum": 162426384
+            },
+            "allocation_count": {
+              "max": 2048299,
+              "median": 16003,
+              "min": 5,
+              "p95_nearest_rank": 2048299,
+              "samples": 13,
+              "sum": 2354643
+            },
+            "compile_seconds": {
+              "max": 0.634966958,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.634966958,
+              "samples": 13,
+              "sum": 0.634966958
+            },
+            "gc_seconds": {
+              "max": 0.030098292,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.030098292,
+              "samples": 13,
+              "sum": 0.041467
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.635447625,
+              "median": 0.000364334,
+              "min": 1.125e-06,
+              "p95_nearest_rank": 0.635447625,
+              "samples": 13,
+              "sum": 0.6541129179999999
+            }
+          },
+          "publication_call": {
+            "allocated_bytes": {
+              "max": 115789712,
+              "median": 1807648,
+              "min": 1084688,
+              "p95_nearest_rank": 115789712,
+              "samples": 13,
+              "sum": 141016336
+            },
+            "allocation_count": {
+              "max": 1839115,
+              "median": 26682,
+              "min": 15671,
+              "p95_nearest_rank": 1839115,
+              "samples": 13,
+              "sum": 2221756
+            },
+            "compile_seconds": {
+              "max": 0.274954791,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.274954791,
+              "samples": 13,
+              "sum": 0.280453374
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.280526125,
+              "median": 0.002181291,
+              "min": 0.001408208,
+              "p95_nearest_rank": 0.280526125,
+              "samples": 13,
+              "sum": 0.323626958
+            }
+          },
+          "simulation": {
+            "allocated_bytes": {
+              "max": 661109936,
+              "median": 38441224,
+              "min": 0,
+              "p95_nearest_rank": 661109936,
+              "samples": 13,
+              "sum": 1453191296
+            },
+            "allocation_count": {
+              "max": 11355155,
+              "median": 195547,
+              "min": 0,
+              "p95_nearest_rank": 11355155,
+              "samples": 13,
+              "sum": 16315957
+            },
+            "compile_seconds": {
+              "max": 78.015832288,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 78.015832288,
+              "samples": 13,
+              "sum": 109.153623503
+            },
+            "gc_seconds": {
+              "max": 0.176208917,
+              "median": 0.002485875,
+              "min": 0.0,
+              "p95_nearest_rank": 0.176208917,
+              "samples": 13,
+              "sum": 0.320650334
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 78.027445417,
+              "median": 0.024652709,
+              "min": 0.0,
+              "p95_nearest_rank": 78.027445417,
+              "samples": 13,
+              "sum": 109.72179704499999
+            }
+          },
+          "snapshot_copy": {
+            "allocated_bytes": {
+              "max": 13985152,
+              "median": 3749920,
+              "min": 65776,
+              "p95_nearest_rank": 13985152,
+              "samples": 13,
+              "sum": 69259456
+            },
+            "allocation_count": {
+              "max": 391475,
+              "median": 90085,
+              "min": 990,
+              "p95_nearest_rank": 391475,
+              "samples": 13,
+              "sum": 1777203
+            },
+            "compile_seconds": {
+              "max": 0.030978209,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.030978209,
+              "samples": 13,
+              "sum": 0.030978209
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.03294025,
+              "median": 0.005101542,
+              "min": 0.000685375,
+              "p95_nearest_rank": 0.03294025,
+              "samples": 13,
+              "sum": 0.10848733299999999
+            }
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": {
+              "max": 303421840,
+              "median": 901744,
+              "min": 203184,
+              "p95_nearest_rank": 303421840,
+              "samples": 13,
+              "sum": 342508848
+            },
+            "allocation_count": {
+              "max": 3254631,
+              "median": 8922,
+              "min": 1677,
+              "p95_nearest_rank": 3254631,
+              "samples": 13,
+              "sum": 3600863
+            },
+            "compile_seconds": {
+              "max": 0.693725375,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.693725375,
+              "samples": 13,
+              "sum": 0.730773125
+            },
+            "gc_seconds": {
+              "max": 0.042542709,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.042542709,
+              "samples": 13,
+              "sum": 0.061212501
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.73258275,
+              "median": 0.022943083,
+              "min": 0.019555875,
+              "p95_nearest_rank": 0.73258275,
+              "samples": 13,
+              "sum": 1.11242996
+            }
+          }
+        },
+        "samples": 13,
+        "shape": {
+          "mesh_faces": {
+            "max": 12352,
+            "median": 2928,
+            "min": 0,
+            "p95_nearest_rank": 12352,
+            "samples": 13,
+            "sum": 59296
+          },
+          "mesh_vertices": {
+            "max": 12352,
+            "median": 2928,
+            "min": 0,
+            "p95_nearest_rank": 12352,
+            "samples": 13,
+            "sum": 59296
+          },
+          "node_count": {
+            "max": 4097,
+            "median": 923,
+            "min": 9,
+            "p95_nearest_rank": 4097,
+            "samples": 13,
+            "sum": 19397
+          }
+        },
+        "supplementary_scopes": {
+          "publisher_reported_phase": {
+            "allocated_bytes": {
+              "max": 115788048,
+              "median": 1805984,
+              "min": 1083024,
+              "p95_nearest_rank": 115788048,
+              "samples": 13,
+              "sum": 140994704
+            },
+            "allocation_count": {
+              "max": 1839087,
+              "median": 26654,
+              "min": 15643,
+              "p95_nearest_rank": 1839087,
+              "samples": 13,
+              "sum": 2221392
+            },
+            "compile_seconds": {
+              "max": 0.274954791,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.274954791,
+              "samples": 13,
+              "sum": 0.280453374
+            },
+            "gc_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 0.280514583,
+              "median": 0.002175667,
+              "min": 0.0013985,
+              "p95_nearest_rank": 0.280514583,
+              "samples": 13,
+              "sum": 0.323543835
+            }
+          },
+          "validation_outside_frame_timers": {
+            "allocated_bytes": {
+              "max": 2568442848,
+              "median": 1016727840,
+              "min": 329385744,
+              "p95_nearest_rank": 2568442848,
+              "samples": 13,
+              "sum": 16816356368
+            },
+            "allocation_count": {
+              "max": 33550808,
+              "median": 12319153,
+              "min": 3710867,
+              "p95_nearest_rank": 33550808,
+              "samples": 13,
+              "sum": 210183930
+            },
+            "compile_seconds": {
+              "max": 0.115896254,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.115896254,
+              "samples": 13,
+              "sum": 0.210351378
+            },
+            "gc_seconds": {
+              "max": 0.366940704,
+              "median": 0.073444045,
+              "min": 0.031523749,
+              "p95_nearest_rank": 0.366940704,
+              "samples": 13,
+              "sum": 1.828879587
+            },
+            "recompile_seconds": {
+              "max": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95_nearest_rank": 0.0,
+              "samples": 13,
+              "sum": 0.0
+            },
+            "seconds": {
+              "max": 4.712215583,
+              "median": 2.107382791,
+              "min": 0.916608791,
+              "p95_nearest_rank": 4.712215583,
+              "samples": 13,
+              "sum": 33.453876374
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "passed_complete_pipeline",
+  "timing_limits": [
+    "Compile counters overlap wall time; core phases are nested within engine and must not be added.",
+    "Two warm trajectories give two repetitions per horizon; p95 is descriptive nearest-rank.",
+    "Synchronized hidden GL rendering includes readback; no pure GPU time or input-to-screen/FPS claim.",
+    "Oracle diagnostics and repeated full-GC observations are outside measured frame wall times."
+  ],
+  "warm_positive_all_profiles": {
+    "engine_pipeline_elapsed_seconds": {
+      "max": 0.234585667,
+      "median": 0.013578896,
+      "min": 0.004698167,
+      "p95_nearest_rank": 0.137452625,
+      "samples": 48,
+      "sum": 1.727657335
+    },
+    "frame_pipeline_elapsed_seconds": {
+      "max": 0.261592083,
+      "median": 0.035077646000000004,
+      "min": 0.016103167,
+      "p95_nearest_rank": 0.187788833,
+      "samples": 48,
+      "sum": 2.716262791
+    },
+    "phases": {
+      "cpu_buffers": {
+        "allocated_bytes": {
+          "max": 1065328,
+          "median": 106352.0,
+          "min": 10400,
+          "p95_nearest_rank": 1065328,
+          "samples": 48,
+          "sum": 12642144
+        },
+        "allocation_count": {
+          "max": 16,
+          "median": 16.0,
+          "min": 13,
+          "p95_nearest_rank": 16,
+          "samples": 48,
+          "sum": 762
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.000108125,
+          "median": 7.646000000000001e-06,
+          "min": 2.084e-06,
+          "p95_nearest_rank": 3.7792e-05,
+          "samples": 48,
+          "sum": 0.000724876
+        }
+      },
+      "engine_call_including_nested_core_phases": {
+        "allocated_bytes": {
+          "max": 373107792,
+          "median": 13463328.0,
+          "min": 2145808,
+          "p95_nearest_rank": 197778064,
+          "samples": 48,
+          "sum": 2357084256
+        },
+        "allocation_count": {
+          "max": 2110604,
+          "median": 150141.5,
+          "min": 20999,
+          "p95_nearest_rank": 1599607,
+          "samples": 48,
+          "sum": 18500021
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.054443208,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.023094833,
+          "samples": 48,
+          "sum": 0.259272208
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.234592958,
+          "median": 0.013587542000000001,
+          "min": 0.004705208,
+          "p95_nearest_rank": 0.137460834,
+          "samples": 48,
+          "sum": 1.728018709
+        }
+      },
+      "geometry": {
+        "allocated_bytes": {
+          "max": 41814832,
+          "median": 4272576.0,
+          "min": 457008,
+          "p95_nearest_rank": 41812832,
+          "samples": 48,
+          "sum": 497222464
+        },
+        "allocation_count": {
+          "max": 641229,
+          "median": 61140.5,
+          "min": 6066,
+          "p95_nearest_rank": 641225,
+          "samples": 48,
+          "sum": 7423409
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.029445625,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.006928584,
+          "samples": 48,
+          "sum": 0.054854167
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.060952459,
+          "median": 0.004989375,
+          "min": 0.001573375,
+          "p95_nearest_rank": 0.038541333,
+          "samples": 48,
+          "sum": 0.557085751
+        }
+      },
+      "mesh": {
+        "allocated_bytes": {
+          "max": 9837168,
+          "median": 1009200.0,
+          "min": 92768,
+          "p95_nearest_rank": 9837168,
+          "samples": 48,
+          "sum": 116396096
+        },
+        "allocation_count": {
+          "max": 64126,
+          "median": 6586.0,
+          "min": 649,
+          "p95_nearest_rank": 64126,
+          "samples": 48,
+          "sum": 759456
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.020708,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.020708
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.022261417,
+          "median": 0.000178042,
+          "min": 5.0375e-05,
+          "p95_nearest_rank": 0.001470416,
+          "samples": 48,
+          "sum": 0.039629872999999996
+        }
+      },
+      "publication_call": {
+        "allocated_bytes": {
+          "max": 2623120,
+          "median": 1787088.0,
+          "min": 1768880,
+          "p95_nearest_rank": 2612208,
+          "samples": 48,
+          "sum": 99377680
+        },
+        "allocation_count": {
+          "max": 40445,
+          "median": 26565.5,
+          "min": 26386,
+          "p95_nearest_rank": 40185,
+          "samples": 48,
+          "sum": 1500531
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.004925917,
+          "median": 0.0021315624999999998,
+          "min": 0.002012708,
+          "p95_nearest_rank": 0.004763834,
+          "samples": 48,
+          "sum": 0.144684751
+        }
+      },
+      "simulation": {
+        "allocated_bytes": {
+          "max": 321244112,
+          "median": 1344096.0,
+          "min": 2304,
+          "p95_nearest_rank": 134460000,
+          "samples": 48,
+          "sum": 1573343008
+        },
+        "allocation_count": {
+          "max": 1313091,
+          "median": 5620.0,
+          "min": 70,
+          "p95_nearest_rank": 595454,
+          "samples": 48,
+          "sum": 6346152
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.024997583,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.023094833,
+          "samples": 48,
+          "sum": 0.183710041
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.161475333,
+          "median": 0.0012023749999999999,
+          "min": 6.7875e-05,
+          "p95_nearest_rank": 0.087320083,
+          "samples": 48,
+          "sum": 0.907387834
+        }
+      },
+      "snapshot_copy": {
+        "allocated_bytes": {
+          "max": 13985152,
+          "median": 1285728.0,
+          "min": 228240,
+          "p95_nearest_rank": 13985152,
+          "samples": 48,
+          "sum": 155867488
+        },
+        "allocation_count": {
+          "max": 391475,
+          "median": 27258.5,
+          "min": 3551,
+          "p95_nearest_rank": 391475,
+          "samples": 48,
+          "sum": 3964242
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.01411775,
+          "median": 0.002846625,
+          "min": 0.001808917,
+          "p95_nearest_rank": 0.013824791,
+          "samples": 48,
+          "sum": 0.220722623
+        }
+      },
+      "synchronized_render_and_readback": {
+        "allocated_bytes": {
+          "max": 1781360,
+          "median": 381024.0,
+          "min": 184272,
+          "p95_nearest_rank": 1281104,
+          "samples": 48,
+          "sum": 28167616
+        },
+        "allocation_count": {
+          "max": 9667,
+          "median": 2407.0,
+          "min": 1573,
+          "p95_nearest_rank": 9614,
+          "samples": 48,
+          "sum": 222699
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.04556775,
+          "median": 0.01868775,
+          "min": 0.009014875,
+          "p95_nearest_rank": 0.024203416,
+          "samples": 48,
+          "sum": 0.84179479
+        }
+      }
+    },
+    "samples": 48,
+    "shape": {
+      "mesh_faces": {
+        "max": 12352,
+        "median": 1280.0,
+        "min": 112,
+        "p95_nearest_rank": 12352,
+        "samples": 48,
+        "sum": 146752
+      },
+      "mesh_vertices": {
+        "max": 12352,
+        "median": 1280.0,
+        "min": 112,
+        "p95_nearest_rank": 12352,
+        "samples": 48,
+        "sum": 146752
+      },
+      "node_count": {
+        "max": 4097,
+        "median": 399.5,
+        "min": 33,
+        "p95_nearest_rank": 4097,
+        "samples": 48,
+        "sum": 46904
+      }
+    },
+    "supplementary_scopes": {
+      "publisher_reported_phase": {
+        "allocated_bytes": {
+          "max": 2621456,
+          "median": 1785424.0,
+          "min": 1767216,
+          "p95_nearest_rank": 2610544,
+          "samples": 48,
+          "sum": 99297808
+        },
+        "allocation_count": {
+          "max": 40417,
+          "median": 26537.5,
+          "min": 26358,
+          "p95_nearest_rank": 40157,
+          "samples": 48,
+          "sum": 1499187
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 0.004919542,
+          "median": 0.0021267085,
+          "min": 0.002008208,
+          "p95_nearest_rank": 0.004755791,
+          "samples": 48,
+          "sum": 0.144445087
+        }
+      },
+      "validation_outside_frame_timers": {
+        "allocated_bytes": {
+          "max": 1173148736,
+          "median": 493081000.0,
+          "min": 257516704,
+          "p95_nearest_rank": 1173148720,
+          "samples": 48,
+          "sum": 27211521824
+        },
+        "allocation_count": {
+          "max": 15396685,
+          "median": 6198249.5,
+          "min": 3284287,
+          "p95_nearest_rank": 15396685,
+          "samples": 48,
+          "sum": 348753934
+        },
+        "compile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "gc_seconds": {
+          "max": 0.265588334,
+          "median": 0.033319457999999996,
+          "min": 0.0,
+          "p95_nearest_rank": 0.225664167,
+          "samples": 48,
+          "sum": 2.420858538
+        },
+        "recompile_seconds": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p95_nearest_rank": 0.0,
+          "samples": 48,
+          "sum": 0.0
+        },
+        "seconds": {
+          "max": 2.181079458,
+          "median": 1.1606952709999998,
+          "min": 0.602536875,
+          "p95_nearest_rank": 2.090874083,
+          "samples": 48,
+          "sum": 58.475940666
+        }
+      }
+    }
+  },
+  "warm_positive_by_profile": {
+    "merisier": {
+      "engine_pipeline_elapsed_seconds": {
+        "max": 0.085033417,
+        "median": 0.008129792,
+        "min": 0.004698167,
+        "p95_nearest_rank": 0.071303084,
+        "samples": 24,
+        "sum": 0.372593251
+      },
+      "frame_pipeline_elapsed_seconds": {
+        "max": 0.1130165,
+        "median": 0.0274751875,
+        "min": 0.017406125,
+        "p95_nearest_rank": 0.099699625,
+        "samples": 24,
+        "sum": 0.892514457
+      },
+      "phases": {
+        "cpu_buffers": {
+          "allocated_bytes": {
+            "max": 221552,
+            "median": 48496.0,
+            "min": 34160,
+            "p95_nearest_rank": 221552,
+            "samples": 24,
+            "sum": 2433664
+          },
+          "allocation_count": {
+            "max": 16,
+            "median": 16.0,
+            "min": 16,
+            "p95_nearest_rank": 16,
+            "samples": 24,
+            "sum": 384
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 3.7208e-05,
+            "median": 4.5625e-06,
+            "min": 3.291e-06,
+            "p95_nearest_rank": 3.1083e-05,
+            "samples": 24,
+            "sum": 0.000243666
+          }
+        },
+        "engine_call_including_nested_core_phases": {
+          "allocated_bytes": {
+            "max": 105827352,
+            "median": 8044152.0,
+            "min": 2145808,
+            "p95_nearest_rank": 105778088,
+            "samples": 24,
+            "sum": 393442496
+          },
+          "allocation_count": {
+            "max": 555411,
+            "median": 59621.0,
+            "min": 30927,
+            "p95_nearest_rank": 555404,
+            "samples": 24,
+            "sum": 3085384
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.023094833,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.02127675,
+            "samples": 24,
+            "sum": 0.057809708
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.085041125,
+            "median": 0.0081370625,
+            "min": 0.004705208,
+            "p95_nearest_rank": 0.071310333,
+            "samples": 24,
+            "sum": 0.372770124
+          }
+        },
+        "geometry": {
+          "allocated_bytes": {
+            "max": 8837760,
+            "median": 2004496.0,
+            "min": 1316544,
+            "p95_nearest_rank": 8757744,
+            "samples": 24,
+            "sum": 96697856
+          },
+          "allocation_count": {
+            "max": 125913,
+            "median": 28274.0,
+            "min": 18356,
+            "p95_nearest_rank": 125904,
+            "samples": 24,
+            "sum": 1380272
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.009280625,
+            "median": 0.002953167,
+            "min": 0.00242675,
+            "p95_nearest_rank": 0.009280583,
+            "samples": 24,
+            "sum": 0.116411667
+          }
+        },
+        "mesh": {
+          "allocated_bytes": {
+            "max": 2044208,
+            "median": 467584.0,
+            "min": 292064,
+            "p95_nearest_rank": 2044208,
+            "samples": 24,
+            "sum": 22430848
+          },
+          "allocation_count": {
+            "max": 13222,
+            "median": 3091.0,
+            "min": 1872,
+            "p95_nearest_rank": 13222,
+            "samples": 24,
+            "sum": 145480
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.000363583,
+            "median": 0.000103271,
+            "min": 7.9166e-05,
+            "p95_nearest_rank": 0.000354333,
+            "samples": 24,
+            "sum": 0.0041434160000000005
+          }
+        },
+        "publication_call": {
+          "allocated_bytes": {
+            "max": 2598592,
+            "median": 1778936.0,
+            "min": 1768880,
+            "p95_nearest_rank": 2598592,
+            "samples": 24,
+            "sum": 47122528
+          },
+          "allocation_count": {
+            "max": 40164,
+            "median": 26543.0,
+            "min": 26386,
+            "p95_nearest_rank": 40164,
+            "samples": 24,
+            "sum": 708648
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.004721458,
+            "median": 0.0021079375,
+            "min": 0.002012708,
+            "p95_nearest_rank": 0.004577917,
+            "samples": 24,
+            "sum": 0.064464167
+          }
+        },
+        "simulation": {
+          "allocated_bytes": {
+            "max": 92319560,
+            "median": 3624.0,
+            "min": 2304,
+            "p95_nearest_rank": 92286728,
+            "samples": 24,
+            "sum": 243514464
+          },
+          "allocation_count": {
+            "max": 362451,
+            "median": 147.5,
+            "min": 70,
+            "p95_nearest_rank": 362447,
+            "samples": 24,
+            "sum": 940954
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.023094833,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.02127675,
+            "samples": 24,
+            "sum": 0.057809708
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.07178625,
+            "median": 0.0001252085,
+            "min": 6.7875e-05,
+            "p95_nearest_rank": 0.057842792,
+            "samples": 24,
+            "sum": 0.185095086
+          }
+        },
+        "snapshot_copy": {
+          "allocated_bytes": {
+            "max": 2411088,
+            "median": 595376.0,
+            "min": 493472,
+            "p95_nearest_rank": 2411088,
+            "samples": 24,
+            "sum": 27999488
+          },
+          "allocation_count": {
+            "max": 53683,
+            "median": 12738.0,
+            "min": 10497,
+            "p95_nearest_rank": 53683,
+            "samples": 24,
+            "sum": 615344
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.003994792,
+            "median": 0.0022196875000000003,
+            "min": 0.002044083,
+            "p95_nearest_rank": 0.003985208,
+            "samples": 24,
+            "sum": 0.06607979
+          }
+        },
+        "synchronized_render_and_readback": {
+          "allocated_bytes": {
+            "max": 954192,
+            "median": 206144.0,
+            "min": 184272,
+            "p95_nearest_rank": 954192,
+            "samples": 24,
+            "sum": 8949872
+          },
+          "allocation_count": {
+            "max": 9614,
+            "median": 1690.0,
+            "min": 1573,
+            "p95_nearest_rank": 9614,
+            "samples": 24,
+            "sum": 86117
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.024203416,
+            "median": 0.019485479,
+            "min": 0.010040167,
+            "p95_nearest_rank": 0.024007334,
+            "samples": 24,
+            "sum": 0.454380668
+          }
+        }
+      },
+      "samples": 24,
+      "shape": {
+        "mesh_faces": {
+          "max": 2576,
+          "median": 592.0,
+          "min": 352,
+          "p95_nearest_rank": 2576,
+          "samples": 24,
+          "sum": 28160
+        },
+        "mesh_vertices": {
+          "max": 2576,
+          "median": 592.0,
+          "min": 352,
+          "p95_nearest_rank": 2576,
+          "samples": 24,
+          "sum": 28160
+        },
+        "node_count": {
+          "max": 745,
+          "median": 160.0,
+          "min": 111,
+          "p95_nearest_rank": 745,
+          "samples": 24,
+          "sum": 8128
+        }
+      },
+      "supplementary_scopes": {
+        "publisher_reported_phase": {
+          "allocated_bytes": {
+            "max": 2596928,
+            "median": 1777272.0,
+            "min": 1767216,
+            "p95_nearest_rank": 2596928,
+            "samples": 24,
+            "sum": 47082592
+          },
+          "allocation_count": {
+            "max": 40136,
+            "median": 26515.0,
+            "min": 26358,
+            "p95_nearest_rank": 40136,
+            "samples": 24,
+            "sum": 707976
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.004713167,
+            "median": 0.0021028545,
+            "min": 0.002008208,
+            "p95_nearest_rank": 0.004570208,
+            "samples": 24,
+            "sum": 0.064345586
+          }
+        },
+        "validation_outside_frame_timers": {
+          "allocated_bytes": {
+            "max": 600520432,
+            "median": 497122368.0,
+            "min": 486485712,
+            "p95_nearest_rank": 600520432,
+            "samples": 24,
+            "sum": 12673028096
+          },
+          "allocation_count": {
+            "max": 7711438,
+            "median": 6212464.0,
+            "min": 6017445,
+            "p95_nearest_rank": 7711438,
+            "samples": 24,
+            "sum": 159530776
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.263773833,
+            "median": 0.0342147705,
+            "min": 0.0,
+            "p95_nearest_rank": 0.225664167,
+            "samples": 24,
+            "sum": 1.194646833
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 1.39088825,
+            "median": 1.1709148335,
+            "min": 1.142258417,
+            "p95_nearest_rank": 1.378379791,
+            "samples": 24,
+            "sum": 29.744156667
+          }
+        }
+      }
+    },
+    "rauh": {
+      "engine_pipeline_elapsed_seconds": {
+        "max": 0.234585667,
+        "median": 0.035719916500000004,
+        "min": 0.004956041,
+        "p95_nearest_rank": 0.19955925,
+        "samples": 24,
+        "sum": 1.355064084
+      },
+      "frame_pipeline_elapsed_seconds": {
+        "max": 0.261592083,
+        "median": 0.052784042,
+        "min": 0.016103167,
+        "p95_nearest_rank": 0.222467667,
+        "samples": 24,
+        "sum": 1.823748334
+      },
+      "phases": {
+        "cpu_buffers": {
+          "allocated_bytes": {
+            "max": 1065328,
+            "median": 289136.0,
+            "min": 10400,
+            "p95_nearest_rank": 1065328,
+            "samples": 24,
+            "sum": 10208480
+          },
+          "allocation_count": {
+            "max": 16,
+            "median": 16.0,
+            "min": 13,
+            "p95_nearest_rank": 16,
+            "samples": 24,
+            "sum": 378
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.000108125,
+            "median": 1.1812499999999999e-05,
+            "min": 2.084e-06,
+            "p95_nearest_rank": 3.825e-05,
+            "samples": 24,
+            "sum": 0.00048121
+          }
+        },
+        "engine_call_including_nested_core_phases": {
+          "allocated_bytes": {
+            "max": 373107792,
+            "median": 54722344.0,
+            "min": 2704608,
+            "p95_nearest_rank": 373105712,
+            "samples": 24,
+            "sum": 1963641760
+          },
+          "allocation_count": {
+            "max": 2110604,
+            "median": 363374.0,
+            "min": 20999,
+            "p95_nearest_rank": 2110602,
+            "samples": 24,
+            "sum": 15414637
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.054443208,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.023649167,
+            "samples": 24,
+            "sum": 0.2014625
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.234592958,
+            "median": 0.0357278335,
+            "min": 0.004961417,
+            "p95_nearest_rank": 0.199567458,
+            "samples": 24,
+            "sum": 1.355248585
+          }
+        },
+        "geometry": {
+          "allocated_bytes": {
+            "max": 41814832,
+            "median": 10220480.0,
+            "min": 457008,
+            "p95_nearest_rank": 41813920,
+            "samples": 24,
+            "sum": 400524608
+          },
+          "allocation_count": {
+            "max": 641229,
+            "median": 149282.5,
+            "min": 6066,
+            "p95_nearest_rank": 641228,
+            "samples": 24,
+            "sum": 6043137
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.029445625,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.018479958,
+            "samples": 24,
+            "sum": 0.054854167
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.060952459,
+            "median": 0.010806229,
+            "min": 0.001573375,
+            "p95_nearest_rank": 0.057693833,
+            "samples": 24,
+            "sum": 0.440674084
+          }
+        },
+        "mesh": {
+          "allocated_bytes": {
+            "max": 9837168,
+            "median": 2414144.0,
+            "min": 92768,
+            "p95_nearest_rank": 9837168,
+            "samples": 24,
+            "sum": 93965248
+          },
+          "allocation_count": {
+            "max": 64126,
+            "median": 15509.0,
+            "min": 649,
+            "p95_nearest_rank": 64126,
+            "samples": 24,
+            "sum": 613976
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.020708,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.020708
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.022261417,
+            "median": 0.000359375,
+            "min": 5.0375e-05,
+            "p95_nearest_rank": 0.001733208,
+            "samples": 24,
+            "sum": 0.035486457
+          }
+        },
+        "publication_call": {
+          "allocated_bytes": {
+            "max": 2623120,
+            "median": 2089824.0,
+            "min": 1770960,
+            "p95_nearest_rank": 2623120,
+            "samples": 24,
+            "sum": 52255152
+          },
+          "allocation_count": {
+            "max": 40445,
+            "median": 31209.0,
+            "min": 26395,
+            "p95_nearest_rank": 40445,
+            "samples": 24,
+            "sum": 791883
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.004925917,
+            "median": 0.0032877295000000003,
+            "min": 0.002029583,
+            "p95_nearest_rank": 0.004846458,
+            "samples": 24,
+            "sum": 0.080220584
+          }
+        },
+        "simulation": {
+          "allocated_bytes": {
+            "max": 321244112,
+            "median": 21914572.0,
+            "min": 2640,
+            "p95_nearest_rank": 321244112,
+            "samples": 24,
+            "sum": 1329828544
+          },
+          "allocation_count": {
+            "max": 1313091,
+            "median": 73202.0,
+            "min": 81,
+            "p95_nearest_rank": 1313091,
+            "samples": 24,
+            "sum": 5405198
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.024997583,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.023649167,
+            "samples": 24,
+            "sum": 0.125900333
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.161475333,
+            "median": 0.009795646,
+            "min": 6.8583e-05,
+            "p95_nearest_rank": 0.157073958,
+            "samples": 24,
+            "sum": 0.722292748
+          }
+        },
+        "snapshot_copy": {
+          "allocated_bytes": {
+            "max": 13985152,
+            "median": 3380008.0,
+            "min": 228240,
+            "p95_nearest_rank": 13985152,
+            "samples": 24,
+            "sum": 127868000
+          },
+          "allocation_count": {
+            "max": 391475,
+            "median": 79953.0,
+            "min": 3551,
+            "p95_nearest_rank": 391475,
+            "samples": 24,
+            "sum": 3348898
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.01411775,
+            "median": 0.0048386044999999996,
+            "min": 0.001808917,
+            "p95_nearest_rank": 0.013877,
+            "samples": 24,
+            "sum": 0.154642833
+          }
+        },
+        "synchronized_render_and_readback": {
+          "allocated_bytes": {
+            "max": 1781360,
+            "median": 775568.0,
+            "min": 202432,
+            "p95_nearest_rank": 1781360,
+            "samples": 24,
+            "sum": 19217744
+          },
+          "allocation_count": {
+            "max": 9667,
+            "median": 5890.5,
+            "min": 1674,
+            "p95_nearest_rank": 9567,
+            "samples": 24,
+            "sum": 136582
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.04556775,
+            "median": 0.0131761875,
+            "min": 0.009014875,
+            "p95_nearest_rank": 0.024886333,
+            "samples": 24,
+            "sum": 0.38741412199999997
+          }
+        }
+      },
+      "samples": 24,
+      "shape": {
+        "mesh_faces": {
+          "max": 12352,
+          "median": 3024.0,
+          "min": 112,
+          "p95_nearest_rank": 12352,
+          "samples": 24,
+          "sum": 118592
+        },
+        "mesh_vertices": {
+          "max": 12352,
+          "median": 3024.0,
+          "min": 112,
+          "p95_nearest_rank": 12352,
+          "samples": 24,
+          "sum": 118592
+        },
+        "node_count": {
+          "max": 4097,
+          "median": 1001.0,
+          "min": 33,
+          "p95_nearest_rank": 4097,
+          "samples": 24,
+          "sum": 38776
+        }
+      },
+      "supplementary_scopes": {
+        "publisher_reported_phase": {
+          "allocated_bytes": {
+            "max": 2621456,
+            "median": 2088160.0,
+            "min": 1769296,
+            "p95_nearest_rank": 2621456,
+            "samples": 24,
+            "sum": 52215216
+          },
+          "allocation_count": {
+            "max": 40417,
+            "median": 31181.0,
+            "min": 26367,
+            "p95_nearest_rank": 40417,
+            "samples": 24,
+            "sum": 791211
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.004919542,
+            "median": 0.0032827085,
+            "min": 0.002024834,
+            "p95_nearest_rank": 0.004839958,
+            "samples": 24,
+            "sum": 0.080099501
+          }
+        },
+        "validation_outside_frame_timers": {
+          "allocated_bytes": {
+            "max": 1173148736,
+            "median": 464784856.0,
+            "min": 257516704,
+            "p95_nearest_rank": 1173148736,
+            "samples": 24,
+            "sum": 14538493728
+          },
+          "allocation_count": {
+            "max": 15396685,
+            "median": 5917590.0,
+            "min": 3284287,
+            "p95_nearest_rank": 15396685,
+            "samples": 24,
+            "sum": 189223158
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.265588334,
+            "median": 0.029868041499999998,
+            "min": 0.0,
+            "p95_nearest_rank": 0.224596917,
+            "samples": 24,
+            "sum": 1.226211705
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 24,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 2.181079458,
+            "median": 0.951913062,
+            "min": 0.602536875,
+            "p95_nearest_rank": 2.109603542,
+            "samples": 24,
+            "sum": 28.731783999
+          }
+        }
+      }
+    }
+  },
+  "warm_stage3_by_profile": {
+    "merisier": {
+      "engine_pipeline_elapsed_seconds": {
+        "max": 0.013811875,
+        "median": 0.013732979499999999,
+        "min": 0.013654084,
+        "p95_nearest_rank": 0.013811875,
+        "samples": 2,
+        "sum": 0.027465958999999998
+      },
+      "frame_pipeline_elapsed_seconds": {
+        "max": 0.037011334,
+        "median": 0.0369125005,
+        "min": 0.036813667,
+        "p95_nearest_rank": 0.037011334,
+        "samples": 2,
+        "sum": 0.073825001
+      },
+      "phases": {
+        "cpu_buffers": {
+          "allocated_bytes": {
+            "max": 221552,
+            "median": 221552.0,
+            "min": 221552,
+            "p95_nearest_rank": 221552,
+            "samples": 2,
+            "sum": 443104
+          },
+          "allocation_count": {
+            "max": 16,
+            "median": 16.0,
+            "min": 16,
+            "p95_nearest_rank": 16,
+            "samples": 2,
+            "sum": 32
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 3.7208e-05,
+            "median": 2.91455e-05,
+            "min": 2.1083e-05,
+            "p95_nearest_rank": 3.7208e-05,
+            "samples": 2,
+            "sum": 5.8291e-05
+          }
+        },
+        "engine_call_including_nested_core_phases": {
+          "allocated_bytes": {
+            "max": 13463232,
+            "median": 13463224.0,
+            "min": 13463216,
+            "p95_nearest_rank": 13463232,
+            "samples": 2,
+            "sum": 26926448
+          },
+          "allocation_count": {
+            "max": 193173,
+            "median": 193172.5,
+            "min": 193172,
+            "p95_nearest_rank": 193173,
+            "samples": 2,
+            "sum": 386345
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.013820042,
+            "median": 0.0137413755,
+            "min": 0.013662709,
+            "p95_nearest_rank": 0.013820042,
+            "samples": 2,
+            "sum": 0.027482751
+          }
+        },
+        "geometry": {
+          "allocated_bytes": {
+            "max": 8755680,
+            "median": 8755672.0,
+            "min": 8755664,
+            "p95_nearest_rank": 8755680,
+            "samples": 2,
+            "sum": 17511344
+          },
+          "allocation_count": {
+            "max": 125903,
+            "median": 125902.5,
+            "min": 125902,
+            "p95_nearest_rank": 125903,
+            "samples": 2,
+            "sum": 251805
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.009280583,
+            "median": 0.0092410415,
+            "min": 0.0092015,
+            "p95_nearest_rank": 0.009280583,
+            "samples": 2,
+            "sum": 0.018482083
+          }
+        },
+        "mesh": {
+          "allocated_bytes": {
+            "max": 2044208,
+            "median": 2044208.0,
+            "min": 2044208,
+            "p95_nearest_rank": 2044208,
+            "samples": 2,
+            "sum": 4088416
+          },
+          "allocation_count": {
+            "max": 13222,
+            "median": 13222.0,
+            "min": 13222,
+            "p95_nearest_rank": 13222,
+            "samples": 2,
+            "sum": 26444
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.000363583,
+            "median": 0.000354708,
+            "min": 0.000345833,
+            "p95_nearest_rank": 0.000363583,
+            "samples": 2,
+            "sum": 0.000709416
+          }
+        },
+        "publication_call": {
+          "allocated_bytes": {
+            "max": 1777072,
+            "median": 1777072.0,
+            "min": 1777072,
+            "p95_nearest_rank": 1777072,
+            "samples": 2,
+            "sum": 3554144
+          },
+          "allocation_count": {
+            "max": 26523,
+            "median": 26523.0,
+            "min": 26523,
+            "p95_nearest_rank": 26523,
+            "samples": 2,
+            "sum": 53046
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.002113833,
+            "median": 0.002104,
+            "min": 0.002094167,
+            "p95_nearest_rank": 0.002113833,
+            "samples": 2,
+            "sum": 0.004208
+          }
+        },
+        "simulation": {
+          "allocated_bytes": {
+            "max": 4704,
+            "median": 4704.0,
+            "min": 4704,
+            "p95_nearest_rank": 4704,
+            "samples": 2,
+            "sum": 9408
+          },
+          "allocation_count": {
+            "max": 220,
+            "median": 220.0,
+            "min": 220,
+            "p95_nearest_rank": 220,
+            "samples": 2,
+            "sum": 440
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.00015425,
+            "median": 0.000153771,
+            "min": 0.000153292,
+            "p95_nearest_rank": 0.00015425,
+            "samples": 2,
+            "sum": 0.000307542
+          }
+        },
+        "snapshot_copy": {
+          "allocated_bytes": {
+            "max": 2411088,
+            "median": 2411088.0,
+            "min": 2411088,
+            "p95_nearest_rank": 2411088,
+            "samples": 2,
+            "sum": 4822176
+          },
+          "allocation_count": {
+            "max": 53683,
+            "median": 53683.0,
+            "min": 53683,
+            "p95_nearest_rank": 53683,
+            "samples": 2,
+            "sum": 107366
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.00393375,
+            "median": 0.0039127705,
+            "min": 0.003891791,
+            "p95_nearest_rank": 0.00393375,
+            "samples": 2,
+            "sum": 0.007825541
+          }
+        },
+        "synchronized_render_and_readback": {
+          "allocated_bytes": {
+            "max": 202432,
+            "median": 202432.0,
+            "min": 202432,
+            "p95_nearest_rank": 202432,
+            "samples": 2,
+            "sum": 404864
+          },
+          "allocation_count": {
+            "max": 1674,
+            "median": 1674.0,
+            "min": 1674,
+            "p95_nearest_rank": 1674,
+            "samples": 2,
+            "sum": 3348
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.021037083,
+            "median": 0.021026604,
+            "min": 0.021016125,
+            "p95_nearest_rank": 0.021037083,
+            "samples": 2,
+            "sum": 0.042053208
+          }
+        }
+      },
+      "samples": 2,
+      "shape": {
+        "mesh_faces": {
+          "max": 2576,
+          "median": 2576.0,
+          "min": 2576,
+          "p95_nearest_rank": 2576,
+          "samples": 2,
+          "sum": 5152
+        },
+        "mesh_vertices": {
+          "max": 2576,
+          "median": 2576.0,
+          "min": 2576,
+          "p95_nearest_rank": 2576,
+          "samples": 2,
+          "sum": 5152
+        },
+        "node_count": {
+          "max": 745,
+          "median": 745.0,
+          "min": 745,
+          "p95_nearest_rank": 745,
+          "samples": 2,
+          "sum": 1490
+        }
+      },
+      "supplementary_scopes": {
+        "publisher_reported_phase": {
+          "allocated_bytes": {
+            "max": 1775408,
+            "median": 1775408.0,
+            "min": 1775408,
+            "p95_nearest_rank": 1775408,
+            "samples": 2,
+            "sum": 3550816
+          },
+          "allocation_count": {
+            "max": 26495,
+            "median": 26495.0,
+            "min": 26495,
+            "p95_nearest_rank": 26495,
+            "samples": 2,
+            "sum": 52990
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.002108667,
+            "median": 0.002098563,
+            "min": 0.002088459,
+            "p95_nearest_rank": 0.002108667,
+            "samples": 2,
+            "sum": 0.004197126
+          }
+        },
+        "validation_outside_frame_timers": {
+          "allocated_bytes": {
+            "max": 600520432,
+            "median": 600520432.0,
+            "min": 600520432,
+            "p95_nearest_rank": 600520432,
+            "samples": 2,
+            "sum": 1201040864
+          },
+          "allocation_count": {
+            "max": 7711438,
+            "median": 7711438.0,
+            "min": 7711438,
+            "p95_nearest_rank": 7711438,
+            "samples": 2,
+            "sum": 15422876
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.039748501,
+            "median": 0.0381260635,
+            "min": 0.036503626,
+            "p95_nearest_rank": 0.039748501,
+            "samples": 2,
+            "sum": 0.076252127
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 1.378379791,
+            "median": 1.3586272495,
+            "min": 1.338874708,
+            "p95_nearest_rank": 1.378379791,
+            "samples": 2,
+            "sum": 2.717254499
+          }
+        }
+      }
+    },
+    "rauh": {
+      "engine_pipeline_elapsed_seconds": {
+        "max": 0.075029834,
+        "median": 0.0746193545,
+        "min": 0.074208875,
+        "p95_nearest_rank": 0.075029834,
+        "samples": 2,
+        "sum": 0.149238709
+      },
+      "frame_pipeline_elapsed_seconds": {
+        "max": 0.097216042,
+        "median": 0.09661539599999999,
+        "min": 0.09601475,
+        "p95_nearest_rank": 0.097216042,
+        "samples": 2,
+        "sum": 0.19323079199999998
+      },
+      "phases": {
+        "cpu_buffers": {
+          "allocated_bytes": {
+            "max": 1065328,
+            "median": 1065328.0,
+            "min": 1065328,
+            "p95_nearest_rank": 1065328,
+            "samples": 2,
+            "sum": 2130656
+          },
+          "allocation_count": {
+            "max": 16,
+            "median": 16.0,
+            "min": 16,
+            "p95_nearest_rank": 16,
+            "samples": 2,
+            "sum": 32
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.000108125,
+            "median": 7.2833e-05,
+            "min": 3.7541e-05,
+            "p95_nearest_rank": 0.000108125,
+            "samples": 2,
+            "sum": 0.000145666
+          }
+        },
+        "engine_call_including_nested_core_phases": {
+          "allocated_bytes": {
+            "max": 66833376,
+            "median": 66832784.0,
+            "min": 66832192,
+            "p95_nearest_rank": 66833376,
+            "samples": 2,
+            "sum": 133665568
+          },
+          "allocation_count": {
+            "max": 1097616,
+            "median": 1097612.5,
+            "min": 1097609,
+            "p95_nearest_rank": 1097616,
+            "samples": 2,
+            "sum": 2195225
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.020708,
+            "median": 0.019593979,
+            "min": 0.018479958,
+            "p95_nearest_rank": 0.020708,
+            "samples": 2,
+            "sum": 0.039187958
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.075042667,
+            "median": 0.0746298545,
+            "min": 0.074217042,
+            "p95_nearest_rank": 0.075042667,
+            "samples": 2,
+            "sum": 0.149259709
+          }
+        },
+        "geometry": {
+          "allocated_bytes": {
+            "max": 41813920,
+            "median": 41813328.0,
+            "min": 41812736,
+            "p95_nearest_rank": 41813920,
+            "samples": 2,
+            "sum": 83626656
+          },
+          "allocation_count": {
+            "max": 641229,
+            "median": 641225.5,
+            "min": 641222,
+            "p95_nearest_rank": 641229,
+            "samples": 2,
+            "sum": 1282451
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.018479958,
+            "median": 0.009239979,
+            "min": 0.0,
+            "p95_nearest_rank": 0.018479958,
+            "samples": 2,
+            "sum": 0.018479958
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.057693833,
+            "median": 0.0480089375,
+            "min": 0.038324042,
+            "p95_nearest_rank": 0.057693833,
+            "samples": 2,
+            "sum": 0.096017875
+          }
+        },
+        "mesh": {
+          "allocated_bytes": {
+            "max": 9837168,
+            "median": 9837168.0,
+            "min": 9837168,
+            "p95_nearest_rank": 9837168,
+            "samples": 2,
+            "sum": 19674336
+          },
+          "allocation_count": {
+            "max": 64126,
+            "median": 64126.0,
+            "min": 64126,
+            "p95_nearest_rank": 64126,
+            "samples": 2,
+            "sum": 128252
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.020708,
+            "median": 0.010354,
+            "min": 0.0,
+            "p95_nearest_rank": 0.020708,
+            "samples": 2,
+            "sum": 0.020708
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.022261417,
+            "median": 0.0119973125,
+            "min": 0.001733208,
+            "p95_nearest_rank": 0.022261417,
+            "samples": 2,
+            "sum": 0.023994625
+          }
+        },
+        "publication_call": {
+          "allocated_bytes": {
+            "max": 1792032,
+            "median": 1790184.0,
+            "min": 1788336,
+            "p95_nearest_rank": 1792032,
+            "samples": 2,
+            "sum": 3580368
+          },
+          "allocation_count": {
+            "max": 26561,
+            "median": 26557.0,
+            "min": 26553,
+            "p95_nearest_rank": 26561,
+            "samples": 2,
+            "sum": 53114
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.002230459,
+            "median": 0.0021649794999999998,
+            "min": 0.0020995,
+            "p95_nearest_rank": 0.002230459,
+            "samples": 2,
+            "sum": 0.0043299589999999995
+          }
+        },
+        "simulation": {
+          "allocated_bytes": {
+            "max": 11520,
+            "median": 11520.0,
+            "min": 11520,
+            "p95_nearest_rank": 11520,
+            "samples": 2,
+            "sum": 23040
+          },
+          "allocation_count": {
+            "max": 636,
+            "median": 636.0,
+            "min": 636,
+            "p95_nearest_rank": 636,
+            "samples": 2,
+            "sum": 1272
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.000412625,
+            "median": 0.00041158350000000004,
+            "min": 0.000410542,
+            "p95_nearest_rank": 0.000412625,
+            "samples": 2,
+            "sum": 0.0008231670000000001
+          }
+        },
+        "snapshot_copy": {
+          "allocated_bytes": {
+            "max": 13985152,
+            "median": 13985152.0,
+            "min": 13985152,
+            "p95_nearest_rank": 13985152,
+            "samples": 2,
+            "sum": 27970304
+          },
+          "allocation_count": {
+            "max": 391475,
+            "median": 391475.0,
+            "min": 391475,
+            "p95_nearest_rank": 391475,
+            "samples": 2,
+            "sum": 782950
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.01411775,
+            "median": 0.013997375,
+            "min": 0.013877,
+            "p95_nearest_rank": 0.01411775,
+            "samples": 2,
+            "sum": 0.02799475
+          }
+        },
+        "synchronized_render_and_readback": {
+          "allocated_bytes": {
+            "max": 336784,
+            "median": 269984.0,
+            "min": 203184,
+            "p95_nearest_rank": 336784,
+            "samples": 2,
+            "sum": 539968
+          },
+          "allocation_count": {
+            "max": 2411,
+            "median": 2044.0,
+            "min": 1677,
+            "p95_nearest_rank": 2411,
+            "samples": 2,
+            "sum": 4088
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.019899291,
+            "median": 0.019778687,
+            "min": 0.019658083,
+            "p95_nearest_rank": 0.019899291,
+            "samples": 2,
+            "sum": 0.039557374
+          }
+        }
+      },
+      "samples": 2,
+      "shape": {
+        "mesh_faces": {
+          "max": 12352,
+          "median": 12352.0,
+          "min": 12352,
+          "p95_nearest_rank": 12352,
+          "samples": 2,
+          "sum": 24704
+        },
+        "mesh_vertices": {
+          "max": 12352,
+          "median": 12352.0,
+          "min": 12352,
+          "p95_nearest_rank": 12352,
+          "samples": 2,
+          "sum": 24704
+        },
+        "node_count": {
+          "max": 4097,
+          "median": 4097.0,
+          "min": 4097,
+          "p95_nearest_rank": 4097,
+          "samples": 2,
+          "sum": 8194
+        }
+      },
+      "supplementary_scopes": {
+        "publisher_reported_phase": {
+          "allocated_bytes": {
+            "max": 1790368,
+            "median": 1788520.0,
+            "min": 1786672,
+            "p95_nearest_rank": 1790368,
+            "samples": 2,
+            "sum": 3577040
+          },
+          "allocation_count": {
+            "max": 26533,
+            "median": 26529.0,
+            "min": 26525,
+            "p95_nearest_rank": 26533,
+            "samples": 2,
+            "sum": 53058
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 0.002224917,
+            "median": 0.002159688,
+            "min": 0.002094459,
+            "p95_nearest_rank": 0.002224917,
+            "samples": 2,
+            "sum": 0.004319376
+          }
+        },
+        "validation_outside_frame_timers": {
+          "allocated_bytes": {
+            "max": 1173148720,
+            "median": 1173148720.0,
+            "min": 1173148720,
+            "p95_nearest_rank": 1173148720,
+            "samples": 2,
+            "sum": 2346297440
+          },
+          "allocation_count": {
+            "max": 15396685,
+            "median": 15396685.0,
+            "min": 15396685,
+            "p95_nearest_rank": 15396685,
+            "samples": 2,
+            "sum": 30793370
+          },
+          "compile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "gc_seconds": {
+            "max": 0.065805458,
+            "median": 0.065795875,
+            "min": 0.065786292,
+            "p95_nearest_rank": 0.065805458,
+            "samples": 2,
+            "sum": 0.13159175
+          },
+          "recompile_seconds": {
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p95_nearest_rank": 0.0,
+            "samples": 2,
+            "sum": 0.0
+          },
+          "seconds": {
+            "max": 2.090573875,
+            "median": 2.085883375,
+            "min": 2.081192875,
+            "p95_nearest_rank": 2.090573875,
+            "samples": 2,
+            "sum": 4.17176675
+          }
+        }
+      }
+    }
+  }
+}

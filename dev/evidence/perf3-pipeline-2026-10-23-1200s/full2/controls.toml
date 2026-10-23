@@ -1,0 +1,137 @@
+check_count = 74
+elapsed_seconds = 6.686056417
+limits = ["Two short worker lifecycles, not long-term leak or GPU-memory qualification.", "Buttons and menu indices invoke real Observable callbacks; no manual usability claim.", "Pause is cooperative between complete scientific steps.", "RSS is current ps RSS in KiB converted to bytes; maxrss is a separate cumulative peak.", "Makie retains its latest current Figure; this bounded global retention is reported and not cleared by the helper.", "Post-scope WeakRefs are observations; registry, task, callback and bounded-history assertions are the required lifecycle gates."]
+status = "passed"
+
+[[profiles]]
+check_count = 37
+checks = ["real worker task is active", "seven viewer-owned callbacks registered", "initial capture retained once", "Step advances one complete target", "history selects latest frame", "history does not rewind live model", "history preserves complete architecture RNG", "playback reuses one plot", "history evicts beyond two frames", "evicted payload is collectible", "Reset starts a fresh stopped run", "Reset drops prior frame and metric history", "reset_button preserves frame bound", "reset_button preserves metric bound", "Play remains active before terminal target", "Pause callback acknowledges stopped playback", "Pause retains the accepted complete-step boundary", "profile menu rebuilds selected model", "profile change keeps one plot", "profile_menu preserves frame bound", "profile_menu preserves metric bound", "profile_menu_return preserves frame bound", "profile_menu_return preserves metric bound", "ten queued reset requests coalesce to latest", "coalesced_reset_requests preserves frame bound", "coalesced_reset_requests preserves metric bound", "all reset generations advance monotonically", "worker terminates without failure", "controller closed and idle", "closed controller clears bounded histories", "owned listener handles cleared", "every owned callback is disconnected", "screen is closed", "owned screen removed from global screen registries", "unrelated screen registries preserved exactly", "screen scene and render caches cleared", "screen has no render task"]
+controller_collectible_after_scope = true
+evicted_initial_owner_vector_released = true
+initial_reuse_pool = 0
+initial_screens = 0
+makie_current_figure_retains_owned_closed_figure = true
+original_scene_released_after_reset = true
+profile = "rauh"
+screen_collectible_after_scope = false
+status = "passed"
+
+    [profiles.post_scope_memory]
+    current_process_rss_bytes = 2104328192
+    julia_gc_live_bytes = 278847488
+    process_cumulative_peak_rss_bytes = 0x98490000
+
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 392276
+    current_process_rss_bytes = 2117500928
+    frames = 1
+    generation = 2
+    julia_gc_live_bytes = 279997000
+    label = "reset_button"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "rauh"
+    retained_frame_summarysize_bytes = 3590
+    retained_metric_summarysize_bytes = 3262
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 591660
+    current_process_rss_bytes = 2117730304
+    frames = 1
+    generation = 3
+    julia_gc_live_bytes = 280254648
+    label = "profile_menu"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "merisier"
+    retained_frame_summarysize_bytes = 3594
+    retained_metric_summarysize_bytes = 3266
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 392276
+    current_process_rss_bytes = 2117795840
+    frames = 1
+    generation = 4
+    julia_gc_live_bytes = 280012632
+    label = "profile_menu_return"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "rauh"
+    retained_frame_summarysize_bytes = 3590
+    retained_metric_summarysize_bytes = 3262
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 392268
+    current_process_rss_bytes = 2117910528
+    frames = 1
+    generation = 5
+    julia_gc_live_bytes = 280015672
+    label = "coalesced_reset_requests"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "rauh"
+    retained_frame_summarysize_bytes = 3582
+    retained_metric_summarysize_bytes = 3254
+[[profiles]]
+check_count = 37
+checks = ["real worker task is active", "seven viewer-owned callbacks registered", "initial capture retained once", "Step advances one complete target", "history selects latest frame", "history does not rewind live model", "history preserves complete architecture RNG", "playback reuses one plot", "history evicts beyond two frames", "evicted payload is collectible", "Reset starts a fresh stopped run", "Reset drops prior frame and metric history", "reset_button preserves frame bound", "reset_button preserves metric bound", "Play remains active before terminal target", "Pause callback acknowledges stopped playback", "Pause retains the accepted complete-step boundary", "profile menu rebuilds selected model", "profile change keeps one plot", "profile_menu preserves frame bound", "profile_menu preserves metric bound", "profile_menu_return preserves frame bound", "profile_menu_return preserves metric bound", "ten queued reset requests coalesce to latest", "coalesced_reset_requests preserves frame bound", "coalesced_reset_requests preserves metric bound", "all reset generations advance monotonically", "worker terminates without failure", "controller closed and idle", "closed controller clears bounded histories", "owned listener handles cleared", "every owned callback is disconnected", "screen is closed", "owned screen removed from global screen registries", "unrelated screen registries preserved exactly", "screen scene and render caches cleared", "screen has no render task"]
+controller_collectible_after_scope = true
+evicted_initial_owner_vector_released = true
+initial_reuse_pool = 0
+initial_screens = 0
+makie_current_figure_retains_owned_closed_figure = true
+original_scene_released_after_reset = true
+profile = "merisier"
+screen_collectible_after_scope = false
+status = "passed"
+
+    [profiles.post_scope_memory]
+    current_process_rss_bytes = 2104852480
+    julia_gc_live_bytes = 278832688
+    process_cumulative_peak_rss_bytes = 0x98490000
+
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 591660
+    current_process_rss_bytes = 2119516160
+    frames = 1
+    generation = 2
+    julia_gc_live_bytes = 280301992
+    label = "reset_button"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "merisier"
+    retained_frame_summarysize_bytes = 3594
+    retained_metric_summarysize_bytes = 3266
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 392276
+    current_process_rss_bytes = 2119516160
+    frames = 1
+    generation = 3
+    julia_gc_live_bytes = 280060568
+    label = "profile_menu"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "rauh"
+    retained_frame_summarysize_bytes = 3590
+    retained_metric_summarysize_bytes = 3262
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 591660
+    current_process_rss_bytes = 2119516160
+    frames = 1
+    generation = 4
+    julia_gc_live_bytes = 280306952
+    label = "profile_menu_return"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "merisier"
+    retained_frame_summarysize_bytes = 3594
+    retained_metric_summarysize_bytes = 3266
+    [[profiles.reset_memory]]
+    controller_summarysize_bytes = 591652
+    current_process_rss_bytes = 2119516160
+    frames = 1
+    generation = 5
+    julia_gc_live_bytes = 280307912
+    label = "coalesced_reset_requests"
+    metrics = 1
+    process_cumulative_peak_rss_bytes = 0x98490000
+    profile = "merisier"
+    retained_frame_summarysize_bytes = 3586
+    retained_metric_summarysize_bytes = 3258

@@ -1,0 +1,37 @@
+{
+  "authorization_seconds": 1200,
+  "actual_cumulative_seconds": 911.223712417,
+  "children": [
+    {
+      "elapsed_seconds": 418.683894125,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/full/close-result.json",
+      "running": false,
+      "sha256": "65690484d9ed356c5b9a9472c8277f18278378eed95470c5f92681078e45e4b7",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 29.765727209,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/render-cache-probe/close-result.json",
+      "running": false,
+      "sha256": "fa715924031fbb43a8607349fbf93d5e27786ee06815d0236bd43a11b9e43d26",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 462.774091083,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23-1200s/full2/close-result.json",
+      "running": false,
+      "sha256": "cc3f7c7e64f4cd0414c8bf411cfd34ba005097a49db6de6defe314e39602915a",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  ],
+  "scope": "External child start to termination, including imports, validation diagnostics and teardown; controller startup, editing and offline artifact analysis excluded.",
+  "final_launch_cap_seconds": 747,
+  "final_status": "passed_complete_pipeline",
+  "all_children_terminated": true
+}

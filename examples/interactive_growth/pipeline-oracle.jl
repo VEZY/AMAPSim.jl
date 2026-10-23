@@ -133,7 +133,7 @@ function create_oracle(frozen_path, comparison_path)
         "diagnostic_timer_scope" => "all oracle calls must remain outside simulation, geometry, publication and synchronized-render timers",
     )
     provenance["runtime_oracle_scope"] = "all status properties, complete RNG and PSE step against independent unobserved incremental controllers; recursive struct fields preserved, unordered dictionary entries sorted, Node references represented by ID"
-    provenance["historical_raw_runtime_repr_scope"] = "informational only; printing qualification and dictionary iteration order are not portable scientific-state encodings"
+    provenance["historical_raw_runtime_repr_scope"] = "historical digest retained as provenance only; redundant raw status printing is not observed; complete runtime fields use the canonical structural encoding"
     return Oracle(entries, receipts, sources, parameters, Dict{Key,Any}(), prior_rng,
         provenance, 0, 0, Dict{Symbol,Any}(), Dict{Key,Any}())
 end
@@ -212,6 +212,22 @@ function runtime_record(controller)
         field_sha256=field_digests, simulation_step=step, architecture_rng=rng)
 end
 
+"""Exact source/parameter/RNG/step observation without redundant status printing.
+
+Every runtime property is separately encoded by `runtime_record`. Printing those
+same properties first can expand Node references into entire trees; the historic
+raw print digest was informational and was never a scientific equality gate.
+"""
+function scientific_record(controller)
+    status = PSE.model_status(controller.model, controller.topology.plant)
+    return (
+        attributes=Diagnostics.source_record(controller.topology.scene),
+        parameters=repr(controller.parameters),
+        architecture_rng=Diagnostics.rng_record(status.rng),
+        simulation_step=PSE.current_step(controller.simulation),
+    )
+end
+
 function expected_runtime!(oracle, key)
     haskey(oracle.canonical_runtime, key) && return oracle.canonical_runtime[key]
     profile, horizon = key
@@ -226,7 +242,7 @@ function expected_runtime!(oracle, key)
         AMAPSim.advance_to!(reference.simulation, horizon)
         reference.live_horizon = horizon
     end
-    observed = Diagnostics.live_record(reference)
+    observed = scientific_record(reference)
     demand(observed.attributes == oracle.sources[key], "independent reference source differs at $key")
     demand(observed.parameters == oracle.parameters[key], "independent reference parameters differ at $key")
     demand(observed.architecture_rng.serialized_hex ==
@@ -247,7 +263,7 @@ end
 """Strict source, parameters, runtime/scheduler and complete architecture-RNG oracle."""
 function verify_live!(oracle, controller)
     key = checkpoint_key(oracle, controller)
-    current = Diagnostics.live_record(controller)
+    current = scientific_record(controller)
     receipt = oracle.receipts[key]
     demand(current.attributes == oracle.sources[key], "source attributes/topology differ at $key")
     demand(current.parameters == oracle.parameters[key], "parameters differ at $key")
@@ -271,8 +287,8 @@ function verify_live!(oracle, controller)
     oracle.live_checks += 1
     return Dict{String,Any}(
         "status" => "exact_live_match", "profile" => string(first(key)),
-        "horizon" => last(key), "source_runtime_sha256" => current_sha,
-        "historical_raw_runtime_repr_matches" => current_sha == receipt["source_sha256"],
+        "horizon" => last(key), "source_parameters_rng_step_sha256" => current_sha,
+        "historical_raw_runtime_repr_observed" => false,
         "historical_raw_runtime_repr_sha256" => receipt["source_sha256"],
         "canonical_runtime_sha256" => actual_runtime.sha256,
         "reference_canonical_runtime_sha256" => reference_runtime.sha256,

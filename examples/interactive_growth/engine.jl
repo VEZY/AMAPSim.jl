@@ -40,6 +40,7 @@ mutable struct GrowthSession
     live_horizon::Float64
     frames::Vector{GrowthFrame}
     metrics::Vector{Dict{String,Any}}
+    materialization_cache::Any
     generation::Int
     playing::Bool
     closed::Bool
@@ -83,16 +84,33 @@ function initialize(profile, seed)
     return parameters, topology, model, simulation
 end
 
+"""
+    GrowthSession(profile=:rauh; reuse_meshes=false, ...)
+
+Set `reuse_meshes=true` to opt into PlantGeom's experimental per-organ mesh
+materialization cache. Full geometry reconstruction still runs for every
+capture; architecture advancement is unchanged. The cache belongs to this controller and is cleared on
+reset and close. This opt-in requires a PlantGeom version providing
+`GeometryMaterializationCache`; the default works with PlantGeom 0.20.
+"""
 function GrowthSession(profile::Symbol=:rauh; seed=1, max_horizon=3.0, step=0.25,
-    frame_capacity=4, metric_capacity=64)
+    frame_capacity=4, metric_capacity=64, reuse_meshes::Bool=false)
     checked_options(profile, seed, max_horizon, step, frame_capacity, metric_capacity)
+    cache = if reuse_meshes
+        isdefined(PlantGeom, :GeometryMaterializationCache) || throw(ArgumentError(
+            "reuse_meshes=true requires the PlantGeom incremental-materialization prototype",
+        ))
+        Base.invokelatest(getfield(PlantGeom, :GeometryMaterializationCache))
+    else
+        nothing
+    end
     horizon, delta = Float64(max_horizon), Float64(step)
     targets = [min(i * delta, horizon) for i in 1:ceil(Int,horizon / delta)]
     targets[end] = horizon # Include events exactly at an inexact floating endpoint.
     parameters, topology, model, simulation = initialize(profile, UInt64(seed))
     return GrowthSession(profile, UInt64(seed), horizon, delta, Int(frame_capacity),
         Int(metric_capacity), parameters, topology, model, simulation, targets, 1,
-        0.0, GrowthFrame[], Dict{String,Any}[], 1, false, false, false)
+        0.0, GrowthFrame[], Dict{String,Any}[], cache, 1, false, false, false)
 end
 
 function available(session)
@@ -130,9 +148,17 @@ function _capture!(session, simulation_metric, started)
         parameters=session.parameters, rng=Xoshiro(0), internode_sides=8)
     nodes = MTG.traverse(detached, identity)
     drawable = any(PlantGeom.has_geometry, nodes)
-    merged = @timed drawable ?
-        Base.invokelatest(PlantGeom.build_merged_mesh_with_map, detached) :
+    merged = @timed if drawable
+        if session.materialization_cache === nothing
+            Base.invokelatest(PlantGeom.build_merged_mesh_with_map, detached)
+        else
+            Base.invokelatest(PlantGeom.build_merged_mesh_with_map, detached;
+                materialization_cache=session.materialization_cache)
+        end
+    else
+        session.materialization_cache === nothing || empty!(session.materialization_cache)
         (empty_mesh(), Int[])
+    end
     copied = @timed display_buffers(merged.value)
     mesh, owners = copied.value
     record = Dict{String,Any}(
@@ -199,6 +225,7 @@ function reset!(session::GrowthSession; profile=session.profile, seed=session.se
     session.next_index, session.live_horizon = 1, 0.0
     session.playing = false
     empty!(session.frames); empty!(session.metrics)
+    session.materialization_cache === nothing || empty!(session.materialization_cache)
     return session
 end
 
@@ -210,6 +237,7 @@ function close!(session::GrowthSession)
     session.playing = false
     session.closed = true
     empty!(session.frames); empty!(session.metrics)
+    session.materialization_cache === nothing || empty!(session.materialization_cache)
     return nothing
 end
 end

@@ -45,7 +45,8 @@ un moteur C++ indépendant : événements, états et comptes observés concorden
 exactement ; les 32 écarts de coordonnées déclarés restent bornés et suivis dans
 PAR-4. Les preuves et leurs limites sont dans le
 [rapport PAR-2](dev/evidence/par2-2026-10-19/README.md). La parité globale de
-topologie, de distributions et de géométrie reste à établir dans PAR-3/PAR-4.
+topologie, de distributions et de géométrie reste à établir ; les acceptations
+bornées PAR-3 et PAR-4 permettent néanmoins de poursuivre les usages protégés.
 
 Les validations distantes du 14 octobre restent des preuves historiques :
 [matrice Julia, CLI, extensions, outils de référence et benchmark de contrôle](https://github.com/VEZY/AMAPSim.jl/actions/runs/35599669279),
@@ -96,13 +97,20 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 | Ordre | Priorité | Lot | Livrable attendu |
 | --- | --- | --- | --- |
 | 1 | P0 | BASE-1, DOC-1 | Base reproductible identifiée et documentation réconciliée. |
-| 2 | P0 | PAR-1 à PAR-4 | Corpus FPA vérifié, mécanismes comparés, écarts Rauh/Merisier analysés et acceptation bornée. |
+| 2 | P0 | PAR-1 à PAR-4 | Corpus FPA vérifié, mécanismes comparés ; tranche géométrique Rauh/Merisier au stade 2 acceptée. Compléments globaux hors du chemin critique. |
 | 3 | P1 | PERF-1, UI-1 | Petit visualiseur progressif instrumenté et choix de backend fondé sur les mesures. |
 | 4 | P1 | COUP-6, COUP-1 à COUP-3 | Contrats vérifiés et premier cycle demande → allocation → croissance sur plusieurs pas. Peut avancer en parallèle du lot 3. |
 | 5 | P1/P2 | UI-2, UI-3, PERF-2, PERF-3 | Édition botanique, comparaison de candidats et optimisations justifiées par le prototype. |
 | 6 | P2 | PAR-5, COUP-4, COUP-5, UI-4, EXT-1 | Imports historiques, contexte environnemental, échange des couplages, sélection 3D et organes composés. |
 | 7 | P2/P3 | EXT-2, EXT-3 | Évaluation/calibration et fonctionnalités supplémentaires selon les besoins. |
 | 8 | P3 | EXT-4 | Générateur foliaire paramétrique texturé dans PlantGeom, puis intégration AMAPSim et démonstrateur visuel validé. Chantier différé. |
+
+**Point d'arrêt PAR-4 (23 octobre) :** la tranche Rauh/Merisier au stade 2 est
+terminée et suffisante pour avancer. La priorité immédiate devient **COUP-6 puis
+COUP-1** : vérifier les contrats des modèles enveloppés et définir une intention
+de croissance avant création, sa demande et ses unités. L'éditeur UI-2/UI-3 peut
+continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
+PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
 ### Base et documentation
 
@@ -549,46 +557,60 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
   écart restant est localisé et décrit. Un rejeu conditionné par des tirages
   imposés établit une parité bornée des mécanismes, sans prétendre à lui seul
   démontrer l'équivalence globale des distributions de plantes.
-- [ ] **PAR-4 — terminer la comparaison géométrique globale (P0 ; peut avancer
-  avec PAR-2/PAR-3).** Comparer séparément correspondance des organes,
-  coordonnées, repères, dimensions, enveloppes et tessellation ; une tolérance
-  ne doit pas masquer un organe ou une géométrie manquants. Les anciens écarts
-  agrégés (627 positions Rauh et 70,807 cm d'enveloppe) ne constituent pas une
-  comparaison à organes et état architectural alignés.
-  **Qualification bornée du 23 octobre :** références géométriques C++ natives
-  indépendantes, capturées deux fois à l'identique au stade 2. Les **195 cônes
-  Rauh et 105 cônes Merisier** correspondent tous aux entre-nœuds Julia, sans
-  organe supplémentaire ni géométrie absente dans ce périmètre. Longueurs et
-  diamètres passent les seuils déclarés. Après les corrections des repères presque
-  verticaux (`e7fe847`), des attaches radiales et des primaires (`2e19e29`),
-  **`780595e` applique aussi la garde native aux latérales du mode 6 et aux
-  enfants virtuels utilisés pour la déviation du porteur**. Le calcul partagé
-  conserve une référence séparée du repère courant, les opérations Float32 et
-  le recalage vers le haut, puis respecte le contrat orthonormal PlantGeom.
-  Huit petits cas C++ supplémentaires couvrent les deux composantes horizontales,
-  les seuils Float32 et l'insertion nulle ; ils distinguent l'effet de la garde
-  des derniers arrondis de produits matriciels.
-  À tirages et entrées identiques, le résidu maximal des extrémités passe de
-  **0,00441928 à 0,00441885 cm pour Rauh**, et de **0,00406865 à 0,00334410 cm
-  pour Merisier**, par rapport à `2ce00c8`. Les anciens écarts Z des axes
-  Merisier 59/64 sont corrigés à environ 0,0000011/0,0000139 cm. Les plus grands
-  écarts restants sont cohérents avec la propagation de repères C++ légèrement
-  obliques et leur projection vers des repères propres dans Julia ; leur
-  attribution complète reste ouverte. Coordonnées et repères ne passent pas
-  encore tous les seuils, conservés à `atol=rtol=1e-6` sans élargissement.
-  Les préfixes architecturaux restent exactement les 414/229 tirages partagés,
-  avec MTG final conforme aux mêmes références. Les états RNG architecturaux
-  complets sont identiques avant/après géométrie, ainsi que le RNG géométrique
-  Julia ; les entrées natives conditionnelles sont inchangées. Cela ne vaut pas
-  égalité globale des sous-flux RNG C++/Julia. **1 129 assertions ciblées**
-  passent via Kaimon, en **264,826 s / 600 s** cumulées sur les processus
-  contrôlés. Les figures ont été régénérées et inspectées. Ce lot ne répète pas
-  la suite complète, les tests de l'interface graphique ni les mesures optimisées.
-  Les figures partagent caméra et limites et montrent les lignes centrales.
-  Voir [comparaison, figures et validation](dev/parity/README.md) et
-  [causes des écarts](dev/parity/KNOWN_DIFFERENCES.md). PAR-4 reste ouvert pour
-  les différences de repères restantes, puis les autres types géométriques,
-  feuilles et maillages natifs.
+- [ ] **PAR-4 — qualification géométrique (tranche P0 terminée ; couverture
+  globale partielle, compléments P2).** **Tranche bornée acceptée le 23 octobre :**
+  cônes Rauh/Merisier au stade 2, à état architectural et entrées géométriques
+  alignés. Cette campagne est clôturée ; la case globale reste ouverte pour
+  les fonctionnalités et observations hors de ce périmètre.
+  **Preuves :** 195/195 et 105/105 cônes appariés, aucun organe supplémentaire ou
+  sans géométrie, 900 observations de longueur/diamètre dans les seuils.
+  Les 414/229 tirages architecturaux et le MTG physique final concordent avec
+  les références ; les RNG architecturaux complets et le RNG géométrique Julia
+  sont préservés avant/après reconstruction. Les entrées géométriques effectives
+  natives sont imposées pour isoler les mécanismes, sans revendiquer une identité
+  globale des sous-flux RNG C++/Julia. Le dernier lot (`780595e`, rapport
+  `ce87c7c`) passe **1 129 assertions via Kaimon en 264,826 s / 600 s** et ses
+  figures de lignes centrales ont été régénérées et inspectées.
+  **Petits écarts numériques et conventions de repère :** maxima par composante
+  de **0,04419 mm pour Rauh et 0,03344 mm pour Merisier** ; maxima des composantes
+  de repère de 1,410e-4 et 1,506e-4. Float32, association des produits et passage
+  des repères C++ obliques aux repères orthonormaux PlantGeom expliquent les
+  causes identifiées ; chaque résidu n'est pas attribué individuellement.
+  Les seuils diagnostiques `atol=rtol=1e-6` restent inchangés et ne passent pas
+  partout. Ces résidus sont acceptés pour cette tranche, sans les transformer
+  en succès numériques ni poursuivre une identité bit à bit.
+  **Lacune d'implémentation distincte :** l'initialisation primaire paramétrée
+  couvre les modes 1 et 6 ; les modes primaires non triviaux **2/4/5/7/8 restent
+  à implémenter** (le mode 3 est droit). Les modes latéraux 1–8, la flexion,
+  les sympodes et la déviation du porteur existent. Traiter les autres primaires
+  avec de petits cas indépendants lorsqu'un nouveau profil les exige ; ce n'est
+  pas un résidu numérique des deux cas acceptés.
+  **Couverture à compléter :** feuilles et autres géométries natives, maillages
+  tessellés, déviation non nulle du porteur de bout en bout et autres profils /
+  horizons. Les feuilles Julia et les déviations existent déjà ; leur absence
+  de l'observation native actuelle n'établit pas un mécanisme manquant.
+  Ces compléments ne bloquent ni UI-2/UI-3 ni le cadrage COUP-6/COUP-1. Les feuilles
+  composées restent EXT-1 et le réalisme texturé EXT-4, sans devenir des conditions
+  rétroactives de cette validation. Aucun nouvel ensemble bruteforce n'est requis.
+  **Décision de release :** l'identité numérique ou bit à bit avec le C++ n'est
+  pas un objectif du package publié. Lorsque la validation de référence bornée
+  sera jugée suffisante, supprimer avant release le code de production ajouté
+  uniquement pour imiter ses artefacts : arrondis Float32 imposés, ordre des
+  produits, perturbation verticale `main.x = 0.0001` et fallbacks historiques
+  sans justification dans le modèle. Conserver les règles AMAPsim utiles et
+  les contrats RNG ; utiliser une géométrie robuste et des repères orthonormaux.
+  L'émulation encore utile aux comparaisons reste dans les outils de référence.
+  Revalider les mécanismes, Rauh/Merisier et le rendu après nettoyage, en
+  documentant les différences géométriques intentionnelles. Cette suppression
+  reste à faire ; voir la [politique de release](dev/parity/KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation).
+  **Avant publication :** le nettoyage numérique ci-dessus reste à faire, puis
+  revalider mécanismes, repères dégénérés, géométrie/RNG et vues Rauh/Merisier ;
+  les différences géométriques intentionnelles doivent être documentées. Le bilan
+  présent ne modifie pas le runtime et ne vaut pas validation de release.
+  Voir le [bilan et le critère d'arrêt](dev/parity/README.md#par-4-decision-and-remaining-scope),
+  les [mécanismes et limites](dev/parity/KNOWN_DIFFERENCES.md) et le
+  [reçu de validation existant](dev/parity/validation.toml). Aucune simulation ni
+  suite complète supplémentaire n'a été exécutée pour ce bilan documentaire.
 - [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
   un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
   utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.

@@ -190,8 +190,16 @@ Therefore:
 - The default stochastic policy uses Julia's documented random stream. A
   numeric seed is reproducible within the recorded Julia environment but does
   not claim same-seed identity with the historical generator.
-- PlantGeom reconstruction retains proper orthonormal frames instead of
-  reproducing the historical near-vertical `0.0001` deformation.
+- PlantGeom geometry uses proper orthonormal frames. The current development
+  reconstruction temporarily reproduces native Float32 operations and the
+  near-vertical `0.0001` guard to qualify the historical mechanisms, then
+  conditions the result to a proper frame. This numerical emulation is planned
+  for removal before release; bitwise C++ geometry identity is not a public
+  compatibility contract.
+- Parameter-aware primary insertion currently covers modes 1 and 6; mode 3 is
+  straight. Nontrivial primary modes 2/4/5/7/8 are not yet integrated, although
+  the live lateral path supports modes 1–8. The accepted Rauh/Merisier stage-two
+  cone qualification does not cover those primary configurations.
 - Mode-8 insertion accepts an explicit light direction. AMAPSim neither derives
   it directly from PlantMeteo forcing nor silently selects the legacy default;
   a separate light-interception model must own any illumination- and

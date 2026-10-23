@@ -6,6 +6,41 @@ Merisier use the existing 414/229-uniform architecture tapes and final physical
 MTG checks. Native cone observations, effective geometry inputs and provenance
 are under `test/fixtures/geometry_profiles_replay/`.
 
+## PAR-4 decision and remaining scope
+
+**The bounded Rauh/Merisier stage-two milestone is accepted and closed.** Its
+coverage, dimensions, independent mechanism checks, unchanged architecture/RNG
+contracts and inspected paired centerlines are sufficient to continue with
+coupling contracts and the existing parameter editor. This accepts a specific
+working geometry path; it does not declare global historical geometry parity.
+
+| Category | Current finding | Disposition |
+| --- | --- | --- |
+| Small numerical and frame-convention differences | Maximum endpoint component errors are 0.04419 mm / 0.03344 mm; frame-component errors are 1.410e-4 / 1.506e-4. Identified causes include Float32 arithmetic and conditioning raw skew frames into proper PlantGeom frames. Attribution is not exhaustive. | Accept these measured residuals for the two stage-two cases; keep the unchanged diagnostic thresholds and their failing labels visible. Do not pursue bitwise identity. |
+| Implemented and exercised mechanisms | Dimensions, primary modes 1/6, radial placement, bending and lateral mode-6 actual/virtual insertion have independent reference checks; other lateral modes, sympodial and bearer-deviation paths also have focused regression coverage. | Keep the tests and model rules. Kernel coverage is distinct from native whole-profile coverage. |
+| Missing implementation outside the accepted cases | Parameter-aware primary initialization only dispatches modes 1 and 6. Nontrivial primary modes 2/4/5/7/8 still need integration; mode 3 is straight. | Add independent small cases and implementation when expanding to a profile that requires them. This is a genuine compatibility task, not a numerical residual. |
+| Missing observations and qualification | The native observer exports cones, not leaves, other geometry kinds or tessellated vertices/faces. These two replays contain no nonzero bearer-deviation records. Other profiles/horizons remain unqualified. | Extend observation for a concrete target. Julia leaf geometry and bearer deviation already exist; missing observations do not establish missing implementations. |
+| Work before release | Temporary production emulation of historical rounding, epsilon guards and numerical fallbacks remains in place. | Apply the [recorded cleanup policy](KNOWN_DIFFERENCES.md#release-policy-remove-temporary-numerical-emulation), preserve model rules and RNG contracts, then repeat bounded mechanism/degeneracy checks and inspect Rauh/Merisier geometry. Not completed by this review. |
+
+The stop criterion combines **195/195 + 105/105 cone owners**, no missing or
+extra geometry in that scope, **900 dimension observations within thresholds**,
+414/229 matched architecture draws and final physical MTGs, unchanged Julia RNG
+states during geometry, independent native mechanism oracles, and the existing
+**1,129 passing targeted assertions in 264.826 s / 600 s**. Coordinate and frame
+comparisons do not all pass `1e-6`; acceptance here is an explicit scope decision,
+not a wider tolerance or proof that every remaining discrepancy is explained.
+
+The next priority is **COUP-6 then COUP-1**: verify wrapper variable contracts,
+then define a growth intent before organ creation, its identity, carbon demand
+and time/unit conventions. Allocation and realization follow in COUP-2. Existing
+after-event callbacks do not provide that pre-creation decision. UI-2/UI-3 can
+advance through small editor improvements without waiting for universal geometry
+parity. Compound leaves and textured realism remain separate extension work.
+
+This assessment reuses the authenticated reports and validation receipt below.
+It changes documentation only: no new simulation, full suite, graphical-editor
+run, performance benchmark or release validation is claimed.
+
 ## Stage-two qualification, 2026-10-23
 
 Lateral mode 6 now applies the native separate-reference direction guard and
@@ -67,7 +102,8 @@ without RNG calls. Its proper-frame tolerance is explicitly two Float32 epsilons
 for the different matrix/vector multiplication association. The native observer
 measures a maximum `6.54e-8` proper-frame difference between its left-associated
 and nested matrix products on those cases.
-PAR-4 remains open for the remaining qualification scope.
+The bounded milestone is closed; global PAR-4 remains partial for the explicit
+implementation and observation scope above.
 
 The conditional geometry inputs comprise 72/43 native effective axis values.
 The full actual architecture ReplayRNG is serialized immediately before and

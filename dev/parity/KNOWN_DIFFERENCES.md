@@ -2,11 +2,44 @@
 
 The current stage-two rerun includes near-vertical bending, primary insertion
 randomization, radial attachment and lateral-mode-6 direction-guard corrections.
-Cone coverage is complete and
-dimensions meet the diagnostic thresholds. Coordinate/frame residuals and the
-unobserved geometry kinds still leave PAR-4 open. The native source tree is
+Cone coverage is complete and dimensions meet the diagnostic thresholds. The
+bounded stage-two milestone is accepted; global PAR-4 remains partial for
+primary-mode integration and the unobserved geometry scope. See the
+[decision and remaining scope](README.md#par-4-decision-and-remaining-scope). The native source tree is
 `30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273`.
 Native line numbers below refer to that external tree.
+
+## Release policy: remove temporary numerical emulation
+
+Exact numerical or bitwise reproduction of the historical C++ implementation
+is **not a release requirement**. The purpose of the reference comparisons is
+to establish that the AMAPsim mechanisms are understood and correctly
+reimplemented. Numerical emulation added to diagnose discrepancies is temporary
+validation machinery, even where it currently runs in production reconstruction.
+
+Once the bounded C++ reference validation is considered sufficient, remove
+production code whose only purpose is to reproduce historical numerical quirks
+**before release**. This includes forced Float32 rounding and multiplication
+order, the near-vertical `main.x = 0.0001` perturbation, and historical projection
+fallbacks or light-vector magnitude effects that lack a model-level rationale.
+Audit the geometry RNG handling too: retain the intended sampling and
+reconstruction contracts, rather than historical draw bookkeeping solely for
+output matching. These artifacts should not become a permanent public
+compatibility option merely to preserve numerical identity.
+
+Keep the actual model rules: insertion modes, primary insertion and randomized
+phyllotaxy, radial attachment, and the biological bending laws. Replace numerical
+workarounds with robust geometric operations and proper orthonormal frames.
+Independent C++ captures and any emulation still needed to explain them belong
+in development/reference tooling rather than the released runtime.
+
+Release acceptance must include a review of these removals, regression tests for
+the retained mechanisms and degenerate directions, and a renewed Rauh/Merisier
+comparison with visual inspection. Preserve the architectural state and RNG
+contracts; record intentional geometric differences and their justification.
+Update tests that enforce implementation artifacts to check the intended
+behavior instead. Do not require bitwise geometry equality or widen thresholds
+to conceal an unexplained mechanism error. This cleanup is planned, not yet done.
 
 ## Corrected near-vertical bending
 
@@ -95,6 +128,24 @@ respond to changed dimensions and plant origin. The
 [focused tests](../../test/test-legacy-attachment-geometry.jl) cover the native
 frames/offset, randomized controls, exact mesh persistence, caller RNG, changed
 dimensions/origin and clearing the gate when nominal insertion becomes zero.
+
+## Missing primary-mode integration
+
+The parameter-aware first-organ initialization in
+[`_build_geometry_view`](../../src/geometry/reconstruction.jl) only selects
+primary insertion types 1 and 6. Native `initGeomtry` calls `axeInsertionOn` for
+primary axes as well as laterals (lines 161–191), with the configured type.
+Thus nontrivial primary modes **2, 4, 5, 7 and 8 still lack that initialization
+path**; mode 3 is straight. Available pure kernels and live lateral modes 1–8
+do not establish support for those primary configurations. This is a real
+compatibility gap outside the accepted Rauh/Merisier cases, to cover with small
+independent cases before expanding to an affected FPA profile.
+
+The native cone observer's lack of leaf/other-kind/tessellated output is a
+separate observation gap, not evidence that Julia cannot create leaves. Likewise,
+nonzero bearer deviation is implemented and tested synthetically, but these two
+native profile receipts have zero bearer-deviation records. Their shared inputs
+do not qualify that complete nonzero path, or all profiles and horizons.
 
 ## Remaining numerical and observation scope
 

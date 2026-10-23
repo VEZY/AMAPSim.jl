@@ -118,8 +118,50 @@ AMAPSimInteractiveMeshReuseTests.run_tests()
 See the [bounded comparison](../../dev/evidence/perf3-incremental-2026-10-23/README.md)
 for before/after measurements, complete geometry RNG checks and cache retention.
 The prototype passes exact checks but increases geometry-plus-mesh time on these
-small Rauh/Merisier tubes. It remains an experimental option; partial frame and
-subtree reconstruction is the next performance question.
+small Rauh/Merisier tubes. It remains an experimental option. The following
+prototype investigates reuse of frame arithmetic while preserving callbacks.
+
+## Experimental partial frame reconstruction
+
+The same PlantGeom prototype branch also provides `ReconstructionFrameCache`.
+From a fresh Kaimon session with that checkout loaded:
+
+```julia
+using AMAPSim, PlantGeom, Random
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "engine.jl"))
+Growth = AMAPSimInteractiveGrowth
+controller = Growth.GrowthSession(:rauh; max_horizon=1.0, step=1.0)
+Growth.step!(controller)
+cache = PlantGeom.ReconstructionFrameCache()
+
+for observation in 1:2
+    detached = deepcopy(controller.topology.scene)
+    AMAPSim.build_geometry!(detached; parameters=controller.parameters,
+        rng=Xoshiro(0), reconstruction_cache=cache)
+end
+PlantGeom.reconstruction_frame_cache_stats(cache)
+empty!(cache)
+Growth.close!(controller)
+```
+
+Keep this cache per plant and clear it when resetting or changing plant identity.
+Stable source IDs connect organs across fresh disposable views. Exact local inputs
+and incoming parent frames control reuse; a changed parent pose invalidates its
+dependent descendants. After the hooks run, their actual results and the remaining
+orientation inputs control reuse of the final frame.
+
+All nodes are visited, hooks and prototype constructors retain their normal call
+order, and geometry sampling is unchanged. This prototype reuses frame arithmetic;
+it does not skip complete callback subtrees, view construction or mesh merging.
+Unsupported reconstruction cases follow the complete path. `GrowthSession` keeps
+the ordinary reconstruction path; the example above opts in through
+`AMAPSim.build_geometry!` explicitly.
+
+The [bounded partial reconstruction comparison](../../dev/evidence/perf3-partial-2026-10-23/README.md)
+records exact results/RNG, per-stage performance, allocations and retained memory.
+The 78 O2 pairs pass exact checks, but geometry-plus-mesh time increases by
+63.42% on Rauh and 53.45% on Merisier (median paired changes). This option stays
+experimental and disabled by default.
 
 ## Experimental complete-pipeline validator
 

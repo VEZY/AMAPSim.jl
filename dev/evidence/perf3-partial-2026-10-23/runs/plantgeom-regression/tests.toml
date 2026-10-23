@@ -1,0 +1,39 @@
+opt_level = 0
+plantgeom_source = "/Users/rvezy/Documents/dev/AMAPSim/PlantGeom-incremental/src/PlantGeom.jl"
+status = "passed"
+
+["test-amap-reconstruction-core.jl"]
+allocated_bytes = 217625352
+compile_seconds = 0.704964627
+seconds = 1.181873
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 97, 0, 0, 0, \"1.2s\")"
+
+["test-geometry-convention.jl"]
+allocated_bytes = 171193888
+compile_seconds = 1.407478833
+seconds = 1.463102625
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 12, 0, 0, 0, \"1.4s\")"
+
+["test-materialization-cache.jl"]
+allocated_bytes = 333667376
+compile_seconds = 2.146417598
+seconds = 2.387186
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 138, 0, 0, 0, \"2.4s\")"
+
+["test-procedural-geometry.jl"]
+allocated_bytes = 339007880
+compile_seconds = 1.896951202
+seconds = 2.008470667
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 72, 0, 0, 0, \"2.0s\")"
+
+["test-prototype-api.jl"]
+allocated_bytes = 123619520
+compile_seconds = 0.722042463
+seconds = 0.754406375
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 12, 0, 0, 0, \"0.8s\")"
+
+["test-topology-reconstruction.jl"]
+allocated_bytes = 828968600
+compile_seconds = 4.165595791
+seconds = 4.290309833
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 24, 0, 0, 0, \"4.3s\")"

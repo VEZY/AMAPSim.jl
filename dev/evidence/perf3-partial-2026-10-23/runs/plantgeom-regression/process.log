@@ -1,0 +1,26 @@
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "base_ref"
+│   length_axis = :x
+└ @ PlantGeom ~/Documents/dev/AMAPSim/PlantGeom-incremental/src/reconstruction/prototypes.jl:164
+┌ Warning: Normalized prototype mesh to unit convention.
+│   ref_mesh = "base_ref"
+│   length_axis = :x
+└ @ PlantGeom ~/Documents/dev/AMAPSim/PlantGeom-incremental/src/reconstruction/prototypes.jl:164
+Test Summary:               | Pass  Total  Time
+test-geometry-convention.jl |   12     12  1.4s
+Test Summary:                   | Pass  Total  Time
+test-topology-reconstruction.jl |   24     24  4.3s
+Issue in function #83 for node #2.
+Issue in function #83 for node #1.
+Issue in function #83 for node #1.
+Issue in function #83 for node #1.
+Issue in function #83 for node #1.
+Issue in function #83 for node #1.
+Test Summary:                    | Pass  Total  Time
+test-amap-reconstruction-core.jl |   97     97  1.2s
+Test Summary:         | Pass  Total  Time
+test-prototype-api.jl |   12     12  0.8s
+Test Summary:               | Pass  Total  Time
+test-procedural-geometry.jl |   72     72  2.0s
+Test Summary:                 | Pass  Total  Time
+test-materialization-cache.jl |  138    138  2.4s

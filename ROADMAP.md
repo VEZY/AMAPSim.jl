@@ -918,8 +918,30 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   **688,872 s / 900 s**. La dépendance publiée reste inchangée ; l'option utilise
   une branche PlantGeom isolée. Voir les
   [mesures, preuves et limites](dev/evidence/perf3-incremental-2026-10-23/README.md).
-  **Suite :** prototyper les dépendances/invalidation des repères et sous-arbres
-  pour éviter une partie de la reconstruction, en conservant un repli complet.
+  **Prototype de réutilisation des repères évalué (2026-10-23) :** PlantGeom
+  conserve des entrées locales et les poses des supports pour invalider les
+  repères et leurs descendants dépendants. Le cache optionnel réutilise les
+  calculs avant/après hooks ; la traversée, les hooks, les constructeurs,
+  la vue temporaire AMAPSim et la fusion des maillages restent exécutés.
+  Les cas non pris en charge suivent le chemin complet. Les **78 paires O2**
+  Rauh/Merisier concordent exactement, géométrie et RNG complet inclus, ainsi
+  qu'avec les 26 états historiques acceptés. Les 312 mesures de phase chaudes
+  n'ont aucune compilation/recompilation ; six cycles confirment la collecte
+  des nœuds avec cache peuplé et la remise à zéro des entrées. Passent via
+  Kaimon : **60 assertions PlantGeom + 44 AMAPSim ciblées**, 355 assertions
+  de non-régression PlantGeom et 158 contrôles de compatibilité avec PlantGeom
+  publié. L'audit indépendant passe **9 834 contrôles** ; les sept processus
+  totalisent **732,971 s / 900 s**, imports et essais initiaux compris.
+  **Résultat négatif sur ces plantes :** après une révision bornée des clés,
+  le temps géométrie + maillage augmente encore de **63,42 % / 53,45 %**
+  en médiane appariée et les octets de **17,61 % / 7,73 %**. Au stade 2,25,
+  aucun des 628 / 161 repères n'est réutilisé. Le prototype reste
+  **expérimental et désactivé par défaut**, sur une branche PlantGeom isolée.
+  Voir les [mesures, preuves et limites](dev/evidence/perf3-partial-2026-10-23/README.md).
+  **Suite :** évaluer une vue persistante et un journal explicite des changements
+  avec générations d'invalidation, pour éviter les copies et scans de clés.
+  Sauter des sous-arbres complets demandera un contrat explicite pour les
+  effets des hooks et les tirages, avec un repli complet conservé.
   Stabilité mémoire prolongée, WGLMakie et validation visuelle scientifique
   restent ouverts. **PERF-3 reste ouvert** pour ce périmètre.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
@@ -927,8 +949,9 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   des exports/lumière et des déformations physiques. Les dépendances inconnues,
   courbures couplées ou allométries imposent un recalcul plus large ou complet.
   L'extension visuelle porte les buffers GPU, le vent purement visuel et la
-  cadence d'affichage. Reconstruction partielle et modèles physiques de vent
-  restent à prototyper ; comparaisons WGLMakie et contrôles dans la durée ouverts.
+  cadence d'affichage. Évitement de la traversée de sous-arbres et modèles
+  physiques de vent restent à prototyper ; comparaisons WGLMakie et contrôles
+  dans la durée ouverts.
 
 Le compromis Task 13 v3 déjà accepté reste acquis. Les anciens gains sont des
 diagnostics datés, non une baseline actuelle ni une obligation de parité de

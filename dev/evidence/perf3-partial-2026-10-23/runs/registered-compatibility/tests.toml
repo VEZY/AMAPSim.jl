@@ -1,0 +1,18 @@
+amapsim_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+opt_level = 0
+plantgeom_source = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl"
+plantgeom_version = "0.20.0"
+provenance_counts = "Test.TestCounts(true, 3, 0, 0, 0, 0, 0, 0, 0, \"0.2s\")"
+status = "passed"
+
+[frame_option]
+allocated_bytes = 1097428816
+compile_seconds = 2.276850834
+seconds = 4.228757542
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 6, 0, 0, 0, \"3.9s\")"
+
+[ordinary_controller]
+allocated_bytes = 14983875984
+compile_seconds = 33.424519508
+seconds = 46.400769666
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 149, 0, 0, 0, \"46.4s\")"

@@ -1,0 +1,16 @@
+amapsim_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+opt_level = 0
+plantgeom_source = "/Users/rvezy/Documents/dev/AMAPSim/PlantGeom-incremental/src/PlantGeom.jl"
+status = "passed"
+
+[amapsim]
+allocated_bytes = 6808594696
+compile_seconds = 28.645534219
+seconds = 35.187933834
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 44, 0, 0, 0, \"34.5s\")"
+
+[plantgeom]
+allocated_bytes = 1036242336
+compile_seconds = 4.24503603
+seconds = 4.645389417
+test_counts = "Test.TestCounts(true, 0, 0, 0, 0, 60, 0, 0, 0, \"4.6s\")"

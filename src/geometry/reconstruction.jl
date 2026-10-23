@@ -921,40 +921,59 @@ function _condition_bearer_frame(frame)
     return _geometry_frame3(hcat(main, secondary, normal), "bearer frame")
 end
 
-function _gravity_bending_secondary(main)
-    # Keep PlantGeom's validated gravity-bend plane so the main direction is
-    # unchanged; AMAPSim differs only by retaining the rotated transverse axes.
-    up = [0.0, 0.0, 1.0]
-    secondary = up - LinearAlgebra.dot(up, main) * main
-    magnitude = LinearAlgebra.norm(secondary)
-    if magnitude <= 1.0e-12
-        fallback = [1.0, 0.0, 0.0]
-        secondary = fallback - LinearAlgebra.dot(fallback, main) * main
-        magnitude = LinearAlgebra.norm(secondary)
-        if magnitude <= 1.0e-12
-            fallback = [0.0, 1.0, 0.0]
-            secondary = fallback - LinearAlgebra.dot(fallback, main) * main
-            magnitude = LinearAlgebra.norm(secondary)
-        end
-    end
-    return secondary / magnitude
+function _legacy_bending_secondary(main, vertical_target::Float32)
+    x, y, z = main
+    # projection_plan checks the unnormalized projection before normalization.
+    # The native default light has magnitude 100; final gravity has magnitude 1.
+    secondary = Float32[-x * z * vertical_target, -y * z * vertical_target,
+        (1.0f0 - z * z) * vertical_target]
+    magnitude2 = secondary[1]^2 + secondary[2]^2 + secondary[3]^2
+    magnitude2 < 1.0e-4 && return Float32[1, 0, 0]
+    return secondary / sqrt(magnitude2)
 end
 
-function _transport_gravity_bending_frame(frame, angle::Real)
+function _legacy_bending_rotate(vector, axis, angle::Float32; vector_order=false)
+    # Native Matrix4/Vector3 rotations do not normalize the rotation axis.
+    # Their two multiplication orders differ in Float32 rounding.
+    x, y, z = axis
+    c, s = Float32(cos(Float64(angle))), Float32(sin(Float64(angle)))
+    t = 1.0f0 - c
+    xx, xy, xz, yy, yz, zz = if vector_order
+        (x*x*t, x*y*t, x*z*t, y*y*t, y*z*t, z*z*t)
+    else
+        (t*x*x, t*x*y, t*x*z, t*y*y, t*y*z, t*z*z)
+    end
+    sx, sy, sz = s*x, s*y, s*z
+    a, b, d = vector
+    return Float32[(xx+c)*a + (xy-sz)*b + (xz+sy)*d,
+        (xy+sz)*a + (yy+c)*b + (yz-sx)*d,
+        (xz-sy)*a + (yz+sx)*b + (zz+c)*d]
+end
+
+function _legacy_gravity_bending_frame(frame, angle::Real)
     isfinite(angle) || throw(ArgumentError(
         "gravity bending angle must be finite",
     ))
     realized = _geometry_frame3(frame, "pre-bending frame")
-    iszero(angle) && return realized
-
-    main = realized[:, 1]
-    secondary = _gravity_bending_secondary(main)
-    bend_axis = LinearAlgebra.cross(main, secondary)
-    bend_axis /= LinearAlgebra.norm(bend_axis)
-    return _geometry_frame3(
-        _rotate_geometry_frame(realized, bend_axis, Float64(angle)),
-        "transported bending frame",
-    )
+    main = Float32.(realized[:, 1])
+    # axeInsertionOn aliases current/reference only in this bending stage.
+    # Even zero bending invokes the guard and the final determine_plagio.
+    if abs(main[1]) < 1.0e-4 && abs(main[2]) < 1.0e-4
+        main[1] = Float32(1.0e-4)
+    end
+    secondary = _legacy_bending_secondary(main, 100.0f0)
+    normal = _legacy_bending_rotate(secondary, main, Float32(π / 2);
+        vector_order=true)
+    bent = _legacy_bending_rotate(main, normal, Float32(angle))
+    secondary = Float64.(_legacy_bending_secondary(bent, 1.0f0))
+    main = Float64.(bent)
+    main /= LinearAlgebra.norm(main)
+    # Preserve the native main direction and transverse phase while satisfying
+    # PlantGeom's proper-frame contract. Native fallback frames can be skewed.
+    secondary -= LinearAlgebra.dot(secondary, main) * main
+    secondary /= LinearAlgebra.norm(secondary)
+    normal = LinearAlgebra.cross(main, secondary)
+    return _geometry_frame3(hcat(main, secondary, normal), "legacy bending frame")
 end
 
 function _bearer_deviation_random_draw(rng::AbstractRNG)
@@ -1406,7 +1425,7 @@ function _source_frame_orientation_hook(
         end
         # PlantGeom's root-alignment frame uses a different transverse phase
         # than the legacy default frame. Establish the source phase once; all
-        # later bending rotations then parallel-transport that complete frame.
+        # later bending steps use the source gravity releveling rules.
         replacement = if primary_initial
             source_frame = _plagiotropic_reference_frame(
                 rotation[:, 1],
@@ -1425,7 +1444,7 @@ function _source_frame_orientation_hook(
         direction /= LinearAlgebra.norm(direction)
         angle = bending_hook(node, clamp(direction[3], -1.0, 1.0))
         bent_frame = angle === nothing ? frame :
-                     _transport_gravity_bending_frame(frame, angle)
+                     _legacy_gravity_bending_frame(frame, angle)
         deviated_frame = bearer_deviation_hook(
             node,
             bent_frame,
@@ -2324,8 +2343,8 @@ function _build_geometry_view(
         source_bending_hook,
         bearer_deviation_hook,
     )
-    # The composed frame hook applies bending to all three frame axes. Leaving
-    # PlantGeom's bending stage disabled avoids its generic world-up rephasing.
+    # The composed hook applies the native bending sequence once, including
+    # its zero-angle guard. Disable PlantGeom's additional bending stage.
     PlantGeom.rebuild_geometry!(
         view,
         prototypes;
@@ -2396,8 +2415,11 @@ Pass the parsed `parameters` to compute source mechanical bending sequentially
 from each inherited frame. The multi-internode target, local flexion and
 reversal, terminal straightening, and the nature-2 one-internode shortcut are
 applied before sympodial orientation. The primary axis starts from the source's
-world-up phase; each realized angle then rotates the complete inherited frame,
-preserving its transported roll for later child insertion. The radian angle is
+world-up phase; each realized bending call, including a zero angle, applies the
+native near-vertical direction guard and gravity releveling for child insertion.
+The native Float32 bending arithmetic precedes a proper-frame projection at
+the PlantGeom boundary: direction and transverse phase are preserved, while
+historical skew is not propagated. The radian angle is
 persisted as `GravityBendingAngle`, so a later call without
 `parameters` reconstructs the same bent frames from MTG attributes alone. For
 insertion modes 1 through 8,

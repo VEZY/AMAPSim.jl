@@ -222,6 +222,9 @@ function _replay_loaded(profile)
     value = captured[]
     scene = deepcopy(value.topology.scene)
     return (scene=scene, axis_ordinals=copy(value.rng.axis_ordinals),
+        # Keep the callback-bearing replay RNG opaque to downstream geometry
+        # inference; it closes over the completed architecture observer graph.
+        architecture_rng=Ref{Any}(value.rng),
         parameters=AMAPSim.read_parameters(joinpath(root, "input.fpa")),
         replay_report=report, fpa=joinpath(root, "input.fpa"),
         input_sha256=sha(joinpath(root, "input.fpa")),
@@ -321,6 +324,12 @@ function _julia_rows(snapshot)
     return rows
 end
 
+function _serialized_rng_state(@nospecialize(rng))
+    io = IOBuffer()
+    Base.invokelatest(Serialization.serialize, io, rng)
+    return take!(io)
+end
+
 """Compare native endpoints after sharing only explicitly observed geometry inputs."""
 function qualify_profile(reference_file, output_dir; snapshot=nothing, kwargs...)
     native = load_reference(reference_file)
@@ -337,8 +346,14 @@ function qualify_profile(reference_file, output_dir; snapshot=nothing, kwargs...
     inputs = _set_native_geometry_inputs!(snapshot, native)
     rng = Xoshiro(0)
     before = IOBuffer(); Serialization.serialize(before, rng); before_bytes = take!(before)
+    architecture_before_bytes = Base.invokelatest(
+        _serialized_rng_state, snapshot.architecture_rng[])
     AMAPSim.build_geometry!(snapshot.scene; parameters=snapshot.parameters, rng,
         internode_sides=8, cap_ends=false)
+    architecture_after_bytes = Base.invokelatest(
+        _serialized_rng_state, snapshot.architecture_rng[])
+    architecture_before_bytes == architecture_after_bytes ||
+        error("detached geometry reconstruction mutated complete architecture RNG state")
     after = IOBuffer(); Serialization.serialize(after, rng); after_bytes = take!(after)
     actual = _julia_rows(snapshot)
     comparison = compare_rows(actual, native["organs"]; kwargs...)
@@ -351,6 +366,14 @@ function qualify_profile(reference_file, output_dir; snapshot=nothing, kwargs...
     comparison["reference_sha256"] = sha(reference_file)
     comparison["input_sha256"] = snapshot.input_sha256
     comparison["architecture_uniforms_sha256"] = snapshot.architecture_uniforms_sha256
+    comparison["architecture_rng_observation"] = Dict(
+        "kind" => "complete_actual_replay_rng_serialization_without_copy_callback",
+        "unchanged" => true,
+        "before_hex" => bytes2hex(architecture_before_bytes),
+        "after_hex" => bytes2hex(architecture_after_bytes),
+        "before_sha256" => bytes2hex(sha256(architecture_before_bytes)),
+        "after_sha256" => bytes2hex(sha256(architecture_after_bytes)),
+        "serialized_bytes" => length(architecture_before_bytes))
     comparison["native_geometry_provenance"] = provenance
     comparison["geometry_random_contract"] = Dict(
         "kind" => "conditional_on_native_effective_inputs",
@@ -375,6 +398,14 @@ function _compact_report(comparison; sample_limit=12)
     excluded = Set(("coordinate_observations", "frame_observations",
         "dimension_observations", "architecture_replay"))
     output = Dict{String,Any}(name => value for (name, value) in comparison if name ∉ excluded)
+    # The complete replay RNG includes callbacks and their model graph. Keep
+    # its full bytes in the returned object for bounded process receipts, while
+    # retaining hashes/counts in the portable report rather than a large dump.
+    if haskey(output, "architecture_rng_observation")
+        output["architecture_rng_observation"] = Dict(name => value
+            for (name, value) in output["architecture_rng_observation"]
+            if name ∉ ("before_hex", "after_hex"))
+    end
     for (name, summary_name) in (("coordinate_observations", "coordinates"),
         ("frame_observations", "frames"), ("dimension_observations", "dimensions"))
         observations = comparison[name]

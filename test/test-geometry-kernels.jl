@@ -142,28 +142,22 @@ end
     @test conditioned' * conditioned ≈ bearer atol=1.0e-12
     @test det(conditioned) ≈ 1.0 atol=1.0e-12
     bending_angle = 0.2
-    @test AMAPSim._gravity_bending_secondary([0.0, 0.0, 1.0]) ≈
-        [1.0, 0.0, 0.0] atol=1.0e-12
-    bending_secondary = AMAPSim._gravity_bending_secondary(expected_direction)
-    bend_axis = cross(expected_direction, bending_secondary)
-    bend_axis /= norm(bend_axis)
-    transported = AMAPSim._transport_gravity_bending_frame(
-        conditioned,
-        bending_angle,
-    )
-    expected_transport = hcat((
-        AMAPSim._rotate_around_axis(
-            conditioned[:, column],
-            bend_axis,
-            bending_angle,
-        ) for column in 1:3
-    )...)
-    @test transported ≈ expected_transport atol=1.0e-12
-    @test transported' * transported ≈ bearer atol=1.0e-12
-    @test det(transported) ≈ 1.0 atol=1.0e-12
-    @test AMAPSim._transport_gravity_bending_frame(conditioned, 0.0) ≈
-        conditioned atol=1.0e-12
-    @test_throws ArgumentError AMAPSim._transport_gravity_bending_frame(
+    bent = AMAPSim._legacy_gravity_bending_frame(conditioned, bending_angle)
+    @test bent' * bent ≈ bearer atol=1.0e-12
+    @test det(bent) ≈ 1.0 atol=1.0e-12
+    # Mode eight relevels the transverse phase after bending. The native
+    # arithmetic is Float32; proper orthonormality remains the stricter boundary.
+    projected_up = [0.0, 0.0, 1.0] - bent[3, 1] * bent[:, 1]
+    projected_up /= norm(projected_up)
+    @test dot(bent[:, 2], projected_up) > 1 - 1.0e-10
+    @test bent[1, 1] > 0.19
+    zero_bent = AMAPSim._legacy_gravity_bending_frame(conditioned, 0.0)
+    native_epsilon = Float64(Float32(1.0e-4))
+    expected_zero_main = [native_epsilon, 0.0, 1.0]
+    expected_zero_main /= norm(expected_zero_main)
+    @test zero_bent[:, 1] ≈ expected_zero_main atol=1.0e-12
+    @test zero_bent[1, 2] > 0.999
+    @test_throws ArgumentError AMAPSim._legacy_gravity_bending_frame(
         conditioned,
         Inf,
     )

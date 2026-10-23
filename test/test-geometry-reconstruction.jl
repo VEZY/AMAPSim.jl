@@ -1338,9 +1338,9 @@ end
     @test branch_internode[:GeometryLightDirectionZ] == 100.0
 end
 
-@testitem "Mechanical bending transports frames sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
+@testitem "Mechanical bending relevels frames sequentially and persists as MTG angles" setup=[BotanicalArchitectureFixtures] begin
     using AMAPSim.Modeling
-    using LinearAlgebra: cross, dot, norm
+    using LinearAlgebra: I, cross, dot, norm
     using MultiScaleTreeGraph
     using PlantSimEngine
 
@@ -1388,13 +1388,24 @@ end
         collect(normal_direction(node)),
     )
 
+    # Independent geometric expectation: mode eight perturbs the near-vertical
+    # main, bends in the gravity plane and then relevels the secondary. It is
+    # deliberately Float64 Rodrigues, not the production Float32 operations;
+    # comparisons below allow their documented single-precision rounding.
     function gravity_rotate(vector, angle)
+        main = copy(vector)
+        if abs(main[1]) < 1.0e-4 && abs(main[2]) < 1.0e-4
+            main[1] = Float64(Float32(1.0e-4))
+        end
         up = [0.0, 0.0, 1.0]
-        axis = cross(vector, up)
+        projection = 100.0 .* (up - main[3] .* main)
+        secondary = sum(abs2, projection) < 1.0e-4 ?
+                    [1.0, 0.0, 0.0] : projection / norm(projection)
+        axis = cross(main, secondary)
         axis /= norm(axis)
-        return cos(angle) * vector +
-               sin(angle) * cross(axis, vector) +
-               (1 - cos(angle)) * dot(axis, vector) * axis
+        bent = cos(angle) * main + sin(angle) * cross(axis, main) +
+               (1 - cos(angle)) * dot(axis, main) * axis
+        return bent / norm(bent)
     end
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -1473,24 +1484,27 @@ end
         push!(expected_directions, gravity_rotate(previous_direction, angle))
     end
 
-    expected_frames = [frame(first(internodes))]
     expected_primary_secondary = AMAPSim._projected_secondary(
-        expected_frames[1][:, 1],
+        expected_directions[1],
         [0.0, 0.0, 1.0],
     )
-    @test expected_frames[1][:, 2] ≈ expected_primary_secondary atol=1.0e-12
-    for angle in expected_angles
-        push!(
-            expected_frames,
-            AMAPSim._transport_gravity_bending_frame(last(expected_frames), angle),
-        )
-    end
+    @test frame(first(internodes))[:, 2] ≈ expected_primary_secondary atol=1.0e-12
 
     for (position, internode) in enumerate(internodes)
-        @test collect(direction(internode)) ≈ expected_directions[position] atol=1.0e-12
-        @test frame(internode) ≈ expected_frames[position] atol=1.0e-12
+        realized = frame(internode)
+        @test collect(direction(internode)) ≈ expected_directions[position] atol=1.0e-6
+        @test realized' * realized ≈ Matrix{Float64}(I, 3, 3) atol=1.0e-10
         if position > 1
-            @test internode[:GravityBendingAngle] ≈ expected_angles[position - 1]
+            # Final determine_plagio uses unit gravity and its squared 1e-4
+            # fallback threshold, independently of the pre-bend light magnitude.
+            main = realized[:, 1]
+            projection = [0.0, 0.0, 1.0] - main[3] .* main
+            expected_secondary = sum(abs2, projection) < 1.0e-4 ?
+                                 [1.0, 0.0, 0.0] : projection
+            expected_secondary -= dot(expected_secondary, main) .* main
+            expected_secondary /= norm(expected_secondary)
+            @test realized[:, 2] ≈ expected_secondary atol=1.0e-6
+            @test internode[:GravityBendingAngle] ≈ expected_angles[position - 1] atol=1.0e-7
         end
     end
 
@@ -1512,13 +1526,24 @@ end
         (tip - base) / norm(tip - base)
     end
 
+    # Independent geometric expectation: mode eight perturbs the near-vertical
+    # main, bends in the gravity plane and then relevels the secondary. It is
+    # deliberately Float64 Rodrigues, not the production Float32 operations;
+    # comparisons below allow their documented single-precision rounding.
     function gravity_rotate(vector, angle)
+        main = copy(vector)
+        if abs(main[1]) < 1.0e-4 && abs(main[2]) < 1.0e-4
+            main[1] = Float64(Float32(1.0e-4))
+        end
         up = [0.0, 0.0, 1.0]
-        axis = cross(vector, up)
+        projection = 100.0 .* (up - main[3] .* main)
+        secondary = sum(abs2, projection) < 1.0e-4 ?
+                    [1.0, 0.0, 0.0] : projection / norm(projection)
+        axis = cross(main, secondary)
         axis /= norm(axis)
-        return cos(angle) * vector +
-               sin(angle) * cross(axis, vector) +
-               (1 - cos(angle)) * dot(axis, vector) * axis
+        bent = cos(angle) * main + sin(angle) * cross(axis, main) +
+               (1 - cos(angle)) * dot(axis, main) * axis
+        return bent / norm(bent)
     end
 
     parameters = BotanicalArchitectureFixtures.parameters(
@@ -1537,7 +1562,7 @@ end
     )
     @test topology.internode[:GravityBendingAngle] ≈ angle
     @test collect(direction(topology.internode)) ≈
-          gravity_rotate(unbent_direction, angle) atol=1.0e-12
+          gravity_rotate(unbent_direction, angle) atol=1.0e-6
 
     persisted_direction = collect(direction(topology.internode))
     build_geometry!(topology)

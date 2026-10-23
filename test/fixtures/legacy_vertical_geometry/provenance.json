@@ -1,0 +1,30 @@
+{
+  "boundary_derivation_sha256": "102bd3ee700ff1c66e338b317b7c404d66d28d4470b3d0592d60eafa3a8e756a",
+  "expectations_sha256": "1f673941aa1ef545a8dc028c2c8236f497d10d5b1bb455578cec4d522b3e7df2",
+  "final_projection_target": [
+    0,
+    0,
+    1
+  ],
+  "first_projection_target": [
+    0,
+    0,
+    100
+  ],
+  "harness_sha256": "27c2ddadf146deec75e1fbb9fc71f4d8d9ca46cd7737eab4e6e5ff7002543c08",
+  "image_sha256": "sha256:7fdd5dc27e319623cb87a34be40eb4a6775933076fd1ae04e83966ddf02e7cf8",
+  "julia_executed": false,
+  "kind": "native_cpp_tiny_frame_observer",
+  "native_sources": {
+    "VitisCore/Archive.cpp": "289911b53433005f35b9d87c3175a2a1aee4949b71400bb67d2fde1502bbb533",
+    "VitisCore/Include/UtilMath.h": "1cdbfc23beb2577fa0ab5eb8a2feeed32a88c0edd667f6005e3edb307a330443",
+    "VitisCore/Matrix.cpp": "29291229e480779a94f380c3e02f5fda8a539804e6566375e099f990f03040af",
+    "VitisCore/Vector.cpp": "1d31a26b90b372a477ee70e935dd985283ecfe687a5af5edacde64bf279eae0a",
+    "VitisCore/VitisConfig.cpp": "9ee386fb54ec65d68b52615d03a217f3f00827bbaa29ad892f63d129113afb2e",
+    "VitisCore/VitisObject.cpp": "715a39765033c015b5b22792bcc8b413bd9164c8ee0956d99b3e0a998e2e1c8e",
+    "VitisModels/AmapSimMod/GeomBrancAMAP.cpp": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66"
+  },
+  "random_draws": 0,
+  "raw_sha256": "d79f02f23a8e7888e6febbfe297f961b8d0229c9e3904ba85a7d55a221d3c8e4",
+  "scientific_boundary": "native original Vector3/Matrix4/projection_plan operations; copied source-level mode8/insertion sequence; Gram-Schmidt boundary values derived separately in Python, not native proper frames"
+}

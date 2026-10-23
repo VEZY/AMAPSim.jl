@@ -1,0 +1,598 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+amapsim_source = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+inline_enabled = 0
+julia_version = "1.13.1"
+opt_level = 0
+schema_version = 1
+scope = "No GL, capture, geometry reconstruction or visual performance qualification; all 26 frozen live scientific/runtime/RNG checkpoints, repeated after reset."
+status = "running"
+
+[canonical_smokes]
+dictionary_insertion_order_equal = true
+priority_queue_forward_reverse_different = true
+priority_queue_insertion_order_equal = true
+
+[oracle_module_load]
+allocated_bytes = 27681024
+allocation_count = 545423
+compile_seconds = 0.087487793
+gc_seconds = 0.0
+recompile_seconds = 0.039049502
+seconds = 0.212713375
+
+[oracle_preparation]
+allocated_bytes = 3690974928
+allocation_count = 48428507
+compile_seconds = 2.70995534
+gc_seconds = 0.472214333
+recompile_seconds = 0.0
+seconds = 12.109288625
+
+[[profiles]]
+checkpoint_count = 22
+profile = "rauh"
+
+    [profiles.initialization]
+    allocated_bytes = 2682571752
+    allocation_count = 51368892
+    compile_seconds = 9.522238915
+    gc_seconds = 0.446551248
+    recompile_seconds = 0.0
+    seconds = 9.568004375
+
+    [profiles.reset]
+    allocated_bytes = 22133624
+    allocation_count = 480050
+    compile_seconds = 0.082763665
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.10180525
+
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440941176adbde29a2f609bf2661597b160a2d092c528885a2c99b2909159bdeac9913560709dbd5633b8ba54936"
+architecture_rng_sha256 = "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e"
+canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "5d24f3ee87d7be95fc03b511acdd1df34ca726bac24c66863873aa1187373a61"
+historical_raw_runtime_repr_matches = true
+historical_raw_runtime_repr_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+horizon = 0.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+simulation_step = 1
+source_runtime_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 1389120776
+    allocation_count = 21530470
+    compile_seconds = 1.632606167
+    gc_seconds = 0.109623543
+    recompile_seconds = 0.0
+    seconds = 3.736326583
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44093d8b494545b7d6e3095cf4cd69716645c7090878af4b619b4d0b0994bd06c55567966309dbd5633b8ba54936"
+architecture_rng_sha256 = "97ae8312748f59c1691a913d684804d2d95c884a1ddce46db5ec187ca385eea2"
+canonical_runtime_sha256 = "490b2f0defae1b775e44d839eecb25fc954c8a405e6d21f286b2052d9a273191"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "ab9be220daeb30c39baedfed17423d4003232f2e061449217b6f952f455f7f71"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "639917dcc3aca71c8997643908b00692f4a57b90d4389757d580812221a51633"
+horizon = 0.25
+profile = "rauh"
+reference_canonical_runtime_sha256 = "490b2f0defae1b775e44d839eecb25fc954c8a405e6d21f286b2052d9a273191"
+simulation_step = 2
+source_runtime_sha256 = "8af0cfc4facdea3d34a2fffb057ac9917ff82dc52dc9a87af8e0ac7974f57fa4"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 766610192
+    allocation_count = 9824945
+    compile_seconds = 0.068078209
+    gc_seconds = 0.059183167
+    recompile_seconds = 0.0
+    seconds = 2.093172792
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440905ab7884aeae5be409a80dd9b9cfa26ab509a7257ce358a51a22098f70dc7f39df933309dbd5633b8ba54936"
+architecture_rng_sha256 = "e764ac876eca8c7aa4de74766a26b101441f25dbb9756521082dc81aa202ce1d"
+canonical_runtime_sha256 = "1019fbbe115310cdb08e916ac2703e659c5632619d42226973221a13885fa1b4"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "c1b966438187613436a20ba73028b3e008e5da8120ad2fb025684311318ebe73"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "0576d4c856590dd16d3b3217c0b6f0fd412cc8cdfed22dbc7384d3a27be86853"
+horizon = 0.5
+profile = "rauh"
+reference_canonical_runtime_sha256 = "1019fbbe115310cdb08e916ac2703e659c5632619d42226973221a13885fa1b4"
+simulation_step = 3
+source_runtime_sha256 = "04e744b14913abd9ea0a3a58b0b146283e615feff0db30cff0f596682f289645"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 813219936
+    allocation_count = 10132993
+    compile_seconds = 0.001947291
+    gc_seconds = 0.055022749
+    recompile_seconds = 0.0
+    seconds = 2.173248125
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+canonical_runtime_sha256 = "6c7b4012cca700031afe7c7636362ce413bc578298cd2a5a6ee5feb8354962ef"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "0bb5c602f4a8aca9a67441a2807b8d63c1c1191f62374346baaee2f7171b1b01"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "2dde5b09ef603ef5814393b326896fcca704b6520cb247dfd99d096f6fc47210"
+horizon = 0.75
+profile = "rauh"
+reference_canonical_runtime_sha256 = "6c7b4012cca700031afe7c7636362ce413bc578298cd2a5a6ee5feb8354962ef"
+simulation_step = 4
+source_runtime_sha256 = "8d8a25649548dc25af92fa9b0134eb28bf2165bbe4e798b99b98307aa10491cd"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 952639064
+    allocation_count = 11184600
+    compile_seconds = 0.007126665
+    gc_seconds = 0.143388708
+    recompile_seconds = 0.0
+    seconds = 2.430890417
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+canonical_runtime_sha256 = "fe282634a0772f16e223762c80c65e4b10ba5d7bbe5b732d545d2662b08874d4"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "0bb5c602f4a8aca9a67441a2807b8d63c1c1191f62374346baaee2f7171b1b01"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "b9ad9fb40f7ac71fe93a11756868ccef978d6adf5d46e3dbcbc820794dbd3437"
+horizon = 1.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "fe282634a0772f16e223762c80c65e4b10ba5d7bbe5b732d545d2662b08874d4"
+simulation_step = 5
+source_runtime_sha256 = "56a81a669bf20c022d9ba98153a14f673a244cdf54b39b687f7a8eb2d5fd5596"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 869258848
+    allocation_count = 10848541
+    compile_seconds = 0.0
+    gc_seconds = 0.045288043
+    recompile_seconds = 0.0
+    seconds = 2.345374625
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44094719fd7f84ff296b09c673ae5d29378c2e09965a317c36ff0d120973fb18a2381ee92c09dbd5633b8ba54936"
+architecture_rng_sha256 = "86885b7c7e67edcd890a4818e0a1689d14952a70bf8be7203f52c0dddffed3e5"
+canonical_runtime_sha256 = "117502fbf5f305bb2a69e3a988d759571e4588c2ef61d76da952adbdb58112bb"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "1614b50cf45ce25ccddb14f8abbc6c176af805fb91bc2743604aa86b81f100f6"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "b9a7169b7ae38cadb529928cf6d95e17b3c74664232e8d6944bbeec2d4e63c0c"
+horizon = 1.25
+profile = "rauh"
+reference_canonical_runtime_sha256 = "117502fbf5f305bb2a69e3a988d759571e4588c2ef61d76da952adbdb58112bb"
+simulation_step = 6
+source_runtime_sha256 = "d52783754d8031c353a497c568a82c028b8997bf3ed2bb5d6b2dae6310d5c027"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 1478578088
+    allocation_count = 15852073
+    compile_seconds = 0.017628084
+    gc_seconds = 0.095291128
+    recompile_seconds = 0.0
+    seconds = 2.996105792
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409a1e55425c0da780d092a239236734d2c4109c74e854f3726fe3209ab2e351d88de6c2a09dbd5633b8ba54936"
+architecture_rng_sha256 = "d375ae854259ac8d83fa2a2520fe363a7987b01e4966c8c85d1402fb4896567a"
+canonical_runtime_sha256 = "026942342de24587e92c5cec98c98d2f6c62a852ed3a0127f273fba98ca89c8b"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "80b5f5c8117c2d43a6dfa00957798e2b2eba211703abfc5f738b3fffe50f7147"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "2d45b534819e89cd4d5bd5d457ef65c535fa5c0becdc01ddb182b6725e34c9ca"
+horizon = 1.5
+profile = "rauh"
+reference_canonical_runtime_sha256 = "026942342de24587e92c5cec98c98d2f6c62a852ed3a0127f273fba98ca89c8b"
+simulation_step = 7
+source_runtime_sha256 = "64caf508a9fa95a2ae01a9c275e21752c7f38644bfc3d8e6a92184c4586ca93a"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 1665554688
+    allocation_count = 18448211
+    compile_seconds = 0.0
+    gc_seconds = 0.207566789
+    recompile_seconds = 0.0
+    seconds = 3.410612417
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440923f3919b2b0bb17309f0d1aedf989e7bce09b7af3b160dd0414009ea1da32d54ac06cc09dbd5633b8ba54936"
+architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+canonical_runtime_sha256 = "a599d74aa7ae00a9b40cf7a4c4c444758d28dca43c2ebccb88f006f3d37365f3"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "c45226f446d8dfcc60cb128024c1038651bc44227b73ffdec6571a65247032fa"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "444ae045cf94ab61648de07fae816cfe13b9ed5cb1d3544fe14adebb450e56a7"
+horizon = 1.75
+profile = "rauh"
+reference_canonical_runtime_sha256 = "a599d74aa7ae00a9b40cf7a4c4c444758d28dca43c2ebccb88f006f3d37365f3"
+simulation_step = 8
+source_runtime_sha256 = "14f29a706613d779faab80ba215cfc0ce97edb07739cc8efcc127aa0c65b612e"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 1733328832
+    allocation_count = 19551431
+    compile_seconds = 0.0
+    gc_seconds = 0.09340129
+    recompile_seconds = 0.0
+    seconds = 3.607695875
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440923f3919b2b0bb17309f0d1aedf989e7bce09b7af3b160dd0414009ea1da32d54ac06cc09dbd5633b8ba54936"
+architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+canonical_runtime_sha256 = "2a2c80a628ec5cbd7188acce1e66f57e7589d1a517d3a0f2e89573f2d0699cb6"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "c45226f446d8dfcc60cb128024c1038651bc44227b73ffdec6571a65247032fa"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "e2fbaa9eb194c9a1381443f205be7920cbd8189b3a648e5a0575a3c89ebd42d2"
+horizon = 2.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "2a2c80a628ec5cbd7188acce1e66f57e7589d1a517d3a0f2e89573f2d0699cb6"
+simulation_step = 9
+source_runtime_sha256 = "8d0d76f489cb5adc5ffae69fb18be6ba9111d29642729a0fbcb0e080e61b6d8b"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 1543037456
+    allocation_count = 18680850
+    compile_seconds = 0.0
+    gc_seconds = 0.079474584
+    recompile_seconds = 0.0
+    seconds = 3.484030375
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440924d9672916e74663092cc994120fd3b7d70923256bece38070f0099ab7adb31ab4d02409dbd5633b8ba54936"
+architecture_rng_sha256 = "4c70e4e446974433526a4ed7bc232e57e5e22792bce3d812baeee277c45b40bd"
+canonical_runtime_sha256 = "d721616e2fe2cd5fe3264d9b6d96ba9e597c77ce069f9642060d3073567c6268"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "0e11b1b1fdd2ac80fba66be3eb1bdc3380733282d995fc79d228b718a4ec9d49"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "908278ed7eba1407ec542eb5cf74f8d9806d52b62e9567828204015704173c1b"
+horizon = 2.25
+profile = "rauh"
+reference_canonical_runtime_sha256 = "d721616e2fe2cd5fe3264d9b6d96ba9e597c77ce069f9642060d3073567c6268"
+simulation_step = 10
+source_runtime_sha256 = "8d92596de691af76243db9f6176eeb4df5013254f7cd836f1aa9fc01f8fd6d2b"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 4999267776
+    allocation_count = 47766129
+    compile_seconds = 0.021116708
+    gc_seconds = 0.360269583
+    recompile_seconds = 0.0
+    seconds = 7.362584917
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440980ef3a27ee18f8cc096188568262cace2c09a651420155f5943009161e32218616d02709dbd5633b8ba54936"
+architecture_rng_sha256 = "0372317449afaadd6d6d9015e804718f37c155d7d3a8aaddf7cc45c62e41738a"
+canonical_runtime_sha256 = "a728decccaa79de9fb16c86657175532bd9fb3ffac56c0569394fd2826f4b576"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "303641cbff6640052d2b471802420e144fa20a011c16c4ecde5a13f2b035aff8"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "843641914e8e215970c80f56af2e876bb17e9147f0f5bf20b735addb2a5a80a6"
+horizon = 2.5
+profile = "rauh"
+reference_canonical_runtime_sha256 = "a728decccaa79de9fb16c86657175532bd9fb3ffac56c0569394fd2826f4b576"
+simulation_step = 11
+source_runtime_sha256 = "4656a7b6e454da71d8dd77dcc208a2e82cbb47f030cc58966228f3a7a306fc05"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 4514112640
+    allocation_count = 50130401
+    compile_seconds = 0.0
+    gc_seconds = 0.375122415
+    recompile_seconds = 0.0
+    seconds = 8.024654833
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409f811d31b7db2714d094ede028ad904c6a209645e24c9a7bfa84a095f12ef0d0c2c798b09dbd5633b8ba54936"
+architecture_rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+canonical_runtime_sha256 = "532ab19de1f15ebd9718f7ef06e587fddfcb10bcfccfcded42feb327fc838e9c"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "10565246f24a2cf6dae7bda2ce77a386c2f3b386dfc94f914b325da8ba428bb9"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "fbcdc4016141820a89d3d39ccecb271dc5deec68085cdbc2fca49cf69de28883"
+horizon = 2.75
+profile = "rauh"
+reference_canonical_runtime_sha256 = "532ab19de1f15ebd9718f7ef06e587fddfcb10bcfccfcded42feb327fc838e9c"
+simulation_step = 12
+source_runtime_sha256 = "5eedd6e2bc8631eb8024453ab34cc013d0e5eaed444e1ebdf937d4f6d8b9fc76"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 4249159264
+    allocation_count = 49712130
+    compile_seconds = 0.0
+    gc_seconds = 0.35434346
+    recompile_seconds = 0.0
+    seconds = 8.272663042
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409f811d31b7db2714d094ede028ad904c6a209645e24c9a7bfa84a095f12ef0d0c2c798b09dbd5633b8ba54936"
+architecture_rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+canonical_runtime_sha256 = "8c4674bb444175b85d230160ad8474052aedea207572ee0a2a271eb41430ee2b"
+canonical_runtime_status_property_count = 16
+cycle = 1
+frozen_source_attributes_sha256 = "10565246f24a2cf6dae7bda2ce77a386c2f3b386dfc94f914b325da8ba428bb9"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "cd759a1f4a6db0460a3c9d1cfedcc0ed32c8dc39bbf1c5b92ae33fad40429980"
+horizon = 3.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "8c4674bb444175b85d230160ad8474052aedea207572ee0a2a271eb41430ee2b"
+simulation_step = 13
+source_runtime_sha256 = "ab9b8f02beeaa96225a73f880abd0a0314847ed08d60e5571a7ebc68484a321a"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 3916580032
+    allocation_count = 47967001
+    compile_seconds = 0.0
+    gc_seconds = 0.356901462
+    recompile_seconds = 0.0
+    seconds = 8.080834334
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440941176adbde29a2f609bf2661597b160a2d092c528885a2c99b2909159bdeac9913560709dbd5633b8ba54936"
+architecture_rng_sha256 = "1e78513357549bce8ddfb9478465ebe5db76255d2a617585876932b605c39d4e"
+canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "5d24f3ee87d7be95fc03b511acdd1df34ca726bac24c66863873aa1187373a61"
+historical_raw_runtime_repr_matches = true
+historical_raw_runtime_repr_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+horizon = 0.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "dd9bc8e6d54463099368f75706de590ffc3248b9835e000cd7dc753c99108dfe"
+simulation_step = 1
+source_runtime_sha256 = "8e551837ffda199c8ad4434c7d2d619ea7dd22cd767922d5f834ebb1ce475b00"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 367321088
+    allocation_count = 4678313
+    compile_seconds = 0.0
+    gc_seconds = 0.017111624
+    recompile_seconds = 0.0
+    seconds = 1.000891833
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44093d8b494545b7d6e3095cf4cd69716645c7090878af4b619b4d0b0994bd06c55567966309dbd5633b8ba54936"
+architecture_rng_sha256 = "97ae8312748f59c1691a913d684804d2d95c884a1ddce46db5ec187ca385eea2"
+canonical_runtime_sha256 = "490b2f0defae1b775e44d839eecb25fc954c8a405e6d21f286b2052d9a273191"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "ab9be220daeb30c39baedfed17423d4003232f2e061449217b6f952f455f7f71"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "639917dcc3aca71c8997643908b00692f4a57b90d4389757d580812221a51633"
+horizon = 0.25
+profile = "rauh"
+reference_canonical_runtime_sha256 = "490b2f0defae1b775e44d839eecb25fc954c8a405e6d21f286b2052d9a273191"
+simulation_step = 2
+source_runtime_sha256 = "8af0cfc4facdea3d34a2fffb057ac9917ff82dc52dc9a87af8e0ac7974f57fa4"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 372203216
+    allocation_count = 4763236
+    compile_seconds = 0.0
+    gc_seconds = 0.020081208
+    recompile_seconds = 0.0
+    seconds = 1.000283042
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440905ab7884aeae5be409a80dd9b9cfa26ab509a7257ce358a51a22098f70dc7f39df933309dbd5633b8ba54936"
+architecture_rng_sha256 = "e764ac876eca8c7aa4de74766a26b101441f25dbb9756521082dc81aa202ce1d"
+canonical_runtime_sha256 = "1019fbbe115310cdb08e916ac2703e659c5632619d42226973221a13885fa1b4"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "c1b966438187613436a20ba73028b3e008e5da8120ad2fb025684311318ebe73"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "0576d4c856590dd16d3b3217c0b6f0fd412cc8cdfed22dbc7384d3a27be86853"
+horizon = 0.5
+profile = "rauh"
+reference_canonical_runtime_sha256 = "1019fbbe115310cdb08e916ac2703e659c5632619d42226973221a13885fa1b4"
+simulation_step = 3
+source_runtime_sha256 = "04e744b14913abd9ea0a3a58b0b146283e615feff0db30cff0f596682f289645"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 389416160
+    allocation_count = 4977666
+    compile_seconds = 0.0
+    gc_seconds = 0.024273417
+    recompile_seconds = 0.0
+    seconds = 1.05512225
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+canonical_runtime_sha256 = "6c7b4012cca700031afe7c7636362ce413bc578298cd2a5a6ee5feb8354962ef"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "0bb5c602f4a8aca9a67441a2807b8d63c1c1191f62374346baaee2f7171b1b01"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "2dde5b09ef603ef5814393b326896fcca704b6520cb247dfd99d096f6fc47210"
+horizon = 0.75
+profile = "rauh"
+reference_canonical_runtime_sha256 = "6c7b4012cca700031afe7c7636362ce413bc578298cd2a5a6ee5feb8354962ef"
+simulation_step = 4
+source_runtime_sha256 = "8d8a25649548dc25af92fa9b0134eb28bf2165bbe4e798b99b98307aa10491cd"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 437834000
+    allocation_count = 5424239
+    compile_seconds = 0.0
+    gc_seconds = 0.027610376
+    recompile_seconds = 0.0
+    seconds = 1.126903417
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44099771a806b06f9e0c09019ea49babee92e309d06cb01c0745097f099ec4278d06b91a2d09dbd5633b8ba54936"
+architecture_rng_sha256 = "fef50f8f12d4c27d2c03b18e625f597c22ed005a1f40f9a64d4848175d6fcb0b"
+canonical_runtime_sha256 = "fe282634a0772f16e223762c80c65e4b10ba5d7bbe5b732d545d2662b08874d4"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "0bb5c602f4a8aca9a67441a2807b8d63c1c1191f62374346baaee2f7171b1b01"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "b9ad9fb40f7ac71fe93a11756868ccef978d6adf5d46e3dbcbc820794dbd3437"
+horizon = 1.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "fe282634a0772f16e223762c80c65e4b10ba5d7bbe5b732d545d2662b08874d4"
+simulation_step = 5
+source_runtime_sha256 = "56a81a669bf20c022d9ba98153a14f673a244cdf54b39b687f7a8eb2d5fd5596"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 437833968
+    allocation_count = 5424239
+    compile_seconds = 0.0
+    gc_seconds = 0.029060668
+    recompile_seconds = 0.0
+    seconds = 1.132897875
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d44094719fd7f84ff296b09c673ae5d29378c2e09965a317c36ff0d120973fb18a2381ee92c09dbd5633b8ba54936"
+architecture_rng_sha256 = "86885b7c7e67edcd890a4818e0a1689d14952a70bf8be7203f52c0dddffed3e5"
+canonical_runtime_sha256 = "117502fbf5f305bb2a69e3a988d759571e4588c2ef61d76da952adbdb58112bb"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "1614b50cf45ce25ccddb14f8abbc6c176af805fb91bc2743604aa86b81f100f6"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "b9a7169b7ae38cadb529928cf6d95e17b3c74664232e8d6944bbeec2d4e63c0c"
+horizon = 1.25
+profile = "rauh"
+reference_canonical_runtime_sha256 = "117502fbf5f305bb2a69e3a988d759571e4588c2ef61d76da952adbdb58112bb"
+simulation_step = 6
+source_runtime_sha256 = "d52783754d8031c353a497c568a82c028b8997bf3ed2bb5d6b2dae6310d5c027"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 565675184
+    allocation_count = 7118604
+    compile_seconds = 0.0
+    gc_seconds = 0.033302957
+    recompile_seconds = 0.0
+    seconds = 1.378992792
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d4409a1e55425c0da780d092a239236734d2c4109c74e854f3726fe3209ab2e351d88de6c2a09dbd5633b8ba54936"
+architecture_rng_sha256 = "d375ae854259ac8d83fa2a2520fe363a7987b01e4966c8c85d1402fb4896567a"
+canonical_runtime_sha256 = "026942342de24587e92c5cec98c98d2f6c62a852ed3a0127f273fba98ca89c8b"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "80b5f5c8117c2d43a6dfa00957798e2b2eba211703abfc5f738b3fffe50f7147"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "2d45b534819e89cd4d5bd5d457ef65c535fa5c0becdc01ddb182b6725e34c9ca"
+horizon = 1.5
+profile = "rauh"
+reference_canonical_runtime_sha256 = "026942342de24587e92c5cec98c98d2f6c62a852ed3a0127f273fba98ca89c8b"
+simulation_step = 7
+source_runtime_sha256 = "64caf508a9fa95a2ae01a9c275e21752c7f38644bfc3d8e6a92184c4586ca93a"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 684091328
+    allocation_count = 8474646
+    compile_seconds = 0.0
+    gc_seconds = 0.05719625
+    recompile_seconds = 0.0
+    seconds = 1.637974709
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440923f3919b2b0bb17309f0d1aedf989e7bce09b7af3b160dd0414009ea1da32d54ac06cc09dbd5633b8ba54936"
+architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+canonical_runtime_sha256 = "a599d74aa7ae00a9b40cf7a4c4c444758d28dca43c2ebccb88f006f3d37365f3"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "c45226f446d8dfcc60cb128024c1038651bc44227b73ffdec6571a65247032fa"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "444ae045cf94ab61648de07fae816cfe13b9ed5cb1d3544fe14adebb450e56a7"
+horizon = 1.75
+profile = "rauh"
+reference_canonical_runtime_sha256 = "a599d74aa7ae00a9b40cf7a4c4c444758d28dca43c2ebccb88f006f3d37365f3"
+simulation_step = 8
+source_runtime_sha256 = "14f29a706613d779faab80ba215cfc0ce97edb07739cc8efcc127aa0c65b612e"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 777323312
+    allocation_count = 9337837
+    compile_seconds = 0.0
+    gc_seconds = 0.026374375
+    recompile_seconds = 0.0
+    seconds = 1.735486583
+[[rows]]
+architecture_rng_serialized_hex = "374a4c1e0400000035100107586f736869726f1f0b5cfda1805984119a025fc9a284823f9a010652616e646f6d440923f3919b2b0bb17309f0d1aedf989e7bce09b7af3b160dd0414009ea1da32d54ac06cc09dbd5633b8ba54936"
+architecture_rng_sha256 = "7d94d6fba908e4e9a572173ce33b7e06663caf0dd0da2aaf1e818e70f94080d8"
+canonical_runtime_sha256 = "2a2c80a628ec5cbd7188acce1e66f57e7589d1a517d3a0f2e89573f2d0699cb6"
+canonical_runtime_status_property_count = 16
+cycle = 2
+frozen_source_attributes_sha256 = "c45226f446d8dfcc60cb128024c1038651bc44227b73ffdec6571a65247032fa"
+historical_raw_runtime_repr_matches = false
+historical_raw_runtime_repr_sha256 = "e2fbaa9eb194c9a1381443f205be7920cbd8189b3a648e5a0575a3c89ebd42d2"
+horizon = 2.0
+profile = "rauh"
+reference_canonical_runtime_sha256 = "2a2c80a628ec5cbd7188acce1e66f57e7589d1a517d3a0f2e89573f2d0699cb6"
+simulation_step = 9
+source_runtime_sha256 = "8d0d76f489cb5adc5ffae69fb18be6ba9111d29642729a0fbcb0e080e61b6d8b"
+status = "exact_live_match"
+
+    [rows.validation]
+    allocated_bytes = 777323280
+    allocation_count = 9337837
+    compile_seconds = 0.0
+    gc_seconds = 0.045388376
+    recompile_seconds = 0.0
+    seconds = 1.785472125
+
+[source_sha256_before]
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Manifest.toml" = "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/Project.toml" = "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/perf3_geometry.jl" = "96b7a5b1284f50fe1858f75085ae695eb5db03de4ff65ca81496a1ad76bcf274"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/engine.jl" = "f5c3f3c8cba174908b8281df145186f8724a07f198e121a4257449bb610a4b0a"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-oracle.jl" = "9b174e843fc88cc05e7c087c1cb7cbb2d7e6dbc2d57a494d35489de9b1102dab"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl" = "de7a4cc1e52b4ec7893b0fcdfef231b77ae9c4079796c3e2d9999295457fb966"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl" = "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/event_queue.jl" = "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl" = "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl" = "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/site_ledger.jl" = "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/generation.jl" = "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/reconstruction.jl" = "a5d5c3f22d8ef4f06dcffe589204147da96d82ba0fc7e0db741735a7a92d6a6a"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/geometry/secondary_growth.jl" = "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/modeling.jl" = "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl" = "32aa1bf0fe3e7e2d2546cbae6a96ecc9d69edfc755a6d4ef3cc8c7e24037f926"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/applications.jl" = "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/categories.jl" = "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/fpa_import.jl" = "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/initiation.jl" = "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl" = "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/registry.jl" = "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/replacement.jl" = "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/switching.jl" = "94b71d3fa1dd48dff3904194f0e26fee3cd4437bf0e71b8eaa2b5af63413ffcf"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/templates.jl" = "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/toml_exchange.jl" = "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/manifest.jl" = "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/mtg.jl" = "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/outputs/tables.jl" = "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl" = "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_fpa.jl" = "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/legacy_schema.jl" = "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl" = "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/stochastic/sampling.jl" = "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/normalization.jl" = "a6d71df17c0093016e1d6d36ddca914c3e9f7b7be7816093c722e71b743e6e56"
+"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/topology/schema.jl" = "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin" = "37a99ca55f44ce4f0918fa89785d81a6de4922ad8eeee7b05a8536d8f6db4667"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-geometry-2026-10-22/inputs/frozen-inputs.bin.toml" = "b2b8ef941cf84ebd65d1be4aaf809ea8169867a7e490fe061cf52c121f7acfca"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/science-preflight.jl" = "b584321b3dbca3400cb47a4ee7a51cd7e14c96410119ad20983e601a84bd28b2"
+"/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-view-2026-10-22/comparison/comparison.toml" = "cfd54a2177ca1b65e2662f56e9f3ad40d3c3181e3e172515d3162f6983ab7fd7"

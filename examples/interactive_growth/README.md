@@ -89,10 +89,21 @@ exceptions. Its geometry timings are separate from the earlier GL frame results.
 ## Experimental complete-pipeline validator
 
 `validate_pipeline.jl` prepares frozen-state/runtime/mesh/RNG checks, separated
-frame timings and repeated-cycle memory/lifecycle observations. Its complete
-Rauh/Merisier run is **not yet qualified**. The current experiment did not obtain
-warm trajectories or a multi-cycle memory result, and its original interactive
-REPL watchdog did not guarantee termination at the requested hard deadline.
-Use the [partial evidence and remaining work](../../dev/evidence/perf3-pipeline-2026-10-22/README.md)
-to distinguish the confirmed screen-cleanup correction from the incomplete pilot.
-The regular viewer/controller remain the example's entry point.
+frame timings and repeated-cycle memory/lifecycle observations. The complete
+78-frame O2 Rauh/Merisier protocol is **not yet qualified**.
+
+The [bounded retry](../../dev/evidence/perf3-pipeline-2026-10-23/README.md)
+accepts 13 exact Rauh frames through horizon 3 in O2 before a buffer-collection
+gate fails. Separate O0/noinline short trajectories accept 18 exact frames and
+six strict memory observations across both profiles. After a worker correction
+that releases frame locals before task suspension, all 74 real-control checks
+pass. These O0 diagnostics do not provide new optimized performance estimates.
+All validation children terminate within 571.378 cumulative seconds, below the
+600-second child budget.
+
+The latest closed Makie Figure still retains its destroyed Screen object;
+resource/registry cleanup and controller collection pass. The full validator's
+immediate Screen-object collection requirement must be reconciled with this
+observation before its next complete run. Long-term RSS/VRAM stability and the
+full optimized repeated-cycle measurements remain open. The regular
+viewer/controller remain the example's entry point.

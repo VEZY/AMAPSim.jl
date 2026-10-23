@@ -1,0 +1,121 @@
+{
+  "checks": 2128,
+  "completed_short_memory_cycles": 6,
+  "controls": [],
+  "cumulative_external_child_seconds": 521.029694458,
+  "current_short_sources_verified": false,
+  "external_process_receipts": [
+    {
+      "elapsed_seconds": 4.102849208,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/kill-probe/close-result.json",
+      "running": false,
+      "sha256": "dc6278ed3165df45a37dc24db7ca70415739b900e0f86fdf0d6dbf85f477b3f9",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "elapsed_seconds": 108.097913791,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/preflight/close-result.json",
+      "running": false,
+      "sha256": "c428308502369d9b66d4373ed6a55f154b18c5e42fb4d4143d72ef42d679f583",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "elapsed_seconds": 254.945817708,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/full/close-result.json",
+      "running": false,
+      "sha256": "0492768b52886dadee9b80afca2806dc8aa180a7aa36fdd4264419d8bc0c4803",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 38.042220959,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/lifecycle/close-result.json",
+      "running": false,
+      "sha256": "2d54101593c5273afa97727152c143864544824c7f0f46edc576b7efbc46d1c4",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 115.840892792,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/short/close-result.json",
+      "running": false,
+      "sha256": "04b4481cef39d34c708f2a68292741587a71b6d63d8d570c0521137aca670ea7",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "O0 timings remain diagnostic; they do not establish O2 warm latency or FPS.",
+    "Short horizon0.5 memory/reset observations do not establish stage3 or long-duration RAM/VRAM stability.",
+    "Destroyed-screen object collectability is observational; context/resource registry destruction is a strict lifecycle gate.",
+    "The original failed O2 attempt and original partial audit are preserved as separate evidence.",
+    "Actual capture geometry RNG remains internal; independent reference bytes and unchanged reconstruction source are qualified."
+  ],
+  "memory_cycles": {
+    "merisier": [
+      {
+        "controller_summarysize_bytes": 894861,
+        "current_rss_bytes": 2013560832,
+        "cycle": 0,
+        "julia_gc_live_bytes": 255846504
+      },
+      {
+        "controller_summarysize_bytes": 895197,
+        "current_rss_bytes": 1998782464,
+        "cycle": 1,
+        "julia_gc_live_bytes": 255902040
+      },
+      {
+        "controller_summarysize_bytes": 895197,
+        "current_rss_bytes": 1910718464,
+        "cycle": 2,
+        "julia_gc_live_bytes": 255937224
+      }
+    ],
+    "rauh": [
+      {
+        "controller_summarysize_bytes": 635703,
+        "current_rss_bytes": 1885372416,
+        "cycle": 0,
+        "julia_gc_live_bytes": 253509584
+      },
+      {
+        "controller_summarysize_bytes": 636039,
+        "current_rss_bytes": 1920581632,
+        "cycle": 1,
+        "julia_gc_live_bytes": 253297968
+      },
+      {
+        "controller_summarysize_bytes": 638087,
+        "current_rss_bytes": 2066857984,
+        "cycle": 2,
+        "julia_gc_live_bytes": 253334976
+      }
+    ]
+  },
+  "protected_source_changes_from_full": [
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/validate_pipeline.jl"
+  ],
+  "protected_source_file_count": 287,
+  "qualification": "Bounded O0/noinline horizons0:0.25:0.5 frames and six strict manual memory cycles accepted; real-worker controls failed and full optimized horizon-three pipeline remains unvalidated.",
+  "recorded_control_failure": "pipeline control check failed: rauh: evicted payload is collectible",
+  "recorded_driver_status": "failed",
+  "remaining_authorized_child_seconds": 78.970305542,
+  "short_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/short/short.toml",
+  "short_sha256": "deec423d4309a17caf78931e0e1aa293efd9087a4057056e1557da44ae25a0a8",
+  "status": "passed_partial_short_evidence_audit",
+  "total_frames": 18,
+  "warm_frames": 12,
+  "warm_nonzero_compile_phase_records": [],
+  "warm_phase_record_count": 96,
+  "warm_positive_frames": 8
+}

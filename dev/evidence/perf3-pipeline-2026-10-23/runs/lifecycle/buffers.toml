@@ -1,0 +1,356 @@
+controller_collected_after_scope = true
+current_figure_is_closed_viewer_figure = true
+elapsed_seconds = 3.907440708
+inline_enabled = 0
+opt_level = 0
+retained_history_frames = 2
+retained_metric_records = 3
+scope = "Six synthetic nonempty meshes plus the initial real empty display mesh; no biological trajectory or performance qualification."
+screen_collected_after_scope = false
+status = "completed_observation"
+
+[close]
+controller_closed = true
+listeners_cleared = true
+retained_history_frames = 0
+retained_metric_records = 0
+screen_closed = true
+screen_destroyed = true
+screen_registry_restored = true
+
+[[observations]]
+cumulative_peak_rss_bytes = 0x93fe0000
+gc_live_bytes = 164619480
+phase = "six_published_before_close"
+retained_owner_vectors = 2
+retained_vertex_vectors = 2
+
+    [[observations.buffers]]
+    horizon = 0.0
+    index = 0
+    owner_count = 0
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 0
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.25
+    index = 1
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.5
+    index = 2
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.75
+    index = 3
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.0
+    index = 4
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.25
+    index = 5
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = true
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = true
+    [[observations.buffers]]
+    horizon = 1.5
+    index = 6
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = true
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = true
+[[observations]]
+cumulative_peak_rss_bytes = 0x940a8000
+gc_live_bytes = 163058040
+phase = "after_reset_with_viewer_retained"
+retained_owner_vectors = 0
+retained_vertex_vectors = 0
+
+    [[observations.buffers]]
+    horizon = 0.0
+    index = 0
+    owner_count = 0
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 0
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.25
+    index = 1
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.5
+    index = 2
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.75
+    index = 3
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.0
+    index = 4
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.25
+    index = 5
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.5
+    index = 6
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+[[observations]]
+cumulative_peak_rss_bytes = 0x940c8000
+gc_live_bytes = 162356680
+phase = "after_close_with_viewer_retained"
+retained_owner_vectors = 0
+retained_vertex_vectors = 0
+
+    [[observations.buffers]]
+    horizon = 0.0
+    index = 0
+    owner_count = 0
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 0
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.25
+    index = 1
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.5
+    index = 2
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.75
+    index = 3
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.0
+    index = 4
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.25
+    index = 5
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.5
+    index = 6
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+[[observations]]
+cumulative_peak_rss_bytes = 0x940c8000
+gc_live_bytes = 161847792
+phase = "after_scope_release"
+retained_owner_vectors = 0
+retained_vertex_vectors = 0
+
+    [[observations.buffers]]
+    horizon = 0.0
+    index = 0
+    owner_count = 0
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 0
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.25
+    index = 1
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.5
+    index = 2
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 0.75
+    index = 3
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.0
+    index = 4
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.25
+    index = 5
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false
+    [[observations.buffers]]
+    horizon = 1.5
+    index = 6
+    owner_count = 1
+    owner_type = "Vector{Int64}"
+    owners_mutable = true
+    owners_retained = false
+    vertex_count = 3
+    vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+    vertices_mutable = true
+    vertices_retained = false

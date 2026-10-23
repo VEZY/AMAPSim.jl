@@ -1,0 +1,95 @@
+{
+  "checks": 377,
+  "control_assertions": 74,
+  "cumulative_external_child_seconds": 571.378339083,
+  "current_final_sources_verified": true,
+  "external_process_receipts": [
+    {
+      "elapsed_seconds": 4.102849208,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/kill-probe/close-result.json",
+      "running": false,
+      "sha256": "dc6278ed3165df45a37dc24db7ca70415739b900e0f86fdf0d6dbf85f477b3f9",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "elapsed_seconds": 108.097913791,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/preflight/close-result.json",
+      "running": false,
+      "sha256": "c428308502369d9b66d4373ed6a55f154b18c5e42fb4d4143d72ef42d679f583",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "elapsed_seconds": 254.945817708,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/full/close-result.json",
+      "running": false,
+      "sha256": "0492768b52886dadee9b80afca2806dc8aa180a7aa36fdd4264419d8bc0c4803",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 38.042220959,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/lifecycle/close-result.json",
+      "running": false,
+      "sha256": "2d54101593c5273afa97727152c143864544824c7f0f46edc576b7efbc46d1c4",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 115.840892792,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/short/close-result.json",
+      "running": false,
+      "sha256": "04b4481cef39d34c708f2a68292741587a71b6d63d8d570c0521137aca670ea7",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 50.348644625,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/final-controls/close-result.json",
+      "running": false,
+      "sha256": "1d51ae9d81b54ddd6018a78da42a913f6b847a0682373387f281007ee6243f41",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "No additional scientific trajectories or geometry timings run in this control-only child.",
+    "History RNG preservation is the executed full-RNG-object equality gate; 18 prior manual frames retain their serialized-RNG qualification separately.",
+    "Destroyed screen object collectability remains observational; required registry/resource/callback/task cleanup gates passed.",
+    "Short control cycles do not establish long-duration RAM/VRAM stability or O2 performance."
+  ],
+  "profiles": [
+    {
+      "check_count": 37,
+      "controller_collectible_after_scope": true,
+      "makie_current_figure_retains_owned_closed_figure": true,
+      "profile": "rauh",
+      "reset_memory_observation_count": 4,
+      "screen_collectible_after_scope": false
+    },
+    {
+      "check_count": 37,
+      "controller_collectible_after_scope": true,
+      "makie_current_figure_retains_owned_closed_figure": true,
+      "profile": "merisier",
+      "reset_memory_observation_count": 4,
+      "screen_collectible_after_scope": false
+    }
+  ],
+  "protected_source_changes_from_short": [
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/viewer.jl"
+  ],
+  "qualification": "Both real-worker profile controls and lifecycle gates pass on short horizon0.5 at O0; full optimized horizon-three pipeline remains unvalidated.",
+  "remaining_authorized_child_seconds": 28.621660916999986,
+  "report_path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/final-controls/controls.toml",
+  "report_sha256": "db946532fc64b0cbb27426ee24a751fbab51c53eefe534a40f8321b357e0a11c",
+  "status": "passed_controls_evidence_audit"
+}

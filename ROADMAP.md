@@ -823,8 +823,30 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   ultérieur est nécessaire. Le plafond strict de terminaison à 600 s n'est donc
   pas certifié. Aucun nouveau run Julia après cet arrêt. Voir les
   [preuves partielles et limites](dev/evidence/perf3-pipeline-2026-10-22/README.md).
-  **Suite bornée :** re-mesurer le pipeline interactif complet, la cadence et
-  la mémoire sur des frames répétées avant une reconstruction partielle globale.
+  **Reprise bornée (2026-10-23) :** les 13 états Rauh `0:0,25:3` passent
+  les comparaisons exactes source/runtime/RNG/affichage en O2 ; le pilote
+  s'arrête ensuite à la garde de collecte des buffers, avant les cycles chauds.
+  Les observations WeakRef sont isolées dans des fonctions non inlinées et
+  les détails de rétention sont sauvegardés avant chaque échec. Un diagnostic
+  O0 court sur les deux profils (`0:0,25:0,5`, trois cycles chacun) passe
+  **18 frames exactes et six observations mémoire strictes** ; ses 96 mesures
+  de phases chaudes ont des compteurs de compilation nuls. Il ne remplace pas
+  les mesures optimisées jusqu'à 3. Le worker conservait une ancienne frame
+  après consultation de l'historique ; chaque opération retourne désormais
+  avant la suspension de la tâche. Après cette correction, **74 contrôles
+  réels** passent sur les deux profils, fermeture et libération des anciens
+  buffers/scènes comprises. Les sources scientifiques et les appels RNG sont
+  inchangés. Les six processus contrôlés par Kaimon totalisent **571,378 s**,
+  terminaison effective vérifiée sous le budget cumulé de 600 s.
+  Les contrôleurs/scènes sont collectés ; l'objet Screen détruit reste visible
+  via la dernière Figure globale de Makie, malgré la libération des ressources
+  et registres. Le validateur global exige encore sa collecte immédiate :
+  ce contrat doit être clarifié avant de reprendre les 78 frames O2.
+  **PERF-3 reste ouvert** ; aucune stabilité RSS/VRAM ni performance O2 chaude
+  nouvelle n'est annoncée. Voir les [résultats et limites de la reprise](dev/evidence/perf3-pipeline-2026-10-23/README.md).
+  **Suite bornée :** clarifier la rétention de la dernière Figure/Screen, puis
+  reprendre le pipeline O2 complet avec un précontrôle plus court, avant une
+  reconstruction partielle globale.
   PlantGeom reste propriétaire des dépendances et invalidations scientifiques
   (forme, dimensions/unités, poses/supports, topologie, options/contraintes),
   des exports/lumière et des déformations physiques. Les dépendances inconnues,

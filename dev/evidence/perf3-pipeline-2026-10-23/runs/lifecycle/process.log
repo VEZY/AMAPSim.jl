@@ -1,0 +1,20 @@
+CONTROLS_DIAGNOSTIC_ERROR pipeline control check failed: rauh: evicted payload is collectible
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] (::var"#require#pipeline_control_run##0"{Symbol, Vector{String}})(condition::Bool, label::String)
+   @ Main ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:30
+ [3] pipeline_control_run(Viewer::Module, profile::Symbol)
+   @ Main ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:105
+ [4] validate_pipeline_controls(Viewer::Module, output::String)
+   @ Main ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:195
+ [5] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/lifecycle-driver.jl:9
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [8] _start()
+   @ Base ./client.jl:577
+BUFFER_DIAGNOSTIC status=completed_observation elapsed=3.907440708
+LIFECYCLE_DIAGNOSTIC_COMPLETE completed_with_control_failure

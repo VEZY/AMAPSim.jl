@@ -1,0 +1,57 @@
+{
+  "scope": "Sum of actual controlled validation-child lifetimes, including child startup/imports and teardown. Kaimon controller startup, approval waits, editing and analysis are outside these child timers.",
+  "authorized_seconds": 600,
+  "runs": [
+    {
+      "run": "kill-probe",
+      "elapsed_seconds": 4.102849208,
+      "running": false,
+      "timed_out": true,
+      "exitcode": 0,
+      "termsignal": 9
+    },
+    {
+      "run": "preflight",
+      "elapsed_seconds": 108.097913791,
+      "running": false,
+      "timed_out": true,
+      "exitcode": 0,
+      "termsignal": 9
+    },
+    {
+      "run": "full",
+      "elapsed_seconds": 254.945817708,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 1,
+      "termsignal": 0
+    },
+    {
+      "run": "lifecycle",
+      "elapsed_seconds": 38.042220959,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 0,
+      "termsignal": 0
+    },
+    {
+      "run": "short",
+      "elapsed_seconds": 115.840892792,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 1,
+      "termsignal": 0
+    },
+    {
+      "run": "final-controls",
+      "elapsed_seconds": 50.348644625,
+      "running": false,
+      "timed_out": false,
+      "exitcode": 0,
+      "termsignal": 0
+    }
+  ],
+  "total_seconds": 571.378339083,
+  "all_children_terminated": true,
+  "full_optimized_78_frame_qualification": false
+}

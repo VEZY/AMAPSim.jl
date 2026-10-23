@@ -1,0 +1,83 @@
+{
+  "accepted_O0_scientific_checks": 7,
+  "accepted_graphics_frames": 13,
+  "artifacts": {
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/full/pipeline.toml": "6a391b7ae7052648350182d43de16a5f6fe753328e98aceb3eec1282642ca963",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/full/source-before.json": "2ed8f8078b78eb88dd24883db14da2fa4f9cf5c72062f53005d999f101034061",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/preflight/science-preflight.toml": "6d1604784f0ae460f6792d327345607249039ebaea06e2d449c7a309d8d6c8a2",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/preflight/source-before.json": "380837bf97b0ff9f60e5b87dfd05dfc5da6c9de9a1b1d79a9bbedece0395e439"
+  },
+  "checks": 2410,
+  "completed_memory_cycles": 0,
+  "cumulative_external_child_seconds": 405.18880166599996,
+  "current_external_sources_verified": true,
+  "external_process_receipts": [
+    {
+      "elapsed_seconds": 4.102849208,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/kill-probe/close-result.json",
+      "running": false,
+      "sha256": "dc6278ed3165df45a37dc24db7ca70415739b900e0f86fdf0d6dbf85f477b3f9",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "elapsed_seconds": 108.097913791,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/preflight/close-result.json",
+      "running": false,
+      "sha256": "c428308502369d9b66d4373ed6a55f154b18c5e42fb4d4143d72ef42d679f583",
+      "termsignal": 9,
+      "timed_out": true
+    },
+    {
+      "elapsed_seconds": 254.945817708,
+      "exitcode": 1,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/full/close-result.json",
+      "running": false,
+      "sha256": "0492768b52886dadee9b80afca2806dc8aa180a7aa36fdd4264419d8bc0c4803",
+      "termsignal": 0,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 38.042220959,
+      "exitcode": 0,
+      "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/lifecycle/close-result.json",
+      "running": false,
+      "sha256": "2d54101593c5273afa97727152c143864544824c7f0f46edc576b7efbc46d1c4",
+      "termsignal": 0,
+      "timed_out": false
+    }
+  ],
+  "external_source_guard_file_counts": {
+    "full": 287,
+    "lifecycle": 287,
+    "preflight": 287
+  },
+  "failures": [],
+  "lifecycle_diagnostic": {
+    "control_failure": "pipeline control check failed: rauh: evicted payload is collectible",
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/lifecycle/lifecycle.toml",
+    "qualification": "Synthetic publication/reset/close buffer observations passed; real-worker Rauh controls stopped at owner retention assertion. No complete worker lifecycle qualification.",
+    "sha256": "5dade816228cc1341ce4090d92900f8fb9f31d8f999993f08f8a922079524411",
+    "status": "completed_with_control_failure",
+    "synthetic_controller_collected": true,
+    "synthetic_observation_phases": [
+      "six_published_before_close",
+      "after_reset_with_viewer_retained",
+      "after_close_with_viewer_retained",
+      "after_scope_release"
+    ],
+    "synthetic_screen_collected": false
+  },
+  "limits": [
+    "An audit pass confirms partial evidence integrity, not pipeline validation.",
+    "Priming frame times include compilation and cannot establish warmed latency.",
+    "External current-file checks do not replace the preflight's missing final in-process guard.",
+    "Geometry RNG is independently checked via reconstructed reference bytes, not instrumented inside actual capture."
+  ],
+  "qualification": "Full pipeline remains unvalidated: retention gate failed; Merisier graphics, warm timing, multi-cycle memory and full controls were not reached in the full attempt.",
+  "remaining_authorized_child_seconds": 194.81119833400004,
+  "status": "passed_partial_evidence_audit",
+  "warm_graphics_frames": 0
+}

@@ -1,0 +1,15 @@
+{
+  "driver": "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/kill-probe.jl",
+  "driver_sha256": "87703b5686132937731b214fc8aed2ed9682eb041f1016f23e6209a9073236b2",
+  "flags": [
+    "--startup-file=no",
+    "--threads=1",
+    "--gcthreads=1",
+    "--compile=yes",
+    "-O0",
+    "--project=/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth",
+    "--inline=no",
+    "/Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/kill-probe.jl"
+  ],
+  "guard_sha256": {}
+}

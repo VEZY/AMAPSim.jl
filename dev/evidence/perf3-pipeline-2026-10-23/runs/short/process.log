@@ -1,0 +1,39 @@
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.0 exact=true elapsed=42.017764541
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.25 exact=true elapsed=51.948713666
+PIPELINE_FRAME profile=rauh cycle=0 horizon=0.5 exact=true elapsed=54.958211583
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.0 exact=true elapsed=58.630369958
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.25 exact=true elapsed=59.97996675
+PIPELINE_FRAME profile=rauh cycle=1 horizon=0.5 exact=true elapsed=61.258081916
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.0 exact=true elapsed=64.029069125
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.25 exact=true elapsed=65.226534791
+PIPELINE_FRAME profile=rauh cycle=2 horizon=0.5 exact=true elapsed=66.494989708
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.0 exact=true elapsed=77.57931025
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.25 exact=true elapsed=86.261218166
+PIPELINE_FRAME profile=merisier cycle=0 horizon=0.5 exact=true elapsed=90.917930708
+PIPELINE_FRAME profile=merisier cycle=1 horizon=0.0 exact=true elapsed=95.604869541
+PIPELINE_FRAME profile=merisier cycle=1 horizon=0.25 exact=true elapsed=97.735946916
+PIPELINE_FRAME profile=merisier cycle=1 horizon=0.5 exact=true elapsed=99.787652916
+PIPELINE_FRAME profile=merisier cycle=2 horizon=0.0 exact=true elapsed=104.189728625
+PIPELINE_FRAME profile=merisier cycle=2 horizon=0.25 exact=true elapsed=106.41876375
+PIPELINE_FRAME profile=merisier cycle=2 horizon=0.5 exact=true elapsed=108.453404708
+ERROR: LoadError: pipeline control check failed: rauh: evicted payload is collectible
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] (::Main.AMAPSimPipelineValidation.var"#require#pipeline_control_run##0"{Symbol, Vector{String}})(condition::Bool, label::String)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:71
+ [3] pipeline_control_run(Viewer::Module, profile::Symbol)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:147
+ [4] validate_pipeline_controls(Viewer::Module, output::String)
+   @ Main.AMAPSimPipelineValidation ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:237
+ [5] short_run()
+   @ Main ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/short-driver.jl:75
+ [6] top-level scope
+   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/short-driver.jl:94
+ [7] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [8] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [9] _start()
+   @ Base ./client.jl:577
+in expression starting at /Users/rvezy/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/short-driver.jl:94

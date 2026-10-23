@@ -1,0 +1,366 @@
+active_project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+controls_error = """pipeline control check failed: rauh: evicted payload is collectible\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] (::var\"#require#pipeline_control_run##0\"{Symbol, Vector{String}})(condition::Bool, label::String)\n   @ Main ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:30\n [3] pipeline_control_run(Viewer::Module, profile::Symbol)\n   @ Main ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:105\n [4] validate_pipeline_controls(Viewer::Module, output::String)\n   @ Main ~/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/pipeline-controls.jl:195\n [5] top-level scope\n   @ ~/Documents/dev/AMAPSim/archive/validation/perf3-pipeline-2026-10-23/lifecycle-driver.jl:9\n [6] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [7] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [8] _start()\n   @ Base ./client.jl:577"""
+elapsed_seconds_including_imports = 37.841477791
+julia_version = "1.13.1"
+opt_level = 0
+scope = "O0/noinline lifecycle diagnostics, not performance qualification"
+status = "completed_with_control_failure"
+threads = 1
+
+[buffers]
+controller_collected_after_scope = true
+current_figure_is_closed_viewer_figure = true
+elapsed_seconds = 3.907440708
+inline_enabled = 0
+opt_level = 0
+retained_history_frames = 2
+retained_metric_records = 3
+scope = "Six synthetic nonempty meshes plus the initial real empty display mesh; no biological trajectory or performance qualification."
+screen_collected_after_scope = false
+status = "completed_observation"
+
+    [buffers.close]
+    controller_closed = true
+    listeners_cleared = true
+    retained_history_frames = 0
+    retained_metric_records = 0
+    screen_closed = true
+    screen_destroyed = true
+    screen_registry_restored = true
+
+    [[buffers.observations]]
+    cumulative_peak_rss_bytes = 0x93fe0000
+    gc_live_bytes = 164619480
+    phase = "six_published_before_close"
+    retained_owner_vectors = 2
+    retained_vertex_vectors = 2
+
+        [[buffers.observations.buffers]]
+        horizon = 0.0
+        index = 0
+        owner_count = 0
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 0
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.25
+        index = 1
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.5
+        index = 2
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.75
+        index = 3
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.0
+        index = 4
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.25
+        index = 5
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = true
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = true
+        [[buffers.observations.buffers]]
+        horizon = 1.5
+        index = 6
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = true
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = true
+    [[buffers.observations]]
+    cumulative_peak_rss_bytes = 0x940a8000
+    gc_live_bytes = 163058040
+    phase = "after_reset_with_viewer_retained"
+    retained_owner_vectors = 0
+    retained_vertex_vectors = 0
+
+        [[buffers.observations.buffers]]
+        horizon = 0.0
+        index = 0
+        owner_count = 0
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 0
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.25
+        index = 1
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.5
+        index = 2
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.75
+        index = 3
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.0
+        index = 4
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.25
+        index = 5
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.5
+        index = 6
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+    [[buffers.observations]]
+    cumulative_peak_rss_bytes = 0x940c8000
+    gc_live_bytes = 162356680
+    phase = "after_close_with_viewer_retained"
+    retained_owner_vectors = 0
+    retained_vertex_vectors = 0
+
+        [[buffers.observations.buffers]]
+        horizon = 0.0
+        index = 0
+        owner_count = 0
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 0
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.25
+        index = 1
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.5
+        index = 2
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.75
+        index = 3
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.0
+        index = 4
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.25
+        index = 5
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.5
+        index = 6
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+    [[buffers.observations]]
+    cumulative_peak_rss_bytes = 0x940c8000
+    gc_live_bytes = 161847792
+    phase = "after_scope_release"
+    retained_owner_vectors = 0
+    retained_vertex_vectors = 0
+
+        [[buffers.observations.buffers]]
+        horizon = 0.0
+        index = 0
+        owner_count = 0
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 0
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.25
+        index = 1
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.5
+        index = 2
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 0.75
+        index = 3
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.0
+        index = 4
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.25
+        index = 5
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false
+        [[buffers.observations.buffers]]
+        horizon = 1.5
+        index = 6
+        owner_count = 1
+        owner_type = "Vector{Int64}"
+        owners_mutable = true
+        owners_retained = false
+        vertex_count = 3
+        vertex_type = "Vector{GeometryBasics.Point{3, Float32}}"
+        vertices_mutable = true
+        vertices_retained = false

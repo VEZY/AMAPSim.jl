@@ -48,7 +48,7 @@ end
 
 function run_cycle!(viewer, oracle, profile, cycle, report, output, hard_seconds)
     controller = viewer.controller
-    old_scene = WeakRef(controller.topology.scene)
+    old_scene = pipeline_scene_weakref(controller)
     resetting = @timed Base.invokelatest(Engine.reset!, controller; profile)
     require(isempty(controller.frames) && isempty(controller.metrics), "reset clears bounded histories")
     before = Oracle.verify_live!(oracle, controller)
@@ -78,8 +78,7 @@ function run_cycle!(viewer, oracle, profile, cycle, report, output, hard_seconds
         require(row["retained_frames"] <= controller.frame_capacity, "frame history exceeded capacity")
         require(row["retained_metric_records"] <= controller.metric_capacity, "metrics exceeded capacity")
         require(viewer.published_frame[] === frame, "publisher did not retain current frame")
-        push!(buffer_refs, (vertices=WeakRef(Engine.GB.coordinates(frame.mesh)),
-            owners=WeakRef(frame.face_to_node)))
+        push!(buffer_refs, pipeline_frame_weakrefs(Engine.GB, frame))
         push!(report["frames"], row)
         M.checkpoint(report, output)
         println("PIPELINE_FRAME profile=",profile," cycle=",cycle," horizon=",frame.horizon,
@@ -99,8 +98,7 @@ function run_profile!(profile, oracle, report, output, hard_seconds)
         seed=1, max_horizon=3.0, step=0.25, frame_capacity=2, metric_capacity=16)
     viewer = creation.value
     controller = viewer.controller
-    refs = (screen=WeakRef(viewer.screen), controller=WeakRef(controller),
-        source_scene=WeakRef(controller.topology.scene))
+    refs = pipeline_viewer_weakrefs(viewer)
     result = Dict{String,Any}("profile"=>string(profile),"create_viewer"=>M.metric(creation),
         "opengl_context"=>M.context_info(),"frame_capacity"=>2,"metric_capacity"=>16,
         "cycles"=>Dict{String,Any}[],"screens_before"=>baseline_screens,
@@ -112,24 +110,34 @@ function run_profile!(profile, oracle, report, output, hard_seconds)
             sample = Base.invokelatest(run_cycle!, viewer, oracle, profile, cycle,
                 report, output, hard_seconds)
             memory = memory_snapshot(controller)
-            # Only two recent frames and the current published mesh may survive.
-            retired = sample.buffers[1:end-controller.frame_capacity]
-            require(all(r.vertices.value === nothing && r.owners.value === nothing for r in retired),
-                "evicted display buffers remain strongly referenced")
-            require(sample.previous_scene.value === nothing, "reset retains preceding live scene")
+            # Observe through a function barrier, without rooting the targets in
+            # this multi-cycle caller. Persist every horizon before a strict gate
+            # can fail, so ownership and rendering retention remain distinguishable.
+            lifetimes = pipeline_buffer_lifetimes(sample.buffers, controller.frame_capacity)
+            retired = filter(row -> row["retired"], lifetimes)
+            retained_vertices = count(row -> row["vertices_retained"], retired)
+            retained_owners = count(row -> row["owners_retained"], retired)
+            previous_scene_collected = pipeline_weakref_collected(sample.previous_scene)
             sample.record["memory_after_cycle"] = memory
-            sample.record["evicted_buffer_pairs_collected"] = length(retired)
-            sample.record["previous_live_scene_collected"] = true
+            sample.record["buffer_lifetimes_after_gc"] = lifetimes
+            sample.record["retained_retired_vertex_vectors"] = retained_vertices
+            sample.record["retained_retired_owner_vectors"] = retained_owners
+            sample.record["evicted_buffer_pairs_collected"] = count(row ->
+                !row["vertices_retained"] && !row["owners_retained"], retired)
+            sample.record["previous_live_scene_collected"] = previous_scene_collected
             sample.record["plot_count"] = length(viewer.axis.scene.plots)
             push!(result["cycles"], sample.record)
             M.checkpoint(report, output)
+            require(retained_vertices == 0 && retained_owners == 0,
+                "evicted display buffers remain strongly referenced: " *
+                string(retained_vertices) * " vertex vectors, " * string(retained_owners) * " owner vectors")
+            require(previous_scene_collected, "reset retains preceding live scene")
         end
         png = joinpath(dirname(output),string(profile)*"-stage3.png")
         # Save pixels from the owned screen, avoiding a separate save-only GL screen.
         pixels=Base.invokelatest(GL.colorbuffer,viewer.screen)
         Base.invokelatest(GL.save,png,pixels)
-        refs=(screen=refs.screen, controller=refs.controller,
-            source_scene=WeakRef(controller.topology.scene))
+        refs=pipeline_viewer_weakrefs(viewer)
         result["diagnostic_png_outside_timers"] = png
     finally
         Base.invokelatest(Viewer.close!, viewer)
@@ -213,9 +221,9 @@ function run_validation(; frozen_inputs, geometry_receipt, output, hard_seconds=
             check_deadline(hard_seconds,"create viewer")
             refs=Base.invokelatest(run_profile!,profile,oracle,report,output,hard_seconds)
             memory=memory_snapshot()
-            require(refs.controller.value === nothing && refs.source_scene.value === nothing,
+            require(pipeline_weakref_collected(refs.controller) && pipeline_weakref_collected(refs.source_scene),
                 "closed profile retains its live controller/scene")
-            require(refs.screen.value === nothing, "closed profile retains its destroyed GL screen")
+            require(pipeline_weakref_collected(refs.screen), "closed profile retains its destroyed GL screen")
             report["profiles"][string(profile)]["memory_after_close_and_release"] = memory
             report["profiles"][string(profile)]["closed_controller_scene_screen_collected"] = true
             M.checkpoint(report,output)

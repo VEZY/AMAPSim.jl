@@ -140,49 +140,60 @@ function request_reset!(viewer, profile)
     return nothing
 end
 
+# Complete one operation in a separate scope before the worker suspends.
+# History/step temporaries can otherwise remain task-stack GC roots across
+# sleep/yield, retaining an evicted frame even after its observable is replaced.
+Base.@noinline function worker_iteration!(viewer)
+    controller = viewer.controller
+    if viewer.pending_reset[] !== nothing
+        profile = viewer.pending_reset[]
+        viewer.pending_reset[] = nothing
+        # The worker is the only caller of reset/step/capture.
+        Engine.reset!(controller; profile)
+        (viewer.pending_reset[] !== nothing || viewer.close_requested[]) && return nothing
+        frame = Engine.capture!(controller)
+        if viewer.pending_reset[] === nothing && !viewer.close_requested[]
+            publish!(viewer, frame)
+            viewer.status_label.text[] = "Ready."
+        end
+    elseif viewer.pending_frame[] !== nothing
+        frame = viewer.pending_frame[]
+        viewer.pending_frame[] = nothing
+        if frame.generation == controller.generation
+            publish!(viewer, frame)
+            viewer.status_label.text[] = "Showing a saved frame."
+        end
+    elseif viewer.pending_steps[] > 0 || controller.playing
+        viewer.pending_steps[] = max(0, viewer.pending_steps[] - 1)
+        viewer.status_label.text[] = "Growing…"
+        frame = Engine.step!(controller)
+        if viewer.pending_reset[] === nothing && !viewer.close_requested[]
+            if frame === nothing
+                viewer.status_label.text[] = "Growth limit reached. Reset to start again."
+            else
+                publish!(viewer, frame)
+                viewer.status_label.text[] =
+                    controller.next_index > length(controller.targets) ?
+                    "Growth limit reached. Reset to start again." :
+                    controller.playing ? "Playing." : "Paused."
+            end
+            viewer.controls.play.label[] = controller.playing ? "Pause" : "Play"
+        end
+        return controller.playing ? 0.12 : 0.025
+    else
+        return 0.025
+    end
+    return nothing
+end
+
 function worker_loop(viewer)
     controller = viewer.controller
     try
         while !viewer.close_requested[] && !controller.closed && isopen(viewer.screen)
             try
-                if viewer.pending_reset[] !== nothing
-                    profile = viewer.pending_reset[]
-                    viewer.pending_reset[] = nothing
-                    # The worker is the only caller of reset/step/capture.
-                    Engine.reset!(controller; profile)
-                    (viewer.pending_reset[] !== nothing || viewer.close_requested[]) && continue
-                    frame = Engine.capture!(controller)
-                    if viewer.pending_reset[] === nothing && !viewer.close_requested[]
-                        publish!(viewer, frame)
-                        viewer.status_label.text[] = "Ready."
-                    end
-                elseif viewer.pending_frame[] !== nothing
-                    frame = viewer.pending_frame[]
-                    viewer.pending_frame[] = nothing
-                    if frame.generation == controller.generation
-                        publish!(viewer, frame)
-                        viewer.status_label.text[] = "Showing a saved frame."
-                    end
-                elseif viewer.pending_steps[] > 0 || controller.playing
-                    viewer.pending_steps[] = max(0, viewer.pending_steps[] - 1)
-                    viewer.status_label.text[] = "Growing…"
-                    frame = Engine.step!(controller)
-                    if viewer.pending_reset[] === nothing && !viewer.close_requested[]
-                        if frame === nothing
-                            viewer.status_label.text[] = "Growth limit reached. Reset to start again."
-                        else
-                            publish!(viewer, frame)
-                            viewer.status_label.text[] =
-                                controller.next_index > length(controller.targets) ?
-                                "Growth limit reached. Reset to start again." :
-                                controller.playing ? "Playing." : "Paused."
-                        end
-                        viewer.controls.play.label[] = controller.playing ? "Pause" : "Play"
-                    end
-                    sleep(controller.playing ? 0.12 : 0.025)
-                else
-                    sleep(0.025)
-                end
+                delay = worker_iteration!(viewer)
+                # No prior frame remains in the suspended outer task's scope.
+                delay === nothing || sleep(delay)
             catch error
                 Engine.cancel!(controller)
                 viewer.pending_steps[] = 0

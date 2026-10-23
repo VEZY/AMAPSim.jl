@@ -21,6 +21,47 @@ function pipeline_control_gc()
     return nothing
 end
 
+# Construct and inspect WeakRefs in non-inlined scopes. In a diagnostics caller,
+# temporary property/indexing results can remain GC roots beyond their apparent
+# last use, especially under O0. The observer must not pin its own targets.
+Base.@noinline function pipeline_frame_weakrefs(GB, frame)
+    vertices, owners = GB.coordinates(frame.mesh), frame.face_to_node
+    return (horizon=frame.horizon, vertices=WeakRef(vertices), owners=WeakRef(owners),
+        vertex_type=string(typeof(vertices)), owner_type=string(typeof(owners)),
+        vertices_mutable=ismutable(vertices), owners_mutable=ismutable(owners),
+        vertex_count=length(vertices), owner_count=length(owners))
+end
+
+Base.@noinline function pipeline_published_weakrefs(GB, viewer)
+    return pipeline_frame_weakrefs(GB, viewer.published_frame[])
+end
+
+Base.@noinline function pipeline_viewer_weakrefs(viewer)
+    return (screen=WeakRef(viewer.screen), controller=WeakRef(viewer.controller),
+        source_scene=WeakRef(viewer.controller.topology.scene))
+end
+
+Base.@noinline function pipeline_scene_weakref(controller)
+    return WeakRef(controller.topology.scene)
+end
+
+Base.@noinline pipeline_weakref_collected(ref) = ref.value === nothing
+
+Base.@noinline function pipeline_buffer_lifetimes(refs, retained_capacity)
+    retired_count=max(0,length(refs)-retained_capacity)
+    rows=Dict{String,Any}[]
+    for (index,ref) in enumerate(refs)
+        push!(rows,Dict{String,Any}("frame_index"=>index-1,"horizon"=>ref.horizon,
+            "retired"=>index<=retired_count,
+            "vertices_retained"=>ref.vertices.value !== nothing,
+            "owners_retained"=>ref.owners.value !== nothing,
+            "vertex_type"=>ref.vertex_type,"owner_type"=>ref.owner_type,
+            "vertices_mutable"=>ref.vertices_mutable,"owners_mutable"=>ref.owners_mutable,
+            "vertex_count"=>ref.vertex_count,"owner_count"=>ref.owner_count))
+    end
+    return rows
+end
+
 function pipeline_control_run(Viewer, profile)
     GL = Viewer.GLMakie
     Engine = Viewer.Engine
@@ -63,10 +104,11 @@ function pipeline_control_run(Viewer, profile)
     v = Base.invokelatest(Viewer.create_viewer; profile, visible=false,
         start_renderloop=false, worker=true, max_horizon=0.5, step=0.25,
         frame_capacity=2, metric_capacity=3)
-    screen_ref = WeakRef(v.screen)
-    controller_ref = WeakRef(v.controller)
-    evicted_owners_ref = WeakRef(v.published_frame[].face_to_node)
-    old_scene_ref = WeakRef(v.controller.topology.scene)
+    viewer_refs = pipeline_viewer_weakrefs(v)
+    initial_buffer_refs = pipeline_published_weakrefs(Engine.GB, v)
+    screen_ref, controller_ref = viewer_refs.screen, viewer_refs.controller
+    evicted_owners_ref = initial_buffer_refs.owners
+    old_scene_ref = viewer_refs.source_scene
     handles = copy(v.listeners)
     previous_generation = v.controller.generation
     plot_count = length(v.axis.scene.plots)
@@ -101,7 +143,7 @@ function pipeline_control_run(Viewer, profile)
         require(length(v.axis.scene.plots) == plot_count, "playback reuses one plot")
         require(length(v.controller.frames) == 2, "history evicts beyond two frames")
         pipeline_control_gc()
-        report["evicted_initial_owner_vector_released"] = evicted_owners_ref.value === nothing
+        report["evicted_initial_owner_vector_released"] = pipeline_weakref_collected(evicted_owners_ref)
         require(report["evicted_initial_owner_vector_released"], "evicted payload is collectible")
 
         # Invoke the actual Reset button, preserving the accepted profile/seed.
@@ -113,7 +155,7 @@ function pipeline_control_run(Viewer, profile)
         require(length(v.controller.frames) == 1 && length(v.controller.metrics) == 1,
             "Reset drops prior frame and metric history")
         record_reset(v, "reset_button")
-        report["original_scene_released_after_reset"] = old_scene_ref.value === nothing
+        report["original_scene_released_after_reset"] = pipeline_weakref_collected(old_scene_ref)
 
         # Manual pause after a complete asynchronous scientific step.
         v.controls.play.clicks[] += 1
@@ -194,8 +236,8 @@ function validate_pipeline_controls(Viewer, output)
         # callbacks before full-GC collectability observations are taken.
         row, refs = Base.invokelatest(pipeline_control_run, Viewer, profile)
         pipeline_control_gc()
-        row["screen_collectible_after_scope"] = refs.screen.value === nothing
-        row["controller_collectible_after_scope"] = refs.controller.value === nothing
+        row["screen_collectible_after_scope"] = pipeline_weakref_collected(refs.screen)
+        row["controller_collectible_after_scope"] = pipeline_weakref_collected(refs.controller)
         row["post_scope_memory"] = pipeline_control_rss()
         push!(profiles, row)
         println("PIPELINE_CONTROLS profile=", profile, " checks=", row["check_count"])

@@ -558,7 +558,7 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   imposés établit une parité bornée des mécanismes, sans prétendre à lui seul
   démontrer l'équivalence globale des distributions de plantes.
 - [ ] **PAR-4 — qualification géométrique (tranche porteurs P0 terminée ;
-  surfaces partielles, intégration de la correction des normales P1).** **Tranche bornée acceptée le 23 octobre :**
+  surfaces partielles, correction des normales fusionnée et revalidée).** **Tranche bornée acceptée le 23 octobre :**
   cônes Rauh/Merisier au stade 2, à état architectural et entrées géométriques
   alignés. Cette campagne est clôturée ; la case globale reste ouverte pour
   les fonctionnalités et observations hors de ce périmètre.
@@ -597,22 +597,35 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   ni la parité des poses ou des surfaces de toute la plante. Aucune feuille
   n'est déduite de Nature 2. Trois formes entièrement créées pour les tests
   fournissent une référence C++ redistribuable et hermétique.
-  **Orientation corrigée et revalidée (intégration P1) :** le commit PlantGeom
-  `5483584` ([PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179)) corrige les
-  faces et bouchons selon le sens du profil fermé et la parité des échelles.
-  Sommets, diagonales et profils ouverts préservés. **644 assertions PlantGeom
-  et 907 assertions AMAPSim strictes passent**, avec **261,651 s / 600 s** de
-  processus Julia via Kaimon, tous essais inclus. Les 195/105 vrais porteurs sont
-  comparés ouverts puis bouchés : sommets et aires identiques, normales sortantes
-  et volumes fermés positifs, traces 414/229 tirages et MTG final identiques.
-  Chaque reconstruction préserve les octets complets des RNG. Le compteur de
-  version géométrique est vérifié séparément (+1 par reconstruction).
-  Le correctif est poussé mais **pas fusionné ni publié** ; le numéro de version
-  reste 0.20.0. Les 44 marqueurs d'échec connu restent pour la dépendance publiée,
-  et ont été rendus stricts dans une copie externe pour valider le candidat.
-  Intégrer la dépendance corrigée puis retirer ces marqueurs avant de qualifier
-  un couplage sensible à l'orientation ou une release. Les [preuves actuelles](dev/parity/meshes/winding-validation.json)
-  distinguent explicitement version publiée et source corrigée.
+  **Orientation corrigée, fusionnée et revalidée le 24 octobre :** la
+  [PR PlantGeom #179](https://github.com/VEZY/PlantGeom.jl/pull/179) est fusionnée
+  dans `main` au commit **`0926bd7`**. Les faces et bouchons sont orientés selon
+  le sens du profil fermé et la parité des échelles ; sommets, diagonales et
+  profils ouverts préservés. La campagne initiale sur `5483584` passait
+  644 assertions PlantGeom et 907 assertions AMAPSim en 261,651 s / 600 s.
+  La nouvelle validation via Kaimon qualifie l'arbre fusionné, qui inclut aussi
+  les changements antérieurs de la base `10530b52` (transformations, terrain,
+  alias numériques) : **907 assertions AMAPSim strictes et 26 assertions sur
+  les six ressources natives passent**. Les 195/105 vrais porteurs sont comparés
+  ouverts puis bouchés : maillages corrigés exactement identiques au candidat,
+  aires préservées, normales sortantes et volumes fermés positifs ; traces
+  414/229 tirages et MTG physique final identiques. Chaque reconstruction
+  préserve les octets complets des RNG ; les hachages du RNG à callbacks ne
+  servent pas à comparer deux processus. Le compteur de version géométrique
+  est vérifié séparément (+1 par reconstruction).
+  **Budget : 216,078 s / 600 s**, tous essais inclus et aucun timeout. Deux
+  comparaisons supplémentaires échouaient sur la projection du rapport natif
+  (champs bruts puis `bounds` absents du résumé historique) ; la projection
+  corrigée reproduit toutes ses mesures exactement, sans changer les seuils.
+  Compilation distinguée du temps total dans le
+  [reçu après fusion](dev/parity/meshes/merged-validation.json).
+  La source fusionnée reste **non publiée**, version 0.20.0. Les environnements
+  externes chargent explicitement ce commit ; Project/Manifest et cache de la
+  dépendance publiée restent inchangés. Un contrôle de compatibilité passe
+  863 assertions avec 44 échecs connus réservés à la version et au SHA exacts
+  de l'ancienne extrusion publiée ; toutes les autres sources exécutent les
+  assertions strictes du dépôt, sans réécriture des tests. Publier/adopter une
+  version corrigée reste à faire avant de la distribuer via le registre.
   **Surfaces natives encore partielles :** polygones observés, mais tessellation
   GPU historique non observée ; certains polygones non plans, concaves ou
   dégénérés exigent un contrat explicite de nettoyage/triangulation avant d'en
@@ -640,8 +653,8 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   présent ne modifie pas le runtime et ne vaut pas validation de release.
   Voir le [bilan et le critère d'arrêt](dev/parity/README.md#par-4-decision-and-remaining-scope),
   les [mécanismes et limites](dev/parity/KNOWN_DIFFERENCES.md) et le
-  [reçu de validation existant](dev/parity/validation.toml). Aucune simulation ni
-  suite complète supplémentaire n'a été exécutée pour ce bilan documentaire.
+  [reçu de validation existant](dev/parity/validation.toml). Aucune suite complète
+  supplémentaire n'est revendiquée par la validation ciblée après fusion.
 - [ ] **PAR-5 — importer des plantes historiques (P2 ; après PAR-1).** Ajouter
   un adaptateur explicite pour les MTG historiques `P/B/U/Z/E` et OPF non natifs
   utiles aux utilisateurs. Le `read_plant` actuel attend le schéma natif.

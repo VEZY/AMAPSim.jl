@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "validation_date": "2026-10-24",
+  "status": "bounded_post_merge_qualification_passed",
+  "pull_request": {
+    "url": "https://github.com/VEZY/PlantGeom.jl/pull/179",
+    "state": "MERGED",
+    "merged_at_utc": "2026-10-23T20:27:21Z",
+    "merge_commit": "0926bd772721f6b3147ac036b339333edbdc4236",
+    "head_commit": "5e1e95eb8e9fa54d9fabc77e94cd217b178738ac",
+    "base_parent": "10530b52c150cac39c4de4ebbc0d6ae65c406755",
+    "merge_tree_differs_from_pr_head": true,
+    "pre_merge_head_ci_checks_passed": 7
+  },
+  "environment": {
+    "execution": "Fresh subprocesses launched, bounded and closed through Kaimon AMAPSim controller 35d42da5",
+    "julia": "1.13.1",
+    "plantgeom_version": "0.20.0",
+    "plantgeom_path": "/Users/rvezy/Documents/dev/PlantGeom",
+    "plantgeom_extrusion_sha256": "a313551f783c44b51437ba6379c4d2955406dfff95c80953cc4645fdb472f0e8",
+    "plantgeom_commit": "0926bd772721f6b3147ac036b339333edbdc4236",
+    "plantgeom_released": false,
+    "plantsimengine_version": "0.15.1",
+    "multiscaletreegraph_version": "0.16.0",
+    "amapsim_profile_source_commit": "8abe734e7f412a0aafccee670aca8f71c0e52b96",
+    "amapsim_test_commit": "675ddb1",
+    "test_source_sha256": "39f0ac052079923e11337f3cd8f7e116db981529ebc9378bf623209d8c6c0e8c",
+    "repository_project_sha256": "515cbccb29e7db030415e956f90746d89a0c58fb46287337e0f0624a2b00d0d9",
+    "repository_manifest_sha256": "393d30dce85bc60c61b3022e3621f727e3a4400bae2b25cd695d78c3bd8d8342",
+    "repository_project_and_manifest_unmodified": true,
+    "registered_cache_unmodified": true,
+    "external_environments": {
+      "merged-environment": {
+        "project_sha256": "48c494ee9864be1418a290a530bf1c13781d69bd6f92a90b3b37e73ce6b06fd8",
+        "manifest_sha256": "f84805fdd2992e5d385c11cb217d76f12e1c7a60219003c250ad5537f50bc36e"
+      },
+      "registered-environment": {
+        "project_sha256": "48c494ee9864be1418a290a530bf1c13781d69bd6f92a90b3b37e73ce6b06fd8",
+        "manifest_sha256": "e3cd89fe392a48cc203c3f517f839ff8cde77905a323166b69657dd9d85fdfb3"
+      },
+      "replay-environment": {
+        "project_sha256": "70659bf8330e2a9c17efbf46bbb58b6e8632beb642586aadca1128a2b8c31431",
+        "manifest_sha256": "1f11afb77a8708f01d45ef40b5440c73db31a41f52200a4cf9741288295805fb"
+      }
+    }
+  },
+  "gates": {
+    "merged_selected": {
+      "passes": 907,
+      "broken": 0,
+      "failures": 0,
+      "errors": 0,
+      "completed_runs": 2,
+      "selected_files": [
+        "test-leaf-geometry.jl",
+        "test-geometry-axis-owned.jl",
+        "test-geometry-euler-fastpath.jl",
+        "test-geometry-view-attributes.jl",
+        "test-native-mesh-qualification.jl",
+        "test-mesh-tessellation-convergence.jl"
+      ],
+      "setup_file": "test-architecture-model.jl",
+      "execution_seconds": 26.812803375,
+      "compile_seconds_included": 24.975297288,
+      "scope_note": "Selected TestItemRunner suites completed successfully before the separate native-report projection assertion failed; final isolated native check subsequently passed."
+    },
+    "native_resources": {
+      "passes": 26,
+      "broken": 0,
+      "failures": 0,
+      "errors": 0,
+      "execution_seconds": 1.885326667,
+      "compile_seconds_included": 1.757030045,
+      "fixture_sha256": "62f2834f55585ea9c15551e62ee381af21db0b7a6a7c330956c5c8998beb7ca3",
+      "integrity": {
+        "all_recorded_pins_verified": true,
+        "artifacts": 2,
+        "companion_index_counts": {
+          "artifacts": 4,
+          "tools": 9
+        },
+        "index_sha256": "a5c1e7bb70123c822d25b25be72ea2a5c7f91df67e37da79b60a851392c0b457",
+        "tools": 9
+      },
+      "published_projection": "Exclude raw triangle normals/areas, source/world coordinates and bounds as in the existing compact historical artifact; compare all retained comparison fields exactly.",
+      "cases": [
+        {
+          "name": "rauh-entn105",
+          "resource_sha256": "fcc718bbee5312a8e4cae9540ec26acba41964888f51f9905dc9a53b5aee924c",
+          "coordinate_comparison": {
+            "available": true,
+            "compared_vectors": 12,
+            "declared_atol": 1e-06,
+            "exact_vector_count": 0,
+            "maximum_component_error": 1.6391277293803519e-09,
+            "within_declared_atol": true
+          },
+          "area_absolute_error_m2": 2.1207004728684975e-10,
+          "declared_fan_triangle_index_and_winding_identity": true,
+          "published_comparison_identical_to_previous": true
+        },
+        {
+          "name": "rauh-fleu101",
+          "resource_sha256": "b5c7cd4d5bcc9c9bac33f70d0c9eafd060ee00caa3ae3fd8384fa24a2f24e1a6",
+          "coordinate_comparison": {
+            "available": true,
+            "compared_vectors": 24,
+            "declared_atol": 1e-06,
+            "exact_vector_count": 0,
+            "maximum_component_error": 9.266005490671247e-09,
+            "within_declared_atol": true
+          },
+          "area_absolute_error_m2": 1.3935005059584338e-10,
+          "declared_fan_triangle_index_and_winding_identity": true,
+          "published_comparison_identical_to_previous": true
+        },
+        {
+          "name": "rauh-feulit2",
+          "resource_sha256": "c622e10d508c76eea96d9e58feae1b76f66f658e344385c36da8339e4c83ed73",
+          "coordinate_comparison": {
+            "available": true,
+            "compared_vectors": 6,
+            "declared_atol": 1e-06,
+            "exact_vector_count": 0,
+            "maximum_component_error": 2.4044995328154073e-08,
+            "within_declared_atol": true
+          },
+          "area_absolute_error_m2": 2.086429466696682e-10,
+          "declared_fan_triangle_index_and_winding_identity": true,
+          "published_comparison_identical_to_previous": true
+        },
+        {
+          "name": "merisier-fentn105",
+          "resource_sha256": "58c937f77a2a99e43ed940f3f640fc48f0179493ad83c13e4a2eceaa7c7e7335",
+          "coordinate_comparison": {
+            "available": true,
+            "compared_vectors": 20,
+            "declared_atol": 1e-06,
+            "exact_vector_count": 0,
+            "maximum_component_error": 4.3804839269800944e-10,
+            "within_declared_atol": true
+          },
+          "area_absolute_error_m2": 8.859094501826453e-12,
+          "declared_fan_triangle_index_and_winding_identity": true,
+          "published_comparison_identical_to_previous": true
+        },
+        {
+          "name": "merisier-feumeri2",
+          "resource_sha256": "676a2890bee16d5618200b661737bfcb1786de98c57fe8dea43cd47d498769f3",
+          "coordinate_comparison": {
+            "available": true,
+            "compared_vectors": 54,
+            "declared_atol": 1e-06,
+            "exact_vector_count": 0,
+            "maximum_component_error": 1.4999180730779216e-08,
+            "within_declared_atol": true
+          },
+          "area_absolute_error_m2": 5.457950298312642e-10,
+          "declared_fan_triangle_index_and_winding_identity": true,
+          "published_comparison_identical_to_previous": true
+        },
+        {
+          "name": "standalone-frumeri",
+          "resource_sha256": "9886910e3c5b47cdb4c32aa1cf09bb2d6f2cea559cdd3c3d6ecf22cdfd72d86e",
+          "coordinate_comparison": {
+            "available": true,
+            "compared_vectors": 50,
+            "declared_atol": 1e-06,
+            "exact_vector_count": 0,
+            "maximum_component_error": 1.788139347702611e-08,
+            "within_declared_atol": true
+          },
+          "area_absolute_error_m2": 4.109317157385828e-10,
+          "declared_fan_triangle_index_and_winding_identity": true,
+          "published_comparison_identical_to_previous": true
+        }
+      ]
+    },
+    "registered_compatibility": {
+      "passes": 863,
+      "known_broken": 44,
+      "failures": 0,
+      "errors": 0,
+      "plantgeom_version": "0.20.0",
+      "extrusion_sha256": "4943797e5cfb3a72769df9429ae4cc3bce6fadb1acb8db5f485a7c7fc77080b4",
+      "execution_seconds": 27.486239333,
+      "compile_seconds_included": 25.284797779,
+      "gate": "Only this exact released version plus extrusion source SHA selects known-broken expectations; all other dependency sources are strict."
+    }
+  },
+  "profile_replay": {
+    "amapsim_commit": "8abe734e7f412a0aafccee670aca8f71c0e52b96",
+    "callback_rng_cross_process_hash_contract": "not canonical: closures/model graph; exact complete bytes checked within each reconstruction",
+    "compile_seconds": 37.821906452,
+    "fixed_candidate_comparison": "physical MTG, primitive replay, all open/closed mesh fields, owners, inputs, scene versions and fallback RNG hashes exactly unchanged",
+    "global_native_mesh_parity_claim": false,
+    "julia": "1.13.1",
+    "new_archive_sha256": "320d87cfecb7a331b80e145a58a64f8126e497d3dd0da0ff8aabaf4c7ff38dd7",
+    "plantgeom_commit": "0926bd772721f6b3147ac036b339333edbdc4236",
+    "plantgeom_path": "/Users/rvezy/Documents/dev/PlantGeom",
+    "plantgeom_version": "0.20.0",
+    "previous_fixed_archive_sha256": "f71eb1c787994d5289615ec637df45eece61b0db7e3a71c0ba931eb74b5db3ac",
+    "profiles": {
+      "merisier": {
+        "closed": {
+          "area_cm2": 66943.02289473792,
+          "regular_owners": 105,
+          "signed_organ_volume_sum_cm3": 201624.850279552
+        },
+        "input_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+        "open": {
+          "area_cm2": 48593.5755173944,
+          "degenerate_triangles": 0
+        },
+        "owners": 105,
+        "physical_mtg_unchanged": true,
+        "rng": {
+          "closed_architecture_sha256": "4864798d46f3efc99b812a13e03009c3a72d625fbf5522933e478989ef947946",
+          "closed_architecture_unchanged": true,
+          "closed_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "closed_fallback_unchanged": true,
+          "open_architecture": {
+            "after_sha256": "4864798d46f3efc99b812a13e03009c3a72d625fbf5522933e478989ef947946",
+            "before_sha256": "4864798d46f3efc99b812a13e03009c3a72d625fbf5522933e478989ef947946",
+            "kind": "complete_actual_replay_rng_serialization_without_copy_callback",
+            "serialized_bytes": 1162610,
+            "unchanged": true
+          },
+          "open_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "open_fallback_unchanged": true
+        },
+        "scene_versions": {
+          "after_closed": 292,
+          "after_open": 291,
+          "before": 290
+        },
+        "shared_replay_unchanged": true,
+        "strict_baseline_comparison": true,
+        "uniforms": 229,
+        "uniforms_sha256": "b57469fbbb3b44e81f7a157920801ae7db6d1884a85e93381dc52d66245d7e19"
+      },
+      "rauh": {
+        "closed": {
+          "area_cm2": 222243.7520797642,
+          "regular_owners": 195,
+          "signed_organ_volume_sum_cm3": 1034841.510319152
+        },
+        "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+        "open": {
+          "area_cm2": 152546.6425890291,
+          "degenerate_triangles": 0
+        },
+        "owners": 195,
+        "physical_mtg_unchanged": true,
+        "rng": {
+          "closed_architecture_sha256": "892cea4c77b9645bf8bb96392e1e43f95b4c8d9959407558114654065e9d1bad",
+          "closed_architecture_unchanged": true,
+          "closed_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "closed_fallback_unchanged": true,
+          "open_architecture": {
+            "after_sha256": "892cea4c77b9645bf8bb96392e1e43f95b4c8d9959407558114654065e9d1bad",
+            "before_sha256": "892cea4c77b9645bf8bb96392e1e43f95b4c8d9959407558114654065e9d1bad",
+            "kind": "complete_actual_replay_rng_serialization_without_copy_callback",
+            "serialized_bytes": 2078624,
+            "unchanged": true
+          },
+          "open_fallback_sha256": "bd3b22e1e17b61370a0721e8801cfe9e80149ac58aa0b13e4f9c41d5f732faf3",
+          "open_fallback_unchanged": true
+        },
+        "scene_versions": {
+          "after_closed": 509,
+          "after_open": 508,
+          "before": 507
+        },
+        "shared_replay_unchanged": true,
+        "strict_baseline_comparison": true,
+        "uniforms": 414,
+        "uniforms_sha256": "25a8e5d75271427c71297b0152ed1188e86463288d76edc6624f254044652500"
+      }
+    },
+    "schema_version": 1,
+    "seconds": 68.273419542,
+    "source_guards_unchanged": true,
+    "status": "merged_profiles_passed",
+    "uncorrected_baseline_archive_sha256": "f44df57df16188a43e9469943448b9f6d5538fcb032eaa734a1d94f28b95e09a",
+    "validation_date": "2026-10-24"
+  },
+  "campaign": {
+    "budget_seconds": 600,
+    "total_child_wall_seconds": 216.078440209,
+    "all_attempts_included": true,
+    "any_timeout": false,
+    "timing_contract": "Child wall times include startup/imports; execution and compile times are reported separately per measured expression, compile time is included in execution time. These are qualification timings, not benchmarks.",
+    "attempts": [
+      {
+        "name": "profiles",
+        "child_wall_seconds": 83.26551025,
+        "exitcode": 0,
+        "timed_out": false,
+        "deadline_seconds": 600,
+        "driver_sha256": "9a4996e4b04e526869347889e3e0e57422f39e3020fe8a5b53a7a0ba9c96ec98",
+        "flags": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O0",
+          "--project=/private/tmp/amapsim-merged-normal-20261023/replay-environment",
+          "--inline=no",
+          "/private/tmp/amapsim-merged-normal-20261023/profiles-driver.jl"
+        ],
+        "guarded_file_count": 70,
+        "guarded_files_unchanged": true,
+        "guard_manifest_sha256": "ee006e2dec8f016b0655bea883c4cd2c98aaf28fb2d9b69db55b4dc1fa967620",
+        "close_result_sha256": "83ac79923b607b69967a8d2fe11a8582a5f8a99bd696ae3904e33e25b2738e8a",
+        "outcome": "Passed shared replay, final MTG, open/capped geometry, per-reconstruction complete RNG bytes and cross-process fallback RNG checks."
+      },
+      {
+        "name": "registered-cases",
+        "child_wall_seconds": 44.448202167,
+        "exitcode": 0,
+        "timed_out": false,
+        "deadline_seconds": 300,
+        "driver_sha256": "d467c6f49c925dbc39b01fcfed78859a98aa5cf2dca27ee0e59e2b9ce8f92509",
+        "flags": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O0",
+          "--project=/private/tmp/amapsim-merged-normal-20261023/registered-environment",
+          "--inline=no",
+          "/private/tmp/amapsim-merged-normal-20261023/cases-driver.jl"
+        ],
+        "guarded_file_count": 87,
+        "guarded_files_unchanged": true,
+        "guard_manifest_sha256": "e5463e2200baa59542749c88718c1349c1a559f703371f48d855fcfe41651e9c",
+        "close_result_sha256": "8425fe497e0ffc57d77b05ea85ed074891203782ece7a48f5783cfbf4ff66c6d",
+        "outcome": "Passed compatibility run with the exact known released extrusion source: 863 passes and 44 known broken expectations."
+      },
+      {
+        "name": "merged-cases",
+        "child_wall_seconds": 41.907384875,
+        "exitcode": 1,
+        "timed_out": false,
+        "deadline_seconds": 300,
+        "driver_sha256": "d467c6f49c925dbc39b01fcfed78859a98aa5cf2dca27ee0e59e2b9ce8f92509",
+        "flags": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O0",
+          "--project=/private/tmp/amapsim-merged-normal-20261023/merged-environment",
+          "--inline=no",
+          "/private/tmp/amapsim-merged-normal-20261023/cases-driver.jl"
+        ],
+        "guarded_file_count": 126,
+        "guarded_files_unchanged": true,
+        "guard_manifest_sha256": "e313ce6bf3d9f9d4af0e0e7b0be7076aedc2065682cbe0a85342f9e1f0e31eb1",
+        "close_result_sha256": "b074e66d5b3b112768b5fb807590539ad02673e247eefe3d0e47210c61f68603",
+        "outcome": "All 907 selected package assertions passed; subsequent native-report equality failed because raw arrays were compared with historical compact diagnostics."
+      },
+      {
+        "name": "merged-cases-final",
+        "child_wall_seconds": 32.149549333,
+        "exitcode": 1,
+        "timed_out": false,
+        "deadline_seconds": 300,
+        "driver_sha256": "6f927329ddbc11bcb7b32a237c523c40dca809c9a03bdbc77bb3b4559fe6376d",
+        "flags": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O0",
+          "--project=/private/tmp/amapsim-merged-normal-20261023/merged-environment",
+          "--inline=no",
+          "/private/tmp/amapsim-merged-normal-20261023/cases-final-driver.jl"
+        ],
+        "guarded_file_count": 126,
+        "guarded_files_unchanged": true,
+        "guard_manifest_sha256": "36df5b5f6b5e3088802b6ec309b2620855d934836de541f5e83f3546ac39bc44",
+        "close_result_sha256": "2ae76841bec181b5b9c92c6207de560a054fcbf4fc12d42ada2a7e057245dd7b",
+        "outcome": "All 907 selected package assertions passed again; subsequent native-report equality failed because compact_report retained bounds absent from the historical publication projection."
+      },
+      {
+        "name": "native-diagnostic",
+        "child_wall_seconds": 7.360713334,
+        "exitcode": 1,
+        "timed_out": false,
+        "deadline_seconds": 120,
+        "driver_sha256": "e44281743c68db924cf88b0f813248e067930a39ef991c75e5042d00d79ddbb7",
+        "flags": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O0",
+          "--project=/private/tmp/amapsim-merged-normal-20261023/merged-environment",
+          "--inline=no",
+          "/private/tmp/amapsim-merged-normal-20261023/native-diagnostic-driver.jl"
+        ],
+        "guarded_file_count": 0,
+        "guarded_files_unchanged": true,
+        "guard_manifest_sha256": "047813c0adc1da0e3c98e3985ddbf6200b3c5a268137ba90cc6c397d556b5e52",
+        "close_result_sha256": "0a8c0c185e9fec1286920f1a5f568893b7e2cbc01e3604e91b3d7005db8719f5",
+        "outcome": "Isolated the six comparison failures to extra bounds fields only; every common metric was identical."
+      },
+      {
+        "name": "native-final",
+        "child_wall_seconds": 6.94708025,
+        "exitcode": 0,
+        "timed_out": false,
+        "deadline_seconds": 120,
+        "driver_sha256": "fbdda7f7e704c1ba24556b015f79b5011390ef071ce1b7ec56be01f267698c1f",
+        "flags": [
+          "--startup-file=no",
+          "--threads=1",
+          "--gcthreads=1",
+          "--compile=yes",
+          "-O0",
+          "--project=/private/tmp/amapsim-merged-normal-20261023/merged-environment",
+          "--inline=no",
+          "/private/tmp/amapsim-merged-normal-20261023/native-final-driver.jl"
+        ],
+        "guarded_file_count": 70,
+        "guarded_files_unchanged": true,
+        "guard_manifest_sha256": "b745fd58a3799da73fcb20778ac386d97781bc58819f5b44c629530e6702066b",
+        "close_result_sha256": "b8a65358a958f8c872387e481918d8fce899cf8d5552c5462500bdab754c0c60",
+        "outcome": "Passed 26 native assertions after matching the existing publication projection. No tolerances or product code changed."
+      }
+    ]
+  },
+  "evidence": {
+    "external_root": "/private/tmp/amapsim-merged-normal-20261023",
+    "raw_meshes_and_native_assets_committed": false,
+    "committed_report_contains_only_hashes_and_derived_diagnostics": true
+  },
+  "limits": [
+    "No new PlantGeom release or registered dependency update. AMAPSim compat remains PlantGeom 0.20; qualification uses explicit external source environments.",
+    "Merged source also includes prior base changes; this receipt qualifies the merged tree rather than attributing all behavior to PR179.",
+    "No full AMAPSim or PlantGeom package suite, documentation build, GUI run or performance benchmark rerun in this post-merge campaign.",
+    "Rauh/Merisier stage-two replay and the six declared-fan backend cases do not establish global native surface, GPU triangulation or geometry RNG parity.",
+    "Complete callback-bearing RNG bytes are compared within each reconstruction; cross-process proof uses the full primitive replay/final MTG and fallback RNG hashes, not callback serialization hashes.",
+    "Closed volumes sum individual organs, not the union volume of the plant."
+  ]
+}

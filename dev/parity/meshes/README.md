@@ -1,18 +1,27 @@
 # Leaf, native symbol and tessellation qualification
 
-**2026-10-23: partial native qualification; tube winding corrected.** Julia
+**2026-10-24: partial native qualification; orientation fixes merged and revalidated.** Julia
 leaf surfaces and native symbol vertex transformations pass their bounded
 checks. The tube defect found in registered **PlantGeom 0.20.0** is corrected
-in commit **`5483584`**, [PlantGeom PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179).
+by [PlantGeom PR #179](https://github.com/VEZY/PlantGeom.jl/pull/179), merged as
+**`0926bd7`**. This source still reports version 0.20.0; it is not a new release.
 Historical polygon boundaries are observed, but native renderer tessellation
 is not. This report does not declare global mesh parity.
 
-Current Kaimon checks on that corrected source pass **644 PlantGeom assertions
-and 907 AMAPSim assertions, with no failures or known broken gates**. The
-previous released-source baseline had 863 passes and 44 known broken gates;
-its [receipt](validation.json) remains explicitly distinct. Those 44 expectations
-were promoted to strict tests in an external copy for the candidate validation.
-AMAPSim production code, architectural rules and random streams are unchanged.
+Fresh Kaimon checks on the merged source pass **907 selected AMAPSim assertions
+and 26 supplementary native-resource assertions**, with no broken expectations.
+Rauh/Merisier stage-two replay, final physical MTG and corrected meshes match
+the prior candidate exactly. The released-source compatibility check passes
+863 assertions and retains its 44 known broken expectations. The checked-in
+tests now select these only for the exact released version and extrusion source
+hash; every other source runs the strict assertions. AMAPSim production code,
+architectural rules and random streams are unchanged. See the
+[post-merge receipt](merged-validation.json).
+
+The earlier winding campaign passed **644 PlantGeom and 907 AMAPSim assertions**
+on candidate `5483584`, using an external strict test copy. Its
+[receipt](winding-validation.json) and the earlier
+[released-source receipt](validation.json) retain their original provenance.
 
 ## What is accepted
 
@@ -92,12 +101,39 @@ cases, with outward sides/caps and positive closed volumes. At 32 sides, area
 errors relative to the smooth surface remain below **0.28%**; signed-volume
 convergence now passes too. Open-surface volume sums remain diagnostics.
 
-The fix is **pushed but not merged or released**; its version string is still
-0.20.0. No registered cache or AMAPSim dependency manifest was patched. The
-checked-in 44 broken markers still describe the released dependency. Remove
-them when integrating a validated corrected dependency; the candidate run
-replaced exactly six source markers in its external test copy, covering those
-44 strict expectations. That executed copy is hashed in the receipt.
+The fix is **merged, revalidated locally and unreleased**. No registered cache
+or AMAPSim dependency manifest was patched. Validation uses external environments
+that load PlantGeom main at `0926bd7`, verified by package path and Git SHA.
+The merge includes prior base changes from `10530b52` (numeric aliases, terrain
+and transformation matrices), so its tree is qualified separately from PR head
+`5e1e95e`. The 44 known failures are conditional on the exact old released
+extrusion source; they are strict tests with this merged dependency, even though
+both sources report version 0.20.0.
+
+## Post-merge qualification
+
+| Check | Outcome | Child wall time |
+| --- | --- | ---: |
+| Rauh/Merisier replay and open/capped geometry | 195/105 owners, 414/229 uniforms; MTG, traces and all corrected mesh fields unchanged | 83.266 s |
+| Selected AMAPSim suites | 907 strict assertions passed in each of two runs | 41.907 / 32.150 s |
+| Six original native resources | 26 assertions pass; published comparison metrics exactly unchanged | 6.947 s |
+| Exact released dependency compatibility | 863 passes, 44 known broken expectations | 44.448 s |
+
+All attempts total **216.078 s / 600 s**, with no timeout. The two selected
+suite runs completed successfully before a supplementary report comparison
+failed: first it compared raw arrays with a compact report, then retained
+`bounds` fields omitted from the historical publication. A separate 7.361 s
+diagnostic isolated this projection difference. The final native run applies
+the same publication projection and compares every retained metric exactly;
+no geometric tolerance or product code changed. All attempts are in the receipt.
+
+Compilation is included in measured execution time: the profile expression
+took **68.273 s**, including **37.822 s** compilation; the last selected suite
+expression took **26.813 s**, including **24.975 s** compilation. Child wall
+times also include startup/imports and other driver checks. These are bounded
+qualification timings, not performance benchmarks. Source guards and the
+repository Project/Manifest remain unchanged. No fresh full-package, GUI or
+documentation-build validation is claimed for the merged tree.
 
 ## Native polygons are not a unique triangulated surface
 
@@ -168,9 +204,11 @@ Relevant entry points:
   source. Run each in a fresh Kaimon-controlled child with pinned dependencies.
 - [`test-native-mesh-qualification.jl`](../../../test/test-native-mesh-qualification.jl)
   and [`test-mesh-tessellation-convergence.jl`](../../../test/test-mesh-tessellation-convergence.jl):
-  new TestItems picked up by the existing package runner.
+  TestItems picked up by the existing package runner. Run against both the
+  known released source and a pinned corrected dependency; the latter must
+  report zero broken expectations without rewriting the test files.
 
-The winding campaign totals **261.651 s / 600 s**, including one harness
+The earlier candidate winding campaign totals **261.651 s / 600 s**, including one harness
 failure that initially treated the scene invalidation counter as botanical
 state. Focused test children took 9.526/38.104 s; successful baseline/candidate
 profile children took 72.182/80.785 s. Both profile runs separate measured
@@ -182,8 +220,10 @@ is claimed.
 
 ## Next decision
 
-Retain these bounded checks and the prior cone qualification. Integrate the
-validated PlantGeom correction and remove the released-dependency broken markers.
+Retain these bounded checks and the prior cone qualification. Publish/adopt a
+corrected PlantGeom release before depending on it through the registry; the
+merged source is already qualified locally. Retire the narrowly scoped released
+source exception once that dependency is no longer supported.
 Define deterministic cleanup/triangulation for imported nonplanar, concave or
 degenerate polygons before exposing their areas/normals to functional models.
 Production SMB/DTA binding is a distinct implementation task. COUP-6/COUP-1

@@ -6,26 +6,44 @@ using PlantSimEngine
 include("models.jl")
 using .GrowthDemandModels
 
-"""
-    scenario(; rate_per_second, duration_seconds, potential_dry_mass_g,
-               construction_cost_gC_per_gDM, seed=7)
+"""A tiny retained branching case with explicitly authored lateral Leaf products."""
+function mixed_parameters()
+    parsed = read_parameters(joinpath(
+        pkgdir(AMAPSim), "test", "fixtures", "reference",
+        "synthetic_immediate_stage1", "input", "synthetic.fpa",
+    ))
+    laterals = [
+        AMAPSim.Modeling.LateralProductionParameters(
+            lateral.name, lateral.global_parameters, lateral.branching_models,
+            lateral.zones; organ_symbol=:Leaf,
+        ) for lateral in parsed.lateral_productions
+    ]
+    return AMAPSimParameters(
+        parsed.source, parsed.initialization, parsed.axis, laterals, parsed.legacy,
+    )
+end
 
-Build one deterministic, unbranched microplant. `duration_seconds` supplies one
+"""
+    scenario(; rate_per_second, duration_seconds, organs, parameters=nothing, seed=7)
+
+Build one deterministic microplant, unbranched by default. `duration_seconds` supplies one
 positive, identical physical duration for each outer execution, matching the
 PlantSimEngine forcing table's fixed base step. Its execution index
 is not relabelled as seconds. The constant development rate maps these durations
 to virtual increments from an origin of zero. All biological coefficients are
-explicit, illustrative inputs, without empirical calibration.
+explicit, illustrative inputs, without empirical calibration. `organs` supplies
+a dry mass and construction cost for every organ symbol that may be created.
+Supplying `parameters` replaces the default unbranched parameter set.
 """
 function scenario(;
     rate_per_second,
     duration_seconds,
-    potential_dry_mass_g,
-    construction_cost_gC_per_gDM,
+    organs,
+    parameters=nothing,
     seed=7,
 )
     clock = FixedDevelopmentRate(; rate_per_second)
-    demand = MassConstructionDemand(; potential_dry_mass_g, construction_cost_gC_per_gDM)
+    demand = MassConstructionDemand(; organs)
     durations = duration_seconds isa Real ? [duration_seconds] : collect(duration_seconds)
     isempty(durations) && throw(ArgumentError("supply at least one physical duration"))
     for duration in durations
@@ -35,10 +53,12 @@ function scenario(;
     all(==(first(durations)), durations) || throw(ArgumentError(
         "the forcing table requires identical physical durations; compare subdivisions in separate runs",
     ))
-    parameters = read_parameters(joinpath(
-        pkgdir(AMAPSim), "test", "fixtures", "reference",
-        "synthetic_unbranched_stage1", "input", "synthetic.fpa",
-    ))
+    if parameters === nothing
+        parameters = read_parameters(joinpath(
+            pkgdir(AMAPSim), "test", "fixtures", "reference",
+            "synthetic_unbranched_stage1", "input", "synthetic.fpa",
+        ))
+    end
     topology = build_initial_topology(parameters)
     T = typeof(clock.rate_per_second)
     model = build_model(
@@ -76,21 +96,31 @@ function run_demo(; kwargs...)
     # This conversion is valid for this explicit constant rate and zero origin.
     physical_event_seconds = [
         row.time / setup.clock.rate_per_second for row in status.event_trace
-        if hasproperty(row, :phytomer_id) && row.phytomer_id !== nothing
+        if hasproperty(row, :organ_id) && row.organ_id !== nothing
     ]
-    total_demand_gC = sum((row.demand_gC for row in history); init=zero(setup.demand.potential_dry_mass_g))
-    return (; setup..., simulation, history, physical_event_seconds, total_demand_gC)
+    initial_demand = PlantSimEngine.outputs_(setup.demand).current_demand_gC
+    total_demand_gC = sum((row.demand_gC for row in history); init=initial_demand)
+    demand_by_organ_gC = NamedTuple{keys(setup.demand.organs)}(Tuple(
+        sum((row.demand_gC for row in history if row.organ_symbol === symbol); init=initial_demand)
+        for symbol in keys(setup.demand.organs)
+    ))
+    return (; setup..., simulation, history, physical_event_seconds, total_demand_gC,
+            demand_by_organ_gC)
 end
 
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
     result = GrowthDemandExample.run_demo(
-        rate_per_second=0.5,
-        duration_seconds=fill(0.5, 4),
-        potential_dry_mass_g=0.02,
-        construction_cost_gC_per_gDM=0.5,
+        rate_per_second=1.0,
+        duration_seconds=fill(1.0, 2),
+        parameters=GrowthDemandExample.mixed_parameters(),
+        organs=(
+            Internode=(potential_dry_mass_g=0.02, construction_cost_gC_per_gDM=0.5),
+            Leaf=(potential_dry_mass_g=0.01, construction_cost_gC_per_gDM=0.6),
+        ),
     )
     println((intentions=length(result.history), demand_gC=result.total_demand_gC,
+             demand_by_organ_gC=result.demand_by_organ_gC,
              event_seconds=result.physical_event_seconds))
 end

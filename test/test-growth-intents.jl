@@ -19,6 +19,13 @@
         (id=node_id(node), attributes=deepcopy(Dict(pairs(node_attributes(node)))))
         for node in traverse(root, identity)
     ]
+    function owning_axis(node)
+        current = node
+        while current !== nothing && symbol(current) !== :Axis
+            current = parent(current)
+        end
+        return current
+    end
 
     PlantSimEngine.@process "growth_intent_test_observer" verbose=false
 
@@ -43,19 +50,27 @@
         queue_before = queued(owner_status)
         rng_before = rng_probe(owner_status)
         key = AMAPSim.growth_intent_key(intent)
-        demand = GrowthDemandModels.construction_carbon_demand(0.02, 0.5)
-        repeated_demand = GrowthDemandModels.construction_carbon_demand(0.02, 0.5)
+        mass, cost = intent.organ_symbol === :Leaf ? (0.01, 0.3) : (0.02, 0.5)
+        demand = GrowthDemandModels.construction_carbon_demand(mass, cost)
+        repeated_demand = GrowthDemandModels.construction_carbon_demand(mass, cost)
         phytomers = model_objects(runtime; scale=:Phytomer)
-        organs = model_objects(runtime; scale=:Internode)
+        organs = model_objects(runtime; scale=intent.organ_symbol)
+        axis = owning_axis(source_node(runtime, Int(intent.bud_id)))
+        axis_phytomers = filter(phytomers) do object
+            owning_axis(source_node(runtime, object)) === axis
+        end
         observation = (
             intent=intent,
             key=key,
             expected_plant_id=object_id(runtime, owner),
             existing_phytomer_count=length(phytomers),
             existing_organ_count=length(organs),
+            existing_organ_ids=[node_id(source_node(runtime, object)) for object in organs],
+            existing_axis_phytomer_count=length(axis_phytomers),
+            axis_id=node_id(axis),
             pending_event_id=peek_event(owner_status.event_queue).id,
             bud_exists=symbol(source_node(runtime, Int(intent.bud_id))) === :Bud,
-            proposed_rank_absent=all(phytomers) do object
+            proposed_rank_absent=all(axis_phytomers) do object
                 source_node(runtime, object)[:AxisPhytomerIndex] != intent.phytomer_rank
             end,
             demand=demand,
@@ -70,8 +85,8 @@
         return nothing
     end
 
-    function demand_application(model=IntentObserver())
-        return ModelSpec(model; name=:growth_demand, on=Many(scale=:Plant),
+    function demand_application(model=IntentObserver(); name=:growth_demand)
+        return ModelSpec(model; name, on=Many(scale=:Plant),
             inputs=(growth_intents=One(within=Self(),
                 application=:architecture_development, var=:growth_intents),))
     end
@@ -97,8 +112,9 @@ end
     include(joinpath(pkgdir(AMAPSim), "examples", "growth_demand", "run.jl"))
     for T in (Float32, Float64)
         kwargs = (
-            rate_per_second=T(0.5), potential_dry_mass_g=T(0.02),
-            construction_cost_gC_per_gDM=T(0.5),
+            rate_per_second=T(0.5),
+            organs=(Internode=(potential_dry_mass_g=T(0.02),
+                construction_cost_gC_per_gDM=T(0.5)),),
         )
         small = GrowthDemandExample.run_demo(; kwargs..., duration_seconds=fill(T(0.5), 4))
         large = GrowthDemandExample.run_demo(; kwargs..., duration_seconds=T[2])
@@ -170,9 +186,11 @@ end
         @test row.intent.plant_id == row.expected_plant_id
         @test row.intent.bud_id == UInt64(MultiScaleTreeGraph.node_id(observed.topology.bud))
         @test row.key == (plant_id=row.intent.plant_id, bud_id=row.intent.bud_id,
-                         event_id=row.intent.event_id.value)
+                         event_id=row.intent.event_id.value,
+                         organ_symbol=row.intent.organ_symbol, organ_index=row.intent.organ_index)
         @test row.intent.event_id == row.pending_event_id
         @test row.intent.organ_symbol === :Internode
+        @test row.intent.organ_index == 1
         @test row.bud_exists && row.proposed_rank_absent
         @test row.demand ≈ 0.01
         @test row.repeated_demand == row.demand
@@ -253,12 +271,13 @@ end
     using PlantSimEngine
     G = GrowthIntentFixtures.GrowthDemandModels
     intent = AMAPSim.GrowthIntent(ObjectId((:plant_a, 1)), UInt64(7),
-        AMAPSim.EventID(UInt64(9)), 1, :Internode, 0.5f0)
+        AMAPSim.EventID(UInt64(9)), 1, :Internode, 1, 0.5f0)
     other_plant = AMAPSim.GrowthIntent(ObjectId((:plant_b, 1)), intent.bud_id,
-        intent.event_id, intent.phytomer_rank, intent.organ_symbol, intent.development_time)
+        intent.event_id, intent.phytomer_rank, intent.organ_symbol, intent.organ_index,
+        intent.development_time)
     @test AMAPSim.growth_intent_key(intent) != AMAPSim.growth_intent_key(other_plant)
-    demand = G.MassConstructionDemand(potential_dry_mass_g=0.02f0,
-        construction_cost_gC_per_gDM=0.5f0)
+    demand = G.MassConstructionDemand(organs=(
+        Internode=(potential_dry_mass_g=0.02f0, construction_cost_gC_per_gDM=0.5f0),))
     status = Status(growth_intents=AMAPSim.GrowthIntent{Float32}[intent],
         current_demand_gC=0.0f0, demand_history=NamedTuple[])
     PlantSimEngine.run!(demand, status, nothing, nothing, nothing)
@@ -272,8 +291,8 @@ end
     @test length(status.demand_history) == 2
     @test status.current_demand_gC === 0.02f0
     before_history, before_total = deepcopy(status.demand_history), status.current_demand_gC
-    changed = G.MassConstructionDemand(potential_dry_mass_g=0.03f0,
-        construction_cost_gC_per_gDM=0.5f0)
+    changed = G.MassConstructionDemand(organs=(
+        Internode=(potential_dry_mass_g=0.03f0, construction_cost_gC_per_gDM=0.5f0),))
     @test_throws ArgumentError PlantSimEngine.run!(changed, status, nothing, nothing, nothing)
     @test isequal(status.demand_history, before_history)
     @test status.current_demand_gC === before_total
@@ -289,8 +308,8 @@ end
     G = F.GrowthDemandModels
     parsed = F.parameters()
     topology = build_initial_topology(parsed)
-    demand = G.MassConstructionDemand(potential_dry_mass_g=0.02,
-        construction_cost_gC_per_gDM=0.5)
+    demand = G.MassConstructionDemand(organs=(
+        Internode=(potential_dry_mass_g=0.02, construction_cost_gC_per_gDM=0.5),))
     applications = (
         ModelSpec(G.FixedDevelopmentRate(rate_per_second=1.0);
             name=:physical_development, on=Many(scale=:Plant)),
@@ -308,4 +327,167 @@ end
     @test sum(row.demand_gC for row in status.demand_history) ≈ 0.02
     @test length(model_objects(model; scale=:Phytomer)) == 2
     @test PlantSimEngine.current_step(simulation) == 4
+end
+
+@testitem "Per-organ keys and costs distinguish products sharing one event" setup=[GrowthIntentFixtures] begin
+    using PlantSimEngine
+    G = GrowthIntentFixtures.GrowthDemandModels
+    # Authored protocol examples: the present apical kernel creates one organ
+    # per event. These values test future-safe identity, not an actual leaf.
+    stem = AMAPSim.GrowthIntent(ObjectId(:plant), UInt64(7), AMAPSim.EventID(UInt64(9)),
+        1, :Internode, 1, 0.5f0)
+    leaf = AMAPSim.GrowthIntent(stem.plant_id, stem.bud_id, stem.event_id,
+        stem.phytomer_rank, :Leaf, 1, stem.development_time)
+    second_stem = AMAPSim.GrowthIntent(stem.plant_id, stem.bud_id, stem.event_id,
+        stem.phytomer_rank, :Internode, 2, stem.development_time)
+    @test length(unique(AMAPSim.growth_intent_key.([stem, leaf, second_stem]))) == 3
+    @test AMAPSim.growth_intent_key(stem).organ_symbol === :Internode
+    @test AMAPSim.growth_intent_key(leaf).organ_symbol === :Leaf
+    @test AMAPSim.growth_intent_key(second_stem).organ_index == 2
+    organs = (
+        Internode=(potential_dry_mass_g=0.02f0, construction_cost_gC_per_gDM=0.5f0),
+        Leaf=(potential_dry_mass_g=0.01f0, construction_cost_gC_per_gDM=0.3f0),
+    )
+    demand = G.MassConstructionDemand(; organs)
+    status = Status(growth_intents=AMAPSim.GrowthIntent{Float32}[stem, leaf, second_stem, stem],
+        current_demand_gC=0.0f0, demand_history=NamedTuple[])
+    PlantSimEngine.run!(demand, status, nothing, nothing, nothing)
+    @test status.current_demand_gC isa Float32
+    @test status.current_demand_gC ≈ 0.023f0
+    @test length(status.demand_history) == 3
+    quoted_leaf = only(row for row in status.demand_history if row.organ_symbol === :Leaf)
+    @test quoted_leaf.demand_gC ≈ 0.003f0
+    @test quoted_leaf.organ_index == 1
+    quoted_stems = filter(row -> row.organ_symbol === :Internode, status.demand_history)
+    @test sort(getfield.(quoted_stems, :organ_index)) == [1, 2]
+    @test all(row -> row.demand_gC === 0.01f0, quoted_stems)
+    history_before = deepcopy(status.demand_history)
+    PlantSimEngine.run!(demand, status, nothing, nothing, nothing)
+    @test isequal(status.demand_history, history_before)
+    @test status.current_demand_gC ≈ 0.023f0
+
+    # A valid new entry followed by an unknown kind must not publish a partial
+    # batch or silently borrow the cost of another organ.
+    new_stem = AMAPSim.GrowthIntent(stem.plant_id, stem.bud_id, stem.event_id,
+        stem.phytomer_rank, :Internode, 3, stem.development_time)
+    flower = AMAPSim.GrowthIntent(stem.plant_id, stem.bud_id, stem.event_id,
+        stem.phytomer_rank, :Flower, 1, stem.development_time)
+    status.growth_intents = AMAPSim.GrowthIntent{Float32}[new_stem, flower]
+    total_before = status.current_demand_gC
+    @test_throws ArgumentError PlantSimEngine.run!(demand, status, nothing, nothing, nothing)
+    @test isequal(status.demand_history, history_before)
+    @test status.current_demand_gC === total_before
+
+    stem_only = G.MassConstructionDemand(organs=(Internode=organs.Internode,))
+    absent = Status(growth_intents=AMAPSim.GrowthIntent{Float32}[leaf],
+        current_demand_gC=0.0f0, demand_history=NamedTuple[])
+    @test_throws ArgumentError PlantSimEngine.run!(stem_only, absent, nothing, nothing, nothing)
+    @test isempty(absent.demand_history)
+    @test absent.current_demand_gC === 0.0f0
+    @test_throws ArgumentError G.MassConstructionDemand(organs=NamedTuple())
+    @test_throws ArgumentError G.MassConstructionDemand(organs=(Internode=(potential_dry_mass_g=1.0,),))
+end
+
+@testitem "Actual Internode and Leaf products have distinct demands before creation" setup=[
+    GrowthIntentFixtures, BotanicalArchitectureFixtures,
+] begin
+    using AMAPSim.Modeling
+    using MultiScaleTreeGraph
+    using PlantSimEngine
+    F = GrowthIntentFixtures
+    G = F.GrowthDemandModels
+    parsed = BotanicalArchitectureFixtures.parameters(
+        lateral_nature=0.0, axillary_count=1.0, axillary_probability=1.0,
+        immediate_branched_state_probability=0.0, maximum_branching_order=1.0,
+    )
+    parameters = BotanicalArchitectureFixtures.with_organ_symbol(parsed, :Leaf)
+    organs = (
+        Internode=(potential_dry_mass_g=0.02, construction_cost_gC_per_gDM=0.5),
+        Leaf=(potential_dry_mass_g=0.01, construction_cost_gC_per_gDM=0.3),
+    )
+    demand = G.MassConstructionDemand(; organs)
+    observed_topology = build_initial_topology(parameters)
+    reference_topology = build_initial_topology(parameters)
+    observed = build_model(observed_topology; parameters, seed=61, development_increment=0.5,
+        applications=(
+            F.demand_application(F.IntentObserver(); name=:intent_probe),
+            F.demand_application(demand),
+        ),
+        before_growth_calls=(
+            intent_probe=One(within=Self(), application=:intent_probe),
+            growth_demand=One(within=Self(), application=:growth_demand),
+        ))
+    reference = build_model(reference_topology; parameters, seed=61, development_increment=0.5)
+    PlantSimEngine.run!(observed; steps=2, outputs=:none)
+    PlantSimEngine.run!(reference; steps=2, outputs=:none)
+    observed_status, reference_status = F.plant(observed).status, F.plant(reference).status
+    rows = observed_status.intent_observations
+    history = observed_status.demand_history
+    @test length(rows) == length(history) == 3
+    @test count(row -> row.intent.organ_symbol === :Internode, rows) == 2
+    @test count(row -> row.intent.organ_symbol === :Leaf, rows) == 1
+    @test length(unique(getfield.(rows, :key))) == 3
+    @test sum(row.demand_gC for row in history) ≈ 0.023
+    for row in rows
+        @test row.proposed_rank_absent && row.bud_exists
+        @test row.topology_unchanged && row.attributes_unchanged
+        @test row.queue_unchanged && row.rng_unchanged
+        @test row.intent.phytomer_rank == row.existing_axis_phytomer_count + 1
+        @test row.intent.organ_index == 1
+        @test row.intent.event_id == row.pending_event_id
+        quoted_row = only(quoted for quoted in history if quoted.intent_key == row.key)
+        @test quoted_row.organ_symbol === row.intent.organ_symbol
+        @test quoted_row.demand_gC == row.demand
+        record = only(record for record in observed_status.development_sites
+            if record.event_id == row.intent.event_id && record.bud_id == row.intent.bud_id &&
+               record.realized_object_id !== nothing)
+        product = source_node(observed, Int(record.realized_object_id))
+        @test symbol(product) === row.intent.organ_symbol
+        @test index(product) == product[:OrganIndex] == row.intent.organ_index
+        @test node_id(product) ∉ row.existing_organ_ids
+        @test node_id(F.owning_axis(product)) == row.axis_id
+        @test get(node_attributes(product), :RuntimeScaffold, false) !== true
+    end
+    @test only(filter(row -> row.organ_symbol === :Leaf, history)).demand_gC ≈ 0.003
+    @test all(row -> row.demand_gC ≈ 0.01, filter(row -> row.organ_symbol === :Internode, history))
+    @test length(model_objects(observed; scale=:Leaf)) == 1
+    @test length(model_objects(observed; scale=:Internode)) == 3 # Includes one unquoted scaffold.
+    @test isempty(observed_status.growth_intents)
+    @test isequal(observed_status.event_trace, reference_status.event_trace)
+    @test topology_signature(observed_topology.scene) == topology_signature(reference_topology.scene)
+    @test isequal(F.queued(observed_status), F.queued(reference_status))
+    @test F.rng_probe(observed_status) == F.rng_probe(reference_status)
+    for (id, state) in reference_status.bud_states
+        for field in fieldnames(typeof(state))
+            @test isequal(getfield(observed_status.bud_states[id], field), getfield(state, field))
+        end
+    end
+
+    # The usable example accepts this real authored program without depending
+    # on the test module that constructed its parameter value.
+    include(joinpath(pkgdir(AMAPSim), "examples", "growth_demand", "run.jl"))
+    example = GrowthDemandExample.run_demo(; parameters, organs, seed=61,
+        rate_per_second=1.0, duration_seconds=fill(0.5, 2))
+    @test length(example.history) == 3
+    @test example.total_demand_gC ≈ 0.023
+    @test example.demand_by_organ_gC.Internode ≈ 0.02
+    @test example.demand_by_organ_gC.Leaf ≈ 0.003
+
+    retained_example = GrowthDemandExample.run_demo(
+        parameters=GrowthDemandExample.mixed_parameters(),
+        organs=(
+            Internode=(potential_dry_mass_g=0.02, construction_cost_gC_per_gDM=0.5),
+            Leaf=(potential_dry_mass_g=0.01, construction_cost_gC_per_gDM=0.6),
+        ),
+        rate_per_second=1.0, duration_seconds=[1.0, 1.0],
+    )
+    @test length(retained_example.history) == 3
+    @test count(row -> row.organ_symbol === :Internode, retained_example.history) == 1
+    @test count(row -> row.organ_symbol === :Leaf, retained_example.history) == 2
+    @test retained_example.total_demand_gC ≈ 0.022
+    @test retained_example.demand_by_organ_gC.Internode ≈ 0.01
+    @test retained_example.demand_by_organ_gC.Leaf ≈ 0.012
+    @test retained_example.physical_event_seconds == [1.0, 2.0, 2.0]
+    @test length(model_objects(retained_example.model; scale=:Leaf)) == 2
+    @test length(model_objects(retained_example.model; scale=:Internode)) == 2 # One scaffold.
 end

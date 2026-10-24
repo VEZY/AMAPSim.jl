@@ -374,6 +374,7 @@ function _notify_growth_intent!(model::ArchitectureDevelopment, status, event, s
         event.id,
         batch.axis_internode_index,
         state.organ_symbol,
+        1,
         event.time,
     )
     push!(pending, intent)
@@ -6013,7 +6014,8 @@ calls owned by the coordinator. Each declared target runs after one globally
 ordered event has updated the scene and before the next event is selected.
 
 In per-plant mode, `before_growth_calls=(name=selector, ...)` declares hard
-calls before a realized apical test creates its phytomer and primary product.
+calls before a realized apical test creates its primary organ and its bearer
+phytomer. Each intention identifies that organ, rather than a phytomer budget.
 The architecture application exposes a transient `growth_intents` vector with
 one immutable [`GrowthIntent`](@ref); targets must copy any retained records.
 The slot is cleared after the calls, including on error. Calls use

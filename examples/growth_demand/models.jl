@@ -25,7 +25,7 @@ const CURRENT_DEMAND_CONTRACT = PlantSimEngine.VariableContract(
 )
 const DEMAND_HISTORY_CONTRACT = PlantSimEngine.VariableContract(
     unit=:growth_demand_record,
-    basis=:phytomer,
+    basis=:organ,
     temporal=:event,
     aggregation=:history,
     extent=:extensive,
@@ -122,40 +122,65 @@ function PlantSimEngine.run!(model::FixedDevelopmentRate, status, environment, c
 end
 
 """
-    MassConstructionDemand(; potential_dry_mass_g, construction_cost_gC_per_gDM)
+    MassConstructionDemand(; organs)
 
-Compute one supplied potential dry-mass increment per phytomer intention. The
-input `growth_intents` is AMAPSim's temporary pre-creation slot. The output
+Supply an explicit configuration for every intended organ symbol, for example
+`organs=(Internode=(potential_dry_mass_g=0.02, construction_cost_gC_per_gDM=0.5),
+Leaf=(potential_dry_mass_g=0.01, construction_cost_gC_per_gDM=0.6))`. The numbers
+are illustrative, not calibrated. Each configuration contains exactly those
+two coefficients. A symbol without a configuration raises an error; there is
+no default mass or cost and no allometry inferred from a phytomer or FPA.
+
+Compute the supplied potential dry-mass increment separately for each organ
+intention. The input `growth_intents` is AMAPSim's temporary pre-creation slot. The output
 `current_demand_gC` totals its distinct intentions for the current plant/event;
 an empty slot sets this output to zero.
 Between hard calls it retains the last quoted event demand; it is not carbon
 consumption per outer timestep.
 
 `demand_history` retains one immutable record per `growth_intent_key`, containing
-only the identity, mass, cost and demand. Re-evaluation with the same identity
+the identity, organ symbol/index, mass, cost and demand. Re-evaluation with the same identity
 and parameters reuses the record; a different mass or cost for an existing key
 raises an error. This prototype never silently revises a previously quoted
 demand and never counts a repeated key twice in one call. History and the
-current demand are published only after validating the entire input batch.
+current demand are assigned to status only after validating the entire input batch.
+Each organ configuration preserves its promoted floating-point type; the
+current total uses the promoted type of all configured organs.
 """
-struct MassConstructionDemand{T<:Real} <: PlantSimEngine.Examples.AbstractCarbon_DemandModel
-    potential_dry_mass_g::T
-    construction_cost_gC_per_gDM::T
+struct MassConstructionDemand{T<:Real,O} <: PlantSimEngine.Examples.AbstractCarbon_DemandModel
+    organs::O
 end
 
-function MassConstructionDemand(; potential_dry_mass_g, construction_cost_gC_per_gDM)
-    mass = _finite_nonnegative(potential_dry_mass_g, "potential_dry_mass_g")
-    cost = _finite_nonnegative(construction_cost_gC_per_gDM, "construction_cost_gC_per_gDM")
-    mass, cost = promote(float(mass), float(cost))
-    construction_carbon_demand(mass, cost)
-    return MassConstructionDemand(mass, cost)
+function MassConstructionDemand(; organs)
+    organs isa NamedTuple && !isempty(organs) || throw(ArgumentError(
+        "organs must be a nonempty named tuple of explicit organ configurations",
+    ))
+    normalized = map(organs) do configuration
+        configuration isa NamedTuple && length(configuration) == 2 &&
+            haskey(configuration, :potential_dry_mass_g) &&
+            haskey(configuration, :construction_cost_gC_per_gDM) || throw(ArgumentError(
+                "each organ configuration must contain only potential_dry_mass_g " *
+                "and construction_cost_gC_per_gDM",
+            ))
+        mass = _finite_nonnegative(configuration.potential_dry_mass_g, "potential_dry_mass_g")
+        cost = _finite_nonnegative(
+            configuration.construction_cost_gC_per_gDM,
+            "construction_cost_gC_per_gDM",
+        )
+        mass, cost = promote(float(mass), float(cost))
+        construction_carbon_demand(mass, cost)
+        return (; potential_dry_mass_g=mass, construction_cost_gC_per_gDM=cost)
+    end
+    T = promote_type(map(configuration -> typeof(configuration.potential_dry_mass_g),
+                        values(normalized))...)
+    return MassConstructionDemand{T,typeof(normalized)}(normalized)
 end
 
 PlantSimEngine.inputs_(::MassConstructionDemand) = (
     growth_intents=PlantSimEngine.Required(AbstractVector),
 )
-PlantSimEngine.outputs_(model::MassConstructionDemand) = (
-    current_demand_gC=zero(model.potential_dry_mass_g),
+PlantSimEngine.outputs_(::MassConstructionDemand{T}) where {T} = (
+    current_demand_gC=zero(T),
     demand_history=NamedTuple[],
 )
 PlantSimEngine.variable_contracts_(::MassConstructionDemand) = (
@@ -164,23 +189,29 @@ PlantSimEngine.variable_contracts_(::MassConstructionDemand) = (
     demand_history=DEMAND_HISTORY_CONTRACT,
 )
 
-function PlantSimEngine.run!(model::MassConstructionDemand, status, environment, constants, context)
-    demand = construction_carbon_demand(
-        model.potential_dry_mass_g,
-        model.construction_cost_gC_per_gDM,
-    )
+function PlantSimEngine.run!(model::MassConstructionDemand{T}, status, environment, constants, context) where {T}
     next_history = copy(status.demand_history)
     seen = Set{Any}()
-    current = zero(demand)
+    current = zero(T)
     for intent in status.growth_intents
         intent isa AMAPSim.GrowthIntent || throw(ArgumentError(
             "growth_intents must contain only AMAPSim.GrowthIntent values",
         ))
+        haskey(model.organs, intent.organ_symbol) || throw(ArgumentError(
+            "no mass and construction-cost configuration for organ $(repr(intent.organ_symbol))",
+        ))
+        configuration = model.organs[intent.organ_symbol]
+        demand = construction_carbon_demand(
+            configuration.potential_dry_mass_g,
+            configuration.construction_cost_gC_per_gDM,
+        )
         key = AMAPSim.growth_intent_key(intent)
         record = (
             intent_key=key,
-            potential_dry_mass_g=copy(model.potential_dry_mass_g),
-            construction_cost_gC_per_gDM=copy(model.construction_cost_gC_per_gDM),
+            organ_symbol=intent.organ_symbol,
+            organ_index=intent.organ_index,
+            potential_dry_mass_g=copy(configuration.potential_dry_mass_g),
+            construction_cost_gC_per_gDM=copy(configuration.construction_cost_gC_per_gDM),
             demand_gC=copy(demand),
         )
         previous = findfirst(row -> row.intent_key == key, next_history)

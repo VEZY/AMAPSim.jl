@@ -118,9 +118,9 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 | 8 | P3 | EXT-4 | Générateur foliaire paramétrique texturé dans PlantGeom, puis intégration AMAPSim et démonstrateur visuel validé. Chantier différé. |
 
 **Point d'arrêt PAR-4 (23 octobre) :** la tranche Rauh/Merisier au stade 2 est
-terminée et suffisante pour avancer. La priorité immédiate devient **COUP-6 puis
-COUP-1** : vérifier les contrats des modèles enveloppés et définir une intention
-de croissance avant création, sa demande et ses unités. L'éditeur UI-2/UI-3 peut
+terminée et suffisante pour avancer. **COUP-6 est validé le 24 octobre.** La
+priorité immédiate devient **COUP-1** : définir une intention de croissance
+avant création, sa demande et ses unités. L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
@@ -1093,6 +1093,17 @@ l'éditeur complet des paramètres AMAPsim.
   base, durée et identité du bourgeon/organe. Garder le mode AMAPsim fidèle.
   **Acceptation :** contrats documentés, décisions scientifiques visibles et
   absence de nouveau tirage botanique simplement parce que le carbone manque.
+  **Premier prototype cadré, à implémenter :** une microplante sans ramification,
+  avec une conversion explicite `Δstage = taux × durée_s`, sans taux par défaut.
+  Identifier l'intention par la plante, le bourgeon et l'événement avant création,
+  sans attribuer prématurément un ID MTG au futur organe. Calculer sa demande en
+  gC à partir d'une masse sèche incrémentale et d'un coût gC/gMS fournis
+  explicitement ; aucune allométrie n'est déduite des paramètres FPA. Le premier
+  lot observe la demande puis réalise normalement ; la limitation reste COUP-2.
+  Tester la lecture/réévaluation sans mutation du MTG/RNG et le mode historique
+  inchangé. La préparation complète des tirages des ramifications et
+  l'ordonnancement physique entre conversions temporelles différentes restent
+  à traiter ; ce prototype vise une seule plante.
 - [ ] **COUP-2 — allouer puis réaliser (P1 ; après COUP-1).** Retourner des
   allocations par identité et les consommer pour créer, différer ou limiter
   la croissance selon une hypothèse remplaçable. Les callbacks après événement
@@ -1127,12 +1138,20 @@ l'éditeur complet des paramètres AMAPsim.
   **Acceptation :** round-trip de writers de lumière et d'allocation ; sélecteurs,
   couverture, agrégation, politiques temporelles, schedule et valeurs préservés.
   La sérialisation des overrides par objet reste un besoin distinct à justifier.
-- [ ] **COUP-6 — vérifier les contrats à travers les wrappers (P1 ; avant
-  COUP-2).** L'audit statique de `SwitchingModel` ne trouve pas de délégation
-  `variable_contracts_`, malgré celle des ports et traits. Vérifier ce point
-  sur l'environnement retenu avant de conclure à un défaut puis corriger si nécessaire.
-  **Acceptation :** contrats d'entrée/sortie préservés pour un modèle enveloppé,
-  rejet d'une variante ou connexion incompatible et politiques d'exécution inchangées.
+- [x] **COUP-6 — vérifier les contrats à travers les wrappers (P1 ; avant
+  COUP-2).** Défaut reproduit via Kaimon : `SwitchingModel` perdait les contrats
+  scientifiques malgré la conservation des ports. Le wrapper délègue désormais
+  `variable_contracts_` au premier modèle, dont l'interface complète est déjà
+  vérifiée identique à celle des autres variantes. Les unités, bases, temporalités,
+  agrégations et étendues sont conservées, y compris dans un wrapper imbriqué.
+  **Acceptation satisfaite le 24 octobre :** 83 assertions ciblées puis 629
+  d'intégration, sans échec, erreur ni test `broken`, via Kaimon sous Julia 1.13.1
+  et PlantSimEngine enregistré 0.15.1 ; lots de 33 s et 31 s sur 180 s chacun.
+  Variantes et connexions incompatibles rejetées ; politiques d'exécution et
+  cas sans contrat préservés. Applications natives, qualité et rejeux courts
+  Rauh/Merisier passent ; moteur architectural et code RNG inchangés.
+  Voir les [tests dédiés](test/test-switching-contracts.jl) et le
+  [guide des modèles commutables](docs/src/39-templates-and-scenes.md).
 
 La boucle cible est : développement potentiel → demande → allocation →
 création/expansion → géométrie → rayonnement → photosynthèse → ressource disponible.

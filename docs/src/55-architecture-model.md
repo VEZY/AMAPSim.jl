@@ -78,8 +78,8 @@ retains each organ's identity, mass, cost and demand. Each organ symbol must hav
 an explicit configuration; an unconfigured symbol raises an error before the
 batch is assigned to status.
 
-This example quotes demand and then grows normally; allocation, reserves and
-carbon-limited postponement are separate work. No dry mass is inferred from
+This first example quotes demand and then grows normally. Enable the allocation
+model below to fund or defer each organ. No dry mass is inferred from
 FPA dimensions, and respiration is not calculated by this cost model.
 The forcing rows use a fixed positive base duration. Different subdivisions
 are compared in separate runs. `current_demand_gC` totals the current event's
@@ -115,8 +115,85 @@ The time producer and architecture consumer explicitly share
 uncontracted drivers. Physical durations are explicit forcing values; the
 runtime execution index remains distinct from seconds. The example's physical
 event times use its constant rate and zero origin. This path uses per-plant
-execution; a complete growth transaction that can wait for resources remains
-to be implemented.
+execution; the allocation extension below can defer each intended primary organ.
+
+## Allocate each organ or defer it
+
+Supply an explicit initial carbon reserve to enable the replaceable
+`CarbonReserveAllocation` model. It funds each organ's whole quoted demand when
+affordable, or retains that intention for a later execution. Refusing one organ
+does not stop other existing buds from producing organs that can be funded.
+New descendants still require their bearer organ to exist.
+
+```@example growth-demand
+using PlantSimEngine
+limited = GrowthDemandExample.run_demo(
+    rate_per_second=1.0,
+    duration_seconds=fill(1.0, 3),
+    parameters=GrowthDemandExample.mixed_parameters(),
+    initial_reserve_gC=0.01,
+    cumulative_carbon_supply_gC=[0.0, 0.0, 0.02],
+    organs=(
+        Internode=(potential_dry_mass_g=0.02, construction_cost_gC_per_gDM=0.5),
+        Leaf=(potential_dry_mass_g=0.01, construction_cost_gC_per_gDM=0.6),
+    ),
+)
+carbon = only(model_objects(limited.model; scale=:Plant)).status
+(supplied_gC=0.01 + carbon.credited_carbon_supply_gC,
+ spent_gC=carbon.spent_carbon_gC, remaining_gC=carbon.remaining_carbon_gC,
+ organs_settled=length(carbon.allocation_history),
+ refused_attempts=carbon.deferred_growth_count)
+```
+
+The initial `0.01` gC funds the internode. Both leaves wait at the second
+execution; an explicit cumulative supply of `0.02` gC then funds them at the
+third. The final balance is `0.03 = 0.022 + 0.008` gC. Supply is a cumulative
+amount since the start, excluding the initial reserve; repeated calls within
+one execution cannot credit it twice. The reserve updates at every execution,
+including those without a growth event. These are illustrative inputs without a
+photosynthesis, maintenance or respiration model.
+
+The example composes the time producer, demand, allocation and architecture in
+one `CompositeModel`. `before_growth_calls` obtains the demand, followed by the
+optional `growth_allocation_call=One(...)`. This target returns exactly the
+current organ's key, a boolean `realized`, and `allocated_gC`. A proposal never
+debits the reserve. After the complete architecture event succeeds, the same
+target settles `realized_growth_intents`; its unique ledger prevents a second
+debit. The model checks conservation after each quote or settlement:
+
+```math
+C_{\mathrm{initial}} + C_{\mathrm{supplied}} =
+C_{\mathrm{remaining}} + C_{\mathrm{spent}}.
+```
+
+An unfunded event stays in the canonical queue with its original identity. The
+scheduler tries it at most once per outer execution, then moves on to other
+buds. Canceled or pruned events lose their cached plans. The default rule uses
+the event queue's priority and whole-organ funding; competing demands are not
+yet optimized globally and organs receive no partial-size growth.
+
+The architecture prepares and remembers the potential apical state once per
+intention. Its draws are consumed once, even if that organ waits; retries reuse
+the plan without new apical draws. The allocator uses no RNG. The abundant case
+reproduces the historical topology, events, queue, bud states and random stream.
+Under limitation, changing the order of actual creations can change subsequent
+branching draws on the shared plant stream. Identical limited and abundant
+stochastic trajectories are not guaranteed.
+
+Scheduled `GrowthIntent.development_time` and MTG `BirthTime` retain their
+original virtual developmental dates. The potential clock continues while an
+organ waits, and resumed events can therefore appear out of date order in the
+trace. `potential_event_seconds` maps those planned dates through the example's
+constant rate; it is not an observed realization timestamp. The older
+`physical_event_seconds` example field is an alias. `deferred_growth_count`
+counts refused attempts, including retries. The caller can inspect successive
+outer executions to observe actual realization. A calendar-based scheduling
+policy remains separate work.
+
+A failure during actual materialization or settlement aborts that simulation:
+partial topology changes cannot be automatically replayed. Both transient
+intention slots are cleared, and further execution is rejected. This protects
+against duplicate creation without claiming a general MTG rollback transaction.
 
 ## Botanical initialization and apical events
 

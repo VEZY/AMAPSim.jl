@@ -118,9 +118,10 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 | 8 | P3 | EXT-4 | Générateur foliaire paramétrique texturé dans PlantGeom, puis intégration AMAPSim et démonstrateur visuel validé. Chantier différé. |
 
 **Point d'arrêt PAR-4 (23 octobre) :** la tranche Rauh/Merisier au stade 2 est
-terminée et suffisante pour avancer. **COUP-6 et la première tranche COUP-1
-sont validés le 24 octobre.** La priorité devient **COUP-2** : allouer par identité
-et préparer un report de croissance sans nouveaux tirages. L'éditeur UI-2/UI-3 peut
+terminée et suffisante pour avancer. **COUP-6, COUP-1 et le prototype COUP-2
+sont validés le 24 octobre.** La priorité devient **COUP-3** : fermer la boucle
+physiologique dynamique sur plusieurs pas, avec nouveaux organes et scènes
+lumineuses actualisées. L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
@@ -1116,21 +1117,52 @@ l'éditeur complet des paramètres AMAPsim.
   **Limites :** le noyau apical actuel crée un organe principal par événement ;
   les organes des axes latéraux ont leurs propres intentions lors de leur
   création. Les conteneurs, naissances d'axes et scaffolds initiaux ne sont pas
-  des demandes d'organes. Le prototype observe la demande puis réalise
-  normalement ; allocation, réserves et report carboné restent COUP-2. Le slot
+  des demandes d'organes. Le mode demande seule réalise normalement ; le
+  financement et le report optionnels sont décrits dans COUP-2. Le slot
   d'intentions est transitoire et les appels sont sans publication intermédiaire.
   La préparation complète des ramifications et de leurs tirages, l'expansion,
   les dimensions finales et l'ordonnancement entre conversions temporelles
   différentes restent ouverts. La démonstration utilise une plante et un pas
   physique constant par simulation ; ses coefficients sont illustratifs, sans
   validation biologique.
-- [ ] **COUP-2 — allouer puis réaliser (P1 ; après COUP-1).** Retourner des
-  allocations par identité et les consommer pour créer, différer ou limiter
-  la croissance selon une hypothèse remplaçable. Les callbacks après événement
-  existants ne remplacent pas une étape de décision avant sa réalisation.
-  **Acceptation :** cas abondant et limité, conservation du carbone, état cohérent
-  et maintien du comportement du mode historique. La croissance radiale actuelle
-  par allométrie de conduction ne vaut pas modèle de demande en carbone.
+- [x] **COUP-2 — allouer puis réaliser (P1 ; après COUP-1).** Prototype borné
+  validé le 24 octobre : une allocation entière par organe finance sa demande
+  ou diffère seulement cet organe. Un organe coûteux refusé en tête de file
+  n'empêche pas un autre bourgeon existant de produire une feuille moins chère.
+  Les descendants restent dépendants de la création de leur support.
+  `CarbonReserveAllocation` est une hypothèse remplaçable du même
+  `CompositeModel`, avec réserve initiale et apports cumulés en gC explicitement
+  fournis. Le devis ne débite rien ; le règlement intervient après la réussite
+  de l'événement complet et conserve une seule écriture par identité d'organe.
+  Bilan vérifié à chaque étape : réserve initiale + apports crédités = réserve
+  restante + dépenses réglées. Les apports sont crédités à chaque pas, même
+  sans croissance due. Ni crédit ni débit ne sont répétés lors d'un nouvel appel. Les valeurs invalides et décisions absentes/ambiguës sont
+  refusées avant matérialisation.
+  Les intentions différées gardent leur EventID, état apical potentiel et
+  tirages préparés. Le moteur essaie chacune au plus une fois par pas puis
+  poursuit les autres bourgeons ; annulations et élagages retirent les plans
+  orphelins. Une erreur pendant la matérialisation ou le règlement interdit de
+  reprendre cette simulation partiellement modifiée.
+  **Acceptation bornée via Kaimon :** 3 415 assertions en 156 s sur
+  300 s, sans échec, erreur ni test `broken`. Cas abondant identique au mode
+  historique : MTG, événements, file, états des bourgeons et RNG complet.
+  Cas limité : financement indépendant d'un organe moins coûteux, reports
+  répétés sans nouveaux tirages apicaux, recharge puis règlement unique,
+  conservation du carbone, Float32/Float64 et erreur de replanification testés.
+  Les rejeux courts Rauh/Merisier restent validés.
+  **Contrat RNG choisi :** l'allocateur ne consomme aucun aléa et chaque intention
+  apicale est préparée une seule fois. Sous limitation, l'ordre de création
+  peut changer l'affectation des tirages ultérieurs de ramification du flux
+  partagé ; l'identité des trajectoires limitées et abondantes n'est pas promise.
+  **Limites :** priorité de la file et financement entier, sans optimisation
+  globale ni croissance partielle. Dates virtuelles d'origine conservées,
+  horloge potentielle poursuivie pendant l'attente ; les dates de réalisation
+  physiques demandent une politique temporelle distincte. Pas de photosynthèse,
+  entretien, respiration ni calibration implicites. Mode coordonné multi-plantes,
+  croissance radiale et expansion restent hors de ce prototype.
+  Voir [l'exemple](examples/growth_demand/run.jl), les
+  [tests](test/test-growth-allocation.jl) et le
+  [guide](docs/src/55-architecture-model.md#allocate-each-organ-or-defer-it).
 - [ ] **COUP-3 — fermer le cycle dynamique complet (P1 ; après COUP-2).**
   Initialiser les nouveaux organes, gérer expansion et abscission, reconstruire
   la géométrie et actualiser scène lumineuse/propriétaires ; faire fonctionner

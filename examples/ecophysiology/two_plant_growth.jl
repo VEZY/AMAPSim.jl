@@ -75,7 +75,8 @@ and carbon ledgers. Positions are authored in cm before the geometry boundary.
 """
 function scenario(; parameters=E.synthetic_parameters(), weather=E.forcing(), seed=7,
                     geometry_seed=17, initial_reserves_gC=(0.01, 0.02),
-                    positions_cm=((-5.0, 0.0, 0.0), (5.0, 0.0, 0.0)), expansion=nothing, kwargs...)
+                    positions_cm=((-5.0, 0.0, 0.0), (5.0, 0.0, 0.0)), expansion=nothing,
+                    abscission=nothing, kwargs...)
     length(initial_reserves_gC) == 2 || throw(ArgumentError("supply two initial reserves"))
     length(positions_cm) == 2 || throw(ArgumentError("supply two plant positions in cm"))
     reserves = Tuple(Float64(D.PhotosyntheticReserveAllocation(
@@ -105,7 +106,7 @@ function scenario(; parameters=E.synthetic_parameters(), weather=E.forcing(), se
     allocation = PerPlantReserveAllocation(reserves)
     setup = E._scenario(topologies, parameters, provider; weather,
         seed=Dict(1 => seed, 2 => seed), initial_reserve_gC=reserves,
-        allocation, expansion, kwargs...)
+        allocation, expansion, abscission, kwargs...)
     return (; setup..., topologies, source_topologies, initial_reserves_gC=reserves)
 end
 

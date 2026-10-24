@@ -14,10 +14,12 @@ using PlantSimEngine
 include("dynamic_models.jl")
 include("dynamic_geometry.jl")
 include("organ_expansion.jl")
+include("leaf_abscission.jl")
 using .DynamicPhysiologyModels
 using .DynamicPhysiologyModels.GrowthDemandModels: MassConstructionDemand
 using .DynamicLightGeometry
 using .OrganExpansionModels
+using .LeafAbscissionModels
 
 export scenario, run_example, synthetic_parameters, forcing
 
@@ -89,10 +91,15 @@ end
 PlantSimEngine.@process "coupled_growth_interval" verbose=false
 
 """Own the causal interval: existing leaves exchange carbon, then organs can be born."""
-struct CoupledInterval{Expansion} <: AbstractCoupled_Growth_IntervalModel end
-CoupledInterval(; expansion=false) = CoupledInterval{expansion}()
+struct CoupledInterval{Expansion,Abscission,P} <: AbstractCoupled_Growth_IntervalModel
+    provider::P
+end
+CoupledInterval(; expansion=false, abscission=false, provider=nothing) =
+    CoupledInterval{expansion,abscission,typeof(provider)}(provider)
 PlantSimEngine.inputs_(::CoupledInterval) = (light_epoch=Required(Int),)
-PlantSimEngine.outputs_(::CoupledInterval) = (completed_intervals=0, interval_records=NamedTuple[])
+PlantSimEngine.outputs_(::CoupledInterval{E,A}) where {E,A} = merge(
+    (completed_intervals=0, interval_records=NamedTuple[]),
+    A ? (abscission_history=NamedTuple[],) : NamedTuple())
 
 function _leaf_records(runtime)
     return [let status=object.status, node=source_node(runtime, object)
@@ -146,7 +153,54 @@ function _expanded_dimensions(context, plant)
     return dimensions
 end
 
-function PlantSimEngine.run!(::CoupledInterval{Expansion}, status, environment, constants, context) where {Expansion}
+function _abscise_leaves!(runtime, execution; expansion)
+    # Validate the complete removal batch before changing topology. Only a
+    # terminal leaf product may disappear; its developmental bearer stays.
+    selected = [(object=object, node=source_node(runtime, object))
+        for object in model_objects(runtime; scale=:Leaf) if object.status.abscission_due]
+    records = NamedTuple[]
+    scars = Any[]
+    for (object, node) in selected
+        isempty(children(node)) || throw(ArgumentError("abscission requires a terminal Leaf"))
+        bearer = parent(node)
+        symbol(bearer) === :Phytomer || throw(ArgumentError("a Leaf must have a Phytomer bearer"))
+        get(node_attributes(bearer), :AbscisedOrganSymbol, nothing) === nothing ||
+            throw(ArgumentError("the Phytomer already records an abscised organ"))
+        any(child -> child !== node && symbol(child) in (:Leaf, :Internode), children(bearer)) &&
+            throw(ArgumentError("abscission requires one botanical product per Phytomer"))
+        plant = bearer
+        while symbol(plant) !== :Plant
+            plant = parent(plant)
+            plant === nothing && throw(ArgumentError("the Leaf must belong to a Plant"))
+        end
+        s = object.status
+        dimensions = expansion ? (Length=s.expanded_length_cm, Width=s.expanded_width_cm,
+            Thickness=s.expanded_thickness_cm) : (Length=s.Length, Width=s.Width, Thickness=s.Thickness)
+        push!(scars, AMAPSim._leaf_abscission_geometry(node; dimensions))
+        prepaid = s.abscission_prepaid_gC
+        deployed = expansion ? s.deployed_construction_gC : prepaid
+        unexpanded = expansion ? s.unexpanded_construction_gC : zero(prepaid)
+        isapprox(deployed + unexpanded, prepaid; rtol=1e-12, atol=1e-15) ||
+            throw(ArgumentError("abscised construction disagrees with its settled payment"))
+        raw = get(node_attributes(node), :source_topology_id, node_id(node))
+        push!(records, (execution=execution, object_id=object.id,
+            plant_id=object_id(runtime, plant), source_node_id=Int(raw),
+            runtime_node_id=node_id(node), age_seconds=s.abscission_age_seconds,
+            prepaid_construction_gC=prepaid, deployed_construction_gC=deployed,
+            unexpanded_construction_gC=unexpanded))
+    end
+    for ((object, node), scar) in zip(selected, scars)
+        bearer = parent(node)
+        remove_object!(runtime, object.id; recursive=false)
+        MultiScaleTreeGraph.prune!(node)
+        bearer[:AbscisedOrganSymbol] = :Leaf
+        bearer[:AbscisedLeafGeometry] = scar
+    end
+    return records
+end
+
+function PlantSimEngine.run!(model::CoupledInterval{Expansion,Abscission}, status,
+                             environment, constants, context) where {Expansion,Abscission}
     runtime = runtime_model(context)
     before = [object.id for object in model_objects(runtime; scale=:Leaf)]
     # All steps are declared PlantSimEngine calls. The controller owns this
@@ -165,23 +219,42 @@ function PlantSimEngine.run!(::CoupledInterval{Expansion}, status, environment, 
             objects=object_ids(runtime; scale=:Internode))
         run_call!(context, :leaf_expansion; publish=true,
             objects=object_ids(runtime; scale=:Leaf))
-        expanded = _expansion_records(runtime)
-        geometry_invalidated = any(organ.changed for organ in expanded)
-        # Geometry lives in the deferred, disposable scene backend. Invalidate
-        # all affected spatial bindings after the accepted expansion batch.
-        geometry_invalidated && mark_environment_binding_dirty!(runtime)
     end
+    abscised = NamedTuple[]
+    if Abscission
+        run_call!(context, :leaf_abscission; publish=true,
+            objects=object_ids(runtime; scale=:Leaf))
+        abscised = _abscise_leaves!(runtime, status.completed_intervals + 1;
+            expansion=Expansion)
+        append!(status.abscission_history, abscised)
+        isempty(abscised) || cleanup_source_ids!(model.provider)
+        geometry_invalidated = !isempty(abscised)
+    end
+    if Expansion
+        expanded = _expansion_records(runtime)
+        geometry_invalidated |= any(organ.changed for organ in expanded)
+    end
+    # The deferred geometry backend owns disposable whole-plant views.
+    geometry_invalidated && mark_environment_binding_dirty!(runtime)
     plants = [let s=object.status
         row = (object_id=object.id, plant_index=index(source_node(runtime, object)),
          positive_net_gC=s.credited_carbon_supply_gC,
          negative_net_gC=s.paid_carbon_loss_gC, construction_gC=s.spent_carbon_gC,
          reserve_gC=s.remaining_carbon_gC, development_time=s.development_time,
          allocations=length(s.allocation_history), deferred_attempts=s.deferred_growth_count)
+        removed = Abscission ? sum(organ.prepaid_construction_gC
+            for organ in status.abscission_history if organ.plant_id == object.id; init=0.0) : 0.0
+        if Abscission
+            active = s.spent_carbon_gC - removed
+            active >= -1e-15 || throw(ArgumentError("abscised cost exceeds paid construction"))
+            row = merge(row, (active_construction_gC=max(active, 0.0),
+                abscised_construction_gC=removed))
+        end
         if Expansion
             own_organs = filter(organ -> organ.plant_id == object.id, expanded)
             deployed = sum(organ.deployed_construction_gC for organ in own_organs; init=0.0)
             unexpanded = sum(organ.unexpanded_construction_gC for organ in own_organs; init=0.0)
-            isapprox(deployed + unexpanded, s.spent_carbon_gC; rtol=1e-12, atol=1e-15) ||
+            isapprox(deployed + unexpanded + removed, s.spent_carbon_gC; rtol=1e-12, atol=1e-15) ||
                 throw(ArgumentError("expanded and prepaid construction disagree with the settled organ ledger"))
             row = merge(row, (deployed_construction_gC=deployed, unexpanded_construction_gC=unexpanded))
         end
@@ -192,8 +265,10 @@ function PlantSimEngine.run!(::CoupledInterval{Expansion}, status, environment, 
         leaves_at_start=before, leaves=leaves,
         leaves_at_end=[object.id for object in model_objects(runtime; scale=:Leaf)],
         plants=plants)
-    if Expansion
-        frame = merge(frame, (expansion=expanded, geometry_invalidated=geometry_invalidated,
+    Expansion && (frame = merge(frame, (expansion=expanded,)))
+    Abscission && (frame = merge(frame, (abscission=abscised,)))
+    if Expansion || Abscission
+        frame = merge(frame, (geometry_invalidated=geometry_invalidated,
             structure_revision=PlantSimEngine.Advanced.model_revision(runtime),
             environment_revision=PlantSimEngine.Advanced.environment_revision(runtime)))
     end
@@ -201,17 +276,18 @@ function PlantSimEngine.run!(::CoupledInterval{Expansion}, status, environment, 
     return nothing
 end
 
-function scenario(; parameters=synthetic_parameters(), geometry_seed=17, expansion=nothing, kwargs...)
+function scenario(; parameters=synthetic_parameters(), geometry_seed=17, expansion=nothing,
+                    abscission=nothing, kwargs...)
     topology = build_initial_topology(parameters)
     provider = DynamicSceneProvider(topology, parameters; geometry_seed,
         dimension_provider=expansion === nothing ? nothing : _expanded_dimensions)
-    return _scenario(topology, parameters, provider; expansion, kwargs...)
+    return _scenario(topology, parameters, provider; expansion, abscission, kwargs...)
 end
 
 # Shared application graph: only the source projection, geometry provider and
 # explicit reserve model differ in the two-plant example.
 function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
-                    expansion=nothing,
+                    expansion=nothing, abscission=nothing,
                     initial_reserve_gC=0.01,
                     allocation=PhotosyntheticReserveAllocation(; initial_reserve_gC),
                     organs=(
@@ -246,6 +322,16 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
             name=Symbol(lowercase(string(symbol)), "_expansion"), on=Many(scale=symbol))
             for symbol in (:Internode, :Leaf))
     end
+    abscission_apps = if abscission === nothing
+        ()
+    else
+        abscission isa NamedTuple || throw(ArgumentError("abscission must be an explicit named tuple"))
+        (ModelSpec(LeafAbscission(; abscission...,
+            construction_cost_gC=GrowthDemandModels.construction_carbon_demand(
+                demand.organs.Leaf.potential_dry_mass_g,
+                demand.organs.Leaf.construction_cost_gC_per_gDM));
+            name=:leaf_abscission, on=Many(scale=:Leaf)),)
+    end
     own(application, variable) = One(within=Self(), application=application, var=variable,
                                     policy=HoldLast())
     applications = (
@@ -278,7 +364,10 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
                 cumulative_carbon_supply_gC=own(:carbon_supply, :cumulative_carbon_supply_gC),
                 cumulative_carbon_loss_gC=own(:carbon_supply, :cumulative_carbon_loss_gC))),
         expansion_apps...,
-        ModelSpec(CoupledInterval(expansion=expansion !== nothing); name=:coupled_interval, on=One(scale=:Scene),
+        abscission_apps...,
+        ModelSpec(CoupledInterval(expansion=expansion !== nothing, abscission=abscission !== nothing,
+            provider=abscission === nothing ? nothing : provider);
+            name=:coupled_interval, on=One(scale=:Scene),
             inputs=(light_epoch=One(scale=:Scene, application=:archimed_light, var=:light_epoch),),
             calls=merge((
                 dimensions=Many(scale=:Leaf, application=:leaf_dimensions),
@@ -289,6 +378,8 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
             ), expansion === nothing ? NamedTuple() : (
                 internode_expansion=Many(scale=:Internode, application=:internode_expansion),
                 leaf_expansion=Many(scale=:Leaf, application=:leaf_expansion),
+            ), abscission === nothing ? NamedTuple() : (
+                leaf_abscission=Many(scale=:Leaf, application=:leaf_abscission),
             ))),
     )
     model = build_model(topology; parameters, seed, development_increment=0.0,

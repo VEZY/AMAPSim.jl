@@ -7,6 +7,7 @@ import PlantGeom
 import PlantSimEngine
 
 export DynamicSceneProvider, MultiPlantSceneProvider, prepare_scene, source_roots, leaf_prototype
+export cleanup_source_ids!
 
 const CENTIMETRES_TO_METRES = 0.01
 
@@ -313,12 +314,32 @@ function _source_id(value)
     return Int(value)
 end
 
-function _extend_source_ids!(topologies, source_ids)
-    # Validate every existing namespace before assigning any new provenance.
-    for (ordinal, (topology, ids)) in enumerate(zip(topologies, source_ids))
+function _source_id_highwaters(source_ids)
+    return [isempty(ids) ? 0 : maximum(_source_id(value) for value in values(ids))
+        for ids in source_ids]
+end
+
+function _source_id_plans(topologies, source_ids, highwaters; assign_new)
+    length(topologies) == length(source_ids) == length(highwaters) || throw(ArgumentError(
+        "supply one independent source-ID namespace and high-water mark per plant",
+    ))
+    length(Base.IdSet{Any}(source_ids)) == length(source_ids) || throw(ArgumentError(
+        "each plant requires its own independent source_ids map",
+    ))
+    # Stage every namespace before changing maps, live provenance, or counters.
+    # Removed nodes can then be released without retaining provenance tombstones;
+    # the scalar high-water mark keeps their IDs reserved permanently.
+    return map(eachindex(topologies)) do ordinal
+        topology, ids = topologies[ordinal], source_ids[ordinal]
         ids isa IdDict || throw(ArgumentError(
             "source_ids[$ordinal] must be an IdDict keyed by exact live MTG nodes",
         ))
+        maximum_id = highwaters[ordinal]
+        maximum_id isa Integer && !(maximum_id isa Bool) &&
+            0 <= maximum_id <= typemax(Int) || throw(ArgumentError(
+                "source-ID high-water marks must be nonnegative integers fitting in Int",
+            ))
+        maximum_id = Int(maximum_id)
         used = Set{Int}()
         for value in values(ids)
             id = _source_id(value)
@@ -326,32 +347,58 @@ function _extend_source_ids!(topologies, source_ids)
                 "source_ids[$ordinal] contains duplicate source-local ID $id",
             ))
             push!(used, id)
+            maximum_id = max(maximum_id, id)
         end
-    end
-    for (topology, ids) in zip(topologies, source_ids)
         nodes = sort!(MultiScaleTreeGraph.traverse(topology.plant, identity);
             by=MultiScaleTreeGraph.node_id)
-        # Keep removed-node entries as provenance tombstones. New identities
-        # therefore cannot reuse an earlier source-local ID.
-        next_id = isempty(ids) ? 0 : maximum(_source_id(value) for value in values(ids))
-        for node in nodes
-            if !haskey(ids, node)
-                next_id = Base.Checked.checked_add(next_id, 1)
-                ids[node] = next_id
+        live = Base.IdSet{Any}(nodes)
+        staged = copy(ids)
+        removed = 0
+        for node in keys(ids)
+            if node ∉ live
+                delete!(staged, node)
+                removed += 1
             end
-            node[:source_topology_id] = _source_id(ids[node])
+        end
+        if assign_new
+            for node in nodes
+                if !haskey(staged, node)
+                    maximum_id = Base.Checked.checked_add(maximum_id, 1)
+                    staged[node] = maximum_id
+                end
+            end
+        end
+        return (; staged, nodes, maximum_id, removed)
+    end
+end
+
+function _apply_source_id_plans!(source_ids, highwaters, plans; stamp)
+    for (ordinal, plan) in enumerate(plans)
+        empty!(source_ids[ordinal])
+        merge!(source_ids[ordinal], plan.staged)
+        highwaters[ordinal] = plan.maximum_id
+        if stamp
+            for node in plan.nodes
+                node[:source_topology_id] = _source_id(plan.staged[node])
+            end
         end
     end
+    return sum(plan.removed for plan in plans; init=0)
+end
+
+function _extend_source_ids!(topologies, source_ids, highwaters)
+    plans = _source_id_plans(topologies, source_ids, highwaters; assign_new=true)
+    _apply_source_id_plans!(source_ids, highwaters, plans; stamp=true)
     return source_ids
 end
 
 function _prepare_multiple(
-    topologies, parameters, source_ids, organ_prototypes, geometry_seed,
+    topologies, parameters, source_ids, source_id_highwaters, organ_prototypes, geometry_seed,
     internode_sides, stem_length, stem_diameter, domain;
     dimension_provider=nothing,
     context=nothing,
 )
-    _extend_source_ids!(topologies, source_ids)
+    _extend_source_ids!(topologies, source_ids, source_id_highwaters)
     prepared = map(eachindex(topologies)) do ordinal
         dimensions = _provided_dimensions(dimension_provider, context, topologies[ordinal].plant)
         _prepare_plant(
@@ -378,9 +425,9 @@ Current runtime `node_id`s remain globally unique. `source_ids` is one `IdDict`
 per plant, keyed by exact live nodes and carrying the original source-local
 node IDs. Those provenance IDs may overlap between plants, never within one
 plant. The original input trees are not altered. New nodes receive monotonically
-increasing source-local IDs in current-node order; removed-node entries are
-retained to prevent reuse. Only `source_topology_id` provenance is stamped on
-live nodes. These source IDs are not substitutes for runtime `ObjectId`s.
+increasing source-local IDs in current-node order. Removed-node entries are
+released while an independent integer high-water mark prevents ID reuse. Only
+`source_topology_id` provenance is stamped on live nodes. These source IDs are not substitutes for runtime `ObjectId`s.
 
 `parameters` is one shared AMAPSim parameter set or one set per topology.
 Geometry has a dedicated named stream for each plant. Its cache and counters
@@ -406,6 +453,7 @@ mutable struct MultiPlantSceneProvider{T,P,I,O,D,S}
     topologies::T
     parameters::P
     source_ids::I
+    source_id_highwaters::Vector{Int}
     organ_prototypes::O
     dimension_provider::D
     geometry_seed::Int
@@ -464,11 +512,12 @@ function MultiPlantSceneProvider(
     prototypes = Dict(:Leaf => leaf_prototype())
     seed = Int(geometry_seed)
     sides = Int(internode_sides)
+    highwaters = _source_id_highwaters(ids)
     prepared = _prepare_multiple(
-        plants, params, ids, prototypes, seed, sides, stem_length, stem_diameter, bounds,
+        plants, params, ids, highwaters, prototypes, seed, sides, stem_length, stem_diameter, bounds,
     )
     return MultiPlantSceneProvider(
-        plants, params, ids, prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
+        plants, params, ids, highwaters, prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
         bounds, prepared.scene, 1, prepared.seed_stem_used,
     )
 end
@@ -478,7 +527,8 @@ function (provider::MultiPlantSceneProvider)(context)
         PlantSimEngine.object_id(context, topology.plant)
     end
     prepared = _prepare_multiple(
-        provider.topologies, provider.parameters, provider.source_ids, provider.organ_prototypes,
+        provider.topologies, provider.parameters, provider.source_ids, provider.source_id_highwaters,
+        provider.organ_prototypes,
         provider.geometry_seed, provider.internode_sides, provider.seed_stem_length_cm,
         provider.seed_stem_diameter_cm, provider.domain;
         dimension_provider=provider.dimension_provider, context,
@@ -487,6 +537,29 @@ function (provider::MultiPlantSceneProvider)(context)
     provider.seed_stem_used = prepared.seed_stem_used
     provider.rebuild_count += 1
     return provider.last_scene
+end
+
+"""
+    cleanup_source_ids!(provider)
+
+Release provenance-map references to nodes detached from their exact live plant
+subtrees, returning the number of removed entries. Validate all namespaces before
+changing any of them. Monotone per-plant high-water marks reserve former source
+IDs permanently without retaining the detached organs themselves. Call after an
+accepted botanical removal; the caller still owns scene/environment invalidation
+and the next light-boundary rebuild. New provenance is assigned on that rebuild.
+The single-plant provider has no retained node map and returns zero.
+"""
+cleanup_source_ids!(provider::DynamicSceneProvider) = 0
+
+function cleanup_source_ids!(provider::MultiPlantSceneProvider)
+    plans = _source_id_plans(
+        provider.topologies, provider.source_ids, provider.source_id_highwaters;
+        assign_new=false,
+    )
+    return _apply_source_id_plans!(
+        provider.source_ids, provider.source_id_highwaters, plans; stamp=false,
+    )
 end
 
 function source_roots(provider::MultiPlantSceneProvider, context=nothing)

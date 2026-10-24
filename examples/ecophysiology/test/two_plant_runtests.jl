@@ -287,5 +287,7 @@ end
 end
 
 include("expansion_runtests.jl")
+include("provider_cleanup_runtests.jl")
+include("abscission_runtests.jl")
 
 end

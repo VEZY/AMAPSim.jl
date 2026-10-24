@@ -55,8 +55,8 @@ radiative scene provider is available as `result.provider`.
 
 The returned light scene describes the start of the last interval. Organs born
 at that interval's end enter the light scene on the next interval. Geometry
-changes outside the demonstrated birth and optional expansion lifecycle must
-also invalidate the PlantSimEngine/ArchimedLight geometry revision before
+changes outside the demonstrated birth, optional expansion and leaf-abscission
+lifecycle must also invalidate the PlantSimEngine/ArchimedLight geometry revision before
 reusing light results.
 
 The default forcing contains six one-hour intervals, including one zero-PAR
@@ -98,7 +98,9 @@ ordering defines the causal boundary:
    demand and request allocation for each organ. Funded organs are created;
    deferred intentions remain available for a later attempt. When enabled,
    organ expansion then updates the accepted dimensions at this endpoint.
-5. At the next interval, the rebuilt scene includes the new organs and the
+   Optional leaf abscission removes terminal leaves whose physical lifespan
+   has elapsed, after their final valid interval contribution.
+5. At the next interval, the rebuilt scene includes surviving and new organs and the
    distributed light bindings address their registered identities. New leaves
    first contribute carbon during this next interval.
 
@@ -246,8 +248,10 @@ colliding current node IDs inside one runtime forest.
 
 Each execution copy carries its original identifier as `source_topology_id`.
 As organs are born, `MultiPlantSceneProvider` extends each plant's source-local
-identifier sequence independently and keeps removed-node entries to prevent
-reuse. These provenance identifiers can overlap between plants. Light ownership
+identifier sequence independently. On removal, it releases the corresponding
+node references and retains a scalar high-water mark for each plant, preventing
+reuse without keeping detached organs alive. These provenance identifiers can
+overlap between plants. Light ownership
 uses the complete `SourceOwnerKey(source_instance_id, source_node_id)`, so an
 equal source-local number in two different scene-instance namespaces identifies
 two different organs. The provider maps each actual namespace to the exact
@@ -328,9 +332,10 @@ Each `frame.expansion` record reports the organ and plant identities,
 `age_seconds`, `fraction`, potential `target` dimensions, accepted `dimensions`,
 and the prepaid, deployed and unexpanded construction-cost equivalents. With
 expansion enabled, each plant record adds `deployed_construction_gC` and
-`unexpanded_construction_gC`; their sum equals its cumulative
-`construction_gC`. These are accounting partitions of the earlier payment,
-not tissue-carbon pools or a new per-interval allocation scheme. The ordinary
+`unexpanded_construction_gC`. They describe active organs; without abscission,
+their sum equals its cumulative `construction_gC`. These are accounting
+partitions of the earlier payment, not tissue-carbon pools or a new per-interval
+allocation scheme. The ordinary
 reserve-plus-construction carbon equation remains unchanged.
 
 Accepted expanded status drives the next interval's leaf characteristic
@@ -345,6 +350,103 @@ ArchimedLight rebuilds the coordinated scene and bindings on the next interval,
 even if no organ was born. The current interval's light results keep their
 start-of-interval meaning. Expansion preserves the same complete owner keys,
 source-local provenance and unique current runtime IDs described above.
+
+## Remove terminal leaves at the end of their lifespan
+
+Enable an illustrative physical lifespan independently or together with
+progressive expansion:
+
+```julia
+turnover = TwoPlantGrowthExample.run_example(
+    initial_reserves_gC=(0.01, 0.02),
+    expansion=(maturation_seconds=7200.0, birth_fraction=0.25),
+    abscission=(lifespan_seconds=7200.0,),
+)
+
+[(execution=frame.execution, removed=frame.abscission, plants=frame.plants)
+ for frame in turnover.frames]
+```
+
+The default `abscission=nothing` disables this lifespan rule. With a lifespan
+enabled, leaf age starts at zero at its actual realization endpoint. At later accepted
+endpoints it advances by the explicit interval duration. This rule uses no
+random draws and is independent of the virtual developmental coordinate.
+The selected lifespan is a tutorial assumption, not a calibrated senescence
+model or a resource-stress response.
+
+A leaf present at interval start contributes its accepted physiology and carbon
+exchange over that interval. If it reaches its lifespan at the endpoint, the
+controller then removes it from the PlantSimEngine registry and botanical MTG.
+Only terminal `Leaf` products are eligible: their bearer `Phytomer` remains,
+marked with `AbscisedOrganSymbol=:Leaf` so a later architecture call recognizes
+the absent product. This prototype does not remove axes, internodes or complete
+subtrees.
+
+The retained phytomer also carries a scalar `AbscisedLeafGeometry` snapshot.
+During reconstruction it supplies a frame and length anchor, with dimensions
+fixed at removal, so the remaining organs keep their attachment positions.
+This anchor has no mesh or radiative surface and does not undergo further
+expansion. It stores no reference to the removed leaf, its status or its mesh.
+
+Each `frame.abscission` entry records the removal endpoint, organ and plant
+identities, source-local and current runtime node IDs, physical age, and prepaid
+construction-cost partition. The cumulative history contains numerical records
+and identifiers, without references to removed MTG nodes. Previously recorded
+physiology and interval histories remain historical observations; they are not
+rewritten when an organ disappears. Deleted leaves leave the current model
+objects, call targets, carbon gathers and source-provenance maps.
+
+The construction payment remains cumulative after removal. There is no refund
+or remobilization. Each plant's records distinguish the cost still associated
+with active organs from the historical cost of abscised organs:
+
+```math
+C_{construction}=C_{active\ construction}+C_{abscised\ construction}.
+```
+
+The corresponding fields are `construction_gC`, `active_construction_gC` and
+`abscised_construction_gC`. When expansion is also enabled,
+`deployed_construction_gC` and `unexpanded_construction_gC` count only active
+organs, so the complete partition is
+
+```math
+C_{construction}=C_{active\ deployed}+C_{active\ unexpanded}
+                 +C_{abscised\ prepaid}.
+```
+
+These remain construction-cost equivalents. They neither measure tissue carbon
+nor define a tissue-to-litter carbon flux, and they are not extra terms in the
+ordinary reserve-plus-construction cash ledger. Both plants keep separate
+accounts before and after removal.
+
+An accepted removal invalidates the geometry environment. At the next interval,
+the provider reconstructs the scene without the deleted leaves and ArchimedLight
+refreshes its geometry, source-owner map and distributed light bindings. Thus
+removed leaves neither shade the next interval nor receive its radiation or
+physiology. The current interval's light results retain their start-of-interval
+meaning. Source IDs are never reused, even after all references to a removed
+botanical node have been released.
+
+The maintained two-plant tests also stop new development, let every remaining
+leaf reach its lifespan, and continue with an empty leaf canopy. The plants'
+stems remain in the radiative scene while the leaf targets and carbon gathers
+become empty; the plant accounts and architecture RNG remain consistent.
+
+The example preserves its numeric interval history independently of the
+current live objects. Inspect earlier leaf carbon samples through `frames`:
+
+```julia
+leaf_history = [(; execution=frame.execution, leaf...)
+    for frame in turnover.frames for leaf in frame.leaves]
+```
+
+These records preserve earlier samples after a leaf is removed and receive no
+new samples for that leaf afterward. Native PlantSimEngine retained streams
+have a separate limitation in the tested 0.15.1 environment: both
+`outputs=:all` and dynamic `OutputRequest`s can fail when a manually called
+application publishes a newborn before its retained stream is initialized.
+This example uses `outputs=:none` and its own numeric interval records. Native
+stream retention for these manual newborn calls still needs an upstream fix.
 
 ## A simpler frozen coffee snapshot
 
@@ -374,9 +476,10 @@ fractions are illustrative accounting pools, not organ construction decisions.
 
 The dynamic prototype closes a short carbon-to-creation loop for one plant or
 two plants sharing a radiative scene, with optional progressive kinematic
-expansion. Abscission, general forest import, incremental carbon payment during
-expansion, non-leaf maintenance respiration and physiological calibration remain
-to be developed. See the
+expansion and terminal-leaf abscission. Removal of other organs or complete
+subtrees, general forest import, incremental carbon payment during expansion,
+non-leaf maintenance respiration, tissue-to-litter carbon transfer and
+physiological calibration remain to be developed. See the
 [architecture model](55-architecture-model.md) for intention and allocation
 contracts, and [model replacement](56-model-replacement.md) for changing a
 component while preserving the declared PlantSimEngine interfaces.

@@ -123,7 +123,7 @@ sont validés le 24 octobre.** Une première tranche **COUP-3** ferme maintenant
 la boucle lumière → Monteith/FvCB/Medlyn → bilan carbone → création d'organes,
 sur une puis deux plantes synthétiques et quelques pas, avec IDs sources
 recouvrants et comptes carbone séparés. L'expansion progressive préfinancée
-est maintenant validée sur ces deux plantes ; l'abscission reste ouverte.
+et l'abscission foliaire sont maintenant validées sur ces deux plantes.
 L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
@@ -1236,15 +1236,47 @@ l'éditeur complet des paramètres AMAPsim.
   antérieur passent via Kaimon en 123 s**, chargement et compilation inclus
   (103,5 s de compilation mesurée dans le lot), sous un plafond de **300 s**.
   Mêmes versions et provenance du checkout vérifiées que ci-dessus.
+  **Abscission foliaire validée le 24 octobre :** option explicite
+  `abscission=(lifespan_seconds=7200.0,)`, seule ou avec expansion, sur deux
+  plantes aux mêmes IDs sources bruts. L'âge commence à zéro à la réalisation
+  effective ; la feuille contribue pendant son dernier intervalle puis disparaît
+  à son endpoint. Suppression par le cycle de vie public PlantSimEngine puis
+  retrait du MTG ; applications, collectes carbone, géométrie et propriétaires
+  lumineux sont actualisés pour le pas suivant, y compris jusqu'au couvert
+  foliaire vide. Les sorties antérieures et les paiements restent historiques.
+  Aucun remboursement ni transfert tissu → litière n'est inféré : construction
+  payée = coût actif + coût abscisé ; les bilans signés par plante restent fermés.
+  La part active se décompose encore en déployée et non déployée si expansion.
+  Le phytomère conserve une marque d'abscission et un snapshot scalaire pour
+  ses repères, sans surface ni référence au nœud supprimé. Les positions des
+  survivants au retrait sont protégées ; la croissance ultérieure reste valide.
+  Les tables de provenance libèrent les nœuds détachés ; un maximum entier
+  par plante empêche toute réutilisation d'ID. En cas abondant, RNG, bourgeons,
+  événements, sites et allocations sont identiques au contrôle sans abscission,
+  hors retrait intentionnel des feuilles. Les [tests dynamiques](examples/ecophysiology/test/abscission_runtests.jl)
+  couvrent le jour/la nuit, les comptes séparés, la reprise de croissance,
+  l'absence de cibles périmées et la conservation de leur historique numérique.
+  **Validation Kaimon : 12 290 assertions de l'exemple en 163 s,
+  plus 55 comparaisons numériques exactes du mode antérieur ; 4 040
+  assertions du noyau et de géométrie en 165 s.** Chaque processus reste
+  sous son plafond de **300 s**, chargement et compilation inclus ; mêmes
+  versions/provenance du checkout vérifiées que ci-dessus. Les [tests natifs](test/test-leaf-abscission.jl)
+  protègent aussi les erreurs de structure et l'égalité géométrique au retrait.
+  La rétention native des streams (`outputs=:all` et demandes dynamiques) reste
+  bloquée dans PlantSimEngine 0.15.1 lors de certains appels manuels de nouveau-nés ;
+  l'exemple conserve donc ses observations numériques dans `frames`. Ce défaut
+  amont est distinct de la suppression et n'est pas corrigé dans ce lot.
   **Limites :** paramètres illustratifs non calibrés, réserve initiale explicite,
   croissance instantanée ou expansion cinématique préfinancée optionnelle,
   sans paiement incrémental de l'expansion ; une ou deux plantes, pas de respiration
   non foliaire ni dette implicite (épuisement de réserve par échange négatif
-  signalé comme erreur). La scène finale correspond au début du dernier pas ;
-  les naissances en fin de pas entrent dans la lumière au pas suivant. Les
-  changements de géométrie hors naissances requièrent une invalidation explicite.
-  **Reste à couvrir pour l'acceptation complète :**
-  Initialiser les nouveaux organes, gérer expansion et abscission, reconstruire
+  signalé comme erreur). Abscission limitée aux feuilles terminales, sans
+  retrait d'axes/entre-nœuds/sous-arbres ni modèle calibré de sénescence.
+  La scène finale correspond au début du dernier pas ; naissances, expansion
+  et retraits en fin de pas modifient la lumière au pas suivant. Les autres
+  changements de géométrie requièrent une invalidation explicite.
+  **Généralisation encore ouverte au-delà des cas synthétiques ci-dessus :**
+  Généraliser les cycles création, expansion et abscission, reconstruire
   la géométrie et actualiser scène lumineuse/propriétaires ; faire fonctionner
   photosynthèse et allocation sur plusieurs pas et plusieurs plantes.
   **Acceptation :** identités et couverture exactes, conversions explicites

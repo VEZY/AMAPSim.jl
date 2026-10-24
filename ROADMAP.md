@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour : **23 octobre 2026**. Ce document est l'unique feuille de route
+Mise à jour : **24 octobre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -119,9 +119,10 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 
 **Point d'arrêt PAR-4 (23 octobre) :** la tranche Rauh/Merisier au stade 2 est
 terminée et suffisante pour avancer. **COUP-6, COUP-1 et le prototype COUP-2
-sont validés le 24 octobre.** La priorité devient **COUP-3** : fermer la boucle
-physiologique dynamique sur plusieurs pas, avec nouveaux organes et scènes
-lumineuses actualisées. L'éditeur UI-2/UI-3 peut
+sont validés le 24 octobre.** Une première tranche **COUP-3** ferme maintenant
+la boucle lumière → Monteith/FvCB/Medlyn → bilan carbone → création d'organes,
+sur une plante synthétique et quelques pas. L'expansion, l'abscission et les
+scènes multi-plantes restent ouvertes. L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
@@ -1164,6 +1165,37 @@ l'éditeur complet des paramètres AMAPsim.
   [tests](test/test-growth-allocation.jl) et le
   [guide](docs/src/55-architecture-model.md#allocate-each-organ-or-defer-it).
 - [ ] **COUP-3 — fermer le cycle dynamique complet (P1 ; après COUP-2).**
+  **Première tranche validée le 24 octobre, lot encore partiel :**
+  [scénario dynamique](examples/ecophysiology/dynamic_growth.jl) dans un seul
+  `CompositeModel`, avec ArchimedLight distribué à couverture exacte,
+  `Monteith` → `Fvcb` → `Medlyn`, conversion de l'échange net foliaire en gC,
+  réserve et création/report indépendants par organe. Le programme synthétique
+  produit de nouvelles feuilles sur six intervalles d'une heure (0 → 18 feuilles) ;
+  géométrie et propriétaires sont reconstruits au pas suivant. Les nouveaux
+  organes ne photosynthétisent pas rétroactivement. Le bilan signé conserve
+  réserve initiale + échanges nets positifs = réserve + construction + échanges
+  nets négatifs, y compris dans l'obscurité. Avec une réserve limitée, le carbone
+  des feuilles finance une construction supérieure à la réserve initiale ;
+  une graine sans réserve ne crée ni feuille ni assimilation fictive.
+  **Validation Kaimon : 452 assertions dynamiques**, dont l'identité complète
+  topologie/bourgeons/file d'événements/RNG avec l'historique en cas abondant.
+  Le lot complet de l'exemple passe **1662 assertions en 73,4 s**, et les
+  régressions allocation/architecture/imports/rejeu passent **3 407 assertions
+  en 152 s**, chaque processus sous un plafond de **300 s**. Julia 1.13.1,
+  PlantSimEngine 0.15.1, ArchimedLight 0.2.0, PlantBiophysics 0.18.1 et
+  PlantGeom 0.20.0 enregistrées ; AMAPSim chargé depuis ce checkout. Le scénario
+  café figé utilise désormais les contrats de surface courants ; ses attentes
+  obsolètes de 14 feuilles sont réconciliées avec les 20 feuilles déjà protégées
+  par `8ae56d0`, avec contrôle des identités exactes. Voir le
+  [guide et ses limites](docs/src/59-leaf-photosynthesis-and-allocation.md) et les
+  [tests](examples/ecophysiology/test/dynamic_runtests.jl).
+  **Limites :** paramètres illustratifs non calibrés, réserve initiale explicite,
+  croissance instantanée aux dimensions cibles, une plante, pas de respiration
+  non foliaire ni dette implicite (épuisement de réserve par échange négatif
+  signalé comme erreur). La scène finale correspond au début du dernier pas ;
+  les naissances en fin de pas entrent dans la lumière au pas suivant. Les
+  changements de géométrie hors naissances requièrent une invalidation explicite.
+  **Reste à couvrir pour l'acceptation complète :**
   Initialiser les nouveaux organes, gérer expansion et abscission, reconstruire
   la géométrie et actualiser scène lumineuse/propriétaires ; faire fonctionner
   photosynthèse et allocation sur plusieurs pas et plusieurs plantes.

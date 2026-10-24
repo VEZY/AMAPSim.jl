@@ -2,407 +2,248 @@
 CurrentModule = AMAPSim
 ```
 
-# From light to leaf photosynthesis and plant allocation
+# From light to carbon-limited organ growth
 
-This tutorial extends the [daily light coupling](58-yearly-light-coupling.md)
-with one scene-scale ArchimedLight distributed-output application, an explicit
-radiative-mesh-to-botanical-leaf conversion, leaf-scale photosynthesis and
-carbon-conversion applications, and a plant-scale allocation application.
-ArchimedLight runs during the ordinary PlantSimEngine step and publishes
-identity-keyed raw outputs to native `Leaf` statuses.
+This tutorial connects ArchimedLight, PlantBiophysics and AMAPSim in one
+PlantSimEngine simulation. Existing leaves exchange carbon during an interval;
+that carbon can then fund new organs. Each organ has its own construction
+demand and can be financed or deferred independently.
 
-The complete executable example is under
+The executable examples live in
 [`examples/ecophysiology`](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/ecophysiology).
-It reuses the reviewed [coffee model](49-coffee-tutorial.md), so the coupling
-does not maintain a second copy of its architecture or parameters.
+They require the optional ecosystem dependencies declared in that directory's
+`Project.toml`, including Julia 1.12 or later for ArchimedLight 0.2. The code
+below uses plain Julia blocks because these dependencies are optional for the
+AMAPSim manual build. Start a Kaimon-controlled session with that example project
+to run it.
 
-!!! warning "An API tutorial, not a calibrated coffee carbon model"
+!!! warning "A bounded coupling prototype"
 
-    The example simulates one hour on a horizon-2 coffee snapshot. It uses an
-    authored atmosphere, a fixed conversion from absorbed PAR irradiance to photon
-    flux, illustrative FvCB and Medlyn parameters, leaf temperature equal to
-    air temperature, and fixed allocation fractions. There is no energy
-    balance, respiration outside the leaf model, source–sink limitation,
-    maintenance cost, reserve remobilization, or feedback from carbon to
-    architectural growth. Every one of those assumptions must be replaced or
-    calibrated before scientific use.
+    The dynamic example uses a small synthetic branching program, authored
+    hourly weather, illustrative organ masses and construction costs, and
+    illustrative physiology parameters. Its explicit conversion from seconds
+    to AMAPSim's virtual developmental coordinate is not a phenological
+    calibration. Carbon conservation and consistent model execution do not
+    establish physiological validity.
 
-## The data flow
-
-One execution crosses scene, organ, and plant scales without losing botanical
-identity:
-
-| Producer | Exchanged value | Consumer |
-| --- | --- | --- |
-| AMAPSim + PlantGeom | native `Leaf` identity, geometry, `EstimatedLeafAreaCm2`, and `SourceOwnerKey` provenance | scene-scale `ArchimedLightModel` and leaf status |
-| `ArchimedLightModel` | raw `aPPFD` on `radiative_mesh_area` | `RadiativeMeshToLeafPPFD` |
-| `RadiativeMeshToLeafPPFD` | `aPPFD_leaf_mean` on `botanical_leaf_area` | PlantBiophysics `Fvcb` |
-| PlantBiophysics `Fvcb` + botanical leaf area | `A` per leaf and `botanical_leaf_area` | `LeafCarbonGain` |
-| every `LeafCarbonGain` | `carbon_gain_g` | plant allocation |
-
-The geometry-to-botany identity contract is the complete
-`PlantGeom.SourceOwnerKey(source_instance_id, source_node_id)`.
-`source_instance_id` namespaces one insertion into the radiative scene, while
-`source_node_id` identifies the botanical owner inside that source object.
-Scene node identifiers, raw MTG identifiers, mesh indices, and
-`source_topology_id` alone are not globally valid botanical identities.
-
-For each stable scene and PlantSimEngine model generation, the ArchimedLight
-adapter compiles these complete keys to registered PlantSimEngine `ObjectId`s.
-The default execution path therefore performs no positional pairing and no
-post-simulation result-table join.
-
-## Run the complete example
-
-Start a Kaimon-controlled Julia session with `examples/ecophysiology` as its
-project, then run:
+## Run a few coupled intervals
 
 ```julia
-include("run.jl")
-result = run_example()
+using AMAPSim
 
-first(result.leaves)
-result.plant
+example_dir = joinpath(pkgdir(AMAPSim), "examples", "ecophysiology")
+include(joinpath(example_dir, "dynamic_growth.jl"))
+
+result = DynamicGrowthExample.run_example()
+
+[(execution=frame.execution,
+  leaves_at_start=length(frame.leaves_at_start),
+  leaves_at_end=length(frame.leaves_at_end),
+  plant=only(frame.plants)) for frame in result.frames]
 ```
 
-`result.leaves` contains `organ_id`, `radiative_mesh_area`,
-`botanical_leaf_area`, `aPPFD_radiative`, `aPPFD_leaf_mean`, `A`, and
-`carbon_gain_g` for every published native Leaf. `organ_id` is a reporting
-identifier after ownership has been resolved; it is not the radiative coupling
-key. Keeping both PPFD values and both areas visible makes the conversion
-auditable.
+In a fresh session using the same example project, run both the frozen and
+dynamic example checks with
+`include(joinpath(example_dir, "test", "runtests.jl"))` after defining
+`example_dir` as above.
 
-PlantSimEngine statuses are shared by the applications attached to one Leaf.
-After the adapter and photosynthesis have run, `status.aPPFD` therefore contains
-the converted leaf-area value. The example reads the raw radiative value from
-the retained `:archimed_light` output stream when it builds `result.leaves`.
+`result.model` is the live PlantSimEngine `CompositeModel`, and
+`result.topology` is its botanical MTG. `result.frames` records the leaf
+identities present at each interval boundary, accepted physiology on the
+interval's existing leaves, and the plant's cumulative carbon ledger. The
+radiative scene provider is available as `result.provider`.
 
-`result.plant` contains the conserved total and the three allocated pools.
+The returned light scene describes the start of the last interval. Organs born
+at that interval's end enter the light scene on the next interval. Geometry
+changes outside the demonstrated birth lifecycle must also invalidate the
+PlantSimEngine/ArchimedLight geometry revision before reusing light results.
 
-## 1. Grow native Leaves and prepare the scene writer
-
-The driver calls the same `grow_coffee` function as the worked coffee example,
-then copies the plant into a light scene. Its procedural geometry is
-mesh-materialized and converted from AMAPSim's centimetre convention to metres;
-the source botanical structure remains unchanged even though scene identifiers
-may be relabelled.
+The default forcing contains six one-hour intervals, including one zero-PAR
+interval. Change the authored weather or initial reserve through the scenario
+boundary:
 
 ```julia
-snapshot = grow_coffee(2; seed=CANONICAL_SEED)
-light = prepare_light_stage(snapshot)
-```
-
-`prepare_light_stage` builds and validates the radiative scene but does not run
-the solver. Type-specific optical properties apply to `Leaf`, with a wildcard
-fallback for woody components. Source-owner provenance links the copied scene
-back to the original AMAPSim MTG used to build the PlantSimEngine model.
-
-The FPA reader leaves every lateral program on the compatible `:Internode`
-product. Before simulation, the coffee profile explicitly maps only its
-validated third program to `organ_symbol=:Leaf`. Each successful developmental
-event then creates the Leaf below its realized phytomere and registers it with
-PlantSimEngine; the nature-2 program axis remains scheduling and import
-provenance only. Light and physiology address the resulting botanical product
-directly through `scale=:Leaf`, without parameter-file or legacy-nature
-knowledge.
-
-`organ_symbol` declares botanical identity only. It does not select geometry,
-physiology, lifecycle, multiplicity, or arrangement.
-
-The light solver is installed as a distributed writer:
-
-```julia
-kernel = ArchimedLightModel(
-    light.simulation;
-    output_schema=:coupling,
-    source_roots=light.source_roots,
-    par_energy_to_photon=PAR_WATT_TO_MICROMOL,
+weather = DynamicGrowthExample.forcing(
+    par=(450.0, 450.0, 450.0),
+    development_increment=0.5,
 )
 
-light_application = ModelSpec(
-    kernel;
-    name=:archimed_light,
-    on=One(scale=:Scene),
-    outputs_to=(
-        OutputTo(
-            Many(scale=:Leaf, within=SceneScope());
-            coverage=:exact,
-        ),
-    ),
+short_run = DynamicGrowthExample.run_example(
+    weather=weather,
+    initial_reserve_gC=0.01,
+    seed=7,
+    geometry_seed=17,
 )
 ```
 
-Because the scene is assembled from a copy while PlantSimEngine owns the
-original MTG, `source_roots` maps the actual `source_instance_id` recovered from
-`PlantGeom.source_owners(scene)` to the exact registered plant root. The `id`
-passed to `add_plant!` is placement metadata and must not be assumed to be that
-namespace. A multi-plant scene needs one exact root for every source-instance
-namespace, even when plants reuse the same numerical node identifiers.
+The prescribed `development_increment` is per physical interval. The forcing
+supplies its corresponding rate per second explicitly; PlantSimEngine's
+execution index is not interpreted as physical time.
 
-`coverage=:exact` requires every selected Leaf to receive a mapped radiative
-owner. Components that are not selected for publication still participate in
-the light calculation. When several components or owner keys map to one Leaf,
-energy quantities are summed, flux densities are weighted by radiative area,
-and `radiative_mesh_area` is summed. Missing, extra, unknown, duplicate, or
-schema-incompatible assignments are rejected before the distributed values are
-published.
+## What happens during an interval
 
-The driver initializes only the atmospheric Leaf inputs that have no producer,
-then compiles and runs the complete application graph once:
+The scene-scale controller declares ordinary PlantSimEngine calls. Their
+ordering defines the causal boundary:
 
-```julia
-atmosphere = tutorial_atmosphere()
-initialize_leaf_physiology!(snapshot, atmosphere)
-distributed_light = distributed_light_application(light)
+1. ArchimedLight computes radiation on the geometry present at interval start.
+2. Each existing native `Leaf` supplies its characteristic dimension to
+   PlantBiophysics. Monteith solves energy balance, calling FvCB, which calls
+   Medlyn. The accepted leaf temperature, assimilation, conductance and energy
+   fluxes remain on that leaf's status.
+3. The carbon adapter integrates accepted net assimilation over the same
+   represented surface and the explicit duration. A `Many` binding gathers
+   only leaves in the current plant's subtree.
+4. The architecture advances to the interval end. Its pre-creation calls quote
+   demand and request allocation for each organ. Funded organs are created;
+   deferred intentions remain available for a later attempt.
+5. At the next interval, the rebuilt scene includes the new organs and the
+   distributed light bindings address their registered identities. New leaves
+   first contribute carbon during this next interval.
 
-model = build_model(
-    snapshot.result.topology;
-    development_increment=0.0,
-    applications=(
-        physiology_applications()...,
-        distributed_light.application,
-    ),
-    environment=atmosphere,
-)
+The example uses `SurfaceEnergyBalance`, a small wrapper around native
+PlantBiophysics `Monteith`. It adds the documented metre contract for leaf
+characteristic dimension `d` while forwarding the native ports, hard calls,
+output policies and numerical implementation. `LeafDimension` converts native
+`Width` from centimetres to metres.
 
-simulation = PlantSimEngine.run!(model; steps=1, outputs=:all)
-```
+This explicit ordering prevents an organ born at the interval end from
+photosynthesizing retrospectively over that interval. The complete light
+ownership key is
+`PlantGeom.SourceOwnerKey(source_instance_id, source_node_id)`, resolved to a
+registered PlantSimEngine `ObjectId`. Scene node numbering and mesh ordering
+are not coupling identities.
 
-The light application is deliberately declared after its consumers here.
-PlantSimEngine schedules from producer-consumer dependencies, not tuple order:
-the scene writer precedes `RadiativeMeshToLeafPPFD`, the adapter precedes
-photosynthesis, and photosynthesis precedes `LeafCarbonGain`, which precedes
-allocation. Medlyn remains a manual same-Leaf hard-call target of FvCB.
+## Keep the same surface reference
 
-The writer applies the explicit spectral approximation
+ArchimedLight's distributed outputs include `aPPFD`, `Ra_SW_f`, `sky_fraction`
+and `area`. Its `aPPFD` and the PlantBiophysics input use the same
+`:surface_area` contract. They connect directly; this workflow applies no
+radiative-to-botanical area conversion.
+
+| Quantity | Meaning in this composition |
+| --- | --- |
+| `aPPFD` | Absorbed photon flux density per represented surface, in μmol photons m⁻² s⁻¹ |
+| `Ra_SW_f` | Absorbed shortwave irradiance per represented surface, in W m⁻² |
+| `area` | Sum of the mapped organ's geometric mesh surface areas, in m² |
+| `A` | Accepted net assimilation per that same surface, in μmol CO₂ m⁻² s⁻¹ |
+| `carbon_step_gC` | Signed net carbon exchange of one leaf over one interval, in gC |
+
+Geometry is materialized in the radiative copy and converted from centimetres
+to metres once at the scene boundary. A botanical leaf-area estimate remains a
+separate quantity; it is not substituted for the surface used to normalize
+radiation. Projected area is also a different quantity.
+
+The PAR conversion uses `4.57` μmol photons per joule of PAR as an explicit
+spectral approximation. It is a tutorial assumption. `A` is bound from the
+accepted energy-balance output with `HoldLast()` because the carbon adapter
+applies the duration itself:
 
 ```math
-aPPFD_{radiative} = 4.57\,Ra_{PAR}.
+\Delta C_i = A_i\,S_i\,\Delta t\,(12\times10^{-6}).
 ```
 
-The factor depends on the radiation spectrum; `4.57` is an assumption of this
-tutorial, not information inferred from the forcing. This raw value is still
-normalized by the radiative mesh area and must not be connected directly to
-`Fvcb`. The explicit boundary is
+Here `S_i` is ArchimedLight's represented area in m² and `Δt` is in seconds.
+Negative net exchange remains negative. FvCB already includes leaf day
+respiration in net `A`; adding it again as a separate debit would count it
+twice. The accumulated positive and negative net exchanges are therefore not
+estimates of gross photosynthesis and total respiration.
+
+PlantBiophysics currently supplies no variable contract for `A`. Its rate
+meaning is kept explicit through this binding and numerical conversion, rather
+than being described as a fully compiler-validated unit boundary.
+
+## Finance each organ and close the ledger
+
+The scenario accepts separate construction coefficients for each native organ
+symbol:
+
+```julia
+organs = (
+    Internode=(potential_dry_mass_g=0.0001,
+               construction_cost_gC_per_gDM=0.5),
+    Leaf=(potential_dry_mass_g=0.00005,
+          construction_cost_gC_per_gDM=0.5),
+)
+
+funded = DynamicGrowthExample.run_example(; organs)
+```
+
+Each quoted demand is target dry mass multiplied by construction cost. The
+COUP-2 intention key includes the plant, bud, event, organ symbol and local
+organ index. A deferred intention is retained and is not sampled again. The
+allocator consumes no random values and settles a construction charge only
+once, after successful creation. An unaffordable organ does not stop other
+eligible organs from being considered.
+
+For every successfully settled interval, the cumulative plant ledger obeys
 
 ```math
-aPPFD_{leaf} = aPPFD_{radiative}\frac{A_{radiative}}{A_{botanical}}.
+C_{initial} + C_{positive\ net}
+= C_{reserve} + C_{construction} + C_{negative\ net}.
 ```
 
-The tutorial derives `A_botanical` from AMAPSim's leaf state as
-`EstimatedLeafAreaCm2 * 1e-4`. The adapter checks both areas and preserves the
-absorbed photon rate:
+The frame's plant record exposes these terms as `positive_net_gC`,
+`reserve_gC`, `construction_gC` and `negative_net_gC`; the initial amount is
+`result.initial_reserve_gC`. Repeated architecture calls credit a cumulative
+supply or pay a cumulative loss once. Negative exchange is paid before new
+construction quotes. If it exceeds the available reserve after committed
+construction, the allocator raises an explicit error. This prototype creates
+no hidden carbon debt and supplies no tissue-remobilization or starvation
+model.
 
-```math
-aPPFD_{radiative} A_{radiative}
-= aPPFD_{leaf} A_{botanical}.
-```
-
-PlantSimEngine's variable contracts reject a direct `ArchimedLightModel.aPPFD`
-to `Fvcb.aPPFD` binding because their area bases differ. `Tₗ`, `Cₛ`, and `Dₗ`
-are initialized separately from the tutorial atmosphere.
-
-!!! warning "Radiative and botanical areas are not interchangeable"
-
-    `radiative_mesh_area` is the summed surface area of the discretization used
-    by the light solver for normalization. It is neither a canonical living
-    leaf-area state nor a projected area. This tutorial uses
-    `EstimatedLeafAreaCm2` as its botanical leaf-area state, converts it to m²,
-    and uses that botanical area for photosynthesis and carbon gain. The area
-    estimate remains a model output that requires validation for scientific use.
-
-!!! warning "This example has a static radiative scene"
-
-    `run_example` disables architectural advance and runs one one-hour step.
-    Its `ArchimedLightModel` has no `scene_provider`, so this kernel must not be
-    continued after organ creation, abscission, movement, or geometry changes.
-    At such a lifecycle barrier, rebuild the PlantGeom scene and its source-root
-    mapping, or provide coordinated `scene_provider` and `source_roots`
-    callbacks. Invalidating light caches does not reconstruct stale geometry.
-
-## 2. Compute photosynthesis on every leaf
-
-PlantBiophysics models are ordinary PlantSimEngine models. The area adapter and
-photosynthesis application target every native coffee `Leaf`; the FvCB model
-explicitly owns a same-leaf hard call to the Medlyn conductance application.
+The initial seed has no photosynthetic leaves. Its first organs are funded by
+the explicit initial reserve. To make this bootstrap boundary visible, a short
+run with zero reserve defers construction:
 
 ```julia
-ModelSpec(
-    RadiativeMeshToLeafPPFD();
-    name=:radiative_to_leaf_ppfd,
-    on=Many(scale=:Leaf),
-    inputs=(
-        :aPPFD_radiative => One(
-            within=Self(),
-            application=:archimed_light,
-            var=:aPPFD,
-            policy=HoldLast(),
-        ),
-        :radiative_mesh_area => One(
-            within=Self(),
-            application=:archimed_light,
-            var=:radiative_mesh_area,
-            policy=HoldLast(),
-        ),
-    ),
-)
-
-ModelSpec(
-    Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0);
-    name=:photosynthesis,
-    on=Many(scale=:Leaf),
-    inputs=(
-        :aPPFD => One(
-            within=Self(),
-            application=:radiative_to_leaf_ppfd,
-            var=:aPPFD_leaf_mean,
-            policy=HoldLast(),
-        ),
-    ),
-    calls=(
-        :stomatal_conductance => One(
-            within=Self(),
-            application=:stomatal_conductance,
-        ),
-    ),
-)
-
-ModelSpec(
-    Medlyn(0.03, 12.0);
-    name=:stomatal_conductance,
-    on=Many(scale=:Leaf),
+unfunded = DynamicGrowthExample.run_example(
+    weather=DynamicGrowthExample.forcing(par=(450.0, 450.0)),
+    initial_reserve_gC=0.0,
 )
 ```
 
-`Fvcb` writes `A`, `Gₛ`, and `Cᵢ` in each leaf status. A small conversion model
-then performs the unit conversion from a rate per unit leaf area to grams of
-carbon during the environment timestep:
+A small nonphotosynthetic stem collar makes the initial radiative scene valid.
+It belongs to the existing seed Internode in a disposable geometry copy,
+creates no botanical organ and supplies no carbon. It disappears when real
+organ geometry becomes available. Its dimensions are authored initial
+conditions, not values inferred from the FPA file.
+
+The geometry provider rebuilds the scene through ArchimedLight's coordinated
+`scene_provider` and `source_roots` callbacks. Its named geometry stream is
+separate from the architecture RNG. Changing geometry preparation must not
+consume architecture draws. Carbon limitation can change later event ordering;
+the retained guarantee is that each intention is prepared once and the
+abundant case preserves historical architecture and RNG behavior.
+
+## A simpler frozen coffee snapshot
+
+`run.jl` keeps a separate one-step example on the reviewed coffee architecture.
+It freezes architectural development, initializes leaf temperature from air
+temperature, runs FvCB with Medlyn, and splits net carbon into fixed fractions.
+It has no Monteith energy balance or feedback into growth. Load it in a separate
+module if both examples share a session:
 
 ```julia
-PlantSimEngine.inputs_(::LeafCarbonGain) = (
-    A=PlantSimEngine.Required(Real),
-    botanical_leaf_area=PlantSimEngine.Required(Real),
-)
+module FrozenCoffeeExample
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "ecophysiology", "run.jl"))
+end
+
+snapshot_result = FrozenCoffeeExample.run_example(horizon=1)
+first(snapshot_result.leaves)
+snapshot_result.plant
 ```
 
-```julia
-ModelSpec(
-    LeafCarbonGain();
-    name=:leaf_carbon_gain,
-    on=Many(scale=:Leaf),
-    inputs=(
-        :A => One(
-            within=Self(),
-            application=:photosynthesis,
-            var=:A,
-            policy=HoldLast(),
-        ),
-    ),
-)
-```
+Its result rows retain `radiative_mesh_area` as a descriptive reporting name
+for the distributed `area`, `botanical_leaf_area` as an independent estimate,
+and `aPPFD_radiative` and `aPPFD_surface` for the producer and consumer values
+on the shared surface reference. These PPFD values agree without an area-ratio
+adapter. Carbon integration uses the radiative surface. The three allocation
+fractions are illustrative accounting pools, not organ construction decisions.
 
-The explicit `HoldLast()` is important. PlantBiophysics declares an integrated
-output policy for `A`, but `LeafCarbonGain` needs the instantaneous rate because
-it applies the duration itself. Omitting this policy would multiply by the
-timestep twice.
-
-```math
-C_{leaf} = A \times A_{botanical} \times \Delta t \times 12\,10^{-6}.
-```
-
-Here `A` is in `μmol[CO₂] m[leaf]⁻² s⁻¹`, `A_botanical` is the
-leaf's `botanical_leaf_area` in `m²`, and `Δt` is in seconds. The result
-`carbon_gain_g` is in grams of carbon.
-
-`carbon_gain_g` and the allocation input share an explicit contract for grams
-of carbon per organ and timestep. PlantBiophysics does not yet declare a
-`VariableContract` for `Fvcb.A`; that upstream boundary is therefore kept
-explicit with `HoldLast()` and checked numerically here rather than being
-described as dimensionally compiler-validated.
-
-## 3. Gather and allocate at plant scale
-
-The allocation model runs once on each plant. Its input is not a global vector:
-`within=Subtree()` gathers only the leaves descended from the current plant.
-The same application therefore remains valid in a heterogeneous scene with
-several independently parameterized plants.
-
-```julia
-ModelSpec(
-    FixedFractionAllocation(0.30, 0.50, 0.20);
-    name=:carbon_allocation,
-    on=Many(scale=:Plant),
-    inputs=(
-        :leaf_carbon_g => Many(
-            scale=:Leaf,
-            within=Subtree(),
-            application=:leaf_carbon_gain,
-            var=:carbon_gain_g,
-            policy=HoldLast(),
-        ),
-    ),
-)
-```
-
-The tutorial model checks that the three fractions sum to one, sums the leaf
-carbon gains, and updates leaf, wood, and reserve pools. The executable example
-also checks carbon conservation after the PlantSimEngine step.
-
-## Replace a model programmatically
-
-The application names and selectors stay stable while model instances can
-change. For example, change only the allocation hypothesis:
-
-```julia
-alternative = physiology_applications(
-    allocation_model=FixedFractionAllocation(0.20, 0.60, 0.20),
-)
-
-alternative_result = run_example(applications=alternative)
-```
-
-The same keyword boundary accepts another model that satisfies the declared
-PlantSimEngine schemas, hard calls, and available variable contracts:
-
-```julia
-applications = physiology_applications(
-    photosynthesis_model=my_photosynthesis_model,
-    conductance_model=my_conductance_model,
-    allocation_model=my_allocation_model,
-)
-```
-
-PlantSimEngine compiles and validates the complete application graph before
-execution. Use the diagnostics to inspect ownership, bindings, hard calls, and
-the inferred execution order:
-
-```julia
-Diagnostics.explain_writers(result.physiology.simulation)
-Diagnostics.explain_bindings(result.physiology.simulation)
-Diagnostics.explain_calls(result.physiology.simulation)
-Diagnostics.explain_schedule(result.physiology.simulation)
-```
-
-For model changes during an already running biological scenario, predeclare a
-contract-compatible [`SwitchingModel`](@ref) or use the scoped replacement
-workflow described in [Replacing and switching models](56-model-replacement.md).
-Changing Julia types arbitrarily inside a compiled execution graph is not the
-runtime switching contract.
-
-## What to add next
-
-A scientific coffee simulation would normally replace the tutorial assumptions
-in this order:
-
-1. hourly measured or reconstructed meteorology and wavelength-aware PAR to
-   photon conversion;
-2. leaf energy balance so `Tₗ` and `Dₗ` respond to radiation and transpiration;
-3. coffee-specific photosynthesis and conductance calibration with independent
-   validation;
-4. daily integration with respiration and source–sink constraints; and
-5. an allocation model whose outputs drive explicit AMAPSim organ growth at a
-   documented coupling time.
-
-That last step closes the feedback loop. The present tutorial deliberately
-stops before it: it demonstrates model composition and state exchange without
-claiming that allocated carbon already changes coffee architecture.
+The dynamic prototype closes a short carbon-to-creation loop. Continuous organ
+expansion, abscission, multiple interacting plants, non-leaf maintenance
+respiration and physiological calibration remain to be developed. See the
+[architecture model](55-architecture-model.md) for intention and allocation
+contracts, and [model replacement](56-model-replacement.md) for changing a
+component while preserving the declared PlantSimEngine interfaces.

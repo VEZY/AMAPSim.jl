@@ -80,6 +80,8 @@ PlantSimEngine.inputs_(model::SwitchingModel) =
     PlantSimEngine.inputs_(_first_switch_model(model))
 PlantSimEngine.outputs_(model::SwitchingModel) =
     PlantSimEngine.outputs_(_first_switch_model(model))
+PlantSimEngine.variable_contracts_(model::SwitchingModel) =
+    PlantSimEngine.variable_contracts_(_first_switch_model(model))
 PlantSimEngine.dep(model::SwitchingModel) =
     PlantSimEngine.dep(_first_switch_model(model))
 PlantSimEngine.timespec(model::SwitchingModel) =

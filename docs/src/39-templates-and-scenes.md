@@ -168,8 +168,14 @@ coffee = replace_model(coffee, :carbon_allocation, allocation)
 The rule may use object status, environment, constants, or PlantSimEngine's
 runtime context. Function rules are convenient in scripts; named rule types
 are reusable and can define explicit serialization policy in a model registry.
-Every variant must expose exactly the same process and variable names, and all
-variants intentionally share the same object status. The application graph
+Every variant must expose the same complete PlantSimEngine interface: process,
+status and environment ports, scientific variable contracts, clock, output
+policies and hints. The wrapper preserves the declared `VariableContract`s,
+including units, basis, temporal meaning, aggregation and extent, so connected
+models retain PlantSimEngine's compatibility checks. A change of units or
+normalization requires an explicit adapter before connecting the models.
+
+All variants intentionally share the same object status. The application graph
 does not change when the selected variant changes.
 
 This is a biological switching model, not arbitrary live graph mutation. A

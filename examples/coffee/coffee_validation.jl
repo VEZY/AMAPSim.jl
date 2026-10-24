@@ -36,7 +36,11 @@ function _geometry_direction(node)
         tip = geometry.transformation(last(geometry.path))
         Vector{Float64}(tip - base)
     else
-        Vector{Float64}(geometry.transformation.linear[:, 1])
+        matrix = PlantGeom.get_transformation_matrix(
+            geometry.transformation;
+            coordinate_scale=1.0,
+        )
+        matrix[1:3, 1]
     end
     magnitude = norm(vector)
     magnitude > 0.0 || return fill(NaN, 3)
@@ -926,7 +930,11 @@ function validate_geometry(snapshot; check_idempotence::Bool=false)
     all(leaf -> get(_attributes(leaf), :DorsiventralRollApplied, false), leaves) ||
         error("Every leaf must receive the example's dorsiventral blade roll.")
     all(leaves) do leaf
-        linear = leaf[:geometry].transformation.linear
+        matrix = PlantGeom.get_transformation_matrix(
+            leaf[:geometry].transformation;
+            coordinate_scale=1.0,
+        )
+        linear = matrix[1:3, 1:3]
         normal = linear[:, 3] / norm(linear[:, 3])
         normal[3] >= -1.0e-10
     end || error("Leaf upper surfaces must face the non-negative world-Z hemisphere.")

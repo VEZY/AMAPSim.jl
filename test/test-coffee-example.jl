@@ -1139,6 +1139,90 @@ end
     end
 end
 
+@testitem "Coffee leaf orientation accepts composed geometry transformations" begin
+    using LinearAlgebra
+    using MultiScaleTreeGraph
+    using PlantGeom
+    using Random: default_rng
+
+    example_dir = normpath(joinpath(@__DIR__, "..", "examples", "coffee"))
+    include(joinpath(example_dir, "run.jl"))
+
+    scene = Node(NodeMTG(:/, :Scene, 1, 0), Dict{Symbol,Any}())
+    function fixture_leaf(slot, transformation)
+        axis = Node(
+            scene,
+            NodeMTG(:/, :Axis, slot, AMAPSim.AMAPSIM_MTG_SCALES.axis),
+            Dict{Symbol,Any}(
+                :LateralProductionIndex => COFFEE_LEAF_PRODUCTION_INDEX,
+                :WhorlSlot => slot,
+                :WhorlSize => 2,
+            ),
+        )
+        phytomer = Node(
+            axis,
+            NodeMTG(:/, :Phytomer, 1, AMAPSim.AMAPSIM_MTG_SCALES.phytomer),
+            Dict{Symbol,Any}(),
+        )
+        return Node(
+            phytomer,
+            NodeMTG(:/, :Leaf, 1, AMAPSim.AMAPSIM_MTG_SCALES.organ),
+            Dict{Symbol,Any}(
+                :OrganIndex => 1,
+                :OrganState => :active,
+                :LeafPitchOffset => 0.15,
+                :LeafRollOffset => -0.2,
+                :geometry => PlantGeom.Geometry(
+                    ref_mesh=COFFEE_LEAF_PROTOTYPE.ref_mesh,
+                    transformation=transformation,
+                    dUp=0.8,
+                    dDwn=0.6,
+                ),
+            ),
+        )
+    end
+    matrix_of(leaf) = PlantGeom.get_transformation_matrix(
+        leaf[:geometry].transformation;
+        coordinate_scale=1.0,
+    )
+
+    composed_leaf = fixture_leaf(
+        1,
+        PlantGeom.AffineMap(diagm([2.0, 3.0, 4.0]), [0.3, -0.2, 0.5]),
+    )
+    PlantGeom.transform_mesh!(
+        composed_leaf,
+        PlantGeom.pose(rotate=(y=25.0, z=35.0), at=(1.5, -0.7, 2.0), deg=true),
+    )
+    # Public transform composition creates the wrapper that has no `.linear`.
+    @test !hasproperty(composed_leaf[:geometry].transformation, :linear)
+    before = matrix_of(composed_leaf)
+    affine_leaf = fixture_leaf(2, PlantGeom.AffineMap(before[1:3, 1:3], before[1:3, 4]))
+    @test _geometry_direction(composed_leaf) ≈ _geometry_direction(affine_leaf)
+    result = (; parameters=coffee_parameters(), topology=(; scene))
+    node_ids = node_id.(traverse(scene, identity))
+    rng_before = copy(default_rng())
+
+    @test orient_leaf_laminae!(result) === result
+
+    @test copy(default_rng()) == rng_before
+    @test node_id.(traverse(scene, identity)) == node_ids
+    @test matrix_of(composed_leaf) ≈ matrix_of(affine_leaf)
+    for leaf in (composed_leaf, affine_leaf)
+        geometry = leaf[:geometry]
+        after = matrix_of(leaf)
+        @test after[1:3, 4] ≈ before[1:3, 4] atol=1.0e-12
+        @test [norm(after[1:3, index]) for index in 1:3] ≈
+              [norm(before[1:3, index]) for index in 1:3] atol=1.0e-12
+        @test geometry.ref_mesh === COFFEE_LEAF_PROTOTYPE.ref_mesh
+        @test geometry.dUp == 0.8
+        @test geometry.dDwn == 0.6
+        @test after[3, 3] / norm(after[1:3, 3]) >= -1.0e-10
+        @test leaf[:DorsiventralRollApplied]
+        @test _geometry_direction(leaf) ≈ after[1:3, 1] / norm(after[1:3, 1])
+    end
+end
+
 @testitem "Standalone coffee example preserves architecture and shared leaf geometry" begin
     using MultiScaleTreeGraph
     using PlantGeom

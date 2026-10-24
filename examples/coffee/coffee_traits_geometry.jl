@@ -634,7 +634,11 @@ function orient_leaf_laminae!(result)
         geometry isa PlantGeom.Geometry ||
             error("Leaf dorsiventral orientation requires reference-mesh geometry.")
         transformation = geometry.transformation
-        linear = Matrix{Float64}(transformation.linear)
+        matrix = PlantGeom.get_transformation_matrix(
+            transformation;
+            coordinate_scale=1.0,
+        )
+        linear = matrix[1:3, 1:3]
         scales = [norm(linear[:, index]) for index in 1:3]
         all(>(0.0), scales) || error("Leaf transformation scales must be positive.")
 
@@ -672,15 +676,15 @@ function orient_leaf_laminae!(result)
             secondary * scales[2],
             normal * scales[3],
         )
-        oriented_transformation = typeof(transformation)(
+        oriented_transformation = PlantGeom.AffineMap(
             oriented_linear,
-            transformation.translation,
+            matrix[1:3, 4],
         )
-        leaf[:geometry] = typeof(geometry)(
-            geometry.ref_mesh,
-            oriented_transformation,
-            geometry.dUp,
-            geometry.dDwn,
+        leaf[:geometry] = PlantGeom.Geometry(
+            ref_mesh=geometry.ref_mesh,
+            transformation=oriented_transformation,
+            dUp=geometry.dUp,
+            dDwn=geometry.dDwn,
         )
         leaf[:DorsiventralRollApplied] = true
     end

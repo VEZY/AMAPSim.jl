@@ -1,18 +1,21 @@
 """
 Inspectable, non-calibrated models for the growth-intention example.
 
-The caller supplies every development rate, potential dry mass and construction
-cost. These models introduce no FPA allometry, allocation rule or respiration
-model. Loading this module starts no simulation.
+The caller supplies every development rate, potential dry mass, construction
+cost and carbon supply. The reserve allocator is an illustrative whole-organ
+rule, with no FPA allometry or respiration model. Loading this module starts no
+simulation.
 """
 module GrowthDemandModels
 
 import AMAPSim
 import PlantSimEngine
 
-export FixedDevelopmentRate, MassConstructionDemand
+export FixedDevelopmentRate, MassConstructionDemand, CarbonReserveAllocation
 export physical_development_increment, construction_carbon_demand
 export CURRENT_DEMAND_CONTRACT, DEMAND_HISTORY_CONTRACT
+export ORGAN_ALLOCATION_DECISION_CONTRACT, ALLOCATION_HISTORY_CONTRACT
+export CARBON_RESERVE_CONTRACT, CUMULATIVE_CARBON_CONTRACT
 
 PlantSimEngine.@process "physical_development_increment" verbose = false
 
@@ -28,6 +31,34 @@ const DEMAND_HISTORY_CONTRACT = PlantSimEngine.VariableContract(
     basis=:organ,
     temporal=:event,
     aggregation=:history,
+    extent=:extensive,
+)
+const ORGAN_ALLOCATION_DECISION_CONTRACT = PlantSimEngine.VariableContract(
+    unit=:organ_allocation_decision,
+    basis=:organ,
+    temporal=:event,
+    aggregation=:state,
+    extent=:extensive,
+)
+const ALLOCATION_HISTORY_CONTRACT = PlantSimEngine.VariableContract(
+    unit=:carbon_allocation_record,
+    basis=:organ,
+    temporal=:event,
+    aggregation=:history,
+    extent=:extensive,
+)
+const CARBON_RESERVE_CONTRACT = PlantSimEngine.VariableContract(
+    unit=:g_carbon,
+    basis=:plant,
+    temporal=:instantaneous,
+    aggregation=:state,
+    extent=:extensive,
+)
+const CUMULATIVE_CARBON_CONTRACT = PlantSimEngine.VariableContract(
+    unit=:g_carbon,
+    basis=:plant,
+    temporal=:since_start,
+    aggregation=:total,
     extent=:extensive,
 )
 
@@ -228,6 +259,215 @@ function PlantSimEngine.run!(model::MassConstructionDemand{T}, status, environme
     end
     status.demand_history = next_history
     status.current_demand_gC = current
+    return nothing
+end
+
+"""
+    CarbonReserveAllocation(; initial_reserve_gC)
+
+An illustrative whole-organ allocation rule. Every distinct intended organ is
+either funded for its full quoted demand or deferred; partial funding changes
+neither its size nor its construction cost. Organs are considered in the input
+order, which must therefore express the scenario's priority. This model uses
+no random numbers and keeps all changing state in the plant's status.
+
+The environment supplies `cumulative_carbon_supply_gC`: a finite, nonnegative,
+monotonically increasing total credited since the simulation started, excluding
+the initial reserve. This cumulative input makes repeated hard calls within an
+outer step idempotent. There is no inferred photosynthesis, allocation
+calibration, maintenance cost or respiration sink.
+
+AMAPSim calls this model twice. Before materialization, `growth_intents` is
+nonempty and `realized_growth_intents` is empty: the model quotes
+`organ_allocation_decisions`, with one `(intent_key, realized, allocated_gC)`
+record per distinct organ. Quoting never spends carbon. After the architecture
+event succeeds, only `realized_growth_intents` is nonempty: the model settles
+the accepted quotes once, recording one immutable row per organ in
+`allocation_history`. A failed materialization cannot spend its quote.
+
+At each successful call, within floating-point arithmetic,
+`initial_reserve_gC + credited_carbon_supply_gC ==
+remaining_carbon_gC + spent_carbon_gC`. The spent total is the sum of unique
+committed allocation rows. Missing or conflicting demands, invalid supplies,
+and settlement without a matching accepted quote raise an error before any
+status output is changed. An already committed organ can be settled again
+without a second debit. All arithmetic uses the reserve parameter's floating
+type; unrepresentable values are rejected.
+"""
+struct CarbonReserveAllocation{T<:Real} <: PlantSimEngine.Examples.AbstractCarbon_AllocationModel
+    initial_reserve_gC::T
+end
+
+function CarbonReserveAllocation(; initial_reserve_gC)
+    reserve = _finite_nonnegative(initial_reserve_gC, "initial_reserve_gC")
+    return CarbonReserveAllocation(float(reserve))
+end
+
+PlantSimEngine.inputs_(::CarbonReserveAllocation) = (
+    growth_intents=PlantSimEngine.Required(AbstractVector),
+    realized_growth_intents=PlantSimEngine.Required(AbstractVector),
+    demand_history=PlantSimEngine.Required(AbstractVector),
+)
+PlantSimEngine.environment_inputs_(model::CarbonReserveAllocation) = (
+    cumulative_carbon_supply_gC=zero(model.initial_reserve_gC),
+)
+PlantSimEngine.outputs_(model::CarbonReserveAllocation) = (
+    organ_allocation_decisions=NamedTuple[],
+    remaining_carbon_gC=copy(model.initial_reserve_gC),
+    spent_carbon_gC=zero(model.initial_reserve_gC),
+    credited_carbon_supply_gC=zero(model.initial_reserve_gC),
+    allocation_history=NamedTuple[],
+)
+PlantSimEngine.variable_contracts_(::CarbonReserveAllocation) = (
+    growth_intents=AMAPSim.GROWTH_INTENT_CONTRACT,
+    realized_growth_intents=AMAPSim.GROWTH_INTENT_CONTRACT,
+    demand_history=DEMAND_HISTORY_CONTRACT,
+    organ_allocation_decisions=ORGAN_ALLOCATION_DECISION_CONTRACT,
+    remaining_carbon_gC=CARBON_RESERVE_CONTRACT,
+    spent_carbon_gC=CUMULATIVE_CARBON_CONTRACT,
+    credited_carbon_supply_gC=CUMULATIVE_CARBON_CONTRACT,
+    cumulative_carbon_supply_gC=CUMULATIVE_CARBON_CONTRACT,
+    allocation_history=ALLOCATION_HISTORY_CONTRACT,
+)
+
+function _carbon_amount(::Type{T}, value, label) where {T<:Real}
+    _finite_nonnegative(value, label)
+    typed = try
+        convert(T, value)
+    catch exception
+        throw(ArgumentError("$label cannot be represented as $T: " *
+                            sprint(showerror, exception)))
+    end
+    value > zero(value) && iszero(typed) && throw(ArgumentError(
+        "$label is positive but underflows to zero in $T",
+    ))
+    return _finite_nonnegative(typed, "$label in $T")
+end
+
+function _only_keyed_record(records, key, label)
+    index = nothing
+    for (candidate_index, row) in pairs(records)
+        hasproperty(row, :intent_key) || throw(ArgumentError(
+            "$label records require an intent_key",
+        ))
+        row.intent_key == key || continue
+        index === nothing || throw(ArgumentError(
+            "$label contains more than one record for growth intention $key",
+        ))
+        index = candidate_index
+    end
+    return index === nothing ? nothing : records[index]
+end
+
+function _quoted_organ_demand(::Type{T}, intent, history) where {T<:Real}
+    intent isa AMAPSim.GrowthIntent || throw(ArgumentError(
+        "growth intention slots must contain only AMAPSim.GrowthIntent values",
+    ))
+    key = AMAPSim.growth_intent_key(intent)
+    record = _only_keyed_record(history, key, "demand_history")
+    record === nothing && throw(ArgumentError("no demand was quoted for growth intention $key"))
+    hasproperty(record, :demand_gC) && hasproperty(record, :organ_symbol) &&
+        hasproperty(record, :organ_index) || throw(ArgumentError(
+        "demand_history records require demand_gC, organ_symbol and organ_index",
+    ))
+    record.organ_symbol === intent.organ_symbol && record.organ_index == intent.organ_index ||
+        throw(ArgumentError("quoted organ identity does not match growth intention $key"))
+    return key, _carbon_amount(T, record.demand_gC, "organ demand_gC")
+end
+
+function PlantSimEngine.run!(
+    model::CarbonReserveAllocation{T}, status, environment, constants, context,
+) where {T}
+    quoting = !isempty(status.growth_intents)
+    settling = !isempty(status.realized_growth_intents)
+    quoting && settling && throw(ArgumentError(
+        "growth_intents and realized_growth_intents cannot both be nonempty",
+    ))
+
+    credited = _carbon_amount(T, status.credited_carbon_supply_gC, "credited_carbon_supply_gC")
+    supply = _carbon_amount(T, environment.cumulative_carbon_supply_gC, "cumulative_carbon_supply_gC")
+    supply >= credited || throw(ArgumentError(
+        "cumulative_carbon_supply_gC cannot decrease",
+    ))
+    budget = _finite_result(model.initial_reserve_gC + supply, "total supplied carbon")
+    old_budget = _finite_result(model.initial_reserve_gC + credited, "previous supplied carbon")
+    next_history = copy(status.allocation_history)
+    spent = zero(T)
+    committed_keys = Set{Any}()
+    for record in next_history
+        hasproperty(record, :intent_key) && hasproperty(record, :allocated_gC) ||
+            throw(ArgumentError("allocation_history records require intent_key and allocated_gC"))
+        record.intent_key in committed_keys && throw(ArgumentError(
+            "allocation_history contains a duplicate committed growth intention",
+        ))
+        push!(committed_keys, record.intent_key)
+        spent = _finite_result(
+            spent + _carbon_amount(T, record.allocated_gC, "committed allocated_gC"),
+            "spent carbon",
+        )
+    end
+    spent == status.spent_carbon_gC || throw(ArgumentError(
+        "spent_carbon_gC disagrees with the committed allocation history",
+    ))
+    spent <= old_budget || throw(ArgumentError("committed carbon exceeds the previous supply"))
+    old_budget - spent == status.remaining_carbon_gC || throw(ArgumentError(
+        "remaining_carbon_gC disagrees with the carbon ledger",
+    ))
+
+    decisions = NamedTuple[]
+    seen = Set{Any}()
+    quoted_total = spent
+    active = settling ? status.realized_growth_intents : status.growth_intents
+    for intent in active
+        key, demand = _quoted_organ_demand(T, intent, status.demand_history)
+        key in seen && continue
+        push!(seen, key)
+        committed = _only_keyed_record(next_history, key, "allocation_history")
+        if committed !== nothing
+            committed.allocated_gC == demand || throw(ArgumentError(
+                "committed growth intention $key has a different demand",
+            ))
+            settling || push!(decisions, (intent_key=key, realized=true, allocated_gC=demand))
+            continue
+        end
+        if settling
+            quoted = _only_keyed_record(
+                status.organ_allocation_decisions, key, "organ_allocation_decisions",
+            )
+            quoted !== nothing && hasproperty(quoted, :realized) &&
+                quoted.realized === true && hasproperty(quoted, :allocated_gC) &&
+                quoted.allocated_gC == demand || throw(ArgumentError(
+                    "cannot settle growth intention $key without its accepted full-demand quote",
+                ))
+            next_spent = _finite_result(spent + demand, "spent carbon")
+            next_spent <= budget || throw(ArgumentError(
+                "settled carbon exceeds the supplied reserve",
+            ))
+            push!(next_history, (
+                intent_key=key,
+                organ_symbol=intent.organ_symbol,
+                organ_index=intent.organ_index,
+                allocated_gC=demand,
+            ))
+            spent = next_spent
+        else
+            next_total = _finite_result(quoted_total + demand, "quoted carbon")
+            realized = next_total <= budget
+            realized && (quoted_total = next_total)
+            push!(decisions, (
+                intent_key=key,
+                realized=realized,
+                allocated_gC=realized ? demand : zero(T),
+            ))
+        end
+    end
+
+    # Publish only after validating the complete quote or settlement batch.
+    status.organ_allocation_decisions = decisions
+    status.credited_carbon_supply_gC = supply
+    status.remaining_carbon_gC = budget - spent
+    status.spent_carbon_gC = spent
+    status.allocation_history = next_history
     return nothing
 end
 

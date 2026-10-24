@@ -5,7 +5,7 @@ PlantSimEngine.process_(::Type{<:AbstractArchitectureDevelopmentModel}) =
     :architecture_development
 
 """
-    ArchitectureDevelopment{T}(; development_increment_contract=nothing)
+    ArchitectureDevelopment{T}(; development_increment_contract=nothing, allocation_enabled=false)
 
 PlantSimEngine model that advances each plant's private AMAPSim event queue by
 the required `development_increment`. `T` is an internal real-valued scheduling
@@ -14,7 +14,7 @@ type for the legacy virtual developmental coordinate, not a physical-time unit.
 An explicit increment contract is opt-in so existing uncontracted drivers keep
 their interface.
 """
-struct ArchitectureDevelopment{T<:Real,C<:Tuple,K} <: AbstractArchitectureDevelopmentModel
+struct ArchitectureDevelopment{T<:Real,C<:Tuple,K,A} <: AbstractArchitectureDevelopmentModel
     before_growth_call_names::C
     development_increment_contract::K
 end
@@ -22,6 +22,7 @@ end
 function ArchitectureDevelopment{T}(
     before_growth_call_names::Tuple=();
     development_increment_contract=nothing,
+    allocation_enabled::Bool=false,
 ) where {T<:Real}
     all(name -> name isa Symbol, before_growth_call_names) || throw(ArgumentError(
         "before-growth call names must be symbols",
@@ -30,7 +31,7 @@ function ArchitectureDevelopment{T}(
         throw(ArgumentError("before-growth call names must be unique"))
     development_increment_contract isa Union{Nothing,PlantSimEngine.VariableContract} ||
         throw(ArgumentError("development_increment_contract must be a VariableContract or nothing"))
-    return ArchitectureDevelopment{T,typeof(before_growth_call_names),typeof(development_increment_contract)}(
+    return ArchitectureDevelopment{T,typeof(before_growth_call_names),typeof(development_increment_contract),allocation_enabled}(
         before_growth_call_names,
         development_increment_contract,
     )
@@ -349,41 +350,94 @@ PlantSimEngine.inputs_(::ArchitectureDevelopment{T}) where {T<:Real} = (
 
 function PlantSimEngine.outputs_(model::ArchitectureDevelopment{T}) where {T<:Real}
     legacy = (development_time=zero(T), processed_events=0, last_event_id=UInt64(0))
-    isempty(model.before_growth_call_names) && return legacy
-    return merge(legacy, (growth_intents=GrowthIntent{T}[],))
+    isempty(model.before_growth_call_names) && !_growth_allocation_enabled(model) && return legacy
+    intents = merge(legacy, (growth_intents=GrowthIntent{T}[],))
+    _growth_allocation_enabled(model) || return intents
+    return merge(intents, (
+        realized_growth_intents=GrowthIntent{T}[],
+        pending_growth_plans=Dict{EventID,Any}(),
+        deferred_growth_count=0,
+        growth_commit_in_progress=false,
+    ))
 end
 
 function PlantSimEngine.variable_contracts_(model::ArchitectureDevelopment)
     contract = model.development_increment_contract
     increment = isnothing(contract) ? NamedTuple() : (development_increment=contract,)
-    isempty(model.before_growth_call_names) && return increment
-    return merge(increment, (growth_intents=GROWTH_INTENT_CONTRACT,))
+    isempty(model.before_growth_call_names) && !_growth_allocation_enabled(model) && return increment
+    intents = merge(increment, (growth_intents=GROWTH_INTENT_CONTRACT,))
+    _growth_allocation_enabled(model) || return intents
+    return merge(intents, (realized_growth_intents=GROWTH_INTENT_CONTRACT,))
+end
+
+_growth_allocation_enabled(::AbstractArchitectureDevelopmentModel) = false
+_growth_allocation_enabled(::ArchitectureDevelopment{T,C,K,A}) where {T,C,K,A} = A
+
+_growth_intent(event, state, batch, context) = GrowthIntent(
+    PlantSimEngine.object_id(context), event.bud_id, event.id,
+    batch.axis_internode_index, state.organ_symbol, 1, event.time,
+)
+
+# The current kernel creates one real product per event. The allocation target
+# must return exactly its key; stale or ambiguous decisions cannot authorize it.
+function _growth_allocation_accepted(targets, intent)
+    length(targets) == 1 || throw(ArgumentError("growth allocation requires exactly one target"))
+    target_status = only(targets).status
+    hasproperty(target_status, :organ_allocation_decisions) || throw(ArgumentError(
+        "growth allocation must expose organ_allocation_decisions",
+    ))
+    decisions = target_status.organ_allocation_decisions
+    decisions isa AbstractVector && length(decisions) == 1 || throw(ArgumentError(
+        "growth allocation must return exactly one decision for the intended organ",
+    ))
+    decision = only(decisions)
+    all(name -> hasproperty(decision, name), (:intent_key, :realized, :allocated_gC)) ||
+        throw(ArgumentError("an allocation decision needs intent_key, realized and allocated_gC"))
+    decision.intent_key == growth_intent_key(intent) || throw(ArgumentError(
+        "growth allocation decision has a stale or unknown organ identity",
+    ))
+    decision.realized isa Bool || throw(ArgumentError("realized must be boolean"))
+    amount = decision.allocated_gC
+    amount isa Real && !(amount isa Bool) && isfinite(amount) && amount >= 0 ||
+        throw(ArgumentError("allocated_gC must be finite and nonnegative"))
+    !decision.realized && !iszero(amount) && throw(ArgumentError(
+        "a deferred organ cannot spend carbon",
+    ))
+    return decision.realized
 end
 
 _notify_growth_intent!(::AbstractArchitectureDevelopmentModel, status, event, state, batch, context) =
-    nothing
+    true
 
 function _notify_growth_intent!(model::ArchitectureDevelopment, status, event, state, batch, context)
-    isempty(model.before_growth_call_names) && return nothing
-    batch.main_outcome === RealizedDevelopmentSite || return nothing
+    isempty(model.before_growth_call_names) && !_growth_allocation_enabled(model) && return true
+    batch.main_outcome === RealizedDevelopmentSite || return true
     pending = status.growth_intents
     isempty(pending) || throw(ArgumentError("a growth intention is already being observed"))
-    intent = GrowthIntent(
-        PlantSimEngine.object_id(context),
-        event.bud_id,
-        event.id,
-        batch.axis_internode_index,
-        state.organ_symbol,
-        1,
-        event.time,
-    )
+    intent = _growth_intent(event, state, batch, context)
     push!(pending, intent)
     try
         for name in model.before_growth_call_names
             PlantSimEngine.run_call!(context, name; publish=false)
         end
+        _growth_allocation_enabled(model) || return true
+        targets = PlantSimEngine.run_call!(context, :growth_allocation; publish=false)
+        return _growth_allocation_accepted(targets, intent)
     finally
         empty!(pending)
+    end
+end
+
+function _settle_growth_allocation!(model, status, event, state, batch, context)
+    _growth_allocation_enabled(model) || return nothing
+    batch.main_outcome === RealizedDevelopmentSite || return nothing
+    realized = status.realized_growth_intents
+    isempty(realized) || throw(ArgumentError("a growth settlement is already in progress"))
+    push!(realized, _growth_intent(event, state, batch, context))
+    try
+        PlantSimEngine.run_call!(context, :growth_allocation; publish=false)
+    finally
+        empty!(realized)
     end
     return nothing
 end
@@ -5142,123 +5196,153 @@ function _process_apical_growth_event!(
     parent_order = _truncate_parameter_integer(parent_axis[:Order], "axis order")
     lateral_branching_enabled = _axis_allows_lateral_branching(parent_axis)
     reiteration_context = _axis_reiteration_context(parent_axis)
-    candidate_state = _copy_apical_bud_state(status.bud_states[event.bud_id])
-    candidate_rng = copy(status.rng)
-    immediate_branching_limit = _immediate_branching_limit(
-        candidate_state,
-        status.amapsim_parameters,
-        get(
-            MultiScaleTreeGraph.node_attributes(parent_axis),
-            :Nature,
-            0,
-        ),
-    )
-    if immediate_branching_limit.exceeded
-        candidate_state.ended = true
-        bud_node[:State] = "ended"
-        parent_axis[:State] = "ended"
-        status.bud_states[event.bud_id] = candidate_state
-        push!(
-            status.event_trace,
-            (;
-                time=event.time,
-                bud_id=event.bud_id,
-                immediate_branching_limit=true,
-                immediate_branching_order=candidate_state.immediate_branching_order,
-                maximum_immediate_branching_order=
-                    immediate_branching_limit.maximum_order,
-                nature=immediate_branching_limit.nature,
+    allocation_enabled = _growth_allocation_enabled(model)
+    cached = allocation_enabled ? get(status.pending_growth_plans, event.id, nothing) : nothing
+    if cached === nothing
+        candidate_state = _copy_apical_bud_state(status.bud_states[event.bud_id])
+        candidate_rng = copy(status.rng)
+        immediate_branching_limit = _immediate_branching_limit(
+            candidate_state,
+            status.amapsim_parameters,
+            get(
+                MultiScaleTreeGraph.node_attributes(parent_axis),
+                :Nature,
+                0,
             ),
         )
-        PlantGeom.bump_scene_version!(bud_node)
-        return nothing
-    end
-    dormancy = _advance_initial_dormancy!(
-        candidate_state,
-        candidate_rng,
-        status.amapsim_parameters,
-        event.time,
-    )
-    if dormancy.action != :continue
-        initial_dormancy = candidate_state.initial_dormancy::InitialDormancy
-        _set_meristem_current_physiological_age!(
-            bud_node,
-            candidate_state.vigor.reference_age + 1,
-        )
-        next_process = nothing
-        if dormancy.action == :dead
-            bud_node[:State] = "dead"
-            parent_axis[:State] = "dead"
-        else
-            bud_node[:State] = "dormant"
-            next_process = candidate_state.dormancy_complete ?
-                           :apical_growth :
-                           :initial_dormancy
-            schedule_event!(
-                status.event_queue,
-                event.bud_id,
-                dormancy.next_time,
-                next_process;
-                legacy_priority=event.legacy_priority,
+        if immediate_branching_limit.exceeded
+            candidate_state.ended = true
+            bud_node[:State] = "ended"
+            parent_axis[:State] = "ended"
+            status.bud_states[event.bud_id] = candidate_state
+            push!(
+                status.event_trace,
+                (;
+                    time=event.time,
+                    bud_id=event.bud_id,
+                    immediate_branching_limit=true,
+                    immediate_branching_order=candidate_state.immediate_branching_order,
+                    maximum_immediate_branching_order=
+                        immediate_branching_limit.maximum_order,
+                    nature=immediate_branching_limit.nature,
+                ),
             )
+            PlantGeom.bump_scene_version!(bud_node)
+            return nothing
         end
-        status.bud_states[event.bud_id] = candidate_state
-        status.rng = candidate_rng
-        push!(
-            status.event_trace,
-            (
-                time=event.time,
-                bud_id=event.bud_id,
-                dormancy_event=:initial,
-                dormancy_phase=dormancy.phase,
-                dormancy_growth_unit_delay=initial_dormancy.growth_unit_delay,
-                dormancy_test_delay=initial_dormancy.test_delay,
-                dormancy_test_delay_remaining=
-                    candidate_state.dormancy_test_delay_remaining,
-                dormancy_ages=initial_dormancy.ages_during_growth_unit_delay,
-                reference_age_before=dormancy.reference_age_before,
-                reference_age_after=dormancy.reference_age_after,
-                bud_died=dormancy.action == :dead,
-                next_dormancy_time=dormancy.next_time,
-                next_dormancy_process=next_process,
-            ),
+        dormancy = _advance_initial_dormancy!(
+            candidate_state,
+            candidate_rng,
+            status.amapsim_parameters,
+            event.time,
         )
-        PlantGeom.bump_scene_version!(bud_node)
-        return nothing
-    end
-    bud_node[:State] == "dormant" && (bud_node[:State] = "active")
-    growth_unit_first_dispatch_time = if iszero(candidate_state.growth_unit_node_id)
-        event.time
+        if dormancy.action != :continue
+            initial_dormancy = candidate_state.initial_dormancy::InitialDormancy
+            _set_meristem_current_physiological_age!(
+                bud_node,
+                candidate_state.vigor.reference_age + 1,
+            )
+            next_process = nothing
+            if dormancy.action == :dead
+                bud_node[:State] = "dead"
+                parent_axis[:State] = "dead"
+            else
+                bud_node[:State] = "dormant"
+                next_process = candidate_state.dormancy_complete ?
+                               :apical_growth :
+                               :initial_dormancy
+                schedule_event!(
+                    status.event_queue,
+                    event.bud_id,
+                    dormancy.next_time,
+                    next_process;
+                    legacy_priority=event.legacy_priority,
+                )
+            end
+            status.bud_states[event.bud_id] = candidate_state
+            status.rng = candidate_rng
+            push!(
+                status.event_trace,
+                (
+                    time=event.time,
+                    bud_id=event.bud_id,
+                    dormancy_event=:initial,
+                    dormancy_phase=dormancy.phase,
+                    dormancy_growth_unit_delay=initial_dormancy.growth_unit_delay,
+                    dormancy_test_delay=initial_dormancy.test_delay,
+                    dormancy_test_delay_remaining=
+                        candidate_state.dormancy_test_delay_remaining,
+                    dormancy_ages=initial_dormancy.ages_during_growth_unit_delay,
+                    reference_age_before=dormancy.reference_age_before,
+                    reference_age_after=dormancy.reference_age_after,
+                    bud_died=dormancy.action == :dead,
+                    next_dormancy_time=dormancy.next_time,
+                    next_dormancy_process=next_process,
+                ),
+            )
+            PlantGeom.bump_scene_version!(bud_node)
+            return nothing
+        end
+        growth_unit_first_dispatch_time = if iszero(candidate_state.growth_unit_node_id)
+            event.time
+        else
+            active_growth_unit = _registered_node(context, candidate_state.growth_unit_node_id)
+            isnothing(active_growth_unit) && throw(ArgumentError(
+                "active growth unit is absent from the MTG",
+            ))
+            first_dispatch = get(
+                MultiScaleTreeGraph.node_attributes(active_growth_unit),
+                :BirthTime,
+                nothing,
+            )
+            first_dispatch isa Real && isfinite(first_dispatch) && first_dispatch <= event.time ||
+                throw(ArgumentError("active growth unit requires a valid first-dispatch BirthTime"))
+            first_dispatch
+        end
+        plan = _plan_apical_test!(
+            candidate_state,
+            candidate_rng,
+            status.amapsim_parameters,
+            event.time,
+            parent_order,
+            reiteration_context.parent_order,
+            reiteration_context.initial_reference_age,
+            lateral_branching_enabled,
+            status,
+            parent_axis,
+            environment,
+            growth_unit_first_dispatch_time,
+        )
+        site_batch = _development_site_batch(candidate_state, plan)
+        if allocation_enabled && site_batch.main_outcome === RealizedDevelopmentSite
+            status.pending_growth_plans[event.id] = (; event, candidate_state, candidate_rng, plan, site_batch,
+                rng_committed=false)
+        end
     else
-        active_growth_unit = _registered_node(context, candidate_state.growth_unit_node_id)
-        isnothing(active_growth_unit) && throw(ArgumentError(
-            "active growth unit is absent from the MTG",
-        ))
-        first_dispatch = get(
-            MultiScaleTreeGraph.node_attributes(active_growth_unit),
-            :BirthTime,
-            nothing,
-        )
-        first_dispatch isa Real && isfinite(first_dispatch) && first_dispatch <= event.time ||
-            throw(ArgumentError("active growth unit requires a valid first-dispatch BirthTime"))
-        first_dispatch
+        cached.event.bud_id == event.bud_id && cached.event.process === event.process &&
+            cached.event.time == event.time || throw(ArgumentError(
+                "a prepared organ's bud, process and developmental time cannot be rescheduled",
+            ))
+        candidate_state, plan, site_batch = cached.candidate_state, cached.plan, cached.site_batch
+        # Other buds may have advanced the shared stream while this organ waited.
+        # Reuse the apical plan, never restore its old stream over those draws.
+        candidate_rng = cached.rng_committed ? copy(status.rng) : cached.candidate_rng
     end
-    plan = _plan_apical_test!(
-        candidate_state,
-        candidate_rng,
-        status.amapsim_parameters,
-        event.time,
-        parent_order,
-        reiteration_context.parent_order,
-        reiteration_context.initial_reference_age,
-        lateral_branching_enabled,
-        status,
-        parent_axis,
-        environment,
-        growth_unit_first_dispatch_time,
-    )
-    site_batch = _development_site_batch(candidate_state, plan)
-    _notify_growth_intent!(model, status, event, candidate_state, site_batch, context)
+    if !_notify_growth_intent!(model, status, event, candidate_state, site_batch, context)
+        prepared = status.pending_growth_plans[event.id]
+        if !prepared.rng_committed
+            # Sample the potential organ once, including when it is not funded.
+            # Later retries must neither repeat those draws nor rewind the stream.
+            status.rng = candidate_rng
+            status.pending_growth_plans[event.id] = merge(prepared, (rng_committed=true,))
+        end
+        status.deferred_growth_count += 1
+        return :growth_deferred
+    end
+    allocation_enabled && delete!(status.pending_growth_plans, event.id)
+    # Unknown partial lifecycle failures are aborts, never automatic retries.
+    allocation_enabled && (status.growth_commit_in_progress = true)
+    bud_node[:State] == "dormant" && (bud_node[:State] = "active")
     nodes = _materialize_apical_test!(
         status,
         bud_node,
@@ -5440,6 +5524,8 @@ function _process_apical_growth_event!(
         nodes,
         site_batch,
     )
+    _settle_growth_allocation!(model, status, event, candidate_state, site_batch, context)
+    allocation_enabled && (status.growth_commit_in_progress = false)
     return nothing
 end
 
@@ -5557,6 +5643,29 @@ function PlantSimEngine.run!(
     return nothing
 end
 
+# Keep refused events in the canonical queue so pruning cancels them normally.
+# Only allocation-enabled execution scans past events already tried this step.
+function _next_unattempted_event(queue, attempted)
+    event = peek_event(queue)
+    event === nothing && return nothing
+    event.id in attempted || return event
+    selected = nothing
+    for candidate in values(queue.events)
+        candidate.id in attempted && continue
+        if selected === nothing || event_priority(candidate) < event_priority(selected)
+            selected = candidate
+        end
+    end
+    return selected
+end
+
+function _discard_cancelled_growth_plans!(status)
+    for id in collect(keys(status.pending_growth_plans))
+        haskey(status.event_queue, id) || delete!(status.pending_growth_plans, id)
+    end
+    return nothing
+end
+
 function PlantSimEngine.run!(
     model::ArchitectureDevelopment{T},
     status,
@@ -5564,6 +5673,12 @@ function PlantSimEngine.run!(
     constants=nothing,
     context=nothing,
 ) where {T<:Real}
+    if _growth_allocation_enabled(model)
+        status.growth_commit_in_progress && throw(ArgumentError(
+            "a growth materialization or settlement failed; discard this simulation before retrying",
+        ))
+        _discard_cancelled_growth_plans!(status)
+    end
     increment = _validate_development_increment(status.development_increment)
     current_time = status.development_time
     isfinite(current_time) || throw(ArgumentError("development time must be finite"))
@@ -5577,13 +5692,18 @@ function PlantSimEngine.run!(
         "event queue time type must match ArchitectureDevelopment{$T}",
     ))
 
+    attempted = _growth_allocation_enabled(model) ? Set{EventID}() : nothing
     processed = 0
     last_event_id = status.last_event_id
     while true
-        event = peek_event(queue)
+        event = _growth_allocation_enabled(model) ? _next_unattempted_event(queue, attempted) : peek_event(queue)
         isnothing(event) && break
         event.time <= target_time || break
-        _process_architecture_event!(model, event, status, context, environment)
+        outcome = _process_architecture_event!(model, event, status, context, environment)
+        if outcome === :growth_deferred
+            push!(attempted, event.id)
+            continue
+        end
         cancel_event!(queue, event.id)
         last_event_id = event.id.value
         processed += 1
@@ -5593,6 +5713,7 @@ function PlantSimEngine.run!(
     status.last_event_id = last_event_id
     status.development_time = convert(T, target_time)
     _refresh_ended_axis_geometry!(status, target_time, context)
+    _growth_allocation_enabled(model) && _discard_cancelled_growth_plans!(status)
     return nothing
 end
 
@@ -5971,7 +6092,7 @@ end
                 applications=(), environment=nothing,
                 coordinate_plants=false, development_increment_source=nothing,
                 after_event_calls=NamedTuple(), before_growth_calls=NamedTuple(),
-                development_increment_contract=nothing)
+                growth_allocation_call=nothing, development_increment_contract=nothing)
 
 Construct a PlantSimEngine `CompositeModel` over one AMAPSim topology, a shared
 scene root, or several `AMAPSimTopology` handles belonging to the same scene.
@@ -6019,12 +6140,27 @@ phytomer. Each intention identifies that organ, rather than a phytomer budget.
 The architecture application exposes a transient `growth_intents` vector with
 one immutable [`GrowthIntent`](@ref); targets must copy any retained records.
 The slot is cleared after the calls, including on error. Calls use
-`publish=false` and do not implement carbon-limited acceptance or postponement.
+`publish=false`; demand observation alone does not limit growth.
 Lateral branching and final dimensions are not yet included in the intention.
+
+Set `growth_allocation_call=One(...)` to opt into organ allocation. The target
+must return one `organ_allocation_decisions` record with the exact `intent_key`,
+boolean `realized` and finite nonnegative `allocated_gC`. A refused event remains
+queued and is attempted at most once per outer execution; other buds continue.
+Its potential apical state and draws are prepared once. After a complete event
+succeeds, the same target settles the organ through `realized_growth_intents`.
+It must debit only this settlement, never the provisional quote. Both slots
+are transient and calls are non-publishing. An exceptional partial lifecycle or
+settlement failure aborts the simulation and cannot be automatically retried.
+
+The historical/abundant path keeps the original random stream. Under carbon
+limitation, retries do not resample the apical intention, but reordering actual
+creations can change later branching draws on the shared plant stream. This is
+not a promise of identical limited and abundant stochastic trajectories.
 
 `development_increment_contract` explicitly opts into a scientific contract
 for an externally produced increment. The default retains the historical
-uncontracted interface. Both options currently require per-plant mode.
+uncontracted interface. These coupling options currently require per-plant mode.
 """
 function build_model(
     scene::Node;
@@ -6041,6 +6177,7 @@ function build_model(
     development_increment_source=nothing,
     after_event_calls=NamedTuple(),
     before_growth_calls=NamedTuple(),
+    growth_allocation_call=nothing,
     development_increment_contract=nothing,
 ) where {T<:Real}
     scene_nodes = _validated_model_scene_preorder(scene)
@@ -6052,9 +6189,15 @@ function build_model(
     before_growth_calls isa NamedTuple || throw(ArgumentError(
         "before_growth_calls must be a named tuple of PlantSimEngine call selectors",
     ))
-    if coordinate_plants && (!isempty(before_growth_calls) || development_increment_contract !== nothing)
+    allocation_enabled = growth_allocation_call !== nothing
+    allocation_enabled && haskey(before_growth_calls, :growth_allocation) && throw(ArgumentError(
+        "growth_allocation is reserved for the allocation call",
+    ))
+    architecture_calls = allocation_enabled ?
+        merge(before_growth_calls, (growth_allocation=growth_allocation_call,)) : before_growth_calls
+    if coordinate_plants && (!isempty(before_growth_calls) || allocation_enabled || development_increment_contract !== nothing)
         throw(ArgumentError(
-            "before_growth_calls and development_increment_contract currently require per-plant mode",
+            "before_growth_calls, growth_allocation_call and development_increment_contract currently require per-plant mode",
         ))
     end
     architecture = if coordinate_plants
@@ -6078,11 +6221,11 @@ function build_model(
         ))
         PlantSimEngine.ModelSpec(
             ArchitectureDevelopment{T}(
-                Tuple(keys(before_growth_calls)); development_increment_contract,
+                Tuple(keys(before_growth_calls)); development_increment_contract, allocation_enabled,
             );
             name=:architecture_development,
             on=PlantSimEngine.Many(scale=AMAPSIM_MTG_SYMBOLS.plant),
-            calls=before_growth_calls,
+            calls=architecture_calls,
         )
     end
     status = _StatusInitializer{T}(

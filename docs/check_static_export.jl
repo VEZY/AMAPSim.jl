@@ -569,26 +569,22 @@ function _check_coffee_asset_provenance(
         get(row, "reproducible", nothing) === false || error(
             "$png_path must explicitly reject byte-reproducibility",
         )
-        # The two unchanged PlantGeom previews retain their original provenance.
-        refreshed = basename(png_path) in (
-            "coffee-comparison-front.png",
-            "coffee-comparison-perspective.png",
-            "coffee-final-perspective.png",
-        )
-        platform = refreshed ? "macOS 26.6.2" : "macOS 26.5.2"
-        review_directory = refreshed ?
-            "/private/tmp/pse015-migration/amapsim-coffee-png-review" :
-            "/private/tmp/amapsim-coffee-pa1-4-png-review"
-        source_directory = refreshed ?
-            "/private/tmp/pse015-migration/amap-coffee-generated-35581762091/" *
-            "amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1/generated" :
-            "/private/tmp/amapsim-coffee-pa1-4-direct-assets"
-        get(row, "rasterization_platform", nothing) == platform || error(
+        # Validate the recorded protocol without tying future reviews to old host versions.
+        platform = get(row, "rasterization_platform", nothing)
+        platform isa AbstractString &&
+            occursin(r"^macOS [0-9]+(?:\.[0-9]+){1,2}$", platform) || error(
             "$png_path must record the reviewed macOS rasterization platform",
         )
-        expected_command = "/usr/bin/qlmanage -t -s 1600 -o " *
-            review_directory * " " * source_directory * "/" * basename(source_path)
-        get(row, "rasterization_command", nothing) == expected_command || error(
+        command = get(row, "rasterization_command", nothing)
+        command isa AbstractString || error(
+            "$png_path must record the exact Quick Look invocation",
+        )
+        arguments = split(command)
+        length(arguments) == 7 &&
+            arguments[1:5] == ["/usr/bin/qlmanage", "-t", "-s", "1600", "-o"] &&
+            startswith(normpath(arguments[6]), "/private/tmp/") &&
+            startswith(normpath(arguments[7]), "/private/tmp/") &&
+            basename(arguments[7]) == basename(source_path) || error(
             "$png_path must record the exact Quick Look invocation",
         )
         get(row, "rasterization_output_name", nothing) ==

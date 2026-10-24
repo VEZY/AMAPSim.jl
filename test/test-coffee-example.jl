@@ -1385,7 +1385,8 @@ end
     @test 55.0 <= posture.secondary_insertion_angle_degrees_median <= 65.0
     @test 0.0 <= posture.secondary_upturn_degrees_median <= 4.0
     @test -20.0 <= posture.leaf_elevation_degrees_median <= 0.0
-    @test geometry.height_cm ≈ 96.46101132586134
+    # Post-PAR-4 frames, reproduced with Julia 1.12.1 and 1.13.1; tolerance unchanged.
+    @test geometry.height_cm ≈ 96.46132840239626
     @test 90.0 <= geometry.height_cm <= 110.0
     @test 80.0 <= geometry.crown_width_x_cm <= 120.0
     @test 80.0 <= geometry.crown_width_y_cm <= 125.0

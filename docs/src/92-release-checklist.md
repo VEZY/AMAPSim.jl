@@ -251,13 +251,41 @@ The nine previously published general assets remain unchanged:
 | `docs/src/assets/amapsim-archimedlight-year.mp4` | `5dbbdcd140fcb419351f79c3a7dd1cd31ef747ad8b8f92dfef724fb6b3d648f5` | Original 365-frame animation rendered from the validated yearly coupling run; included under the repository MIT license |
 | `docs/src/assets/amapsim-archimedlight-year-run.toml` | `b1c1864d8464e779ac3a4ea0893fbc762faf7e7fcc3176f00a90957d99cd1092` | Original run record containing options, bounds, versions, and output hashes; included under the repository MIT license |
 
-The 21 retained coffee assets reflect the coffee source and numerical tests
+On 2026-10-24, the complete current coffee scenario was regenerated through
+Kaimon from clean source checkpoint
+`ca8fc4637f744696f0caccf57bfb211744a8635d` with Julia 1.12.1 and the unchanged
+coffee Project and Manifest. All twenty seeds and horizons 1/2/3/5/8 passed
+the example's scientific validators. The controlled child completed in
+445.230508459 s within its 600 s limit, without timeout; scientific generation
+took 364.836075541 s, including 326.100375868 s of compilation.
+
+The unchanged strict comparator against the previously retained documentation
+**fails**: those assets describe 601 horizon-3 leaves and a 96.0 cm plant, whereas
+the current validated scenario has 613 leaves and a height of
+96.46132840239626 cm. The 613-leaf expectations already existed before branch
+cleanup; this refresh does not attribute that biological difference to merging
+or deleting branches. Four scientific record sections and eleven AMAPSim SVGs
+differ; the two PlantGeom reference SVGs are byte-identical. No exact identity
+or RNG equivalence with the old documented scenario is claimed, no generated
+number was edited, and the failed historical comparison remains explicit.
+
+The actual generated schema-3 record and thirteen SVGs are now retained. Three
+replacement Quick Look PNG previews were visually reviewed before promotion;
+the two unchanged PlantGeom PNGs keep their original bytes and provenance.
+Raw CSV, MTG and OPF outputs remain external. A compact receipt is retained in
+`dev/parity/coffee-refresh.json`; full generation, preflight and failed strict
+comparison records remain under
+`/private/tmp/amapsim-branch-cleanup-20261024/`.
+
+**Earlier dependency-migration campaign (historical, before this refresh):**
+
+The preceding 21 coffee assets reflected the coffee source and numerical tests
 already accepted in commit `67d8671f90368a730154dab3e4d6dfeb597ab0ff`
 (C++ branching order and geometry). The earlier documentation had retained
 pre-change inputs and images; refreshing it does not change the model,
 scenario, seeds, or acceptance criteria.
 
-The current schema-3 record was regenerated from clean source checkpoint
+That preceding schema-3 record was regenerated from clean source checkpoint
 `e8239784900b35910d99e74ac44e698c14b24220` in
 [run 35596109686](https://github.com/VEZY/AMAPSim.jl/actions/runs/35596109686),
 after correcting the Pkg API capability check for Julia 1.10. The coffee
@@ -305,28 +333,30 @@ The full twenty-seed ensemble and horizons 1, 2, 3, 5 and 8 were retained. The
 unchanged strict report, complete changed-cell report, and repeatable
 supplemental comparator are retained in `dev/evidence/coffee-pse015/`.
 
+**Current retained assets and fingerprints (24 October 2026):**
+
 The 13 generated SVGs are byte-pinned by the schema-3 record. The two
 explanatory diagrams remain authored artwork. Their ledger status is
 `reviewed`; documentation review alone is not a release approval.
 
 | Asset | SHA-256 | Provenance kind |
 | --- | --- | --- |
-| `docs/src/coffee-assets/coffee-comparison-front.svg` | `c5952a4cb556736402beef4bcc110ccd83dce6d866560541f12e9aee943f6383` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `0e572cbe5329d462d691cc65fe58b83904258a2c1f62efe66e6a3f46e07f0284` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-side.svg` | `5c3d75e6db0bb7a260cc3032044dfa0d7309b3d8a60b164c4346180ea0eb0e69` | Generated vector |
-| `docs/src/coffee-assets/coffee-comparison-top.svg` | `f4b5d7ceaf91f48f8158779f27f6c728bc4f185e13f0d39ad889181ba5dca827` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-front.svg` | `a73234608e2499ef6df52486f8418e034d4168979751bd0c1fb3bed4d95f4323` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-perspective.svg` | `e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-side.svg` | `da5851a1b67658721522b0b8757b7fab0fbe800dca25db327a77d193f4c0d327` | Generated vector |
-| `docs/src/coffee-assets/coffee-final-top.svg` | `5846cfdb32e17ca321d02619f1e2d23ce9d3a04b36b1db1bed9b645f1197a678` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-1.svg` | `9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-2.svg` | `fd7835b55ffa175c0d68fcdc7645b1e3b0562a2f30a211ece87f0050c85e590a` | Generated vector |
-| `docs/src/coffee-assets/coffee-horizon-3.svg` | `e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c` | Generated vector; intentionally identical to the final perspective at horizon 3 |
+| `docs/src/coffee-assets/coffee-comparison-front.svg` | `28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-perspective.svg` | `d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-side.svg` | `4f15783e53520d6abdf1a0511086cd3c3d68ed1faab1255a4194bbc11e9ce2b4` | Generated vector |
+| `docs/src/coffee-assets/coffee-comparison-top.svg` | `c674d674e844afb567ffe2162e57c4622781e8afca80cc3ae030e576b97979c9` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-front.svg` | `71266288c21c54b5a618f1eb46c93a2ab85307e10d11ed179f9fef1889a82c7d` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-perspective.svg` | `e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-side.svg` | `502d8a068317a7c812292e70efc7d168ac8d44d937158be462980426b913ee68` | Generated vector |
+| `docs/src/coffee-assets/coffee-final-top.svg` | `12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-1.svg` | `2e5206f7de4e5cd94c930048021146f03e469e11eb239ea62e6c9bff69b0fdf2` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-2.svg` | `40c22eb52d39e504a2a57d15cfaf00f2796653e06cb41a39b15b4987a049fa71` | Generated vector |
+| `docs/src/coffee-assets/coffee-horizon-3.svg` | `e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859` | Generated vector; intentionally identical to the final perspective at horizon 3 |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` | `3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` | `b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969` | Generated PlantGeom reference vector |
 | `docs/src/coffee-assets/coffee-observation-to-geometry.svg` | `36c97c93992cee06ba45c21fceb075280a1247eebc0a44adb136dffa4f2912e2` | Authored vector |
 | `docs/src/coffee-assets/coffee-parameter-curves.svg` | `2b23c5b8539d720802134a4b4e0b6e6270385979251df761bc6945420e36599f` | Authored vector |
-| `docs/src/coffee-assets/coffee-example-record.toml` | `0e8fe210b5c527e7b619b861d2e8bd86037a0a91de6e9a74c3013e734e76bb91` | Schema-3 generation record |
+| `docs/src/coffee-assets/coffee-example-record.toml` | `895cadd23e37c7a240e1c574b15946ec6579af5b8dab12e35c7324898e3ea7e1` | Schema-3 generation record |
 
 The generation-record gate verifies the exact 13-SVG artifact set, 820 × 900
 dimensions, renderer, seed, horizon, and named camera coordinates. It also
@@ -340,8 +370,8 @@ against its recorded content hash. Its live source evidence is:
 | `examples/coffee/workflow.jl` | `692846683fbee7fe1a35da2568101e07b021c442cbe0de7ec40e442f793ec36e` |
 | `examples/coffee/run.jl` | `6ac2773f4012889520a14eacec2db505bcd3da9e9ab60499090498b3c8bd6a0e` |
 | `examples/coffee/coffee_profile.jl` | `33ce306c2ab7b75fa55d29acb469ac0fb2dcd6bb0e24a3d61ce27d4051077c7c` |
-| `examples/coffee/coffee_traits_geometry.jl` | `212d5e148af95a80cbf20a4303b3c2a153c63e5890101e8f58d08605e7e340d1` |
-| `examples/coffee/coffee_validation.jl` | `9e70f2f8776a4495109a55c86904951dec91c845042fbc6d714db1ce4058437f` |
+| `examples/coffee/coffee_traits_geometry.jl` | `99831afe800702c56d7e5dacd06de40490ac442a7afc15f82e32c4d82d132242` |
+| `examples/coffee/coffee_validation.jl` | `a1fadcc4e53013556372c90ce9bba66b17516760f75497ed0774b4fefc722aee` |
 | `examples/coffee/coffee_report.jl` | `4bae982589b963f8c13841a10958e9c330a4ed81e96e1f4b14fad253d040b9c9` |
 | `examples/coffee/Project.toml` | `bee94d2ad91d54eba5274d2e04addae9d0904f7f3c4300874976bb8aa8bfb0c6` |
 | `examples/coffee/Manifest.toml` | `6c4fa72fef0af16ae2c02cc9d503fe8b003ed7a8cdd13eda632b9afb64df4039` |
@@ -349,14 +379,14 @@ against its recorded content hash. Its live source evidence is:
 | PlantGeom `test/files/coffee.opf` | `fed3516a8292a605f6b3f7cf801ea1cd2df1d8422ad7cf42ab100ea483547694` |
 
 Five reviewed PNGs are retained for consumers that do not display SVG.
-The three changed AMAPSim/comparison views were rasterized on macOS 26.6.2.
+The three refreshed AMAPSim/comparison previews were rasterized on macOS 27.0.1.
 The two byte-identical PlantGeom reference SVGs retain their existing PNGs
 and original macOS 26.5.2 provenance. The exact invocations are:
 
 ```sh
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/pse015-migration/amapsim-coffee-png-review /private/tmp/pse015-migration/amap-coffee-generated-35581762091/amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1/generated/coffee-comparison-front.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/pse015-migration/amapsim-coffee-png-review /private/tmp/pse015-migration/amap-coffee-generated-35581762091/amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1/generated/coffee-comparison-perspective.svg
-/usr/bin/qlmanage -t -s 1600 -o /private/tmp/pse015-migration/amapsim-coffee-png-review /private/tmp/pse015-migration/amap-coffee-generated-35581762091/amapsim-coffee-assets-d7b035d6cdd6ef13df520b0200ae44c29db65d8e-1/generated/coffee-final-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-front.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-perspective.svg
+/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-final-perspective.svg
 /usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-front.svg
 /usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-coffee-pa1-4-png-review /private/tmp/amapsim-coffee-pa1-4-direct-assets/coffee-plantgeom-reference-perspective.svg
 ```
@@ -369,15 +399,16 @@ hashes of their registered SVG sources are nevertheless exact:
 
 | Derived PNG | SHA-256 | Registered SVG source |
 | --- | --- | --- |
-| `docs/src/coffee-assets/coffee-comparison-front.png` | `d22391223f6dfa84a64428de8fb8a44feb20faa73d7904307719b6fc6f26b105` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`c5952a4cb556736402beef4bcc110ccd83dce6d866560541f12e9aee943f6383`) |
-| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `f24da361b662bbb066b656db2772e624caa1225481ed336915e480744899bf7d` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`0e572cbe5329d462d691cc65fe58b83904258a2c1f62efe66e6a3f46e07f0284`) |
-| `docs/src/coffee-assets/coffee-final-perspective.png` | `99416ff5d13e08a42475078247779e31e56ab54ac2751dbf3bb95941b4b4ea79` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c`) |
+| `docs/src/coffee-assets/coffee-comparison-front.png` | `ad3d0d24fc02f3f900cbe73f995e00e53d2aacc0c0a976e20c6f5ceb68d0f246` | `docs/src/coffee-assets/coffee-comparison-front.svg` (`28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7`) |
+| `docs/src/coffee-assets/coffee-comparison-perspective.png` | `3746d25f7db59bff096adc1bb8b58de1afcaf953a9e0d4ea5462156818db0a09` | `docs/src/coffee-assets/coffee-comparison-perspective.svg` (`d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae`) |
+| `docs/src/coffee-assets/coffee-final-perspective.png` | `2212fc2820224e337c855ba815ba73b3f327df3c5089582b1ff2220398d3400f` | `docs/src/coffee-assets/coffee-final-perspective.svg` (`e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859`) |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-front.png` | `0170436f77ef259b5a83a0fea1c25ab17d4142c5e199869a7a6781e99e70e527` | `docs/src/coffee-assets/coffee-plantgeom-reference-front.svg` (`3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4`) |
 | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.png` | `5edef5acf6fe06387e62298fa69eabb98dbca3b0401f3f31a5cffc34895d7137` | `docs/src/coffee-assets/coffee-plantgeom-reference-perspective.svg` (`b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969`) |
 
-All ten changed SVG views and their three replacement PNGs were visually
-reviewed before promotion; the three unchanged SVGs and two unchanged
-PlantGeom PNGs retain their prior review. The unreferenced `coffee-late-front` and
+The three replacement PNG previews were visually reviewed before promotion.
+The two byte-identical PlantGeom SVGs and their two unchanged PNGs retain their
+prior review; the eleven current AMAPSim SVGs come directly from the validated
+generation. The unreferenced `coffee-late-front` and
 `coffee-late-perspective` SVG/PNG pairs were superseded and are not retained in
 either governed root.
 

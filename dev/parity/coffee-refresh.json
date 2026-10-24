@@ -1,0 +1,214 @@
+{
+  "compile_seconds_included": 326.100375868,
+  "ensemble_seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045
+  ],
+  "execution": "Kaimon-controlled child",
+  "external_evidence": {
+    "controlled_child_close": {
+      "path": "/private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/close-result.json",
+      "sha256": "5f69038389829f63c8b0ea6ba171e0adaba7beb36c86d0ec19ad6c459ead7e9f"
+    },
+    "failed_strict_comparison": {
+      "path": "/private/tmp/amapsim-branch-cleanup-20261024/coffee-promotion-strict-comparison.json",
+      "sha256": "e9e4a20d61b827bb619a1319c67c9e1e59fe2d24868a0f78d617db90352ea25f"
+    },
+    "preflight": {
+      "path": "/private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/preflight.toml",
+      "sha256": "04a6c516d8bf782498d438db81f63d6e94c860db06bb1527a52c8d97b9232f06"
+    },
+    "result": {
+      "path": "/private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/result.toml",
+      "sha256": "44429db2343e34c71271ed57f364633903a7381371ff785c0cb7d59060fd1549"
+    }
+  },
+  "generated_svgs": [
+    {
+      "after_sha256": "28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7",
+      "before_sha256": "c5952a4cb556736402beef4bcc110ccd83dce6d866560541f12e9aee943f6383",
+      "changed": true,
+      "path": "coffee-comparison-front.svg"
+    },
+    {
+      "after_sha256": "d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae",
+      "before_sha256": "0e572cbe5329d462d691cc65fe58b83904258a2c1f62efe66e6a3f46e07f0284",
+      "changed": true,
+      "path": "coffee-comparison-perspective.svg"
+    },
+    {
+      "after_sha256": "4f15783e53520d6abdf1a0511086cd3c3d68ed1faab1255a4194bbc11e9ce2b4",
+      "before_sha256": "5c3d75e6db0bb7a260cc3032044dfa0d7309b3d8a60b164c4346180ea0eb0e69",
+      "changed": true,
+      "path": "coffee-comparison-side.svg"
+    },
+    {
+      "after_sha256": "c674d674e844afb567ffe2162e57c4622781e8afca80cc3ae030e576b97979c9",
+      "before_sha256": "f4b5d7ceaf91f48f8158779f27f6c728bc4f185e13f0d39ad889181ba5dca827",
+      "changed": true,
+      "path": "coffee-comparison-top.svg"
+    },
+    {
+      "after_sha256": "71266288c21c54b5a618f1eb46c93a2ab85307e10d11ed179f9fef1889a82c7d",
+      "before_sha256": "a73234608e2499ef6df52486f8418e034d4168979751bd0c1fb3bed4d95f4323",
+      "changed": true,
+      "path": "coffee-final-front.svg"
+    },
+    {
+      "after_sha256": "e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859",
+      "before_sha256": "e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c",
+      "changed": true,
+      "path": "coffee-final-perspective.svg"
+    },
+    {
+      "after_sha256": "502d8a068317a7c812292e70efc7d168ac8d44d937158be462980426b913ee68",
+      "before_sha256": "da5851a1b67658721522b0b8757b7fab0fbe800dca25db327a77d193f4c0d327",
+      "changed": true,
+      "path": "coffee-final-side.svg"
+    },
+    {
+      "after_sha256": "12d3a8d4310359612fefcee02713341f51c3f96547579aa1404b29f289dd65ad",
+      "before_sha256": "5846cfdb32e17ca321d02619f1e2d23ce9d3a04b36b1db1bed9b645f1197a678",
+      "changed": true,
+      "path": "coffee-final-top.svg"
+    },
+    {
+      "after_sha256": "2e5206f7de4e5cd94c930048021146f03e469e11eb239ea62e6c9bff69b0fdf2",
+      "before_sha256": "9613c38e2daa7664f00a381c9f30d06bb926ee354b2f8dec9904ae9e3a5e67d8",
+      "changed": true,
+      "path": "coffee-horizon-1.svg"
+    },
+    {
+      "after_sha256": "40c22eb52d39e504a2a57d15cfaf00f2796653e06cb41a39b15b4987a049fa71",
+      "before_sha256": "fd7835b55ffa175c0d68fcdc7645b1e3b0562a2f30a211ece87f0050c85e590a",
+      "changed": true,
+      "path": "coffee-horizon-2.svg"
+    },
+    {
+      "after_sha256": "e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859",
+      "before_sha256": "e266ece36f960062261c1fb41fd4dee70817b6f14a35ffb2ccfd86d9cde9585c",
+      "changed": true,
+      "path": "coffee-horizon-3.svg"
+    },
+    {
+      "after_sha256": "3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4",
+      "before_sha256": "3f15b802ed75110c15e30752992f0673b01c65b4e6c3f335b1917bab5f01dcc4",
+      "changed": false,
+      "path": "coffee-plantgeom-reference-front.svg"
+    },
+    {
+      "after_sha256": "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969",
+      "before_sha256": "b9965c775d062393f7cb8f85c30c9b9b5ff70d3b14adc13b82af1f28ff6d0969",
+      "changed": false,
+      "path": "coffee-plantgeom-reference-perspective.svg"
+    }
+  ],
+  "horizons": [
+    1,
+    2,
+    3,
+    5,
+    8
+  ],
+  "julia": "1.12.1",
+  "limits": [
+    "Raw CSV/MTG/OPF remain external.",
+    "PNG bytes are platform specific.",
+    "Successful current validators do not establish parity with the old documented scenario."
+  ],
+  "locked_project_and_manifest_unchanged": true,
+  "old_documentation_comparison": {
+    "current_height_cm": 96.46132840239626,
+    "current_horizon3_leaves": 613,
+    "difference_fields": [
+      "final_architecture",
+      "final_geometry",
+      "plantgeom_comparison",
+      "continuation_audit",
+      "coffee-comparison-front.svg",
+      "coffee-comparison-perspective.svg",
+      "coffee-comparison-side.svg",
+      "coffee-comparison-top.svg",
+      "coffee-final-front.svg",
+      "coffee-final-perspective.svg",
+      "coffee-final-side.svg",
+      "coffee-final-top.svg",
+      "coffee-horizon-1.svg",
+      "coffee-horizon-2.svg",
+      "coffee-horizon-3.svg"
+    ],
+    "exact_identity_claimed": false,
+    "generated_record_sha256": "895cadd23e37c7a240e1c574b15946ec6579af5b8dab12e35c7324898e3ea7e1",
+    "interpretation": "Old documentation is stale relative to existing current 613-leaf test expectations. Branch cleanup is not asserted to cause the biological difference.",
+    "previous_height_cm": 96.0,
+    "previous_horizon3_leaves": 601,
+    "previous_record_sha256": "0e8fe210b5c527e7b619b861d2e8bd86037a0a91de6e9a74c3013e734e76bb91",
+    "rng_equivalence_claimed": false,
+    "strict_passed": false
+  },
+  "replaced_pngs": [
+    {
+      "after_sha256": "ad3d0d24fc02f3f900cbe73f995e00e53d2aacc0c0a976e20c6f5ceb68d0f246",
+      "before_sha256": "d22391223f6dfa84a64428de8fb8a44feb20faa73d7904307719b6fc6f26b105",
+      "path": "coffee-comparison-front.png",
+      "rasterization_command": "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-front.svg",
+      "rasterization_output_name": "coffee-comparison-front.svg.png",
+      "rasterization_platform": "macOS 27.0.1",
+      "reproducible": false,
+      "source_path": "coffee-comparison-front.svg",
+      "source_sha256": "28f5bc3390b5b419791d9827e275dd36bb4a27722de14fe551ee4c6157106aa7"
+    },
+    {
+      "after_sha256": "3746d25f7db59bff096adc1bb8b58de1afcaf953a9e0d4ea5462156818db0a09",
+      "before_sha256": "f24da361b662bbb066b656db2772e624caa1225481ed336915e480744899bf7d",
+      "path": "coffee-comparison-perspective.png",
+      "rasterization_command": "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-comparison-perspective.svg",
+      "rasterization_output_name": "coffee-comparison-perspective.svg.png",
+      "rasterization_platform": "macOS 27.0.1",
+      "reproducible": false,
+      "source_path": "coffee-comparison-perspective.svg",
+      "source_sha256": "d99337d1e9b5cf0c1e09b100a21a3affbb5780cd6df930148e3c469d3ed22fae"
+    },
+    {
+      "after_sha256": "2212fc2820224e337c855ba815ba73b3f327df3c5089582b1ff2220398d3400f",
+      "before_sha256": "99416ff5d13e08a42475078247779e31e56ab54ac2751dbf3bb95941b4b4ea79",
+      "path": "coffee-final-perspective.png",
+      "rasterization_command": "/usr/bin/qlmanage -t -s 1600 -o /private/tmp/amapsim-branch-cleanup-20261024/png-review /private/tmp/amapsim-branch-cleanup-20261024/coffee-canonical/generated/coffee-final-perspective.svg",
+      "rasterization_output_name": "coffee-final-perspective.svg.png",
+      "rasterization_platform": "macOS 27.0.1",
+      "reproducible": false,
+      "source_path": "coffee-final-perspective.svg",
+      "source_sha256": "e8e7f4e604dbc1c7494213f445fa9dfddb2a78c8f8f6862719edd8e169429859"
+    }
+  ],
+  "retained_reference_pngs_unchanged": true,
+  "schema_version": 1,
+  "scientific_generation_seconds": 364.836075541,
+  "scientific_validators_passed": true,
+  "source_clean_at_generation": true,
+  "source_commit": "ca8fc4637f744696f0caccf57bfb211744a8635d",
+  "status": "current_scenario_refreshed_after_full_validation",
+  "timeout": false,
+  "validation_date": "2026-10-24",
+  "visual_review": "Three replacement previews reviewed before promotion; unchanged reference previews retain prior review.",
+  "wall_budget_seconds": 600,
+  "wall_seconds": 445.230508459
+}

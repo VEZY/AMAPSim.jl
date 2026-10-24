@@ -11,17 +11,20 @@ include(joinpath(@__DIR__, "..", "run.jl"))
 
 @testset "Native Leaf distributed light and physiology" begin
     applications = physiology_applications()
-    @test length(applications) == 5
+    @test length(applications) == 4
 
     leaf_carbon_contracts = PlantSimEngine.variable_contracts(LeafCarbonGain())
     allocation_contracts = PlantSimEngine.variable_contracts(
         FixedFractionAllocation(0.30, 0.50, 0.20),
     )
-    expected_botanical_contract = PlantSimEngine.variable_contracts(
-        RadiativeMeshToLeafPPFD(),
-    ).botanical_leaf_area
-    @test leaf_carbon_contracts.botanical_leaf_area ==
-          expected_botanical_contract
+    area_contract = leaf_carbon_contracts.area
+    @test (
+        area_contract.unit,
+        area_contract.basis,
+        area_contract.temporal,
+        area_contract.aggregation,
+        area_contract.extent,
+    ) == (:square_metre, :organ, nothing, :total, :extensive)
     carbon_contract = leaf_carbon_contracts.carbon_gain_g
     @test (
         carbon_contract.unit,
@@ -51,12 +54,17 @@ include(joinpath(@__DIR__, "..", "run.jl"))
         MultiScaleTreeGraph.traverse(preflight.result.topology.scene, identity),
     )
 
-    @test length(preflight_leaves) == 14
+    # The Nature-2 birth-date parity correction realizes all 20 H1 leaves.
+    # This canonical guard matches test-coffee-example.jl (updated in 8ae56d0);
+    # coupling coverage below is checked against the independent native MTG.
+    expected_leaf_ids = Set(node_id(leaf) for leaf in preflight_leaves)
+    @test length(expected_leaf_ids) == 20
+    @test length(preflight_leaves) == length(expected_leaf_ids)
     for leaf in preflight_leaves
         attributes = MultiScaleTreeGraph.node_attributes(leaf)
         @test get(attributes, :aPPFD, nothing) === nothing
         @test get(attributes, :aPPFD_leaf_mean, nothing) === nothing
-        @test get(attributes, :radiative_mesh_area, nothing) === nothing
+        @test get(attributes, :area, nothing) === nothing
         @test leaf[:botanical_leaf_area] ≈
               Float64(leaf[:EstimatedLeafAreaCm2]) *
               SQUARE_CENTIMETRES_TO_SQUARE_METRES
@@ -97,67 +105,36 @@ include(joinpath(@__DIR__, "..", "run.jl"))
         for leaf in invalid_leaves
     )
 
-    direct_snapshot = grow_coffee(1; seed=CANONICAL_SEED)
-    direct_atmosphere = tutorial_atmosphere()
-    initialize_leaf_physiology!(direct_snapshot, direct_atmosphere)
-    direct_light = prepare_light_stage(direct_snapshot)
-    direct_writer = distributed_light_application(direct_light)
-    direct_model = build_model(
-        direct_snapshot.result.topology;
-        development_increment=0.0,
-        applications=(
-            ModelSpec(
-                Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0);
-                name=:photosynthesis,
-                on=Many(scale=:Leaf),
-                inputs=(
-                    :aPPFD => One(
-                        within=Self(),
-                        application=:archimed_light,
-                        var=:aPPFD,
-                        policy=HoldLast(),
-                    ),
-                ),
-                calls=(
-                    :stomatal_conductance => One(
-                        within=Self(),
-                        application=:stomatal_conductance,
-                    ),
-                ),
-            ),
-            ModelSpec(
-                Medlyn(0.03, 12.0);
-                name=:stomatal_conductance,
-                on=Many(scale=:Leaf),
-            ),
-            direct_writer.application,
-        ),
-        environment=direct_atmosphere,
+    # Assimilation and radiation share the mesh surface reference. A separate
+    # botanical estimate must not silently rescale the integrated carbon gain.
+    direct_status = Status(;
+        A=10.0,
+        area=0.02,
+        botanical_leaf_area=0.5,
+        carbon_gain_g=0.0,
     )
-    contract_error = try
-        PlantSimEngine.Advanced.refresh_bindings!(direct_model)
-        nothing
-    catch error
-        error
-    end
-    @test contract_error isa ErrorException
-    contract_error_message = sprint(showerror, contract_error)
-    @test occursin("Incompatible variable contracts", contract_error_message)
-    @test occursin(
-        "basis producer=:radiative_mesh_area, consumer=:leaf_area",
-        contract_error_message,
-    )
+    PlantSimEngine.run!(LeafCarbonGain(), direct_status, atmosphere)
+    @test direct_status.carbon_gain_g ≈
+          10.0 * 0.02 * 3600.0 * CARBON_MOLAR_MASS_G_PER_MICROMOL
 
     result = run_example(; horizon=1, seed=CANONICAL_SEED, applications)
-    @test length(result.leaves) == 14
+    light_contracts = PlantSimEngine.variable_contracts(result.physiology.light_kernel)
+    @test light_contracts.aPPFD ==
+          PlantSimEngine.variable_contracts(Fvcb()).aPPFD
+    @test light_contracts.aPPFD.basis == :surface_area
+    @test light_contracts.area == area_contract
 
     topology = result.snapshot.result.topology.scene
-    topology_leaf_ids = Set{Int}()
+    native_leaves = filter(is_coffee_leaf, MultiScaleTreeGraph.traverse(topology, identity))
+    topology_leaf_ids = Set(node_id(leaf) for leaf in native_leaves)
+    @test topology_leaf_ids == expected_leaf_ids
+    @test Set(row.organ_id for row in result.leaves) == topology_leaf_ids
+    @test length(result.leaves) == length(topology_leaf_ids)
+    @test all(PlantGeom.has_geometry, native_leaves)
     for row in result.leaves
         node = MultiScaleTreeGraph.get_node(topology, Int(row.organ_id))
         @test node !== nothing
         @test MultiScaleTreeGraph.symbol(node) == :Leaf
-        push!(topology_leaf_ids, MultiScaleTreeGraph.node_id(node))
     end
 
     model = result.physiology.model
@@ -165,8 +142,9 @@ include(joinpath(@__DIR__, "..", "run.jl"))
     leaf_objects = collect(PlantSimEngine.model_objects(model; scale=:Leaf))
     leaf_object_ids = Set(object.id for object in leaf_objects)
     leaf_node_ids = Set(object.id.value for object in leaf_objects)
-    @test length(leaf_objects) == 14
+    @test length(leaf_objects) == length(topology_leaf_ids)
     @test topology_leaf_ids == leaf_node_ids
+    @test Set(source_node(model, object) for object in leaf_objects) == Set(native_leaves)
 
     runtime_cache = getproperty(result.physiology.light_kernel, :runtime_cache)
     @test runtime_cache !== nothing
@@ -177,7 +155,7 @@ include(joinpath(@__DIR__, "..", "run.jl"))
         model,
     )
     @test Set(getproperty(runtime_cache, :target_ids)) == leaf_object_ids
-    @test length(owner_map) >= 14
+    @test length(owner_map) >= length(topology_leaf_ids)
     @test all(key.source_instance_id > 0 for key in keys(owner_map))
     @test any(
         scene_id != owner.source_node_id for (scene_id, owner) in
@@ -189,7 +167,6 @@ include(joinpath(@__DIR__, "..", "run.jl"))
         for row in PlantSimEngine.Diagnostics.explain_schedule(simulation)
     )
     @test schedule[:archimed_light].execution_index <
-          schedule[:radiative_to_leaf_ppfd].execution_index <
           schedule[:photosynthesis].execution_index <
           schedule[:leaf_carbon_gain].execution_index <
           schedule[:carbon_allocation].execution_index
@@ -206,24 +183,25 @@ include(joinpath(@__DIR__, "..", "run.jl"))
     end
 
     photosynthesis_light = producer_rows(:photosynthesis, :aPPFD)
-    raw_light = producer_rows(:radiative_to_leaf_ppfd, :aPPFD_radiative)
-    radiative_area = producer_rows(:radiative_to_leaf_ppfd, :radiative_mesh_area)
+    radiative_area = producer_rows(:leaf_carbon_gain, :area)
     carbon_assimilation = producer_rows(:leaf_carbon_gain, :A)
     carbon_gather = producer_rows(:carbon_allocation, :leaf_carbon_g)
-    @test length(photosynthesis_light) == 14
-    @test length(raw_light) == 14
-    @test length(radiative_area) == 14
-    @test length(carbon_assimilation) == 14
+    for leaf_bindings in (photosynthesis_light, radiative_area, carbon_assimilation)
+        @test length(leaf_bindings) == length(topology_leaf_ids)
+        @test Set(row.consumer_id for row in leaf_bindings) == leaf_node_ids
+        @test all(row.source_ids == [row.consumer_id] for row in leaf_bindings)
+    end
     @test length(carbon_gather) == 1
-    @test all(row.source_application_ids == [:radiative_to_leaf_ppfd]
-              for row in photosynthesis_light)
     @test all(row.source_application_ids == [:archimed_light]
-              for row in raw_light)
+              for row in photosynthesis_light)
     @test all(row.source_application_ids == [:archimed_light]
               for row in radiative_area)
     @test all(row.source_application_ids == [:photosynthesis]
               for row in carbon_assimilation)
     @test only(carbon_gather).source_application_ids == [:leaf_carbon_gain]
+    @test Set(only(carbon_gather).source_ids) == leaf_node_ids
+    @test all(row.policy isa HoldLast for row in photosynthesis_light)
+    @test all(row.policy isa HoldLast for row in radiative_area)
     @test all(row.policy isa HoldLast for row in carbon_assimilation)
     @test only(carbon_gather).policy isa HoldLast
 
@@ -232,60 +210,51 @@ include(joinpath(@__DIR__, "..", "run.jl"))
         row -> :archimed_light in row.application_ids,
         PlantSimEngine.Diagnostics.explain_writers(simulation),
     )
-    @test length(light_writers) == 14 * length(light_variables)
+    @test length(light_writers) == length(topology_leaf_ids) * length(light_variables)
+    @test Set((row.object_id, row.variable) for row in light_writers) ==
+          Set((id, variable) for id in leaf_node_ids for variable in light_variables)
     @test all(row.object_id in leaf_node_ids for row in light_writers)
     @test Set(row.variable for row in light_writers) == light_variables
 
     duration_seconds = _duration_seconds(tutorial_atmosphere())
-    raw_and_converted_differ = false
     for object in leaf_objects
         status = object.status
         raw_aPPFD = last(PlantSimEngine.outputs(simulation)[
             (:archimed_light, object.id, :aPPFD)
         ])[2]
         raw_radiative_area = last(PlantSimEngine.outputs(simulation)[
-            (:archimed_light, object.id, :radiative_mesh_area)
+            (:archimed_light, object.id, :area)
         ])[2]
-        @test status.radiative_mesh_area > 0
+        @test status.area > 0
         @test isfinite(status.aPPFD) && status.aPPFD >= 0
-        @test isfinite(status.aPPFD_leaf_mean) && status.aPPFD_leaf_mean >= 0
         source_leaf = PlantSimEngine.source_node(model, object)
         expected_botanical_area =
             Float64(source_leaf[:EstimatedLeafAreaCm2]) *
             SQUARE_CENTIMETRES_TO_SQUARE_METRES
         @test status.botanical_leaf_area ≈ expected_botanical_area
-        @test status.aPPFD ≈ status.aPPFD_leaf_mean
-        @test status.radiative_mesh_area ≈ raw_radiative_area
-        @test raw_aPPFD * raw_radiative_area ≈
-              status.aPPFD_leaf_mean * status.botanical_leaf_area atol=1.0e-12 rtol=1.0e-12
+        @test status.aPPFD ≈ raw_aPPFD
+        @test status.area ≈ raw_radiative_area
         result_row = only(row for row in result.leaves if row.organ_id == object.id.value)
         @test result_row.aPPFD_radiative ≈ raw_aPPFD
         @test result_row.radiative_mesh_area ≈ raw_radiative_area
-        raw_and_converted_differ |= !isapprox(
-            raw_aPPFD,
-            status.aPPFD_leaf_mean;
-            atol=1.0e-12,
-            rtol=1.0e-12,
-        )
+        @test result_row.aPPFD_surface ≈ raw_aPPFD
         @test isfinite(status.A)
         @test isfinite(status.carbon_gain_g) && status.carbon_gain_g > 0
-        expected_carbon = status.A * status.botanical_leaf_area *
+        expected_carbon = status.A * raw_radiative_area *
                           duration_seconds * CARBON_MOLAR_MASS_G_PER_MICROMOL
         @test status.carbon_gain_g ≈ expected_carbon atol=1.0e-12 rtol=1.0e-12
     end
-    @test raw_and_converted_differ
 
     for object in PlantSimEngine.model_objects(model)
         object.scale === :Leaf && continue
-        @test !hasproperty(object.status, :radiative_mesh_area)
+        @test !hasproperty(object.status, :area)
         @test !hasproperty(object.status, :aPPFD)
         @test !hasproperty(object.status, :aPPFD_leaf_mean)
         @test !hasproperty(object.status, :botanical_leaf_area)
     end
 
     @test all(
-        row -> row.aPPFD_radiative * row.radiative_mesh_area ≈
-               row.aPPFD_leaf_mean * row.botanical_leaf_area,
+        row -> row.aPPFD_radiative ≈ row.aPPFD_surface,
         result.leaves,
     )
 
@@ -298,3 +267,5 @@ include(joinpath(@__DIR__, "..", "run.jl"))
     @test plant.wood_pool_g ≈ 0.50 * plant.assimilated_carbon_g atol=1.0e-12 rtol=1.0e-12
     @test plant.reserve_pool_g ≈ 0.20 * plant.assimilated_carbon_g atol=1.0e-12 rtol=1.0e-12
 end
+
+include("dynamic_runtests.jl")

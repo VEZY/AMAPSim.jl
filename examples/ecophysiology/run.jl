@@ -16,10 +16,13 @@ const CARBON_MOLAR_MASS_G_PER_MICROMOL = 12.0e-6
 const CENTIMETRES_TO_METRES = 0.01
 const SQUARE_CENTIMETRES_TO_SQUARE_METRES = 1.0e-4
 const COFFEE_LIGHT_PLANT_ID = 1
-const ECOPHYSIOLOGY_BOTANICAL_LEAF_AREA_CONTRACT =
-    PlantSimEngine.variable_contracts(
-        RadiativeMeshToLeafPPFD(),
-    ).botanical_leaf_area
+const ECOPHYSIOLOGY_SURFACE_AREA_CONTRACT = PlantSimEngine.VariableContract(
+    unit=:square_metre,
+    basis=:organ,
+    temporal=nothing,
+    aggregation=:total,
+    extent=:extensive,
+)
 const _ORGAN_STEP_CARBON_GAIN_CONTRACT = PlantSimEngine.VariableContract(
     unit=:gram_carbon,
     basis=:organ,
@@ -33,16 +36,21 @@ PlantSimEngine.@process "fixed_fraction_allocation" verbose = false
 
 is_coffee_leaf(node) = MultiScaleTreeGraph.symbol(node) == :Leaf
 
-"""Convert one leaf's net assimilation rate into carbon mass for the timestep."""
+"""
+Integrate net assimilation over the represented radiative mesh surface and timestep.
+
+The same mesh surface normalizes ArchimedLight's PPFD and PlantBiophysics' `A`.
+`botanical_leaf_area` is reported separately and is not used to rescale this rate.
+"""
 struct LeafCarbonGain <: AbstractLeaf_Carbon_GainModel end
 
 PlantSimEngine.inputs_(::LeafCarbonGain) = (
     A=PlantSimEngine.Required(Real),
-    botanical_leaf_area=PlantSimEngine.Required(Real),
+    area=PlantSimEngine.Required(Real),
 )
 PlantSimEngine.outputs_(::LeafCarbonGain) = (carbon_gain_g=0.0,)
 PlantSimEngine.variable_contracts_(::LeafCarbonGain) = (
-    botanical_leaf_area=ECOPHYSIOLOGY_BOTANICAL_LEAF_AREA_CONTRACT,
+    area=ECOPHYSIOLOGY_SURFACE_AREA_CONTRACT,
     carbon_gain_g=_ORGAN_STEP_CARBON_GAIN_CONTRACT,
 )
 
@@ -58,7 +66,7 @@ function PlantSimEngine.run!(
     context=nothing,
 )
     status.carbon_gain_g =
-        status.A * status.botanical_leaf_area * _duration_seconds(environment) *
+        status.A * status.area * _duration_seconds(environment) *
         CARBON_MOLAR_MASS_G_PER_MICROMOL
     return nothing
 end
@@ -274,12 +282,7 @@ function physiology_applications(;
             name=:photosynthesis,
             on=Many(scale=:Leaf),
             inputs=(
-                :aPPFD => One(
-                    within=Self(),
-                    application=:radiative_to_leaf_ppfd,
-                    var=:aPPFD_leaf_mean,
-                    policy=HoldLast(),
-                ),
+                :aPPFD => radiative_source(:aPPFD),
             ),
             calls=(
                 :stomatal_conductance => One(
@@ -304,6 +307,7 @@ function physiology_applications(;
                     var=:A,
                     policy=HoldLast(),
                 ),
+                :area => radiative_source(:area),
             ),
         ),
         ModelSpec(
@@ -318,15 +322,6 @@ function physiology_applications(;
                     var=:carbon_gain_g,
                     policy=HoldLast(),
                 ),
-            ),
-        ),
-        ModelSpec(
-            RadiativeMeshToLeafPPFD();
-            name=:radiative_to_leaf_ppfd,
-            on=Many(scale=:Leaf),
-            inputs=(
-                :aPPFD_radiative => radiative_source(:aPPFD),
-                :radiative_mesh_area => radiative_source(:radiative_mesh_area),
             ),
         ),
     )
@@ -394,7 +389,7 @@ function leaf_results(model, simulation)
                 simulation,
                 :archimed_light,
                 leaf.id,
-                :radiative_mesh_area,
+                :area,
             )),
             botanical_leaf_area=Float64(leaf.status.botanical_leaf_area),
             aPPFD_radiative=Float64(_last_published(
@@ -403,11 +398,11 @@ function leaf_results(model, simulation)
                 leaf.id,
                 :aPPFD,
             )),
-            aPPFD_leaf_mean=Float64(leaf.status.aPPFD_leaf_mean),
+            aPPFD_surface=Float64(leaf.status.aPPFD),
             A=Float64(leaf.status.A),
             carbon_gain_g=Float64(leaf.status.carbon_gain_g),
         ) for leaf in model_objects(model; scale=:Leaf)
-        if leaf.status.radiative_mesh_area > 0
+        if leaf.status.area > 0
     ]
     sort!(rows; by=row -> row.organ_id)
 end
@@ -429,7 +424,9 @@ end
 Run one explicit AMAPSim → PlantGeom → ArchimedLight → PlantBiophysics →
 PlantSimEngine allocation step. The forcing, photosynthesis parameters, PAR
 conversion factor, and allocation fractions are tutorial assumptions rather
-than a calibrated coffee ecophysiology model.
+than a calibrated coffee ecophysiology model. Architecture is frozen during this
+single physiology step. Mesh surface area is the radiation and assimilation
+reference; the botanical estimate remains a separate reported quantity.
 """
 function run_example(;
     horizon::Integer=2,
@@ -447,19 +444,19 @@ function run_example(;
         row -> row.radiative_mesh_area > 0 &&
                row.botanical_leaf_area > 0 &&
                row.aPPFD_radiative >= 0 &&
-               row.aPPFD_leaf_mean >= 0,
+               row.aPPFD_surface >= 0,
         leaves,
     ) ||
         error("invalid leaf light or area values")
     all(
         row -> isapprox(
-            row.aPPFD_radiative * row.radiative_mesh_area,
-            row.aPPFD_leaf_mean * row.botanical_leaf_area;
+            row.aPPFD_radiative,
+            row.aPPFD_surface;
             atol=1.0e-10,
             rtol=1.0e-10,
         ),
         leaves,
-    ) || error("radiative-to-botanical PPFD conversion does not conserve photons")
+    ) || error("photosynthesis does not use the radiative surface PPFD")
     isapprox(
         plant.assimilated_carbon_g,
         sum(row.carbon_gain_g for row in leaves);
@@ -482,7 +479,7 @@ function main()
         leaf_count=length(result.leaves),
         mean_radiative_mesh_aPPFD=sum(row.aPPFD_radiative for row in result.leaves) /
                                     length(result.leaves),
-        mean_leaf_aPPFD=sum(row.aPPFD_leaf_mean for row in result.leaves) /
+        mean_surface_aPPFD=sum(row.aPPFD_surface for row in result.leaves) /
                          length(result.leaves),
         result.plant...,
     )

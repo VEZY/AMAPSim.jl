@@ -5692,6 +5692,11 @@ function PlantSimEngine.run!(
         "event queue time type must match ArchitectureDevelopment{$T}",
     ))
 
+    if _growth_allocation_enabled(model)
+        # Credit this execution's cumulative supply even if no growth is due.
+        # Empty slots denote a reserve update, with no quote or settlement.
+        PlantSimEngine.run_call!(context, :growth_allocation; publish=false)
+    end
     attempted = _growth_allocation_enabled(model) ? Set{EventID}() : nothing
     processed = 0
     last_event_id = status.last_event_id

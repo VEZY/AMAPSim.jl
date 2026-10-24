@@ -37,7 +37,7 @@ a dry mass and construction cost for every organ symbol that may be created.
 Supplying `parameters` replaces the default unbranched parameter set.
 
 Supplying `initial_reserve_gC` enables whole-organ allocation. Supply a matching
-vector of monotonically increasing `cumulative_carbon_supply_gC` amounts to
+vector of nondecreasing `cumulative_carbon_supply_gC` amounts to
 credit additional carbon once, even when several events run in one execution.
 Omitting the reserve keeps the demand-only scenario. Coefficients and supply
 are illustrative, with no inferred photosynthesis or maintenance sink.

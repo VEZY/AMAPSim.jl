@@ -272,12 +272,14 @@ order, which must therefore express the scenario's priority. This model uses
 no random numbers and keeps all changing state in the plant's status.
 
 The environment supplies `cumulative_carbon_supply_gC`: a finite, nonnegative,
-monotonically increasing total credited since the simulation started, excluding
+nondecreasing total credited since the simulation started, excluding
 the initial reserve. This cumulative input makes repeated hard calls within an
 outer step idempotent. There is no inferred photosynthesis, allocation
 calibration, maintenance cost or respiration sink.
 
-AMAPSim calls this model twice. Before materialization, `growth_intents` is
+At the start of each architecture execution, both slots are empty: the model
+updates the reserve from the cumulative supply even when no growth is due.
+For each organ, AMAPSim then uses two phases. Before materialization, `growth_intents` is
 nonempty and `realized_growth_intents` is empty: the model quotes
 `organ_allocation_decisions`, with one `(intent_key, realized, allocated_gC)`
 record per distinct organ. Quoting never spends carbon. After the architecture

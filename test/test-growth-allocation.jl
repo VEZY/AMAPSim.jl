@@ -96,6 +96,10 @@
     )
     function PlantSimEngine.run!(model::InvalidDecision, status, environment,
                                  constants=nothing, context=nothing)
+        if isempty(status.growth_intents)
+            empty!(status.organ_allocation_decisions)
+            return nothing
+        end
         key = AMAPSim.growth_intent_key(only(status.growth_intents))
         decision = (intent_key=key, realized=true, allocated_gC=0.01)
         status.organ_allocation_decisions = if model.mode === :missing
@@ -115,6 +119,36 @@
             [decision, decision]
         end
         return nothing
+    end
+end
+
+@testitem "Carbon supply is credited on steps without due growth" setup=[
+    GrowthAllocationFixtures,
+] begin
+    using PlantSimEngine
+    F = GrowthAllocationFixtures
+    cumulative_supply = [0.125, 0.125, 0.25]
+    initial_reserve = 0.25
+    setup = F.GrowthDemandExample.scenario(rate_per_second=0.1, organs=F.ORGANS,
+        duration_seconds=fill(1.0, 3), initial_reserve_gC=initial_reserve,
+        cumulative_carbon_supply_gC=cumulative_supply)
+    before = F.architecture_state(setup.model, setup.topology)
+    simulation = PlantSimEngine.run!(setup.model; steps=1, outputs=:none)
+    for step in eachindex(cumulative_supply)
+        step > 1 && PlantSimEngine.continue!(simulation; steps=1)
+        status = F.plant(setup.model).status
+        @test status.development_time ≈ 0.1 * step
+        @test isequal(F.architecture_state(setup.model, setup.topology), before)
+        @test status.credited_carbon_supply_gC == cumulative_supply[step]
+        @test status.remaining_carbon_gC == initial_reserve + cumulative_supply[step]
+        @test iszero(status.spent_carbon_gC)
+        @test isempty(status.demand_history)
+        @test isempty(status.allocation_history)
+        @test isempty(status.organ_allocation_decisions)
+        @test isempty(status.growth_intents) && isempty(status.realized_growth_intents)
+        balance = F.carbon_balance(initial_reserve, status)
+        @test balance.supplied == balance.accounted
+        @test iszero(balance.committed)
     end
 end
 

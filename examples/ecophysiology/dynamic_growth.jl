@@ -13,9 +13,11 @@ using PlantSimEngine
 
 include("dynamic_models.jl")
 include("dynamic_geometry.jl")
+include("organ_expansion.jl")
 using .DynamicPhysiologyModels
 using .DynamicPhysiologyModels.GrowthDemandModels: MassConstructionDemand
 using .DynamicLightGeometry
+using .OrganExpansionModels
 
 export scenario, run_example, synthetic_parameters, forcing
 
@@ -87,7 +89,8 @@ end
 PlantSimEngine.@process "coupled_growth_interval" verbose=false
 
 """Own the causal interval: existing leaves exchange carbon, then organs can be born."""
-struct CoupledInterval <: AbstractCoupled_Growth_IntervalModel end
+struct CoupledInterval{Expansion} <: AbstractCoupled_Growth_IntervalModel end
+CoupledInterval(; expansion=false) = CoupledInterval{expansion}()
 PlantSimEngine.inputs_(::CoupledInterval) = (light_epoch=Required(Int),)
 PlantSimEngine.outputs_(::CoupledInterval) = (completed_intervals=0, interval_records=NamedTuple[])
 
@@ -109,7 +112,41 @@ function _leaf_records(runtime)
     end for object in model_objects(runtime; scale=:Leaf)]
 end
 
-function PlantSimEngine.run!(::CoupledInterval, status, environment, constants, context)
+function _expansion_records(runtime)
+    records = NamedTuple[]
+    for scale in (:Internode, :Leaf), object in model_objects(runtime; scale)
+        s = object.status
+        s.expansion_initialized || continue
+        plant = source_node(runtime, object)
+        while symbol(plant) !== :Plant
+            plant = parent(plant)
+        end
+        push!(records, (object_id=object.id, plant_id=object_id(runtime, plant), symbol=scale,
+            age_seconds=s.expansion_age_seconds, fraction=s.expansion_fraction,
+            target=(Length=s.target_length_cm, Width=s.target_width_cm, Thickness=s.target_thickness_cm),
+            dimensions=(Length=s.expanded_length_cm, Width=s.expanded_width_cm, Thickness=s.expanded_thickness_cm),
+            prepaid_construction_gC=s.prepaid_construction_gC,
+            deployed_construction_gC=s.deployed_construction_gC,
+            unexpanded_construction_gC=s.unexpanded_construction_gC,
+            changed=s.expansion_changed))
+    end
+    return records
+end
+
+function _expanded_dimensions(context, plant)
+    runtime = runtime_model(context)
+    dimensions = Dict{Int,NamedTuple{(:Length, :Width, :Thickness),NTuple{3,Float64}}}()
+    for node in traverse(plant, identity)
+        symbol(node) in (:Internode, :Leaf) || continue
+        s = model_status(runtime, node)
+        s.expansion_initialized || continue
+        dimensions[node_id(node)] = (Length=s.expanded_length_cm, Width=s.expanded_width_cm,
+            Thickness=s.expanded_thickness_cm)
+    end
+    return dimensions
+end
+
+function PlantSimEngine.run!(::CoupledInterval{Expansion}, status, environment, constants, context) where {Expansion}
     runtime = runtime_model(context)
     before = [object.id for object in model_objects(runtime; scale=:Leaf)]
     # All steps are declared PlantSimEngine calls. The controller owns this
@@ -119,30 +156,62 @@ function PlantSimEngine.run!(::CoupledInterval, status, environment, constants, 
     end
     leaves = _leaf_records(runtime)
     run_call!(context, :growth; publish=true)
+    expanded = NamedTuple[]
+    geometry_invalidated = false
+    if Expansion
+        # Explicit current-topology targets refresh lifecycle bindings inside
+        # this call, so end-of-interval newborns are initialized exactly once.
+        run_call!(context, :internode_expansion; publish=true,
+            objects=object_ids(runtime; scale=:Internode))
+        run_call!(context, :leaf_expansion; publish=true,
+            objects=object_ids(runtime; scale=:Leaf))
+        expanded = _expansion_records(runtime)
+        geometry_invalidated = any(organ.changed for organ in expanded)
+        # Geometry lives in the deferred, disposable scene backend. Invalidate
+        # all affected spatial bindings after the accepted expansion batch.
+        geometry_invalidated && mark_environment_binding_dirty!(runtime)
+    end
     plants = [let s=object.status
-        (object_id=object.id, plant_index=index(source_node(runtime, object)),
+        row = (object_id=object.id, plant_index=index(source_node(runtime, object)),
          positive_net_gC=s.credited_carbon_supply_gC,
          negative_net_gC=s.paid_carbon_loss_gC, construction_gC=s.spent_carbon_gC,
          reserve_gC=s.remaining_carbon_gC, development_time=s.development_time,
          allocations=length(s.allocation_history), deferred_attempts=s.deferred_growth_count)
+        if Expansion
+            own_organs = filter(organ -> organ.plant_id == object.id, expanded)
+            deployed = sum(organ.deployed_construction_gC for organ in own_organs; init=0.0)
+            unexpanded = sum(organ.unexpanded_construction_gC for organ in own_organs; init=0.0)
+            isapprox(deployed + unexpanded, s.spent_carbon_gC; rtol=1e-12, atol=1e-15) ||
+                throw(ArgumentError("expanded and prepaid construction disagree with the settled organ ledger"))
+            row = merge(row, (deployed_construction_gC=deployed, unexpanded_construction_gC=unexpanded))
+        end
+        row
     end for object in model_objects(runtime; scale=:Plant)]
     status.completed_intervals += 1
-    push!(status.interval_records, (execution=status.completed_intervals,
+    frame = (execution=status.completed_intervals,
         leaves_at_start=before, leaves=leaves,
         leaves_at_end=[object.id for object in model_objects(runtime; scale=:Leaf)],
-        plants=plants))
+        plants=plants)
+    if Expansion
+        frame = merge(frame, (expansion=expanded, geometry_invalidated=geometry_invalidated,
+            structure_revision=PlantSimEngine.Advanced.model_revision(runtime),
+            environment_revision=PlantSimEngine.Advanced.environment_revision(runtime)))
+    end
+    push!(status.interval_records, frame)
     return nothing
 end
 
-function scenario(; parameters=synthetic_parameters(), geometry_seed=17, kwargs...)
+function scenario(; parameters=synthetic_parameters(), geometry_seed=17, expansion=nothing, kwargs...)
     topology = build_initial_topology(parameters)
-    provider = DynamicSceneProvider(topology, parameters; geometry_seed)
-    return _scenario(topology, parameters, provider; kwargs...)
+    provider = DynamicSceneProvider(topology, parameters; geometry_seed,
+        dimension_provider=expansion === nothing ? nothing : _expanded_dimensions)
+    return _scenario(topology, parameters, provider; expansion, kwargs...)
 end
 
 # Shared application graph: only the source projection, geometry provider and
 # explicit reserve model differ in the two-plant example.
 function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
+                    expansion=nothing,
                     initial_reserve_gC=0.01,
                     allocation=PhotosyntheticReserveAllocation(; initial_reserve_gC),
                     organs=(
@@ -166,10 +235,25 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
         source_roots=context -> DynamicLightGeometry.source_roots(provider, context),
         par_energy_to_photon=4.57)
     demand = MassConstructionDemand(; organs)
+    expansion_apps = if expansion === nothing
+        ()
+    else
+        expansion isa NamedTuple || throw(ArgumentError("expansion must be an explicit named tuple"))
+        Tuple(ModelSpec(OrganExpansion(symbol; expansion...,
+                construction_cost_gC=GrowthDemandModels.construction_carbon_demand(
+                    getproperty(demand.organs, symbol).potential_dry_mass_g,
+                    getproperty(demand.organs, symbol).construction_cost_gC_per_gDM));
+            name=Symbol(lowercase(string(symbol)), "_expansion"), on=Many(scale=symbol))
+            for symbol in (:Internode, :Leaf))
+    end
     own(application, variable) = One(within=Self(), application=application, var=variable,
                                     policy=HoldLast())
     applications = (
-        ModelSpec(LeafDimension(); name=:leaf_dimensions, on=Many(scale=:Leaf)),
+        ModelSpec(expansion === nothing ? LeafDimension() : ExpandedLeafDimension();
+            name=:leaf_dimensions, on=Many(scale=:Leaf),
+            # Deliberate accepted state carried from the preceding interval end.
+            inputs=expansion === nothing ? NamedTuple() :
+                (expanded_width_cm=own(:leaf_expansion, :expanded_width_cm),)),
         ModelSpec(IntervalLight(light_kernel); name=:archimed_light, on=One(scale=:Scene),
             outputs_to=(OutputTo(Many(scale=:Leaf, within=SceneScope()); coverage=:exact),)),
         ModelSpec(energy_model; name=:energy_balance, on=Many(scale=:Leaf),
@@ -193,15 +277,19 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
                 demand_history=own(:growth_demand, :demand_history),
                 cumulative_carbon_supply_gC=own(:carbon_supply, :cumulative_carbon_supply_gC),
                 cumulative_carbon_loss_gC=own(:carbon_supply, :cumulative_carbon_loss_gC))),
-        ModelSpec(CoupledInterval(); name=:coupled_interval, on=One(scale=:Scene),
+        expansion_apps...,
+        ModelSpec(CoupledInterval(expansion=expansion !== nothing); name=:coupled_interval, on=One(scale=:Scene),
             inputs=(light_epoch=One(scale=:Scene, application=:archimed_light, var=:light_epoch),),
-            calls=(
+            calls=merge((
                 dimensions=Many(scale=:Leaf, application=:leaf_dimensions),
                 energy=Many(scale=:Leaf, application=:energy_balance),
                 leaf_carbon=Many(scale=:Leaf, application=:leaf_carbon),
                 supply=Many(scale=:Plant, application=:carbon_supply),
                 growth=Many(scale=:Plant, application=:architecture_development),
-            )),
+            ), expansion === nothing ? NamedTuple() : (
+                internode_expansion=Many(scale=:Internode, application=:internode_expansion),
+                leaf_expansion=Many(scale=:Leaf, application=:leaf_expansion),
+            ))),
     )
     model = build_model(topology; parameters, seed, development_increment=0.0,
         development_increment_contract=AMAPSim.DEVELOPMENT_INCREMENT_CONTRACT,

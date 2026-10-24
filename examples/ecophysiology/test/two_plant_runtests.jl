@@ -286,4 +286,6 @@ end
     @test isempty(unfunded_gather.source_ids)
 end
 
+include("expansion_runtests.jl")
+
 end

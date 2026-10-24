@@ -70,17 +70,54 @@ function _prepare_plant(
     seed_stem_length_cm,
     seed_stem_diameter_cm;
     geometry_stream=:dynamic_geometry,
+    dimensions=nothing,
 )
+    # The historical path persists ordinary geometry provenance on the live
+    # plant. Expansion instead reconstructs a disposable copy: its current
+    # dimensions and geometry must never replace AMAPSim's potential values.
+    target = topology.plant
+    if dimensions !== nothing
+        dimensions isa AbstractDict || throw(ArgumentError(
+            "expanded dimensions must be a dictionary keyed by current runtime node ID",
+        ))
+        target = deepcopy(topology.plant)
+        MultiScaleTreeGraph.reparent!(target, nothing)
+        nodes = Dict(MultiScaleTreeGraph.node_id(node) => node
+            for node in MultiScaleTreeGraph.traverse(target, identity))
+        for (id, current) in pairs(dimensions)
+            id isa Integer && !(id isa Bool) && haskey(nodes, id) || throw(ArgumentError(
+                "expanded dimensions refer to an unknown current plant node ID",
+            ))
+            node = nodes[id]
+            MultiScaleTreeGraph.symbol(node) in (:Internode, :Leaf) || throw(ArgumentError(
+                "expanded dimensions may only describe native Internode or Leaf products",
+            ))
+            current isa NamedTuple && length(current) == 3 &&
+                all(name -> haskey(current, name), (:Length, :Width, :Thickness)) ||
+                throw(ArgumentError("expanded dimensions require Length, Width and Thickness in cm"))
+            for name in (:Length, :Width, :Thickness)
+                value = current[name]
+                value isa Real && !(value isa Bool) && isfinite(value) && value >= 0 ||
+                    throw(ArgumentError("expanded $name must be a finite nonnegative length in cm"))
+                node[name] = value
+            end
+        end
+    end
     AMAPSim.build_geometry!(
-        topology.plant;
+        target;
         parameters,
         rng=AMAPSim.stochastic_stream(geometry_seed, geometry_stream),
         internode_sides,
         cap_ends=true,
         organ_prototypes,
     )
-    plant = deepcopy(topology.plant)
-    MultiScaleTreeGraph.reparent!(plant, nothing)
+    plant = if dimensions === nothing
+        copied = deepcopy(topology.plant)
+        MultiScaleTreeGraph.reparent!(copied, nothing)
+        copied
+    else
+        target
+    end
     seed_stem_used = !any(PlantGeom.has_geometry, MultiScaleTreeGraph.traverse(plant, identity))
     if seed_stem_used
         # The AMAPSim seed has an existing registered scaffold Internode but
@@ -139,17 +176,18 @@ end
 
 function _prepare_scene(
     topology, parameters, organ_prototypes, geometry_seed, internode_sides,
-    seed_stem_length_cm, seed_stem_diameter_cm, domain,
+    seed_stem_length_cm, seed_stem_diameter_cm, domain;
+    dimensions=nothing,
 )
     prepared = _prepare_plant(
         topology, parameters, organ_prototypes, geometry_seed, internode_sides,
-        seed_stem_length_cm, seed_stem_diameter_cm,
+        seed_stem_length_cm, seed_stem_diameter_cm; dimensions,
     )
     return (scene=_assemble_scene((prepared,), domain), seed_stem_used=prepared.seed_stem_used)
 end
 
 """
-    DynamicSceneProvider(topology, parameters; geometry_seed=7,
+    DynamicSceneProvider(topology, parameters; dimension_provider=nothing, geometry_seed=7,
         internode_sides=6, seed_stem_length_cm=1.0,
         seed_stem_diameter_cm=0.1, domain=(-0.1, -0.1, 0.1, 0.1))
 
@@ -158,6 +196,13 @@ for `ArchimedLightModel`. `provider(context)` rebuilds the geometry and returns
 the refreshed scene. The provider caches geometry only; biological state and
 physiology remain in AMAPSim and PlantSimEngine statuses. Its dedicated named
 geometry stream never consumes the architecture stream.
+
+An optional `dimension_provider(context, exact_live_plant)` returns a dictionary
+from current runtime node IDs to `(Length=..., Width=..., Thickness=...)` in cm.
+Runtime reconstruction then changes only a disposable plant copy; potential
+dimensions and geometry on the live plant remain untouched. The initial seed
+is prepared without invoking this hook. The caller must notify PlantSimEngine
+when expanded geometry changes so ArchimedLight requests a refreshed scene.
 
 The empty architectural seed is represented by a nonphotosynthetic stem
 collar, explicitly assumed to be 1 cm long and 0.1 cm in diameter by default.
@@ -172,10 +217,11 @@ Use `provider.last_scene` to construct the initial `LightSimulation`, and
 for the matching exact botanical roots. Rebuild counters are diagnostics,
 not biological variables. No light solver or physiology kernel is called here.
 """
-mutable struct DynamicSceneProvider{T,P,O,S}
+mutable struct DynamicSceneProvider{T,P,O,D,S}
     topology::T
     parameters::P
     organ_prototypes::O
+    dimension_provider::D
     geometry_seed::Int
     internode_sides::Int
     seed_stem_length_cm::Float64
@@ -189,6 +235,7 @@ end
 function DynamicSceneProvider(
     topology,
     parameters;
+    dimension_provider=nothing,
     geometry_seed::Integer=7,
     internode_sides::Integer=6,
     seed_stem_length_cm=1.0,
@@ -208,19 +255,33 @@ function DynamicSceneProvider(
         topology, parameters, prototypes, seed, sides, stem_length, stem_diameter, bounds,
     )
     return DynamicSceneProvider(
-        topology, parameters, prototypes, seed, sides, stem_length, stem_diameter,
+        topology, parameters, prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
         bounds, prepared.scene, 1, prepared.seed_stem_used,
     )
+end
+
+function _provided_dimensions(provider, context, plant)
+    (provider === nothing || context === nothing) && return nothing
+    applicable(provider, context, plant) || throw(ArgumentError(
+        "dimension_provider must accept the context and exact live Plant",
+    ))
+    current = provider(context, plant)
+    current isa AbstractDict || throw(ArgumentError(
+        "dimension_provider must return a dictionary of current runtime node IDs and dimensions",
+    ))
+    return current
 end
 
 function (provider::DynamicSceneProvider)(context)
     # Require the exact live botanical root, rather than accepting a foreign
     # MTG whose raw identifiers happen to be the same.
     PlantSimEngine.object_id(context, provider.topology.plant)
+    dimensions = _provided_dimensions(provider.dimension_provider, context, provider.topology.plant)
     prepared = _prepare_scene(
         provider.topology, provider.parameters, provider.organ_prototypes,
         provider.geometry_seed, provider.internode_sides,
-        provider.seed_stem_length_cm, provider.seed_stem_diameter_cm, provider.domain,
+        provider.seed_stem_length_cm, provider.seed_stem_diameter_cm, provider.domain;
+        dimensions,
     )
     provider.last_scene = prepared.scene
     provider.seed_stem_used = prepared.seed_stem_used
@@ -286,14 +347,18 @@ end
 
 function _prepare_multiple(
     topologies, parameters, source_ids, organ_prototypes, geometry_seed,
-    internode_sides, stem_length, stem_diameter, domain,
+    internode_sides, stem_length, stem_diameter, domain;
+    dimension_provider=nothing,
+    context=nothing,
 )
     _extend_source_ids!(topologies, source_ids)
     prepared = map(eachindex(topologies)) do ordinal
+        dimensions = _provided_dimensions(dimension_provider, context, topologies[ordinal].plant)
         _prepare_plant(
             topologies[ordinal], parameters[ordinal], organ_prototypes,
             geometry_seed, internode_sides, stem_length, stem_diameter;
             geometry_stream="dynamic_geometry/plant/$ordinal",
+            dimensions,
         )
     end
     return (
@@ -303,7 +368,8 @@ function _prepare_multiple(
 end
 
 """
-    MultiPlantSceneProvider(topologies, parameters; source_ids, geometry_seed=17,
+    MultiPlantSceneProvider(topologies, parameters; source_ids,
+        dimension_provider=nothing, geometry_seed=17,
         internode_sides=6, seed_stem_length_cm=1.0,
         seed_stem_diameter_cm=0.1, domain=(-0.1, -0.1, 0.1, 0.1))
 
@@ -321,17 +387,27 @@ Geometry has a dedicated named stream for each plant. Its cache and counters
 carry no biological model state. Collar assumptions and cm-to-m conversion
 match `DynamicSceneProvider`. Plant positions are the authored `X/Y/Z` in cm.
 
+When supplied, `dimension_provider(context, exact_live_plant)` returns a
+dictionary from current runtime node IDs to `(Length=..., Width=...,
+Thickness=...)` in cm. During runtime refreshes these dimensions are applied
+only to a disposable botanical copy before its complete reconstruction, so
+attachments follow expanded bearer organs without changing live potential
+dimensions or live geometry. The initial fresh-seed scene is prepared before
+the runtime context exists and does not call this hook. The caller owns
+PlantSimEngine geometry/environment invalidation when expansion changes.
+
 Pass `provider.last_scene` to the initial `LightSimulation`, `provider` as its
 scene callback, and `context -> source_roots(provider, context)` for roots.
 Namespaces are read from actual placed-component ownership and associated with
 the exact live plant through the scene root's public plant `id` metadata.
 Neither insertion order nor raw ID collisions determine runtime ownership.
 """
-mutable struct MultiPlantSceneProvider{T,P,I,O,S}
+mutable struct MultiPlantSceneProvider{T,P,I,O,D,S}
     topologies::T
     parameters::P
     source_ids::I
     organ_prototypes::O
+    dimension_provider::D
     geometry_seed::Int
     internode_sides::Int
     seed_stem_length_cm::Float64
@@ -345,6 +421,7 @@ end
 function MultiPlantSceneProvider(
     topologies, parameters;
     source_ids,
+    dimension_provider=nothing,
     geometry_seed::Integer=17,
     internode_sides::Integer=6,
     seed_stem_length_cm=1.0,
@@ -391,7 +468,7 @@ function MultiPlantSceneProvider(
         plants, params, ids, prototypes, seed, sides, stem_length, stem_diameter, bounds,
     )
     return MultiPlantSceneProvider(
-        plants, params, ids, prototypes, seed, sides, stem_length, stem_diameter,
+        plants, params, ids, prototypes, dimension_provider, seed, sides, stem_length, stem_diameter,
         bounds, prepared.scene, 1, prepared.seed_stem_used,
     )
 end
@@ -403,7 +480,8 @@ function (provider::MultiPlantSceneProvider)(context)
     prepared = _prepare_multiple(
         provider.topologies, provider.parameters, provider.source_ids, provider.organ_prototypes,
         provider.geometry_seed, provider.internode_sides, provider.seed_stem_length_cm,
-        provider.seed_stem_diameter_cm, provider.domain,
+        provider.seed_stem_diameter_cm, provider.domain;
+        dimension_provider=provider.dimension_provider, context,
     )
     provider.last_scene = prepared.scene
     provider.seed_stem_used = prepared.seed_stem_used

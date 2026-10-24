@@ -5,13 +5,36 @@ PlantSimEngine.process_(::Type{<:AbstractArchitectureDevelopmentModel}) =
     :architecture_development
 
 """
-    ArchitectureDevelopment{T}()
+    ArchitectureDevelopment{T}(; development_increment_contract=nothing)
 
 PlantSimEngine model that advances each plant's private AMAPSim event queue by
 the required `development_increment`. `T` is an internal real-valued scheduling
 type for the legacy virtual developmental coordinate, not a physical-time unit.
+`build_model` can additionally configure hard calls before apical creation.
+An explicit increment contract is opt-in so existing uncontracted drivers keep
+their interface.
 """
-struct ArchitectureDevelopment{T<:Real} <: AbstractArchitectureDevelopmentModel end
+struct ArchitectureDevelopment{T<:Real,C<:Tuple,K} <: AbstractArchitectureDevelopmentModel
+    before_growth_call_names::C
+    development_increment_contract::K
+end
+
+function ArchitectureDevelopment{T}(
+    before_growth_call_names::Tuple=();
+    development_increment_contract=nothing,
+) where {T<:Real}
+    all(name -> name isa Symbol, before_growth_call_names) || throw(ArgumentError(
+        "before-growth call names must be symbols",
+    ))
+    length(unique(before_growth_call_names)) == length(before_growth_call_names) ||
+        throw(ArgumentError("before-growth call names must be unique"))
+    development_increment_contract isa Union{Nothing,PlantSimEngine.VariableContract} ||
+        throw(ArgumentError("development_increment_contract must be a VariableContract or nothing"))
+    return ArchitectureDevelopment{T,typeof(before_growth_call_names),typeof(development_increment_contract)}(
+        before_growth_call_names,
+        development_increment_contract,
+    )
+end
 
 """
     ArchitectureCoordinator{T}()
@@ -324,11 +347,45 @@ PlantSimEngine.inputs_(::ArchitectureDevelopment{T}) where {T<:Real} = (
     event_queue=PlantSimEngine.Required(BudEventQueue{T}),
 )
 
-PlantSimEngine.outputs_(::ArchitectureDevelopment{T}) where {T<:Real} = (
-    development_time=zero(T),
-    processed_events=0,
-    last_event_id=UInt64(0),
-)
+function PlantSimEngine.outputs_(model::ArchitectureDevelopment{T}) where {T<:Real}
+    legacy = (development_time=zero(T), processed_events=0, last_event_id=UInt64(0))
+    isempty(model.before_growth_call_names) && return legacy
+    return merge(legacy, (growth_intents=GrowthIntent{T}[],))
+end
+
+function PlantSimEngine.variable_contracts_(model::ArchitectureDevelopment)
+    contract = model.development_increment_contract
+    increment = isnothing(contract) ? NamedTuple() : (development_increment=contract,)
+    isempty(model.before_growth_call_names) && return increment
+    return merge(increment, (growth_intents=GROWTH_INTENT_CONTRACT,))
+end
+
+_notify_growth_intent!(::AbstractArchitectureDevelopmentModel, status, event, state, batch, context) =
+    nothing
+
+function _notify_growth_intent!(model::ArchitectureDevelopment, status, event, state, batch, context)
+    isempty(model.before_growth_call_names) && return nothing
+    batch.main_outcome === RealizedDevelopmentSite || return nothing
+    pending = status.growth_intents
+    isempty(pending) || throw(ArgumentError("a growth intention is already being observed"))
+    intent = GrowthIntent(
+        PlantSimEngine.object_id(context),
+        event.bud_id,
+        event.id,
+        batch.axis_internode_index,
+        state.organ_symbol,
+        event.time,
+    )
+    push!(pending, intent)
+    try
+        for name in model.before_growth_call_names
+            PlantSimEngine.run_call!(context, name; publish=false)
+        end
+    finally
+        empty!(pending)
+    end
+    return nothing
+end
 
 PlantSimEngine.inputs_(::ArchitectureCoordinator{T}) where {T<:Real} = (
     development_increments=PlantSimEngine.Required(AbstractVector{T}),
@@ -5046,7 +5103,7 @@ function _process_pruning_event!(
 end
 
 function _process_apical_growth_event!(
-    ::AbstractArchitectureDevelopmentModel,
+    model::AbstractArchitectureDevelopmentModel,
     event::BudEvent{T},
     status,
     context,
@@ -5200,6 +5257,7 @@ function _process_apical_growth_event!(
         growth_unit_first_dispatch_time,
     )
     site_batch = _development_site_batch(candidate_state, plan)
+    _notify_growth_intent!(model, status, event, candidate_state, site_batch, context)
     nodes = _materialize_apical_test!(
         status,
         bud_node,
@@ -5911,7 +5969,8 @@ end
                 time_type=Float64,
                 applications=(), environment=nothing,
                 coordinate_plants=false, development_increment_source=nothing,
-                after_event_calls=NamedTuple())
+                after_event_calls=NamedTuple(), before_growth_calls=NamedTuple(),
+                development_increment_contract=nothing)
 
 Construct a PlantSimEngine `CompositeModel` over one AMAPSim topology, a shared
 scene root, or several `AMAPSimTopology` handles belonging to the same scene.
@@ -5952,6 +6011,18 @@ additional application produces the increments in that mode, name it with
 Use `after_event_calls=(name=selector, ...)` to declare PlantSimEngine hard
 calls owned by the coordinator. Each declared target runs after one globally
 ordered event has updated the scene and before the next event is selected.
+
+In per-plant mode, `before_growth_calls=(name=selector, ...)` declares hard
+calls before a realized apical test creates its phytomer and primary product.
+The architecture application exposes a transient `growth_intents` vector with
+one immutable [`GrowthIntent`](@ref); targets must copy any retained records.
+The slot is cleared after the calls, including on error. Calls use
+`publish=false` and do not implement carbon-limited acceptance or postponement.
+Lateral branching and final dimensions are not yet included in the intention.
+
+`development_increment_contract` explicitly opts into a scientific contract
+for an externally produced increment. The default retains the historical
+uncontracted interface. Both options currently require per-plant mode.
 """
 function build_model(
     scene::Node;
@@ -5967,6 +6038,8 @@ function build_model(
     coordinate_plants::Bool=false,
     development_increment_source=nothing,
     after_event_calls=NamedTuple(),
+    before_growth_calls=NamedTuple(),
+    development_increment_contract=nothing,
 ) where {T<:Real}
     scene_nodes = _validated_model_scene_preorder(scene)
     _validate_parameterized_model_seed(scene_nodes, parameters)
@@ -5974,6 +6047,14 @@ function build_model(
     isconcretetype(T) || throw(ArgumentError("time_type must be a concrete Real type"))
     application_tuple = _application_tuple(applications)
     normalized_after_event_calls = _normalize_after_event_calls(after_event_calls)
+    before_growth_calls isa NamedTuple || throw(ArgumentError(
+        "before_growth_calls must be a named tuple of PlantSimEngine call selectors",
+    ))
+    if coordinate_plants && (!isempty(before_growth_calls) || development_increment_contract !== nothing)
+        throw(ArgumentError(
+            "before_growth_calls and development_increment_contract currently require per-plant mode",
+        ))
+    end
     architecture = if coordinate_plants
         PlantSimEngine.ModelSpec(
             ArchitectureCoordinator{T}(Tuple(keys(normalized_after_event_calls)));
@@ -5994,9 +6075,12 @@ function build_model(
             "after_event_calls requires coordinate_plants=true",
         ))
         PlantSimEngine.ModelSpec(
-            ArchitectureDevelopment{T}();
+            ArchitectureDevelopment{T}(
+                Tuple(keys(before_growth_calls)); development_increment_contract,
+            );
             name=:architecture_development,
             on=PlantSimEngine.Many(scale=AMAPSIM_MTG_SYMBOLS.plant),
+            calls=before_growth_calls,
         )
     end
     status = _StatusInitializer{T}(

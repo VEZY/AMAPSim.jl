@@ -69,6 +69,7 @@ include("native/initiation.jl")
 include("native/applications.jl")
 include("stochastic/sampling.jl")
 include("development/event_queue.jl")
+include("development/growth_intents.jl")
 include("development/site_ledger.jl")
 include("development/kernels.jl")
 include("development/branching.jl")
@@ -102,6 +103,7 @@ export AMAPSimParameters,
     Axes,
     GeneratedPlant,
     GrowthUnits,
+    GrowthIntent,
     CategoryInitiationModel,
     LegacyParameterError,
     Leaves,
@@ -127,6 +129,7 @@ export AMAPSimParameters,
     editor_toml,
     geometry_table,
     generate_plant,
+    growth_intent_key,
     import_fpa,
     load_editor_toml!,
     migrate_plant,

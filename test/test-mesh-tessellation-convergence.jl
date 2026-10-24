@@ -1,8 +1,15 @@
 @testmodule AMAPSimFrustumMeshAudit begin
     using AMAPSim, AMAPSim.Modeling, MultiScaleTreeGraph, PlantGeom
     using LinearAlgebra: cross, dot, norm
+    using SHA: sha256
 
     const GB = PlantGeom.GeometryBasics
+    # Only this exact released source has the known inward-winding defect.
+    # Every other source is tested strictly, including corrected development
+    # checkouts that still report 0.20.0. No mesh observation selects this flag.
+    const KNOWN_RELEASED_INWARD_WINDING = Base.pkgversion(PlantGeom) == v"0.20.0" &&
+        bytes2hex(sha256(read(joinpath(pkgdir(PlantGeom), "src", "meshes", "extrusion.jl")))) ==
+        "4943797e5cfb3a72769df9429ae4cc3bce6fadb1acb8db5f485a7c7fc77080b4"
     # Geometry and dimensions are centimetres. These small, well-conditioned
     # meshes use Float64 materialization; this is not a tolerance on C++ frames.
     const AREA_ATOL = 1.0e-10
@@ -162,27 +169,24 @@ end
                 @test observed.boundary_cycles
                 @test observed.boundary_edges == (capped ? 0 : 2 * sides)
                 @test observed.euler_characteristic == (capped ? 2 : 0)
-                # Kaimon confirmed inward winding in registered PlantGeom 0.20.
-                # Keep the desired scientific gates visible as known failures;
-                # finite/health/area checks stay ordinary tests. An upstream
-                # correction must turn these into unexpected passes until the
-                # markers are removed. Do not repair the observed triangles or
-                # replace signed volume by abs(volume) to claim qualification.
-                @test_broken observed.side_outward
+                # Preserve known failures only for the authenticated old source;
+                # all other dependencies must satisfy the scientific gates.
+                # Do not repair triangles or use abs(volume) to claim success.
+                @test observed.side_outward broken=Audit.KNOWN_RELEASED_INWARD_WINDING
                 push!(area_errors, (expected.round_area - observed.area) / expected.round_area)
                 if capped
-                    @test_broken observed.cap_outward
-                    @test_broken observed.volume > 0
-                    @test_broken isapprox(observed.volume, expected.volume;
-                        atol=Audit.AREA_ATOL, rtol=Audit.AREA_RTOL)
+                    @test observed.cap_outward broken=Audit.KNOWN_RELEASED_INWARD_WINDING
+                    @test observed.volume > 0 broken=Audit.KNOWN_RELEASED_INWARD_WINDING
+                    @test isapprox(observed.volume, expected.volume;
+                        atol=Audit.AREA_ATOL, rtol=Audit.AREA_RTOL) broken=Audit.KNOWN_RELEASED_INWARD_WINDING
                     push!(volume_errors, abs(expected.round_volume - observed.volume) / expected.round_volume)
                 end
             end
             @test all(diff(area_errors) .< 0)
             @test last(area_errors) < 0.01
             if capped
-                @test_broken all(diff(volume_errors) .< 0)
-                @test_broken last(volume_errors) < 0.01
+                @test all(diff(volume_errors) .< 0) broken=Audit.KNOWN_RELEASED_INWARD_WINDING
+                @test last(volume_errors) < 0.01 broken=Audit.KNOWN_RELEASED_INWARD_WINDING
             end
         end
     end

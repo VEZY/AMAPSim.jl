@@ -118,9 +118,9 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 | 8 | P3 | EXT-4 | Générateur foliaire paramétrique texturé dans PlantGeom, puis intégration AMAPSim et démonstrateur visuel validé. Chantier différé. |
 
 **Point d'arrêt PAR-4 (23 octobre) :** la tranche Rauh/Merisier au stade 2 est
-terminée et suffisante pour avancer. **COUP-6 est validé le 24 octobre.** La
-priorité immédiate devient **COUP-1** : définir une intention de croissance
-avant création, sa demande et ses unités. L'éditeur UI-2/UI-3 peut
+terminée et suffisante pour avancer. **COUP-6 et la première tranche COUP-1
+sont validés le 24 octobre.** La priorité devient **COUP-2** : allouer par identité
+et préparer un report de croissance sans nouveaux tirages. L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
@@ -1086,24 +1086,32 @@ l'éditeur complet des paramètres AMAPsim.
 
 ### Couplages et rétroaction fonctionnelle
 
-- [ ] **COUP-1 — définir temps, demande et croissance potentielle (P1 ; après
-  BASE-1).** Choisir un premier scénario et un adaptateur explicite du temps
-  physique vers le développement. Exposer une intention de création/expansion
-  avant réalisation ; un modèle de demande calcule son coût, avec unités,
-  base, durée et identité du bourgeon/organe. Garder le mode AMAPsim fidèle.
-  **Acceptation :** contrats documentés, décisions scientifiques visibles et
-  absence de nouveau tirage botanique simplement parce que le carbone manque.
-  **Premier prototype cadré, à implémenter :** une microplante sans ramification,
-  avec une conversion explicite `Δstage = taux × durée_s`, sans taux par défaut.
-  Identifier l'intention par la plante, le bourgeon et l'événement avant création,
-  sans attribuer prématurément un ID MTG au futur organe. Calculer sa demande en
-  gC à partir d'une masse sèche incrémentale et d'un coût gC/gMS fournis
-  explicitement ; aucune allométrie n'est déduite des paramètres FPA. Le premier
-  lot observe la demande puis réalise normalement ; la limitation reste COUP-2.
-  Tester la lecture/réévaluation sans mutation du MTG/RNG et le mode historique
-  inchangé. La préparation complète des tirages des ramifications et
-  l'ordonnancement physique entre conversions temporelles différentes restent
-  à traiter ; ce prototype vise une seule plante.
+- [x] **COUP-1 — premier contrat temps, demande et croissance potentielle (P1 ;
+  après BASE-1).** Prototype validé le 24 octobre sur une microplante sans
+  ramification. Un modèle remplaçable convertit une durée explicite en secondes
+  par `Δstage = taux × durée_s`, sans taux par défaut. L'architecture expose une
+  intention immutable par phytomère avant création, avec identité PlantSimEngine
+  complète de la plante, bourgeon source, EventID, rang et stade. Un hard call
+  déclaré dans le même `CompositeModel` calcule la demande avant matérialisation.
+  Le coût en gC utilise une masse sèche et un coefficient gC/gMS explicitement
+  fournis ; aucune allométrie ni calibration n'est déduite des FPA.
+  **Acceptation bornée satisfaite via Kaimon :** 2 864 assertions en 118 s sur
+  300 s, sans échec, erreur ni test `broken`, sous Julia 1.13.1 et PlantSimEngine
+  enregistré 0.15.1. L'intention précède l'apparition de l'organe ; lecture et
+  réévaluation ne mutent ni MTG ni RNG, et l'historique ne double pas une clé.
+  Float32/Float64, valeurs invalides, erreurs d'appel, subdivision physique et
+  comportement historique sont vérifiés. Les rejeux courts Rauh/Merisier passent.
+  Voir [l'exemple](examples/growth_demand/run.jl), ses
+  [modèles explicites](examples/growth_demand/models.jl), les
+  [tests](test/test-growth-intents.jl) et le
+  [contrat documenté](docs/src/55-architecture-model.md#demand-before-creating-an-organ).
+  **Limites :** le prototype observe la demande puis réalise normalement ;
+  allocation, réserves et report carboné restent COUP-2. Le slot d'intentions est
+  transitoire et les appels sont sans publication intermédiaire. La préparation
+  complète des ramifications et de leurs tirages, l'expansion, les dimensions
+  finales et l'ordonnancement entre conversions temporelles différentes restent
+  ouverts. La démonstration utilise une plante et un pas physique constant par
+  simulation ; ses coefficients sont illustratifs, sans validation biologique.
 - [ ] **COUP-2 — allouer puis réaliser (P1 ; après COUP-1).** Retourner des
   allocations par identité et les consommer pour créer, différer ou limiter
   la croissance selon une hypothèse remplaçable. Les callbacks après événement

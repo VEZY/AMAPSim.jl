@@ -45,6 +45,61 @@ These values are developmental horizons, not physical-time quantities. A
 coupled producer may map weather or another driver to
 `development_increment`; that model owns the mapping and its unit.
 
+## Demand before creating an organ
+
+The executable `examples/growth_demand/run.jl` couples a deterministic
+microplant to two replaceable PlantSimEngine models: one converts an explicit
+duration in seconds to a developmental increment, and one quotes a construction
+demand before each phytomer is created.
+
+```@example growth-demand
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "growth_demand", "run.jl"))
+result = GrowthDemandExample.run_demo(
+    rate_per_second=0.5,
+    duration_seconds=fill(0.5, 4),
+    potential_dry_mass_g=0.02,
+    construction_cost_gC_per_gDM=0.5,
+)
+(intentions=length(result.history), demand_gC=result.total_demand_gC,
+ event_seconds=result.physical_event_seconds)
+```
+
+These coefficients are illustrative, without calibration. The two creations
+at physical times 1 and 2 seconds each request `0.02 × 0.5 = 0.01` gC. This
+example quotes demand and then grows normally; allocation, reserves and
+carbon-limited postponement are separate work. No dry mass is inferred from
+FPA dimensions, and respiration is not calculated by this cost model.
+The forcing rows use a fixed positive base duration. Different subdivisions
+are compared in separate runs. `current_demand_gC` retains the last event's
+quote between calls; it is not a per-step consumption flux. Sum the unique
+history records to inspect the total demand quoted so far.
+
+The composition declares `before_growth_calls` on the architecture application.
+Just before a realized apical test creates its phytomer and primary product,
+the application exposes one immutable [`GrowthIntent`](@ref) in its transient
+`growth_intents` output and executes the declared model through a hard call.
+The demand application reads this output through a compiled `One` binding,
+with the same `AMAPSim.GROWTH_INTENT_CONTRACT`. The slot is cleared afterward,
+including when the called model fails. Retained observations must be copied.
+Use a direct binding at the same cadence: this transient slot has no temporal
+history for interpolation, aggregation or previous-step inputs.
+
+[`growth_intent_key`](@ref) uses the complete PlantSimEngine plant identity,
+existing bud and event ID. It needs no future MTG organ ID. The example records
+each key once; re-evaluating it with unchanged mass and cost does not add a
+second demand. The intention describes an apical phytomer and its primary
+product, excluding the later branching decisions and final dimensions.
+
+The time producer and architecture consumer explicitly share
+`AMAPSim.DEVELOPMENT_INCREMENT_CONTRACT`, enabled with
+`development_increment_contract`. Omitting this option preserves existing
+uncontracted drivers. Physical durations are explicit forcing values; the
+runtime execution index remains distinct from seconds. The example's physical
+event times use its constant rate and zero origin. This first path uses
+per-plant execution and an unbranched microplant; a complete growth transaction
+that can wait for resources remains to be implemented.
+
 ## Botanical initialization and apical events
 
 Supply parsed parameters and a seed to opt into botanical initialization:

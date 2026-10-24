@@ -15,7 +15,7 @@ Pages = ["95-reference.md"]
 ## User workflow API
 
 `using AMAPSim` imports only the concise composition and execution surface.
-The release gate pins these 56 names so adding an expert kernel cannot silently
+The release gate pins these 58 names so adding an expert kernel cannot silently
 expand every user's namespace.
 
 | Purpose | Public names |
@@ -27,6 +27,7 @@ expand every user's namespace.
 | Optional Bonito editor | [`scene_editor`](@ref), [`editor_scene`](@ref), [`editor_toml`](@ref), [`load_editor_toml!`](@ref) |
 | PlantSimEngine composition | [`ArchitectureDevelopment`](@ref), [`ArchitectureCoordinator`](@ref), [`build_initial_topology`](@ref), [`add_initial_plant!`](@ref), [`build_model`](@ref), [`replace_model`](@ref), [`compile_plant_template`](@ref), [`compile_scene`](@ref) |
 | Generation and advancement | [`generate_plant`](@ref), [`advance_by!`](@ref), [`advance_to!`](@ref) |
+| Pre-creation intentions | [`GrowthIntent`](@ref), [`growth_intent_key`](@ref) |
 | Geometry and visualization | [`build_geometry!`](@ref), [`visualize`](@ref) |
 | Inspection tables | [`event_table`](@ref), [`snapshot_table`](@ref), [`summary_table`](@ref), [`geometry_table`](@ref) |
 | Parameters and exchange | [`read_parameters`](@ref), [`import_fpa`](@ref), [`read_native_scene`](@ref), [`write_native_scene`](@ref), [`read_plant`](@ref), [`write_plant`](@ref), [`migrate_plant`](@ref) |

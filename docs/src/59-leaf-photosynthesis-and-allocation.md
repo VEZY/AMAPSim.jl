@@ -215,6 +215,71 @@ consume architecture draws. Carbon limitation can change later event ordering;
 the retained guarantee is that each intention is prepared once and the
 abundant case preserves historical architecture and RNG behavior.
 
+## Two plants with overlapping source identifiers
+
+`two_plant_growth.jl` places two independently growing plants in one
+PlantSimEngine `CompositeModel` and one ArchimedLight scene. They receive
+radiation from the shared scene while keeping separate carbon reserves,
+construction histories and architecture RNG objects:
+
+```julia
+include(joinpath(example_dir, "two_plant_growth.jl"))
+
+two_plants = TwoPlantGrowthExample.run_example(
+    initial_reserves_gC=(0.01, 0.02),
+    seed=7,
+    geometry_seed=17,
+)
+
+[(execution=frame.execution, plants=frame.plants)
+ for frame in two_plants.frames]
+```
+
+The scenario constructs two separate input seed MTGs with exactly overlapping
+raw node identifiers. It retains these input trees unchanged in
+`two_plants.source_topologies`. Copies are merged into the execution Scene;
+those copies receive globally unique **current** MTG node IDs, as required by
+the shared MTG and PlantSimEngine registry. This example does not support
+colliding current node IDs inside one runtime forest.
+
+Each execution copy carries its original identifier as `source_topology_id`.
+As organs are born, `MultiPlantSceneProvider` extends each plant's source-local
+identifier sequence independently and keeps removed-node entries to prevent
+reuse. These provenance identifiers can overlap between plants. Light ownership
+uses the complete `SourceOwnerKey(source_instance_id, source_node_id)`, so an
+equal source-local number in two different scene-instance namespaces identifies
+two different organs. The provider maps each actual namespace to the exact
+registered Plant root; raw source numbers are not runtime `ObjectId`s.
+
+Each frame's leaf records expose all three relevant identifiers:
+
+| Field | Meaning |
+| --- | --- |
+| `plant_id` | The registered Plant `ObjectId` whose subtree owns the leaf |
+| `source_node_id` | Original or subsequently assigned source-local provenance ID |
+| `runtime_node_id` | Current, globally unique MTG node ID in the execution Scene |
+
+The `Many(..., within=Subtree())` carbon binding gathers each plant's own
+leaves. Its initial reserve, positive and negative net exchanges, construction
+charges and remaining reserve close the carbon equation separately. There is
+no transfer between the plants' carbon accounts. The same explicit architecture
+seed initializes distinct RNG objects, while geometry uses a separate named
+stream for each plant.
+
+To inspect an unfunded seed beside a funded neighbour, change only the reserve
+selection:
+
+```julia
+mixed_reserves = TwoPlantGrowthExample.run_example(
+    initial_reserves_gC=(0.01, 0.0),
+)
+```
+
+The second seed has no leaves to assimilate carbon and cannot borrow its
+neighbour's reserve. Each plant's organs are still financed or deferred
+individually. This is a small synthetic seed projection; it is not a general
+importer for a developed forest and its private simulation state.
+
 ## A simpler frozen coffee snapshot
 
 `run.jl` keeps a separate one-step example on the reviewed coffee architecture.
@@ -241,9 +306,10 @@ on the shared surface reference. These PPFD values agree without an area-ratio
 adapter. Carbon integration uses the radiative surface. The three allocation
 fractions are illustrative accounting pools, not organ construction decisions.
 
-The dynamic prototype closes a short carbon-to-creation loop. Continuous organ
-expansion, abscission, multiple interacting plants, non-leaf maintenance
-respiration and physiological calibration remain to be developed. See the
+The dynamic prototype closes a short carbon-to-creation loop for one plant or
+two plants sharing a radiative scene. Continuous organ expansion, abscission,
+general forest import, non-leaf maintenance respiration and physiological
+calibration remain to be developed. See the
 [architecture model](55-architecture-model.md) for intention and allocation
 contracts, and [model replacement](56-model-replacement.md) for changing a
 component while preserving the declared PlantSimEngine interfaces.

@@ -121,8 +121,9 @@ d'attendre une parité universelle pour expérimenter sur un cas déjà protég�
 terminée et suffisante pour avancer. **COUP-6, COUP-1 et le prototype COUP-2
 sont validés le 24 octobre.** Une première tranche **COUP-3** ferme maintenant
 la boucle lumière → Monteith/FvCB/Medlyn → bilan carbone → création d'organes,
-sur une plante synthétique et quelques pas. L'expansion, l'abscission et les
-scènes multi-plantes restent ouvertes. L'éditeur UI-2/UI-3 peut
+sur une puis deux plantes synthétiques et quelques pas, avec IDs sources
+recouvrants et comptes carbone séparés. L'expansion et l'abscission restent
+ouvertes. L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
@@ -1189,8 +1190,30 @@ l'éditeur complet des paramètres AMAPsim.
   par `8ae56d0`, avec contrôle des identités exactes. Voir le
   [guide et ses limites](docs/src/59-leaf-photosynthesis-and-allocation.md) et les
   [tests](examples/ecophysiology/test/dynamic_runtests.jl).
+  **Extension à deux plantes validée le 24 octobre :**
+  [deux MTG sources](examples/ecophysiology/two_plant_growth.jl) avec les mêmes
+  IDs bruts, conservés intacts. Les copies d'exécution ont des IDs courants
+  uniques, exigés par le MTG partagé ; `source_topology_id` conserve les IDs
+  sources et les nouvelles identités locales continuent indépendamment.
+  Les feuilles ont des IDs sources identiques dans deux namespaces lumineux
+  distincts ; leurs clés complètes sont reliées aux exacts objets enregistrés.
+  Une vérification indépendante fondée sur les plantes placées détecte une
+  inversion de racines, et permuter l'ordre des paires de racines ne change pas
+  la correspondance. Sur six pas, **18 feuilles par plante** en cas abondant ;
+  bilans signés séparés, collecte par sous-arbre, RNG et structure normalisée
+  identiques aux scénarios mono-plante. Une graine sans réserve reste sans
+  feuille ni carbone, malgré sa voisine financée ; son collet géométrique reste
+  présent pour l'ombrage. Rejeu déterministe vérifié.
+  **2 796 assertions de l'exemple passent en 107 s via Kaimon**, sous un
+  plafond de **300 s**, mêmes versions enregistrées que ci-dessus. Le contrôle
+  numérique mono-plante avant/après passe également (55 assertions exactes).
+  Les [tests à deux plantes](examples/ecophysiology/test/two_plant_runtests.jl)
+  couvrent les correspondances physiques et l'absence de subvention croisée.
+  Ce prototype n'est pas un importeur général d'une forêt déjà développée avec
+  ses états privés ; il projette deux graines botaniques puis les fait croître
+  dans le même `CompositeModel` et la même scène ArchimedLight.
   **Limites :** paramètres illustratifs non calibrés, réserve initiale explicite,
-  croissance instantanée aux dimensions cibles, une plante, pas de respiration
+  croissance instantanée aux dimensions cibles, une ou deux plantes, pas de respiration
   non foliaire ni dette implicite (épuisement de réserve par échange négatif
   signalé comme erreur). La scène finale correspond au début du dernier pas ;
   les naissances en fin de pas entrent dans la lumière au pas suivant. Les

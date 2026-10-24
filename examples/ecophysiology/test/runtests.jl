@@ -269,3 +269,4 @@ include(joinpath(@__DIR__, "..", "run.jl"))
 end
 
 include("dynamic_runtests.jl")
+include("two_plant_runtests.jl")

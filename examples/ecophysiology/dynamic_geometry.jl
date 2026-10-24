@@ -6,7 +6,7 @@ import MultiScaleTreeGraph
 import PlantGeom
 import PlantSimEngine
 
-export DynamicSceneProvider, prepare_scene, source_roots, leaf_prototype
+export DynamicSceneProvider, MultiPlantSceneProvider, prepare_scene, source_roots, leaf_prototype
 
 const CENTIMETRES_TO_METRES = 0.01
 
@@ -61,20 +61,20 @@ function _materialize_metres!(plant)
     return plant
 end
 
-function _prepare_scene(
+function _prepare_plant(
     topology,
     parameters,
     organ_prototypes,
     geometry_seed,
     internode_sides,
     seed_stem_length_cm,
-    seed_stem_diameter_cm,
-    domain,
+    seed_stem_diameter_cm;
+    geometry_stream=:dynamic_geometry,
 )
     AMAPSim.build_geometry!(
-        topology;
+        topology.plant;
         parameters,
-        rng=AMAPSim.stochastic_stream(geometry_seed, :dynamic_geometry),
+        rng=AMAPSim.stochastic_stream(geometry_seed, geometry_stream),
         internode_sides,
         cap_ends=true,
         organ_prototypes,
@@ -99,29 +99,53 @@ function _prepare_scene(
         MultiScaleTreeGraph.symbol(seed) === :Internode || throw(ArgumentError(
             "the radiative seed collar owner must be an Internode",
         ))
+        position = ntuple(3) do coordinate
+            value = get(MultiScaleTreeGraph.node_attributes(plant), (:X, :Y, :Z)[coordinate], 0.0)
+            value isa Real && isfinite(value) || throw(ArgumentError(
+                "the seed collar needs finite plant coordinates in centimetres",
+            ))
+            Float64(value)
+        end
         seed[:geometry] = PlantGeom.ExtrudedTubeGeometry(
-            [(0.0, 0.0, 0.0), (0.0, 0.0, seed_stem_length_cm)];
+            [position, (position[1], position[2], position[3] + seed_stem_length_cm)];
             n_sides=internode_sides,
             radius=seed_stem_diameter_cm / 2,
             cap_ends=true,
         )
     end
     _materialize_metres!(plant)
+    return (; plant, seed_stem_used)
+end
+
+function _assemble_scene(prepared_plants, domain)
     scene = PlantGeom.make_scene(
         domain=domain,
         source_path="AMAPSim bounded dynamic ecophysiology",
     ) do builder
-        PlantGeom.add_plant!(
-            builder, plant;
-            group="dynamic",
-            id=1,
-            source_length_unit="cm",
-            scene_length_unit="m",
-            source_to_scene_scale=CENTIMETRES_TO_METRES,
-            seed_stem_initial_condition=seed_stem_used,
-        )
+        for (ordinal, prepared) in enumerate(prepared_plants)
+            PlantGeom.add_plant!(
+                builder, prepared.plant;
+                group="dynamic",
+                id=ordinal,
+                source_length_unit="cm",
+                scene_length_unit="m",
+                source_to_scene_scale=CENTIMETRES_TO_METRES,
+                seed_stem_initial_condition=prepared.seed_stem_used,
+            )
+        end
     end
-    return (; scene, seed_stem_used)
+    return scene
+end
+
+function _prepare_scene(
+    topology, parameters, organ_prototypes, geometry_seed, internode_sides,
+    seed_stem_length_cm, seed_stem_diameter_cm, domain,
+)
+    prepared = _prepare_plant(
+        topology, parameters, organ_prototypes, geometry_seed, internode_sides,
+        seed_stem_length_cm, seed_stem_diameter_cm,
+    )
+    return (scene=_assemble_scene((prepared,), domain), seed_stem_used=prepared.seed_stem_used)
 end
 
 """
@@ -220,6 +244,201 @@ function source_roots(provider::DynamicSceneProvider, context=nothing)
         "the dynamic scene must contain exactly one source-instance namespace",
     ))
     return Dict(only(instances) => provider.topology.plant)
+end
+
+function _source_id(value)
+    value isa Integer && !(value isa Bool) && 0 < value <= typemax(Int) ||
+        throw(ArgumentError("source-local node IDs must be positive integers fitting in Int"))
+    return Int(value)
+end
+
+function _extend_source_ids!(topologies, source_ids)
+    # Validate every existing namespace before assigning any new provenance.
+    for (ordinal, (topology, ids)) in enumerate(zip(topologies, source_ids))
+        ids isa IdDict || throw(ArgumentError(
+            "source_ids[$ordinal] must be an IdDict keyed by exact live MTG nodes",
+        ))
+        used = Set{Int}()
+        for value in values(ids)
+            id = _source_id(value)
+            id in used && throw(ArgumentError(
+                "source_ids[$ordinal] contains duplicate source-local ID $id",
+            ))
+            push!(used, id)
+        end
+    end
+    for (topology, ids) in zip(topologies, source_ids)
+        nodes = sort!(MultiScaleTreeGraph.traverse(topology.plant, identity);
+            by=MultiScaleTreeGraph.node_id)
+        # Keep removed-node entries as provenance tombstones. New identities
+        # therefore cannot reuse an earlier source-local ID.
+        next_id = isempty(ids) ? 0 : maximum(_source_id(value) for value in values(ids))
+        for node in nodes
+            if !haskey(ids, node)
+                next_id = Base.Checked.checked_add(next_id, 1)
+                ids[node] = next_id
+            end
+            node[:source_topology_id] = _source_id(ids[node])
+        end
+    end
+    return source_ids
+end
+
+function _prepare_multiple(
+    topologies, parameters, source_ids, organ_prototypes, geometry_seed,
+    internode_sides, stem_length, stem_diameter, domain,
+)
+    _extend_source_ids!(topologies, source_ids)
+    prepared = map(eachindex(topologies)) do ordinal
+        _prepare_plant(
+            topologies[ordinal], parameters[ordinal], organ_prototypes,
+            geometry_seed, internode_sides, stem_length, stem_diameter;
+            geometry_stream="dynamic_geometry/plant/$ordinal",
+        )
+    end
+    return (
+        scene=_assemble_scene(prepared, domain),
+        seed_stem_used=Tuple(item.seed_stem_used for item in prepared),
+    )
+end
+
+"""
+    MultiPlantSceneProvider(topologies, parameters; source_ids, geometry_seed=17,
+        internode_sides=6, seed_stem_length_cm=1.0,
+        seed_stem_diameter_cm=0.1, domain=(-0.1, -0.1, 0.1, 0.1))
+
+Prepare one radiative scene for several plants in one live, shared runtime MTG.
+Current runtime `node_id`s remain globally unique. `source_ids` is one `IdDict`
+per plant, keyed by exact live nodes and carrying the original source-local
+node IDs. Those provenance IDs may overlap between plants, never within one
+plant. The original input trees are not altered. New nodes receive monotonically
+increasing source-local IDs in current-node order; removed-node entries are
+retained to prevent reuse. Only `source_topology_id` provenance is stamped on
+live nodes. These source IDs are not substitutes for runtime `ObjectId`s.
+
+`parameters` is one shared AMAPSim parameter set or one set per topology.
+Geometry has a dedicated named stream for each plant. Its cache and counters
+carry no biological model state. Collar assumptions and cm-to-m conversion
+match `DynamicSceneProvider`. Plant positions are the authored `X/Y/Z` in cm.
+
+Pass `provider.last_scene` to the initial `LightSimulation`, `provider` as its
+scene callback, and `context -> source_roots(provider, context)` for roots.
+Namespaces are read from actual placed-component ownership and associated with
+the exact live plant through the scene root's public plant `id` metadata.
+Neither insertion order nor raw ID collisions determine runtime ownership.
+"""
+mutable struct MultiPlantSceneProvider{T,P,I,O,S}
+    topologies::T
+    parameters::P
+    source_ids::I
+    organ_prototypes::O
+    geometry_seed::Int
+    internode_sides::Int
+    seed_stem_length_cm::Float64
+    seed_stem_diameter_cm::Float64
+    domain::NTuple{4,Float64}
+    last_scene::S
+    rebuild_count::Int
+    seed_stem_used::Tuple
+end
+
+function MultiPlantSceneProvider(
+    topologies, parameters;
+    source_ids,
+    geometry_seed::Integer=17,
+    internode_sides::Integer=6,
+    seed_stem_length_cm=1.0,
+    seed_stem_diameter_cm=0.1,
+    domain=(-0.1, -0.1, 0.1, 0.1),
+)
+    plants = collect(topologies)
+    isempty(plants) && throw(ArgumentError("supply at least one plant topology"))
+    all(topology -> topology.scene === first(plants).scene, plants) || throw(ArgumentError(
+        "all runtime plant topologies must share the exact same Scene",
+    ))
+    roots = [topology.plant for topology in plants]
+    length(Base.IdSet{Any}(roots)) == length(roots) || throw(ArgumentError(
+        "each runtime plant topology must identify a different exact Plant",
+    ))
+    ids = collect(source_ids)
+    length(ids) == length(plants) || throw(ArgumentError("supply one source_ids map per plant"))
+    all(map -> map isa IdDict, ids) || throw(ArgumentError(
+        "each source_ids entry must be an IdDict keyed by exact live nodes",
+    ))
+    length(Base.IdSet{Any}(ids)) == length(ids) || throw(ArgumentError(
+        "each plant requires its own independent source_ids map",
+    ))
+    for (ordinal, (topology, map)) in enumerate(zip(plants, ids))
+        live_nodes = Base.IdSet{Any}(MultiScaleTreeGraph.traverse(topology.plant, identity))
+        all(node -> node in live_nodes, keys(map)) || throw(ArgumentError(
+            "source_ids[$ordinal] contains a node outside its exact live plant subtree",
+        ))
+    end
+    params = parameters isa AMAPSim.AMAPSimParameters ? fill(parameters, length(plants)) :
+        collect(parameters)
+    length(params) == length(plants) && all(value -> value isa AMAPSim.AMAPSimParameters, params) ||
+        throw(ArgumentError("supply one shared parameter set or one AMAPSim parameter set per plant"))
+    3 <= internode_sides <= typemax(Int) || throw(ArgumentError(
+        "internode_sides must be an integer between 3 and typemax(Int)",
+    ))
+    stem_length = _positive_measure(seed_stem_length_cm, "seed_stem_length_cm")
+    stem_diameter = _positive_measure(seed_stem_diameter_cm, "seed_stem_diameter_cm")
+    bounds = _domain(domain)
+    prototypes = Dict(:Leaf => leaf_prototype())
+    seed = Int(geometry_seed)
+    sides = Int(internode_sides)
+    prepared = _prepare_multiple(
+        plants, params, ids, prototypes, seed, sides, stem_length, stem_diameter, bounds,
+    )
+    return MultiPlantSceneProvider(
+        plants, params, ids, prototypes, seed, sides, stem_length, stem_diameter,
+        bounds, prepared.scene, 1, prepared.seed_stem_used,
+    )
+end
+
+function (provider::MultiPlantSceneProvider)(context)
+    for topology in provider.topologies
+        PlantSimEngine.object_id(context, topology.plant)
+    end
+    prepared = _prepare_multiple(
+        provider.topologies, provider.parameters, provider.source_ids, provider.organ_prototypes,
+        provider.geometry_seed, provider.internode_sides, provider.seed_stem_length_cm,
+        provider.seed_stem_diameter_cm, provider.domain,
+    )
+    provider.last_scene = prepared.scene
+    provider.seed_stem_used = prepared.seed_stem_used
+    provider.rebuild_count += 1
+    return provider.last_scene
+end
+
+function source_roots(provider::MultiPlantSceneProvider, context=nothing)
+    owners = PlantGeom.source_owners(provider.last_scene)
+    result = Dict{Int,typeof(first(provider.topologies).plant)}()
+    ordinals = Set{Int}()
+    for placed_root in MultiScaleTreeGraph.children(provider.last_scene.mtg)
+        ordinal = get(MultiScaleTreeGraph.node_attributes(placed_root), :id, nothing)
+        ordinal isa Integer && 1 <= ordinal <= length(provider.topologies) ||
+            throw(ArgumentError("a placed dynamic plant is missing its valid public plant id"))
+        ordinal in ordinals && throw(ArgumentError("the scene repeats dynamic plant id $ordinal"))
+        push!(ordinals, Int(ordinal))
+        instances = Set{Int}()
+        for node in MultiScaleTreeGraph.traverse(placed_root, identity)
+            owner = get(owners, MultiScaleTreeGraph.node_id(node), nothing)
+            owner === nothing || push!(instances, owner.source_instance_id)
+        end
+        length(instances) == 1 || throw(ArgumentError(
+            "each placed dynamic plant must have exactly one actual source namespace",
+        ))
+        instance = only(instances)
+        haskey(result, instance) && throw(ArgumentError("dynamic plants share a source namespace"))
+        root = provider.topologies[Int(ordinal)].plant
+        context === nothing || PlantSimEngine.object_id(context, root)
+        result[instance] = root
+    end
+    length(ordinals) == length(provider.topologies) || throw(ArgumentError(
+        "the radiative scene does not cover all dynamic plants",
+    ))
+    return result
 end
 
 end

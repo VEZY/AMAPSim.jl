@@ -92,8 +92,16 @@ PlantSimEngine.inputs_(::CoupledInterval) = (light_epoch=Required(Int),)
 PlantSimEngine.outputs_(::CoupledInterval) = (completed_intervals=0, interval_records=NamedTuple[])
 
 function _leaf_records(runtime)
-    return [let status=object.status
-        (object_id=object.id, source_node_id=node_id(source_node(runtime, object)),
+    return [let status=object.status, node=source_node(runtime, object)
+        plant = node
+        while symbol(plant) !== :Plant
+            plant = parent(plant)
+            plant === nothing && throw(ArgumentError("a coupled Leaf must belong to a Plant"))
+        end
+        raw_id = get(node_attributes(node), :source_topology_id, nothing)
+        (object_id=object.id, plant_id=object_id(runtime, plant),
+         source_node_id=raw_id === nothing ? node_id(node) : Int(raw_id),
+         runtime_node_id=node_id(node),
          area_m2=status.area_m2, aPPFD=status.aPPFD, Ra_SW_f=status.Ra_SW_f,
          sky_fraction=status.sky_fraction, d=status.d, Tₗ=status.Tₗ,
          A=status.A, Gₛ=status.Gₛ, Rn=status.Rn, H=status.H, λE=status.λE,
@@ -112,7 +120,8 @@ function PlantSimEngine.run!(::CoupledInterval, status, environment, constants, 
     leaves = _leaf_records(runtime)
     run_call!(context, :growth; publish=true)
     plants = [let s=object.status
-        (object_id=object.id, positive_net_gC=s.credited_carbon_supply_gC,
+        (object_id=object.id, plant_index=index(source_node(runtime, object)),
+         positive_net_gC=s.credited_carbon_supply_gC,
          negative_net_gC=s.paid_carbon_loss_gC, construction_gC=s.spent_carbon_gC,
          reserve_gC=s.remaining_carbon_gC, development_time=s.development_time,
          allocations=length(s.allocation_history), deferred_attempts=s.deferred_growth_count)
@@ -125,8 +134,17 @@ function PlantSimEngine.run!(::CoupledInterval, status, environment, constants, 
     return nothing
 end
 
-function scenario(; parameters=synthetic_parameters(), weather=forcing(), seed=7,
-                    geometry_seed=17, initial_reserve_gC=0.01,
+function scenario(; parameters=synthetic_parameters(), geometry_seed=17, kwargs...)
+    topology = build_initial_topology(parameters)
+    provider = DynamicSceneProvider(topology, parameters; geometry_seed)
+    return _scenario(topology, parameters, provider; kwargs...)
+end
+
+# Shared application graph: only the source projection, geometry provider and
+# explicit reserve model differ in the two-plant example.
+function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
+                    initial_reserve_gC=0.01,
+                    allocation=PhotosyntheticReserveAllocation(; initial_reserve_gC),
                     organs=(
                         Internode=(potential_dry_mass_g=0.0001, construction_cost_gC_per_gDM=0.5),
                         Leaf=(potential_dry_mass_g=0.00005, construction_cost_gC_per_gDM=0.5),
@@ -135,8 +153,6 @@ function scenario(; parameters=synthetic_parameters(), weather=forcing(), seed=7
                     photosynthesis_model=Fvcb(VcMaxRef=80.0, JMaxRef=140.0, RdRef=1.0),
                     conductance_model=Medlyn(0.03, 12.0))
     isempty(weather) && throw(ArgumentError("supply at least one weather row"))
-    topology = build_initial_topology(parameters)
-    provider = DynamicSceneProvider(topology, parameters; geometry_seed)
     options = LightOptions(turtle_sectors=8, all_in_turtle=true, pixel_size=0.002,
         scattering=false, toricity=false, cache_radiation=true,
         radiation_timestep_minutes=60.0, radiation_input_semantics=:interval_mean,
@@ -150,7 +166,6 @@ function scenario(; parameters=synthetic_parameters(), weather=forcing(), seed=7
         source_roots=context -> DynamicLightGeometry.source_roots(provider, context),
         par_energy_to_photon=4.57)
     demand = MassConstructionDemand(; organs)
-    allocation = PhotosyntheticReserveAllocation(; initial_reserve_gC)
     own(application, variable) = One(within=Self(), application=application, var=variable,
                                     policy=HoldLast())
     applications = (

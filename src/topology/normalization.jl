@@ -573,6 +573,27 @@ function _validate_import_phytomer_structure(node, label::AbstractString)
     return internode
 end
 
+"""Recognize an explicitly removed Leaf while retaining its developmental Phytomer.
+
+This marker records a past removal, not an inactive product: a marked
+Phytomer must contain no botanical product. Buds and lateral axes are retained
+independently. Other organ kinds are deliberately unsupported.
+"""
+function _has_abscised_leaf_product(node)
+    marker = get(MultiScaleTreeGraph.node_attributes(node), :AbscisedOrganSymbol, nothing)
+    (marker === nothing || ismissing(marker)) && return false
+    marker === AMAPSIM_MTG_SYMBOLS.leaf || throw(ArgumentError(
+        "Phytomer $(node_id(node)) AbscisedOrganSymbol must be :Leaf",
+    ))
+    for child in MultiScaleTreeGraph.children(node)
+        symbol(child) in (AMAPSIM_MTG_SYMBOLS.bud, AMAPSIM_MTG_SYMBOLS.axis) && continue
+        throw(ArgumentError(
+            "Phytomer $(node_id(node)) marked with an abscised Leaf cannot retain a botanical product",
+        ))
+    end
+    return true
+end
+
 function _validate_canonical_phytomer_product(node, label::AbstractString)
     node_parent = parent(node)
     (!isnothing(node_parent) &&
@@ -584,6 +605,7 @@ function _validate_canonical_phytomer_product(node, label::AbstractString)
     scale(node) == AMAPSIM_MTG_SCALES.phytomer || throw(ArgumentError(
         "$label $(node_id(node)) must be at MTG scale $(AMAPSIM_MTG_SCALES.phytomer)",
     ))
+    _has_abscised_leaf_product(node) && return nothing
 
     product = nothing
     product_count = 0

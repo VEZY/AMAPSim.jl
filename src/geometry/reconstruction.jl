@@ -249,7 +249,9 @@ function _bearer_deviation_records(node)
 end
 
 function _geometry_attribute_copy(node)
-    source_attributes = MultiScaleTreeGraph.node_attributes(node)
+    source_attributes = _leaf_geometry_scar(node) ?
+                        _abscised_leaf_geometry_attributes(node) :
+                        MultiScaleTreeGraph.node_attributes(node)
     # A fresh, unbound container is attached directly by Node; staging in a
     # Dict would copy every pair again during columnar attribute binding.
     copied = MultiScaleTreeGraph.ColumnarAttrs()
@@ -260,6 +262,57 @@ function _geometry_attribute_copy(node)
         copied[attribute] = value
     end
     return copied
+end
+
+_leaf_geometry_scar(node) = symbol(node) == AMAPSIM_MTG_SYMBOLS.phytomer &&
+                            _has_abscised_leaf_product(node)
+
+"""Retain scalar placement provenance, never a removed Leaf or its mesh/status.
+
+The current dimensions can be supplied by a progressive-expansion model. They
+are fixed at abscission: the retained Phytomer remains a frame and length
+anchor, without an organ, surface, runtime status, or further expansion.
+"""
+function _leaf_abscission_geometry(leaf; dimensions=nothing)
+    symbol(leaf) == AMAPSIM_MTG_SYMBOLS.leaf || throw(ArgumentError(
+        "abscission geometry can only be captured from a Leaf",
+    ))
+    attributes = Dict{Symbol,Any}()
+    for (name, value) in pairs(MultiScaleTreeGraph.node_attributes(leaf))
+        key = Symbol(name)
+        key in _GEOMETRY_SOURCE_ATTRIBUTE_DENYLIST && continue
+        key in (:geometry_prototype, :prototype) && continue
+        value isa Union{Real,Symbol,AbstractString} || continue
+        attributes[key] = value
+    end
+    if dimensions !== nothing
+        dimensions isa NamedTuple && keys(dimensions) == (:Length, :Width, :Thickness) ||
+            throw(ArgumentError("abscission dimensions require Length, Width and Thickness"))
+        for (name, value) in pairs(dimensions)
+            attributes[name] = value
+        end
+    end
+    for name in (:Length, :Width, :Thickness)
+        value = get(attributes, name, nothing)
+        value isa Real && !(value isa Bool) && isfinite(value) && value >= 0 ||
+            throw(ArgumentError("abscission $name must be finite and nonnegative"))
+    end
+    return (; attributes...)
+end
+
+function _abscised_leaf_geometry_attributes(phytomer)
+    attributes = get(MultiScaleTreeGraph.node_attributes(phytomer), :AbscisedLeafGeometry, nothing)
+    attributes isa NamedTuple || throw(ArgumentError(
+        "an abscised Leaf Phytomer needs its scalar AbscisedLeafGeometry snapshot",
+    ))
+    all(value -> value isa Union{Real,Symbol,AbstractString}, values(attributes)) ||
+        throw(ArgumentError("AbscisedLeafGeometry must contain only scalar provenance"))
+    for name in (:Length, :Width, :Thickness)
+        value = get(attributes, name, nothing)
+        value isa Real && !(value isa Bool) && isfinite(value) && value >= 0 ||
+            throw(ArgumentError("abscised Leaf $name must be finite and nonnegative"))
+    end
+    return attributes
 end
 
 function _internode_axis_index_value(node)
@@ -281,16 +334,20 @@ function _axis_geometry_products(axis)
         _axis_owned_nodes(axis, (
             AMAPSIM_MTG_SYMBOLS.internode,
             AMAPSIM_MTG_SYMBOLS.leaf,
+            AMAPSIM_MTG_SYMBOLS.phytomer,
         ))
     else
         # Retain the former validation of non-axis scopes, including the
         # missing-ancestor error for an orphan drawable organ.
         filter(traverse(axis, identity)) do node
             symbol(node) in (AMAPSIM_MTG_SYMBOLS.internode,
-                AMAPSIM_MTG_SYMBOLS.leaf) || return false
+                AMAPSIM_MTG_SYMBOLS.leaf,
+                AMAPSIM_MTG_SYMBOLS.phytomer) || return false
             return _ancestor_with_symbol(node, AMAPSIM_MTG_SYMBOLS.axis) === axis
         end
     end
+    filter!(node -> symbol(node) != AMAPSIM_MTG_SYMBOLS.phytomer ||
+                    _leaf_geometry_scar(node), candidates)
     products = filter(organ_is_active, candidates)
     scaffold_count = count(products) do node
         symbol(node) == AMAPSIM_MTG_SYMBOLS.internode &&
@@ -317,6 +374,9 @@ function _axis_geometry_products(axis)
 end
 
 function _geometry_owner_contract(geometry_owner, organ_prototypes)
+    if _leaf_geometry_scar(geometry_owner)
+        return (organ_kind=:leaf, geometry_symbol=:AbscisedLeafFrame)
+    end
     owner_symbol = symbol(geometry_owner)
     organ_kind = if owner_symbol == AMAPSIM_MTG_SYMBOLS.internode
         :wood
@@ -410,7 +470,7 @@ function _internode_reference_age(internode, fallback::Float64)
 end
 
 function _axis_test_position(internode, fallback::Int)
-    phytomer = parent(internode)
+    phytomer = _leaf_geometry_scar(internode) ? internode : parent(internode)
     phytomer === nothing && return fallback
     value = get(
         MultiScaleTreeGraph.node_attributes(phytomer),
@@ -1840,7 +1900,8 @@ end
 
 function _geometry_width(node)
     width = get(
-        MultiScaleTreeGraph.node_attributes(node),
+        _leaf_geometry_scar(node) ? _abscised_leaf_geometry_attributes(node) :
+            MultiScaleTreeGraph.node_attributes(node),
         :Width,
         nothing,
     )
@@ -2294,7 +2355,16 @@ function _build_geometry_view(
                 ))
                 attributes[:BaseDiameterRatio] = base_ratio
                 attributes[:OrganKind] = organ_kind
-                attributes[:GeometryPrototype] = geometry_symbol
+                # A removed Leaf contributes only a frame/length anchor. An
+                # unmatched view symbol lets PlantGeom propagate that frame
+                # without constructing even a temporary mesh.
+                if _leaf_geometry_scar(source_organ)
+                    for name in (:GeometryPrototype, :geometry_prototype, :prototype)
+                        pop!(attributes, name, nothing)
+                    end
+                else
+                    attributes[:GeometryPrototype] = geometry_symbol
+                end
                 attributes[:SourceNodeID] = node_id(source_organ)
                 test_position = _axis_test_position(
                     source_organ,
@@ -2623,6 +2693,7 @@ function build_geometry!(
         organ_prototypes,
     )
     for (view_organ, source_organ) in source_by_view
+        _leaf_geometry_scar(source_organ) && continue
         geometry = get(
             MultiScaleTreeGraph.node_attributes(view_organ),
             :geometry,
@@ -2664,17 +2735,20 @@ function build_geometry!(
     end
     if parameters !== nothing
         for (source_organ, result) in bending_results
+            _leaf_geometry_scar(source_organ) && continue
             result.angle === nothing && continue
             source_organ[:GravityBendingAngle] = result.angle
         end
         for (source_organ, insertion_angle, phyllotaxy, insertion_mode, plagiotropy) in
             realized_insertion_results
+            _leaf_geometry_scar(source_organ) && continue
             source_organ[:GeometryInsertionAngle] = insertion_angle
             source_organ[:GeometryPhyllotaxy] = phyllotaxy
             source_organ[:GeometryInsertionMode] = insertion_mode
             source_organ[:GeometryPlagiotropy] = plagiotropy
         end
         for (source_organ, result) in frame_results
+            _leaf_geometry_scar(source_organ) && continue
             result.frame === nothing && throw(ArgumentError(
                 "PlantGeom did not realize the requested insertion frame",
             ))
@@ -2684,6 +2758,7 @@ function build_geometry!(
             end
         end
         for (source_organ, direction) in light_direction_results
+            _leaf_geometry_scar(source_organ) && continue
             for (name, component) in zip(
                 _GEOMETRY_LIGHT_DIRECTION_ATTRIBUTES,
                 direction,

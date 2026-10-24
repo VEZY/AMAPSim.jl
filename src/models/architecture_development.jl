@@ -2590,6 +2590,12 @@ function _update_axis_dimensions!(
     end
     sort!(phytomers; by=node -> node[:AxisPhytomerIndex])
     for phytomer in phytomers
+        if _has_abscised_leaf_product(phytomer)
+            organ_symbol === AMAPSIM_MTG_SYMBOLS.leaf || throw(ArgumentError(
+                "an abscised Leaf Phytomer cannot stand in for a $organ_symbol product",
+            ))
+            continue
+        end
         organ = only(
             child for child in MultiScaleTreeGraph.children(phytomer)
             if symbol(child) == organ_symbol &&

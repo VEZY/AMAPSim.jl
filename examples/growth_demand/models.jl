@@ -377,22 +377,14 @@ function _quoted_organ_demand(::Type{T}, intent, history) where {T<:Real}
     return key, _carbon_amount(T, record.demand_gC, "organ demand_gC")
 end
 
-function PlantSimEngine.run!(
-    model::CarbonReserveAllocation{T}, status, environment, constants, context,
-) where {T}
+"""Validate and prepare one organ quote/settlement batch without changing status."""
+function _organ_allocation_batch(status, ::Type{T}, budget, old_budget) where {T<:Real}
     quoting = !isempty(status.growth_intents)
     settling = !isempty(status.realized_growth_intents)
     quoting && settling && throw(ArgumentError(
         "growth_intents and realized_growth_intents cannot both be nonempty",
     ))
 
-    credited = _carbon_amount(T, status.credited_carbon_supply_gC, "credited_carbon_supply_gC")
-    supply = _carbon_amount(T, environment.cumulative_carbon_supply_gC, "cumulative_carbon_supply_gC")
-    supply >= credited || throw(ArgumentError(
-        "cumulative_carbon_supply_gC cannot decrease",
-    ))
-    budget = _finite_result(model.initial_reserve_gC + supply, "total supplied carbon")
-    old_budget = _finite_result(model.initial_reserve_gC + credited, "previous supplied carbon")
     next_history = copy(status.allocation_history)
     spent = zero(T)
     committed_keys = Set{Any}()
@@ -463,6 +455,22 @@ function PlantSimEngine.run!(
             ))
         end
     end
+
+    return (; decisions, next_history, spent)
+end
+
+function PlantSimEngine.run!(
+    model::CarbonReserveAllocation{T}, status, environment, constants, context,
+) where {T}
+    credited = _carbon_amount(T, status.credited_carbon_supply_gC, "credited_carbon_supply_gC")
+    supply = _carbon_amount(T, environment.cumulative_carbon_supply_gC, "cumulative_carbon_supply_gC")
+    supply >= credited || throw(ArgumentError(
+        "cumulative_carbon_supply_gC cannot decrease",
+    ))
+    budget = _finite_result(model.initial_reserve_gC + supply, "total supplied carbon")
+    old_budget = _finite_result(model.initial_reserve_gC + credited, "previous supplied carbon")
+    batch = _organ_allocation_batch(status, T, budget, old_budget)
+    decisions, next_history, spent = batch.decisions, batch.next_history, batch.spent
 
     # Publish only after validating the complete quote or settlement batch.
     status.organ_allocation_decisions = decisions

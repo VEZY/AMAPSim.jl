@@ -53,6 +53,9 @@ jobs:
           version: "1.11"
       - name: Use Julia cache
         uses: julia-actions/cache@v3
+        with:
+          save-always: false
+          delete-old-caches: ${{ github.event_name != 'pull_request' }}
       - name: Instantiate documentation environment
         run: julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Record resolved documentation environment

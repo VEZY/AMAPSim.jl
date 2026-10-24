@@ -25,7 +25,7 @@ jobs:
       JULIA_NUM_THREADS: "2"
       RESEAU_PRECOMPILE_ONLY: eventloops,internal_poll,socket_ops,tcp,host_resolvers
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Prepare evidence directory and validate mode
         env:
           COFFEE_MODE: ${{ inputs.mode }}
@@ -35,10 +35,13 @@ jobs:
             *) exit 1 ;;
           esac
           mkdir -p "$RUNNER_TEMP/amapsim-coffee"
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@v3
         with:
           version: "1.12.1"
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
+        with:
+          save-always: false
+          delete-old-caches: ${{ github.event_name != 'pull_request' }}
       - name: Remove stale Manifest only in the resolver job
         if: ${{ inputs.mode == 'resolve-coffee' }}
         run: rm examples/coffee/Manifest.toml

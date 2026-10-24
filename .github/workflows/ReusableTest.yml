@@ -45,6 +45,9 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v3
+        with:
+          save-always: false
+          delete-old-caches: ${{ github.event_name != 'pull_request' }}
       - name: Instantiate registered dependencies
         run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
       - uses: julia-actions/julia-buildpkg@v1
@@ -70,5 +73,5 @@ jobs:
       - uses: codecov/codecov-action@v7
         if: ${{ inputs.run_codecov }}
         with:
-          file: lcov.info
+          files: lcov.info
           token: ${{ secrets.codecov_token }}

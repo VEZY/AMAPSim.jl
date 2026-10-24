@@ -32,6 +32,9 @@ jobs:
           arch: ${{ inputs.arch }}
       - name: Use Julia cache
         uses: julia-actions/cache@v3
+        with:
+          save-always: false
+          delete-old-caches: ${{ github.event_name != 'pull_request' }}
       - name: Instantiate extension test environment
         run: julia --project=test/extensions -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
       - name: Record resolved extension environment

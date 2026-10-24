@@ -1087,31 +1087,43 @@ l'éditeur complet des paramètres AMAPsim.
 ### Couplages et rétroaction fonctionnelle
 
 - [x] **COUP-1 — premier contrat temps, demande et croissance potentielle (P1 ;
-  après BASE-1).** Prototype validé le 24 octobre sur une microplante sans
-  ramification. Un modèle remplaçable convertit une durée explicite en secondes
-  par `Δstage = taux × durée_s`, sans taux par défaut. L'architecture expose une
-  intention immutable par phytomère avant création, avec identité PlantSimEngine
-  complète de la plante, bourgeon source, EventID, rang et stade. Un hard call
-  déclaré dans le même `CompositeModel` calcule la demande avant matérialisation.
-  Le coût en gC utilise une masse sèche et un coefficient gC/gMS explicitement
-  fournis ; aucune allométrie ni calibration n'est déduite des FPA.
-  **Acceptation bornée satisfaite via Kaimon :** 2 864 assertions en 118 s sur
+  après BASE-1).** Prototype validé le 24 octobre sur une microplante puis sur
+  de petits cas ramifiés avec de vrais entre-nœuds et feuilles. Un modèle
+  remplaçable convertit une durée explicite en secondes par `Δstage = taux ×
+  durée_s`, sans taux par défaut. Selon le choix utilisateur, l'architecture
+  expose **une intention immutable par organe**, avant sa création. Sa clé
+  comprend l'identité PlantSimEngine complète de la plante, le bourgeon source,
+  l'EventID, le symbole et l'index local de l'organe ; le rang du phytomère
+  situe seulement son support. Un hard call déclaré dans le même
+  `CompositeModel` calcule la demande avant matérialisation. Chaque type d'organe
+  a une masse sèche et un coefficient gC/gMS explicitement fournis, sans repli
+  implicite pour un type absent. Aucune allométrie ni calibration n'est déduite
+  des FPA. La démo crée un entre-nœud et deux feuilles, avec trois demandes
+  distinctes et un total illustratif de 0,022 gC.
+  **Acceptation bornée satisfaite via Kaimon :** 3 035 assertions en 132 s sur
   300 s, sans échec, erreur ni test `broken`, sous Julia 1.13.1 et PlantSimEngine
-  enregistré 0.15.1. L'intention précède l'apparition de l'organe ; lecture et
-  réévaluation ne mutent ni MTG ni RNG, et l'historique ne double pas une clé.
-  Float32/Float64, valeurs invalides, erreurs d'appel, subdivision physique et
-  comportement historique sont vérifiés. Les rejeux courts Rauh/Merisier passent.
+  enregistré 0.15.1. Les observations précèdent les organes réels ; lecture et
+  réévaluation ne mutent ni MTG ni RNG. L'historique ne double pas une clé et
+  distingue plusieurs organes partageant un événement, y compris deux du même
+  type avec des index différents. Les types absents et les nouveaux devis
+  incompatibles sont refusés avant mise à jour du statut. Float32/Float64,
+  valeurs invalides, erreurs d'appel, subdivision physique et comportement
+  historique sont vérifiés. Les rejeux courts Rauh/Merisier passent.
   Voir [l'exemple](examples/growth_demand/run.jl), ses
   [modèles explicites](examples/growth_demand/models.jl), les
   [tests](test/test-growth-intents.jl) et le
   [contrat documenté](docs/src/55-architecture-model.md#demand-before-creating-an-organ).
-  **Limites :** le prototype observe la demande puis réalise normalement ;
-  allocation, réserves et report carboné restent COUP-2. Le slot d'intentions est
-  transitoire et les appels sont sans publication intermédiaire. La préparation
-  complète des ramifications et de leurs tirages, l'expansion, les dimensions
-  finales et l'ordonnancement entre conversions temporelles différentes restent
-  ouverts. La démonstration utilise une plante et un pas physique constant par
-  simulation ; ses coefficients sont illustratifs, sans validation biologique.
+  **Limites :** le noyau apical actuel crée un organe principal par événement ;
+  les organes des axes latéraux ont leurs propres intentions lors de leur
+  création. Les conteneurs, naissances d'axes et scaffolds initiaux ne sont pas
+  des demandes d'organes. Le prototype observe la demande puis réalise
+  normalement ; allocation, réserves et report carboné restent COUP-2. Le slot
+  d'intentions est transitoire et les appels sont sans publication intermédiaire.
+  La préparation complète des ramifications et de leurs tirages, l'expansion,
+  les dimensions finales et l'ordonnancement entre conversions temporelles
+  différentes restent ouverts. La démonstration utilise une plante et un pas
+  physique constant par simulation ; ses coefficients sont illustratifs, sans
+  validation biologique.
 - [ ] **COUP-2 — allouer puis réaliser (P1 ; après COUP-1).** Retourner des
   allocations par identité et les consommer pour créer, différer ou limiter
   la croissance selon une hypothèse remplaçable. Les callbacks après événement

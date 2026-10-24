@@ -3,22 +3,22 @@
 [["fixtures"]]
 "case_name" = "cycle-delayed-forced"
 "manifest" = "cycle-delayed-forced/fixture.toml"
-"manifest_sha256" = "983c6cd94352b7d6a71a78f2d7244d4338cd34f4c580e26b98f6b820c6a363a6"
+"manifest_sha256" = "22f37d8b8165b9b31d671123da09014ac5fb7075d674472e6dbfeab9ac8d0275"
 
 [["fixtures"]]
 "case_name" = "cycle-delayed-forced-cap"
 "manifest" = "cycle-delayed-forced-cap/fixture.toml"
-"manifest_sha256" = "c32288cb876908e15e1623af177199e6275067085505fbfbaad864f861cfffee"
+"manifest_sha256" = "d104374923ef351bc20f68d2c97ffbb9717fd770bdaedf6b4384f65c3fffe840"
 
 [["fixtures"]]
 "case_name" = "cycle-delayed-forced-cap-second-seed"
 "manifest" = "cycle-delayed-forced-cap-second-seed/fixture.toml"
-"manifest_sha256" = "3614ef98d91d923bd7541b5c26b681d6dbf8ec1735fd7a0749eb2ea52c47d602"
+"manifest_sha256" = "4c9ad0cc4c7f108917e57ceb5b2462321ce606ec5101a88adcccae8eb7236d0f"
 
 [["fixtures"]]
 "case_name" = "cycle-delayed-forced-second-seed"
 "manifest" = "cycle-delayed-forced-second-seed/fixture.toml"
-"manifest_sha256" = "e5ff2293367ec992d1a008ab7b403b2a026b7334565e8fdc82994772c407f45b"
+"manifest_sha256" = "cd042712fe55aee907e54fbfd10f99d0c0e4e0d5c9d7e04e4e39290cd679544d"
 
 [["fixtures"]]
 "case_name" = "geometry-lateral45"
@@ -43,22 +43,22 @@
 [["fixtures"]]
 "case_name" = "synthetic_delayed_stage1"
 "manifest" = "synthetic_delayed_stage1/fixture.toml"
-"manifest_sha256" = "d28e62197b6a412e19eca8bc79c35c45842cccb78bcfa149c93fd13e986d84d2"
+"manifest_sha256" = "6e82ec7cb25e213c617f88ab6a36f92e85b4b5b5566e6ceb473117afe529ffe4"
 
 [["fixtures"]]
 "case_name" = "synthetic_delayed_stage1-second-seed"
 "manifest" = "synthetic_delayed_stage1-second-seed/fixture.toml"
-"manifest_sha256" = "d0920a6bd6384e523d19e811d74011453f649ef4a065cdff69c813fe629578c6"
+"manifest_sha256" = "ba60afdf3f0cb099ec6f66a72ee185f2dd306aeee68ecd6a8dfd5bf0ff707d11"
 
 [["fixtures"]]
 "case_name" = "synthetic_dormancy_stage3"
 "manifest" = "synthetic_dormancy_stage3/fixture.toml"
-"manifest_sha256" = "2359cf96fb59dd01075809e9a07317637321e450a5bbac5930427ced5997a9a9"
+"manifest_sha256" = "1136dcafc15edb315886025417f4778db3df1aedcedc4febad7b8f9752d826ed"
 
 [["fixtures"]]
 "case_name" = "synthetic_dormancy_stage3-second-seed"
 "manifest" = "synthetic_dormancy_stage3-second-seed/fixture.toml"
-"manifest_sha256" = "37bc5d29ee804e6814868f61d2c08424259203dca844172dbebea4fd676bf309"
+"manifest_sha256" = "10bdad79d4f8df41a1d454033e744c40ba8a9b412ed10a3a5f0447f282df1844"
 
 [["fixtures"]]
 "case_name" = "synthetic_failed_test_stage1"
@@ -113,12 +113,12 @@
 [["fixtures"]]
 "case_name" = "synthetic_unbranched_stage1"
 "manifest" = "synthetic_unbranched_stage1/fixture.toml"
-"manifest_sha256" = "de15e8382273e0bb2316df97ce0b914aa47e8470b4190176ad48c28530f1de84"
+"manifest_sha256" = "b5bd5cb5fc90e881e0ae3d1c64bc2549ae8ba2bdbf445aac54c1db5014e46f63"
 
 [["fixtures"]]
 "case_name" = "synthetic_unbranched_stage1-second-seed"
 "manifest" = "synthetic_unbranched_stage1-second-seed/fixture.toml"
-"manifest_sha256" = "9332e55a2f8a14ad3166279d7ac0327aa9fb987c5fee76e7bed913a027ffe981"
+"manifest_sha256" = "7aa1493db0da072dedcc2dd3e9f813215cbdadb59b75b59da92a638e06a076e5"
 
 [["fixtures"]]
 "case_name" = "traumatic-tail-mortality-stage1"

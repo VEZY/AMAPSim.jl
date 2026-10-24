@@ -151,14 +151,19 @@ traumatic child born at the fixed growth-unit end `1.0` with its next event at
 Event order, times, identities, branching, state flags, test counts, and
 topology counts compare exactly. Geometry uses an absolute tolerance of
 `1e-7` in native legacy coordinate units and a relative tolerance of `1e-12`.
-No conversion to physical centimetres is inferred. The historical
-near-vertical frame perturbation described below is retained as an explicit
-PAR-4 residual: each declared coordinate path must reproduce its reviewed
-absolute-difference bounds. There are 32 such paths across 10 cases, including
-primary and recursive views of shared coordinates. The retained outcomes and
-source/report hashes are in `dev/evidence/par2-2026-10-19/README.md` and its
-linked receipts. These records cannot excuse missing organs,
-events, branches, or count differences, and the tolerance is not widened.
+No conversion to physical centimetres is inferred. The original PAR-2 campaign
+declared 32 bounded near-vertical coordinate residuals across 10 cases,
+including primary and recursive views of shared coordinates. After the PAR-4
+frame corrections, the 24 October 2026 Kaimon rerun finds no mismatches in these
+10 cases at the unchanged tolerances; the largest difference on the formerly
+excepted paths is `1.8978798088653548e-8` native coordinate units. Their 32
+obsolete exception entries have been removed from the acceptance metadata.
+The C++ expected values, input files, raw captures and strict comparator remain
+unchanged. The current receipt is
+`dev/parity/mechanism-residual-refresh.toml`; the original outcomes and
+source/report hashes remain historical evidence in
+`dev/evidence/par2-2026-10-19/README.md`. The gate still rejects undeclared
+geometry differences, missing organs, events, branches and count differences.
 
 The retained fixtures define the acceptance gate; final execution results
 must be recorded for the exact implementation snapshot. Their presence alone
@@ -430,27 +435,31 @@ initialization scaffold. The comparator checks every `XX`, `YY`, `ZZ`, and
 noncontiguous rows. Lateral axes use the separate schema-4 correspondence below;
 mesh comparison is handled by the separate materialized layer below.
 
-The authentic Rauh age-14 case pairs all 238 developed primary-axis rows after
-the runtime scaffold is omitted. At zero tolerance, the largest remaining
-absolute differences are `0.1184997362` cm for `XX`, `9.59359e-8` cm for
+The historical Rauh age-14 qualification paired all 238 developed primary-axis
+rows after the runtime scaffold was omitted. At that implementation snapshot,
+the largest zero-tolerance absolute differences were `0.1184997362` cm for `XX`, `9.59359e-8` cm for
 `YY`, `0.0008089483` cm for `ZZ`, and `1.78e-15` cm for `Dia`; an explicit
-`0.12`-cm tolerance passes this case. The X residual is cumulative and follows
+`0.12`-cm tolerance passed this case. The X residual is cumulative and follows
 the inspected C++ `axeInsertionOn` singularity workaround: before each
 post-first bending step, a near-vertical frame has its main-vector X component
-set to `0.0001` without restoring a proper orthonormal frame. AMAPSim retains
-PlantGeom's validated orthonormal frames instead of reproducing that numerical
-deformation. The `0.12` value is evidence for this one case, not a general
-scientific acceptance threshold.
+set to `0.0001` without restoring a proper orthonormal frame. That AMAPSim
+snapshot retained PlantGeom's orthonormal frames without the native direction
+guard. PAR-4 now applies the native Float32 bending sequence before projecting
+to a proper PlantGeom frame. The older numbers remain evidence for that
+age-14 snapshot; they are not the current stage-two residuals or a general
+scientific acceptance threshold. See `dev/parity/KNOWN_DIFFERENCES.md` for the
+corrected mechanisms and current bounded qualification.
 
-The authentic Merisier age-20 case likewise pairs all 505 primary-axis rows.
-Its maximum absolute differences are `0.0776071147` cm for `XX`, `0.054839`
+The same historical campaign paired all 505 Merisier age-20 primary-axis rows.
+Its maximum absolute differences were `0.0776071147` cm for `XX`, `0.054839`
 cm for `YY`, `0.0009047286` cm for `ZZ`, and `1.55e-7` cm for `Dia`, so the
-primary-axis layer passes at an explicit `0.08`-cm tolerance. Here the legacy
+primary-axis layer passed at an explicit `0.08`-cm tolerance. Here the legacy
 near-vertical perturbation also interacts with the nonzero geometry-randomness
 ratio: even a zero insertion angle can rotate the non-orthonormal main vector
-through randomized phyllotaxy. The complete comparison still fails the 30
-already-recorded higher-order structural metrics; primary-axis geometry
-agreement does not conceal that separate stochastic-branching residual.
+through randomized phyllotaxy. At that snapshot the complete comparison failed
+30 higher-order structural metrics; passing its primary-axis geometry layer
+did not resolve the separate stochastic-branching residual. These age-20
+numbers have not been replaced by the later short-stage qualification.
 
 ### Lateral-axis geometry correspondence
 

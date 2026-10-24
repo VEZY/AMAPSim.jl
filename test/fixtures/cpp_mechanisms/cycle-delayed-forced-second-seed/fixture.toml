@@ -24,64 +24,6 @@
 "sanitizer_status" = "not_run"
 "sha256" = "e8cef9b310d1185f2d6d46c358775ae63db9e2cd366d2d2227d51927bf1597b2"
 
-["comparison"]
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 1.0100000000000002e-05
-"min_absolute_difference" = 9.9e-06
-"path" = "manifest.plants[1].geometry.axis_internodes[1].internodes[2].XX"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 2.01e-05
-"min_absolute_difference" = 1.9900000000000003e-05
-"path" = "manifest.plants[1].geometry.axis_internodes[1].internodes[3].XX"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 3.0100000000000007e-05
-"min_absolute_difference" = 2.990000000000001e-05
-"path" = "manifest.plants[1].geometry.axis_internodes[1].internodes[4].XX"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 2.043331071528929e-07
-"min_absolute_difference" = 1.447284623775023e-07
-"path" = "manifest.plants[1].geometry.axis_internodes[1].internodes[4].ZZ"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance. The tilted fourth tip has epsilon/sin(theta) cross coupling, bounded by one Float32 coordinate ULP; the independent Float32 emulation reproduces all four source tips bit for bit."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 1.0100000000000002e-05
-"min_absolute_difference" = 9.9e-06
-"path" = "manifest.plants[1].geometry.primary_axis_internodes[2].XX"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 2.01e-05
-"min_absolute_difference" = 1.9900000000000003e-05
-"path" = "manifest.plants[1].geometry.primary_axis_internodes[3].XX"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 3.0100000000000007e-05
-"min_absolute_difference" = 2.990000000000001e-05
-"path" = "manifest.plants[1].geometry.primary_axis_internodes[4].XX"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance."
-"tracking" = "PAR-4"
-
-[["comparison"."known_geometry_differences"]]
-"max_absolute_difference" = 2.043331071528929e-07
-"min_absolute_difference" = 1.447284623775023e-07
-"path" = "manifest.plants[1].geometry.primary_axis_internodes[4].ZZ"
-"source_cause" = "Historical GeomBrancAMAP.cpp:325-329 and flexionAtNode:789 retain the near-vertical main-X perturbation epsilon=1e-4 instead of a proper rotation. Bounds are analytical epsilon*length accumulation, with fixed Float32/protocol envelope; see dev/evidence/par2-2026-10-19/near_vertical_residual.py (SHA 7273d3a8188faae1c5256ed303a9acb3959c660b67fa4d64e69f51440a1ddbdc). Native legacy model length units; tracked separately from event/topology acceptance. The tilted fourth tip has epsilon/sin(theta) cross coupling, bounded by one Float32 coordinate ULP; the independent Float32 emulation reproduces all four source tips bit for bit."
-"tracking" = "PAR-4"
-
 ["expected"]
 "path" = "expected.toml"
 "schema_version" = 1

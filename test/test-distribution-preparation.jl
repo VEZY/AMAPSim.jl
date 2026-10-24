@@ -43,9 +43,11 @@
         projection["source_commit"] = repeat("0", 40)
         receipt["synthetic_test_fixture_not_scientific_evidence"] = true
         for path in keys(receipt["file_sha256"])
-            if startswith(path, "src/")
-                receipt["file_sha256"][path] = Preparation.file_sha256(joinpath(root, path))
-            end
+            path == "test/Manifest-v1.13.toml" && continue
+            receipt["file_sha256"][path] = Preparation.file_sha256(joinpath(root, path))
+        end
+        for row in value["prior_observations"]["files"]
+            row["sha256"] = Preparation.file_sha256(joinpath(root, row["path"]))
         end
         for path in projection["source_paths"]
             projection["source_file_sha256"][path] = receipt["file_sha256"][path]
@@ -104,7 +106,7 @@ end
 @testitem "Distribution preparation is portable without the ignored historical manifest" setup=[DistributionPreparationSupport] begin
     using AMAPSim
     using SHA
-    using .DistributionPreparationSupport: Preparation, mirror_inputs
+    using .DistributionPreparationSupport: Preparation, mirror_inputs, proposal
 
     mktempdir() do directory
         mirror = mirror_inputs(directory)
@@ -131,6 +133,24 @@ end
             cp(joinpath(pkgdir(AMAPSim), path), destination)
         end
         @test Preparation.prepare_plan(mirror.protocol; root=mirror.root)["status"] == "valid_proposal_execution_blocked"
+        # Re-pinning a synthetic metadata copy must not relax its integrity check.
+        metadata_path = first(proposal()["prior_observations"]["files"])["path"]
+        metadata = joinpath(mirror.root, metadata_path)
+        original_metadata = read(metadata)
+        try
+            open(metadata, "a") do io
+                write(io, "\n# Deliberate synthetic metadata mutation.\n")
+            end
+            error = try
+                Preparation.prepare_plan(mirror.protocol; root=mirror.root)
+            catch exception
+                exception
+            end
+            @test error isa ArgumentError
+            @test error.msg == "SHA256 mismatch: $metadata_path"
+        finally
+            write(metadata, original_metadata)
+        end
         # A new source mutation without re-pinning must still be rejected.
         open(joinpath(mirror.root, "src", "generation.jl"), "a") do io
             write(io, "\n# Deliberate synthetic fixture mutation.\n")
@@ -155,9 +175,16 @@ end
     original_hashes = Dict(path => Preparation.file_sha256(path) for path in (PROTOCOL, receipt_path))
     @test original_hashes[receipt_path] == original["projection"]["validation_receipt_sha256"]
     receipt = TOML.parsefile(receipt_path)
-    changed = [path for (path, digest) in receipt["file_sha256"] if startswith(path, "src/") &&
+    historical_pins = copy(receipt["file_sha256"])
+    pop!(historical_pins, "test/Manifest-v1.13.toml", nothing)
+    merge!(historical_pins, original["projection"]["source_file_sha256"])
+    for row in original["prior_observations"]["files"]
+        historical_pins[row["path"]] = row["sha256"]
+    end
+    changed = [path for (path, digest) in historical_pins if
         Preparation.file_sha256(joinpath(pkgdir(AMAPSim), path)) != digest]
     @test !isempty(changed)
+    @test any(path -> startswith(path, "src/"), changed)
     error = try
         Preparation.prepare_plan(PROTOCOL)
     catch exception

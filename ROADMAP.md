@@ -27,11 +27,22 @@ des modèles ou options explicites, avec leurs propres validations.
 
 ## État de référence et sens des statuts
 
-La base locale est `canonical-botanical-mtg`, fusion `415922a`, qui réunit
-le nettoyage et la feuille de route (`ba7e3b4`) avec la migration des dépendances
-enregistrées (`c4de32d`, issue de la [PR #10](https://github.com/VEZY/AMAPSim.jl/pull/10)).
-Cette intégration ne modifie ni le moteur architectural ni les fixtures
-historiques. Elle est locale ; aucun état distant de PR n'est affirmé ici.
+La branche de travail est désormais **`main`**, consolidée et poussée le
+24 octobre 2026 avec les 153 commits de `canonical-botanical-mtg`. La migration
+des dépendances enregistrées (`c4de32d`, [PR #10 fusionnée](https://github.com/VEZY/AMAPSim.jl/pull/10))
+et les mises à jour utiles de CI/compatibilité sont intégrées. Les anciennes
+branches sont supprimées ; les commits des essais CI ponctuels restent dans
+l'historique sans réintroduire leurs scripts obsolètes. Cette consolidation
+préserve le moteur architectural et les fixtures historiques validés.
+
+La consolidation est vérifiée par lots via Kaimon : 238 contrôles C++,
+172 contrôles du scénario café autonome et un dernier lot de 12 943 assertions
+sans échec ni erreur (233 s sur 600 s). Ce dernier inclut les 298 contrôles
+qualité/assets et 44 cas `broken` déjà connus sur PlantGeom 0.20.0 publiée,
+en attente de publication des corrections amont. Les lots se recouvrent et
+ne constituent pas un total à additionner. La CI GitHub du 24 octobre
+[ne démarre aucun job pour cause de facturation](https://github.com/VEZY/AMAPSim.jl/actions/runs/40076440513) ;
+elle devra être relancée après résolution de ce blocage de compte.
 
 Le 19 octobre 2026, les environnements ont été résolus puis validés via Kaimon
 2.9.0 sous Julia 1.13.1 : PlantSimEngine 0.15.1, PlantGeom 0.20.0,
@@ -42,8 +53,9 @@ limites figurent dans les [preuves BASE-1/PAR-1](dev/evidence/base1-par1-2026-10
 La lecture en lot couvre 298/298 FPA et les 303 cas déclarés, sans modifier les
 entrées. PAR-2 apporte désormais 26 comparaisons mécanistes déterministes avec
 un moteur C++ indépendant : événements, états et comptes observés concordent
-exactement ; les 32 écarts de coordonnées déclarés restent bornés et suivis dans
-PAR-4. Les preuves et leurs limites sont dans le
+exactement. Les 32 écarts de coordonnées initialement déclarés sur ces petits
+cas sont résolus aux seuils inchangés après PAR-4 ; leurs exceptions obsolètes
+sont retirées le 24 octobre. Les preuves et leurs limites sont dans le
 [rapport PAR-2](dev/evidence/par2-2026-10-19/README.md). La parité globale de
 topologie, de distributions et de géométrie reste à établir ; les acceptations
 bornées PAR-3 et PAR-4 permettent néanmoins de poursuivre les usages protégés.
@@ -150,8 +162,12 @@ PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C+
   consommation des événements ont été corrigés selon ces observations.
   **Acceptation mécaniste satisfaite via Kaimon :** traces, événements, états,
   ramifications et comptes topologiques observés concordent exactement. Les
-  32 écarts géométriques bornés sur 10 cas restent explicitement dans PAR-4,
-  sans élargir la tolérance générale. Les 157 fichiers du nouveau registre
+  32 écarts géométriques initialement déclarés sur 10 cas ont été recontrôlés
+  après PAR-4 : aucun écart ne reste aux seuils inchangés (`atol=1e-7`,
+  `rtol=1e-12`). Seules les exceptions devenues obsolètes et leurs hashes de
+  manifestes sont actualisées ; captures C++, entrées et attentes restent
+  inchangées. Voir le [reçu courant](dev/parity/mechanism-residual-refresh.toml).
+  Les 157 fichiers du nouveau registre
   sont vérifiés et rejouables sans moteur historique ; les 38 fichiers du
   registre synthétique original restent inchangés. La validation Kaimon
   combine une suite complète et le rejeu des quatre tests ajustés :

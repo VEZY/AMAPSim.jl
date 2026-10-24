@@ -55,8 +55,9 @@ radiative scene provider is available as `result.provider`.
 
 The returned light scene describes the start of the last interval. Organs born
 at that interval's end enter the light scene on the next interval. Geometry
-changes outside the demonstrated birth lifecycle must also invalidate the
-PlantSimEngine/ArchimedLight geometry revision before reusing light results.
+changes outside the demonstrated birth and optional expansion lifecycle must
+also invalidate the PlantSimEngine/ArchimedLight geometry revision before
+reusing light results.
 
 The default forcing contains six one-hour intervals, including one zero-PAR
 interval. Change the authored weather or initial reserve through the scenario
@@ -95,7 +96,8 @@ ordering defines the causal boundary:
    only leaves in the current plant's subtree.
 4. The architecture advances to the interval end. Its pre-creation calls quote
    demand and request allocation for each organ. Funded organs are created;
-   deferred intentions remain available for a later attempt.
+   deferred intentions remain available for a later attempt. When enabled,
+   organ expansion then updates the accepted dimensions at this endpoint.
 5. At the next interval, the rebuilt scene includes the new organs and the
    distributed light bindings address their registered identities. New leaves
    first contribute carbon during this next interval.
@@ -280,6 +282,70 @@ neighbour's reserve. Each plant's organs are still financed or deferred
 individually. This is a small synthetic seed projection; it is not a general
 importer for a developed forest and its private simulation state.
 
+## Deploy prepaid organs progressively
+
+The default `expansion=nothing` preserves the earlier instantaneous-dimension
+example. Enable an illustrative physical-time expansion law explicitly:
+
+```julia
+progressive = TwoPlantGrowthExample.run_example(
+    initial_reserves_gC=(0.01, 0.02),
+    expansion=(maturation_seconds=7200.0, birth_fraction=0.25),
+)
+
+last(progressive.frames).expansion
+last(progressive.frames).plants
+```
+
+A realized organ starts at age zero at its actual creation endpoint, including
+when a carbon deferral delayed its creation. It is not credited with the
+preceding interval's duration or aged from its originally scheduled event.
+Older organs advance by the explicit physical duration at subsequent accepted
+endpoints, up to `maturation_seconds`.
+
+The deployment fraction rises linearly from `birth_fraction` to one:
+
+```math
+f(t)=f_{birth}+(1-f_{birth})\min(t/T,1).
+```
+
+Each potential dimension is multiplied by `cbrt(f)`. The planar leaf's surface
+area therefore varies as `f^(2/3)`. A tapered stem attached to a predecessor
+at a different expansion stage need not follow that area ratio.
+The fraction is an authored deployment
+coordinate; it is not dry mass or tissue carbon inferred from a leaf mesh.
+This isotropic rule is a kinematic prototype, not calibrated expansion
+allometry.
+
+COUP-2 still pays the **full construction demand at birth**. Expansion partitions
+that prepaid construction-cost equivalent without withdrawing more reserve:
+
+```math
+C_{construction}=C_{deployed\ construction}+C_{unexpanded\ construction}.
+```
+
+Each `frame.expansion` record reports the organ and plant identities,
+`age_seconds`, `fraction`, potential `target` dimensions, accepted `dimensions`,
+and the prepaid, deployed and unexpanded construction-cost equivalents. With
+expansion enabled, each plant record adds `deployed_construction_gC` and
+`unexpanded_construction_gC`; their sum equals its cumulative
+`construction_gC`. These are accounting partitions of the earlier payment,
+not tissue-carbon pools or a new per-interval allocation scheme. The ordinary
+reserve-plus-construction carbon equation remains unchanged.
+
+Accepted expanded status drives the next interval's leaf characteristic
+dimension. The geometry provider applies these dimensions to a disposable
+whole-plant botanical view **before** rebuilding attachment frames, so child
+organs follow their expanded bearers. Native potential dimensions remain
+unchanged, and expansion consumes no architecture RNG draws.
+
+After an accepted batch changes any dimensions, the controller calls
+`mark_environment_binding_dirty!` for the complete geometry backend.
+ArchimedLight rebuilds the coordinated scene and bindings on the next interval,
+even if no organ was born. The current interval's light results keep their
+start-of-interval meaning. Expansion preserves the same complete owner keys,
+source-local provenance and unique current runtime IDs described above.
+
 ## A simpler frozen coffee snapshot
 
 `run.jl` keeps a separate one-step example on the reviewed coffee architecture.
@@ -307,9 +373,10 @@ adapter. Carbon integration uses the radiative surface. The three allocation
 fractions are illustrative accounting pools, not organ construction decisions.
 
 The dynamic prototype closes a short carbon-to-creation loop for one plant or
-two plants sharing a radiative scene. Continuous organ expansion, abscission,
-general forest import, non-leaf maintenance respiration and physiological
-calibration remain to be developed. See the
+two plants sharing a radiative scene, with optional progressive kinematic
+expansion. Abscission, general forest import, incremental carbon payment during
+expansion, non-leaf maintenance respiration and physiological calibration remain
+to be developed. See the
 [architecture model](55-architecture-model.md) for intention and allocation
 contracts, and [model replacement](56-model-replacement.md) for changing a
 component while preserving the declared PlantSimEngine interfaces.

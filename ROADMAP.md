@@ -122,8 +122,9 @@ terminée et suffisante pour avancer. **COUP-6, COUP-1 et le prototype COUP-2
 sont validés le 24 octobre.** Une première tranche **COUP-3** ferme maintenant
 la boucle lumière → Monteith/FvCB/Medlyn → bilan carbone → création d'organes,
 sur une puis deux plantes synthétiques et quelques pas, avec IDs sources
-recouvrants et comptes carbone séparés. L'expansion et l'abscission restent
-ouvertes. L'éditeur UI-2/UI-3 peut
+recouvrants et comptes carbone séparés. L'expansion progressive préfinancée
+est maintenant validée sur ces deux plantes ; l'abscission reste ouverte.
+L'éditeur UI-2/UI-3 peut
 continuer par petits incréments sur la boucle FPA déjà utilisable. Les compléments
 PAR-4 restent explicites ci-dessous, sans poursuivre l'identité des arrondis C++.
 
@@ -1212,8 +1213,32 @@ l'éditeur complet des paramètres AMAPsim.
   Ce prototype n'est pas un importeur général d'une forêt déjà développée avec
   ses états privés ; il projette deux graines botaniques puis les fait croître
   dans le même `CompositeModel` et la même scène ArchimedLight.
+  **Expansion progressive validée le 24 octobre :** option explicite
+  `expansion=(maturation_seconds=7200.0, birth_fraction=0.25)` sur les deux
+  plantes. Chaque organe paie une seule fois sa construction à la naissance ;
+  l'expansion cinématique déploie cette construction préfinancée, sans nouvelle
+  allocation ni tirage. Les parts déployée et encore engagée sont des
+  équivalents de coût de construction, pas des stocks de carbone tissulaire.
+  Leur somme retrouve la construction payée par plante ; le bilan de réserve
+  signé reste inchangé. L'âge physique d'un nouvel organe commence à zéro à sa
+  réalisation effective. Les dimensions potentielles AMAPSim restent intactes ;
+  les dimensions courantes alimentent la physiologie et des vues géométriques
+  jetables complètes, avec reconstruction des repères puis conversion cm → m.
+  Après chaque changement accepté, l'invalidation explicite actualise la
+  géométrie, la lumière et ses propriétaires au pas suivant, même sans naissance.
+  Les reconstructions cessent une fois tous les organes matures.
+  Les [tests d'expansion](examples/ecophysiology/test/expansion_runtests.jl)
+  vérifient surfaces foliaires, dimensions physiologiques, propriétaires exacts,
+  comptes séparés et absence de croissance fictive de la plante non financée.
+  En cas abondant, architecture, dimensions potentielles, événements,
+  allocations et état RNG sont identiques au mode instantané.
+  **10 058 assertions de l'exemple et 55 comparaisons numériques exactes du mode
+  antérieur passent via Kaimon en 123 s**, chargement et compilation inclus
+  (103,5 s de compilation mesurée dans le lot), sous un plafond de **300 s**.
+  Mêmes versions et provenance du checkout vérifiées que ci-dessus.
   **Limites :** paramètres illustratifs non calibrés, réserve initiale explicite,
-  croissance instantanée aux dimensions cibles, une ou deux plantes, pas de respiration
+  croissance instantanée ou expansion cinématique préfinancée optionnelle,
+  sans paiement incrémental de l'expansion ; une ou deux plantes, pas de respiration
   non foliaire ni dette implicite (épuisement de réserve par échange négatif
   signalé comme erreur). La scène finale correspond au début du dernier pas ;
   les naissances en fin de pas entrent dans la lumière au pas suivant. Les

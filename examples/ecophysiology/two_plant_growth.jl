@@ -110,9 +110,9 @@ function scenario(; parameters=E.synthetic_parameters(), weather=E.forcing(), se
     return (; setup..., topologies, source_topologies, initial_reserves_gC=reserves)
 end
 
-function run_example(; kwargs...)
+function run_example(; outputs=:none, kwargs...)
     setup = scenario(; kwargs...)
-    simulation = PlantSimEngine.run!(setup.model; steps=length(setup.weather), outputs=:none)
+    simulation = PlantSimEngine.run!(setup.model; steps=length(setup.weather), outputs)
     scene = only(model_objects(setup.model; scale=:Scene)).status
     return (; setup..., simulation, frames=copy(scene.interval_records))
 end

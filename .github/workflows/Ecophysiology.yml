@@ -1,0 +1,55 @@
+name: Native ecophysiology histories
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/ecophysiology/**"
+      - "src/**"
+      - "ext/**"
+      - "Project.toml"
+      - "dev/record_environment.jl"
+      - ".github/workflows/Ecophysiology.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "examples/ecophysiology/**"
+      - "src/**"
+      - "ext/**"
+      - "Project.toml"
+      - "dev/record_environment.jl"
+      - ".github/workflows/Ecophysiology.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecophysiology-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+
+jobs:
+  native-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v3
+      - name: Instantiate the pinned example environment
+        run: julia --project=examples/ecophysiology -e 'using Pkg; Pkg.instantiate(; allow_autoprecomp=false)'
+      - name: Record resolved environment
+        run: julia --project=examples/ecophysiology dev/record_environment.jl "${{ runner.temp }}/ecophysiology-environment.txt"
+      - name: Check native histories, carbon balances and RNG
+        run: timeout 300s julia --project=examples/ecophysiology examples/ecophysiology/test/native_history_runtests.jl
+      - name: Archive resolved environment
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecophysiology-environment
+          path: |
+            ${{ runner.temp }}/ecophysiology-environment.txt
+            examples/ecophysiology/Manifest.toml
+          if-no-files-found: warn

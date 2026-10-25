@@ -8,6 +8,7 @@ using PlantSimEngine
 using Test
 
 include(joinpath(@__DIR__, "..", "run.jl"))
+include("native_history_runtests.jl")
 
 @testset "Native Leaf distributed light and physiology" begin
     applications = physiology_applications()

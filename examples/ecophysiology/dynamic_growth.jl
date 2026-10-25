@@ -391,9 +391,9 @@ function _scenario(topology, parameters, provider; weather=forcing(), seed=7,
             weather, initial_reserve_gC)
 end
 
-function run_example(; kwargs...)
+function run_example(; outputs=:none, kwargs...)
     setup = scenario(; kwargs...)
-    simulation = PlantSimEngine.run!(setup.model; steps=length(setup.weather), outputs=:none)
+    simulation = PlantSimEngine.run!(setup.model; steps=length(setup.weather), outputs)
     scene = only(model_objects(setup.model; scale=:Scene)).status
     return (; setup..., simulation, frames=copy(scene.interval_records))
 end

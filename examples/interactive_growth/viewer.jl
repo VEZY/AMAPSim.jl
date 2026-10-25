@@ -10,7 +10,16 @@ using GLMakie
 const Engine = AMAPSimInteractiveGrowth
 const GB = Engine.GB
 
-export create_viewer, create_editor_viewer, publish!, close!, request_editor!, editor_iteration!
+export create_viewer, create_editor_viewer, create_coupled_viewer, publish!, close!, request_editor!, editor_iteration!
+
+"""Open the optional light–carbon comparison, loading its models on first use."""
+function create_coupled_viewer(; kwargs...)
+    if !isdefined(@__MODULE__, :AMAPSimCoupledViewer)
+        Base.include(@__MODULE__, joinpath(@__DIR__, "coupled_viewer.jl"))
+    end
+    # Resolve the new module binding inside the latest world too.
+    return Base.invokelatest(() -> AMAPSimCoupledViewer.create_viewer(; kwargs...))
+end
 
 coordinate(value) = string(round(value; digits=3))
 milliseconds(frame, phase) = round(1000 * frame.metrics[phase]["seconds"]; digits=1)

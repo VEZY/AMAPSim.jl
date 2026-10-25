@@ -1,0 +1,53 @@
+name: Coupled comparison controller
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/interactive_growth/**"
+      - "examples/ecophysiology/**"
+      - "src/**"
+      - "Project.toml"
+      - ".github/workflows/CoupledComparison.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "examples/interactive_growth/**"
+      - "examples/ecophysiology/**"
+      - "src/**"
+      - "Project.toml"
+      - ".github/workflows/CoupledComparison.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coupled-comparison-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+
+jobs:
+  controller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v3
+      - name: Instantiate the optional scientific environment
+        run: julia --project=examples/ecophysiology -e 'using Pkg; Pkg.instantiate(; allow_autoprecomp=false)'
+      - name: Record resolved environment
+        run: julia --project=examples/ecophysiology dev/record_environment.jl "${{ runner.temp }}/coupled-comparison-environment.txt"
+      - name: Check comparison controller without OpenGL
+        run: timeout 300s julia --project=examples/ecophysiology -e 'include("examples/interactive_growth/test_coupled.jl"); AMAPSimCoupledGrowthTests.run_tests()'
+      - name: Archive resolved environment
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: coupled-comparison-environment
+          path: |
+            ${{ runner.temp }}/coupled-comparison-environment.txt
+            examples/ecophysiology/Manifest.toml
+          if-no-files-found: warn

@@ -80,6 +80,81 @@ assertions. This is not a fresh full-package or performance qualification.
 The subsequent [near-vertical geometry correction](../../dev/parity/README.md)
 reruns the controller/editor and graphical checks with the corrected core.
 
+## Compare light–carbon–growth scenarios
+
+The same visualizer has an optional coupled comparison window. Use this directory's
+project (Julia 1.12 or later) in Kaimon, and run the graphics on thread 1 (`mt=true`):
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl"))
+carbon_viewer = AMAPSimGrowthViewer.create_coupled_viewer(profile=:rauh)
+```
+
+`run.jl` also selects this window when its arguments include `--coupled`. The
+ordinary progressive viewer and FPA parameter editor remain available. Coupled
+models load only when this entry point is first called; no GUI or physiology
+dependency is added to the core package.
+
+Choose **Rauh** or **Merisier**, then **Run abundant + limited**. The profile
+selector and **Restore profile defaults** provide the short cases validated in
+[the FPA coupling example](../ecophysiology/fpa_growth.jl). Both runs start from
+fresh, independent native seeds and use the same FPA, architecture seed, weather,
+virtual horizon and organ costs. Only their initial carbon reserves differ.
+The named foliar production is explicitly annotated as Leaf; FPA bytes and
+numeric coefficients remain unchanged.
+
+The editable controls have explicit meanings:
+
+- Initial reserves are **gC**, with `0 <= limited <= abundant`.
+- Internode and leaf masses are **g dry matter**; the common construction
+  coefficient is **gC/g dry matter**. Positive masses and costs are required.
+- The integer seed selects architecture randomness. The run has **1–8 hourly
+  intervals** and a final **virtual stage in (0, 2]**. Stage is not calendar age.
+
+The two panes share their spatial limits and camera angles, in historical
+centimetres. Each has its own cumulative positive/negative net exchange,
+construction payments, remaining reserve and carbon-balance residual. The
+labels also show funded organs, deferred attempts and current live leaves.
+If the configured reference budget also causes deferrals, a message identifies
+it as a limited reference instead of claiming fully abundant growth.
+
+After a run, the **Shared interval** slider selects both saved endpoints at
+once, including the initial seed. It never advances or rewinds a simulation,
+reconstructs geometry or consumes RNG. Merisier's final shapes can converge
+despite early resource limitation; inspect the first interval to see that delay.
+Rauh's limited preset pays negative net leaf exchange from reserve and its leaf
+is pruned at the end of the short run. The displayed carbon ledger is cumulative
+paid construction, not a tissue-carbon stock or a litter-remobilization model.
+
+Changing inputs leaves the last complete comparison visible and marks it as
+older than the current draft. Every **Run** creates a fresh pair. Invalid input,
+an unsuccessful run or **Cancel after interval** preserves the last complete
+pair; cancellation is cooperative at complete-step boundaries. The latest
+request supersedes an earlier pending request. The two models are not sharing
+carbon or a mutable architecture RNG.
+
+Close with `carbon_viewer.close!()`; when a worker exists, wait for its task to
+finish. The controller retains at most nine detached meshes and scalar ledgers
+per case, releases them on close, and never stores live MTG/model objects in the
+comparison result. Settings are local to this window; this slice does not yet
+serialize carbon scenarios or provide physiological calibration.
+
+Headless checks use the ecophysiology or this optional project:
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_coupled.jl"))
+AMAPSimCoupledGrowthTests.run_tests()
+```
+
+![Rauh abundant and limited carbon comparison](coupled-preview.png)
+
+[Merisier comparison](coupled-merisier-preview.png) and
+[bounded Kaimon validation](../../dev/evidence/ui-coupled-growth-2026-10-25/README.md).
+
+These presets and controls illustrate coupling mechanics, with uncalibrated
+physiology and construction costs. They are not species-specific carbon forecasts.
+
 ## What is measured
 
 Each complete capture records separate elapsed time, Julia compilation

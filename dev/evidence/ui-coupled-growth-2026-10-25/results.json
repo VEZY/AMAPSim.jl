@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-25",
+  "scope": "optional GLMakie Rauh/Merisier light-carbon comparison",
+  "julia": "1.13.1",
+  "glmakie": "0.13.16",
+  "thread": 1,
+  "plantsimengine_revision": "aa93452a1cbaac4a895ef2d08ab833492b0f4859",
+  "plantsimengine_tree": "c64619d99765c82735fdde609aa12127b0d8666a",
+  "unique_assertions": 606,
+  "controller_assertions": 438,
+  "graphical_assertions": 168,
+  "graphical_assertions_rechecked": 168,
+  "failures": 0,
+  "errors": 0,
+  "full_process_seconds": 309.260847333,
+  "full_test_block_seconds": 100.190921583,
+  "full_test_block_compile_seconds": 64.771451258,
+  "replay_process_seconds": 48.827859208,
+  "replay_test_block_seconds": 28.697598875,
+  "replay_compile_seconds": 1.77669504,
+  "validation_total_seconds": 358.088706541,
+  "validation_total_cap_seconds": 600,
+  "preparation_seconds": 69.269452541,
+  "manifest_synchronization_seconds": 42.452937917,
+  "preparation_total_cap_seconds": 180,
+  "replay_depwarn": "error; no warnings/errors",
+  "biology_repeated_during_graphical_replay": false,
+  "versioned_manifest_matches_validated_dependency_graph": true,
+  "packages": {
+    "AMAPSim": "0.1.0",
+    "ArchimedLight": "0.2.0",
+    "GLMakie": "0.13.16",
+    "Makie": "0.24.16",
+    "PlantBiophysics": "0.18.1",
+    "PlantGeom": "0.20.0",
+    "PlantMeteo": "0.9.1",
+    "PlantSimEngine": "0.15.1"
+  },
+  "source_sha256": {
+    "examples/interactive_growth/coupled.jl": "23d9e13c74dbe9c1a2d395d580e30188f48bb553a112abc577045de94d333424",
+    "examples/interactive_growth/coupled_viewer.jl": "46e3d0a600891ca49c446ef920a7cd6e0e61eec55b4d576627edda931cc3989b",
+    "examples/interactive_growth/test_coupled.jl": "03c26ed0f39cf0d8334f14f6c2a846d488ad8461d656e8a3d10d88b563d5d975",
+    "examples/interactive_growth/viewer.jl": "362f7c5a03139220c96c447a4b1abf312ecde2939f73a40ff949a696430b84b4",
+    "examples/interactive_growth/Project.toml": "b89a47ed376cec85edc20d5c1ab81aafceed6445b3c45855966fab1ade8b0ecc",
+    "examples/interactive_growth/Manifest.toml": "59c002c569a7924cdbfdf80caf69a4bcaa3b3dee9c074415f31958d5d51d150c"
+  },
+  "screenshots": {
+    "coupled-preview.png": "c52a2092a2e36425d10802d1af101a031060a3aa2261f4eb0c284ebe7d3401de",
+    "coupled-merisier-preview.png": "45139852e423544a21156db88873e8514ee5b78c7bf3d163d6aa09fe3f00707a"
+  },
+  "resource_qualification": "callbacks disconnected; owned screens removed from registry and reuse pool; worker terminates; strict Figure GC/RSS/VRAM longevity not measured",
+  "controller_limits": {
+    "intervals": [
+      1,
+      8
+    ],
+    "max_virtual_horizon": 2,
+    "physical_interval_seconds": 3600,
+    "max_detached_captures_per_case": 9
+  },
+  "retention": "one complete comparison; failed, cancelled and stale work preserves previous complete result"
+}

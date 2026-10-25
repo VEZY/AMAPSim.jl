@@ -126,3 +126,37 @@ model = compile_scene(loaded)
 This is the native collaboration format. FPA remains a one-way legacy import
 boundary and is not written by the editor. See [Native TOML exchange](@ref
 native-toml-exchange) for schema versioning and registry-author guidance.
+
+## Compare coupled Rauh and Merisier growth
+
+The optional GLMakie visualizer provides a two-pane comparison of the validated
+FPA light–energy–carbon–growth examples. Start Kaimon with the
+`examples/interactive_growth` project active (Julia 1.12 or later), then run on
+its main thread (`mt=true`):
+
+```julia
+using AMAPSim
+include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl"))
+comparison = AMAPSimGrowthViewer.create_coupled_viewer(profile=:rauh)
+```
+
+Choose Rauh or Merisier and set the initial carbon reserves, internode/leaf dry
+masses and common construction cost. **Run abundant + limited** starts two fresh
+simulations with the same seed, FPA and horizon. Their only difference is the
+initial resource budget. Units are shown next to every carbon field.
+
+Each pane shows its own carbon ledger and deferrals. The shared history slider
+selects detached captures at matching hourly endpoints and virtual stages,
+without advancing or rewinding either simulation. Edited inputs leave the last
+complete comparison visible, with a label identifying its actual settings.
+Invalid input, failed runs and cooperative cancellation preserve that result.
+
+These controls use the explicit FPA leaf-role annotations and illustrative
+physiology/costs from [From light to carbon-limited organ growth](@ref). They do
+not edit the FPA, calibrate a species or serialize new native TOML bindings.
+The source project pins the merged PlantSimEngine newborn-output corrections
+until a registered release includes them.
+
+See the [visualizer guide](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/interactive_growth#compare-lightcarbongrowth-scenarios)
+for presets, bounds and closure behavior. Close the window with
+`comparison.close!()` and wait for `comparison.task` when a worker is active.

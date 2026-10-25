@@ -1077,6 +1077,26 @@ microbenchmarks. Références : [benchmarks](benchmark/README.md) et
   Kaimon, fermeture et libération des ressources incluses. Une fermeture attend
   la fin du run courant ; annulation fine et édition botanique générale restent
   ouvertes. Usage et aperçu dans le [guide interactif](examples/interactive_growth/README.md).
+  **Comparaison couplée GLMakie (25 octobre) :** entrée optionnelle
+  `create_coupled_viewer` / `run.jl --coupled`, avec chargement de la physiologie
+  à la demande. Les presets Rauh/Merisier réutilisent COUP-3 ; réserves initiales,
+  masses sèches et coût gC/gMS sont éditables avec unités explicites. Deux runs
+  indépendants à seed/horizon égaux diffèrent uniquement par leur réserve.
+  Les deux vues partagent caméra, limites et captures aux mêmes endpoints ;
+  bilans signés, constructions, réserves et reports restent séparés. Les réglages
+  en cours d'édition sont distincts de ceux du résultat affiché. Erreur, annulation
+  coopérative ou demande périmée préservent la dernière comparaison complète.
+  Au plus neuf captures détachées par cas, sans MTG vivant dans le résultat.
+  **606 assertions passent via Kaimon**, contrôleur réel et widgets GLMakie,
+  puis les 168 contrôles graphiques repassent après correction du premier
+  chargement sous Julia 1.13.1. Validation cumulée **358,09 s / 600 s** ;
+  callbacks, Screen possédé et worker fermés, sans qualification GC/VRAM prolongée.
+  Le Manifest optionnel correspond au graphe testé avec les corrections
+  PlantSimEngine fusionnées. Guide et captures dans le
+  [visualiseur](examples/interactive_growth/README.md#compare-lightcarbongrowth-scenarios),
+  [preuves](dev/evidence/ui-coupled-growth-2026-10-25/README.md).
+  Paramètres illustratifs et annotations foliaires explicites ; persistance
+  TOML des réglages de carbone et calibration restent hors de cette tranche.
 - [ ] **UI-4 — relier sélection botanique et 3D (P2 ; après UI-3).** Picking,
   visibilité/isolation et accès aux paramètres par organe/axe/catégorie, avec
   correspondance bidirectionnelle entre arbre botanique et rendu. Réutiliser

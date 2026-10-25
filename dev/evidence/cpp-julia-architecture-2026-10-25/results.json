@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-25",
+  "scope": "Ordinary architecture generation without explicit reconstruction/exports; no ArchimedLight or PlantBiophysics; native macOS ARM64 single-worker implementations",
+  "amapsim_commit": "fb1067749f046abc9b5bba7f4dd24fb5703cb3e0",
+  "julia": {
+    "amapsim_path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+    "compile_enabled": 1,
+    "cpu": "apple-m3",
+    "julia_version": "1.13.1",
+    "machine": "arm64-apple-darwin27.0.0",
+    "opt_level": 2,
+    "plant_sim_engine_path": "/Users/rvezy/.julia/packages/PlantSimEngine/TxZan",
+    "plant_sim_engine_version": "0.15.1",
+    "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+    "scope": "Architecture only; ordinary RNG seed1; default event trace/site ledger enabled; no geometry/light/physiology/exports; final counts and copied RNG preview outside clocks",
+    "threads": 1,
+    "inputs": {
+      "merisier": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+      "rauh": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+    }
+  },
+  "cpp": {
+    "compiler": "g++-15 (Homebrew GCC 15.2.0_1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "platform": "darwin/arm64",
+    "flags": [
+      "-O2",
+      "-DNDEBUG",
+      "-fpermissive",
+      "-DSTATIC_LIB"
+    ],
+    "compile_seconds": 42.059399665973615,
+    "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+    "binary_sha256": "3016ccb33d5eace726deb8d3264a6506fdd325cd587cb1e6464eca5c8f980aac",
+    "compatibility_patches": [
+      {
+        "path": "VitisModels/AmapSimMod/PlantAMAP.cpp",
+        "kind": "variadic_numeric_argument_types",
+        "original_sha256": "2f5cc661f53c5d7b3cab5e79f06fcd86dbe6ca924fdb08816a86a6f6776f276d",
+        "compatible_sha256": "2361de5e24697ad2d39578bbb8f61763283714deaa02596e6f76fbb0940852e2",
+        "reason": "va_arg expects double time and rhythm; preserve intended values zero and one"
+      },
+      {
+        "path": "VitisModels/AmapSimMod/GeomBrancAMAP.cpp",
+        "kind": "variadic_numeric_argument_types",
+        "original_sha256": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66",
+        "compatible_sha256": "bc65d979ac6245b25a506d129d8c2c0b3e97e65ef233c044d8d7c918faec58f6",
+        "reason": "va_arg expects double physiological age and rhythm; preserve integer age value and one"
+      }
+    ],
+    "darwin_shim": {
+      "path": "darwin_finite.hpp",
+      "sha256": "79bc6b1057465b8522f32071df960b764bf1edd502d531a4d1a6979071c281d3",
+      "meaning": "GNUfinite(double) equals std::isfinite(double); shimonlyinbenchmarkbuild"
+    },
+    "source_unchanged": true,
+    "simplification_flags": [
+      "-S0",
+      "-s0"
+    ],
+    "successful_legacy_process_returncode": 1
+  },
+  "timing_boundaries": {
+    "cpp_growth": "Scheduler::run_simulation()",
+    "cpp_init_growth": "read_arguments() and scheduler growth",
+    "julia_growth": "advance_to!(fresh_model,stage;outputs=:none)",
+    "julia_setup": "read_parameters, build_initial_topology, build_model separately timed",
+    "excluded": "Package loading, GC before sample, observations/counts/RNG previews, report serialization, explicit geometry and exports"
+  },
+  "cases": [
+    {
+      "profile": "rauh",
+      "stage": 3,
+      "cpp_growth_median_seconds": 0.003456,
+      "cpp_parse_init_growth_median_seconds": 0.004831,
+      "cpp_samples": [
+        {
+          "growth_seconds": 0.003994,
+          "init_growth_seconds": 0.005582,
+          "axis_count_all": 564,
+          "axis_count_woody": 414,
+          "axis_count_simple": 150,
+          "realized_count_all": 774,
+          "realized_count_woody": 624,
+          "realized_count_simple": 150,
+          "test_count_all": 776,
+          "horizon": 3,
+          "repetition": 1,
+          "process_wall_seconds": 0.4532904159859754,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 0.003456,
+          "init_growth_seconds": 0.004831,
+          "axis_count_all": 564,
+          "axis_count_woody": 414,
+          "axis_count_simple": 150,
+          "realized_count_all": 774,
+          "realized_count_woody": 624,
+          "realized_count_simple": 150,
+          "test_count_all": 776,
+          "horizon": 3,
+          "repetition": 2,
+          "process_wall_seconds": 0.016629417019430548,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 0.003038,
+          "init_growth_seconds": 0.004239,
+          "axis_count_all": 564,
+          "axis_count_woody": 414,
+          "axis_count_simple": 150,
+          "realized_count_all": 774,
+          "realized_count_woody": 624,
+          "realized_count_simple": 150,
+          "test_count_all": 776,
+          "horizon": 3,
+          "repetition": 3,
+          "process_wall_seconds": 0.01568750001024455,
+          "process_returncode": 1
+        }
+      ],
+      "cpp_counts": {
+        "axes": 564,
+        "internodes_or_products": 774,
+        "tests": 776
+      },
+      "julia_growth_median_seconds": 0.325053083,
+      "julia_warm_sample_count": 1,
+      "julia_counts": {
+        "axes": 564,
+        "internodes": 772,
+        "nodes": 4097,
+        "processed_events": 908,
+        "recorded_events": 908,
+        "scaffold_internodes": 1,
+        "simple_organ_axes": 150,
+        "woody_axes": 414
+      },
+      "julia_samples": [
+        {
+          "profile": "rauh",
+          "sample": 0,
+          "seed": 1,
+          "signature": "8de92ab9737d734d6db5bd27a5179d34a51432e6734e14ff9fe35a93b6ba2cde",
+          "stage": 3.0,
+          "status": "complete",
+          "warm": false,
+          "counts": {
+            "axes": 564,
+            "internodes": 772,
+            "nodes": 4097,
+            "processed_events": 908,
+            "recorded_events": 908,
+            "scaffold_internodes": 1,
+            "simple_organ_axes": 150,
+            "woody_axes": 414
+          },
+          "growth": {
+            "allocated_bytes": 4414490880,
+            "compile_seconds": 120.902761346,
+            "gc_seconds": 1.231302128,
+            "recompile_seconds": 0.0,
+            "seconds": 121.489926375
+          },
+          "initialize": {
+            "allocated_bytes": 96170592,
+            "compile_seconds": 0.672375752,
+            "gc_seconds": 0.015825375,
+            "recompile_seconds": 0.0,
+            "seconds": 0.673148708
+          },
+          "model": {
+            "allocated_bytes": 712737912,
+            "compile_seconds": 5.521849085,
+            "gc_seconds": 0.195422373,
+            "recompile_seconds": 0.0,
+            "seconds": 5.542880916
+          },
+          "parse": {
+            "allocated_bytes": 176804608,
+            "compile_seconds": 3.226848999,
+            "gc_seconds": 0.028088624,
+            "recompile_seconds": 0.0,
+            "seconds": 3.229960333
+          }
+        },
+        {
+          "profile": "rauh",
+          "sample": 1,
+          "seed": 1,
+          "signature": "8de92ab9737d734d6db5bd27a5179d34a51432e6734e14ff9fe35a93b6ba2cde",
+          "stage": 3.0,
+          "status": "complete",
+          "warm": true,
+          "counts": {
+            "axes": 564,
+            "internodes": 772,
+            "nodes": 4097,
+            "processed_events": 908,
+            "recorded_events": 908,
+            "scaffold_internodes": 1,
+            "simple_organ_axes": 150,
+            "woody_axes": 414
+          },
+          "growth": {
+            "allocated_bytes": 514353184,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.045069958,
+            "recompile_seconds": 0.0,
+            "seconds": 0.325053083
+          },
+          "initialize": {
+            "allocated_bytes": 34080,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000178667
+          },
+          "model": {
+            "allocated_bytes": 144376,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000873834
+          },
+          "parse": {
+            "allocated_bytes": 2824400,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001886958
+          }
+        }
+      ],
+      "ratio_julia_over_cpp": 94.05471151620371,
+      "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+      "status": "complete",
+      "julia_allocated_growth_bytes": 514353184,
+      "julia_growth_gc_seconds": 0.045069958,
+      "julia_parse_init_model_growth_median_seconds": 0.327992542
+    },
+    {
+      "profile": "merisier",
+      "stage": 3,
+      "cpp_growth_median_seconds": 0.000761,
+      "cpp_parse_init_growth_median_seconds": 0.00307,
+      "cpp_samples": [
+        {
+          "growth_seconds": 0.000763,
+          "init_growth_seconds": 0.004202,
+          "axis_count_all": 129,
+          "axis_count_woody": 24,
+          "axis_count_simple": 105,
+          "realized_count_all": 296,
+          "realized_count_woody": 191,
+          "realized_count_simple": 105,
+          "test_count_all": 296,
+          "horizon": 3,
+          "repetition": 1,
+          "process_wall_seconds": 0.01474816701374948,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 0.000761,
+          "init_growth_seconds": 0.00307,
+          "axis_count_all": 129,
+          "axis_count_woody": 24,
+          "axis_count_simple": 105,
+          "realized_count_all": 296,
+          "realized_count_woody": 191,
+          "realized_count_simple": 105,
+          "test_count_all": 296,
+          "horizon": 3,
+          "repetition": 2,
+          "process_wall_seconds": 0.013618334021884948,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 0.000711,
+          "init_growth_seconds": 0.002981,
+          "axis_count_all": 129,
+          "axis_count_woody": 24,
+          "axis_count_simple": 105,
+          "realized_count_all": 296,
+          "realized_count_woody": 191,
+          "realized_count_simple": 105,
+          "test_count_all": 296,
+          "horizon": 3,
+          "repetition": 3,
+          "process_wall_seconds": 0.01441658299881965,
+          "process_returncode": 1
+        }
+      ],
+      "cpp_counts": {
+        "axes": 129,
+        "internodes_or_products": 296,
+        "tests": 296
+      },
+      "julia_growth_median_seconds": 0.052710333,
+      "julia_warm_sample_count": 1,
+      "julia_counts": {
+        "axes": 72,
+        "internodes": 161,
+        "nodes": 745,
+        "processed_events": 199,
+        "recorded_events": 199,
+        "scaffold_internodes": 1,
+        "simple_organ_axes": 59,
+        "woody_axes": 13
+      },
+      "julia_samples": [
+        {
+          "profile": "merisier",
+          "sample": 0,
+          "seed": 1,
+          "signature": "46da99c44dc04ec65e81ce7dfc41bb94f52c6139fdc3ec2ca6f376f558de8d61",
+          "stage": 3.0,
+          "status": "complete",
+          "warm": false,
+          "counts": {
+            "axes": 72,
+            "internodes": 161,
+            "nodes": 745,
+            "processed_events": 199,
+            "recorded_events": 199,
+            "scaffold_internodes": 1,
+            "simple_organ_axes": 59,
+            "woody_axes": 13
+          },
+          "growth": {
+            "allocated_bytes": 346828320,
+            "compile_seconds": 79.423805002,
+            "gc_seconds": 0.048272958,
+            "recompile_seconds": 0.0,
+            "seconds": 79.498877875
+          },
+          "initialize": {
+            "allocated_bytes": 1534560,
+            "compile_seconds": 0.020252125,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.020384917
+          },
+          "model": {
+            "allocated_bytes": 38945688,
+            "compile_seconds": 3.004476834,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 3.005664375
+          },
+          "parse": {
+            "allocated_bytes": 38515920,
+            "compile_seconds": 2.233823877,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 2.237581959
+          }
+        },
+        {
+          "profile": "merisier",
+          "sample": 1,
+          "seed": 1,
+          "signature": "46da99c44dc04ec65e81ce7dfc41bb94f52c6139fdc3ec2ca6f376f558de8d61",
+          "stage": 3.0,
+          "status": "complete",
+          "warm": true,
+          "counts": {
+            "axes": 72,
+            "internodes": 161,
+            "nodes": 745,
+            "processed_events": 199,
+            "recorded_events": 199,
+            "scaffold_internodes": 1,
+            "simple_organ_axes": 59,
+            "woody_axes": 13
+          },
+          "growth": {
+            "allocated_bytes": 76579744,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.003726375,
+            "recompile_seconds": 0.0,
+            "seconds": 0.052710333
+          },
+          "initialize": {
+            "allocated_bytes": 34080,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 7.2875e-05
+          },
+          "model": {
+            "allocated_bytes": 144312,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000406042
+          },
+          "parse": {
+            "allocated_bytes": 5191312,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.002654041
+          }
+        }
+      ],
+      "ratio_julia_over_cpp": 69.26456373193167,
+      "input_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+      "status": "complete",
+      "julia_allocated_growth_bytes": 76579744,
+      "julia_growth_gc_seconds": 0.003726375,
+      "julia_parse_init_model_growth_median_seconds": 0.055843290999999996
+    },
+    {
+      "profile": "rauh",
+      "stage": 14,
+      "cpp_growth_median_seconds": 6.290827,
+      "cpp_parse_init_growth_median_seconds": 6.291819,
+      "cpp_samples": [
+        {
+          "growth_seconds": 6.29019,
+          "init_growth_seconds": 6.29121,
+          "axis_count_all": 28333,
+          "axis_count_woody": 24229,
+          "axis_count_simple": 4104,
+          "realized_count_all": 50464,
+          "realized_count_woody": 46360,
+          "realized_count_simple": 4104,
+          "test_count_all": 51154,
+          "horizon": 14,
+          "repetition": 1,
+          "process_wall_seconds": 6.307738208968658,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 6.297362,
+          "init_growth_seconds": 6.298444,
+          "axis_count_all": 28333,
+          "axis_count_woody": 24229,
+          "axis_count_simple": 4104,
+          "realized_count_all": 50464,
+          "realized_count_woody": 46360,
+          "realized_count_simple": 4104,
+          "test_count_all": 51154,
+          "horizon": 14,
+          "repetition": 2,
+          "process_wall_seconds": 6.314371457963716,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 6.290827,
+          "init_growth_seconds": 6.291819,
+          "axis_count_all": 28333,
+          "axis_count_woody": 24229,
+          "axis_count_simple": 4104,
+          "realized_count_all": 50464,
+          "realized_count_woody": 46360,
+          "realized_count_simple": 4104,
+          "test_count_all": 51154,
+          "horizon": 14,
+          "repetition": 3,
+          "process_wall_seconds": 6.307659292011522,
+          "process_returncode": 1
+        }
+      ],
+      "cpp_counts": {
+        "axes": 28333,
+        "internodes_or_products": 50464,
+        "tests": 51154
+      },
+      "julia_growth_median_seconds": 122.601097917,
+      "julia_warm_sample_count": 1,
+      "julia_counts": {
+        "axes": 28333,
+        "internodes": 50501,
+        "nodes": 240900,
+        "processed_events": 211193,
+        "recorded_events": 211193,
+        "scaffold_internodes": 1,
+        "simple_organ_axes": 4104,
+        "woody_axes": 24229
+      },
+      "julia_samples": [
+        {
+          "profile": "rauh",
+          "sample": 0,
+          "seed": 1,
+          "signature": "a6c9a1d5b357119a15ccd85e9126323a79ee94ba9dce4234a996159be965a794",
+          "stage": 14.0,
+          "status": "complete",
+          "warm": false,
+          "counts": {
+            "axes": 28333,
+            "internodes": 50501,
+            "nodes": 240900,
+            "processed_events": 211193,
+            "recorded_events": 211193,
+            "scaffold_internodes": 1,
+            "simple_organ_axes": 4104,
+            "woody_axes": 24229
+          },
+          "growth": {
+            "allocated_bytes": 111005992064,
+            "compile_seconds": 0.171951622,
+            "gc_seconds": 35.825124916,
+            "recompile_seconds": 0.0,
+            "seconds": 122.416261666
+          },
+          "initialize": {
+            "allocated_bytes": 34080,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 6.3708e-05
+          },
+          "model": {
+            "allocated_bytes": 144376,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000399875
+          },
+          "parse": {
+            "allocated_bytes": 2824400,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001450916
+          }
+        },
+        {
+          "profile": "rauh",
+          "sample": 1,
+          "seed": 1,
+          "signature": "a6c9a1d5b357119a15ccd85e9126323a79ee94ba9dce4234a996159be965a794",
+          "stage": 14.0,
+          "status": "complete",
+          "warm": true,
+          "counts": {
+            "axes": 28333,
+            "internodes": 50501,
+            "nodes": 240900,
+            "processed_events": 211193,
+            "recorded_events": 211193,
+            "scaffold_internodes": 1,
+            "simple_organ_axes": 4104,
+            "woody_axes": 24229
+          },
+          "growth": {
+            "allocated_bytes": 111022104784,
+            "compile_seconds": 0.0,
+            "gc_seconds": 36.394582875,
+            "recompile_seconds": 0.0,
+            "seconds": 122.601097917
+          },
+          "initialize": {
+            "allocated_bytes": 34080,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000209167
+          },
+          "model": {
+            "allocated_bytes": 144376,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000987167
+          },
+          "parse": {
+            "allocated_bytes": 2824400,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001899875
+          }
+        }
+      ],
+      "ratio_julia_over_cpp": 19.488868143568407,
+      "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+      "status": "complete",
+      "julia_allocated_growth_bytes": 111022104784,
+      "julia_growth_gc_seconds": 36.394582875,
+      "julia_parse_init_model_growth_median_seconds": 122.60419412600001
+    },
+    {
+      "profile": "merisier",
+      "stage": 20,
+      "cpp_growth_median_seconds": 2.565265,
+      "cpp_parse_init_growth_median_seconds": 2.567452,
+      "cpp_samples": [
+        {
+          "growth_seconds": 2.554018,
+          "init_growth_seconds": 2.55669,
+          "axis_count_all": 13493,
+          "axis_count_woody": 1749,
+          "axis_count_simple": 11744,
+          "realized_count_all": 75420,
+          "realized_count_woody": 63676,
+          "realized_count_simple": 11744,
+          "test_count_all": 75420,
+          "horizon": 20,
+          "repetition": 1,
+          "process_wall_seconds": 2.574397125048563,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 2.616272,
+          "init_growth_seconds": 2.618574,
+          "axis_count_all": 13493,
+          "axis_count_woody": 1749,
+          "axis_count_simple": 11744,
+          "realized_count_all": 75420,
+          "realized_count_woody": 63676,
+          "realized_count_simple": 11744,
+          "test_count_all": 75420,
+          "horizon": 20,
+          "repetition": 2,
+          "process_wall_seconds": 2.63559358404018,
+          "process_returncode": 1
+        },
+        {
+          "growth_seconds": 2.565265,
+          "init_growth_seconds": 2.567452,
+          "axis_count_all": 13493,
+          "axis_count_woody": 1749,
+          "axis_count_simple": 11744,
+          "realized_count_all": 75420,
+          "realized_count_woody": 63676,
+          "realized_count_simple": 11744,
+          "test_count_all": 75420,
+          "horizon": 20,
+          "repetition": 3,
+          "process_wall_seconds": 2.5835394579917192,
+          "process_returncode": 1
+        }
+      ],
+      "cpp_counts": {
+        "axes": 13493,
+        "internodes_or_products": 75420,
+        "tests": 75420
+      },
+      "julia_growth_median_seconds": null,
+      "julia_warm_sample_count": 0,
+      "julia_counts": null,
+      "julia_samples": [
+        {
+          "profile": "merisier",
+          "sample": 0,
+          "seed": 1,
+          "stage": 20.0,
+          "status": "running",
+          "initialize": {
+            "allocated_bytes": 34080,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000344333
+          },
+          "model": {
+            "allocated_bytes": 144312,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.002058125
+          },
+          "parse": {
+            "allocated_bytes": 5191312,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.003972416
+          },
+          "counts": {}
+        }
+      ],
+      "ratio_julia_over_cpp": null,
+      "input_sha256": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a",
+      "status": "julia_incomplete_global_timeout"
+    }
+  ],
+  "budget": {
+    "global_process_seconds": 900,
+    "per_sample_seconds": 180,
+    "final_case_interrupted": true,
+    "case": {
+      "profile": "merisier",
+      "stage": 20
+    },
+    "receipt": "(running = false, signal = 9, timed_out = true, guard_seconds = 900)",
+    "no_completed_julia_growth_time_for_interrupted_case": true
+  },
+  "verification": {
+    "julia_core_source_unchanged": true,
+    "preexisting_roadmap_unchanged": true,
+    "cpp_original_source_unchanged": true,
+    "same_fpa_hashes": true,
+    "repeated_julia_counts_rng_signatures_match": true,
+    "cpp_repeated_counts_match": true
+  },
+  "limitations": [
+    "Single-machine order-of-magnitude probe, not an exhaustive benchmark or confidence interval",
+    "Different native RNG algorithms; seed1 does not ensure cross-language trajectory parity",
+    "Merisier3 output sizes differ materially; largeRauh is the main comparable workload",
+    "Julia retains native multiscaleMTG, event traces, site ledger and dimension bookkeeping; C++no-output path defers fullgeometry",
+    "RawJuliaTOML contains two unused invalid Internode-Nature subcounts; these are removed from this derivedreport and shippedhelper; totals/axiscounts/timers are correct",
+    "Merisier20 interrupted by900s global lifetime budget including preparation; do not invent a Julia runtime or treat it as warm timing"
+  ]
+}

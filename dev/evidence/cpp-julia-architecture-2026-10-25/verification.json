@@ -1,0 +1,13 @@
+{
+  "cpp_timer_payload_matches_measured": true,
+  "darwin_shim_matches_measured": true,
+  "cpp_source_unchanged": true,
+  "julia_core_source_unchanged": true,
+  "completed_cases": 3,
+  "incomplete_cases": 1,
+  "accepted_julia_warm_samples": 3,
+  "all_accepted_warm_compile_counters_zero": true,
+  "raw_julia_sha256": "15233c66ba9c2b961906011fd9c4a5f4c63113a491d7bc33d7f0546772e68adc",
+  "measured_julia_driver_sha256": "d01e3a8eae17eb50e95c63c62ebf8c3c05d94238021c06eeb31a43f157f2227c",
+  "delivered_julia_driver_difference": "Only removed two unused invalid nature-on-Internode subcounts and clarified scope metadata; timed operations unchanged"
+}

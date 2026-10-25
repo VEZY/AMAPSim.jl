@@ -1,0 +1,332 @@
+[metadata]
+amapsim_path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+compile_enabled = 1
+cpu = "apple-m3"
+julia_version = "1.13.1"
+machine = "arm64-apple-darwin27.0.0"
+opt_level = 2
+plant_sim_engine_path = "/Users/rvezy/.julia/packages/PlantSimEngine/TxZan"
+plant_sim_engine_version = "0.15.1"
+project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+scope = "Architecture only; ordinary RNG seed1; default event trace/site ledger enabled; no geometry/light/physiology/exports; final counts and copied RNG preview outside clocks"
+threads = 1
+
+    [metadata.inputs]
+    merisier = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+    rauh = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+
+[[samples]]
+profile = "rauh"
+sample = 0
+seed = 1
+signature = "8de92ab9737d734d6db5bd27a5179d34a51432e6734e14ff9fe35a93b6ba2cde"
+stage = 3.0
+status = "complete"
+warm = false
+
+    [samples.counts]
+    axes = 564
+    internodes = 772
+    nodes = 4097
+    processed_events = 908
+    recorded_events = 908
+    scaffold_internodes = 1
+    simple_organ_axes = 150
+    simple_organ_internodes = 0
+    woody_axes = 414
+    woody_internodes = 772
+
+    [samples.growth]
+    allocated_bytes = 4414490880
+    compile_seconds = 120.902761346
+    gc_seconds = 1.231302128
+    recompile_seconds = 0.0
+    seconds = 121.489926375
+
+    [samples.initialize]
+    allocated_bytes = 96170592
+    compile_seconds = 0.672375752
+    gc_seconds = 0.015825375
+    recompile_seconds = 0.0
+    seconds = 0.673148708
+
+    [samples.model]
+    allocated_bytes = 712737912
+    compile_seconds = 5.521849085
+    gc_seconds = 0.195422373
+    recompile_seconds = 0.0
+    seconds = 5.542880916
+
+    [samples.parse]
+    allocated_bytes = 176804608
+    compile_seconds = 3.226848999
+    gc_seconds = 0.028088624
+    recompile_seconds = 0.0
+    seconds = 3.229960333
+[[samples]]
+profile = "rauh"
+sample = 1
+seed = 1
+signature = "8de92ab9737d734d6db5bd27a5179d34a51432e6734e14ff9fe35a93b6ba2cde"
+stage = 3.0
+status = "complete"
+warm = true
+
+    [samples.counts]
+    axes = 564
+    internodes = 772
+    nodes = 4097
+    processed_events = 908
+    recorded_events = 908
+    scaffold_internodes = 1
+    simple_organ_axes = 150
+    simple_organ_internodes = 0
+    woody_axes = 414
+    woody_internodes = 772
+
+    [samples.growth]
+    allocated_bytes = 514353184
+    compile_seconds = 0.0
+    gc_seconds = 0.045069958
+    recompile_seconds = 0.0
+    seconds = 0.325053083
+
+    [samples.initialize]
+    allocated_bytes = 34080
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000178667
+
+    [samples.model]
+    allocated_bytes = 144376
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000873834
+
+    [samples.parse]
+    allocated_bytes = 2824400
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001886958
+[[samples]]
+profile = "merisier"
+sample = 0
+seed = 1
+signature = "46da99c44dc04ec65e81ce7dfc41bb94f52c6139fdc3ec2ca6f376f558de8d61"
+stage = 3.0
+status = "complete"
+warm = false
+
+    [samples.counts]
+    axes = 72
+    internodes = 161
+    nodes = 745
+    processed_events = 199
+    recorded_events = 199
+    scaffold_internodes = 1
+    simple_organ_axes = 59
+    simple_organ_internodes = 0
+    woody_axes = 13
+    woody_internodes = 161
+
+    [samples.growth]
+    allocated_bytes = 346828320
+    compile_seconds = 79.423805002
+    gc_seconds = 0.048272958
+    recompile_seconds = 0.0
+    seconds = 79.498877875
+
+    [samples.initialize]
+    allocated_bytes = 1534560
+    compile_seconds = 0.020252125
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.020384917
+
+    [samples.model]
+    allocated_bytes = 38945688
+    compile_seconds = 3.004476834
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.005664375
+
+    [samples.parse]
+    allocated_bytes = 38515920
+    compile_seconds = 2.233823877
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.237581959
+[[samples]]
+profile = "merisier"
+sample = 1
+seed = 1
+signature = "46da99c44dc04ec65e81ce7dfc41bb94f52c6139fdc3ec2ca6f376f558de8d61"
+stage = 3.0
+status = "complete"
+warm = true
+
+    [samples.counts]
+    axes = 72
+    internodes = 161
+    nodes = 745
+    processed_events = 199
+    recorded_events = 199
+    scaffold_internodes = 1
+    simple_organ_axes = 59
+    simple_organ_internodes = 0
+    woody_axes = 13
+    woody_internodes = 161
+
+    [samples.growth]
+    allocated_bytes = 76579744
+    compile_seconds = 0.0
+    gc_seconds = 0.003726375
+    recompile_seconds = 0.0
+    seconds = 0.052710333
+
+    [samples.initialize]
+    allocated_bytes = 34080
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 7.2875e-5
+
+    [samples.model]
+    allocated_bytes = 144312
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000406042
+
+    [samples.parse]
+    allocated_bytes = 5191312
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002654041
+[[samples]]
+profile = "rauh"
+sample = 0
+seed = 1
+signature = "a6c9a1d5b357119a15ccd85e9126323a79ee94ba9dce4234a996159be965a794"
+stage = 14.0
+status = "complete"
+warm = false
+
+    [samples.counts]
+    axes = 28333
+    internodes = 50501
+    nodes = 240900
+    processed_events = 211193
+    recorded_events = 211193
+    scaffold_internodes = 1
+    simple_organ_axes = 4104
+    simple_organ_internodes = 0
+    woody_axes = 24229
+    woody_internodes = 50501
+
+    [samples.growth]
+    allocated_bytes = 111005992064
+    compile_seconds = 0.171951622
+    gc_seconds = 35.825124916
+    recompile_seconds = 0.0
+    seconds = 122.416261666
+
+    [samples.initialize]
+    allocated_bytes = 34080
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 6.3708e-5
+
+    [samples.model]
+    allocated_bytes = 144376
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000399875
+
+    [samples.parse]
+    allocated_bytes = 2824400
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001450916
+[[samples]]
+profile = "rauh"
+sample = 1
+seed = 1
+signature = "a6c9a1d5b357119a15ccd85e9126323a79ee94ba9dce4234a996159be965a794"
+stage = 14.0
+status = "complete"
+warm = true
+
+    [samples.counts]
+    axes = 28333
+    internodes = 50501
+    nodes = 240900
+    processed_events = 211193
+    recorded_events = 211193
+    scaffold_internodes = 1
+    simple_organ_axes = 4104
+    simple_organ_internodes = 0
+    woody_axes = 24229
+    woody_internodes = 50501
+
+    [samples.growth]
+    allocated_bytes = 111022104784
+    compile_seconds = 0.0
+    gc_seconds = 36.394582875
+    recompile_seconds = 0.0
+    seconds = 122.601097917
+
+    [samples.initialize]
+    allocated_bytes = 34080
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000209167
+
+    [samples.model]
+    allocated_bytes = 144376
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000987167
+
+    [samples.parse]
+    allocated_bytes = 2824400
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001899875
+[[samples]]
+profile = "merisier"
+sample = 0
+seed = 1
+stage = 20.0
+status = "running"
+
+    [samples.initialize]
+    allocated_bytes = 34080
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000344333
+
+    [samples.model]
+    allocated_bytes = 144312
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002058125
+
+    [samples.parse]
+    allocated_bytes = 5191312
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.003972416

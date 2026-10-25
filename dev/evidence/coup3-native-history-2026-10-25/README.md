@@ -56,6 +56,14 @@ The dedicated `Ecophysiology.yml` workflow runs only the narrow native-history
 regression, under a 300 s test cap and 15 minute job cap. It archives the resolved
 environment. Local full-example coverage must not be confused with that CI gate.
 
+After push, GitHub refused to start both the
+[native-history job](https://github.com/VEZY/AMAPSim.jl/actions/runs/40173843835)
+and [documentation job](https://github.com/VEZY/AMAPSim.jl/actions/runs/40173843900).
+Both check-run annotations identify failed account payments or a spending limit.
+These jobs did not execute tests, so their failure is an external account blocker,
+not passing CI evidence or an observed source failure. PlantSimEngine #225 has
+its own CI still in progress; no merge of that follow-up is claimed.
+
 These are runtime and coupling checks on synthetic plants, with illustrative
 physiological parameters. They do not establish calibrated Rauh/Merisier physiology,
 complete AMAPsim parity, a new performance result, or general subtree abscission.

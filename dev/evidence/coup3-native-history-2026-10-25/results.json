@@ -89,5 +89,13 @@
   "environment_resolution_seconds": [
     67.389261208,
     59.02347025
-  ]
+  ],
+  "github_actions": {
+    "amapsim_commit": "c60c7ecfb608c771e5bc9dd0b59171f4cfac3ac0",
+    "native_history_run": "https://github.com/VEZY/AMAPSim.jl/actions/runs/40173843835",
+    "documentation_run": "https://github.com/VEZY/AMAPSim.jl/actions/runs/40173843900",
+    "state": "jobs_not_started",
+    "reason": "account payments failed or spending limit must be increased; confirmed in both check-run annotations",
+    "plantsimengine_pr_225": "CI still in progress; no merge claimed"
+  }
 }

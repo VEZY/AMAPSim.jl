@@ -1,0 +1,178 @@
+{
+  "date": "2026-10-25",
+  "julia": "1.13.1",
+  "kaimon_session": "11a2a238",
+  "project": "examples/interactive_growth",
+  "plant_sim_engine": {
+    "version": "0.15.1",
+    "revision": "aa93452a1cbaac4a895ef2d08ab833492b0f4859"
+  },
+  "measurement_boundary": "comparison computation, both carbon cases, setup + simulation + detached captures; excludes display publication/fit/render",
+  "initial_observations": [
+    {
+      "profile": "rauh",
+      "pass_number": 1,
+      "seconds": 0.671090583,
+      "compile_seconds": 0.00112175,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 214396760,
+      "gc_seconds": 0.110591041
+    },
+    {
+      "profile": "rauh",
+      "pass_number": 2,
+      "seconds": 0.597840334,
+      "compile_seconds": 0.0,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 214387064,
+      "gc_seconds": 0.085638166
+    },
+    {
+      "profile": "merisier",
+      "pass_number": 1,
+      "seconds": 190.873788458,
+      "compile_seconds": 190.143024253,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 1891025936,
+      "gc_seconds": 0.228143209
+    },
+    {
+      "profile": "merisier",
+      "pass_number": 2,
+      "seconds": 0.609556958,
+      "compile_seconds": 0.0,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 129556928,
+      "gc_seconds": 0.039765667
+    }
+  ],
+  "final_warm_observations": [
+    {
+      "profile": "rauh",
+      "pass_number": 1,
+      "seconds": 0.657421541,
+      "compile_seconds": 0.090110249,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 217094568,
+      "gc_seconds": 0.067515917
+    },
+    {
+      "profile": "rauh",
+      "pass_number": 2,
+      "seconds": 0.534832667,
+      "compile_seconds": 0.0,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 214401208,
+      "gc_seconds": 0.054420834
+    },
+    {
+      "profile": "merisier",
+      "pass_number": 1,
+      "seconds": 0.634752042,
+      "compile_seconds": 0.0882835,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 131232208,
+      "gc_seconds": 0.037031
+    },
+    {
+      "profile": "merisier",
+      "pass_number": 2,
+      "seconds": 0.513612083,
+      "compile_seconds": 0.0,
+      "recompile_seconds": 0.0,
+      "allocated_bytes": 129590848,
+      "gc_seconds": 0.017745417
+    }
+  ],
+  "warm_phase_totals_for_both_cases": [
+    {
+      "profile": "rauh",
+      "phase": "scenario",
+      "seconds": 0.009297040999999999,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 7367568
+    },
+    {
+      "profile": "rauh",
+      "phase": "initialize",
+      "seconds": 0.004780416,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 2471280
+    },
+    {
+      "profile": "rauh",
+      "phase": "simulation",
+      "seconds": 0.359594542,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 180170648
+    },
+    {
+      "profile": "rauh",
+      "phase": "capture",
+      "seconds": 0.22622745800000002,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 24411824
+    },
+    {
+      "profile": "merisier",
+      "phase": "scenario",
+      "seconds": 0.010580417,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 12107344
+    },
+    {
+      "profile": "merisier",
+      "phase": "initialize",
+      "seconds": 0.004544416,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 2471952
+    },
+    {
+      "profile": "merisier",
+      "phase": "simulation",
+      "seconds": 0.291262835,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 93253600
+    },
+    {
+      "profile": "merisier",
+      "phase": "capture",
+      "seconds": 0.221091377,
+      "compile_seconds": 0.0,
+      "allocated_bytes": 21724368
+    }
+  ],
+  "graphical_rauh_callback": {
+    "seconds": 0.696814,
+    "compile_seconds": 0.0461039,
+    "screen_open": true,
+    "worker_running": true
+  },
+  "validation": {
+    "controller_assertions": 211,
+    "exact_result_and_cancellation_assertions": 323,
+    "graphical_assertions": 168,
+    "total_assertions": 702,
+    "exact_matches": [
+      "mesh coordinates",
+      "mesh faces",
+      "face owners",
+      "node and leaf counts",
+      "all scalar carbon ledgers",
+      "endpoints",
+      "source digests",
+      "serialized architecture RNG"
+    ],
+    "graphical_transport": "original call timed out after10s; code completed168 assertions in15s; testset and openScreen subsequently queried successfully"
+  },
+  "cold_start_speedup_claimed": false,
+  "compiler_boundary_experiment_retained": false,
+  "limits": [
+    "not a full test suite",
+    "not click-to-screen latency",
+    "initial Rauh already warmed by user",
+    "compiler counters can overlap; do not subtract for pure simulation time",
+    "earlier600s functional run is separate"
+  ],
+  "amapsim_core_source_unchanged": true
+}

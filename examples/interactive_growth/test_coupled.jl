@@ -308,7 +308,9 @@ function run_graphical_tests(Viewer; profiles=(:rauh, :merisier),
                     @test viewer.state.comparison.settings == expected
                     @test viewer.published_frameindex[] == expected.steps + 1
                     @test viewer.controls.history.value[] == expected.steps
-                    @test occursin("Comparison complete", viewer.status_label.text[])
+                    @test occursin(r"^Comparison complete in [0-9.eE+-]+ s \(including [0-9.eE+-]+ s compilation\)\.",
+                        viewer.status_label.text[])
+                    @test occursin("The history selects saved endpoints only.", viewer.status_label.text[])
                     @test occursin(profile === :rauh ? "Rauh" : "Merisier", viewer.run_label.text[])
                     @test occursin("seed 1", viewer.run_label.text[])
                     @test occursin("Inputs match", viewer.draft_label.text[])

@@ -202,14 +202,18 @@ Base.@noinline function iteration!(viewer)
     try
         accepted = settings(operation.values)
         viewer.status_label.text[] = "Running independent abundant and limited simulations…"
-        comparison = C.compare!(viewer.state, accepted;
+        timed = @timed Base.invokelatest(C.compare!, viewer.state, accepted;
             cancelled=() -> viewer.close_requested[] ||
                 operation.generation != viewer.request_generation[], runner=viewer.runner)
+        comparison = timed.value
         if comparison !== nothing && !viewer.close_requested[] &&
                 operation.generation == viewer.request_generation[]
             viewer.published_frameindex[] = length(comparison.abundant.frames)
             publish!(viewer; fit=true)
-            viewer.status_label.text[] = "Comparison complete. The history selects saved endpoints only."
+            viewer.status_label.text[] =
+                "Comparison complete in $(number(timed.time)) s " *
+                "(including $(number(timed.compile_time)) s compilation). " *
+                "The history selects saved endpoints only."
         elseif !viewer.close_requested[] && viewer.pending[] === nothing
             viewer.status_label.text[] = "Run cancelled; the previous complete comparison remains visible."
         end

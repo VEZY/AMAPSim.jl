@@ -64,6 +64,45 @@ This is functional graphical validation on the current host, not historical
 C++ visual parity or a new frame-rate benchmark. A separate GitHub workflow
 runs the headless comparison controller; graphics require a Kaimon/GL context.
 
+## Interactive latency diagnosis
+
+A subsequent user trial exposed the first-use compilation delay. In the live
+Kaimon project, Merisier's first comparison took **190.87 s**, with **190.14 s**
+reported by Julia's compilation counter. Its identical repeat took **0.61 s**
+with no compilation. Rauh had already been compiled by the user trial; its
+repeat took **0.60 s**. These are comparison computation times, including both
+carbon cases and all detached captures, not click-to-screen measurements.
+
+The final code keeps the existing simulation implementation. Repeat measurements
+are **0.535 s / 204.47 MiB** for Rauh and **0.514 s / 123.59 MiB** for Merisier,
+with zero compilation counters. Phase totals for both cases are:
+
+| Profile | Scenario setup | Initialization | Simulation | Display capture |
+|:--|--:|--:|--:|--:|
+| Rauh | 0.0093 s | 0.0048 s | 0.3596 s | 0.2262 s |
+| Merisier | 0.0106 s | 0.0045 s | 0.2913 s | 0.2211 s |
+
+The window now reports comparison elapsed time and the included compilation
+counter. This brackets `compare!`, including setup, biology, detached captures
+and cooperative yields; it excludes parsing, publication, fitting and rendering.
+Compilation accounting may overlap work, so subtracting this counter is not a
+rigorous isolated simulation measurement. The interactive Rauh callback took
+**0.697 s**, including **0.046 s** compilation, after the model was warmed.
+
+**702 targeted assertions pass:** 211 controller fixtures, 323 exact-result and
+real cancellation checks, and 168 graphical checks. Both carbon cases retain
+exact mesh coordinates/faces/owner maps, node/leaf counts, ledgers, endpoints,
+source digests and serialized architecture RNG against the saved original runs.
+The graphics tool call timed out after 10 s while its code continued; its
+completed 168 assertions were subsequently confirmed by querying the testset
+and the live open screen. The window is open with its worker active.
+
+First-use compilation remains a performance issue. An additional controller
+boundary experiment did not justify retention; its code was removed. No cold
+startup speedup or simulation algorithm optimization is claimed here. The
+[latency measurements](latency.json) record the accepted observations; the
+earlier 600-second functional-validation result above is a separate run.
+
 ## Reproduce
 
 Activate `examples/interactive_growth` when starting Kaimon; instantiate/resolve

@@ -104,6 +104,11 @@ virtual horizon and organ costs. Only their initial carbon reserves differ.
 The named foliar production is explicitly annotated as Leaf; FPA bytes and
 numeric coefficients remain unchanged.
 
+The first simulation includes Julia compilation; repeating a comparison in the
+same session is faster. The completion status reports the comparison's elapsed
+seconds and the compilation portion included in that total. The history slider
+only selects saved endpoints and does not rerun either model.
+
 The editable controls have explicit meanings:
 
 - Initial reserves are **gC**, with `0 <= limited <= abundant`.

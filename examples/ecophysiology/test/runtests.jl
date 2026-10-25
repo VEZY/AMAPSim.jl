@@ -271,3 +271,5 @@ end
 
 include("dynamic_runtests.jl")
 include("two_plant_runtests.jl")
+include("fpa_runtests.jl")
+FpaCouplingValidation.run_tests()

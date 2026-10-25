@@ -18,8 +18,8 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 AMAPSim = {path = "../.."}
-# Newborn retention (#224) and manual-call request membership (#225), until release.
-PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "2c7ba7f57b320cedf7911133813a79d1bfbb064e"}
+# Merged newborn retention (#224) and manual-call membership (#225), until release.
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl.git", rev = "aa93452a1cbaac4a895ef2d08ab833492b0f4859"}
 
 [compat]
 AMAPSim = "0.1"

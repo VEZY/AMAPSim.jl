@@ -1262,10 +1262,26 @@ l'éditeur complet des paramètres AMAPsim.
   sous son plafond de **300 s**, chargement et compilation inclus ; mêmes
   versions/provenance du checkout vérifiées que ci-dessus. Les [tests natifs](test/test-leaf-abscission.jl)
   protègent aussi les erreurs de structure et l'égalité géométrique au retrait.
-  La rétention native des streams (`outputs=:all` et demandes dynamiques) reste
-  bloquée dans PlantSimEngine 0.15.1 lors de certains appels manuels de nouveau-nés ;
-  l'exemple conserve donc ses observations numériques dans `frames`. Ce défaut
-  amont est distinct de la suppression et n'est pas corrigé dans ce lot.
+  **Historiques natifs — intégration du 25 octobre :** la
+  [PR PlantSimEngine #224](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/224)
+  est fusionnée en `f118bc475fbe83606aa127da03fef11314e3b2bd`, après succès de la CI.
+  Le contrôle des requêtes nommées a ensuite révélé des bornes de naissance
+  et de retrait erronées pour les producteurs appelés manuellement. Le
+  [correctif complémentaire #225](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225)
+  est proposé en `2c7ba7f57b320cedf7911133813a79d1bfbb064e` et reste soumis à sa CI
+  et à revue avant fusion. Le projet optionnel `examples/ecophysiology` épingle
+  cette révision par URL ; PlantSimEngine enregistré 0.15.1 reste affecté. Les deux exemples
+  acceptent une sélection `outputs`, avec le défaut `:none` inchangé ; les
+  observations par intervalle dans `frames` restent disponibles.
+  Les [tests maintenus](examples/ecophysiology/test/native_history_runtests.jl)
+  comparent `:all` et une requête dynamique nommée au contrôle `:none` sur deux
+  plantes avec expansion et abscission : valeurs et dates exactes, aucun
+  échantillon avant la première activité foliaire ni doublon, historique des
+  feuilles retirées conservé, comptes carbone séparés et architecture/RNG
+  inchangés. Un workflow CI dédié exécute ce contrôle dans son environnement
+  optionnel. **13 789 assertions passent via Kaimon en 222,18 s**, chargement et
+  compilation inclus, sous le plafond de 300 s. Les résultats sont consignés dans les
+  [preuves du 25 octobre](dev/evidence/coup3-native-history-2026-10-25/README.md).
   **Limites :** paramètres illustratifs non calibrés, réserve initiale explicite,
   croissance instantanée ou expansion cinématique préfinancée optionnelle,
   sans paiement incrémental de l'expansion ; une ou deux plantes, pas de respiration

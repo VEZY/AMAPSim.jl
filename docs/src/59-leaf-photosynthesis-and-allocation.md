@@ -17,6 +17,17 @@ below uses plain Julia blocks because these dependencies are optional for the
 AMAPSim manual build. Start a Kaimon-controlled session with that example project
 to run it.
 
+!!! compat "Native output histories require the corrected PlantSimEngine revision"
+
+    The example project's `Project.toml` pins PlantSimEngine commit
+    `2c7ba7f57b320cedf7911133813a79d1bfbb064e`. It includes the merged
+    [newborn retained-stream fix (#224)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/224)
+    and the [manual-call membership correction proposed in #225](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225).
+    The second correction keeps a named request's birth and removal boundaries
+    aligned with accepted manual publications. Registered PlantSimEngine 0.15.1
+    does not include these corrections. Use this example project to reproduce
+    the workflow below; the source pin is temporary until a corrected release.
+
 !!! warning "A bounded coupling prototype"
 
     The dynamic example uses a small synthetic branching program, authored
@@ -432,21 +443,60 @@ leaf reach its lifespan, and continue with an empty leaf canopy. The plants'
 stems remain in the radiative scene while the leaf targets and carbon gathers
 become empty; the plant accounts and architecture RNG remain consistent.
 
-The example preserves its numeric interval history independently of the
-current live objects. Inspect earlier leaf carbon samples through `frames`:
+## Retain native output histories across birth and removal
+
+Both `DynamicGrowthExample.run_example` and
+`TwoPlantGrowthExample.run_example` accept PlantSimEngine's `outputs` selection.
+Their default, `outputs=:none`, keeps the example's numeric interval records
+without retaining additional native streams. Set `outputs=:all` to retain every
+application's outputs, or request just the leaf carbon exchange:
+
+```julia
+using PlantSimEngine: Many, OutputRequest, collect_outputs
+
+carbon_history = OutputRequest(
+    Many(scale=:Leaf), :carbon_step_gC;
+    name=:leaf_carbon_history,
+    application=:leaf_carbon,
+)
+
+tracked = TwoPlantGrowthExample.run_example(
+    outputs=carbon_history,
+    expansion=(maturation_seconds=7200.0, birth_fraction=0.25),
+    abscission=(lifespan_seconds=7200.0,),
+)
+
+carbon_rows = collect_outputs(
+    tracked.simulation, :leaf_carbon_history; sink=nothing,
+)
+```
+
+The `Many(scale=:Leaf)` request follows the dynamic leaf population, including
+leaves created after the simulation starts. Each row identifies its application,
+object and variable, with the accepted `value`, publication `timestep` and
+forcing-row `datetime`. Here `timestep` matches the frame's `execution`; its
+index is not a physical duration. `datetime` records the corresponding weather
+row's date, not a separately inferred organ-birth or interval-end date.
+
+A newborn leaf's first carbon sample comes from its first accepted physiology
+interval after birth. Initializing its retained stream adds no pre-birth values
+or placeholder zero samples. A leaf reaching its lifespan keeps the sample
+from its final valid interval, then leaves the live targets. Earlier observations
+remain available through `collect_outputs` after removal, with no later samples
+for that leaf and no duplicate samples at a publication step.
+
+The example also preserves `frames` for interval audits and visualization,
+independently of the selected native streams and the current live objects:
 
 ```julia
 leaf_history = [(; execution=frame.execution, leaf...)
-    for frame in turnover.frames for leaf in frame.leaves]
+    for frame in tracked.frames for leaf in frame.leaves]
 ```
 
-These records preserve earlier samples after a leaf is removed and receive no
-new samples for that leaf afterward. Native PlantSimEngine retained streams
-have a separate limitation in the tested 0.15.1 environment: both
-`outputs=:all` and dynamic `OutputRequest`s can fail when a manually called
-application publishes a newborn before its retained stream is initialized.
-This example uses `outputs=:none` and its own numeric interval records. Native
-stream retention for these manual newborn calls still needs an upstream fix.
+These frame records carry the interval's light ownership, carbon accounts,
+expansion and abscission context in addition to leaf values. Native retention
+observes the same accepted computation: selecting it does not change the carbon
+balances or consume architecture RNG draws.
 
 ## A simpler frozen coffee snapshot
 

@@ -1268,9 +1268,10 @@ l'éditeur complet des paramètres AMAPsim.
   Le contrôle des requêtes nommées a ensuite révélé des bornes de naissance
   et de retrait erronées pour les producteurs appelés manuellement. Le
   [correctif complémentaire #225](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225)
-  est proposé en `2c7ba7f57b320cedf7911133813a79d1bfbb064e` et reste soumis à sa CI
-  et à revue avant fusion. Le projet optionnel `examples/ecophysiology` épingle
-  cette révision par URL ; PlantSimEngine enregistré 0.15.1 reste affecté. Les deux exemples
+  est maintenant fusionné par l'utilisateur en
+  `aa93452a1cbaac4a895ef2d08ab833492b0f4859`, après succès de sa CI. Le projet
+  optionnel `examples/ecophysiology` épingle cette révision de `main` par URL ;
+  PlantSimEngine enregistré 0.15.1 reste affecté. Les exemples
   acceptent une sélection `outputs`, avec le défaut `:none` inchangé ; les
   observations par intervalle dans `frames` restent disponibles.
   Les [tests maintenus](examples/ecophysiology/test/native_history_runtests.jl)
@@ -1282,6 +1283,26 @@ l'éditeur complet des paramètres AMAPsim.
   optionnel. **13 789 assertions passent via Kaimon en 222,18 s**, chargement et
   compilation inclus, sous le plafond de 300 s. Les résultats sont consignés dans les
   [preuves du 25 octobre](dev/evidence/coup3-native-history-2026-10-25/README.md).
+  **Petits Rauh/Merisier issus des FPA validés le 25 octobre :**
+  [exemple maintenu](examples/ecophysiology/fpa_growth.jl) avec les fichiers
+  historiques inchangés et tous leurs coefficients conservés. Seuls les
+  programmes explicitement nommés Rauh LP3 `feuille` et Merisier LP2 `feuilles`
+  reçoivent le rôle natif `Leaf` ; aucune conversion générale de Nature 2.
+  Le même graphe exécute ArchimedLight → Monteith/Fvcb/Medlyn → bilan signé →
+  allocation par organe → croissance. Rauh atteint 1,5 stade en trois intervalles
+  horaires, Merisier 2 stades en quatre, avec seed 1 et coûts illustratifs explicites.
+  Les cas abondants et limités ferment les bilans ; Merisier finance une
+  construction supérieure à sa réserve initiale par assimilation, tandis que
+  Rauh limité paie un échange net négatif sans dette et diffère des organes.
+  Le cas abondant retrouve exactement la structure, les dimensions potentielles,
+  les bourgeons, sites, événements et files du contrôle architectural sans
+  couplage ; le RNG sérialisé est aussi identique au contrôle FPA brut.
+  **1 265 assertions passent via Kaimon en 118,92 s**, chargement et compilation
+  inclus, sous un plafond de 280 s. Les probes/tests cumulés restent sous 600 s.
+  Voir les [tests](examples/ecophysiology/test/fpa_runtests.jl) et les
+  [preuves](dev/evidence/coup3-fpa-coupling-2026-10-25/README.md).
+  Le calendrier, les masses et la physiologie restent non calibrés ; ces deux
+  trajectoires courtes ne valident pas tous les profils ou tailles de scène.
   **Limites :** paramètres illustratifs non calibrés, réserve initiale explicite,
   croissance instantanée ou expansion cinématique préfinancée optionnelle,
   sans paiement incrémental de l'expansion ; une ou deux plantes, pas de respiration

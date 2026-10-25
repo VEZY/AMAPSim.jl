@@ -1,0 +1,320 @@
+{
+  "date": "2026-10-25",
+  "julia": "1.13.1",
+  "pse_revision": "aa93452a1cbaac4a895ef2d08ab833492b0f4859",
+  "pse_tree": "c64619d99765c82735fdde609aa12127b0d8666a",
+  "pse_pr_225": "merged by user; all executed CI checks success",
+  "amapsim_base": "5775d7f",
+  "assertions": 1265,
+  "failures": 0,
+  "errors": 0,
+  "timed_out": false,
+  "process_seconds": 118.9207035,
+  "test_seconds": 108.487544209,
+  "compile_seconds_in_test_block": 101.202127016,
+  "profiles": [
+    {
+      "seconds": 69.346869917,
+      "profile": "rauh",
+      "compile_seconds": 65.154147608,
+      "counts": "Test.TestCounts(true, 569, 0, 0, 0, 0, 0, 0, 0, \"1m09.3s\")"
+    },
+    {
+      "seconds": 38.964987,
+      "profile": "merisier",
+      "compile_seconds": 35.876409824,
+      "counts": "Test.TestCounts(true, 696, 0, 0, 0, 0, 0, 0, 0, \"39.0s\")"
+    }
+  ],
+  "packages": {
+    "AMAPSim": "0.1.0",
+    "ArchimedLight": "0.2.0",
+    "PlantBiophysics": "0.18.1",
+    "PlantGeom": "0.20.0",
+    "PlantSimEngine": "0.15.1"
+  },
+  "validation_cap_seconds": 280,
+  "ci_test_cap_seconds": 300,
+  "cumulative_probe_test_cap_seconds": 600,
+  "cumulative_probe_test_seconds": 432.070248374,
+  "resolution_seconds": 42.886432333,
+  "resolution_cap_seconds": 180,
+  "phases": [
+    {
+      "name": "probe",
+      "seconds": 111.012969416,
+      "status": "rejected_first_leaf_budget; no implicit debt"
+    },
+    {
+      "name": "probe-budget",
+      "seconds": 90.572967,
+      "status": "two explicit margins; Rauh rejects, Merisier passes"
+    },
+    {
+      "name": "probe-rauh-cost",
+      "seconds": 51.786376458,
+      "status": "Rauh explicit larger construction masses and three intervals"
+    },
+    {
+      "name": "merisier",
+      "seconds": 59.777232,
+      "status": "test harness missing qualification corrected"
+    },
+    {
+      "name": "validate",
+      "seconds": 118.9207035,
+      "status": "1265 assertions pass"
+    }
+  ],
+  "source_files_unchanged_during_validation": true,
+  "source_sha256": {
+    "src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+    "src/AMAPSim.jl": "a12f291d82eb116c34b5de9e8459dae56ebc2bfb056d51c42b06d0c63baac62e",
+    "src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+    "src/topology/normalization.jl": "86fabe55d3265e68cb443e886187abb1ccf6dd12d972dec0da14b16a487ca2be",
+    "src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907",
+    "src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+    "src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+    "src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+    "src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+    "src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+    "src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+    "src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+    "src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+    "src/native/switching.jl": "d813227edad65c20c9dd1c755ecdd938378513fc3767f992a12a697881c853e8",
+    "src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+    "src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+    "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+    "src/development/geometry.jl": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+    "src/development/kernels.jl": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+    "src/development/growth_intents.jl": "06322a85de49b05106273a606353cfa15bff84c17dae3bb6ae2e816939b0e09e",
+    "src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+    "src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+    "src/models/architecture_development.jl": "386e68c25b72f083b9511aeae2d55ca8e7dd3b4f2750b42ccb864efb3ee6c826",
+    "src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+    "src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+    "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+    "src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+    "src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+    "src/geometry/reconstruction.jl": "18a75b0650622908e7a77ab800f83d23137e57ca6af6c50900f19f4c679bc75d",
+    "src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+    "src/outputs/tables.jl": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+    "src/outputs/manifest.jl": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+    "examples/ecophysiology/fpa_growth.jl": "4c9d8c50d3f5318fa5a31561f379db185fc36d2940450799ce575998447ec325",
+    "examples/ecophysiology/test/fpa_runtests.jl": "df9ae41ad8c4ca0b2b2412cf28b3baafd096773685ae3a7015d41d606240430e"
+  },
+  "test_sha256": "df9ae41ad8c4ca0b2b2412cf28b3baafd096773685ae3a7015d41d606240430e",
+  "comparisons": {
+    "abundant_rng": "serialized complete RNG, equal to independent annotated architecture and raw FPA architecture",
+    "abundant_state": "exact topology, potential botanical attributes, buds, branching sites, events and queues",
+    "carbon": "signed net exchange integrated independently from A*area*seconds*12e-6; paid construction and reserves close",
+    "energy": "Rn approximately equals H+latent_heat_flux on each active leaf",
+    "native_history": "exact accepted values, dates and membership for named request and raw streams",
+    "limited": "funded organs and deferred intentions; unique quotes/payments, no constrained-carbon historical RNG guarantee"
+  },
+  "bounded_probe_measurements": {
+    "rauh_three_step_explicit_costs": [
+      {
+        "leaves_end": [
+          7,
+          12,
+          50
+        ],
+        "deferred": 0,
+        "ok": true,
+        "reserve": 1.8782023805721337,
+        "initial_reserve": 10.0,
+        "leaves": [
+          0,
+          7,
+          12
+        ],
+        "spent": 8.1,
+        "supply": 0.012262171977471056,
+        "loss": 0.03405979140533651
+      },
+      {
+        "leaves_end": [
+          1,
+          1,
+          0
+        ],
+        "deferred": 3,
+        "ok": true,
+        "reserve": 0.007519515093635354,
+        "initial_reserve": 0.3375,
+        "leaves": [
+          0,
+          1,
+          1
+        ],
+        "spent": 0.325,
+        "supply": 0.0,
+        "loss": 0.004980484906364637
+      },
+      {
+        "leaves_end": [
+          1,
+          1,
+          0
+        ],
+        "deferred": 3,
+        "ok": true,
+        "reserve": 0.03251951509363532,
+        "initial_reserve": 0.3625,
+        "leaves": [
+          0,
+          1,
+          1
+        ],
+        "spent": 0.325,
+        "supply": 0.0,
+        "loss": 0.004980484906364637
+      }
+    ],
+    "merisier_four_step_default_costs": {
+      "profile": "merisier",
+      "productions": [
+        "rameaux_courts_et_fleurs",
+        "feuilles"
+      ],
+      "limited_first_leaf_prefix": 0.000275,
+      "limited_cases": [
+        {
+          "ok": true,
+          "initial_reserve": 0.0002875,
+          "result": {
+            "leaves_per_interval": [
+              0,
+              1,
+              9,
+              10
+            ],
+            "deferred": 1,
+            "reserve": 0.07467552190318417,
+            "max_energy_residual": 2.842170943040401e-14,
+            "spent": 0.0018249999999999998,
+            "supply": 0.08303783214474741,
+            "loss": 0.006824810241563245,
+            "leaves_at_end": [
+              1,
+              9,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "initial_reserve": 0.00032500000000000004,
+          "result": {
+            "leaves_per_interval": [
+              0,
+              1,
+              9,
+              10
+            ],
+            "deferred": 2,
+            "reserve": 0.07467142637811117,
+            "max_energy_residual": 2.842170943040401e-14,
+            "spent": 0.0018249999999999998,
+            "supply": 0.0829962366196744,
+            "loss": 0.006824810241563245,
+            "leaves_at_end": [
+              1,
+              9,
+              10,
+              10
+            ]
+          }
+        }
+      ],
+      "abundant": {
+        "leaves_per_interval": [
+          0,
+          9,
+          9,
+          10
+        ],
+        "deferred": 0,
+        "reserve": 1.1561050055358233,
+        "max_energy_residual": 1.4210854715202004e-14,
+        "spent": 0.0018249999999999998,
+        "supply": 0.16419946847988612,
+        "loss": 0.006269462944062995,
+        "leaves_at_end": [
+          9,
+          9,
+          10,
+          10
+        ]
+      },
+      "first_payments": [
+        {
+          "cost": 5e-05,
+          "symbol": "Internode"
+        },
+        {
+          "cost": 5e-05,
+          "symbol": "Internode"
+        },
+        {
+          "cost": 5e-05,
+          "symbol": "Internode"
+        },
+        {
+          "cost": 5e-05,
+          "symbol": "Internode"
+        },
+        {
+          "cost": 5e-05,
+          "symbol": "Internode"
+        },
+        {
+          "cost": 2.5e-05,
+          "symbol": "Leaf"
+        },
+        {
+          "cost": 5e-05,
+          "symbol": "Internode"
+        },
+        {
+          "cost": 2.5e-05,
+          "symbol": "Leaf"
+        }
+      ],
+      "counts": [
+        {
+          "stage": 0.5,
+          "axes": 10,
+          "leaves": 9,
+          "internodes": 14
+        },
+        {
+          "stage": 1.0,
+          "axes": 10,
+          "leaves": 9,
+          "internodes": 14
+        },
+        {
+          "stage": 1.5,
+          "axes": 14,
+          "leaves": 10,
+          "internodes": 28
+        },
+        {
+          "stage": 2.0,
+          "axes": 14,
+          "leaves": 10,
+          "internodes": 28
+        }
+      ]
+    }
+  },
+  "github_actions": {
+    "code_commit": "f161467fe510baf614f8411184872bcb91822bce",
+    "fpa_run": "https://github.com/VEZY/AMAPSim.jl/actions/runs/40180369686",
+    "state": "job_not_started",
+    "reason": "GitHub annotation: recent account payments failed or spending limit must be increased; no test execution"
+  }
+}

@@ -20,9 +20,9 @@ to run it.
 !!! compat "Native output histories require the corrected PlantSimEngine revision"
 
     The example project's `Project.toml` pins PlantSimEngine commit
-    `2c7ba7f57b320cedf7911133813a79d1bfbb064e`. It includes the merged
+    `aa93452a1cbaac4a895ef2d08ab833492b0f4859`. It includes the merged
     [newborn retained-stream fix (#224)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/224)
-    and the [manual-call membership correction proposed in #225](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225).
+    and [manual-call membership correction (#225)](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/225).
     The second correction keeps a named request's birth and removal boundaries
     aligned with accepted manual publications. Registered PlantSimEngine 0.15.1
     does not include these corrections. Use this example project to reproduce
@@ -30,12 +30,13 @@ to run it.
 
 !!! warning "A bounded coupling prototype"
 
-    The dynamic example uses a small synthetic branching program, authored
+    The first dynamic example uses a small synthetic branching program, authored
     hourly weather, illustrative organ masses and construction costs, and
     illustrative physiology parameters. Its explicit conversion from seconds
     to AMAPSim's virtual developmental coordinate is not a phenological
     calibration. Carbon conservation and consistent model execution do not
-    establish physiological validity.
+    establish physiological validity. The short FPA runs below use historical
+    architectural parameters with the same illustrative physiological inputs.
 
 ## Run a few coupled intervals
 
@@ -229,6 +230,84 @@ separate from the architecture RNG. Changing geometry preparation must not
 consume architecture draws. Carbon limitation can change later event ordering;
 the retained guarantee is that each intention is prepared once and the
 abundant case preserves historical architecture and RNG behavior.
+
+## Couple a short Rauh or Merisier FPA run
+
+`fpa_growth.jl` reuses the same application graph with the reviewed Rauh and
+Merisier FPA fixtures. The bounded cases use seed `1` and these explicit inputs:
+
+| Profile | Hourly intervals | Virtual horizon | Internode / Leaf dry mass (g) | Initial reserve: abundant / limited (gC) |
+| --- | ---: | ---: | --- | --- |
+| Rauh | 3 | 1.5 | 0.1 / 0.05 | 10 / 0.3375 |
+| Merisier | 4 | 2.0 | 0.0001 / 0.00005 | 1 / 0.0002875 |
+
+Both organ types use a construction cost of `0.5` gC per g dry mass. These
+coefficients are chosen to exercise funding and deferral; they are not measured
+masses or a calibration of either architecture.
+
+```julia
+include(joinpath(example_dir, "fpa_growth.jl"))
+
+rauh_options = (
+    steps=3, horizon=1.5, seed=1,
+    organs=(
+        Internode=(potential_dry_mass_g=0.1, construction_cost_gC_per_gDM=0.5),
+        Leaf=(potential_dry_mass_g=0.05, construction_cost_gC_per_gDM=0.5),
+    ),
+)
+merisier_options = (steps=4, horizon=2.0, seed=1)
+
+rauh = FPAGrowthExample.run_example(
+    :rauh; rauh_options..., initial_reserve_gC=10.0,
+)
+rauh_limited = FPAGrowthExample.run_example(
+    :rauh; rauh_options..., initial_reserve_gC=0.3375,
+)
+merisier = FPAGrowthExample.run_example(
+    :merisier; merisier_options..., initial_reserve_gC=1.0,
+)
+merisier_limited = FPAGrowthExample.run_example(
+    :merisier; merisier_options..., initial_reserve_gC=0.0002875,
+)
+
+only(last(rauh_limited.frames).plants)
+only(last(merisier_limited.frames).plants)
+```
+
+The FPA bytes and all numeric parameter groups remain unchanged. The example
+adds one explicit botanical role: Rauh production 3, named `feuille`, or
+Merisier production 2, named `feuilles`, realizes native `Leaf` products. This
+annotation is exposed in `mapping`, alongside `raw_parameters` and the effective
+`parameters`. It does not reinterpret every production of Nature 2 as a leaf.
+Rauh's production 2, `inflo`, retains its generic historical carrier; this
+example assigns it no inflorescence physiology.
+
+Each forcing row lasts one physical hour and advances the virtual
+developmental coordinate by `0.5`: `1.5 / 3` for Rauh and `2.0 / 4` for
+Merisier. This is an authored mapping for a short integration check, not a
+Rauh or Merisier growth calendar. The FPA drives
+architecture and potential dimensions; organ dry masses, construction costs
+and physiological parameters remain illustrative inputs. Native leaf width is
+converted from centimetres to metres by the same dimension adapter as above.
+
+The abundant-carbon control uses a plain architectural simulation with the
+same annotated parameters, seed and developmental increments. It supplies no
+light, physiology, demand or allocation applications. Exact comparison of
+botanical state, event queues and the complete serialized architecture RNG
+then distinguishes a coupling effect from the explicit leaf-role annotation.
+Under carbon limitation, the relevant checks are organ-wise deferral, unique
+intention/payment keys and the signed carbon balance at every interval;
+equality with the unrestricted architecture RNG is not promised.
+
+The two limited cases exercise different carbon outcomes. Rauh has one active
+leaf during intervals 2 and 3; its native pruning removes that leaf at the end
+of interval 3. Its net leaf exchange is negative, with about `0.00498` gC paid
+from the reserve. This demonstrates signed accounting through physiology and
+pruning, without claiming that photosynthesis finances its growth. In the
+Merisier case, positive net exchange funds further construction: cumulative
+construction reaches `0.001825` gC, above the `0.0002875` gC initial reserve,
+while some organ intentions are deferred. Neither outcome is a prediction of
+these plants under field conditions.
 
 ## Two plants with overlapping source identifiers
 
@@ -445,8 +524,8 @@ become empty; the plant accounts and architecture RNG remain consistent.
 
 ## Retain native output histories across birth and removal
 
-Both `DynamicGrowthExample.run_example` and
-`TwoPlantGrowthExample.run_example` accept PlantSimEngine's `outputs` selection.
+`DynamicGrowthExample.run_example`, `TwoPlantGrowthExample.run_example` and
+`FPAGrowthExample.run_example` accept PlantSimEngine's `outputs` selection.
 Their default, `outputs=:none`, keeps the example's numeric interval records
 without retaining additional native streams. Set `outputs=:all` to retain every
 application's outputs, or request just the leaf carbon exchange:

@@ -1,0 +1,786 @@
+{
+  "environment": {
+    "amapsim": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+    "julia": "1.13.1",
+    "mtg": "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp",
+    "opt_level": 2,
+    "project": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml",
+    "pse": "/Users/rvezy/.julia/packages/PlantSimEngine/TxZan",
+    "pse_version": "0.15.1",
+    "threads": 1
+  },
+  "cases": [
+    {
+      "capture_preserves_state_rng": true,
+      "mutation_count": 2349666,
+      "profile": "rauh",
+      "stage": 8.0,
+      "capture": {
+        "allocated_bytes": 18234074528,
+        "allocation_count": 129198462,
+        "compile_seconds": 59.947782875,
+        "gc_seconds": 5.776812503,
+        "recompile_seconds": 59.40873354,
+        "seconds": 79.874398417
+      },
+      "full": [
+        {
+          "allocated_bytes": 17267637488,
+          "allocation_count": 114386163,
+          "compile_seconds": 59.997220417,
+          "gc_seconds": 4.615120795,
+          "recompile_seconds": 59.835525876,
+          "seconds": 78.859487292
+        },
+        {
+          "allocated_bytes": 17051304240,
+          "allocation_count": 110794390,
+          "compile_seconds": 0.0,
+          "gc_seconds": 3.965681083,
+          "recompile_seconds": 0.0,
+          "seconds": 17.247438791
+        }
+      ],
+      "operation_counts": {
+        "add": 171688,
+        "mtg_prune": 3782,
+        "mtg_reparent": 31534,
+        "pse_remove": 3782,
+        "pse_reparent": 31534,
+        "write": 2107346
+      },
+      "replays": [
+        {
+          "backend": "mtg",
+          "iteration": 0,
+          "node_count": 81613,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 912255792,
+          "total_including_copy_bytes": 1933435232,
+          "total_including_copy_seconds": 3.1946879580000003,
+          "total_seconds": 2.0950963330000003,
+          "copy_tape": {
+            "allocated_bytes": 1021179440,
+            "allocation_count": 25128564,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.125107,
+            "recompile_seconds": 0.0,
+            "seconds": 1.099591625
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "mtg",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 912255600,
+            "allocation_count": 21553172,
+            "compile_seconds": 0.134433792,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.096334834,
+            "seconds": 2.095079
+          },
+          "refresh": {
+            "allocated_bytes": 192,
+            "allocation_count": 4,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 1.7333e-05
+          }
+        },
+        {
+          "backend": "mtg",
+          "iteration": 1,
+          "node_count": 81613,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 903210048,
+          "total_including_copy_bytes": 1924381040,
+          "total_including_copy_seconds": 2.895366832,
+          "total_seconds": 1.929309666,
+          "copy_tape": {
+            "allocated_bytes": 1021170992,
+            "allocation_count": 25128384,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.091522458,
+            "recompile_seconds": 0.0,
+            "seconds": 0.966057166
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "mtg",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 903210048,
+            "allocation_count": 21409478,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 1.929304541
+          },
+          "refresh": {
+            "allocated_bytes": 0,
+            "allocation_count": 0,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 5.125e-06
+          }
+        },
+        {
+          "backend": "mtg_dict",
+          "iteration": 0,
+          "node_count": 81613,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 591473520,
+          "total_including_copy_bytes": 1612643328,
+          "total_including_copy_seconds": 1.682890875,
+          "total_seconds": 0.7652729580000001,
+          "copy_tape": {
+            "allocated_bytes": 1021169808,
+            "allocation_count": 25128359,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.089902833,
+            "recompile_seconds": 0.0,
+            "seconds": 0.917617917
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "Dict{Symbol, Any}",
+            "backend": "mtg_dict",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, Dict{Symbol, Any}}"
+          },
+          "operations": {
+            "allocated_bytes": 591404016,
+            "allocation_count": 9055379,
+            "compile_seconds": 0.11780325,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.762676541
+          },
+          "refresh": {
+            "allocated_bytes": 69504,
+            "allocation_count": 1385,
+            "compile_seconds": 0.00256625,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.002596417
+          }
+        },
+        {
+          "backend": "mtg_dict",
+          "iteration": 1,
+          "node_count": 81613,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 579508208,
+          "total_including_copy_bytes": 1600678464,
+          "total_including_copy_seconds": 1.604840207,
+          "total_seconds": 0.6613145410000001,
+          "copy_tape": {
+            "allocated_bytes": 1021170256,
+            "allocation_count": 25128371,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.092495,
+            "recompile_seconds": 0.0,
+            "seconds": 0.943525666
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "Dict{Symbol, Any}",
+            "backend": "mtg_dict",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, Dict{Symbol, Any}}"
+          },
+          "operations": {
+            "allocated_bytes": 579508208,
+            "allocation_count": 8859215,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.661313
+          },
+          "refresh": {
+            "allocated_bytes": 0,
+            "allocation_count": 0,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 1.541e-06
+          }
+        },
+        {
+          "backend": "pse",
+          "iteration": 0,
+          "node_count": 81613,
+          "registry_checked": true,
+          "registry_equal": true,
+          "rng_unchanged": true,
+          "scientific_equal": true,
+          "total_allocated_bytes": 3311217216,
+          "total_including_copy_bytes": 4332387584,
+          "total_including_copy_seconds": 9.488309916,
+          "total_seconds": 8.552361416,
+          "copy_tape": {
+            "allocated_bytes": 1021170368,
+            "allocation_count": 25128374,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.089341625,
+            "recompile_seconds": 0.0,
+            "seconds": 0.9359485
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "pse",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": true,
+            "refresh_boundary": "continue!(simulation; steps=0)",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 2402832320,
+            "allocation_count": 48367438,
+            "compile_seconds": 0.476742959,
+            "gc_seconds": 0.197043417,
+            "recompile_seconds": 0.0,
+            "seconds": 6.598949291
+          },
+          "refresh": {
+            "allocated_bytes": 908384896,
+            "allocation_count": 27003960,
+            "compile_seconds": 0.004962625,
+            "gc_seconds": 0.518885041,
+            "recompile_seconds": 0.0,
+            "seconds": 1.953412125
+          }
+        },
+        {
+          "backend": "pse",
+          "iteration": 1,
+          "node_count": 81613,
+          "registry_checked": true,
+          "registry_equal": true,
+          "rng_unchanged": true,
+          "scientific_equal": true,
+          "total_allocated_bytes": 3267363312,
+          "total_including_copy_bytes": 4288533792,
+          "total_including_copy_seconds": 8.051803292,
+          "total_seconds": 7.185260417,
+          "copy_tape": {
+            "allocated_bytes": 1021170480,
+            "allocation_count": 25128377,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.866542875
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "pse",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": true,
+            "refresh_boundary": "continue!(simulation; steps=0)",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 2359168528,
+            "allocation_count": 47683366,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.545091625,
+            "recompile_seconds": 0.0,
+            "seconds": 5.761412792
+          },
+          "refresh": {
+            "allocated_bytes": 908194784,
+            "allocation_count": 27000213,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 1.423847625
+          }
+        }
+      ],
+      "runtime": {
+        "rng_sha256": "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38",
+        "state_sha256": "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+      },
+      "scientific": {
+        "node_count": 81613,
+        "sha256": "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a",
+        "counts": {
+          "AnnualShoot": 10186,
+          "Axis": 10186,
+          "Bud": 10186,
+          "GrowthCycle": 5496,
+          "GrowthUnit": 5496,
+          "Internode": 16364,
+          "Phytomer": 16363,
+          "Plant": 1,
+          "Scene": 1,
+          "Zone": 7334
+        }
+      },
+      "tape_scan": {
+        "allocated_bytes": 0,
+        "allocation_count": 0,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.001359375
+      }
+    },
+    {
+      "capture_preserves_state_rng": true,
+      "mutation_count": 15836,
+      "profile": "merisier",
+      "stage": 3.0,
+      "capture": {
+        "allocated_bytes": 243059216,
+        "allocation_count": 3375543,
+        "compile_seconds": 46.615320333,
+        "gc_seconds": 0.1621495,
+        "recompile_seconds": 46.586331083,
+        "seconds": 46.901421667
+      },
+      "full": [
+        {
+          "allocated_bytes": 384531168,
+          "allocation_count": 5561928,
+          "compile_seconds": 86.864424,
+          "gc_seconds": 0.062068792,
+          "recompile_seconds": 0.32277775,
+          "seconds": 87.008079875
+        },
+        {
+          "allocated_bytes": 68593520,
+          "allocation_count": 433338,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.054736959
+        }
+      ],
+      "operation_counts": {
+        "add": 888,
+        "mtg_prune": 19,
+        "mtg_reparent": 180,
+        "pse_remove": 19,
+        "pse_reparent": 180,
+        "write": 14550
+      },
+      "replays": [
+        {
+          "backend": "mtg",
+          "iteration": 0,
+          "node_count": 745,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 13234976,
+          "total_including_copy_bytes": 19737216,
+          "total_including_copy_seconds": 0.15840533299999998,
+          "total_seconds": 0.152439208,
+          "copy_tape": {
+            "allocated_bytes": 6502240,
+            "allocation_count": 154647,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.005966125
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "mtg",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 13234784,
+            "allocation_count": 206639,
+            "compile_seconds": 0.14397129,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.103321791,
+            "seconds": 0.152424958
+          },
+          "refresh": {
+            "allocated_bytes": 192,
+            "allocation_count": 4,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 1.425e-05
+          }
+        },
+        {
+          "backend": "mtg",
+          "iteration": 1,
+          "node_count": 745,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 4143184,
+          "total_including_copy_bytes": 10639456,
+          "total_including_copy_seconds": 0.013161375000000001,
+          "total_seconds": 0.00759825,
+          "copy_tape": {
+            "allocated_bytes": 6496272,
+            "allocation_count": 154520,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.005563125
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "mtg",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 4143184,
+            "allocation_count": 62371,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.007594792
+          },
+          "refresh": {
+            "allocated_bytes": 0,
+            "allocation_count": 0,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 3.458e-06
+          }
+        },
+        {
+          "backend": "mtg_dict",
+          "iteration": 0,
+          "node_count": 745,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 8728016,
+          "total_including_copy_bytes": 15224000,
+          "total_including_copy_seconds": 0.09321958400000001,
+          "total_seconds": 0.087653667,
+          "copy_tape": {
+            "allocated_bytes": 6495984,
+            "allocation_count": 154519,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.005565917
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "Dict{Symbol, Any}",
+            "backend": "mtg_dict",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, Dict{Symbol, Any}}"
+          },
+          "operations": {
+            "allocated_bytes": 8727824,
+            "allocation_count": 141472,
+            "compile_seconds": 0.083451875,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.083451875,
+            "seconds": 0.0876335
+          },
+          "refresh": {
+            "allocated_bytes": 192,
+            "allocation_count": 4,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 2.0167e-05
+          }
+        },
+        {
+          "backend": "mtg_dict",
+          "iteration": 1,
+          "node_count": 745,
+          "registry_checked": false,
+          "scientific_equal": true,
+          "total_allocated_bytes": 3259808,
+          "total_including_copy_bytes": 9755792,
+          "total_including_copy_seconds": 0.009162041000000001,
+          "total_seconds": 0.003620791,
+          "copy_tape": {
+            "allocated_bytes": 6495984,
+            "allocation_count": 154519,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.00554125
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "Dict{Symbol, Any}",
+            "backend": "mtg_dict",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": false,
+            "refresh_boundary": "none",
+            "root_type": "Node{NodeMTG, Dict{Symbol, Any}}"
+          },
+          "operations": {
+            "allocated_bytes": 3259808,
+            "allocation_count": 54671,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.003619708
+          },
+          "refresh": {
+            "allocated_bytes": 0,
+            "allocation_count": 0,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 1.083e-06
+          }
+        },
+        {
+          "backend": "pse",
+          "iteration": 0,
+          "node_count": 745,
+          "registry_checked": true,
+          "registry_equal": true,
+          "rng_unchanged": true,
+          "scientific_equal": true,
+          "total_allocated_bytes": 58103392,
+          "total_including_copy_bytes": 64599376,
+          "total_including_copy_seconds": 0.565304042,
+          "total_seconds": 0.559652167,
+          "copy_tape": {
+            "allocated_bytes": 6495984,
+            "allocation_count": 154519,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.005651875
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "pse",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": true,
+            "refresh_boundary": "continue!(simulation; steps=0)",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 52582720,
+            "allocation_count": 814663,
+            "compile_seconds": 0.525523625,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.114640375,
+            "seconds": 0.551009459
+          },
+          "refresh": {
+            "allocated_bytes": 5520672,
+            "allocation_count": 162052,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.008642708
+          }
+        },
+        {
+          "backend": "pse",
+          "iteration": 1,
+          "node_count": 745,
+          "registry_checked": true,
+          "registry_equal": true,
+          "rng_unchanged": true,
+          "scientific_equal": true,
+          "total_allocated_bytes": 16474304,
+          "total_including_copy_bytes": 22970224,
+          "total_including_copy_seconds": 0.036339334,
+          "total_seconds": 0.030620334,
+          "copy_tape": {
+            "allocated_bytes": 6495920,
+            "allocation_count": 154518,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.005719
+          },
+          "metadata": {
+            "architecture_decisions_replayed": false,
+            "attributes_type": "MultiScaleTreeGraph.ColumnarAttrs",
+            "backend": "pse",
+            "fingerprint_excluded_keys": [
+              "plantsimengine_status",
+              "node",
+              "_scene_version",
+              "_scene_cache"
+            ],
+            "mutation_timing_includes": "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected",
+            "noop_scan_is_lower_bound": true,
+            "ownership_copy_timed_separately": true,
+            "public_pse_lifecycle": true,
+            "refresh_boundary": "continue!(simulation; steps=0)",
+            "root_type": "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+          },
+          "operations": {
+            "allocated_bytes": 10973808,
+            "allocation_count": 171231,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.022641084
+          },
+          "refresh": {
+            "allocated_bytes": 5500496,
+            "allocation_count": 161603,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.00797925
+          }
+        }
+      ],
+      "runtime": {
+        "rng_sha256": "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb",
+        "state_sha256": "f8f7379bf5a2f271aefeaa6ba630637e96384afd78d8d4074a77cbbb6d44d906"
+      },
+      "scientific": {
+        "node_count": 745,
+        "sha256": "11f6108a09ab5e65828f942d05e09ec7b4c80492f0354bfe89f196f3f7917981",
+        "counts": {
+          "AnnualShoot": 72,
+          "Axis": 72,
+          "Bud": 72,
+          "GrowthCycle": 66,
+          "GrowthUnit": 66,
+          "Internode": 162,
+          "Phytomer": 161,
+          "Plant": 1,
+          "Scene": 1,
+          "Zone": 72
+        }
+      },
+      "tape_scan": {
+        "allocated_bytes": 0,
+        "allocation_count": 0,
+        "compile_seconds": 0.0,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 9.167e-06
+      }
+    }
+  ]
+}

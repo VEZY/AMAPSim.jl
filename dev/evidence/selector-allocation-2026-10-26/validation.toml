@@ -1,0 +1,142 @@
+amapsim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+merisier3_state_rng_equal = true
+phase = "complete"
+project = "/private/tmp/amapsim-pse-selector-testenv-20261026/Project.toml"
+pse = "/private/tmp/amapsim-pse-selector-scope-20261026"
+pse_version = "0.15.1"
+rauh8_state_rng_equal = true
+
+[integration_tests]
+broken = 0
+errors = 0
+failed = 0
+passed = 121
+
+[[merisier3_samples]]
+allocated_bytes = 465715232
+allocation_count = 6987029
+compile_seconds = 82.575761212
+gc_seconds = 0.0
+label = "prime"
+recompile_seconds = 0.540688083
+seconds = 82.661535542
+
+    [merisier3_samples.signature]
+    event_count = 199
+    node_count = 745
+    rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    state_sha256 = "000a9c2a06b4335b0f4703ddb2e1156fa9047dff250aa9776d7bb097fcd16a5d"
+
+        [merisier3_samples.signature.counts]
+        AnnualShoot = 72
+        Axis = 72
+        Bud = 72
+        GrowthCycle = 66
+        GrowthUnit = 66
+        Internode = 162
+        Phytomer = 161
+        Plant = 1
+        Scene = 1
+        Zone = 72
+[[merisier3_samples]]
+allocated_bytes = 68538096
+allocation_count = 433336
+compile_seconds = 0.0
+gc_seconds = 0.0
+label = "before"
+recompile_seconds = 0.0
+seconds = 0.0515625
+
+    [merisier3_samples.signature]
+    event_count = 199
+    node_count = 745
+    rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    state_sha256 = "000a9c2a06b4335b0f4703ddb2e1156fa9047dff250aa9776d7bb097fcd16a5d"
+
+        [merisier3_samples.signature.counts]
+        AnnualShoot = 72
+        Axis = 72
+        Bud = 72
+        GrowthCycle = 66
+        GrowthUnit = 66
+        Internode = 162
+        Phytomer = 161
+        Plant = 1
+        Scene = 1
+        Zone = 72
+[[merisier3_samples]]
+allocated_bytes = 212151680
+allocation_count = 2621692
+compile_seconds = 0.561845875
+gc_seconds = 0.0
+label = "after"
+recompile_seconds = 0.544869917
+seconds = 0.610412417
+
+    [merisier3_samples.signature]
+    event_count = 199
+    node_count = 745
+    rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    state_sha256 = "000a9c2a06b4335b0f4703ddb2e1156fa9047dff250aa9776d7bb097fcd16a5d"
+
+        [merisier3_samples.signature.counts]
+        AnnualShoot = 72
+        Axis = 72
+        Bud = 72
+        GrowthCycle = 66
+        GrowthUnit = 66
+        Internode = 162
+        Phytomer = 161
+        Plant = 1
+        Scene = 1
+        Zone = 72
+[[merisier3_samples]]
+allocated_bytes = 65078128
+allocation_count = 308109
+compile_seconds = 0.0
+gc_seconds = 0.0
+label = "after-warm"
+recompile_seconds = 0.0
+seconds = 0.046716041
+
+    [merisier3_samples.signature]
+    event_count = 199
+    node_count = 745
+    rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    state_sha256 = "000a9c2a06b4335b0f4703ddb2e1156fa9047dff250aa9776d7bb097fcd16a5d"
+
+        [merisier3_samples.signature.counts]
+        AnnualShoot = 72
+        Axis = 72
+        Bud = 72
+        GrowthCycle = 66
+        GrowthUnit = 66
+        Internode = 162
+        Phytomer = 161
+        Plant = 1
+        Scene = 1
+        Zone = 72
+
+[rauh8_signature]
+event_count = 36110
+node_count = 81613
+rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+state_sha256 = "8b94a1fd2d27a01867fd3702a9f241168c1b7c07471e7f76beacba8f761ca19f"
+
+    [rauh8_signature.counts]
+    AnnualShoot = 10186
+    Axis = 10186
+    Bud = 10186
+    GrowthCycle = 5496
+    GrowthUnit = 5496
+    Internode = 16364
+    Phytomer = 16363
+    Plant = 1
+    Scene = 1
+    Zone = 7334
+
+[unit_tests]
+broken = 0
+errors = 0
+failed = 0
+passed = 23

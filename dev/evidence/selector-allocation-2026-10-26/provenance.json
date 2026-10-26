@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-26",
+  "amapsim_before": {
+    "commit": "13fcbaa18cd73e8fe1d6ed055bcb3d89f02713a8",
+    "roadmap_sha256": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af",
+    "architecture_sha256": "b5c906b143f8da80098431fe49e3cbd4cda8cd48f75630f5eed83287ccfeb263"
+  },
+  "amapsim_source_unchanged": true,
+  "roadmap_sha256_after": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af",
+  "pse_baseline_revision": "aa93452a1cbaac4a895ef2d08ab833492b0f4859",
+  "pse_upstream_base": "0c0a9626dde2f114ff55dbba4cda6f6a4078f45a",
+  "pse_candidate_commit": "a0c6123319055c77bba6f2028dae74db255ddb97",
+  "pull_request": "https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/229",
+  "pull_request_draft": true,
+  "candidate_method_matches_published_source_ignoring_comments_and_whitespace": true,
+  "candidate_method_sha256": "13dbab694cb2fa7b7f26d8d8aa6addea7a6a56cd2f73321fc7eb342d7af68161",
+  "medians": {
+    "seconds": {
+      "before": 16.726751458,
+      "after": 16.299186166,
+      "relative_reduction": 0.025561765120597046
+    },
+    "allocated_bytes": {
+      "before": 17047414496,
+      "after": 16452240992,
+      "relative_reduction": 0.03491283115921484
+    },
+    "allocation_count": {
+      "before": 110786777,
+      "after": 89254047,
+      "relative_reduction": 0.19436191378687728
+    },
+    "gc_seconds": {
+      "before": 3.814785544,
+      "after": 3.810867704,
+      "relative_reduction": 0.0010270144821540317
+    }
+  },
+  "test_assertions": 144,
+  "all_counted_tests_passed": true,
+  "kaimon_completed_measurement_eval": "0155dec1",
+  "kaimon_completed_validation_eval": "868de125",
+  "kaimon_cleanup_receipt": "(profiling_running = false, profiling_guard_closed = true, profiling_log_closed = true, profiling_guard_fired = true, validation_running = false, validation_guard_closed = true, validation_log_closed = true, validation_guard_fired = false, validation_lifetime_seconds = 673.343594167)",
+  "signature_protocol": "normalized 21-attribute topology, events, development-site and branching ledgers, queue and time via streaming Serialization, plus complete RNG Serialization SHA256",
+  "cohort_sample_count": 3
+}

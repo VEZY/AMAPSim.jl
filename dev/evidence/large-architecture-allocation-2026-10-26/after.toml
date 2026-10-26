@@ -1,0 +1,102 @@
+phase = "after-complete"
+
+[[checks]]
+rng_equal = true
+rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+stage = 8
+state_equal = true
+state_sha256 = "4765065ca9842be3e9757ea9189898599477ffd149fa858f4157ceed3b840639"
+
+    [checks.counts]
+    AnnualShoot_count = 10186
+    Axis_count = 10186
+    Bud_count = 10186
+    GrowthCycle_count = 5496
+    GrowthUnit_count = 5496
+    Internode_count = 16364
+    Phytomer_count = 16363
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 7334
+    development_site_count = 32328
+    event_count = 36110
+    node_count = 81613
+    pending_event_count = 10186
+[[checks]]
+rng_equal = true
+rng_sha256 = "4c6eb54cb4579ab61ddd867d8a78b86cff4c41fcc6f142d992cbe6466f26ac6d"
+stage = 14
+state_equal = true
+state_sha256 = "c2b0570aa3162975e770b20cda9c140350d3bb4e13ef1c47c396365b99d728fc"
+
+    [checks.counts]
+    AnnualShoot_count = 28333
+    Axis_count = 28333
+    Bud_count = 28333
+    GrowthCycle_count = 16404
+    GrowthUnit_count = 16404
+    Internode_count = 50502
+    Phytomer_count = 50501
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 22088
+    development_site_count = 186129
+    event_count = 211193
+    node_count = 240900
+    pending_event_count = 28333
+
+[environment]
+amapsim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+architecture_source_sha256 = "b5c906b143f8da80098431fe49e3cbd4cda8cd48f75630f5eed83287ccfeb263"
+julia_version = "1.13.1"
+opt_level = 2
+plant_sim_engine = "/Users/rvezy/.julia/packages/PlantSimEngine/TxZan"
+plant_sim_engine_version = "0.15.1"
+project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+threads = 1
+
+[[samples]]
+allocated_bytes = 4354848304
+allocation_count = 71797547
+compile_seconds = 124.55953131
+gc_seconds = 1.15266254
+label = "prime"
+recompile_seconds = 0.0
+seconds = 124.960344458
+stage = 3
+[[samples]]
+allocated_bytes = 17046782736
+allocation_count = 110807345
+compile_seconds = 0.147057997
+gc_seconds = 4.082084204
+label = "prime"
+recompile_seconds = 0.0
+seconds = 16.987726125
+stage = 8
+[[samples]]
+allocated_bytes = 17045435824
+allocation_count = 110743285
+compile_seconds = 0.0
+gc_seconds = 3.894836755
+label = "after"
+recompile_seconds = 0.0
+seconds = 16.655919959
+stage = 8
+[[samples]]
+allocated_bytes = 96032758512
+allocation_count = 617241255
+compile_seconds = 0.017107125
+gc_seconds = 32.888234045
+label = "after"
+recompile_seconds = 0.0
+seconds = 121.364769791
+stage = 14
+[[samples]]
+allocated_bytes = 96042344336
+allocation_count = 617238868
+compile_seconds = 0.0
+gc_seconds = 33.55271217
+label = "after-warm"
+recompile_seconds = 0.0
+seconds = 123.027689041
+stage = 14

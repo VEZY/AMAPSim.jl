@@ -1392,6 +1392,15 @@ function _foreach_emitted_axillary_slot!(
     return nothing
 end
 
+# Project the selected field while the concrete lateral type is known. Reading
+# `.zones` through the heterogeneous production vector otherwise boxes and
+# copies the entire immutable tuple, including both large parameter zones.
+Base.@noinline _lateral_production_zone(lateral::LateralProductionParameters, index) =
+    lateral.zones[index]
+
+Base.@noinline _lateral_production_zone_branching(lateral::LateralProductionParameters, index) =
+    lateral.zones[index].branching
+
 function _plan_immediate_branches!(
     state::ApicalBudState{T},
     rng,
@@ -1472,7 +1481,7 @@ function _plan_immediate_branches!(
             state.immediate_semimarkov_states[lateral_index] =
                 ImmediateSemiMarkovState()
         end
-        zone = lateral.zones[zone_index]
+        zone = _lateral_production_zone(lateral, zone_index)
         is_markov = lateral.branching_models[2] == MarkovModel
         branched = if is_markov
             previous_position =
@@ -1488,7 +1497,7 @@ function _plan_immediate_branches!(
             else
                 1 <= previous_zone_index <= length(lateral.zones) ||
                     throw(BoundsError(lateral.zones, previous_zone_index))
-                lateral.zones[previous_zone_index::Int].branching
+                _lateral_production_zone_branching(lateral, previous_zone_index::Int)
             end
             previous_branched = _immediate_state_from_branching_site(
                 state.legacy_branching_states[lateral_index],
@@ -3491,7 +3500,7 @@ function _physical_branching_site(
         phytomer=previous_phytomer,
         position=previous_position,
         zone_index=previous_zone_index,
-        branching=lateral.zones[previous_zone_index].branching,
+        branching=_lateral_production_zone_branching(lateral, previous_zone_index),
     )
 end
 
@@ -3826,7 +3835,7 @@ function _plan_delayed_branches!(
                 _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
-            zone = lateral.zones[zone_index]
+            zone = _lateral_production_zone(lateral, zone_index)
             delayed_counting_unit = is_markov ?
                                     _delayed_markov_scan_counting_unit(
                 phytomer,
@@ -4181,7 +4190,7 @@ function _plan_cycle_delayed_branches!(
                 _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
-            zone = lateral.zones[zone_index]
+            zone = _lateral_production_zone(lateral, zone_index)
             if basal_position > end_position
                 previous_legacy_state = BranchingSiteUnbranched
                 phytomer[:BranchingState] = "cycle_delayed_unbranched"
@@ -4458,7 +4467,7 @@ function _plan_traumatic_branches!(
                 _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
-            zone = lateral.zones[zone_index]
+            zone = _lateral_production_zone(lateral, zone_index)
             emitted_branch = if is_markov
                 if basal_position < start_position
                     previous_legacy_state = BranchingSiteUndefined

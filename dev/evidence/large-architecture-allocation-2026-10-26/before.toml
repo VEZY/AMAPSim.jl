@@ -1,0 +1,1376 @@
+phase = "before-complete"
+
+[environment]
+amapsim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+architecture_source_sha256 = "386e68c25b72f083b9511aeae2d55ca8e7dd3b4f2750b42ccb864efb3ee6c826"
+input_sha256 = "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56"
+julia_version = "1.13.1"
+opt_level = 2
+plant_sim_engine = "/Users/rvezy/.julia/packages/PlantSimEngine/TxZan"
+plant_sim_engine_version = "0.15.1"
+project = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/examples/interactive_growth/Project.toml"
+threads = 1
+
+[[profiles]]
+allocated_bytes = 19739043120
+allocation_count = 111079647
+compile_seconds = 0.0
+delay_seconds = 0.005
+gc_seconds = 5.04485783
+kind = "CPU"
+recompile_seconds = 0.0
+seconds = 21.47180075
+stage = 8
+state_equal = true
+[[profiles]]
+allocated_bytes = 19745106752
+allocation_count = 111141863
+compile_seconds = 0.0
+gc_seconds = 4.525113085
+kind = "allocations"
+recompile_seconds = 0.0
+sample_count = 1194
+sample_rate = 1.0e-5
+seconds = 20.481972417
+stage = 8
+state_equal = true
+
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1475"
+    sampled_allocations = 5
+    sampled_bytes = 47592
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1491"
+    sampled_allocations = 6
+    sampled_bytes = 42304
+    [[profiles.frames]]
+    label = "#_physical_branching_site#339 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:0"
+    sampled_allocations = 2
+    sampled_bytes = 21168
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1489"
+    sampled_allocations = 2
+    sampled_bytes = 21152
+    [[profiles.frames]]
+    label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5210"
+    sampled_allocations = 3
+    sampled_bytes = 10912
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3884"
+    sampled_allocations = 2
+    sampled_bytes = 10864
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3830"
+    sampled_allocations = 1
+    sampled_bytes = 10848
+    [[profiles.frames]]
+    label = "#_physical_branching_site#339 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3490"
+    sampled_allocations = 2
+    sampled_bytes = 10584
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3829"
+    sampled_allocations = 1
+    sampled_bytes = 10576
+    [[profiles.frames]]
+    label = "getproperty @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl:105"
+    sampled_allocations = 15
+    sampled_bytes = 9240
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1422"
+    sampled_allocations = 3
+    sampled_bytes = 2928
+    [[profiles.frames]]
+    label = "node_mtg @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:425"
+    sampled_allocations = 83
+    sampled_bytes = 2656
+    [[profiles.frames]]
+    label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:476"
+    sampled_allocations = 123
+    sampled_bytes = 1920
+    [[profiles.frames]]
+    label = "_application_target_template_key @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:1928"
+    sampled_allocations = 25
+    sampled_bytes = 1904
+    [[profiles.frames]]
+    label = "ColumnarAttrs @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:241"
+    sampled_allocations = 7
+    sampled_bytes = 1776
+    [[profiles.frames]]
+    label = "_to_columnar_attrs @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:128"
+    sampled_allocations = 20
+    sampled_bytes = 1688
+    [[profiles.frames]]
+    label = "iterate @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:824"
+    sampled_allocations = 69
+    sampled_bytes = 1528
+    [[profiles.frames]]
+    label = "_validate_organ_attributes @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1371"
+    sampled_allocations = 16
+    sampled_bytes = 1496
+    [[profiles.frames]]
+    label = "_child_reiteration_order @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3684"
+    sampled_allocations = 1
+    sampled_bytes = 1488
+    [[profiles.frames]]
+    label = "LifecycleObjectSnapshot @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:303"
+    sampled_allocations = 9
+    sampled_bytes = 1200
+    [[profiles.frames]]
+    label = "_get_value @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:403"
+    sampled_allocations = 113
+    sampled_bytes = 1000
+    [[profiles.frames]]
+    label = "_lifecycle_object_snapshot @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1215"
+    sampled_allocations = 7
+    sampled_bytes = 968
+    [[profiles.frames]]
+    label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:482"
+    sampled_allocations = 40
+    sampled_bytes = 960
+    [[profiles.frames]]
+    label = "_status_data! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1356"
+    sampled_allocations = 10
+    sampled_bytes = 928
+    [[profiles.frames]]
+    label = "ApicalBudState @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:90"
+    sampled_allocations = 2
+    sampled_bytes = 896
+    [[profiles.frames]]
+    label = "_refresh_environment_bindings_for_objects @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/environment_bindings.jl:643"
+    sampled_allocations = 11
+    sampled_bytes = 704
+    [[profiles.frames]]
+    label = "reparent_object! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1587"
+    sampled_allocations = 4
+    sampled_bytes = 648
+    [[profiles.frames]]
+    label = "_refresh_object_ancestor_ids! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1250"
+    sampled_allocations = 1
+    sampled_bytes = 632
+    [[profiles.frames]]
+    label = "#_axis_initial_physiological_age#22 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:93"
+    sampled_allocations = 21
+    sampled_bytes = 596
+    [[profiles.frames]]
+    label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:490"
+    sampled_allocations = 54
+    sampled_bytes = 592
+    [[profiles.frames]]
+    label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2262"
+    sampled_allocations = 1
+    sampled_bytes = 528
+    [[profiles.frames]]
+    label = "_application_target_template_key @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:1932"
+    sampled_allocations = 6
+    sampled_bytes = 480
+    [[profiles.frames]]
+    label = "#add_organ!#89 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1476"
+    sampled_allocations = 4
+    sampled_bytes = 456
+    [[profiles.frames]]
+    label = "_apply_growth_attrs! @ /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/growth/growth_api.jl:46"
+    sampled_allocations = 13
+    sampled_bytes = 448
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3736"
+    sampled_allocations = 7
+    sampled_bytes = 392
+    [[profiles.frames]]
+    label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1391"
+    sampled_allocations = 4
+    sampled_bytes = 360
+    [[profiles.frames]]
+    label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1392"
+    sampled_allocations = 9
+    sampled_bytes = 352
+    [[profiles.frames]]
+    label = "Status @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/component_models/Status.jl:71"
+    sampled_allocations = 21
+    sampled_bytes = 336
+    [[profiles.frames]]
+    label = "traverse_no_filter @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:94"
+    sampled_allocations = 2
+    sampled_bytes = 328
+    [[profiles.frames]]
+    label = "_remove_node! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:480"
+    sampled_allocations = 40
+    sampled_bytes = 320
+    [[profiles.frames]]
+    label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1384"
+    sampled_allocations = 4
+    sampled_bytes = 320
+    [[profiles.frames]]
+    label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2238"
+    sampled_allocations = 7
+    sampled_bytes = 304
+    [[profiles.frames]]
+    label = "_adjacent_axis_phytomer @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3443"
+    sampled_allocations = 2
+    sampled_bytes = 288
+    [[profiles.frames]]
+    label = "_push_index! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:940"
+    sampled_allocations = 6
+    sampled_bytes = 288
+    [[profiles.frames]]
+    label = "#_organ_status#88 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1390"
+    sampled_allocations = 6
+    sampled_bytes = 264
+    [[profiles.frames]]
+    label = "#_register_object_without_lifecycle!#86 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1310"
+    sampled_allocations = 3
+    sampled_bytes = 256
+    [[profiles.frames]]
+    label = "iterate @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:823"
+    sampled_allocations = 30
+    sampled_bytes = 240
+    [[profiles.frames]]
+    label = "_axis_owned_nodes @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2553"
+    sampled_allocations = 3
+    sampled_bytes = 240
+    [[profiles.frames]]
+    label = "_record_added_objects! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1230"
+    sampled_allocations = 13
+    sampled_bytes = 240
+    [[profiles.frames]]
+    label = "Object @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:49"
+    sampled_allocations = 7
+    sampled_bytes = 240
+    [[profiles.frames]]
+    label = "_status_data! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1344"
+    sampled_allocations = 15
+    sampled_bytes = 224
+    [[profiles.frames]]
+    label = "_axis_owned_nodes @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2550"
+    sampled_allocations = 4
+    sampled_bytes = 208
+    [[profiles.frames]]
+    label = "_remove_node! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:475"
+    sampled_allocations = 23
+    sampled_bytes = 192
+    [[profiles.frames]]
+    label = "#349 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4030"
+    sampled_allocations = 2
+    sampled_bytes = 184
+    [[profiles.frames]]
+    label = "#_update_axis_dimensions!#277 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2629"
+    sampled_allocations = 10
+    sampled_bytes = 176
+    [[profiles.frames]]
+    label = "_update_lateral_insertion_angles! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2900"
+    sampled_allocations = 7
+    sampled_bytes = 176
+    [[profiles.frames]]
+    label = "_materialize_delayed_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4673"
+    sampled_allocations = 2
+    sampled_bytes = 176
+    [[profiles.frames]]
+    label = "internode_dimensions @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:127"
+    sampled_allocations = 11
+    sampled_bytes = 176
+    [[profiles.frames]]
+    label = "#_extend_compiled_scene#258 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:3575"
+    sampled_allocations = 2
+    sampled_bytes = 160
+    [[profiles.frames]]
+    label = "_remove_node! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:476"
+    sampled_allocations = 20
+    sampled_bytes = 160
+    [[profiles.frames]]
+    label = "_lifecycle_object_snapshot @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1210"
+    sampled_allocations = 5
+    sampled_bytes = 160
+    [[profiles.frames]]
+    label = "_materialize_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4783"
+    sampled_allocations = 1
+    sampled_bytes = 144
+    [[profiles.frames]]
+    label = "_geometry_position_for_phytomer @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2496"
+    sampled_allocations = 1
+    sampled_bytes = 144
+    [[profiles.frames]]
+    label = "#_read_explicit_or_legacy_age#21 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:64"
+    sampled_allocations = 3
+    sampled_bytes = 141
+    [[profiles.frames]]
+    label = "_plan_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1853"
+    sampled_allocations = 5
+    sampled_bytes = 128
+    [[profiles.frames]]
+    label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3249"
+    sampled_allocations = 4
+    sampled_bytes = 128
+    [[profiles.frames]]
+    label = "ColumnarAttrs @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:233"
+    sampled_allocations = 4
+    sampled_bytes = 128
+    [[profiles.frames]]
+    label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5456"
+    sampled_allocations = 6
+    sampled_bytes = 128
+    [[profiles.frames]]
+    label = "_axis_owned_nodes @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2546"
+    sampled_allocations = 4
+    sampled_bytes = 128
+    [[profiles.frames]]
+    label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2155"
+    sampled_allocations = 1
+    sampled_bytes = 128
+    [[profiles.frames]]
+    label = "_copy_apical_bud_state @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:139"
+    sampled_allocations = 3
+    sampled_bytes = 118
+    [[profiles.frames]]
+    label = "_add_node_with_attrs! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:446"
+    sampled_allocations = 14
+    sampled_bytes = 112
+    [[profiles.frames]]
+    label = "internode_dimensions @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:131"
+    sampled_allocations = 3
+    sampled_bytes = 96
+    [[profiles.frames]]
+    label = "internode_dimensions @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:100"
+    sampled_allocations = 6
+    sampled_bytes = 96
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3931"
+    sampled_allocations = 4
+    sampled_bytes = 96
+    [[profiles.frames]]
+    label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:466"
+    sampled_allocations = 5
+    sampled_bytes = 96
+    [[profiles.frames]]
+    label = "_remove_node! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:473"
+    sampled_allocations = 12
+    sampled_bytes = 96
+    [[profiles.frames]]
+    label = "_refresh_environment_bindings_for_objects @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/environment_bindings.jl:627"
+    sampled_allocations = 8
+    sampled_bytes = 88
+    [[profiles.frames]]
+    label = "_build_apical_bud_state @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:729"
+    sampled_allocations = 3
+    sampled_bytes = 83
+    [[profiles.frames]]
+    label = "#advance_vigor#91 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl:1057"
+    sampled_allocations = 4
+    sampled_bytes = 82
+    [[profiles.frames]]
+    label = "_BranchingSiteLedgerPatch @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1157"
+    sampled_allocations = 1
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "_apply_growth_attrs! @ /Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/growth/growth_api.jl:45"
+    sampled_allocations = 5
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "Node @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:149"
+    sampled_allocations = 2
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "#_mark_bindings_dirty!#84 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:869"
+    sampled_allocations = 5
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1503"
+    sampled_allocations = 3
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "ColumnarAttrs @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:239"
+    sampled_allocations = 1
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5352"
+    sampled_allocations = 1
+    sampled_bytes = 80
+    [[profiles.frames]]
+    label = "#_extend_compiled_scene#258 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:3241"
+    sampled_allocations = 5
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "_materialize_delayed_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:0"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4893"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "#Object#46 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:197"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "NodeAttrRef @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:228"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "_next_child_index @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:519"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "_materialize_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4743"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.frames]]
+    label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5028"
+    sampled_allocations = 1
+    sampled_bytes = 56
+    [[profiles.frames]]
+    label = "#advance_vigor#91 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/kernels.jl:1050"
+    sampled_allocations = 2
+    sampled_bytes = 56
+    [[profiles.frames]]
+    label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5029"
+    sampled_allocations = 1
+    sampled_bytes = 56
+    [[profiles.frames]]
+    label = "sample_categorical @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/stochastic/sampling.jl:551"
+    sampled_allocations = 2
+    sampled_bytes = 56
+    [[profiles.frames]]
+    label = "_materialize_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4774"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1448"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "valueat @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl:0"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1423"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2111"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_geometry_reference_age @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2537"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_advance_initial_dormancy! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:569"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_mark_environment_bindings_dirty! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:844"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "#_register_object_without_lifecycle!#86 @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1315"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_register_mtg_object_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:268"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_materialize_delayed_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4649"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.frames]]
+    label = "_remove_node! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:478"
+    sampled_allocations = 3
+    sampled_bytes = 40
+    [[profiles.frames]]
+    label = "_append_descendant_ids! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/selectors.jl:508"
+    sampled_allocations = 5
+    sampled_bytes = 40
+    [[profiles.frames]]
+    label = "node_id @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:411"
+    sampled_allocations = 5
+    sampled_bytes = 40
+    [[profiles.frames]]
+    label = "_materialize_delayed_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4730"
+    sampled_allocations = 1
+    sampled_bytes = 40
+    [[profiles.frames]]
+    label = "_register_mtg_object_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:269"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#sample_delayed_markov_state#110 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl:844"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1414"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "Node @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:146"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_plan_initial_pruning @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3097"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_axis_growth_units @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3021"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_set_status_source_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1037"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4883"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_materialize_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4761"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1415"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3288"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_materialize_lateral_branching_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4889"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1443"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#traverse#77 @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:171"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_axis_initial_reference_age @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3664"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#_plan_immediate_branches!#270 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1436"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_refresh_environment_bindings_for_objects @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/environment_bindings.jl:637"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_append_descendant_ids! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/selectors.jl:506"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3286"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3287"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3777"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_instance_roots_in_subtree @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1507"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#sample_immediate_markov_state#100 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/branching.jl:425"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "#_plan_cycle_delayed_branches!#351 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4076"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.frames]]
+    label = "_remove_child_link! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1498"
+    sampled_allocations = 1
+    sampled_bytes = 24
+    [[profiles.frames]]
+    label = "#_update_lateral_insertion_angles!##2 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2829"
+    sampled_allocations = 3
+    sampled_bytes = 24
+    [[profiles.frames]]
+    label = "_discard_traversal_cache! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Node.jl:694"
+    sampled_allocations = 1
+    sampled_bytes = 24
+    [[profiles.frames]]
+    label = "#_branching_site_states!##0 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1193"
+    sampled_allocations = 1
+    sampled_bytes = 19
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3805"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_instance_for_object @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1263"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3928"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3874"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_union_selector_candidates! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/compilation.jl:473"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3753"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_set_status_source_identity! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1036"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3770"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3274"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#traverse#77 @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/compute_MTG/traverse.jl:200"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_materialize_apical_test! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2221"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_plan_initial_pruning @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3071"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#_physical_branching_site#339 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3466"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_refresh_object_ancestor_ids! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1251"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_axis_reiteration_context @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3674"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_append_descendant_ids! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/selectors.jl:510"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5416"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_plan_initial_pruning @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3086"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_set_value! @ /Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/types/Attributes.jl:393"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#schedule_event!#60 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/event_queue.jl:146"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "reparent_object! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1594"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3809"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5166"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "LifecycleReparentEvent @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:316"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.frames]]
+    label = "Status @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/component_models/Status.jl:65"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "_branch_phyllotaxy @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2759"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "_cleanup_floating_immediate_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3267"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "_materialize_delayed_branches! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4710"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "#_plan_delayed_branches!#341 @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3839"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "reparent_object! @ /Users/rvezy/.julia/packages/PlantSimEngine/TxZan/src/composite_model/registry_topology.jl:1607"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "_process_apical_growth_event! @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5308"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.frames]]
+    label = "_branch_phyllotaxy @ /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2800"
+    sampled_allocations = 1
+    sampled_bytes = 8
+
+    [[profiles.types]]
+    label = "Tuple{AMAPSim.LateralProductionZone{AMAPSim.ParameterGroup{@NamedTuple{delayed_type_1_minimum_jump::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_count::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_pro"
+    sampled_allocations = 11
+    sampled_bytes = 116352
+    [[profiles.types]]
+    label = "AMAPSim.AMAPSimParameters{AMAPSim.AxisParameters{AMAPSim.ParameterGroup{@NamedTuple{maximum_branching_order_nature_zero::AMAPSim.ParameterCurve{Float64, Nothing}, maximum_reiteration_order::AMAPSim.ParameterCurve{Float64, Nothing}, maximum_"
+    sampled_allocations = 3
+    sampled_bytes = 32544
+    [[profiles.types]]
+    label = "AMAPSim.LateralProductionZone{AMAPSim.ParameterGroup{@NamedTuple{delayed_type_1_minimum_jump::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_count::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_probabili"
+    sampled_allocations = 3
+    sampled_bytes = 15880
+    [[profiles.types]]
+    label = "AMAPSim.ParameterGroup{@NamedTuple{delayed_type_1_minimum_jump::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_count::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_probability::AMAPSim.ParameterSurface{F"
+    sampled_allocations = 3
+    sampled_bytes = 15840
+    [[profiles.types]]
+    label = "Tuple{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, Int64, Int64, AMAPSim.ParameterGroup{@NamedTuple{delayed_type_1_minimum_jump::AMAPSim.ParameterSurface{Float64}, delayed_type_1_jump_variation_c"
+    sampled_allocations = 1
+    sampled_bytes = 5304
+    [[profiles.types]]
+    label = "@NamedTuple{reference_axis_progression_probability::AMAPSim.ParameterCurve{Float64, Nothing}, local_growth_rhythm::AMAPSim.ParameterCurve{Float64, Nothing}, physiological_age_increment::AMAPSim.ParameterCurve{Float64, Nothing}, dormancy_agi"
+    sampled_allocations = 1
+    sampled_bytes = 5192
+    [[profiles.types]]
+    label = "AMAPSim.ParameterGroup{@NamedTuple{nature::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_count::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_probability::AMAPSim.ParameterCurve{Float64, Interpolations.Extrapolation{Float64, 1, In"
+    sampled_allocations = 3
+    sampled_bytes = 2928
+    [[profiles.types]]
+    label = "MultiScaleTreeGraph.NodeMTG"
+    sampled_allocations = 83
+    sampled_bytes = 2656
+    [[profiles.types]]
+    label = "Memory{Symbol}"
+    sampled_allocations = 13
+    sampled_bytes = 2504
+    [[profiles.types]]
+    label = "Memory{Any}"
+    sampled_allocations = 12
+    sampled_bytes = 2440
+    [[profiles.types]]
+    label = "Int64"
+    sampled_allocations = 281
+    sampled_bytes = 2248
+    [[profiles.types]]
+    label = "@NamedTuple{nature::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_count::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_probability::AMAPSim.ParameterCurve{Float64, Interpolations.Extrapolation{Float64, 1, Interpolations.GriddedInt"
+    sampled_allocations = 2
+    sampled_bytes = 1984
+    [[profiles.types]]
+    label = "PlantSimEngine.var\"#_application_target_template_key##0#_application_target_template_key##1\"{PlantSimEngine.SelectorCandidateIndex{Tuple{}, Dict{Symbol, Tuple{Int64}}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Set{Plan"
+    sampled_allocations = 23
+    sampled_bytes = 1840
+    [[profiles.types]]
+    label = "AMAPSim.ParameterGroup{@NamedTuple{maximum_branching_order_nature_zero::AMAPSim.ParameterCurve{Float64, Nothing}, maximum_reiteration_order::AMAPSim.ParameterCurve{Float64, Nothing}, maximum_immediate_branching_order::AMAPSim.ParameterCurve"
+    sampled_allocations = 1
+    sampled_bytes = 1488
+    [[profiles.types]]
+    label = "Float64"
+    sampled_allocations = 103
+    sampled_bytes = 1480
+    [[profiles.types]]
+    label = "Memory{PlantSimEngine.ObjectId}"
+    sampled_allocations = 4
+    sampled_bytes = 992
+    [[profiles.types]]
+    label = "@NamedTuple{nature::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_count::AMAPSim.ParameterCurve{Float64, Nothing}, axillary_probability::AMAPSim.ParameterCurve{Float64, Nothing}, production_start::AMAPSim.ParameterCurve{Float64, Nothin"
+    sampled_allocations = 1
+    sampled_bytes = 960
+    [[profiles.types]]
+    label = "@NamedTuple{Order::Int64, ReiterationOrder::Int64, DevelopmentSiteCount::Int64, PhytomerCount::Int64, InitialPhyllotaxyAngle::Float64, Phyllotaxy::Float64, Nature::Int64, State::String, BirthTime::Float64, BranchingType::String, LateralProd"
+    sampled_allocations = 6
+    sampled_bytes = 960
+    [[profiles.types]]
+    label = "Memory{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+    sampled_allocations = 14
+    sampled_bytes = 912
+    [[profiles.types]]
+    label = "@NamedTuple{ZonePhytomerIndex::Int64, GrowthUnitPhytomerIndex::Int64, CyclePhytomerIndex::Int64, AxisPhytomerIndex::Int64, LegacyZoneTestIndex::Int64, LegacyGrowthUnitTestIndex::Int64, LegacyCycleTestIndex::Int64, LegacyAxisTestIndex::Int64"
+    sampled_allocations = 8
+    sampled_bytes = 896
+    [[profiles.types]]
+    label = "AMAPSim.ApicalBudState{Float64}"
+    sampled_allocations = 2
+    sampled_bytes = 896
+    [[profiles.types]]
+    label = "Memory{UInt8}"
+    sampled_allocations = 27
+    sampled_bytes = 856
+    [[profiles.types]]
+    label = "PlantSimEngine.ObjectId{Int64}"
+    sampled_allocations = 69
+    sampled_bytes = 848
+    [[profiles.types]]
+    label = "Tuple{Tuple{Symbol, PlantSimEngine.ObjectId{Int64}}, Tuple{Symbol, Symbol}, Tuple{Symbol, Nothing}, Tuple{Symbol, Nothing}}"
+    sampled_allocations = 16
+    sampled_bytes = 768
+    [[profiles.types]]
+    label = "AMAPSim.ParameterCurve{Float64, Nothing}"
+    sampled_allocations = 8
+    sampled_bytes = 768
+    [[profiles.types]]
+    label = "Tuple{Symbol, Nothing}"
+    sampled_allocations = 80
+    sampled_bytes = 640
+    [[profiles.types]]
+    label = "Tuple{Symbol, Symbol}"
+    sampled_allocations = 38
+    sampled_bytes = 608
+    [[profiles.types]]
+    label = "Pair{Symbol, Int64}"
+    sampled_allocations = 21
+    sampled_bytes = 576
+    [[profiles.types]]
+    label = "NTuple{32, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 2
+    sampled_bytes = 528
+    [[profiles.types]]
+    label = "Pair{Symbol, Float64}"
+    sampled_allocations = 19
+    sampled_bytes = 528
+    [[profiles.types]]
+    label = "NTuple{21, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 3
+    sampled_bytes = 528
+    [[profiles.types]]
+    label = "Tuple{PlantSimEngine.ObjectId{Int64}, Symbol, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 21
+    sampled_bytes = 504
+    [[profiles.types]]
+    label = "PlantSimEngine.SelectorCandidateIndex{Tuple{}, Dict{Symbol, Tuple{Int64}}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Dict{Any, Any}, Set{PlantSimEngine.ObjectId}, Dict{Symbol, Set{Union{Symbol, PlantSimEngine.ObjectId}}}, Dict{Any, An"
+    sampled_allocations = 6
+    sampled_bytes = 480
+    [[profiles.types]]
+    label = "Dict{Symbol, Any}"
+    sampled_allocations = 6
+    sampled_bytes = 480
+    [[profiles.types]]
+    label = "@NamedTuple{Length::Float64, Width::Float64, Thickness::Float64, GeometryPosition::Int64, IndexFromTheoreticalEnd::Int64}"
+    sampled_allocations = 10
+    sampled_bytes = 464
+    [[profiles.types]]
+    label = "Tuple{PlantSimEngine.ObjectId{Int64}, Symbol, Symbol}"
+    sampled_allocations = 19
+    sampled_bytes = 456
+    [[profiles.types]]
+    label = "Memory{Union{}}"
+    sampled_allocations = 3
+    sampled_bytes = 432
+    [[profiles.types]]
+    label = "Vector{Int64}"
+    sampled_allocations = 11
+    sampled_bytes = 352
+    [[profiles.types]]
+    label = "Vector{NamedTuple}"
+    sampled_allocations = 11
+    sampled_bytes = 352
+    [[profiles.types]]
+    label = "AMAPSim.ParameterCurve{Float64, Interpolations.Extrapolation{Float64, 1, Interpolations.GriddedInterpolation{Float64, 1, Vector{Float64}, Interpolations.Gridded{Interpolations.Constant{Interpolations.Previous, Interpolations.Throw{Interpola"
+    sampled_allocations = 3
+    sampled_bytes = 336
+    [[profiles.types]]
+    label = "Tuple{Symbol, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 19
+    sampled_bytes = 304
+    [[profiles.types]]
+    label = "Vector{PlantSimEngine.ObjectId}"
+    sampled_allocations = 9
+    sampled_bytes = 288
+    [[profiles.types]]
+    label = "String"
+    sampled_allocations = 10
+    sampled_bytes = 275
+    [[profiles.types]]
+    label = "NTuple{30, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 256
+    [[profiles.types]]
+    label = "IOBuffer"
+    sampled_allocations = 4
+    sampled_bytes = 256
+    [[profiles.types]]
+    label = "NTuple{31, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 256
+    [[profiles.types]]
+    label = "Dict{PlantSimEngine.ObjectId, Nothing}"
+    sampled_allocations = 3
+    sampled_bytes = 240
+    [[profiles.types]]
+    label = "PlantSimEngine.LifecycleObjectSnapshot{Nothing}"
+    sampled_allocations = 3
+    sampled_bytes = 240
+    [[profiles.types]]
+    label = "@NamedTuple{GrowthUnitIndex::Int64, DevelopmentSiteCount::Int64, PhytomerCount::Int64, PhysiologicalAge::Float64, BirthTime::Float64, SympodialTransition::Bool, SympodialPlanar::Bool}"
+    sampled_allocations = 3
+    sampled_bytes = 192
+    [[profiles.types]]
+    label = "Tuple{Pair{Symbol, Int64}, Int64}"
+    sampled_allocations = 8
+    sampled_bytes = 192
+    [[profiles.types]]
+    label = "NTuple{23, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 184
+    [[profiles.types]]
+    label = "Tuple{Int64, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+    sampled_allocations = 7
+    sampled_bytes = 176
+    [[profiles.types]]
+    label = "NTuple{22, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 176
+    [[profiles.types]]
+    label = "DataType"
+    sampled_allocations = 3
+    sampled_bytes = 168
+    [[profiles.types]]
+    label = "@NamedTuple{link::Symbol, index::Int64, attributes::@NamedTuple{Order::Int64, ReiterationOrder::Int64, DevelopmentSiteCount::Int64, PhytomerCount::Int64, InitialPhyllotaxyAngle::Float64, Phyllotaxy::Float64, Nature::Int64, State::String, Bi"
+    sampled_allocations = 1
+    sampled_bytes = 168
+    [[profiles.types]]
+    label = "Vector{Any}"
+    sampled_allocations = 5
+    sampled_bytes = 160
+    [[profiles.types]]
+    label = "NTuple{20, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 160
+    [[profiles.types]]
+    label = "Vector{UInt64}"
+    sampled_allocations = 5
+    sampled_bytes = 160
+    [[profiles.types]]
+    label = "Base.RefValue{Int64}"
+    sampled_allocations = 10
+    sampled_bytes = 160
+    [[profiles.types]]
+    label = "PlantSimEngine.SelectorCandidateIndex{Vector{Int64}, Dict{Symbol, Vector{Int64}}, Dict{Symbol, Vector{Int64}}, Dict{Symbol, Vector{Int64}}, Dict{PlantSimEngine.ObjectId, Vector{Int64}}, Dict{Union{Tuple{PlantSimEngine.ObjectId, Symbol, Unio"
+    sampled_allocations = 2
+    sampled_bytes = 160
+    [[profiles.types]]
+    label = "Tuple{Symbol, Nothing, Nothing, Nothing, PlantSimEngine.ObjectId{Int64}, Nothing, PlantSimEngine.Status{(:BearerAxisID, :BearerAxisInternodeIndex, :OrganIndex, :BearerInternodeID, :WhorlSize, :LateralProductionIndex, :Thickness, :BearerAxis"
+    sampled_allocations = 1
+    sampled_bytes = 152
+    [[profiles.types]]
+    label = "@NamedTuple{scale::Symbol, kind::Nothing, species::Nothing, name::Nothing, parent::PlantSimEngine.ObjectId{Int64}, geometry::Nothing, status::PlantSimEngine.Status{(:BearerAxisID, :BearerAxisInternodeIndex, :OrganIndex, :BearerInternodeID, "
+    sampled_allocations = 1
+    sampled_bytes = 152
+    [[profiles.types]]
+    label = "Tuple{Pair{Symbol, Float64}, Int64}"
+    sampled_allocations = 6
+    sampled_bytes = 144
+    [[profiles.types]]
+    label = "Memory{Tuple}"
+    sampled_allocations = 1
+    sampled_bytes = 144
+    [[profiles.types]]
+    label = "Tuple{Int64, Int64, Int64, Int64, Float64, Float64, Int64, String, Float64, String, Vararg{Int64, 8}}"
+    sampled_allocations = 1
+    sampled_bytes = 144
+    [[profiles.types]]
+    label = "Memory{Int64}"
+    sampled_allocations = 1
+    sampled_bytes = 144
+    [[profiles.types]]
+    label = "Tuple{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, Int64, Int64, Int64, Int64, Int64, Int64, AMAPSim.Dela"
+    sampled_allocations = 1
+    sampled_bytes = 136
+    [[profiles.types]]
+    label = "NTuple{17, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 136
+    [[profiles.types]]
+    label = "Tuple{Symbol, Nothing, Nothing, Nothing, PlantSimEngine.ObjectId{Int64}, Nothing, PlantSimEngine.Status{(:ZonePhytomerIndex, :CyclePhytomerIndex, :AxisInternodeIndex, :LegacyCycleTestIndex, :GrowthUnitInternodeIndex, :AxisPhytomerIndex, :Le"
+    sampled_allocations = 1
+    sampled_bytes = 136
+    [[profiles.types]]
+    label = "@NamedTuple{index::Int64, attributes::@NamedTuple{ZonePhytomerIndex::Int64, GrowthUnitPhytomerIndex::Int64, CyclePhytomerIndex::Int64, AxisPhytomerIndex::Int64, LegacyZoneTestIndex::Int64, LegacyGrowthUnitTestIndex::Int64, LegacyCycleTestIn"
+    sampled_allocations = 1
+    sampled_bytes = 128
+    [[profiles.types]]
+    label = "Vector{PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 4
+    sampled_bytes = 128
+    [[profiles.types]]
+    label = "PlantSimEngine.Status{(:ZoneKind, :node, :ZoneIndex, :PhytomerCount, :DevelopmentSiteCount), Tuple{Base.RefValue{String}, Base.RefValue{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}, Base.RefValue"
+    sampled_allocations = 2
+    sampled_bytes = 128
+    [[profiles.types]]
+    label = "MultiScaleTreeGraph.ColumnarAttrs"
+    sampled_allocations = 4
+    sampled_bytes = 128
+    [[profiles.types]]
+    label = "Memory{NamedTuple}"
+    sampled_allocations = 2
+    sampled_bytes = 112
+    [[profiles.types]]
+    label = "Base.RefValue{Float64}"
+    sampled_allocations = 6
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "PlantSimEngine.Object"
+    sampled_allocations = 1
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "AMAPSim.InternodeDimensions{Float64}"
+    sampled_allocations = 3
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "AMAPSim.var\"#345#346\"{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+    sampled_allocations = 6
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "Tuple{PlantSimEngine.ObjectId{Int64}, Int64}"
+    sampled_allocations = 6
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "AMAPSim.DelayedBranchInitialization"
+    sampled_allocations = 2
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "@NamedTuple{ZoneIndex::Int64, ZoneKind::String, DevelopmentSiteCount::Int64, PhytomerCount::Int64}"
+    sampled_allocations = 2
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "Pair{Symbol, String}"
+    sampled_allocations = 4
+    sampled_bytes = 96
+    [[profiles.types]]
+    label = "Memory{Union{Nothing, Float64}}"
+    sampled_allocations = 2
+    sampled_bytes = 86
+    [[profiles.types]]
+    label = "AMAPSim.ImmediateBranchInitialization"
+    sampled_allocations = 2
+    sampled_bytes = 80
+    [[profiles.types]]
+    label = "Dict{UInt64, Nothing}"
+    sampled_allocations = 1
+    sampled_bytes = 80
+    [[profiles.types]]
+    label = "Dict{Union{}, Nothing}"
+    sampled_allocations = 1
+    sampled_bytes = 80
+    [[profiles.types]]
+    label = "AMAPSim.BudEvent{Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 80
+    [[profiles.types]]
+    label = "MultiScaleTreeGraph.NodeAttrRef"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.types]]
+    label = "Vector{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.types]]
+    label = "AMAPSim._BranchingSiteLedgerPatch"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.types]]
+    label = "@NamedTuple{exceeded::Bool, maximum_order::Nothing, nature::Int64}"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.types]]
+    label = "Vector{Union{Nothing, Float64}}"
+    sampled_allocations = 2
+    sampled_bytes = 64
+    [[profiles.types]]
+    label = "Core.SimpleVector"
+    sampled_allocations = 2
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "PlantSimEngine.Status{(:AnnualShootIndex, :BirthTime, :node), Tuple{Base.RefValue{Int64}, Base.RefValue{Float64}, Base.RefValue{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}}}"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "AMAPSim.ImmediateMarkovTransition"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "@NamedTuple{index::Int64, attributes::@NamedTuple{ZoneIndex::Int64, ZoneKind::String, DevelopmentSiteCount::Int64, PhytomerCount::Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "Tuple{Tuple{Dict{PlantSimEngine.ObjectId, Vector{Int64}}, PlantSimEngine.ObjectId{Int64}}, Tuple{Dict{Symbol, Vector{Int64}}, Symbol}, Tuple{Dict{Symbol, Vector{Int64}}, Nothing}, Tuple{Dict{Symbol, Vector{Int64}}, Nothing}}"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "Memory{Nothing}"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "Base.RefValue{String}"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "@NamedTuple{action::Symbol, phase::Symbol, next_time::Nothing, reference_age_before::Float64, reference_age_after::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "Memory{PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 2
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "@NamedTuple{State::String, BirthTime::Float64, BranchingType::String, CurrentPhysiologicalAge::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "UnionAll"
+    sampled_allocations = 3
+    sampled_bytes = 48
+    [[profiles.types]]
+    label = "NTuple{5, Symbol}"
+    sampled_allocations = 1
+    sampled_bytes = 40
+    [[profiles.types]]
+    label = "Tuple{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}, MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, "
+    sampled_allocations = 1
+    sampled_bytes = 40
+    [[profiles.types]]
+    label = "Tuple{Float64, Float64, Float64, Int64, Int64}"
+    sampled_allocations = 1
+    sampled_bytes = 40
+    [[profiles.types]]
+    label = "Tuple{PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 5
+    sampled_bytes = 40
+    [[profiles.types]]
+    label = "Memory{AMAPSim.LegacyBranchingSiteState}"
+    sampled_allocations = 2
+    sampled_bytes = 38
+    [[profiles.types]]
+    label = "Tuple{Dict{Symbol, Vector{Int64}}, Symbol}"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "AMAPSim.var\"#_axis_growth_units##0#_axis_growth_units##1\"{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Vector{AMAPSim.ImmediateSemiMarkovState}"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Vector{Symbol}"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Vector{Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Set{PlantSimEngine.ObjectId}"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Set{Union{}}"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "@NamedTuple{YInsertionAngle::Float64, InsertionPositionFromTip::Int64}"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Tuple{Float64, Float64, Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "@NamedTuple{process::Symbol, time::Float64, reference_age::Float64, coefficient::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "AMAPSim.LegacyBranchingSiteState"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Base.RefValue{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}}"
+    sampled_allocations = 2
+    sampled_bytes = 32
+    [[profiles.types]]
+    label = "Memory{Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 24
+    [[profiles.types]]
+    label = "Memory{UInt64}"
+    sampled_allocations = 1
+    sampled_bytes = 24
+    [[profiles.types]]
+    label = "Tuple{Pair{Symbol, String}, Int64}"
+    sampled_allocations = 1
+    sampled_bytes = 24
+    [[profiles.types]]
+    label = "Tuple{Symbol, Symbol, Symbol}"
+    sampled_allocations = 1
+    sampled_bytes = 24
+    [[profiles.types]]
+    label = "Tuple{Dict{PlantSimEngine.ObjectId, Vector{Int64}}, PlantSimEngine.ObjectId{Int64}}"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "AMAPSim.DelayedBranchState"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "Tuple{Dict{Symbol, Vector{Int64}}, Nothing}"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "PlantSimEngine.var\"#274#275\"{PlantSimEngine.CompositeModel{PlantSimEngine.ObjectRegistry, Vector{Any}, Nothing, Vector{PlantSimEngine.ObjectInstance}, PlantSimEngine.MTGObjectAdapter{MultiScaleTreeGraph.Node{MultiScaleTreeGraph.NodeMTG, Mul"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "Float32"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "@NamedTuple{parent_order::Int64, initial_reference_age::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "Base.Generator{Tuple{PlantSimEngine.Object}, PlantSimEngine.var\"#_record_added_objects!##0#_record_added_objects!##1\"}"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "@NamedTuple{counting_unit_override::Int64}"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "@NamedTuple{organ_symbol::Symbol}"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "UInt64"
+    sampled_allocations = 2
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "AMAPSim.EventID"
+    sampled_allocations = 1
+    sampled_bytes = 16
+    [[profiles.types]]
+    label = "@NamedTuple{InitialPhysiologicalAge::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.types]]
+    label = "@NamedTuple{initial_angle::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.types]]
+    label = "AMAPSim.var\"#_branch_phyllotaxy##0#_branch_phyllotaxy##1\"{Int64}"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.types]]
+    label = "@NamedTuple{CurrentPhysiologicalAge::Float64}"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.types]]
+    label = "Base.RefValue{Nothing}"
+    sampled_allocations = 1
+    sampled_bytes = 8
+    [[profiles.types]]
+    label = "Tuple{Int64}"
+    sampled_allocations = 1
+    sampled_bytes = 8
+
+[[samples]]
+allocated_bytes = 4425804944
+allocation_count = 71760455
+compile_seconds = 124.055067782
+gc_seconds = 1.143716289
+label = "prime"
+recompile_seconds = 0.0
+rng_sha256 = "7aa1b976f2e410a296c1345573a83f4da266a94c7806b9d5e9bc76c13f18c3ef"
+seconds = 124.652504833
+stage = 3
+state_sha256 = "456067b36f04e9bdfcf15a955483d5e03deb6b24ff9f9a21db7aeb11e9d4ee36"
+
+    [samples.counts]
+    AnnualShoot_count = 564
+    Axis_count = 564
+    Bud_count = 564
+    GrowthCycle_count = 261
+    GrowthUnit_count = 261
+    Internode_count = 773
+    Phytomer_count = 772
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 336
+    development_site_count = 842
+    event_count = 908
+    node_count = 4097
+    pending_event_count = 564
+[[samples]]
+allocated_bytes = 19746193168
+allocation_count = 111191027
+compile_seconds = 0.164577628
+gc_seconds = 4.420028958
+label = "before"
+recompile_seconds = 0.0
+rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+seconds = 18.169049792
+stage = 8
+state_sha256 = "4765065ca9842be3e9757ea9189898599477ffd149fa858f4157ceed3b840639"
+
+    [samples.counts]
+    AnnualShoot_count = 10186
+    Axis_count = 10186
+    Bud_count = 10186
+    GrowthCycle_count = 5496
+    GrowthUnit_count = 5496
+    Internode_count = 16364
+    Phytomer_count = 16363
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 7334
+    development_site_count = 32328
+    event_count = 36110
+    node_count = 81613
+    pending_event_count = 10186
+[[samples]]
+allocated_bytes = 111019225680
+allocation_count = 619180031
+compile_seconds = 0.018987209
+gc_seconds = 38.702402671
+label = "before"
+recompile_seconds = 0.0
+rng_sha256 = "4c6eb54cb4579ab61ddd867d8a78b86cff4c41fcc6f142d992cbe6466f26ac6d"
+seconds = 135.002418583
+stage = 14
+state_sha256 = "c2b0570aa3162975e770b20cda9c140350d3bb4e13ef1c47c396365b99d728fc"
+
+    [samples.counts]
+    AnnualShoot_count = 28333
+    Axis_count = 28333
+    Bud_count = 28333
+    GrowthCycle_count = 16404
+    GrowthUnit_count = 16404
+    Internode_count = 50502
+    Phytomer_count = 50501
+    Plant_count = 1
+    Scene_count = 1
+    Zone_count = 22088
+    development_site_count = 186129
+    event_count = 211193
+    node_count = 240900
+    pending_event_count = 28333

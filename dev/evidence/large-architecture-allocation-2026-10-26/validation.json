@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-26",
+  "package_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl",
+  "focused_test_files": [
+    "test/test-architecture-model.jl",
+    "test/test-cpp-mechanism-regressions.jl",
+    "test/test-lateral-parameter-access.jl"
+  ],
+  "test_results": {
+    "passed": 4343,
+    "failed": 0,
+    "errors": 0,
+    "broken": 0,
+    "test_seconds": 603.4,
+    "runner": "TestItemRunner 1.3.2",
+    "kaimon_job_seconds": 605.0
+  },
+  "initial_helper_run": {
+    "passed": 2317,
+    "kaimon_job_seconds": 49.9
+  },
+  "test_plant_sim_engine": {
+    "version": "0.15.1",
+    "path": "/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz"
+  },
+  "benchmark_plant_sim_engine": {
+    "version": "0.15.1",
+    "path": "/Users/rvezy/.julia/packages/PlantSimEngine/TxZan",
+    "revision": "aa93452a1cbaac4a895ef2d08ab833492b0f4859"
+  },
+  "source_before": {
+    "commit": "36779791ed5c5682c2a7daa296dc0da757a5e629",
+    "architecture_sha256": "386e68c25b72f083b9511aeae2d55ca8e7dd3b4f2750b42ccb864efb3ee6c826",
+    "roadmap_sha256": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af"
+  },
+  "roadmap_sha256_after": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af",
+  "candidate_source_sha256": "b5c906b143f8da80098431fe49e3cbd4cda8cd48f75630f5eed83287ccfeb263",
+  "state_checks": [
+    {
+      "rng_equal": true,
+      "rng_sha256": "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38",
+      "stage": 8,
+      "state_equal": true,
+      "state_sha256": "4765065ca9842be3e9757ea9189898599477ffd149fa858f4157ceed3b840639",
+      "counts": {
+        "AnnualShoot_count": 10186,
+        "Axis_count": 10186,
+        "Bud_count": 10186,
+        "GrowthCycle_count": 5496,
+        "GrowthUnit_count": 5496,
+        "Internode_count": 16364,
+        "Phytomer_count": 16363,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 7334,
+        "development_site_count": 32328,
+        "event_count": 36110,
+        "node_count": 81613,
+        "pending_event_count": 10186
+      }
+    },
+    {
+      "rng_equal": true,
+      "rng_sha256": "4c6eb54cb4579ab61ddd867d8a78b86cff4c41fcc6f142d992cbe6466f26ac6d",
+      "stage": 14,
+      "state_equal": true,
+      "state_sha256": "c2b0570aa3162975e770b20cda9c140350d3bb4e13ef1c47c396365b99d728fc",
+      "counts": {
+        "AnnualShoot_count": 28333,
+        "Axis_count": 28333,
+        "Bud_count": 28333,
+        "GrowthCycle_count": 16404,
+        "GrowthUnit_count": 16404,
+        "Internode_count": 50502,
+        "Phytomer_count": 50501,
+        "Plant_count": 1,
+        "Scene_count": 1,
+        "Zone_count": 22088,
+        "development_site_count": 186129,
+        "event_count": 211193,
+        "node_count": 240900,
+        "pending_event_count": 28333
+      }
+    }
+  ],
+  "cleanup": {
+    "baseline_running": false,
+    "candidate_running": false,
+    "baseline_guard_fired": true,
+    "candidate_guard_fired": false,
+    "candidate_lifetime_seconds": 1115.754438791,
+    "all_task_timers_and_logs_closed": true,
+    "user_visualizer_session_untouched": "11a2a238",
+    "controller_left_available": "35d42da5"
+  },
+  "kaimon_receipts": {
+    "tests": "1e795975 on 35d42da5\ncompleted, 10m 5s\nTest Summary:                                                                       | Pass  Total      Time\nAMAPSim                                                                             | 4343   4343  10m03.4s\n  test-architecture-model.jl                                                        | 1929   1929   9m03.9s\n    ArchitectureDevelopment has an explicit direct model contract                   |   10     10      0.3s\n    Lateral child state preserves the declared organ symbol without changing draws  | 1116   1116   2m45.6s\n    Legacy branching states keep mode-specific C++ meanings                         |   84     84      0.3s\n    Architecture whorl sampling interleaves child-state RNG                         |    5      5      0.4s\n    Internode-borne delayed planners reject non-Internode products explicitly       |    9      9   1m34.6s\n    build_model composes required increments and diagnostics                        |    6      6      6.5s\n    build_model keeps several plant queues and increments independent               |    5      5      0.3s\n    ArchitectureCoordinator merges private queues chronologically                   |    5      5      3.0s\n    ArchitectureCoordinator hard-calls observers after every event                  |   13     13      3.5s\n    ArchitectureCoordinator can follow a same-step increment producer               |    2      2      2.2s\n    MTG lifecycle additions join later applications                                 |    7      7      5.7s\n    ArchitectureDevelopment rejects unsupported events transactionally              |    4      4      0.0s\n    build_model rejects botanical parameter restarts before status mutation         |   10     10      0.2s\n    Apical events grow a deterministic unbranched MTG                               |   38     38      0.5s\n    Meristem differentiation preserves stable axis age and growth-unit snapshots    |    7      7     20.5s\n    Initial growth-unit dormancy delays live apical growth                          |   22     22      0.1s\n    Initial test dormancy uses aggregate and aging schedules                        |   13     13      0.0s\n    Fatal initial dormancy ends an unsprouted axis                                  |    8      8      0.0s\n    Early cycle completion preserves the growth-unit time horizon                   |    3      3     17.0s\n    Immediate Markov branching creates and schedules a whorl                        |   54     54      4.4s\n    Immediate depth limit stops the first over-limit child event                    |   17     17      0.6s\n    Emitted child axes select one stable category from bearer context               |   16     16   1m11.6s\n    Live internode dimensions mature through PlantGeom attributes                   |   12     12      0.2s\n    Nature-zero order limit stays fixed at the bearer initial age                   |   10     10     56.7s\n    Maximum reiteration order inhibits a qualifying immediate whorl                 |    8      8      0.0s\n    Immediate semi-Markov branching retains positional residence                    |   11     11      0.1s\n    Immediate Markov state resets at growth-unit boundaries                         |    4      4      0.0s\n    Immediate Markov state resets when initial probability changes                  |    7      7      0.2s\n    Immediate Markov previous site follows every realized internode                 |   12     12      0.0s\n    Immediate semi-Markov residence resets at growth-unit boundaries                |    3      3      0.0s\n    Live insertion angle matures as the bearer extends                              |    4      4      0.7s\n    Live sympodial boundaries retain topology mode and maturing angle               |   13     13     20.4s\n    PlantGeom bridge reconstructs branched axes without compounding insertion       |   23     23      4.2s\n    Floating apical windows prune branches and pending events                       |   17     17      0.4s\n    Floating apical cleanup removes same-production delayed branches                |    8      8      0.2s\n    Delayed Markov branching scans a completed growth unit                          |   26     26      0.4s\n    Basal scans preserve exact predecessor codes according to topology scope        |    4      4      0.1s\n    Branching reset topology uses the one-based growth-unit age                     |    4      4      6.0s\n    Outer branching nature uses one-based age while child nature uses reference age |    4      4      2.5s\n    Zero type-1 jump gives delayed Markov growth-unit coordinates                   |    2      2      0.1s\n    Delayed Markov resets against an ineligible physical middle site                |    3      3      0.2s\n    Delayed branches start at the theoretical growth-unit end                       |    5      5      0.1s\n    Lateral productions keep independent site occupancy                             |   17     17      1.0s\n    Delayed semi-Markov residence spans a completed growth-unit scan                |   10     10      0.2s\n    Delayed semi-Markov scans zero-occurrence sites outside the emission window     |   11     11      0.1s\n    Zero-occurrence Markov scans still reset the shared branching state             |    4      4      0.0s\n    Traumatic semi-Markov zero occurrence skips child initialization RNG            |    7      7      1.9s\n    Cycle-delayed branches materialize at an internal cycle boundary                |   24     24      0.2s\n    Cycle-delayed semi-Markov flag preserves the inactive source path               |    4      4      0.0s\n    Immediate branching on a lethal site precedes traumatic branching               |    8      8      0.0s\n    An immediate Markov decision occupies a site without an axillary slot           |    7      7      0.0s\n    Traumatic Markov branches use the theoretical growth-unit end                   |   25     25      2.4s\n    Traumatic semi-Markov branches preserve the source death scan                   |   17     17      0.2s\n    Apical mortality ends the current axis without rescheduling                     |   21     21      0.1s\n    Cycle-end mortality records unrealized tests without phytomers                  |   21     21      6.1s\n    A bud may die in the cycle-end mortality tail                                   |   18     18      5.9s\n    Neoformed apical events create the second cycle zone                            |   12     12      0.7s\n    Neoformed entry may end without a phytomer                                      |   14     14      0.1s\n    Coordinated botanical growth keeps plant state private                          |   11     11     19.0s\n    Event tables retain deterministic multi-plant identity                          |    8      8      0.4s\n    Apical growth ends at the configured growth-unit limit                          |    9      9      0.0s\n    Total pruning removes an ended axis and cancels descendant events               |   20     20      0.5s\n    Progressive pruning removes terminal growth units before the axis               |   11     11      0.3s\n    Progressive pruning refreshes surviving canonical axis counts                   |    9      9     15.0s\n    Invalid preformation is rejected before graph mutation                          |    7      7      0.0s\n  test-cpp-mechanism-regressions.jl                                                 |   97     97     59.2s\n    Same-time fatal pruning consumes the selected event exactly once                |   25     25     22.7s\n    Traumatic birth uses the theoretical GU end even after early mortality          |   30     30      0.1s\n    Capped later cycles retain the historical extra test budget                     |   32     32     19.5s\n    Mortality in a later cycle tail preserves the scheduled GU end                  |   10     10     17.0s\n  test-lateral-parameter-access.jl                                                  | 2317   2317      0.2s\n    Lateral zone access preserves authentic parameter values and references         | 1690   1690      0.1s\n    Previous lateral-zone branching access selects the requested zone               |  575    575      0.0s\n    Lateral parameter access preserves tuple bounds and does not mutate parameters  |   52     52      0.1s\n[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_hFLrVj/jl_45fB0r\n[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_zqCTax/jl_uf487n\n[ Info: Writing mtg to /var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_DsA0wT/jl_rjrn3h\n(counts = Test.TestCounts(true, 0, 0, 0, 0, 4343, 0, 0, 0, \"10m03.4s\"), package = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", runner = \"1.3.2\")",
+    "cleanup": "⚙ Ran alongside 1 concurrent eval on this gate — shared REPL state may have changed concurrently.\n\n(baseline_running = false, candidate_running = false, baseline_guard_fired = true, candidate_guard_fired = false, candidate_lifetime_seconds = 1115.754438791, baseline_guard_closed = true, candidate_guard_closed = true, baseline_log_closed = true, candidate_log_closed = true, test_amapsim = \"/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl\", test_pse = \"/Users/rvezy/.julia/packages/PlantSimEngine/4MrLz/src/PlantSimEngine.jl\", test_pse_version = \"0.15.1\")"
+  }
+}

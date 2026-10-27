@@ -1,0 +1,36 @@
+{
+  "baseline_amapsim": "a9583ee94a00d820b823eb404d2f3164bcd486aa",
+  "pse": "91317b622ff051de39791598640c288671a95151",
+  "mtg": "91115265ed80083b8e223341da9c7708caa20e63",
+  "julia": "1.13.1",
+  "opt_level": 2,
+  "default_threads": 1,
+  "interactive_threads": 1,
+  "gc_threads": 1,
+  "seed": 1,
+  "measurement_design": "same process baseline followed by method reloaded candidate, first observation separated, 2 warm fresh-model repetitions",
+  "files": {
+    "src/models/architecture_development.jl": "d1379c484d9f86f1943643c05a0ba12c9c215b8fcef325689661612af68ca1f6",
+    "test/test-axis-owned-traversal.jl": "098917fe13fd35dbb4ff5d18d3fc3a13d952e52840d63cb3bbc79d08e23ffd42",
+    "benchmark/architecture_allocation_profile.jl": "e330ec82a01f759759ea0a60b76fe202d24d7f8c4fe22cc1e3428d2748472e36",
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+    "test/fixtures/categorical_profile_replay/merisier_stage2/input.fpa": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+  },
+  "baseline_architecture_sha256": "b5c906b143f8da80098431fe49e3cbd4cda8cd48f75630f5eed83287ccfeb263",
+  "profiling_process_initial_lifetime_limit_seconds": 1200,
+  "final_validation_process_lifetime_limit_seconds": 300,
+  "intermediate_validation_lifetime_limit_seconds": 1500,
+  "retained_source_commit": "527fb5a",
+  "targeted_test_files": [
+    "test-axis-owned-traversal.jl",
+    "test-architecture-model.jl",
+    "test-branching-ledger.jl",
+    "test-cpp-mechanism-regressions.jl",
+    "test-rauh-stage2-final-state.jl",
+    "test-merisier-stage2-state-replay.jl"
+  ],
+  "full_suite_repeated": false,
+  "optional_additional_paired_check": "interrupted at final lifetime guard, excluded",
+  "completed_validation_passes": 2315,
+  "profiler_validation": "complete Merisier6 fresh process; exact state/queue/RNG equality; 4707 sampled allocations"
+}

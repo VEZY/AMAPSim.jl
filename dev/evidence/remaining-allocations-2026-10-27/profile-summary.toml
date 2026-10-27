@@ -1,0 +1,787 @@
+[[baseline]]
+profile = "merisier"
+stage = 6.0
+
+    [[baseline.measurements]]
+    allocated_bytes = 1524721568
+    allocation_count = 27525351
+    compile_seconds = 8.434007055
+    gc_seconds = 0.179288332
+    recompile_seconds = 0.0
+    seconds = 9.067383208
+    [[baseline.measurements]]
+    allocated_bytes = 250024272
+    allocation_count = 5046576
+    compile_seconds = 0.0
+    gc_seconds = 0.02803375
+    recompile_seconds = 0.0
+    seconds = 0.554927208
+    [[baseline.measurements]]
+    allocated_bytes = 250022096
+    allocation_count = 5046549
+    compile_seconds = 0.0
+    gc_seconds = 0.039841167
+    recompile_seconds = 0.0
+    seconds = 0.565192875
+[[baseline]]
+profile = "rauh"
+stage = 8.0
+
+    [[baseline.measurements]]
+    allocated_bytes = 4361446272
+    allocation_count = 92798131
+    compile_seconds = 3.18977354
+    gc_seconds = 1.311560708
+    recompile_seconds = 0.0
+    seconds = 14.818177417
+    [[baseline.measurements]]
+    allocated_bytes = 4068756864
+    allocation_count = 87849338
+    compile_seconds = 0.0
+    gc_seconds = 1.184294042
+    recompile_seconds = 0.0
+    seconds = 11.442734292
+    [[baseline.measurements]]
+    allocated_bytes = 4068298240
+    allocation_count = 87848712
+    compile_seconds = 0.0
+    gc_seconds = 1.273198792
+    recompile_seconds = 0.0
+    seconds = 11.334244375
+
+[[profiles]]
+profile = "merisier"
+sample_rate = 0.001
+sampled_bytes = 199522
+samples = 5023
+
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 12960
+    sampled_count = 405
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 11920
+    sampled_count = 59
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1356 _status_data!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 11312
+    sampled_count = 145
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/compilation.jl:1930 _application_target_template_key"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 10096
+    sampled_count = 107
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:128 _to_columnar_attrs"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 9584
+    sampled_count = 60
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:241 ColumnarAttrs"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 9264
+    sampled_count = 17
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1311 #_register_object_without_lifecycle!#86"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 8416
+    sampled_count = 309
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2638 #_update_axis_dimensions!#277"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 7408
+    sampled_count = 329
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:824 iterate"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 6288
+    sampled_count = 76
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1371 _validate_organ_attributes"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3608
+    sampled_count = 44
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1390 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3584
+    sampled_count = 8
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:90 ApicalBudState"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3376
+    sampled_count = 49
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/environment_bindings.jl:643 _refresh_environment_bindings_for_objects"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3136
+    sampled_count = 48
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:303 LifecycleObjectSnapshot"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3070
+    sampled_count = 124
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3040
+    sampled_count = 297
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:403 _get_value"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2800
+    sampled_count = 35
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/compilation.jl:1934 _application_target_template_key"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2720
+    sampled_count = 30
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1587 reparent_object!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2560
+    sampled_count = 42
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:49 Object"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2448
+    sampled_count = 34
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1476 #add_organ!#89"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2416
+    sampled_count = 23
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1215 _lifecycle_object_snapshot"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2352
+    sampled_count = 12
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/compute_MTG/traverse.jl:94 traverse_no_filter"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2352
+    sampled_count = 49
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5465 _process_apical_growth_event!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2168
+    sampled_count = 30
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1391 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2144
+    sampled_count = 40
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1392 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2120
+    sampled_count = 149
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1344 _status_data!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1968
+    sampled_count = 27
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2559 _axis_owned_nodes"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1936
+    sampled_count = 121
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/component_models/Status.jl:71 Status"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1920
+    sampled_count = 120
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:127 internode_dimensions"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1888
+    sampled_count = 19
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1310 #_register_object_without_lifecycle!#86"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1792
+    sampled_count = 74
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2909 _update_lateral_insertion_angles!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1552
+    sampled_count = 97
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:100 internode_dimensions"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1536
+    sampled_count = 24
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2562 _axis_owned_nodes"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1376
+    sampled_count = 6
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2271 _materialize_apical_test!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1360
+    sampled_count = 25
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2247 _materialize_apical_test!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1264
+    sampled_count = 79
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/interpolation.jl:0 valueat"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1136
+    sampled_count = 14
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5317 _process_apical_growth_event!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1056
+    sampled_count = 33
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/development/geometry.jl:131 internode_dimensions"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1040
+    sampled_count = 13
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1384 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1026
+    sampled_count = 22
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:64 #_read_explicit_or_legacy_age#21"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 936
+    sampled_count = 4
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1250 _refresh_object_ancestor_ids!"
+
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 198435
+    sampled_count = 5012
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7451 _continue_scene!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 198435
+    sampled_count = 5012
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7852 continue!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 198435
+    sampled_count = 5012
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7852 #continue!#614"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 177779
+    sampled_count = 4586
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7299 _run_model_execution_group!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 177779
+    sampled_count = 4586
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:2948 _run_model_execution_batch!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 177779
+    sampled_count = 4586
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7381 _run_model_execution_step!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 177571
+    sampled_count = 4581
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5722 run!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 173059
+    sampled_count = 4352
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:470 _process_architecture_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 88033
+    sampled_count = 1601
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1903 #_add_hierarchy_node!#274"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 88033
+    sampled_count = 1601
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1894 _add_hierarchy_node!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 88033
+    sampled_count = 1601
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1413 add_organ!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 72199
+    sampled_count = 1363
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5361 _process_apical_growth_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 58830
+    sampled_count = 1407
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5380 _process_apical_growth_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 32968
+    sampled_count = 863
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1470 #add_organ!#89"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 32968
+    sampled_count = 863
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1375 _organ_status"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 30134
+    sampled_count = 1289
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5425 _process_apical_growth_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 29542
+    sampled_count = 1284
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2568 _update_axis_dimensions!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 27952
+    sampled_count = 436
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2164 _materialize_apical_test!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 26373
+    sampled_count = 516
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4958 _materialize_lateral_branching_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 24217
+    sampled_count = 304
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1457 #add_organ!#89"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 24217
+    sampled_count = 304
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:155 Node"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 22000
+    sampled_count = 606
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1385 #_organ_status#88"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 20656
+    sampled_count = 426
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7412 _run_model_execution_step!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 19024
+    sampled_count = 422
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2277 _materialize_apical_test!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 18832
+    sampled_count = 185
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:128 _to_columnar_attrs"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 18800
+    sampled_count = 246
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1486 #add_organ!#89"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 18800
+    sampled_count = 246
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1327 register_object!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 16664
+    sampled_count = 321
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/compilation.jl:3226 _extend_compiled_scene"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 16664
+    sampled_count = 321
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1688 refresh_bindings!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 16664
+    sampled_count = 321
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:6959 _refresh_simulation_runtime!"
+
+    [[profiles.types]]
+    sampled_bytes = 60083
+    sampled_count = 514
+    site = "Core.GenericMemory"
+    [[profiles.types]]
+    sampled_bytes = 22453
+    sampled_count = 350
+    site = "Core.NamedTuple"
+    [[profiles.types]]
+    sampled_bytes = 18078
+    sampled_count = 437
+    site = "Core.Tuple"
+    [[profiles.types]]
+    sampled_bytes = 14304
+    sampled_count = 1004
+    site = "Core.Float64"
+    [[profiles.types]]
+    sampled_bytes = 12960
+    sampled_count = 405
+    site = "MultiScaleTreeGraph.NodeMTG"
+    [[profiles.types]]
+    sampled_bytes = 11120
+    sampled_count = 139
+    site = "PlantSimEngine.#_application_target_template_key##0#_application_target_template_key##1"
+    [[profiles.types]]
+    sampled_bytes = 8960
+    sampled_count = 280
+    site = "Core.Array"
+    [[profiles.types]]
+    sampled_bytes = 6224
+    sampled_count = 240
+    site = "Core.Pair"
+    [[profiles.types]]
+    sampled_bytes = 5280
+    sampled_count = 66
+    site = "Base.Dict"
+    [[profiles.types]]
+    sampled_bytes = 5264
+    sampled_count = 658
+    site = "Core.Int64"
+    [[profiles.types]]
+    sampled_bytes = 4016
+    sampled_count = 270
+    site = "PlantSimEngine.ObjectId"
+    [[profiles.types]]
+    sampled_bytes = 4016
+    sampled_count = 30
+    site = "PlantSimEngine.Status"
+    [[profiles.types]]
+    sampled_bytes = 3696
+    sampled_count = 101
+    site = "Core.String"
+    [[profiles.types]]
+    sampled_bytes = 3584
+    sampled_count = 8
+    site = "AMAPSim.ApicalBudState"
+    [[profiles.types]]
+    sampled_bytes = 3440
+    sampled_count = 43
+    site = "PlantSimEngine.SelectorCandidateIndex"
+    [[profiles.types]]
+    sampled_bytes = 3024
+    sampled_count = 21
+    site = "AMAPSim.AMAPSimParameters"
+    [[profiles.types]]
+    sampled_bytes = 2008
+    sampled_count = 130
+    site = "Base.RefValue"
+    [[profiles.types]]
+    sampled_bytes = 1472
+    sampled_count = 23
+    site = "Base.GenericIOBuffer"
+    [[profiles.types]]
+    sampled_bytes = 1056
+    sampled_count = 33
+    site = "AMAPSim.InternodeDimensions"
+    [[profiles.types]]
+    sampled_bytes = 960
+    sampled_count = 10
+    site = "PlantSimEngine.Object"
+[[profiles]]
+profile = "rauh"
+sample_rate = 0.0001
+sampled_bytes = 318138
+samples = 8808
+
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 26432
+    sampled_count = 826
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 18552
+    sampled_count = 183
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:128 _to_columnar_attrs"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 16624
+    sampled_count = 212
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/compilation.jl:1930 _application_target_template_key"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 15088
+    sampled_count = 76
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:241 ColumnarAttrs"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 15072
+    sampled_count = 25
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1311 #_register_object_without_lifecycle!#86"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 13136
+    sampled_count = 68
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1356 _status_data!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 11544
+    sampled_count = 551
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:824 iterate"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 11088
+    sampled_count = 125
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1371 _validate_organ_attributes"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 8312
+    sampled_count = 58
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1215 _lifecycle_object_snapshot"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 7792
+    sampled_count = 97
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:303 LifecycleObjectSnapshot"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 7144
+    sampled_count = 804
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:403 _get_value"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 7048
+    sampled_count = 262
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2638 #_update_axis_dimensions!#277"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 4624
+    sampled_count = 78
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/environment_bindings.jl:643 _refresh_environment_bindings_for_objects"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 4400
+    sampled_count = 32
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1310 #_register_object_without_lifecycle!#86"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 4240
+    sampled_count = 58
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1476 #add_organ!#89"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 4016
+    sampled_count = 80
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:49 Object"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 4000
+    sampled_count = 13
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4010 #_plan_delayed_branches!#341"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3776
+    sampled_count = 55
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1390 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3716
+    sampled_count = 148
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3600
+    sampled_count = 45
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/parameters/types.jl:109 getproperty"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3264
+    sampled_count = 69
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1392 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3168
+    sampled_count = 35
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1587 reparent_object!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 3072
+    sampled_count = 222
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1344 _status_data!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2984
+    sampled_count = 43
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1391 #_organ_status#88"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2904
+    sampled_count = 363
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:480 _remove_node!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2896
+    sampled_count = 30
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2562 _axis_owned_nodes"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2752
+    sampled_count = 172
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/component_models/Status.jl:71 Status"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2688
+    sampled_count = 6
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:90 ApicalBudState"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2480
+    sampled_count = 274
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Attributes.jl:475 _remove_node!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2224
+    sampled_count = 70
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5465 _process_apical_growth_event!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2080
+    sampled_count = 26
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/compilation.jl:1934 _application_target_template_key"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2064
+    sampled_count = 38
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2247 _materialize_apical_test!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 2040
+    sampled_count = 19
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/compute_MTG/traverse.jl:94 traverse_no_filter"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1968
+    sampled_count = 43
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:940 _push_index!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1920
+    sampled_count = 8
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1250 _refresh_object_ancestor_ids!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1920
+    sampled_count = 13
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4682 _materialize_delayed_branches!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1744
+    sampled_count = 78
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2909 _update_lateral_insertion_angles!"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1680
+    sampled_count = 21
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:68 Node"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1635
+    sampled_count = 34
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/native/physiological_age.jl:64 #_read_explicit_or_legacy_age#21"
+    [[profiles.exclusive_sites]]
+    sampled_bytes = 1616
+    sampled_count = 27
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2559 _axis_owned_nodes"
+
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 317897
+    sampled_count = 8801
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7451 _continue_scene!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 317897
+    sampled_count = 8801
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7852 continue!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 317897
+    sampled_count = 8801
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7852 #continue!#614"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 291105
+    sampled_count = 8258
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7299 _run_model_execution_group!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 291105
+    sampled_count = 8258
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:2948 _run_model_execution_batch!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 291105
+    sampled_count = 8258
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7381 _run_model_execution_step!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 290705
+    sampled_count = 8249
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5722 run!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 270577
+    sampled_count = 7038
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:470 _process_architecture_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 141152
+    sampled_count = 2769
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1903 #_add_hierarchy_node!#274"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 141152
+    sampled_count = 2769
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:1894 _add_hierarchy_node!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 141152
+    sampled_count = 2769
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1413 add_organ!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 119810
+    sampled_count = 3143
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5380 _process_apical_growth_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 108853
+    sampled_count = 2197
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5361 _process_apical_growth_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 43168
+    sampled_count = 1384
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1470 #add_organ!#89"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 43168
+    sampled_count = 1384
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1375 _organ_status"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 41508
+    sampled_count = 830
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5031 _materialize_lateral_branching_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 40664
+    sampled_count = 573
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1457 #add_organ!#89"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 40664
+    sampled_count = 573
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:155 Node"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 39960
+    sampled_count = 637
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2164 _materialize_apical_test!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 36712
+    sampled_count = 494
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1486 #add_organ!#89"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 36712
+    sampled_count = 494
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1327 register_object!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 30952
+    sampled_count = 279
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:128 _to_columnar_attrs"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 29632
+    sampled_count = 1029
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4944 _materialize_lateral_branching_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 29160
+    sampled_count = 1017
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/registry_topology.jl:1385 #_organ_status#88"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 28095
+    sampled_count = 1287
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5425 _process_apical_growth_event!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 27599
+    sampled_count = 1280
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2568 _update_axis_dimensions!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 26792
+    sampled_count = 543
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:7412 _run_model_execution_step!"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 26432
+    sampled_count = 826
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 26432
+    sampled_count = 826
+    site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg"
+    [[profiles.inclusive_sites]]
+    sampled_bytes = 26272
+    sampled_count = 698
+    site = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2277 _materialize_apical_test!"
+
+    [[profiles.types]]
+    sampled_bytes = 84608
+    sampled_count = 746
+    site = "Core.GenericMemory"
+    [[profiles.types]]
+    sampled_bytes = 39821
+    sampled_count = 503
+    site = "Core.NamedTuple"
+    [[profiles.types]]
+    sampled_bytes = 30504
+    sampled_count = 612
+    site = "Core.Tuple"
+    [[profiles.types]]
+    sampled_bytes = 26432
+    sampled_count = 826
+    site = "MultiScaleTreeGraph.NodeMTG"
+    [[profiles.types]]
+    sampled_bytes = 19064
+    sampled_count = 2383
+    site = "Core.Int64"
+    [[profiles.types]]
+    sampled_bytes = 16400
+    sampled_count = 205
+    site = "PlantSimEngine.#_application_target_template_key##0#_application_target_template_key##1"
+    [[profiles.types]]
+    sampled_bytes = 15608
+    sampled_count = 1089
+    site = "Core.Float64"
+    [[profiles.types]]
+    sampled_bytes = 15072
+    sampled_count = 471
+    site = "Core.Array"
+    [[profiles.types]]
+    sampled_bytes = 9280
+    sampled_count = 346
+    site = "Core.Pair"
+    [[profiles.types]]
+    sampled_bytes = 8640
+    sampled_count = 108
+    site = "Base.Dict"
+    [[profiles.types]]
+    sampled_bytes = 7720
+    sampled_count = 509
+    site = "PlantSimEngine.ObjectId"
+    [[profiles.types]]
+    sampled_bytes = 4896
+    sampled_count = 43
+    site = "PlantSimEngine.Status"
+    [[profiles.types]]
+    sampled_bytes = 4608
+    sampled_count = 32
+    site = "AMAPSim.AMAPSimParameters"
+    [[profiles.types]]
+    sampled_bytes = 3853
+    sampled_count = 121
+    site = "Core.String"
+    [[profiles.types]]
+    sampled_bytes = 3360
+    sampled_count = 6
+    site = "AMAPSim.#349#350"
+    [[profiles.types]]
+    sampled_bytes = 2864
+    sampled_count = 186
+    site = "Base.RefValue"
+    [[profiles.types]]
+    sampled_bytes = 2688
+    sampled_count = 6
+    site = "AMAPSim.ApicalBudState"
+    [[profiles.types]]
+    sampled_bytes = 2560
+    sampled_count = 32
+    site = "PlantSimEngine.SelectorCandidateIndex"
+    [[profiles.types]]
+    sampled_bytes = 2016
+    sampled_count = 21
+    site = "PlantSimEngine.Object"
+    [[profiles.types]]
+    sampled_bytes = 1840
+    sampled_count = 23
+    site = "PlantSimEngine.LifecycleObjectSnapshot"

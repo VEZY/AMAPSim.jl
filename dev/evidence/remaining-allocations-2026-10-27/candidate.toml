@@ -1,0 +1,54 @@
+[[candidate]]
+continuation_state_rng_and_queue_equal = true
+measured_state_rng_and_queue_equal = true
+profile = "merisier"
+stage = 6.0
+
+    [[candidate.measurements]]
+    allocated_bytes = 259507264
+    allocation_count = 5281446
+    compile_seconds = 0.531566414
+    gc_seconds = 0.018767125
+    recompile_seconds = 0.531566414
+    seconds = 0.999882167
+    [[candidate.measurements]]
+    allocated_bytes = 220801648
+    allocation_count = 4623682
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.435356875
+    [[candidate.measurements]]
+    allocated_bytes = 220928128
+    allocation_count = 4625313
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.43018225
+[[candidate]]
+continuation_state_rng_and_queue_equal = true
+measured_state_rng_and_queue_equal = true
+profile = "rauh"
+stage = 8.0
+
+    [[candidate.measurements]]
+    allocated_bytes = 3544047232
+    allocation_count = 79342397
+    compile_seconds = 0.682013458
+    gc_seconds = 0.976666333
+    recompile_seconds = 0.682013458
+    seconds = 9.741636667
+    [[candidate.measurements]]
+    allocated_bytes = 3500525120
+    allocation_count = 78538343
+    compile_seconds = 0.0
+    gc_seconds = 1.042507208
+    recompile_seconds = 0.0
+    seconds = 9.344814583
+    [[candidate.measurements]]
+    allocated_bytes = 3496735680
+    allocation_count = 78537011
+    compile_seconds = 0.0
+    gc_seconds = 0.814141874
+    recompile_seconds = 0.0
+    seconds = 8.795263375

@@ -1,0 +1,16 @@
+state_queue_rng_equal = true
+
+[[measurements]]
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.559739417
+compile_seconds = 0.0
+allocation_count = 4623689
+allocated_bytes = 220620400
+[[measurements]]
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.548549292
+compile_seconds = 0.0
+allocation_count = 4623692
+allocated_bytes = 220620768

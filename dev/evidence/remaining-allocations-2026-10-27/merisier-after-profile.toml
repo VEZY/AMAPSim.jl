@@ -1,0 +1,523 @@
+equality_scope = "Scientific topology/attributes, bud and branching states, traces/ledgers, registry, complete serialized RNG and event queue; execution/render caches excluded"
+phase = "complete"
+sample_caveat = "Sampled bytes/counts are observed samples, not allocation totals; inclusive sites overlap; inlining/debug information affects attribution"
+schema_version = 1
+scope = "Normal complete architecture growth, native geometry bookkeeping; no mesh/light/physiology or mutation replay"
+
+[[cases]]
+input = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/categorical_profile_replay/merisier_stage2/input.fpa"
+input_sha256 = "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+profile = "merisier"
+stage = 6.0
+state_queue_rng_equal = true
+
+    [cases.allocations]
+    attributed_sample_count = 4684
+    sample_count = 4707
+    sample_rate = 0.001
+    sampled_bytes = 189404
+    state_queue_rng_equal = true
+
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 13728
+        sampled_count = 129
+        site = "MultiScaleTreeGraph/src/types/Node.jl:128 _to_columnar_attrs"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 12464
+        sampled_count = 157
+        site = "PlantSimEngine/src/composite_model/compilation.jl:1930 _application_target_template_key"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 8976
+        sampled_count = 45
+        site = "MultiScaleTreeGraph/src/types/Attributes.jl:241 ColumnarAttrs"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 8888
+        sampled_count = 335
+        site = "AMAPSim/src/models/architecture_development.jl:2658 #_update_axis_dimensions!#277"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 8024
+        sampled_count = 88
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1371 _validate_organ_attributes"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 7792
+        sampled_count = 343
+        site = "MultiScaleTreeGraph/src/types/Attributes.jl:824 iterate"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 5648
+        sampled_count = 30
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1356 _status_data!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 5408
+        sampled_count = 13
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1311 #_register_object_without_lifecycle!#86"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3952
+        sampled_count = 37
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1215 _lifecycle_object_snapshot"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3712
+        sampled_count = 40
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1390 #_organ_status#88"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3632
+        sampled_count = 55
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:303 LifecycleObjectSnapshot"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3552
+        sampled_count = 50
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:49 Object"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3411
+        sampled_count = 142
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3312
+        sampled_count = 42
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1391 #_organ_status#88"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 3032
+        sampled_count = 276
+        site = "MultiScaleTreeGraph/src/types/Attributes.jl:403 _get_value"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2928
+        sampled_count = 12
+        site = "AMAPSim/src/models/architecture_development.jl:2505 _geometry_position_for_phytomer"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2912
+        sampled_count = 22
+        site = "AMAPSim/src/models/architecture_development.jl:2559 _axis_owned_nodes"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2848
+        sampled_count = 42
+        site = "PlantSimEngine/src/composite_model/environment_bindings.jl:643 _refresh_environment_bindings_for_objects"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2800
+        sampled_count = 7
+        site = "AMAPSim/src/models/architecture_development.jl:2271 _materialize_apical_test!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2784
+        sampled_count = 27
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1587 reparent_object!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2504
+        sampled_count = 28
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1476 #add_organ!#89"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2400
+        sampled_count = 30
+        site = "PlantSimEngine/src/composite_model/compilation.jl:1934 _application_target_template_key"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2392
+        sampled_count = 44
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1392 #_organ_status#88"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2320
+        sampled_count = 145
+        site = "PlantSimEngine/src/component_models/Status.jl:71 Status"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2136
+        sampled_count = 154
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1344 _status_data!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 2120
+        sampled_count = 46
+        site = "AMAPSim/src/models/architecture_development.jl:5483 _process_apical_growth_event!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1840
+        sampled_count = 115
+        site = "AMAPSim/src/development/geometry.jl:127 internode_dimensions"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1792
+        sampled_count = 4
+        site = "AMAPSim/src/models/architecture_development.jl:90 ApicalBudState"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1760
+        sampled_count = 110
+        site = "AMAPSim/src/development/geometry.jl:100 internode_dimensions"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1728
+        sampled_count = 15
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1310 #_register_object_without_lifecycle!#86"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1648
+        sampled_count = 74
+        site = "AMAPSim/src/models/architecture_development.jl:2929 _update_lateral_insertion_angles!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1488
+        sampled_count = 32
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1424
+        sampled_count = 89
+        site = "AMAPSim/src/parameters/interpolation.jl:0 valueat"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1288
+        sampled_count = 7
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1250 _refresh_object_ancestor_ids!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1280
+        sampled_count = 30
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1507 _instance_roots_in_subtree"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1264
+        sampled_count = 79
+        site = "AMAPSim/src/parameters/interpolation.jl:163 valueat"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1216
+        sampled_count = 8
+        site = "AMAPSim/src/models/architecture_development.jl:1592 #_plan_immediate_branches!#270"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1184
+        sampled_count = 22
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:940 _push_index!"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 1024
+        sampled_count = 32
+        site = "AMAPSim/src/models/architecture_development.jl:2555 _axis_owned_nodes"
+        [[cases.allocations.exclusive_sites]]
+        sampled_bytes = 976
+        sampled_count = 17
+        site = "PlantSimEngine/src/composite_model/compilation.jl:3577 #_extend_compiled_scene#258"
+
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 58144
+        sampled_count = 938
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 50427
+        sampled_count = 1252
+        site = "AMAPSim/src/models/architecture_development.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 23216
+        sampled_count = 971
+        site = "MultiScaleTreeGraph/src/types/Attributes.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 17464
+        sampled_count = 321
+        site = "PlantSimEngine/src/composite_model/compilation.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 16176
+        sampled_count = 205
+        site = "MultiScaleTreeGraph/src/types/Node.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 4240
+        sampled_count = 245
+        site = "AMAPSim/src/development/geometry.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 4159
+        sampled_count = 158
+        site = "AMAPSim/src/native/physiological_age.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 3456
+        sampled_count = 216
+        site = "AMAPSim/src/parameters/interpolation.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 3352
+        sampled_count = 86
+        site = "PlantSimEngine/src/composite_model/environment_bindings.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 2368
+        sampled_count = 151
+        site = "PlantSimEngine/src/component_models/Status.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 1378
+        sampled_count = 48
+        site = "AMAPSim/src/development/kernels.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 658
+        sampled_count = 9
+        site = "AMAPSim/src/parameters/types.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 642
+        sampled_count = 15
+        site = "AMAPSim/src/development/event_queue.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 568
+        sampled_count = 18
+        site = "MultiScaleTreeGraph/src/compute_MTG/traverse.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 456
+        sampled_count = 24
+        site = "PlantSimEngine/src/composite_model/selectors.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 344
+        sampled_count = 12
+        site = "AMAPSim/src/stochastic/sampling.jl"
+        [[cases.allocations.exclusive_source_files]]
+        sampled_bytes = 312
+        sampled_count = 15
+        site = "AMAPSim/src/development/branching.jl"
+
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 187360
+        sampled_count = 4684
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:7852 continue!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 187360
+        sampled_count = 4684
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:7852 #continue!#614"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 187360
+        sampled_count = 4684
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:7451 _continue_scene!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 166544
+        sampled_count = 4277
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:7381 _run_model_execution_step!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 166544
+        sampled_count = 4277
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:7299 _run_model_execution_group!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 166544
+        sampled_count = 4277
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:2948 _run_model_execution_batch!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 166320
+        sampled_count = 4271
+        site = "AMAPSim/src/models/architecture_development.jl:5740 run!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 161648
+        sampled_count = 4028
+        site = "AMAPSim/src/models/architecture_development.jl:470 _process_architecture_event!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 86232
+        sampled_count = 1651
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1413 add_organ!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 86232
+        sampled_count = 1651
+        site = "AMAPSim/src/models/architecture_development.jl:1903 #_add_hierarchy_node!#274"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 86232
+        sampled_count = 1651
+        site = "AMAPSim/src/models/architecture_development.jl:1894 _add_hierarchy_node!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 74279
+        sampled_count = 1458
+        site = "AMAPSim/src/models/architecture_development.jl:5379 _process_apical_growth_event!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 42915
+        sampled_count = 971
+        site = "AMAPSim/src/models/architecture_development.jl:5398 _process_apical_growth_event!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 32818
+        sampled_count = 1301
+        site = "AMAPSim/src/models/architecture_development.jl:5443 _process_apical_growth_event!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 32226
+        sampled_count = 1296
+        site = "AMAPSim/src/models/architecture_development.jl:2588 _update_axis_dimensions!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 28704
+        sampled_count = 891
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1470 #add_organ!#89"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 28704
+        sampled_count = 891
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1375 _organ_status"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 26688
+        sampled_count = 461
+        site = "AMAPSim/src/models/architecture_development.jl:2164 _materialize_apical_test!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 25832
+        sampled_count = 290
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1457 #add_organ!#89"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 25832
+        sampled_count = 290
+        site = "MultiScaleTreeGraph/src/types/Node.jl:155 Node"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 24817
+        sampled_count = 498
+        site = "AMAPSim/src/models/architecture_development.jl:4976 _materialize_lateral_branching_event!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 21168
+        sampled_count = 489
+        site = "AMAPSim/src/models/architecture_development.jl:2277 _materialize_apical_test!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 20816
+        sampled_count = 407
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:7412 _run_model_execution_step!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 20672
+        sampled_count = 171
+        site = "MultiScaleTreeGraph/src/types/Node.jl:128 _to_columnar_attrs"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 17464
+        sampled_count = 321
+        site = "PlantSimEngine/src/composite_model/runtime_outputs.jl:6959 _refresh_simulation_runtime!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 17464
+        sampled_count = 321
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1723 #refresh_bindings!#96"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 17464
+        sampled_count = 321
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1688 refresh_bindings!"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 17464
+        sampled_count = 321
+        site = "PlantSimEngine/src/composite_model/compilation.jl:3226 _extend_compiled_scene"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 17072
+        sampled_count = 280
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1486 #add_organ!#89"
+        [[cases.allocations.inclusive_sites]]
+        sampled_bytes = 17072
+        sampled_count = 280
+        site = "PlantSimEngine/src/composite_model/registry_topology.jl:1327 register_object!"
+
+        [[cases.allocations.types]]
+        sampled_bytes = 52330
+        sampled_count = 476
+        site = "Core.GenericMemory"
+        [[cases.allocations.types]]
+        sampled_bytes = 29292
+        sampled_count = 383
+        site = "Core.NamedTuple"
+        [[cases.allocations.types]]
+        sampled_bytes = 19701
+        sampled_count = 448
+        site = "Core.Tuple"
+        [[cases.allocations.types]]
+        sampled_bytes = 15720
+        sampled_count = 1092
+        site = "Core.Float64"
+        [[cases.allocations.types]]
+        sampled_bytes = 12400
+        sampled_count = 155
+        site = "PlantSimEngine.#_application_target_template_key##0#_application_target_template_key##1"
+        [[cases.allocations.types]]
+        sampled_bytes = 8512
+        sampled_count = 266
+        site = "Core.Array"
+        [[cases.allocations.types]]
+        sampled_bytes = 5888
+        sampled_count = 231
+        site = "Core.Pair"
+        [[cases.allocations.types]]
+        sampled_bytes = 5088
+        sampled_count = 636
+        site = "Core.Int64"
+        [[cases.allocations.types]]
+        sampled_bytes = 4560
+        sampled_count = 36
+        site = "PlantSimEngine.Status"
+        [[cases.allocations.types]]
+        sampled_bytes = 4480
+        sampled_count = 56
+        site = "Base.Dict"
+        [[cases.allocations.types]]
+        sampled_bytes = 3992
+        sampled_count = 274
+        site = "PlantSimEngine.ObjectId"
+        [[cases.allocations.types]]
+        sampled_bytes = 3737
+        sampled_count = 92
+        site = "Core.String"
+        [[cases.allocations.types]]
+        sampled_bytes = 3280
+        sampled_count = 41
+        site = "PlantSimEngine.SelectorCandidateIndex"
+        [[cases.allocations.types]]
+        sampled_bytes = 2448
+        sampled_count = 17
+        site = "AMAPSim.AMAPSimParameters"
+        [[cases.allocations.types]]
+        sampled_bytes = 2368
+        sampled_count = 151
+        site = "Base.RefValue"
+        [[cases.allocations.types]]
+        sampled_bytes = 1792
+        sampled_count = 4
+        site = "AMAPSim.ApicalBudState"
+        [[cases.allocations.types]]
+        sampled_bytes = 1536
+        sampled_count = 24
+        site = "Base.GenericIOBuffer"
+        [[cases.allocations.types]]
+        sampled_bytes = 1360
+        sampled_count = 17
+        site = "PlantSimEngine.LifecycleObjectSnapshot"
+        [[cases.allocations.types]]
+        sampled_bytes = 1152
+        sampled_count = 12
+        site = "PlantSimEngine.Object"
+        [[cases.allocations.types]]
+        sampled_bytes = 880
+        sampled_count = 11
+        site = "MultiScaleTreeGraph.Node"
+
+    [cases.fingerprint]
+    pending_event_count = 637
+    processed_events = 2737
+    queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+    registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+        [cases.fingerprint.runtime]
+        rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+        state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+        [cases.fingerprint.scientific]
+        node_count = 7667
+        sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+            [cases.fingerprint.scientific.counts]
+            AnnualShoot = 637
+            Axis = 637
+            Bud = 637
+            GrowthCycle = 633
+            GrowthUnit = 633
+            Internode = 1904
+            Phytomer = 1903
+            Plant = 1
+            Scene = 1
+            Zone = 681
+
+    [cases.first_observation]
+    allocated_bytes = 492562208
+    allocation_count = 9225207
+    compile_seconds = 2.727373992
+    gc_seconds = 0.043173875
+    recompile_seconds = 0.121500917
+    seconds = 3.334277084
+
+    [[cases.measurements]]
+    allocated_bytes = 220795296
+    allocation_count = 4625921
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.541233167
+
+    [cases.warm_summary]
+    all_repetitions_zero_compilation = true
+    allocated_bytes_median = 220795296
+    allocated_bytes_minimum = 220795296
+    allocation_count_median = 4625921
+    allocation_count_minimum = 4625921
+    gc_seconds_median = 0.0
+    gc_seconds_minimum = 0.0
+    sample_count = 1
+    seconds_median = 0.541233167
+    seconds_minimum = 0.541233167
+
+[environment]
+cpu = "apple-m3"
+julia = "1.13.1"
+machine = "arm64-apple-darwin27.0.0"
+opt_level = 2
+project = "/private/tmp/amapsim-runtime-architecture-20261027/confirmation-environment/Project.toml"
+threads = 1
+
+    [environment.package_versions]
+    AMAPSim = "0.1.0"
+    MultiScaleTreeGraph = "0.16.0"
+    PlantSimEngine = "0.15.1"
+
+    [environment.source_roots]
+    AMAPSim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+    MultiScaleTreeGraph = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master"
+    PlantSimEngine = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main"

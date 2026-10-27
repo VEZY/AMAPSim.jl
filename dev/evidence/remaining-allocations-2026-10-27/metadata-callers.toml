@@ -1,0 +1,24 @@
+[[callers]]
+sampled_bytes = 25952
+sampled_count = 811
+site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg -> /private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:3273 _cleanup_floating_immediate_branches! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:4944 _materialize_lateral_branching_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5380 _process_apical_growth_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:470 _process_architecture_event!"
+[[callers]]
+sampled_bytes = 320
+sampled_count = 10
+site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg -> /private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5465 _process_apical_growth_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:470 _process_architecture_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5722 run! -> /private/tmp/amapsim-runtime-architecture-20261027/pse-main/src/composite_model/runtime_outputs.jl:2948 _run_model_execution_batch!"
+[[callers]]
+sampled_bytes = 288
+sampled_count = 9
+site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg -> /private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2982 #_remove_axis_subtree!#294 -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2967 _remove_axis_subtree! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5139 _process_pruning_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:478 _process_architecture_event!"
+[[callers]]
+sampled_bytes = 256
+sampled_count = 8
+site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg -> /private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:503 _event_node -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5209 _process_apical_growth_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:470 _process_architecture_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5722 run!"
+[[callers]]
+sampled_bytes = 160
+sampled_count = 5
+site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg -> /private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2978 #_remove_axis_subtree!#294 -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2967 _remove_axis_subtree! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5139 _process_pruning_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:478 _process_architecture_event!"
+[[callers]]
+sampled_bytes = 96
+sampled_count = 3
+site = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:425 node_mtg -> /private/tmp/amapsim-runtime-architecture-20261027/mtg-master/src/types/Node.jl:433 symbol -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2974 #_remove_axis_subtree!#294 -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:2967 _remove_axis_subtree! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:5139 _process_pruning_event! -> /Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/models/architecture_development.jl:478 _process_architecture_event!"

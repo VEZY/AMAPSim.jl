@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-27",
+  "amapsim_commit": "ef1fc15a605ca4259dd5613e1bfb6f45e1859b8b",
+  "cpp_source_verification": {
+    "audited_source_root": "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src",
+    "inventory_files_checked": 460,
+    "missing_files": [],
+    "changed_files": [],
+    "benchmark_source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+  },
+  "cpp_audited_file_sha256": {
+    "VitisModels/AmapSimMod/Include/Bud.h": "024139b00b7eba05a3dcb8b47db3e0e7342a27205745a2b9bd344556979867e4",
+    "VitisModels/AmapSimMod/Include/AxisReference.h": "c6e82c60ebcf7c3f8edf44ee1e1cf6b31d725ea8eece6e5da6424e648aaa880c",
+    "VitisModels/AmapSimMod/AxisReference.cpp": "29f2ab1ac24e0fe7b2a4592271dc1596e82b2beb1336154e80abf5c4a660d417",
+    "VitisModels/AmapSimMod/GrowthEngineAMAP.cpp": "7d196c6986fe3648eeb9358e8a59114a30800401d82dbbaea18aa455de094260",
+    "VitisModels/AmapSimMod/RamifEngineAMAP.cpp": "e133e033a114544555b8e23535172899375bac11cb444c024bd2d6c63428326f",
+    "VitisModels/AmapSimMod/GeomBrancAMAP.cpp": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66",
+    "VitisModels/AmapSimMod/BrancAMAP.cpp": "8b1750f4c5315abe724dd21a58d97744a3a3484cc808553fa2f60463daed058a",
+    "VitisCore/Include/DecompAxeLevel.h": "85c6c63cbe890db31c584a8596d77350562e992c5bb998d0d1f0e2e546336186",
+    "VitisCore/DecompAxeLevel.cpp": "b8a26eac80c5e18782cd852bf0573c9484e039c98e657e2d015208d410eb6895",
+    "VitisCore/scheduler.cpp": "5a758969e2856abc909afe8278c10d7c17f095cb25374042ca069c00dd690327"
+  },
+  "julia_file_sha256": {
+    "src/models/architecture_development.jl": "b5c906b143f8da80098431fe49e3cbd4cda8cd48f75630f5eed83287ccfeb263",
+    "src/parameters/types.jl": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+    "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+    "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+  },
+  "diagnostic_scope": "Previously recorded Rauh8 mutation tape; direct graph replay checked against its full scientific fingerprint; final-snapshot shape analysis. No new growth timing, RNG experiment or production code changes.",
+  "kaimon_eval": "60c99414",
+  "kaimon_child_lifetime_seconds": 168.369447334,
+  "kaimon_child_guard_seconds": 240,
+  "owned_child_stopped": true,
+  "guard_fired": false,
+  "pse_revision": "bc919b92b2ffe2d20b78068b6525c175dc71d9f6",
+  "mtg_revision": "d240a36ede556ef73bf82fc976eda378a8636526",
+  "report_count_label_correction": "The diagnostic selects the lower middle value for an even axis count; its median field is relabeled lower_median_phytomers_per_axis in counts.toml."
+}

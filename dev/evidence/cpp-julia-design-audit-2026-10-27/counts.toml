@@ -1,0 +1,82 @@
+graph_matches_reference = true
+mutation_count = 2349666
+phase = "complete"
+scope = "recorded Rauh8 mutation counts and final snapshot query structure; no growth or coupled simulation"
+
+[additions_by_symbol]
+AnnualShoot = 19667
+Axis = 19667
+Bud = 19667
+GrowthCycle = 15547
+GrowthUnit = 15547
+Internode = 31534
+Phytomer = 31534
+Zone = 18525
+
+[attribute_writes]
+BranchingState = 130218
+CurrentPhysiologicalAge = 32328
+DevelopmentSiteCount = 129312
+GeometryPosition = 207697
+IndexFromTheoreticalEnd = 207697
+InitializationBearerID = 19667
+InsertionPositionFromTip = 191149
+Length = 207697
+PhytomerCount = 129312
+ProjectedTheoreticalTestCount = 13538
+State = 27076
+SympodialAngle = 13514
+TheoreticalGrowthUnitDuration = 13538
+TheoreticalGrowthUnitEndTime = 13538
+TheoreticalGrowthUnitTestCount = 13538
+Thickness = 207697
+Width = 207697
+YInsertionAngle = 191149
+_scene_cache = 75492
+_scene_version = 75492
+
+[environment]
+amapsim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+julia = "1.13.1"
+mtg = "/private/tmp/amapsim-mtg-column-iteration-20261027"
+pse = "/private/tmp/amapsim-pse-organ-bridge-20261027"
+
+[parameter_inline_record_bytes]
+axis_parameters = 10736
+first_lateral = 11576
+first_lateral_zone = 5288
+whole_parameters = 10840
+
+[snapshot]
+axes = 10186
+axes_with_at_most_two_phytomers = 9087
+direct_axis_relations = 10185
+max_phytomers_per_axis = 136
+lower_median_phytomers_per_axis = 0
+nodes = 81613
+p95_phytomers_per_axis = 12
+phytomers = 16363
+sum_descendant_axes_one_query_per_axis = 34146
+sum_descendant_node_visits_one_query_per_axis = 319439
+
+[unique_written_nodes]
+BranchingState = 26665
+CurrentPhysiologicalAge = 14238
+DevelopmentSiteCount = 63857
+GeometryPosition = 31534
+IndexFromTheoreticalEnd = 31534
+InitializationBearerID = 19667
+InsertionPositionFromTip = 28872
+Length = 31534
+PhytomerCount = 63857
+ProjectedTheoreticalTestCount = 13538
+State = 27076
+SympodialAngle = 1309
+TheoreticalGrowthUnitDuration = 13538
+TheoreticalGrowthUnitEndTime = 13538
+TheoreticalGrowthUnitTestCount = 13538
+Thickness = 31534
+Width = 31534
+YInsertionAngle = 28872
+_scene_cache = 1
+_scene_version = 1

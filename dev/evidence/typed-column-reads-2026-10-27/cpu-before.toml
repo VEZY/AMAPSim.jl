@@ -1,0 +1,2068 @@
+complete = true
+julia = "1.13.1"
+opt_level = 2
+partition_scope = "Selected grow! stacks; caller-phase partitions, not exclusive package CPU accounting"
+
+[[cases]]
+continuation_equal = true
+profile = "merisier"
+stage = 6.0
+
+    [[cases.batches]]
+    active_growth_stacks = 2178
+    batch = 1
+    repetitions = 10
+    state_queue_rng_equal = true
+    total_stacks = 7437
+
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 36.04224058769513
+        samples = 785
+        site = "AMAPSim"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 32.13957759412305
+        samples = 700
+        site = "MTG"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 31.818181818181817
+        samples = 693
+        site = "PSE"
+
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 7.988980716253444
+        samples = 174
+        site = "MTG/src/types/Attributes.jl:353 _row_has_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 4.72910927456382
+        samples = 103
+        site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.948576675849403
+        samples = 86
+        site = "MTG/src/types/Attributes.jl:403 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.6730945821854912
+        samples = 80
+        site = "PSE/src/composite_model/registry_topology.jl:1226 _lifecycle_object_snapshot"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.938475665748393
+        samples = 64
+        site = "MTG/src/types/Attributes.jl:375 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.800734618916437
+        samples = 61
+        site = "PSE/src/composite_model/compilation.jl:466 _union_selector_candidates!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.6170798898071626
+        samples = 57
+        site = "MTG/src/types/Attributes.jl:873 iterate"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.525252525252525
+        samples = 55
+        site = "PSE/src/composite_model/registry_topology.jl:1504 #add_organ!#90"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.0661157024793386
+        samples = 45
+        site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.5151515151515151
+        samples = 33
+        site = "MTG/src/types/Attributes.jl:805 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.285583103764922
+        samples = 28
+        site = "MTG/src/types/Attributes.jl:376 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.147842056932966
+        samples = 25
+        site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.147842056932966
+        samples = 25
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.147842056932966
+        samples = 25
+        site = "PSE/src/composite_model/registry_topology.jl:1418 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.1019283746556474
+        samples = 24
+        site = "PSE/src/composite_model/registry_topology.jl:1615 reparent_object!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0101010101010102
+        samples = 22
+        site = "PSE/src/composite_model/registry_topology.jl:1419 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0101010101010102
+        samples = 22
+        site = "PSE/src/composite_model/selectors.jl:493 _sort_object_ids!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9641873278236914
+        samples = 21
+        site = "AMAPSim/src/models/architecture_development.jl:2546 _geometry_reference_age"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9641873278236914
+        samples = 21
+        site = "PSE/src/composite_model/registry_topology.jl:1420 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9182736455463728
+        samples = 20
+        site = "MTG/src/types/Attributes.jl:399 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7805325987144169
+        samples = 17
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7346189164370982
+        samples = 16
+        site = "MTG/src/types/Attributes.jl:377 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7346189164370982
+        samples = 16
+        site = "PSE/src/composite_model/registry_topology.jl:869 #_mark_bindings_dirty!#84"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6887052341597796
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:1327 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6887052341597796
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:1329 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6887052341597796
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:844 _mark_environment_bindings_dirty!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.642791551882461
+        samples = 14
+        site = "PSE/src/composite_model/registry_topology.jl:1319 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5968778696051423
+        samples = 13
+        site = "AMAPSim/src/development/event_queue.jl:167 cancel_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5968778696051423
+        samples = 13
+        site = "AMAPSim/src/models/architecture_development.jl:2949 _update_lateral_insertion_angles!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5968778696051423
+        samples = 13
+        site = "MTG/src/types/Node.jl:708 _discard_traversal_cache!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5509641873278237
+        samples = 12
+        site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5509641873278237
+        samples = 12
+        site = "MTG/src/types/Attributes.jl:804 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5509641873278237
+        samples = 12
+        site = "MTG/src/types/Attributes.jl:808 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "AMAPSim/src/models/architecture_development.jl:2613 _first_axis_product"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "AMAPSim/src/models/architecture_development.jl:3023 #_remove_axis_subtree!#292"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "AMAPSim/src/parameters/interpolation.jl:0 valueat"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "PSE/src/composite_model/compilation.jl:3250 #_extend_compiled_scene#260"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "PSE/src/composite_model/registry_topology.jl:1088 _model_object"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "PSE/src/composite_model/registry_topology.jl:1323 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "PSE/src/composite_model/registry_topology.jl:1338 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5050505050505051
+        samples = 11
+        site = "PSE/src/composite_model/registry_topology.jl:1379 _status_data!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4591368227731864
+        samples = 10
+        site = "MTG/src/types/Attributes.jl:765 _column_matches_exact_type"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4591368227731864
+        samples = 10
+        site = "PSE/src/composite_model/environment_bindings.jl:627 _refresh_environment_bindings_for_objects"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4132231404958678
+        samples = 9
+        site = "AMAPSim/src/models/architecture_development.jl:2582 _axis_lateral_axes"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4132231404958678
+        samples = 9
+        site = "MTG/src/types/Attributes.jl:246 _isbound"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4132231404958678
+        samples = 9
+        site = "PSE/src/composite_model/registry_topology.jl:1335 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3673094582185491
+        samples = 8
+        site = "AMAPSim/src/models/architecture_development.jl:2562 _axis_owned_nodes"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3673094582185491
+        samples = 8
+        site = "AMAPSim/src/models/architecture_development.jl:4817 _materialize_immediate_branches!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3673094582185491
+        samples = 8
+        site = "AMAPSim/src/parameters/interpolation.jl:163 valueat"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3673094582185491
+        samples = 8
+        site = "MTG/src/types/Attributes.jl:823 _set_value_bound!"
+
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 41.41414141414141
+        samples = 902
+        site = "creation_and_lifecycle"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 29.66023875114784
+        samples = 646
+        site = "dimensions_and_angles"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 13.636363636363637
+        samples = 297
+        site = "other_botanical_calculations"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 5.968778696051423
+        samples = 130
+        site = "other_MTG_access_and_traversal"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 4.775022956841139
+        samples = 104
+        site = "botanical_queries"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 2.525252525252525
+        samples = 55
+        site = "copies_and_ledgers"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 1.0560146923783287
+        samples = 23
+        site = "other_PSE_frames_including_Status_access"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 0.9641873278236914
+        samples = 21
+        site = "AMAP_event_queue"
+
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2178
+        site = "PSE/src/composite_model/runtime_outputs.jl #continue!#616"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2178
+        site = "PSE/src/composite_model/runtime_outputs.jl _continue_scene!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2178
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_step!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2178
+        site = "PSE/src/composite_model/runtime_outputs.jl continue!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 92.97520661157024
+        samples = 2025
+        site = "AMAPSim/src/models/architecture_development.jl run!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 92.97520661157024
+        samples = 2025
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_batch!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 92.97520661157024
+        samples = 2025
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_group!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 92.1028466483012
+        samples = 2006
+        site = "AMAPSim/src/models/architecture_development.jl _process_architecture_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 87.23599632690542
+        samples = 1900
+        site = "AMAPSim/src/models/architecture_development.jl _process_apical_growth_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 30.532598714416896
+        samples = 665
+        site = "AMAPSim/src/models/architecture_development.jl _add_hierarchy_node!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 30.39485766758494
+        samples = 662
+        site = "AMAPSim/src/models/architecture_development.jl #_add_hierarchy_node!#274"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.43067033976125
+        samples = 641
+        site = "AMAPSim/src/models/architecture_development.jl _update_axis_dimensions!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.33884297520661
+        samples = 639
+        site = "AMAPSim/src/models/architecture_development.jl #_update_axis_dimensions!#277"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.247015610651975
+        samples = 637
+        site = "PSE/src/composite_model/registry_topology.jl add_organ!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.201101928374655
+        samples = 636
+        site = "PSE/src/composite_model/registry_topology.jl #add_organ!#90"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 27.73186409550046
+        samples = 604
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_apical_test!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 22.084481175390266
+        samples = 481
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_lateral_branching_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 16.89623507805326
+        samples = 368
+        site = "MTG/src/types/Attributes.jl get"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 12.442607897153351
+        samples = 271
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_immediate_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 11.386593204775023
+        samples = 248
+        site = "AMAPSim/src/models/architecture_development.jl _update_lateral_insertion_angles!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.743801652892563
+        samples = 234
+        site = "PSE/src/composite_model/registry_topology.jl #register_object!#88"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.743801652892563
+        samples = 234
+        site = "PSE/src/composite_model/registry_topology.jl register_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.988980716253444
+        samples = 174
+        site = "MTG/src/types/Attributes.jl _row_has_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.392102846648301
+        samples = 161
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.3461891643709825
+        samples = 160
+        site = "PSE/src/composite_model/registry_topology.jl #_organ_status#89"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.300275482093664
+        samples = 159
+        site = "MTG/src/types/Node.jl Node"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.208448117539026
+        samples = 157
+        site = "MTG/src/types/Attributes.jl _get_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.070707070707071
+        samples = 154
+        site = "MTG/src/types/Node.jl _node_with_columnar_attrs"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.024793388429752
+        samples = 153
+        site = "PSE/src/composite_model/runtime_outputs.jl _refresh_simulation_runtime!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.841138659320477
+        samples = 149
+        site = "MTG/src/types/Attributes.jl bind_columnar_child!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.74931129476584
+        samples = 147
+        site = "MTG/src/types/Attributes.jl _add_node_with_attrs!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.382001836547291
+        samples = 139
+        site = "PSE/src/composite_model/registry_topology.jl _register_object_without_lifecycle!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.336088154269972
+        samples = 138
+        site = "PSE/src/composite_model/registry_topology.jl #_register_object_without_lifecycle!#87"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.785123966942149
+        samples = 126
+        site = "AMAPSim/src/models/architecture_development.jl _first_axis_product"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.463728191000918
+        samples = 119
+        site = "MTG/src/types/Attributes.jl _add_node_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.958677685950414
+        samples = 108
+        site = "MTG/src/types/Attributes.jl _append_default_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.958677685950414
+        samples = 108
+        site = "PSE/src/composite_model/registry_topology.jl #refresh_bindings!#97"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.958677685950414
+        samples = 108
+        site = "PSE/src/composite_model/registry_topology.jl refresh_bindings!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.912764003673095
+        samples = 107
+        site = "MTG/src/types/Node.jl getindex"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.866850321395776
+        samples = 106
+        site = "MTG/src/compute_MTG/indexing.jl unsafe_getindex"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.775022956841139
+        samples = 104
+        site = "AMAPSim/src/models/architecture_development.jl _process_pruning_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.72910927456382
+        samples = 103
+        site = "PSE/src/composite_model/compilation.jl #_extend_compiled_scene#260"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.72910927456382
+        samples = 103
+        site = "PSE/src/composite_model/compilation.jl _extend_compiled_scene"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.499540863177227
+        samples = 98
+        site = "AMAPSim/src/models/architecture_development.jl #_remove_axis_subtree!#292"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.499540863177227
+        samples = 98
+        site = "AMAPSim/src/models/architecture_development.jl _remove_axis_subtree!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.224058769513315
+        samples = 92
+        site = "PSE/src/composite_model/registry_topology.jl _record_added_objects!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.948576675849403
+        samples = 86
+        site = "PSE/src/composite_model/registry_topology.jl _status_data!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.9026629935720845
+        samples = 85
+        site = "PSE/src/composite_model/registry_topology.jl _lifecycle_object_snapshot"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.7649219467401287
+        samples = 82
+        site = "AMAPSim/src/development/geometry.jl internode_dimensions"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.6730945821854912
+        samples = 80
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_delayed_branches!#339"
+
+        [[cases.batches.timings]]
+        allocated_bytes = 151578272
+        allocation_count = 3471051
+        compile_seconds = 0.009421083
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.543591833
+        [[cases.batches.timings]]
+        allocated_bytes = 150088976
+        allocation_count = 3442752
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.469085125
+        [[cases.batches.timings]]
+        allocated_bytes = 150099232
+        allocation_count = 3442887
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.506315958
+        [[cases.batches.timings]]
+        allocated_bytes = 150078672
+        allocation_count = 3442626
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.43275575
+        [[cases.batches.timings]]
+        allocated_bytes = 150073824
+        allocation_count = 3442560
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.423590917
+        [[cases.batches.timings]]
+        allocated_bytes = 150083696
+        allocation_count = 3442687
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.450791875
+        [[cases.batches.timings]]
+        allocated_bytes = 150079952
+        allocation_count = 3442636
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.435418375
+        [[cases.batches.timings]]
+        allocated_bytes = 150076720
+        allocation_count = 3442601
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.428164417
+        [[cases.batches.timings]]
+        allocated_bytes = 150086384
+        allocation_count = 3442720
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.459273875
+        [[cases.batches.timings]]
+        allocated_bytes = 150088640
+        allocation_count = 3442749
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.463471958
+    [[cases.batches]]
+    active_growth_stacks = 2062
+    batch = 2
+    repetitions = 10
+    state_queue_rng_equal = true
+    total_stacks = 6999
+
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 38.60329776915616
+        samples = 796
+        site = "AMAPSim"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 31.23181377303589
+        samples = 644
+        site = "PSE"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 30.164888457807955
+        samples = 622
+        site = "MTG"
+
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 6.789524733268671
+        samples = 140
+        site = "MTG/src/types/Attributes.jl:353 _row_has_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 4.75266731328807
+        samples = 98
+        site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 4.60717749757517
+        samples = 95
+        site = "MTG/src/types/Attributes.jl:403 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.9282250242483028
+        samples = 81
+        site = "PSE/src/composite_model/registry_topology.jl:1226 _lifecycle_object_snapshot"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.909796314258002
+        samples = 60
+        site = "PSE/src/composite_model/compilation.jl:466 _union_selector_candidates!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.6188166828322017
+        samples = 54
+        site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.5703200775945683
+        samples = 53
+        site = "MTG/src/types/Attributes.jl:375 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.3278370514064015
+        samples = 48
+        site = "PSE/src/composite_model/registry_topology.jl:1504 #add_organ!#90"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.6488845780795345
+        samples = 34
+        site = "MTG/src/types/Attributes.jl:873 iterate"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.5033947623666344
+        samples = 31
+        site = "PSE/src/composite_model/registry_topology.jl:1418 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.454898157129001
+        samples = 30
+        site = "MTG/src/types/Attributes.jl:805 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.2609117361784674
+        samples = 26
+        site = "MTG/src/types/Attributes.jl:376 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.1154219204655673
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:1419 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9699321047526673
+        samples = 20
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9699321047526673
+        samples = 20
+        site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9214354995150339
+        samples = 19
+        site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.8729388942774006
+        samples = 18
+        site = "PSE/src/composite_model/registry_topology.jl:1319 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.8729388942774006
+        samples = 18
+        site = "PSE/src/composite_model/registry_topology.jl:1615 reparent_object!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.8729388942774006
+        samples = 18
+        site = "PSE/src/composite_model/selectors.jl:493 _sort_object_ids!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7274490785645005
+        samples = 15
+        site = "AMAPSim/src/models/architecture_development.jl:2613 _first_axis_product"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7274490785645005
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:1420 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7274490785645005
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:869 #_mark_bindings_dirty!#84"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6789524733268671
+        samples = 14
+        site = "MTG/src/types/Attributes.jl:377 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6789524733268671
+        samples = 14
+        site = "MTG/src/types/Attributes.jl:516 _remove_node!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6304558680892337
+        samples = 13
+        site = "MTG/src/types/Attributes.jl:399 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6304558680892337
+        samples = 13
+        site = "PSE/src/composite_model/registry_topology.jl:1379 _status_data!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6304558680892337
+        samples = 13
+        site = "PSE/src/composite_model/registry_topology.jl:943 _push_index!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5819592628516004
+        samples = 12
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5819592628516004
+        samples = 12
+        site = "AMAPSim/src/models/architecture_development.jl:2546 _geometry_reference_age"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5819592628516004
+        samples = 12
+        site = "PSE/src/composite_model/registry_topology.jl:1323 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5819592628516004
+        samples = 12
+        site = "PSE/src/composite_model/registry_topology.jl:1329 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.533462657613967
+        samples = 11
+        site = "MTG/src/types/Attributes.jl:297 _column"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.533462657613967
+        samples = 11
+        site = "PSE/src/composite_model/compilation.jl:1938 _application_target_template_key"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.48496605237633367
+        samples = 10
+        site = "AMAPSim/src/development/geometry.jl:100 internode_dimensions"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.48496605237633367
+        samples = 10
+        site = "AMAPSim/src/models/architecture_development.jl:2562 _axis_owned_nodes"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.48496605237633367
+        samples = 10
+        site = "PSE/src/composite_model/registry_topology.jl:1088 _model_object"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.48496605237633367
+        samples = 10
+        site = "PSE/src/composite_model/registry_topology.jl:844 _mark_environment_bindings_dirty!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4364694471387003
+        samples = 9
+        site = "MTG/src/types/Attributes.jl:765 _column_matches_exact_type"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4364694471387003
+        samples = 9
+        site = "MTG/src/types/Attributes.jl:804 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4364694471387003
+        samples = 9
+        site = "PSE/src/composite_model/environment_bindings.jl:627 _refresh_environment_bindings_for_objects"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4364694471387003
+        samples = 9
+        site = "PSE/src/composite_model/registry_topology.jl:1327 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "AMAPSim/src/models/architecture_development.jl:1592 #_plan_immediate_branches!#270"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "AMAPSim/src/models/architecture_development.jl:4826 _materialize_immediate_branches!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "AMAPSim/src/parameters/interpolation.jl:154 valueat"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "MTG/src/types/Attributes.jl:823 _set_value_bound!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "PSE/src/composite_model/compilation.jl:2006 _new_application_targets"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "PSE/src/composite_model/registry_topology.jl:1335 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "PSE/src/composite_model/registry_topology.jl:1338 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3879728419010669
+        samples = 8
+        site = "PSE/src/composite_model/registry_topology.jl:1622 reparent_object!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3394762366634336
+        samples = 7
+        site = "AMAPSim/src/models/architecture_development.jl:2334 _materialize_apical_test!"
+
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 40.78564500484966
+        samples = 841
+        site = "creation_and_lifecycle"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 28.564500484966054
+        samples = 589
+        site = "dimensions_and_angles"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 15.56741028128031
+        samples = 321
+        site = "other_botanical_calculations"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 5.480116391852571
+        samples = 113
+        site = "other_MTG_access_and_traversal"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 5.04364694471387
+        samples = 104
+        site = "botanical_queries"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 3.103782735208535
+        samples = 64
+        site = "copies_and_ledgers"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 0.7759456838021338
+        samples = 16
+        site = "AMAP_event_queue"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 0.6789524733268671
+        samples = 14
+        site = "other_PSE_frames_including_Status_access"
+
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2062
+        site = "PSE/src/composite_model/runtime_outputs.jl #continue!#616"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2062
+        site = "PSE/src/composite_model/runtime_outputs.jl _continue_scene!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2062
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_step!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 2062
+        site = "PSE/src/composite_model/runtime_outputs.jl continue!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 93.21047526673132
+        samples = 1922
+        site = "AMAPSim/src/models/architecture_development.jl run!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 93.21047526673132
+        samples = 1922
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_batch!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 93.21047526673132
+        samples = 1922
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_group!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 92.5800193986421
+        samples = 1909
+        site = "AMAPSim/src/models/architecture_development.jl _process_architecture_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 87.73035887487876
+        samples = 1809
+        site = "AMAPSim/src/models/architecture_development.jl _process_apical_growth_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.873908826382152
+        samples = 616
+        site = "AMAPSim/src/models/architecture_development.jl _add_hierarchy_node!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.82541222114452
+        samples = 615
+        site = "AMAPSim/src/models/architecture_development.jl #_add_hierarchy_node!#274"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.14645974781765
+        samples = 601
+        site = "PSE/src/composite_model/registry_topology.jl add_organ!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 29.049466537342386
+        samples = 599
+        site = "PSE/src/composite_model/registry_topology.jl #add_organ!#90"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 28.27352085354025
+        samples = 583
+        site = "AMAPSim/src/models/architecture_development.jl _update_axis_dimensions!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 28.22502424830262
+        samples = 582
+        site = "AMAPSim/src/models/architecture_development.jl #_update_axis_dimensions!#277"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 27.54607177497575
+        samples = 568
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_apical_test!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 23.666343355965083
+        samples = 488
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_lateral_branching_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 15.56741028128031
+        samples = 321
+        site = "MTG/src/types/Attributes.jl get"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 12.075654704170708
+        samples = 249
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_immediate_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.81474296799224
+        samples = 223
+        site = "PSE/src/composite_model/registry_topology.jl register_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.766246362754607
+        samples = 222
+        site = "PSE/src/composite_model/registry_topology.jl #register_object!#88"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 9.990300678952474
+        samples = 206
+        site = "AMAPSim/src/models/architecture_development.jl _update_lateral_insertion_angles!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.904946653734239
+        samples = 163
+        site = "MTG/src/types/Attributes.jl _get_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.468477206595538
+        samples = 154
+        site = "MTG/src/types/Node.jl Node"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.935014548981571
+        samples = 143
+        site = "MTG/src/types/Node.jl _node_with_columnar_attrs"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.789524733268671
+        samples = 140
+        site = "MTG/src/types/Attributes.jl _row_has_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.789524733268671
+        samples = 140
+        site = "MTG/src/types/Attributes.jl bind_columnar_child!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.789524733268671
+        samples = 140
+        site = "PSE/src/composite_model/registry_topology.jl #_organ_status#89"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.789524733268671
+        samples = 140
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.789524733268671
+        samples = 140
+        site = "PSE/src/composite_model/runtime_outputs.jl _refresh_simulation_runtime!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.644034917555771
+        samples = 137
+        site = "MTG/src/types/Attributes.jl _add_node_with_attrs!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.5470417070805045
+        samples = 135
+        site = "PSE/src/composite_model/registry_topology.jl #_register_object_without_lifecycle!#87"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.5470417070805045
+        samples = 135
+        site = "PSE/src/composite_model/registry_topology.jl _register_object_without_lifecycle!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.286129970902037
+        samples = 109
+        site = "MTG/src/compute_MTG/indexing.jl unsafe_getindex"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.286129970902037
+        samples = 109
+        site = "MTG/src/types/Node.jl getindex"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.18913676042677
+        samples = 107
+        site = "AMAPSim/src/models/architecture_development.jl _first_axis_product"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.849660523763337
+        samples = 100
+        site = "MTG/src/types/Attributes.jl _add_node_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.849660523763337
+        samples = 100
+        site = "PSE/src/composite_model/registry_topology.jl #refresh_bindings!#97"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.849660523763337
+        samples = 100
+        site = "PSE/src/composite_model/registry_topology.jl refresh_bindings!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.7041707080504365
+        samples = 97
+        site = "PSE/src/composite_model/compilation.jl #_extend_compiled_scene#260"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.7041707080504365
+        samples = 97
+        site = "PSE/src/composite_model/compilation.jl _extend_compiled_scene"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.60717749757517
+        samples = 95
+        site = "AMAPSim/src/models/architecture_development.jl _process_pruning_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.510184287099903
+        samples = 93
+        site = "MTG/src/types/Attributes.jl _append_default_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.31619786614937
+        samples = 89
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_delayed_branches!#339"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.31619786614937
+        samples = 89
+        site = "AMAPSim/src/models/architecture_development.jl _plan_delayed_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.219204655674103
+        samples = 87
+        site = "AMAPSim/src/models/architecture_development.jl #_remove_axis_subtree!#292"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.219204655674103
+        samples = 87
+        site = "AMAPSim/src/models/architecture_development.jl _remove_axis_subtree!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.219204655674103
+        samples = 87
+        site = "PSE/src/composite_model/registry_topology.jl _record_added_objects!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.073714839961203
+        samples = 84
+        site = "PSE/src/composite_model/registry_topology.jl _lifecycle_object_snapshot"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.7827352085354025
+        samples = 78
+        site = "AMAPSim/src/development/geometry.jl internode_dimensions"
+
+        [[cases.batches.timings]]
+        allocated_bytes = 149938784
+        allocation_count = 3440836
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.409490459
+        [[cases.batches.timings]]
+        allocated_bytes = 149938416
+        allocation_count = 3440833
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.4354275
+        [[cases.batches.timings]]
+        allocated_bytes = 149938416
+        allocation_count = 3440833
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.427856833
+        [[cases.batches.timings]]
+        allocated_bytes = 150072960
+        allocation_count = 3442549
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.415992584
+        [[cases.batches.timings]]
+        allocated_bytes = 150077360
+        allocation_count = 3442604
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.423529917
+        [[cases.batches.timings]]
+        allocated_bytes = 150072896
+        allocation_count = 3442548
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.4187975
+        [[cases.batches.timings]]
+        allocated_bytes = 150075296
+        allocation_count = 3442580
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.420237792
+        [[cases.batches.timings]]
+        allocated_bytes = 150077696
+        allocation_count = 3442607
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.427952041
+        [[cases.batches.timings]]
+        allocated_bytes = 150075216
+        allocation_count = 3442578
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.419673791
+        [[cases.batches.timings]]
+        allocated_bytes = 150079728
+        allocation_count = 3442636
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.430186667
+
+    [[cases.timings]]
+    allocated_bytes = 1677370496
+    allocation_count = 30358634
+    compile_seconds = 8.601842581
+    cpu_seconds = 8.945955
+    gc_seconds = 0.166534959
+    iteration = 0
+    recompile_seconds = 0.0
+    seconds = 8.94382225
+    [[cases.timings]]
+    allocated_bytes = 150033232
+    allocation_count = 3442044
+    compile_seconds = 0.0
+    cpu_seconds = 0.311752
+    gc_seconds = 0.0
+    iteration = 1
+    recompile_seconds = 0.0
+    seconds = 0.308794583
+    [[cases.timings]]
+    allocated_bytes = 150032736
+    allocation_count = 3442051
+    compile_seconds = 0.0
+    cpu_seconds = 0.297091
+    gc_seconds = 0.0
+    iteration = 2
+    recompile_seconds = 0.0
+    seconds = 0.294008708
+    [[cases.timings]]
+    allocated_bytes = 150072960
+    allocation_count = 3442549
+    compile_seconds = 0.0
+    cpu_seconds = 0.4024
+    gc_seconds = 0.0
+    iteration = 3
+    recompile_seconds = 0.0
+    seconds = 0.431085041
+[[cases]]
+continuation_equal = true
+profile = "rauh"
+stage = 8.0
+
+    [[cases.batches]]
+    active_growth_stacks = 3835
+    batch = 1
+    repetitions = 1
+    state_queue_rng_equal = true
+    total_stacks = 12591
+
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 37.75749674054759
+        samples = 1448
+        site = "PSE"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 35.61929595827901
+        samples = 1366
+        site = "AMAPSim"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 26.6232073011734
+        samples = 1021
+        site = "MTG"
+
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 6.831812255541069
+        samples = 262
+        site = "PSE/src/composite_model/compilation.jl:3584 #_extend_compiled_scene#260"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 5.945241199478487
+        samples = 228
+        site = "MTG/src/types/Attributes.jl:353 _row_has_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.9895697522816165
+        samples = 153
+        site = "PSE/src/composite_model/registry_topology.jl:1226 _lifecycle_object_snapshot"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.7288135593220337
+        samples = 143
+        site = "AMAPSim/src/parameters/interpolation.jl:152 valueat"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.0247718383311604
+        samples = 116
+        site = "AMAPSim/src/models/architecture_development.jl:3023 #_remove_axis_subtree!#292"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.711864406779661
+        samples = 104
+        site = "MTG/src/types/Attributes.jl:375 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.633637548891786
+        samples = 101
+        site = "MTG/src/types/Attributes.jl:403 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.451108213820078
+        samples = 94
+        site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.2164276401564535
+        samples = 85
+        site = "MTG/src/types/Attributes.jl:873 iterate"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.955671447196871
+        samples = 75
+        site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.7470664928292048
+        samples = 67
+        site = "PSE/src/composite_model/compilation.jl:466 _union_selector_candidates!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.7209908735332464
+        samples = 66
+        site = "PSE/src/composite_model/registry_topology.jl:1504 #add_organ!#90"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.4080834419817472
+        samples = 54
+        site = "PSE/src/composite_model/registry_topology.jl:1418 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.2777053455019556
+        samples = 49
+        site = "PSE/src/composite_model/registry_topology.jl:1419 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0951760104302477
+        samples = 42
+        site = "MTG/src/types/Attributes.jl:376 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0691003911342893
+        samples = 41
+        site = "MTG/src/types/Attributes.jl:805 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0691003911342893
+        samples = 41
+        site = "PSE/src/composite_model/selectors.jl:493 _sort_object_ids!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0169491525423728
+        samples = 39
+        site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9908735332464146
+        samples = 38
+        site = "MTG/src/types/Attributes.jl:516 _remove_node!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.9126466753585397
+        samples = 35
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.8604954367666232
+        samples = 33
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.8604954367666232
+        samples = 33
+        site = "PSE/src/composite_model/registry_topology.jl:869 #_mark_bindings_dirty!#84"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7301173402868318
+        samples = 28
+        site = "PSE/src/composite_model/registry_topology.jl:1615 reparent_object!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7040417209908736
+        samples = 27
+        site = "AMAPSim/src/models/architecture_development.jl:2546 _geometry_reference_age"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7040417209908736
+        samples = 27
+        site = "MTG/src/types/Attributes.jl:399 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6779661016949152
+        samples = 26
+        site = "PSE/src/composite_model/registry_topology.jl:1420 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.651890482398957
+        samples = 25
+        site = "PSE/src/composite_model/registry_topology.jl:844 _mark_environment_bindings_dirty!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6258148631029987
+        samples = 24
+        site = "PSE/src/composite_model/registry_topology.jl:1379 _status_data!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5736636245110821
+        samples = 22
+        site = "PSE/src/component_models/Status.jl:89 _status_identity"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5475880052151239
+        samples = 21
+        site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5475880052151239
+        samples = 21
+        site = "MTG/src/types/Node.jl:708 _discard_traversal_cache!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5475880052151239
+        samples = 21
+        site = "PSE/src/composite_model/environment_bindings.jl:627 _refresh_environment_bindings_for_objects"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5475880052151239
+        samples = 21
+        site = "PSE/src/composite_model/registry_topology.jl:1088 _model_object"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5475880052151239
+        samples = 21
+        site = "PSE/src/composite_model/registry_topology.jl:1327 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5475880052151239
+        samples = 21
+        site = "PSE/src/composite_model/registry_topology.jl:1338 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5215123859191656
+        samples = 20
+        site = "AMAPSim/src/models/architecture_development.jl:2613 _first_axis_product"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5215123859191656
+        samples = 20
+        site = "AMAPSim/src/models/architecture_development.jl:2947 _update_lateral_insertion_angles!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5215123859191656
+        samples = 20
+        site = "AMAPSim/src/models/architecture_development.jl:4716 _materialize_delayed_branches!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5215123859191656
+        samples = 20
+        site = "PSE/src/composite_model/registry_topology.jl:256 _register_mtg_object_identity!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4954367666232073
+        samples = 19
+        site = "AMAPSim/src/development/event_queue.jl:167 cancel_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4954367666232073
+        samples = 19
+        site = "MTG/src/types/Attributes.jl:377 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.44328552803129073
+        samples = 17
+        site = "AMAPSim/src/models/architecture_development.jl:3704 _axis_initial_reference_age"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.44328552803129073
+        samples = 17
+        site = "MTG/src/types/Attributes.jl:246 _isbound"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.44328552803129073
+        samples = 17
+        site = "PSE/src/composite_model/compilation.jl:3250 #_extend_compiled_scene#260"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.44328552803129073
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:1010 _validate_status_source_identity_available!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.39113428943937417
+        samples = 15
+        site = "AMAPSim/src/development/kernels.jl:1050 #advance_vigor#91"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.39113428943937417
+        samples = 15
+        site = "MTG/src/types/Attributes.jl:823 _set_value_bound!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.39113428943937417
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:943 _push_index!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3650586701434159
+        samples = 14
+        site = "PSE/src/composite_model/registry_topology.jl:1319 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3650586701434159
+        samples = 14
+        site = "PSE/src/composite_model/registry_topology.jl:1323 #_register_object_without_lifecycle!#87"
+
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 46.440677966101696
+        samples = 1781
+        site = "creation_and_lifecycle"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 21.095176010430247
+        samples = 809
+        site = "other_botanical_calculations"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 16.453715775749675
+        samples = 631
+        site = "dimensions_and_angles"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 7.4576271186440675
+        samples = 286
+        site = "other_MTG_access_and_traversal"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 3.9634941329856583
+        samples = 152
+        site = "botanical_queries"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 2.5814863102998697
+        samples = 99
+        site = "copies_and_ledgers"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 1.0430247718383312
+        samples = 40
+        site = "other_PSE_frames_including_Status_access"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 0.9647979139504563
+        samples = 37
+        site = "AMAP_event_queue"
+
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3835
+        site = "PSE/src/composite_model/runtime_outputs.jl #continue!#616"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3835
+        site = "PSE/src/composite_model/runtime_outputs.jl _continue_scene!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3835
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_step!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3835
+        site = "PSE/src/composite_model/runtime_outputs.jl continue!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 87.4315514993481
+        samples = 3353
+        site = "AMAPSim/src/models/architecture_development.jl run!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 87.4315514993481
+        samples = 3353
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_batch!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 87.4315514993481
+        samples = 3353
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_group!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 86.72750977835723
+        samples = 3326
+        site = "AMAPSim/src/models/architecture_development.jl _process_architecture_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 75.80182529335072
+        samples = 2907
+        site = "AMAPSim/src/models/architecture_development.jl _process_apical_growth_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 28.16166883963494
+        samples = 1080
+        site = "AMAPSim/src/models/architecture_development.jl _add_hierarchy_node!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 28.135593220338983
+        samples = 1079
+        site = "AMAPSim/src/models/architecture_development.jl #_add_hierarchy_node!#274"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 27.509778357235984
+        samples = 1055
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_lateral_branching_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 27.11864406779661
+        samples = 1040
+        site = "PSE/src/composite_model/registry_topology.jl add_organ!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 27.014341590612776
+        samples = 1036
+        site = "PSE/src/composite_model/registry_topology.jl #add_organ!#90"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 24.2503259452412
+        samples = 930
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_apical_test!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 16.245110821382006
+        samples = 623
+        site = "AMAPSim/src/models/architecture_development.jl _update_axis_dimensions!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 16.166883963494133
+        samples = 620
+        site = "AMAPSim/src/models/architecture_development.jl #_update_axis_dimensions!#277"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 12.56844850065189
+        samples = 482
+        site = "PSE/src/composite_model/runtime_outputs.jl _refresh_simulation_runtime!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 11.68187744458931
+        samples = 448
+        site = "MTG/src/types/Attributes.jl get"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.925684485006519
+        samples = 419
+        site = "AMAPSim/src/models/architecture_development.jl _process_pruning_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.743155149934811
+        samples = 412
+        site = "AMAPSim/src/models/architecture_development.jl #_remove_axis_subtree!#292"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.743155149934811
+        samples = 412
+        site = "AMAPSim/src/models/architecture_development.jl _remove_axis_subtree!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.482398956975228
+        samples = 402
+        site = "PSE/src/composite_model/registry_topology.jl #refresh_bindings!#97"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.482398956975228
+        samples = 402
+        site = "PSE/src/composite_model/registry_topology.jl refresh_bindings!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.039113428943937
+        samples = 385
+        site = "PSE/src/composite_model/compilation.jl #_extend_compiled_scene#260"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.039113428943937
+        samples = 385
+        site = "PSE/src/composite_model/compilation.jl _extend_compiled_scene"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 9.569752281616688
+        samples = 367
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_delayed_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 9.38722294654498
+        samples = 360
+        site = "PSE/src/composite_model/registry_topology.jl register_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 9.308996088657105
+        samples = 357
+        site = "PSE/src/composite_model/registry_topology.jl #register_object!#88"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 8.239895697522817
+        samples = 316
+        site = "AMAPSim/src/models/architecture_development.jl _update_lateral_insertion_angles!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.327249022164277
+        samples = 281
+        site = "PSE/src/composite_model/registry_topology.jl #_organ_status#89"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.327249022164277
+        samples = 281
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.014341590612777
+        samples = 269
+        site = "AMAPSim/src/models/architecture_development.jl _plan_delayed_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.988265971316819
+        samples = 268
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_delayed_branches!#339"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.6232073011734025
+        samples = 254
+        site = "MTG/src/types/Node.jl Node"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.4146023468057365
+        samples = 246
+        site = "MTG/src/types/Node.jl _node_with_columnar_attrs"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.153846153846154
+        samples = 236
+        site = "MTG/src/types/Attributes.jl bind_columnar_child!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.023468057366363
+        samples = 231
+        site = "MTG/src/types/Attributes.jl _add_node_with_attrs!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.945241199478487
+        samples = 228
+        site = "MTG/src/types/Attributes.jl _row_has_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.762711864406779
+        samples = 221
+        site = "PSE/src/composite_model/registry_topology.jl #_register_object_without_lifecycle!#87"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.736636245110821
+        samples = 220
+        site = "PSE/src/composite_model/registry_topology.jl _register_object_without_lifecycle!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.710560625814863
+        samples = 219
+        site = "MTG/src/types/Attributes.jl _get_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.684485006518905
+        samples = 218
+        site = "AMAPSim/src/models/architecture_development.jl _plan_immediate_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.658409387222947
+        samples = 217
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_immediate_branches!#270"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.397653194263364
+        samples = 207
+        site = "AMAPSim/src/models/architecture_development.jl _first_axis_product"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.69361147327249
+        samples = 180
+        site = "AMAPSim/src/parameters/interpolation.jl valueat"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.615384615384615
+        samples = 177
+        site = "MTG/src/types/Attributes.jl _add_node_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.589308996088657
+        samples = 176
+        site = "PSE/src/composite_model/registry_topology.jl #remove_object!#94"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.589308996088657
+        samples = 176
+        site = "PSE/src/composite_model/registry_topology.jl remove_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.354628422425033
+        samples = 167
+        site = "AMAPSim/src/development/branching.jl #sample_immediate_markov_state#100"
+
+        [[cases.batches.timings]]
+        allocated_bytes = 2256940704
+        allocation_count = 52113961
+        compile_seconds = 0.0
+        gc_seconds = 0.7353805
+        recompile_seconds = 0.0
+        seconds = 7.79485625
+    [[cases.batches]]
+    active_growth_stacks = 3730
+    batch = 2
+    repetitions = 1
+    state_queue_rng_equal = true
+    total_stacks = 12408
+
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 41.09919571045577
+        samples = 1533
+        site = "PSE"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 30.697050938337803
+        samples = 1145
+        site = "AMAPSim"
+        [[cases.batches.exclusive_first_project_owner]]
+        percent_active = 28.203753351206434
+        samples = 1052
+        site = "MTG"
+
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 6.353887399463807
+        samples = 237
+        site = "MTG/src/types/Attributes.jl:353 _row_has_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 5.8445040214477215
+        samples = 218
+        site = "PSE/src/composite_model/registry_topology.jl:1400 _organ_status_from_values"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 4.423592493297587
+        samples = 165
+        site = "PSE/src/composite_model/registry_topology.jl:1226 _lifecycle_object_snapshot"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.6729222520107236
+        samples = 137
+        site = "PSE/src/composite_model/registry_topology.jl:1526 _remove_child_link!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 3.0563002680965146
+        samples = 114
+        site = "AMAPSim/src/models/architecture_development.jl:3023 #_remove_axis_subtree!#292"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.9222520107238608
+        samples = 109
+        site = "MTG/src/types/Attributes.jl:375 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.841823056300268
+        samples = 106
+        site = "MTG/src/types/Attributes.jl:403 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 2.6005361930294906
+        samples = 97
+        site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.769436997319035
+        samples = 66
+        site = "MTG/src/types/Attributes.jl:873 iterate"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.6890080428954424
+        samples = 63
+        site = "PSE/src/composite_model/registry_topology.jl:1504 #add_organ!#90"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.6621983914209115
+        samples = 62
+        site = "PSE/src/composite_model/compilation.jl:466 _union_selector_candidates!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.447721179624665
+        samples = 54
+        site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.420911528150134
+        samples = 53
+        site = "PSE/src/composite_model/registry_topology.jl:1418 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.3136729222520107
+        samples = 49
+        site = "PSE/src/composite_model/registry_topology.jl:1419 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.260053619302949
+        samples = 47
+        site = "PSE/src/composite_model/selectors.jl:493 _sort_object_ids!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.2064343163538873
+        samples = 45
+        site = "MTG/src/types/Attributes.jl:376 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.2064343163538873
+        samples = 45
+        site = "MTG/src/types/Attributes.jl:516 _remove_node!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0455764075067024
+        samples = 39
+        site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 1.0187667560321716
+        samples = 38
+        site = "MTG/src/types/Attributes.jl:805 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.8310991957104558
+        samples = 31
+        site = "AMAPSim/src/models/architecture_development.jl:2947 _update_lateral_insertion_angles!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7774798927613941
+        samples = 29
+        site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7774798927613941
+        samples = 29
+        site = "MTG/src/types/Attributes.jl:377 _append_default_row!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7506702412868632
+        samples = 28
+        site = "PSE/src/composite_model/registry_topology.jl:869 #_mark_bindings_dirty!#84"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.7238605898123325
+        samples = 27
+        site = "MTG/src/types/Node.jl:708 _discard_traversal_cache!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6970509383378016
+        samples = 26
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6970509383378016
+        samples = 26
+        site = "PSE/src/composite_model/registry_topology.jl:1615 reparent_object!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6702412868632708
+        samples = 25
+        site = "AMAPSim/src/models/architecture_development.jl:2613 _first_axis_product"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6434316353887399
+        samples = 24
+        site = "PSE/src/composite_model/registry_topology.jl:1379 _status_data!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6166219839142091
+        samples = 23
+        site = "MTG/src/types/Attributes.jl:399 _get_value"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6166219839142091
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:1327 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6166219839142091
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:1420 #_organ_status#89"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.6166219839142091
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:844 _mark_environment_bindings_dirty!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5630026809651475
+        samples = 21
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5361930294906166
+        samples = 20
+        site = "PSE/src/composite_model/registry_topology.jl:1319 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5093833780160858
+        samples = 19
+        site = "PSE/src/composite_model/environment_bindings.jl:627 _refresh_environment_bindings_for_objects"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.5093833780160858
+        samples = 19
+        site = "PSE/src/composite_model/registry_topology.jl:256 _register_mtg_object_identity!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.48257372654155495
+        samples = 18
+        site = "AMAPSim/src/development/event_queue.jl:167 cancel_event!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.48257372654155495
+        samples = 18
+        site = "MTG/src/types/Attributes.jl:246 _isbound"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.45576407506702415
+        samples = 17
+        site = "PSE/src/composite_model/compilation.jl:3250 #_extend_compiled_scene#260"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.45576407506702415
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:1338 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.45576407506702415
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:1622 reparent_object!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.45576407506702415
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:943 _push_index!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4289544235924933
+        samples = 16
+        site = "AMAPSim/src/models/architecture_development.jl:3704 _axis_initial_reference_age"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4289544235924933
+        samples = 16
+        site = "PSE/src/component_models/Status.jl:89 _status_identity"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4289544235924933
+        samples = 16
+        site = "PSE/src/composite_model/registry_topology.jl:1088 _model_object"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.4289544235924933
+        samples = 16
+        site = "PSE/src/composite_model/registry_topology.jl:987 _validate_status_identity_available!"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.40214477211796246
+        samples = 15
+        site = "AMAPSim/src/models/architecture_development.jl:2546 _geometry_reference_age"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.40214477211796246
+        samples = 15
+        site = "PSE/src/composite_model/registry_topology.jl:1329 #_register_object_without_lifecycle!#87"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3753351206434316
+        samples = 14
+        site = "MTG/src/types/Attributes.jl:808 get"
+        [[cases.batches.exclusive_first_project_sites]]
+        percent_active = 0.3753351206434316
+        samples = 14
+        site = "PSE/src/composite_model/compilation.jl:1938 _application_target_template_key"
+
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 50.160857908847184
+        samples = 1871
+        site = "creation_and_lifecycle"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 17.37265415549598
+        samples = 648
+        site = "dimensions_and_angles"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 16.916890080428953
+        samples = 631
+        site = "other_botanical_calculations"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 7.962466487935657
+        samples = 297
+        site = "other_MTG_access_and_traversal"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 3.4048257372654156
+        samples = 127
+        site = "botanical_queries"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 2.1179624664879357
+        samples = 79
+        site = "copies_and_ledgers"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 1.0455764075067024
+        samples = 39
+        site = "other_PSE_frames_including_Status_access"
+        [[cases.batches.exclusive_phase_partition]]
+        percent_active = 1.0187667560321716
+        samples = 38
+        site = "AMAP_event_queue"
+
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3730
+        site = "PSE/src/composite_model/runtime_outputs.jl #continue!#616"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3730
+        site = "PSE/src/composite_model/runtime_outputs.jl _continue_scene!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3730
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_step!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 100.0
+        samples = 3730
+        site = "PSE/src/composite_model/runtime_outputs.jl continue!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 94.20911528150134
+        samples = 3514
+        site = "AMAPSim/src/models/architecture_development.jl run!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 94.20911528150134
+        samples = 3514
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_batch!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 94.20911528150134
+        samples = 3514
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_group!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 93.53887399463807
+        samples = 3489
+        site = "AMAPSim/src/models/architecture_development.jl _process_architecture_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 82.33243967828419
+        samples = 3071
+        site = "AMAPSim/src/models/architecture_development.jl _process_apical_growth_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 34.98659517426273
+        samples = 1305
+        site = "AMAPSim/src/models/architecture_development.jl _add_hierarchy_node!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 34.879356568364614
+        samples = 1301
+        site = "AMAPSim/src/models/architecture_development.jl #_add_hierarchy_node!#274"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 34.18230563002681
+        samples = 1275
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_apical_test!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 33.86058981233244
+        samples = 1263
+        site = "PSE/src/composite_model/registry_topology.jl add_organ!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 33.833780160857906
+        samples = 1262
+        site = "PSE/src/composite_model/registry_topology.jl #add_organ!#90"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 22.54691689008043
+        samples = 841
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_lateral_branching_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 17.238605898123325
+        samples = 643
+        site = "AMAPSim/src/models/architecture_development.jl _update_axis_dimensions!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 17.184986595174262
+        samples = 641
+        site = "AMAPSim/src/models/architecture_development.jl #_update_axis_dimensions!#277"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 12.520107238605899
+        samples = 467
+        site = "PSE/src/composite_model/registry_topology.jl #_organ_status#89"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 12.520107238605899
+        samples = 467
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 12.439678284182305
+        samples = 464
+        site = "MTG/src/types/Attributes.jl get"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 11.126005361930295
+        samples = 415
+        site = "AMAPSim/src/models/architecture_development.jl _process_pruning_event!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.857908847184987
+        samples = 405
+        site = "AMAPSim/src/models/architecture_development.jl _remove_axis_subtree!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.804289544235925
+        samples = 403
+        site = "AMAPSim/src/models/architecture_development.jl #_remove_axis_subtree!#292"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.294906166219839
+        samples = 384
+        site = "PSE/src/composite_model/registry_topology.jl register_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 10.268096514745308
+        samples = 383
+        site = "PSE/src/composite_model/registry_topology.jl #register_object!#88"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 9.088471849865952
+        samples = 339
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_delayed_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 8.552278820375335
+        samples = 319
+        site = "AMAPSim/src/models/architecture_development.jl _update_lateral_insertion_angles!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 7.372654155495979
+        samples = 275
+        site = "MTG/src/types/Node.jl Node"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.916890080428955
+        samples = 258
+        site = "MTG/src/types/Node.jl _node_with_columnar_attrs"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.648793565683646
+        samples = 248
+        site = "MTG/src/types/Attributes.jl bind_columnar_child!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.514745308310992
+        samples = 243
+        site = "MTG/src/types/Attributes.jl _add_node_with_attrs!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.353887399463807
+        samples = 237
+        site = "MTG/src/types/Attributes.jl _row_has_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.193029490616622
+        samples = 231
+        site = "PSE/src/composite_model/registry_topology.jl _register_object_without_lifecycle!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.166219839142091
+        samples = 230
+        site = "PSE/src/composite_model/registry_topology.jl #_register_object_without_lifecycle!#87"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.058981233243967
+        samples = 226
+        site = "AMAPSim/src/models/architecture_development.jl _plan_delayed_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 6.005361930294906
+        samples = 224
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_delayed_branches!#339"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.898123324396783
+        samples = 220
+        site = "PSE/src/composite_model/registry_topology.jl reparent_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.871313672922252
+        samples = 219
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status_from_values"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.8445040214477215
+        samples = 218
+        site = "MTG/src/types/Attributes.jl _get_value"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.79088471849866
+        samples = 216
+        site = "PSE/src/composite_model/runtime_outputs.jl _refresh_simulation_runtime!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.201072386058981
+        samples = 194
+        site = "AMAPSim/src/models/architecture_development.jl _first_axis_product"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 5.201072386058981
+        samples = 194
+        site = "MTG/src/types/Attributes.jl _add_node_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.906166219839142
+        samples = 183
+        site = "MTG/src/types/Attributes.jl _append_default_row!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.879356568364611
+        samples = 182
+        site = "PSE/src/composite_model/registry_topology.jl _lifecycle_object_snapshot"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.584450402144772
+        samples = 171
+        site = "PSE/src/composite_model/registry_topology.jl #remove_object!#94"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.584450402144772
+        samples = 171
+        site = "PSE/src/composite_model/registry_topology.jl remove_object!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 4.075067024128686
+        samples = 152
+        site = "PSE/src/composite_model/registry_topology.jl _record_added_objects!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.753351206434316
+        samples = 140
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_immediate_branches!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.7265415549597853
+        samples = 139
+        site = "PSE/src/composite_model/registry_topology.jl _remove_child_link!"
+        [[cases.batches.inclusive_functions_overlap]]
+        percent_active = 3.4316353887399464
+        samples = 128
+        site = "PSE/src/composite_model/registry_topology.jl #refresh_bindings!#97"
+
+        [[cases.batches.timings]]
+        allocated_bytes = 2256883328
+        allocation_count = 52113855
+        compile_seconds = 0.0
+        gc_seconds = 0.682814416
+        recompile_seconds = 0.0
+        seconds = 7.688119042
+
+    [[cases.timings]]
+    allocated_bytes = 2555601952
+    allocation_count = 57187572
+    compile_seconds = 2.845518167
+    cpu_seconds = 8.047576
+    gc_seconds = 0.585816625
+    iteration = 0
+    recompile_seconds = 0.0
+    seconds = 8.010158333
+    [[cases.timings]]
+    allocated_bytes = 2253310800
+    allocation_count = 52103394
+    compile_seconds = 0.0
+    cpu_seconds = 5.040086
+    gc_seconds = 0.403458333
+    iteration = 1
+    recompile_seconds = 0.0
+    seconds = 5.0049835
+    [[cases.timings]]
+    allocated_bytes = 2253308992
+    allocation_count = 52103374
+    compile_seconds = 0.0
+    cpu_seconds = 5.00359
+    gc_seconds = 0.391188708
+    iteration = 2
+    recompile_seconds = 0.0
+    seconds = 4.966921167
+    [[cases.timings]]
+    allocated_bytes = 2253318272
+    allocation_count = 52103492
+    compile_seconds = 0.0
+    cpu_seconds = 5.095047
+    gc_seconds = 0.415530124
+    iteration = 3
+    recompile_seconds = 0.0
+    seconds = 5.06323475
+
+[source_roots]
+AMAPSim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+MTG = "/private/tmp/amapsim-organ-creation-20261027/mtg-candidate"
+PSE = "/private/tmp/amapsim-organ-creation-20261027/pse-candidate"

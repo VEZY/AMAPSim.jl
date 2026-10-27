@@ -1,0 +1,32 @@
+[[rows]]
+samples = 2062
+label = "before"
+profile = "merisier"
+
+    [rows.named_sites]
+    "MTG:_row_has_value" = 140
+    "MTG:_get_value" = 119
+[[rows]]
+samples = 3730
+label = "before"
+profile = "rauh"
+
+    [rows.named_sites]
+    "MTG:_row_has_value" = 237
+    "MTG:_get_value" = 143
+[[rows]]
+samples = 2125
+label = "after"
+profile = "merisier"
+
+    [rows.named_sites]
+    "MTG:_row_has_value" = 3
+    "MTG:_get_column_value" = 11
+[[rows]]
+samples = 3777
+label = "after"
+profile = "rauh"
+
+    [rows.named_sites]
+    "MTG:_row_has_value" = 6
+    "MTG:_get_column_value" = 24

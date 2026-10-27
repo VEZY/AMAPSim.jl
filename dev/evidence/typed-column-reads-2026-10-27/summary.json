@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 5.191528,
+      "wall_median": 5.155945167,
+      "allocated_bytes_median": 2253425680,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.300314,
+      "wall_median": 0.297148084,
+      "allocated_bytes_median": 150030096,
+      "all_warm": true
+    }
+  },
+  "candidate": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 4.928195,
+      "wall_median": 4.894174875,
+      "allocated_bytes_median": 2255869424,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.275614,
+      "wall_median": 0.272458833,
+      "allocated_bytes_median": 150182336,
+      "all_warm": true
+    }
+  },
+  "closing_baseline": {
+    "rauh": {
+      "samples": 2,
+      "cpu_median": 5.3264015,
+      "wall_median": 5.349656583,
+      "allocated_bytes_median": 2250141904.0,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 2,
+      "cpu_median": 0.300589,
+      "wall_median": 0.29963779150000003,
+      "allocated_bytes_median": 150029536.0,
+      "all_warm": true
+    }
+  }
+}

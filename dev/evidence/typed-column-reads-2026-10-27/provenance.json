@@ -1,0 +1,41 @@
+{
+  "amapsim_commit": "fe13265ecf4c95ca0fd2822fb651b85557778e05",
+  "pse_commit": "657a2a6ce5fcb482baf908f4174071bb845dfa85",
+  "profiled_mtg_before": "88de95af41ff2a371fb63bf31495ec99e2714c49",
+  "mtg_baseline_master": "8e2295112a1e00e37a23d85c59be1fd76d8881aa",
+  "mtg_candidate_commit": "c8004edbd1b4298cd7938c69bc4015d9545aea19",
+  "julia": "1.13.1",
+  "flags": [
+    "--startup-file=no",
+    "--threads=1,1",
+    "--gcthreads=1",
+    "--compile=yes",
+    "-O2"
+  ],
+  "seed": 1,
+  "guards_seconds": {
+    "baseline": 1800,
+    "candidate": 1200,
+    "coupled": 900
+  },
+  "files_sha256": {
+    "mtg_attributes": "a71ebebc11f4133ad996e1cfef6f413bbe49325cff2d5f828ada88dab259cfa5",
+    "mtg_tests": "a6af8603d87a9b19e7196066c7d07408f6f027d5e22941f87545feacea5ec5ee"
+  },
+  "selected_frame_pack_sha256": {
+    "stacks-after-merisier-1.jls": "51bded426d1730ec04603cf7feeb5d7a5e59b647ef0a2583f54f58b7687dc2c6",
+    "stacks-after-merisier-2.jls": "1ac7bac1377f9190c2b9cd3770d656d1d0ae753b02d058a843094f1af1938f3b",
+    "stacks-after-rauh-1.jls": "d06fd12acf05f5d20f3a8e0f69e24aad68494c1908ae2797f7d057ae91d22915",
+    "stacks-after-rauh-2.jls": "0478b082853e541689d62b5586bae1e7fbf5f2152d417dd5b44095c1d700609e",
+    "stacks-before-merisier-1.jls": "fa0fca5116fffb71dc3c56e963288f0cb4b1147d6be352b6df1de1dc4af55761",
+    "stacks-before-merisier-2.jls": "dbb10066cd3f510f931c6eb03e441f9f50332b261c134819762e1089155a7707",
+    "stacks-before-rauh-1.jls": "08443f009c5e6b854b6475979f42705c2ebcd43759f8d6b7ae32c54b08faadd9",
+    "stacks-before-rauh-2.jls": "d28824052ed7f851dda7d6e171aab17dd64e4ce9f797897337993fe131442683"
+  },
+  "manifest_sha256": "4db3c34026acc5495843eb878c24749e9ce9f6c4c644a5bd4e869d8448bed76e",
+  "owned_children_stopped": {
+    "baseline": true,
+    "candidate": true,
+    "coupled": true
+  }
+}

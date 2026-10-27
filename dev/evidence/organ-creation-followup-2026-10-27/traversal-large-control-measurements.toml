@@ -1,0 +1,348 @@
+complete = true
+julia = "1.13.1"
+label = "traversal-large-control"
+max_first_seconds = 60.0
+project = "/private/tmp/amapsim-organ-batch-20261027/frozen-environment/Project.toml"
+scope = "Complete architecture growth with native dimension bookkeeping; no mesh/light/physiology; initialization/fingerprints/counts/explicit GC outside clocks"
+
+[paths]
+amap = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+mtg = "/private/tmp/amapsim-organ-batch-20261027/mtg-frozen"
+pse = "/private/tmp/amapsim-next-hotspot-20261027/pse-baseline"
+
+[[rows]]
+continuation_equal = true
+cpu_seconds = 0.97923
+iteration = 0
+profile = "merisier"
+stage = 8.0
+state_queue_rng_equal = true
+
+    [rows.continuation_fingerprint]
+    pending_event_count = 1722
+    processed_events = 13860
+    queue_sha256 = "5515d27c960868dadd412cfa0abc4bf5a991e5a69819f072e1fcdfb7c27e7c25"
+    registry = "43afb18331928d204c47ad19db2737d99454bf827ca6d57f0a3c36e1e05c9fd0"
+
+        [rows.continuation_fingerprint.runtime]
+        rng_sha256 = "cf9c3ffe41bd79d5f5299d24f4b4cb875648e3ba289d24ac30346b29ed942857"
+        state_sha256 = "7164b02f1e131eaec5e4a2274a1d318b30119d76a7ef18df37f9774a409c1791"
+
+        [rows.continuation_fingerprint.scientific]
+        node_count = 27584
+        sha256 = "84aeed9fd6c02fd820343f6929c1ebcc65a56294165592e3790e869c0f038281"
+
+            [rows.continuation_fingerprint.scientific.counts]
+            AnnualShoot = 1722
+            Axis = 1722
+            Bud = 1722
+            GrowthCycle = 2026
+            GrowthUnit = 2026
+            Internode = 8074
+            Phytomer = 8073
+            Plant = 1
+            Scene = 1
+            Zone = 2217
+
+    [rows.counts]
+    axes = 1326
+    nodes = 19639
+    processed_events = 9006
+    products = 5522
+    simple_axes = 1096
+
+    [rows.fingerprint]
+    pending_event_count = 1326
+    processed_events = 9006
+    queue_sha256 = "0b4f190e285fff88df2e8c1a57aeec37453f605d450f563b7155fce1cd857e82"
+    registry = "1feee874f98750c7ef8b8ceeb826d0e1498444f6c5e1eca168cafd39ca6a5310"
+
+        [rows.fingerprint.runtime]
+        rng_sha256 = "9fadb44d4e18f5c027902f8c99b29d1571c246339470e29ceaa480d589c70cb0"
+        state_sha256 = "76bbf693073ebfaa47a3b6840d565ef17b560942a9c78a51bc1e67b51535f7e2"
+
+        [rows.fingerprint.scientific]
+        node_count = 19639
+        sha256 = "a3c9d596868ec01ecca4d64c1a669a47fd846c92ba75d5324a620aa98fbec778"
+
+            [rows.fingerprint.scientific.counts]
+            AnnualShoot = 1326
+            Axis = 1326
+            Bud = 1326
+            GrowthCycle = 1494
+            GrowthUnit = 1494
+            Internode = 5523
+            Phytomer = 5522
+            Plant = 1
+            Scene = 1
+            Zone = 1626
+
+    [rows.growth]
+    allocated_bytes = 498300464
+    allocation_count = 12347933
+    compile_seconds = 0.016646417
+    gc_seconds = 0.048146709
+    recompile_seconds = 0.0
+    seconds = 0.979121791
+[[rows]]
+cpu_seconds = 0.964375
+iteration = 1
+profile = "merisier"
+stage = 8.0
+state_queue_rng_equal = true
+
+    [rows.counts]
+    axes = 1326
+    nodes = 19639
+    processed_events = 9006
+    products = 5522
+    simple_axes = 1096
+
+    [rows.fingerprint]
+    pending_event_count = 1326
+    processed_events = 9006
+    queue_sha256 = "0b4f190e285fff88df2e8c1a57aeec37453f605d450f563b7155fce1cd857e82"
+    registry = "1feee874f98750c7ef8b8ceeb826d0e1498444f6c5e1eca168cafd39ca6a5310"
+
+        [rows.fingerprint.runtime]
+        rng_sha256 = "9fadb44d4e18f5c027902f8c99b29d1571c246339470e29ceaa480d589c70cb0"
+        state_sha256 = "76bbf693073ebfaa47a3b6840d565ef17b560942a9c78a51bc1e67b51535f7e2"
+
+        [rows.fingerprint.scientific]
+        node_count = 19639
+        sha256 = "a3c9d596868ec01ecca4d64c1a669a47fd846c92ba75d5324a620aa98fbec778"
+
+            [rows.fingerprint.scientific.counts]
+            AnnualShoot = 1326
+            Axis = 1326
+            Bud = 1326
+            GrowthCycle = 1494
+            GrowthUnit = 1494
+            Internode = 5523
+            Phytomer = 5522
+            Plant = 1
+            Scene = 1
+            Zone = 1626
+
+    [rows.growth]
+    allocated_bytes = 497639712
+    allocation_count = 12334459
+    compile_seconds = 0.0
+    gc_seconds = 0.051598917
+    recompile_seconds = 0.0
+    seconds = 0.957205959
+[[rows]]
+cpu_seconds = 0.975592
+iteration = 2
+profile = "merisier"
+stage = 8.0
+state_queue_rng_equal = true
+
+    [rows.counts]
+    axes = 1326
+    nodes = 19639
+    processed_events = 9006
+    products = 5522
+    simple_axes = 1096
+
+    [rows.fingerprint]
+    pending_event_count = 1326
+    processed_events = 9006
+    queue_sha256 = "0b4f190e285fff88df2e8c1a57aeec37453f605d450f563b7155fce1cd857e82"
+    registry = "1feee874f98750c7ef8b8ceeb826d0e1498444f6c5e1eca168cafd39ca6a5310"
+
+        [rows.fingerprint.runtime]
+        rng_sha256 = "9fadb44d4e18f5c027902f8c99b29d1571c246339470e29ceaa480d589c70cb0"
+        state_sha256 = "76bbf693073ebfaa47a3b6840d565ef17b560942a9c78a51bc1e67b51535f7e2"
+
+        [rows.fingerprint.scientific]
+        node_count = 19639
+        sha256 = "a3c9d596868ec01ecca4d64c1a669a47fd846c92ba75d5324a620aa98fbec778"
+
+            [rows.fingerprint.scientific.counts]
+            AnnualShoot = 1326
+            Axis = 1326
+            Bud = 1326
+            GrowthCycle = 1494
+            GrowthUnit = 1494
+            Internode = 5523
+            Phytomer = 5522
+            Plant = 1
+            Scene = 1
+            Zone = 1626
+
+    [rows.growth]
+    allocated_bytes = 497640944
+    allocation_count = 12334478
+    compile_seconds = 0.0
+    gc_seconds = 0.059663167
+    recompile_seconds = 0.0
+    seconds = 0.967947875
+[[rows]]
+continuation_equal = true
+cpu_seconds = 10.714546
+iteration = 0
+profile = "rauh"
+stage = 10.0
+state_queue_rng_equal = true
+
+    [rows.continuation_fingerprint]
+    pending_event_count = 18036
+    processed_events = 101433
+    queue_sha256 = "025102a1238cd5c7ad5afc528d35b82e2b8c22be2eb7b171ec9e5a95ebc5d95e"
+    registry = "1a68080c839c873ad9ed2f57468a505474a234a02c4ac8694fa851db4655b128"
+
+        [rows.continuation_fingerprint.runtime]
+        rng_sha256 = "f1a058a7856ae8ae06788c500c67d55dc99c01dde1da46077fbd57ea646c23a6"
+        state_sha256 = "bd4e5e229647ce28315cf7d8681df827f8fe76f17b0e88f43fd29198a7b23d8c"
+
+        [rows.continuation_fingerprint.scientific]
+        node_count = 154639
+        sha256 = "4e46a309507a7fda52d8e0a3819fea52537c9daac50f36ab40cb4ce8c360dedb"
+
+            [rows.continuation_fingerprint.scientific.counts]
+            AnnualShoot = 18036
+            Axis = 18036
+            Bud = 18036
+            GrowthCycle = 10703
+            GrowthUnit = 10703
+            Internode = 32324
+            Phytomer = 32323
+            Plant = 1
+            Scene = 1
+            Zone = 14476
+
+    [rows.counts]
+    axes = 16399
+    nodes = 135188
+    processed_events = 76719
+    products = 27680
+    simple_axes = 2526
+
+    [rows.fingerprint]
+    pending_event_count = 16399
+    processed_events = 76719
+    queue_sha256 = "87fb3d5b9baaff4339e30b0e544ce15b5537d9f3878bcf8854d960ff764d9e38"
+    registry = "dfaedf567c8dd52c82ea623436a64abd0e5aae01f4d721020e00df71c095e36c"
+
+        [rows.fingerprint.runtime]
+        rng_sha256 = "51ddc541631ddda414e75a7bb575cbc348a6b457bf39a5a3842b6da012a6303c"
+        state_sha256 = "ecbf0ee4b7384f2c6c6f402aec795e41401486d6e4258f170a15f427da5f4125"
+
+        [rows.fingerprint.scientific]
+        node_count = 135188
+        sha256 = "2a479313ef757be1eca50acb4fc59f5cba4368bb53c0b803fe1294f4a6b056d7"
+
+            [rows.fingerprint.scientific.counts]
+            AnnualShoot = 16399
+            Axis = 16399
+            Bud = 16399
+            GrowthCycle = 9170
+            GrowthUnit = 9170
+            Internode = 27681
+            Phytomer = 27680
+            Plant = 1
+            Scene = 1
+            Zone = 12288
+
+    [rows.growth]
+    allocated_bytes = 4816418384
+    allocation_count = 112216534
+    compile_seconds = 0.0
+    gc_seconds = 1.037386624
+    recompile_seconds = 0.0
+    seconds = 10.639577458
+[[rows]]
+cpu_seconds = 10.243191
+iteration = 1
+profile = "rauh"
+stage = 10.0
+state_queue_rng_equal = true
+
+    [rows.counts]
+    axes = 16399
+    nodes = 135188
+    processed_events = 76719
+    products = 27680
+    simple_axes = 2526
+
+    [rows.fingerprint]
+    pending_event_count = 16399
+    processed_events = 76719
+    queue_sha256 = "87fb3d5b9baaff4339e30b0e544ce15b5537d9f3878bcf8854d960ff764d9e38"
+    registry = "dfaedf567c8dd52c82ea623436a64abd0e5aae01f4d721020e00df71c095e36c"
+
+        [rows.fingerprint.runtime]
+        rng_sha256 = "51ddc541631ddda414e75a7bb575cbc348a6b457bf39a5a3842b6da012a6303c"
+        state_sha256 = "ecbf0ee4b7384f2c6c6f402aec795e41401486d6e4258f170a15f427da5f4125"
+
+        [rows.fingerprint.scientific]
+        node_count = 135188
+        sha256 = "2a479313ef757be1eca50acb4fc59f5cba4368bb53c0b803fe1294f4a6b056d7"
+
+            [rows.fingerprint.scientific.counts]
+            AnnualShoot = 16399
+            Axis = 16399
+            Bud = 16399
+            GrowthCycle = 9170
+            GrowthUnit = 9170
+            Internode = 27681
+            Phytomer = 27680
+            Plant = 1
+            Scene = 1
+            Zone = 12288
+
+    [rows.growth]
+    allocated_bytes = 4820797600
+    allocation_count = 112216801
+    compile_seconds = 0.0
+    gc_seconds = 0.490860334
+    recompile_seconds = 0.0
+    seconds = 10.1673195
+[[rows]]
+cpu_seconds = 10.825614
+iteration = 2
+profile = "rauh"
+stage = 10.0
+state_queue_rng_equal = true
+
+    [rows.counts]
+    axes = 16399
+    nodes = 135188
+    processed_events = 76719
+    products = 27680
+    simple_axes = 2526
+
+    [rows.fingerprint]
+    pending_event_count = 16399
+    processed_events = 76719
+    queue_sha256 = "87fb3d5b9baaff4339e30b0e544ce15b5537d9f3878bcf8854d960ff764d9e38"
+    registry = "dfaedf567c8dd52c82ea623436a64abd0e5aae01f4d721020e00df71c095e36c"
+
+        [rows.fingerprint.runtime]
+        rng_sha256 = "51ddc541631ddda414e75a7bb575cbc348a6b457bf39a5a3842b6da012a6303c"
+        state_sha256 = "ecbf0ee4b7384f2c6c6f402aec795e41401486d6e4258f170a15f427da5f4125"
+
+        [rows.fingerprint.scientific]
+        node_count = 135188
+        sha256 = "2a479313ef757be1eca50acb4fc59f5cba4368bb53c0b803fe1294f4a6b056d7"
+
+            [rows.fingerprint.scientific.counts]
+            AnnualShoot = 16399
+            Axis = 16399
+            Bud = 16399
+            GrowthCycle = 9170
+            GrowthUnit = 9170
+            Internode = 27681
+            Phytomer = 27680
+            Plant = 1
+            Scene = 1
+            Zone = 12288
+
+    [rows.growth]
+    allocated_bytes = 4810333728
+    allocation_count = 112216877
+    compile_seconds = 0.0
+    gc_seconds = 1.059756458
+    recompile_seconds = 0.0
+    seconds = 10.749714416

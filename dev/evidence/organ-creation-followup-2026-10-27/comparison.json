@@ -1,0 +1,403 @@
+{
+  "decision": "Reject: no robust 15 percent whole-growth improvement versus both surrounding controls.",
+  "scope": "Complete architecture growth with native dimension/geometry bookkeeping; no mesh, light, physiology or rendering. Parsing, initialization, explicit GC, counts and fingerprints outside clocks; automatic GC included.",
+  "julia": "1.13.1",
+  "threads": "1 compute + 1 interactive; 1 GC; O2; no Revise",
+  "baseline_amap_commit": "64d7742",
+  "mtg_commit": "c8004ed",
+  "pse_commit": "657a2a6",
+  "cold_observation_excluded": true,
+  "warm_compile_and_recompile_all_zero": true,
+  "full_main_state_queue_registry_rng_all_equal": true,
+  "continuation_0_25_all_equal": true,
+  "cases": {
+    "merisier_stage6": {
+      "profile": "merisier",
+      "stage": 6,
+      "arms": {
+        "opening": {
+          "excluded_first_observation": {
+            "cpu_seconds": 7.797032,
+            "seconds": 7.738949834,
+            "allocated_bytes": 1572048288,
+            "allocation_count": 28837165,
+            "compile_seconds": 7.441230211,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.110995958
+          },
+          "warm_median": {
+            "samples": 3,
+            "cpu_seconds": 0.256439,
+            "seconds": 0.2544385,
+            "allocated_bytes": 150179952,
+            "allocation_count": 3451714,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          }
+        },
+        "candidate": {
+          "excluded_first_observation": {
+            "cpu_seconds": 8.151101,
+            "seconds": 8.092538291,
+            "allocated_bytes": 1592078864,
+            "allocation_count": 29174651,
+            "compile_seconds": 7.802479922,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.206339542
+          },
+          "warm_median": {
+            "samples": 3,
+            "cpu_seconds": 0.253148,
+            "seconds": 0.251071417,
+            "allocated_bytes": 148489904,
+            "allocation_count": 3414009,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          }
+        },
+        "closing": {
+          "excluded_first_observation": {
+            "cpu_seconds": 7.836205,
+            "seconds": 7.778937083,
+            "allocated_bytes": 1572069936,
+            "allocation_count": 28837356,
+            "compile_seconds": 7.484529382,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.12942925
+          },
+          "warm_median": {
+            "samples": 3,
+            "cpu_seconds": 0.266605,
+            "seconds": 0.26432,
+            "allocated_bytes": 150176880,
+            "allocation_count": 3451707,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          }
+        }
+      },
+      "nodes": 7667,
+      "processed_events": 2737,
+      "scientific_counts": {
+        "AnnualShoot": 637,
+        "Axis": 637,
+        "Bud": 637,
+        "GrowthCycle": 633,
+        "GrowthUnit": 633,
+        "Internode": 1904,
+        "Phytomer": 1903,
+        "Plant": 1,
+        "Scene": 1,
+        "Zone": 681
+      },
+      "candidate_change_percent_vs_opening": {
+        "cpu_seconds": -1.2833461368980448,
+        "seconds": -1.323338645684513,
+        "allocated_bytes": -1.1253486084480846,
+        "allocation_count": -1.092355855670546
+      },
+      "candidate_change_percent_vs_closing": {
+        "cpu_seconds": -5.047542244143955,
+        "seconds": -5.0123271035108825,
+        "allocated_bytes": -1.1233260405995926,
+        "allocation_count": -1.0921552727389705
+      }
+    },
+    "rauh_stage8": {
+      "profile": "rauh",
+      "stage": 8,
+      "arms": {
+        "opening": {
+          "excluded_first_observation": {
+            "cpu_seconds": 7.379518,
+            "seconds": 7.327665125,
+            "allocated_bytes": 2497854832,
+            "allocation_count": 56451527,
+            "compile_seconds": 2.454006461,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.633281958
+          },
+          "warm_median": {
+            "samples": 3,
+            "cpu_seconds": 4.913442,
+            "seconds": 4.888399625,
+            "allocated_bytes": 2256165504,
+            "allocation_count": 52272708,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.694941375
+          }
+        },
+        "candidate": {
+          "excluded_first_observation": {
+            "cpu_seconds": 7.565795,
+            "seconds": 7.522661334,
+            "allocated_bytes": 2462815040,
+            "allocation_count": 55539895,
+            "compile_seconds": 2.503092874,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.760793002
+          },
+          "warm_median": {
+            "samples": 3,
+            "cpu_seconds": 4.8844,
+            "seconds": 4.849526291,
+            "allocated_bytes": 2217215872,
+            "allocation_count": 51322908,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.603227084
+          }
+        },
+        "closing": {
+          "excluded_first_observation": {
+            "cpu_seconds": 7.752045,
+            "seconds": 7.715908333,
+            "allocated_bytes": 2498120768,
+            "allocation_count": 56452601,
+            "compile_seconds": 2.52620458,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.709580166
+          },
+          "warm_median": {
+            "samples": 3,
+            "cpu_seconds": 4.963055,
+            "seconds": 4.979472292,
+            "allocated_bytes": 2256039616,
+            "allocation_count": 52273383,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.32951325
+          }
+        }
+      },
+      "nodes": 81613,
+      "processed_events": 36110,
+      "scientific_counts": {
+        "AnnualShoot": 10186,
+        "Axis": 10186,
+        "Bud": 10186,
+        "GrowthCycle": 5496,
+        "GrowthUnit": 5496,
+        "Internode": 16364,
+        "Phytomer": 16363,
+        "Plant": 1,
+        "Scene": 1,
+        "Zone": 7334
+      },
+      "candidate_change_percent_vs_opening": {
+        "cpu_seconds": -0.5910724091176767,
+        "seconds": -0.7952159598653918,
+        "allocated_bytes": -1.7263641311306865,
+        "allocation_count": -1.817009365575628
+      },
+      "candidate_change_percent_vs_closing": {
+        "cpu_seconds": -1.5848101622891408,
+        "seconds": -2.6096339808692193,
+        "allocated_bytes": -1.7208804191495175,
+        "allocation_count": -1.8182771908984763
+      }
+    },
+    "merisier_stage8": {
+      "profile": "merisier",
+      "stage": 8,
+      "arms": {
+        "opening": {
+          "excluded_first_observation": {
+            "cpu_seconds": 0.97923,
+            "seconds": 0.979121791,
+            "allocated_bytes": 498300464,
+            "allocation_count": 12347933,
+            "compile_seconds": 0.016646417,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.048146709
+          },
+          "warm_median": {
+            "samples": 2,
+            "cpu_seconds": 0.9699835,
+            "seconds": 0.962576917,
+            "allocated_bytes": 497640328.0,
+            "allocation_count": 12334468.5,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.055631042000000006
+          }
+        },
+        "candidate": {
+          "excluded_first_observation": {
+            "cpu_seconds": 1.262357,
+            "seconds": 1.448105917,
+            "allocated_bytes": 491558208,
+            "allocation_count": 12232763,
+            "compile_seconds": 0.018335,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.084497083
+          },
+          "warm_median": {
+            "samples": 2,
+            "cpu_seconds": 1.2480095,
+            "seconds": 1.3599287085,
+            "allocated_bytes": 490995184.0,
+            "allocation_count": 12220538.0,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.064713167
+          }
+        },
+        "closing": {
+          "excluded_first_observation": {
+            "cpu_seconds": 1.016008,
+            "seconds": 1.016241,
+            "allocated_bytes": 496597760,
+            "allocation_count": 12347977,
+            "compile_seconds": 0.017394125,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "warm_median": {
+            "samples": 2,
+            "cpu_seconds": 1.1153205000000002,
+            "seconds": 1.1072823955,
+            "allocated_bytes": 495972424.0,
+            "allocation_count": 12334961.5,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0558823955
+          }
+        }
+      },
+      "nodes": 19639,
+      "processed_events": 9006,
+      "scientific_counts": {
+        "AnnualShoot": 1326,
+        "Axis": 1326,
+        "Bud": 1326,
+        "GrowthCycle": 1494,
+        "GrowthUnit": 1494,
+        "Internode": 5523,
+        "Phytomer": 5522,
+        "Plant": 1,
+        "Scene": 1,
+        "Zone": 1626
+      },
+      "candidate_change_percent_vs_opening": {
+        "cpu_seconds": 28.662961792649043,
+        "seconds": 41.28000417238344,
+        "allocated_bytes": -1.3353306848555846,
+        "allocation_count": -0.9236757951913366
+      },
+      "candidate_change_percent_vs_closing": {
+        "cpu_seconds": 11.896939041289013,
+        "seconds": 22.816791274453173,
+        "allocated_bytes": -1.00353159957135,
+        "allocation_count": -0.9276356476670022
+      }
+    },
+    "rauh_stage10": {
+      "profile": "rauh",
+      "stage": 10,
+      "arms": {
+        "opening": {
+          "excluded_first_observation": {
+            "cpu_seconds": 10.714546,
+            "seconds": 10.639577458,
+            "allocated_bytes": 4816418384,
+            "allocation_count": 112216534,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 1.037386624
+          },
+          "warm_median": {
+            "samples": 2,
+            "cpu_seconds": 10.534402499999999,
+            "seconds": 10.458516958,
+            "allocated_bytes": 4815565664.0,
+            "allocation_count": 112216839.0,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.775308396
+          }
+        },
+        "candidate": {
+          "excluded_first_observation": {
+            "cpu_seconds": 11.342703,
+            "seconds": 11.393517958,
+            "allocated_bytes": 4731451328,
+            "allocation_count": 110101499,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 1.182859168
+          },
+          "warm_median": {
+            "samples": 2,
+            "cpu_seconds": 11.480894,
+            "seconds": 11.910330458499999,
+            "allocated_bytes": 4733499640.0,
+            "allocation_count": 110102238.0,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.9311271255
+          }
+        },
+        "closing": {
+          "excluded_first_observation": {
+            "cpu_seconds": 12.331696,
+            "seconds": 12.329649334,
+            "allocated_bytes": 4813096928,
+            "allocation_count": 112221156,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 1.312111876
+          },
+          "warm_median": {
+            "samples": 2,
+            "cpu_seconds": 11.88009,
+            "seconds": 11.7889668125,
+            "allocated_bytes": 4813703504.0,
+            "allocation_count": 112221785.0,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.8402625829999999
+          }
+        }
+      },
+      "nodes": 135188,
+      "processed_events": 76719,
+      "scientific_counts": {
+        "AnnualShoot": 16399,
+        "Axis": 16399,
+        "Bud": 16399,
+        "GrowthCycle": 9170,
+        "GrowthUnit": 9170,
+        "Internode": 27681,
+        "Phytomer": 27680,
+        "Plant": 1,
+        "Scene": 1,
+        "Zone": 12288
+      },
+      "candidate_change_percent_vs_opening": {
+        "cpu_seconds": 8.984766815203816,
+        "seconds": 13.881638346338065,
+        "allocated_bytes": -1.7041824310175202,
+        "allocation_count": -1.8843883135934658
+      },
+      "candidate_change_percent_vs_closing": {
+        "cpu_seconds": -3.3602102340975493,
+        "seconds": 1.0294680435550596,
+        "allocated_bytes": -1.6661571269055875,
+        "allocation_count": -1.888712606023868
+      }
+    }
+  },
+  "measured_main_growths": 42,
+  "continuation_runs": 12,
+  "candidate_sources_unchanged_during_measurements": true,
+  "validation_gates_launched": false,
+  "cleanup": "All12ownedchildrenstopped;all12guardsandlogsclosed;controller35d42da5anduser11a2a238preserved",
+  "candidate_source_hashes": "candidate-source-sha256.json",
+  "baseline_source_hashes": "baseline-source-sha256.json",
+  "cleanup_evidence": "owned-process-cleanup.json"
+}

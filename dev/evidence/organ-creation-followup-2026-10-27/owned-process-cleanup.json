@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "12-element Vector{@NamedTuple{key::String, running::Bool, log_open::Bool, guard_open::Bool}}:\n (key = \"organ_prepared_smoke\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_base\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_control\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_mtg\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_combined\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_codegen_smoke\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_codegen_control\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_prepared_codegen_combined\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_batch_ntwrites\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_traversal_control\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_traversal_candidate\", running = 0, log_open = 0, guard_open = 0)\n (key = \"organ_traversal_closing\", running = 0, log_open = 0, guard_open = 0)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "738f1ba6"
+  }
+}

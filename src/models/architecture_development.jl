@@ -2529,10 +2529,6 @@ function _geometry_reference_age(node, fallback::Float64)
         node,
         AMAPSIM_MTG_SYMBOLS.growth_unit,
     )
-    return _geometry_reference_age_in_scope(growth_unit, fallback)
-end
-
-function _geometry_reference_age_in_scope(growth_unit, fallback::Float64)
     symbol(growth_unit) == AMAPSIM_MTG_SYMBOLS.growth_unit || return fallback
     value = get(
         MultiScaleTreeGraph.node_attributes(growth_unit),
@@ -3376,7 +3372,6 @@ function _branching_position_for_existing_phytomer(
     direction,
     ;
     counting_unit_override=nothing,
-    planning_context=nothing,
 )
     counting_base = _truncate_parameter_integer(
         valueat(parameters.axis.topology.topology_counting_base, reference_age),
@@ -3403,7 +3398,7 @@ function _branching_position_for_existing_phytomer(
         (AMAPSIM_MTG_SYMBOLS.growth_cycle, :CycleInternodeIndex) :
         (AMAPSIM_MTG_SYMBOLS.axis, :AxisInternodeIndex)
     end
-    scope = _planning_scope(phytomer, scope_symbol, planning_context)
+    scope = _normalization_scope(phytomer, scope_symbol)
     if symbol(scope) == AMAPSIM_MTG_SYMBOLS.axis &&
        scope_symbol != AMAPSIM_MTG_SYMBOLS.axis
         attribute = iszero(counting_base) ?
@@ -3431,8 +3426,6 @@ function _branching_position_for_existing_phytomer(
     ))
     return iszero(direction) ? current_index - 1 : total - current_index
 end
-
-include("axis_planning_context.jl")
 
 function _adjacent_axis_phytomer(parent_axis, phytomer, direction)
     current_index = _validate_development_count(
@@ -3472,14 +3465,12 @@ function _physical_branching_site(
     lateral,
     ;
     counting_unit_override=nothing,
-    planning_context=nothing,
 )
-    previous_phytomer = _adjacent_axis_phytomer(parent_axis, phytomer, direction, planning_context)
+    previous_phytomer = _adjacent_axis_phytomer(parent_axis, phytomer, direction)
     previous_phytomer === nothing && return nothing
-    previous_reference_age = _planning_reference_age(
+    previous_reference_age = _geometry_reference_age(
         previous_phytomer,
         Float64(reference_age),
-        planning_context,
     )
     previous_direction = _truncate_parameter_integer(
         valueat(
@@ -3495,10 +3486,12 @@ function _physical_branching_site(
         previous_direction,
         ;
         counting_unit_override,
-        planning_context,
     )
     previous_zone_index = _truncate_parameter_integer(
-        _planning_zone(previous_phytomer, planning_context)[:ZoneIndex],
+        _ancestor_with_symbol(
+            previous_phytomer,
+            AMAPSIM_MTG_SYMBOLS.zone,
+        )[:ZoneIndex],
         "previous physical-site lateral-production zone index",
     )
     1 <= previous_zone_index <= length(lateral.zones) ||
@@ -3520,8 +3513,7 @@ function _initial_markov_scan_state(
     direction,
     branching_site_states,
     lateral_index,
-    lateral_count;
-    planning_context=nothing,
+    lateral_count,
 )
     counting_unit = _truncate_parameter_integer(
         valueat(
@@ -3547,7 +3539,6 @@ function _initial_markov_scan_state(
         parent_axis,
         first_phytomer,
         direction,
-        planning_context,
     )
     previous_phytomer === nothing && return BranchingSiteUndefined
     return _branching_site_state(
@@ -3757,7 +3748,6 @@ function _plan_delayed_branches!(
     end
     sort!(phytomers; by=node -> node[:GrowthUnitPhytomerIndex])
     isempty(phytomers) && return NamedTuple[]
-    planning_context = _axis_planning_context(status, parent_axis)
 
     branch_plans = NamedTuple[]
     axis_initial_reference_age = _axis_initial_reference_age(parent_axis)
@@ -3810,8 +3800,7 @@ function _plan_delayed_branches!(
             direction,
             branching_site_states,
             lateral_index,
-            lateral_count;
-            planning_context,
+            lateral_count,
         )
         previous_state = _delayed_state_from_branching_site(
             previous_legacy_state,
@@ -3843,7 +3832,7 @@ function _plan_delayed_branches!(
                 continue
             end
             zone_index = _truncate_parameter_integer(
-                _planning_zone(phytomer, planning_context)[:ZoneIndex],
+                _ancestor_with_symbol(phytomer, AMAPSIM_MTG_SYMBOLS.zone)[:ZoneIndex],
                 "lateral production zone index",
             )
             zone = _lateral_production_zone(lateral, zone_index)
@@ -3911,7 +3900,6 @@ function _plan_delayed_branches!(
                     lateral,
                     ;
                     counting_unit_override=delayed_counting_unit,
-                    planning_context,
                 )
                 if iszero(position) || previous_physical_site === nothing
                     effective_previous_legacy_state = BranchingSiteUndefined
@@ -5876,11 +5864,7 @@ struct _StatusInitializer{T<:Real}
     axis_category_specification::Any
     category_initiation_specification::Any
     rng_factory::Any
-    indexed_axis_planning::Bool
 end
-
-_StatusInitializer{T}(increment, parameters, seed, categories, initiation, rng_factory) where {T<:Real} =
-    _StatusInitializer{T}(increment, parameters, seed, categories, initiation, rng_factory, false)
 
 function (initializer::_StatusInitializer{T})(node) where {T<:Real}
     return _initial_model_status(
@@ -5892,7 +5876,6 @@ function (initializer::_StatusInitializer{T})(node) where {T<:Real}
         initializer.axis_category_specification,
         initializer.category_initiation_specification,
         initializer.rng_factory,
-        initializer.indexed_axis_planning,
     )
 end
 
@@ -5905,7 +5888,6 @@ function _initial_model_status(
     axis_category_specification=nothing,
     category_initiation_specification=nothing,
     rng_factory=nothing,
-    indexed_axis_planning::Bool=false,
 ) where {T<:Real}
     _reject_mtg_runtime_status(node, "AMAPSim model status initialization")
     data = Dict{Symbol,Any}()
@@ -5933,7 +5915,6 @@ function _initial_model_status(
             Dict{UInt64,Vector{LegacyBranchingSiteState}}()
         data[:development_sites] = DevelopmentSiteRecord{T}[]
         data[:event_trace] = NamedTuple[]
-        indexed_axis_planning && (data[:axis_planning_runtime] = _IndexedAxisPlanning())
 
         axis_categories = _axis_categories_for_plant(
             axis_category_specification,
@@ -6015,7 +5996,7 @@ function _validate_initial_axis_categories!(scene, specification)
     return scene
 end
 
-function _validated_model_scene_preorder(scene)
+function _validated_model_scene_preorder(scene::Node)
     parent(scene) === nothing || throw(ArgumentError("model scene must be an MTG root"))
     symbol(scene) == AMAPSIM_MTG_SYMBOLS.scene ||
         throw(ArgumentError("model scene root must have symbol :Scene"))
@@ -6025,13 +6006,13 @@ function _validated_model_scene_preorder(scene)
     return nodes
 end
 
-function _validate_model_scene(scene)
+function _validate_model_scene(scene::Node)
     _validated_model_scene_preorder(scene)
     return scene
 end
 
 function _parameterized_plant_seed_error(
-    plant,
+    plant::Node,
     context::AbstractString,
 )
     return ArgumentError(
@@ -6044,7 +6025,7 @@ function _parameterized_plant_seed_error(
     )
 end
 
-function _outermost_seed_plant(node)
+function _outermost_seed_plant(node::Node)
     containing_plant = nothing
     current = node
     while !isnothing(current)
@@ -6055,7 +6036,7 @@ function _outermost_seed_plant(node)
 end
 
 function _validate_parameterized_plant_seed(
-    plant,
+    plant::Node,
     parameters;
     context::AbstractString="parameterized build_model",
 )
@@ -6072,7 +6053,7 @@ function _validate_parameterized_plant_seed(
 end
 
 function _validate_parameterized_model_seed(
-    nodes::AbstractVector,
+    nodes::AbstractVector{<:Node},
     parameters,
 )
     isnothing(parameters) && return nodes
@@ -6085,7 +6066,7 @@ function _validate_parameterized_model_seed(
     return nodes
 end
 
-function _validate_parameterized_model_seed(scene, parameters)
+function _validate_parameterized_model_seed(scene::Node, parameters)
     isnothing(parameters) && return scene
     nodes = traverse(scene, identity; type=typeof(scene))
     _validate_parameterized_model_seed(nodes, parameters)
@@ -6131,8 +6112,7 @@ end
                 applications=(), environment=nothing,
                 coordinate_plants=false, development_increment_source=nothing,
                 after_event_calls=NamedTuple(), before_growth_calls=NamedTuple(),
-                growth_allocation_call=nothing, development_increment_contract=nothing,
-                indexed_axis_planning=false, status_factory=nothing)
+                growth_allocation_call=nothing, development_increment_contract=nothing)
 
 Construct a PlantSimEngine `CompositeModel` over one AMAPSim topology, a shared
 scene root, or several `AMAPSimTopology` handles belonging to the same scene.
@@ -6193,12 +6173,6 @@ It must debit only this settlement, never the provisional quote. Both slots
 are transient and calls are non-publishing. An exceptional partial lifecycle or
 settlement failure aborts the simulation and cannot be automatically retried.
 
-`indexed_axis_planning=true` enables an experimental per-pass index for ordinary
-end-of-growth-unit delayed branching. The index is private and rebuilt for each
-planning pass; it does not change geometry observation or random draws. The
-optional `status_factory` is forwarded to a compatible PlantSimEngine source
-adapter; omit it to retain the normal owned-status path.
-
 The historical/abundant path keeps the original random stream. Under carbon
 limitation, retries do not resample the apical intention, but reordering actual
 creations can change later branching draws on the shared plant stream. This is
@@ -6208,12 +6182,8 @@ not a promise of identical limited and abundant stochastic trajectories.
 for an externally produced increment. The default retains the historical
 uncontracted interface. These coupling options currently require per-plant mode.
 """
-function build_model(scene::Node; kwargs...)
-    return _build_model(scene; kwargs...)
-end
-
-function _build_model(
-    scene;
+function build_model(
+    scene::Node;
     development_increment,
     parameters=nothing,
     seed=0,
@@ -6229,8 +6199,6 @@ function _build_model(
     before_growth_calls=NamedTuple(),
     growth_allocation_call=nothing,
     development_increment_contract=nothing,
-    indexed_axis_planning::Bool=false,
-    status_factory=nothing,
 ) where {T<:Real}
     scene_nodes = _validated_model_scene_preorder(scene)
     _validate_parameterized_model_seed(scene_nodes, parameters)
@@ -6287,15 +6255,12 @@ function _build_model(
         axis_categories,
         category_initiation,
         rng_factory,
-        indexed_axis_planning,
     )
-    source_options = status_factory === nothing ? NamedTuple() : (; status_factory)
     return PlantSimEngine.CompositeModel(
         scene;
         status=status,
         applications=(application_tuple..., architecture),
         environment=environment,
-        source_options...,
     )
 end
 

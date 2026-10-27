@@ -50,6 +50,10 @@ end
 abstract type AbstractAMAPParameter end
 abstract type AbstractParameterCurve{T<:Real} <: AbstractAMAPParameter end
 
+# Parameter records use stable references to avoid repeatedly copying/boxing
+# their payloads through heterogeneous model storage. Const field bindings keep
+# the previous rebinding contract; contained arrays retain their shallow aliases.
+
 """
     ParameterCurve(positions, values; interpolation=PreviousStep, ...)
 
@@ -57,14 +61,14 @@ One-dimensional AMAPSim parameter with clamped endpoints. Positions are stored
 on the normalized, zero-based AMAPSim axis. Legacy source coordinates and values
 are retained separately when the curve comes from an `.fpa` file.
 """
-struct ParameterCurve{T<:Real,I} <: AbstractParameterCurve{T}
-    positions::Vector{Float64}
-    values::Vector{T}
-    interpolation::InterpolationMode
-    interpolant::I
-    source_positions::Vector{Float64}
-    source_values::Vector{Float64}
-    provenance::ParameterProvenance
+mutable struct ParameterCurve{T<:Real,I} <: AbstractParameterCurve{T}
+    const positions::Vector{Float64}
+    const values::Vector{T}
+    const interpolation::InterpolationMode
+    const interpolant::I
+    const source_positions::Vector{Float64}
+    const source_values::Vector{Float64}
+    const provenance::ParameterProvenance
 end
 
 """
@@ -73,20 +77,20 @@ end
 A ragged physiological-age surface. Each physiological-age level owns an
 independent positional curve, matching the reference implementation.
 """
-struct ParameterSurface{T<:Real} <: AbstractAMAPParameter
-    physiological_ages::Vector{Float64}
-    curves::Vector{AbstractParameterCurve{T}}
-    interpolation::InterpolationMode
-    source_physiological_ages::Vector{Float64}
-    source_dummy_values::Vector{Float64}
-    provenance::ParameterProvenance
+mutable struct ParameterSurface{T<:Real} <: AbstractAMAPParameter
+    const physiological_ages::Vector{Float64}
+    const curves::Vector{AbstractParameterCurve{T}}
+    const interpolation::InterpolationMode
+    const source_physiological_ages::Vector{Float64}
+    const source_dummy_values::Vector{Float64}
+    const provenance::ParameterProvenance
 end
 
 """A scalar value retained in the lossless legacy-index view."""
-struct ScalarParameter{T<:Real} <: AbstractAMAPParameter
-    value::T
-    source_value::Float64
-    provenance::ParameterProvenance
+mutable struct ScalarParameter{T<:Real} <: AbstractAMAPParameter
+    const value::T
+    const source_value::Float64
+    const provenance::ParameterProvenance
 end
 
 """
@@ -96,8 +100,8 @@ Named, botanically grouped parameters. The contained `NamedTuple` keeps the
 field names in the type, while this wrapper provides a uniform API across
 topology, growth, differentiation, and geometry groups.
 """
-struct ParameterGroup{T<:NamedTuple}
-    values::T
+mutable struct ParameterGroup{T<:NamedTuple}
+    const values::T
 end
 
 function Base.getproperty(group::ParameterGroup, name::Symbol)
@@ -156,12 +160,12 @@ the child developmental program. Existing and legacy programs default to
 `:Internode`; the declaration does not select geometry, lifecycle, physiology,
 arrangement, or multiplicity.
 """
-struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
-    name::String
-    global_parameters::G
-    branching_models::NTuple{4,BranchingModelKind}
-    zones::Z
-    organ_symbol::Symbol
+mutable struct LateralProductionParameters{G<:ParameterGroup,Z<:Tuple}
+    const name::String
+    const global_parameters::G
+    const branching_models::NTuple{4,BranchingModelKind}
+    const zones::Z
+    const organ_symbol::Symbol
 
     function LateralProductionParameters{G,Z}(
         name::String,

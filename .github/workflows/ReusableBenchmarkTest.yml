@@ -50,7 +50,7 @@ jobs:
           julia --project=benchmark -e 'include("benchmark/compare_reports.jl"); using TOML; AMAPSimBenchmarkComparison._validate_report(TOML.parsefile(ARGS[1]), "benchmark smoke report")' "${{ runner.temp }}/amapsim-benchmark-smoke.toml"
       - name: Archive benchmark smoke evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-smoke-evidence-julia-${{ inputs.version }}-${{ inputs.os }}-${{ inputs.arch }}
           path: |

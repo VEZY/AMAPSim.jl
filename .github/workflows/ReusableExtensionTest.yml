@@ -45,7 +45,7 @@ jobs:
           GKSwstype: "100"
       - name: Archive extension environment evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: extension-evidence-julia-${{ inputs.version }}-${{ inputs.os }}-${{ inputs.arch }}
           path: ${{ runner.temp }}/amapsim-extension-environment.txt

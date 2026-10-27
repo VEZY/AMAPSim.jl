@@ -44,7 +44,7 @@ jobs:
         run: timeout 300s julia --project=examples/ecophysiology -e 'include("examples/interactive_growth/test_coupled.jl"); AMAPSimCoupledGrowthTests.run_tests()'
       - name: Archive resolved environment
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coupled-comparison-environment
           path: |

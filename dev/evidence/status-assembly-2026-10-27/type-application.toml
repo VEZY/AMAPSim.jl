@@ -1,0 +1,4 @@
+partial_kind = "UnionAll"
+iterations = 3000
+partial_type_allocated_bytes = 528000
+name_carrier_allocated_bytes = 144000

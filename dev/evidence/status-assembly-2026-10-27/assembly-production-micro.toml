@@ -1,0 +1,144 @@
+[[rows]]
+bytes = 8977184
+compile_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.005142125
+variant = "baseline"
+width = 8
+[[rows]]
+bytes = 8978864
+compile_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.005397583
+variant = "baseline"
+width = 8
+[[rows]]
+bytes = 8976608
+compile_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.005214583
+variant = "baseline"
+width = 8
+[[rows]]
+bytes = 8594864
+compile_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.003838292
+variant = "plainval"
+width = 8
+[[rows]]
+bytes = 8592608
+compile_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.003712208
+variant = "plainval"
+width = 8
+[[rows]]
+bytes = 8597488
+compile_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.003769334
+variant = "plainval"
+width = 8
+[[rows]]
+bytes = 17813120
+compile_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.013152625
+variant = "baseline"
+width = 36
+[[rows]]
+bytes = 17813408
+compile_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.013359292
+variant = "baseline"
+width = 36
+[[rows]]
+bytes = 17813120
+compile_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.013578916
+variant = "baseline"
+width = 36
+[[rows]]
+bytes = 17429120
+compile_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.010611792
+variant = "plainval"
+width = 36
+[[rows]]
+bytes = 17429408
+compile_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.01055425
+variant = "plainval"
+width = 36
+[[rows]]
+bytes = 17429120
+compile_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.010322041
+variant = "plainval"
+width = 36
+[[rows]]
+bytes = 39944832
+compile_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.023951375
+variant = "baseline"
+width = 64
+[[rows]]
+bytes = 39945632
+compile_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.022794459
+variant = "baseline"
+width = 64
+[[rows]]
+bytes = 39945632
+compile_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.022404292
+variant = "baseline"
+width = 64
+[[rows]]
+bytes = 39559376
+compile_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.020086958
+variant = "plainval"
+width = 64
+[[rows]]
+bytes = 39561392
+compile_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.019232667
+variant = "plainval"
+width = 64
+[[rows]]
+bytes = 39559664
+compile_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.018922666
+variant = "plainval"
+width = 64

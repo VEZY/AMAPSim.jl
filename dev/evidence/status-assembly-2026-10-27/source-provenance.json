@@ -1,0 +1,27 @@
+{
+  "pse_baseline": "ce2b92a9126b3c20e59137a0a152c70269e546dd",
+  "pse_branch": "codex/skip-empty-lifecycle-work",
+  "amap_source": "29ab292",
+  "mtg_source": "88de95af41ff2a371fb63bf31495ec99e2714c49",
+  "julia": "1.13.1",
+  "flags": [
+    "--startup-file=no",
+    "--threads=1,1",
+    "--gcthreads=1",
+    "--compile=yes",
+    "-O2"
+  ],
+  "seed": 1,
+  "pse_candidate_files_sha256": {
+    "src/composite_model/registry_topology.jl": "16987c4d2520a47af7642dd60a7b9d59eefe2bd326103c764303e47671e0ad4c",
+    "src/component_models/Status.jl": "0f583a3f6c1e0af8c3fe01ae319021d5bd5a1277887841639179840322ebca6e",
+    "test/test-organ-status-assembly.jl": "9936f7261b1067aa7f94f6cb1b23c937945ddd4cb5dc8d88ca4a7e5bb446c996",
+    "test/runtests.jl": "be75449d58e9206aa27f47bec3f54494a6ab4fd905a8ba330b1abe764cf15b96"
+  },
+  "environment_manifest_sha256": "4db3c34026acc5495843eb878c24749e9ce9f6c4c644a5bd4e869d8448bed76e",
+  "fpa_sha256": {
+    "test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+    "test/fixtures/categorical_profile_replay/merisier_stage2/input.fpa": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+  },
+  "pse_candidate_commit": "f408287"
+}

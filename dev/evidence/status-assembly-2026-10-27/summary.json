@@ -1,0 +1,122 @@
+{
+  "merisier": {
+    "paired_baseline": {
+      "seconds": [
+        0.304181875,
+        0.345539291,
+        0.300355167
+      ],
+      "allocated_bytes": [
+        165911120,
+        165924944,
+        165910032
+      ],
+      "allocation_count": [
+        3693582,
+        3693757,
+        3693571
+      ],
+      "compile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recompile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_seconds": 0.304181875,
+      "median_allocated_bytes": 165911120
+    },
+    "paired_retained": {
+      "seconds": [
+        0.3315385,
+        0.31203225,
+        0.340566125
+      ],
+      "allocated_bytes": [
+        164514752,
+        164505056,
+        164513888
+      ],
+      "allocation_count": [
+        3660738,
+        3660618,
+        3660729
+      ],
+      "compile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recompile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_seconds": 0.3315385,
+      "median_allocated_bytes": 164513888
+    }
+  },
+  "rauh": {
+    "paired_baseline": {
+      "seconds": [
+        6.4155555,
+        6.463215083,
+        5.957813084
+      ],
+      "allocated_bytes": [
+        2545973456,
+        2545982000,
+        2545811552
+      ],
+      "allocation_count": [
+        57084833,
+        57084943,
+        57082768
+      ],
+      "compile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recompile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_seconds": 6.4155555,
+      "median_allocated_bytes": 2545973456
+    },
+    "paired_retained": {
+      "seconds": [
+        6.226245125,
+        6.154888209,
+        6.141377625
+      ],
+      "allocated_bytes": [
+        2523926512,
+        2523905856,
+        2527442624
+      ],
+      "allocation_count": [
+        56568865,
+        56568602,
+        56568575
+      ],
+      "compile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recompile_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_seconds": 6.154888209,
+      "median_allocated_bytes": 2523926512
+    }
+  }
+}

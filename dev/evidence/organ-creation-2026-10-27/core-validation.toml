@@ -1,0 +1,17 @@
+[amap]
+errored = 0
+failed = 0
+broken = 0
+passed = 3698
+
+[mtg]
+errored = 0
+failed = 0
+broken = 0
+passed = 1224
+
+[pse]
+errored = 0
+failed = 0
+broken = 0
+passed = 639

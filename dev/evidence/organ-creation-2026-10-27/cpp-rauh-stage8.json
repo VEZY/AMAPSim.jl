@@ -1,0 +1,77 @@
+{
+  "binary_sha256": "d8ce9e90c458c09e89c828e4cfb8877c902f9a965215a6c996246d12dc4dc39e",
+  "build_manifest_sha256": "8b45c9e2f0586d7e830a16733254d9a3b906c03cda8b40fa4d8e5ede23d2b028",
+  "command": [
+    "/private/tmp/amapsim-organ-creation-20261027/cpp-build/gaspp-architecture-timing",
+    "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/rauh_stage2_extended_profile_replay/rauh_stage2/input.fpa",
+    "8.0",
+    "1",
+    "-S0",
+    "-s0",
+    "-o/private/tmp/amapsim-organ-creation-20261027/cpp-results/unused"
+  ],
+  "compiler": "g++-15 (Homebrew GCC 15.2.0_1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "count_definition": "simple means native NatureAxe::SimpleImmediateOrgan, not an automatic Leaf label; realized counts sum getCurrentEntnNumberWithinBranch across live axes",
+  "input_sha256": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+  "limitations": [
+    "native RNG seed 1, not a cross-language replay",
+    "source-built C++, not archived binary identity",
+    "architecture only; no geometry or file-output observer"
+  ],
+  "median_growth_seconds": 0.338096,
+  "median_init_growth_seconds": 0.340082,
+  "platform": "Darwin/arm64",
+  "producer_sha256": "19bfb3985021d1ce3c2803814d134d356bbb3d0c84a1086257e44f309b99fcd8",
+  "profile": "rauh",
+  "runs": [
+    {
+      "axis_count_all": 10186,
+      "axis_count_simple": 1662,
+      "axis_count_woody": 8524,
+      "growth_seconds": 0.338096,
+      "horizon": 8,
+      "init_growth_seconds": 0.340082,
+      "process_returncode": 1,
+      "process_wall_seconds": 0.7965835409704596,
+      "realized_count_all": 16387,
+      "realized_count_simple": 1662,
+      "realized_count_woody": 14725,
+      "repetition": 1,
+      "test_count_all": 16576
+    },
+    {
+      "axis_count_all": 10186,
+      "axis_count_simple": 1662,
+      "axis_count_woody": 8524,
+      "growth_seconds": 0.346341,
+      "horizon": 8,
+      "init_growth_seconds": 0.34774,
+      "process_returncode": 1,
+      "process_wall_seconds": 0.36137941700872034,
+      "realized_count_all": 16387,
+      "realized_count_simple": 1662,
+      "realized_count_woody": 14725,
+      "repetition": 2,
+      "test_count_all": 16576
+    },
+    {
+      "axis_count_all": 10186,
+      "axis_count_simple": 1662,
+      "axis_count_woody": 8524,
+      "growth_seconds": 0.333173,
+      "horizon": 8,
+      "init_growth_seconds": 0.334248,
+      "process_returncode": 1,
+      "process_wall_seconds": 0.3471702500246465,
+      "realized_count_all": 16387,
+      "realized_count_simple": 1662,
+      "realized_count_woody": 14725,
+      "repetition": 3,
+      "test_count_all": 16576
+    }
+  ],
+  "schema_version": 1,
+  "seed": 1,
+  "stage": 8.0,
+  "timing_boundary": "growth: Scheduler::run_simulation; init_growth: read_arguments plus growth; counters and printing afterward"
+}

@@ -1,0 +1,188 @@
+[[rows]]
+pass = 0
+profile = "merisier"
+
+    [rows.full_instrumented]
+    allocated_bytes = 397521440
+    allocation_count = 7723743
+    compile_seconds = 1.44572354
+    gc_seconds = 0.025226208
+    recompile_seconds = 1.44572354
+    seconds = 1.961741833
+
+    [[rows.phases]]
+    allocated_bytes = 7398304
+    calls = 10994
+    name = "validate_attributes"
+    seconds = 0.005532394
+    [[rows.phases]]
+    allocated_bytes = 96
+    calls = 10994
+    name = "resolve_parent_and_id"
+    seconds = 0.002642576
+    [[rows.phases]]
+    allocated_bytes = 31518512
+    calls = 10994
+    name = "create_mtg_node"
+    seconds = 0.059438024
+    [[rows.phases]]
+    allocated_bytes = 1076816
+    calls = 10994
+    name = "register_mtg_identity"
+    seconds = 0.003246125
+    [[rows.phases]]
+    allocated_bytes = 35793408
+    calls = 10994
+    name = "assemble_status"
+    seconds = 0.089570461
+    [[rows.phases]]
+    allocated_bytes = 5893312
+    calls = 10994
+    name = "construct_object"
+    seconds = 0.00848569
+    [[rows.phases]]
+    allocated_bytes = 20699648
+    calls = 10994
+    name = "register_object"
+    seconds = 0.056640973
+[[rows]]
+pass = 1
+profile = "merisier"
+
+    [rows.full_instrumented]
+    allocated_bytes = 220780048
+    allocation_count = 4625725
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.490064375
+
+    [[rows.phases]]
+    allocated_bytes = 7400080
+    calls = 10994
+    name = "validate_attributes"
+    seconds = 0.005597185
+    [[rows.phases]]
+    allocated_bytes = 1264
+    calls = 10994
+    name = "resolve_parent_and_id"
+    seconds = 0.002554208
+    [[rows.phases]]
+    allocated_bytes = 31514880
+    calls = 10994
+    name = "create_mtg_node"
+    seconds = 0.033544246
+    [[rows.phases]]
+    allocated_bytes = 1076320
+    calls = 10994
+    name = "register_mtg_identity"
+    seconds = 0.003209228
+    [[rows.phases]]
+    allocated_bytes = 35781600
+    calls = 10994
+    name = "assemble_status"
+    seconds = 0.090201127
+    [[rows.phases]]
+    allocated_bytes = 5890928
+    calls = 10994
+    name = "construct_object"
+    seconds = 0.008676245
+    [[rows.phases]]
+    allocated_bytes = 20686528
+    calls = 10994
+    name = "register_object"
+    seconds = 0.056308638
+[[rows]]
+pass = 0
+profile = "rauh"
+
+    [rows.full_instrumented]
+    allocated_bytes = 3603575776
+    allocation_count = 80368311
+    compile_seconds = 1.0720095
+    gc_seconds = 0.94227379
+    recompile_seconds = 1.0720095
+    seconds = 10.951022209
+
+    [[rows.phases]]
+    allocated_bytes = 119270544
+    calls = 171688
+    name = "validate_attributes"
+    seconds = 0.090982474
+    [[rows.phases]]
+    allocated_bytes = 16912
+    calls = 171688
+    name = "resolve_parent_and_id"
+    seconds = 0.05819015
+    [[rows.phases]]
+    allocated_bytes = 487217680
+    calls = 171688
+    name = "create_mtg_node"
+    seconds = 0.788664863
+    [[rows.phases]]
+    allocated_bytes = 17052880
+    calls = 171688
+    name = "register_mtg_identity"
+    seconds = 0.079990313
+    [[rows.phases]]
+    allocated_bytes = 572333440
+    calls = 171688
+    name = "assemble_status"
+    seconds = 1.591605768
+    [[rows.phases]]
+    allocated_bytes = 90952368
+    calls = 171688
+    name = "construct_object"
+    seconds = 0.129367339
+    [[rows.phases]]
+    allocated_bytes = 357427728
+    calls = 171688
+    name = "register_object"
+    seconds = 1.020283661
+[[rows]]
+pass = 1
+profile = "rauh"
+
+    [rows.full_instrumented]
+    allocated_bytes = 3499092512
+    allocation_count = 78544320
+    compile_seconds = 0.0
+    gc_seconds = 0.769238834
+    recompile_seconds = 0.0
+    seconds = 9.711948666
+
+    [[rows.phases]]
+    allocated_bytes = 119271024
+    calls = 171688
+    name = "validate_attributes"
+    seconds = 0.090613085
+    [[rows.phases]]
+    allocated_bytes = 17360
+    calls = 171688
+    name = "resolve_parent_and_id"
+    seconds = 0.059330278
+    [[rows.phases]]
+    allocated_bytes = 487221776
+    calls = 171688
+    name = "create_mtg_node"
+    seconds = 0.532504569
+    [[rows.phases]]
+    allocated_bytes = 17053264
+    calls = 171688
+    name = "register_mtg_identity"
+    seconds = 0.084430811
+    [[rows.phases]]
+    allocated_bytes = 572321872
+    calls = 171688
+    name = "assemble_status"
+    seconds = 1.389110464
+    [[rows.phases]]
+    allocated_bytes = 90953232
+    calls = 171688
+    name = "construct_object"
+    seconds = 0.126622277
+    [[rows.phases]]
+    allocated_bytes = 357456848
+    calls = 171688
+    name = "register_object"
+    seconds = 1.009182412

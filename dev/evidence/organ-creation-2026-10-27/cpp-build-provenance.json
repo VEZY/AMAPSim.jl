@@ -1,0 +1,33 @@
+{
+  "binary_sha256": "d8ce9e90c458c09e89c828e4cfb8877c902f9a965215a6c996246d12dc4dc39e",
+  "compatibility_source_patches": [
+    {
+      "compatible_sha256": "2361de5e24697ad2d39578bbb8f61763283714deaa02596e6f76fbb0940852e2",
+      "kind": "variadic_numeric_argument_types",
+      "original_sha256": "2f5cc661f53c5d7b3cab5e79f06fcd86dbe6ca924fdb08816a86a6f6776f276d",
+      "path": "VitisModels/AmapSimMod/PlantAMAP.cpp",
+      "reason": "va_arg expects double time and rhythm; preserve intended values zero and one"
+    },
+    {
+      "compatible_sha256": "bc65d979ac6245b25a506d129d8c2c0b3e97e65ef233c044d8d7c918faec58f6",
+      "kind": "variadic_numeric_argument_types",
+      "original_sha256": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66",
+      "path": "VitisModels/AmapSimMod/GeomBrancAMAP.cpp",
+      "reason": "va_arg expects double physiological age and rhythm; preserve integer age value and one"
+    }
+  ],
+  "compile_seconds": 42.26644870801829,
+  "compiler": "g++-15 (Homebrew GCC 15.2.0_1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "cxx": "/opt/homebrew/Cellar/gcc/15.2.0_1/bin/g++-15",
+  "darwin_finite_shim": {
+    "meaning": "GNU finite(double) delegates to std::isfinite(double)",
+    "sha256": "79bc6b1057465b8522f32071df960b764bf1edd502d531a4d1a6979071c281d3"
+  },
+  "instrumentation": "gaspp chrono timers; final counters after both timed regions; no event observer",
+  "original_source_unchanged": true,
+  "platform": "Darwin/arm64",
+  "producer_sha256": "19bfb3985021d1ce3c2803814d134d356bbb3d0c84a1086257e44f309b99fcd8",
+  "schema_version": 1,
+  "source_root": "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src",
+  "source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273"
+}

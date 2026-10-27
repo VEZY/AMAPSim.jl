@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "profile": "rauh",
+      "stage": 8.0,
+      "nodes": 81613,
+      "processed_events": 36110,
+      "before": {
+        "seconds": 15.6706307705,
+        "allocated_bytes": 16451976344.0,
+        "seconds_samples": [
+          15.824162624,
+          15.517098917
+        ]
+      },
+      "after": {
+        "seconds": 10.5442980625,
+        "allocated_bytes": 4073373256.0,
+        "seconds_samples": [
+          10.169128251,
+          10.919467873999999
+        ]
+      },
+      "speedup": 1.4861710734668452,
+      "allocation_reduction": 4.038907144040031,
+      "scientific_developmental_records_and_full_rng_equal": true
+    },
+    {
+      "profile": "merisier",
+      "stage": 6.0,
+      "nodes": 7667,
+      "processed_events": 2737,
+      "before": {
+        "seconds": 0.8868394584999999,
+        "allocated_bytes": 905910040.0,
+        "seconds_samples": [
+          1.018676709,
+          0.755002208
+        ]
+      },
+      "after": {
+        "seconds": 0.4948569995,
+        "allocated_bytes": 254728352.0,
+        "seconds_samples": [
+          0.518123707,
+          0.471590292
+        ]
+      },
+      "speedup": 1.7921125888813458,
+      "allocation_reduction": 3.556376951710503,
+      "scientific_developmental_records_and_full_rng_equal": true
+    }
+  ],
+  "warm_rule": "Median of two post-first-use observations, each with zero compilation/recompilation",
+  "scope": "Architecture with native geometric bookkeeping; no meshes, visualization, light or physiology",
+  "state_scope": "Exact scientific attributes/topology and enumerated developmental records, full serialized RNG and PSE registry; scheduler/private control metadata is not fully fingerprinted"
+}

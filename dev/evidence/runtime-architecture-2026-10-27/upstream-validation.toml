@@ -1,0 +1,9 @@
+["MTG full suite"]
+errors = 0
+failed = 0
+passed = 894
+
+["PSE regression suites"]
+errors = 0
+failed = 0
+passed = 739

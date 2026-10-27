@@ -1,0 +1,12 @@
+{
+  "suite": "complete maintained AMAPSim suite",
+  "passed": 25611,
+  "broken_or_skipped": 44,
+  "total": 25655,
+  "test_elapsed_seconds": 547.2,
+  "failures": 0,
+  "test_source": "main checkout with constant parameter records and restored ordinary architecture",
+  "pse_commit": "91317b622ff051de39791598640c288671a95151",
+  "mtg_commit": "91115265ed80083b8e223341da9c7708caa20e63",
+  "harness_note": "The test suite completed and printed its passing summary; Base.redirect_stdout then failed restoring KaimonGate._CaptureIO. The focused new tests are rerun without redirection in the final confirmation."
+}

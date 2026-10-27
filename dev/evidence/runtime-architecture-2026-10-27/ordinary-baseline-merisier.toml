@@ -1,0 +1,129 @@
+phase = "complete"
+
+[[cases]]
+measured_state_rng_equal = true
+processed_events = 2737
+profile = "merisier"
+registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+stage = 6.0
+variant = "immutable_control"
+
+    [[cases.measurements]]
+    complete_allocated_bytes = 3095595848
+    complete_compile_seconds = 100.52549613000001
+    complete_recompile_seconds = 0.0
+    complete_seconds = 101.421646626
+
+        [cases.measurements.growth]
+        allocated_bytes = 2189137360
+        allocation_count = 27702578
+        compile_seconds = 88.134763335
+        gc_seconds = 0.342600123
+        recompile_seconds = 0.0
+        seconds = 89.016759959
+
+        [cases.measurements.initialization]
+        allocated_bytes = 859774488
+        allocation_count = 15466924
+        compile_seconds = 9.423265548
+        gc_seconds = 0.187558834
+        recompile_seconds = 0.0
+        seconds = 9.431386292
+
+        [cases.measurements.parsing]
+        allocated_bytes = 46684000
+        allocation_count = 817045
+        compile_seconds = 2.967467247
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 2.973500375
+    [[cases.measurements]]
+    complete_allocated_bytes = 905944600
+    complete_compile_seconds = 0.0
+    complete_recompile_seconds = 0.0
+    complete_seconds = 1.018676709
+
+        [cases.measurements.growth]
+        allocated_bytes = 900525008
+        allocation_count = 5112391
+        compile_seconds = 0.0
+        gc_seconds = 0.133147999
+        recompile_seconds = 0.0
+        seconds = 1.011657334
+
+        [cases.measurements.initialization]
+        allocated_bytes = 225784
+        allocation_count = 2207
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.002546875
+
+        [cases.measurements.parsing]
+        allocated_bytes = 5193808
+        allocation_count = 84521
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.0044725
+    [[cases.measurements]]
+    complete_allocated_bytes = 905875480
+    complete_compile_seconds = 0.0
+    complete_recompile_seconds = 0.0
+    complete_seconds = 0.755002208
+
+        [cases.measurements.growth]
+        allocated_bytes = 900458144
+        allocation_count = 5111537
+        compile_seconds = 0.0
+        gc_seconds = 0.076390957
+        recompile_seconds = 0.0
+        seconds = 0.749980083
+
+        [cases.measurements.initialization]
+        allocated_bytes = 225784
+        allocation_count = 2207
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.002311667
+
+        [cases.measurements.parsing]
+        allocated_bytes = 5191552
+        allocation_count = 84492
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.002710458
+
+    [cases.runtime]
+    rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+    state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+    [cases.scientific]
+    node_count = 7667
+    sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+        [cases.scientific.counts]
+        AnnualShoot = 637
+        Axis = 637
+        Bud = 637
+        GrowthCycle = 633
+        GrowthUnit = 633
+        Internode = 1904
+        Phytomer = 1903
+        Plant = 1
+        Scene = 1
+        Zone = 681
+
+[environment]
+amapsim = "/private/tmp/amapsim-runtime-architecture-20261027/ordinary-baseline-package"
+cpu = "apple-m3"
+first_observation = "Retained separately; warm summaries exclude it and require zero compilation/recompilation"
+julia = "1.13.1"
+machine = "arm64-apple-darwin27.0.0"
+mtg = "/private/tmp/amapsim-runtime-architecture-20261027/mtg-master"
+opt_level = 2
+pse = "/private/tmp/amapsim-runtime-architecture-20261027/pse-main"
+scope = "Normal complete architecture path, native geometry bookkeeping, no mesh/light/physiology; no prototype dependency API or runtime marker; hashes outside clocks"
+threads = 1

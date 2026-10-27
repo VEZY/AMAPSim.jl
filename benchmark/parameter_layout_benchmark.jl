@@ -1,8 +1,10 @@
 """Bounded full-growth check of parameter storage. Run only through Kaimon.
 
 A reference file from the original implementation is required. Every sample
-checks all scientific attributes/topology, developmental state, pending events,
-registry and complete RNG state. Fingerprints and explicit GC are outside clocks.
+checks scientific attributes/topology, the recorded bud/site/branch/event fields,
+pending event records, registry and complete RNG state. Scheduler counters and
+other private runtime slots are outside this fingerprint. Fingerprints and
+explicit GC are outside clocks.
 There is no alternate topology, selective status policy or parameter evaluator.
 """
 module ParameterLayoutBenchmark
@@ -71,7 +73,7 @@ function run(;output,reference,input_root=pkgdir(AMAPSim),cases=((:rauh,8.0),(:m
             push!(row["measurements"],current.phases)
             row["scientific"]=current.graph;row["runtime"]=current.runtime;row["registry"]=current.registry
             row["processed_events"]=current.processed_events
-            row["complete_state_rng_equal"]=true
+            row["measured_state_rng_equal"]=true
             REPORT["phase"]="sample-complete";save(output)
         end
     end

@@ -1,0 +1,16 @@
+Initialized empty Git repository in /private/var/folders/vs/0g9ggg9s58x7w0pc906m0zr00000gn/T/jl_CO8cjc/FixturePackage-source/.git/
+[main (root-commit) 432fd3f] initial
+ 1 file changed, 3 insertions(+)
+ create mode 100644 Project.toml
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #76 for node #3.
+FPA audit: 3/5 parsed; 7 listed cases; 1 missing files; 3 malformed list lines.
+FPA audit: 3/5 parsed; 7 listed cases; 1 missing files; 3 malformed list lines.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Issue in function #_objects_from_mtg##2 for node #2.
+Test Summary: |  Pass  Broken  Total     Time
+AMAPSim       | 25611      44  25655  9m07.2s

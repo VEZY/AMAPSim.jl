@@ -1,0 +1,430 @@
+{
+  "date": "2026-10-27",
+  "baseline_amapsim": "d8375cfc8eece92aed24557fc7123f7e414e3a90",
+  "reproducible_prototype_snapshot": "48d087c",
+  "prototype_pse": "56d0913d49104597476cf846e7f5ccead93c5388",
+  "prototype_mtg": "a2c7b58b9b073c7ecc7191f6f9344135c3831a0d",
+  "final_pse_main": "91317b622ff051de39791598640c288671a95151",
+  "final_mtg_master": "91115265ed80083b8e223341da9c7708caa20e63",
+  "julia": "1.13.1",
+  "optimization": "O2",
+  "default_threads": 1,
+  "interactive_threads": 1,
+  "gc_threads": 1,
+  "seed": 1,
+  "scope": "Architecture only, original native geometry bookkeeping cadence; no mesh reconstruction, renderer, light or physiology. Warm medians exclude first observation and require compile/recompile counters both zero. Allocated bytes are cumulative allocation traffic, not RSS. Fingerprints and explicit GC are outside clocks. Arena projection to an ordinary MTG was charged in exploration.",
+  "fields_compared": [
+    "all scientific node attributes and exact topology/order",
+    "bud states",
+    "development sites and event trace",
+    "branching site state",
+    "pending event records (not queue control metadata)",
+    "development time and processed count",
+    "full serialized plant RNG",
+    "PSE registry topology"
+  ],
+  "source_sha256": {
+    "src/parameters/types.jl": "aaf1c1664479dc26275e7eca9705c988a329aa6a389c0f3a3a42d6f3c25d6845",
+    "src/models/architecture_development.jl": "b5c906b143f8da80098431fe49e3cbd4cda8cd48f75630f5eed83287ccfeb263",
+    "test/test-parameter-record-storage.jl": "7359ed5d1ae9798456ecedc36322385fc7cbf1c0897041b67df03e2ac00b5870",
+    "benchmark/parameter_layout_benchmark.jl": "9324d622654a958ed22343635468c6b87a66ceac1b4237f0091b3bb9d558233c"
+  },
+  "inputs_sha256": {
+    "rauh": "d6579b1543f80fe5be360996e776699c2397776dca85a3a574a3e0d7e903ff56",
+    "merisier": "cf316a3ecd559c69a8b8091b867386ad125c17818c4b3648d8314612d936742a"
+  },
+  "prototype_sources": {
+    "mutable_aggregates": {
+      "source_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+      "candidate_root": "/private/tmp/amapsim-runtime-architecture-20261027/mutable-package",
+      "changed_source_files": [
+        "parameters/types.jl"
+      ],
+      "project_sha256": "3b7508bb0eba8b80d09da200ce8670a2e69b28ade116acd2b755cb36a7f5b07e",
+      "source_files": [
+        {
+          "path": "src/AMAPSim.jl",
+          "control_sha256": "a12f291d82eb116c34b5de9e8459dae56ebc2bfb056d51c42b06d0c63baac62e",
+          "candidate_sha256": "a12f291d82eb116c34b5de9e8459dae56ebc2bfb056d51c42b06d0c63baac62e"
+        },
+        {
+          "path": "src/development/branching.jl",
+          "control_sha256": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+          "candidate_sha256": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48"
+        },
+        {
+          "path": "src/development/event_queue.jl",
+          "control_sha256": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+          "candidate_sha256": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+        },
+        {
+          "path": "src/development/geometry.jl",
+          "control_sha256": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+          "candidate_sha256": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34"
+        },
+        {
+          "path": "src/development/growth_intents.jl",
+          "control_sha256": "06322a85de49b05106273a606353cfa15bff84c17dae3bb6ae2e816939b0e09e",
+          "candidate_sha256": "06322a85de49b05106273a606353cfa15bff84c17dae3bb6ae2e816939b0e09e"
+        },
+        {
+          "path": "src/development/kernels.jl",
+          "control_sha256": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+          "candidate_sha256": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475"
+        },
+        {
+          "path": "src/development/site_ledger.jl",
+          "control_sha256": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+          "candidate_sha256": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5"
+        },
+        {
+          "path": "src/generation.jl",
+          "control_sha256": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+          "candidate_sha256": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885"
+        },
+        {
+          "path": "src/geometry/reconstruction.jl",
+          "control_sha256": "18a75b0650622908e7a77ab800f83d23137e57ca6af6c50900f19f4c679bc75d",
+          "candidate_sha256": "18a75b0650622908e7a77ab800f83d23137e57ca6af6c50900f19f4c679bc75d"
+        },
+        {
+          "path": "src/geometry/secondary_growth.jl",
+          "control_sha256": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+          "candidate_sha256": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa"
+        },
+        {
+          "path": "src/modeling.jl",
+          "control_sha256": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+          "candidate_sha256": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f"
+        },
+        {
+          "path": "src/models/architecture_development.jl",
+          "control_sha256": "f0c767dfa3f0f7bf06f28e525da91120781e1d98d885a18a9d286dc2936b92f3",
+          "candidate_sha256": "f0c767dfa3f0f7bf06f28e525da91120781e1d98d885a18a9d286dc2936b92f3"
+        },
+        {
+          "path": "src/models/axis_planning_context.jl",
+          "control_sha256": "96af7299df008d2d502c07a79e310daf09d4fa84ba4b3bce998392b5126a92d5",
+          "candidate_sha256": "96af7299df008d2d502c07a79e310daf09d4fa84ba4b3bce998392b5126a92d5"
+        },
+        {
+          "path": "src/native/applications.jl",
+          "control_sha256": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+          "candidate_sha256": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1"
+        },
+        {
+          "path": "src/native/categories.jl",
+          "control_sha256": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+          "candidate_sha256": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843"
+        },
+        {
+          "path": "src/native/fpa_import.jl",
+          "control_sha256": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+          "candidate_sha256": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf"
+        },
+        {
+          "path": "src/native/initiation.jl",
+          "control_sha256": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+          "candidate_sha256": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36"
+        },
+        {
+          "path": "src/native/physiological_age.jl",
+          "control_sha256": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+          "candidate_sha256": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0"
+        },
+        {
+          "path": "src/native/registry.jl",
+          "control_sha256": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+          "candidate_sha256": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0"
+        },
+        {
+          "path": "src/native/replacement.jl",
+          "control_sha256": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+          "candidate_sha256": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3"
+        },
+        {
+          "path": "src/native/switching.jl",
+          "control_sha256": "d813227edad65c20c9dd1c755ecdd938378513fc3767f992a12a697881c853e8",
+          "candidate_sha256": "d813227edad65c20c9dd1c755ecdd938378513fc3767f992a12a697881c853e8"
+        },
+        {
+          "path": "src/native/templates.jl",
+          "control_sha256": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+          "candidate_sha256": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3"
+        },
+        {
+          "path": "src/native/toml_exchange.jl",
+          "control_sha256": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+          "candidate_sha256": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e"
+        },
+        {
+          "path": "src/outputs/manifest.jl",
+          "control_sha256": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+          "candidate_sha256": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da"
+        },
+        {
+          "path": "src/outputs/mtg.jl",
+          "control_sha256": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+          "candidate_sha256": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c"
+        },
+        {
+          "path": "src/outputs/tables.jl",
+          "control_sha256": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+          "candidate_sha256": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd"
+        },
+        {
+          "path": "src/parameters/interpolation.jl",
+          "control_sha256": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+          "candidate_sha256": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736"
+        },
+        {
+          "path": "src/parameters/legacy_fpa.jl",
+          "control_sha256": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+          "candidate_sha256": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6"
+        },
+        {
+          "path": "src/parameters/legacy_schema.jl",
+          "control_sha256": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+          "candidate_sha256": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6"
+        },
+        {
+          "path": "src/parameters/types.jl",
+          "control_sha256": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+          "candidate_sha256": "3fb4dfcba7806671e50f9d6dcaeaa2ad83acfbf20241da86913261bb69f8545a"
+        },
+        {
+          "path": "src/stochastic/sampling.jl",
+          "control_sha256": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+          "candidate_sha256": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd"
+        },
+        {
+          "path": "src/topology/normalization.jl",
+          "control_sha256": "86fabe55d3265e68cb443e886187abb1ccf6dd12d972dec0da14b16a487ca2be",
+          "candidate_sha256": "86fabe55d3265e68cb443e886187abb1ccf6dd12d972dec0da14b16a487ca2be"
+        },
+        {
+          "path": "src/topology/schema.jl",
+          "control_sha256": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907",
+          "candidate_sha256": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+        }
+      ],
+      "symlinks": {
+        "test/fixtures": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures",
+        "benchmark": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark"
+      }
+    },
+    "constant_records": {
+      "source_root": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+      "candidate_root": "/private/tmp/amapsim-runtime-architecture-20261027/const-parameter-package",
+      "record_changes": [
+        {
+          "record": "ParameterCurve",
+          "constant_fields": 7
+        },
+        {
+          "record": "ParameterSurface",
+          "constant_fields": 6
+        },
+        {
+          "record": "ScalarParameter",
+          "constant_fields": 3
+        },
+        {
+          "record": "ParameterGroup",
+          "constant_fields": 1
+        },
+        {
+          "record": "LateralProductionParameters",
+          "constant_fields": 5
+        }
+      ],
+      "changed_source_files": [
+        "parameters/types.jl"
+      ],
+      "project_sha256": "3b7508bb0eba8b80d09da200ce8670a2e69b28ade116acd2b755cb36a7f5b07e",
+      "source_files": [
+        {
+          "path": "src/AMAPSim.jl",
+          "control_sha256": "a12f291d82eb116c34b5de9e8459dae56ebc2bfb056d51c42b06d0c63baac62e",
+          "candidate_sha256": "a12f291d82eb116c34b5de9e8459dae56ebc2bfb056d51c42b06d0c63baac62e"
+        },
+        {
+          "path": "src/development/branching.jl",
+          "control_sha256": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+          "candidate_sha256": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48"
+        },
+        {
+          "path": "src/development/event_queue.jl",
+          "control_sha256": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+          "candidate_sha256": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d"
+        },
+        {
+          "path": "src/development/geometry.jl",
+          "control_sha256": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34",
+          "candidate_sha256": "3cfe389f99a7731a2acdff45d83c284bf8c5fa119276f6690d2331dfdb41dd34"
+        },
+        {
+          "path": "src/development/growth_intents.jl",
+          "control_sha256": "06322a85de49b05106273a606353cfa15bff84c17dae3bb6ae2e816939b0e09e",
+          "candidate_sha256": "06322a85de49b05106273a606353cfa15bff84c17dae3bb6ae2e816939b0e09e"
+        },
+        {
+          "path": "src/development/kernels.jl",
+          "control_sha256": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+          "candidate_sha256": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475"
+        },
+        {
+          "path": "src/development/site_ledger.jl",
+          "control_sha256": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+          "candidate_sha256": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5"
+        },
+        {
+          "path": "src/generation.jl",
+          "control_sha256": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+          "candidate_sha256": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885"
+        },
+        {
+          "path": "src/geometry/reconstruction.jl",
+          "control_sha256": "18a75b0650622908e7a77ab800f83d23137e57ca6af6c50900f19f4c679bc75d",
+          "candidate_sha256": "18a75b0650622908e7a77ab800f83d23137e57ca6af6c50900f19f4c679bc75d"
+        },
+        {
+          "path": "src/geometry/secondary_growth.jl",
+          "control_sha256": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+          "candidate_sha256": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa"
+        },
+        {
+          "path": "src/modeling.jl",
+          "control_sha256": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+          "candidate_sha256": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f"
+        },
+        {
+          "path": "src/models/architecture_development.jl",
+          "control_sha256": "f0c767dfa3f0f7bf06f28e525da91120781e1d98d885a18a9d286dc2936b92f3",
+          "candidate_sha256": "f0c767dfa3f0f7bf06f28e525da91120781e1d98d885a18a9d286dc2936b92f3"
+        },
+        {
+          "path": "src/models/axis_planning_context.jl",
+          "control_sha256": "96af7299df008d2d502c07a79e310daf09d4fa84ba4b3bce998392b5126a92d5",
+          "candidate_sha256": "96af7299df008d2d502c07a79e310daf09d4fa84ba4b3bce998392b5126a92d5"
+        },
+        {
+          "path": "src/native/applications.jl",
+          "control_sha256": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+          "candidate_sha256": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1"
+        },
+        {
+          "path": "src/native/categories.jl",
+          "control_sha256": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+          "candidate_sha256": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843"
+        },
+        {
+          "path": "src/native/fpa_import.jl",
+          "control_sha256": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+          "candidate_sha256": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf"
+        },
+        {
+          "path": "src/native/initiation.jl",
+          "control_sha256": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+          "candidate_sha256": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36"
+        },
+        {
+          "path": "src/native/physiological_age.jl",
+          "control_sha256": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+          "candidate_sha256": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0"
+        },
+        {
+          "path": "src/native/registry.jl",
+          "control_sha256": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+          "candidate_sha256": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0"
+        },
+        {
+          "path": "src/native/replacement.jl",
+          "control_sha256": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+          "candidate_sha256": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3"
+        },
+        {
+          "path": "src/native/switching.jl",
+          "control_sha256": "d813227edad65c20c9dd1c755ecdd938378513fc3767f992a12a697881c853e8",
+          "candidate_sha256": "d813227edad65c20c9dd1c755ecdd938378513fc3767f992a12a697881c853e8"
+        },
+        {
+          "path": "src/native/templates.jl",
+          "control_sha256": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+          "candidate_sha256": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3"
+        },
+        {
+          "path": "src/native/toml_exchange.jl",
+          "control_sha256": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+          "candidate_sha256": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e"
+        },
+        {
+          "path": "src/outputs/manifest.jl",
+          "control_sha256": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+          "candidate_sha256": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da"
+        },
+        {
+          "path": "src/outputs/mtg.jl",
+          "control_sha256": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+          "candidate_sha256": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c"
+        },
+        {
+          "path": "src/outputs/tables.jl",
+          "control_sha256": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+          "candidate_sha256": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd"
+        },
+        {
+          "path": "src/parameters/interpolation.jl",
+          "control_sha256": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+          "candidate_sha256": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736"
+        },
+        {
+          "path": "src/parameters/legacy_fpa.jl",
+          "control_sha256": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+          "candidate_sha256": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6"
+        },
+        {
+          "path": "src/parameters/legacy_schema.jl",
+          "control_sha256": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+          "candidate_sha256": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6"
+        },
+        {
+          "path": "src/parameters/types.jl",
+          "control_sha256": "d9b4490e34b2128eaac290a7cae7f7c0feeea7f3c35c7e256d31666742192027",
+          "candidate_sha256": "1f812a3f288854465072fe81592be2e1eb15913afdf657f7371c62ea24df7b54"
+        },
+        {
+          "path": "src/stochastic/sampling.jl",
+          "control_sha256": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+          "candidate_sha256": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd"
+        },
+        {
+          "path": "src/topology/normalization.jl",
+          "control_sha256": "86fabe55d3265e68cb443e886187abb1ccf6dd12d972dec0da14b16a487ca2be",
+          "candidate_sha256": "86fabe55d3265e68cb443e886187abb1ccf6dd12d972dec0da14b16a487ca2be"
+        },
+        {
+          "path": "src/topology/schema.jl",
+          "control_sha256": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907",
+          "candidate_sha256": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+        }
+      ],
+      "symlinks": {
+        "test/fixtures": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures",
+        "benchmark": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark"
+      }
+    }
+  },
+  "retained_source_commit": "fdb0ce5",
+  "ordinary_paired_baseline_source": "Identical retained src tree except types.jl restored byte-for-byte from d8375cf; same benchmark driver and same MTG/PSE main/master versions; same physical FPA paths.",
+  "fingerprint_limits": [
+    "Scheduler counters (next_event_id, next_sequence, next_process_id), process-ID mapping and queue-level control metadata are not hashed.",
+    "last_event_id and other private runtime/cache slots are not all hashed.",
+    "Historical raw reports use complete_state_rng_equal for the enumerated comparison; it is not a claim of equality of every private simulation field. The retained driver calls this measured_state_rng_equal."
+  ],
+  "measurement_driver_commit": "fdb0ce5",
+  "ordinary_baseline_note": "The 600-second process lifetime guard stopped the first baseline child after its completed Rauh control; only those complete samples are retained. Merisier is measured separately with the same resolved environment and driver.",
+  "driver_metadata_note": "After numerical confirmation, only the docstring and reported boolean name were narrowed from complete_state_rng_equal to measured_state_rng_equal; timed sampling, scientific fingerprints and reference comparisons are unchanged.",
+  "last_owned_child_stopped": true,
+  "last_owned_child_guard_fired": false
+}

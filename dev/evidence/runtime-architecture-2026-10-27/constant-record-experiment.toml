@@ -1,0 +1,353 @@
+phase = "case-complete"
+
+[[cases]]
+complete_state_rng_equal = true
+processed_events = 36110
+profile = "rauh"
+projection_equal = true
+registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+scientific_equal = true
+stage = 8.0
+variant = "const_parameter_records"
+
+    [[cases.measurements]]
+    complete_allocated_bytes = 6295056720
+    complete_compile_seconds = 15.412748537999999
+    complete_recompile_seconds = 0.0
+    complete_seconds = 25.258767248999998
+
+        [cases.measurements.growth]
+        allocated_bytes = 5032985488
+        allocation_count = 103644924
+        compile_seconds = 8.365434488
+        gc_seconds = 1.361658456
+        recompile_seconds = 0.0
+        seconds = 18.200240166
+
+        [cases.measurements.initialization]
+        allocated_bytes = 1250158768
+        allocation_count = 21788620
+        compile_seconds = 6.971357298
+        gc_seconds = 0.27937671
+        recompile_seconds = 0.0
+        seconds = 6.979774958
+
+        [cases.measurements.ordinary_mtg_projection]
+        allocated_bytes = 96
+        allocation_count = 1
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 1.5e-6
+
+        [cases.measurements.parsing]
+        allocated_bytes = 11912368
+        allocation_count = 229881
+        compile_seconds = 0.075956752
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.078750625
+
+        [cases.measurements.runtime_parameters]
+        allocated_bytes = 0
+        allocation_count = 0
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.0
+    [[cases.measurements]]
+    complete_allocated_bytes = 3695805248
+    complete_compile_seconds = 0.0
+    complete_recompile_seconds = 0.0
+    complete_seconds = 9.716961793000001
+
+        [cases.measurements.growth]
+        allocated_bytes = 3693413680
+        allocation_count = 80056308
+        compile_seconds = 0.0
+        gc_seconds = 1.082787417
+        recompile_seconds = 0.0
+        seconds = 9.7130925
+
+        [cases.measurements.initialization]
+        allocated_bytes = 137488
+        allocation_count = 2209
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.0021995
+
+        [cases.measurements.ordinary_mtg_projection]
+        allocated_bytes = 96
+        allocation_count = 1
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 1.209e-6
+
+        [cases.measurements.parsing]
+        allocated_bytes = 2253984
+        allocation_count = 41874
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001668584
+
+        [cases.measurements.runtime_parameters]
+        allocated_bytes = 0
+        allocation_count = 0
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.0
+    [[cases.measurements]]
+    complete_allocated_bytes = 3697538928
+    complete_compile_seconds = 0.0
+    complete_recompile_seconds = 0.0
+    complete_seconds = 9.360155416000001
+
+        [cases.measurements.growth]
+        allocated_bytes = 3695149616
+        allocation_count = 80055669
+        compile_seconds = 0.0
+        gc_seconds = 0.898607584
+        recompile_seconds = 0.0
+        seconds = 9.357276083
+
+        [cases.measurements.initialization]
+        allocated_bytes = 137488
+        allocation_count = 2209
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001283583
+
+        [cases.measurements.ordinary_mtg_projection]
+        allocated_bytes = 96
+        allocation_count = 1
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 1.333e-6
+
+        [cases.measurements.parsing]
+        allocated_bytes = 2251728
+        allocation_count = 41845
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001594334
+
+        [cases.measurements.runtime_parameters]
+        allocated_bytes = 0
+        allocation_count = 0
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 8.3e-8
+
+    [cases.runtime]
+    rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+    state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+    [cases.scientific]
+    node_count = 81613
+    sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+        [cases.scientific.counts]
+        AnnualShoot = 10186
+        Axis = 10186
+        Bud = 10186
+        GrowthCycle = 5496
+        GrowthUnit = 5496
+        Internode = 16364
+        Phytomer = 16363
+        Plant = 1
+        Scene = 1
+        Zone = 7334
+[[cases]]
+complete_state_rng_equal = true
+processed_events = 2737
+profile = "merisier"
+projection_equal = true
+registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+scientific_equal = true
+stage = 6.0
+variant = "const_parameter_records"
+
+    [[cases.measurements]]
+    complete_allocated_bytes = 570062736
+    complete_compile_seconds = 2.595632999
+    complete_recompile_seconds = 0.0
+    complete_seconds = 3.064049957
+
+        [cases.measurements.growth]
+        allocated_bytes = 476896128
+        allocation_count = 8793617
+        compile_seconds = 2.186603293
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 2.650002458
+
+        [cases.measurements.initialization]
+        allocated_bytes = 55387680
+        allocation_count = 986531
+        compile_seconds = 0.301506872
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.303105333
+
+        [cases.measurements.ordinary_mtg_projection]
+        allocated_bytes = 96
+        allocation_count = 1
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 1.041e-6
+
+        [cases.measurements.parsing]
+        allocated_bytes = 37778832
+        allocation_count = 656637
+        compile_seconds = 0.107522834
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.110941083
+
+        [cases.measurements.runtime_parameters]
+        allocated_bytes = 0
+        allocation_count = 0
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 4.2e-8
+    [[cases.measurements]]
+    complete_allocated_bytes = 234953968
+    complete_compile_seconds = 0.0
+    complete_recompile_seconds = 0.0
+    complete_seconds = 0.43911433299999997
+
+        [cases.measurements.growth]
+        allocated_bytes = 230232448
+        allocation_count = 4638701
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.435886666
+
+        [cases.measurements.initialization]
+        allocated_bytes = 137424
+        allocation_count = 2209
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.000688292
+
+        [cases.measurements.ordinary_mtg_projection]
+        allocated_bytes = 96
+        allocation_count = 1
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 1.292e-6
+
+        [cases.measurements.parsing]
+        allocated_bytes = 4584000
+        allocation_count = 81775
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.002538
+
+        [cases.measurements.runtime_parameters]
+        allocated_bytes = 0
+        allocation_count = 0
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 8.3e-8
+    [[cases.measurements]]
+    complete_allocated_bytes = 234954864
+    complete_compile_seconds = 0.0
+    complete_recompile_seconds = 0.0
+    complete_seconds = 0.444983124
+
+        [cases.measurements.growth]
+        allocated_bytes = 230233536
+        allocation_count = 4638718
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.441975125
+
+        [cases.measurements.initialization]
+        allocated_bytes = 137424
+        allocation_count = 2209
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.000757375
+
+        [cases.measurements.ordinary_mtg_projection]
+        allocated_bytes = 96
+        allocation_count = 1
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 1.166e-6
+
+        [cases.measurements.parsing]
+        allocated_bytes = 4583808
+        allocation_count = 81771
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.002249458
+
+        [cases.measurements.runtime_parameters]
+        allocated_bytes = 0
+        allocation_count = 0
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.0
+
+    [cases.runtime]
+    rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+    state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+    [cases.scientific]
+    node_count = 7667
+    sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+        [cases.scientific.counts]
+        AnnualShoot = 637
+        Axis = 637
+        Bud = 637
+        GrowthCycle = 633
+        GrowthUnit = 633
+        Internode = 1904
+        Phytomer = 1903
+        Plant = 1
+        Scene = 1
+        Zone = 681
+
+[environment]
+amapsim = "/private/tmp/amapsim-runtime-architecture-20261027/const-parameter-package"
+julia = "1.13.1"
+mtg = "/private/tmp/amapsim-mtg-runtime-views-20261027"
+opt_level = 2
+pse = "/private/tmp/amapsim-pse-runtime-views-20261027"
+threads = 1
+
+[metadata]
+cpu = "apple-m3"
+machine = "arm64-apple-darwin27.0.0"
+scope = "Five reference parameter records with constant fields; ordinary MTG/PSE and scientific kernels; exact graph, full runtime state and RNG checked against the immutable controls from the preceding process; same physical FPA input paths"
+
+    [metadata.package_import]
+    allocated_bytes = 348008096
+    allocation_count = 4926590
+    compile_seconds = 0.121955585
+    gc_seconds = 0.145799417
+    recompile_seconds = 0.0
+    seconds = 7.67458325

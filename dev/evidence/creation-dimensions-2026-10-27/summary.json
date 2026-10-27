@@ -1,0 +1,98 @@
+{
+  "baseline": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 6.391728,
+      "wall_median": 6.377743958,
+      "allocated_bytes_median": 2527000448,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.340238,
+      "wall_median": 0.337184708,
+      "allocated_bytes_median": 164538816,
+      "all_warm": true
+    }
+  },
+  "dimensions": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 5.801931,
+      "wall_median": 5.905857,
+      "allocated_bytes_median": 2460041808,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.346101,
+      "wall_median": 0.346766583,
+      "allocated_bytes_median": 160724608,
+      "all_warm": true
+    }
+  },
+  "creation": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 6.146962,
+      "wall_median": 6.170626291,
+      "allocated_bytes_median": 2317604896,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.306853,
+      "wall_median": 0.304188167,
+      "allocated_bytes_median": 153867504,
+      "all_warm": true
+    }
+  },
+  "combined": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 5.321996,
+      "wall_median": 5.415681834,
+      "allocated_bytes_median": 2255767888,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.29245,
+      "wall_median": 0.289748792,
+      "allocated_bytes_median": 150049456,
+      "all_warm": true
+    }
+  },
+  "closing_baseline": {
+    "rauh": {
+      "samples": 2,
+      "cpu_median": 6.3816735,
+      "wall_median": 6.360769041999999,
+      "allocated_bytes_median": 2524038248.0,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 2,
+      "cpu_median": 0.3200035,
+      "wall_median": 0.32479541700000003,
+      "allocated_bytes_median": 164531528.0,
+      "all_warm": true
+    }
+  },
+  "fresh_candidate": {
+    "rauh": {
+      "samples": 3,
+      "cpu_median": 5.15997,
+      "wall_median": 5.124575,
+      "allocated_bytes_median": 2255027696,
+      "all_warm": true
+    },
+    "merisier": {
+      "samples": 3,
+      "cpu_median": 0.310969,
+      "wall_median": 0.312041208,
+      "allocated_bytes_median": 150026464,
+      "all_warm": true
+    }
+  }
+}

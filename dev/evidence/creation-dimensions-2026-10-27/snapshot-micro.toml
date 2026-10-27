@@ -1,0 +1,180 @@
+[[samples]]
+gc_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.000546167
+depth = 3
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5013
+allocated_bytes = 217088
+[[samples]]
+gc_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.00054475
+depth = 3
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5002
+allocated_bytes = 216224
+[[samples]]
+gc_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.000544292
+depth = 3
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5002
+allocated_bytes = 216224
+[[samples]]
+gc_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.000240667
+depth = 3
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2031
+allocated_bytes = 138480
+[[samples]]
+gc_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.000231125
+depth = 3
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2002
+allocated_bytes = 136224
+[[samples]]
+gc_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.000236167
+depth = 3
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2002
+allocated_bytes = 136224
+[[samples]]
+gc_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.00093625
+depth = 16
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5031
+allocated_bytes = 410480
+[[samples]]
+gc_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.000947833
+depth = 16
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5002
+allocated_bytes = 408224
+[[samples]]
+gc_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.000925959
+depth = 16
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5002
+allocated_bytes = 408224
+[[samples]]
+gc_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.000517459
+depth = 16
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2031
+allocated_bytes = 234480
+[[samples]]
+gc_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.00051475
+depth = 16
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2004
+allocated_bytes = 232304
+[[samples]]
+gc_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.000514625
+depth = 16
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2002
+allocated_bytes = 232224
+[[samples]]
+gc_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.001146084
+depth = 32
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5031
+allocated_bytes = 666480
+[[samples]]
+gc_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.001156
+depth = 32
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5002
+allocated_bytes = 664224
+[[samples]]
+gc_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.001173458
+depth = 32
+compile_seconds = 0.0
+arm = "baseline"
+allocation_count = 5002
+allocated_bytes = 664224
+[[samples]]
+gc_seconds = 0.0
+iteration = 1
+recompile_seconds = 0.0
+seconds = 0.000847083
+depth = 32
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2031
+allocated_bytes = 362480
+[[samples]]
+gc_seconds = 0.0
+iteration = 2
+recompile_seconds = 0.0
+seconds = 0.00082375
+depth = 32
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2002
+allocated_bytes = 360224
+[[samples]]
+gc_seconds = 0.0
+iteration = 3
+recompile_seconds = 0.0
+seconds = 0.000836542
+depth = 32
+compile_seconds = 0.0
+arm = "candidate"
+allocation_count = 2002
+allocated_bytes = 360224

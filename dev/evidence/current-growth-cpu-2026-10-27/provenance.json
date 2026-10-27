@@ -1,0 +1,21 @@
+{
+  "commits": {
+    "AMAPSim": "9adcad3fae22e743dd9654ee756dcc7f0a0529b5",
+    "PSE": "f4082871db27d7ed017d3be7129ba95c63294373",
+    "MTG": "88de95af41ff2a371fb63bf31495ec99e2714c49"
+  },
+  "julia": "1.13.1",
+  "flags": [
+    "--startup-file=no",
+    "--threads=1,1",
+    "--gcthreads=1",
+    "--compile=yes",
+    "-O2"
+  ],
+  "seed": 1,
+  "guard_seconds": 240,
+  "guard_fired": false,
+  "controller_and_viewer_preserved": true,
+  "manifest_sha256": "4db3c34026acc5495843eb878c24749e9ce9f6c4c644a5bd4e869d8448bed76e",
+  "profile_driver_sha256": "7855170817067a9e25220622e7642a75fe7279251b6120d74624471b13e7a6dc"
+}

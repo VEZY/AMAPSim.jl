@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-27",
+  "amapsim_source_commit": "118579fc46d87417fb238459043c08c4cb7949a9",
+  "pse_baseline": "91317b622ff051de39791598640c288671a95151",
+  "pse_candidate": "bc919b92b2ffe2d20b78068b6525c175dc71d9f6",
+  "mtg_source_equivalent_baseline": "91115265ed80083b8e223341da9c7708caa20e63",
+  "mtg_candidate": "d240a36ede556ef73bf82fc976eda378a8636526",
+  "pse_pull_request": "https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/231",
+  "mtg_pull_request": "https://github.com/VEZY/MultiScaleTreeGraph.jl/pull/110",
+  "candidate_file_sha256": {
+    "MTG Attributes.jl": "81e0d50005c9b3f04cdd628469ea32c6b097b7b5d3920fe7d24712823e9cffda",
+    "PSE compilation.jl": "b73bc584a463d7be8a7f3429de7d3e4a9595d7f6a4a1fd578f4a3f2a7d201ab6",
+    "PSE environment_bindings.jl": "269a4b0f042bdb1894d24237c7d92280298b27e64ceea5eb69b914fe52cdf001"
+  },
+  "julia_processes_started_through": "Kaimon controller",
+  "child_guard_seconds": 2100,
+  "peak_rss_measured": false,
+  "cold_clock_includes_imports": false,
+  "initial_child_guard_seconds": 1800,
+  "one_time_extension_seconds": 300,
+  "extension_reason": "Finish final downstream FPA and two-plant validations; compilation cost exceeded initial estimate.",
+  "final_extra_coupling_validation": {
+    "status": "incomplete",
+    "kaimon_eval_id": "0f1fa1b9",
+    "reason": "Gate eval timed out after 600 seconds without activity; no success receipt for the coupled suites.",
+    "scientific_assertion_failure_observed": false,
+    "conclusion": "Full coupled light/carbon and two-plant native-history validation is not established by this lot.",
+    "owned_child_stopped": true
+  }
+}

@@ -1,0 +1,743 @@
+phase = "dependency-checks-complete"
+
+[after_environment]
+julia = "1.13.1"
+mtg = "/private/tmp/amapsim-mtg-column-iteration-20261027"
+opt_level = 2
+pse = "/private/tmp/amapsim-pse-organ-bridge-20261027"
+threads = 1
+
+[checks."MTG focused"]
+compile_seconds = 0.095078292
+errors = 0
+failed = 0
+passed = 67
+seconds = 0.124606542
+
+[checks."MTG full suite"]
+compile_seconds = 10.284839202
+errors = 0
+failed = 0
+passed = 893
+seconds = 11.325750209
+
+[checks."PSE empty targets"]
+compile_seconds = 10.221623213
+errors = 0
+failed = 0
+passed = 21
+seconds = 10.321545042
+
+[checks."PSE environment lifecycle"]
+compile_seconds = 13.491655577
+errors = 0
+failed = 0
+passed = 22
+seconds = 13.561511458
+
+[checks."PSE newborn manual-call histories"]
+compile_seconds = 16.324413954
+errors = 0
+failed = 0
+passed = 124
+seconds = 16.448677417
+
+[checks."PSE organ identity and status"]
+compile_seconds = 226.941304585
+errors = 0
+failed = 0
+passed = 751
+seconds = 235.13381725
+
+[checks."PSE scoped lifecycle"]
+compile_seconds = 79.458147008
+errors = 0
+failed = 0
+passed = 760
+seconds = 81.3490335
+
+[environment]
+amapsim = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+julia = "1.13.1"
+mtg = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+opt_level = 2
+pse = "/private/tmp/amapsim-pse-organ-bridge-20261027"
+pse_revision = "91317b62"
+threads = 1
+
+[merisier]
+after_state_rng_equal = true
+mutations = 15836
+profile = "merisier"
+registry = "b2a8d55029b9f18310e4f799c3b0a38ff4bf38602ba71b76e106a9b2920dfb5d"
+stage = 3.0
+
+    [[merisier.after_full]]
+    allocated_bytes = 301842192
+    allocation_count = 4298251
+    compile_seconds = 78.639545419
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 78.686306917
+    [[merisier.after_full]]
+    allocated_bytes = 63197184
+    allocation_count = 270391
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.035239208
+    [[merisier.after_full]]
+    allocated_bytes = 63197296
+    allocation_count = 270394
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.033791917
+    [[merisier.after_full]]
+    allocated_bytes = 63197584
+    allocation_count = 270395
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.035282583
+
+    [[merisier.after_replay]]
+    backend = "pse"
+    node_count = 745
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 11086864
+    total_including_copy_bytes = 18595872
+    total_including_copy_seconds = 0.020359541
+    total_seconds = 0.015581375
+
+        [merisier.after_replay.copy_tape]
+        allocated_bytes = 7509008
+        allocation_count = 186217
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.004778166
+
+        [merisier.after_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [merisier.after_replay.operations]
+        allocated_bytes = 10324784
+        allocation_count = 150662
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.013907708
+
+        [merisier.after_replay.refresh]
+        allocated_bytes = 762080
+        allocation_count = 19337
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001673667
+    [[merisier.after_replay]]
+    backend = "pse"
+    node_count = 745
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 11087152
+    total_including_copy_bytes = 18596160
+    total_including_copy_seconds = 0.020480001
+    total_seconds = 0.015688667
+
+        [merisier.after_replay.copy_tape]
+        allocated_bytes = 7509008
+        allocation_count = 186217
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.004791334
+
+        [merisier.after_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [merisier.after_replay.operations]
+        allocated_bytes = 10325072
+        allocation_count = 150663
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.014099792
+
+        [merisier.after_replay.refresh]
+        allocated_bytes = 762080
+        allocation_count = 19337
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001588875
+    [[merisier.after_replay]]
+    backend = "pse"
+    node_count = 745
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 11086864
+    total_including_copy_bytes = 18595872
+    total_including_copy_seconds = 0.020546042
+    total_seconds = 0.015596583
+
+        [merisier.after_replay.copy_tape]
+        allocated_bytes = 7509008
+        allocation_count = 186217
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.004949459
+
+        [merisier.after_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [merisier.after_replay.operations]
+        allocated_bytes = 10324784
+        allocation_count = 150662
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.013972458
+
+        [merisier.after_replay.refresh]
+        allocated_bytes = 762080
+        allocation_count = 19337
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001624125
+
+    [[merisier.before_full]]
+    allocated_bytes = 375406688
+    allocation_count = 5363888
+    compile_seconds = 79.162680876
+    gc_seconds = 0.0
+    recompile_seconds = 0.299043292
+    seconds = 79.222211791
+    [[merisier.before_full]]
+    allocated_bytes = 65041280
+    allocation_count = 307620
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.041986333
+    [[merisier.before_full]]
+    allocated_bytes = 185819616
+    allocation_count = 2323902
+    compile_seconds = 41.317328334
+    gc_seconds = 0.0
+    recompile_seconds = 41.317328334
+    seconds = 41.370118041
+    [[merisier.before_full]]
+    allocated_bytes = 65040992
+    allocation_count = 307619
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.041137625
+
+    [[merisier.before_replay]]
+    backend = "pse"
+    node_count = 745
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 60864624
+    total_including_copy_bytes = 67365008
+    total_including_copy_seconds = 0.582749042
+    total_seconds = 0.577704959
+
+        [merisier.before_replay.copy_tape]
+        allocated_bytes = 6500384
+        allocation_count = 154622
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.005044083
+
+        [merisier.before_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [merisier.before_replay.operations]
+        allocated_bytes = 58853264
+        allocation_count = 911464
+        compile_seconds = 0.553068252
+        gc_seconds = 0.0
+        recompile_seconds = 0.150896917
+        seconds = 0.575525792
+
+        [merisier.before_replay.refresh]
+        allocated_bytes = 2011360
+        allocation_count = 36359
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.002179167
+    [[merisier.before_replay]]
+    backend = "pse"
+    node_count = 745
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 12931888
+    total_including_copy_bytes = 19427872
+    total_including_copy_seconds = 0.028282168
+    total_seconds = 0.023370126
+
+        [merisier.before_replay.copy_tape]
+        allocated_bytes = 6495984
+        allocation_count = 154519
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.004912042
+
+        [merisier.before_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [merisier.before_replay.operations]
+        allocated_bytes = 10936512
+        allocation_count = 171226
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.021441042
+
+        [merisier.before_replay.refresh]
+        allocated_bytes = 1995376
+        allocation_count = 35983
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.001929084
+
+    [merisier.capture]
+    allocated_bytes = 236208064
+    allocation_count = 3208029
+    compile_seconds = 41.827844964
+    gc_seconds = 0.0
+    recompile_seconds = 41.803823919
+    seconds = 41.918180416
+
+    [merisier.counts]
+    add = 888
+    mtg_prune = 19
+    mtg_reparent = 180
+    pse_remove = 19
+    pse_reparent = 180
+    write = 14550
+
+    [merisier.runtime]
+    rng_sha256 = "a31663d441d20a516d7b27406eeed13c4c517206d41ea2540cb203e6eefd9ecb"
+    state_sha256 = "f8f7379bf5a2f271aefeaa6ba630637e96384afd78d8d4074a77cbbb6d44d906"
+
+    [merisier.scientific]
+    node_count = 745
+    sha256 = "11f6108a09ab5e65828f942d05e09ec7b4c80492f0354bfe89f196f3f7917981"
+
+        [merisier.scientific.counts]
+        AnnualShoot = 72
+        Axis = 72
+        Bud = 72
+        GrowthCycle = 66
+        GrowthUnit = 66
+        Internode = 162
+        Phytomer = 161
+        Plant = 1
+        Scene = 1
+        Zone = 72
+
+[rauh]
+after_state_rng_equal = true
+mutations = 2349666
+profile = "rauh"
+registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+stage = 8.0
+
+    [[rauh.after_full]]
+    allocated_bytes = 17329735312
+    allocation_count = 96986847
+    compile_seconds = 115.162165624
+    gc_seconds = 3.846155464
+    recompile_seconds = 0.0
+    seconds = 129.029651167
+    [[rauh.after_full]]
+    allocated_bytes = 15971147904
+    allocation_count = 73273270
+    compile_seconds = 0.0
+    gc_seconds = 3.343497916
+    recompile_seconds = 0.0
+    seconds = 13.465165292
+    [[rauh.after_full]]
+    allocated_bytes = 15970964512
+    allocation_count = 73273185
+    compile_seconds = 0.0
+    gc_seconds = 3.295374125
+    recompile_seconds = 0.0
+    seconds = 13.287542875
+    [[rauh.after_full]]
+    allocated_bytes = 15970964592
+    allocation_count = 73273194
+    compile_seconds = 0.0
+    gc_seconds = 3.285924378
+    recompile_seconds = 0.0
+    seconds = 13.292789833
+
+    [[rauh.after_replay]]
+    backend = "pse"
+    node_count = 81613
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 2227314784
+    total_including_copy_bytes = 3401226384
+    total_including_copy_seconds = 5.339964041
+    total_seconds = 4.374085833
+
+        [rauh.after_replay.copy_tape]
+        allocated_bytes = 1173911600
+        allocation_count = 29879267
+        compile_seconds = 0.022538291
+        gc_seconds = 0.114871
+        recompile_seconds = 0.0
+        seconds = 0.965878208
+
+        [rauh.after_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [rauh.after_replay.operations]
+        allocated_bytes = 2130881856
+        allocation_count = 35206706
+        compile_seconds = 0.437345627
+        gc_seconds = 0.202734167
+        recompile_seconds = 0.0
+        seconds = 4.068080792
+
+        [rauh.after_replay.refresh]
+        allocated_bytes = 96432928
+        allocation_count = 2575047
+        compile_seconds = 0.002678542
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.306005041
+    [[rauh.after_replay]]
+    backend = "pse"
+    node_count = 81613
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 2192650432
+    total_including_copy_bytes = 3364797648
+    total_including_copy_seconds = 5.154445582
+    total_seconds = 4.264827416
+
+        [rauh.after_replay.copy_tape]
+        allocated_bytes = 1172147216
+        allocation_count = 29846410
+        compile_seconds = 0.0
+        gc_seconds = 0.087643625
+        recompile_seconds = 0.0
+        seconds = 0.889618166
+
+        [rauh.after_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [rauh.after_replay.operations]
+        allocated_bytes = 2096389872
+        allocation_count = 34642633
+        compile_seconds = 0.0
+        gc_seconds = 0.479145167
+        recompile_seconds = 0.0
+        seconds = 3.955579416
+
+        [rauh.after_replay.refresh]
+        allocated_bytes = 96260560
+        allocation_count = 2571720
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.309248
+    [[rauh.after_replay]]
+    backend = "pse"
+    node_count = 81613
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 2192647792
+    total_including_copy_bytes = 3364795456
+    total_including_copy_seconds = 4.655045833
+    total_seconds = 3.827301624
+
+        [rauh.after_replay.copy_tape]
+        allocated_bytes = 1172147664
+        allocation_count = 29846422
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.827744209
+
+        [rauh.after_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [rauh.after_replay.operations]
+        allocated_bytes = 2096387376
+        allocation_count = 34642573
+        compile_seconds = 0.0
+        gc_seconds = 0.16718925
+        recompile_seconds = 0.0
+        seconds = 3.526559041
+
+        [rauh.after_replay.refresh]
+        allocated_bytes = 96260416
+        allocation_count = 2571716
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.300742583
+
+    [[rauh.before_full]]
+    allocated_bytes = 17807687120
+    allocation_count = 112884512
+    compile_seconds = 115.154505836
+    gc_seconds = 4.008099048
+    recompile_seconds = 0.0
+    seconds = 131.138496584
+    [[rauh.before_full]]
+    allocated_bytes = 16452578048
+    allocation_count = 89211450
+    compile_seconds = 0.0
+    gc_seconds = 3.416795838
+    recompile_seconds = 0.0
+    seconds = 15.386214417
+    [[rauh.before_full]]
+    allocated_bytes = 16651478416
+    allocation_count = 92490640
+    compile_seconds = 58.146200625
+    gc_seconds = 3.68704521
+    recompile_seconds = 58.146200625
+    seconds = 73.901061834
+    [[rauh.before_full]]
+    allocated_bytes = 16452690224
+    allocation_count = 89252912
+    compile_seconds = 0.0
+    gc_seconds = 3.29963363
+    recompile_seconds = 0.0
+    seconds = 15.157975
+
+    [[rauh.before_replay]]
+    backend = "pse"
+    node_count = 81613
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 2738060224
+    total_including_copy_bytes = 3759239376
+    total_including_copy_seconds = 7.187124874
+    total_seconds = 6.327099707
+
+        [rauh.before_replay.copy_tape]
+        allocated_bytes = 1021179152
+        allocation_count = 25128544
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.860025167
+
+        [rauh.before_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [rauh.before_replay.operations]
+        allocated_bytes = 2424727728
+        allocation_count = 48658391
+        compile_seconds = 0.629464205
+        gc_seconds = 0.230245125
+        recompile_seconds = 0.0
+        seconds = 5.921256166
+
+        [rauh.before_replay.refresh]
+        allocated_bytes = 313332496
+        allocation_count = 5472644
+        compile_seconds = 0.002594833
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.405843541
+    [[rauh.before_replay]]
+    backend = "pse"
+    node_count = 81613
+    registry_checked = true
+    registry_equal = true
+    rng_unchanged = true
+    scientific_equal = true
+    total_allocated_bytes = 2672864496
+    total_including_copy_bytes = 3694034416
+    total_including_copy_seconds = 6.875588167
+    total_seconds = 5.951447792
+
+        [rauh.before_replay.copy_tape]
+        allocated_bytes = 1021169920
+        allocation_count = 25128362
+        compile_seconds = 0.0
+        gc_seconds = 0.091689541
+        recompile_seconds = 0.0
+        seconds = 0.924140375
+
+        [rauh.before_replay.metadata]
+        architecture_decisions_replayed = false
+        attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+        backend = "pse"
+        fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+        mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+        noop_scan_is_lower_bound = true
+        ownership_copy_timed_separately = true
+        public_pse_lifecycle = true
+        refresh_boundary = "continue!(simulation; steps=0)"
+        root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+        [rauh.before_replay.operations]
+        allocated_bytes = 2359722464
+        allocation_count = 47683158
+        compile_seconds = 0.0
+        gc_seconds = 0.500066291
+        recompile_seconds = 0.0
+        seconds = 5.565535959
+
+        [rauh.before_replay.refresh]
+        allocated_bytes = 313142032
+        allocation_count = 5468892
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.385911833
+
+    [rauh.capture]
+    allocated_bytes = 17266380528
+    allocation_count = 101761038
+    compile_seconds = 58.419441128
+    gc_seconds = 5.384034414
+    recompile_seconds = 58.34567375
+    seconds = 76.352000833
+
+    [rauh.counts]
+    add = 171688
+    mtg_prune = 3782
+    mtg_reparent = 31534
+    pse_remove = 3782
+    pse_reparent = 31534
+    write = 2107346
+
+    [rauh.runtime]
+    rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+    state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+    [rauh.scientific]
+    node_count = 81613
+    sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+        [rauh.scientific.counts]
+        AnnualShoot = 10186
+        Axis = 10186
+        Bud = 10186
+        GrowthCycle = 5496
+        GrowthUnit = 5496
+        Internode = 16364
+        Phytomer = 16363
+        Plant = 1
+        Scene = 1
+        Zone = 7334
+

@@ -2565,6 +2565,26 @@ function _axis_owned_nodes(axis, target::Union{Symbol,Tuple{Vararg{Symbol}}})
     return owned
 end
 
+# Lateral axes are the first Axis encountered on each path through the owning
+# axis's topology. Visit compressed and continuation containers, but leave each
+# lateral axis's descendants to that axis. Bearer metadata is checked by callers.
+function _axis_lateral_axes(axis)
+    lateral_axes = typeof(axis)[]
+    pending = typeof(axis)[axis]
+    while !isempty(pending)
+        node = pop!(pending)
+        if node !== axis && symbol(node) == AMAPSIM_MTG_SYMBOLS.axis
+            push!(lateral_axes, node)
+            continue
+        end
+        children = MultiScaleTreeGraph.children(node)
+        for i in lastindex(children):-1:firstindex(children)
+            push!(pending, children[i])
+        end
+    end
+    return lateral_axes
+end
+
 function _update_axis_dimensions!(
     parent_axis,
     actual_test_count::Integer,
@@ -3269,9 +3289,7 @@ function _cleanup_floating_immediate_branches!(
     )
     parent_axis_id = node_id(parent_axis)
     candidates = Any[]
-    for axis in traverse(parent_axis, identity)
-        symbol(axis) == AMAPSIM_MTG_SYMBOLS.axis || continue
-        axis === parent_axis && continue
+    for axis in _axis_lateral_axes(parent_axis)
         attributes = MultiScaleTreeGraph.node_attributes(axis)
         get(attributes, :BearerAxisID, nothing) == parent_axis_id || continue
         lateral_index = get(attributes, :LateralProductionIndex, nothing)

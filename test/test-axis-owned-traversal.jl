@@ -50,6 +50,65 @@
     end
 end
 
+@testitem "Lateral-axis selection follows owned topology and live mutations" setup=[AxisOwnedTraversalFixtures] begin
+    using AMAPSim
+    using MultiScaleTreeGraph
+    using .AxisOwnedTraversalFixtures: fixture, same_nodes
+
+    f = fixture()
+    f.nested_axis[:BearerAxisID] = node_id(f.axis)
+    grandchild_axis = only(filter(node -> symbol(node) == :Axis,
+        children(f.nested_phytomer)))
+    grandchild_axis[:BearerAxisID] = node_id(f.nested_axis)
+    lateral(parent, bearer, index) = Node(parent,
+        NodeMTG(:+, :Axis, index, 2),
+        Dict{Symbol,Any}(:BearerAxisID => node_id(bearer)))
+    direct_lateral = lateral(f.direct_phytomer, f.axis, 4)
+    # An owned continuation can itself contain another bearer Phytomer.
+    continuation = Node(f.last_phytomer, NodeMTG(:<, :Phytomer, 2, 7),
+        Dict{Symbol,Any}())
+    continued_lateral = lateral(continuation, f.axis, 5)
+    # Boundary detection also handles compressed botanical containers.
+    compressed_lateral = lateral(f.axis, f.axis, 6)
+
+    former_selection(axis) = filter(traverse(axis, identity)) do node
+        symbol(node) == :Axis && node !== axis &&
+            get(node_attributes(node), :BearerAxisID, nothing) == node_id(axis)
+    end
+    function check_selection(axis)
+        actual = AMAPSim._axis_lateral_axes(axis)
+        @test actual isa Vector{typeof(axis)}
+        @test same_nodes(actual, former_selection(axis))
+        return actual
+    end
+    @test same_nodes(check_selection(f.axis),
+        [f.nested_axis, direct_lateral, continued_lateral, compressed_lateral])
+    @test same_nodes(check_selection(f.nested_axis), [grandchild_axis])
+
+    cache_nodes!(f.axis)
+    inserted = lateral(f.first_phytomer, f.axis, 7)
+    @test inserted in check_selection(f.axis)
+    cache_nodes!(f.axis; overwrite=true)
+    reparent!(direct_lateral, f.nested_phytomer)
+    direct_lateral[:BearerAxisID] = node_id(f.nested_axis)
+    @test !(direct_lateral in check_selection(f.axis))
+    @test same_nodes(check_selection(f.nested_axis),
+        [grandchild_axis, direct_lateral])
+    reparent!(direct_lateral, continuation)
+    direct_lateral[:BearerAxisID] = node_id(f.axis)
+    @test direct_lateral in check_selection(f.axis)
+    # Detachment preserves attributes; pruning removes their columnar rows.
+    reparent!(f.nested_axis, nothing)
+    @test same_nodes(check_selection(f.nested_axis), [grandchild_axis])
+    @test !(f.nested_axis in check_selection(f.axis))
+    reparent!(f.nested_axis, f.first_phytomer)
+    prune!(f.nested_axis)
+    @test !(f.nested_axis in check_selection(f.axis))
+    reparent!(f.axis, nothing)
+    @test same_nodes(check_selection(f.axis),
+        [inserted, continued_lateral, direct_lateral, compressed_lateral])
+end
+
 @testitem "Axis-owned selection preserves preorder across nested and compressed topology" setup=[AxisOwnedTraversalFixtures] begin
     using AMAPSim
     using .AxisOwnedTraversalFixtures: fixture, same_nodes, full_traversal_oracle

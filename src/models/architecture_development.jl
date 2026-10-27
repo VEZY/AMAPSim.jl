@@ -2585,6 +2585,37 @@ function _axis_lateral_axes(axis)
     return lateral_axes
 end
 
+# Reduce in preorder, so repeated explicit indices retain the same first
+# product as `argmin` on the former collected selection. Do not assume that
+# tree order, node IDs or compressed-container indices encode organ rank.
+function _first_axis_product(axis, product_symbol::Symbol)
+    first_product = nothing
+    first_index = nothing
+    pending = typeof(axis)[axis]
+    while !isempty(pending)
+        node = pop!(pending)
+        node_symbol = symbol(node)
+        node !== axis && node_symbol == AMAPSIM_MTG_SYMBOLS.axis && continue
+        if node_symbol == product_symbol
+            product_index = get(
+                MultiScaleTreeGraph.node_attributes(parent(node)),
+                :AxisInternodeIndex,
+                nothing,
+            )
+            if product_index isa Integer &&
+               (first_product === nothing || isless(product_index, first_index))
+                first_product = node
+                first_index = product_index
+            end
+        end
+        children = MultiScaleTreeGraph.children(node)
+        for i in lastindex(children):-1:firstindex(children)
+            push!(pending, children[i])
+        end
+    end
+    return first_product
+end
+
 function _update_axis_dimensions!(
     parent_axis,
     actual_test_count::Integer,
@@ -2847,18 +2878,15 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
         return physiological_age isa Real
     end
     total_growth_units = length(growth_units)
-    child_axes = traverse(
-        bearer_axis,
-        identity;
-        type=typeof(bearer_axis),
-        filter_fun=node -> begin
-            symbol(node) == AMAPSIM_MTG_SYMBOLS.axis || return false
-            node === bearer_axis && return false
-            attributes = MultiScaleTreeGraph.node_attributes(node)
-            return get(attributes, :BearerAxisID, nothing) ==
-                   node_id(bearer_axis)
-        end,
-    )
+    child_axes = _axis_lateral_axes(bearer_axis)
+    bearer_axis_id = node_id(bearer_axis)
+    filter!(child_axes) do node
+        return get(
+            MultiScaleTreeGraph.node_attributes(node),
+            :BearerAxisID,
+            nothing,
+        ) == bearer_axis_id
+    end
     sort!(child_axes; by=node_id)
     for child_axis in child_axes
         bearer_phytomer = parent(child_axis)
@@ -2916,20 +2944,8 @@ function _update_lateral_insertion_angles!(bearer_axis, parameters)
                 throw(BoundsError(parameters.lateral_productions, lateral_index))
             parameters.lateral_productions[lateral_index].organ_symbol
         end
-        child_products = _axis_owned_nodes(child_axis, product_symbol)
-        filter!(child_products) do node
-            axis_product_index = get(
-                MultiScaleTreeGraph.node_attributes(parent(node)),
-                :AxisInternodeIndex,
-                nothing,
-            )
-            return axis_product_index isa Integer
-        end
-        if !isempty(child_products)
-            first_product = argmin(
-                node -> parent(node)[:AxisInternodeIndex],
-                child_products,
-            )
+        first_product = _first_axis_product(child_axis, product_symbol)
+        if first_product !== nothing
             PlantGeom.set_growth_attributes!(
                 first_product,
                 (

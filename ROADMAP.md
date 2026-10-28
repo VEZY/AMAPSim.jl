@@ -713,20 +713,29 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   **Acceptation :** répétitions comparables et rapport complet ; budgets définis
   ensuite, sans transformer le benchmark de contrôle CI en seuil temps réel.
 - [ ] **PERF-2 — optimiser les coûts mesurés (P1/P2 ; après PERF-1).**
-  **Priorité actuelle : moteur Julia natif, cible ≤ 1,5× le C++ à calcul
-  équivalent sur les FPA originaux (28 octobre 2026).** Sortir MTG/PSE de la
-  boucle chaude et matérialiser leurs vues à une frontière explicite.
-  Un noyau à arènes typées/tas binaire, avec géométrie analytique complète,
-  atteint déjà 1,281× le CPU C++ sur 46 organes et est plus rapide sur
-  17 056 et 86 944 organes ; sept répétitions fraîches de chaque côté,
-  compilation séparée, mêmes sorties et trois vecteurs des repères contrôlés.
-  Ce premier sous-ensemble déterministe est conservé dans `dev/native` ;
-  1 626 assertions de régression C++ passent. **La qualification originale
-  Rauh/Merisier et l'objectif global restent ouverts**, avec lois stochastiques,
-  élagage et géométrie source complète. Distinguer la variante Merisier des
-  anciens tests mécanistes du FPA d'espèce original. Ne plus clore ce chantier
-  sur des gains locaux de quelques pourcents. Voir le
-  [premier point de sauvegarde](dev/evidence/native-core-2026-10-28/README.md).
+  **Moteur Julia natif : cible comparative atteinte sur les quatre cas originaux
+  Rauh/Merisier (28 octobre 2026).** Les arènes typées, liens par indices,
+  paramètres compilés et tas binaire sortent MTG/PSE de la boucle de croissance.
+  Initialisation complète + croissance + géométrie analytique : ratios CPU
+  Julia/C++ de **0,561× sur Rauh 8, 0,224× sur Rauh 14, 1,159× sur Merisier 6
+  et 0,452× sur Merisier 20**. Sept simulations fraîches à chaud côté Julia,
+  sept processus C++ frais ; compilation séparée et nulle dans les mesures
+  acceptées. Jusqu'à 28 333 axes et 56 951 organes ; tous les champs d'axes,
+  organes, dimensions, positions et trois vecteurs bruts des repères contrôlés,
+  sans ajustement ni élargissement des tolérances. **7 780 assertions Kaimon
+  passent**, avec un benchmark de dépôt réexécutable et validé. Les FPA d'espèce
+  sont inchangés, en distinguant l'ancien Merisier mécaniste modifié.
+  La limite d'âge physiologique est convertie en entier comme dans le C++ ;
+  la précision Float32 et les primitives géométriques source sont qualifiées
+  indépendamment. Voir le [noyau expérimental](dev/native/README.md) et les
+  [mesures et preuves originales](dev/evidence/native-originals-2026-10-28/README.md).
+  **Suite prioritaire : frontières explicites MTG/PSE et visualiseur.** Le
+  moteur public et les couplages utilisent encore le chemin existant. Matérialiser
+  les vues et transférer les organes/statuts aux points d'échange, sans remettre
+  le coût générique dans chaque événement de croissance ; mesurer le parcours
+  complet. La qualification native porte sur croissance puis géométrie finale,
+  sans maillages triangulés, lumière ou physiologie, et ne promet pas tous les
+  mécanismes historiques ni les checkpoints RNG internes C++ après géométrie.
   Les explorations antérieures ci-dessous portaient notamment sur
   la reconstruction des seuls organes modifiés, les mises à jour groupées du
   cycle de vie, la réutilisation des maillages, les sorties demandées et les

@@ -1,0 +1,481 @@
+{
+  "scope": "Qualified original stage2 and independent lifecycle regressions only",
+  "source_report_sha256": "743654d212443607cf9650c7557b6a31b1f34900e96de1004a60e758c43b2484",
+  "cases": [
+    {
+      "label": "rauh2",
+      "cpp_snapshot": "/private/tmp/amapsim-native-core-20261028/cpp-reference/natural-seed1-rauh-original-stage2/semantic_snapshot.json",
+      "cpp_sha256": "2e1ab5c3c2435827a2cb4f1b652be19240dea7932672e777bce197bbcfcff96a",
+      "native_snapshot": "/private/tmp/amapsim-native-core-20261028/geometry-qualified-rauh-snapshot.toml",
+      "native_sha256": "d3a76b8b44c43b353fad9ece0cbc6cf69104d2f5456d8d1b5d2aa2d922fdde88",
+      "comparator_sha256": "b6e5d13645d3963621536a758aaab4415f3642b78ac1d0415a2157a1d234d2b3",
+      "reference_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+      "cpp_counts": {
+        "axes": 150,
+        "realized": 195,
+        "tests": 195
+      },
+      "native_counts": {
+        "axes": 150,
+        "realized": 195,
+        "tests": 195
+      },
+      "raw_state_failures": [],
+      "carrier_schema": "Explicit physical carrier plus retained true test rank; no normalization",
+      "axis_coverage_equal": true,
+      "exact_axis_difference_count": 0,
+      "first_axis_differences": [],
+      "missing_paths": [],
+      "extra_paths": [],
+      "comparison": {
+        "axis_coverage_equal": true,
+        "exact_axis_values_equal": true,
+        "cpp_axis_count": 150,
+        "julia_axis_count": 150,
+        "missing_julia_axis_paths": [],
+        "extra_julia_axis_paths": [],
+        "axis_difference_count": 0,
+        "axis_differences": [],
+        "organ_coverage_equal": true,
+        "cpp_organ_count": 195,
+        "julia_organ_count": 195,
+        "missing_julia_organs": [],
+        "extra_julia_organs": [],
+        "geometry_values_within_tolerance": true,
+        "geometry_statistics": {
+          "base": {
+            "checked_values": 585,
+            "mismatches": 0,
+            "max_absolute_error": 5.960464477539063e-08,
+            "max_tolerance_fraction": 0.036416198842933546
+          },
+          "tip": {
+            "checked_values": 585,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "length": {
+            "checked_values": 195,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_bottom": {
+            "checked_values": 195,
+            "mismatches": 0,
+            "max_absolute_error": 4.76837158203125e-07,
+            "max_tolerance_fraction": 0.09349747500718997
+          },
+          "diameter_top": {
+            "checked_values": 195,
+            "mismatches": 0,
+            "max_absolute_error": 4.76837158203125e-07,
+            "max_tolerance_fraction": 0.09349747500718997
+          },
+          "frame_main": {
+            "checked_values": 585,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_secondary": {
+            "checked_values": 585,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_normal": {
+            "checked_values": 585,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          }
+        },
+        "geometry_differences": []
+      },
+      "passed": true,
+      "status": "full_strict_pass"
+    },
+    {
+      "label": "merisier2",
+      "cpp_snapshot": "/private/tmp/amapsim-native-core-20261028/cpp-reference/natural-seed1-merisier-original-stage2/semantic_snapshot.json",
+      "cpp_sha256": "0404f6d458169f9a2edcb181cec2cc4d63881d020f5f39580a76c3dca6e70601",
+      "native_snapshot": "/private/tmp/amapsim-native-core-20261028/geometry-qualified-merisier-snapshot.toml",
+      "native_sha256": "da87fd63fb0499353e7372a79ec7fea4886413661fb07abffb388950cdb0c1cb",
+      "comparator_sha256": "b6e5d13645d3963621536a758aaab4415f3642b78ac1d0415a2157a1d234d2b3",
+      "reference_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+      "cpp_counts": {
+        "axes": 33,
+        "realized": 71,
+        "tests": 71
+      },
+      "native_counts": {
+        "axes": 33,
+        "realized": 71,
+        "tests": 71
+      },
+      "raw_state_failures": [],
+      "carrier_schema": "Explicit physical carrier plus retained true test rank; no normalization",
+      "axis_coverage_equal": true,
+      "exact_axis_difference_count": 0,
+      "first_axis_differences": [],
+      "missing_paths": [],
+      "extra_paths": [],
+      "comparison": {
+        "axis_coverage_equal": true,
+        "exact_axis_values_equal": true,
+        "cpp_axis_count": 33,
+        "julia_axis_count": 33,
+        "missing_julia_axis_paths": [],
+        "extra_julia_axis_paths": [],
+        "axis_difference_count": 0,
+        "axis_differences": [],
+        "organ_coverage_equal": true,
+        "cpp_organ_count": 71,
+        "julia_organ_count": 71,
+        "missing_julia_organs": [],
+        "extra_julia_organs": [],
+        "geometry_values_within_tolerance": true,
+        "geometry_statistics": {
+          "base": {
+            "checked_values": 213,
+            "mismatches": 0,
+            "max_absolute_error": 9.387731552124023e-07,
+            "max_tolerance_fraction": 0.9043425912802882
+          },
+          "tip": {
+            "checked_values": 213,
+            "mismatches": 0,
+            "max_absolute_error": 3.814697265625e-06,
+            "max_tolerance_fraction": 0.9462638463435976
+          },
+          "length": {
+            "checked_values": 71,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_bottom": {
+            "checked_values": 71,
+            "mismatches": 0,
+            "max_absolute_error": 5.960464477539063e-08,
+            "max_tolerance_fraction": 0.0377674839562784
+          },
+          "diameter_top": {
+            "checked_values": 71,
+            "mismatches": 0,
+            "max_absolute_error": 5.960464477539063e-08,
+            "max_tolerance_fraction": 0.0377674839562784
+          },
+          "frame_main": {
+            "checked_values": 213,
+            "mismatches": 0,
+            "max_absolute_error": 8.940696716308594e-08,
+            "max_tolerance_fraction": 0.06750935899121036
+          },
+          "frame_secondary": {
+            "checked_values": 213,
+            "mismatches": 0,
+            "max_absolute_error": 1.1920928955078125e-07,
+            "max_tolerance_fraction": 0.08451076013182074
+          },
+          "frame_normal": {
+            "checked_values": 213,
+            "mismatches": 0,
+            "max_absolute_error": 1.7881393432617188e-07,
+            "max_tolerance_fraction": 0.10819655245390503
+          }
+        },
+        "geometry_differences": []
+      },
+      "passed": true,
+      "status": "full_strict_pass"
+    },
+    {
+      "label": "late1",
+      "cpp_snapshot": "/private/tmp/amapsim-native-core-20261028/cpp-reference/late-immediate-first-gu-stage1-frames/semantic_snapshot.json",
+      "cpp_sha256": "1e74a7823f67f881cd5bff7b26a33b55b0c50e8668a337232077a56c4b324f06",
+      "native_snapshot": "/private/tmp/amapsim-native-core-20261028/geometry-qualified-regression-late1-snapshot.toml",
+      "native_sha256": "4be448aa2c1714e0e82454511855fcab468b7fe9831890202f7dc2864694deb4",
+      "comparator_sha256": "b6e5d13645d3963621536a758aaab4415f3642b78ac1d0415a2157a1d234d2b3",
+      "reference_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+      "cpp_counts": {
+        "axes": 3,
+        "realized": 16,
+        "tests": 16
+      },
+      "native_counts": {
+        "axes": 3,
+        "realized": 16,
+        "tests": 16
+      },
+      "raw_state_failures": [],
+      "carrier_schema": "Explicit physical carrier plus retained true test rank; no normalization",
+      "axis_coverage_equal": true,
+      "exact_axis_difference_count": 0,
+      "first_axis_differences": [],
+      "missing_paths": [],
+      "extra_paths": [],
+      "comparison": {
+        "axis_coverage_equal": true,
+        "exact_axis_values_equal": true,
+        "cpp_axis_count": 3,
+        "julia_axis_count": 3,
+        "missing_julia_axis_paths": [],
+        "extra_julia_axis_paths": [],
+        "axis_difference_count": 0,
+        "axis_differences": [],
+        "organ_coverage_equal": true,
+        "cpp_organ_count": 16,
+        "julia_organ_count": 16,
+        "missing_julia_organs": [],
+        "extra_julia_organs": [],
+        "geometry_values_within_tolerance": true,
+        "geometry_statistics": {
+          "base": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "tip": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "length": {
+            "checked_values": 16,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_bottom": {
+            "checked_values": 16,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_top": {
+            "checked_values": 16,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_main": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_secondary": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_normal": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          }
+        },
+        "geometry_differences": []
+      },
+      "passed": true,
+      "status": "full_strict_pass"
+    },
+    {
+      "label": "late2",
+      "cpp_snapshot": "/private/tmp/amapsim-native-core-20261028/cpp-reference/late-immediate-first-gu-stage2-frames/semantic_snapshot.json",
+      "cpp_sha256": "4e8434e563450bc5a49096aa33fe308eaa07248275315ce1655ba0bb9d6f8e47",
+      "native_snapshot": "/private/tmp/amapsim-native-core-20261028/geometry-qualified-regression-late2-snapshot.toml",
+      "native_sha256": "ff7e3f0453dcf5cf06648f07c6ce73507b84846f7afb1113eba68e7e528115c1",
+      "comparator_sha256": "b6e5d13645d3963621536a758aaab4415f3642b78ac1d0415a2157a1d234d2b3",
+      "reference_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+      "cpp_counts": {
+        "axes": 3,
+        "realized": 48,
+        "tests": 48
+      },
+      "native_counts": {
+        "axes": 3,
+        "realized": 48,
+        "tests": 48
+      },
+      "raw_state_failures": [],
+      "carrier_schema": "Explicit physical carrier plus retained true test rank; no normalization",
+      "axis_coverage_equal": true,
+      "exact_axis_difference_count": 0,
+      "first_axis_differences": [],
+      "missing_paths": [],
+      "extra_paths": [],
+      "comparison": {
+        "axis_coverage_equal": true,
+        "exact_axis_values_equal": true,
+        "cpp_axis_count": 3,
+        "julia_axis_count": 3,
+        "missing_julia_axis_paths": [],
+        "extra_julia_axis_paths": [],
+        "axis_difference_count": 0,
+        "axis_differences": [],
+        "organ_coverage_equal": true,
+        "cpp_organ_count": 48,
+        "julia_organ_count": 48,
+        "missing_julia_organs": [],
+        "extra_julia_organs": [],
+        "geometry_values_within_tolerance": true,
+        "geometry_statistics": {
+          "base": {
+            "checked_values": 144,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "tip": {
+            "checked_values": 144,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "length": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_bottom": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_top": {
+            "checked_values": 48,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_main": {
+            "checked_values": 144,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_secondary": {
+            "checked_values": 144,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_normal": {
+            "checked_values": 144,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          }
+        },
+        "geometry_differences": []
+      },
+      "passed": true,
+      "status": "full_strict_pass"
+    },
+    {
+      "label": "slowprune",
+      "cpp_snapshot": "/private/tmp/amapsim-native-core-20261028/cpp-reference/slow-immediate-progressive-pruning-stage1_75-frames/semantic_snapshot.json",
+      "cpp_sha256": "bfebdc13881e3eaa9b8bf895a6e57b4ab795da8a7382c24f2d9b5e7a751290aa",
+      "native_snapshot": "/private/tmp/amapsim-native-core-20261028/geometry-qualified-regression-slowprune-snapshot.toml",
+      "native_sha256": "2e9ab9f02c75128243bd89adfe6a1198a0ece1053ca5cdba76751b85cd682e95",
+      "comparator_sha256": "b6e5d13645d3963621536a758aaab4415f3642b78ac1d0415a2157a1d234d2b3",
+      "reference_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+      "cpp_counts": {
+        "axes": 3,
+        "realized": 18,
+        "tests": 18
+      },
+      "native_counts": {
+        "axes": 3,
+        "realized": 18,
+        "tests": 18
+      },
+      "raw_state_failures": [],
+      "carrier_schema": "Explicit physical carrier plus retained true test rank; no normalization",
+      "axis_coverage_equal": true,
+      "exact_axis_difference_count": 0,
+      "first_axis_differences": [],
+      "missing_paths": [],
+      "extra_paths": [],
+      "comparison": {
+        "axis_coverage_equal": true,
+        "exact_axis_values_equal": true,
+        "cpp_axis_count": 3,
+        "julia_axis_count": 3,
+        "missing_julia_axis_paths": [],
+        "extra_julia_axis_paths": [],
+        "axis_difference_count": 0,
+        "axis_differences": [],
+        "organ_coverage_equal": true,
+        "cpp_organ_count": 18,
+        "julia_organ_count": 18,
+        "missing_julia_organs": [],
+        "extra_julia_organs": [],
+        "geometry_values_within_tolerance": true,
+        "geometry_statistics": {
+          "base": {
+            "checked_values": 54,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "tip": {
+            "checked_values": 54,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "length": {
+            "checked_values": 18,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_bottom": {
+            "checked_values": 18,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_top": {
+            "checked_values": 18,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_main": {
+            "checked_values": 54,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_secondary": {
+            "checked_values": 54,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_normal": {
+            "checked_values": 54,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          }
+        },
+        "geometry_differences": []
+      },
+      "passed": true,
+      "status": "full_strict_pass"
+    }
+  ]
+}

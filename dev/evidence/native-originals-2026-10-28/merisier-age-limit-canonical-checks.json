@@ -1,0 +1,163 @@
+[
+  {
+    "stage": 6,
+    "cpp_axis_count": 637,
+    "native_axis_count": 637,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage6-snapshot.toml",
+    "native_snapshot_sha256": "b0fd70b4a6727b80fe3081cd9d81ac5c52d5ee580de6f2a4f6308d25cb39a7a2",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  },
+  {
+    "stage": 7,
+    "cpp_axis_count": 989,
+    "native_axis_count": 989,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage7-snapshot.toml",
+    "native_snapshot_sha256": "5d8f420755ec18b38552054f40f886bb549c1809537bd20eb810eb14759124e9",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  },
+  {
+    "stage": 8,
+    "cpp_axis_count": 1439,
+    "native_axis_count": 1439,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage8-snapshot.toml",
+    "native_snapshot_sha256": "436bedc1a0a999a20790eb8b0f767b4c869d10f99dcb287d7e5a7452215093a5",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  },
+  {
+    "stage": 10,
+    "cpp_axis_count": 2061,
+    "native_axis_count": 2061,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage10-snapshot.toml",
+    "native_snapshot_sha256": "5c9918e2e720173015692ab7d433531d9e8657d7f30c4a8105a3375d1e9d8b78",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  },
+  {
+    "stage": 12,
+    "cpp_axis_count": 2720,
+    "native_axis_count": 2720,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage12-snapshot.toml",
+    "native_snapshot_sha256": "49dbb211c7877558d309cff0a9236e316ef7b7f452adaa6450c2919a2ef091f7",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  },
+  {
+    "stage": 16,
+    "cpp_axis_count": 5207,
+    "native_axis_count": 5207,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage16-snapshot.toml",
+    "native_snapshot_sha256": "37b3bd4d6530cea35d2995ae1a873fd2010829804517bd5cf9eb0daef2dc50f2",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  },
+  {
+    "stage": 20,
+    "cpp_axis_count": 10059,
+    "native_axis_count": 10059,
+    "axis_coverage_equal": true,
+    "exact_shared_axis_fields_equal": true,
+    "difference_count": 0,
+    "first_differences": [],
+    "native_snapshot": "/private/tmp/amapsim-native-core-20261028/mer-probe-max_age_long_cap_only-stage20-snapshot.toml",
+    "native_snapshot_sha256": "886a7a576ceb8b9a9e1f034e84c40a3bf15ca51a5df667cb98ede36e6409004b",
+    "compared_fields": [
+      "bearer_test_index_zero_based",
+      "nature",
+      "lp_index_zero_based",
+      "whorl_slot_zero_based",
+      "whorl_size",
+      "phy_age_initial",
+      "growth_unit_count",
+      "realized_count",
+      "test_count",
+      "birth_time"
+    ]
+  }
+]

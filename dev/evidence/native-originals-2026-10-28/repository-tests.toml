@@ -1,0 +1,19 @@
+broken = 0
+complete = true
+errored = 0
+execution = "Discover exact @testitem AST bodies in three files and execute in isolated modules with normal Test; TestItemRunner not used"
+failed = 0
+passed = 7780
+
+[[items]]
+file = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-arena.jl"
+name = "Native arena matches independent C++ structure and analytic geometry"
+sha256 = "e907290ae20a875aec32353b2fa1d4b0b8c7820c22250f5284cd63a0f90d4461"
+[[items]]
+file = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-originals.jl"
+name = "Original Rauh and Merisier native architecture and geometry"
+sha256 = "8131d1adfb7cd6136538e38ad781ff8f9da711e069a8f87a36b381b902f5a81e"
+[[items]]
+file = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-age-limit.jl"
+name = "Native maximum physiological age follows the C++ integer boundary"
+sha256 = "ccaf8a136a05398847a8884884b724ba8a0b5aca023574d938b3c6e478f53260"

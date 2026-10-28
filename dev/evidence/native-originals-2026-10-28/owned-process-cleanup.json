@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(owned = @NamedTuple{key::String, running::Bool, guard_open::Bool, log_open::Bool}[(key = \"precision_gate\", running = 0, guard_open = 0, log_open = 0), (key = \"repo_checkpoint\", running = 0, guard_open = 0, log_open = 0), (key = \"bending_and_fraction\", running = 0, guard_open = 0, log_open = 0), (key = \"native_originfix\", running = 0, guard_open = 0, log_open = 0), (key = \"original_bending_target\", running = 0, guard_open = 0, log_open = 0), (key = \"original_geometry_precision\", running = 0, guard_open = 0, log_open = 0), (key = \"original_remaining_gates\", running = 0, guard_open = 0, log_open = 0), (key = \"mer_growth_source_probes\", running = 0, guard_open = 0, log_open = 0), (key = \"arena_replay_v3\", running = 0, guard_open = 0, log_open = 0), (key = \"original_natural_gate\", running = 0, guard_open = 0, log_open = 0), (key = \"original_bending_target_fixed\", running = 0, guard_open = 0, log_open = 0), (key = \"original_qualified_target\", running = 0, guard_open = 0, log_open = 0), (key = \"arena_smoke\", running = 0, guard_open = 0, log_open = 0), (key = \"rng_gate\", running = 0, guard_open = 0, log_open = 0), (key = \"portable_benchmark_smoke\", running = 0, guard_open = 0, log_open = 0), (key = \"rules_smoke\", running = 0, guard_open = 0, log_open = 0), (key = \"baseline_qualified\", running = 0, guard_open = 0, log_open = 0), (key = \"original_larger_discovery\", running = 0, guard_open = 0, log_open = 0), (key = \"original_large_discovery\", running = 0, guard_open = 0, log_open = 0), (key = \"geometry_and_mer_probes\", running = 0, guard_open = 0, log_open = 0), (key = \"arena_replay\", running = 0, guard_open = 0, log_open = 0), (key = \"arena_replay_v2\", running = 0, guard_open = 0, log_open = 0), (key = \"native_correctness\", running = 0, guard_open = 0, log_open = 0), (key = \"native_smoke\", running = 0, guard_open = 0, log_open = 0)], all_owned_stopped = true, controller_preserved = true, unrelated_sessions_not_touched = true)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "87de01f0"
+  }
+}

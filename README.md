@@ -7,10 +7,11 @@ The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces
 the superseded temporary plans, which have been removed from the repository.
 
-An experimental [native arena engine](dev/native/README.md) is being qualified
-against equivalent C++ architecture and analytic geometry. It removes MTG/PSE
-from the growth loop; the existing public runtime remains the default while
-original-species and coupling qualification continues.
+An experimental [native arena engine](dev/native/README.md) reaches 0.22–1.16×
+the C++ CPU time on four original Rauh/Merisier workloads, with equivalent
+architecture and analytic geometry. It removes MTG/PSE from the growth loop;
+the public runtime remains the default while ecosystem boundaries are integrated.
+See the [qualified measurements](dev/evidence/native-originals-2026-10-28/README.md).
 
 The optional [interactive example](examples/interactive_growth/README.md) shows
 progressive Rauh/Merisier growth and a small FPA editor: compare length/diameter

@@ -1,0 +1,133 @@
+{
+  "accepted-ratios.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-cpp-julia-accepted-ratios.json",
+    "sha256": "e5c591533803edbf10ea829257e66197ee0eb0837bda1ae0d99d16cb989df022"
+  },
+  "method.md": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-method-summary.md",
+    "sha256": "a4449de9b4a94b33dbaf9d43916849b4095ee54d3436b2cd5a8c68d0f2dbde8b"
+  },
+  "validation-summary.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/final-qualified-native-originals-summary.json",
+    "sha256": "e2bf25bf1a7085d4493ca1fdcbfa351c84d49c66c5448bf6d49fde4bcdd9c77b"
+  },
+  "science-geometry-inventory.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/native-science-geometry-freeze.json",
+    "sha256": "d8af422c490d6ffee394b59c38db3579cec3750da693aa5a48a386d9489fb3b5"
+  },
+  "portable-source-provenance.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/production-packaging-final.json",
+    "sha256": "7fe02c15c3c0193b73d92af9c88800c35384f7ca2401f954a2451b87a5b11859",
+    "postprocessing": "Added complete shipped source hashes and explicit scalar guard difference; scientific source bodies retained."
+  },
+  "repository-tests.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/portable-native-three-items-gate.toml",
+    "sha256": "b8464d330dfa8b2cf31c5c71280e25aafbd0c498ae84564882ad8e7e1ad56e2f"
+  },
+  "verified-environment.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-verified-paths.toml",
+    "sha256": "d33c3c7d71058f322f6ec397994bf09fcde31ad9aa78f565c847d34605e9258f"
+  },
+  "process-cleanup.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-watch-summary.json",
+    "sha256": "b5b8a63d1f9bd1c72b4ab8004611da46842747fba668d82eb1c340df205f102e"
+  },
+  "measured-source-hashes.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-source-sha256.json",
+    "sha256": "7d61dccca409117610f9941830f75b486072809c44e6889efaf792a869875e36"
+  },
+  "bending-bit-gate.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/geometry-bending-bit-gate.json",
+    "sha256": "40ae99be9eaca53dc00a8ec57a80f5bdbcfa4d0416c67ec0d5ca104e9df61c46"
+  },
+  "fractional-age-regression.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/fractional-age-gate.toml",
+    "sha256": "9b982eba01da034724099111c0ea90fd421c0f78db8ac5f87edaa09df10fb01a"
+  },
+  "stage2-lifecycle-comparison.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/production-observations-first-v2-comparison.json",
+    "sha256": "2832b7b848665b80ac371d1c92082736bfc04ce030b34fd5e91cadb8fe924049",
+    "raw_source_sha256": "743654d212443607cf9650c7557b6a31b1f34900e96de1004a60e758c43b2484",
+    "postprocessing": "Extracted the five passed stage2/lifecycle cases; unrelated pre-repair large-scene debug comparison is excluded. Current large-scene acceptance is pinned separately."
+  },
+  "merisier-age-limit-canonical-checks.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/merisier-isolated-max-bound-canonical-axis-checks.json",
+    "sha256": "27b626c6888bd99aa7c1cc485d56dab03908121a091fcc77ba94dc85b86de400"
+  },
+  "deterministic-whorl-size-recheck.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/full-frame-comparator-v2-scalar-recheck.json",
+    "sha256": "e07abd6c592f64183b4c743d099abd0760deac155d0211917a031f85373d9a39"
+  },
+  "julia-rauh8.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh8.toml",
+    "sha256": "e7b907ae63e9328fdb733988a1450ed0d128a406d829d2db8c2b6dc4c34caad3"
+  },
+  "comparison-rauh8.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/strict-bending-rauh8-comparison.json",
+    "sha256": "79ff99cc7a09f3a9169aaa3eaa317224d8106a828d419b219ca352d13af53411"
+  },
+  "cpp-rauh8.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-rauh8/result.json",
+    "sha256": "b9c39fb0d5b11bf42df0ff87a07829113efa582f2c2687ff76c635aa47706642"
+  },
+  "julia-merisier6.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-merisier6.toml",
+    "sha256": "ab20710897396b2bca5cb78979de83356cce6c782d2b75fe888fd08a447f7142"
+  },
+  "comparison-merisier6.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/strict-bending-merisier6-comparison.json",
+    "sha256": "fd2c3ded4acef20f27abac577c4b1ba205ec4f10c78410996de200a069e31c45"
+  },
+  "cpp-merisier6.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-merisier6/result.json",
+    "sha256": "8ead4e0deda66f6cc1dad15d862283f52dd3e96d1c31c15678448a9913da3ad9"
+  },
+  "julia-rauh14.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh14.toml",
+    "sha256": "78ed532541327cfc9dcbebdd47f11f2ec1985e9cdbd8b6bcf5755ede9fc74e27"
+  },
+  "comparison-rauh14.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/strict-bending-rauh14-comparison.json",
+    "sha256": "90fd08a807ee2811bc78343bb718372bc478c81edfe568cc494e6db9e03f4fd6"
+  },
+  "cpp-rauh14.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-rauh14/result.json",
+    "sha256": "2f00e3ddf3a84fc39341a8dd3a61e4d2940f6f1bbf883d4b79931f978e355227"
+  },
+  "julia-merisier20.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-merisier20.toml",
+    "sha256": "fd94ea66c26772aae56328dd5d86d00aa3a3800876026915f2d78c71dd635720"
+  },
+  "comparison-merisier20.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/strict-bending-merisier20-comparison.json",
+    "sha256": "0e01db42b2a48189aa4035a4c1a6bd4d0648b61586c0d79a45210f81df20c82d"
+  },
+  "cpp-merisier20.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-merisier20/result.json",
+    "sha256": "4e3374b4e0240de92a46cdf95f283a4114a4a96fe8c87eed581107064d67e5f9"
+  },
+  "portable-benchmark-body-proof.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-clock-body-proof.json",
+    "sha256": "83fa10930577059491f0a8b5bba0cee583e12641c97cd116839756cf0d2f390c"
+  },
+  "portable-benchmark-smoke.toml": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-output/discovery-portable-merisier6.toml",
+    "sha256": "268fb08d0b2280f629c7aba9565a3fad4d2bf94fcfb35b049f2e3bda4fd44a10"
+  },
+  "portable-benchmark-smoke-comparison.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-output/strict-portable-merisier6-comparison.json",
+    "sha256": "e55e21f99b5245782dd4e0e36ee66bef03882c6b9e96ccc84c392641e699225a"
+  },
+  "portable-benchmark-smoke-cleanup.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-watch-summary.json",
+    "sha256": "537ef67b014ca601522ebc0d73961c1afdfc412766354ae20c556c955b3933bf"
+  },
+  "dependency-pins.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/source-pins.json",
+    "sha256": "bff928a6a8c6a332791dfea56d8dc4f13aecf2e57210320316d5bf7705e43964"
+  },
+  "owned-process-cleanup.json": {
+    "original_path": "/private/tmp/amapsim-native-core-20261028/final-owned-cleanup.json",
+    "sha256": "cec110732cf4ebb4032e0ab4f855f4c65619b7f63a9e633d70109e34335b8028"
+  }
+}

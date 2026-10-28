@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "label": "bending-rauh14",
+      "cpp_snapshot": "/private/tmp/amapsim-native-core-20261028/cpp-reference/natural-seed1-rauh-original-stage14/semantic_snapshot.json",
+      "cpp_sha256": "37fe2a82c48b359b50c287e4c4dbc292a4b25b5d9a81c3a24c281b36fdc10320",
+      "native_snapshot": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh14-snapshot.toml",
+      "native_sha256": "b9428b7d750903daa2615f4f1d02285ce0666f08fa94c8376c2493f84a94a990",
+      "comparator_sha256": "b6e5d13645d3963621536a758aaab4415f3642b78ac1d0415a2157a1d234d2b3",
+      "reference_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+      "cpp_counts": {
+        "axes": 28333,
+        "realized": 50464,
+        "tests": 51154
+      },
+      "native_counts": {
+        "axes": 28333,
+        "realized": 50464,
+        "tests": 51154
+      },
+      "raw_state_failures": [],
+      "carrier_schema": "Explicit physical carrier plus retained true test rank; no normalization",
+      "axis_coverage_equal": true,
+      "exact_axis_difference_count": 0,
+      "first_axis_differences": [],
+      "missing_paths": [],
+      "extra_paths": [],
+      "comparison": {
+        "axis_coverage_equal": true,
+        "exact_axis_values_equal": true,
+        "cpp_axis_count": 28333,
+        "julia_axis_count": 28333,
+        "missing_julia_axis_paths": [],
+        "extra_julia_axis_paths": [],
+        "axis_difference_count": 0,
+        "axis_differences": [],
+        "organ_coverage_equal": true,
+        "cpp_organ_count": 50464,
+        "julia_organ_count": 50464,
+        "missing_julia_organs": [],
+        "extra_julia_organs": [],
+        "geometry_values_within_tolerance": true,
+        "geometry_statistics": {
+          "base": {
+            "checked_values": 151392,
+            "mismatches": 0,
+            "max_absolute_error": 5.960464477539063e-08,
+            "max_tolerance_fraction": 0.034871129208762223
+          },
+          "tip": {
+            "checked_values": 151392,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "length": {
+            "checked_values": 50464,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "diameter_bottom": {
+            "checked_values": 50464,
+            "mismatches": 0,
+            "max_absolute_error": 9.5367431640625e-07,
+            "max_tolerance_fraction": 0.10526207203336219
+          },
+          "diameter_top": {
+            "checked_values": 50464,
+            "mismatches": 0,
+            "max_absolute_error": 9.5367431640625e-07,
+            "max_tolerance_fraction": 0.10526207203336219
+          },
+          "frame_main": {
+            "checked_values": 151392,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_secondary": {
+            "checked_values": 151392,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          },
+          "frame_normal": {
+            "checked_values": 151392,
+            "mismatches": 0,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0
+          }
+        },
+        "geometry_differences": []
+      },
+      "passed": true,
+      "status": "full_strict_pass"
+    }
+  ]
+}

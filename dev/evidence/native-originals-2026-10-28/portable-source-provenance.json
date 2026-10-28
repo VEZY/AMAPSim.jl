@@ -1,0 +1,54 @@
+{
+  "native_stochastic.jl": {
+    "repository_path": "dev/native/parameters.jl",
+    "sha256": "3d8d0ad815eba92a6521c50bbf53ae5d4e8321eb32246da8896501dc77d9c83d",
+    "repository_sha256": "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
+    "postmeasurement_change": "Outside-module introductory docstring only; complete module body byte-identical",
+    "module_body_sha256": "258b3e6562421a1bd856e8fe2e4d164c449dba35c72dd3f6f361a99049b0ed16"
+  },
+  "native_plant_engine.jl": {
+    "repository_path": "dev/native/engine.jl",
+    "sha256": "87ba62140a54c81a8f8139cb8fa18c4062665c99fa9b065ea174123e749ce714"
+  },
+  "native_geometry_primitives.jl": {
+    "repository_path": "dev/native/geometry_primitives.jl",
+    "sha256": "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4"
+  },
+  "native_geometry_scalars.jl": {
+    "repository_path": "dev/native/geometry_scalars.jl",
+    "sha256": "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46"
+  },
+  "native_plant_geometry.jl": {
+    "repository_path": "dev/native/geometry.jl",
+    "sha256": "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844"
+  },
+  "native_legacy_rng.jl": {
+    "repository_path": "dev/native/random.jl",
+    "sha256": "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+  },
+  "native_legacy_parameters.jl": {
+    "repository_path": "dev/native/legacy_parameters.jl",
+    "sha256": "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c"
+  },
+  "native_loader.jl": {
+    "repository_path": "dev/native/native.jl",
+    "sha256": "be6b5e17ce3a10044332665c0f37f989bea150b57f5267868c0aa29050c07f77"
+  },
+  "native_geometry_bending.jl": {
+    "repository_path": "dev/native/geometry_bending.jl",
+    "sha256": "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+  },
+  "repository_source_sha256": {
+    "dev/native/core.jl": "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2",
+    "dev/native/engine.jl": "87ba62140a54c81a8f8139cb8fa18c4062665c99fa9b065ea174123e749ce714",
+    "dev/native/geometry.jl": "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844",
+    "dev/native/geometry_bending.jl": "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2",
+    "dev/native/geometry_primitives.jl": "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4",
+    "dev/native/geometry_scalars.jl": "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46",
+    "dev/native/legacy_parameters.jl": "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c",
+    "dev/native/native.jl": "be6b5e17ce3a10044332665c0f37f989bea150b57f5267868c0aa29050c07f77",
+    "dev/native/parameters.jl": "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
+    "dev/native/random.jl": "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+  },
+  "scalar_core_difference": "Repository core.jl retains the documented scalar-only stage>1 branching guard added after the first scalar timing. The full arena never calls scalar advance_to!; shared geometry helpers/constants are unchanged."
+}

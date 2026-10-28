@@ -1,0 +1,82 @@
+{
+  "state": "frozen_all_four_original_species_strict_gates_passed",
+  "files": {
+    "native_stochastic.jl": "3d8d0ad815eba92a6521c50bbf53ae5d4e8321eb32246da8896501dc77d9c83d",
+    "native_plant_geometry.jl": "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844",
+    "native_geometry_primitives.jl": "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4",
+    "native_geometry_scalars.jl": "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46",
+    "native_legacy_rng.jl": "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150",
+    "native_legacy_parameters.jl": "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c",
+    "native_geometry_bending.jl": "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+  },
+  "module_order": [
+    "native_core.jl",
+    "native_stochastic.jl",
+    "native_plant_engine.jl",
+    "native_legacy_rng.jl",
+    "native_legacy_parameters.jl",
+    "native_geometry_primitives.jl",
+    "native_geometry_scalars.jl",
+    "native_geometry_bending.jl",
+    "native_plant_geometry.jl"
+  ],
+  "qualified_current_evidence": {
+    "geometry_primitive_bits": {
+      "records": 67,
+      "output_words": 1128,
+      "source": "cpp-reference/matrix-vector-primitive-probe/result.jsonl",
+      "result": "geometry-source-bit-gates.json"
+    },
+    "geometry_scalar_bits": {
+      "records": 866,
+      "output_words": 1462,
+      "source": "cpp-reference/geometry-scalar-primitive-probe/result.jsonl",
+      "result": "geometry-source-bit-gates.json"
+    },
+    "observed_rng_bits": {
+      "records": 2592,
+      "stream_and_counter_checks": 7776,
+      "source": "cpp-reference/prng-source-oracle/run1.jsonl"
+    },
+    "strict_original_stage2": "Portable runner test group7780passed with current source. Earlier40bca97stage2full266organreference gate also retained; currenta21a164fullspeciesstrictgates include four muchlarger horizons.",
+    "bending_scalar_bits": {
+      "records": 3771,
+      "output_words": 3771,
+      "source": "cpp-reference/bending-primitive-probe/result.jsonl",
+      "result": "Runner exact-bit gate3771/3771; source math unchanged except activation docstring."
+    },
+    "four_original_species": {
+      "rauh8": {
+        "strict_comparison": "strict-bending-rauh8-comparison.json",
+        "measurement": "discovery-bending-rauh8.toml",
+        "warm_target_cpu_seconds": 0.20445200000000002,
+        "warm_samples": 7,
+        "qualification": "Full original biological input; exact canonical architecture plus analytic dimensions/endpoints/three raw basis vectors; unchanged strict tolerance."
+      },
+      "merisier6": {
+        "strict_comparison": "strict-bending-merisier6-comparison.json",
+        "measurement": "discovery-bending-merisier6.toml",
+        "warm_target_cpu_seconds": 0.017546999999999997,
+        "warm_samples": 7,
+        "qualification": "Full original biological input; exact canonical architecture plus analytic dimensions/endpoints/three raw basis vectors; unchanged strict tolerance."
+      },
+      "rauh14": {
+        "strict_comparison": "strict-bending-rauh14-comparison.json",
+        "measurement": "discovery-bending-rauh14.toml",
+        "warm_target_cpu_seconds": 1.4620860000000002,
+        "warm_samples": 7,
+        "qualification": "Full original biological input; exact canonical architecture plus analytic dimensions/endpoints/three raw basis vectors; unchanged strict tolerance."
+      },
+      "merisier20": {
+        "strict_comparison": "strict-bending-merisier20-comparison.json",
+        "measurement": "discovery-bending-merisier20.toml",
+        "warm_target_cpu_seconds": 0.812517,
+        "warm_samples": 7,
+        "qualification": "Full original biological input; exact canonical architecture plus analytic dimensions/endpoints/three raw basis vectors; unchanged strict tolerance."
+      }
+    }
+  },
+  "source_precision_policy": "NativeParameter valueat/query arithmetic remains unchanged. Only maximum-reference-age lifecycle bound truncates to source long and clamps9999. Geometry uses explicit independently qualified LegacyParameterFloat32 importer.",
+  "hot_path_contract": "Typed index arenas with mutable PlantOrgan records; no MTG/PSE/status/registry calls in native scheduling or geometry. Native analytic cones including nature2match actual source factory; no triangle materialization.",
+  "performance_state": "Seven fresh warmed Julia samples complete, all compile/recompile zero. Final paired C++ seven-sample medians and ratio acceptance owned by root/auditor and still pending."
+}

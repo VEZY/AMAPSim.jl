@@ -1,0 +1,859 @@
+{
+  "complete_julia_campaign": true,
+  "cpp_seven_sample_comparison": {
+    "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-cpp-julia-accepted-ratios.json",
+    "sha256": "e5c591533803edbf10ea829257e66197ee0eb0837bda1ae0d99d16cb989df022"
+  },
+  "clock_contract": "Fresh normalized-parameter conversion to both concrete configs, fresh source-compatible RNG, arena and initial scheduler; all growth; generated per-axis geometry-draw preparation; full retained analytic geometry including base/tip/dimensions/three raw basis vectors. Parsing, explicit GC, semantic comparison, snapshots/export, process startup and JIT outside the warm target. No mesh tessellation/rendering/light/physiology in either target.",
+  "first_excluded_per_case": 1,
+  "warm_samples_per_case": 7,
+  "cases": {
+    "rauh8": {
+      "report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh8.toml",
+        "sha256": "e7b907ae63e9328fdb733988a1450ed0d128a406d829d2db8c2b6dc4c34caad3"
+      },
+      "snapshot": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh8-snapshot.toml",
+        "sha256": "857dc9b9249da53ce37bdfc1dbc8b616ac01e0fb4c88dc0ed4ff1bc5ce116960"
+      },
+      "strict_comparison": {
+        "path": "/private/tmp/amapsim-native-core-20261028/strict-bending-rauh8-comparison.json",
+        "sha256": "79ff99cc7a09f3a9169aaa3eaa317224d8106a828d419b219ca352d13af53411"
+      },
+      "input": "/private/tmp/amapsim-native-core-20261028/original-inputs/mod_Rauh.fpa",
+      "input_sha256": "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754",
+      "seed": 1,
+      "stage": 8,
+      "counts": {
+        "axes": 10186,
+        "cancelled_events": 2160,
+        "geometry_organs": 16387,
+        "processed_events": 36110,
+        "realized": 16387,
+        "tests": 16576
+      },
+      "last_event_time": 7.640100010001,
+      "requested_horizon": 8.0,
+      "strict_full_pass": true,
+      "axis_difference_count": 0,
+      "geometry": {
+        "base": {
+          "checked_values": 49161,
+          "mismatches": 0,
+          "max_absolute_error": 5.960464477539063e-08,
+          "max_tolerance_fraction": 0.03463565593230337
+        },
+        "tip": {
+          "checked_values": 49161,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "length": {
+          "checked_values": 16387,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "diameter_bottom": {
+          "checked_values": 16387,
+          "mismatches": 0,
+          "max_absolute_error": 9.5367431640625e-07,
+          "max_tolerance_fraction": 0.10526207203336219
+        },
+        "diameter_top": {
+          "checked_values": 16387,
+          "mismatches": 0,
+          "max_absolute_error": 9.5367431640625e-07,
+          "max_tolerance_fraction": 0.10526207203336219
+        },
+        "frame_main": {
+          "checked_values": 49161,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_secondary": {
+          "checked_values": 49161,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_normal": {
+          "checked_values": 49161,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        }
+      },
+      "warm_summary": {
+        "sample_count": 7,
+        "growth_geometry": {
+          "allocated_bytes": 148153008.0,
+          "allocation_count": 3553428.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.203884,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.203907957
+        },
+        "target": {
+          "allocated_bytes": 149154480.0,
+          "allocation_count": 3571234.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.20445200000000002,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.204474707
+        }
+      },
+      "phase_medians": {
+        "geometry": {
+          "allocated_bytes": 2626848,
+          "allocation_count": 49904,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.006114,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.006114708
+        },
+        "growth": {
+          "allocated_bytes": 145526160,
+          "allocation_count": 3503524,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.19778,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.197865667
+        },
+        "parse": {
+          "allocated_bytes": 2174304,
+          "allocation_count": 40351,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.001192,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.001165917
+        },
+        "setup": {
+          "allocated_bytes": 1001472,
+          "allocation_count": 17806,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.00058,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.000579334
+        }
+      },
+      "target_cpu_samples": [
+        0.20431100000000002,
+        0.20445200000000002,
+        0.206807,
+        0.20429,
+        0.20544,
+        0.203367,
+        0.205607
+      ],
+      "target_wall_samples": [
+        0.204435167,
+        0.204474707,
+        0.20678437500000002,
+        0.20422295899999998,
+        0.20541304099999996,
+        0.203292001,
+        0.205593167
+      ],
+      "all_warm_compile_and_recompile_zero": true,
+      "all_eight_observation_hashes_equal": true,
+      "observation_sha256": "b62e399b1d716f6c83c5431540d2439aaa6a95bb72c407c83df57c82a2870e58",
+      "accepted_cpu_ratio_julia_over_cpp": 0.5605632721549877,
+      "accepted_wall_ratio_julia_over_cpp": 0.5595470173412619,
+      "cpp_report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-rauh8/result.json",
+        "sha256": "b9c39fb0d5b11bf42df0ff87a07829113efa582f2c2687ff76c635aa47706642"
+      }
+    },
+    "merisier6": {
+      "report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-merisier6.toml",
+        "sha256": "ab20710897396b2bca5cb78979de83356cce6c782d2b75fe888fd08a447f7142"
+      },
+      "snapshot": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-merisier6-snapshot.toml",
+        "sha256": "461518e79d4a7a726f2169fe033cb515458694b6fe4ff62470c8e5200f5a2794"
+      },
+      "strict_comparison": {
+        "path": "/private/tmp/amapsim-native-core-20261028/strict-bending-merisier6-comparison.json",
+        "sha256": "fd2c3ded4acef20f27abac577c4b1ba205ec4f10c78410996de200a069e31c45"
+      },
+      "input": "/private/tmp/amapsim-native-core-20261028/original-inputs/merisier.fpa",
+      "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+      "seed": 1,
+      "stage": 6,
+      "counts": {
+        "axes": 637,
+        "cancelled_events": 0,
+        "geometry_organs": 2334,
+        "processed_events": 3762,
+        "realized": 2334,
+        "tests": 2334
+      },
+      "last_event_time": 5.052600010001008,
+      "requested_horizon": 6.0,
+      "strict_full_pass": true,
+      "axis_difference_count": 0,
+      "geometry": {
+        "base": {
+          "checked_values": 7002,
+          "mismatches": 0,
+          "max_absolute_error": 5.960464477539063e-08,
+          "max_tolerance_fraction": 0.031113174951716244
+        },
+        "tip": {
+          "checked_values": 7002,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "length": {
+          "checked_values": 2334,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "diameter_bottom": {
+          "checked_values": 2334,
+          "mismatches": 0,
+          "max_absolute_error": 2.384185791015625e-07,
+          "max_tolerance_fraction": 0.07937231736449618
+        },
+        "diameter_top": {
+          "checked_values": 2334,
+          "mismatches": 0,
+          "max_absolute_error": 2.384185791015625e-07,
+          "max_tolerance_fraction": 0.07937231736449618
+        },
+        "frame_main": {
+          "checked_values": 7002,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_secondary": {
+          "checked_values": 7002,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_normal": {
+          "checked_values": 7002,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        }
+      },
+      "warm_summary": {
+        "sample_count": 7,
+        "growth_geometry": {
+          "allocated_bytes": 10839440.0,
+          "allocation_count": 247561.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.016545999999999998,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.016545375
+        },
+        "target": {
+          "allocated_bytes": 12023968.0,
+          "allocation_count": 272495.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.017546999999999997,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.017545416
+        }
+      },
+      "phase_medians": {
+        "geometry": {
+          "allocated_bytes": 262832,
+          "allocation_count": 4984,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.000717,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.00071525
+        },
+        "growth": {
+          "allocated_bytes": 10576608,
+          "allocation_count": 242577,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.015828,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.01583275
+        },
+        "parse": {
+          "allocated_bytes": 4432992,
+          "allocation_count": 78484,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.00204,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.00202975
+        },
+        "setup": {
+          "allocated_bytes": 1184528,
+          "allocation_count": 24934,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.00101,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.001009916
+        }
+      },
+      "target_cpu_samples": [
+        0.017974,
+        0.017560999999999997,
+        0.018094000000000002,
+        0.017497,
+        0.017485,
+        0.017546999999999997,
+        0.017419
+      ],
+      "target_wall_samples": [
+        0.017992542,
+        0.017573084,
+        0.018215916,
+        0.017500375000000002,
+        0.017491375,
+        0.017545416,
+        0.017426291
+      ],
+      "all_warm_compile_and_recompile_zero": true,
+      "all_eight_observation_hashes_equal": true,
+      "observation_sha256": "e6ab385aa87c917588bbd89796482bd79db892d3d9487ffd66ba96b7a997c3a1",
+      "accepted_cpu_ratio_julia_over_cpp": 1.1594423153165054,
+      "accepted_wall_ratio_julia_over_cpp": 1.1572730031000593,
+      "cpp_report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-merisier6/result.json",
+        "sha256": "8ead4e0deda66f6cc1dad15d862283f52dd3e96d1c31c15678448a9913da3ad9"
+      }
+    },
+    "rauh14": {
+      "report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh14.toml",
+        "sha256": "78ed532541327cfc9dcbebdd47f11f2ec1985e9cdbd8b6bcf5755ede9fc74e27"
+      },
+      "snapshot": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-rauh14-snapshot.toml",
+        "sha256": "b9428b7d750903daa2615f4f1d02285ce0666f08fa94c8376c2493f84a94a990"
+      },
+      "strict_comparison": {
+        "path": "/private/tmp/amapsim-native-core-20261028/strict-bending-rauh14-comparison.json",
+        "sha256": "90fd08a807ee2811bc78343bb718372bc478c81edfe568cc494e6db9e03f4fd6"
+      },
+      "input": "/private/tmp/amapsim-native-core-20261028/original-inputs/mod_Rauh.fpa",
+      "input_sha256": "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754",
+      "seed": 1,
+      "stage": 14,
+      "counts": {
+        "axes": 28333,
+        "cancelled_events": 34800,
+        "geometry_organs": 50464,
+        "processed_events": 211193,
+        "realized": 50464,
+        "tests": 51154
+      },
+      "last_event_time": 13.640100010000987,
+      "requested_horizon": 14.0,
+      "strict_full_pass": true,
+      "axis_difference_count": 0,
+      "geometry": {
+        "base": {
+          "checked_values": 151392,
+          "mismatches": 0,
+          "max_absolute_error": 5.960464477539063e-08,
+          "max_tolerance_fraction": 0.034871129208762223
+        },
+        "tip": {
+          "checked_values": 151392,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "length": {
+          "checked_values": 50464,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "diameter_bottom": {
+          "checked_values": 50464,
+          "mismatches": 0,
+          "max_absolute_error": 9.5367431640625e-07,
+          "max_tolerance_fraction": 0.10526207203336219
+        },
+        "diameter_top": {
+          "checked_values": 50464,
+          "mismatches": 0,
+          "max_absolute_error": 9.5367431640625e-07,
+          "max_tolerance_fraction": 0.10526207203336219
+        },
+        "frame_main": {
+          "checked_values": 151392,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_secondary": {
+          "checked_values": 151392,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_normal": {
+          "checked_values": 151392,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        }
+      },
+      "warm_summary": {
+        "sample_count": 7,
+        "growth_geometry": {
+          "allocated_bytes": 838378928.0,
+          "allocation_count": 20426793.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 1.4614150000000001,
+          "gc_seconds": 0.229554708,
+          "recompile_seconds": 0.0,
+          "seconds": 1.475476458
+        },
+        "target": {
+          "allocated_bytes": 839380400.0,
+          "allocation_count": 20444599.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 1.4620860000000002,
+          "gc_seconds": 0.229554708,
+          "recompile_seconds": 0.0,
+          "seconds": 1.4761079579999998
+        }
+      },
+      "phase_medians": {
+        "geometry": {
+          "allocated_bytes": 9773520,
+          "allocation_count": 141491,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.028258,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.027983916
+        },
+        "growth": {
+          "allocated_bytes": 828605712,
+          "allocation_count": 20285308,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 1.431661,
+          "gc_seconds": 0.229554708,
+          "recompile_seconds": 0.0,
+          "seconds": 1.447492542
+        },
+        "parse": {
+          "allocated_bytes": 2175472,
+          "allocation_count": 40369,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.001256,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.001185166
+        },
+        "setup": {
+          "allocated_bytes": 1001472,
+          "allocation_count": 17806,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.000629,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.0006315
+        }
+      },
+      "target_cpu_samples": [
+        1.543734,
+        1.5407,
+        1.5334439999999998,
+        1.4620860000000002,
+        1.4173660000000001,
+        1.441754,
+        1.426186
+      ],
+      "target_wall_samples": [
+        1.6960765839999998,
+        1.580819999,
+        1.5902850419999999,
+        1.4652734170000001,
+        1.408435875,
+        1.4761079579999998,
+        1.4347526660000003
+      ],
+      "all_warm_compile_and_recompile_zero": true,
+      "all_eight_observation_hashes_equal": true,
+      "observation_sha256": "daa2ea2fa886056eb8b63013d463c4491bfb94fff06b700c87d8d8ec9c1437f6",
+      "accepted_cpu_ratio_julia_over_cpp": 0.22416445773406984,
+      "accepted_wall_ratio_julia_over_cpp": 0.22572950071858083,
+      "cpp_report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-rauh14/result.json",
+        "sha256": "2f00e3ddf3a84fc39341a8dd3a61e4d2940f6f1bbf883d4b79931f978e355227"
+      }
+    },
+    "merisier20": {
+      "report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-merisier20.toml",
+        "sha256": "fd94ea66c26772aae56328dd5d86d00aa3a3800876026915f2d78c71dd635720"
+      },
+      "snapshot": {
+        "path": "/private/tmp/amapsim-native-core-20261028/discovery-bending-merisier20-snapshot.toml",
+        "sha256": "8c9befc54b8aeeb502c347ce45fc823981c85113d1c685ff62df3c88f8f53390"
+      },
+      "strict_comparison": {
+        "path": "/private/tmp/amapsim-native-core-20261028/strict-bending-merisier20-comparison.json",
+        "sha256": "0e01db42b2a48189aa4035a4c1a6bd4d0648b61586c0d79a45210f81df20c82d"
+      },
+      "input": "/private/tmp/amapsim-native-core-20261028/original-inputs/merisier.fpa",
+      "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+      "seed": 1,
+      "stage": 20,
+      "counts": {
+        "axes": 10059,
+        "cancelled_events": 2219,
+        "geometry_organs": 56951,
+        "processed_events": 179644,
+        "realized": 56951,
+        "tests": 56951
+      },
+      "last_event_time": 19.092600010001046,
+      "requested_horizon": 20.0,
+      "strict_full_pass": true,
+      "axis_difference_count": 0,
+      "geometry": {
+        "base": {
+          "checked_values": 170853,
+          "mismatches": 0,
+          "max_absolute_error": 6.103515625e-05,
+          "max_tolerance_fraction": 0.10980496880660447
+        },
+        "tip": {
+          "checked_values": 170853,
+          "mismatches": 0,
+          "max_absolute_error": 6.103515625e-05,
+          "max_tolerance_fraction": 0.19790869877999182
+        },
+        "length": {
+          "checked_values": 56951,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "diameter_bottom": {
+          "checked_values": 56951,
+          "mismatches": 0,
+          "max_absolute_error": 9.5367431640625e-07,
+          "max_tolerance_fraction": 0.1181371821954744
+        },
+        "diameter_top": {
+          "checked_values": 56951,
+          "mismatches": 0,
+          "max_absolute_error": 9.5367431640625e-07,
+          "max_tolerance_fraction": 0.1181371821954744
+        },
+        "frame_main": {
+          "checked_values": 170853,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_secondary": {
+          "checked_values": 170853,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        },
+        "frame_normal": {
+          "checked_values": 170853,
+          "mismatches": 0,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0
+        }
+      },
+      "warm_summary": {
+        "sample_count": 7,
+        "growth_geometry": {
+          "allocated_bytes": 500348000.0,
+          "allocation_count": 11679871.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.811519,
+          "gc_seconds": 0.036083417,
+          "recompile_seconds": 0.0,
+          "seconds": 0.806497126
+        },
+        "target": {
+          "allocated_bytes": 501532528.0,
+          "allocation_count": 11704805.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.812517,
+          "gc_seconds": 0.036083417,
+          "recompile_seconds": 0.0,
+          "seconds": 0.807495418
+        }
+      },
+      "phase_medians": {
+        "geometry": {
+          "allocated_bytes": 6139008,
+          "allocation_count": 82045,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.029302,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.029371875
+        },
+        "growth": {
+          "allocated_bytes": 494208992,
+          "allocation_count": 11597826,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.780723,
+          "gc_seconds": 0.036083417,
+          "recompile_seconds": 0.0,
+          "seconds": 0.775908417
+        },
+        "parse": {
+          "allocated_bytes": 4434160,
+          "allocation_count": 78502,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.002117,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.002055125
+        },
+        "setup": {
+          "allocated_bytes": 1184528,
+          "allocation_count": 24934,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.001013,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.001011625
+        }
+      },
+      "target_cpu_samples": [
+        0.8383050000000001,
+        0.80197,
+        0.804891,
+        0.8185290000000001,
+        0.802195,
+        0.8314549999999999,
+        0.812517
+      ],
+      "target_wall_samples": [
+        0.838584791,
+        0.806254333,
+        0.803345041,
+        0.812605666,
+        0.7969130829999999,
+        0.8361014579999999,
+        0.807495418
+      ],
+      "all_warm_compile_and_recompile_zero": true,
+      "all_eight_observation_hashes_equal": true,
+      "observation_sha256": "177bdb4a86c4e5dcd5ffd5bb6d7834bff77eb812d04477939bc5e10b483493c1",
+      "accepted_cpu_ratio_julia_over_cpp": 0.45178712125045395,
+      "accepted_wall_ratio_julia_over_cpp": 0.44753026624183845,
+      "cpp_report": {
+        "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/qualified-original-frame-medians-merisier20/result.json",
+        "sha256": "4e3374b4e0240de92a46cdf95f283a4114a4a96fe8c87eed581107064d67e5f9"
+      }
+    }
+  },
+  "artifacts": {
+    "portable-native-three-items-gate.toml": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-native-three-items-gate.toml",
+      "sha256": "b8464d330dfa8b2cf31c5c71280e25aafbd0c498ae84564882ad8e7e1ad56e2f"
+    },
+    "production-packaging-checkpoint.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/production-packaging-checkpoint.json",
+      "sha256": "ca9992e3553279818aed0194a7164e908eb5ceebeba7feed38314e198931e97b"
+    },
+    "production-packaging-final.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/production-packaging-final.json",
+      "sha256": "401d5830719a858617b42ff01c22a10c5a51f83a7aa217273f56ad6d8e4c3dda"
+    },
+    "original-bending-target-fixed-source-sha256.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-source-sha256.json",
+      "sha256": "7d61dccca409117610f9941830f75b486072809c44e6889efaf792a869875e36"
+    },
+    "original-bending-target-fixed-verified-paths.toml": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-verified-paths.toml",
+      "sha256": "d33c3c7d71058f322f6ec397994bf09fcde31ad9aa78f565c847d34605e9258f"
+    },
+    "original-bending-target-fixed-launch.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-launch.json",
+      "sha256": "cf847b1725c38cd43295810aa799fccbcfd7d0d2c71716ff71bf989606ab279c"
+    },
+    "original-bending-target-fixed-launch-clock.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-launch-clock.json",
+      "sha256": "cb3965ff7353d11d58c3c4cd19bae080b0ef367976ee1f340880d0185dc5a9d5"
+    },
+    "original-bending-target-fixed-env.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-env.json",
+      "sha256": "5ee68014666ceea5242270086bbcfaaf943552bf39b9f5411cbad85ae32fc496"
+    },
+    "original-bending-target-fixed-stopped.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-stopped.json",
+      "sha256": "9ccc6aad1d2c57593d263198fddf2006b61ab2fcf971ab780793ca1c481043d9"
+    },
+    "original-bending-target-fixed-watch-summary.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/original-bending-target-fixed-watch-summary.json",
+      "sha256": "b5b8a63d1f9bd1c72b4ab8004611da46842747fba668d82eb1c340df205f102e"
+    },
+    "lifetime-ledger.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/lifetime-ledger.json",
+      "sha256": "a6909356f2999cabbcdf1cfa18ae68c39550c77a9e115bfc0883898b797fcc36"
+    },
+    "source-pins.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/source-pins.json",
+      "sha256": "bff928a6a8c6a332791dfea56d8dc4f13aecf2e57210320316d5bf7705e43964"
+    },
+    "final-owned-cleanup.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/final-owned-cleanup.json",
+      "sha256": "cec110732cf4ebb4032e0ab4f855f4c65619b7f63a9e633d70109e34335b8028"
+    },
+    "portable-benchmark-smoke-watch-summary.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-watch-summary.json",
+      "sha256": "537ef67b014ca601522ebc0d73961c1afdfc412766354ae20c556c955b3933bf"
+    },
+    "portable-benchmark-clock-body-proof.json": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-clock-body-proof.json",
+      "sha256": "83fa10930577059491f0a8b5bba0cee583e12641c97cd116839756cf0d2f390c"
+    }
+  },
+  "test_counts": {
+    "broken": 0,
+    "complete": true,
+    "errored": 0,
+    "execution": "Discover exact @testitem AST bodies in three files and execute in isolated modules with normal Test; TestItemRunner not used",
+    "failed": 0,
+    "passed": 7780,
+    "items": [
+      {
+        "file": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-arena.jl",
+        "name": "Native arena matches independent C++ structure and analytic geometry",
+        "sha256": "e907290ae20a875aec32353b2fa1d4b0b8c7820c22250f5284cd63a0f90d4461"
+      },
+      {
+        "file": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-originals.jl",
+        "name": "Original Rauh and Merisier native architecture and geometry",
+        "sha256": "8131d1adfb7cd6136538e38ad781ff8f9da711e069a8f87a36b381b902f5a81e"
+      },
+      {
+        "file": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/test-native-age-limit.jl",
+        "name": "Native maximum physiological age follows the C++ integer boundary",
+        "sha256": "ccaf8a136a05398847a8884884b724ba8a0b5aca023574d938b3c6e478f53260"
+      }
+    ]
+  },
+  "runtime": {
+    "julia": "1.13.1",
+    "optimization": 2,
+    "compute_threads": 1,
+    "control_threads": 1,
+    "gc_threads": 1,
+    "revise_loaded": false,
+    "launch_control": "Kaimon controller35d42da5; bounded600s child7e5d84ef/PID66315; actual lifetime through confirmed cleanup105.912550s",
+    "stop_proof": {
+      "stopped": true,
+      "reason": "complete",
+      "observed_until_cleanup": 105.91254997253418,
+      "returncode": 0
+    },
+    "unrelated_sessions": "No eval/stop commands sent to viewer11a2a238, MAESPA, CI, or other unrelated sessions; current liveness not re-queried."
+  },
+  "environment": {
+    "Project.toml": {
+      "path": "/private/tmp/amapsim-native-core-20261028/baseline-environment/Project.toml",
+      "sha256": "4641a95f96a60bf1d50e5c4dec7a013798b7ea3678d90e0947ada9d3f6337872"
+    },
+    "Manifest.toml": {
+      "path": "/private/tmp/amapsim-native-core-20261028/baseline-environment/Manifest.toml",
+      "sha256": "8b5ae4006d54aa9e6bc15ea00c1a4f1d8cd44e75ba2308b09296ec79c39805bf"
+    }
+  },
+  "portable_source_proof": {
+    "native_stochastic.jl": {
+      "repository_path": "dev/native/parameters.jl",
+      "sha256": "3d8d0ad815eba92a6521c50bbf53ae5d4e8321eb32246da8896501dc77d9c83d",
+      "repository_sha256": "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
+      "postmeasurement_change": "Outside-module introductory docstring only; complete module body byte-identical",
+      "module_body_sha256": "258b3e6562421a1bd856e8fe2e4d164c449dba35c72dd3f6f361a99049b0ed16"
+    },
+    "native_plant_engine.jl": {
+      "repository_path": "dev/native/engine.jl",
+      "sha256": "87ba62140a54c81a8f8139cb8fa18c4062665c99fa9b065ea174123e749ce714"
+    },
+    "native_geometry_primitives.jl": {
+      "repository_path": "dev/native/geometry_primitives.jl",
+      "sha256": "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4"
+    },
+    "native_geometry_scalars.jl": {
+      "repository_path": "dev/native/geometry_scalars.jl",
+      "sha256": "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46"
+    },
+    "native_plant_geometry.jl": {
+      "repository_path": "dev/native/geometry.jl",
+      "sha256": "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844"
+    },
+    "native_legacy_rng.jl": {
+      "repository_path": "dev/native/random.jl",
+      "sha256": "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+    },
+    "native_legacy_parameters.jl": {
+      "repository_path": "dev/native/legacy_parameters.jl",
+      "sha256": "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c"
+    },
+    "native_loader.jl": {
+      "repository_path": "dev/native/native.jl",
+      "sha256": "be6b5e17ce3a10044332665c0f37f989bea150b57f5267868c0aa29050c07f77"
+    },
+    "native_geometry_bending.jl": {
+      "repository_path": "dev/native/geometry_bending.jl",
+      "sha256": "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+    }
+  },
+  "all_four_original_cpu_and_wall_ratios_at_most_1_5": true,
+  "cpp_clock_contract": "Within each fresh simulation: full normalized-parameter-to-native setup (both ordinary growth and source-precision geometry compilers, arena/queue and observed LP64 RNG construction) + complete scheduled growth + retained analytic cone geometry with dimensions/endpoints/all3rawbasisvectors. Geometry draw preparation is inside geometry clock. C++ setup subtracts the timed AxisReference::readAxis parse scope; CLI/file-open work outside that scope stays charged.",
+  "portable_benchmark_smoke": {
+    "classification": "Reproducibility smoke only; accepted seven-sample measurements unchanged",
+    "complete": true,
+    "strict_passed": true,
+    "report": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-output/discovery-portable-merisier6.toml",
+      "sha256": "268fb08d0b2280f629c7aba9565a3fad4d2bf94fcfb35b049f2e3bda4fd44a10"
+    },
+    "comparison": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-output/strict-portable-merisier6-comparison.json",
+      "sha256": "e55e21f99b5245782dd4e0e36ee66bef03882c6b9e96ccc84c392641e699225a"
+    },
+    "source": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-source-sha256.json",
+      "sha256": "4644d675f0db877c6b49369ff753f91462586acdc74606fdd3ddf9546b8934b1"
+    },
+    "phase_body_proof": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-clock-body-proof.json",
+      "sha256": "83fa10930577059491f0a8b5bba0cee583e12641c97cd116839756cf0d2f390c"
+    },
+    "stop_proof": {
+      "path": "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-watch-summary.json",
+      "sha256": "537ef67b014ca601522ebc0d73961c1afdfc412766354ae20c556c955b3933bf"
+    },
+    "warm_samples": 1,
+    "warm_compile_zero": true
+  }
+}

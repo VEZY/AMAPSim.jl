@@ -1,0 +1,22 @@
+# Independent C++ age-limit boundaries, including original Merisier.
+
+[[cases]]
+name = "merisier7"
+input = "merisier.fpa"
+stage = 7.0
+last_event_time = 6.055100010001008
+axes = 989
+organs = 3847
+axis_sha256 = "b4c4cf51613e2fd2a7d39c0c56b2dfdd86f47e96df5c55dea7bc430e27d44694"
+cpp_snapshot_sha256 = "4a41d55ff041d6ffc25f7a278ed464beb65c97145f7277093b79040c92b5d1b5"
+
+[[cases]]
+name = "fractional-maximum-age"
+input = "fractional-maximum-age-v2.fpa"
+input_sha256 = "88ce53cc0977ae26d316f3a810686ee8f93de5ef9a3ba4b8c96889dbb97b35c7"
+stage = 5.0
+last_event_time = 3
+axes = 1
+organs = 48
+axis_sha256 = "51cec6d39fd44e4d8a707505da4799c0953693d47ae1142645bd6986d96198f4"
+cpp_snapshot_sha256 = "0ad14a29d1eb8ae650313a557b114fbd668f0843e7affe445bcb2b4d5eb02f26"

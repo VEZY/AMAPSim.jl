@@ -1,0 +1,183 @@
+complete = true
+independent_cpp_comparison_required = true
+input = "/private/tmp/amapsim-native-core-20261028/original-inputs/merisier.fpa"
+input_sha256 = "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce"
+julia = "1.13.1"
+label = "portable-merisier6"
+opt_level = 2
+seed = 1
+snapshot = "/private/tmp/amapsim-native-core-20261028/portable-benchmark-smoke-output/discovery-portable-merisier6-snapshot.toml"
+stage = 6.0
+support = "Original biological input, natural source-compatible LP64 RNG, standard scientific growth tables and explicit source-Float32 geometry import; no MTG/PSE in hot path. Timing is unqualified until a separate complete C++ output comparison passes."
+target_clock = "Each fresh setup compiles normalized parameter records to concrete native config and initializes arena/queue; then full growth and retained analytic geometry including3basisvectors. Parsing measured separately; snapshots/export/validation/explicitGC outside clocks."
+threads = 1
+
+[[samples]]
+development_time = 6.0
+last_event_time = 5.052600010001008
+observation_sha256 = "e6ab385aa87c917588bbd89796482bd79db892d3d9487ffd66ba96b7a997c3a1"
+sample = 0
+warm = false
+
+    [samples.counts]
+    axes = 637
+    cancelled_events = 0
+    geometry_organs = 2334
+    processed_events = 3762
+    realized = 2334
+    tests = 2334
+
+    [samples.growth_geometry]
+    allocated_bytes = 1536114512
+    allocation_count = 15686145
+    compile_seconds = 6.0265397929999995
+    cpu_seconds = 6.093303
+    gc_seconds = 0.217172961
+    recompile_seconds = 0.0
+    seconds = 6.044167001
+
+    [samples.phases.geometry]
+    allocated_bytes = 226755936
+    allocation_count = 4362751
+    compile_seconds = 0.898391167
+    cpu_seconds = 0.905227
+    gc_seconds = 0.0343215
+    recompile_seconds = 0.0
+    seconds = 0.899482542
+
+    [samples.phases.growth]
+    allocated_bytes = 1309358576
+    allocation_count = 11323394
+    compile_seconds = 5.128148626
+    cpu_seconds = 5.188076
+    gc_seconds = 0.182851461
+    recompile_seconds = 0.0
+    seconds = 5.144684459
+
+    [samples.phases.parse]
+    allocated_bytes = 207649472
+    allocation_count = 3657147
+    compile_seconds = 0.960758831
+    cpu_seconds = 0.970753
+    gc_seconds = 0.013337625
+    recompile_seconds = 0.0
+    seconds = 0.964290208
+
+    [samples.phases.setup]
+    allocated_bytes = 151325872
+    allocation_count = 2587933
+    compile_seconds = 0.917275665
+    cpu_seconds = 0.925217
+    gc_seconds = 0.013312459
+    recompile_seconds = 0.0
+    seconds = 0.919321541
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 1687440384
+    allocation_count = 18274078
+    compile_seconds = 6.9438154579999996
+    cpu_seconds = 7.01852
+    gc_seconds = 0.23048542
+    recompile_seconds = 0.0
+    seconds = 6.9634885419999994
+[[samples]]
+development_time = 6.0
+last_event_time = 5.052600010001008
+observation_sha256 = "e6ab385aa87c917588bbd89796482bd79db892d3d9487ffd66ba96b7a997c3a1"
+sample = 1
+warm = true
+
+    [samples.counts]
+    axes = 637
+    cancelled_events = 0
+    geometry_organs = 2334
+    processed_events = 3762
+    realized = 2334
+    tests = 2334
+
+    [samples.growth_geometry]
+    allocated_bytes = 10844240
+    allocation_count = 247620
+    compile_seconds = 0.0
+    cpu_seconds = 0.01636
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.01626175
+
+    [samples.phases.geometry]
+    allocated_bytes = 262832
+    allocation_count = 4984
+    compile_seconds = 0.0
+    cpu_seconds = 0.000695
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000694042
+
+    [samples.phases.growth]
+    allocated_bytes = 10581408
+    allocation_count = 242636
+    compile_seconds = 0.0
+    cpu_seconds = 0.015665
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.015567708
+
+    [samples.phases.parse]
+    allocated_bytes = 4435248
+    allocation_count = 78513
+    compile_seconds = 0.0
+    cpu_seconds = 0.002186
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002100417
+
+    [samples.phases.setup]
+    allocated_bytes = 1184528
+    allocation_count = 24934
+    compile_seconds = 0.0
+    cpu_seconds = 0.001012
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001010542
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 12028768
+    allocation_count = 272554
+    compile_seconds = 0.0
+    cpu_seconds = 0.017372
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.017272291999999998
+
+[source_sha256]
+"core.jl" = "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2"
+"engine.jl" = "87ba62140a54c81a8f8139cb8fa18c4062665c99fa9b065ea174123e749ce714"
+"geometry.jl" = "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844"
+"geometry_bending.jl" = "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+"geometry_primitives.jl" = "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4"
+"geometry_scalars.jl" = "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46"
+"legacy_parameters.jl" = "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c"
+"native.jl" = "be6b5e17ce3a10044332665c0f37f989bea150b57f5267868c0aa29050c07f77"
+"parameters.jl" = "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35"
+"random.jl" = "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+
+[warm_summary]
+sample_count = 1
+
+    [warm_summary.growth_geometry]
+    allocated_bytes = 1.084424e7
+    allocation_count = 247620.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.01636
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.01626175
+
+    [warm_summary.target]
+    allocated_bytes = 1.2028768e7
+    allocation_count = 272554.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.017372
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.017272291999999998

@@ -1,0 +1,23 @@
+{
+  "measured_driver": "/private/tmp/amapsim-native-core-20261028/original-plant-benchmark.jl",
+  "portable_driver": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/native_core_benchmark.jl",
+  "portable_sha256": "aee172ad3dbc02a6c7e0ebff8312fdeb1ada06e9583643f0cb797fa6809c7787",
+  "normalization": "Remove necessary NativeAMAP sibling-module qualification in prepare and omit next-function documentation outside the sample method. No operation normalization.",
+  "phase_bodies": {
+    "metric": {
+      "identical_after_necessary_module_qualification": true,
+      "normalized_measured_sha256": "bdc2e839a5d3c9732d8bff7f3a32df68a2b58e9d4f24341cfaa72714fe4b0f35",
+      "normalized_portable_sha256": "bdc2e839a5d3c9732d8bff7f3a32df68a2b58e9d4f24341cfaa72714fe4b0f35"
+    },
+    "sample": {
+      "identical_after_necessary_module_qualification": true,
+      "normalized_measured_sha256": "92315b925baa03fa50d253035aa52230a1059d3d8d52cc4c38cdb5e6b90cb692",
+      "normalized_portable_sha256": "92315b925baa03fa50d253035aa52230a1059d3d8d52cc4c38cdb5e6b90cb692"
+    },
+    "prepare": {
+      "identical_after_necessary_module_qualification": true,
+      "normalized_measured_sha256": "f322bc13c508a40caf751eb0c3cf053e914fe586ca6474d22deb6882442e8e26",
+      "normalized_portable_sha256": "f322bc13c508a40caf751eb0c3cf053e914fe586ca6474d22deb6882442e8e26"
+    }
+  }
+}

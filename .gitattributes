@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the original FPA bytes used by independent native-reference hashes.
+test/fixtures/native_originals/*.fpa -text

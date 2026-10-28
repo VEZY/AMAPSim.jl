@@ -1,0 +1,9 @@
+threads_compute = 1
+julia = "1.13.1"
+threads_control = 1
+optlevel = 2
+plantgeom = "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline"
+project = "/private/tmp/amapsim-native-core-20261028/baseline-environment/Project.toml"
+amap = "/private/tmp/amapsim-native-core-20261028/amap-baseline"
+pse = "/private/tmp/amapsim-native-core-20261028/pse-baseline"
+mtg = "/private/tmp/amapsim-native-core-20261028/mtg-baseline"

@@ -1,0 +1,27 @@
+complete = true
+input_sha256 = "88ce53cc0977ae26d316f3a810686ee8f93de5ef9a3ba4b8c96889dbb97b35c7"
+
+[[rows]]
+last_event_time = 3.0
+policy = "source_long_cap"
+root_growth_units = 3
+
+    [rows.counts]
+    axes = 1
+    cancelled_events = 0
+    geometry_organs = 0
+    processed_events = 48
+    realized = 48
+    tests = 48
+[[rows]]
+last_event_time = 4.0
+policy = "counterfactual_fractional"
+root_growth_units = 4
+
+    [rows.counts]
+    axes = 1
+    cancelled_events = 0
+    geometry_organs = 0
+    processed_events = 64
+    realized = 64
+    tests = 64

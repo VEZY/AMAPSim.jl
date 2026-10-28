@@ -1,0 +1,22 @@
+{
+  "amap": {
+    "commit": "b6593e301c25ebdd85f572b291c46ba14673de52",
+    "tree": "a8b7b24cd85e79cb9825b6d984671ffad1d13507",
+    "archive": "/private/tmp/amapsim-native-core-20261028/amap-baseline"
+  },
+  "pse": {
+    "commit": "3d1e9e3f17d626ee0146c4253f201bf858cb4600",
+    "tree": "73bba29baf474c44073b6ed74b582677417f564d",
+    "archive": "/private/tmp/amapsim-native-core-20261028/pse-baseline"
+  },
+  "mtg": {
+    "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+    "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee",
+    "archive": "/private/tmp/amapsim-native-core-20261028/mtg-baseline"
+  },
+  "plantgeom": {
+    "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+    "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13",
+    "archive": "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline"
+  }
+}

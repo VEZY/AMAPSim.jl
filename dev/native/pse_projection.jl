@@ -149,12 +149,80 @@ end
 function _domain_relation(model, selector, group, plant; source_context=false)
     _selector_labels_match(selector, group.mapping, PSE.model_object(model, plant.id)) || return :disjoint
     _plant_in_scope(model, selector, plant.id; source_context) || return :disjoint
+    return _domain_id_relation(selector, group, plant)
+end
+
+function _domain_id_relation(selector, group, plant)
     selected = _selector_ids(selector, plant.id, group.mapping.symbol)
     isnothing(selected) && return :covers
     isempty(selected) && return :disjoint
     isnothing(group.ids) && return :partial
     isempty(intersect(selected, group.ids)) && return :disjoint
     issubset(group.ids, selected) ? :covers : :partial
+end
+
+function _execution_contexts(model, spec)
+    criteria = PSE.applies_to(spec).criteria
+    keywords = (; (name => value for (name, value) in pairs(criteria)
+        if name !== :selectors)...)
+    return PSE.resolve_object_ids(model, PSE.Many(criteria.selectors...; keywords...))
+end
+
+function _relative_root_relation(model, spec, scope, selector, group, plant, role)
+    contexts = _execution_contexts(model, spec)
+    if isempty(contexts)
+        scales = _criterion(PSE.applies_to(spec).criteria, :scale)
+        scales = scales isa Tuple ? scales : (scales,)
+        all(scale -> scale in (:Scene, :Plant), scales) || throw(ArgumentError(
+            "relative native $role scopes require known execution roots; cannot infer scopes of unborn native objects"))
+        return :disjoint
+    end
+    scope isa PSE.Self && return :disjoint # Existing roots are not native arena entities.
+    for context in contexts
+        scoped_ids = try
+            PSE.resolve_object_ids(model, PSE.Many(scope); context)
+        catch error
+            throw(ArgumentError("cannot resolve native $role scope $(repr(scope)) from execution object $(repr(context.value)): $(sprint(showerror, error))"))
+        end
+        plant.id in scoped_ids && return _domain_id_relation(selector, group, plant)
+    end
+    return :disjoint
+end
+
+function _output_domain_relation(model, spec, selector, group, plant)
+    _selector_labels_match(selector, group.mapping, PSE.model_object(model, plant.id)) ||
+        return :disjoint
+    isnothing(_criterion(selector.criteria, :relation)) || throw(ArgumentError(
+        "native property ownership does not support relation OutputTo selectors; use an explicit scene or plant scope"))
+    scope = _scope(selector)
+    if isnothing(scope) || scope isa Union{PSE.SceneScope,PSE.Scope}
+        return _domain_relation(model, selector, group, plant; source_context=true)
+    end
+    return _relative_root_relation(model, spec, scope, selector, group, plant, :OutputTo)
+end
+
+function _input_domain_relation(model, spec, selector, group, plant)
+    _selector_labels_match(selector, group.mapping, PSE.model_object(model, plant.id)) ||
+        return :disjoint
+    isnothing(_criterion(selector.criteria, :relation)) || throw(ArgumentError(
+        "native property discovery does not support relation input selectors; use an explicit scene or plant scope"))
+    scope = _scope(selector)
+    if scope isa Union{PSE.SceneScope,PSE.Scope}
+        return _domain_relation(model, selector, group, plant; source_context=true)
+    elseif isnothing(scope) || scope isa PSE.Self
+        spec in group.specs && return _domain_id_relation(selector, group, plant)
+        # PSE defaults unscoped inputs to Self(), except scene consumers whose
+        # dependency scope defaults to SceneScope().
+        if isnothing(scope)
+            for context in _execution_contexts(model, spec)
+                object = PSE.model_object(model, context)
+                (object.scale === :Scene || object.kind === :scene) &&
+                    return _domain_id_relation(selector, group, plant)
+            end
+        end
+        return :disjoint
+    end
+    return _relative_root_relation(model, spec, scope, selector, group, plant, :input)
 end
 
 function _canonical_owner(model, variable, group, plant)
@@ -168,7 +236,7 @@ function _canonical_owner(model, variable, group, plant)
             for destination in destinations
                 vars = destination.vars
                 !isnothing(vars) && !(variable in vars) && continue
-                relation = _domain_relation(model, destination.selector, group, plant; source_context=true)
+                relation = _output_domain_relation(model, spec, destination.selector, group, plant)
                 relation == :partial && return :partial
                 relation == :covers && (result = :owned)
             end
@@ -201,7 +269,7 @@ function _plan_properties!(model, group, plant, aliases, status_factory, geometr
                 # A named different source cannot be provided under the local
                 # input name. Let its explicitly selected producer supply it.
                 source != name && !isnothing(producer) && producer != group.publisher && continue
-                _domain_relation(model, binding, group, plant; source_context=true) == :disjoint && continue
+                _input_domain_relation(model, spec, binding, group, plant) == :disjoint && continue
                 push!(needed, source)
                 declaration isa PSE.Required && push!(required, source)
             else
@@ -219,7 +287,7 @@ function _plan_properties!(model, group, plant, aliases, status_factory, geometr
             !isnothing(producer) && producer != group.publisher && continue
             scope = _scope(binding)
             scope isa PSE.Self && !(spec in group.specs) && continue
-            relation = _domain_relation(model, binding, group, plant; source_context=true)
+            relation = _input_domain_relation(model, spec, binding, group, plant)
             relation == :disjoint && continue
             source = _criterion(binding.criteria, :var, name)
             push!(needed, source)
@@ -475,7 +543,8 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     # PSE uses stable topological order. Growth is first even when a projected
     # output-only model needs no native-property writer/dependency edge.
     pushfirst!(model.applications, PSE.ModelSpec(NativeArchitecture();
-        name=_ARCHITECTURE, on=PSE.Many(scale=:Plant)))
+        name=_ARCHITECTURE, on=PSE.Many(scale=:Plant,
+            id=Tuple(plant.id for plant in declarations))))
     append!(model.applications, publishers)
     for plant in declarations
         isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id])

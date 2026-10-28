@@ -23,6 +23,7 @@ PlantSimEngine.@process "native_pse_leaf_area" verbose=false
 PlantSimEngine.@process "native_pse_area_observation" verbose=false
 PlantSimEngine.@process "native_pse_external_length" verbose=false
 PlantSimEngine.@process "native_pse_clock" verbose=false
+PlantSimEngine.@process "native_pse_distributed_length" verbose=false
 
 struct ReadLength <: AbstractNative_Pse_Length_ObservationModel end
 PlantSimEngine.inputs_(::ReadLength) = (Length=Required(Real),)
@@ -83,6 +84,19 @@ function PlantSimEngine.run!(model::NativeClock, status, environment, constants,
     status.clock_calls += 1
     status.development_increment = model.increments[
         min(status.clock_calls, length(model.increments))]
+    return nothing
+end
+
+struct DistributedLength <: AbstractNative_Pse_Distributed_LengthModel
+    value::Float64
+end
+PlantSimEngine.inputs_(::DistributedLength) = NamedTuple()
+PlantSimEngine.outputs_(::DistributedLength) = (Length=Distributed(Default(0.0)),)
+function PlantSimEngine.run!(model::DistributedLength, status, environment, constants, context)
+    targets = output_targets(context, (:Length,))
+    for index in eachindex(object_ids(targets))
+        targets.columns.Length[index] = model.value
+    end
     return nothing
 end
 
@@ -432,6 +446,88 @@ function check_restricted_selectors()
                     native(model, plant_id).plant.organs) == 46
             end
         end
+    end
+
+    @testset "Distributed ownership follows each producer's relative output scope" begin
+        parameters = read_parameters(BRANCH46)
+        plants = (Adapter.NativePlant(:p1, parameters), Adapter.NativePlant(:p2, parameters))
+        for (scope, externally_owned) in (
+            (Subtree(), (:p1,)),
+            (SelfPlant(), (:p1,)),
+            (Self(), ()),
+            (Ancestor(; scale=:Scene), (:p1, :p2)),
+        )
+            writer = ModelSpec(DistributedLength(987.0); name=:external_length,
+                on=One(id=:p1), outputs_to=(OutputTo(Many(scale=:IN, within=scope)),))
+            model = Adapter.scenario(plants; scales=SCALES, properties=PROPERTIES,
+                applications=(read_lengths(), writer))
+            run!(model; steps=1, outputs=:none)
+            @test length(objects(model, :IN)) == 92
+            for object in objects(model, :IN)
+                plant_id, _, slot = object.id.value
+                status = model_status(model, object)
+                expected = plant_id in externally_owned ? 987.0 :
+                    Float64(native(model, plant_id).plant.organs[slot].length)
+                @test status.Length == status.length_seen == expected
+            end
+        end
+        invalid = ModelSpec(DistributedLength(987.0); name=:invalid_scene_writer,
+            on=One(scale=:Scene),
+            outputs_to=(OutputTo(Many(scale=:IN, within=SelfPlant())),))
+        @test_throws ArgumentError Adapter.scenario(plants; scales=SCALES,
+            properties=PROPERTIES, applications=(read_lengths(), invalid))
+        relation_writer = ModelSpec(DistributedLength(987.0); name=:relation_writer,
+            on=One(id=:p1),
+            outputs_to=(OutputTo(Many(scale=:IN, relation=:children)),))
+        @test_throws ArgumentError Adapter.scenario(plants; scales=SCALES,
+            properties=PROPERTIES, applications=(read_lengths(), relation_writer))
+    end
+
+    @testset "Foreign Plant instances do not receive native architecture" begin
+        foreign = Object(:foreign_plant; scale=:Plant, parent=:scene,
+            status=PlantSimEngine.Status((sentinel=7,)))
+        template = CompositeModelTemplate((ModelSpec(CountRuns();
+            name=:foreign_counter, on=One(scale=:Plant)),))
+        instance = ObjectInstance(:foreign, template; root=foreign)
+        model = build(; applications=(read_lengths(),), instances=(instance,))
+        run!(model; steps=1, outputs=:none)
+        foreign_status = model_status(model, :foreign_plant)
+        @test foreign_status.sentinel == 7
+        @test foreign_status.runs == 1
+        @test :_native_pse_state ∉ keys(foreign_status)
+        @test :development_increment ∉ keys(foreign_status)
+        @test native(model).plant.time == 1.0
+        @test length(objects(model, :IN)) == 46
+    end
+
+    @testset "Unborn organ-relative input scopes are explicit unsupported cases" begin
+        parameters = read_parameters(BRANCH46)
+        roles = Dict(only(parameters.lateral_productions).name => :Leaf)
+        consumer = ModelSpec(PlantTotal(); name=:organ_area_total, on=Many(scale=:IN),
+            inputs=(lengths=Many(scale=:Leaf, within=Subtree(), var=:area),))
+        error = try
+            build(parameters; product_symbols=roles,
+                applications=(consumer, count_runs(; scale=:Leaf)))
+            nothing
+        catch caught
+            caught
+        end
+        @test error isa ArgumentError
+        @test occursin("unborn", lowercase(sprint(showerror, error)))
+
+        # PSE defaults an unscoped plant input to Self(), so a Leaf selection
+        # here is empty and must not demand a fictitious area on every leaf.
+        plant_consumer = ModelSpec(PlantTotal(); name=:empty_plant_area,
+            on=Many(scale=:Plant),
+            inputs=(lengths=Many(scale=:Leaf, var=:area, from_status=true),))
+        model = build(parameters; product_symbols=roles,
+            applications=(plant_consumer, count_runs(; scale=:Leaf)))
+        run!(model; steps=1, outputs=:none)
+        status = model_status(model, :p1)
+        @test status.count == 0
+        @test status.total == 0.0
+        @test !isempty(objects(model, :Leaf))
+        @test all(:area ∉ keys(status) for status in values(statuses(model, :Leaf)))
     end
 end
 

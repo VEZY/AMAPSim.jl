@@ -1,0 +1,41 @@
+{
+  "cap_seconds": 1800,
+  "observed_until_confirmed_cleanup_seconds": 1125.8481664657593,
+  "children": [
+    {
+      "key": "baseline",
+      "session": "71f0e02b",
+      "pid": 97174,
+      "guard_seconds": 600,
+      "observed_until_confirmed_cleanup_seconds": 172.06565594673157,
+      "stop_proof": "baseline-stopped.json"
+    },
+    {
+      "key": "candidate",
+      "session": "b43c4c71",
+      "pid": 3578,
+      "guard_seconds": 600,
+      "observed_until_confirmed_cleanup_seconds": 176.23823475837708,
+      "stop_proof": "candidate-stopped-force.json",
+      "invalidated": "harness run! shadowed PSE; production publicDict order amendment pending"
+    },
+    {
+      "key": "candidate_final",
+      "session": "d3cce86d",
+      "pid": 8613,
+      "guard_seconds": 600,
+      "observed_until_confirmed_cleanup_seconds": 597.9923748970032,
+      "stop_proof": "candidate-final-stopped.json"
+    },
+    {
+      "key": "closing",
+      "session": "6a699bec",
+      "pid": 18990,
+      "guard_seconds": 450,
+      "observed_until_confirmed_cleanup_seconds": 179.55190086364746,
+      "stop_proof": "closing-stopped.json"
+    }
+  ],
+  "no_guard_renewals": true,
+  "remaining_seconds": 674.1518335342407
+}

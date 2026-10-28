@@ -1,0 +1,12 @@
+{
+  "declared_before_candidate_measurements": true,
+  "whole_path_cpu_reduction_both_cases_vs_opening_and_closing_minimum": 0.15,
+  "alternative_total_allocated_bytes_reduction_both_cases_minimum": 0.2,
+  "alternative_cpu_regression_maximum": 0.05,
+  "requires_exact_main_continuation_status_payload_rng": true,
+  "requires_focused_tests": true,
+  "micro_only_win_sufficient": false,
+  "cumulative_owned_child_lifetimes_seconds_cap": 1800,
+  "individual_child_seconds_cap": 600,
+  "guard_renewals_allowed": false
+}

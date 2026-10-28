@@ -1,0 +1,16 @@
+{
+  "worktree": "/private/tmp/amapsim-lifecycle-paths-20261028/pse-candidate",
+  "branch": "codex/compact-lifecycle-paths",
+  "published": false,
+  "unique_commits": 0,
+  "removed_files_sha256": {
+    "src/composite_model/registry_topology.jl": "f7b27750045819452a36767002bf5c5da8a0eba7c21396ceebe853b26f6c35c2",
+    "src/composite_model/selectors.jl": "60cfa89e8600427fe671aedd49eb3c5630f42bb5d925d232bd8244dc6061165a",
+    "test/test-lifecycle-snapshot-allocations.jl": "1c61b59517d749d23da9b9d69c85effde683dadb7fd3a0296219511023eb4e07",
+    "test/test-compact-lifecycle-paths.jl": "c8b55243918e95289c31c33d9b0475d79738d85ce2ede34b69b120454b50273d"
+  },
+  "all_owned_children_stopped_before_cleanup": true,
+  "cleanup_complete": true,
+  "worktree_absent": true,
+  "branch_absent": true
+}

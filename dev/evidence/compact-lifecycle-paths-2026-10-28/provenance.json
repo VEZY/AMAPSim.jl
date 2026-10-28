@@ -1,0 +1,52 @@
+{
+  "candidate_rejected": true,
+  "no_production_code_retained": true,
+  "no_new_pr_published": true,
+  "comparison_pins": {
+    "amap": {
+      "commit": "52c7f1565cad2b233a59a343802752ccfd4c1e2e",
+      "tree": "b2aaedfd884cecbb805e3a23f2edcefda2edc9e3"
+    },
+    "pse": {
+      "commit": "fd32096036824d179e2bdf3ee59c0dcbed8a8a6d",
+      "tree": "e000427d9717cdfe5a3ae786532b61b50c7ee2f5"
+    },
+    "mtg": {
+      "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+      "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee"
+    },
+    "plantgeom": {
+      "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+      "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13"
+    },
+    "roadmap_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812"
+  },
+  "initial_roadmap_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812",
+  "driver_sha256": {
+    "measure.jl": "82793e6c814b903253742f55df05c4bf68fe48a9798cd6891450bfe39d634092",
+    "probe.jl": "f885be06e8c33033c8d92c3cfecfbea453dc8155430afb5ad35b35ad74ceed48",
+    "focused.jl": "46a9a1050c0486e1b27f63c2e162db43b627e04a687e999bcd59eb1dfd23d14e"
+  },
+  "evidence_sha256": {
+    "README.md": "b4ced49931c9785a81c1e28c1a7b056aa322b38ae39c5653f60f98cc32a470c3",
+    "acceptance.json": "59d913cea2ceda9a02898d0ac0a9848b924337a678b35f58537397d3f56a1e7f",
+    "baseline-source-sha256.json": "95bc32f2e272703d0bc6577d4529c21d88e5c33da29eff29f06281924833326e",
+    "budget-ledger.json": "604a9b3168d67b5863fcee0deb6732ecb0e0f0b070beab07893738d8e9d08401",
+    "candidate-final-driver-sha256.json": "8b855eaa6c6e4715e27133a85d6b1f4695a9382a1b172ea5e630b80efc41b14e",
+    "candidate-final-focused.toml": "0fd2348eb7f7b2edcefdb2afb201dbafb15fd4f34d1fc9f74ccc3f7120f21405",
+    "candidate-final-measurements.toml": "116859eda9b2ae155fa9b1744ac097281f717e08a0929fd25a1e2259456a03fe",
+    "candidate-final-source-sha256.json": "99d73a12bd09d7518a00e7943ee742b3424c695545c5eb160b156d5705a1a897",
+    "closing-baseline-measurements.toml": "465aa2875f2d4338676ca79de9e12e5e926f1ec9714b74f42844f50e571f5e3a",
+    "control-fingerprints.toml": "8362a18260621dc96610e668299dd186c5ccc94d205cfc6b301bdd2a747b3a07",
+    "lifecycle-probe-candidate-final.toml": "c65420d9e78f8946633276eae54d711cda562d7876bb285440a48e57a64d7c44",
+    "lifecycle-probe-closing-baseline.toml": "026882e9d72af426ab456de16d1a1342616eb8b266173969f37f71b2e692a556",
+    "opening-baseline-measurements.toml": "e4d625d12392e95d619b4666bc427bb47ce98e3fb677d38e422bf2d28395f723",
+    "opening-summary.json": "88a4573f969e368631c87d81499200ee81b33202d9c931b1acf98b110d528d07",
+    "ordinary-payload-controls.toml": "513334a6eb0304f30eda7d59e0b76df93a20afab7b127e4605598f91866ed49d",
+    "owned-stop-proof.json": "3cd9fdbe46fb7743b472453bac066381ee8f7bfc03fdcf59f6f77eddc5310c6b",
+    "prototype-cleanup.json": "c73271922aed87a6e3e1e0756a2ca0183975ed9e244a2c079e7505df96587df3",
+    "source-pins.json": "91219f5abfd00c1d19b9cd9e036330adf7205d7241545f459042b57c8225a2b5",
+    "source-verification.json": "d84dc09caec6b80ad7d8347687a43f5c767f46a9609ce9b298400556399937d3",
+    "verification-summary.json": "80a0eeedf8535a255f818b2164f371e78590a2be214249a1d0bf3b15dff03977"
+  }
+}

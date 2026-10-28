@@ -1,0 +1,19 @@
+{
+  "amap": {
+    "commit": "52c7f1565cad2b233a59a343802752ccfd4c1e2e",
+    "tree": "b2aaedfd884cecbb805e3a23f2edcefda2edc9e3"
+  },
+  "pse": {
+    "commit": "fd32096036824d179e2bdf3ee59c0dcbed8a8a6d",
+    "tree": "e000427d9717cdfe5a3ae786532b61b50c7ee2f5"
+  },
+  "mtg": {
+    "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+    "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee"
+  },
+  "plantgeom": {
+    "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+    "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13"
+  },
+  "roadmap_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812"
+}

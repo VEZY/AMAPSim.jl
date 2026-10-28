@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "main_observations": 8,
+  "continuations": 2,
+  "all_exact": true,
+  "budget": {
+    "cap_seconds": 1800,
+    "observed_until_confirmed_cleanup_seconds": 172.06565594673157,
+    "children": [
+      {
+        "key": "baseline",
+        "session": "71f0e02b",
+        "pid": 97174,
+        "guard_seconds": 600,
+        "observed_until_confirmed_cleanup_seconds": 172.06565594673157,
+        "stop_proof": "baseline-stopped.json"
+      }
+    ],
+    "no_guard_renewals": true,
+    "remaining_seconds": 1627.9343440532684
+  },
+  "merisier": {
+    "cpu_samples": [
+      0.415912,
+      0.297918,
+      0.348985
+    ],
+    "cpu_median": 0.348985,
+    "wall_median": 0.360479541,
+    "bytes_median": 166656384,
+    "allocations_median": 3952875,
+    "warm_compile0": true
+  },
+  "rauh": {
+    "cpu_samples": [
+      5.874572,
+      7.318876,
+      5.688954
+    ],
+    "cpu_median": 5.874572,
+    "wall_median": 6.392861125,
+    "bytes_median": 2491479408,
+    "allocations_median": 59482651,
+    "warm_compile0": true
+  }
+}

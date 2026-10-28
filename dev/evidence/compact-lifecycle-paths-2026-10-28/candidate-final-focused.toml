@@ -1,0 +1,118 @@
+complete = true
+julia = "1.13.1"
+pse_path = "/private/tmp/amapsim-lifecycle-paths-20261028/pse-candidate"
+
+[counts]
+broken = 0
+errored = 0
+failed = 0
+passed = 2211
+
+[[files]]
+file = "test-model-object-id.jl"
+wall_seconds = 41.64578199386597
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 144
+[[files]]
+file = "test-organ-creation-allocation.jl"
+wall_seconds = 7.0759711265563965
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 54
+[[files]]
+file = "test-lifecycle-snapshot-allocations.jl"
+wall_seconds = 2.8414230346679688
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 90
+[[files]]
+file = "test-model-lifecycle-empty-targets.jl"
+wall_seconds = 8.838228940963745
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 21
+[[files]]
+file = "test-model-newborn-retention.jl"
+wall_seconds = 20.45044708251953
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 124
+[[files]]
+file = "test-model-output-boundaries.jl"
+wall_seconds = 30.31297516822815
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 66
+[[files]]
+file = "test-model-initializers.jl"
+wall_seconds = 89.90754079818726
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 157
+[[files]]
+file = "test-initial-status-preparation.jl"
+wall_seconds = 17.595103979110718
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 164
+[[files]]
+file = "test-model-status-type-lifecycle.jl"
+wall_seconds = 20.28437113761902
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 68
+[[files]]
+file = "test-model-api-stabilization.jl"
+wall_seconds = 92.72822403907776
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 760
+[[files]]
+file = "test-model-adaptive-selectors.jl"
+wall_seconds = 36.93301701545715
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 540
+[[files]]
+file = "test-selector-candidate-empty-scope.jl"
+wall_seconds = 0.7884340286254883
+
+    [files.counts]
+    broken = 0
+    errored = 0
+    failed = 0
+    passed = 23

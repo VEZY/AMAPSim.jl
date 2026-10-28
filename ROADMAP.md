@@ -883,6 +883,20 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   séparée si une modification de dépendance est retenue. Plafond Kaimon respecté :
   739,91/1 800 s, trois enfants arrêtés. Aucun nouveau code de production retenu.
   Voir le [bilan courant](dev/evidence/current-cost-breakdown-2026-10-28/README.md).
+  **Préfixes d'ascendance et instantanés PSE — prototype refusé (2026-10-28) :**
+  chemins immuables partagés et projections publiques différées validés par
+  2 211 assertions, 24 croissances et six continuations : états, RNG, ordre et
+  statuts finaux concordants. Allocations complètes -3,32 %/-5,30 % sur
+  Merisier6/Rauh8 ; CPU +7,87 %/+0,41 % face aux références de clôture,
+  avec dérive des références sous charge. Le seuil déclaré n'est pas atteint.
+  Les microcas profonds non inspectés gagnent, mais la projection publique
+  forcée augmente les coûts : 80 observations et 40 paires de hachages publics
+  concordantes. Code/tests/worktree et branche non publiée supprimés ; aucun
+  nouveau code de production ni PR retenu. Budget Kaimon : 1 125,85/1 800 s,
+  quatre enfants arrêtés, tentative de harnais invalidée incluse dans le budget.
+  Ne pas poursuivre ce stockage pour un gain marginal ; choisir un changement
+  plus important d'enregistrement ou d'accès aux données sur les mesures actuelles.
+  Voir le [bilan](dev/evidence/compact-lifecycle-paths-2026-10-28/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

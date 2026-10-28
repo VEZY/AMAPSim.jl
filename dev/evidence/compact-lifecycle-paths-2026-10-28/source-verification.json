@@ -1,0 +1,13 @@
+{
+  "frozen_baselines_unchanged": {
+    "amap": true,
+    "pse": true,
+    "mtg": true,
+    "plantgeom": true
+  },
+  "candidate_frozen_source_unchanged": true,
+  "main_amap_src_equals_frozen": true,
+  "roadmap_current_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812",
+  "no_production_writes_by_validation_runner": true,
+  "all_owned_stop_proof": "owned-stop-proof.json"
+}

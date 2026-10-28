@@ -1,0 +1,1853 @@
+caveat = "Both modes matter: retained_uninspected measures the common internal journal use, forced_public_inspection charges all tuple/old-path dictionary reads inside mutation clocks. Microprobe timing is not an end-to-end AMAPSim speedup."
+complete = true
+first_observation = "Iteration zero excluded from warm comparisons; all later mutation intervals must have zero compilation/recompilation"
+julia = "1.13.1"
+label = "closing-baseline"
+modes = ["retained_uninspected", "forced_public_inspection"]
+opt_level = 2
+project = "/private/tmp/amapsim-lifecycle-paths-20261028/baseline-environment/Project.toml"
+pse_path = "/private/tmp/amapsim-lifecycle-paths-20261028/pse-baseline"
+pse_version = "0.15.1"
+scope = "Public registration, two subtree reparents and removal with actual events retained. Fixture/Object construction and initial refresh excluded; output projection included only in forced_public_inspection. Validation hashes excluded in both modes."
+threads = 1
+
+[[rows]]
+case = "root"
+compile_seconds = 0.307533748
+depth = 0
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 24172176
+total_allocation_count = 444185
+total_seconds = 0.30830141699999997
+zero_compilation = false
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 9001584
+    allocation_count = 167585
+    compile_seconds = 0.094502915
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.094751917
+
+    [rows.remove]
+    allocated_bytes = 4112240
+    allocation_count = 70893
+    compile_seconds = 0.066769166
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.066933125
+
+    [rows.reparent_twice]
+    allocated_bytes = 11058352
+    allocation_count = 205707
+    compile_seconds = 0.146261667
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.146616375
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 8432
+total_allocation_count = 164
+total_seconds = 7.8375e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4272
+    allocation_count = 60
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.3792e-5
+
+    [rows.remove]
+    allocated_bytes = 896
+    allocation_count = 25
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.5791e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 3264
+    allocation_count = 79
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.8792e-5
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 6816
+total_allocation_count = 146
+total_seconds = 6.9001e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 2656
+    allocation_count = 42
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.4e-5
+
+    [rows.remove]
+    allocated_bytes = 896
+    allocation_count = 25
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.1959e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 3264
+    allocation_count = 79
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.3042e-5
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 8496
+total_allocation_count = 165
+total_seconds = 6.4792e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4336
+    allocation_count = 61
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.1625e-5
+
+    [rows.remove]
+    allocated_bytes = 896
+    allocation_count = 25
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.1292e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 3264
+    allocation_count = 79
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.1875e-5
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 8800
+total_allocation_count = 187
+total_seconds = 9.8625e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 3216
+    allocation_count = 49
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.825e-5
+
+    [rows.remove]
+    allocated_bytes = 1056
+    allocation_count = 28
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.5458e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4528
+    allocation_count = 110
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.4917e-5
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 10080
+total_allocation_count = 202
+total_seconds = 9.0709e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4496
+    allocation_count = 64
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.7584e-5
+
+    [rows.remove]
+    allocated_bytes = 1056
+    allocation_count = 28
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.275e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4528
+    allocation_count = 110
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.0375e-5
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 10080
+total_allocation_count = 202
+total_seconds = 8.575e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4496
+    allocation_count = 64
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.8667e-5
+
+    [rows.remove]
+    allocated_bytes = 1056
+    allocation_count = 28
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.1958e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4528
+    allocation_count = 110
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.5125e-5
+[[rows]]
+case = "root"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "efd5ebba9ff19aa26decb45e0199480c961f406681b689ba72425e5626d16fdd"
+total_allocated_bytes = 10080
+total_allocation_count = 202
+total_seconds = 8.9209e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4496
+    allocation_count = 64
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.975e-5
+
+    [rows.remove]
+    allocated_bytes = 1056
+    allocation_count = 28
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.4125e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4528
+    allocation_count = 110
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.5334e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.111103915
+depth = 0
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 7146160
+total_allocation_count = 128955
+total_seconds = 0.11144529
+zero_compilation = false
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 2715488
+    allocation_count = 48523
+    compile_seconds = 0.041829458
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.041932041
+
+    [rows.remove]
+    allocated_bytes = 610208
+    allocation_count = 10899
+    compile_seconds = 0.010916958
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.010970041
+
+    [rows.reparent_twice]
+    allocated_bytes = 3820464
+    allocation_count = 69533
+    compile_seconds = 0.058357499
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.058543208
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 8832
+total_allocation_count = 176
+total_seconds = 0.00011529200000000001
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4448
+    allocation_count = 64
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.6709e-5
+
+    [rows.remove]
+    allocated_bytes = 928
+    allocation_count = 26
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.8083e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 3456
+    allocation_count = 86
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.05e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 8832
+total_allocation_count = 176
+total_seconds = 8.1291e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4448
+    allocation_count = 64
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.7125e-5
+
+    [rows.remove]
+    allocated_bytes = 928
+    allocation_count = 26
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.4291e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 3456
+    allocation_count = 86
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.9875e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 0
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 8832
+total_allocation_count = 176
+total_seconds = 6.9833e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4448
+    allocation_count = 64
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.8417e-5
+
+    [rows.remove]
+    allocated_bytes = 928
+    allocation_count = 26
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.1958e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 3456
+    allocation_count = 86
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.9458e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 10512
+total_allocation_count = 213
+total_seconds = 9.9083e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4640
+    allocation_count = 67
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.6625e-5
+
+    [rows.remove]
+    allocated_bytes = 1120
+    allocation_count = 29
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.275e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4752
+    allocation_count = 117
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.9708e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 10512
+total_allocation_count = 213
+total_seconds = 8.85e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4640
+    allocation_count = 67
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.4167e-5
+
+    [rows.remove]
+    allocated_bytes = 1120
+    allocation_count = 29
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.2583e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4752
+    allocation_count = 117
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.175e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 10512
+total_allocation_count = 213
+total_seconds = 0.000101126
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 4640
+    allocation_count = 67
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.3959e-5
+
+    [rows.remove]
+    allocated_bytes = 1120
+    allocation_count = 29
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.3667e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4752
+    allocation_count = 117
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.35e-5
+[[rows]]
+case = "leaf"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 0
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "c6e7350f1fb884cadf82c7e377c7910030d112af0fdafb31c57dfa4f572f27de"
+total_allocated_bytes = 9328
+total_allocation_count = 203
+total_seconds = 8.7249e-5
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 1
+    removed = 1
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 3456
+    allocation_count = 57
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 3.0666e-5
+
+    [rows.remove]
+    allocated_bytes = 1120
+    allocation_count = 29
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.2166e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 4752
+    allocation_count = 117
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.4417e-5
+[[rows]]
+case = "branch"
+compile_seconds = 0.27908825
+depth = 0
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 18306560
+total_allocation_count = 341436
+total_seconds = 0.280645917
+zero_compilation = false
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 2210368
+    allocation_count = 39406
+    compile_seconds = 0.05304554
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.053402167
+
+    [rows.remove]
+    allocated_bytes = 3476352
+    allocation_count = 60766
+    compile_seconds = 0.079135041
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.079566292
+
+    [rows.reparent_twice]
+    allocated_bytes = 12619840
+    allocation_count = 241264
+    compile_seconds = 0.146907669
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.147677458
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 89216
+total_allocation_count = 2620
+total_seconds = 0.00037854
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 24944
+    allocation_count = 575
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000136541
+
+    [rows.remove]
+    allocated_bytes = 14176
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.2916e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 50096
+    allocation_count = 1568
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000149083
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 90896
+total_allocation_count = 2639
+total_seconds = 0.00039674999999999997
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 26624
+    allocation_count = 594
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000140708
+
+    [rows.remove]
+    allocated_bytes = 14176
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000110417
+
+    [rows.reparent_twice]
+    allocated_bytes = 50096
+    allocation_count = 1568
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000145625
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 90896
+total_allocation_count = 2639
+total_seconds = 0.000361167
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 26624
+    allocation_count = 594
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00013375
+
+    [rows.remove]
+    allocated_bytes = 14176
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.0459e-5
+
+    [rows.reparent_twice]
+    allocated_bytes = 50096
+    allocation_count = 1568
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000136958
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 151120
+total_allocation_count = 3132
+total_seconds = 0.000536499
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 32544
+    allocation_count = 661
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000168208
+
+    [rows.remove]
+    allocated_bytes = 20832
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000126125
+
+    [rows.reparent_twice]
+    allocated_bytes = 97744
+    allocation_count = 1927
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000242166
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 151120
+total_allocation_count = 3132
+total_seconds = 0.000515167
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 32544
+    allocation_count = 661
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000167584
+
+    [rows.remove]
+    allocated_bytes = 20832
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000122333
+
+    [rows.reparent_twice]
+    allocated_bytes = 97744
+    allocation_count = 1927
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00022525
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 151120
+total_allocation_count = 3132
+total_seconds = 0.0005168740000000001
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 32544
+    allocation_count = 661
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000168208
+
+    [rows.remove]
+    allocated_bytes = 20832
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0001205
+
+    [rows.reparent_twice]
+    allocated_bytes = 97744
+    allocation_count = 1927
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000228166
+[[rows]]
+case = "branch"
+compile_seconds = 0.0
+depth = 0
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "44b74d6f01efd483d154ca4d0616078db4c763158e39c0f9beae1558fb801ce9"
+total_allocated_bytes = 151120
+total_allocation_count = 3132
+total_seconds = 0.000648582
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 32544
+    allocation_count = 661
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000204291
+
+    [rows.remove]
+    allocated_bytes = 20832
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000148458
+
+    [rows.reparent_twice]
+    allocated_bytes = 97744
+    allocation_count = 1927
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000295833
+[[rows]]
+case = "deep64"
+compile_seconds = 0.244251749
+depth = 64
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 8146592
+total_allocation_count = 149589
+total_seconds = 0.24527933500000001
+zero_compilation = false
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 831504
+    allocation_count = 14373
+    compile_seconds = 0.012956625
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.013200334
+
+    [rows.remove]
+    allocated_bytes = 646688
+    allocation_count = 11350
+    compile_seconds = 0.011416667
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.011606167
+
+    [rows.reparent_twice]
+    allocated_bytes = 6668400
+    allocation_count = 123866
+    compile_seconds = 0.219878457
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.220472834
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 258624
+total_allocation_count = 2600
+total_seconds = 0.00065
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 62160
+    allocation_count = 555
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000194958
+
+    [rows.remove]
+    allocated_bytes = 37232
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000171
+
+    [rows.reparent_twice]
+    allocated_bytes = 159232
+    allocation_count = 1568
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000284042
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 260880
+total_allocation_count = 2629
+total_seconds = 0.000529458
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 64416
+    allocation_count = 584
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000190333
+
+    [rows.remove]
+    allocated_bytes = 37232
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000138125
+
+    [rows.reparent_twice]
+    allocated_bytes = 159232
+    allocation_count = 1568
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000201
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 260960
+total_allocation_count = 2631
+total_seconds = 0.000553083
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 64496
+    allocation_count = 586
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000183917
+
+    [rows.remove]
+    allocated_bytes = 37232
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000138708
+
+    [rows.reparent_twice]
+    allocated_bytes = 159232
+    allocation_count = 1568
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000230458
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 533600
+total_allocation_count = 3123
+total_seconds = 0.0007132079999999999
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 118560
+    allocation_count = 651
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000214125
+
+    [rows.remove]
+    allocated_bytes = 92080
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000161541
+
+    [rows.reparent_twice]
+    allocated_bytes = 322960
+    allocation_count = 1928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000337542
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 533600
+total_allocation_count = 3123
+total_seconds = 0.000741292
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 118560
+    allocation_count = 651
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000218417
+
+    [rows.remove]
+    allocated_bytes = 92080
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000169375
+
+    [rows.reparent_twice]
+    allocated_bytes = 322960
+    allocation_count = 1928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003535
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 533600
+total_allocation_count = 3123
+total_seconds = 0.000714667
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 118560
+    allocation_count = 651
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000213375
+
+    [rows.remove]
+    allocated_bytes = 92080
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000164708
+
+    [rows.reparent_twice]
+    allocated_bytes = 322960
+    allocation_count = 1928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000336584
+[[rows]]
+case = "deep64"
+compile_seconds = 0.0
+depth = 64
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "f96d6f0064b67fba0f4aef82de2a3ec02e5096e330d48deaf3e19c4f38eb9b08"
+total_allocated_bytes = 533600
+total_allocation_count = 3123
+total_seconds = 0.000705209
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 118560
+    allocation_count = 651
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000212375
+
+    [rows.remove]
+    allocated_bytes = 92080
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00016625
+
+    [rows.reparent_twice]
+    allocated_bytes = 322960
+    allocation_count = 1928
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000326584
+[[rows]]
+case = "deep256"
+compile_seconds = 1.055247875
+depth = 256
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 7355760
+total_allocation_count = 125578
+total_seconds = 1.056855834
+zero_compilation = false
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 976272
+    allocation_count = 14430
+    compile_seconds = 0.01458375
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.015016334
+
+    [rows.remove]
+    allocated_bytes = 716864
+    allocation_count = 11351
+    compile_seconds = 0.012957958
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.013352125
+
+    [rows.reparent_twice]
+    allocated_bytes = 5662624
+    allocation_count = 99797
+    compile_seconds = 1.027706167
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.028487375
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 816912
+total_allocation_count = 2695
+total_seconds = 0.001044459
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 200992
+    allocation_count = 617
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003655
+
+    [rows.remove]
+    allocated_bytes = 107280
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000288459
+
+    [rows.reparent_twice]
+    allocated_bytes = 508640
+    allocation_count = 1601
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003905
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 816912
+total_allocation_count = 2695
+total_seconds = 0.000991
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 200992
+    allocation_count = 617
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000362667
+
+    [rows.remove]
+    allocated_bytes = 107280
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000269833
+
+    [rows.reparent_twice]
+    allocated_bytes = 508640
+    allocation_count = 1601
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003585
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 32
+mode = "retained_uninspected"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 816912
+total_allocation_count = 2695
+total_seconds = 0.001030875
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 200992
+    allocation_count = 617
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000401125
+
+    [rows.remove]
+    allocated_bytes = 107280
+    allocation_count = 477
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000271958
+
+    [rows.reparent_twice]
+    allocated_bytes = 508640
+    allocation_count = 1601
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000357792
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = true
+geometry_shared = true
+iteration = 0
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 1543552
+total_allocation_count = 3189
+total_seconds = 0.001499542
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 395584
+    allocation_count = 684
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000472833
+
+    [rows.remove]
+    allocated_bytes = 302640
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000350917
+
+    [rows.reparent_twice]
+    allocated_bytes = 845328
+    allocation_count = 1961
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000675792
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 1
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 1543552
+total_allocation_count = 3189
+total_seconds = 0.0013704999999999998
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 395584
+    allocation_count = 684
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000408541
+
+    [rows.remove]
+    allocated_bytes = 302640
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000305625
+
+    [rows.reparent_twice]
+    allocated_bytes = 845328
+    allocation_count = 1961
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000656334
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 2
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 1544224
+total_allocation_count = 3214
+total_seconds = 0.0014854999999999998
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 396256
+    allocation_count = 709
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000494625
+
+    [rows.remove]
+    allocated_bytes = 302640
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000306667
+
+    [rows.reparent_twice]
+    allocated_bytes = 845328
+    allocation_count = 1961
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000684208
+[[rows]]
+case = "deep256"
+compile_seconds = 0.0
+depth = 256
+exact = true
+first_observation = false
+geometry_shared = true
+iteration = 3
+leaf_count = 32
+mode = "forced_public_inspection"
+recompile_seconds = 0.0
+semantic_repeat_equal = true
+semantic_sha256 = "4fb7a30dc0a1833e2e4b3b0245e33898745258bc86d09ae49c6ca7a2f0e19e3c"
+total_allocated_bytes = 1543552
+total_allocation_count = 3189
+total_seconds = 0.001470625
+zero_compilation = true
+
+    [rows.event_counts]
+    added = 33
+    removed = 33
+    reparented = 2
+
+    [rows.register]
+    allocated_bytes = 395584
+    allocation_count = 684
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000464625
+
+    [rows.remove]
+    allocated_bytes = 302640
+    allocation_count = 544
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000318875
+
+    [rows.reparent_twice]
+    allocated_bytes = 845328
+    allocation_count = 1961
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000687125

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(controller_pid = 12063, viewer_pid = 86884, viewer_alive = true, children = @NamedTuple{key::Symbol, running::Bool, exitcode::Int64, termsignal::Int32, guard_open::Bool, log_open::Bool}[(key = :baseline, running = 0, exitcode = 0, termsignal = 15, guard_open = 0, log_open = 0), (key = :candidate, running = 0, exitcode = 0, termsignal = 9, guard_open = 0, log_open = 0), (key = :candidate_final, running = 0, exitcode = 0, termsignal = 9, guard_open = 0, log_open = 0), (key = :closing, running = 0, exitcode = 0, termsignal = 9, guard_open = 0, log_open = 0)])",
+        "type": "text"
+      }
+    ],
+    "eval_id": "dfb60b1d"
+  }
+}

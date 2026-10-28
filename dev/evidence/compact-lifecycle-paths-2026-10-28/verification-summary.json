@@ -1,0 +1,767 @@
+{
+  "arms": {
+    "opening-baseline": {
+      "main_observations": 8,
+      "continuations": 2,
+      "exact": true,
+      "merisier": {
+        "cpu_samples": [
+          0.415912,
+          0.297918,
+          0.348985
+        ],
+        "cpu_median": 0.348985,
+        "warm_compile0": true,
+        "complete_growth": {
+          "seconds": 0.360479541,
+          "allocated_bytes": 166656384,
+          "allocation_count": 3952875,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "growth": {
+          "seconds": 0.349132791,
+          "allocated_bytes": 150048880,
+          "allocation_count": 3452032,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "final_ordinary_access": {
+          "seconds": 0.011334042,
+          "allocated_bytes": 16605344,
+          "allocation_count": 500798,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        }
+      },
+      "rauh": {
+        "cpu_samples": [
+          5.874572,
+          7.318876,
+          5.688954
+        ],
+        "cpu_median": 5.874572,
+        "warm_compile0": true,
+        "complete_growth": {
+          "seconds": 6.392861125,
+          "allocated_bytes": 2491479408,
+          "allocation_count": 59482651,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "growth": {
+          "seconds": 6.109548417,
+          "allocated_bytes": 2255248368,
+          "allocation_count": 52277231,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "final_ordinary_access": {
+          "seconds": 0.283266375,
+          "allocated_bytes": 236229456,
+          "allocation_count": 7205385,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        }
+      }
+    },
+    "candidate-final": {
+      "main_observations": 8,
+      "continuations": 2,
+      "exact": true,
+      "merisier": {
+        "cpu_samples": [
+          0.328097,
+          0.28102,
+          0.299943
+        ],
+        "cpu_median": 0.299943,
+        "warm_compile0": true,
+        "complete_growth": {
+          "seconds": 0.299470958,
+          "allocated_bytes": 161100368,
+          "allocation_count": 3930681,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "growth": {
+          "seconds": 0.287478542,
+          "allocated_bytes": 144059008,
+          "allocation_count": 3416198,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "final_ordinary_access": {
+          "seconds": 0.011978667,
+          "allocated_bytes": 17039776,
+          "allocation_count": 514448,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "vs_controls": {
+          "opening-baseline": {
+            "cpu_gain_fraction": 0.14052752983652583,
+            "allocated_bytes_gain_fraction": 0.03333815283067709
+          },
+          "closing-baseline": {
+            "cpu_gain_fraction": -0.07874927620150562,
+            "allocated_bytes_gain_fraction": 0.03321062157633714
+          }
+        }
+      },
+      "rauh": {
+        "cpu_samples": [
+          5.340549,
+          6.275572,
+          5.484377
+        ],
+        "cpu_median": 5.484377,
+        "warm_compile0": true,
+        "complete_growth": {
+          "seconds": 5.780038541,
+          "allocated_bytes": 2356998224,
+          "allocation_count": 58611522,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "growth": {
+          "seconds": 5.310239416,
+          "allocated_bytes": 2130165840,
+          "allocation_count": 51698232,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "final_ordinary_access": {
+          "seconds": 0.512632458,
+          "allocated_bytes": 226831200,
+          "allocation_count": 6913259,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "vs_controls": {
+          "opening-baseline": {
+            "cpu_gain_fraction": 0.06642100905393611,
+            "allocated_bytes_gain_fraction": 0.053976438082606104
+          },
+          "closing-baseline": {
+            "cpu_gain_fraction": -0.004066151767238235,
+            "allocated_bytes_gain_fraction": 0.05301864071493412
+          }
+        }
+      }
+    },
+    "closing-baseline": {
+      "main_observations": 8,
+      "continuations": 2,
+      "exact": true,
+      "merisier": {
+        "cpu_samples": [
+          0.281168,
+          0.273599,
+          0.278047
+        ],
+        "cpu_median": 0.278047,
+        "warm_compile0": true,
+        "complete_growth": {
+          "seconds": 0.275973708,
+          "allocated_bytes": 166634400,
+          "allocation_count": 3952595,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "growth": {
+          "seconds": 0.265630541,
+          "allocated_bytes": 150029152,
+          "allocation_count": 3451781,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "final_ordinary_access": {
+          "seconds": 0.010168417,
+          "allocated_bytes": 16603664,
+          "allocation_count": 500779,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        }
+      },
+      "rauh": {
+        "cpu_samples": [
+          5.801604,
+          5.462167,
+          5.196565
+        ],
+        "cpu_median": 5.462167,
+        "warm_compile0": true,
+        "complete_growth": {
+          "seconds": 5.429483375,
+          "allocated_bytes": 2488959472,
+          "allocation_count": 59480166,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "growth": {
+          "seconds": 5.067918459,
+          "allocated_bytes": 2252748960,
+          "allocation_count": 52275037,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "final_ordinary_access": {
+          "seconds": 0.197328375,
+          "allocated_bytes": 236206608,
+          "allocation_count": 7205094,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        }
+      }
+    }
+  },
+  "probe_cross_arm": {
+    "exact_sha_pairs": 40,
+    "all_exact": true,
+    "observations": 80,
+    "all60warm_compile0": true,
+    "cases": {
+      "root/retained_uninspected": {
+        "candidate-final": {
+          "total_seconds": 7e-05,
+          "total_allocated_bytes": 6624,
+          "total_allocation_count": 137,
+          "phases": {
+            "register": {
+              "seconds": 2.3791e-05,
+              "allocated_bytes": 2720,
+              "allocation_count": 43
+            },
+            "reparent_twice": {
+              "seconds": 3.2625e-05,
+              "allocated_bytes": 3024,
+              "allocation_count": 70
+            },
+            "remove": {
+              "seconds": 1.3584e-05,
+              "allocated_bytes": 880,
+              "allocation_count": 24
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 6.9001e-05,
+          "total_allocated_bytes": 8432,
+          "total_allocation_count": 164,
+          "phases": {
+            "register": {
+              "seconds": 2.3792e-05,
+              "allocated_bytes": 4272,
+              "allocation_count": 60
+            },
+            "reparent_twice": {
+              "seconds": 3.3042e-05,
+              "allocated_bytes": 3264,
+              "allocation_count": 79
+            },
+            "remove": {
+              "seconds": 1.1959e-05,
+              "allocated_bytes": 896,
+              "allocation_count": 25
+            }
+          }
+        }
+      },
+      "root/forced_public_inspection": {
+        "candidate-final": {
+          "total_seconds": 0.00011316700000000001,
+          "total_allocated_bytes": 9824,
+          "total_allocation_count": 210,
+          "phases": {
+            "register": {
+              "seconds": 3.4542e-05,
+              "allocated_bytes": 2960,
+              "allocation_count": 49
+            },
+            "reparent_twice": {
+              "seconds": 6.2042e-05,
+              "allocated_bytes": 5744,
+              "allocation_count": 131
+            },
+            "remove": {
+              "seconds": 1.6583e-05,
+              "allocated_bytes": 1120,
+              "allocation_count": 30
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 8.9209e-05,
+          "total_allocated_bytes": 10080,
+          "total_allocation_count": 202,
+          "phases": {
+            "register": {
+              "seconds": 2.8667e-05,
+              "allocated_bytes": 4496,
+              "allocation_count": 64
+            },
+            "reparent_twice": {
+              "seconds": 4.5334e-05,
+              "allocated_bytes": 4528,
+              "allocation_count": 110
+            },
+            "remove": {
+              "seconds": 1.275e-05,
+              "allocated_bytes": 1056,
+              "allocation_count": 28
+            }
+          }
+        }
+      },
+      "leaf/retained_uninspected": {
+        "candidate-final": {
+          "total_seconds": 7.2958e-05,
+          "total_allocated_bytes": 6880,
+          "total_allocation_count": 149,
+          "phases": {
+            "register": {
+              "seconds": 2.725e-05,
+              "allocated_bytes": 2800,
+              "allocation_count": 46
+            },
+            "reparent_twice": {
+              "seconds": 3.0667e-05,
+              "allocated_bytes": 3184,
+              "allocation_count": 78
+            },
+            "remove": {
+              "seconds": 1.3667e-05,
+              "allocated_bytes": 896,
+              "allocation_count": 25
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 8.1291e-05,
+          "total_allocated_bytes": 8832,
+          "total_allocation_count": 176,
+          "phases": {
+            "register": {
+              "seconds": 2.8417e-05,
+              "allocated_bytes": 4448,
+              "allocation_count": 64
+            },
+            "reparent_twice": {
+              "seconds": 3.9875e-05,
+              "allocated_bytes": 3456,
+              "allocation_count": 86
+            },
+            "remove": {
+              "seconds": 1.4291e-05,
+              "allocated_bytes": 928,
+              "allocation_count": 26
+            }
+          }
+        }
+      },
+      "leaf/forced_public_inspection": {
+        "candidate-final": {
+          "total_seconds": 0.000111959,
+          "total_allocated_bytes": 10304,
+          "total_allocation_count": 222,
+          "phases": {
+            "register": {
+              "seconds": 3.6667e-05,
+              "allocated_bytes": 3104,
+              "allocation_count": 52
+            },
+            "reparent_twice": {
+              "seconds": 5.8709e-05,
+              "allocated_bytes": 6000,
+              "allocation_count": 139
+            },
+            "remove": {
+              "seconds": 1.55e-05,
+              "allocated_bytes": 1200,
+              "allocation_count": 31
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 8.85e-05,
+          "total_allocated_bytes": 10512,
+          "total_allocation_count": 213,
+          "phases": {
+            "register": {
+              "seconds": 3.3959e-05,
+              "allocated_bytes": 4640,
+              "allocation_count": 67
+            },
+            "reparent_twice": {
+              "seconds": 4.4417e-05,
+              "allocated_bytes": 4752,
+              "allocation_count": 117
+            },
+            "remove": {
+              "seconds": 1.2583e-05,
+              "allocated_bytes": 1120,
+              "allocation_count": 29
+            }
+          }
+        }
+      },
+      "branch/retained_uninspected": {
+        "candidate-final": {
+          "total_seconds": 0.000328541,
+          "total_allocated_bytes": 70400,
+          "total_allocation_count": 2186,
+          "phases": {
+            "register": {
+              "seconds": 0.000136083,
+              "allocated_bytes": 21664,
+              "allocation_count": 502
+            },
+            "reparent_twice": {
+              "seconds": 0.000108334,
+              "allocated_bytes": 35792,
+              "allocation_count": 1240
+            },
+            "remove": {
+              "seconds": 8.7625e-05,
+              "allocated_bytes": 12944,
+              "allocation_count": 444
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 0.00037854,
+          "total_allocated_bytes": 90896,
+          "total_allocation_count": 2639,
+          "phases": {
+            "register": {
+              "seconds": 0.000136541,
+              "allocated_bytes": 26624,
+              "allocation_count": 594
+            },
+            "reparent_twice": {
+              "seconds": 0.000145625,
+              "allocated_bytes": 50096,
+              "allocation_count": 1568
+            },
+            "remove": {
+              "seconds": 9.2916e-05,
+              "allocated_bytes": 14176,
+              "allocation_count": 477
+            }
+          }
+        }
+      },
+      "branch/forced_public_inspection": {
+        "candidate-final": {
+          "total_seconds": 0.0005462069999999999,
+          "total_allocated_bytes": 194144,
+          "total_allocation_count": 3739,
+          "phases": {
+            "register": {
+              "seconds": 0.000180167,
+              "allocated_bytes": 34016,
+              "allocation_count": 700
+            },
+            "reparent_twice": {
+              "seconds": 0.000249916,
+              "allocated_bytes": 134096,
+              "allocation_count": 2397
+            },
+            "remove": {
+              "seconds": 0.000118416,
+              "allocated_bytes": 26032,
+              "allocation_count": 642
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 0.0005168740000000001,
+          "total_allocated_bytes": 151120,
+          "total_allocation_count": 3132,
+          "phases": {
+            "register": {
+              "seconds": 0.000168208,
+              "allocated_bytes": 32544,
+              "allocation_count": 661
+            },
+            "reparent_twice": {
+              "seconds": 0.000228166,
+              "allocated_bytes": 97744,
+              "allocation_count": 1927
+            },
+            "remove": {
+              "seconds": 0.000122333,
+              "allocated_bytes": 20832,
+              "allocation_count": 544
+            }
+          }
+        }
+      },
+      "deep64/retained_uninspected": {
+        "candidate-final": {
+          "total_seconds": 0.000396583,
+          "total_allocated_bytes": 67712,
+          "total_allocation_count": 2176,
+          "phases": {
+            "register": {
+              "seconds": 0.000152042,
+              "allocated_bytes": 18976,
+              "allocation_count": 492
+            },
+            "reparent_twice": {
+              "seconds": 0.000126084,
+              "allocated_bytes": 35792,
+              "allocation_count": 1240
+            },
+            "remove": {
+              "seconds": 0.000121,
+              "allocated_bytes": 12944,
+              "allocation_count": 444
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 0.000553083,
+          "total_allocated_bytes": 260880,
+          "total_allocation_count": 2629,
+          "phases": {
+            "register": {
+              "seconds": 0.000190333,
+              "allocated_bytes": 64416,
+              "allocation_count": 584
+            },
+            "reparent_twice": {
+              "seconds": 0.000230458,
+              "allocated_bytes": 159232,
+              "allocation_count": 1568
+            },
+            "remove": {
+              "seconds": 0.000138708,
+              "allocated_bytes": 37232,
+              "allocation_count": 477
+            }
+          }
+        }
+      },
+      "deep64/forced_public_inspection": {
+        "candidate-final": {
+          "total_seconds": 0.000808083,
+          "total_allocated_bytes": 594048,
+          "total_allocation_count": 3730,
+          "phases": {
+            "register": {
+              "seconds": 0.000247958,
+              "allocated_bytes": 120032,
+              "allocation_count": 690
+            },
+            "reparent_twice": {
+              "seconds": 0.000378166,
+              "allocated_bytes": 359312,
+              "allocation_count": 2398
+            },
+            "remove": {
+              "seconds": 0.000181959,
+              "allocated_bytes": 114704,
+              "allocation_count": 642
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 0.000714667,
+          "total_allocated_bytes": 533600,
+          "total_allocation_count": 3123,
+          "phases": {
+            "register": {
+              "seconds": 0.000213375,
+              "allocated_bytes": 118560,
+              "allocation_count": 651
+            },
+            "reparent_twice": {
+              "seconds": 0.000336584,
+              "allocated_bytes": 322960,
+              "allocation_count": 1928
+            },
+            "remove": {
+              "seconds": 0.00016625,
+              "allocated_bytes": 92080,
+              "allocation_count": 544
+            }
+          }
+        }
+      },
+      "deep256/retained_uninspected": {
+        "candidate-final": {
+          "total_seconds": 0.000333958,
+          "total_allocated_bytes": 67712,
+          "total_allocation_count": 2176,
+          "phases": {
+            "register": {
+              "seconds": 0.000138916,
+              "allocated_bytes": 18976,
+              "allocation_count": 492
+            },
+            "reparent_twice": {
+              "seconds": 0.000112083,
+              "allocated_bytes": 35792,
+              "allocation_count": 1240
+            },
+            "remove": {
+              "seconds": 8.8375e-05,
+              "allocated_bytes": 12944,
+              "allocation_count": 444
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 0.001030875,
+          "total_allocated_bytes": 816912,
+          "total_allocation_count": 2695,
+          "phases": {
+            "register": {
+              "seconds": 0.0003655,
+              "allocated_bytes": 200992,
+              "allocation_count": 617
+            },
+            "reparent_twice": {
+              "seconds": 0.0003585,
+              "allocated_bytes": 508640,
+              "allocation_count": 1601
+            },
+            "remove": {
+              "seconds": 0.000271958,
+              "allocated_bytes": 107280,
+              "allocation_count": 477
+            }
+          }
+        }
+      },
+      "deep256/forced_public_inspection": {
+        "candidate-final": {
+          "total_seconds": 0.0015279999999999998,
+          "total_allocated_bytes": 1670416,
+          "total_allocation_count": 3826,
+          "phases": {
+            "register": {
+              "seconds": 0.000493583,
+              "allocated_bytes": 396944,
+              "allocation_count": 720
+            },
+            "reparent_twice": {
+              "seconds": 0.000693167,
+              "allocated_bytes": 881680,
+              "allocation_count": 2431
+            },
+            "remove": {
+              "seconds": 0.000339,
+              "allocated_bytes": 391792,
+              "allocation_count": 675
+            }
+          }
+        },
+        "closing-baseline": {
+          "total_seconds": 0.001470625,
+          "total_allocated_bytes": 1543552,
+          "total_allocation_count": 3189,
+          "phases": {
+            "register": {
+              "seconds": 0.000464625,
+              "allocated_bytes": 395584,
+              "allocation_count": 684
+            },
+            "reparent_twice": {
+              "seconds": 0.000684208,
+              "allocated_bytes": 845328,
+              "allocation_count": 1961
+            },
+            "remove": {
+              "seconds": 0.000306667,
+              "allocated_bytes": 302640,
+              "allocation_count": 544
+            }
+          }
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "cpu_gain_both_minimum": 0.15,
+    "alternative_bytes_gain_both_minimum": 0.2,
+    "alternative_maximum_cpu_regression": 0.05
+  },
+  "limitations": [
+    "Host is shared with active unrelated Julia jobs and nearly full RAM.",
+    "First observations excluded; all warm intervals require zero compilation and recompilation.",
+    "Growth clocks include final refresh and public final registry/status NamedTuple materialization.",
+    "Microprobe fixtures, explicitGC and semantic validation excluded; public metadata projection charged in forced inspection mode.",
+    "Aborted pre-fix harness run is invalidated and excluded."
+  ],
+  "meets_predeclared_acceptance": false,
+  "budget": {
+    "cap_seconds": 1800,
+    "observed_until_confirmed_cleanup_seconds": 1125.8481664657593,
+    "children": [
+      {
+        "key": "baseline",
+        "session": "71f0e02b",
+        "pid": 97174,
+        "guard_seconds": 600,
+        "observed_until_confirmed_cleanup_seconds": 172.06565594673157,
+        "stop_proof": "baseline-stopped.json"
+      },
+      {
+        "key": "candidate",
+        "session": "b43c4c71",
+        "pid": 3578,
+        "guard_seconds": 600,
+        "observed_until_confirmed_cleanup_seconds": 176.23823475837708,
+        "stop_proof": "candidate-stopped-force.json",
+        "invalidated": "harness run! shadowed PSE; production publicDict order amendment pending"
+      },
+      {
+        "key": "candidate_final",
+        "session": "d3cce86d",
+        "pid": 8613,
+        "guard_seconds": 600,
+        "observed_until_confirmed_cleanup_seconds": 597.9923748970032,
+        "stop_proof": "candidate-final-stopped.json"
+      },
+      {
+        "key": "closing",
+        "session": "6a699bec",
+        "pid": 18990,
+        "guard_seconds": 450,
+        "observed_until_confirmed_cleanup_seconds": 179.55190086364746,
+        "stop_proof": "closing-stopped.json"
+      }
+    ],
+    "no_guard_renewals": true,
+    "remaining_seconds": 674.1518335342407
+  },
+  "focused": {
+    "broken": 0,
+    "errored": 0,
+    "failed": 0,
+    "passed": 2211
+  },
+  "source_verification": {
+    "frozen_baselines_unchanged": {
+      "amap": true,
+      "pse": true,
+      "mtg": true,
+      "plantgeom": true
+    },
+    "candidate_frozen_source_unchanged": true,
+    "main_amap_src_equals_frozen": true,
+    "roadmap_current_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812",
+    "no_production_writes_by_validation_runner": true,
+    "all_owned_stop_proof": "owned-stop-proof.json"
+  },
+  "cleanup": {
+    "all_four_owned_children_stopped": true,
+    "guards_and_logs_closed": true,
+    "controller_preserved_pid": 12063,
+    "viewer_alive_pid": 86884,
+    "proof": "owned-stop-proof.json"
+  }
+}

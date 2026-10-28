@@ -1,9 +1,9 @@
 # Ordered organ-creation prototype — 2026-10-28
 
 The prototype works and preserves the tested states and RNG. It demonstrates
-**no whole-growth speedup**. It remains in draft
-[PlantSimEngine PR #238](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/238),
-without changing AMAPSim's default runtime.
+**no whole-growth speedup**. On 2026-10-28, the user requested closure of
+[PlantSimEngine PR #238](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/238).
+The PR is closed without merging; AMAPSim's default runtime remains unchanged.
 
 PSE adds `add_organs!(runtime, specifications::Tuple)`. Ordered specifications
 use an existing parent or `OrganParent(i)` for an earlier newborn. Results

@@ -1,0 +1,13 @@
+{
+  "growth_checks": 26,
+  "continuations": 6,
+  "zero_compile_warm_samples": 18,
+  "focused_PSE_passed": 1385,
+  "rerun_prefix_passed": 866,
+  "documents_example_passed": true,
+  "budget_seconds_bound": 1770.7727603912354,
+  "owned_children_stopped": 8,
+  "tree_equivalence_verified": true,
+  "links_valid": true,
+  "roadmap_preserved": true
+}

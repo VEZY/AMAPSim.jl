@@ -1,0 +1,110 @@
+{
+  "total_heavy_budget_seconds": 1800,
+  "heavy_elapsed_seconds": 1770.7727603912354,
+  "children": [
+    {
+      "label": "baseline-primary",
+      "session": "4799265e",
+      "kind": "measurement",
+      "guard_seconds": 600,
+      "launch_prepared_at_unix": 1793169900.4044402,
+      "state": "stopped",
+      "launch_started_at_unix": 1793169928.227547,
+      "pid": 89815,
+      "stopped_at_unix": 1793170093.531342,
+      "eval_id": "da970f5f",
+      "budget_elapsed_seconds": 165.30379509925842
+    },
+    {
+      "label": "pse-focused",
+      "session": "d9d970c4",
+      "kind": "validation",
+      "guard_seconds": 1200,
+      "state": "stopped_for_api_correction",
+      "launch_started_at_unix": 1793170452.4480572,
+      "stopped_at_unix": 1793170786.526036,
+      "pid": 94596,
+      "tests_complete": false,
+      "budget_elapsed_seconds": 334.077978849411
+    },
+    {
+      "label": "scalar-primary",
+      "session": "229c882c",
+      "kind": "measurement",
+      "guard_seconds": 600,
+      "state": "stopped_complete",
+      "launch_started_at_unix": 1793171936.907253,
+      "stopped_at_unix": 1793172185.318597,
+      "pid": 10296,
+      "eval_id": "6ff40be1",
+      "budget_elapsed_seconds": 248.41134405136108
+    },
+    {
+      "label": "grouped-primary",
+      "session": "04ee48eb",
+      "kind": "measurement",
+      "guard_seconds": 567,
+      "state": "stopped_complete",
+      "launch_started_at_unix": 1793172185.323241,
+      "stopped_at_unix": 1793172393.7557418,
+      "pid": 16214,
+      "eval_id": "ea924014",
+      "budget_elapsed_seconds": 208.4325008392334
+    },
+    {
+      "label": "pse-final-focused",
+      "session": "6c0e0680",
+      "kind": "validation",
+      "guard_seconds": 1200,
+      "launch_started_at_unix": 1793170973.9288802,
+      "state": "stopped_test_failure",
+      "stopped_at_unix": 1793171321.1839628,
+      "pid": 99804,
+      "eval_id": "568744fe",
+      "tests": {
+        "passed": 1384,
+        "failed": 1,
+        "errored": 0,
+        "broken": 0
+      },
+      "budget_elapsed_seconds": 347.2550826072693
+    },
+    {
+      "label": "selector-baseline",
+      "session": "65f8b87e",
+      "kind": "diagnostic",
+      "guard_seconds": 120,
+      "state": "stopped_complete",
+      "launch_started_at_unix": 1793171587.909033,
+      "stopped_at_unix": 1793171651.467365,
+      "pid": 5585,
+      "budget_elapsed_seconds": 63.55833196640015
+    },
+    {
+      "label": "selector-refactor",
+      "session": "f48b4470",
+      "kind": "diagnostic",
+      "guard_seconds": 120,
+      "state": "stopped_complete",
+      "launch_started_at_unix": 1793171651.46737,
+      "stopped_at_unix": 1793171725.201097,
+      "pid": 6120,
+      "budget_elapsed_seconds": 73.733726978302
+    },
+    {
+      "label": "post-timing-validation",
+      "session": "4f8fcab4",
+      "kind": "validation_and_diagnostic",
+      "guard_seconds": 330,
+      "state": "stopped_complete_outputs_fixed_guard",
+      "launch_started_at_unix": 1793172749.997277,
+      "stopped_at_unix": 1793173135.206752,
+      "pid": 25785,
+      "observed_lifetime_until_cleanup_seconds": 385.2094738483429,
+      "budget_elapsed_seconds": 330,
+      "guard_renewals": 0,
+      "budget_note": "Fixed330s controller guard enforced child runtime; time after guard exit is cleanup/idle, not heavy Julia runtime."
+    }
+  ],
+  "remaining_heavy_budget_seconds": 29.22723960876465
+}

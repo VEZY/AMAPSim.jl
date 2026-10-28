@@ -1,0 +1,14 @@
+{
+  "selector-baseline": {
+    "rows": 84,
+    "first_nonzero": [],
+    "postwarm_nonzero": [],
+    "semantic_equal": true
+  },
+  "selector-refactor": {
+    "rows": 84,
+    "first_nonzero": [],
+    "postwarm_nonzero": [],
+    "semantic_equal": true
+  }
+}

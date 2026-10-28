@@ -1,0 +1,113 @@
+{
+  "status": "Reviewable experimental grouped-creation prototype; no demonstrated performance gain; isolated AMAP integration, not a main default optimization",
+  "performance_file": "primary-three-arm-summary.json",
+  "performance_table": "primary-three-arm-table.md",
+  "scientific_checks": {
+    "primary_full_growths": 24,
+    "primary_continuations_0_25": 6,
+    "usage_full_growths": 2,
+    "all_exact_state_queue_registry_rng": true,
+    "warm_growth_observations": 18,
+    "all_warm_compile_recompile_zero": true,
+    "nodes": {
+      "merisier6": 7667,
+      "rauh8": 81613
+    }
+  },
+  "validation": {
+    "resolved_prefix": {
+      "broken": 0,
+      "errored": 0,
+      "failed": 0,
+      "passed": 866
+    },
+    "prefix_files": {
+      "test-grouped-organ-creation.jl": {
+        "broken": 0,
+        "errored": 0,
+        "failed": 0,
+        "passed": 106
+      },
+      "test-model-api-stabilization.jl": {
+        "broken": 0,
+        "errored": 0,
+        "failed": 0,
+        "passed": 760
+      }
+    },
+    "previous_disjoint_scalar_files": {
+      "test-model-object-id.jl": 144,
+      "test-organ-creation-allocation.jl": 54,
+      "test-model-initializers.jl": 157,
+      "test-initial-status-preparation.jl": 164
+    },
+    "disjoint_focused_PSE_passed": 1385,
+    "earlier_single_allocation_failure": "128B after Symbol warmup then ObjectId measurement; isolated baseline and refactor84case probes all0B; exact ObjectId-signature warmup fixed the maintained test without relaxing0B threshold; rerun prefix passed",
+    "documentation_example": {
+      "block": "grouped_organs",
+      "cycle_status_alias": true,
+      "passed": true,
+      "physical_parent": true,
+      "source": "https://github.com/VirtualPlantLab/PlantSimEngine.jl/blob/e1a2493dc48037175111c3a43b53ef50d25aa703/docs/src/tutorials/growing_plant/part1_growth.md",
+      "zone_status_alias": true
+    },
+    "not_run": [
+      "full PSE suite",
+      "small AMAP maintained subset due budget",
+      "native history full suite",
+      "FPA coupled full suite",
+      "larger or repeated performance cases"
+    ]
+  },
+  "batch_usage": [
+    {
+      "profile": "merisier",
+      "stage": 6.0,
+      "batch_calls": 2102,
+      "sum_specification_lengths": 4204,
+      "length_histogram": {
+        "2": 2102
+      },
+      "exact_state_queue_registry_rng": true
+    },
+    {
+      "profile": "rauh",
+      "stage": 8.0,
+      "batch_calls": 35214,
+      "sum_specification_lengths": 70428,
+      "length_histogram": {
+        "2": 35214
+      },
+      "exact_state_queue_registry_rng": true
+    }
+  ],
+  "provenance": {
+    "candidate_production_source_hashes_unchanged": true,
+    "resolved_packages_identical_except_AMAP_PSE_paths": true,
+    "PSE_production_source_checkpoint": "5ff6878",
+    "PSE_warmup_test_fix_checkpoint": "610b9ff",
+    "baseline_AMAP": "eb201d83e7f5f5b9eca305787792150e44b6c750",
+    "baseline_MTG": "c8004ed",
+    "baseline_PSE": "657a2a6",
+    "main_source_unchanged": true,
+    "main_roadmap_sha256": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af",
+    "main_status_unrelated_preserved": " M ROADMAP.md\n?? benchmark/compare_equivalent.py\n?? benchmark/equivalent_simulation.jl\n?? benchmark/fixtures/\n?? benchmark/time_legacy_equivalent.py\n?? dev/evidence/cpp-julia-equivalent-2026-10-28/\n",
+    "unrelated_ambient_Julia": "PID41215 ~98-106 percent CPU in before-arm snapshots; no unrelated processes modified"
+  },
+  "budget": {
+    "cap_seconds": 1800,
+    "conservative_heavy_runtime_bound_seconds": 1770.7727603912354,
+    "margin_seconds": 29.22723960876465,
+    "posttiming_fixed_guard_seconds": 330,
+    "guard_renewals": 0,
+    "proof_file": "budget-ledger.json"
+  },
+  "cleanup": {
+    "owned_children": 8,
+    "all_stopped_logs_and_guards_closed": true,
+    "controller_preserved": "35d42da5",
+    "viewer_preserved": "11a2a238",
+    "proof_file": "owned-final-state.json",
+    "no_more_heavy_work": true
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "scope": "Diagnostic primary comparison under logged unrelated ambientJuliaCPUload; freshfirst+3warm per case; source paths and controls frozen",
+  "arms": {
+    "baseline-primary": {
+      "merisier": {
+        "stage": 6.0,
+        "warm_median": {
+          "cpu_seconds": 0.257259,
+          "seconds": 0.255087666,
+          "allocated_bytes": 150384656,
+          "allocation_count": 3451832,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "gc_seconds": 0.0
+        },
+        "excluded_first": {
+          "cpu_seconds": 8.123668,
+          "seconds": 8.055121667,
+          "compile_seconds": 7.742674134,
+          "recompile_seconds": 0.0
+        },
+        "nodes": 7667,
+        "processed_events": 2737
+      },
+      "rauh": {
+        "stage": 8.0,
+        "warm_median": {
+          "cpu_seconds": 4.856301,
+          "seconds": 4.821722,
+          "allocated_bytes": 2254637792,
+          "allocation_count": 52274139,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "gc_seconds": 0.624578208
+        },
+        "excluded_first": {
+          "cpu_seconds": 7.499227,
+          "seconds": 7.472744958,
+          "compile_seconds": 2.505687164,
+          "recompile_seconds": 0.0
+        },
+        "nodes": 81613,
+        "processed_events": 36110
+      }
+    },
+    "scalar-primary": {
+      "merisier": {
+        "stage": 6.0,
+        "warm_median": {
+          "cpu_seconds": 0.255989,
+          "seconds": 0.254018417,
+          "allocated_bytes": 150095552,
+          "allocation_count": 3451869,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "gc_seconds": 0.0
+        },
+        "excluded_first": {
+          "cpu_seconds": 8.318502,
+          "seconds": 8.335669041,
+          "compile_seconds": 8.031008501,
+          "recompile_seconds": 0.0
+        },
+        "nodes": 7667,
+        "processed_events": 2737
+      },
+      "rauh": {
+        "stage": 8.0,
+        "warm_median": {
+          "cpu_seconds": 5.331712,
+          "seconds": 5.294620916,
+          "allocated_bytes": 2256074384,
+          "allocation_count": 52275465,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "gc_seconds": 0.712167874
+        },
+        "excluded_first": {
+          "cpu_seconds": 7.975551,
+          "seconds": 7.955204666,
+          "compile_seconds": 2.629277128,
+          "recompile_seconds": 0.0
+        },
+        "nodes": 81613,
+        "processed_events": 36110
+      }
+    },
+    "grouped-primary": {
+      "merisier": {
+        "stage": 6.0,
+        "warm_median": {
+          "cpu_seconds": 0.266643,
+          "seconds": 0.264131,
+          "allocated_bytes": 151975024,
+          "allocation_count": 3466794,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "gc_seconds": 0.0
+        },
+        "excluded_first": {
+          "cpu_seconds": 8.098692,
+          "seconds": 8.024407042,
+          "compile_seconds": 7.695386365,
+          "recompile_seconds": 0.0
+        },
+        "nodes": 7667,
+        "processed_events": 2737,
+        "percent_change_vs_baseline-primary": {
+          "cpu_seconds": 3.647685795249145,
+          "seconds": 3.545186696717839,
+          "allocated_bytes": 1.0575334228247302,
+          "allocation_count": 0.43345099066234294
+        },
+        "percent_change_vs_scalar-primary": {
+          "cpu_seconds": 4.161897581536711,
+          "seconds": 3.9810432327826106,
+          "allocated_bytes": 1.252183675636176,
+          "allocation_count": 0.4323744614873837
+        }
+      },
+      "rauh": {
+        "stage": 8.0,
+        "warm_median": {
+          "cpu_seconds": 4.992997,
+          "seconds": 4.956227167,
+          "allocated_bytes": 2286555712,
+          "allocation_count": 52527137,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "gc_seconds": 0.656863251
+        },
+        "excluded_first": {
+          "cpu_seconds": 8.607918,
+          "seconds": 9.063422625,
+          "compile_seconds": 2.594178377,
+          "recompile_seconds": 0.0
+        },
+        "nodes": 81613,
+        "processed_events": 36110,
+        "percent_change_vs_baseline-primary": {
+          "cpu_seconds": 2.814817285831328,
+          "seconds": 2.789567026054174,
+          "allocated_bytes": 1.4156562137498385,
+          "allocation_count": 0.48398310300241665
+        },
+        "percent_change_vs_scalar-primary": {
+          "cpu_seconds": -6.352837512603826,
+          "seconds": -6.3912743588005805,
+          "allocated_bytes": 1.3510781477850342,
+          "allocation_count": 0.48143426366460407
+        }
+      }
+    }
+  },
+  "warm_compile_recompile_all_zero": true,
+  "exact_main_queue_registry_rng_and_continuations": true,
+  "budget_used_seconds": 1440.7727603912354,
+  "budget_remaining_seconds": 359.22723960876465
+}

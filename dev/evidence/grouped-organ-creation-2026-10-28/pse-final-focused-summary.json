@@ -1,0 +1,42 @@
+{
+  "total": {
+    "passed": 1384,
+    "failed": 1,
+    "errored": 0,
+    "broken": 0
+  },
+  "grouped": {
+    "passed": 106,
+    "failed": 0
+  },
+  "namespace": {
+    "passed": 143,
+    "failed": 0
+  },
+  "test-model-api-stabilization.jl": {
+    "passed": 759,
+    "failed": 1
+  },
+  "test-model-object-id.jl": {
+    "passed": 144,
+    "failed": 0
+  },
+  "test-organ-creation-allocation.jl": {
+    "passed": 54,
+    "failed": 0
+  },
+  "test-model-initializers.jl": {
+    "passed": 157,
+    "failed": 0
+  },
+  "test-initial-status-preparation.jl": {
+    "passed": 164,
+    "failed": 0
+  },
+  "failure": {
+    "source": "test-model-api-stabilization.jl:1132",
+    "actual_allocated_bytes": 128,
+    "expected_allocated_bytes": 0
+  },
+  "source": "check-pse-final-focused.json"
+}

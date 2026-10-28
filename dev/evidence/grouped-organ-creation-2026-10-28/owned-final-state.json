@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "8-element Vector{@NamedTuple{key::String, running::Bool, log_open::Bool, guard_open::Bool}}:\n (key = \"baseline_primary\", running = 0, log_open = 0, guard_open = 0)\n (key = \"grouped_primary\", running = 0, log_open = 0, guard_open = 0)\n (key = \"post_timing_validation\", running = 0, log_open = 0, guard_open = 0)\n (key = \"pse_final_focused\", running = 0, log_open = 0, guard_open = 0)\n (key = \"pse_focused\", running = 0, log_open = 0, guard_open = 0)\n (key = \"scalar_primary\", running = 0, log_open = 0, guard_open = 0)\n (key = \"selector_baseline\", running = 0, log_open = 0, guard_open = 0)\n (key = \"selector_refactor\", running = 0, log_open = 0, guard_open = 0)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "869baaf3"
+  }
+}

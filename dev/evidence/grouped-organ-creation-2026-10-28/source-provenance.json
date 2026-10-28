@@ -1,0 +1,23 @@
+{
+  "baseline_amapsim_commit": "eb201d83e7f5f5b9eca305787792150e44b6c750",
+  "baseline_pse_commit": "657a2a6ce5fcb482baf908f4174071bb845dfa85",
+  "baseline_mtg_commit": "c8004edbd1b4298cd7938c69bc4015d9545aea19",
+  "pse_pr": "https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/238",
+  "pse_final_head": "e1a2493dc48037175111c3a43b53ef50d25aa703",
+  "pse_tested_production_source_commit": "5ff6878",
+  "pse_corrected_allocation_test_commit": "610b9ff",
+  "pse_merged_main": "88c0bbffaaec2795ac0dd8dd15aa888faed60528",
+  "mtg_merged_master": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+  "upstream_trees_match_test_prerequisites": true,
+  "pse_merge_left_validated_prototype_tree_unchanged": true,
+  "amapsim_integration_sha256": "7d88bae71b581bf2b9fec6e365710194c7acdbcfdb8f29d9193db117c3729fd1",
+  "original_measure_driver_sha256": "54c80f8be28bdbe2682ff37a165dcca043dd502b62707f0d10924bf634986f13",
+  "published_measure_driver_sha256": "6e4db956f6e10e4ce002ebf416dae78b2733d88ddfe7371deaca5e538a4ab3cb",
+  "published_driver_changes": "Output directory environment variable, matching immutable control location, and macOS guard; measurement/check functions byte-identical.",
+  "control_sha256": "8362a18260621dc96610e668299dd186c5ccc94d205cfc6b301bdd2a747b3a07",
+  "baseline_environment_manifest_sha256": "0bf63099356400d1381830c0204472f72954ceef3f1f583c22404215160e67e4",
+  "roadmap_preserved_sha256": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af",
+  "main_runtime_unchanged": true,
+  "unrelated_workspace_work_preserved": true,
+  "ambient_load": "Unrelated Julia process around100percentCPU during candidate arms; timing values are diagnostic, no causal speedup/regression claim."
+}

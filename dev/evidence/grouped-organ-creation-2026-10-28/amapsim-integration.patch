@@ -1,0 +1,243 @@
+--- a/src/models/architecture_development.jl
++++ b/src/models/architecture_development.jl
+@@ -1920,6 +1920,11 @@
+     return PlantSimEngine.source_node(context, status)
+ end
+
++function _add_hierarchy_nodes!(context, specifications::Tuple)
++    births = PlantSimEngine.add_organs!(context, specifications)
++    return map(birth -> birth.node, births)
++end
++
+ function _development_site_batch(state, plan)
+     tail_count = _validate_development_count(
+         plan.cycle_tail_test_count,
+@@ -2102,34 +2107,38 @@
+     end
+
+     cycle_node, preformed_or_active_zone = if plan.starts_cycle
+-        new_cycle = _add_hierarchy_node!(
+-            growth_unit_node,
+-            context,
+-            symbols.growth_cycle,
+-            scales.growth_cycle;
+-            index=state.cycle_index,
+-            attributes=(
+-                CycleIndex=state.cycle_index,
+-                DevelopmentSiteCount=0,
+-                PhytomerCount=0,
+-                BirthTime=event.time,
+-                SympodialTransition=plan.cycle_sympody.deviates,
+-                SympodialPlanar=plan.cycle_sympody.planar,
++        new_cycle, new_zone = _add_hierarchy_nodes!(context, (
++            (;
++                parent=growth_unit_node,
++                link=:/,
++                symbol=symbols.growth_cycle,
++                scale=scales.growth_cycle,
++                index=state.cycle_index,
++                attributes=(
++                    CycleIndex=state.cycle_index,
++                    DevelopmentSiteCount=0,
++                    PhytomerCount=0,
++                    BirthTime=event.time,
++                    SympodialTransition=plan.cycle_sympody.deviates,
++                    SympodialPlanar=plan.cycle_sympody.planar,
++                ),
++                use_status_adapter=false,
+             ),
+-        )
+-        new_zone = _add_hierarchy_node!(
+-            new_cycle,
+-            context,
+-            symbols.zone,
+-            scales.zone;
+-            index=1,
+-            attributes=(
+-                ZoneIndex=1,
+-                ZoneKind="preformed",
+-                DevelopmentSiteCount=0,
+-                PhytomerCount=0,
++            (;
++                parent=PlantSimEngine.OrganParent(1),
++                link=:/,
++                symbol=symbols.zone,
++                scale=scales.zone,
++                index=1,
++                attributes=(
++                    ZoneIndex=1,
++                    ZoneKind="preformed",
++                    DevelopmentSiteCount=0,
++                    PhytomerCount=0,
++                ),
++                use_status_adapter=false,
+             ),
+-        )
++        ))
+         (new_cycle, new_zone)
+     else
+         cycle = _registered_node(context, state.cycle_node_id)
+@@ -4713,42 +4722,45 @@
+             whorl_slot=branch.slot,
+             whorl_size=branch.slot_count,
+         )
+-        axis = _add_hierarchy_node!(
+-            branch.phytomer,
+-            context,
+-            symbols.axis,
+-            scales.axis;
+-            link=:+,
+-            index=_next_child_index(branch.phytomer, symbols.axis),
+-            attributes=merge((
+-                Order=branch.child_order,
+-                ReiterationOrder=branch.reiteration_order,
+-                DevelopmentSiteCount=0,
+-                PhytomerCount=0,
+-                InitialPhyllotaxyAngle=0.0,
+-                Phyllotaxy=phyllotaxy,
+-                Nature=branch.nature,
+-                State="active",
+-                BirthTime=birth_time,
+-                BranchingType=branch_type,
+-                LateralProductionIndex=branch.lateral_index,
+-                WhorlSlot=branch.slot,
+-                WhorlSize=branch.slot_count,
+-                BearerPhytomerID=node_id(branch.phytomer),
+-                BearerAxisID=node_id(bearer_axis),
+-                BearerAxisPhytomerIndex=branch.phytomer[:AxisPhytomerIndex],
+-                BearerAxisInternodeIndex=branch.phytomer[:AxisInternodeIndex],
+-                BearerInternodeID=node_id(branch.bearer_internode),
+-            ), age_attributes.axis),
+-        )
+-        annual_shoot = _add_hierarchy_node!(
+-            axis,
+-            context,
+-            symbols.annual_shoot,
+-            scales.annual_shoot;
+-            index=1,
+-            attributes=(AnnualShootIndex=1, BirthTime=birth_time),
+-        )
++        axis, annual_shoot = _add_hierarchy_nodes!(context, (
++            (;
++                parent=branch.phytomer,
++                link=:+,
++                symbol=symbols.axis,
++                scale=scales.axis,
++                index=_next_child_index(branch.phytomer, symbols.axis),
++                attributes=merge((
++                    Order=branch.child_order,
++                    ReiterationOrder=branch.reiteration_order,
++                    DevelopmentSiteCount=0,
++                    PhytomerCount=0,
++                    InitialPhyllotaxyAngle=0.0,
++                    Phyllotaxy=phyllotaxy,
++                    Nature=branch.nature,
++                    State="active",
++                    BirthTime=birth_time,
++                    BranchingType=branch_type,
++                    LateralProductionIndex=branch.lateral_index,
++                    WhorlSlot=branch.slot,
++                    WhorlSize=branch.slot_count,
++                    BearerPhytomerID=node_id(branch.phytomer),
++                    BearerAxisID=node_id(bearer_axis),
++                    BearerAxisPhytomerIndex=branch.phytomer[:AxisPhytomerIndex],
++                    BearerAxisInternodeIndex=branch.phytomer[:AxisInternodeIndex],
++                    BearerInternodeID=node_id(branch.bearer_internode),
++                ), age_attributes.axis),
++                use_status_adapter=false,
++            ),
++            (;
++                parent=PlantSimEngine.OrganParent(1),
++                link=:/,
++                symbol=symbols.annual_shoot,
++                scale=scales.annual_shoot,
++                index=1,
++                attributes=(AnnualShootIndex=1, BirthTime=birth_time),
++                use_status_adapter=false,
++            ),
++        ))
+         axis[:InitializationBearerID] = node_id(annual_shoot)
+         bud = _add_hierarchy_node!(
+             annual_shoot,
+@@ -4823,42 +4835,45 @@
+             whorl_slot=branch.slot,
+             whorl_size=branch.slot_count,
+         )
+-        axis = _add_hierarchy_node!(
+-            nodes.phytomer,
+-            context,
+-            symbols.axis,
+-            scales.axis;
+-            link=:+,
+-            index=axis_index,
+-            attributes=merge((
+-                Order=branch.child_order,
+-                ReiterationOrder=branch.reiteration_order,
+-                DevelopmentSiteCount=0,
+-                PhytomerCount=0,
+-                InitialPhyllotaxyAngle=0.0,
+-                Phyllotaxy=phyllotaxy,
+-                Nature=branch.nature,
+-                State="active",
+-                BirthTime=birth_time,
+-                BranchingType="immediate",
+-                LateralProductionIndex=branch.lateral_index,
+-                WhorlSlot=branch.slot,
+-                WhorlSize=branch.slot_count,
+-                BearerPhytomerID=node_id(nodes.phytomer),
+-                BearerAxisID=node_id(bearer_axis),
+-                BearerAxisPhytomerIndex=nodes.phytomer[:AxisPhytomerIndex],
+-                BearerAxisInternodeIndex=plan.bearer_axis_internode_index,
+-                BearerInternodeID=node_id(bearer_internode),
+-            ), age_attributes.axis),
+-        )
+-        annual_shoot = _add_hierarchy_node!(
+-            axis,
+-            context,
+-            symbols.annual_shoot,
+-            scales.annual_shoot;
+-            index=1,
+-            attributes=(AnnualShootIndex=1, BirthTime=birth_time),
+-        )
++        axis, annual_shoot = _add_hierarchy_nodes!(context, (
++            (;
++                parent=nodes.phytomer,
++                link=:+,
++                symbol=symbols.axis,
++                scale=scales.axis,
++                index=axis_index,
++                attributes=merge((
++                    Order=branch.child_order,
++                    ReiterationOrder=branch.reiteration_order,
++                    DevelopmentSiteCount=0,
++                    PhytomerCount=0,
++                    InitialPhyllotaxyAngle=0.0,
++                    Phyllotaxy=phyllotaxy,
++                    Nature=branch.nature,
++                    State="active",
++                    BirthTime=birth_time,
++                    BranchingType="immediate",
++                    LateralProductionIndex=branch.lateral_index,
++                    WhorlSlot=branch.slot,
++                    WhorlSize=branch.slot_count,
++                    BearerPhytomerID=node_id(nodes.phytomer),
++                    BearerAxisID=node_id(bearer_axis),
++                    BearerAxisPhytomerIndex=nodes.phytomer[:AxisPhytomerIndex],
++                    BearerAxisInternodeIndex=plan.bearer_axis_internode_index,
++                    BearerInternodeID=node_id(bearer_internode),
++                ), age_attributes.axis),
++                use_status_adapter=false,
++            ),
++            (;
++                parent=PlantSimEngine.OrganParent(1),
++                link=:/,
++                symbol=symbols.annual_shoot,
++                scale=scales.annual_shoot,
++                index=1,
++                attributes=(AnnualShootIndex=1, BirthTime=birth_time),
++                use_status_adapter=false,
++            ),
++        ))
+         axis[:InitializationBearerID] = node_id(annual_shoot)
+         bud = _add_hierarchy_node!(
+             annual_shoot,

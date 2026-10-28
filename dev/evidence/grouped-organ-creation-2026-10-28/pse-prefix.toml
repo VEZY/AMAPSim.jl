@@ -1,0 +1,28 @@
+project = "/private/tmp/amapsim-batch-births-20261028/candidate-environment/Project.toml"
+pse = "/private/tmp/amapsim-organ-creation-20261027/pse-candidate"
+
+[doc_example]
+block = "grouped_organs"
+cycle_status_alias = true
+passed = true
+physical_parent = true
+source = "/private/tmp/amapsim-organ-creation-20261027/pse-candidate/docs/src/tutorials/growing_plant/part1_growth.md"
+zone_status_alias = true
+
+[files."test-grouped-organ-creation.jl"]
+broken = 0
+errored = 0
+failed = 0
+passed = 106
+
+[files."test-model-api-stabilization.jl"]
+broken = 0
+errored = 0
+failed = 0
+passed = 760
+
+[total]
+broken = 0
+errored = 0
+failed = 0
+passed = 866

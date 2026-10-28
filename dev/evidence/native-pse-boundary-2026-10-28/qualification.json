@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-28",
+  "amap_adapter_commit": "44a7fbd740de9ea9ca47317b7882ba50cbde7a97",
+  "native_computational_baseline": "d7226557c76ce9cc54773a0f6477a811481a2dfa",
+  "pse_base": "3d1e9e3f17d626ee0146c4253f201bf858cb4600",
+  "pse_candidate": "9d0c517dddb466e4c44094424f0c2ef1ad77c086",
+  "pse_compilation_sha256": "d9bd80e1c6d448b5d88e3d5f601a90ea6cc08ca58779e4644c2815777f43f933",
+  "native_adapter_assertions": 1653,
+  "pse_assertions": 1276,
+  "large_final_consumers_checked": 18721,
+  "per_case_boundaries_compared": 4,
+  "all_owned_julia_children_stopped": true,
+  "notes": "Each child had a fixed 600s deadline and explicit cleanup. Original controller and user visualizer preserved. Initial broad PSE test harness missed standard submodule imports; corrected stabilization run passes760, no package/test-source change.",
+  "pse_pull_request": "https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/241"
+}

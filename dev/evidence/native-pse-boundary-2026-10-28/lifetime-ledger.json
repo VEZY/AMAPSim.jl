@@ -1,0 +1,150 @@
+{
+  "cumulative_cap_seconds": null,
+  "observed_until_confirmed_cleanup_seconds": 1568.270566701889,
+  "children": [
+    {
+      "key": "public_api",
+      "session": "1c4a3be7",
+      "pid": 52996,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 86.72421073913574,
+      "stop_proof": "public-api-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "public_api_fixed",
+      "session": "171e59f7",
+      "pid": 54944,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 38.90722298622131,
+      "stop_proof": "public-api-fixed-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "adapter_validation",
+      "session": "bed5caa9",
+      "pid": 61072,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 24.514253854751587,
+      "stop_proof": "adapter-validation-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "adapter_validation_fixed",
+      "session": "911a64b9",
+      "pid": 64378,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 22.306809902191162,
+      "stop_proof": "adapter-validation-fixed-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "adapter_validation_run",
+      "session": "1fa4259a",
+      "pid": 67143,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 48.53314685821533,
+      "stop_proof": "adapter-validation-run-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "adapter_checks",
+      "session": "62cef012",
+      "pid": 68425,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 57.97228193283081,
+      "stop_proof": "adapter-checks-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "adapter_checks2",
+      "session": "7266fa7f",
+      "pid": 75190,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 96.01148295402527,
+      "stop_proof": "adapter-checks2-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "adapter_final",
+      "session": "a623b60e",
+      "pid": 80190,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 134.1559178829193,
+      "stop_proof": "adapter-final-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "matched_benchmark",
+      "session": "01a86e9b",
+      "pid": 83508,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 42.74464416503906,
+      "stop_proof": "matched-benchmark-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "state_localization",
+      "session": "1a98b62a",
+      "pid": 88770,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 110.6634612083435,
+      "stop_proof": "state-localization-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "matched_benchmark_canonical",
+      "session": "f05553ef",
+      "pid": 92059,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 107.34124612808228,
+      "stop_proof": "matched-benchmark-canonical-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "boundary_attribution",
+      "session": "46bc37e5",
+      "pid": 99186,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 68.28326892852783,
+      "stop_proof": "boundary-attribution-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "cpu_boundary",
+      "session": "2e5740eb",
+      "pid": 2609,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 159.3112509250641,
+      "stop_proof": "cpu-boundary-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "candidate_benchmark",
+      "session": "e16e3a98",
+      "pid": 5256,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 113.52314114570618,
+      "stop_proof": "candidate-benchmark-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "final_boundary_validation",
+      "session": "a4a128f7",
+      "pid": 10822,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 281.64658403396606,
+      "stop_proof": "final-boundary-validation-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "final_boundary_extra",
+      "session": "505170d5",
+      "pid": 16154,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 175.6316430568695,
+      "stop_proof": "final-boundary-extra-stopped.json",
+      "stop_trigger": "complete"
+    }
+  ]
+}

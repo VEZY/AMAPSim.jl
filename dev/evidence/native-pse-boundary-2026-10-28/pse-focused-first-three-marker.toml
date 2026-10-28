@@ -1,0 +1,24 @@
+complete = true
+passed = 516
+provenance = "First three successful file results from the initial focused run; stabilization is recorded separately with its standard imports."
+
+[[groups]]
+errored = 0
+failed = 0
+file = "test-structural-delta-intersection.jl"
+passed = 402
+seconds = 0.460959917
+
+[[groups]]
+errored = 0
+failed = 0
+file = "test-model-lifecycle-empty-targets.jl"
+passed = 21
+seconds = 7.804703417
+
+[[groups]]
+errored = 0
+failed = 0
+file = "test-model-distributed-output-runtime.jl"
+passed = 93
+seconds = 38.666417334

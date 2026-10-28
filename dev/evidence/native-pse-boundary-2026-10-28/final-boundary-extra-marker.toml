@@ -1,0 +1,30 @@
+complete = true
+
+[documentation]
+blocks = 2
+checked = 13
+passed = true
+sha256 = "70a875dbb0fa3cf9e97218d71e0b501bc54a8d0b43cb1fb5dcfae09beb3f1fda"
+
+[fingerprint_controls]
+all_restored = true
+event_field_detected = true
+fingerprint = "b6583c905ff14e06cecdc69c547f0bac56b90ddbc314a4271f59d549a5e42e90"
+passed = true
+rng_word_detected = true
+stable_repeat = true
+trace_field_detected = true
+
+[merisier6]
+checked = 2334
+fingerprint = "735a3394c993252cfabe3949463ced466c7cb00f3fbedfe77f6d05ef50d86c0f"
+horizon = 6.0
+passed = true
+steps = 4
+
+[rauh8]
+checked = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+horizon = 8.0
+passed = true
+steps = 4

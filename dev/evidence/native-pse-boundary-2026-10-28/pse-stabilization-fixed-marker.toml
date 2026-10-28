@@ -1,0 +1,10 @@
+complete = true
+passed = 760
+
+[[groups]]
+errored = 0
+failed = 0
+file = "test-model-api-stabilization.jl"
+issues = []
+passed = 760
+seconds = 99.725948417

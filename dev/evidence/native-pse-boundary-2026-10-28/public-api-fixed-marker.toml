@@ -1,0 +1,16 @@
+broken = 0
+complete = true
+errored = 0
+failed = 0
+passed = 17
+
+[checks]
+distributed_values = true
+empty_many = true
+geometry_update = true
+late_registration = true
+private_payload_excluded_from_retained_outputs = true
+private_steps = 5
+removal_refresh = true
+shared_private_payload = true
+tuple_ids = true

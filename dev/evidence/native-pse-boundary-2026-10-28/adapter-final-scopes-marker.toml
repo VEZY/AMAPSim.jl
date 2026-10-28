@@ -1,0 +1,67 @@
+complete = true
+passed = 1653
+
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "direct_native"
+passed = 34
+seconds = 19.81558475
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "sparse_properties"
+passed = 573
+seconds = 13.618466
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "leaf_roles"
+passed = 76
+seconds = 9.113637541
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "lifecycle"
+passed = 70
+seconds = 12.818492667
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "two_plants_ids"
+passed = 446
+seconds = 20.607440458
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "rejections"
+passed = 14
+seconds = 0.776449833
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "clock_seed"
+passed = 33
+seconds = 10.114048125
+[[groups]]
+broken = 0
+errored = 0
+failed = 0
+issues = []
+name = "scopes"
+passed = 407
+seconds = 38.744174166

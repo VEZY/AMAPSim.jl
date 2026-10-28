@@ -1,0 +1,144 @@
+classification = "Instrumented attribution diagnostic; uninstrumented main results remain authoritative"
+complete = true
+phase_meanings = "architecture includes native advance and nested synchronization; architecture minus synchronize still includes controller work. Publisher writes native properties into Status. Retained history is disabled. Other includes scheduler, user consumer and diagnostic overhead."
+
+[[rows]]
+architecture_excluding_sync_cpu = 0.016915
+case = "merisier6"
+exposed_objects = 0
+fingerprint = "735a3394c993252cfabe3949463ced466c7cb00f3fbedfe77f6d05ef50d86c0f"
+fingerprint_equal = true
+other_scheduler_consumer_and_diagnostic_cpu = 2.6000000000001716e-5
+variant = "pse"
+
+    [rows.nested_phase_totals.architecture]
+    allocated_bytes = 1.1051376e7
+    allocation_count = 251758.0
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.016915
+    recompile_seconds = 0.0
+    seconds = 0.016827125
+
+    [rows.runtime]
+    allocated_bytes = 11053072
+    allocation_count = 251775
+    compile_seconds = 0.0
+    cpu_seconds = 0.016941
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.016848209
+[[rows]]
+architecture_excluding_sync_cpu = 0.01717
+case = "merisier6"
+exposed_objects = 2334
+fingerprint = "735a3394c993252cfabe3949463ced466c7cb00f3fbedfe77f6d05ef50d86c0f"
+fingerprint_equal = true
+other_scheduler_consumer_and_diagnostic_cpu = 0.25741
+variant = "pse_internodes"
+
+    [rows.nested_phase_totals.architecture]
+    allocated_bytes = 2.3036944e7
+    allocation_count = 529551.0
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.036364
+    recompile_seconds = 0.0
+    seconds = 0.036102958000000004
+
+    [rows.nested_phase_totals.publisher]
+    allocated_bytes = 1.17248e6
+    allocation_count = 45049.0
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.001457
+    recompile_seconds = 0.0
+    seconds = 0.001445126
+
+    [rows.nested_phase_totals.synchronize]
+    allocated_bytes = 1.198512e7
+    allocation_count = 277789.0
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.019194
+    recompile_seconds = 0.0
+    seconds = 0.01900925
+
+    [rows.runtime]
+    allocated_bytes = 505621600
+    allocation_count = 5894483
+    compile_seconds = 0.0
+    cpu_seconds = 0.295231
+    gc_seconds = 0.025646209
+    recompile_seconds = 0.0
+    seconds = 0.293243125
+[[rows]]
+architecture_excluding_sync_cpu = 0.205682
+case = "rauh8"
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+fingerprint_equal = true
+other_scheduler_consumer_and_diagnostic_cpu = 3.600000000000825e-5
+variant = "pse"
+
+    [rows.nested_phase_totals.architecture]
+    allocated_bytes = 1.49717552e8
+    allocation_count = 3.585312e6
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.205682
+    recompile_seconds = 0.0
+    seconds = 0.204397874
+
+    [rows.runtime]
+    allocated_bytes = 149719248
+    allocation_count = 3585329
+    compile_seconds = 0.0
+    cpu_seconds = 0.205718
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.204431042
+[[rows]]
+architecture_excluding_sync_cpu = 0.20681400000000005
+case = "rauh8"
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+fingerprint_equal = true
+other_scheduler_consumer_and_diagnostic_cpu = 4.368295
+variant = "pse_internodes"
+
+    [rows.nested_phase_totals.architecture]
+    allocated_bytes = 2.53831216e8
+    allocation_count = 5.914034e6
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.793331
+    recompile_seconds = 0.0
+    seconds = 0.7885582090000001
+
+    [rows.nested_phase_totals.publisher]
+    allocated_bytes = 7.8908e6
+    allocation_count = 310111.0
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.010636
+    recompile_seconds = 0.0
+    seconds = 0.010548083
+
+    [rows.nested_phase_totals.synchronize]
+    allocated_bytes = 1.0411096e8
+    allocation_count = 2.328689e6
+    calls = 4.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.586517
+    recompile_seconds = 0.0
+    seconds = 0.583017208
+
+    [rows.runtime]
+    allocated_bytes = 10904836800
+    allocation_count = 114451801
+    compile_seconds = 0.0
+    cpu_seconds = 5.172262
+    gc_seconds = 0.656314627
+    recompile_seconds = 0.0
+    seconds = 5.202239917

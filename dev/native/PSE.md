@@ -61,6 +61,12 @@ scope restrictions. Matching consumers request native properties; the adapter
 publishes only supported requested fields that lack another canonical writer.
 An explicit source application remains the selected producer. Partial external
 ownership that cannot be represented by this first adapter is rejected.
+Native property discovery resolves relative input and distributed-output scopes
+from existing execution roots. Relative scopes of unborn organ consumers or producers are rejected;
+use an explicit scene or plant scope for cross-object inputs. Unscoped inputs
+retain PSE's defaults: `Self()` for ordinary objects and `SceneScope()` for scenes.
+Relation-based property discovery is also rejected. Explicit external-producer
+bindings remain managed by PSE.
 
 Inspect the available fields with `NativeAMAPPSE.native_properties()`:
 
@@ -142,3 +148,16 @@ final architecture, RNG and pending queue. Scene setup and PSE preparation are
 reported separately from warm execution. The organ-model variant additionally
 charges registration, distributed publication and an actual declared consumer;
 its costs are not attributed to the wrapper alone.
+
+On the four-boundary Rauh 8 case, five warm repetitions measured about 0.203 s
+for direct native execution, 0.205 s through PSE without organ applications,
+and 1.763 s with a Length consumer on all 16,387 native products. Merisier 6
+measured 0.0168, 0.0169 and 0.1380 s respectively. The dense case includes
+creating/removing PSE objects and running the declared consumer. It still has
+substantial boundary costs; the small plant-level wrapper overhead does not
+establish negligible overhead when thousands of organ objects are exposed.
+
+These dense results require the isolated PSE structural-delta intersection
+correction described in the [measurement record](../evidence/native-pse-boundary-2026-10-28/README.md).
+With unmodified PSE `3d1e9e3f`, Rauh took 5.228 s and Merisier 0.302 s.
+The adapter itself uses public PSE lifecycle APIs in both versions.

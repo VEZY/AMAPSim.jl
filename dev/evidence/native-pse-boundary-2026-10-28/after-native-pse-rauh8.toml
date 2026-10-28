@@ -1,0 +1,632 @@
+benchmark_sha256 = "a474ac24f7c002f6d0fd84516c6e705dc520e60fe6c801e797becc2eb13c3d54"
+clock_contract = "Fresh state. Native geometry after every outer step in all variants. Setup and PSE scenario preparation separate; native+PSE run includes all runtime boundary work. Optional IN variant includes lifecycle, property publication and user probe. No light/carbon models."
+complete = true
+fingerprint_contract = "Every non-parameter native plant field encoded recursively by primitive value, numeric type/array shape, and sorted dictionary keys; raw object metadata/padding excluded"
+horizon = 8.0
+increment = 2.0
+input = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/native_originals/mod_Rauh.fpa"
+input_sha256 = "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754"
+julia = "1.13.1"
+julia_optlevel = 2
+private_native_state_retained_as_output = false
+same_cadence = true
+steps = 4
+threads = 1
+
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 0
+variant = "native"
+warm = false
+
+    [samples.run]
+    allocated_bytes = 182495072
+    allocation_count = 4160299
+    compile_seconds = 0.38182525
+    cpu_seconds = 0.587872
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.584106417
+
+    [samples.setup]
+    allocated_bytes = 17162032
+    allocation_count = 312668
+    compile_seconds = 0.28058875
+    cpu_seconds = 0.283267
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.281377917
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 0
+variant = "pse"
+warm = false
+
+    [samples.run]
+    allocated_bytes = 150980368
+    allocation_count = 3585325
+    compile_seconds = 0.0
+    cpu_seconds = 0.207696
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.206834583
+
+    [samples.scenario_compilation]
+    allocated_bytes = 49256
+    allocation_count = 689
+    compile_seconds = 0.0
+    cpu_seconds = 0.000414
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000422792
+
+    [samples.setup]
+    allocated_bytes = 24030056
+    allocation_count = 419722
+    compile_seconds = 0.16150625
+    cpu_seconds = 0.16348
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.162364833
+[[samples]]
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 0
+variant = "pse_internodes"
+warm = false
+
+    [samples.run]
+    allocated_bytes = 880969872
+    allocation_count = 17731033
+    compile_seconds = 0.0
+    cpu_seconds = 1.730435
+    gc_seconds = 0.073948208
+    recompile_seconds = 0.0
+    seconds = 1.720297792
+
+    [samples.scenario_compilation]
+    allocated_bytes = 157176
+    allocation_count = 1869
+    compile_seconds = 0.0
+    cpu_seconds = 0.000953
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000898667
+
+    [samples.setup]
+    allocated_bytes = 5028360
+    allocation_count = 89507
+    compile_seconds = 0.034272166
+    cpu_seconds = 0.035343
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.035113542
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 1
+variant = "pse"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150980368
+    allocation_count = 3585325
+    compile_seconds = 0.0
+    cpu_seconds = 0.203674
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.202390458
+
+    [samples.scenario_compilation]
+    allocated_bytes = 49256
+    allocation_count = 689
+    compile_seconds = 0.0
+    cpu_seconds = 0.00039
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000396042
+
+    [samples.setup]
+    allocated_bytes = 1017368
+    allocation_count = 18069
+    compile_seconds = 0.0
+    cpu_seconds = 0.00079
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000743458
+[[samples]]
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 1
+variant = "pse_internodes"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 880973776
+    allocation_count = 17731097
+    compile_seconds = 0.0
+    cpu_seconds = 1.759259
+    gc_seconds = 0.078498875
+    recompile_seconds = 0.0
+    seconds = 1.763078667
+
+    [samples.scenario_compilation]
+    allocated_bytes = 154920
+    allocation_count = 1840
+    compile_seconds = 0.0
+    cpu_seconds = 0.000748
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00074725
+
+    [samples.setup]
+    allocated_bytes = 1028936
+    allocation_count = 18302
+    compile_seconds = 0.0
+    cpu_seconds = 0.000871
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000793916
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 1
+variant = "native"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150979952
+    allocation_count = 3585328
+    compile_seconds = 0.0
+    cpu_seconds = 0.202748
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.201490334
+
+    [samples.setup]
+    allocated_bytes = 1001888
+    allocation_count = 17815
+    compile_seconds = 0.0
+    cpu_seconds = 0.000688
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000623667
+[[samples]]
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 2
+variant = "pse_internodes"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 880972208
+    allocation_count = 17731064
+    compile_seconds = 0.0
+    cpu_seconds = 1.763363
+    gc_seconds = 0.097066708
+    recompile_seconds = 0.0
+    seconds = 1.76748375
+
+    [samples.scenario_compilation]
+    allocated_bytes = 154920
+    allocation_count = 1840
+    compile_seconds = 0.0
+    cpu_seconds = 0.000722
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000721417
+
+    [samples.setup]
+    allocated_bytes = 1028936
+    allocation_count = 18302
+    compile_seconds = 0.0
+    cpu_seconds = 0.000817
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000781417
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 2
+variant = "native"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150977696
+    allocation_count = 3585299
+    compile_seconds = 0.0
+    cpu_seconds = 0.202053
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.200865292
+
+    [samples.setup]
+    allocated_bytes = 1001888
+    allocation_count = 17815
+    compile_seconds = 0.0
+    cpu_seconds = 0.000751
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000690625
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 2
+variant = "pse"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150989392
+    allocation_count = 3585441
+    compile_seconds = 0.0
+    cpu_seconds = 0.223212
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.228981167
+
+    [samples.scenario_compilation]
+    allocated_bytes = 49256
+    allocation_count = 689
+    compile_seconds = 0.0
+    cpu_seconds = 0.000371
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000371167
+
+    [samples.setup]
+    allocated_bytes = 1019336
+    allocation_count = 18089
+    compile_seconds = 0.0
+    cpu_seconds = 0.000889
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000760917
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 3
+variant = "native"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150989472
+    allocation_count = 3585453
+    compile_seconds = 0.0
+    cpu_seconds = 0.237407
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.257467
+
+    [samples.setup]
+    allocated_bytes = 1001984
+    allocation_count = 17814
+    compile_seconds = 0.0
+    cpu_seconds = 0.001529
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001393084
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 3
+variant = "pse"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150982912
+    allocation_count = 3585355
+    compile_seconds = 0.0
+    cpu_seconds = 0.218237
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.216159458
+
+    [samples.scenario_compilation]
+    allocated_bytes = 49256
+    allocation_count = 689
+    compile_seconds = 0.0
+    cpu_seconds = 0.000384
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000382375
+
+    [samples.setup]
+    allocated_bytes = 1017992
+    allocation_count = 18078
+    compile_seconds = 0.0
+    cpu_seconds = 0.001032
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000948375
+[[samples]]
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 3
+variant = "pse_internodes"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 881004000
+    allocation_count = 17731469
+    compile_seconds = 0.0
+    cpu_seconds = 1.911591
+    gc_seconds = 0.080558542
+    recompile_seconds = 0.0
+    seconds = 1.932760667
+
+    [samples.scenario_compilation]
+    allocated_bytes = 154920
+    allocation_count = 1840
+    compile_seconds = 0.0
+    cpu_seconds = 0.000815
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000815291
+
+    [samples.setup]
+    allocated_bytes = 1028936
+    allocation_count = 18302
+    compile_seconds = 0.0
+    cpu_seconds = 0.000991
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000865709
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 4
+variant = "pse"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150980368
+    allocation_count = 3585325
+    compile_seconds = 0.0
+    cpu_seconds = 0.203216
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.201915625
+
+    [samples.scenario_compilation]
+    allocated_bytes = 49256
+    allocation_count = 689
+    compile_seconds = 0.0
+    cpu_seconds = 0.000359
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000359083
+
+    [samples.setup]
+    allocated_bytes = 1017368
+    allocation_count = 18069
+    compile_seconds = 0.0
+    cpu_seconds = 0.000813
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000762083
+[[samples]]
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 4
+variant = "pse_internodes"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 880969584
+    allocation_count = 17731032
+    compile_seconds = 0.0
+    cpu_seconds = 1.723022
+    gc_seconds = 0.064599792
+    recompile_seconds = 0.0
+    seconds = 1.71263875
+
+    [samples.scenario_compilation]
+    allocated_bytes = 154920
+    allocation_count = 1840
+    compile_seconds = 0.0
+    cpu_seconds = 0.000717
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000716458
+
+    [samples.setup]
+    allocated_bytes = 1029016
+    allocation_count = 18304
+    compile_seconds = 0.0
+    cpu_seconds = 0.000837
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000790167
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 4
+variant = "native"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150988976
+    allocation_count = 3585444
+    compile_seconds = 0.0
+    cpu_seconds = 0.220578
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.229643083
+
+    [samples.setup]
+    allocated_bytes = 1001888
+    allocation_count = 17815
+    compile_seconds = 0.0
+    cpu_seconds = 0.000716
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000630625
+[[samples]]
+exposed_objects = 16387
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 5
+variant = "pse_internodes"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 880974176
+    allocation_count = 17731092
+    compile_seconds = 0.0
+    cpu_seconds = 1.762598
+    gc_seconds = 0.082901833
+    recompile_seconds = 0.0
+    seconds = 1.765964041
+
+    [samples.scenario_compilation]
+    allocated_bytes = 154920
+    allocation_count = 1840
+    compile_seconds = 0.0
+    cpu_seconds = 0.000742
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000741042
+
+    [samples.setup]
+    allocated_bytes = 1028856
+    allocation_count = 18301
+    compile_seconds = 0.0
+    cpu_seconds = 0.000825
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000778708
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 5
+variant = "native"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150977696
+    allocation_count = 3585299
+    compile_seconds = 0.0
+    cpu_seconds = 0.202737
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.20160325
+
+    [samples.setup]
+    allocated_bytes = 1003568
+    allocation_count = 17834
+    compile_seconds = 0.0
+    cpu_seconds = 0.000699
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000629833
+[[samples]]
+exposed_objects = 0
+fingerprint = "c85a2f87170f2594232497125010c69bd553bd9046b9b2162df655237268d492"
+native_axes = 10186
+native_organs = 16387
+sample = 5
+variant = "pse"
+warm = true
+
+    [samples.run]
+    allocated_bytes = 150980656
+    allocation_count = 3585326
+    compile_seconds = 0.0
+    cpu_seconds = 0.205432
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.204064709
+
+    [samples.scenario_compilation]
+    allocated_bytes = 49256
+    allocation_count = 689
+    compile_seconds = 0.0
+    cpu_seconds = 0.000357
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000357042
+
+    [samples.setup]
+    allocated_bytes = 1019048
+    allocation_count = 18088
+    compile_seconds = 0.0
+    cpu_seconds = 0.000786
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000722834
+
+[source_sha256]
+"core.jl" = "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2"
+"engine.jl" = "87ba62140a54c81a8f8139cb8fa18c4062665c99fa9b065ea174123e749ce714"
+"geometry.jl" = "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844"
+"geometry_bending.jl" = "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+"geometry_primitives.jl" = "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4"
+"geometry_scalars.jl" = "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46"
+"legacy_parameters.jl" = "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c"
+"native.jl" = "be6b5e17ce3a10044332665c0f37f989bea150b57f5267868c0aa29050c07f77"
+"parameters.jl" = "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35"
+"pse.jl" = "24ff50047e9660435aa9f42396c686a85912aeba815869c4a6a16b146680d8d1"
+"pse_projection.jl" = "8ed1072565abd78f8eede199039a1c40bbed861ce5137134be76b2ab3b2efabd"
+"random.jl" = "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+
+[warm_summary.native]
+allocated_bytes = 1.50979952e8
+allocation_count = 3.585328e6
+compile_seconds = 0.0
+cpu_seconds = 0.202748
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.20160325
+
+[warm_summary.pse]
+allocated_bytes = 1.50980656e8
+allocation_count = 3.585326e6
+compile_seconds = 0.0
+cpu_seconds = 0.205432
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.204064709
+
+[warm_summary.pse_internodes]
+allocated_bytes = 8.80973776e8
+allocation_count = 1.7731092e7
+compile_seconds = 0.0
+cpu_seconds = 1.762598
+gc_seconds = 0.080558542
+recompile_seconds = 0.0
+seconds = 1.765964041

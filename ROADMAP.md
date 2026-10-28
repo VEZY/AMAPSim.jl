@@ -729,7 +729,26 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   la précision Float32 et les primitives géométriques source sont qualifiées
   indépendamment. Voir le [noyau expérimental](dev/native/README.md) et les
   [mesures et preuves originales](dev/evidence/native-originals-2026-10-28/README.md).
-  **Suite prioritaire : frontières explicites MTG/PSE et visualiseur.** Le
+  **Frontière native PSE pilotée par les modèles (28 octobre 2026) :**
+  prototype expérimental de projection sélective : seuls les symboles ciblés
+  par des applications déclarées créent des Objects PSE, y compris après
+  croissance. Correspondance explicite des échelles et rôles LP ; publication
+  des propriétés natives demandées, sans aire foliaire inventée. Un état privé
+  par plante conserve le noyau hors de la boucle générique par événement.
+  **1 653 assertions d'adaptateur et 1 276 assertions PSE passent via Kaimon**,
+  ainsi que les 18 721 valeurs finales et les états/RNG aux quatre frontières
+  de chacun des cas Rauh 8 et Merisier 6. À cadence géométrique identique,
+  l'enveloppe vide prend 0,205 s contre 0,203 s en direct sur Rauh ; exposer
+  tous les 16 387 produits avec un modèle Length reste plus coûteux : 1,763 s.
+  Une intersection quadratique dans PSE est corrigée dans la
+  [PR #241 ouverte](https://github.com/VirtualPlantLab/PlantSimEngine.jl/pull/241),
+  ramenant ce cas dense de 5,228 à 1,763 s et de 10,906 à 0,881 Go alloués.
+  Le surcoût dense reste à réduire ; ne pas l'assimiler à celui de l'enveloppe.
+  Voir le [contrat d'intégration](dev/native/PSE.md) et les
+  [mesures et validations](dev/evidence/native-pse-boundary-2026-10-28/README.md).
+  Le noyau public, le visualiseur et la transaction carbone par organe ne sont
+  pas encore portés sur cette frontière.
+  **Suite prioritaire : portage carbone, vues utilisateur et visualiseur.** Le
   moteur public et les couplages utilisent encore le chemin existant. Matérialiser
   les vues et transférer les organes/statuts aux points d'échange, sans remettre
   le coût générique dans chaque événement de croissance ; mesurer le parcours

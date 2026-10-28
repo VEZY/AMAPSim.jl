@@ -1,0 +1,18 @@
+{
+  "AMAPSim": {
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+    "commit": "d7226557c76ce9cc54773a0f6477a811481a2dfa"
+  },
+  "PlantSimEngine": {
+    "path": "/Users/rvezy/Documents/dev/PlantSimEngine",
+    "commit": "3d1e9e3f17d626ee0146c4253f201bf858cb4600"
+  },
+  "MultiScaleTreeGraph": {
+    "path": "/private/tmp/amapsim-native-core-20261028/mtg-baseline",
+    "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369"
+  },
+  "PlantGeom": {
+    "path": "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline",
+    "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78"
+  }
+}

@@ -39,6 +39,11 @@ later display updates use the same arithmetic policy. Geometry does not consume
 the architectural stream. This is an experimental core, without automatic MTG
 or PSE boundary materialization; the ordinary package runtime remains default.
 
+The optional [model-driven PlantSimEngine boundary](PSE.md) calls this core at
+plant coupling steps. Native symbols are mapped explicitly to PSE scales, and
+only entities selected by declared applications are registered. Its separate
+`pse.jl` entry point leaves the native event loop and package default unchanged.
+
 The original FPA tests retain independent C++ architecture digests and all
 surviving organ geometry at stage 2, plus source integer-age-limit regressions.
 Four original-species workloads now pass the same complete output gate and

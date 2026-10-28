@@ -1,0 +1,485 @@
+# Construction and selective projection only. Native computational files are
+# deliberately not included or modified here.
+
+_criterion(c, name, default=nothing) = haskey(c, name) ? getproperty(c, name) : default
+_matches(value, requested) = isnothing(requested) ||
+    (requested isa Tuple ? value in requested : value == requested)
+
+function _scope(selector)
+    c = selector.criteria
+    positional = nothing
+    for atom in c.selectors
+        atom isa Union{PSE.SceneScope,PSE.Scope,PSE.Self,PSE.Subtree,PSE.SelfPlant,PSE.Ancestor} ||
+            throw(ArgumentError("unsupported native projection selector atom $(repr(atom))"))
+        isnothing(positional) || positional == atom || throw(ArgumentError(
+            "multiple native projection selector scopes are ambiguous"))
+        positional = atom
+    end
+    keyword = _criterion(c, :within)
+    !isnothing(keyword) && !isnothing(positional) && keyword != positional &&
+        throw(ArgumentError("conflicting native projection selector scopes"))
+    return isnothing(keyword) ? positional : keyword
+end
+
+function _plant_in_scope(model, selector, plant_id; source_context=false)
+    scope = _scope(selector)
+    isnothing(scope) && return true
+    scope isa PSE.SceneScope && return true
+    # Relative input bindings are checked in the current plant's subtree. The
+    # application-target grammar itself allows only scene and named scopes.
+    source_context && scope isa Union{PSE.Self,PSE.Subtree,PSE.SelfPlant} && return true
+    scope isa PSE.Scope || throw(ArgumentError(
+        "native projection supports scene/plant/instance scopes; unsupported scope $(repr(scope))"))
+    ids = try
+        PSE.resolve_object_ids(model, PSE.Many(scope))
+    catch error
+        throw(ArgumentError("native projection scope $(repr(scope)) must resolve to an existing scene, plant, or instance root: $(sprint(showerror, error))"))
+    end
+    root = scope.root
+    if root isa Symbol
+        for instance in model.instances
+            instance.name == root || continue
+            root = instance.root isa PSE.Object ? instance.root.id : PSE.ObjectId(instance.root)
+            break
+        end
+    end
+    root_object = PSE.model_object(model, root)
+    root_object.scale in (:Scene, :Plant) || throw(ArgumentError(
+        "native projection does not support scopes rooted below a plant; select its plant/instance scope explicitly"))
+    return plant_id in ids
+end
+
+function _selector_labels_match(selector, mapping, plant)
+    c = selector.criteria
+    return _matches(mapping.scale, _criterion(c, :scale)) &&
+        _matches(mapping.kind, _criterion(c, :kind)) &&
+        _matches(plant.species, _criterion(c, :species))
+end
+
+function _selector_ids(selector, plant_id, symbol)
+    requested = _criterion(selector.criteria, :id)
+    isnothing(requested) && return nothing
+    ids = requested isa Tuple ? requested : (requested,)
+    selected = Set{PSE.ObjectId}()
+    for id in ids
+        value = id.value
+        value isa Tuple && length(value) == 3 || continue
+        value[1] == plant_id.value && value[2] == symbol || continue
+        value[3] isa Integer && value[3] > 0 || throw(ArgumentError(
+            "native object IDs require a positive arena slot"))
+        push!(selected, id)
+    end
+    return selected
+end
+
+function _mappings(scales)
+    result = _Mapping[]
+    for (symbol_, declaration) in pairs(scales)
+        symbol = Symbol(symbol_)
+        if declaration isa Union{Symbol,AbstractString}
+            scale = Symbol(declaration)
+            kind = symbol === :GrowthUnit ? :growth_unit : Symbol(lowercase(String(symbol)))
+        elseif declaration isa NamedTuple && haskey(declaration, :scale)
+            extra = setdiff(keys(declaration), (:scale, :kind))
+            isempty(extra) || throw(ArgumentError("unsupported native scale mapping keys $(Tuple(extra))"))
+            scale = Symbol(declaration.scale)
+            kind = Symbol(get(declaration, :kind,
+                symbol === :GrowthUnit ? :growth_unit : Symbol(lowercase(String(symbol)))))
+        else
+            throw(ArgumentError("native scale mappings require a scale Symbol or (scale=..., kind=...)"))
+        end
+        scale in (:Scene, :Plant) && throw(ArgumentError("native entity scale cannot be reserved $scale"))
+        any(mapping -> mapping.scale == scale && mapping.kind == kind, result) &&
+            throw(ArgumentError("native symbols must have distinct (scale, kind) mappings; duplicate ($scale, $kind)"))
+        push!(result, _Mapping(symbol, scale, kind))
+    end
+    return result
+end
+
+_spec_model(spec::PSE.ModelSpec) = spec.model
+
+function _exposure_groups(model, plant, mappings, plant_index)
+    groups = _ExposureGroup[]
+    effective_plant = PSE.model_object(model, plant.id)
+    for mapping in mappings
+        matched = Any[]
+        selected = Set{PSE.ObjectId}()
+        all_ids = false
+        for spec in model.applications
+            selector = PSE.applies_to(spec)
+            isnothing(selector) && throw(ArgumentError(
+                "native scenarios require explicit ModelSpec(...; on=...) selectors"))
+            _selector_labels_match(selector, mapping, effective_plant) || continue
+            _plant_in_scope(model, selector, plant.id) || continue
+            ids = _selector_ids(selector, plant.id, mapping.symbol)
+            !isnothing(ids) && isempty(ids) && continue
+            push!(matched, spec)
+            isnothing(ids) ? (all_ids = true) : union!(selected, ids)
+        end
+        isempty(matched) && continue
+        # Declaration order is stable and also distinguishes differently typed
+        # object identities whose textual display is identical.
+        publisher = Symbol("native_properties_", string(plant_index), "_", mapping.symbol)
+        push!(groups, _ExposureGroup(mapping, all_ids ? nothing : selected,
+            matched, Pair{Symbol,Symbol}[], Set{Symbol}(), publisher))
+    end
+    return groups
+end
+
+function _validate_target_scales(model, mappings)
+    known = Set(mapping.scale for mapping in mappings)
+    union!(known, (:Scene, :Plant))
+    for spec in model.applications
+        selector = PSE.applies_to(spec)
+        isnothing(selector) && throw(ArgumentError(
+            "native scenarios require explicit ModelSpec(...; on=...) selectors"))
+        c = selector.criteria
+        scale = _criterion(c, :scale)
+        id = _criterion(c, :id)
+        isnothing(scale) && isnothing(id) && throw(ArgumentError(
+            "native application targets must declare scale or id; an unlabelled target is ambiguous"))
+        isnothing(scale) && continue
+        for item in (scale isa Tuple ? scale : (scale,))
+            item in known || throw(ArgumentError(
+                "application $(repr(PSE.application_name(spec))) requests unmapped native scale $item; declare it in scales"))
+        end
+    end
+end
+
+function _domain_relation(model, selector, group, plant; source_context=false)
+    _selector_labels_match(selector, group.mapping, PSE.model_object(model, plant.id)) || return :disjoint
+    _plant_in_scope(model, selector, plant.id; source_context) || return :disjoint
+    selected = _selector_ids(selector, plant.id, group.mapping.symbol)
+    isnothing(selected) && return :covers
+    isempty(selected) && return :disjoint
+    isnothing(group.ids) && return :partial
+    isempty(intersect(selected, group.ids)) && return :disjoint
+    issubset(group.ids, selected) ? :covers : :partial
+end
+
+function _canonical_owner(model, variable, group, plant)
+    result = :none
+    for spec in model.applications
+        interface = PSE.Authoring.model_interface(_spec_model(spec))
+        haskey(interface.outputs, variable) || continue
+        declaration = interface.outputs[variable]
+        if declaration isa PSE.Distributed
+            destinations = PSE.outputs_to(spec)
+            for destination in destinations
+                vars = destination.vars
+                !isnothing(vars) && !(variable in vars) && continue
+                relation = _domain_relation(model, destination.selector, group, plant; source_context=true)
+                relation == :partial && return :partial
+                relation == :covers && (result = :owned)
+            end
+        elseif get(PSE.output_routing(spec), variable, :canonical) == :canonical
+            relation = _domain_relation(model, PSE.applies_to(spec), group, plant)
+            relation == :partial && return :partial
+            relation == :covers && (result = :owned)
+        end
+    end
+    return result
+end
+
+function _property_aliases(properties)
+    return Dict{Symbol,Symbol}(Symbol(name) => Symbol(source) for (name, source) in pairs(properties))
+end
+
+function _plan_properties!(model, group, plant, aliases, status_factory, geometry)
+    needed = Set{Symbol}()
+    required = Set{Symbol}()
+    # Local inputs of applications selecting this native domain.
+    for spec in group.specs
+        interface = PSE.Authoring.model_interface(_spec_model(spec))
+        bindings = PSE.value_inputs(spec)
+        for (name, declaration) in pairs(interface.inputs)
+            if haskey(bindings, name)
+                binding = bindings[name]
+                producer = _criterion(binding.criteria, :application)
+                !isnothing(producer) && producer != group.publisher && continue
+                source = _criterion(binding.criteria, :var, name)
+                # A named different source cannot be provided under the local
+                # input name. Let its explicitly selected producer supply it.
+                source != name && !isnothing(producer) && producer != group.publisher && continue
+                _domain_relation(model, binding, group, plant; source_context=true) == :disjoint && continue
+                push!(needed, source)
+                declaration isa PSE.Required && push!(required, source)
+            else
+                push!(needed, name)
+                declaration isa PSE.Required && push!(required, name)
+            end
+        end
+    end
+    # Explicit cross-object inputs can request a native property of an already
+    # demanded scale, but do not themselves create exposure.
+    for spec in model.applications
+        interface = PSE.Authoring.model_interface(_spec_model(spec))
+        for (name, binding) in pairs(PSE.value_inputs(spec))
+            producer = _criterion(binding.criteria, :application)
+            !isnothing(producer) && producer != group.publisher && continue
+            scope = _scope(binding)
+            scope isa PSE.Self && !(spec in group.specs) && continue
+            relation = _domain_relation(model, binding, group, plant; source_context=true)
+            relation == :disjoint && continue
+            source = _criterion(binding.criteria, :var, name)
+            push!(needed, source)
+            haskey(interface.inputs, name) && interface.inputs[name] isa PSE.Required &&
+                push!(required, source)
+        end
+    end
+    for name in sort!(collect(needed); by=string)
+        ownership = _canonical_owner(model, name, group, plant)
+        ownership == :partial && throw(ArgumentError(
+            "native property $name has partial external ownership on scale $(group.mapping.scale); split its kind/scale mapping explicitly"))
+        ownership == :owned && continue
+        source = get(aliases, name, name)
+        if source in native_properties(group.mapping.symbol)
+            !geometry && source in _GEOMETRY_PROPERTIES && throw(ArgumentError(
+                "native property $name requires geometry=true"))
+            push!(group.properties, name => source)
+        elseif name in required
+            isnothing(status_factory) && throw(ArgumentError(
+                "native $(group.mapping.symbol) does not supply required property $name; declare a real producer or status_factory (area is never fabricated)"))
+            push!(group.required, name)
+        end
+    end
+    return group
+end
+
+function _property(symbol, slot, record, property)
+    property === :native_id && return Int(slot)
+    property === :birth_time && return symbol === :Axis ? record.birth : record.first_dispatch
+    property === :initial_physiological_age && return record.initial_age
+    property === :axis_id && return record.axis
+    property === :site_id && return record.site
+    return getproperty(record, property)
+end
+
+function _property_default(symbol, property)
+    property === :native_id && return 0
+    property === :active && return true
+    property in (:base, :tip) && return (0f0, 0f0, 0f0)
+    property === :frame && return ((0f0, 0f0, 1f0), (1f0, 0f0, 0f0), (0f0, 1f0, 0f0))
+    property in (:length, :diameter_top, :diameter_bottom) && return 0f0
+    property in (:nature, :order, :reiteration_order, :immediate_order,
+        :index, :test_count, :realized_count, :rank, :axis_id, :site_id) && return Int32(0)
+    return 0.0
+end
+
+function _publisher_destination(group)
+    return if isnothing(group.ids)
+        PSE.Many(scale=group.mapping.scale, kind=group.mapping.kind, within=PSE.Subtree())
+    else
+        PSE.Many(scale=group.mapping.scale, kind=group.mapping.kind,
+            within=PSE.Subtree(), id=Tuple(group.ids))
+    end
+end
+
+function _publisher_spec(plant, group)
+    names = Tuple(first.(group.properties))
+    defaults = NamedTuple{names}(Tuple(_property_default(group.mapping.symbol, source)
+        for (_, source) in group.properties))
+    destination = _publisher_destination(group)
+    return PSE.ModelSpec(NativePropertyPublisher(defaults, Tuple(group.properties));
+        name=group.publisher, on=PSE.One(id=plant.id),
+        inputs=(native_revision=PSE.One(within=PSE.Self(),
+            application=_ARCHITECTURE, var=:native_revision),),
+        outputs_to=(PSE.OutputTo(destination),))
+end
+
+function _validate_projection_target(state, id)
+    value = id.value
+    valid_key = value isa Tuple && length(value) == 3 &&
+        typeof(value[1]) === typeof(state.plant_id.value) &&
+        isequal(value[1], state.plant_id.value) && value[2] isa Symbol &&
+        value[3] isa Int && value[3] > 0
+    key = valid_key ? (value[2], value[3]) : nothing
+    expected = isnothing(key) ? nothing : get(state.registered, key, nothing)
+    !isnothing(expected) && isequal(expected, id) || throw(ArgumentError(
+        "native property publisher encountered foreign object $(repr(value)); its destination scale/kind domain is reserved for registered native objects of plant $(repr(state.plant_id.value))"))
+    return nothing
+end
+
+function _validate_publisher_domains(model, state)
+    for group in state.groups
+        isempty(group.properties) && continue
+        for id in PSE.resolve_object_ids(model, _publisher_destination(group);
+            context=state.plant_id)
+            _validate_projection_target(state, id)
+        end
+    end
+    return nothing
+end
+
+function _product_symbol(state, organ)
+    axis = state.native.plant.axes[organ.axis]
+    return get(state.product_symbols, Int(axis.lateral_index), :Internode)
+end
+
+_record(state, symbol, slot) = symbol === :Axis ? state.native.plant.axes[slot] :
+    symbol === :GrowthUnit ? state.native.plant.growth_units[slot] : state.native.plant.organs[slot]
+
+function _candidate_records(state, group)
+    symbol = group.mapping.symbol
+    records = symbol === :Axis ? state.native.plant.axes :
+        symbol === :GrowthUnit ? state.native.plant.growth_units : state.native.plant.organs
+    return ((slot, record) for (slot, record) in enumerate(records)
+        if record.active && (symbol in (:Axis, :GrowthUnit) || _product_symbol(state, record) == symbol) &&
+           (isnothing(group.ids) || native_object_id(state.plant_id, symbol, slot) in group.ids))
+end
+
+function _nearest_parent(state, symbol, record, desired)
+    plant = state.native.plant
+    if symbol === :Axis
+        axis = Int(record.parent)
+    elseif symbol === :GrowthUnit
+        axis = Int(record.axis)
+    else
+        site = plant.sites[record.site]
+        gu = (:GrowthUnit, Int(site.gu))
+        haskey(desired, gu) && return state.registered[gu]
+        axis = Int(record.axis)
+    end
+    while axis != 0
+        key = (:Axis, axis)
+        haskey(desired, key) && return state.registered[key]
+        axis = Int(plant.axes[axis].parent)
+    end
+    return state.plant_id
+end
+
+function _initial_status(state, group, slot, record)
+    extra = isnothing(state.status_factory) ? NamedTuple() :
+        _status_values(state.status_factory(state.plant_id.value, group.mapping.symbol, slot, record))
+    for name in group.required
+        haskey(extra, name) || throw(ArgumentError(
+            "status_factory did not supply required property $name for $(group.mapping.symbol) slot $slot"))
+    end
+    names = Tuple(first.(group.properties))
+    values = Tuple(_property(group.mapping.symbol, slot, record, source)
+        for (_, source) in group.properties)
+    return PSE.Status(merge(extra, NamedTuple{names}(values)))
+end
+
+function _geometry_snapshot(state, symbol, record)
+    (!state.geometry || symbol in (:Axis, :GrowthUnit)) && return nothing
+    # The native arenas mutate before the lifecycle boundary. Never leak their
+    # mutable records into Object.geometry: the preceding immutable snapshot is
+    # also the correct old_geometry value in a PSE move event.
+    return (base=record.base, tip=record.tip, frame=record.frame,
+        length=record.length, diameter_top=record.diameter_top,
+        diameter_bottom=record.diameter_bottom)
+end
+
+function _synchronize!(model, state)
+    isempty(state.groups) && return nothing
+    desired = Dict{Tuple{Symbol,Int},Any}()
+    for group in state.groups
+        for (slot, record) in _candidate_records(state, group)
+            desired[(group.mapping.symbol, slot)] = (group, record)
+        end
+    end
+    # Structural arenas are append-only. Sorting structural parents by slot
+    # makes their nearest exposed ancestors available before their children.
+    keys_ = sort!(collect(keys(desired)); by=key ->
+        (key[1] === :Axis ? 0 : key[1] === :GrowthUnit ? 1 : 2, key[2], string(key[1])))
+    for key in keys_
+        group, record = desired[key]
+        symbol, slot = key
+        parent = _nearest_parent(state, symbol, record, desired)
+        geometry = _geometry_snapshot(state, symbol, record)
+        if !haskey(state.registered, key)
+            id = native_object_id(state.plant_id, symbol, slot)
+            object = PSE.Object(id; scale=group.mapping.scale, kind=group.mapping.kind,
+                species=PSE.model_object(model, state.plant_id).species, parent=parent,
+                geometry=geometry,
+                status=_initial_status(state, group, slot, record))
+            PSE.register_object!(model, object)
+            state.registered[key] = id
+        else
+            id = state.registered[key]
+            object = PSE.model_object(model, id)
+            object.parent == parent || PSE.reparent_object!(model, id, parent)
+            isequal(PSE.geometry(object), geometry) || PSE.update_geometry!(model, id, geometry)
+        end
+    end
+    stale = [key for key in keys(state.registered) if !haskey(desired, key)]
+    sort!(stale; by=key ->
+        (key[1] === :Axis ? 0 : key[1] === :GrowthUnit ? 1 : 2, key[2]), rev=true)
+    for key in stale
+        PSE.remove_object!(model, state.registered[key]; recursive=false)
+        delete!(state.registered, key)
+    end
+    return nothing
+end
+
+"""
+    scenario(plants; applications=(), instances=(), scales=..., properties=(),
+        geometry=true, root_id=:scene, status_factory=nothing)
+
+Build a CompositeModel with one native state per plant. `scales` maps semantic
+native symbols to PSE scale labels (or `(scale=..., kind=...)`). Only mounted
+application `on` selectors demand exposure. Explicit input selectors request
+properties of those exposed entities but do not themselves create objects.
+`properties` provides explicit aliases, e.g. `(Length=:length,)`.
+
+Scene, plant, and instance scopes are supported. Scopes rooted below a plant
+must be declared through a richer topology adapter and are rejected here.
+Native publisher destination scale/kind domains are reserved for native Objects;
+foreign Objects with overlapping labels are rejected before native values are written.
+`status_factory(plant_id, native_symbol, native_index, record)` may supply real
+initial values for non-native required fields. Native dimensions retain their
+source representation/units; no leaf area or PlantBiophysics contract is inferred.
+"""
+function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
+    properties=NamedTuple(), geometry::Bool=true, root_id=:scene, status_factory=nothing,
+    environment=nothing)
+    declarations = plants isa NativePlant ? (plants,) : Tuple(plants)
+    isempty(declarations) && throw(ArgumentError("native scenario requires at least one NativePlant"))
+    all(plant -> plant isa NativePlant, declarations) ||
+        throw(ArgumentError("scenario plants must be NativePlant declarations"))
+    mappings = _mappings(scales)
+    root = PSE.Object(root_id; scale=:Scene, kind=:scene)
+    objects = PSE.Object[root]
+    states = Dict{PSE.ObjectId,NativePSEState}()
+    for plant in declarations
+        native = NativeAMAP.NativeModel(plant.parameters; seed=plant.seed)
+        state = NativePSEState(native, plant.id,
+            copy(plant.product_symbols), _ExposureGroup[],
+            Dict{Tuple{Symbol,Int},PSE.ObjectId}(), geometry, status_factory)
+        states[plant.id] = state
+        status = PSE.Status(merge(deepcopy(plant.status),
+            (; _native_pse_state=state, development_increment=plant.development_increment)))
+        push!(objects, PSE.Object(plant.id; scale=:Plant, kind=plant.kind,
+            species=plant.species, parent=root.id, status=status))
+    end
+    supplied = applications isa Tuple ? applications :
+        applications isa AbstractVector ? Tuple(applications) : (applications,)
+    all(spec -> spec isa PSE.ModelSpec, supplied) || throw(ArgumentError(
+        "native scenario applications must be explicit ModelSpec declarations"))
+    model = PSE.CompositeModel(objects...; applications=supplied, instances=instances,
+        environment=environment)
+    _validate_target_scales(model, mappings)
+    aliases = _property_aliases(properties)
+    # Construction-time access only: the constructor has already mounted every
+    # instance declaration; no compiled cache or runtime exists yet.
+    publishers = Any[]
+    for (plant_index, plant) in enumerate(declarations)
+        state = states[plant.id]
+        state.groups = _exposure_groups(model, plant, mappings, plant_index)
+        for group in state.groups
+            _plan_properties!(model, group, plant, aliases, status_factory, geometry)
+            isempty(group.properties) || push!(publishers, _publisher_spec(plant, group))
+        end
+    end
+    # PSE uses stable topological order. Growth is first even when a projected
+    # output-only model needs no native-property writer/dependency edge.
+    pushfirst!(model.applications, PSE.ModelSpec(NativeArchitecture();
+        name=_ARCHITECTURE, on=PSE.Many(scale=:Plant)))
+    append!(model.applications, publishers)
+    for plant in declarations
+        isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id])
+        _validate_publisher_domains(model, states[plant.id])
+    end
+    return model
+end

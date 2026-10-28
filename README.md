@@ -12,6 +12,9 @@ the C++ CPU time on four original Rauh/Merisier workloads, with equivalent
 architecture and analytic geometry. It removes MTG/PSE from the growth loop;
 the public runtime remains the default while ecosystem boundaries are integrated.
 See the [qualified measurements](dev/evidence/native-originals-2026-10-28/README.md).
+The experimental [PSE boundary](dev/native/PSE.md) exposes native entities only
+when declared models select their mapped scales, with native properties supplied
+on demand.
 
 The optional [interactive example](examples/interactive_growth/README.md) shows
 progressive Rauh/Merisier growth and a small FPA editor: compare length/diameter

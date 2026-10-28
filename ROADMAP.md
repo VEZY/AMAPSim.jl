@@ -829,6 +829,18 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   ne sont pas présentés comme validés. Les mesures individuelles, le périmètre
   RNG, les preuves et limites sont dans le
   [rapport des parcours locaux](dev/evidence/perf2-growth-hotspot-2026-10-21/README.md).
+  **Audit des dimensions et cache rejeté (2026-10-28) :** les axes déterministes
+  de 32/64/256 entre-nœuds subissent respectivement 528/2 080/32 896 évaluations
+  de dimensions, soit un parcours quadratique. Un cache de huit paramètres
+  numériques, limité à une mise à jour et un bloc d'âge, augmente les octets
+  alloués de **5,24 % pour Merisier6** et **2,56 % pour Rauh8**, sans gain global
+  utile sur ces axes. Il n'est pas intégré. Les dimensions finales ne peuvent
+  généralement pas être réutilisées : diamètre et index depuis la fin évoluent
+  encore. États finaux, continuations et RNG comparés concordent ; tests ciblés
+  et audit candidat par événement restent non validés, le prototype étant rejeté.
+  Prochaine piste : mutualiser les accès/écritures d'attributs MTG, puis mesurer
+  le parcours complet avant adoption. Voir le
+  [diagnostic et les mesures](dev/evidence/axis-dimension-cache-2026-10-28/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

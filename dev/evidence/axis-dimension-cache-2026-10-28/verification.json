@@ -1,0 +1,62 @@
+{
+  "decision": "reject_candidate_keep_existing_runtime",
+  "completed_growth_runs": {
+    "primary": 12,
+    "matched": 18,
+    "baseline_diagnostic": 5,
+    "total": 35
+  },
+  "additional_continuations": 4,
+  "exact_primary_fingerprints_and_continuations": true,
+  "exact_matched_fingerprints_and_full_observations": true,
+  "all_warm_compilation_and_recompilation_zero": true,
+  "baseline_audit_invocations_checked": 35000,
+  "baseline_audit_quality_passed": true,
+  "candidate_counter_audit": "incomplete_session_deadline_no_candidate_counts_claimed",
+  "focused_tests": "not_run_TestItemRunner_unavailable_before_any_tests",
+  "candidate_event_oracle": "not_run",
+  "full_package_suite": "not_run_rejected_candidate",
+  "owned_children_stopped": true,
+  "other_sessions_and_processes_preserved": true,
+  "production_source_and_tests_unchanged": true,
+  "no_candidate_source_or_test_integrated": true,
+  "budget": {
+    "total_heavy_budget_seconds": 1200,
+    "heavy_elapsed_seconds": 1102.4779179096222,
+    "remaining_heavy_budget_seconds": 97.52208209037781,
+    "measurement_guard_max_seconds": 600,
+    "renewals_allowed": false,
+    "children": [
+      {
+        "label": "baseline",
+        "session": "1d20bdd6",
+        "kind": "timing_then_separate_diagnostics",
+        "guard_seconds": 600,
+        "state": "stopped_complete",
+        "guard_renewals": 0,
+        "launch_started_at_unix": 1793177393.45219,
+        "pid": 11369,
+        "stopped_at_unix": 1793177811.58432,
+        "budget_elapsed_seconds": 418.1321301460266
+      },
+      {
+        "label": "candidate",
+        "session": "f0622eb7",
+        "kind": "focused_then_timing_then_diagnostics",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "launch_started_at_unix": 1793178425.073645,
+        "state": "stopped_guard_ended_after_all_timings",
+        "pid": 25116,
+        "observed_lifetime_until_cleanup_seconds": 684.3457877635956,
+        "stopped_at_unix": 1793179109.419434,
+        "budget_elapsed_seconds": 684.3457877635956,
+        "minimal_audit_complete": false,
+        "budget_note": "Conservative observed lifetime until confirmed cleanup; exact process-death time at configured600s guard not independently proven."
+      }
+    ]
+  },
+  "candidate_death_at_exact_guard_time_proven": false,
+  "all_owned_guards_and_logs_closed": true,
+  "completed_advances_including_continuations": 39
+}

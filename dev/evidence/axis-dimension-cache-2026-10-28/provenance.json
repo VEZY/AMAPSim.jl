@@ -1,0 +1,132 @@
+{
+  "AMAP_head": "10cca17c3c2e1bfd77b835815c7be8587c0fb818",
+  "main_source_equal_to_eb201d8": true,
+  "merged_dependencies": {
+    "pse": {
+      "merged_commit": "88c0bbf",
+      "original_commit": "657a2a6",
+      "tree": "12f6ef6c01853594263b447967e81ea146578305",
+      "tree_equal": true
+    },
+    "mtg": {
+      "merged_commit": "69a5103",
+      "original_commit": "c8004ed",
+      "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee",
+      "tree_equal": true
+    }
+  },
+  "frozen_PSE_path": "/private/tmp/amapsim-next-hotspot-20261027/pse-baseline",
+  "frozen_MTG_path": "/private/tmp/amapsim-organ-batch-20261027/mtg-frozen",
+  "closed_batching_branch_excluded": true,
+  "roadmap_sha256": "e1b1b29057d1403c8e3fe5f6b177ea9a69065edc1868fa4253e3df22912580af",
+  "main_status_unrelated_preserved": "M ROADMAP.md\n?? benchmark/compare_equivalent.py\n?? benchmark/equivalent_simulation.jl\n?? benchmark/fixtures/\n?? benchmark/time_legacy_equivalent.py\n?? dev/evidence/cpp-julia-equivalent-2026-10-28/",
+  "candidate_sources_sha256": {
+    "src/AMAPSim.jl": "a12f291d82eb116c34b5de9e8459dae56ebc2bfb056d51c42b06d0c63baac62e",
+    "src/development/branching.jl": "252eafc3b95ece9aa21792cd0ed79d13974fa06ae64705526d82aa609c51fa48",
+    "src/development/event_queue.jl": "3f6d976b90966c53c983c6f33ec0359aae276f9153d96f7873f30228f1a99c7d",
+    "src/development/geometry.jl": "35a9a0b641f2b368191b6510ea8a9c2c7d99e02b0d566e96a4aeb98ed4d3f094",
+    "src/development/growth_intents.jl": "06322a85de49b05106273a606353cfa15bff84c17dae3bb6ae2e816939b0e09e",
+    "src/development/kernels.jl": "8bad049c9070db960a5dcf4c657c2a3ae9b23c326bbfa059b1608ae0670b2475",
+    "src/development/site_ledger.jl": "ffc1ef3699dcb5bac0100b99f59fd8837dc79556616bf75a7e015581400ce9e5",
+    "src/generation.jl": "9d438501f71cb1b39a5a98a94250e21bc54ffb8867ebd4756a8fe0972d7cc885",
+    "src/geometry/reconstruction.jl": "18a75b0650622908e7a77ab800f83d23137e57ca6af6c50900f19f4c679bc75d",
+    "src/geometry/secondary_growth.jl": "f484614d0144f0a6ba5453aeebcb9c92493aaa2872c66f2c4c25b719937c00fa",
+    "src/modeling.jl": "3594db13cb39de299a3d8e4eeee9656b447b08f690437a5185d1c52742c15a0f",
+    "src/models/architecture_development.jl": "62bd7cef3c3d2959ab11ba467fff0485e6f9953697c16b3a66d9733909429d99",
+    "src/native/applications.jl": "e4af7b682dc2c871884f48a6e848b40d38327ae7bd89350711ae9a7748c665e1",
+    "src/native/categories.jl": "22a0a01c5ce9ef7584353ecdcedb995b27f82ff131e511ef073389613d3a8843",
+    "src/native/fpa_import.jl": "5996ec45844a955f35d0d6fbd22e15ed3557ceae48f55a8915d8d08bf6c4a1cf",
+    "src/native/initiation.jl": "b6cf57290977035c750e7158213e8224fb420ba10b745927176f38c68707ac36",
+    "src/native/physiological_age.jl": "d1b66329584ca9a7f0ba3dbf999b197b5ff8986e6f937d7a24420053b26f3fc0",
+    "src/native/registry.jl": "33c3e2c959677d83c87ba123256cd7e20854b7729fdfd7b69cb65946cdfba3a0",
+    "src/native/replacement.jl": "3ed81b1a153335abc88c7efcfc4cb45ce472bc8406ff306e4747f450891ca4e3",
+    "src/native/switching.jl": "d813227edad65c20c9dd1c755ecdd938378513fc3767f992a12a697881c853e8",
+    "src/native/templates.jl": "76fef6d67ee58e4581cf1372687318bd914cde6d419ac8e7550c3d64db97c9e3",
+    "src/native/toml_exchange.jl": "427a6379a14a814bbea00e918fe73cbee4fcf9b621b07f0e0bf93a571231780e",
+    "src/outputs/manifest.jl": "265f5ba08d14cce42fce1d1ed039a98b4e9bb85251fb9de33453780b140aa3da",
+    "src/outputs/mtg.jl": "754a4af7a85d02143b64ea1fbbf4bc67981fdfc535d4f5e97b79ed9c11d3284c",
+    "src/outputs/tables.jl": "739d7fd92ed1c9f4fa7793c3438d498d4f47c3ee864643a6e1146357f3b349cd",
+    "src/parameters/interpolation.jl": "e527589dcfc630171d501d2b991d6a283cf0ef2717b45cc8c36636c1c50d0736",
+    "src/parameters/legacy_fpa.jl": "d77f6253d6eb5eaf0803a8fe0014ff62ded6d0e341846a5610df34a4657109b6",
+    "src/parameters/legacy_schema.jl": "a45f604bfd6f935f1035866541731d7ce3dfb2a075335344fd0ed5695836a7f6",
+    "src/parameters/types.jl": "aaf1c1664479dc26275e7eca9705c988a329aa6a389c0f3a3a42d6f3c25d6845",
+    "src/stochastic/sampling.jl": "e610a818ee517e57abe0faf0bd8215af8e739f68eecb333eaa5e8f5e79259dcd",
+    "src/topology/normalization.jl": "86fabe55d3265e68cb443e886187abb1ccf6dd12d972dec0da14b16a487ca2be",
+    "src/topology/schema.jl": "8389ad09f220a70a601bbd31de456755bfb2aca0d8bc106d2aaf148ba1a9e907"
+  },
+  "readonly_benchmark_inputs": [
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/equivalent_simulation.jl",
+      "relative_path": "benchmark/equivalent_simulation.jl",
+      "sha256": "ad86e44b677b53b587a5ec7e9fd765521b137c10b728a3160f81ec0e3b439ee0",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/equivalent_simulation.jl",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/equivalent_simulation.jl"
+      ],
+      "authoring_source_unchanged": true
+    },
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/branched-oblique.fpa",
+      "relative_path": "benchmark/fixtures/equivalent/branched-oblique.fpa",
+      "sha256": "83911cc40a1b3d6ccc7ec2825269b6d88f3aadbdb525f93c30c4348331eef938",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/fixtures/equivalent/branched-oblique.fpa",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/fixtures/equivalent/branched-oblique.fpa"
+      ],
+      "authoring_source_unchanged": true
+    },
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/branched16-tilted.fpa",
+      "relative_path": "benchmark/fixtures/equivalent/branched16-tilted.fpa",
+      "sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/fixtures/equivalent/branched16-tilted.fpa",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/fixtures/equivalent/branched16-tilted.fpa"
+      ],
+      "authoring_source_unchanged": true
+    },
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/branched16.fpa",
+      "relative_path": "benchmark/fixtures/equivalent/branched16.fpa",
+      "sha256": "70ef13ef48f49b7b052d9b8df24f1af0e437a646c7d56d8f978613f9501eb29f",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/fixtures/equivalent/branched16.fpa",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/fixtures/equivalent/branched16.fpa"
+      ],
+      "authoring_source_unchanged": true
+    },
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/derivation.json",
+      "relative_path": "benchmark/fixtures/equivalent/derivation.json",
+      "sha256": "5c90411c23ac1b3a232a12e2102255defe9f72c3ef569dd4ef1091787d9a1b58",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/fixtures/equivalent/derivation.json",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/fixtures/equivalent/derivation.json"
+      ],
+      "authoring_source_unchanged": true
+    },
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/unbranched-tilted.fpa",
+      "relative_path": "benchmark/fixtures/equivalent/unbranched-tilted.fpa",
+      "sha256": "bad9b98c2e8a0731d786d612883568a2c8219ec61bd4fc7fa133a97339720228",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/fixtures/equivalent/unbranched-tilted.fpa",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/fixtures/equivalent/unbranched-tilted.fpa"
+      ],
+      "authoring_source_unchanged": true
+    },
+    {
+      "authoring_source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/unbranched.fpa",
+      "relative_path": "benchmark/fixtures/equivalent/unbranched.fpa",
+      "sha256": "075d2137bf45089a63966cfb4723c70a380fb5bf54441ae78b8be571a8b1511a",
+      "destinations": [
+        "/private/tmp/amapsim-axis-update-20261028/amap-baseline-10cca17/benchmark/fixtures/equivalent/unbranched.fpa",
+        "/private/tmp/amapsim-axis-update-20261028/amap-candidate/benchmark/fixtures/equivalent/unbranched.fpa"
+      ],
+      "authoring_source_unchanged": true
+    }
+  ],
+  "public_dimension_oracle_unchanged": true,
+  "candidate_source_and_tests_integrated": false,
+  "public_dimension_oracle_sha256": "00afc45618ef516c8aaf72f686fe5ca581aa9d53c9efd4fee915cbb8632fb90a"
+}

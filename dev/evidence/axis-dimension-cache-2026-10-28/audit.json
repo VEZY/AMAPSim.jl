@@ -1,0 +1,139 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "accepted_phytomers": 528,
+      "age_blocks": 32,
+      "calls": 32,
+      "case": "axis-32",
+      "changed_writes": 560,
+      "dimension_calls": 528,
+      "distinct_age_sum": 32,
+      "exact": true,
+      "owned_nodes_visited": 4192,
+      "sort_key_reads": 992,
+      "unchanged_writes": 2080,
+      "unique_ages": 1,
+      "valueat_total": 7392
+    },
+    {
+      "accepted_phytomers": 2080,
+      "age_blocks": 64,
+      "calls": 64,
+      "case": "axis-64",
+      "changed_writes": 2144,
+      "dimension_calls": 2080,
+      "distinct_age_sum": 64,
+      "exact": true,
+      "owned_nodes_visited": 15552,
+      "sort_key_reads": 4032,
+      "unchanged_writes": 8256,
+      "unique_ages": 1,
+      "valueat_total": 29120
+    },
+    {
+      "accepted_phytomers": 32896,
+      "age_blocks": 256,
+      "calls": 256,
+      "case": "axis-256",
+      "changed_writes": 33152,
+      "dimension_calls": 32896,
+      "distinct_age_sum": 256,
+      "exact": true,
+      "owned_nodes_visited": 234240,
+      "sort_key_reads": 65280,
+      "unchanged_writes": 131328,
+      "unique_ages": 1,
+      "valueat_total": 460544
+    },
+    {
+      "accepted_phytomers": 27765,
+      "age_blocks": 3349,
+      "calls": 2320,
+      "case": "merisier",
+      "changed_writes": 82316,
+      "dimension_calls": 27765,
+      "distinct_age_sum": 3349,
+      "exact": true,
+      "owned_nodes_visited": 173336,
+      "sort_key_reads": 50890,
+      "unchanged_writes": 56509,
+      "unique_ages": 23,
+      "valueat_total": 388710
+    },
+    {
+      "accepted_phytomers": 207697,
+      "age_blocks": 45048,
+      "calls": 32328,
+      "case": "rauh",
+      "changed_writes": 681446,
+      "dimension_calls": 207697,
+      "distinct_age_sum": 45048,
+      "exact": true,
+      "owned_nodes_visited": 1551556,
+      "sort_key_reads": 352326,
+      "unchanged_writes": 357039,
+      "unique_ages": 24,
+      "valueat_total": 2907758
+    }
+  ],
+  "quality": {
+    "all_passed": true,
+    "invokelatest_after_install": true,
+    "rows": [
+      {
+        "case": "axis-32",
+        "calls": 32,
+        "dimensions": 528,
+        "age_blocks": 32,
+        "valueat": 7392,
+        "invocations_checked": 32,
+        "all_invariants": true
+      },
+      {
+        "case": "axis-64",
+        "calls": 64,
+        "dimensions": 2080,
+        "age_blocks": 64,
+        "valueat": 29120,
+        "invocations_checked": 64,
+        "all_invariants": true
+      },
+      {
+        "case": "axis-256",
+        "calls": 256,
+        "dimensions": 32896,
+        "age_blocks": 256,
+        "valueat": 460544,
+        "invocations_checked": 256,
+        "all_invariants": true
+      },
+      {
+        "case": "merisier",
+        "calls": 2320,
+        "dimensions": 27765,
+        "age_blocks": 3349,
+        "valueat": 388710,
+        "invocations_checked": 2320,
+        "all_invariants": true
+      },
+      {
+        "case": "rauh",
+        "calls": 32328,
+        "dimensions": 207697,
+        "age_blocks": 45048,
+        "valueat": 2907758,
+        "invocations_checked": 32328,
+        "all_invariants": true
+      }
+    ]
+  },
+  "scope": "Baseline only: top-level valueat in dimension and geometry-position evaluators; other geometry laws excluded.",
+  "raw_baseline_reports_sha256": {
+    "audit-axis-256.toml": "ef874b08599d23dcb7ab928555956112b97b1125ab373a426b61205346876d08",
+    "audit-axis-32.toml": "a6491b3f69bac84339d9d4b36ac12c2f03eb473e2f20e56e730182ebca07a7f5",
+    "audit-axis-64.toml": "e868e1052a0d9bde153d896fa27eb578b3c9a56f8226be6831cb2e1ab95ea7e2",
+    "audit-merisier.toml": "e2c7ff528e28a955a530a88a2200b6581cadce28b0900d063feba657b7989aad",
+    "audit-rauh.toml": "c2ed82490bf6daaff14b1d59842173495a8c82294ed635e7d93ceca274465208"
+  }
+}

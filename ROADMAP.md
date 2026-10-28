@@ -712,7 +712,22 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   [mesures, répétitions et limites](dev/evidence/perf1-2026-10-21/README.md).
   **Acceptation :** répétitions comparables et rapport complet ; budgets définis
   ensuite, sans transformer le benchmark de contrôle CI en seuil temps réel.
-- [ ] **PERF-2 — optimiser les coûts mesurés (P1/P2 ; après PERF-1).** Étudier
+- [ ] **PERF-2 — optimiser les coûts mesurés (P1/P2 ; après PERF-1).**
+  **Priorité actuelle : moteur Julia natif, cible ≤ 1,5× le C++ à calcul
+  équivalent sur les FPA originaux (28 octobre 2026).** Sortir MTG/PSE de la
+  boucle chaude et matérialiser leurs vues à une frontière explicite.
+  Un noyau à arènes typées/tas binaire, avec géométrie analytique complète,
+  atteint déjà 1,281× le CPU C++ sur 46 organes et est plus rapide sur
+  17 056 et 86 944 organes ; sept répétitions fraîches de chaque côté,
+  compilation séparée, mêmes sorties et trois vecteurs des repères contrôlés.
+  Ce premier sous-ensemble déterministe est conservé dans `dev/native` ;
+  1 626 assertions de régression C++ passent. **La qualification originale
+  Rauh/Merisier et l'objectif global restent ouverts**, avec lois stochastiques,
+  élagage et géométrie source complète. Distinguer la variante Merisier des
+  anciens tests mécanistes du FPA d'espèce original. Ne plus clore ce chantier
+  sur des gains locaux de quelques pourcents. Voir le
+  [premier point de sauvegarde](dev/evidence/native-core-2026-10-28/README.md).
+  Les explorations antérieures ci-dessous portaient notamment sur
   la reconstruction des seuls organes modifiés, les mises à jour groupées du
   cycle de vie, la réutilisation des maillages, les sorties demandées et les
   caches bornés. Une copie intégrale du registre de ramification par événement

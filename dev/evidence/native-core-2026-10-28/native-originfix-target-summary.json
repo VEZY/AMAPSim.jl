@@ -1,0 +1,236 @@
+{
+  "branch46-originfix": {
+    "passed": true,
+    "axes": 3,
+    "organs": 46,
+    "axis_difference_count": 0,
+    "geometry_differences": [],
+    "geometry_statistics": {
+      "base": {
+        "checked_values": 138,
+        "mismatches": 0,
+        "max_absolute_error": 1.7881393432617188e-07,
+        "max_tolerance_fraction": 0.12028363603077874
+      },
+      "tip": {
+        "checked_values": 138,
+        "mismatches": 0,
+        "max_absolute_error": 1.7881393432617188e-07,
+        "max_tolerance_fraction": 0.12028363603077874
+      },
+      "length": {
+        "checked_values": 46,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "diameter_bottom": {
+        "checked_values": 46,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "diameter_top": {
+        "checked_values": 46,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "frame_main": {
+        "checked_values": 138,
+        "mismatches": 0,
+        "max_absolute_error": 1.7881393432617188e-07,
+        "max_tolerance_fraction": 0.11920931323554382
+      },
+      "frame_secondary": {
+        "checked_values": 138,
+        "mismatches": 0,
+        "max_absolute_error": 2.086162567138672e-07,
+        "max_tolerance_fraction": 0.13907752934491166
+      },
+      "frame_normal": {
+        "checked_values": 138,
+        "mismatches": 0,
+        "max_absolute_error": 1.1920928955078125e-07,
+        "max_tolerance_fraction": 0.08940698492664967
+      }
+    },
+    "warm": {
+      "sample_count": 7,
+      "growth_geometry": {
+        "allocated_bytes": 256.0,
+        "allocation_count": 2.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 8.000000000000001e-06,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 6.959e-06
+      },
+      "target": {
+        "allocated_bytes": 211408.0,
+        "allocation_count": 2588.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.000365,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.00036475099999999996
+      }
+    }
+  },
+  "depth3-originfix": {
+    "passed": true,
+    "axes": 4993,
+    "organs": 17056,
+    "axis_difference_count": 0,
+    "geometry_differences": [],
+    "geometry_statistics": {
+      "base": {
+        "checked_values": 51168,
+        "mismatches": 0,
+        "max_absolute_error": 5.960464477539062e-07,
+        "max_tolerance_fraction": 0.4043641389354598
+      },
+      "tip": {
+        "checked_values": 51168,
+        "mismatches": 0,
+        "max_absolute_error": 6.556510925292969e-07,
+        "max_tolerance_fraction": 0.4484765640778242
+      },
+      "length": {
+        "checked_values": 17056,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "diameter_bottom": {
+        "checked_values": 17056,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "diameter_top": {
+        "checked_values": 17056,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "frame_main": {
+        "checked_values": 51168,
+        "mismatches": 0,
+        "max_absolute_error": 3.5762786865234375e-07,
+        "max_tolerance_fraction": 0.2968755606823023
+      },
+      "frame_secondary": {
+        "checked_values": 51168,
+        "mismatches": 0,
+        "max_absolute_error": 4.172325134277344e-07,
+        "max_tolerance_fraction": 0.3517818648141563
+      },
+      "frame_normal": {
+        "checked_values": 51168,
+        "mismatches": 0,
+        "max_absolute_error": 2.384185791015625e-07,
+        "max_tolerance_fraction": 0.1708284437520918
+      }
+    },
+    "warm": {
+      "sample_count": 7,
+      "growth_geometry": {
+        "allocated_bytes": 6254560.0,
+        "allocation_count": 5023.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.001992,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.001991416
+      },
+      "target": {
+        "allocated_bytes": 6465712.0,
+        "allocation_count": 7609.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.002344,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.0023434989999999998
+      }
+    }
+  },
+  "depth4-originfix": {
+    "passed": true,
+    "axes": 34113,
+    "organs": 86944,
+    "axis_difference_count": 0,
+    "geometry_differences": [],
+    "geometry_statistics": {
+      "base": {
+        "checked_values": 260832,
+        "mismatches": 0,
+        "max_absolute_error": 5.960464477539062e-07,
+        "max_tolerance_fraction": 0.44296252383849466
+      },
+      "tip": {
+        "checked_values": 260832,
+        "mismatches": 0,
+        "max_absolute_error": 6.556510925292969e-07,
+        "max_tolerance_fraction": 0.4788038577533768
+      },
+      "length": {
+        "checked_values": 86944,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "diameter_bottom": {
+        "checked_values": 86944,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "diameter_top": {
+        "checked_values": 86944,
+        "mismatches": 0,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0
+      },
+      "frame_main": {
+        "checked_values": 260832,
+        "mismatches": 0,
+        "max_absolute_error": 1.0728836059570312e-06,
+        "max_tolerance_fraction": 0.5749720419844585
+      },
+      "frame_secondary": {
+        "checked_values": 260832,
+        "mismatches": 0,
+        "max_absolute_error": 7.152557373046875e-07,
+        "max_tolerance_fraction": 0.5183312745786222
+      },
+      "frame_normal": {
+        "checked_values": 260832,
+        "mismatches": 0,
+        "max_absolute_error": 4.76837158203125e-07,
+        "max_tolerance_fraction": 0.47683700188377437
+      }
+    },
+    "warm": {
+      "sample_count": 7,
+      "growth_geometry": {
+        "allocated_bytes": 29366672.0,
+        "allocation_count": 34186.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.011446999999999999,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.011364084
+      },
+      "target": {
+        "allocated_bytes": 29577824.0,
+        "allocation_count": 36772.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.011857,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.011778041999999999
+      }
+    }
+  }
+}

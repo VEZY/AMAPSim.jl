@@ -1,0 +1,570 @@
+complete = true
+input = "/private/tmp/amapsim-native-core-20261028/cpp-reference/fixtures/branched-depth3.fpa"
+input_sha256 = "4f749a89e1dafd05db761b82bd4851ebc06431c6caa065c2026e56fd66492741"
+julia = "1.13.1"
+label = "depth3-originfix"
+opt_level = 2
+snapshot = "/private/tmp/amapsim-native-core-20261028/native-depth3-originfix-snapshot.toml"
+source_sha256 = "756a2359cb0d19021e8bea2dc2491d5b920007fbbe08de32689b2e35ee3bfd92"
+stage = 1.0
+support = "Guarded deterministic constant-parameter arena subset; no MTG/PSE, meshes/light/physiology; no general Rauh/Merisier support claim"
+target_clock = "Each fresh setup compiles normalized parameter records to concrete native config and initializes arena/queue; then full growth and retained analytic geometry including3basisvectors. Parsing measured separately; snapshots/export/validation/explicitGC outside clocks."
+threads = 1
+
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 0
+warm = false
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.002239
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002237084
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000858
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000857667
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001381
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001379417
+
+    [samples.phases.parse]
+    allocated_bytes = 891184
+    allocation_count = 16364
+    compile_seconds = 0.0
+    cpu_seconds = 0.000735
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000655125
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.00041
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000409958
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.0026490000000000003
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002647042
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 1
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001997
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0019964170000000003
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000838
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000838292
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001159
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001158125
+
+    [samples.phases.parse]
+    allocated_bytes = 891808
+    allocation_count = 16373
+    compile_seconds = 0.0
+    cpu_seconds = 0.000631
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00054675
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.000361
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000361208
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.002358
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0023576250000000003
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 2
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.002017
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0020153330000000002
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000835
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00083325
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001182
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001182083
+
+    [samples.phases.parse]
+    allocated_bytes = 891776
+    allocation_count = 16372
+    compile_seconds = 0.0
+    cpu_seconds = 0.000637
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000557833
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.000353
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000352792
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.00237
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002368125
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 3
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6256816
+    allocation_count = 5052
+    compile_seconds = 0.0
+    cpu_seconds = 0.002141
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002017708
+
+    [samples.phases.geometry]
+    allocated_bytes = 2256
+    allocation_count = 29
+    compile_seconds = 0.0
+    cpu_seconds = 0.000969
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0008455
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001172
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001172208
+
+    [samples.phases.parse]
+    allocated_bytes = 890608
+    allocation_count = 16354
+    compile_seconds = 0.0
+    cpu_seconds = 0.000584
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000569125
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.000359
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000358417
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6467968
+    allocation_count = 7638
+    compile_seconds = 0.0
+    cpu_seconds = 0.0025
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002376125
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 4
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.00198
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00197975
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000834
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000834292
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001146
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001145458
+
+    [samples.phases.parse]
+    allocated_bytes = 892864
+    allocation_count = 16383
+    compile_seconds = 0.0
+    cpu_seconds = 0.000642
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000542958
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.000342
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000341958
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.0023220000000000003
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002321708
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 5
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001985
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001985083
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000833
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000833583
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001152
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0011515
+
+    [samples.phases.parse]
+    allocated_bytes = 892864
+    allocation_count = 16383
+    compile_seconds = 0.0
+    cpu_seconds = 0.000629
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000552584
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.00035
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000350083
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.0023350000000000003
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002335166
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 6
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001992
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001991416
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000833
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0008335
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001159
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001157916
+
+    [samples.phases.parse]
+    allocated_bytes = 892864
+    allocation_count = 16383
+    compile_seconds = 0.0
+    cpu_seconds = 0.000665
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000569708
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.000352
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000352083
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.002344
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0023434989999999998
+[[samples]]
+development_time = 1.0
+last_event_time = 1.0
+observation_sha256 = "c0cf7791051ff62d9ddfba0dff842d0d85b57af31c2e71324588af0d97a945ad"
+sample = 7
+warm = true
+
+    [samples.counts]
+    axes = 4993
+    geometry_organs = 17056
+    processed_events = 17056
+    realized = 17056
+    tests = 17056
+
+    [samples.growth_geometry]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001987
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001986667
+
+    [samples.phases.geometry]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000839
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00083825
+
+    [samples.phases.growth]
+    allocated_bytes = 6254560
+    allocation_count = 5023
+    compile_seconds = 0.0
+    cpu_seconds = 0.001148
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001148417
+
+    [samples.phases.parse]
+    allocated_bytes = 891184
+    allocation_count = 16364
+    compile_seconds = 0.0
+    cpu_seconds = 0.000632
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0005525
+
+    [samples.phases.setup]
+    allocated_bytes = 211152
+    allocation_count = 2586
+    compile_seconds = 0.0
+    cpu_seconds = 0.000351
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000349458
+
+    [samples.target_excluding_parse]
+    allocated_bytes = 6465712
+    allocation_count = 7609
+    compile_seconds = 0.0
+    cpu_seconds = 0.002338
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002336125
+
+[warm_summary]
+sample_count = 7
+
+    [warm_summary.growth_geometry]
+    allocated_bytes = 6.25456e6
+    allocation_count = 5023.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.001992
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001991416
+
+    [warm_summary.target]
+    allocated_bytes = 6.465712e6
+    allocation_count = 7609.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.002344
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0023434989999999998

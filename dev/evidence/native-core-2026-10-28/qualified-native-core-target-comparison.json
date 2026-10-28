@@ -1,0 +1,45 @@
+{
+  "scope": "Guarded deterministic constant-parameter native arena; full stochastic Rauh/Merisier remains unqualified",
+  "target_clock": "Fresh config compilation+arena/queue initialization+growth+retained analytic geometry; parse/export excluded, all3basisvectors checked",
+  "cases": [
+    {
+      "case": "branch46",
+      "native_warm_samples": 7,
+      "cpp_samples": 7,
+      "exact_topology_dimensions_frames": true,
+      "target_cpu_native": 0.000365,
+      "target_cpu_cpp": 0.00028500000000000004,
+      "native_over_cpp_cpu": 1.2807017543859647,
+      "target_wall_native": 0.00036475099999999996,
+      "target_wall_cpp": 0.00030700000000000004,
+      "native_over_cpp_wall": 1.1881140065146578,
+      "meets_1_5x_cpu": true
+    },
+    {
+      "case": "depth3",
+      "native_warm_samples": 7,
+      "cpp_samples": 7,
+      "exact_topology_dimensions_frames": true,
+      "target_cpu_native": 0.002344,
+      "target_cpu_cpp": 0.11396400000000001,
+      "native_over_cpp_cpu": 0.020567898634656558,
+      "target_wall_native": 0.0023434989999999998,
+      "target_wall_cpp": 0.114285,
+      "native_over_cpp_wall": 0.020505744410902565,
+      "meets_1_5x_cpu": true
+    },
+    {
+      "case": "depth4",
+      "native_warm_samples": 7,
+      "cpp_samples": 7,
+      "exact_topology_dimensions_frames": true,
+      "target_cpu_native": 0.011857,
+      "target_cpu_cpp": 2.718076,
+      "native_over_cpp_cpu": 0.004362276845827711,
+      "target_wall_native": 0.011778041999999999,
+      "target_wall_cpp": 2.7278089999999997,
+      "native_over_cpp_wall": 0.0043177663832035165,
+      "meets_1_5x_cpu": true
+    }
+  ]
+}

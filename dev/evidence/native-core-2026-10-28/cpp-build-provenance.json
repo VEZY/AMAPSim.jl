@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "scope": "Recoverable provenance of the exact C++ binary used for deterministic stage1 timing/frame gates; later production observation binaries are separate.",
+  "source_root_at_capture": "/Users/rvezy/Documents/dev/AMAPSim/amapsim/thevitisnew/src",
+  "original_source_tree_sha256": "30459faa11d88eef06a09fb5cda7530f0b6b1a405de7f0373791e4a0983de273",
+  "original_source_unchanged_at_parent_capture": true,
+  "compiler": "g++-15 (Homebrew GCC 15.2.0_1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "platform": "Darwin/arm64",
+  "compiler_executable": "/opt/homebrew/Cellar/gcc/15.2.0_1/bin/g++-15",
+  "qualified_binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628",
+  "actual_build_manifest_path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/build.json",
+  "actual_build_manifest_sha256": "9b59817661f9f5cbb4353088699d2fccf6c922989a7eae603652dc64bd430a44",
+  "actual_build_manifest_without_duplicate_inventory": {
+    "parent_build": "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-clock-audit",
+    "parent_binary_sha256": "d10905d9ce9a2cf77b22da573dc814bee9019726912b26580cdea62377accda9",
+    "parent_manifest_sha256": "e884d977dfec4d01511146d73e763644633a71b520e44f1bd6b874f58a500514",
+    "inherited_compatibility": [
+      {
+        "compatible_sha256": "2361de5e24697ad2d39578bbb8f61763283714deaa02596e6f76fbb0940852e2",
+        "kind": "variadic_numeric_argument_types",
+        "original_sha256": "2f5cc661f53c5d7b3cab5e79f06fcd86dbe6ca924fdb08816a86a6f6776f276d",
+        "path": "VitisModels/AmapSimMod/PlantAMAP.cpp",
+        "reason": "va_arg expects double time and rhythm; preserve intended values zero and one"
+      },
+      {
+        "compatible_sha256": "bc65d979ac6245b25a506d129d8c2c0b3e97e65ef233c044d8d7c918faec58f6",
+        "kind": "variadic_numeric_argument_types",
+        "original_sha256": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66",
+        "path": "VitisModels/AmapSimMod/GeomBrancAMAP.cpp",
+        "reason": "va_arg expects double physiological age and rhythm; preserve integer age value and one"
+      }
+    ],
+    "compile_command": [
+      "/opt/homebrew/Cellar/gcc/15.2.0_1/bin/g++-15",
+      "-include",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/equivalent_timer.hpp",
+      "-std=gnu++11",
+      "-O2",
+      "-DNDEBUG",
+      "-fpermissive",
+      "-DSTATIC_LIB",
+      "-Wno-deprecated-declarations",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Include",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Utilities",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/Include",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/digR",
+      "-I/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/MIRScript",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/ArchivableObject.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Archive.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Branc.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/DecompAxeLevel.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Exceptions.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/File.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/FileArchive.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/GeomBranc.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/GeomBrancCone.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/GeomElem.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/GeomElemCone.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/GeomManager.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Matrix.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Observer.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/ObserverManager.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Output.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/ParamFile.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Plant.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/PlantBuilder.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Serializer.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/SimplifTopo.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Topology.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Tuple.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Vector.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/VitisConfig.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/VitisObject.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/VitisThread.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/mersenne.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/randomFct.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/scheduler.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/Voxel.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisCore/PlotManager.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/AmapConfig.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/AmapSimMod.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/AmapSimParamFile.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/AxisReference.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/BrancAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/Bud.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/CycleAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/GeomBrancAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/GrowthEngineAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/GrowthUnitAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/InterNodeAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/PlantAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/RamifEngineAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/AmapSimMod/SimplifTopoAMAP.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/VitisModels/digR/Geometry/Point4f.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/MIRScript/MIRScript.cpp",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/src/gaspp.cpp",
+      "-o",
+      "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit/gaspp-frame-audit"
+    ],
+    "extensions": "additive per-organ raw native unit frame vectors alongside unchanged centerlines/dimensions; all observations after clocks; computational equations unchanged",
+    "frame_patch_sha256": "263a092ef2f67734ca00bbe30522ef7b2e1141e030a3477ccf8f0895adb257e3",
+    "returncode": 0,
+    "compile_seconds": 42.8013638749253,
+    "binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628"
+  },
+  "complete_build_inventory_reference": {
+    "path": "provenance.json",
+    "field": "cpp_source_sha256",
+    "equals_actual_manifest_source_sha256": true
+  },
+  "build_relocation": "Retained compile_command is the exact argv array used. Reproduction copies the original tree to BUILD/src, applies both shipped patches, writes cpp-equivalent-timer.hpp as BUILD/equivalent_timer.hpp, then replaces the captured build-root prefix in every argv item with BUILD. All listed translation units/compiler flags are retained.",
+  "compatibility_repairs": [
+    {
+      "compatible_sha256": "2361de5e24697ad2d39578bbb8f61763283714deaa02596e6f76fbb0940852e2",
+      "kind": "variadic_numeric_argument_types",
+      "original_sha256": "2f5cc661f53c5d7b3cab5e79f06fcd86dbe6ca924fdb08816a86a6f6776f276d",
+      "path": "VitisModels/AmapSimMod/PlantAMAP.cpp",
+      "reason": "va_arg expects double time and rhythm; preserve intended values zero and one"
+    },
+    {
+      "compatible_sha256": "bc65d979ac6245b25a506d129d8c2c0b3e97e65ef233c044d8d7c918faec58f6",
+      "kind": "variadic_numeric_argument_types",
+      "original_sha256": "c21be806be48963645c4c317181a9de99fc6492c62b18e5d29bf41776587cb66",
+      "path": "VitisModels/AmapSimMod/GeomBrancAMAP.cpp",
+      "reason": "va_arg expects double physiological age and rhythm; preserve integer age value and one"
+    }
+  ],
+  "compatibility_rationale": "The variadic reader requests double for time, physiological age and rhythm; explicit double arguments preserve intended numeric values instead of reading integer arguments through double va_arg. The Darwin finite(double) shim delegates to std::isfinite. Compatibility repairs are separate from observation/timing instrumentation.",
+  "shipped_reconstruction_files": {
+    "cpp-compatibility.patch": "6359bfba573c1d10c46bbbde1ae220ea2d909e3fde05cb6f3d136f130279fc28",
+    "cpp-phase-observations.patch": "d4cd2e6cc8ea2b5640da1a3419ce9c3bfec31e59fbcc06498e65a92a46941e37",
+    "cpp-equivalent-timer.hpp": "fae9600603912b31cfccf3ed3ba576652db6cc6a7f4dd30b5f1a111b74f781de",
+    "cpp-frame-observation.patch": "263a092ef2f67734ca00bbe30522ef7b2e1141e030a3477ccf8f0895adb257e3"
+  },
+  "patch_application": "cpp-compatibility.patch and cpp-phase-observations.patch apply to the original source, paths relative to src. cpp-frame-observation.patch separately documents the frame addition from the clock-only parent; do NOT apply it again after cpp-phase-observations.patch, which includes final frames. Patches normalize line endings to LF, while original/qualified byte hashes retain the actual CRLF/LF sources.",
+  "changed_original_source_files": [
+    "gaspp.cpp",
+    "VitisModels/AmapSimMod/AxisReference.cpp",
+    "VitisModels/AmapSimMod/PlantAMAP.cpp",
+    "VitisModels/AmapSimMod/GeomBrancAMAP.cpp"
+  ],
+  "phase_contract": "One EquivalentParseTimer encloses AxisReference constructor readAxis(). The target is total initialization minus that readAxis parse scope, plus growth and retained analytic cone geometry. CLI handling, input stream opening and constructor work outside readAxis remain in C++ initialization. All snapshots, JSON/validation/export/I/O after the geometry clock are excluded. Actual scheduler top_clock is recorded separately from configured hot_stop.",
+  "measurement_parent_chain": [
+    {
+      "build": "/private/tmp/amapsim-equivalent-20261028/cpp-build-final",
+      "manifest_sha256": "8989aa0e902d8f0d27d446fdc36ed17652be18814071da1762ae0ab9b02854c9",
+      "binary_sha256": "124cab95b8f59b5b7e7d353ae1153119590c4a0385e544016b6b261c00262605"
+    },
+    {
+      "build": "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-clock-audit",
+      "manifest_sha256": "e884d977dfec4d01511146d73e763644633a71b520e44f1bd6b874f58a500514",
+      "binary_sha256": "d10905d9ce9a2cf77b22da573dc814bee9019726912b26580cdea62377accda9"
+    },
+    {
+      "build": "/private/tmp/amapsim-native-core-20261028/cpp-reference/build-frame-audit",
+      "manifest_sha256": "9b59817661f9f5cbb4353088699d2fccf6c922989a7eae603652dc64bd430a44",
+      "binary_sha256": "3a69b70582ade9153a5fc46166e48b1eb5f198a643b34c65fbca549be50a7628"
+    }
+  ],
+  "limitations": [
+    "Historical absolute build paths must be remapped when reproducing. No rebuild or modification of original source was performed for this provenance task.",
+    "Authored deterministic stage1 fixtures are the qualified scalar scope. Original Rauh/Merisier full-engine gates remain separate and active."
+  ]
+}

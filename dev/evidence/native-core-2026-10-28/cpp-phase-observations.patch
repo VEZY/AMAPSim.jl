@@ -1,0 +1,123 @@
+--- a/gaspp.cpp
++++ b/gaspp.cpp
+@@ -28,6 +28,10 @@
+ #include "PlantAMAP.h"
+ #include "ObserverManager.h"
+ #include "PlotManager.h"
++#include "BrancAMAP.h"
++#include "Bud.h"
++#include "GeomElemCone.h"
++#include <map>
+ 
+ #include "MIRScript.h"
+ 
+@@ -41,9 +45,97 @@
+ {
+ 	ObserverManager omgr;
+ 
++	const auto bench_init_start=std::chrono::steady_clock::now();
++	const std::clock_t bench_init_cpu_start=std::clock();
+ 	read_arguments(argc, argv, &omgr);
+-
+-	Scheduler::instance()->run_simulation();
++	const std::vector<Plant *> plants=PlotManager::instance()->getPlants();
++	if (plants.size()!=1) { fprintf(stderr,"equivalent runner expects one plant\n"); exit(2); }
++	Plant *plant=plants[0];
++	const auto bench_growth_start=std::chrono::steady_clock::now();
++	const std::clock_t bench_growth_cpu_start=std::clock();
++
++	
++    Scheduler::instance()->run_simulation();
++    const std::clock_t bench_growth_cpu_end=std::clock();
++    const auto bench_growth_end=std::chrono::steady_clock::now();
++    const auto bench_geometry_start=std::chrono::steady_clock::now();
++    const std::clock_t bench_geometry_cpu_start=std::clock();
++    plant->computeGeometry(true);
++    const std::clock_t bench_geometry_cpu_end=std::clock();
++    const auto bench_geometry_end=std::chrono::steady_clock::now();
++    const double growth_seconds=std::chrono::duration<double>(bench_growth_end-bench_growth_start).count();
++    const double init_total_seconds=std::chrono::duration<double>(bench_growth_start-bench_init_start).count();
++    struct AxisSnapshot {
++        BrancAMAP *axis; BrancAMAP *parent;
++        int bearer_test_index,nature,lp_index,growth_units,realized,tests,whorl_slot,whorl_size;
++        double phy_age,birth_time;
++    };
++    std::vector<AxisSnapshot> snapshots;
++    std::map<BrancAMAP *,long> ids;
++    if (plant->getTopology().nbBranc>0 && plant->getTopology().getTrunc()!=NULL) {
++        for (Branc *raw=plant->getTopology().seekTree(TopoManager::RESET);raw;raw=plant->getTopology().seekTree(TopoManager::NEXT)) {
++            BrancAMAP *axis=static_cast<BrancAMAP *>(raw);
++            BrancAMAP *parent=axis->getBearer()==axis ? NULL : axis->getBearer();
++            ids[axis]=snapshots.size()+1;
++            AxisSnapshot row={axis,parent,parent?axis->CurrentHierarcPtr()->indexOnBearerAtLowestLevel:-1,
++                int(axis->nature),int(axis->lpIndex),axis->getGuNumber(),axis->getCurrentEntnNumberWithinBranch(),
++                axis->getTestNumberWithinBranch(),parent?int(axis->CurrentHierarcPtr()->indexIntoVerticille)-1:0,
++                parent?int(axis->CurrentHierarcPtr()->verticilleBranchNumber):1,axis->phyAgeInit,axis->getBud()->birthTime};
++            snapshots.push_back(row);
++        }
++    }
++    const double geometry_seconds=std::chrono::duration<double>(bench_geometry_end-bench_geometry_start).count();
++    const double parse_seconds=equivalent_parse_seconds();
++    const double growth_cpu_seconds=double(bench_growth_cpu_end-bench_growth_cpu_start)/CLOCKS_PER_SEC;
++    const double geometry_cpu_seconds=double(bench_geometry_cpu_end-bench_geometry_cpu_start)/CLOCKS_PER_SEC;
++    printf("BENCH_JSON {\"parse_seconds\":%.17g,\"initialize_seconds\":%.17g,\"growth_seconds\":%.17g,\"geometry_seconds\":%.17g,\"growth_geometry_seconds\":%.17g,\"parse_initialize_growth_geometry_seconds\":%.17g,\"growth_cpu_seconds\":%.17g,\"geometry_cpu_seconds\":%.17g,\"growth_geometry_cpu_seconds\":%.17g,\"horizon\":%.17g,\"axes\":[",
++        parse_seconds,init_total_seconds-parse_seconds,growth_seconds,geometry_seconds,growth_seconds+geometry_seconds,
++        init_total_seconds+growth_seconds+geometry_seconds,growth_cpu_seconds,geometry_cpu_seconds,
++        growth_cpu_seconds+geometry_cpu_seconds,Scheduler::instance()->getHotStop());
++    for (std::size_t i=0;i<snapshots.size();++i) {
++        const AxisSnapshot &r=snapshots[i];
++        printf("%s{\"axis_id\":%ld,\"parent_axis_id\":%ld,\"bearer_test_index_zero_based\":%d,\"nature\":%d,\"lp_index_zero_based\":%d,\"phy_age_initial\":%.17g,\"growth_unit_count\":%d,\"realized_count\":%d,\"test_count\":%d,\"whorl_slot_zero_based\":%d,\"whorl_size\":%d,\"birth_time\":%.17g}",
++            i?",":"",ids[r.axis],r.parent?ids.at(r.parent):0,r.bearer_test_index,r.nature,r.lp_index,r.phy_age,
++            r.growth_units,r.realized,r.tests,r.whorl_slot,r.whorl_size,r.birth_time);
++    }
++    printf("],\"organs\":[");
++    long geometry_count=0;
++    const std::vector<GeomBranc *> &geometry_axes=plant->getGeometry().getGeomBrancStack();
++    for (std::size_t ai=0;ai<geometry_axes.size();++ai) {
++        const std::vector<GeomElem *> &elements=geometry_axes[ai]->getElementsGeo();
++        for (std::size_t ei=0;ei<elements.size();++ei) {
++            GeomElemCone *element=dynamic_cast<GeomElemCone *>(elements[ei]);
++            if (!element) { fprintf(stderr,"unexpected non-cone geometry\n"); exit(2); }
++            const Vector3 base=element->getMatrix().getTranslation();
++            const Vector3 frame_main=element->getMatrix().getMainVector();
++            const Vector3 frame_secondary=element->getMatrix().getSecondaryVector();
++            const Vector3 frame_normal=element->getMatrix().getNormalVector();
++            Vector3 tip=element->getMatrix().getMainVector();
++            tip*=static_cast<float>(element->getLength()); tip+=base;
++            printf("%s{\"axis_id\":%ld,\"axis_internode_index_zero_based\":%d,\"base\":[%.17g,%.17g,%.17g],\"tip\":[%.17g,%.17g,%.17g],\"length\":%.17g,\"diameter_bottom\":%.17g,\"diameter_top\":%.17g,\"frame_main\":[%.17g,%.17g,%.17g],\"frame_secondary\":[%.17g,%.17g,%.17g],\"frame_normal\":[%.17g,%.17g,%.17g]}",
++                geometry_count?",":"",ids.at(static_cast<BrancAMAP *>(geometry_axes[ai]->getBranc())),element->getPosInBranc(),
++                double(base.x()),double(base.y()),double(base.z()),double(tip.x()),double(tip.y()),double(tip.z()),
++                element->getLength(),double(element->getBottomDiam()),double(element->getTopDiam()),
++                double(frame_main.x()),double(frame_main.y()),double(frame_main.z()),
++                double(frame_secondary.x()),double(frame_secondary.y()),double(frame_secondary.z()),
++                double(frame_normal.x()),double(frame_normal.y()),double(frame_normal.z()));
++            ++geometry_count;
++        }
++    }
++    printf("],\"geometry_count\":%ld}\n",geometry_count);
++    printf("BENCH_AUDIT {\"top_clock\":%.17g,\"hot_stop\":%.17g,\"parse_cpu_seconds\":%.17g,\"initialize_cpu_seconds\":%.17g,\"parse_initialize_cpu_seconds\":%.17g,\"axes\":[",
++        Scheduler::instance()->getTopClock(),Scheduler::instance()->getHotStop(),equivalent_parse_cpu_seconds(),
++        double(bench_growth_cpu_start-bench_init_cpu_start)/CLOCKS_PER_SEC-equivalent_parse_cpu_seconds(),
++        double(bench_growth_cpu_start-bench_init_cpu_start)/CLOCKS_PER_SEC);
++    for (std::size_t i=0;i<snapshots.size();++i) {
++        const AxisSnapshot &r=snapshots[i]; Bud *bud=r.axis->getBud();
++        printf("%s{\"axis_id\":%ld,\"parent_axis_id\":%ld,\"end_instant\":%.17g,\"previous_instant\":%.17g,\"test_interval\":%.17g,\"next_time\":%.17g,\"current_phy_age\":%ld,\"end_unit\":%d,\"gu_ramification_type\":%d,\"branch_ramification_type\":%d,\"death\":%d}",
++            i?",":"",ids[r.axis],r.parent?ids.at(r.parent):0,bud->endInstant,bud->previousInstant,bud->timeForATest,bud->nextTime,
++            long(bud->getPhyAge()),int(bud->endUnit),int(bud->guRamificationType),int(bud->branchRamificationType),int(bud->death));
++    }
++    printf("]}\n");
++
++
+ 
+ 	exit (1);
+ }
+--- a/VitisModels/AmapSimMod/AxisReference.cpp
++++ b/VitisModels/AmapSimMod/AxisReference.cpp
+@@ -44,6 +44,7 @@
+ cout << paramFileN;
+ cout << std::endl;
+ 
++	EquivalentParseTimer bench_parse_timer;
+ 	readAxis();
+ }
+ 

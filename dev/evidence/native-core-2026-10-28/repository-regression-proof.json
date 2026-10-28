@@ -1,0 +1,34 @@
+{
+  "repository_fixture_checks": {
+    "broken": 0,
+    "complete": true,
+    "errored": 0,
+    "failed": 0,
+    "passed": 1626
+  },
+  "source_gate_sha256": "5b50e9cc45f74e62a9c3f5017e312d0347320642552d73b622b99b39d35d794f",
+  "proof_scope": "Independent deterministic repository checkpoint, including refusal of unsupported later branching horizons.",
+  "test_source_sha256": {
+    "dev/native/core.jl": "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2",
+    "test/native_arena_checks.jl": "1eec37199a0e9bdba98b189f2fc11cd73e4ba0ffb2e1056a6c234cb6e22b4da7",
+    "test/test-native-arena.jl": "e907290ae20a875aec32353b2fa1d4b0b8c7820c22250f5284cd63a0f90d4461",
+    "test/fixtures/native_arena/reference.toml": "4f169f8fec8a2eed37ea734f982a0aae584633013b85e12bc1b5c515f15a320a"
+  },
+  "verified_environment": {
+    "threads_compute": 1,
+    "julia": "1.13.1",
+    "threads_control": 1,
+    "optlevel": 2,
+    "plantgeom": "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline",
+    "project": "/private/tmp/amapsim-native-core-20261028/baseline-environment/Project.toml",
+    "amap": "/private/tmp/amapsim-native-core-20261028/amap-baseline",
+    "pse": "/private/tmp/amapsim-native-core-20261028/pse-baseline",
+    "mtg": "/private/tmp/amapsim-native-core-20261028/mtg-baseline"
+  },
+  "controlled_child_cleanup": {
+    "stopped": true,
+    "reason": "complete",
+    "observed_until_cleanup": 24.88522219657898,
+    "returncode": 0
+  }
+}

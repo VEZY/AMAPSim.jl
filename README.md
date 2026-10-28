@@ -7,6 +7,11 @@ The [project roadmap](ROADMAP.md) distinguishes implemented features from the
 remaining legacy-parity, performance, interface, and coupling work. It replaces
 the superseded temporary plans, which have been removed from the repository.
 
+An experimental [native arena engine](dev/native/README.md) is being qualified
+against equivalent C++ architecture and analytic geometry. It removes MTG/PSE
+from the growth loop; the existing public runtime remains the default while
+original-species and coupling qualification continues.
+
 The optional [interactive example](examples/interactive_growth/README.md) shows
 progressive Rauh/Merisier growth and a small FPA editor: compare length/diameter
 edits at the same seed and horizon, then save a reproducible parameter patch.

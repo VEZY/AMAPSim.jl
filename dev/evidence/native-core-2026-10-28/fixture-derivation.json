@@ -1,0 +1,68 @@
+{
+  "source": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/benchmark/fixtures/equivalent/branched16-tilted.fpa",
+  "source_sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+  "cases": [
+    {
+      "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/fixtures/branched-depth3.fpa",
+      "sha256": "4f749a89e1dafd05db761b82bd4851ebc06431c6caa065c2026e56fd66492741",
+      "changes": [
+        {
+          "source_line": 9,
+          "field": "maximum_branching_order_nature_zero",
+          "before": "0 1 1 1",
+          "after": "0 1 1 3"
+        },
+        {
+          "source_line": 11,
+          "field": "maximum_immediate_branching_order",
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 4"
+        },
+        {
+          "source_line": 149,
+          "field": "zone1_immediate_branched_state_probability",
+          "before": "0 1 1 0 0 1 1 0",
+          "after": "0 1 1 0 0 1 1 1"
+        },
+        {
+          "source_line": 204,
+          "field": "zone2_immediate_branched_state_probability",
+          "before": "0 1 1 0 0 1 1 0",
+          "after": "0 1 1 0 0 1 1 1"
+        }
+      ],
+      "classification": "authored deterministic computational fixture; no calibration; source botanical fields retained except explicit depth and immediate branch state probability changes"
+    },
+    {
+      "path": "/private/tmp/amapsim-native-core-20261028/cpp-reference/fixtures/branched-depth4.fpa",
+      "sha256": "162c8c1c439ec7dcde4c8d136ae756373603fc3dd82d2987d0932fccfb487575",
+      "changes": [
+        {
+          "source_line": 9,
+          "field": "maximum_branching_order_nature_zero",
+          "before": "0 1 1 1",
+          "after": "0 1 1 4"
+        },
+        {
+          "source_line": 11,
+          "field": "maximum_immediate_branching_order",
+          "before": "0 1 1 0.5",
+          "after": "0 1 1 4"
+        },
+        {
+          "source_line": 149,
+          "field": "zone1_immediate_branched_state_probability",
+          "before": "0 1 1 0 0 1 1 0",
+          "after": "0 1 1 0 0 1 1 1"
+        },
+        {
+          "source_line": 204,
+          "field": "zone2_immediate_branched_state_probability",
+          "before": "0 1 1 0 0 1 1 0",
+          "after": "0 1 1 0 0 1 1 1"
+        }
+      ],
+      "classification": "authored deterministic computational fixture; no calibration; source botanical fields retained except explicit depth and immediate branch state probability changes"
+    }
+  ]
+}

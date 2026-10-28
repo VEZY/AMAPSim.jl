@@ -1,0 +1,68 @@
+{
+  "axis_coverage_equal": true,
+  "exact_axis_values_equal": true,
+  "cpp_axis_count": 3,
+  "julia_axis_count": 3,
+  "missing_julia_axis_paths": [],
+  "extra_julia_axis_paths": [],
+  "axis_difference_count": 0,
+  "axis_differences": [],
+  "organ_coverage_equal": true,
+  "cpp_organ_count": 46,
+  "julia_organ_count": 46,
+  "missing_julia_organs": [],
+  "extra_julia_organs": [],
+  "geometry_values_within_tolerance": true,
+  "geometry_statistics": {
+    "base": {
+      "checked_values": 138,
+      "mismatches": 0,
+      "max_absolute_error": 1.7881393432617188e-07,
+      "max_tolerance_fraction": 0.12028363603077874
+    },
+    "tip": {
+      "checked_values": 138,
+      "mismatches": 0,
+      "max_absolute_error": 1.7881393432617188e-07,
+      "max_tolerance_fraction": 0.12028363603077874
+    },
+    "length": {
+      "checked_values": 46,
+      "mismatches": 0,
+      "max_absolute_error": 0.0,
+      "max_tolerance_fraction": 0.0
+    },
+    "diameter_bottom": {
+      "checked_values": 46,
+      "mismatches": 0,
+      "max_absolute_error": 0.0,
+      "max_tolerance_fraction": 0.0
+    },
+    "diameter_top": {
+      "checked_values": 46,
+      "mismatches": 0,
+      "max_absolute_error": 0.0,
+      "max_tolerance_fraction": 0.0
+    },
+    "frame_main": {
+      "checked_values": 138,
+      "mismatches": 0,
+      "max_absolute_error": 1.7881393432617188e-07,
+      "max_tolerance_fraction": 0.11920931323554382
+    },
+    "frame_secondary": {
+      "checked_values": 138,
+      "mismatches": 0,
+      "max_absolute_error": 2.086162567138672e-07,
+      "max_tolerance_fraction": 0.13907752934491166
+    },
+    "frame_normal": {
+      "checked_values": 138,
+      "mismatches": 0,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "max_tolerance_fraction": 0.08940698492664967
+    }
+  },
+  "geometry_differences": [],
+  "passed": true
+}

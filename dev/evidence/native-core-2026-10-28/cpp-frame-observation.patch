@@ -1,0 +1,23 @@
+--- qualified-clock/gaspp.cpp
++++ frame-audit/gaspp.cpp
+@@ -107,12 +107,18 @@
+             GeomElemCone *element=dynamic_cast<GeomElemCone *>(elements[ei]);
+             if (!element) { fprintf(stderr,"unexpected non-cone geometry\n"); exit(2); }
+             const Vector3 base=element->getMatrix().getTranslation();
++            const Vector3 frame_main=element->getMatrix().getMainVector();
++            const Vector3 frame_secondary=element->getMatrix().getSecondaryVector();
++            const Vector3 frame_normal=element->getMatrix().getNormalVector();
+             Vector3 tip=element->getMatrix().getMainVector();
+             tip*=static_cast<float>(element->getLength()); tip+=base;
+-            printf("%s{\"axis_id\":%ld,\"axis_internode_index_zero_based\":%d,\"base\":[%.17g,%.17g,%.17g],\"tip\":[%.17g,%.17g,%.17g],\"length\":%.17g,\"diameter_bottom\":%.17g,\"diameter_top\":%.17g}",
++            printf("%s{\"axis_id\":%ld,\"axis_internode_index_zero_based\":%d,\"base\":[%.17g,%.17g,%.17g],\"tip\":[%.17g,%.17g,%.17g],\"length\":%.17g,\"diameter_bottom\":%.17g,\"diameter_top\":%.17g,\"frame_main\":[%.17g,%.17g,%.17g],\"frame_secondary\":[%.17g,%.17g,%.17g],\"frame_normal\":[%.17g,%.17g,%.17g]}",
+                 geometry_count?",":"",ids.at(static_cast<BrancAMAP *>(geometry_axes[ai]->getBranc())),element->getPosInBranc(),
+                 double(base.x()),double(base.y()),double(base.z()),double(tip.x()),double(tip.y()),double(tip.z()),
+-                element->getLength(),double(element->getBottomDiam()),double(element->getTopDiam()));
++                element->getLength(),double(element->getBottomDiam()),double(element->getTopDiam()),
++                double(frame_main.x()),double(frame_main.y()),double(frame_main.z()),
++                double(frame_secondary.x()),double(frame_secondary.y()),double(frame_secondary.z()),
++                double(frame_normal.x()),double(frame_normal.y()),double(frame_normal.z()));
+             ++geometry_count;
+         }
+     }

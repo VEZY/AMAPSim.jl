@@ -1,0 +1,22 @@
+--- a/VitisModels/AmapSimMod/PlantAMAP.cpp
++++ b/VitisModels/AmapSimMod/PlantAMAP.cpp
+@@ -77,7 +77,7 @@
+ 
+ 	v_topoMan->fork(bvit, NULL);
+ 
+-	bvit->addBud((Bud*)v_pltBuilder->createInstanceBud(5, bvit, (int)RETARDE1, 0 , (*axisref)[glPhyAgeune].ymin, 1));
++	bvit->addBud((Bud*)v_pltBuilder->createInstanceBud(5, bvit, (int)RETARDE1, 0.0 , (*axisref)[glPhyAgeune].ymin, 1.0));
+ 
+ 	//bvit->getBud()->setTimeAndPriority(bvit->getBud()->timeForATest,10);
+ 
+--- a/VitisModels/AmapSimMod/GeomBrancAMAP.cpp
++++ b/VitisModels/AmapSimMod/GeomBrancAMAP.cpp
+@@ -945,7 +945,7 @@
+                 hierarc->indexIntoVerticille = (char)(*indvert)[i];
+                 hierarc->verticilleBranchNumber = (USint)(*nbvert)[i];
+                 borne->CurrentHierarcPtr(hierarc);
+-                borne->addBud((Bud*)borne->getPlant()->getPlantFactory()->createInstanceBud(5, borne,RETARDE1,Scheduler::instance()->getHotStop(), (*phy)[i], 1));
++                borne->addBud((Bud*)borne->getPlant()->getPlantFactory()->createInstanceBud(5, borne,RETARDE1,Scheduler::instance()->getHotStop(), static_cast<double>((*phy)[i]), 1.0));
+                 Scheduler::instance()->create_process(borne->getBud(), NULL,Scheduler::instance()->getHotStop(), Scheduler::instance()->getTopPriority()+11);
+                 std::string critere;
+                 borne->set(SecondaryBranch, 0, critere, (*phy)[i], 0);

@@ -1,0 +1,212 @@
+{
+  "merisier": {
+    "mutation_count": 248312,
+    "kinds": {
+      "add": 10994,
+      "mtg_prune": 417,
+      "mtg_reparent": 2320,
+      "pse_remove": 417,
+      "pse_reparent": 2320,
+      "write": 231844
+    },
+    "chunks": 31,
+    "tape_file_bytes": 8177601,
+    "capture_full_state_queue_rng_equal": true,
+    "capture_ordinary_nonPlant_payload_equal": true,
+    "warm": {
+      "mtg": {
+        "mutations": {
+          "allocated_bytes": 36158672,
+          "allocation_count": 804655,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.06755766699999997
+        },
+        "final_refresh": {
+          "allocated_bytes": 0,
+          "allocation_count": 0,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 1.75e-06
+        },
+        "private_chunk_input": {
+          "allocated_bytes": 78598464,
+          "allocation_count": 1716361,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.13981883099999995
+        },
+        "common_graph_output": {
+          "allocated_bytes": 54003696,
+          "allocation_count": 1355085,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.058343125
+        },
+        "warm_compile_seconds": 0.0,
+        "warm_recompile_seconds": 0.0,
+        "with_private_input_and_graph_output_seconds": 0.2657213729999999,
+        "scientific_equal": true
+      },
+      "pse": {
+        "mutations": {
+          "allocated_bytes": 94226784,
+          "allocation_count": 1798411,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.16807241899999995
+        },
+        "final_refresh": {
+          "allocated_bytes": 8578784,
+          "allocation_count": 215553,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.02050475
+        },
+        "private_chunk_input": {
+          "allocated_bytes": 78591568,
+          "allocation_count": 1716276,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.14014583199999997
+        },
+        "common_graph_output": {
+          "allocated_bytes": 54003696,
+          "allocation_count": 1355085,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.05900625
+        },
+        "warm_compile_seconds": 0.0,
+        "warm_recompile_seconds": 0.0,
+        "with_private_input_and_graph_output_seconds": 0.3877292509999999,
+        "scientific_equal": true,
+        "public_pse_status_output": {
+          "allocated_bytes": 16532272,
+          "allocation_count": 498540,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.010986875
+        },
+        "ordinary_nonPlant_payload_equal": true,
+        "registry_equal": true,
+        "registry_metadata_equal": true,
+        "rng_unchanged_by_replay": true
+      }
+    }
+  },
+  "rauh": {
+    "mutation_count": 2349666,
+    "kinds": {
+      "add": 171688,
+      "mtg_prune": 3782,
+      "mtg_reparent": 31534,
+      "pse_remove": 3782,
+      "pse_reparent": 31534,
+      "write": 2107346
+    },
+    "chunks": 287,
+    "tape_file_bytes": 79732275,
+    "capture_full_state_queue_rng_equal": true,
+    "capture_ordinary_nonPlant_payload_equal": true,
+    "warm": {
+      "mtg": {
+        "mutations": {
+          "allocated_bytes": 458517552,
+          "allocation_count": 10410714,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.036054875,
+          "recompile_seconds": 0.0,
+          "seconds": 1.0291314590000005
+        },
+        "final_refresh": {
+          "allocated_bytes": 0,
+          "allocation_count": 0,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 4.458e-06
+        },
+        "private_chunk_input": {
+          "allocated_bytes": 774436736,
+          "allocation_count": 16772241,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.040863083,
+          "recompile_seconds": 0.0,
+          "seconds": 1.414064724
+        },
+        "common_graph_output": {
+          "allocated_bytes": 566732624,
+          "allocation_count": 14881153,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.246680334,
+          "recompile_seconds": 0.0,
+          "seconds": 0.852128083
+        },
+        "warm_compile_seconds": 0.0,
+        "warm_recompile_seconds": 0.0,
+        "with_private_input_and_graph_output_seconds": 3.295328724,
+        "scientific_equal": true
+      },
+      "pse": {
+        "mutations": {
+          "allocated_bytes": 1398739152,
+          "allocation_count": 27060131,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.46784120799999995,
+          "recompile_seconds": 0.0,
+          "seconds": 3.224119250000003
+        },
+        "final_refresh": {
+          "allocated_bytes": 96356800,
+          "allocation_count": 2572829,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.307675667
+        },
+        "private_chunk_input": {
+          "allocated_bytes": 774430336,
+          "allocation_count": 16772172,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.085895792,
+          "recompile_seconds": 0.0,
+          "seconds": 1.486185461
+        },
+        "common_graph_output": {
+          "allocated_bytes": 566744192,
+          "allocation_count": 14881299,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.348503417,
+          "recompile_seconds": 0.0,
+          "seconds": 0.984383916
+        },
+        "warm_compile_seconds": 0.0,
+        "warm_recompile_seconds": 0.0,
+        "with_private_input_and_graph_output_seconds": 6.002364294000002,
+        "scientific_equal": true,
+        "public_pse_status_output": {
+          "allocated_bytes": 226879760,
+          "allocation_count": 6913705,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.139879,
+          "recompile_seconds": 0.0,
+          "seconds": 0.3136915
+        },
+        "ordinary_nonPlant_payload_equal": true,
+        "registry_equal": true,
+        "registry_metadata_equal": true,
+        "rng_unchanged_by_replay": true
+      }
+    }
+  }
+}

@@ -1,0 +1,3365 @@
+allocation_caveat = "Sampled counts and bytes are observations, not totals or rate-scaled estimates; profiler overhead and compilation are recorded separately."
+complete = true
+cpu_caveat = "Ordered disjoint caller-context partition of selected complete-growth stacks. Inclusive functions overlap. Stack shares are not exclusive process CPU or exact time/Amdahl ceilings. GC/control/other threads outside markers remain outside denominator."
+julia = "1.13.1"
+label = "current"
+opt_level = 2
+performance_caveat = "PSE opt-in counters are a separate instrumented diagnostic; elapsed counters nest and must not be summed or combined with stack shares."
+project = "/private/tmp/amapsim-cost-ceilings-20261028/baseline-environment/Project.toml"
+scope = "Current complete architecture growth plus ordinary public Status/NamedTuple reads; no mesh/light/physiology"
+
+[[cases]]
+complete = true
+profile = "merisier"
+stage = 6.0
+
+    [[cases.PSE_instrumentation]]
+    iteration = 0
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.PSE_instrumentation.complete_diagnostic]
+        allocated_bytes = 204112144
+        allocation_count = 4583611
+        compile_seconds = 0.53109746
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.842876292
+
+        [cases.PSE_instrumentation.counters.counts]
+        application_groups_considered = 1
+        application_groups_visited = 1
+        application_schedule_dispatches = 1
+        application_schedule_entries_due = 1
+        application_schedule_generic_checks = 0
+        binding_refreshes = 1
+        call_binding_targets_removed = 0
+        call_binding_targets_replaced = 0
+        dirty_binding_objects = 10995
+        environment_bindings_removed = 0
+        environment_bindings_replaced = 0
+        environment_refreshes = 1
+        execution_batches_constructed = 0
+        execution_batches_visited = 1
+        execution_groups_reused = 1
+        execution_plan_compiles = 1
+        execution_targets_constructed = 0
+        execution_targets_visited = 1
+        initial_application_plans_compiled = 0
+        initial_application_schedule_entries_compiled = 0
+        initial_call_bindings_constructed = 0
+        initial_call_plans_compiled = 0
+        initial_environment_bindings_constructed = 0
+        initial_execution_batches_constructed = 0
+        initial_execution_targets_constructed = 0
+        initial_input_bindings_constructed = 0
+        initial_input_plans_compiled = 0
+        initial_status_views_constructed = 0
+        input_binding_targets_removed = 0
+        input_binding_targets_replaced = 0
+        lifecycle_added_objects = 10994
+        lifecycle_application_target_template_cache_hits = 7658
+        lifecycle_application_target_template_cache_misses = 1
+        lifecycle_barriers = 1
+        lifecycle_environment_dirty_objects = 10995
+        lifecycle_moved_objects = 0
+        lifecycle_removed_objects = 3336
+        lifecycle_reparented_objects = 2320
+        lifecycle_reparented_subtrees = 2320
+        output_retention_compiles = 1
+        output_retention_reuses = 1
+        runtime_dirty_checks = 1
+        selector_application_candidates = 0
+        selector_input_binding_candidates = 0
+        status_views_constructed = 0
+        steps_executed = 1
+
+        [cases.PSE_instrumentation.counters.elapsed_seconds]
+        application_target_compile = 0.0
+        application_target_refresh = 0.012400208
+        binding_refresh = 0.476428042
+        call_binding_compile = 0.0
+        call_binding_refresh = 0.000146667
+        environment_refresh = 0.006482958
+        environment_sampling = 0.0
+        execution_plan_and_model_bundle_compile = 2.375e-5
+        execution_plan_compile = 2.3417e-5
+        initial_binding_compile = 0.0
+        initial_composite_compile = 0.0
+        initial_environment_compile = 0.0
+        initial_execution_plan_and_model_bundle_compile = 0.0
+        initial_execution_plan_compile = 0.0
+        initial_output_retention_compile = 0.0
+        initial_output_target_compile = 0.0
+        input_binding_compile = 0.0
+        input_binding_refresh = 0.010458708
+        output_retention_compile = 2.708e-6
+        scenario_plan_compile = 0.0
+        scientific_kernel_execution = 0.27826975
+        status_view_compile = 0.0
+        status_view_refresh = 4.834e-6
+        step_execution = 0.80528825
+        structural_delta_prepare = 0.001152459
+        temporal_input_materialization = 0.0
+
+        [cases.PSE_instrumentation.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.011400917
+
+        [cases.PSE_instrumentation.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.PSE_instrumentation.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.PSE_instrumentation.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.PSE_instrumentation.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.PSE_instrumentation.growth]
+        allocated_bytes = 185547120
+        allocation_count = 4046065
+        compile_seconds = 0.504964043
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.805307
+    [[cases.PSE_instrumentation]]
+    iteration = 1
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.PSE_instrumentation.complete_diagnostic]
+        allocated_bytes = 166678864
+        allocation_count = 3950495
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.298880625
+
+        [cases.PSE_instrumentation.counters.counts]
+        application_groups_considered = 1
+        application_groups_visited = 1
+        application_schedule_dispatches = 1
+        application_schedule_entries_due = 1
+        application_schedule_generic_checks = 0
+        binding_refreshes = 1
+        call_binding_targets_removed = 0
+        call_binding_targets_replaced = 0
+        dirty_binding_objects = 10995
+        environment_bindings_removed = 0
+        environment_bindings_replaced = 0
+        environment_refreshes = 1
+        execution_batches_constructed = 0
+        execution_batches_visited = 1
+        execution_groups_reused = 1
+        execution_plan_compiles = 1
+        execution_targets_constructed = 0
+        execution_targets_visited = 1
+        initial_application_plans_compiled = 0
+        initial_application_schedule_entries_compiled = 0
+        initial_call_bindings_constructed = 0
+        initial_call_plans_compiled = 0
+        initial_environment_bindings_constructed = 0
+        initial_execution_batches_constructed = 0
+        initial_execution_targets_constructed = 0
+        initial_input_bindings_constructed = 0
+        initial_input_plans_compiled = 0
+        initial_status_views_constructed = 0
+        input_binding_targets_removed = 0
+        input_binding_targets_replaced = 0
+        lifecycle_added_objects = 10994
+        lifecycle_application_target_template_cache_hits = 7658
+        lifecycle_application_target_template_cache_misses = 1
+        lifecycle_barriers = 1
+        lifecycle_environment_dirty_objects = 10995
+        lifecycle_moved_objects = 0
+        lifecycle_removed_objects = 3336
+        lifecycle_reparented_objects = 2320
+        lifecycle_reparented_subtrees = 2320
+        output_retention_compiles = 1
+        output_retention_reuses = 1
+        runtime_dirty_checks = 1
+        selector_application_candidates = 0
+        selector_input_binding_candidates = 0
+        status_views_constructed = 0
+        steps_executed = 1
+
+        [cases.PSE_instrumentation.counters.elapsed_seconds]
+        application_target_compile = 0.0
+        application_target_refresh = 0.003214708
+        binding_refresh = 0.014185416
+        call_binding_compile = 0.0
+        call_binding_refresh = 0.00014325
+        environment_refresh = 0.006270792
+        environment_sampling = 4.2e-8
+        execution_plan_and_model_bundle_compile = 1.5208e-5
+        execution_plan_compile = 1.5167e-5
+        initial_binding_compile = 0.0
+        initial_composite_compile = 0.0
+        initial_environment_compile = 0.0
+        initial_execution_plan_and_model_bundle_compile = 0.0
+        initial_execution_plan_compile = 0.0
+        initial_output_retention_compile = 0.0
+        initial_output_target_compile = 0.0
+        input_binding_compile = 0.0
+        input_binding_refresh = 0.008659458
+        output_retention_compile = 2.75e-6
+        scenario_plan_compile = 0.0
+        scientific_kernel_execution = 0.267381209
+        status_view_compile = 0.0
+        status_view_refresh = 3.208e-6
+        step_execution = 0.287909083
+        structural_delta_prepare = 0.000806084
+        temporal_input_materialization = 4.2e-8
+
+        [cases.PSE_instrumentation.final_ordinary_access]
+        allocated_bytes = 16531984
+        allocation_count = 498539
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.010946958
+
+        [cases.PSE_instrumentation.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.PSE_instrumentation.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.PSE_instrumentation.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.PSE_instrumentation.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.PSE_instrumentation.growth]
+        allocated_bytes = 150144752
+        allocation_count = 3451916
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.287920625
+
+    [cases.allocations]
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    sample_rate = 0.001
+    state_queue_rng_payload_equal = true
+    zero_compilation = true
+
+        [cases.allocations.complete_diagnostic]
+        allocated_bytes = 167502608
+        allocation_count = 3961064
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 2.796547041
+
+        [cases.allocations.final_ordinary_access]
+        allocated_bytes = 16609552
+        allocation_count = 499528
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.241329459
+
+        [cases.allocations.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.allocations.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.allocations.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.allocations.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.allocations.growth]
+        allocated_bytes = 150891488
+        allocation_count = 3461502
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 2.555204833
+
+        [cases.allocations.summary]
+        attributed_sample_count = 4046
+        outside_complete_samples = 7
+        partition_count_sum = 4060
+        sample_count = 4067
+        sampled_bytes = 134584
+        selected_complete_samples = 4060
+        selected_growth_samples = 3498
+        selected_output_samples = 562
+        selected_sampled_bytes = 133848
+
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 49208
+            sampled_count = 989
+            site = "creation_and_lifecycle"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 31148
+            sampled_count = 1309
+            site = "dimensions_and_angles"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 23684
+            sampled_count = 586
+            site = "other_botanical_calculations"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 11295
+            sampled_count = 562
+            site = "final_ordinary_Status_access"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 5648
+            sampled_count = 220
+            site = "PSE_runtime_refresh"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 5488
+            sampled_count = 159
+            site = "botanical_queries"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 4220
+            sampled_count = 104
+            site = "copies_and_ledgers"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 1616
+            sampled_count = 112
+            site = "other_MTG_access_and_traversal"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 1541
+            sampled_count = 19
+            site = "AMAP_event_queue"
+
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 10007
+            sampled_count = 532
+            site = "PSE/src/composite_model/registry_topology.jl:1843 #101"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 9656
+            sampled_count = 364
+            site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 7328
+            sampled_count = 46
+            site = "PSE/src/composite_model/registry_topology.jl:1385 _status_data!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 4112
+            sampled_count = 15
+            site = "MTG/src/types/Attributes.jl:241 ColumnarAttrs"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 4096
+            sampled_count = 144
+            site = "MTG/src/types/Attributes.jl:868 _column_iteration_entry"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3736
+            sampled_count = 34
+            site = "PSE/src/composite_model/registry_topology.jl:1267 _append_object_ancestor_id"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3590
+            sampled_count = 134
+            site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3360
+            sampled_count = 40
+            site = "PSE/src/composite_model/registry_topology.jl:1510 #add_organ!#90"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2880
+            sampled_count = 36
+            site = "PSE/src/composite_model/compilation.jl:1940 _application_target_template_key"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2760
+            sampled_count = 255
+            site = "MTG/src/types/Attributes.jl:828 get"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2664
+            sampled_count = 26
+            site = "PSE/src/composite_model/registry_topology.jl:1621 reparent_object!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2648
+            sampled_count = 20
+            site = "PSE/src/composite_model/registry_topology.jl:1232 _lifecycle_object_snapshot"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2400
+            sampled_count = 41
+            site = "PSE/src/composite_model/registry_topology.jl:49 Object"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2248
+            sampled_count = 28
+            site = "PSE/src/composite_model/registry_topology.jl:1425 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2160
+            sampled_count = 10
+            site = "AMAPSim/src/models/architecture_development.jl:2505 _geometry_position_for_phytomer"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2112
+            sampled_count = 132
+            site = "AMAPSim/src/development/geometry.jl:100 internode_dimensions"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1968
+            sampled_count = 123
+            site = "AMAPSim/src/development/geometry.jl:127 internode_dimensions"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1872
+            sampled_count = 50
+            site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1856
+            sampled_count = 27
+            site = "PSE/src/composite_model/registry_topology.jl:1424 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1664
+            sampled_count = 104
+            site = "PSE/src/composite_model/registry_topology.jl:1406 _organ_status_from_values"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1648
+            sampled_count = 14
+            site = "AMAPSim/src/models/architecture_development.jl:2562 _axis_owned_nodes"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1440
+            sampled_count = 12
+            site = "AMAPSim/src/models/architecture_development.jl:1161 get!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1360
+            sampled_count = 85
+            site = "AMAPSim/src/parameters/interpolation.jl:0 valueat"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1344
+            sampled_count = 84
+            site = "AMAPSim/src/parameters/interpolation.jl:163 valueat"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1296
+            sampled_count = 5
+            site = "AMAPSim/src/models/architecture_development.jl:2271 _materialize_apical_test!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1280
+            sampled_count = 16
+            site = "PSE/src/composite_model/registry_topology.jl:1418 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1280
+            sampled_count = 8
+            site = "AMAPSim/src/development/event_queue.jl:146 #schedule_event!#60"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1208
+            sampled_count = 13
+            site = "AMAPSim/src/models/architecture_development.jl:4826 _materialize_immediate_branches!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1160
+            sampled_count = 8
+            site = "AMAPSim/src/models/architecture_development.jl:2559 _axis_owned_nodes"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1156
+            sampled_count = 26
+            site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1120
+            sampled_count = 9
+            site = "PSE/src/composite_model/registry_topology.jl:1426 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1088
+            sampled_count = 21
+            site = "AMAPSim/src/models/architecture_development.jl:2247 _materialize_apical_test!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1040
+            sampled_count = 1
+            site = "MTG/src/types/Attributes.jl:449 _add_node_row!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1024
+            sampled_count = 32
+            site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 960
+            sampled_count = 12
+            site = "MTG/src/types/Node.jl:68 Node"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 896
+            sampled_count = 2
+            site = "AMAPSim/src/models/architecture_development.jl:90 ApicalBudState"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 896
+            sampled_count = 14
+            site = "AMAPSim/src/models/architecture_development.jl:5414 _process_apical_growth_event!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 880
+            sampled_count = 11
+            site = "PSE/src/composite_model/registry_topology.jl:1224 _lifecycle_object_snapshot"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 880
+            sampled_count = 11
+            site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 838
+            sampled_count = 18
+            site = "AMAPSim/src/native/physiological_age.jl:64 #_read_explicit_or_legacy_age#21"
+
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 45610
+            sampled_count = 1185
+            site = "AMAPSim/src/models/architecture_development.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 45535
+            sampled_count = 1171
+            site = "PSE/src/composite_model/registry_topology.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 14912
+            sampled_count = 595
+            site = "MTG/src/types/Attributes.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 5336
+            sampled_count = 189
+            site = "PSE/src/composite_model/compilation.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 5104
+            sampled_count = 287
+            site = "AMAPSim/src/development/geometry.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 4428
+            sampled_count = 152
+            site = "AMAPSim/src/native/physiological_age.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 3280
+            sampled_count = 205
+            site = "AMAPSim/src/parameters/interpolation.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 2416
+            sampled_count = 72
+            site = "MTG/src/types/Node.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 1564
+            sampled_count = 51
+            site = "AMAPSim/src/development/kernels.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 1541
+            sampled_count = 19
+            site = "AMAPSim/src/development/event_queue.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 898
+            sampled_count = 12
+            site = "AMAPSim/src/parameters/types.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 560
+            sampled_count = 14
+            site = "MTG/src/compute_MTG/traverse.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 520
+            sampled_count = 18
+            site = "AMAPSim/src/stochastic/sampling.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 408
+            sampled_count = 13
+            site = "PSE/src/composite_model/selectors.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 312
+            sampled_count = 31
+            site = "PSE/src/composite_model/environment_bindings.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 288
+            sampled_count = 19
+            site = "AMAPSim/src/development/branching.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 104
+            sampled_count = 13
+            site = "PSE/src/component_models/Status.jl"
+
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 122553
+            sampled_count = 3498
+            site = "PSE/src/composite_model/runtime_outputs.jl:8088 continue!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 122553
+            sampled_count = 3498
+            site = "PSE/src/composite_model/runtime_outputs.jl:8088 #continue!#621"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 122553
+            sampled_count = 3498
+            site = "PSE/src/composite_model/runtime_outputs.jl:7686 _continue_scene!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 116905
+            sampled_count = 3278
+            site = "PSE/src/composite_model/runtime_outputs.jl:7616 _run_model_execution_step!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 116905
+            sampled_count = 3278
+            site = "PSE/src/composite_model/runtime_outputs.jl:7533 _run_model_execution_group!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 116905
+            sampled_count = 3278
+            site = "PSE/src/composite_model/runtime_outputs.jl:2980 _run_model_execution_batch!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 116665
+            sampled_count = 3267
+            site = "AMAPSim/src/models/architecture_development.jl:5756 run!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 113425
+            sampled_count = 3161
+            site = "AMAPSim/src/models/architecture_development.jl:470 _process_architecture_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 42784
+            sampled_count = 862
+            site = "PSE/src/composite_model/registry_topology.jl:1447 add_organ!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 42784
+            sampled_count = 862
+            site = "AMAPSim/src/models/architecture_development.jl:1903 #_add_hierarchy_node!#274"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 42784
+            sampled_count = 862
+            site = "AMAPSim/src/models/architecture_development.jl:1894 _add_hierarchy_node!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 41456
+            sampled_count = 811
+            site = "AMAPSim/src/models/architecture_development.jl:5395 _process_apical_growth_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 31756
+            sampled_count = 1315
+            site = "AMAPSim/src/models/architecture_development.jl:5459 _process_apical_growth_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 31100
+            sampled_count = 1306
+            site = "AMAPSim/src/models/architecture_development.jl:2619 _update_axis_dimensions!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 28938
+            sampled_count = 759
+            site = "AMAPSim/src/models/architecture_development.jl:5414 _process_apical_growth_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 20288
+            sampled_count = 461
+            site = "PSE/src/composite_model/registry_topology.jl:1504 #add_organ!#90"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 20288
+            sampled_count = 461
+            site = "PSE/src/composite_model/registry_topology.jl:1409 _organ_status"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 14816
+            sampled_count = 283
+            site = "AMAPSim/src/models/architecture_development.jl:2277 _materialize_apical_test!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 13032
+            sampled_count = 313
+            site = "AMAPSim/src/models/architecture_development.jl:4992 _materialize_lateral_branching_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12016
+            sampled_count = 264
+            site = "PSE/src/composite_model/registry_topology.jl:1419 #_organ_status#89"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 10263
+            sampled_count = 548
+            site = "PSE/src/composite_model/registry_topology.jl:1846 model_objects"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 10263
+            sampled_count = 548
+            site = "PSE/src/composite_model/registry_topology.jl:1846 #model_objects#103"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 10007
+            sampled_count = 532
+            site = "PSE/src/composite_model/registry_topology.jl:1843 #object_ids#99"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 10007
+            sampled_count = 532
+            site = "PSE/src/composite_model/registry_topology.jl:1843 #101"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 10007
+            sampled_count = 532
+            site = "PSE/src/composite_model/registry_topology.jl:1834 object_ids"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 9656
+            sampled_count = 364
+            site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 9064
+            sampled_count = 185
+            site = "AMAPSim/src/models/architecture_development.jl:2164 _materialize_apical_test!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 8736
+            sampled_count = 122
+            site = "PSE/src/composite_model/registry_topology.jl:1491 #add_organ!#90"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 8016
+            sampled_count = 469
+            site = "AMAPSim/src/models/architecture_development.jl:2682 #_update_axis_dimensions!#277"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 8016
+            sampled_count = 469
+            site = "AMAPSim/src/development/geometry.jl:134 internode_dimensions"
+
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 42614
+            sampled_count = 634
+            site = "Core.GenericMemory"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 15040
+            sampled_count = 336
+            site = "Core.Tuple"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 14840
+            sampled_count = 1009
+            site = "Core.Float64"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 14016
+            sampled_count = 257
+            site = "Core.NamedTuple"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 7168
+            sampled_count = 224
+            site = "Core.Array"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 6182
+            sampled_count = 335
+            site = "Core.String"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 3520
+            sampled_count = 440
+            site = "Core.Int64"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 3280
+            sampled_count = 41
+            site = "PlantSimEngine.SelectorCandidateIndex"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 3120
+            sampled_count = 39
+            site = "Base.Dict"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 3112
+            sampled_count = 208
+            site = "PlantSimEngine.ObjectId"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 3104
+            sampled_count = 23
+            site = "PlantSimEngine.Status"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 2880
+            sampled_count = 20
+            site = "AMAPSim.AMAPSimParameters"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 2112
+            sampled_count = 33
+            site = "Base.GenericIOBuffer"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1768
+            sampled_count = 117
+            site = "Base.RefValue"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1232
+            sampled_count = 77
+            site = "Base.Set"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1024
+            sampled_count = 32
+            site = "AMAPSim.InternodeDimensions"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 992
+            sampled_count = 10
+            site = "Core.Pair"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 960
+            sampled_count = 12
+            site = "MultiScaleTreeGraph.Node"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 896
+            sampled_count = 2
+            site = "AMAPSim.ApicalBudState"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 880
+            sampled_count = 11
+            site = "PlantSimEngine.LifecycleObjectSnapshot"
+
+    [cases.cpu]
+    all_stacks = 7974
+    compressed_stacks = "/private/tmp/amapsim-cost-ceilings-20261028/stacks-current-merisier.jls"
+    outside_complete_stacks = 5653
+    partition_sum = 2321
+    selected_complete_stacks = 2321
+    selected_growth_stacks = 2239
+    selected_output_stacks = 82
+
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 34.76949590693666
+        samples = 807
+        site = "creation_and_lifecycle"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 26.109435588108575
+        samples = 606
+        site = "dimensions_and_angles"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 14.131839724256785
+        samples = 328
+        site = "other_botanical_calculations"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 6.721240844463593
+        samples = 156
+        site = "PSE_runtime_refresh"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 5.601034037052995
+        samples = 130
+        site = "other_MTG_access_and_traversal"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 4.394657475226196
+        samples = 102
+        site = "botanical_queries"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 3.5329599310641964
+        samples = 82
+        site = "final_ordinary_Status_access"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 2.8005170185264974
+        samples = 65
+        site = "copies_and_ledgers"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 0.990952175786299
+        samples = 23
+        site = "other_PSE_including_Status_access"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 0.9478672985781991
+        samples = 22
+        site = "AMAP_event_queue"
+
+        [[cases.cpu.exclusive_first_project_owner]]
+        percent_selected = 38.73330461008186
+        samples = 899
+        site = "AMAPSim"
+        [[cases.cpu.exclusive_first_project_owner]]
+        percent_selected = 34.89875053856097
+        samples = 810
+        site = "PSE"
+        [[cases.cpu.exclusive_first_project_owner]]
+        percent_selected = 25.506247307195174
+        samples = 592
+        site = "MTG"
+
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 6.074967686342094
+        samples = 141
+        site = "MTG/src/types/Attributes.jl:828 get"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 5.342524773804395
+        samples = 124
+        site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 3.015941404566997
+        samples = 70
+        site = "PSE/src/composite_model/registry_topology.jl:1232 _lifecycle_object_snapshot"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.6712623869021974
+        samples = 62
+        site = "MTG/src/types/Attributes.jl:375 _append_default_row!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.5420077552778975
+        samples = 59
+        site = "PSE/src/composite_model/compilation.jl:466 _union_selector_candidates!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.2834984920292976
+        samples = 53
+        site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.938819474364498
+        samples = 45
+        site = "PSE/src/composite_model/registry_topology.jl:1510 #add_organ!#90"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.8095648427401982
+        samples = 42
+        site = "MTG/src/types/Attributes.jl:883 iterate"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.6803102111158983
+        samples = 39
+        site = "PSE/src/composite_model/registry_topology.jl:1425 #_organ_status#89"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.5941404566996984
+        samples = 37
+        site = "PSE/src/composite_model/registry_topology.jl:1424 #_organ_status#89"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.5510555794915986
+        samples = 36
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.3787160706591985
+        samples = 32
+        site = "MTG/src/types/Attributes.jl:376 _append_default_row!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.3787160706591985
+        samples = 32
+        site = "PSE/src/composite_model/registry_topology.jl:1843 #101"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.2494614390348988
+        samples = 29
+        site = "MTG/src/types/Attributes.jl:816 get"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.077121930202499
+        samples = 25
+        site = "PSE/src/composite_model/registry_topology.jl:1621 reparent_object!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.990952175786299
+        samples = 23
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.9478672985781991
+        samples = 22
+        site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.9478672985781991
+        samples = 22
+        site = "PSE/src/composite_model/registry_topology.jl:1325 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8616975441619992
+        samples = 20
+        site = "PSE/src/composite_model/registry_topology.jl:1333 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8616975441619992
+        samples = 20
+        site = "PSE/src/composite_model/registry_topology.jl:1426 #_organ_status#89"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8186126669538992
+        samples = 19
+        site = "MTG/src/types/Attributes.jl:530 _remove_node!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8186126669538992
+        samples = 19
+        site = "PSE/src/composite_model/selectors.jl:493 _sort_object_ids!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.7324429125376992
+        samples = 17
+        site = "MTG/src/types/Attributes.jl:246 _isbound"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.7324429125376992
+        samples = 17
+        site = "MTG/src/types/Attributes.jl:377 _append_default_row!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.7324429125376992
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:1843 #object_ids#99"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.7324429125376992
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:874 #_mark_bindings_dirty!#84"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6893580353295993
+        samples = 16
+        site = "AMAPSim/src/models/architecture_development.jl:2613 _first_axis_product"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6893580353295993
+        samples = 16
+        site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6893580353295993
+        samples = 16
+        site = "PSE/src/composite_model/registry_topology.jl:1094 _model_object"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6031882809133994
+        samples = 14
+        site = "AMAPSim/src/models/architecture_development.jl:2605 _first_axis_product"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6031882809133994
+        samples = 14
+        site = "AMAPSim/src/models/architecture_development.jl:2949 _update_lateral_insertion_angles!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5601034037052994
+        samples = 13
+        site = "AMAPSim/src/parameters/interpolation.jl:0 valueat"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5170185264971995
+        samples = 12
+        site = "PSE/src/composite_model/environment_bindings.jl:579 _refresh_environment_bindings_for_objects"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5170185264971995
+        samples = 12
+        site = "PSE/src/composite_model/registry_topology.jl:1344 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.47393364928909953
+        samples = 11
+        site = "AMAPSim/src/models/architecture_development.jl:3704 _axis_initial_reference_age"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.47393364928909953
+        samples = 11
+        site = "AMAPSim/src/models/architecture_development.jl:4826 _materialize_immediate_branches!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.47393364928909953
+        samples = 11
+        site = "MTG/src/types/Node.jl:708 _discard_traversal_cache!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.47393364928909953
+        samples = 11
+        site = "PSE/src/composite_model/compilation.jl:3253 #_extend_compiled_scene#260"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.47393364928909953
+        samples = 11
+        site = "PSE/src/composite_model/registry_topology.jl:1628 reparent_object!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.47393364928909953
+        samples = 11
+        site = "PSE/src/composite_model/registry_topology.jl:849 _mark_environment_bindings_dirty!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4308487720809996
+        samples = 10
+        site = "AMAPSim/src/models/architecture_development.jl:2546 _geometry_reference_age"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4308487720809996
+        samples = 10
+        site = "MTG/src/types/Attributes.jl:400 _get_column_value"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4308487720809996
+        samples = 10
+        site = "MTG/src/types/Attributes.jl:810 get"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4308487720809996
+        samples = 10
+        site = "PSE/src/composite_model/registry_topology.jl:1335 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4308487720809996
+        samples = 10
+        site = "PSE/src/composite_model/registry_topology.jl:1385 _status_data!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4308487720809996
+        samples = 10
+        site = "PSE/src/composite_model/registry_topology.jl:963 _index_object!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.38776389487289964
+        samples = 9
+        site = "AMAPSim/src/development/event_queue.jl:167 cancel_event!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.38776389487289964
+        samples = 9
+        site = "AMAPSim/src/development/kernels.jl:1050 #advance_vigor#91"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.38776389487289964
+        samples = 9
+        site = "AMAPSim/src/models/architecture_development.jl:2539 _geometry_reference_age"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.38776389487289964
+        samples = 9
+        site = "MTG/src/types/Attributes.jl:833 _set_value_bound!"
+
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 96.4670400689358
+        samples = 2239
+        site = "PSE/src/composite_model/runtime_outputs.jl #continue!#621"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 96.4670400689358
+        samples = 2239
+        site = "PSE/src/composite_model/runtime_outputs.jl _continue_scene!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 96.4670400689358
+        samples = 2239
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_step!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 96.4670400689358
+        samples = 2239
+        site = "PSE/src/composite_model/runtime_outputs.jl continue!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.74579922447221
+        samples = 2083
+        site = "AMAPSim/src/models/architecture_development.jl run!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.74579922447221
+        samples = 2083
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_batch!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.74579922447221
+        samples = 2083
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_group!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.14261094355881
+        samples = 2069
+        site = "AMAPSim/src/models/architecture_development.jl _process_architecture_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 84.53252908229211
+        samples = 1962
+        site = "AMAPSim/src/models/architecture_development.jl _process_apical_growth_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 31.36579060749677
+        samples = 728
+        site = "AMAPSim/src/models/architecture_development.jl _add_hierarchy_node!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 31.27962085308057
+        samples = 726
+        site = "AMAPSim/src/models/architecture_development.jl #_add_hierarchy_node!#274"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 30.20249892287807
+        samples = 701
+        site = "PSE/src/composite_model/registry_topology.jl add_organ!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 30.15941404566997
+        samples = 700
+        site = "PSE/src/composite_model/registry_topology.jl #add_organ!#90"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 27.96208530805687
+        samples = 649
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_apical_test!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 25.980180956484276
+        samples = 603
+        site = "AMAPSim/src/models/architecture_development.jl _update_axis_dimensions!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 25.850926324859973
+        samples = 600
+        site = "AMAPSim/src/models/architecture_development.jl #_update_axis_dimensions!#277"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 21.80094786729858
+        samples = 506
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_lateral_branching_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 11.676001723395089
+        samples = 271
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_immediate_branches!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 10.814304179233089
+        samples = 251
+        site = "PSE/src/composite_model/registry_topology.jl register_object!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 10.72813442481689
+        samples = 249
+        site = "PSE/src/composite_model/registry_topology.jl #register_object!#88"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 10.46962516156829
+        samples = 243
+        site = "AMAPSim/src/models/architecture_development.jl _update_lateral_insertion_angles!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 10.34037052994399
+        samples = 240
+        site = "MTG/src/types/Attributes.jl get"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.8414476518741925
+        samples = 182
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.798362774666092
+        samples = 181
+        site = "PSE/src/composite_model/registry_topology.jl #_organ_status#89"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.324429125376993
+        samples = 170
+        site = "MTG/src/types/Node.jl Node"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.065919862128393
+        samples = 164
+        site = "MTG/src/types/Node.jl _node_with_columnar_attrs"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.022834984920293
+        samples = 163
+        site = "PSE/src/composite_model/registry_topology.jl #_register_object_without_lifecycle!#87"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.022834984920293
+        samples = 163
+        site = "PSE/src/composite_model/registry_topology.jl _register_object_without_lifecycle!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.936665230504093
+        samples = 161
+        site = "MTG/src/types/Attributes.jl bind_columnar_child!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.721240844463593
+        samples = 156
+        site = "MTG/src/types/Attributes.jl _add_node_with_attrs!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.721240844463593
+        samples = 156
+        site = "PSE/src/composite_model/runtime_outputs.jl _refresh_simulation_runtime!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.342524773804395
+        samples = 124
+        site = "MTG/src/types/Attributes.jl _add_node_row!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.2994398965962946
+        samples = 123
+        site = "AMAPSim/src/models/architecture_development.jl _first_axis_product"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.825506247307195
+        samples = 112
+        site = "PSE/src/composite_model/registry_topology.jl #refresh_bindings!#97"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.825506247307195
+        samples = 112
+        site = "PSE/src/composite_model/registry_topology.jl refresh_bindings!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.782421370099096
+        samples = 111
+        site = "MTG/src/types/Attributes.jl _append_default_row!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.480827229642395
+        samples = 104
+        site = "AMAPSim/src/models/architecture_development.jl _process_pruning_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.480827229642395
+        samples = 104
+        site = "PSE/src/composite_model/compilation.jl #_extend_compiled_scene#260"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.480827229642395
+        samples = 104
+        site = "PSE/src/composite_model/compilation.jl _extend_compiled_scene"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.093063334769496
+        samples = 95
+        site = "AMAPSim/src/models/architecture_development.jl _remove_axis_subtree!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.049978457561396
+        samples = 94
+        site = "AMAPSim/src/development/geometry.jl internode_dimensions"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.049978457561396
+        samples = 94
+        site = "AMAPSim/src/models/architecture_development.jl #_remove_axis_subtree!#292"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.6191296854803965
+        samples = 84
+        site = "AMAPSim/src/models/architecture_development.jl _plan_delayed_branches!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.6191296854803965
+        samples = 84
+        site = "PSE/src/composite_model/registry_topology.jl _record_added_objects!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.5329599310641964
+        samples = 82
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_delayed_branches!#339"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.274450667815597
+        samples = 76
+        site = "PSE/src/composite_model/registry_topology.jl _lifecycle_object_snapshot"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.102111158983197
+        samples = 72
+        site = "PSE/src/composite_model/registry_topology.jl _status_data!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 2.972856527358897
+        samples = 69
+        site = "PSE/src/composite_model/registry_topology.jl reparent_object!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 2.843601895734597
+        samples = 66
+        site = "PSE/src/composite_model/compilation.jl _union_selector_candidates!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 2.6712623869021974
+        samples = 62
+        site = "AMAPSim/src/parameters/interpolation.jl valueat"
+
+    [[cases.cpu_runs]]
+    iteration = 1
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166750080
+        allocation_count = 3951467
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.527000125
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16536496
+        allocation_count = 498597
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.015987333
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150212000
+        allocation_count = 3452835
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.510993666
+    [[cases.cpu_runs]]
+    iteration = 2
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166751344
+        allocation_count = 3951481
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.5369135
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534528
+        allocation_count = 498569
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.017066291
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150214832
+        allocation_count = 3452874
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.519828792
+    [[cases.cpu_runs]]
+    iteration = 3
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166726144
+        allocation_count = 3951165
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.460492041
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.016449334
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150189728
+        allocation_count = 3452554
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.444026333
+    [[cases.cpu_runs]]
+    iteration = 4
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166745856
+        allocation_count = 3951410
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.511299625
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534528
+        allocation_count = 498569
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.015324834
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150209744
+        allocation_count = 3452806
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.495959833
+    [[cases.cpu_runs]]
+    iteration = 5
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166733200
+        allocation_count = 3951253
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.47709325
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16536784
+        allocation_count = 498598
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.015827959
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150194240
+        allocation_count = 3452612
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.461248625
+    [[cases.cpu_runs]]
+    iteration = 6
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166735456
+        allocation_count = 3951282
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.492920334
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.015900042
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150199536
+        allocation_count = 3452676
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.477005
+    [[cases.cpu_runs]]
+    iteration = 7
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166735440
+        allocation_count = 3951281
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.538274125
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.013399167
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150199120
+        allocation_count = 3452673
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.524860958
+    [[cases.cpu_runs]]
+    iteration = 8
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166744176
+        allocation_count = 3951391
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.509304625
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16536784
+        allocation_count = 498598
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.01453475
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150205808
+        allocation_count = 3452758
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.494751833
+    [[cases.cpu_runs]]
+    iteration = 9
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166732640
+        allocation_count = 3951246
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.477396792
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.016271834
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150196784
+        allocation_count = 3452642
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.461108958
+    [[cases.cpu_runs]]
+    iteration = 10
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 166736480
+        allocation_count = 3951292
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.494435
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.01392275
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 150199632
+        allocation_count = 3452679
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.480498208
+
+    [[cases.warmups]]
+    kind = "plain"
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.warmups.complete_diagnostic]
+        allocated_bytes = 166675632
+        allocation_count = 3950518
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.305986125
+
+        [cases.warmups.final_ordinary_access]
+        allocated_bytes = 16534240
+        allocation_count = 498568
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.011667916
+
+        [cases.warmups.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.warmups.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.warmups.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.warmups.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.warmups.growth]
+        allocated_bytes = 150139808
+        allocation_count = 3451915
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.294303709
+    [[cases.warmups]]
+    kind = "profile_wrapper"
+    ordinary_nonPlant_payload_sha256 = "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4"
+    state_queue_rng_payload_equal = true
+
+        [cases.warmups.complete_diagnostic]
+        allocated_bytes = 168595904
+        allocation_count = 3986712
+        compile_seconds = 0.010471708
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.797193041
+
+        [cases.warmups.final_ordinary_access]
+        allocated_bytes = 16536496
+        allocation_count = 498597
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.015160084
+
+        [cases.warmups.fingerprint]
+        pending_event_count = 637
+        processed_events = 2737
+        queue_sha256 = "9feabf1b6e6f891ccc1b5d569cd92a5b272af5ca382116802299deda9be4ccfb"
+        registry = "c8392bc1b760b7ec4fa20337f1f373cf384f2436f70eb4289dc3e422dd2fda36"
+
+            [cases.warmups.fingerprint.runtime]
+            rng_sha256 = "ef0e718dd7bf04fb41d2bbafe3cbd11984894daa7e100eb44a465edbbe408400"
+            state_sha256 = "d31702153e8996277a13fdacc840ae0a6abf11dd417026faaaedfe5dec2878ce"
+
+            [cases.warmups.fingerprint.scientific]
+            node_count = 7667
+            sha256 = "8c8424ac481fb74297c55c5d9d53bef3546b0c6ca81d67352190a437035f0163"
+
+                [cases.warmups.fingerprint.scientific.counts]
+                AnnualShoot = 637
+                Axis = 637
+                Bud = 637
+                GrowthCycle = 633
+                GrowthUnit = 633
+                Internode = 1904
+                Phytomer = 1903
+                Plant = 1
+                Scene = 1
+                Zone = 681
+
+        [cases.warmups.growth]
+        allocated_bytes = 150273776
+        allocation_count = 3453621
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.77149025
+[[cases]]
+complete = true
+profile = "rauh"
+stage = 8.0
+
+    [[cases.PSE_instrumentation]]
+    iteration = 0
+    ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+    state_queue_rng_payload_equal = true
+
+        [cases.PSE_instrumentation.complete_diagnostic]
+        allocated_bytes = 2481102192
+        allocation_count = 59210158
+        compile_seconds = 0.028151458
+        gc_seconds = 0.241336542
+        recompile_seconds = 0.0
+        seconds = 5.058711125
+
+        [cases.PSE_instrumentation.counters.counts]
+        application_groups_considered = 1
+        application_groups_visited = 1
+        application_schedule_dispatches = 1
+        application_schedule_entries_due = 1
+        application_schedule_generic_checks = 0
+        binding_refreshes = 1
+        call_binding_targets_removed = 0
+        call_binding_targets_replaced = 0
+        dirty_binding_objects = 171689
+        environment_bindings_removed = 0
+        environment_bindings_replaced = 0
+        environment_refreshes = 1
+        execution_batches_constructed = 0
+        execution_batches_visited = 1
+        execution_groups_reused = 1
+        execution_plan_compiles = 1
+        execution_targets_constructed = 0
+        execution_targets_visited = 1
+        initial_application_plans_compiled = 0
+        initial_application_schedule_entries_compiled = 0
+        initial_call_bindings_constructed = 0
+        initial_call_plans_compiled = 0
+        initial_environment_bindings_constructed = 0
+        initial_execution_batches_constructed = 0
+        initial_execution_targets_constructed = 0
+        initial_input_bindings_constructed = 0
+        initial_input_plans_compiled = 0
+        initial_status_views_constructed = 0
+        input_binding_targets_removed = 0
+        input_binding_targets_replaced = 0
+        lifecycle_added_objects = 171688
+        lifecycle_application_target_template_cache_hits = 81604
+        lifecycle_application_target_template_cache_misses = 1
+        lifecycle_barriers = 1
+        lifecycle_environment_dirty_objects = 171689
+        lifecycle_moved_objects = 0
+        lifecycle_removed_objects = 90084
+        lifecycle_reparented_objects = 31534
+        lifecycle_reparented_subtrees = 31534
+        output_retention_compiles = 1
+        output_retention_reuses = 1
+        runtime_dirty_checks = 1
+        selector_application_candidates = 0
+        selector_input_binding_candidates = 0
+        status_views_constructed = 0
+        steps_executed = 1
+
+        [cases.PSE_instrumentation.counters.elapsed_seconds]
+        application_target_compile = 0.0
+        application_target_refresh = 0.038945584
+        binding_refresh = 0.18174325
+        call_binding_compile = 0.0
+        call_binding_refresh = 0.001526708
+        environment_refresh = 0.128498958
+        environment_sampling = 0.0
+        execution_plan_and_model_bundle_compile = 8.2083e-5
+        execution_plan_compile = 8.2042e-5
+        initial_binding_compile = 0.0
+        initial_composite_compile = 0.0
+        initial_environment_compile = 0.0
+        initial_execution_plan_and_model_bundle_compile = 0.0
+        initial_execution_plan_compile = 0.0
+        initial_output_retention_compile = 0.0
+        initial_output_target_compile = 0.0
+        input_binding_compile = 0.0
+        input_binding_refresh = 0.097524792
+        output_retention_compile = 7.417e-6
+        scenario_plan_compile = 0.0
+        scientific_kernel_execution = 4.536700125
+        status_view_compile = 0.0
+        status_view_refresh = 1.4959e-5
+        step_execution = 4.875564875
+        structural_delta_prepare = 0.020061292
+        temporal_input_materialization = 0.0
+
+        [cases.PSE_instrumentation.final_ordinary_access]
+        allocated_bytes = 226882016
+        allocation_count = 6913734
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.183090792
+
+        [cases.PSE_instrumentation.fingerprint]
+        pending_event_count = 10186
+        processed_events = 36110
+        queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+        registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+            [cases.PSE_instrumentation.fingerprint.runtime]
+            rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+            state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+            [cases.PSE_instrumentation.fingerprint.scientific]
+            node_count = 81613
+            sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+                [cases.PSE_instrumentation.fingerprint.scientific.counts]
+                AnnualShoot = 10186
+                Axis = 10186
+                Bud = 10186
+                GrowthCycle = 5496
+                GrowthUnit = 5496
+                Internode = 16364
+                Phytomer = 16363
+                Plant = 1
+                Scene = 1
+                Zone = 7334
+
+        [cases.PSE_instrumentation.growth]
+        allocated_bytes = 2254218592
+        allocation_count = 52296389
+        compile_seconds = 0.028151458
+        gc_seconds = 0.241336542
+        recompile_seconds = 0.0
+        seconds = 4.875594833
+    [[cases.PSE_instrumentation]]
+    iteration = 1
+    ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+    state_queue_rng_payload_equal = true
+
+        [cases.PSE_instrumentation.complete_diagnostic]
+        allocated_bytes = 2482230064
+        allocation_count = 59188968
+        compile_seconds = 0.0
+        gc_seconds = 0.279998417
+        recompile_seconds = 0.0
+        seconds = 5.052907917
+
+        [cases.PSE_instrumentation.counters.counts]
+        application_groups_considered = 1
+        application_groups_visited = 1
+        application_schedule_dispatches = 1
+        application_schedule_entries_due = 1
+        application_schedule_generic_checks = 0
+        binding_refreshes = 1
+        call_binding_targets_removed = 0
+        call_binding_targets_replaced = 0
+        dirty_binding_objects = 171689
+        environment_bindings_removed = 0
+        environment_bindings_replaced = 0
+        environment_refreshes = 1
+        execution_batches_constructed = 0
+        execution_batches_visited = 1
+        execution_groups_reused = 1
+        execution_plan_compiles = 1
+        execution_targets_constructed = 0
+        execution_targets_visited = 1
+        initial_application_plans_compiled = 0
+        initial_application_schedule_entries_compiled = 0
+        initial_call_bindings_constructed = 0
+        initial_call_plans_compiled = 0
+        initial_environment_bindings_constructed = 0
+        initial_execution_batches_constructed = 0
+        initial_execution_targets_constructed = 0
+        initial_input_bindings_constructed = 0
+        initial_input_plans_compiled = 0
+        initial_status_views_constructed = 0
+        input_binding_targets_removed = 0
+        input_binding_targets_replaced = 0
+        lifecycle_added_objects = 171688
+        lifecycle_application_target_template_cache_hits = 81604
+        lifecycle_application_target_template_cache_misses = 1
+        lifecycle_barriers = 1
+        lifecycle_environment_dirty_objects = 171689
+        lifecycle_moved_objects = 0
+        lifecycle_removed_objects = 90084
+        lifecycle_reparented_objects = 31534
+        lifecycle_reparented_subtrees = 31534
+        output_retention_compiles = 1
+        output_retention_reuses = 1
+        runtime_dirty_checks = 1
+        selector_application_candidates = 0
+        selector_input_binding_candidates = 0
+        status_views_constructed = 0
+        steps_executed = 1
+
+        [cases.PSE_instrumentation.counters.elapsed_seconds]
+        application_target_compile = 0.0
+        application_target_refresh = 0.037389625
+        binding_refresh = 0.178976375
+        call_binding_compile = 0.0
+        call_binding_refresh = 0.001573958
+        environment_refresh = 0.12481825
+        environment_sampling = 0.0
+        execution_plan_and_model_bundle_compile = 8.1667e-5
+        execution_plan_compile = 8.1625e-5
+        initial_binding_compile = 0.0
+        initial_composite_compile = 0.0
+        initial_environment_compile = 0.0
+        initial_execution_plan_and_model_bundle_compile = 0.0
+        initial_execution_plan_compile = 0.0
+        initial_output_retention_compile = 0.0
+        initial_output_target_compile = 0.0
+        input_binding_compile = 0.0
+        input_binding_refresh = 0.097286375
+        output_retention_compile = 2.666e-6
+        scenario_plan_compile = 0.0
+        scientific_kernel_execution = 4.571437542
+        status_view_compile = 0.0
+        status_view_refresh = 1.325e-5
+        step_execution = 4.875695709
+        structural_delta_prepare = 0.019213625
+        temporal_input_materialization = 0.0
+
+        [cases.PSE_instrumentation.final_ordinary_access]
+        allocated_bytes = 226879472
+        allocation_count = 6913704
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.177141958
+
+        [cases.PSE_instrumentation.fingerprint]
+        pending_event_count = 10186
+        processed_events = 36110
+        queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+        registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+            [cases.PSE_instrumentation.fingerprint.runtime]
+            rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+            state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+            [cases.PSE_instrumentation.fingerprint.scientific]
+            node_count = 81613
+            sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+                [cases.PSE_instrumentation.fingerprint.scientific.counts]
+                AnnualShoot = 10186
+                Axis = 10186
+                Bud = 10186
+                GrowthCycle = 5496
+                GrowthUnit = 5496
+                Internode = 16364
+                Phytomer = 16363
+                Plant = 1
+                Scene = 1
+                Zone = 7334
+
+        [cases.PSE_instrumentation.growth]
+        allocated_bytes = 2255349008
+        allocation_count = 52275229
+        compile_seconds = 0.0
+        gc_seconds = 0.279998417
+        recompile_seconds = 0.0
+        seconds = 4.875739958
+
+    [cases.allocations]
+    ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+    sample_rate = 0.0001
+    state_queue_rng_payload_equal = true
+    zero_compilation = true
+
+        [cases.allocations.complete_diagnostic]
+        allocated_bytes = 2487742480
+        allocation_count = 59207711
+        compile_seconds = 0.0
+        gc_seconds = 0.278578583
+        recompile_seconds = 0.0
+        seconds = 9.414967875
+
+        [cases.allocations.final_ordinary_access]
+        allocated_bytes = 226986656
+        allocation_count = 6915071
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.499909375
+
+        [cases.allocations.fingerprint]
+        pending_event_count = 10186
+        processed_events = 36110
+        queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+        registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+            [cases.allocations.fingerprint.runtime]
+            rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+            state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+            [cases.allocations.fingerprint.scientific]
+            node_count = 81613
+            sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+                [cases.allocations.fingerprint.scientific.counts]
+                AnnualShoot = 10186
+                Axis = 10186
+                Bud = 10186
+                GrowthCycle = 5496
+                GrowthUnit = 5496
+                Internode = 16364
+                Phytomer = 16363
+                Plant = 1
+                Scene = 1
+                Zone = 7334
+
+        [cases.allocations.growth]
+        allocated_bytes = 2260754256
+        allocation_count = 52292606
+        compile_seconds = 0.0
+        gc_seconds = 0.278578583
+        recompile_seconds = 0.0
+        seconds = 8.915034125
+
+        [cases.allocations.summary]
+        attributed_sample_count = 5998
+        outside_complete_samples = 2
+        partition_count_sum = 6014
+        sample_count = 6016
+        sampled_bytes = 199947
+        selected_complete_samples = 6014
+        selected_growth_samples = 5349
+        selected_output_samples = 665
+        selected_sampled_bytes = 199619
+
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 84472
+            sampled_count = 1831
+            site = "creation_and_lifecycle"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 50440
+            sampled_count = 1292
+            site = "other_botanical_calculations"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 23935
+            sampled_count = 1070
+            site = "dimensions_and_angles"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 13228
+            sampled_count = 665
+            site = "final_ordinary_Status_access"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 7591
+            sampled_count = 143
+            site = "copies_and_ledgers"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 7348
+            sampled_count = 285
+            site = "botanical_queries"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 6424
+            sampled_count = 448
+            site = "other_MTG_access_and_traversal"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 5224
+            sampled_count = 251
+            site = "PSE_runtime_refresh"
+            [[cases.allocations.summary.caller_phase_partition]]
+            sampled_bytes = 957
+            sampled_count = 29
+            site = "AMAP_event_queue"
+
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 12688
+            sampled_count = 74
+            site = "PSE/src/composite_model/registry_topology.jl:1385 _status_data!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 12220
+            sampled_count = 637
+            site = "PSE/src/composite_model/registry_topology.jl:1843 #101"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 7264
+            sampled_count = 263
+            site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 7008
+            sampled_count = 27
+            site = "MTG/src/types/Attributes.jl:241 ColumnarAttrs"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 6872
+            sampled_count = 255
+            site = "MTG/src/types/Attributes.jl:868 _column_iteration_entry"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 5344
+            sampled_count = 58
+            site = "PSE/src/composite_model/registry_topology.jl:1510 #add_organ!#90"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 5208
+            sampled_count = 563
+            site = "MTG/src/types/Attributes.jl:828 get"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 4952
+            sampled_count = 43
+            site = "PSE/src/composite_model/registry_topology.jl:1267 _append_object_ancestor_id"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 4648
+            sampled_count = 33
+            site = "PSE/src/composite_model/registry_topology.jl:1232 _lifecycle_object_snapshot"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 4232
+            sampled_count = 61
+            site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3856
+            sampled_count = 65
+            site = "PSE/src/composite_model/registry_topology.jl:49 Object"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3816
+            sampled_count = 52
+            site = "PSE/src/composite_model/registry_topology.jl:1425 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3792
+            sampled_count = 42
+            site = "PSE/src/composite_model/registry_topology.jl:1541 _instance_roots_in_subtree"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3636
+            sampled_count = 142
+            site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3512
+            sampled_count = 54
+            site = "PSE/src/composite_model/registry_topology.jl:1424 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3432
+            sampled_count = 38
+            site = "PSE/src/composite_model/registry_topology.jl:1621 reparent_object!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 3120
+            sampled_count = 39
+            site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2912
+            sampled_count = 182
+            site = "PSE/src/composite_model/registry_topology.jl:1406 _organ_status_from_values"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2240
+            sampled_count = 28
+            site = "PSE/src/composite_model/registry_topology.jl:1224 _lifecycle_object_snapshot"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2240
+            sampled_count = 5
+            site = "AMAPSim/src/models/architecture_development.jl:90 ApicalBudState"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2160
+            sampled_count = 27
+            site = "PSE/src/composite_model/compilation.jl:1940 _application_target_template_key"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 2064
+            sampled_count = 34
+            site = "AMAPSim/src/models/architecture_development.jl:2247 _materialize_apical_test!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1968
+            sampled_count = 20
+            site = "PSE/src/composite_model/registry_topology.jl:1426 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1904
+            sampled_count = 7
+            site = "AMAPSim/src/models/architecture_development.jl:2271 _materialize_apical_test!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1760
+            sampled_count = 22
+            site = "MTG/src/types/Node.jl:68 Node"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1720
+            sampled_count = 215
+            site = "MTG/src/types/Attributes.jl:883 iterate"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1712
+            sampled_count = 12
+            site = "AMAPSim/src/models/architecture_development.jl:4716 _materialize_delayed_branches!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1648
+            sampled_count = 10
+            site = "AMAPSim/src/models/architecture_development.jl:2505 _geometry_position_for_phytomer"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1600
+            sampled_count = 20
+            site = "PSE/src/composite_model/registry_topology.jl:1418 #_organ_status#89"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1488
+            sampled_count = 10
+            site = "AMAPSim/src/models/architecture_development.jl:4044 #_plan_delayed_branches!#339"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1456
+            sampled_count = 18
+            site = "AMAPSim/src/models/architecture_development.jl:5351 _process_apical_growth_event!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1440
+            sampled_count = 90
+            site = "AMAPSim/src/development/geometry.jl:127 internode_dimensions"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1424
+            sampled_count = 13
+            site = "AMAPSim/src/models/architecture_development.jl:1161 get!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1384
+            sampled_count = 173
+            site = "MTG/src/types/Attributes.jl:530 _remove_node!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1344
+            sampled_count = 84
+            site = "AMAPSim/src/parameters/interpolation.jl:0 valueat"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1312
+            sampled_count = 82
+            site = "AMAPSim/src/development/geometry.jl:100 internode_dimensions"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1296
+            sampled_count = 19
+            site = "AMAPSim/src/models/architecture_development.jl:5414 _process_apical_growth_event!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1283
+            sampled_count = 34
+            site = "AMAPSim/src/models/architecture_development.jl:729 _build_apical_bud_state"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1238
+            sampled_count = 39
+            site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+            [[cases.allocations.summary.exclusive_sites]]
+            sampled_bytes = 1224
+            sampled_count = 56
+            site = "AMAPSim/src/models/architecture_development.jl:3779 #_plan_delayed_branches!#339"
+
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 74260
+            sampled_count = 1717
+            site = "PSE/src/composite_model/registry_topology.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 67727
+            sampled_count = 1727
+            site = "AMAPSim/src/models/architecture_development.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 25776
+            sampled_count = 1395
+            site = "MTG/src/types/Attributes.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 4838
+            sampled_count = 167
+            site = "AMAPSim/src/native/physiological_age.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 4616
+            sampled_count = 189
+            site = "PSE/src/composite_model/compilation.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 4456
+            sampled_count = 145
+            site = "MTG/src/types/Node.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 3360
+            sampled_count = 191
+            site = "AMAPSim/src/development/geometry.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 3120
+            sampled_count = 39
+            site = "AMAPSim/src/parameters/types.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 2832
+            sampled_count = 57
+            site = "MTG/src/compute_MTG/traverse.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 2109
+            sampled_count = 55
+            site = "AMAPSim/src/development/kernels.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 1408
+            sampled_count = 88
+            site = "AMAPSim/src/parameters/interpolation.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 957
+            sampled_count = 29
+            site = "AMAPSim/src/development/event_queue.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 912
+            sampled_count = 30
+            site = "AMAPSim/src/stochastic/sampling.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 832
+            sampled_count = 37
+            site = "AMAPSim/src/development/branching.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 744
+            sampled_count = 42
+            site = "PSE/src/composite_model/selectors.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 608
+            sampled_count = 62
+            site = "PSE/src/composite_model/environment_bindings.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 216
+            sampled_count = 27
+            site = "PSE/src/component_models/Status.jl"
+            [[cases.allocations.summary.exclusive_source_files]]
+            sampled_bytes = 32
+            sampled_count = 1
+            site = "MTG/src/compute_MTG/prune.jl"
+
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 186391
+            sampled_count = 5349
+            site = "PSE/src/composite_model/runtime_outputs.jl:8088 continue!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 186391
+            sampled_count = 5349
+            site = "PSE/src/composite_model/runtime_outputs.jl:8088 #continue!#621"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 186391
+            sampled_count = 5349
+            site = "PSE/src/composite_model/runtime_outputs.jl:7686 _continue_scene!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 181167
+            sampled_count = 5098
+            site = "PSE/src/composite_model/runtime_outputs.jl:7616 _run_model_execution_step!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 181167
+            sampled_count = 5098
+            site = "PSE/src/composite_model/runtime_outputs.jl:7533 _run_model_execution_group!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 181167
+            sampled_count = 5098
+            site = "PSE/src/composite_model/runtime_outputs.jl:2980 _run_model_execution_batch!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 180935
+            sampled_count = 5091
+            site = "AMAPSim/src/models/architecture_development.jl:5756 run!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 171255
+            sampled_count = 4714
+            site = "AMAPSim/src/models/architecture_development.jl:470 _process_architecture_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 71200
+            sampled_count = 1567
+            site = "PSE/src/composite_model/registry_topology.jl:1447 add_organ!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 71200
+            sampled_count = 1567
+            site = "AMAPSim/src/models/architecture_development.jl:1903 #_add_hierarchy_node!#274"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 71200
+            sampled_count = 1567
+            site = "AMAPSim/src/models/architecture_development.jl:1894 _add_hierarchy_node!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 65426
+            sampled_count = 1386
+            site = "AMAPSim/src/models/architecture_development.jl:5395 _process_apical_growth_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 63949
+            sampled_count = 1812
+            site = "AMAPSim/src/models/architecture_development.jl:5414 _process_apical_growth_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 35304
+            sampled_count = 899
+            site = "PSE/src/composite_model/registry_topology.jl:1504 #add_organ!#90"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 35304
+            sampled_count = 899
+            site = "PSE/src/composite_model/registry_topology.jl:1409 _organ_status"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 25632
+            sampled_count = 496
+            site = "AMAPSim/src/models/architecture_development.jl:2277 _materialize_apical_test!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 24215
+            sampled_count = 1071
+            site = "AMAPSim/src/models/architecture_development.jl:5459 _process_apical_growth_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 23911
+            sampled_count = 1068
+            site = "AMAPSim/src/models/architecture_development.jl:2619 _update_axis_dimensions!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 22244
+            sampled_count = 568
+            site = "AMAPSim/src/models/architecture_development.jl:5065 _materialize_lateral_branching_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 21280
+            sampled_count = 544
+            site = "PSE/src/composite_model/registry_topology.jl:1419 #_organ_status#89"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 20801
+            sampled_count = 638
+            site = "AMAPSim/src/models/architecture_development.jl:5052 _materialize_lateral_branching_event!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 20801
+            sampled_count = 638
+            site = "AMAPSim/src/models/architecture_development.jl:3765 _plan_delayed_branches!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 13088
+            sampled_count = 274
+            site = "AMAPSim/src/models/architecture_development.jl:2164 _materialize_apical_test!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 13072
+            sampled_count = 224
+            site = "PSE/src/composite_model/registry_topology.jl:1491 #add_organ!#90"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12688
+            sampled_count = 74
+            site = "PSE/src/composite_model/registry_topology.jl:1385 _status_data!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12568
+            sampled_count = 271
+            site = "PSE/src/composite_model/registry_topology.jl:1520 #add_organ!#90"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12568
+            sampled_count = 271
+            site = "PSE/src/composite_model/registry_topology.jl:1356 register_object!"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12412
+            sampled_count = 649
+            site = "PSE/src/composite_model/registry_topology.jl:1846 model_objects"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12412
+            sampled_count = 649
+            site = "PSE/src/composite_model/registry_topology.jl:1846 #model_objects#103"
+            [[cases.allocations.summary.inclusive_sites]]
+            sampled_bytes = 12220
+            sampled_count = 637
+            site = "PSE/src/composite_model/registry_topology.jl:1843 #object_ids#99"
+
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 58422
+            sampled_count = 847
+            site = "Core.GenericMemory"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 25574
+            sampled_count = 513
+            site = "Core.Tuple"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 18245
+            sampled_count = 309
+            site = "Core.NamedTuple"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 14632
+            sampled_count = 987
+            site = "Core.Float64"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 12736
+            sampled_count = 398
+            site = "Core.Array"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 9280
+            sampled_count = 1160
+            site = "Core.Int64"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 8452
+            sampled_count = 429
+            site = "Core.String"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 5904
+            sampled_count = 41
+            site = "AMAPSim.AMAPSimParameters"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 5464
+            sampled_count = 365
+            site = "PlantSimEngine.ObjectId"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 5136
+            sampled_count = 46
+            site = "PlantSimEngine.Status"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 4240
+            sampled_count = 53
+            site = "Base.Dict"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 3128
+            sampled_count = 209
+            site = "Base.RefValue"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 2480
+            sampled_count = 31
+            site = "PlantSimEngine.SelectorCandidateIndex"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 2240
+            sampled_count = 28
+            site = "PlantSimEngine.LifecycleObjectSnapshot"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 2240
+            sampled_count = 5
+            site = "AMAPSim.ApicalBudState"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 2048
+            sampled_count = 1
+            site = "Profile.Allocs.BufferType"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1760
+            sampled_count = 22
+            site = "MultiScaleTreeGraph.Node"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1632
+            sampled_count = 17
+            site = "PlantSimEngine.Object"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1600
+            sampled_count = 25
+            site = "Base.GenericIOBuffer"
+            [[cases.allocations.summary.types]]
+            sampled_bytes = 1568
+            sampled_count = 98
+            site = "Base.Set"
+
+    [cases.cpu]
+    all_stacks = 13218
+    compressed_stacks = "/private/tmp/amapsim-cost-ceilings-20261028/stacks-current-rauh.jls"
+    outside_complete_stacks = 9378
+    partition_sum = 3840
+    selected_complete_stacks = 3840
+    selected_growth_stacks = 3684
+    selected_output_stacks = 156
+
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 41.067708333333336
+        samples = 1577
+        site = "creation_and_lifecycle"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 19.322916666666668
+        samples = 742
+        site = "other_botanical_calculations"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 15.0
+        samples = 576
+        site = "dimensions_and_angles"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 6.223958333333333
+        samples = 239
+        site = "PSE_runtime_refresh"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 5.494791666666667
+        samples = 211
+        site = "other_MTG_access_and_traversal"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 4.0625
+        samples = 156
+        site = "final_ordinary_Status_access"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 3.828125
+        samples = 147
+        site = "botanical_queries"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 2.5
+        samples = 96
+        site = "copies_and_ledgers"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 1.3020833333333333
+        samples = 50
+        site = "other_PSE_including_Status_access"
+        [[cases.cpu.caller_phase_partition]]
+        percent_selected = 1.1979166666666667
+        samples = 46
+        site = "AMAP_event_queue"
+
+        [[cases.cpu.exclusive_first_project_owner]]
+        percent_selected = 43.203125
+        samples = 1659
+        site = "PSE"
+        [[cases.cpu.exclusive_first_project_owner]]
+        percent_selected = 35.572916666666664
+        samples = 1366
+        site = "AMAPSim"
+        [[cases.cpu.exclusive_first_project_owner]]
+        percent_selected = 20.703125
+        samples = 795
+        site = "MTG"
+
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 5.3125
+        samples = 204
+        site = "PSE/src/composite_model/registry_topology.jl:874 #_mark_bindings_dirty!#84"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 4.557291666666667
+        samples = 175
+        site = "PSE/src/composite_model/registry_topology.jl:1232 _lifecycle_object_snapshot"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 4.114583333333333
+        samples = 158
+        site = "AMAPSim/src/models/architecture_development.jl:3023 #_remove_axis_subtree!#292"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 3.671875
+        samples = 141
+        site = "MTG/src/types/Attributes.jl:828 get"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.4739583333333335
+        samples = 95
+        site = "PSE/src/composite_model/registry_topology.jl:1843 #101"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.3697916666666665
+        samples = 91
+        site = "MTG/src/types/Attributes.jl:375 _append_default_row!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.2916666666666665
+        samples = 88
+        site = "PSE/src/composite_model/registry_topology.jl:1510 #add_organ!#90"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 2.2395833333333335
+        samples = 86
+        site = "AMAPSim/src/models/architecture_development.jl:2689 #_update_axis_dimensions!#277"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.9010416666666667
+        samples = 73
+        site = "PSE/src/composite_model/compilation.jl:466 _union_selector_candidates!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.875
+        samples = 72
+        site = "AMAPSim/src/models/architecture_development.jl:5499 _process_apical_growth_event!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.640625
+        samples = 63
+        site = "MTG/src/types/Attributes.jl:883 iterate"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.4583333333333333
+        samples = 56
+        site = "PSE/src/composite_model/registry_topology.jl:1425 #_organ_status#89"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.2760416666666667
+        samples = 49
+        site = "PSE/src/composite_model/selectors.jl:493 _sort_object_ids!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.1979166666666667
+        samples = 46
+        site = "MTG/src/types/Attributes.jl:530 _remove_node!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.171875
+        samples = 45
+        site = "MTG/src/types/Attributes.jl:376 _append_default_row!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.1197916666666667
+        samples = 43
+        site = "AMAPSim/src/native/physiological_age.jl:93 #_axis_initial_physiological_age#22"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.1197916666666667
+        samples = 43
+        site = "PSE/src/composite_model/registry_topology.jl:1424 #_organ_status#89"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.0416666666666667
+        samples = 40
+        site = "AMAPSim/src/parameters/types.jl:109 getproperty"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 1.015625
+        samples = 39
+        site = "PSE/src/composite_model/registry_topology.jl:1621 reparent_object!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8854166666666666
+        samples = 34
+        site = "AMAPSim/src/models/architecture_development.jl:1862 _plan_apical_test!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8333333333333334
+        samples = 32
+        site = "MTG/src/types/Attributes.jl:377 _append_default_row!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.8072916666666666
+        samples = 31
+        site = "PSE/src/composite_model/registry_topology.jl:849 _mark_environment_bindings_dirty!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.703125
+        samples = 27
+        site = "AMAPSim/src/development/event_queue.jl:167 cancel_event!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.703125
+        samples = 27
+        site = "AMAPSim/src/models/architecture_development.jl:2613 _first_axis_product"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.703125
+        samples = 27
+        site = "PSE/src/composite_model/registry_topology.jl:1094 _model_object"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6770833333333334
+        samples = 26
+        site = "PSE/src/composite_model/selectors.jl:508 _append_descendant_ids!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6510416666666666
+        samples = 25
+        site = "MTG/src/types/Attributes.jl:816 get"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.6510416666666666
+        samples = 25
+        site = "PSE/src/composite_model/environment_bindings.jl:579 _refresh_environment_bindings_for_objects"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.625
+        samples = 24
+        site = "AMAPSim/src/models/architecture_development.jl:4716 _materialize_delayed_branches!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5989583333333334
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:1016 _validate_status_source_identity_available!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5989583333333334
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:1426 #_organ_status#89"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5989583333333334
+        samples = 23
+        site = "PSE/src/composite_model/registry_topology.jl:1843 #object_ids#99"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5729166666666666
+        samples = 22
+        site = "PSE/src/composite_model/registry_topology.jl:1333 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.546875
+        samples = 21
+        site = "AMAPSim/src/models/architecture_development.jl:2947 _update_lateral_insertion_angles!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.5208333333333334
+        samples = 20
+        site = "PSE/src/composite_model/registry_topology.jl:256 _register_mtg_object_identity!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4947916666666667
+        samples = 19
+        site = "AMAPSim/src/models/architecture_development.jl:2546 _geometry_reference_age"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4947916666666667
+        samples = 19
+        site = "MTG/src/types/Attributes.jl:810 get"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4947916666666667
+        samples = 19
+        site = "PSE/src/component_models/Status.jl:89 _status_identity"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4947916666666667
+        samples = 19
+        site = "PSE/src/composite_model/registry_topology.jl:1325 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4947916666666667
+        samples = 19
+        site = "PSE/src/composite_model/registry_topology.jl:1335 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4947916666666667
+        samples = 19
+        site = "PSE/src/composite_model/registry_topology.jl:1344 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.46875
+        samples = 18
+        site = "AMAPSim/src/models/architecture_development.jl:2605 _first_axis_product"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.46875
+        samples = 18
+        site = "MTG/src/types/Attributes.jl:833 _set_value_bound!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.46875
+        samples = 18
+        site = "PSE/src/composite_model/compilation.jl:3253 #_extend_compiled_scene#260"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4427083333333333
+        samples = 17
+        site = "MTG/src/types/Attributes.jl:246 _isbound"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4427083333333333
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:1095 _model_object"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4427083333333333
+        samples = 17
+        site = "PSE/src/composite_model/registry_topology.jl:1329 #_register_object_without_lifecycle!#87"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4166666666666667
+        samples = 16
+        site = "PSE/src/composite_model/registry_topology.jl:1385 _status_data!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.4166666666666667
+        samples = 16
+        site = "PSE/src/composite_model/registry_topology.jl:1628 reparent_object!"
+        [[cases.cpu.exclusive_first_project_sites]]
+        percent_selected = 0.390625
+        samples = 15
+        site = "AMAPSim/src/development/geometry.jl:131 internode_dimensions"
+
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 95.9375
+        samples = 3684
+        site = "PSE/src/composite_model/runtime_outputs.jl #continue!#621"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 95.9375
+        samples = 3684
+        site = "PSE/src/composite_model/runtime_outputs.jl _continue_scene!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 95.9375
+        samples = 3684
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_step!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 95.9375
+        samples = 3684
+        site = "PSE/src/composite_model/runtime_outputs.jl continue!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.71354166666667
+        samples = 3445
+        site = "AMAPSim/src/models/architecture_development.jl run!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.71354166666667
+        samples = 3445
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_batch!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 89.71354166666667
+        samples = 3445
+        site = "PSE/src/composite_model/runtime_outputs.jl _run_model_execution_group!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 88.984375
+        samples = 3417
+        site = "AMAPSim/src/models/architecture_development.jl _process_architecture_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 76.51041666666667
+        samples = 2938
+        site = "AMAPSim/src/models/architecture_development.jl _process_apical_growth_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 34.453125
+        samples = 1323
+        site = "AMAPSim/src/models/architecture_development.jl _add_hierarchy_node!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 34.375
+        samples = 1320
+        site = "AMAPSim/src/models/architecture_development.jl #_add_hierarchy_node!#274"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 33.177083333333336
+        samples = 1274
+        site = "PSE/src/composite_model/registry_topology.jl add_organ!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 33.098958333333336
+        samples = 1271
+        site = "PSE/src/composite_model/registry_topology.jl #add_organ!#90"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 27.864583333333332
+        samples = 1070
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_lateral_branching_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 25.416666666666668
+        samples = 976
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_apical_test!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 15.651041666666666
+        samples = 601
+        site = "PSE/src/composite_model/registry_topology.jl register_object!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 15.625
+        samples = 600
+        site = "PSE/src/composite_model/registry_topology.jl #register_object!#88"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 14.869791666666666
+        samples = 571
+        site = "AMAPSim/src/models/architecture_development.jl _update_axis_dimensions!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 14.84375
+        samples = 570
+        site = "AMAPSim/src/models/architecture_development.jl #_update_axis_dimensions!#277"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 14.53125
+        samples = 558
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_delayed_branches!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 12.291666666666666
+        samples = 472
+        site = "AMAPSim/src/models/architecture_development.jl _process_pruning_event!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 12.135416666666666
+        samples = 466
+        site = "AMAPSim/src/models/architecture_development.jl #_remove_axis_subtree!#292"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 12.135416666666666
+        samples = 466
+        site = "AMAPSim/src/models/architecture_development.jl _remove_axis_subtree!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 8.880208333333334
+        samples = 341
+        site = "PSE/src/composite_model/registry_topology.jl _record_added_objects!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 7.239583333333333
+        samples = 278
+        site = "AMAPSim/src/models/architecture_development.jl _update_lateral_insertion_angles!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.744791666666667
+        samples = 259
+        site = "PSE/src/composite_model/registry_topology.jl _register_object_without_lifecycle!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.640625
+        samples = 255
+        site = "PSE/src/composite_model/registry_topology.jl #_register_object_without_lifecycle!#87"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.536458333333333
+        samples = 251
+        site = "MTG/src/types/Node.jl Node"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.354166666666667
+        samples = 244
+        site = "MTG/src/types/Attributes.jl get"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.25
+        samples = 240
+        site = "MTG/src/types/Node.jl _node_with_columnar_attrs"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.223958333333333
+        samples = 239
+        site = "PSE/src/composite_model/registry_topology.jl #_organ_status#89"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.223958333333333
+        samples = 239
+        site = "PSE/src/composite_model/runtime_outputs.jl _refresh_simulation_runtime!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.197916666666667
+        samples = 238
+        site = "PSE/src/composite_model/registry_topology.jl #_mark_bindings_dirty!#84"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.197916666666667
+        samples = 238
+        site = "PSE/src/composite_model/registry_topology.jl _mark_bindings_dirty!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 6.197916666666667
+        samples = 238
+        site = "PSE/src/composite_model/registry_topology.jl _organ_status"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.963541666666667
+        samples = 229
+        site = "MTG/src/types/Attributes.jl bind_columnar_child!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.911458333333333
+        samples = 227
+        site = "MTG/src/types/Attributes.jl _add_node_with_attrs!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.598958333333333
+        samples = 215
+        site = "AMAPSim/src/models/architecture_development.jl _plan_delayed_branches!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.494791666666667
+        samples = 211
+        site = "AMAPSim/src/models/architecture_development.jl #_plan_delayed_branches!#339"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.286458333333333
+        samples = 203
+        site = "PSE/src/composite_model/registry_topology.jl #remove_object!#94"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 5.286458333333333
+        samples = 203
+        site = "PSE/src/composite_model/registry_topology.jl remove_object!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.84375
+        samples = 186
+        site = "PSE/src/composite_model/registry_topology.jl _lifecycle_object_snapshot"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.6875
+        samples = 180
+        site = "MTG/src/types/Attributes.jl _add_node_row!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.375
+        samples = 168
+        site = "MTG/src/types/Attributes.jl _append_default_row!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 4.244791666666667
+        samples = 163
+        site = "AMAPSim/src/models/architecture_development.jl _first_axis_product"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.6458333333333335
+        samples = 140
+        site = "PSE/src/composite_model/registry_topology.jl #refresh_bindings!#97"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.6458333333333335
+        samples = 140
+        site = "PSE/src/composite_model/registry_topology.jl refresh_bindings!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.4114583333333335
+        samples = 131
+        site = "AMAPSim/src/models/architecture_development.jl _materialize_immediate_branches!"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.3333333333333335
+        samples = 128
+        site = "PSE/src/composite_model/registry_topology.jl #model_objects#103"
+        [[cases.cpu.inclusive_functions_overlap]]
+        percent_selected = 3.3333333333333335
+        samples = 128
+        site = "PSE/src/composite_model/registry_topology.jl model_objects"
+
+    [[cases.cpu_runs]]
+    iteration = 1
+    ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+    state_queue_rng_payload_equal = true
+
+        [cases.cpu_runs.complete_diagnostic]
+        allocated_bytes = 2483339968
+        allocation_count = 59203175
+        compile_seconds = 0.0
+        gc_seconds = 0.3989525
+        recompile_seconds = 0.0
+        seconds = 8.452514542
+
+        [cases.cpu_runs.final_ordinary_access]
+        allocated_bytes = 226920448
+        allocation_count = 6914229
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.300310084
+
+        [cases.cpu_runs.fingerprint]
+        pending_event_count = 10186
+        processed_events = 36110
+        queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+        registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+            [cases.cpu_runs.fingerprint.runtime]
+            rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+            state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+            [cases.cpu_runs.fingerprint.scientific]
+            node_count = 81613
+            sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+                [cases.cpu_runs.fingerprint.scientific.counts]
+                AnnualShoot = 10186
+                Axis = 10186
+                Bud = 10186
+                GrowthCycle = 5496
+                GrowthUnit = 5496
+                Internode = 16364
+                Phytomer = 16363
+                Plant = 1
+                Scene = 1
+                Zone = 7334
+
+        [cases.cpu_runs.growth]
+        allocated_bytes = 2256416992
+        allocation_count = 52288902
+        compile_seconds = 0.0
+        gc_seconds = 0.3989525
+        recompile_seconds = 0.0
+        seconds = 8.152177542
+
+    [[cases.warmups]]
+    kind = "plain"
+    ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+    state_queue_rng_payload_equal = true
+
+        [cases.warmups.complete_diagnostic]
+        allocated_bytes = 2486646656
+        allocation_count = 59189780
+        compile_seconds = 0.0
+        gc_seconds = 0.484846708
+        recompile_seconds = 0.0
+        seconds = 5.361544583
+
+        [cases.warmups.final_ordinary_access]
+        allocated_bytes = 226879472
+        allocation_count = 6913704
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.176464375
+
+        [cases.warmups.fingerprint]
+        pending_event_count = 10186
+        processed_events = 36110
+        queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+        registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+            [cases.warmups.fingerprint.runtime]
+            rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+            state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+            [cases.warmups.fingerprint.scientific]
+            node_count = 81613
+            sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+                [cases.warmups.fingerprint.scientific.counts]
+                AnnualShoot = 10186
+                Axis = 10186
+                Bud = 10186
+                GrowthCycle = 5496
+                GrowthUnit = 5496
+                Internode = 16364
+                Phytomer = 16363
+                Plant = 1
+                Scene = 1
+                Zone = 7334
+
+        [cases.warmups.growth]
+        allocated_bytes = 2259765600
+        allocation_count = 52276041
+        compile_seconds = 0.0
+        gc_seconds = 0.484846708
+        recompile_seconds = 0.0
+        seconds = 5.185065375
+    [[cases.warmups]]
+    kind = "profile_wrapper"
+    ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+    state_queue_rng_payload_equal = true
+
+        [cases.warmups.complete_diagnostic]
+        allocated_bytes = 2484028896
+        allocation_count = 59202154
+        compile_seconds = 0.0
+        gc_seconds = 0.982732208
+        recompile_seconds = 0.0
+        seconds = 8.822156792
+
+        [cases.warmups.final_ordinary_access]
+        allocated_bytes = 226906912
+        allocation_count = 6914055
+        compile_seconds = 0.0
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        seconds = 0.254863375
+
+        [cases.warmups.fingerprint]
+        pending_event_count = 10186
+        processed_events = 36110
+        queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+        registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+            [cases.warmups.fingerprint.runtime]
+            rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+            state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+            [cases.warmups.fingerprint.scientific]
+            node_count = 81613
+            sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+                [cases.warmups.fingerprint.scientific.counts]
+                AnnualShoot = 10186
+                Axis = 10186
+                Bud = 10186
+                GrowthCycle = 5496
+                GrowthUnit = 5496
+                Internode = 16364
+                Phytomer = 16363
+                Plant = 1
+                Scene = 1
+                Zone = 7334
+
+        [cases.warmups.growth]
+        allocated_bytes = 2257119216
+        allocation_count = 52288050
+        compile_seconds = 0.0
+        gc_seconds = 0.982732208
+        recompile_seconds = 0.0
+        seconds = 8.567270583
+
+[source_roots]
+AMAPSim = "/private/tmp/amapsim-cost-ceilings-20261028/amap-baseline"
+MTG = "/private/tmp/amapsim-cost-ceilings-20261028/mtg-baseline"
+PSE = "/private/tmp/amapsim-cost-ceilings-20261028/pse-baseline"

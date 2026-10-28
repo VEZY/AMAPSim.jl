@@ -1,0 +1,7 @@
+julia = "1.13.1"
+plantgeom = "/private/tmp/amapsim-cost-ceilings-20261028/plantgeom-baseline"
+project = "/private/tmp/amapsim-cost-ceilings-20261028/baseline-environment/Project.toml"
+PlantGeomPSEextension = true
+amap = "/private/tmp/amapsim-cost-ceilings-20261028/amap-baseline"
+pse = "/private/tmp/amapsim-cost-ceilings-20261028/pse-baseline"
+mtg = "/private/tmp/amapsim-cost-ceilings-20261028/mtg-baseline"

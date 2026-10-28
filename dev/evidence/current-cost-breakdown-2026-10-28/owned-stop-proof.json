@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "3-element Vector{@NamedTuple{key::Symbol, running::Bool, exitcode::Int64, guard_open::Bool, log_open::Bool}}:\n (key = :baseline_profile, running = 0, exitcode = 0, guard_open = 0, log_open = 0)\n (key = :replay, running = 0, exitcode = 0, guard_open = 0, log_open = 0)\n (key = :geometry, running = 0, exitcode = 0, guard_open = 0, log_open = 0)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "c10c2173"
+  }
+}

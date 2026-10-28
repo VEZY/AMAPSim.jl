@@ -1,0 +1,55 @@
+{
+  "source_pins": {
+    "pse": {
+      "commit": "9a626cef0c0f312056cf88b64bb5a35427218256",
+      "tree": "a5b2a64564d73e44631097f4d2404309711734a0"
+    },
+    "mtg": {
+      "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+      "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee"
+    },
+    "plantgeom": {
+      "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+      "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13"
+    },
+    "amap": {
+      "commit": "196f2f6b06e45236fdf95060237e7cce5155a6b1",
+      "tree": "e3a30446a33290c2073522d0248d1cca54c0cec9"
+    },
+    "roadmap_sha256": "25c2b547a09935ec88fa342e3c4ee9a0c3aada47af519d4b22028ccf0ceae8da"
+  },
+  "new_production_code": false,
+  "prototype_removed": true,
+  "original_roadmap_unrelated_delta_sha256": "25c2b547a09935ec88fa342e3c4ee9a0c3aada47af519d4b22028ccf0ceae8da",
+  "measurements_scope": "Pure architecture growth and final public Status access, CPU/sample allocations, diagnostic ordered mutation replay, rejected dimensions-only coalescing. No mesh/light/physiology or new C++ timing.",
+  "execution_driver_sha256": {
+    "measure.jl": "f4602732a516ae5b9bb1b88948aa453c43307bb12fcc710c96db85b8c20bf71d",
+    "profile.jl": "92dde57345ed5b3809c8d43896e857dad7362f8ec249a9360c9ef2c8394307a5",
+    "replay.jl": "a97d8a3a14e6fd26d411e2d878d864472541909b87adf4d4341dc0b1e3195e6e",
+    "geometry.jl": "eca5f69fa25392354a337e4af165d988c5a2d209db38647b2dab04c228964efd",
+    "geometry-boot.jl": "26902bd0ee7c4df241a28f91cfe49d5ff4e3e7636cd436db6caecd4574830e55"
+  },
+  "evidence_sha256": {
+    "README.md": "b65452bc4a95570c48471e3ef180e0c375953b155e57b4e2c8510c0a8290654b",
+    "baseline-profile-verified-paths.toml": "789096c8421d2f5a6f3261116fd559cccaf5e2ef8305b077edd4c8f9d46ef91c",
+    "baseline-summary.json": "f6e6153fbcbd77cd4fe47a10d7be8d4d1a510a2e9beb117b6fffd651fe4371be",
+    "budget-ledger.json": "c1acdd74e5010edcb4967655243f64480a779e230792390c5ec694e615f2c04d",
+    "control-fingerprints.toml": "8362a18260621dc96610e668299dd186c5ccc94d205cfc6b301bdd2a747b3a07",
+    "current-baseline-measurements.toml": "4a418a96d71ac7625ef441d06eae810e3f353be82db6157c8009de8497a7cbeb",
+    "current-replay-merisier-6_0.toml": "79d790b332bac6568aeb6c063630e216abb1393b807d1551cb83c2ef73b1f93b",
+    "current-replay-rauh-8_0.toml": "5c40f9ddffdbee22c5fb0841084d354ca495ffd88a790be5735f5dd08d4f1950",
+    "geometry-case-decision.toml": "b8950c7087ef02b217777628fa6c0b4b90631506365bcb7a86e0ada26de2ed03",
+    "geometry-schedule-merisier.toml": "a879113118199e9a54760e4b4f99e4ca9b6536a44b602eee2586e6a0e0445ff6",
+    "geometry-summary.json": "a36c8377b586f96edfaf6147baff6eabe385d162b51bc3857af77a02425a3a14",
+    "ordinary-closing-measurements.toml": "92c68ee75515be226673b957bcfb5a70e5ba78a9deb2bf26ec57010cab76a52c",
+    "ordinary-payload-controls.toml": "513334a6eb0304f30eda7d59e0b76df93a20afab7b127e4605598f91866ed49d",
+    "owned-stop-proof.json": "040325eb3271bb19dacfcb2555766482476cda18724e0feb0794a1ee629433d6",
+    "profile-current.toml": "5ce7f37a810d38f754d135305de033a138db056e8b8214ce65134125993a9311",
+    "prototype-cleanup.json": "0ec99d8133ec742ec3fa5a6bfe6a509e893b6443255b7b9a762e21d495da9c68",
+    "replay-summary.json": "b0c6962121a3f48a6d8792907c59b3d058ccfd539d1c9d940f516b20bee53b12",
+    "source-pins.json": "57eabeb7f06c783bfc48efab136c9ff60ba1778fdf3b4395561bf88a847b23f1",
+    "source-sha256.json": "5fe6a96a28c1e4137478eb5b496d714eaa88faecc2a7fe3809cdb8a3422a1acb",
+    "source-verification.json": "51e4b8379ddd510a7d49963de5fa9e246ae0ef98d2d138ea23d5ce7940588591",
+    "verification-summary.json": "96eac20a43bfd88f55e5fd68e5aa3ecbbf77cee49328f7ce2c0dda98e5981e5e"
+  }
+}

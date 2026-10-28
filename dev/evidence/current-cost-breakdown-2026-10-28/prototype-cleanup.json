@@ -1,0 +1,15 @@
+{
+  "removed": [
+    {
+      "file": "/private/tmp/amapsim-cost-ceilings-20261028/geometry.jl",
+      "sha256": "eca5f69fa25392354a337e4af165d988c5a2d209db38647b2dab04c228964efd"
+    },
+    {
+      "file": "/private/tmp/amapsim-cost-ceilings-20261028/geometry-boot.jl",
+      "sha256": "26902bd0ee7c4df241a28f91cfe49d5ff4e3e7636cd436db6caecd4574830e55"
+    }
+  ],
+  "retained_production_changes": false,
+  "new_upstream_branch_or_pr": false,
+  "stopped_before_cleanup": true
+}

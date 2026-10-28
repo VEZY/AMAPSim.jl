@@ -1,0 +1,4 @@
+merisier_cpu_gain = -0.16769318587599935
+threshold = "CPU>=10% orbytes>=10% withCPUregression<=5%; exactmain+continuation required"
+merisier_bytes_gain = 0.08560674240132204
+run_rauh = false

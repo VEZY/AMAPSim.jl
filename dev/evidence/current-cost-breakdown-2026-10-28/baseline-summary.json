@@ -1,0 +1,36 @@
+{
+  "merisier": {
+    "cpu_samples": [
+      0.333382,
+      0.383659,
+      0.415233
+    ],
+    "cpu_median": 0.383659,
+    "total": {
+      "seconds": 0.390710125,
+      "allocated_bytes": 166690048,
+      "allocation_count": 3950701,
+      "compile_seconds": 0.0,
+      "recompile_seconds": 0.0
+    },
+    "grow_wall": 0.376964959,
+    "output_wall": 0.013729084
+  },
+  "rauh": {
+    "cpu_samples": [
+      5.617231,
+      5.609411,
+      5.66605
+    ],
+    "cpu_median": 5.617231,
+    "total": {
+      "seconds": 5.5894095,
+      "allocated_bytes": 2483147568,
+      "allocation_count": 59189326,
+      "compile_seconds": 0.0,
+      "recompile_seconds": 0.0
+    },
+    "grow_wall": 5.390770416,
+    "output_wall": 0.187767291
+  }
+}

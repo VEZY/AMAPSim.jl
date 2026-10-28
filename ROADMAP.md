@@ -869,6 +869,20 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   conservée. Ce résultat refuse cette implémentation compatible avec `Status`,
   sans démontrer qu'un autre stockage natif par lignes serait inutile. Voir le
   [bilan et les mesures](dev/evidence/structural-status-2026-10-28/README.md).
+  **Diagnostic du parcours courant (2026-10-28) :** contrôles complets et
+  continuations Rauh8/Merisier6 concordants, avec statuts finaux publics inclus
+  dans les chronos. Création/cycle de vie : 34,8 %/41,1 % des échantillons CPU
+  sélectionnés Merisier/Rauh ; ce ne sont pas des durées exactes par paquet.
+  Le rejeu courant confirme un coût substantiel des mutations PSE au-delà des
+  écritures MTG, sans constituer une simulation équivalente. Le prototype de
+  dimensions différées conserve les résultats, le RNG et les statuts Merisier,
+  mais réduit les allocations de 8,56 % en ralentissant le parcours complet :
+  refusé et supprimé ; Rauh candidat non lancé après ce seuil manqué.
+  Prochaine hypothèse : coût de l'enregistrement des objets, chemins topologiques
+  et instantanés de cycle de vie, avec observations/couplages préservés et PR
+  séparée si une modification de dépendance est retenue. Plafond Kaimon respecté :
+  739,91/1 800 s, trois enfants arrêtés. Aucun nouveau code de production retenu.
+  Voir le [bilan courant](dev/evidence/current-cost-breakdown-2026-10-28/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

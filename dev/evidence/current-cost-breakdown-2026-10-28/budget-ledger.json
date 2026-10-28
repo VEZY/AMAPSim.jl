@@ -1,0 +1,43 @@
+{
+  "cap_seconds": 1800,
+  "used_seconds": 739.9071519374847,
+  "remaining_seconds": 1060.0928480625153,
+  "children": [
+    {
+      "label": "baseline-profile",
+      "session": "2bce11a7",
+      "guard_seconds": 600,
+      "guard_renewals": 0,
+      "started_at_unix": 1793196914.145822,
+      "state": "stopped_complete",
+      "pid": 29994,
+      "stopped_at_unix": 1793197355.5498927,
+      "pipeline_execution_seconds": 252,
+      "observed_seconds": 441.40407061576843
+    },
+    {
+      "label": "replay",
+      "session": "3f1df312",
+      "guard_seconds": 600,
+      "guard_renewals": 0,
+      "started_at_unix": 1793197394.690144,
+      "state": "stopped_complete",
+      "pid": 40564,
+      "stopped_at_unix": 1793197545.9462202,
+      "pipeline_execution_seconds": 108,
+      "observed_seconds": 151.2560760974884
+    },
+    {
+      "label": "geometry",
+      "session": "da0e2f6e",
+      "guard_seconds": 600,
+      "guard_renewals": 0,
+      "started_at_unix": 1793197700.133955,
+      "state": "stopped_complete",
+      "pid": 44759,
+      "stopped_at_unix": 1793197847.3809602,
+      "pipeline_execution_seconds": 113,
+      "observed_seconds": 147.2470052242279
+    }
+  ]
+}

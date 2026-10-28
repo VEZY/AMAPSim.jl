@@ -1,0 +1,11 @@
+{
+  "frozen_source_changes": {
+    "amap-baseline": [],
+    "pse-baseline": [],
+    "mtg-baseline": [],
+    "plantgeom-baseline": []
+  },
+  "all_frozen_sources_unchanged": true,
+  "main_source_matches_archive": true,
+  "main_roadmap_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812"
+}

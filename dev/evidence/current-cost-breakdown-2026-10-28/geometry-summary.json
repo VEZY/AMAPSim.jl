@@ -1,0 +1,33 @@
+{
+  "current-baseline": {
+    "merisier": {
+      "cpu_seconds": 0.383659,
+      "wall_seconds": 0.390710125,
+      "allocated_bytes": 166690048
+    },
+    "rauh": {
+      "cpu_seconds": 5.617231,
+      "wall_seconds": 5.5894095,
+      "allocated_bytes": 2483147568
+    }
+  },
+  "ordinary-closing": {
+    "merisier": {
+      "cpu_seconds": 0.284863,
+      "wall_seconds": 0.2823155,
+      "allocated_bytes": 166667136
+    },
+    "rauh": {
+      "cpu_seconds": 5.535165,
+      "wall_seconds": 5.5328085,
+      "allocated_bytes": 2483176240
+    }
+  },
+  "geometry-merisier": {
+    "cpu_seconds": 0.447996,
+    "wall_seconds": 0.444515333,
+    "allocated_bytes": 152420256,
+    "all_exact": true,
+    "warm_compile_zero": true
+  }
+}

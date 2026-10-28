@@ -1,0 +1,497 @@
+capture_full_state_queue_rng_equal = true
+capture_initial_equal = true
+capture_ordinary_nonPlant_payload_equal = true
+capture_registry_metadata_equal = true
+capture_timing = "Interception/detachment/serialization costs included, diagnostic only; not an ordinary growth performance sample"
+chunk_size = 8192
+complete = true
+first_observation = "Iteration zero excluded from warm summaries; examine compilation/recompilation in later observations"
+input_ownership = "Existing recorder detaches each operation independently; aliases within an add payload are preserved. Fresh per-chunk deserialization owns replay payloads. Input I/O/allocation is charged separately; no full-tape deepcopy or retained full tape."
+julia = "1.13.1"
+max_mutations = 3000000
+opt_level = 2
+phase = "complete"
+profile = "rauh"
+project = "/private/tmp/amapsim-cost-ceilings-20261028/baseline-environment/Project.toml"
+reference_matches_current_baseline = true
+replay_cost = "Mutation dispatch, node-ID lookup, graph edits, PSE lifecycle and final refresh; chunk ownership/I/O and common graph output separately timed. No Plant architectural decisions/ledgers are replayed."
+scope = "Ordered graph-mutation diagnostic, not a simulation engine; no exact CPU subtraction from complete growth"
+source_hooks_restored = true
+stage = 8.0
+tape_file_bytes = 79732275
+tape_file_sha256 = "a3c065b413237139316b6bc41f694a5945feea555a8a1f05dec82ac80ac915bf"
+threads = 1
+
+[capture]
+chunks = 287
+mutation_count = 2349666
+payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+registry_metadata_sha256 = "4201dc94fd1f25cf3743112684c8b221b91b4995871137637b44d9367d6e9f82"
+
+    [capture.fingerprint]
+    pending_event_count = 10186
+    processed_events = 36110
+    queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+    registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+        [capture.fingerprint.runtime]
+        rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+        state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+        [capture.fingerprint.scientific]
+        node_count = 81613
+        sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+            [capture.fingerprint.scientific.counts]
+            AnnualShoot = 10186
+            Axis = 10186
+            Bud = 10186
+            GrowthCycle = 5496
+            GrowthUnit = 5496
+            Internode = 16364
+            Phytomer = 16363
+            Plant = 1
+            Scene = 1
+            Zone = 7334
+
+    [capture.initial]
+    node_count = 9
+    sha256 = "551fefb181ec6f0d8493b78bd7b0e7cf7dcf15f4fea79927578dcea3b7dea9eb"
+
+        [capture.initial.counts]
+        AnnualShoot = 1
+        Axis = 1
+        Bud = 1
+        GrowthCycle = 1
+        GrowthUnit = 1
+        Internode = 1
+        Plant = 1
+        Scene = 1
+        Zone = 1
+
+    [capture.kinds]
+    add = 171688
+    mtg_prune = 3782
+    mtg_reparent = 31534
+    pse_remove = 3782
+    pse_reparent = 31534
+    write = 2107346
+
+    [capture.metrics]
+    allocated_bytes = 3101923664
+    allocation_count = 81525672
+    compile_seconds = 1.466077328
+    gc_seconds = 0.663842042
+    recompile_seconds = 1.441366996
+    seconds = 9.939303917
+
+[paths]
+amap = "/private/tmp/amapsim-cost-ceilings-20261028/amap-baseline"
+mtg = "/private/tmp/amapsim-cost-ceilings-20261028/mtg-baseline"
+pse = "/private/tmp/amapsim-cost-ceilings-20261028/pse-baseline"
+
+[reference]
+payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+registry_metadata_sha256 = "4201dc94fd1f25cf3743112684c8b221b91b4995871137637b44d9367d6e9f82"
+
+    [reference.fingerprint]
+    pending_event_count = 10186
+    processed_events = 36110
+    queue_sha256 = "b610612f0d93a0358b8374b54f12edbf6649f305a452a126bdabd0d27ad1430f"
+    registry = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+
+        [reference.fingerprint.runtime]
+        rng_sha256 = "b4b597e928c630ba50306539633d09789fea10cb4fc0925d3679027cd6c2fc38"
+        state_sha256 = "77e9effe44e9cf7994a1f8d03fb51f5c1364319878a4be69ed8ac82df6428615"
+
+        [reference.fingerprint.scientific]
+        node_count = 81613
+        sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+            [reference.fingerprint.scientific.counts]
+            AnnualShoot = 10186
+            Axis = 10186
+            Bud = 10186
+            GrowthCycle = 5496
+            GrowthUnit = 5496
+            Internode = 16364
+            Phytomer = 16363
+            Plant = 1
+            Scene = 1
+            Zone = 7334
+
+    [reference.growth]
+    allocated_bytes = 2521545792
+    allocation_count = 56898461
+    compile_seconds = 2.846606089
+    gc_seconds = 0.425012582
+    recompile_seconds = 0.136825709
+    seconds = 7.845794083
+
+    [reference.initial]
+    node_count = 9
+    sha256 = "551fefb181ec6f0d8493b78bd7b0e7cf7dcf15f4fea79927578dcea3b7dea9eb"
+
+        [reference.initial.counts]
+        AnnualShoot = 1
+        Axis = 1
+        Bud = 1
+        GrowthCycle = 1
+        GrowthUnit = 1
+        Internode = 1
+        Plant = 1
+        Scene = 1
+        Zone = 1
+
+    [reference.ordinary_access]
+    allocated_bytes = 231127040
+    allocation_count = 6994922
+    compile_seconds = 0.011238167
+    gc_seconds = 0.370211542
+    recompile_seconds = 0.0
+    seconds = 0.561428167
+
+[[replays]]
+backend = "mtg"
+chunk_count = 287
+chunk_count_equal = true
+first_observation = true
+iteration = 0
+mutation_and_refresh_bytes = 465933840
+mutation_and_refresh_seconds = 1.1631846189999997
+mutation_count = 2349666
+operation_count_equal = true
+output_rows = 81613
+replay_wall_seconds = 2.55778125
+scientific_equal = true
+warm_compile_seconds = 0.107483458
+warm_recompile_seconds = 0.087739208
+with_private_input_and_graph_output_bytes = 1805438800
+with_private_input_and_graph_output_seconds = 3.220362027000001
+
+    [replays.common_graph_output]
+    allocated_bytes = 565030448
+    allocation_count = 14881193
+    compile_seconds = 0.0
+    gc_seconds = 0.06081125
+    recompile_seconds = 0.0
+    seconds = 0.665864125
+
+    [replays.final_refresh]
+    allocated_bytes = 192
+    allocation_count = 4
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.8041e-5
+
+    [replays.metadata]
+    architecture_decisions_replayed = false
+    attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+    backend = "mtg"
+    fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+    mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+    noop_scan_is_lower_bound = true
+    ownership_copy_timed_separately = true
+    public_pse_lifecycle = false
+    refresh_boundary = "none"
+    root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+    [replays.mutations]
+    allocated_bytes = 465933648
+    allocation_count = 10525405
+    compile_seconds = 0.107483458
+    gc_seconds = 0.072275583
+    recompile_seconds = 0.087739208
+    seconds = 1.1631665779999998
+
+    [replays.private_chunk_input]
+    allocated_bytes = 774474512
+    allocation_count = 16772809
+    compile_seconds = 0.0
+    gc_seconds = 0.029377875
+    recompile_seconds = 0.0
+    seconds = 1.391313283000001
+
+    [replays.scientific]
+    node_count = 81613
+    sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+        [replays.scientific.counts]
+        AnnualShoot = 10186
+        Axis = 10186
+        Bud = 10186
+        GrowthCycle = 5496
+        GrowthUnit = 5496
+        Internode = 16364
+        Phytomer = 16363
+        Plant = 1
+        Scene = 1
+        Zone = 7334
+[[replays]]
+backend = "mtg"
+chunk_count = 287
+chunk_count_equal = true
+first_observation = false
+iteration = 1
+mutation_and_refresh_bytes = 458517552
+mutation_and_refresh_seconds = 1.0291359170000005
+mutation_count = 2349666
+operation_count_equal = true
+output_rows = 81613
+replay_wall_seconds = 2.446692167
+scientific_equal = true
+warm_compile_seconds = 0.0
+warm_recompile_seconds = 0.0
+with_private_input_and_graph_output_bytes = 1799686912
+with_private_input_and_graph_output_seconds = 3.295328724
+
+    [replays.common_graph_output]
+    allocated_bytes = 566732624
+    allocation_count = 14881153
+    compile_seconds = 0.0
+    gc_seconds = 0.246680334
+    recompile_seconds = 0.0
+    seconds = 0.852128083
+
+    [replays.final_refresh]
+    allocated_bytes = 0
+    allocation_count = 0
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 4.458e-6
+
+    [replays.metadata]
+    architecture_decisions_replayed = false
+    attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+    backend = "mtg"
+    fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+    mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+    noop_scan_is_lower_bound = true
+    ownership_copy_timed_separately = true
+    public_pse_lifecycle = false
+    refresh_boundary = "none"
+    root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+    [replays.mutations]
+    allocated_bytes = 458517552
+    allocation_count = 10410714
+    compile_seconds = 0.0
+    gc_seconds = 0.036054875
+    recompile_seconds = 0.0
+    seconds = 1.0291314590000005
+
+    [replays.private_chunk_input]
+    allocated_bytes = 774436736
+    allocation_count = 16772241
+    compile_seconds = 0.0
+    gc_seconds = 0.040863083
+    recompile_seconds = 0.0
+    seconds = 1.414064724
+
+    [replays.scientific]
+    node_count = 81613
+    sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+        [replays.scientific.counts]
+        AnnualShoot = 10186
+        Axis = 10186
+        Bud = 10186
+        GrowthCycle = 5496
+        GrowthUnit = 5496
+        Internode = 16364
+        Phytomer = 16363
+        Plant = 1
+        Scene = 1
+        Zone = 7334
+[[replays]]
+backend = "pse"
+chunk_count = 287
+chunk_count_equal = true
+first_observation = true
+iteration = 0
+mutation_and_refresh_bytes = 1516084528
+mutation_and_refresh_seconds = 3.825568954
+mutation_count = 2349666
+operation_count_equal = true
+ordinary_nonPlant_payload_equal = true
+ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+output_rows = 81613
+registry_equal = true
+registry_metadata_equal = true
+registry_metadata_sha256 = "4201dc94fd1f25cf3743112684c8b221b91b4995871137637b44d9367d6e9f82"
+registry_sha256 = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+replay_wall_seconds = 5.285603916
+rng_unchanged_by_replay = true
+scientific_equal = true
+warm_compile_seconds = 0.271640917
+warm_recompile_seconds = 0.104042709
+with_private_input_and_graph_output_bytes = 2857304368
+with_private_input_and_graph_output_seconds = 6.273338212999999
+with_private_input_graph_and_status_output_bytes = 3084194560
+with_private_input_graph_and_status_output_seconds = 6.586297504999999
+
+    [replays.common_graph_output]
+    allocated_bytes = 566744384
+    allocation_count = 14881303
+    compile_seconds = 0.0
+    gc_seconds = 0.353403584
+    recompile_seconds = 0.0
+    seconds = 0.99166
+
+    [replays.final_refresh]
+    allocated_bytes = 96377232
+    allocation_count = 2573260
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.317458958
+
+    [replays.metadata]
+    architecture_decisions_replayed = false
+    attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+    backend = "pse"
+    fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+    mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+    noop_scan_is_lower_bound = true
+    ownership_copy_timed_separately = true
+    public_pse_lifecycle = true
+    refresh_boundary = "continue!(simulation; steps=0)"
+    root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+    [replays.mutations]
+    allocated_bytes = 1419707296
+    allocation_count = 27411641
+    compile_seconds = 0.271640917
+    gc_seconds = 0.47346725
+    recompile_seconds = 0.104042709
+    seconds = 3.508109996
+
+    [replays.private_chunk_input]
+    allocated_bytes = 774475456
+    allocation_count = 16772732
+    compile_seconds = 0.0
+    gc_seconds = 0.086576042
+    recompile_seconds = 0.0
+    seconds = 1.456109259
+
+    [replays.public_pse_status_output]
+    allocated_bytes = 226890192
+    allocation_count = 6913899
+    compile_seconds = 0.0
+    gc_seconds = 0.11276275
+    recompile_seconds = 0.0
+    seconds = 0.312959292
+
+    [replays.scientific]
+    node_count = 81613
+    sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+        [replays.scientific.counts]
+        AnnualShoot = 10186
+        Axis = 10186
+        Bud = 10186
+        GrowthCycle = 5496
+        GrowthUnit = 5496
+        Internode = 16364
+        Phytomer = 16363
+        Plant = 1
+        Scene = 1
+        Zone = 7334
+[[replays]]
+backend = "pse"
+chunk_count = 287
+chunk_count_equal = true
+first_observation = false
+iteration = 1
+mutation_and_refresh_bytes = 1495095952
+mutation_and_refresh_seconds = 3.5317949170000027
+mutation_count = 2349666
+operation_count_equal = true
+ordinary_nonPlant_payload_equal = true
+ordinary_nonPlant_payload_sha256 = "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+output_rows = 81613
+registry_equal = true
+registry_metadata_equal = true
+registry_metadata_sha256 = "4201dc94fd1f25cf3743112684c8b221b91b4995871137637b44d9367d6e9f82"
+registry_sha256 = "b8d44dee98a4617cca8e61220c82680745f8b7814995f845c0008bbb60883869"
+replay_wall_seconds = 5.02199525
+rng_unchanged_by_replay = true
+scientific_equal = true
+warm_compile_seconds = 0.0
+warm_recompile_seconds = 0.0
+with_private_input_and_graph_output_bytes = 2836270480
+with_private_input_and_graph_output_seconds = 6.002364294000002
+with_private_input_graph_and_status_output_bytes = 3063150240
+with_private_input_graph_and_status_output_seconds = 6.316055794000002
+
+    [replays.common_graph_output]
+    allocated_bytes = 566744192
+    allocation_count = 14881299
+    compile_seconds = 0.0
+    gc_seconds = 0.348503417
+    recompile_seconds = 0.0
+    seconds = 0.984383916
+
+    [replays.final_refresh]
+    allocated_bytes = 96356800
+    allocation_count = 2572829
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.307675667
+
+    [replays.metadata]
+    architecture_decisions_replayed = false
+    attributes_type = "MultiScaleTreeGraph.ColumnarAttrs"
+    backend = "pse"
+    fingerprint_excluded_keys = ["plantsimengine_status", "node", "_scene_version", "_scene_cache"]
+    mutation_timing_includes = "tape dispatch, node ID map, graph mutations and PSE lifecycle when selected"
+    noop_scan_is_lower_bound = true
+    ownership_copy_timed_separately = true
+    public_pse_lifecycle = true
+    refresh_boundary = "continue!(simulation; steps=0)"
+    root_type = "Node{NodeMTG, MultiScaleTreeGraph.ColumnarAttrs}"
+
+    [replays.mutations]
+    allocated_bytes = 1398739152
+    allocation_count = 27060131
+    compile_seconds = 0.0
+    gc_seconds = 0.46784120799999995
+    recompile_seconds = 0.0
+    seconds = 3.224119250000003
+
+    [replays.private_chunk_input]
+    allocated_bytes = 774430336
+    allocation_count = 16772172
+    compile_seconds = 0.0
+    gc_seconds = 0.085895792
+    recompile_seconds = 0.0
+    seconds = 1.486185461
+
+    [replays.public_pse_status_output]
+    allocated_bytes = 226879760
+    allocation_count = 6913705
+    compile_seconds = 0.0
+    gc_seconds = 0.139879
+    recompile_seconds = 0.0
+    seconds = 0.3136915
+
+    [replays.scientific]
+    node_count = 81613
+    sha256 = "c3c8fb9ea96ca274e6fb2ad4dcc1b93dfb8f921e7fb366beefae5811b463088a"
+
+        [replays.scientific.counts]
+        AnnualShoot = 10186
+        Axis = 10186
+        Bud = 10186
+        GrowthCycle = 5496
+        GrowthUnit = 5496
+        Internode = 16364
+        Phytomer = 16363
+        Plant = 1
+        Scene = 1
+        Zone = 7334

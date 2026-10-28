@@ -1,0 +1,361 @@
+{
+  "source_pins": {
+    "pse": {
+      "commit": "9a626cef0c0f312056cf88b64bb5a35427218256",
+      "tree": "a5b2a64564d73e44631097f4d2404309711734a0"
+    },
+    "mtg": {
+      "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+      "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee"
+    },
+    "plantgeom": {
+      "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+      "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13"
+    },
+    "amap": {
+      "commit": "196f2f6b06e45236fdf95060237e7cce5155a6b1",
+      "tree": "e3a30446a33290c2073522d0248d1cca54c0cec9"
+    },
+    "roadmap_sha256": "25c2b547a09935ec88fa342e3c4ee9a0c3aada47af519d4b22028ccf0ceae8da"
+  },
+  "normal": {
+    "opening": {
+      "merisier": {
+        "CPU_samples_seconds": [
+          0.333382,
+          0.383659,
+          0.415233
+        ],
+        "CPU_median_seconds": 0.383659,
+        "wall_median_seconds": 0.390710125,
+        "allocated_bytes_median": 166690048,
+        "allocations_median": 3950701,
+        "all_warm_zero_compile": true
+      },
+      "rauh": {
+        "CPU_samples_seconds": [
+          5.617231,
+          5.609411,
+          5.66605
+        ],
+        "CPU_median_seconds": 5.617231,
+        "wall_median_seconds": 5.5894095,
+        "allocated_bytes_median": 2483147568,
+        "allocations_median": 59189326,
+        "all_warm_zero_compile": true
+      }
+    },
+    "closing": {
+      "merisier": {
+        "CPU_samples_seconds": [
+          0.284863,
+          0.281143,
+          0.288063
+        ],
+        "CPU_median_seconds": 0.284863,
+        "wall_median_seconds": 0.2823155,
+        "allocated_bytes_median": 166667136,
+        "allocations_median": 3950408,
+        "all_warm_zero_compile": true
+      },
+      "rauh": {
+        "CPU_samples_seconds": [
+          5.535165,
+          5.583571,
+          5.467225
+        ],
+        "CPU_median_seconds": 5.535165,
+        "wall_median_seconds": 5.5328085,
+        "allocated_bytes_median": 2483176240,
+        "allocations_median": 59188966,
+        "all_warm_zero_compile": true
+      }
+    }
+  },
+  "profiles": {
+    "merisier": {
+      "full_growth_observations": 15,
+      "all_exact": true,
+      "CPU_selected_stacks": 2321,
+      "allocation_selected_samples": 4060,
+      "CPU_caller_partition": [
+        {
+          "percent_selected": 34.76949590693666,
+          "samples": 807,
+          "site": "creation_and_lifecycle"
+        },
+        {
+          "percent_selected": 26.109435588108575,
+          "samples": 606,
+          "site": "dimensions_and_angles"
+        },
+        {
+          "percent_selected": 14.131839724256785,
+          "samples": 328,
+          "site": "other_botanical_calculations"
+        },
+        {
+          "percent_selected": 6.721240844463593,
+          "samples": 156,
+          "site": "PSE_runtime_refresh"
+        },
+        {
+          "percent_selected": 5.601034037052995,
+          "samples": 130,
+          "site": "other_MTG_access_and_traversal"
+        },
+        {
+          "percent_selected": 4.394657475226196,
+          "samples": 102,
+          "site": "botanical_queries"
+        },
+        {
+          "percent_selected": 3.5329599310641964,
+          "samples": 82,
+          "site": "final_ordinary_Status_access"
+        },
+        {
+          "percent_selected": 2.8005170185264974,
+          "samples": 65,
+          "site": "copies_and_ledgers"
+        },
+        {
+          "percent_selected": 0.990952175786299,
+          "samples": 23,
+          "site": "other_PSE_including_Status_access"
+        },
+        {
+          "percent_selected": 0.9478672985781991,
+          "samples": 22,
+          "site": "AMAP_event_queue"
+        }
+      ]
+    },
+    "rauh": {
+      "full_growth_observations": 6,
+      "all_exact": true,
+      "CPU_selected_stacks": 3840,
+      "allocation_selected_samples": 6014,
+      "CPU_caller_partition": [
+        {
+          "percent_selected": 41.067708333333336,
+          "samples": 1577,
+          "site": "creation_and_lifecycle"
+        },
+        {
+          "percent_selected": 19.322916666666668,
+          "samples": 742,
+          "site": "other_botanical_calculations"
+        },
+        {
+          "percent_selected": 15.0,
+          "samples": 576,
+          "site": "dimensions_and_angles"
+        },
+        {
+          "percent_selected": 6.223958333333333,
+          "samples": 239,
+          "site": "PSE_runtime_refresh"
+        },
+        {
+          "percent_selected": 5.494791666666667,
+          "samples": 211,
+          "site": "other_MTG_access_and_traversal"
+        },
+        {
+          "percent_selected": 4.0625,
+          "samples": 156,
+          "site": "final_ordinary_Status_access"
+        },
+        {
+          "percent_selected": 3.828125,
+          "samples": 147,
+          "site": "botanical_queries"
+        },
+        {
+          "percent_selected": 2.5,
+          "samples": 96,
+          "site": "copies_and_ledgers"
+        },
+        {
+          "percent_selected": 1.3020833333333333,
+          "samples": 50,
+          "site": "other_PSE_including_Status_access"
+        },
+        {
+          "percent_selected": 1.1979166666666667,
+          "samples": 46,
+          "site": "AMAP_event_queue"
+        }
+      ]
+    }
+  },
+  "replay": {
+    "merisier": {
+      "complete": true,
+      "mutations": 248312,
+      "chunks": 31,
+      "capture_full_state_RNG_equal": true,
+      "capture_payload_equal": true,
+      "hooks_restored": true,
+      "all_graphs_equal": true,
+      "PSE_registry_payload_RNG_equal": true,
+      "warm": {
+        "mtg": {
+          "mutation_and_refresh_seconds": 0.06755941699999997,
+          "mutation_and_refresh_bytes": 36158672,
+          "with_private_input_and_graph_output_seconds": 0.2657213729999999,
+          "with_private_input_and_graph_output_bytes": 168760832,
+          "warm_compile_seconds": 0.0,
+          "warm_recompile_seconds": 0.0
+        },
+        "pse": {
+          "mutation_and_refresh_seconds": 0.18857716899999993,
+          "mutation_and_refresh_bytes": 102805568,
+          "with_private_input_and_graph_output_seconds": 0.3877292509999999,
+          "with_private_input_and_graph_output_bytes": 235400832,
+          "with_private_input_graph_and_status_output_seconds": 0.3987161259999999,
+          "with_private_input_graph_and_status_output_bytes": 251933104,
+          "warm_compile_seconds": 0.0,
+          "warm_recompile_seconds": 0.0
+        }
+      }
+    },
+    "rauh": {
+      "complete": true,
+      "mutations": 2349666,
+      "chunks": 287,
+      "capture_full_state_RNG_equal": true,
+      "capture_payload_equal": true,
+      "hooks_restored": true,
+      "all_graphs_equal": true,
+      "PSE_registry_payload_RNG_equal": true,
+      "warm": {
+        "mtg": {
+          "mutation_and_refresh_seconds": 1.0291359170000005,
+          "mutation_and_refresh_bytes": 458517552,
+          "with_private_input_and_graph_output_seconds": 3.295328724,
+          "with_private_input_and_graph_output_bytes": 1799686912,
+          "warm_compile_seconds": 0.0,
+          "warm_recompile_seconds": 0.0
+        },
+        "pse": {
+          "mutation_and_refresh_seconds": 3.5317949170000027,
+          "mutation_and_refresh_bytes": 1495095952,
+          "with_private_input_and_graph_output_seconds": 6.002364294000002,
+          "with_private_input_and_graph_output_bytes": 2836270480,
+          "with_private_input_graph_and_status_output_seconds": 6.316055794000002,
+          "with_private_input_graph_and_status_output_bytes": 3063150240,
+          "warm_compile_seconds": 0.0,
+          "warm_recompile_seconds": 0.0
+        }
+      }
+    }
+  },
+  "verification_counts": {
+    "normal_main": 16,
+    "normal_continuations": 4,
+    "normal_all_main_FP_and_payload_crossarm_equal": true,
+    "normal_all_continuations_crossarm_equal": true,
+    "profile_full_growth_observations": 21,
+    "replay_reference_and_capture_full_growths": 4,
+    "graph_replays": 8,
+    "geometry_main": 4,
+    "geometry_continuation": 1,
+    "geometry_extra_normal_reference": 1
+  },
+  "geometry": {
+    "decision": "Not a retained optimization; Merisier slower, Rauh conditionally skipped",
+    "all_main_exact": true,
+    "continuation_exact": true,
+    "hooks_restored": true,
+    "warm_CPU_samples": [
+      0.447143,
+      0.461673,
+      0.447996
+    ],
+    "warm_CPU_median": 0.447996,
+    "warm_bytes_median": 152420256,
+    "update_calls": 2320,
+    "flushed_axes": 583,
+    "pruned_axes": 417,
+    "case_decision": {
+      "merisier_cpu_gain": -0.16769318587599935,
+      "threshold": "CPU>=10% orbytes>=10% withCPUregression<=5%; exactmain+continuation required",
+      "merisier_bytes_gain": 0.08560674240132204,
+      "run_rauh": false
+    }
+  },
+  "budget": {
+    "cap_seconds": 1800,
+    "used_seconds": 739.9071519374847,
+    "remaining_seconds": 1060.0928480625153,
+    "children": [
+      {
+        "label": "baseline-profile",
+        "session": "2bce11a7",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793196914.145822,
+        "state": "stopped_complete",
+        "pid": 29994,
+        "stopped_at_unix": 1793197355.5498927,
+        "pipeline_execution_seconds": 252,
+        "observed_seconds": 441.40407061576843
+      },
+      {
+        "label": "replay",
+        "session": "3f1df312",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793197394.690144,
+        "state": "stopped_complete",
+        "pid": 40564,
+        "stopped_at_unix": 1793197545.9462202,
+        "pipeline_execution_seconds": 108,
+        "observed_seconds": 151.2560760974884
+      },
+      {
+        "label": "geometry",
+        "session": "da0e2f6e",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793197700.133955,
+        "state": "stopped_complete",
+        "pid": 44759,
+        "stopped_at_unix": 1793197847.3809602,
+        "pipeline_execution_seconds": 113,
+        "observed_seconds": 147.2470052242279
+      }
+    ]
+  },
+  "cleanup": {
+    "three_owned_children_stopped": true,
+    "all_exit_codes_zero": true,
+    "all_guards_logs_closed": true,
+    "controller_preserved": "35d42da5",
+    "viewer_preserved": "11a2a238",
+    "viewer_environment_requeried": true,
+    "proof": "owned-stop-proof.json",
+    "guard_renewals": 0
+  },
+  "source_verification": {
+    "frozen_source_changes": {
+      "amap-baseline": [],
+      "pse-baseline": [],
+      "mtg-baseline": [],
+      "plantgeom-baseline": []
+    },
+    "all_frozen_sources_unchanged": true,
+    "main_source_matches_archive": true,
+    "main_roadmap_sha256": "2dc6ff653dd8f4e984cf229fa0df43b771aa04beaba95185f41b7847d8400812"
+  },
+  "limits": [
+    "Selected caller-context stack shares are not exclusive process CPU or exact speedup ceilings; inclusive functions overlap.",
+    "Allocation samples are not allocation totals or rate-scaled estimates; PSE elapsed counters nest and are a separate diagnostic.",
+    "Replay is ordered mutation work, not an alternative simulation engine; no exact subtraction from complete growth.",
+    "Original recorder detaches operations independently; only within-operation mutable aliases are preserved.",
+    "Geometry diagnostic supports no callbacks/couplings/intermediate observers; exact Merisier does not validate general scheduling.",
+    "Host not isolated; unrelated jobs preserved. No mesh/light/physiology or CPP parity claim."
+  ]
+}

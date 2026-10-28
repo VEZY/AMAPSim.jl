@@ -1,0 +1,77 @@
+{
+  "cap_seconds": 1200,
+  "used_seconds": 1103.2969009876251,
+  "remaining_seconds": 96.70309901237488,
+  "children": [
+    {
+      "label": "baseline",
+      "session": "da566448",
+      "guard_seconds": 600,
+      "guard_renewals": 0,
+      "started_at_unix": 1793180839.772423,
+      "state": "stopped_complete",
+      "stopped_at_unix": 1793181241.471256,
+      "pid": 49805,
+      "observed_seconds": 401.698832988739
+    },
+    {
+      "label": "candidate",
+      "session": "4afb1fa4",
+      "guard_seconds": 600,
+      "guard_renewals": 0,
+      "state": "stopped_test_errors",
+      "started_at_unix": 1793181241.4712589,
+      "stopped_at_unix": 1793181479.284127,
+      "pid": 53194,
+      "tests_passed": 5637,
+      "tests_errored": 2,
+      "micro_started": false,
+      "primary_started": false,
+      "observed_seconds": 237.81286811828613
+    },
+    {
+      "label": "candidate-final",
+      "session": "a7309576",
+      "guard_seconds": 500,
+      "guard_renewals": 0,
+      "started_at_unix": 1793181571.111845,
+      "state": "stopped_growth_method_ambiguity",
+      "pid": 55695,
+      "stopped_at_unix": 1793181756.7877996,
+      "mtg_tests_passed": 6157,
+      "growth_tests_passed": 45,
+      "growth_tests_failed": 10,
+      "growth_tests_errored": 3,
+      "micro_started": false,
+      "primary_started": false,
+      "observed_seconds": 185.675954580307
+    },
+    {
+      "label": "candidate-repaired",
+      "session": "b38722a7",
+      "guard_seconds": 300,
+      "guard_renewals": 0,
+      "started_at_unix": 1793181847.298473,
+      "state": "stopped_complete",
+      "pid": 57898,
+      "stopped_at_unix": 1793181987.640208,
+      "mtg_retained_passed": 6157,
+      "growth_tests_passed": 58,
+      "micro_complete": true,
+      "primary_complete": true,
+      "observed_seconds": 140.341735124588
+    },
+    {
+      "label": "closing-baseline",
+      "session": "bb8c04b4",
+      "guard_seconds": 160,
+      "guard_renewals": 0,
+      "started_at_unix": 1793182072.910648,
+      "state": "stopped_complete",
+      "pid": 59802,
+      "stopped_at_unix": 1793182210.6781583,
+      "primary_complete": true,
+      "observed_seconds": 137.76751017570496
+    }
+  ]
+}

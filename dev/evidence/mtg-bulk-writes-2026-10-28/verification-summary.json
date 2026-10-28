@@ -1,0 +1,476 @@
+{
+  "task": "MTG shared lookup and NamedTuple writes",
+  "baseline_pins": {
+    "mtg": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+    "plantgeom": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+    "pse": "88c0bbffaaec2795ac0dd8dd15aa888faed60528",
+    "amap": "b09fff4a71feff54ac9e362d60a4056db6feeb28",
+    "roadmap_sha256": "650ead3996b6bb5649337069d908846c304b5fb07e75429ac6362c6e051f7103"
+  },
+  "candidate_commits": {
+    "mtg": "fd3c17d",
+    "plantgeom": "c0018cb"
+  },
+  "package_paths": {
+    "baseline-primary": {
+      "amap": "/private/tmp/amapsim-mtg-writes-20261028/amap-baseline",
+      "mtg": "/private/tmp/amapsim-mtg-writes-20261028/mtg-baseline",
+      "pse": "/private/tmp/amapsim-mtg-writes-20261028/pse-baseline"
+    },
+    "candidate-primary": {
+      "amap": "/private/tmp/amapsim-mtg-writes-20261028/amap-baseline",
+      "mtg": "/private/tmp/amapsim-mtg-writes-20261028/mtg-candidate",
+      "pse": "/private/tmp/amapsim-mtg-writes-20261028/pse-baseline"
+    },
+    "closing-baseline": {
+      "amap": "/private/tmp/amapsim-mtg-writes-20261028/amap-baseline",
+      "mtg": "/private/tmp/amapsim-mtg-writes-20261028/mtg-baseline",
+      "pse": "/private/tmp/amapsim-mtg-writes-20261028/pse-baseline"
+    }
+  },
+  "focused_tests": {
+    "mtg": {
+      "passed": 6157,
+      "failed": 0,
+      "errored": 0,
+      "selection": [
+        "test-columnar-updates.jl",
+        "test-columnar.jl",
+        "test-columnar-reads.jl",
+        "test-columnar-iteration-mutation.jl",
+        "test-delete-prune.jl"
+      ],
+      "source_unchanged_since_pass": true
+    },
+    "plantgeom_growth_api": {
+      "passed": 58,
+      "failed": 0,
+      "errored": 0
+    }
+  },
+  "exact_growth_checks": {
+    "complete_main_growth_repeats": 24,
+    "complete_continuations": 6,
+    "all_complete": true,
+    "all_asserted_state_queue_rng_equal": true,
+    "all_main_fingerprints_crossarm_equal": true,
+    "all_continuation_fingerprints_crossarm_equal": true
+  },
+  "primary": {
+    "baseline-primary": {
+      "merisier": {
+        "warm_cpu_seconds": [
+          0.282347,
+          0.276562,
+          0.270931
+        ],
+        "warm_wall_seconds": [
+          0.280361167,
+          0.274657083,
+          0.26871575
+        ],
+        "warm_medians": {
+          "cpu_seconds": 0.276562,
+          "seconds": 0.274657083,
+          "allocated_bytes": 150199856,
+          "allocation_count": 3451854,
+          "gc_seconds": 0.0,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "excluded_first_cpu_seconds": 7.965529,
+        "excluded_first_growth": {
+          "allocated_bytes": 1566312000,
+          "allocation_count": 28756897,
+          "compile_seconds": 7.621459827,
+          "gc_seconds": 0.123063042,
+          "recompile_seconds": 0.0,
+          "seconds": 7.952129
+        },
+        "node_count": 7667,
+        "continuation_node_count": 13014
+      },
+      "rauh": {
+        "warm_cpu_seconds": [
+          4.68675,
+          4.790631,
+          4.800613
+        ],
+        "warm_wall_seconds": [
+          4.66463,
+          4.78209625,
+          4.78191575
+        ],
+        "warm_medians": {
+          "cpu_seconds": 4.790631,
+          "seconds": 4.78191575,
+          "allocated_bytes": 2257467984,
+          "allocation_count": 52272704,
+          "gc_seconds": 0.446296623,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "excluded_first_cpu_seconds": 7.473941,
+        "excluded_first_growth": {
+          "allocated_bytes": 2499439824,
+          "allocation_count": 56452594,
+          "compile_seconds": 2.545917125,
+          "gc_seconds": 0.486755708,
+          "recompile_seconds": 0.0,
+          "seconds": 7.464841375
+        },
+        "node_count": 81613,
+        "continuation_node_count": 102001
+      }
+    },
+    "candidate-primary": {
+      "merisier": {
+        "warm_cpu_seconds": [
+          0.25532,
+          0.25296,
+          0.256279
+        ],
+        "warm_wall_seconds": [
+          0.253501709,
+          0.25113575,
+          0.254620209
+        ],
+        "warm_medians": {
+          "cpu_seconds": 0.25532,
+          "seconds": 0.253501709,
+          "allocated_bytes": 142397632,
+          "allocation_count": 3210038,
+          "gc_seconds": 0.0,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "excluded_first_cpu_seconds": 7.997417,
+        "excluded_first_growth": {
+          "allocated_bytes": 1565035472,
+          "allocation_count": 28606135,
+          "compile_seconds": 7.705608298,
+          "gc_seconds": 0.0981255,
+          "recompile_seconds": 0.0,
+          "seconds": 7.981617583
+        },
+        "node_count": 7667,
+        "continuation_node_count": 13014
+      },
+      "rauh": {
+        "warm_cpu_seconds": [
+          4.677621,
+          4.664939,
+          4.740809
+        ],
+        "warm_wall_seconds": [
+          4.647868292,
+          4.654598458,
+          4.761994333
+        ],
+        "warm_medians": {
+          "cpu_seconds": 4.677621,
+          "seconds": 4.654598458,
+          "allocated_bytes": 2196932944,
+          "allocation_count": 50436053,
+          "gc_seconds": 0.433866791,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "excluded_first_cpu_seconds": 7.401221,
+        "excluded_first_growth": {
+          "allocated_bytes": 2439964064,
+          "allocation_count": 54615979,
+          "compile_seconds": 2.525855833,
+          "gc_seconds": 0.548334874,
+          "recompile_seconds": 0.0,
+          "seconds": 7.351405708
+        },
+        "node_count": 81613,
+        "continuation_node_count": 102001
+      }
+    },
+    "closing-baseline": {
+      "merisier": {
+        "warm_cpu_seconds": [
+          0.268343,
+          0.26649,
+          0.262909
+        ],
+        "warm_wall_seconds": [
+          0.266210208,
+          0.264448333,
+          0.260812375
+        ],
+        "warm_medians": {
+          "cpu_seconds": 0.26649,
+          "seconds": 0.264448333,
+          "allocated_bytes": 150197024,
+          "allocation_count": 3451815,
+          "gc_seconds": 0.0,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "excluded_first_cpu_seconds": 8.003469,
+        "excluded_first_growth": {
+          "allocated_bytes": 1572135584,
+          "allocation_count": 28838295,
+          "compile_seconds": 7.646671836,
+          "gc_seconds": 0.111048876,
+          "recompile_seconds": 0.0,
+          "seconds": 7.952889583
+        },
+        "node_count": 7667,
+        "continuation_node_count": 13014
+      },
+      "rauh": {
+        "warm_cpu_seconds": [
+          4.984076,
+          4.716474,
+          5.139494
+        ],
+        "warm_wall_seconds": [
+          4.953314208,
+          4.684175917,
+          5.117836958
+        ],
+        "warm_medians": {
+          "cpu_seconds": 4.984076,
+          "seconds": 4.953314208,
+          "allocated_bytes": 2257483104,
+          "allocation_count": 52272878,
+          "gc_seconds": 0.682184876,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "excluded_first_cpu_seconds": 7.703056,
+        "excluded_first_growth": {
+          "allocated_bytes": 2499449600,
+          "allocation_count": 56452972,
+          "compile_seconds": 2.643660002,
+          "gc_seconds": 0.68516625,
+          "recompile_seconds": 0.0,
+          "seconds": 7.701777
+        },
+        "node_count": 81613,
+        "continuation_node_count": 102001
+      }
+    }
+  },
+  "micro_append": {
+    "baseline": {
+      "complete": true,
+      "rows": 72,
+      "all_parity": true,
+      "cases": {
+        "one-exact": {
+          "cpu_seconds": 0.002622,
+          "seconds": 0.002533834,
+          "allocated_bytes": 2402368,
+          "allocation_count": 70032,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "one-nullable": {
+          "cpu_seconds": 0.004201,
+          "seconds": 0.004109584,
+          "allocated_bytes": 1922352,
+          "allocation_count": 60032,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "one-mixed": {
+          "cpu_seconds": 0.009001,
+          "seconds": 0.008856542,
+          "allocated_bytes": 2563776,
+          "allocation_count": 100053,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "many-exact": {
+          "cpu_seconds": 0.002547,
+          "seconds": 0.002458459,
+          "allocated_bytes": 2402352,
+          "allocation_count": 70031,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "many-nullable": {
+          "cpu_seconds": 0.00393,
+          "seconds": 0.003843083,
+          "allocated_bytes": 2038512,
+          "allocation_count": 67352,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "many-mixed": {
+          "cpu_seconds": 0.008374,
+          "seconds": 0.008241792,
+          "allocated_bytes": 2955792,
+          "allocation_count": 124510,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        }
+      }
+    },
+    "candidate": {
+      "complete": true,
+      "rows": 72,
+      "all_parity": true,
+      "cases": {
+        "one-exact": {
+          "cpu_seconds": 0.000343,
+          "seconds": 0.0002605,
+          "allocated_bytes": 2368,
+          "allocation_count": 32,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "one-nullable": {
+          "cpu_seconds": 0.001118,
+          "seconds": 0.001102708,
+          "allocated_bytes": 96,
+          "allocation_count": 3,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "one-mixed": {
+          "cpu_seconds": 0.00454,
+          "seconds": 0.004448042,
+          "allocated_bytes": 482352,
+          "allocation_count": 30032,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "many-exact": {
+          "cpu_seconds": 0.000417,
+          "seconds": 0.000331875,
+          "allocated_bytes": 2352,
+          "allocation_count": 31,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "many-nullable": {
+          "cpu_seconds": 0.001241,
+          "seconds": 0.001161791,
+          "allocated_bytes": 119696,
+          "allocation_count": 7366,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "many-mixed": {
+          "cpu_seconds": 0.004517,
+          "seconds": 0.004445708,
+          "allocated_bytes": 872448,
+          "allocation_count": 54470,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        }
+      }
+    }
+  },
+  "measurement_limits": [
+    "One excluded first pass after package import; candidate also ran focused tests first; not cold process startup.",
+    "All warm growth and micro compile/recompile times zero.",
+    "Primary clocks include growth and final status refresh; exclude parse,initialization,fingerprints,explicit GC; no mesh/light/physiology.",
+    "Unrelated PSE CI Julia jobs and Kaimon server active during candidate; raw ambient snapshot preserved.",
+    "Rauh CPU sample ranges overlap; no precise causal whole-growth speedup claimed."
+  ],
+  "budget": {
+    "cap_seconds": 1200,
+    "used_seconds": 1103.2969009876251,
+    "remaining_seconds": 96.70309901237488,
+    "children": [
+      {
+        "label": "baseline",
+        "session": "da566448",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793180839.772423,
+        "state": "stopped_complete",
+        "stopped_at_unix": 1793181241.471256,
+        "pid": 49805,
+        "observed_seconds": 401.698832988739
+      },
+      {
+        "label": "candidate",
+        "session": "4afb1fa4",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "state": "stopped_test_errors",
+        "started_at_unix": 1793181241.4712589,
+        "stopped_at_unix": 1793181479.284127,
+        "pid": 53194,
+        "tests_passed": 5637,
+        "tests_errored": 2,
+        "micro_started": false,
+        "primary_started": false,
+        "observed_seconds": 237.81286811828613
+      },
+      {
+        "label": "candidate-final",
+        "session": "a7309576",
+        "guard_seconds": 500,
+        "guard_renewals": 0,
+        "started_at_unix": 1793181571.111845,
+        "state": "stopped_growth_method_ambiguity",
+        "pid": 55695,
+        "stopped_at_unix": 1793181756.7877996,
+        "mtg_tests_passed": 6157,
+        "growth_tests_passed": 45,
+        "growth_tests_failed": 10,
+        "growth_tests_errored": 3,
+        "micro_started": false,
+        "primary_started": false,
+        "observed_seconds": 185.675954580307
+      },
+      {
+        "label": "candidate-repaired",
+        "session": "b38722a7",
+        "guard_seconds": 300,
+        "guard_renewals": 0,
+        "started_at_unix": 1793181847.298473,
+        "state": "stopped_complete",
+        "pid": 57898,
+        "stopped_at_unix": 1793181987.640208,
+        "mtg_retained_passed": 6157,
+        "growth_tests_passed": 58,
+        "micro_complete": true,
+        "primary_complete": true,
+        "observed_seconds": 140.341735124588
+      },
+      {
+        "label": "closing-baseline",
+        "session": "bb8c04b4",
+        "guard_seconds": 160,
+        "guard_renewals": 0,
+        "started_at_unix": 1793182072.910648,
+        "state": "stopped_complete",
+        "pid": 59802,
+        "stopped_at_unix": 1793182210.6781583,
+        "primary_complete": true,
+        "observed_seconds": 137.76751017570496
+      }
+    ]
+  },
+  "cleanup": {
+    "all_owned_stopped": true,
+    "controller_preserved": "35d42da5",
+    "viewer_preserved": "11a2a238",
+    "guard_renewals": 0,
+    "proof": "owned-stop-proof.json"
+  },
+  "verification_metadata": "verification-metadata.json",
+  "source_hashes": "final-source-sha256.json",
+  "raw_files": [
+    "baseline-primary-measurements.toml",
+    "candidate-primary-measurements.toml",
+    "closing-baseline-measurements.toml",
+    "baseline-microreplay.toml",
+    "candidate-microreplay.toml",
+    "candidate-focused.toml",
+    "candidate-final-run.json",
+    "candidate-repaired-check.json",
+    "closing-baseline-check.json",
+    "candidate-ambient-cpu.txt"
+  ]
+}

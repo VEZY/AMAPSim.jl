@@ -1,0 +1,1317 @@
+append_sha256 = "53c3b5001311d6e93ac652b5952cf9232e8f1880d0e38cb015fbefd510105e36"
+attributes_sha256 = "802f5bd4eb0c36ab8e940ea0fe3fa05cfa70b04d85973c25d7573c717d44c26b"
+complete = true
+julia = "1.13.1"
+label = "candidate"
+mtg_source = "/private/tmp/amapsim-mtg-writes-20261028/mtg-candidate"
+steady_state_only = true
+
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 0
+updates = 10000
+variant = "scalar5"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 112
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.000398
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000391875
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 0
+updates = 10000
+variant = "append"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000359
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00026575
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 1
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000321
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000252542
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 1
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000467
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000390541
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 2
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 112
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.000417
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000411208
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 2
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2448
+    allocation_count = 34
+    compile_seconds = 0.0
+    cpu_seconds = 0.00037
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000263958
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 3
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000343
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0002605
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 3
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2656
+    allocation_count = 33
+    compile_seconds = 0.0
+    cpu_seconds = 0.000468
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000382834
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 4
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000473
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000377167
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 4
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000335
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000255375
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 5
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000346
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000260959
+[[rows]]
+case = "one-exact"
+nodes = 1
+parity = true
+sample = 5
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2368
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.000449
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000382375
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 0
+updates = 10000
+variant = "scalar5"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 96
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.001637
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001631667
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 0
+updates = 10000
+variant = "append"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 1264
+    allocation_count = 21
+    compile_seconds = 0.0
+    cpu_seconds = 0.001195
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001119666
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 1
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 96
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.00111
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00110125
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 1
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 1296
+    allocation_count = 22
+    compile_seconds = 0.0
+    cpu_seconds = 0.001657
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001561375
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 2
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.00168
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001596
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 2
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 96
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.001107
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001102708
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 3
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.001199
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001120833
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 3
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 96
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.001578
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001569041
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 4
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.001705
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001610541
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 4
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 96
+    allocation_count = 3
+    compile_seconds = 0.0
+    cpu_seconds = 0.001118
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001109667
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 5
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2640
+    allocation_count = 33
+    compile_seconds = 0.0
+    cpu_seconds = 0.001205
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001088625
+[[rows]]
+case = "one-nullable"
+nodes = 1
+parity = true
+sample = 5
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.001745
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001656959
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 0
+updates = 10000
+variant = "scalar5"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004982
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004914958
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 0
+updates = 10000
+variant = "append"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004593
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004517125
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 1
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004494
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004410042
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 1
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004936
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004847959
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 2
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004821
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00473075
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 2
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004622
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004553875
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 3
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.00454
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004448042
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 3
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004783
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004695833
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 4
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004845
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00475675
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 4
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482576
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004514
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004423042
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 5
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004614
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004548375
+[[rows]]
+case = "one-mixed"
+nodes = 1
+parity = true
+sample = 5
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 482352
+    allocation_count = 30032
+    compile_seconds = 0.0
+    cpu_seconds = 0.004863
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004781
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 0
+updates = 10000
+variant = "scalar5"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 1264
+    allocation_count = 20
+    compile_seconds = 0.0
+    cpu_seconds = 0.000509
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000420334
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 0
+updates = 10000
+variant = "append"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000428
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000326
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 1
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000436
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000331875
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 1
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.00053
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0004445
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 2
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000504
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000417375
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 2
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000413
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000329334
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 3
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2640
+    allocation_count = 32
+    compile_seconds = 0.0
+    cpu_seconds = 0.0004
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000325833
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 3
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 96
+    allocation_count = 2
+    compile_seconds = 0.0
+    cpu_seconds = 0.000424
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000414458
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 4
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000534
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000458625
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 4
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000445
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0003435
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 5
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000417
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000333
+[[rows]]
+case = "many-exact"
+nodes = 1000
+parity = true
+sample = 5
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 2352
+    allocation_count = 31
+    compile_seconds = 0.0
+    cpu_seconds = 0.000499
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000416125
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 0
+updates = 10000
+variant = "scalar5"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001648
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001571458
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 0
+updates = 10000
+variant = "append"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001248
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0011665
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 1
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001242
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001155875
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 1
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001726
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001641792
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 2
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.00172
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001613334
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 2
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119984
+    allocation_count = 7367
+    compile_seconds = 0.0
+    cpu_seconds = 0.001276
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0011845
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 3
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.00124
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001167792
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 3
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001724
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001632583
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 4
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001583
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00149325
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 4
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001237
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001152166
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 5
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119696
+    allocation_count = 7366
+    compile_seconds = 0.0
+    cpu_seconds = 0.001241
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001161791
+[[rows]]
+case = "many-nullable"
+nodes = 1000
+parity = true
+sample = 5
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 119776
+    allocation_count = 7368
+    compile_seconds = 0.0
+    cpu_seconds = 0.001646
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001541209
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 0
+updates = 10000
+variant = "scalar5"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 873536
+    allocation_count = 54481
+    compile_seconds = 0.0
+    cpu_seconds = 0.004577
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004480667
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 0
+updates = 10000
+variant = "append"
+warm = false
+
+    [rows.metrics]
+    allocated_bytes = 873824
+    allocation_count = 54482
+    compile_seconds = 0.0
+    cpu_seconds = 0.004524
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0044315
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 1
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 872448
+    allocation_count = 54470
+    compile_seconds = 0.0
+    cpu_seconds = 0.004517
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004437916
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 1
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 873472
+    allocation_count = 54480
+    compile_seconds = 0.0
+    cpu_seconds = 0.004627
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004529875
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 2
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 873536
+    allocation_count = 54481
+    compile_seconds = 0.0
+    cpu_seconds = 0.004571
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004480875
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 2
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 873536
+    allocation_count = 54481
+    compile_seconds = 0.0
+    cpu_seconds = 0.004537
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004445167
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 3
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 871280
+    allocation_count = 54452
+    compile_seconds = 0.0
+    cpu_seconds = 0.004498
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004494083
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 3
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 871280
+    allocation_count = 54452
+    compile_seconds = 0.0
+    cpu_seconds = 0.004585
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004585625
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 4
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 873536
+    allocation_count = 54481
+    compile_seconds = 0.0
+    cpu_seconds = 0.004665
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004583709
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 4
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 871280
+    allocation_count = 54452
+    compile_seconds = 0.0
+    cpu_seconds = 0.004482
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004590958
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 5
+updates = 10000
+variant = "append"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 873536
+    allocation_count = 54481
+    compile_seconds = 0.0
+    cpu_seconds = 0.00452
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.004445708
+[[rows]]
+case = "many-mixed"
+nodes = 1000
+parity = true
+sample = 5
+updates = 10000
+variant = "scalar5"
+warm = true
+
+    [rows.metrics]
+    allocated_bytes = 873536
+    allocation_count = 54481
+    compile_seconds = 0.0
+    cpu_seconds = 0.004637
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00452175
+
+[[summary]]
+case = "one-exact"
+median_allocated_bytes = 2368.0
+median_cpu_seconds = 0.000467
+median_seconds = 0.000382834
+variant = "scalar5"
+warm_samples = 5
+[[summary]]
+case = "one-exact"
+median_allocated_bytes = 2368.0
+median_cpu_seconds = 0.000343
+median_seconds = 0.0002605
+variant = "append"
+warm_samples = 5
+[[summary]]
+case = "one-nullable"
+median_allocated_bytes = 2352.0
+median_cpu_seconds = 0.00168
+median_seconds = 0.001596
+variant = "scalar5"
+warm_samples = 5
+[[summary]]
+case = "one-nullable"
+median_allocated_bytes = 96.0
+median_cpu_seconds = 0.001118
+median_seconds = 0.001102708
+variant = "append"
+warm_samples = 5
+[[summary]]
+case = "one-mixed"
+median_allocated_bytes = 482352.0
+median_cpu_seconds = 0.004845
+median_seconds = 0.00475675
+variant = "scalar5"
+warm_samples = 5
+[[summary]]
+case = "one-mixed"
+median_allocated_bytes = 482352.0
+median_cpu_seconds = 0.00454
+median_seconds = 0.004448042
+variant = "append"
+warm_samples = 5
+[[summary]]
+case = "many-exact"
+median_allocated_bytes = 2352.0
+median_cpu_seconds = 0.000504
+median_seconds = 0.000417375
+variant = "scalar5"
+warm_samples = 5
+[[summary]]
+case = "many-exact"
+median_allocated_bytes = 2352.0
+median_cpu_seconds = 0.000417
+median_seconds = 0.000331875
+variant = "append"
+warm_samples = 5
+[[summary]]
+case = "many-nullable"
+median_allocated_bytes = 119696.0
+median_cpu_seconds = 0.00172
+median_seconds = 0.001613334
+variant = "scalar5"
+warm_samples = 5
+[[summary]]
+case = "many-nullable"
+median_allocated_bytes = 119696.0
+median_cpu_seconds = 0.001241
+median_seconds = 0.001161791
+variant = "append"
+warm_samples = 5
+[[summary]]
+case = "many-mixed"
+median_allocated_bytes = 873536.0
+median_cpu_seconds = 0.004627
+median_seconds = 0.004529875
+variant = "scalar5"
+warm_samples = 5
+[[summary]]
+case = "many-mixed"
+median_allocated_bytes = 872448.0
+median_cpu_seconds = 0.004517
+median_seconds = 0.004445708
+variant = "append"
+warm_samples = 5

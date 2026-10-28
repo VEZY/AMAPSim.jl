@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "merisier": {
+      "warm_samples": 3,
+      "cpu_seconds": 0.276562,
+      "cpu_range": [
+        0.270931,
+        0.282347
+      ],
+      "seconds": 0.274657083,
+      "allocated_bytes": 150199856,
+      "allocation_count": 3451854
+    },
+    "rauh": {
+      "warm_samples": 3,
+      "cpu_seconds": 4.790631,
+      "cpu_range": [
+        4.68675,
+        4.800613
+      ],
+      "seconds": 4.78191575,
+      "allocated_bytes": 2257467984,
+      "allocation_count": 52272704
+    }
+  },
+  "candidate": {
+    "merisier": {
+      "warm_samples": 3,
+      "cpu_seconds": 0.25532,
+      "cpu_range": [
+        0.25296,
+        0.256279
+      ],
+      "seconds": 0.253501709,
+      "allocated_bytes": 142397632,
+      "allocation_count": 3210038
+    },
+    "rauh": {
+      "warm_samples": 3,
+      "cpu_seconds": 4.677621,
+      "cpu_range": [
+        4.664939,
+        4.740809
+      ],
+      "seconds": 4.654598458,
+      "allocated_bytes": 2196932944,
+      "allocation_count": 50436053
+    }
+  },
+  "closing-baseline": {
+    "merisier": {
+      "warm_samples": 3,
+      "cpu_seconds": 0.26649,
+      "cpu_range": [
+        0.262909,
+        0.268343
+      ],
+      "seconds": 0.264448333,
+      "allocated_bytes": 150197024,
+      "allocation_count": 3451815
+    },
+    "rauh": {
+      "warm_samples": 3,
+      "cpu_seconds": 4.984076,
+      "cpu_range": [
+        4.716474,
+        5.139494
+      ],
+      "seconds": 4.953314208,
+      "allocated_bytes": 2257483104,
+      "allocation_count": 52272878
+    }
+  }
+}

@@ -838,9 +838,23 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   généralement pas être réutilisées : diamètre et index depuis la fin évoluent
   encore. États finaux, continuations et RNG comparés concordent ; tests ciblés
   et audit candidat par événement restent non validés, le prototype étant rejeté.
-  Prochaine piste : mutualiser les accès/écritures d'attributs MTG, puis mesurer
-  le parcours complet avant adoption. Voir le
+  Ce refus mène au lot d'écritures MTG ci-dessous. Voir le
   [diagnostic et les mesures](dev/evidence/axis-dimension-cache-2026-10-28/README.md).
+  **Écritures MTG groupées (2026-10-28) :** 18 lignes de méthodes MTG résolvent
+  une fois par `NamedTuple` le stockage, le bucket et la ligne ; neuf lignes
+  PlantGeom utilisent l'API publique `append!` avec les mêmes écritures ordonnées.
+  Les [PR MTG #113](https://github.com/VEZY/MultiScaleTreeGraph.jl/pull/113) et
+  [PlantGeom #181](https://github.com/VEZY/PlantGeom.jl/pull/181) sont poussées et
+  ouvertes pour revue ; les dépendances ordinaires AMAPSim ne les intègrent pas
+  encore. Sur six microcas, CPU observé -46 à -87 % ; sur Merisier6/Rauh8 complets,
+  octets alloués -5,19 %/-2,68 %, CPU médian -4,2 à -7,7 %/-2,4 à -6,1 % selon
+  les références d'ouverture et de clôture. Les plages Rauh se recouvrent sous
+  charge concurrente : ce sont des gains modestes, sans preuve d'un facteur ×100.
+  Les 6 157 assertions MTG et 58 PlantGeom passent ; 24 croissances et six
+  continuations conservent états, registre, événements et RNG exactement.
+  Plafond Kaimon respecté : 1 103,30/1 200 s ; cinq enfants possédés arrêtés.
+  Le parcours quadratique des dimensions reste ouvert. Voir le
+  [bilan reproductible](dev/evidence/mtg-bulk-writes-2026-10-28/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

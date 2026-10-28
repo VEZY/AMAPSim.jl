@@ -1,0 +1,38 @@
+{
+  "mtg": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+  "plantgeom": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+  "pse": "88c0bbffaaec2795ac0dd8dd15aa888faed60528",
+  "amap": "b09fff4a71feff54ac9e362d60a4056db6feeb28",
+  "roadmap_sha256": "650ead3996b6bb5649337069d908846c304b5fb07e75429ac6362c6e051f7103",
+  "mtg_candidate_commit": "fd3c17d45242e719bca91ee7e7755ede988db95b",
+  "plantgeom_candidate_commit": "c0018cb7d552e376a806c43765c1726c5cc99e2c",
+  "upstream_pull_requests": {
+    "mtg": "https://github.com/VEZY/MultiScaleTreeGraph.jl/pull/113",
+    "plantgeom": "https://github.com/VEZY/PlantGeom.jl/pull/181"
+  },
+  "raw_reports_sha256": {
+    "summary.json": "7d9efc0cece6c63e62e48a3e213d5658d6f484e3d94e92f2632db27d1498c48b",
+    "control-fingerprints.toml": "8362a18260621dc96610e668299dd186c5ccc94d205cfc6b301bdd2a747b3a07",
+    "candidate-microreplay.toml": "b0c8d2bc881b7259c7b000e7e01db08d0bc022b7755faf9d3cce59346e6a4059",
+    "baseline-primary-measurements.toml": "06cbfed6d492fd5541094fe6e4589fc150efeca579401ef6505bd89ef07acc3e",
+    "verification-summary.json": "b67c3dba2cc3b8a34ff70df5067d4519ba42a52ce6207639d1d595faa39ed0a8",
+    "owned-stop-proof.json": "56d8dd1e70470a8a6ef07394a2031c9a14c734f0d196289385657ace490930be",
+    "budget-ledger.json": "75fc33e8147c2d2dbde939b04b5a4938bf46ddca478550c5f2f97afe4d7565a6",
+    "closing-baseline-measurements.toml": "23260a2b61fba800f43d8397eb0a6376d8c4a99931da28a189af488f0d679516",
+    "baseline-microreplay.toml": "f6c8c1d5bde816fe2775652c4f222c57d492b712be7ccc22e01c00bef76fecd2",
+    "candidate-primary-measurements.toml": "8342bc647d82f65fd2f85b0e40aa646c9510fcca68aac6e60a9f8132ef7271bf"
+  },
+  "final_sources_sha256": {
+    "mtg-candidate/src/types/Attributes.jl": "802f5bd4eb0c36ab8e940ea0fe3fa05cfa70b04d85973c25d7573c717d44c26b",
+    "mtg-candidate/src/compute_MTG/append_attributes.jl": "53c3b5001311d6e93ac652b5952cf9232e8f1880d0e38cb015fbefd510105e36",
+    "mtg-candidate/test/test-columnar-updates.jl": "bab7fdde3c02375e43bd15207ee340b47f9b997716591df9ea251ce9f0d463cd",
+    "plantgeom-candidate/src/growth/growth_api.jl": "b37b118959fe8a812cf05f5759f6368499a0384588df91e752a03c5ec97f999b",
+    "plantgeom-candidate/test/test-growth-api.jl": "e1d6c2b8cf0eef6f3dc48a586cdcaad659b170efd42c86f56ba8fe17a35bdc2f"
+  },
+  "resolved_environment_files_sha256": {
+    "baseline-environment/Manifest.toml": "75e296576d354cd5eb745b97cb82de9ed754f3f19409c0799a0eface381af080",
+    "baseline-environment/Project.toml": "7781b75159eeec6bf06844d3397e077f8418f640972b7bbb503a4a16091e70b3",
+    "candidate-environment/Manifest.toml": "802991576e3f4973350c4e3aeec80d059f865f250f5d06e52dc73918e8c484bc",
+    "candidate-environment/Project.toml": "3fbbb73906c7005d8f3b8420567b0b4adc7f7fd04eaba2622aa9ab5989d3f781"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "5-element Vector{@NamedTuple{key::Symbol, running::Bool, exitcode::Int64, guard_open::Bool, log_open::Bool}}:\n (key = :baseline, running = 0, exitcode = 0, guard_open = 0, log_open = 0)\n (key = :candidate, running = 0, exitcode = 0, guard_open = 0, log_open = 0)\n (key = :candidate_final, running = 0, exitcode = 0, guard_open = 0, log_open = 0)\n (key = :candidate_repaired, running = 0, exitcode = 0, guard_open = 0, log_open = 0)\n (key = :closing_baseline, running = 0, exitcode = 0, guard_open = 0, log_open = 0)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "5b778da7"
+  }
+}

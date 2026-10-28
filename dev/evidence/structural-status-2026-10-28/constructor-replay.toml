@@ -1,0 +1,151 @@
+allocation_gate_passed = true
+candidate = true
+complete = true
+label = "candidate-v2-final"
+scope = "1000 independent escaping rows; five mixed typed values including shared mutable payload; output retained outside clocks"
+semantic_gate_passed = true
+
+[[rows]]
+iteration = 0
+per_row_RefValue_cells = 5
+retained_rows = 1000
+variant = "canonical"
+
+    [rows.metrics]
+    allocated_bytes = 160272
+    allocation_count = 7004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.3917e-5
+[[rows]]
+iteration = 1
+per_row_RefValue_cells = 5
+retained_rows = 1000
+variant = "canonical"
+
+    [rows.metrics]
+    allocated_bytes = 160272
+    allocation_count = 7004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.0e-5
+[[rows]]
+iteration = 2
+per_row_RefValue_cells = 5
+retained_rows = 1000
+variant = "canonical"
+
+    [rows.metrics]
+    allocated_bytes = 160272
+    allocation_count = 7004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.9416e-5
+[[rows]]
+iteration = 3
+per_row_RefValue_cells = 5
+retained_rows = 1000
+variant = "canonical"
+
+    [rows.metrics]
+    allocated_bytes = 160272
+    allocation_count = 7004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 2.0417e-5
+[[rows]]
+iteration = 4
+per_row_RefValue_cells = 5
+retained_rows = 1000
+variant = "canonical"
+
+    [rows.metrics]
+    allocated_bytes = 161520
+    allocation_count = 7019
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.8541e-5
+[[rows]]
+iteration = 5
+per_row_RefValue_cells = 5
+retained_rows = 1000
+variant = "canonical"
+
+    [rows.metrics]
+    allocated_bytes = 160272
+    allocation_count = 7004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.725e-5
+[[rows]]
+iteration = 0
+per_row_RefValue_cells = 0
+retained_rows = 1000
+variant = "structural"
+
+    [rows.metrics]
+    allocated_bytes = 128272
+    allocation_count = 3004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.2666e-5
+[[rows]]
+iteration = 1
+per_row_RefValue_cells = 0
+retained_rows = 1000
+variant = "structural"
+
+    [rows.metrics]
+    allocated_bytes = 128272
+    allocation_count = 3004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.625e-6
+[[rows]]
+iteration = 2
+per_row_RefValue_cells = 0
+retained_rows = 1000
+variant = "structural"
+
+    [rows.metrics]
+    allocated_bytes = 128272
+    allocation_count = 3004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.0291e-5
+[[rows]]
+iteration = 3
+per_row_RefValue_cells = 0
+retained_rows = 1000
+variant = "structural"
+
+    [rows.metrics]
+    allocated_bytes = 128272
+    allocation_count = 3004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.1667e-5
+[[rows]]
+iteration = 4
+per_row_RefValue_cells = 0
+retained_rows = 1000
+variant = "structural"
+
+    [rows.metrics]
+    allocated_bytes = 128272
+    allocation_count = 3004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 1.125e-5
+[[rows]]
+iteration = 5
+per_row_RefValue_cells = 0
+retained_rows = 1000
+variant = "structural"
+
+    [rows.metrics]
+    allocated_bytes = 128272
+    allocation_count = 3004
+    compile_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 9.708e-6

@@ -1,0 +1,146 @@
+{
+  "baseline-primary": {
+    "merisier": {
+      "cpu_seconds": 0.288024,
+      "cpu_samples": [
+        0.274886,
+        0.289055,
+        0.288024
+      ],
+      "complete_growth": {
+        "seconds": 0.28583875,
+        "allocated_bytes": 167902848,
+        "allocation_count": 3980036
+      },
+      "growth": {
+        "seconds": 0.274944459,
+        "allocated_bytes": 150421248,
+        "allocation_count": 3451861
+      },
+      "final_ordinary_access": {
+        "seconds": 0.010976167,
+        "allocated_bytes": 17481344,
+        "allocation_count": 528157
+      }
+    },
+    "rauh": {
+      "cpu_seconds": 5.627843,
+      "cpu_samples": [
+        5.501937,
+        5.627843,
+        6.119268
+      ],
+      "complete_growth": {
+        "seconds": 5.654860125,
+        "allocated_bytes": 2484777776,
+        "allocation_count": 59246545
+      },
+      "growth": {
+        "seconds": 5.343843542,
+        "allocated_bytes": 2256074256,
+        "allocation_count": 52275741
+      },
+      "final_ordinary_access": {
+        "seconds": 0.176545166,
+        "allocated_bytes": 228701936,
+        "allocation_count": 6970656
+      }
+    }
+  },
+  "candidate-v2-final-primary": {
+    "merisier": {
+      "cpu_seconds": 0.340961,
+      "cpu_samples": [
+        0.339274,
+        0.340961,
+        0.354504
+      ],
+      "complete_growth": {
+        "seconds": 0.338451292,
+        "allocated_bytes": 170183840,
+        "allocation_count": 4009703
+      },
+      "growth": {
+        "seconds": 0.286667791,
+        "allocated_bytes": 142762000,
+        "allocation_count": 3341520
+      },
+      "final_ordinary_access": {
+        "seconds": 0.0513315,
+        "allocated_bytes": 27420256,
+        "allocation_count": 668148
+      }
+    },
+    "rauh": {
+      "cpu_seconds": 5.831388,
+      "cpu_samples": [
+        5.701556,
+        6.182906,
+        5.831388
+      ],
+      "complete_growth": {
+        "seconds": 5.920294042,
+        "allocated_bytes": 2476091376,
+        "allocation_count": 59426572
+      },
+      "growth": {
+        "seconds": 5.177140791,
+        "allocated_bytes": 2153172224,
+        "allocation_count": 50985289
+      },
+      "final_ordinary_access": {
+        "seconds": 0.629988667,
+        "allocated_bytes": 322916720,
+        "allocation_count": 8441327
+      }
+    }
+  },
+  "closing-baseline-primary": {
+    "merisier": {
+      "cpu_seconds": 0.278635,
+      "cpu_samples": [
+        0.281284,
+        0.278248,
+        0.278635
+      ],
+      "complete_growth": {
+        "seconds": 0.279023,
+        "allocated_bytes": 167897264,
+        "allocation_count": 3979968
+      },
+      "growth": {
+        "seconds": 0.268245667,
+        "allocated_bytes": 150416816,
+        "allocation_count": 3451804
+      },
+      "final_ordinary_access": {
+        "seconds": 0.010764958,
+        "allocated_bytes": 17481056,
+        "allocation_count": 528156
+      }
+    },
+    "rauh": {
+      "cpu_seconds": 5.259206,
+      "cpu_samples": [
+        5.280759,
+        5.18797,
+        5.259206
+      ],
+      "complete_growth": {
+        "seconds": 5.263946667,
+        "allocated_bytes": 2481443184,
+        "allocation_count": 59245335
+      },
+      "growth": {
+        "seconds": 4.810790542,
+        "allocated_bytes": 2252737328,
+        "allocation_count": 52274613
+      },
+      "final_ordinary_access": {
+        "seconds": 0.484826125,
+        "allocated_bytes": 228699680,
+        "allocation_count": 6970627
+      }
+    }
+  }
+}

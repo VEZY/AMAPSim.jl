@@ -1,0 +1,60 @@
+{
+  "pse": {
+    "commit": "9a626cef0c0f312056cf88b64bb5a35427218256",
+    "tree": "a5b2a64564d73e44631097f4d2404309711734a0"
+  },
+  "mtg": {
+    "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+    "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee"
+  },
+  "plantgeom": {
+    "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+    "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13"
+  },
+  "amap": {
+    "commit": "29e18b44093485a06146888698ec5f6ff86e1ead",
+    "tree": "320fbfc45414ead71c0f78454fd419476e0cabc6"
+  },
+  "roadmap_sha256": "7211188cf92126a94c0b202e1bbe66485363011b03c63adff4bea151aed33214",
+  "prototype_retained": false,
+  "upstream_PR_opened": false,
+  "discarded_candidate_files_sha256": {
+    "pse-candidate/src/component_models/Status.jl": "b91c0eddd8940802d7d9123ca3dc7aa1ec015aa79b593d7a96e8a0a102f8c5b5",
+    "pse-candidate/src/composite_model/registry_topology.jl": "2e13788160f0e610fc587e60b6b87ac8c98349877d5928797034993023c154a5",
+    "pse-candidate/test/runtests.jl": "217bc24eab91036d130d90f4ec4dab6b5c8dbeb679f560c16291cd29e0432542",
+    "pse-candidate/test/test-structural-status.jl": "7af5fa4a2e72f7c56d4a106e44911dc83f547f10da3bd05b7898fa2aa41dca4d",
+    "pse-candidate/test/test-structural-organ-creation.jl": "ff8b3e4f2a43c0abd925c8509e25434c3cea3f96f6af0b7c4d8c37ef6c7258e0",
+    "amap-candidate/src/models/architecture_development.jl": "f0791fbbf11114bf31ec51e3a28f456c084a1b4d608fa874c2ffde48d16111bd"
+  },
+  "reports_sha256": {
+    "summary.json": "e9624f279a9c553727245d2e327cfa5155dad41f5c654ace3fedddf0ba5c78db",
+    "constructor-replay.toml": "f3ac32ac4208bac7e34b1e43fd86a82a90aab86ad3b01c5906845d47f1ee1219",
+    "baseline-primary-measurements.toml": "7e1600d5cd87edaf3a0cf751da27dd4c1f61152381483692894a2977a59242ad",
+    "closing-baseline-primary-measurements.toml": "0911bb7743cf3c61c65ddbba30c0af48c9a96e259affcd4f6eae12acfb6f5dfa",
+    "owned-stop-proof.json": "95e45f57653d020e943248e2fe6ff29f8e04a3181a24eabeba4e77b7b19b6735",
+    "budget-ledger.json": "cd288fa9d4502bb5713e155ad7cd3917eb32f53a0c312a96b04890dbdd56fdb8",
+    "candidate-v2-final-primary-measurements.toml": "717519b2912d44a356db6f0050dc0a9683e193e8bc5423e1afb42e1c1d6a1e67",
+    "verification.json": "922c8b2ec5c8d8d9478ebdf2d66b1975526169af58dc74e0d447723b2924aae1",
+    "focused.toml": "36b82864385b0e6ec04d220094ce9fda1bb9a561982cb967173e761315532443"
+  },
+  "cleanup": {
+    "candidate_worktree_removed": true,
+    "unpublished_branch_removed": true,
+    "amap_activation_copy_removed": true,
+    "temporary_julia_driver_files_removed": [
+      "baseline-boot.jl",
+      "constructor-replay.jl",
+      "candidate-final-boot.jl",
+      "candidate-v2-boot.jl",
+      "candidate-boot.jl",
+      "backend-micro.jl",
+      "numeric-boot.jl",
+      "measure.jl",
+      "numeric-diagnostic.jl",
+      "focused.jl",
+      "numeric-recovery-boot.jl",
+      "closing-baseline-boot.jl"
+    ],
+    "production_code_retained": false
+  }
+}

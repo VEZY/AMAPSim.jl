@@ -855,6 +855,20 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Plafond Kaimon respecté : 1 103,30/1 200 s ; cinq enfants possédés arrêtés.
   Le parcours quadratique des dimensions reste ouvert. Voir le
   [bilan reproductible](dev/evidence/mtg-bulk-writes-2026-10-28/README.md).
+  **Statuts structurels PSE — prototype refusé (2026-10-28) :** des lignes
+  typées indépendantes réduisent le coût du constructeur, mais le parcours
+  complet avec accès public à tous les statuts finaux ne gagne pas les 20 %
+  requis. CPU Merisier6 : 0,288 → 0,341 → 0,279 s ; Rauh8 :
+  5,628 → 5,831 → 5,259 s (référence, candidat, référence de clôture).
+  Les allocations complètes changent de +1,36 %/-0,35 % ; les accès finaux
+  allouent davantage. Les 117 assertions ciblées, 24 croissances et six
+  continuations concordent ; types, ordre et valeurs des statuts non-Plant sont
+  aussi comparés à la référence. Plafond Kaimon respecté : 917,29/1 800 s,
+  sept enfants possédés arrêtés. Code/tests/activation expérimentaux et branche
+  locale non publiée supprimés ; aucune PR ni modification de production
+  conservée. Ce résultat refuse cette implémentation compatible avec `Status`,
+  sans démontrer qu'un autre stockage natif par lignes serait inutile. Voir le
+  [bilan et les mesures](dev/evidence/structural-status-2026-10-28/README.md).
   **Acceptation :** amélioration du parcours complet avec comportement botanique,
   ordre des événements, tirages RNG, identités et outputs inchangés.
 - [ ] **PERF-3 — vérifier la réactivité dans la durée (P1 ; avec UI-3/COUP-3).**

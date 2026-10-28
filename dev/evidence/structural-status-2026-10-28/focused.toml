@@ -1,0 +1,6 @@
+broken = 0
+errored = 0
+failed = 0
+files = ["test-Status.jl", "test-structural-status.jl", "test-structural-organ-creation.jl"]
+passed = 117
+source = "/private/tmp/amapsim-structural-status-20261028/pse-candidate"

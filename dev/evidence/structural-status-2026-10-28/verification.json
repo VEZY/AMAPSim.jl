@@ -1,0 +1,804 @@
+{
+  "decision": "reject implementation; no further variants",
+  "acceptance_criterion": "At least20%repeatable completeCPUgain onbothM6/R8 againstopeningandclosingcontrols",
+  "task_directory": "/private/tmp/amapsim-structural-status-20261028",
+  "source_pins": {
+    "pse": {
+      "commit": "9a626cef0c0f312056cf88b64bb5a35427218256",
+      "tree": "a5b2a64564d73e44631097f4d2404309711734a0"
+    },
+    "mtg": {
+      "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+      "tree": "8bcb7685a0832ff230ccdfe27bb8653e646df5ee"
+    },
+    "plantgeom": {
+      "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+      "tree": "d2659ce2fe01bf4f459546d9e8c61e76f7a42c13"
+    },
+    "amap": {
+      "commit": "29e18b44093485a06146888698ec5f6ff86e1ead",
+      "tree": "320fbfc45414ead71c0f78454fd419476e0cabc6"
+    },
+    "roadmap_sha256": "7211188cf92126a94c0b202e1bbe66485363011b03c63adff4bea151aed33214"
+  },
+  "primary": {
+    "baseline": {
+      "merisier": {
+        "warm_cpu_seconds": [
+          0.274886,
+          0.289055,
+          0.288024
+        ],
+        "warm_wall_seconds": [
+          0.272439417,
+          0.286033625,
+          0.28583875
+        ],
+        "warm_cpu_median": 0.288024,
+        "phase_medians": {
+          "growth": {
+            "seconds": 0.274944459,
+            "allocated_bytes": 150421248,
+            "allocation_count": 3451861,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "final_ordinary_access": {
+            "seconds": 0.010976167,
+            "allocated_bytes": 17481344,
+            "allocation_count": 528157,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "complete_growth": {
+            "seconds": 0.28583875,
+            "allocated_bytes": 167902848,
+            "allocation_count": 3980036,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          }
+        },
+        "excluded_first_cpu_seconds": 8.199191,
+        "excluded_first_phases": {
+          "growth": {
+            "allocated_bytes": 1567205200,
+            "allocation_count": 28761398,
+            "compile_seconds": 7.698564791,
+            "gc_seconds": 0.147487208,
+            "recompile_seconds": 0.0,
+            "seconds": 7.999170208
+          },
+          "final_ordinary_access": {
+            "allocated_bytes": 76744384,
+            "allocation_count": 1666204,
+            "compile_seconds": 0.155934875,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.169872916
+          },
+          "complete_growth": {
+            "allocated_bytes": 1649092560,
+            "allocation_count": 30525531,
+            "compile_seconds": 7.893039958,
+            "gc_seconds": 0.147487208,
+            "recompile_seconds": 0.0,
+            "seconds": 8.207630708
+          }
+        },
+        "node_count": 7667,
+        "continuation_node_count": 13014
+      },
+      "rauh": {
+        "warm_cpu_seconds": [
+          5.501937,
+          5.627843,
+          6.119268
+        ],
+        "warm_wall_seconds": [
+          5.519704041,
+          5.654860125,
+          6.216039583
+        ],
+        "warm_cpu_median": 5.627843,
+        "phase_medians": {
+          "growth": {
+            "seconds": 5.343843542,
+            "allocated_bytes": 2256074256,
+            "allocation_count": 52275741,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.786072958
+          },
+          "final_ordinary_access": {
+            "seconds": 0.176545166,
+            "allocated_bytes": 228701936,
+            "allocation_count": 6970656,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "complete_growth": {
+            "seconds": 5.654860125,
+            "allocated_bytes": 2484777776,
+            "allocation_count": 59246545,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.786072958
+          }
+        },
+        "excluded_first_cpu_seconds": 7.961962,
+        "excluded_first_phases": {
+          "growth": {
+            "allocated_bytes": 2498189808,
+            "allocation_count": 56454986,
+            "compile_seconds": 2.576186463,
+            "gc_seconds": 0.577027543,
+            "recompile_seconds": 0.0,
+            "seconds": 7.528151167
+          },
+          "final_ordinary_access": {
+            "allocated_bytes": 232945280,
+            "allocation_count": 7051812,
+            "compile_seconds": 0.011089459,
+            "gc_seconds": 0.234756042,
+            "recompile_seconds": 0.0,
+            "seconds": 0.410235208
+          },
+          "complete_growth": {
+            "allocated_bytes": 2731136672,
+            "allocation_count": 63506833,
+            "compile_seconds": 2.587275922,
+            "gc_seconds": 0.811783585,
+            "recompile_seconds": 0.0,
+            "seconds": 7.938397625
+          }
+        },
+        "node_count": 81613,
+        "continuation_node_count": 102001
+      }
+    },
+    "candidate-v2-final": {
+      "merisier": {
+        "warm_cpu_seconds": [
+          0.339274,
+          0.340961,
+          0.354504
+        ],
+        "warm_wall_seconds": [
+          0.33690125,
+          0.338451292,
+          0.356025333
+        ],
+        "warm_cpu_median": 0.340961,
+        "phase_medians": {
+          "growth": {
+            "seconds": 0.286667791,
+            "allocated_bytes": 142762000,
+            "allocation_count": 3341520,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "final_ordinary_access": {
+            "seconds": 0.0513315,
+            "allocated_bytes": 27420256,
+            "allocation_count": 668148,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "complete_growth": {
+            "seconds": 0.338451292,
+            "allocated_bytes": 170183840,
+            "allocation_count": 4009703,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          }
+        },
+        "excluded_first_cpu_seconds": 8.513629,
+        "excluded_first_phases": {
+          "growth": {
+            "allocated_bytes": 1570988992,
+            "allocation_count": 28766651,
+            "compile_seconds": 7.876839154,
+            "gc_seconds": 0.133731457,
+            "recompile_seconds": 0.0,
+            "seconds": 8.182576625
+          },
+          "final_ordinary_access": {
+            "allocated_bytes": 83698624,
+            "allocation_count": 1750580,
+            "compile_seconds": 0.189974789,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.245267625
+          },
+          "complete_growth": {
+            "allocated_bytes": 1658250032,
+            "allocation_count": 30585963,
+            "compile_seconds": 8.106899485,
+            "gc_seconds": 0.133731457,
+            "recompile_seconds": 0.0,
+            "seconds": 8.467981667
+          }
+        },
+        "node_count": 7667,
+        "continuation_node_count": 13014
+      },
+      "rauh": {
+        "warm_cpu_seconds": [
+          5.701556,
+          6.182906,
+          5.831388
+        ],
+        "warm_wall_seconds": [
+          5.722439,
+          6.362706333,
+          5.920294042
+        ],
+        "warm_cpu_median": 5.831388,
+        "phase_medians": {
+          "growth": {
+            "seconds": 5.177140791,
+            "allocated_bytes": 2153172224,
+            "allocation_count": 50985289,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.428759791
+          },
+          "final_ordinary_access": {
+            "seconds": 0.629988667,
+            "allocated_bytes": 322916720,
+            "allocation_count": 8441327,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "complete_growth": {
+            "seconds": 5.920294042,
+            "allocated_bytes": 2476091376,
+            "allocation_count": 59426572,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.446662041
+          }
+        },
+        "excluded_first_cpu_seconds": 8.747437,
+        "excluded_first_phases": {
+          "growth": {
+            "allocated_bytes": 2395141280,
+            "allocation_count": 55165011,
+            "compile_seconds": 2.605322911,
+            "gc_seconds": 0.744042333,
+            "recompile_seconds": 0.0,
+            "seconds": 8.31887725
+          },
+          "final_ordinary_access": {
+            "allocated_bytes": 327178320,
+            "allocation_count": 8522664,
+            "compile_seconds": 0.011546833,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.727791875
+          },
+          "complete_growth": {
+            "allocated_bytes": 2722321184,
+            "allocation_count": 63687710,
+            "compile_seconds": 2.616869744,
+            "gc_seconds": 0.744042333,
+            "recompile_seconds": 0.0,
+            "seconds": 9.046679916
+          }
+        },
+        "node_count": 81613,
+        "continuation_node_count": 102001
+      }
+    },
+    "closing-baseline": {
+      "merisier": {
+        "warm_cpu_seconds": [
+          0.281284,
+          0.278248,
+          0.278635
+        ],
+        "warm_wall_seconds": [
+          0.279023,
+          0.282324292,
+          0.276308709
+        ],
+        "warm_cpu_median": 0.278635,
+        "phase_medians": {
+          "growth": {
+            "seconds": 0.268245667,
+            "allocated_bytes": 150416816,
+            "allocation_count": 3451804,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "final_ordinary_access": {
+            "seconds": 0.010764958,
+            "allocated_bytes": 17481056,
+            "allocation_count": 528156,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          },
+          "complete_growth": {
+            "seconds": 0.279023,
+            "allocated_bytes": 167897264,
+            "allocation_count": 3979968,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.0
+          }
+        },
+        "excluded_first_cpu_seconds": 8.185908,
+        "excluded_first_phases": {
+          "growth": {
+            "allocated_bytes": 1571317120,
+            "allocation_count": 28818218,
+            "compile_seconds": 7.687866166,
+            "gc_seconds": 0.121178584,
+            "recompile_seconds": 0.0,
+            "seconds": 8.008829625
+          },
+          "final_ordinary_access": {
+            "allocated_bytes": 77057008,
+            "allocation_count": 1670061,
+            "compile_seconds": 0.168451377,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.182953125
+          },
+          "complete_growth": {
+            "allocated_bytes": 1651936128,
+            "allocation_count": 30556999,
+            "compile_seconds": 7.893812834,
+            "gc_seconds": 0.121178584,
+            "recompile_seconds": 0.0,
+            "seconds": 8.229327542
+          }
+        },
+        "node_count": 7667,
+        "continuation_node_count": 13014
+      },
+      "rauh": {
+        "warm_cpu_seconds": [
+          5.280759,
+          5.18797,
+          5.259206
+        ],
+        "warm_wall_seconds": [
+          5.337323167,
+          5.186959333,
+          5.263946667
+        ],
+        "warm_cpu_median": 5.259206,
+        "phase_medians": {
+          "growth": {
+            "seconds": 4.810790542,
+            "allocated_bytes": 2252737328,
+            "allocation_count": 52274613,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.343674875
+          },
+          "final_ordinary_access": {
+            "seconds": 0.484826125,
+            "allocated_bytes": 228699680,
+            "allocation_count": 6970627,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.319624334
+          },
+          "complete_growth": {
+            "seconds": 5.263946667,
+            "allocated_bytes": 2481443184,
+            "allocation_count": 59245335,
+            "compile_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "gc_seconds": 0.683910833
+          }
+        },
+        "excluded_first_cpu_seconds": 7.814859,
+        "excluded_first_phases": {
+          "growth": {
+            "allocated_bytes": 2494345392,
+            "allocation_count": 56454576,
+            "compile_seconds": 2.509696372,
+            "gc_seconds": 0.753169583,
+            "recompile_seconds": 0.0,
+            "seconds": 7.639061833
+          },
+          "final_ordinary_access": {
+            "allocated_bytes": 232944512,
+            "allocation_count": 7051791,
+            "compile_seconds": 0.011473375,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.176688833
+          },
+          "complete_growth": {
+            "allocated_bytes": 2727291488,
+            "allocation_count": 63506402,
+            "compile_seconds": 2.521169747,
+            "gc_seconds": 0.753169583,
+            "recompile_seconds": 0.0,
+            "seconds": 7.815765709
+          }
+        },
+        "node_count": 81613,
+        "continuation_node_count": 102001
+      }
+    }
+  },
+  "existing_full_fingerprints": {
+    "complete_main_growth_repeats": 24,
+    "complete_continuations": 6,
+    "all_reports_complete": true,
+    "all_state_queue_rng_assertions_passed": true,
+    "all_main_fingerprints_crossarm_equal": true,
+    "all_continuation_fingerprints_crossarm_equal": true,
+    "all_prior_controls_equal": true
+  },
+  "ordinary_nonPlant_payload": {
+    "main_checks": 16,
+    "continuation_checks": 4,
+    "all_main_equal": true,
+    "all_continuations_equal": true,
+    "sha256": {
+      "continuation": {
+        "merisier": "465cc74979ce734213e67ee6be6fff293a3d1afa9848dfd410c1c10c322e3a39",
+        "rauh": "e926da5bac07e06dcbade18ae368f64999ed0a60a62bb39d318a6456048e5f11"
+      },
+      "main": {
+        "merisier": "e37906b500abb80cd60d54b0dfab49f8afa479c064fcad9e4c04dcd8c93ca3a4",
+        "rauh": "3f1fd162bf4d23f48ef5ac6c7fa121ccb3362cbda141eab404297733ae441b56"
+      }
+    },
+    "scope": "NonPlant ordinary retained NamedTuple outputs; registry order/object ID/scale, key order, top-level value types, canonical values, Node values replaced by node_id. Plant state covered separately by complete fingerprints."
+  },
+  "actual_structural_coverage": {
+    "merisier": {
+      "structural": 4483,
+      "total": 7667,
+      "by_node_symbol": {
+        "AnnualShoot": {
+          "structural": 636,
+          "total": 637
+        },
+        "Axis": {
+          "structural": 0,
+          "total": 637
+        },
+        "Bud": {
+          "structural": 0,
+          "total": 637
+        },
+        "GrowthCycle": {
+          "structural": 632,
+          "total": 633
+        },
+        "GrowthUnit": {
+          "structural": 632,
+          "total": 633
+        },
+        "Internode": {
+          "structural": 0,
+          "total": 1904
+        },
+        "Phytomer": {
+          "structural": 1903,
+          "total": 1903
+        },
+        "Plant": {
+          "structural": 0,
+          "total": 1
+        },
+        "Scene": {
+          "structural": 0,
+          "total": 1
+        },
+        "Zone": {
+          "structural": 680,
+          "total": 681
+        }
+      }
+    },
+    "rauh": {
+      "structural": 44871,
+      "total": 81613,
+      "by_node_symbol": {
+        "AnnualShoot": {
+          "structural": 10185,
+          "total": 10186
+        },
+        "Axis": {
+          "structural": 0,
+          "total": 10186
+        },
+        "Bud": {
+          "structural": 0,
+          "total": 10186
+        },
+        "GrowthCycle": {
+          "structural": 5495,
+          "total": 5496
+        },
+        "GrowthUnit": {
+          "structural": 5495,
+          "total": 5496
+        },
+        "Internode": {
+          "structural": 0,
+          "total": 16364
+        },
+        "Phytomer": {
+          "structural": 16363,
+          "total": 16363
+        },
+        "Plant": {
+          "structural": 0,
+          "total": 1
+        },
+        "Scene": {
+          "structural": 0,
+          "total": 1
+        },
+        "Zone": {
+          "structural": 7333,
+          "total": 7334
+        }
+      }
+    }
+  },
+  "final_escaping_N5_gate": {
+    "complete": true,
+    "rows": 12,
+    "canonical": {
+      "medians": {
+        "allocated_bytes": 160272,
+        "allocation_count": 7004,
+        "seconds": 1.9416e-05,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "minimum_allocated_bytes": 160272,
+      "per_row_RefValue_cells": 5
+    },
+    "structural": {
+      "medians": {
+        "allocated_bytes": 128272,
+        "allocation_count": 3004,
+        "seconds": 1.0291e-05,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "minimum_allocated_bytes": 128272,
+      "per_row_RefValue_cells": 0
+    }
+  },
+  "focused_tests": {
+    "passed": 117,
+    "failed": 0,
+    "errored": 0,
+    "broken": 0,
+    "files": {
+      "test-Status.jl": 17,
+      "test-structural-status.jl": 53,
+      "test-structural-organ-creation.jl": 47
+    },
+    "escaping_semantic_assertions": 32,
+    "full_PSE_or_AMAP_suites_run": false
+  },
+  "v1_constructor_failure_separate": {
+    "N5": {
+      "complete": false,
+      "rows": 12,
+      "canonical": {
+        "medians": {
+          "allocated_bytes": 160352,
+          "allocation_count": 7005,
+          "seconds": 2.25e-05,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "minimum_allocated_bytes": 160272,
+        "per_row_RefValue_cells": 5
+      },
+      "structural": {
+        "medians": {
+          "allocated_bytes": 466528,
+          "allocation_count": 15033,
+          "seconds": 0.002466708,
+          "compile_seconds": 0.0,
+          "recompile_seconds": 0.0
+        },
+        "minimum_allocated_bytes": 464272,
+        "per_row_RefValue_cells": 0
+      }
+    },
+    "homogeneous_Float64_N16_N32": {
+      "16": {
+        "count": 1000,
+        "fields": 16,
+        "ordinary_allocations": 18023,
+        "ordinary_bytes": 417952,
+        "ordinary_seconds": 5.4292e-05,
+        "row_allocations": 37043,
+        "row_bytes": 1363312,
+        "row_reduces_allocation": false,
+        "row_seconds": 0.007553667,
+        "semantic_equal": true,
+        "warm_compile_seconds": 0.0,
+        "warm_recompile_seconds": 0.0
+      },
+      "32": {
+        "count": 1000,
+        "fields": 32,
+        "ordinary_allocations": 34024,
+        "ordinary_bytes": 802032,
+        "ordinary_seconds": 8.6084e-05,
+        "row_allocations": 69071,
+        "row_bytes": 2645280,
+        "row_reduces_allocation": false,
+        "row_seconds": 0.01533275,
+        "semantic_equal": true,
+        "warm_compile_seconds": 0.0,
+        "warm_recompile_seconds": 0.0
+      }
+    },
+    "diagnostic_wrapper_error": "FirstN16/N32numericresults overwritten by inferredDictStringReal during layoutinsert; recoveredwithAnyDictandunchangedmicro. No macroscenario run forv1."
+  },
+  "test_only_correction": "Many(scale=function) normalizes to a literal Symbol; invalid test expectation replaced with direct unknown predicate helper input. Productionv2 unchanged; final117passfresh.",
+  "budget": {
+    "cap_seconds": 1800,
+    "used_seconds": 917.289662361145,
+    "remaining_seconds": 882.710337638855,
+    "children": [
+      {
+        "label": "baseline",
+        "session": "5b6e368c",
+        "guard_seconds": 450,
+        "guard_renewals": 0,
+        "started_at_unix": 1793187550.810376,
+        "state": "stopped_complete",
+        "pid": 15237,
+        "stopped_at_unix": 1793187744.1724916,
+        "harness_error": "unusedCSVimportremovedbeforefocusedresume",
+        "focused_passed": 17,
+        "primary_complete": true,
+        "observed_seconds": 193.36211562156677,
+        "resumed_pipeline_execution_seconds": 86
+      },
+      {
+        "label": "candidate",
+        "session": "c2177fbf",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793187987.033924,
+        "state": "stopped_escaping_allocation_gate_failure",
+        "pid": 24360,
+        "stopped_at_unix": 1793188084.1162033,
+        "primary_started": false,
+        "focused_started": false,
+        "observed_seconds": 97.08227920532227
+      },
+      {
+        "label": "numeric",
+        "session": "a818f1da",
+        "guard_seconds": 180,
+        "guard_renewals": 0,
+        "started_at_unix": 1793188241.5920799,
+        "state": "stopped_complete",
+        "pid": 30478,
+        "stopped_at_unix": 1793188324.1961343,
+        "focused_started": false,
+        "primary_started": false,
+        "observed_seconds": 82.60405445098877
+      },
+      {
+        "label": "numeric-recovery",
+        "session": "3c089732",
+        "guard_seconds": 120,
+        "guard_renewals": 0,
+        "started_at_unix": 1793188564.071522,
+        "state": "stopped_complete",
+        "pid": 36026,
+        "stopped_at_unix": 1793188631.4502134,
+        "focused_started": false,
+        "primary_started": false,
+        "observed_seconds": 67.37869143486023
+      },
+      {
+        "label": "candidate-v2",
+        "session": "8be6b3ae",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793189001.073278,
+        "state": "stopped_focused_failure",
+        "pid": 43230,
+        "stopped_at_unix": 1793189119.6639178,
+        "micro_passed": true,
+        "focused_passed": 116,
+        "focused_failed": 1,
+        "primary_started": false,
+        "observed_seconds": 118.59063982963562
+      },
+      {
+        "label": "candidate-v2-final",
+        "session": "a41649ff",
+        "guard_seconds": 600,
+        "guard_renewals": 0,
+        "started_at_unix": 1793189266.777795,
+        "state": "stopped_complete",
+        "pid": 46025,
+        "stopped_at_unix": 1793189487.4596624,
+        "focused_passed": 117,
+        "primary_complete": true,
+        "observed_seconds": 220.68186736106873
+      },
+      {
+        "label": "closing-baseline",
+        "session": "c8a73339",
+        "guard_seconds": 450,
+        "guard_renewals": 0,
+        "started_at_unix": 1793189765.120637,
+        "state": "stopped_complete",
+        "pid": 54737,
+        "stopped_at_unix": 1793189902.7106514,
+        "primary_complete": true,
+        "observed_seconds": 137.59001445770264
+      }
+    ]
+  },
+  "cleanup": {
+    "all_seven_owned_children_stopped": true,
+    "all_guards_and_logs_closed": true,
+    "controller": "35d42da5",
+    "viewer": "11a2a238",
+    "proof": "owned-stop-proof.json",
+    "viewer_environment": "viewer-env.json",
+    "guard_renewals": 0
+  },
+  "source_preservation": {
+    "source_changes_after_freeze": {
+      "amap-baseline": [],
+      "pse-baseline": [],
+      "mtg-baseline": [],
+      "plantgeom-baseline": [],
+      "amap-candidate": [],
+      "pse-candidate": []
+    },
+    "main_source_equals_frozen_amap_baseline": true,
+    "main_roadmap_sha256": "7211188cf92126a94c0b202e1bbe66485363011b03c63adff4bea151aed33214",
+    "all_frozen_sources_unchanged": true
+  },
+  "measurement_limits": [
+    "First pass follows package import; candidate also follows focused tests; not cold process startup.",
+    "All three arms have three zero-compilation warm samples for eachprofile.",
+    "Complete clock includes growth, finalpublicmodel_objects/model_status access, retainedNamedTuple outputs; parse/init/explicitGC/fingerprints/payloadhash/reportIO excluded.",
+    "No mesh, light or physiology in timings.",
+    "Ambient CPU/RAM snapshots aroundopening, earliercandidateattempts,andclosingrecordunrelatedjobs; hostnotisolated.",
+    "No broadnativehistory/coupling/fulltest suitesrun becauseacceptancefailed."
+  ],
+  "raw_files": [
+    "baseline-primary-measurements.toml",
+    "candidate-v2-final-primary-measurements.toml",
+    "closing-baseline-primary-measurements.toml",
+    "candidate-v2-final-constructor-replay.toml",
+    "candidate-v2-final-focused.toml",
+    "numeric-recovery.toml",
+    "candidate-numeric-constructor-replay.toml",
+    "control-fingerprints.toml",
+    "ordinary-payload-controls.toml",
+    "baseline-source-sha256.json",
+    "candidate-v2-final-source-sha256.json",
+    "candidate-v2-final-driver-sha256.json"
+  ]
+}

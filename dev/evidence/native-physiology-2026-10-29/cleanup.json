@@ -1,0 +1,289 @@
+{
+  "all_task_children_stopped": true,
+  "child_count": 12,
+  "guard_seconds_per_child": 600,
+  "observed_until_confirmed_cleanup_seconds": 1057.0892527103424,
+  "timing_scope": "Sum of observed launch-to-confirmed-cleanup intervals across all attempts, including rejected setup/test versions and overlapping validation children; not aggregate wall elapsed or exact CPU/process lifetime. Each child had independent600s guard.",
+  "children": [
+    {
+      "key": "ledger",
+      "session": "df5894b9",
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 5.47868800163269,
+      "stop_proof": "ledger-stopped.json",
+      "stop_trigger": "driver error before watcher completed",
+      "pid": 66336
+    },
+    {
+      "key": "ledger_regression",
+      "session": "0c18295b",
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 28.9291410446167,
+      "stop_proof": "ledger-regression-stopped.json",
+      "stop_trigger": "driver error before watcher completed",
+      "pid": 66678
+    },
+    {
+      "key": "ledger_fixed",
+      "session": "dafda397",
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 33.54993510246277,
+      "stop_proof": "ledger-fixed-stopped.json",
+      "stop_trigger": "driver error before watcher completed",
+      "pid": 67602
+    },
+    {
+      "key": "smoke",
+      "session": "6735b78f",
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 23.764331817626953,
+      "stop_proof": "smoke-stopped.json",
+      "stop_trigger": "driver error before watcher completed",
+      "pid": 69988
+    },
+    {
+      "key": "ledger_accepted",
+      "session": "80278a4b",
+      "pid": 68338,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 118.1188178062439,
+      "stop_proof": "ledger-accepted-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "smoke_process_fixed",
+      "session": "d0d05e6e",
+      "pid": 71909,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 70.78502011299133,
+      "stop_proof": "smoke-process-fixed-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "physiology",
+      "session": "972a45ec",
+      "pid": 73777,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 79.79263997077942,
+      "stop_proof": "physiology-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "physiology_sky_fixed",
+      "session": "fd4b9f1f",
+      "pid": 76925,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 84.17266416549683,
+      "stop_proof": "physiology-sky-fixed-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "regression",
+      "session": "13819b6e",
+      "pid": 74301,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 262.0015411376953,
+      "stop_proof": "regression-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "physiology_lifecycle_fixed",
+      "session": "0cbd4e2b",
+      "pid": 79428,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 112.14290285110474,
+      "stop_proof": "physiology-lifecycle-fixed-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "physiology_final",
+      "session": "fde98104",
+      "pid": 81207,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 113.33739590644836,
+      "stop_proof": "physiology-final-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "performance",
+      "session": "e1e7ad5a",
+      "pid": 83700,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 125.01617479324341,
+      "stop_proof": "performance-stopped.json",
+      "stop_trigger": "complete"
+    }
+  ],
+  "stop_proofs": {
+    "ledger-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "fb365a5f"
+      }
+    },
+    "ledger-regression-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "5f24b171"
+      }
+    },
+    "ledger-fixed-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "832fd95c"
+      }
+    },
+    "smoke-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "60ad5819"
+      }
+    },
+    "ledger-accepted-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "de2b80a8"
+      }
+    },
+    "smoke-process-fixed-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "2058c806"
+      }
+    },
+    "physiology-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "63723490"
+      }
+    },
+    "physiology-sky-fixed-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "80cb9515"
+      }
+    },
+    "regression-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "b59a6b2e"
+      }
+    },
+    "physiology-lifecycle-fixed-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "e2289219"
+      }
+    },
+    "physiology-final-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "12fa523b"
+      }
+    },
+    "performance-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "7396828f"
+      }
+    }
+  },
+  "final_controller_check": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "(controller_pid = 12063, all_task_children_stopped = true, task_children = @NamedTuple{name::String, running::Bool, guard_open::Bool}[(name = \"physiology_final\", running = 0, guard_open = 0), (name = \"regression\", running = 0, guard_open = 0), (name = \"smoke_process_fixed\", running = 0, guard_open = 0), (name = \"physiology\", running = 0, guard_open = 0), (name = \"performance\", running = 0, guard_open = 0), (name = \"ledger_accepted\", running = 0, guard_open = 0), (name = \"ledger_fixed\", running = 0, guard_open = 0), (name = \"ledger_regression\", running = 0, guard_open = 0), (name = \"physiology_sky_fixed\", running = 0, guard_open = 0), (name = \"ledger\", running = 0, guard_open = 0), (name = \"physiology_lifecycle_fixed\", running = 0, guard_open = 0), (name = \"smoke\", running = 0, guard_open = 0)])",
+          "type": "text"
+        }
+      ],
+      "eval_id": "281d5ad5"
+    }
+  },
+  "user_visualizer_untouched": true
+}

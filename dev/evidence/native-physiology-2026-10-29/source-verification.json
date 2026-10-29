@@ -1,0 +1,36 @@
+{
+  "runs": {
+    "regression": {
+      "changed_since_run_inventory": [
+        "dev/native/pse_physiology.jl",
+        "dev/native/PHYSIOLOGY.md",
+        "examples/ecophysiology/test/native_physiology_runtests.jl"
+      ],
+      "production_julia_changed_since_run_inventory": [
+        "dev/native/pse_physiology.jl"
+      ],
+      "test_julia_changed_since_run_inventory": [
+        "examples/ecophysiology/test/native_physiology_runtests.jl"
+      ]
+    },
+    "physiology-final": {
+      "changed_since_run_inventory": [
+        "dev/native/PHYSIOLOGY.md"
+      ],
+      "production_julia_changed_since_run_inventory": [],
+      "test_julia_changed_since_run_inventory": []
+    },
+    "performance": {
+      "changed_since_run_inventory": [],
+      "production_julia_changed_since_run_inventory": [],
+      "test_julia_changed_since_run_inventory": []
+    }
+  },
+  "explanation": "Regression source drift only optional physiology module/driver not loaded by regression suite and guide prose; final physiological Julia and test code unchanged. The literal documentation block and full guide hash are recorded by performance marker. All executable source hashes pinned separately.",
+  "additional_unchanged_transitive_inputs_pinned_after_validation": [
+    "examples/growth_demand/models.jl",
+    "test/fixtures/reference/synthetic_progressive_pruning_stage5/input/synthetic.fpa",
+    "test/fixtures/reference/synthetic_unbranched_stage1/input/synthetic.fpa"
+  ],
+  "additional_inputs_verification": "Tracked files unchanged against validated Git revision; hashes added during final transitive-input audit, not taken at process launch."
+}

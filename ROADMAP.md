@@ -824,8 +824,31 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   de vitesse. Une durée de vie tissulaire indépendante, la maintenance et les
   coupes partielles restent des extensions explicites. Le paquet et le
   visualiseur existants ne changent pas encore de moteur par défaut.
-  **Suite prioritaire : coupler assimilation/lumière et stress aux nouveaux
-  ports, puis adopter ce chemin dans les vues utilisateur.** Le
+  **Lumière et assimilation sur le noyau natif (29 octobre 2026) :**
+  une composition PSE optionnelle calcule ArchimedLight sur la géométrie
+  réalisée en début de pas, puis FvCB/Medlyn sur les seules Leaves déclarées,
+  l'échange carbone signé, la demande, l'allocation et l'expansion. Les tiges
+  font de l'ombre sans devenir des objets PSE si aucun modèle ne les sélectionne.
+  Les feuilles nouvelles contribuent au pas suivant. La température et les
+  conditions de surface sont imposées par l'air ; le bilan énergétique Monteith
+  et la calibration ne sont pas revendiqués. Les unités, le limbe en losange
+  et la demande de masse par tronc de cône sont des hypothèses explicites.
+  Le bilan conserve séparément construction et pertes nettes : réserve initiale
+  + gains nets positifs = réserve + construction + pertes nettes payées.
+  Les pertes sont payées avant la construction, sans dette implicite.
+  **7 848 assertions ciblées passent via Kaimon**, dont 5 744 sur les horloges,
+  la croissance et le bilan natifs, et 2 098 sur les vrais backends lumineux
+  et physiologiques, et six sur la documentation : Rauh/Merisier abondant/limité,
+  obscurité, propriétaires de deux
+  plantes aux IDs bruts recouvrants, suppression naturelle, coupes et libération
+  du cache quand la scène devient vide. Le rejeu d'un intervalle interrompu avant
+  l'avancée native est refusé ; aucune transaction globale PSE n'est promise.
+  Guide et exemple : [lumière et carbone natifs](dev/native/PHYSIOLOGY.md) ;
+  [preuves et mesures](dev/evidence/native-physiology-2026-10-29/README.md).
+  Les dépendances qualifiées sont identifiées par révision et hash ; le moteur
+  public et le visualiseur existants gardent leur chemin actuel.
+  **Suite prioritaire : adopter ce chemin dans les vues utilisateur, puis
+  ajouter des modèles de stress et de bilan énergétique explicites.** Le
   moteur public et les couplages utilisent encore le chemin existant. Matérialiser
   les vues et transférer les organes/statuts aux points d'échange, sans remettre
   le coût générique dans chaque événement de croissance ; mesurer le parcours

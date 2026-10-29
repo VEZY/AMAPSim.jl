@@ -1,0 +1,34 @@
+[AMAPSim]
+entrypoint = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+version = "0.1.0"
+
+[ArchimedLight]
+entrypoint = "/Users/rvezy/.julia/packages/ArchimedLight/SEyxB/src/ArchimedLight.jl"
+path = "/Users/rvezy/.julia/packages/ArchimedLight/SEyxB"
+version = "0.2.0"
+
+[GeometryBasics]
+entrypoint = "/Users/rvezy/.julia/packages/GeometryBasics/J6kyK/src/GeometryBasics.jl"
+path = "/Users/rvezy/.julia/packages/GeometryBasics/J6kyK"
+version = "0.5.13"
+
+[MultiScaleTreeGraph]
+entrypoint = "/private/tmp/amapsim-native-core-20261028/mtg-baseline/src/MultiScaleTreeGraph.jl"
+path = "/private/tmp/amapsim-native-core-20261028/mtg-baseline"
+version = "0.16.0"
+
+[PlantBiophysics]
+entrypoint = "/Users/rvezy/.julia/packages/PlantBiophysics/ElU4L/src/PlantBiophysics.jl"
+path = "/Users/rvezy/.julia/packages/PlantBiophysics/ElU4L"
+version = "0.18.1"
+
+[PlantGeom]
+entrypoint = "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline/src/PlantGeom.jl"
+path = "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline"
+version = "0.20.0"
+
+[PlantSimEngine]
+entrypoint = "/private/tmp/pse-native-object-boundary-20261028/src/PlantSimEngine.jl"
+path = "/private/tmp/pse-native-object-boundary-20261028"
+version = "0.15.1"

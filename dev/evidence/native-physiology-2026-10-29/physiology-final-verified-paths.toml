@@ -1,0 +1,13 @@
+archimedlight = "/Users/rvezy/.julia/packages/ArchimedLight/SEyxB"
+amap = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+plantbiophysics = "/Users/rvezy/.julia/packages/PlantBiophysics/ElU4L"
+archimedlight_version = "0.2.0"
+threads_control = 1
+threads_compute = 1
+plantbiophysics_version = "0.18.1"
+plantgeom = "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline"
+project = "/private/tmp/amapsim-native-physiology-20261029/environment/Project.toml"
+pse = "/private/tmp/pse-native-object-boundary-20261028"
+julia = "1.13.1"
+optlevel = 2
+mtg = "/private/tmp/amapsim-native-core-20261028/mtg-baseline"

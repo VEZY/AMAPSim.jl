@@ -1,0 +1,101 @@
+{
+  "cases": {
+    "merisier": {
+      "steps": 4,
+      "horizon": 2.0,
+      "samples": 4,
+      "warm_samples": 3,
+      "warm_medians": {
+        "allocated_bytes": 31864760.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.026989,
+        "gc_seconds": 0.0,
+        "geometry_seconds": 0.003650833,
+        "light_seconds": 0.003120084,
+        "recompile_seconds": 0.0,
+        "wall_seconds": 0.032394624999999996
+      },
+      "first_observation": {
+        "setup": {
+          "allocated_bytes": 1507154664,
+          "compile_seconds": 7.092611535,
+          "cpu_seconds": 7.079871,
+          "gc_seconds": 0.262554167,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 7.106509333
+        },
+        "preparation": {
+          "allocated_bytes": 3777823488,
+          "compile_seconds": 21.501001478,
+          "cpu_seconds": 21.553952,
+          "gc_seconds": 0.595784458,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 21.533614375
+        },
+        "stepping": {
+          "allocated_bytes": 5747079112,
+          "compile_seconds": 35.659912941,
+          "cpu_seconds": 35.479896000000004,
+          "gc_seconds": 0.8352147470000001,
+          "geometry_seconds": 2.6101113320000002,
+          "light_seconds": 3.7645752910000003,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 35.749768126
+        }
+      },
+      "botanical_fingerprint": "fc4d1a2eea6cbfdfc3651595f06318efc7b0d9162f924f8bac7ec94ff3ebdb05",
+      "all_samples_equal_architecture_and_rng": true,
+      "final_living_organs": 71,
+      "final_projected_leaves": 25
+    },
+    "rauh": {
+      "steps": 4,
+      "horizon": 2.0,
+      "samples": 4,
+      "warm_samples": 3,
+      "warm_medians": {
+        "allocated_bytes": 47081128.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.060149,
+        "gc_seconds": 0.009794875,
+        "geometry_seconds": 0.006089916,
+        "light_seconds": 0.014446627,
+        "recompile_seconds": 0.0,
+        "wall_seconds": 0.060048792
+      },
+      "first_observation": {
+        "setup": {
+          "allocated_bytes": 87268872,
+          "compile_seconds": 0.672960497,
+          "cpu_seconds": 0.676183,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 0.679344916
+        },
+        "preparation": {
+          "allocated_bytes": 1264976,
+          "compile_seconds": 0.00181025,
+          "cpu_seconds": 0.00594,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 0.005947334
+        },
+        "stepping": {
+          "allocated_bytes": 171489416,
+          "compile_seconds": 1.656628125,
+          "cpu_seconds": 1.590916,
+          "gc_seconds": 0.039408625,
+          "geometry_seconds": 0.006136333,
+          "light_seconds": 0.004537041,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 1.7606990420000002
+        }
+      },
+      "botanical_fingerprint": "0b1adebf4e30cf5e74120c044797533512594c2a671eb95b044298d4db5cd265",
+      "all_samples_equal_architecture_and_rng": true,
+      "final_living_organs": 195,
+      "final_projected_leaves": 54
+    }
+  },
+  "scope": "Four physical one-hour exchanges, native developmental horizon2, initialreserve1gC, documented explicit demo coefficients. Medians of3fresh warm repetitions; cumulative allocated bytes, not peak/retained memory. Setup and PSE preparation separate. Merisier first observation and later Rauh first observation share process/compiler caches and are not independent cold starts. Nested geometry/light wall clocks include their own GC; remaining time is not a photosynthesis-only clock. No C++ equivalent-work comparison."
+}

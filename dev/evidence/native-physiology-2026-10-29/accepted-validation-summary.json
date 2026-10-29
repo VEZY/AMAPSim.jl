@@ -1,0 +1,140 @@
+{
+  "accepted": true,
+  "passed": 7848,
+  "failed": 0,
+  "errored": 0,
+  "groups": [
+    {
+      "suite": "regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "ledger_check_signed_exchange_settlement",
+      "passed": 50,
+      "seconds": 9.807182958
+    },
+    {
+      "suite": "regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "ledger_check_loss_priority_and_tampering",
+      "passed": 30,
+      "seconds": 7.126019708
+    },
+    {
+      "suite": "regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "existing_organ_growth",
+      "passed": 226,
+      "seconds": 10.595160833
+    },
+    {
+      "suite": "regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "existing_coupled_modes",
+      "passed": 3048,
+      "seconds": 129.450647792
+    },
+    {
+      "suite": "regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "existing_organ_demand_bridge",
+      "passed": 2252,
+      "seconds": 75.127122459
+    },
+    {
+      "suite": "regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "existing_local_development",
+      "passed": 138,
+      "seconds": 10.129151917
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "explicit_geometry_units_signed_exchange",
+      "passed": 25,
+      "seconds": 0.447198208
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "real_backend_merisier_reserve_32.0",
+      "passed": 622,
+      "seconds": 65.444464875
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "real_backend_merisier_reserve_1.0e-8",
+      "passed": 86,
+      "seconds": 0.05421925
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "real_backend_rauh_reserve_32.0",
+      "passed": 940,
+      "seconds": 2.2948305
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "real_backend_rauh_reserve_1.0e-8",
+      "passed": 86,
+      "seconds": 0.065520417
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "two_plant_ownership_management_scene_cleanup",
+      "passed": 326,
+      "seconds": 29.731849875
+    },
+    {
+      "suite": "physiology",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "failed_interval_retry_no_double_exchange",
+      "passed": 13,
+      "seconds": 0.479819708
+    },
+    {
+      "suite": "documentation",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "literal_PHYSIOLOGY_recipe_and_second_profile",
+      "passed": 6,
+      "seconds": 36.521675542
+    }
+  ],
+  "scope": "Unique accepted targeted assertions only; exploratory repeats, rejected setup/test versions and benchmark assertions are excluded. Not a full package suite, CI run or biological calibration.",
+  "suite_sources": {
+    "regression": "regression-marker.toml",
+    "physiology": "physiology-marker.toml",
+    "documentation": "performance-marker.toml"
+  }
+}

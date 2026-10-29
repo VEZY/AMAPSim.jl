@@ -1,0 +1,448 @@
+complete = true
+horizon = 2.0
+profile = "merisier"
+scope = "Fresh scenario setup and PSE preparation separate from coupled steps. First observation excluded; shared compiler/package caches, no independent cold-start comparison. Opening realized radiative geometry, real ArchimedLight and FvCB/Medlyn, carbon ledger and native architectural development included. No display, output history or mesh export. Full changing botanical state, future event queue and native RNG checked against direct reference advancement outside clocks. Actual geometry follows the explicit growth law and is not required to equal potential reference geometry. Nested geometry/light wall clocks do not isolate photosynthesis from other remaining work. Allocated bytes are cumulative allocations, not peak or retained memory."
+steps = 4
+
+[[samples]]
+botanical_fingerprint = "fc4d1a2eea6cbfdfc3651595f06318efc7b0d9162f924f8bac7ec94ff3ebdb05"
+equal_architecture_and_rng = true
+sample = 1
+warm = false
+
+    [samples.preparation]
+    allocated_bytes = 3777823488
+    compile_seconds = 21.501001478
+    cpu_seconds = 21.553952
+    gc_seconds = 0.595784458
+    recompile_seconds = 0.0
+    wall_seconds = 21.533614375
+
+    [samples.setup]
+    allocated_bytes = 1507154664
+    compile_seconds = 7.092611535
+    cpu_seconds = 7.079871
+    gc_seconds = 0.262554167
+    recompile_seconds = 0.0
+    wall_seconds = 7.106509333
+
+    [samples.stepping]
+    allocated_bytes = 5747079112
+    compile_seconds = 35.659912941
+    cpu_seconds = 35.479896000000004
+    gc_seconds = 0.8352147470000001
+    geometry_seconds = 2.6101113320000002
+    light_seconds = 3.7645752910000003
+    recompile_seconds = 0.0
+    wall_seconds = 35.749768126
+
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 0.091834416
+    light_seconds = 0.0
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 0
+    positive_net_gC = 0.0
+    projected_leaves = 9
+    reserve_gC = 0.9874026696075616
+    step = 1
+
+        [samples.steps.execution]
+        allocated_bytes = 4563789952
+        compile_seconds = 24.146354829
+        cpu_seconds = 23.840885
+        gc_seconds = 0.741830789
+        recompile_seconds = 0.0
+        wall_seconds = 24.180415584
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 2.515238167
+    light_seconds = 3.739069542
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 1.779947201296584e-5
+    projected_leaves = 9
+    reserve_gC = 0.9874204690795746
+    step = 2
+
+        [samples.steps.execution]
+        allocated_bytes = 997431904
+        compile_seconds = 7.003752074
+        cpu_seconds = 7.0587
+        gc_seconds = 0.070000958
+        recompile_seconds = 0.0
+        wall_seconds = 7.01263425
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.001138958
+    light_seconds = 0.000689291
+    living_organs = 71
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 3.559894402593168e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524459624110195
+    step = 3
+
+        [samples.steps.execution]
+        allocated_bytes = 148163656
+        compile_seconds = 4.312948163
+        cpu_seconds = 4.354284
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 4.332637625
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.001899791
+    light_seconds = 0.024816458
+    living_organs = 71
+    negative_net_gC = 3.421440170934285e-7
+    opening_lit_leaves = 25
+    positive_net_gC = 7.538060321425897e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524854019261908
+    step = 4
+
+        [samples.steps.execution]
+        allocated_bytes = 37693600
+        compile_seconds = 0.196857875
+        cpu_seconds = 0.226027
+        gc_seconds = 0.023383
+        recompile_seconds = 0.0
+        wall_seconds = 0.224080667
+[[samples]]
+botanical_fingerprint = "fc4d1a2eea6cbfdfc3651595f06318efc7b0d9162f924f8bac7ec94ff3ebdb05"
+equal_architecture_and_rng = true
+sample = 2
+warm = true
+
+    [samples.preparation]
+    allocated_bytes = 1069408
+    compile_seconds = 0.0
+    cpu_seconds = 0.00952
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.009359958
+
+    [samples.setup]
+    allocated_bytes = 5775448
+    compile_seconds = 0.0
+    cpu_seconds = 0.007145
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.007702
+
+    [samples.stepping]
+    allocated_bytes = 31862792
+    compile_seconds = 0.0
+    cpu_seconds = 0.026989
+    gc_seconds = 0.0
+    geometry_seconds = 0.003650833
+    light_seconds = 0.003120084
+    recompile_seconds = 0.0
+    wall_seconds = 0.032394624999999996
+
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 1.8417e-5
+    light_seconds = 0.0
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 0
+    positive_net_gC = 0.0
+    projected_leaves = 9
+    reserve_gC = 0.9874026696075616
+    step = 1
+
+        [samples.steps.execution]
+        allocated_bytes = 2227696
+        compile_seconds = 0.0
+        cpu_seconds = 0.008705
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.01430275
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 0.001044708
+    light_seconds = 0.000897834
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 1.779947201296584e-5
+    projected_leaves = 9
+    reserve_gC = 0.9874204690795746
+    step = 2
+
+        [samples.steps.execution]
+        allocated_bytes = 7557632
+        compile_seconds = 0.0
+        cpu_seconds = 0.002163
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.002160125
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.000743041
+    light_seconds = 0.000672917
+    living_organs = 71
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 3.559894402593168e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524459624110195
+    step = 3
+
+        [samples.steps.execution]
+        allocated_bytes = 12645112
+        compile_seconds = 0.0
+        cpu_seconds = 0.012441
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.012254292
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.001844667
+    light_seconds = 0.001549333
+    living_organs = 71
+    negative_net_gC = 3.421440170934285e-7
+    opening_lit_leaves = 25
+    positive_net_gC = 7.538060321425897e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524854019261908
+    step = 4
+
+        [samples.steps.execution]
+        allocated_bytes = 9432352
+        compile_seconds = 0.0
+        cpu_seconds = 0.00368
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.003677458
+[[samples]]
+botanical_fingerprint = "fc4d1a2eea6cbfdfc3651595f06318efc7b0d9162f924f8bac7ec94ff3ebdb05"
+equal_architecture_and_rng = true
+sample = 3
+warm = true
+
+    [samples.preparation]
+    allocated_bytes = 1066656
+    compile_seconds = 0.0
+    cpu_seconds = 0.004683
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004681709
+
+    [samples.setup]
+    allocated_bytes = 5777704
+    compile_seconds = 0.0
+    cpu_seconds = 0.042354
+    gc_seconds = 0.039238709
+    recompile_seconds = 0.0
+    wall_seconds = 0.049474625
+
+    [samples.stepping]
+    allocated_bytes = 31864760
+    compile_seconds = 0.0
+    cpu_seconds = 0.022809000000000003
+    gc_seconds = 0.0
+    geometry_seconds = 0.003561417
+    light_seconds = 0.002573168
+    recompile_seconds = 0.0
+    wall_seconds = 0.022399209000000003
+
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 1.1875e-5
+    light_seconds = 1.25e-7
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 0
+    positive_net_gC = 0.0
+    projected_leaves = 9
+    reserve_gC = 0.9874026696075616
+    step = 1
+
+        [samples.steps.execution]
+        allocated_bytes = 2227696
+        compile_seconds = 0.0
+        cpu_seconds = 0.005708
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.005529625
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 0.000927625
+    light_seconds = 0.000636959
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 1.779947201296584e-5
+    projected_leaves = 9
+    reserve_gC = 0.9874204690795746
+    step = 2
+
+        [samples.steps.execution]
+        allocated_bytes = 7557632
+        compile_seconds = 0.0
+        cpu_seconds = 0.001752
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.001750042
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.000771542
+    light_seconds = 0.000590042
+    living_organs = 71
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 3.559894402593168e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524459624110195
+    step = 3
+
+        [samples.steps.execution]
+        allocated_bytes = 12647080
+        compile_seconds = 0.0
+        cpu_seconds = 0.011886
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.011657625
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.001850375
+    light_seconds = 0.001346042
+    living_organs = 71
+    negative_net_gC = 3.421440170934285e-7
+    opening_lit_leaves = 25
+    positive_net_gC = 7.538060321425897e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524854019261908
+    step = 4
+
+        [samples.steps.execution]
+        allocated_bytes = 9432352
+        compile_seconds = 0.0
+        cpu_seconds = 0.003463
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.003461917
+[[samples]]
+botanical_fingerprint = "fc4d1a2eea6cbfdfc3651595f06318efc7b0d9162f924f8bac7ec94ff3ebdb05"
+equal_architecture_and_rng = true
+sample = 4
+warm = true
+
+    [samples.preparation]
+    allocated_bytes = 1066656
+    compile_seconds = 0.0
+    cpu_seconds = 0.003475
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.00344975
+
+    [samples.setup]
+    allocated_bytes = 5773192
+    compile_seconds = 0.0
+    cpu_seconds = 0.004429
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004422875
+
+    [samples.stepping]
+    allocated_bytes = 31865336
+    compile_seconds = 0.0
+    cpu_seconds = 0.043422
+    gc_seconds = 0.017286083
+    geometry_seconds = 0.006721666
+    light_seconds = 0.024512416999999998
+    recompile_seconds = 0.0
+    wall_seconds = 0.065197124
+
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 1.3458e-5
+    light_seconds = 0.0
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 0
+    positive_net_gC = 0.0
+    projected_leaves = 9
+    reserve_gC = 0.9874026696075616
+    step = 1
+
+        [samples.steps.execution]
+        allocated_bytes = 2227200
+        compile_seconds = 0.0
+        cpu_seconds = 0.006737
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.017707708
+    [[samples.steps]]
+    construction_gC = 0.012597330392438343
+    geometry_seconds = 0.003259667
+    light_seconds = 0.002973792
+    living_organs = 22
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 1.779947201296584e-5
+    projected_leaves = 9
+    reserve_gC = 0.9874204690795746
+    step = 2
+
+        [samples.steps.execution]
+        allocated_bytes = 7558128
+        compile_seconds = 0.0
+        cpu_seconds = 0.003427
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.0081895
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.001595416
+    light_seconds = 0.000665875
+    living_organs = 71
+    negative_net_gC = 0.0
+    opening_lit_leaves = 9
+    positive_net_gC = 3.559894402593168e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524459624110195
+    step = 3
+
+        [samples.steps.execution]
+        allocated_bytes = 12645400
+        compile_seconds = 0.0
+        cpu_seconds = 0.013532
+        gc_seconds = 0.0
+        recompile_seconds = 0.0
+        wall_seconds = 0.016258
+    [[samples.steps]]
+    construction_gC = 0.04758963653300636
+    geometry_seconds = 0.001853125
+    light_seconds = 0.02087275
+    living_organs = 71
+    negative_net_gC = 3.421440170934285e-7
+    opening_lit_leaves = 25
+    positive_net_gC = 7.538060321425897e-5
+    projected_leaves = 25
+    reserve_gC = 0.9524854019261908
+    step = 4
+
+        [samples.steps.execution]
+        allocated_bytes = 9434608
+        compile_seconds = 0.0
+        cpu_seconds = 0.019726
+        gc_seconds = 0.017286083
+        recompile_seconds = 0.0
+        wall_seconds = 0.023041916
+
+[warm_medians]
+allocated_bytes = 3.186476e7
+compile_seconds = 0.0
+cpu_seconds = 0.026989
+gc_seconds = 0.0
+geometry_seconds = 0.003650833
+light_seconds = 0.003120084
+recompile_seconds = 0.0
+wall_seconds = 0.032394624999999996

@@ -33,6 +33,8 @@ The following composition uses four explicit scientific models: a constant
 development rate, a geometric construction demand, a sequential allocation
 rule and an isometric expansion law. Each can be replaced by another PSE
 model with the appropriate ports and scientific contracts.
+The [optional physiology example](PHYSIOLOGY.md) replaces prescribed carbon
+supply with ArchimedLight and PlantBiophysics net leaf exchange.
 
 ```mermaid
 flowchart LR

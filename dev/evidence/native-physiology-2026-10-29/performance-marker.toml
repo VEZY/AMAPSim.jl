@@ -1,0 +1,28 @@
+complete = true
+passed = 6
+
+[[cases]]
+complete = true
+file = "merisier-performance.toml"
+profile = "merisier"
+samples = 4
+[[cases]]
+complete = true
+file = "rauh-performance.toml"
+profile = "rauh"
+samples = 4
+
+[documentation]
+blocks = 1
+code_sha256 = "29f944ddabfaf21a30cb58e356510eade1619d5ed86da0f55936bd43c17ae45c"
+merisier_positive_net_gC = 7.538060321425897e-5
+rauh_positive_net_gC = 0.000390129363199432
+sha256 = "20a8091f0001be012d743b62ed3fb7034e71ddc2c6909aa41cf192854c7f8f5c"
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "literal_PHYSIOLOGY_recipe_and_second_profile"
+passed = 6
+seconds = 36.521675542

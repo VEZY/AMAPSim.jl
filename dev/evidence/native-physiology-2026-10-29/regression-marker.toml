@@ -1,0 +1,45 @@
+complete = true
+passed = 5744
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "ledger_check_signed_exchange_settlement"
+passed = 50
+seconds = 9.807182958
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "ledger_check_loss_priority_and_tampering"
+passed = 30
+seconds = 7.126019708
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "existing_organ_growth"
+passed = 226
+seconds = 10.595160833
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "existing_coupled_modes"
+passed = 3048
+seconds = 129.450647792
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "existing_organ_demand_bridge"
+passed = 2252
+seconds = 75.127122459
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "existing_local_development"
+passed = 138
+seconds = 10.129151917

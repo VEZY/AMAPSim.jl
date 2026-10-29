@@ -33,8 +33,9 @@ organs start with zero realized dimensions and mass. This deliberately permits
 architectural initiation before construction and is not an organ-initiation
 carbon threshold.
 
-Carbon totals count construction expenditure since start. Removed structural
-mass is a separate cumulative sink; removal does not refund spent carbon.
+Carbon totals count construction expenditure and paid net-exchange losses
+separately since start. Removed structural mass is a separate cumulative sink;
+removal does not refund spent carbon.
 """
 mutable struct OrganGrowthState{T<:AbstractFloat}
     potential::Vector{OrganDimensions{Float32}}
@@ -48,6 +49,7 @@ mutable struct OrganGrowthState{T<:AbstractFloat}
     initial_reserve_gC::T
     credited_supply_gC::T
     spent_carbon_gC::T
+    paid_carbon_loss_gC::T
     owned_plant::Any
     failed::Bool
 end
@@ -55,7 +57,7 @@ end
 function OrganGrowthState(::Type{T}=Float64) where {T<:AbstractFloat}
     return OrganGrowthState{T}(OrganDimensions{Float32}[], OrganDimensions{Float32}[],
         T[], falses(0), zero(T), UInt64(0), UInt64(0), false, zero(T), zero(T),
-        zero(T), nothing, false)
+        zero(T), zero(T), nothing, false)
 end
 
 function _bind_organ_growth!(growth::OrganGrowthState, model)

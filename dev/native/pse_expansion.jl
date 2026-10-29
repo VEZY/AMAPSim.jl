@@ -42,10 +42,19 @@ struct OrganAllocationBatch{T<:AbstractFloat}
     revision::UInt64
     initial_reserve_gC::T
     cumulative_supply_gC::T
+    cumulative_loss_gC::T
+    paid_loss_before_gC::T
     spent_before_gC::T
     spent_after_gC::T
     rows::Vector{AllocatedOrganGrowth{T}}
 end
+
+# Preserve the original construction-only quote interface. Its zero-loss
+# proposal is rejected if a plant has already paid nonzero exchange losses.
+OrganAllocationBatch(plant_id, revision, reserve::T, supply::T, spent_before::T,
+    spent_after::T, rows::Vector{AllocatedOrganGrowth{T}}) where {T<:AbstractFloat} =
+    OrganAllocationBatch(plant_id, revision, reserve, supply, zero(T), zero(T),
+        spent_before, spent_after, rows)
 
 _empty_organ_demands(::Type{T}) where {T} = OrganDemandBatch(
     PSE.ObjectId(:_unassigned_native_growth), UInt64(0), OrganGrowthDemand{T}[])
@@ -221,7 +230,10 @@ Quote incremental construction in native slot order. Each positive-cost sink
 can receive partial funding; zero-cost sinks receive their full requested mass.
 This is an explicit priority hypothesis. Quoting changes no bank or organ.
 The expansion application settles the validated quote after native geometry
-has been updated successfully. Supply is cumulative integrated gC since start.
+has been updated successfully. This construction-only model reads cumulative
+integrated supply in gC since start. The optional physiology allocation model
+also quotes signed-exchange losses through the shared ledger; those losses
+are paid before construction, without implicit debt or remobilization.
 """
 struct SequentialGrowthAllocation{T<:AbstractFloat} <: PSE.Examples.AbstractCarbon_AllocationModel
     initial_reserve_gC::T
@@ -269,17 +281,29 @@ end
 
 function PSE.run!(model::SequentialGrowthAllocation{T}, status, environment, constants, context) where {T}
     state = getproperty(status, _STATE)
+    status.growth_allocation = _quote_growth_allocation(state, status.growth_demands,
+        model.initial_reserve_gC, environment.cumulative_carbon_supply_gC)
+    return nothing
+end
+
+function _quote_growth_allocation(state::NativePSEState, demands::OrganDemandBatch{T},
+    initial_reserve, cumulative_supply, cumulative_loss=zero(T)) where {T}
     growth = _coupled_growth_state(state, T)
-    demands = status.growth_demands
+    reserve = _carbon_in_type(T, initial_reserve, "initial_reserve_gC")
     demands.plant_id == state.plant_id && demands.revision == growth.revision ||
         throw(ArgumentError("growth demand belongs to a different plant or revision"))
-    !growth.bank_initialized || model.initial_reserve_gC == growth.initial_reserve_gC ||
+    !growth.bank_initialized || reserve == growth.initial_reserve_gC ||
         throw(ArgumentError("initial reserve cannot change after growth settlement"))
-    supply = _carbon_in_type(T, environment.cumulative_carbon_supply_gC,
+    supply = _carbon_in_type(T, cumulative_supply,
         "cumulative_carbon_supply_gC")
     supply >= growth.credited_supply_gC || throw(ArgumentError(
         "cumulative_carbon_supply_gC cannot decrease"))
-    budget = _nonnegative_carbon(model.initial_reserve_gC + supply, "total supplied carbon")
+    loss = _carbon_in_type(T, cumulative_loss, "cumulative_carbon_loss_gC")
+    loss >= growth.paid_carbon_loss_gC || throw(ArgumentError(
+        "cumulative_carbon_loss_gC cannot decrease"))
+    total = _nonnegative_carbon(reserve + supply, "total supplied carbon")
+    loss <= total || throw(ArgumentError("net-exchange losses exceed supplied carbon"))
+    budget = total - loss
     spent = growth.spent_carbon_gC
     spent <= budget || throw(ArgumentError("committed carbon exceeds total supplied carbon"))
     rows = AllocatedOrganGrowth{T}[]
@@ -306,9 +330,9 @@ function PSE.run!(model::SequentialGrowthAllocation{T}, status, environment, con
         spent = _nonnegative_carbon(spent + carbon, "cumulative construction carbon")
         push!(rows, AllocatedOrganGrowth(demand, mass, carbon))
     end
-    status.growth_allocation = OrganAllocationBatch(state.plant_id, growth.revision,
-        model.initial_reserve_gC, supply, growth.spent_carbon_gC, spent, rows)
-    return nothing
+    return OrganAllocationBatch(state.plant_id, growth.revision,
+        reserve, supply, loss, growth.paid_carbon_loss_gC,
+        growth.spent_carbon_gC, spent, rows)
 end
 
 """
@@ -331,13 +355,15 @@ PSE.inputs_(::IsometricExpansion{T}) where {T} = (
     growth_allocation=PSE.Required(OrganAllocationBatch{T}))
 PSE.outputs_(::IsometricExpansion{T}) where {T} = (
     actual_geometry_revision=0, remaining_carbon_gC=zero(T), spent_carbon_gC=zero(T),
-    credited_carbon_supply_gC=zero(T), living_dry_mass_gDM=zero(T),
+    credited_carbon_supply_gC=zero(T), paid_carbon_loss_gC=zero(T),
+    living_dry_mass_gDM=zero(T),
     removed_dry_mass_gDM=zero(T), realized_organ_count=0)
 PSE.variable_contracts_(::IsometricExpansion) = (
     growth_allocation=_ORGAN_ALLOCATION_BATCH_CONTRACT,
     remaining_carbon_gC=_CARBON_RESERVE_CONTRACT,
     spent_carbon_gC=_CUMULATIVE_CARBON_CONTRACT,
     credited_carbon_supply_gC=_CUMULATIVE_CARBON_CONTRACT,
+    paid_carbon_loss_gC=_CUMULATIVE_CARBON_CONTRACT,
     living_dry_mass_gDM=_DRY_MASS_CONTRACT,
     removed_dry_mass_gDM=_REMOVED_DRY_MASS_CONTRACT)
 
@@ -375,17 +401,28 @@ function realize_growth!(state::NativePSEState, allocation::OrganAllocationBatch
         "growth revision was already settled"))
     allocation.spent_before_gC == growth.spent_carbon_gC || throw(ArgumentError(
         "growth allocation no longer matches the carbon bank"))
+    allocation.paid_loss_before_gC == growth.paid_carbon_loss_gC || throw(ArgumentError(
+        "growth allocation no longer matches the paid exchange losses"))
     !growth.bank_initialized || allocation.initial_reserve_gC == growth.initial_reserve_gC ||
         throw(ArgumentError("growth allocation changed the initial reserve"))
     for (label, value) in (("initial reserve", allocation.initial_reserve_gC),
         ("cumulative supply", allocation.cumulative_supply_gC),
+        ("cumulative loss", allocation.cumulative_loss_gC),
+        ("paid loss before", allocation.paid_loss_before_gC),
         ("spent before", allocation.spent_before_gC), ("spent after", allocation.spent_after_gC))
         _nonnegative_carbon(value, label)
     end
     allocation.cumulative_supply_gC >= growth.credited_supply_gC || throw(ArgumentError(
         "cumulative supply cannot decrease during growth settlement"))
-    budget = _nonnegative_carbon(allocation.initial_reserve_gC +
+    allocation.cumulative_loss_gC >= growth.paid_carbon_loss_gC || throw(ArgumentError(
+        "cumulative loss cannot decrease during growth settlement"))
+    total = _nonnegative_carbon(allocation.initial_reserve_gC +
         allocation.cumulative_supply_gC, "total supplied carbon")
+    allocation.cumulative_loss_gC <= total || throw(ArgumentError(
+        "net-exchange losses exceed supplied carbon"))
+    budget = total - allocation.cumulative_loss_gC
+    growth.spent_carbon_gC <= budget || throw(ArgumentError(
+        "net-exchange losses exceed reserve after committed construction"))
     next_dimensions = copy(growth.realized)
     next_mass = copy(growth.structural_mass_gDM)
     spent = growth.spent_carbon_gC
@@ -434,10 +471,12 @@ function realize_growth!(state::NativePSEState, allocation::OrganAllocationBatch
     growth.initial_reserve_gC = allocation.initial_reserve_gC
     growth.credited_supply_gC = allocation.cumulative_supply_gC
     growth.spent_carbon_gC = spent
+    growth.paid_carbon_loss_gC = allocation.cumulative_loss_gC
     growth.bank_initialized = true
     growth.committed_revision = allocation.revision
     return (remaining_carbon_gC=budget-spent, spent_carbon_gC=spent,
         credited_carbon_supply_gC=allocation.cumulative_supply_gC,
+        paid_carbon_loss_gC=allocation.cumulative_loss_gC,
         living_dry_mass_gDM=living_mass,
         removed_dry_mass_gDM=growth.removed_dry_mass_gDM,
         realized_organ_count=count(>(zero(T)), growth.structural_mass_gDM))

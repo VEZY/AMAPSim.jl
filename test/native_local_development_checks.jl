@@ -161,6 +161,49 @@ function check_preflight_and_ownership()
     end
 end
 
+function check_physical_deadline_units()
+    @testset "A developmental tolerance cannot execute future physical events" begin
+        model=Native.NativeModel(Fixtures.UNBRANCHED;seed=61)
+        clocks=Native.LocalDevelopment(model)
+        event=only(model.plant.events)
+        initial=Fixtures.native_snapshot(model;
+            except=(:time,:geometry_complete))
+        rate=1.0e12
+        for duration in (0.0,1.0e-15)
+            Native.advance_development!(model,clocks,duration;
+                axis_rates=Dict(1=>rate),geometry=false)
+            @test isequal(Fixtures.native_snapshot(model;
+                except=(:time,:geometry_complete)),initial)
+            @test isempty(model.plant.organs)
+            @test clocks.last_dispatch_physical<=clocks.physical_time
+            @test !clocks.failed
+        end
+        deadline=event.time/rate
+        @test clocks.physical_time<deadline
+        Native.advance_development!(model,clocks,deadline-clocks.physical_time;
+            axis_rates=Dict(1=>rate),geometry=false)
+        @test model.plant.processed==1
+        @test length(model.plant.trace)==1
+        @test only(model.plant.trace).time==event.time
+        @test clocks.last_dispatch_physical<=clocks.physical_time
+        @test clocks.physical_time≈deadline
+        @test !clocks.failed
+        # An infinite deadline denotes suspended progress, even at the largest
+        # representable finite physical horizon.
+        @test !Native._physical_due(Inf,floatmax(Float64))
+        @test Native._physical_due(nextfloat(1.0),1.0)
+        @test !Native._physical_due(nextfloat(nextfloat(1.0)),1.0)
+        rounded=Native.NativeModel(Fixtures.UNBRANCHED;seed=61)
+        rounded_clock=Native.LocalDevelopment(rounded)
+        boundary=prevfloat(only(rounded.plant.events).time/rate)
+        Native.advance_development!(rounded,rounded_clock,boundary;
+            axis_rates=Dict(1=>rate),geometry=false)
+        @test rounded.plant.processed==1
+        @test rounded_clock.last_dispatch_physical==boundary
+        @test rounded_clock.physical_time==boundary
+    end
+end
+
 function run_checks()
     @testset "Native local development" begin
         check_reference_clock()
@@ -168,6 +211,7 @@ function run_checks()
         check_birth_and_bearer_mapping()
         check_natural_pruning_clock()
         check_preflight_and_ownership()
+        check_physical_deadline_units()
     end
 end
 end

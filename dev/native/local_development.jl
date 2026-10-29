@@ -153,6 +153,13 @@ end
     return x.sequence>y.sequence
 end
 
+# Engine.EPSILON is measured in native developmental stages. It cannot be
+# added to a physical deadline: at a high rate that would admit arbitrarily
+# much future development. Permit only one physical Float64 rounding step at
+# the boundary, and never make a suspended infinite deadline eligible.
+@inline _physical_due(deadline::Float64,horizon::Float64)=
+    isfinite(deadline) && (deadline<=horizon || deadline==nextfloat(horizon))
+
 function _physical_enqueue!(heap,event)
     push!(heap,event);index=length(heap)
     while index>1
@@ -352,7 +359,7 @@ function advance_development!(model::NativeModel,control::LocalDevelopment,durat
             end
             _transfer_new_events!(heap,plant,control,physical_now)
             attempts=0
-            while !isempty(heap) && first(heap).deadline<=horizon+Engine.EPSILON
+            while !isempty(heap) && _physical_due(first(heap).deadline,horizon)
                 attempts<max_events && plant.processed<max_events || error("native event bound exceeded")
                 current=_physical_dequeue!(heap)
                 event=current.native
@@ -363,7 +370,7 @@ function advance_development!(model::NativeModel,control::LocalDevelopment,durat
                     current=nothing
                     continue
                 end
-                physical_now=max(physical_now,current.deadline)
+                physical_now=min(horizon,max(physical_now,current.deadline))
                 plant.last_event_time=event.time
                 Engine.before_event!(plant.rng,plant,event)
                 if event.kind==Engine.APICAL

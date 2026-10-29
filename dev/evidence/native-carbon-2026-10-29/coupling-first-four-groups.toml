@@ -1,0 +1,31 @@
+complete = true
+passed = 424
+provenance = "Successful first four new coupling groups; separate banks and preflight plus old regression recorded from final-rest."
+
+[[groups]]
+errored = 0
+failed = 0
+name = "demand_only_abundant"
+passed = 213
+seconds = 31.40759925
+
+[[groups]]
+errored = 0
+failed = 0
+name = "credit_without_growth"
+passed = 63
+seconds = 3.746537125
+
+[[groups]]
+errored = 0
+failed = 0
+name = "deferred_credit_types"
+passed = 82
+seconds = 5.324110125
+
+[[groups]]
+errored = 0
+failed = 0
+name = "leaf_intents_selective_exposure"
+passed = 66
+seconds = 0.166963584

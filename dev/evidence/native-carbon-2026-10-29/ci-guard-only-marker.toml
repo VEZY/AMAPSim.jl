@@ -1,0 +1,7 @@
+complete = true
+errored = 0
+failed = 0
+issues = []
+passed = 402
+seconds = 1.272876416
+test_project_random_declared = true

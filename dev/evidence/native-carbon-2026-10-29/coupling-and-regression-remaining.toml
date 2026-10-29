@@ -1,0 +1,73 @@
+complete = true
+passed = 1734
+provenance = "All remaining correctness groups passed before an optional benchmark serialization error; performance subsequently rerun separately."
+
+[[groups]]
+errored = 0
+failed = 0
+name = "separate_plant_reserves"
+passed = 63
+seconds = 25.101326042
+
+[[groups]]
+errored = 0
+failed = 0
+name = "preflight_before_credit"
+passed = 18
+seconds = 5.34649025
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_direct_native"
+passed = 34
+seconds = 6.184220625
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_sparse_properties"
+passed = 573
+seconds = 12.924944834
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_leaf_roles"
+passed = 76
+seconds = 8.978704625
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_lifecycle"
+passed = 70
+seconds = 12.303761167
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_two_plants"
+passed = 446
+seconds = 19.0912935
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_rejections"
+passed = 14
+seconds = 0.63835625
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_clock_seed"
+passed = 33
+seconds = 10.121569292
+
+[[groups]]
+errored = 0
+failed = 0
+name = "legacy_scopes"
+passed = 407
+seconds = 38.684254417

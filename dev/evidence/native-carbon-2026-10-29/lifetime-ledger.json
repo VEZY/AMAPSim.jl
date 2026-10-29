@@ -1,0 +1,70 @@
+{
+  "controller": "35d42da5",
+  "preserved_user_viewer": "11a2a238",
+  "children": [
+    {
+      "key": "core_ci",
+      "session": "53225fe5",
+      "pid": 36455,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 271.41385078430176,
+      "stop_proof": "core-ci-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "core_fixed",
+      "session": "f6dd94eb",
+      "pid": 43193,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 58.26239013671875,
+      "stop_proof": "core-fixed-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "core_detail",
+      "session": "f90e5262",
+      "pid": 45979,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 88.7611792087555,
+      "stop_proof": "core-detail-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "combined",
+      "session": "c92d158e",
+      "pid": 53539,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 153.27896690368652,
+      "stop_proof": "combined-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "final_pse",
+      "session": "049b2028",
+      "pid": 90037,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 192.72735905647278,
+      "stop_proof": "final-pse-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "final_rest",
+      "session": "6c0fe055",
+      "pid": 95373,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 233.90166187286377,
+      "stop_proof": "final-rest-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "optional",
+      "session": "94d5db8b",
+      "pid": 758,
+      "guard_seconds": 300.0,
+      "observed_until_confirmed_cleanup_seconds": 110.68661093711853,
+      "stop_proof": "optional-stopped.json",
+      "stop_trigger": "complete"
+    }
+  ],
+  "observed_until_confirmed_cleanup_seconds": 1109.0320188999176
+}

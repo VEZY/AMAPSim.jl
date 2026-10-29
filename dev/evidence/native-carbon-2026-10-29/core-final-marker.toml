@@ -1,0 +1,56 @@
+complete = true
+passed = 443
+test_project_random_declared = true
+
+[[baseline_cases]]
+axes = 3
+case = "branch46"
+horizon = 1.0
+native_fields_rng_events_trace_equal = true
+organs = 46
+[[baseline_cases]]
+axes = 42
+case = "merisier"
+horizon = 1.5
+native_fields_rng_events_trace_equal = true
+organs = 80
+[[baseline_cases]]
+axes = 154
+case = "merisier"
+horizon = 3.0
+native_fields_rng_events_trace_equal = true
+organs = 306
+[[baseline_cases]]
+axes = 162
+case = "rauh"
+horizon = 2.0
+native_fields_rng_events_trace_equal = true
+organs = 207
+[[baseline_cases]]
+axes = 1770
+case = "rauh"
+horizon = 4.0
+native_fields_rng_events_trace_equal = true
+organs = 2476
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "PSE structural delta intersection"
+passed = 402
+seconds = 1.152726625
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "nonorgan_events_ownership"
+passed = 21
+seconds = 8.202713833
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "independent pre-edit baseline"
+passed = 20
+seconds = 12.015644042

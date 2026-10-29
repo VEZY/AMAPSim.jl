@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(julia = \"1.13.1\", pid = 12063, viewer_preserved = true, carbon_children = @NamedTuple{key::String, pid::Int32}[])",
+        "type": "text"
+      }
+    ],
+    "eval_id": "7fb0ebc9"
+  }
+}

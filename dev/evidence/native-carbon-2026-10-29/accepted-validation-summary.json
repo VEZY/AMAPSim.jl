@@ -1,0 +1,1076 @@
+{
+  "complete": true,
+  "counts": {
+    "native_core": 11757,
+    "native_pse_carbon": 505,
+    "legacy_pse_boundary": 1653
+  },
+  "total_assertions": 13915,
+  "extra_pse_dependency_guard": {
+    "complete": true,
+    "errored": 0,
+    "failed": 0,
+    "issues": [],
+    "passed": 402,
+    "seconds": 1.272876416,
+    "test_project_random_declared": true
+  },
+  "extra_independent_baseline": {
+    "cases": [
+      {
+        "axes": 3,
+        "case": "branch46",
+        "horizon": 1.0,
+        "native_fields_rng_events_trace_equal": true,
+        "organs": 46
+      },
+      {
+        "axes": 42,
+        "case": "merisier",
+        "horizon": 1.5,
+        "native_fields_rng_events_trace_equal": true,
+        "organs": 80
+      },
+      {
+        "axes": 154,
+        "case": "merisier",
+        "horizon": 3.0,
+        "native_fields_rng_events_trace_equal": true,
+        "organs": 306
+      },
+      {
+        "axes": 162,
+        "case": "rauh",
+        "horizon": 2.0,
+        "native_fields_rng_events_trace_equal": true,
+        "organs": 207
+      },
+      {
+        "axes": 1770,
+        "case": "rauh",
+        "horizon": 4.0,
+        "native_fields_rng_events_trace_equal": true,
+        "organs": 2476
+      }
+    ],
+    "assertions": 20
+  },
+  "core_groups": [
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "abundant",
+      "passed": 4731,
+      "seconds": 12.134521417
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "frozen_cpp_reference",
+      "passed": 6926,
+      "seconds": 0.943587667
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "deferred_once",
+      "passed": 31,
+      "seconds": 0.659632583
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "independent_funding",
+      "passed": 21,
+      "seconds": 0.565688583
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "callback_failures",
+      "passed": 27,
+      "seconds": 1.263334583
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "nonorgan_events_ownership",
+      "passed": 21,
+      "seconds": 8.202713833
+    }
+  ],
+  "pse_groups": [
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "demand_only_abundant",
+      "passed": 213,
+      "seconds": 31.40759925
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "credit_without_growth",
+      "passed": 63,
+      "seconds": 3.746537125
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "deferred_credit_types",
+      "passed": 82,
+      "seconds": 5.324110125
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "leaf_intents_selective_exposure",
+      "passed": 66,
+      "seconds": 0.166963584
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "separate_plant_reserves",
+      "passed": 63,
+      "seconds": 25.101326042
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "preflight_before_credit",
+      "passed": 18,
+      "seconds": 5.34649025
+    }
+  ],
+  "legacy_groups": [
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_direct_native",
+      "passed": 34,
+      "seconds": 6.184220625
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_sparse_properties",
+      "passed": 573,
+      "seconds": 12.924944834
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_leaf_roles",
+      "passed": 76,
+      "seconds": 8.978704625
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_lifecycle",
+      "passed": 70,
+      "seconds": 12.303761167
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_two_plants",
+      "passed": 446,
+      "seconds": 19.0912935
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_rejections",
+      "passed": 14,
+      "seconds": 0.63835625
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_clock_seed",
+      "passed": 33,
+      "seconds": 10.121569292
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_scopes",
+      "passed": 407,
+      "seconds": 38.684254417
+    }
+  ],
+  "documentation": {
+    "CARBON.md": {
+      "blocks": 2,
+      "deferred_attempts": 2,
+      "demand_records": 80,
+      "native_organs": 80,
+      "passed": true,
+      "pending_growth_count": 0,
+      "sha256": "ad591b68d473f12f801ed0cdea5c70e72b8e85a2ac3298498bd842365dcac322",
+      "spent_carbon_gC": 0.6640000000000005
+    },
+    "PSE.md": {
+      "blocks": 2,
+      "passed": true,
+      "sha256": "59167c58aa0e551e2c0e71b609cf6c51b768e577d328e5817c1012ca81bc37b4"
+    }
+  },
+  "native_control_performance": [
+    {
+      "case": "merisier6",
+      "complete": true,
+      "horizon": 6.0,
+      "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+      "rows": [
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 294349744,
+            "compile_seconds": 0.253400542,
+            "cpu_seconds": 0.272865,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.270878625
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13492144,
+            "compile_seconds": 0.004696583,
+            "cpu_seconds": 0.018483,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018315166
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20604592,
+            "compile_seconds": 0.004964583,
+            "cpu_seconds": 0.02421,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.02401275
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13221568,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.013718,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.013592916
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20334240,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.019216,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018997917
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 12236448,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.017309,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.017121625
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20333952,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.01912,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018946834
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 12238128,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.01761,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.0174335
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13223920,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.013723,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.0136
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 12236736,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.017864,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.017723416
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13223328,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.014121,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.013970375
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20333952,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.019269,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.019033292
+          }
+        }
+      ],
+      "warm_summary": {
+        "accept": {
+          "allocated_bytes": 20333952.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.019216,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.018997917
+        },
+        "baseline": {
+          "allocated_bytes": 12236736.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.01761,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.0174335
+        },
+        "no_policy": {
+          "allocated_bytes": 13223328.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.013723,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.0136
+        }
+      }
+    },
+    {
+      "case": "rauh8",
+      "complete": true,
+      "horizon": 8.0,
+      "input_sha256": "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754",
+      "rows": [
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 151455552,
+            "compile_seconds": 0.011514292,
+            "cpu_seconds": 0.210524,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.20903375
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154772688,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.153525,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.152377833
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229113888,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.212514,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.211056791
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154774368,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.155342,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.154266833
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229111920,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.207822,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.206361917
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 150754304,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.200543,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.199031958
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229113888,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.211852,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.210355666
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 150741136,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.210027,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.268013125
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154774368,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.155565,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.154393583
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 150751760,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.198593,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.197122834
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154774080,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.154555,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.15350825
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229113824,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.212895,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.211429584
+          }
+        }
+      ],
+      "warm_summary": {
+        "accept": {
+          "allocated_bytes": 229113824.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.211852,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.210355666
+        },
+        "baseline": {
+          "allocated_bytes": 150751760.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.200543,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.199031958
+        },
+        "no_policy": {
+          "allocated_bytes": 154774368.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.155342,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.154266833
+        }
+      }
+    }
+  ],
+  "actual_coupling_performance": [
+    {
+      "case": "merisier1.5",
+      "complete": true,
+      "contract": "Fresh state. Model setup and scenario preparation separate. Warm runtime includes native geometry at every boundary plus actual PSE demand/history/allocation hard calls; reserve1e6gC avoids limitation. No organ consumer exposure.",
+      "horizon": 1.5,
+      "steps": 3,
+      "valid_warm": true,
+      "rows": [
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "direct",
+          "warm": false,
+          "runtime": {
+            "allocated_bytes": 1535356816,
+            "compile_seconds": 6.212405082,
+            "cpu_seconds": 6.234337,
+            "recompile_seconds": 0.0,
+            "seconds": 6.213652458
+          },
+          "setup": {
+            "allocated_bytes": 151162496,
+            "compile_seconds": 0.93010625,
+            "cpu_seconds": 0.931642,
+            "recompile_seconds": 0.0,
+            "seconds": 0.9324625
+          }
+        },
+        {
+          "demand_records": 80,
+          "equal_full_native_state": true,
+          "sample": 0,
+          "spent_carbon_gC": 20.0,
+          "variant": "coupled",
+          "warm": false,
+          "runtime": {
+            "allocated_bytes": 298896816,
+            "compile_seconds": 1.413183084,
+            "cpu_seconds": 1.432188,
+            "recompile_seconds": 0.0,
+            "seconds": 1.422308916
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 2880747576,
+            "compile_seconds": 10.055097174,
+            "cpu_seconds": 10.108059,
+            "recompile_seconds": 0.0,
+            "seconds": 10.065768542
+          },
+          "setup": {
+            "allocated_bytes": 733966712,
+            "compile_seconds": 2.073649751,
+            "cpu_seconds": 2.091677,
+            "recompile_seconds": 0.0,
+            "seconds": 2.077378875
+          }
+        },
+        {
+          "demand_records": 80,
+          "equal_full_native_state": true,
+          "sample": 1,
+          "spent_carbon_gC": 20.0,
+          "variant": "coupled",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 6016464,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.007535,
+            "recompile_seconds": 0.0,
+            "seconds": 0.007495209
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.001633,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001633542
+          },
+          "setup": {
+            "allocated_bytes": 1220008,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.001429,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001370041
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "direct",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 337216,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000428,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000426667
+          },
+          "setup": {
+            "allocated_bytes": 1185680,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.00107,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000983208
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "direct",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 337216,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000452,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000452333
+          },
+          "setup": {
+            "allocated_bytes": 1186768,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.001132,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001019792
+          }
+        },
+        {
+          "demand_records": 80,
+          "equal_full_native_state": true,
+          "sample": 2,
+          "spent_carbon_gC": 20.0,
+          "variant": "coupled",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 6016464,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.007554,
+            "recompile_seconds": 0.0,
+            "seconds": 0.007480208
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000938,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000935834
+          },
+          "setup": {
+            "allocated_bytes": 1220344,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.001245,
+            "recompile_seconds": 0.0,
+            "seconds": 0.00117675
+          }
+        },
+        {
+          "demand_records": 80,
+          "equal_full_native_state": true,
+          "sample": 3,
+          "spent_carbon_gC": 20.0,
+          "variant": "coupled",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 6016464,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.007504,
+            "recompile_seconds": 0.0,
+            "seconds": 0.007451
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000887,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000885625
+          },
+          "setup": {
+            "allocated_bytes": 1221400,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.001282,
+            "recompile_seconds": 0.0,
+            "seconds": 0.001178416
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "direct",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 337216,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000441,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000439667
+          },
+          "setup": {
+            "allocated_bytes": 1185088,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.001044,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000986625
+          }
+        }
+      ],
+      "warm_summary": {
+        "coupled": {
+          "allocated_bytes": 6016464.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.007535,
+          "recompile_seconds": 0.0,
+          "seconds": 0.007480208
+        },
+        "direct": {
+          "allocated_bytes": 337216.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.000441,
+          "recompile_seconds": 0.0,
+          "seconds": 0.000439667
+        }
+      }
+    },
+    {
+      "case": "branch46",
+      "complete": true,
+      "contract": "Fresh state. Model setup and scenario preparation separate. Warm runtime includes native geometry at every boundary plus actual PSE demand/history/allocation hard calls; reserve1e6gC avoids limitation. No organ consumer exposure.",
+      "horizon": 1.0,
+      "steps": 4,
+      "valid_warm": true,
+      "rows": [
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "direct",
+          "warm": false,
+          "runtime": {
+            "allocated_bytes": 35685568,
+            "compile_seconds": 0.417246416,
+            "cpu_seconds": 0.420507,
+            "recompile_seconds": 0.0,
+            "seconds": 0.417567334
+          },
+          "setup": {
+            "allocated_bytes": 16878784,
+            "compile_seconds": 0.286178291,
+            "cpu_seconds": 0.288571,
+            "recompile_seconds": 0.0,
+            "seconds": 0.286650542
+          }
+        },
+        {
+          "demand_records": 46,
+          "equal_full_native_state": true,
+          "sample": 0,
+          "spent_carbon_gC": 11.5,
+          "variant": "coupled",
+          "warm": false,
+          "runtime": {
+            "allocated_bytes": 2988400,
+            "compile_seconds": 0.015445042,
+            "cpu_seconds": 0.018498,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018344333
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.00096,
+            "recompile_seconds": 0.0,
+            "seconds": 0.0009585
+          },
+          "setup": {
+            "allocated_bytes": 30134696,
+            "compile_seconds": 0.185973791,
+            "cpu_seconds": 0.187966,
+            "recompile_seconds": 0.0,
+            "seconds": 0.186623916
+          }
+        },
+        {
+          "demand_records": 46,
+          "equal_full_native_state": true,
+          "sample": 1,
+          "spent_carbon_gC": 11.5,
+          "variant": "coupled",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 2154576,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.002734,
+            "recompile_seconds": 0.0,
+            "seconds": 0.002733042
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000868,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000866667
+          },
+          "setup": {
+            "allocated_bytes": 622376,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.00056,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000483167
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "direct",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 103360,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000197,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000195375
+          },
+          "setup": {
+            "allocated_bytes": 588832,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000419,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000331709
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "direct",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 103360,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000162,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000161167
+          },
+          "setup": {
+            "allocated_bytes": 588832,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000351,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000285792
+          }
+        },
+        {
+          "demand_records": 46,
+          "equal_full_native_state": true,
+          "sample": 2,
+          "spent_carbon_gC": 11.5,
+          "variant": "coupled",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 2154576,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.002805,
+            "recompile_seconds": 0.0,
+            "seconds": 0.002804792
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000884,
+            "recompile_seconds": 0.0,
+            "seconds": 0.00088425
+          },
+          "setup": {
+            "allocated_bytes": 623064,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000538,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000479583
+          }
+        },
+        {
+          "demand_records": 46,
+          "equal_full_native_state": true,
+          "sample": 3,
+          "spent_carbon_gC": 11.5,
+          "variant": "coupled",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 2154576,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.002784,
+            "recompile_seconds": 0.0,
+            "seconds": 0.002783375
+          },
+          "scenario_preparation": {
+            "allocated_bytes": 251784,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000888,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000887833
+          },
+          "setup": {
+            "allocated_bytes": 623464,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000554,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000480333
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "direct",
+          "warm": true,
+          "runtime": {
+            "allocated_bytes": 103360,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000185,
+            "recompile_seconds": 0.0,
+            "seconds": 0.000184
+          },
+          "setup": {
+            "allocated_bytes": 587776,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.000398,
+            "recompile_seconds": 0.0,
+            "seconds": 0.0003125
+          }
+        }
+      ],
+      "warm_summary": {
+        "coupled": {
+          "allocated_bytes": 2154576.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.002784,
+          "recompile_seconds": 0.0,
+          "seconds": 0.002783375
+        },
+        "direct": {
+          "allocated_bytes": 103360.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.000185,
+          "recompile_seconds": 0.0,
+          "seconds": 0.000184
+        }
+      }
+    }
+  ],
+  "portable_benchmark_smoke": {
+    "complete": true,
+    "path": "portable-benchmark-smoke.toml"
+  },
+  "provenance": "Consolidated only successful scientific groups from separate bounded children. Core pruning edge case fixed before final21/assertions and baseline checks. Later optional private-harness Dict metadata error did not invalidate already-passed tests/docs; repaired optional-only child completes. Raw source hashes and per-arm markers remain available in this task directory.",
+  "all_owned_children_stopped": true,
+  "owned_children": 7
+}

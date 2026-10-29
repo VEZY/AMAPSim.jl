@@ -1,0 +1,423 @@
+complete = true
+portable_benchmark_smoke_passed = true
+
+[[actual_coupling_performance]]
+case = "merisier1.5"
+complete = true
+contract = "Fresh state. Model setup and scenario preparation separate. Warm runtime includes native geometry at every boundary plus actual PSE demand/history/allocation hard calls; reserve1e6gC avoids limitation. No organ consumer exposure."
+horizon = 1.5
+steps = 3
+valid_warm = true
+
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 0
+    variant = "direct"
+    warm = false
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 1535356816
+        compile_seconds = 6.212405082
+        cpu_seconds = 6.234337
+        recompile_seconds = 0.0
+        seconds = 6.213652458
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 151162496
+        compile_seconds = 0.93010625
+        cpu_seconds = 0.931642
+        recompile_seconds = 0.0
+        seconds = 0.9324625
+    [[actual_coupling_performance.rows]]
+    demand_records = 80
+    equal_full_native_state = true
+    sample = 0
+    spent_carbon_gC = 20.0
+    variant = "coupled"
+    warm = false
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 298896816
+        compile_seconds = 1.413183084
+        cpu_seconds = 1.432188
+        recompile_seconds = 0.0
+        seconds = 1.422308916
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 2880747576
+        compile_seconds = 10.055097174
+        cpu_seconds = 10.108059
+        recompile_seconds = 0.0
+        seconds = 10.065768542
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 733966712
+        compile_seconds = 2.073649751
+        cpu_seconds = 2.091677
+        recompile_seconds = 0.0
+        seconds = 2.077378875
+    [[actual_coupling_performance.rows]]
+    demand_records = 80
+    equal_full_native_state = true
+    sample = 1
+    spent_carbon_gC = 20.0
+    variant = "coupled"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 6016464
+        compile_seconds = 0.0
+        cpu_seconds = 0.007535
+        recompile_seconds = 0.0
+        seconds = 0.007495209
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.001633
+        recompile_seconds = 0.0
+        seconds = 0.001633542
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 1220008
+        compile_seconds = 0.0
+        cpu_seconds = 0.001429
+        recompile_seconds = 0.0
+        seconds = 0.001370041
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 1
+    variant = "direct"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 337216
+        compile_seconds = 0.0
+        cpu_seconds = 0.000428
+        recompile_seconds = 0.0
+        seconds = 0.000426667
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 1185680
+        compile_seconds = 0.0
+        cpu_seconds = 0.00107
+        recompile_seconds = 0.0
+        seconds = 0.000983208
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 2
+    variant = "direct"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 337216
+        compile_seconds = 0.0
+        cpu_seconds = 0.000452
+        recompile_seconds = 0.0
+        seconds = 0.000452333
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 1186768
+        compile_seconds = 0.0
+        cpu_seconds = 0.001132
+        recompile_seconds = 0.0
+        seconds = 0.001019792
+    [[actual_coupling_performance.rows]]
+    demand_records = 80
+    equal_full_native_state = true
+    sample = 2
+    spent_carbon_gC = 20.0
+    variant = "coupled"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 6016464
+        compile_seconds = 0.0
+        cpu_seconds = 0.007554
+        recompile_seconds = 0.0
+        seconds = 0.007480208
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.000938
+        recompile_seconds = 0.0
+        seconds = 0.000935834
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 1220344
+        compile_seconds = 0.0
+        cpu_seconds = 0.001245
+        recompile_seconds = 0.0
+        seconds = 0.00117675
+    [[actual_coupling_performance.rows]]
+    demand_records = 80
+    equal_full_native_state = true
+    sample = 3
+    spent_carbon_gC = 20.0
+    variant = "coupled"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 6016464
+        compile_seconds = 0.0
+        cpu_seconds = 0.007504
+        recompile_seconds = 0.0
+        seconds = 0.007451
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.000887
+        recompile_seconds = 0.0
+        seconds = 0.000885625
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 1221400
+        compile_seconds = 0.0
+        cpu_seconds = 0.001282
+        recompile_seconds = 0.0
+        seconds = 0.001178416
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 3
+    variant = "direct"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 337216
+        compile_seconds = 0.0
+        cpu_seconds = 0.000441
+        recompile_seconds = 0.0
+        seconds = 0.000439667
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 1185088
+        compile_seconds = 0.0
+        cpu_seconds = 0.001044
+        recompile_seconds = 0.0
+        seconds = 0.000986625
+
+    [actual_coupling_performance.warm_summary.coupled]
+    allocated_bytes = 6.016464e6
+    compile_seconds = 0.0
+    cpu_seconds = 0.007535
+    recompile_seconds = 0.0
+    seconds = 0.007480208
+
+    [actual_coupling_performance.warm_summary.direct]
+    allocated_bytes = 337216.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000441
+    recompile_seconds = 0.0
+    seconds = 0.000439667
+[[actual_coupling_performance]]
+case = "branch46"
+complete = true
+contract = "Fresh state. Model setup and scenario preparation separate. Warm runtime includes native geometry at every boundary plus actual PSE demand/history/allocation hard calls; reserve1e6gC avoids limitation. No organ consumer exposure."
+horizon = 1.0
+steps = 4
+valid_warm = true
+
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 0
+    variant = "direct"
+    warm = false
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 35685568
+        compile_seconds = 0.417246416
+        cpu_seconds = 0.420507
+        recompile_seconds = 0.0
+        seconds = 0.417567334
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 16878784
+        compile_seconds = 0.286178291
+        cpu_seconds = 0.288571
+        recompile_seconds = 0.0
+        seconds = 0.286650542
+    [[actual_coupling_performance.rows]]
+    demand_records = 46
+    equal_full_native_state = true
+    sample = 0
+    spent_carbon_gC = 11.5
+    variant = "coupled"
+    warm = false
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 2988400
+        compile_seconds = 0.015445042
+        cpu_seconds = 0.018498
+        recompile_seconds = 0.0
+        seconds = 0.018344333
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.00096
+        recompile_seconds = 0.0
+        seconds = 0.0009585
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 30134696
+        compile_seconds = 0.185973791
+        cpu_seconds = 0.187966
+        recompile_seconds = 0.0
+        seconds = 0.186623916
+    [[actual_coupling_performance.rows]]
+    demand_records = 46
+    equal_full_native_state = true
+    sample = 1
+    spent_carbon_gC = 11.5
+    variant = "coupled"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 2154576
+        compile_seconds = 0.0
+        cpu_seconds = 0.002734
+        recompile_seconds = 0.0
+        seconds = 0.002733042
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.000868
+        recompile_seconds = 0.0
+        seconds = 0.000866667
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 622376
+        compile_seconds = 0.0
+        cpu_seconds = 0.00056
+        recompile_seconds = 0.0
+        seconds = 0.000483167
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 1
+    variant = "direct"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 103360
+        compile_seconds = 0.0
+        cpu_seconds = 0.000197
+        recompile_seconds = 0.0
+        seconds = 0.000195375
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 588832
+        compile_seconds = 0.0
+        cpu_seconds = 0.000419
+        recompile_seconds = 0.0
+        seconds = 0.000331709
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 2
+    variant = "direct"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 103360
+        compile_seconds = 0.0
+        cpu_seconds = 0.000162
+        recompile_seconds = 0.0
+        seconds = 0.000161167
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 588832
+        compile_seconds = 0.0
+        cpu_seconds = 0.000351
+        recompile_seconds = 0.0
+        seconds = 0.000285792
+    [[actual_coupling_performance.rows]]
+    demand_records = 46
+    equal_full_native_state = true
+    sample = 2
+    spent_carbon_gC = 11.5
+    variant = "coupled"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 2154576
+        compile_seconds = 0.0
+        cpu_seconds = 0.002805
+        recompile_seconds = 0.0
+        seconds = 0.002804792
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.000884
+        recompile_seconds = 0.0
+        seconds = 0.00088425
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 623064
+        compile_seconds = 0.0
+        cpu_seconds = 0.000538
+        recompile_seconds = 0.0
+        seconds = 0.000479583
+    [[actual_coupling_performance.rows]]
+    demand_records = 46
+    equal_full_native_state = true
+    sample = 3
+    spent_carbon_gC = 11.5
+    variant = "coupled"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 2154576
+        compile_seconds = 0.0
+        cpu_seconds = 0.002784
+        recompile_seconds = 0.0
+        seconds = 0.002783375
+
+        [actual_coupling_performance.rows.scenario_preparation]
+        allocated_bytes = 251784
+        compile_seconds = 0.0
+        cpu_seconds = 0.000888
+        recompile_seconds = 0.0
+        seconds = 0.000887833
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 623464
+        compile_seconds = 0.0
+        cpu_seconds = 0.000554
+        recompile_seconds = 0.0
+        seconds = 0.000480333
+    [[actual_coupling_performance.rows]]
+    equal_full_native_state = true
+    sample = 3
+    variant = "direct"
+    warm = true
+
+        [actual_coupling_performance.rows.runtime]
+        allocated_bytes = 103360
+        compile_seconds = 0.0
+        cpu_seconds = 0.000185
+        recompile_seconds = 0.0
+        seconds = 0.000184
+
+        [actual_coupling_performance.rows.setup]
+        allocated_bytes = 587776
+        compile_seconds = 0.0
+        cpu_seconds = 0.000398
+        recompile_seconds = 0.0
+        seconds = 0.0003125
+
+    [actual_coupling_performance.warm_summary.coupled]
+    allocated_bytes = 2.154576e6
+    compile_seconds = 0.0
+    cpu_seconds = 0.002784
+    recompile_seconds = 0.0
+    seconds = 0.002783375
+
+    [actual_coupling_performance.warm_summary.direct]
+    allocated_bytes = 103360.0
+    compile_seconds = 0.0
+    cpu_seconds = 0.000185
+    recompile_seconds = 0.0
+    seconds = 0.000184

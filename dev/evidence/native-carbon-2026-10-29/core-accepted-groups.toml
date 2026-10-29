@@ -1,0 +1,38 @@
+complete = true
+passed = 11736
+provenance = "Five successful core groups from core-detail; final pruning/ownership and independent frozen prefixes recorded separately."
+
+[[groups]]
+errored = 0
+failed = 0
+name = "abundant"
+passed = 4731
+seconds = 12.134521417
+
+[[groups]]
+errored = 0
+failed = 0
+name = "frozen_cpp_reference"
+passed = 6926
+seconds = 0.943587667
+
+[[groups]]
+errored = 0
+failed = 0
+name = "deferred_once"
+passed = 31
+seconds = 0.659632583
+
+[[groups]]
+errored = 0
+failed = 0
+name = "independent_funding"
+passed = 21
+seconds = 0.565688583
+
+[[groups]]
+errored = 0
+failed = 0
+name = "callback_failures"
+passed = 27
+seconds = 1.263334583

@@ -1,0 +1,17 @@
+{
+  "CARBON.md": {
+    "blocks": 2,
+    "deferred_attempts": 2,
+    "demand_records": 80,
+    "native_organs": 80,
+    "passed": true,
+    "pending_growth_count": 0,
+    "sha256": "ad591b68d473f12f801ed0cdea5c70e72b8e85a2ac3298498bd842365dcac322",
+    "spent_carbon_gC": 0.6640000000000005
+  },
+  "PSE.md": {
+    "blocks": 2,
+    "passed": true,
+    "sha256": "59167c58aa0e551e2c0e71b609cf6c51b768e577d328e5817c1012ca81bc37b4"
+  }
+}

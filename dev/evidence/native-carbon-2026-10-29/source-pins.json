@@ -1,0 +1,26 @@
+{
+  "AMAPSim": {
+    "path": "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl",
+    "commit": "5ff5dce1ad468086ee236e2690a3fec96723d505",
+    "provenance": "live checkout",
+    "source_sha256": "ea837a4f1fe0676688f582a6294f1602c6595eae570abfec602689038d69d2f9"
+  },
+  "PlantSimEngine": {
+    "path": "/private/tmp/pse-native-object-boundary-20261028",
+    "commit": "9d0c517dddb466e4c44094424f0c2ef1ad77c086",
+    "provenance": "live checkout",
+    "source_sha256": "b29803304d56ef49a93a4a6576a06ac0f07935719f254c1aaaffaa16728b6ea3"
+  },
+  "MultiScaleTreeGraph": {
+    "path": "/private/tmp/amapsim-native-core-20261028/mtg-baseline",
+    "commit": "69a5103da1af1b44a069b4a10d55bbcc6fc91369",
+    "provenance": "recorded original snapshot commit from prior qualification, not a Git checkout",
+    "source_sha256": "c5c89ae3ecc42043f1112fa5780e3e46cc68c61ed3a219848fd52c01107d6de0"
+  },
+  "PlantGeom": {
+    "path": "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline",
+    "commit": "e0c8d78cb0410b7e8d9e3c0ae7242ff3f4d3fb78",
+    "provenance": "recorded original snapshot commit from prior qualification, not a Git checkout",
+    "source_sha256": "6497a6824fb24ac6c98dd8c1b200e06f1a6a49ac4544e5451334f628e952dcfd"
+  }
+}

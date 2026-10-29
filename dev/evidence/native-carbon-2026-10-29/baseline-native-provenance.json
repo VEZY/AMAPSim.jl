@@ -1,0 +1,18 @@
+{
+  "commit": "5ff5dce1ad468086ee236e2690a3fec96723d505",
+  "files": {
+    "core.jl": "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2",
+    "engine.jl": "87ba62140a54c81a8f8139cb8fa18c4062665c99fa9b065ea174123e749ce714",
+    "geometry.jl": "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844",
+    "geometry_bending.jl": "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2",
+    "geometry_primitives.jl": "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4",
+    "geometry_scalars.jl": "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46",
+    "legacy_parameters.jl": "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c",
+    "native.jl": "be6b5e17ce3a10044332665c0f37f989bea150b57f5267868c0aa29050c07f77",
+    "parameters.jl": "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
+    "pse.jl": "24ff50047e9660435aa9f42396c686a85912aeba815869c4a6a16b146680d8d1",
+    "pse_projection.jl": "8ed1072565abd78f8eede199039a1c40bbed861ce5137134be76b2ab3b2efabd",
+    "random.jl": "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+  },
+  "description": "Frozen Git HEAD source before carbon edits; include native.jl inside its own parent module for independent direct-growth control."
+}

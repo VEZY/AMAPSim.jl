@@ -746,9 +746,29 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   Le surcoût dense reste à réduire ; ne pas l'assimiler à celui de l'enveloppe.
   Voir le [contrat d'intégration](dev/native/PSE.md) et les
   [mesures et validations](dev/evidence/native-pse-boundary-2026-10-28/README.md).
-  Le noyau public, le visualiseur et la transaction carbone par organe ne sont
-  pas encore portés sur cette frontière.
-  **Suite prioritaire : portage carbone, vues utilisateur et visualiseur.** Le
+  **Transaction carbone native par organe (29 octobre 2026) :**
+  préparation apicale échantillonnée une seule fois, refus local avec conservation
+  de l'événement, poursuite des autres axes/élagages puis réalisation et débit
+  unique après financement. Le pont PSE réutilise les intentions publiques,
+  modèles de demande/allocation et clés complètes de plante ; aucun Object
+  foliaire n'est créé pour la seule allocation. **13 915 assertions passent**
+  via Kaimon, plus 20 comparaisons de préfixes avec le code figé antérieur et
+  402 assertions sur la correction CI de PSE. L'exemple littéral produit
+  80 organes pour 0,664 gC, après deux refus, avec bilan conservé et aucun
+  organe restant en attente. Architecture, file, traces et RNG sont identiques
+  au cas natif en carbone abondant. Les reprises gardent le temps virtuel
+  initial ; l'expansion nominale et la mortalité de famine restent distinctes.
+  Sur quatre frontières géométriques, Rauh 8 prend 0,155 s sans contrôle et
+  0,212 s avec une politique native acceptante, contre 0,201 s avant refactor.
+  Le chemin pédagogique PSE complet reste plus coûteux : 7,535 ms contre
+  0,441 ms sur Merisier 1,5 et 2,784 ms contre 0,185 ms sur branch46.
+  Ne pas confondre ces appels/historiques par organe avec la politique native.
+  Voir le [contrat carbone et exemple](dev/native/CARBON.md) et les
+  [preuves et mesures](dev/evidence/native-carbon-2026-10-29/README.md).
+  La PR PSE #241 reçoit la déclaration Random manquante du projet de tests
+  (592307c5) ; le moteur public et le visualiseur restent sur le chemin existant.
+  **Suite prioritaire : politique carbone typée en cache dans PSE, puis vues
+  utilisateur et couplage géométrie/lumière.** Le
   moteur public et les couplages utilisent encore le chemin existant. Matérialiser
   les vues et transférer les organes/statuts aux points d'échange, sans remettre
   le coût générique dans chaque événement de croissance ; mesurer le parcours

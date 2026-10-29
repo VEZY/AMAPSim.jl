@@ -42,7 +42,11 @@ or PSE boundary materialization; the ordinary package runtime remains default.
 The optional [model-driven PlantSimEngine boundary](PSE.md) calls this core at
 plant coupling steps. Native symbols are mapped explicitly to PSE scales, and
 only entities selected by declared applications are registered. Its separate
-`pse.jl` entry point leaves the native event loop and package default unchanged.
+`pse.jl` entry point preserves native botanical ownership and the package default.
+Optional [organ resource control](CARBON.md) prepares each intention once and
+supports selective refusal and settlement. The first PSE carbon example makes
+manual model calls per organ; its measured cost is separate from a cheap native
+policy and the ordinary no-policy path.
 
 The original FPA tests retain independent C++ architecture digests and all
 surviving organ geometry at stage 2, plus source integer-age-limit regressions.

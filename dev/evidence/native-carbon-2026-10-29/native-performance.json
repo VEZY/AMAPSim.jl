@@ -1,0 +1,386 @@
+{
+  "complete": true,
+  "contract": "Fresh model construction+growth+analytic geometry at4equalboundaries, originalFPAseed1. Oneexcludedprewarm then3warm repetitions; samevalues/RNG/events/trace, no PSEinsideclock.",
+  "cases": [
+    {
+      "case": "merisier6",
+      "complete": true,
+      "horizon": 6.0,
+      "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+      "rows": [
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 294349744,
+            "compile_seconds": 0.253400542,
+            "cpu_seconds": 0.272865,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.270878625
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13492144,
+            "compile_seconds": 0.004696583,
+            "cpu_seconds": 0.018483,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018315166
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20604592,
+            "compile_seconds": 0.004964583,
+            "cpu_seconds": 0.02421,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.02401275
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13221568,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.013718,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.013592916
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20334240,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.019216,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018997917
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 12236448,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.017309,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.017121625
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20333952,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.01912,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.018946834
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 12238128,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.01761,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.0174335
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13223920,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.013723,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.0136
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 12236736,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.017864,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.017723416
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 13223328,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.014121,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.013970375
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 20333952,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.019269,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.019033292
+          }
+        }
+      ],
+      "warm_summary": {
+        "accept": {
+          "allocated_bytes": 20333952.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.019216,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.018997917
+        },
+        "baseline": {
+          "allocated_bytes": 12236736.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.01761,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.0174335
+        },
+        "no_policy": {
+          "allocated_bytes": 13223328.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.013723,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.0136
+        }
+      }
+    },
+    {
+      "case": "rauh8",
+      "complete": true,
+      "horizon": 8.0,
+      "input_sha256": "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754",
+      "rows": [
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 151455552,
+            "compile_seconds": 0.011514292,
+            "cpu_seconds": 0.210524,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.20903375
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154772688,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.153525,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.152377833
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 0,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229113888,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.212514,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.211056791
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154774368,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.155342,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.154266833
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229111920,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.207822,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.206361917
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 1,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 150754304,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.200543,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.199031958
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229113888,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.211852,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.210355666
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 150741136,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.210027,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.268013125
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 2,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154774368,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.155565,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.154393583
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "baseline",
+          "metric": {
+            "allocated_bytes": 150751760,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.198593,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.197122834
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "no_policy",
+          "metric": {
+            "allocated_bytes": 154774080,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.154555,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.15350825
+          }
+        },
+        {
+          "equal_full_native_state": true,
+          "sample": 3,
+          "variant": "accept",
+          "metric": {
+            "allocated_bytes": 229113824,
+            "compile_seconds": 0.0,
+            "cpu_seconds": 0.212895,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "seconds": 0.211429584
+          }
+        }
+      ],
+      "warm_summary": {
+        "accept": {
+          "allocated_bytes": 229113824.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.211852,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.210355666
+        },
+        "baseline": {
+          "allocated_bytes": 150751760.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.200543,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.199031958
+        },
+        "no_policy": {
+          "allocated_bytes": 154774368.0,
+          "compile_seconds": 0.0,
+          "cpu_seconds": 0.155342,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "seconds": 0.154266833
+        }
+      }
+    }
+  ]
+}

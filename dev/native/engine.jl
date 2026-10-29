@@ -164,6 +164,11 @@ function enqueue!(plant::NativePlant,axis_id::Integer,time::Real,kind::UInt8=API
     a=plant.axes[axis_id]; a.active || return nothing
     plant.sequence += 1
     e=PlantEvent(Float64(time),a.priority,a.process_id,plant.sequence,Int32(axis_id),a.generation,kind)
+    return requeue!(plant,e)
+end
+
+"""Put an existing event back without changing its botanical scheduling identity."""
+function requeue!(plant::NativePlant,e::PlantEvent)
     push!(plant.events,e); i=length(plant.events)
     while i>1
         parent=i>>>1
@@ -568,8 +573,8 @@ end
 
 function prune!(plant,event)
     a=plant.axes[event.axis]
-    coefficient=value(plant.parameters.axis.topology.progressive_pruning_coefficient,a.pruning_reference_age)
     if event.kind==PROGRESSIVE_PRUNING
+        coefficient=value(plant.parameters.axis.topology.progressive_pruning_coefficient,a.pruning_reference_age)
         has_gu=any(id->plant.growth_units[id].active,a.gu_ids)
         result=AMAPSim.sample_progressive_pruning_step(plant.rng,coefficient;has_growth_units=has_gu)
         if result.action==AMAPSim.RemoveTerminalGrowthUnit
@@ -610,54 +615,79 @@ function append_site!(plant,axis_id,plan,time,tail_offset::Int=0)
     return sid
 end
 
-"""Source limitGuTime, applied at the first dispatch before creating its GU."""
-function initialize_first_gu_time!(plant,axis_id,event_time)
-    a=plant.axes[axis_id]
-    a.current_gu==0 && a.parent!=0 && (a.first_gu_kind==1 || a.first_gu_kind==2) || return
+"""Source limitGuTime, calculated against the bearer at the original dispatch."""
+function first_gu_timing(plant,a,state,event_time)
+    clip=a.clip_first_gu_end; kind=a.first_gu_kind
+    a.current_gu==0 && a.parent!=0 && (kind==1 || kind==2) || return (;clip,kind)
     bearer=plant.axes[a.parent]
     bearer.current_gu!=0 || throw(ArgumentError("first native GU requires a bearer GU"))
     bearer_end=plant.growth_units[bearer.current_gu].end_time
-    state=a.state
     duration=Float64(AMAPSim.growth_unit_timing(plant.parameters,
         state.vigor.reference_age;rhythm=state.rhythm).duration)
     own_end=Float64(event_time)-state.time_per_test+duration
-    a.clip_first_gu_end=min(own_end,bearer_end)
+    clip=min(own_end,bearer_end)
     if a.nature!=2 && event_time>bearer_end+EPSILON
         # Keep branching_kind: geometry uses the original birth mechanism.
-        a.first_gu_kind=UInt8(3)
-        a.clip_first_gu_end+=duration
+        kind=UInt8(3)
+        clip+=duration
     end
+    return (;clip,kind)
+end
+
+"""Source limitGuTime, applied at the first dispatch before creating its GU."""
+function initialize_first_gu_time!(plant,axis_id,event_time)
+    a=plant.axes[axis_id]
+    timing=first_gu_timing(plant,a,a.state,event_time)
+    a.clip_first_gu_end=timing.clip; a.first_gu_kind=timing.kind
     return nothing
 end
 
-function apical!(plant,event)
-    id=Int(event.axis); a=plant.axes[id]; state=a.state
-    initialize_first_gu_time!(plant,id,event.time)
+"""Prepare only one apical transition; the caller owns the supplied state.
+
+The ordinary lane supplies its live state. Growth control supplies a separate
+state and retains this transition while an organ waits for resources. No arena,
+branching or phyllotaxy mutation occurs here, and first-GU clipping is captured
+now rather than recomputed against a later bearer GU when the organ is funded.
+"""
+function prepare_apical!(plant,event,state=plant.axes[event.axis].state)
+    a=plant.axes[event.axis]
+    timing=first_gu_timing(plant,a,state,event.time)
+    interval_before=state.time_per_test
+    nominal_tests_before=state.growth_unit_test_count
     if state.growth_unit_index==0 && a.immediate_order>0 && a.nature!=2
         maximum=integer(plant.parameters.axis.topology.maximum_immediate_branching_order,state.vigor.reference_age)
         if a.immediate_order>maximum+1
-            state.ended=true; return nothing
+            state.ended=true
+            return (;state,timing,interval_before,nominal_tests_before,plan=nothing)
         end
     end
-    interval_before=state.time_per_test
-    nominal_tests_before=state.growth_unit_test_count
     plan=Science.apical_plan!(state,plant.parameters,plant.rng,event.time)
-    if isfinite(a.clip_first_gu_end) && (plan.growth_unit_ended ||
-        event.time+interval_before>a.clip_first_gu_end+EPSILON)
+    if isfinite(timing.clip) && (plan.growth_unit_ended ||
+        event.time+interval_before>timing.clip+EPSILON)
         plan=Science.force_growth_unit_end!(state,plant.parameters,plant.rng,plan;
-            end_time=a.clip_first_gu_end)
-        if !state.ended && event.time>a.clip_first_gu_end
+            end_time=timing.clip)
+        if !state.ended && event.time>timing.clip
             # A nature-2 first dispatch can be later than its clipped end.
             # Source endGu retains max(nextTime,endInstant) for future events.
             plan=merge(plan,(next_time=Float64(event.time)+state.time_per_test,))
         end
     end
+    return (;state,timing,interval_before,nominal_tests_before,plan)
+end
+
+"""Commit one prepared transition in the original native botanical/RNG order."""
+function commit_apical!(plant,event,prepared)
+    id=Int(event.axis); a=plant.axes[id]
+    state=prepared.state; a.state=state
+    a.clip_first_gu_end=prepared.timing.clip; a.first_gu_kind=prepared.timing.kind
+    plan=prepared.plan
+    plan===nothing && return nothing
     gu_end=isfinite(a.clip_first_gu_end) ? a.clip_first_gu_end :
         plan.theoretical_growth_unit_end_time
     if plan.starts_growth_unit
         gu=PlantGU(id,state.growth_unit_index,plan.reference_age,event.time,
             gu_end,
-            nominal_tests_before*interval_before,0,0,Int32[],true)
+            prepared.nominal_tests_before*prepared.interval_before,0,0,Int32[],true)
         push!(plant.growth_units,gu);a.current_gu=Int32(length(plant.growth_units));push!(a.gu_ids,a.current_gu)
     end
     gu=plant.growth_units[a.current_gu]
@@ -684,6 +714,10 @@ function apical!(plant,event)
         enqueue!(plant,id,state.next_time)
     end
     return plan
+end
+
+function apical!(plant,event)
+    return commit_apical!(plant,event,prepare_apical!(plant,event))
 end
 
 function advance_to!(plant::NativePlant,horizon::Real;max_events=10_000_000)

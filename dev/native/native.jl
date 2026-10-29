@@ -17,8 +17,10 @@ include("geometry_bending.jl")
 include("geometry.jl")
 include("random.jl")
 include("legacy_parameters.jl")
+include("growth_control.jl")
 
 export NativeModel, simulate, advance_to!, geometry!, observations
+export NativeGrowthIntent, GrowthControl, pending_growth
 
 """Owned native arenas and their source-precision analytic-geometry parameters."""
 struct NativeModel{P,G}
@@ -46,17 +48,24 @@ end
 
 """Advance the actual event queue and optionally refresh analytic geometry."""
 function advance_to!(model::NativeModel, horizon::Real;
-    geometry::Bool=true, max_events::Integer=10_000_000)
-    NativeAMAPPlantEngine.advance_to!(model.plant, horizon; max_events=max_events)
+    geometry::Bool=true, max_events::Integer=10_000_000,
+    growth_control::Union{Nothing,GrowthControl}=nothing)
+    if growth_control===nothing
+        NativeAMAPPlantEngine.advance_to!(model.plant,horizon;max_events=max_events)
+    else
+        _advance_with_growth_control!(model.plant,horizon,growth_control;max_events=max_events)
+    end
     geometry && geometry!(model)
     return model
 end
 
 """Construct a fresh model, advance growth and retain its analytic geometry."""
 function simulate(input, horizon::Real; seed::Integer=1,
-    geometry::Bool=true, max_events::Integer=10_000_000)
+    geometry::Bool=true, max_events::Integer=10_000_000,
+    growth_control::Union{Nothing,GrowthControl}=nothing)
     model = NativeModel(input; seed=seed)
-    return advance_to!(model, horizon; geometry=geometry, max_events=max_events)
+    return advance_to!(model,horizon;geometry=geometry,max_events=max_events,
+        growth_control=growth_control)
 end
 
 """Export final scientific observations; serialization is outside engine clocks."""

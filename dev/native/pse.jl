@@ -11,9 +11,19 @@ module NativeAMAPPSE
 import AMAPSim
 import PlantSimEngine as PSE
 import ..NativeAMAP
+import ..NativeAMAP: cut_axis!
 
 export NativePlant, scenario, native_state, native_object_id, native_properties
 export FixedCarbonPolicy
+export ConstantDevelopmentRate, cut_axis!
+export FrustumGrowthDemand, SequentialGrowthAllocation, IsometricExpansion
+export OrganGrowthDemand, OrganDemandBatch, AllocatedOrganGrowth, OrganAllocationBatch
+export realize_growth!
+export OrganDemandCollector, ORGAN_TARGET_MASS_CONTRACT
+export ORGAN_CONSTRUCTION_COST_CONTRACT, ORGAN_GROWTH_ID_CONTRACT
+export DEVELOPMENT_RATE_CONTRACT, AXIS_DEVELOPMENT_RATES_CONTRACT
+export MANAGEMENT_CUTS_CONTRACT, COUPLING_DURATION_CONTRACT
+export STRUCTURAL_MASS_CONTRACT, AXIS_DEVELOPMENT_TIME_CONTRACT
 
 const _STATE = :_native_pse_state
 const _ARCHITECTURE = :native_architecture
@@ -27,12 +37,25 @@ const _ORGAN_PROPERTIES = (:native_id, :length, :diameter_top, :diameter_bottom,
     :base, :tip, :frame, :rank, :axis_id, :site_id, :active)
 const _GEOMETRY_PROPERTIES = (:length, :diameter_top, :diameter_bottom,
     :base, :tip, :frame)
+const _POTENTIAL_PROPERTIES = (:potential_length, :potential_diameter_top,
+    :potential_diameter_bottom)
+const STRUCTURAL_MASS_CONTRACT = PSE.VariableContract(unit=:g_dry_matter,
+    basis=:organ, temporal=:instantaneous, aggregation=:state, extent=:extensive)
+const AXIS_DEVELOPMENT_TIME_CONTRACT = PSE.VariableContract(unit=:development_stage,
+    basis=:axis, temporal=:instantaneous, aggregation=:state, extent=:intensive)
 
 """Names of actual native properties; no area or physical-unit conversion is inferred."""
-native_properties(kind::Symbol) = kind === :Axis ? _AXIS_PROPERTIES :
-    kind === :GrowthUnit ? _GU_PROPERTIES : _ORGAN_PROPERTIES
-native_properties() = (Axis=_AXIS_PROPERTIES, GrowthUnit=_GU_PROPERTIES,
-    Internode=_ORGAN_PROPERTIES, Leaf=_ORGAN_PROPERTIES)
+function native_properties(kind::Symbol; coupled=false, growth=false)
+    base = kind === :Axis ? _AXIS_PROPERTIES :
+        kind === :GrowthUnit ? _GU_PROPERTIES : _ORGAN_PROPERTIES
+    kind === :Axis && coupled && return (base..., :development_time)
+    kind in (:Axis, :GrowthUnit) && return base
+    return growth ? (base..., _POTENTIAL_PROPERTIES..., :structural_mass_gDM) : base
+end
+native_properties(; kwargs...) = (Axis=native_properties(:Axis; kwargs...),
+    GrowthUnit=native_properties(:GrowthUnit; kwargs...),
+    Internode=native_properties(:Internode; kwargs...),
+    Leaf=native_properties(:Leaf; kwargs...))
 
 """Stable projection identity, independent of export ordinals and active membership."""
 native_object_id(plant_id, kind::Symbol, slot::Integer) =
@@ -118,7 +141,7 @@ mutable struct _ExposureGroup
     publisher::Symbol
 end
 
-mutable struct NativePSEState{N,F,C}
+mutable struct NativePSEState{N,F,C,D,G}
     native::N
     plant_id::PSE.ObjectId
     product_symbols::Dict{Int,Symbol}
@@ -128,6 +151,9 @@ mutable struct NativePSEState{N,F,C}
     status_factory::F
     growth_control::C
     growth_runtime::Base.RefValue{Any}
+    development::D
+    organ_growth::G
+    coupled_pending::Bool
 end
 
 """Return the live native state; unlike `final_state`, this does not copy arenas."""
@@ -135,6 +161,8 @@ native_state(model, plant_id) = getproperty(PSE.model_status(model, plant_id), _
 
 include("pse_carbon_policy.jl")
 include("pse_growth.jl")
+include("pse_expansion.jl")
+include("pse_coupled.jl")
 
 abstract type AbstractNativePropertiesModel <: PSE.AbstractModel end
 PSE.process_(::Type{<:AbstractNativePropertiesModel}) = :native_properties
@@ -142,13 +170,23 @@ PSE.process_(::Type{<:AbstractNativePropertiesModel}) = :native_properties
 struct NativePropertyPublisher{D,P} <: AbstractNativePropertiesModel
     defaults::D
     properties::P
+    revision_input::Symbol
 end
-PSE.inputs_(::NativePropertyPublisher) = (
-    _native_pse_state=PSE.Required(NativePSEState),
-    native_revision=PSE.Required(Integer),
-)
+NativePropertyPublisher(defaults, properties) =
+    NativePropertyPublisher(defaults, properties, :native_revision)
+PSE.inputs_(model::NativePropertyPublisher) =
+    NamedTuple{(_STATE, model.revision_input)}((
+        PSE.Required(NativePSEState), PSE.Required(Integer)))
 PSE.outputs_(model::NativePropertyPublisher) = NamedTuple{keys(model.defaults)}(
     map(v -> PSE.Distributed(PSE.Default(v)), values(model.defaults)))
+function PSE.variable_contracts_(model::NativePropertyPublisher)
+    contracts = Pair{Symbol,Any}[]
+    for (name, source) in model.properties
+        source === :structural_mass_gDM && push!(contracts, name => STRUCTURAL_MASS_CONTRACT)
+        source === :development_time && push!(contracts, name => AXIS_DEVELOPMENT_TIME_CONTRACT)
+    end
+    return (; contracts...)
+end
 
 function PSE.run!(model::NativePropertyPublisher, status, environment, constants, context)
     state = getproperty(status, _STATE)
@@ -163,7 +201,7 @@ function PSE.run!(model::NativePropertyPublisher, status, environment, constants
         _, symbol, slot = id.value
         record = _record(state, symbol, slot)
         for (name, source) in model.properties
-            getproperty(targets.columns, name)[position] = _property(symbol, slot, record, source)
+            getproperty(targets.columns, name)[position] = _property(state, symbol, slot, record, source)
         end
     end
     return nothing

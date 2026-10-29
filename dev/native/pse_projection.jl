@@ -253,7 +253,8 @@ function _property_aliases(properties)
     return Dict{Symbol,Symbol}(Symbol(name) => Symbol(source) for (name, source) in pairs(properties))
 end
 
-function _plan_properties!(model, group, plant, aliases, status_factory, geometry)
+function _plan_properties!(model, group, plant, aliases, status_factory, geometry;
+    state=nothing)
     needed = Set{Symbol}()
     required = Set{Symbol}()
     # Local inputs of applications selecting this native domain.
@@ -301,7 +302,9 @@ function _plan_properties!(model, group, plant, aliases, status_factory, geometr
             "native property $name has partial external ownership on scale $(group.mapping.scale); split its kind/scale mapping explicitly"))
         ownership == :owned && continue
         source = get(aliases, name, name)
-        if source in native_properties(group.mapping.symbol)
+        coupled = state !== nothing && state.development !== nothing
+        growth = state !== nothing && state.organ_growth !== nothing
+        if source in native_properties(group.mapping.symbol; coupled, growth)
             !geometry && source in _GEOMETRY_PROPERTIES && throw(ArgumentError(
                 "native property $name requires geometry=true"))
             push!(group.properties, name => source)
@@ -323,12 +326,29 @@ function _property(symbol, slot, record, property)
     return getproperty(record, property)
 end
 
+function _property(state, symbol, slot, record, property)
+    if property in _POTENTIAL_PROPERTIES
+        state.organ_growth === nothing && throw(ArgumentError(
+            "potential geometry requires modeled coupled growth"))
+        dimensions = state.organ_growth.potential[slot]
+        return property === :potential_length ? dimensions.length :
+            property === :potential_diameter_top ? dimensions.diameter_top : dimensions.diameter_bottom
+    elseif property === :structural_mass_gDM
+        state.organ_growth === nothing && throw(ArgumentError(
+            "structural mass requires an explicit coupled biomass model"))
+        return state.organ_growth.structural_mass_gDM[slot]
+    elseif property === :development_time
+        return NativeAMAP.axis_development(state.development, slot)
+    end
+    return _property(symbol, slot, record, property)
+end
+
 function _property_default(symbol, property)
     property === :native_id && return 0
     property === :active && return true
     property in (:base, :tip) && return (0f0, 0f0, 0f0)
     property === :frame && return ((0f0, 0f0, 1f0), (1f0, 0f0, 0f0), (0f0, 1f0, 0f0))
-    property in (:length, :diameter_top, :diameter_bottom) && return 0f0
+    property in (:length, :diameter_top, :diameter_bottom, _POTENTIAL_PROPERTIES...) && return 0f0
     property in (:nature, :order, :reiteration_order, :immediate_order,
         :index, :test_count, :realized_count, :rank, :axis_id, :site_id) && return Int32(0)
     return 0.0
@@ -343,15 +363,22 @@ function _publisher_destination(group)
     end
 end
 
-function _publisher_spec(plant, group)
-    names = Tuple(first.(group.properties))
-    defaults = NamedTuple{names}(Tuple(_property_default(group.mapping.symbol, source)
-        for (_, source) in group.properties))
+function _publisher_spec(plant, group; coupled=false, state=nothing,
+    properties=group.properties, early=false)
+    names = Tuple(first.(properties))
+    defaults = NamedTuple{names}(Tuple(source === :structural_mass_gDM ?
+        zero(eltype(state.organ_growth.structural_mass_gDM)) :
+        _property_default(group.mapping.symbol, source)
+        for (_, source) in properties))
     destination = _publisher_destination(group)
-    return PSE.ModelSpec(NativePropertyPublisher(defaults, Tuple(group.properties));
-        name=group.publisher, on=PSE.One(id=plant.id),
-        inputs=(native_revision=PSE.One(within=PSE.Self(),
-            application=_ARCHITECTURE, var=:native_revision),),
+    revision = coupled && !early ? :native_geometry_revision : :native_revision
+    producer = coupled && !early ? :native_synchronization : _ARCHITECTURE
+    binding = NamedTuple{(revision,)}((PSE.One(within=PSE.Self(),
+        application=producer, var=revision),))
+    name = early ? Symbol(group.publisher, "_potential") : group.publisher
+    return PSE.ModelSpec(NativePropertyPublisher(defaults, Tuple(properties), revision);
+        name, on=PSE.One(id=plant.id),
+        inputs=binding,
         outputs_to=(PSE.OutputTo(destination),))
 end
 
@@ -424,7 +451,7 @@ function _initial_status(state, group, slot, record)
             "status_factory did not supply required property $name for $(group.mapping.symbol) slot $slot"))
     end
     names = Tuple(first.(group.properties))
-    values = Tuple(_property(group.mapping.symbol, slot, record, source)
+    values = Tuple(_property(state, group.mapping.symbol, slot, record, source)
         for (_, source) in group.properties)
     return PSE.Status(merge(extra, NamedTuple{names}(values)))
 end
@@ -515,7 +542,9 @@ quotes; it is mutually exclusive with per-organ PSE call options.
 function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     properties=NamedTuple(), geometry::Bool=true, root_id=:scene, status_factory=nothing,
     environment=nothing, before_growth_calls=NamedTuple(), growth_allocation_call=nothing,
-    carbon_policy=nothing)
+    carbon_policy=nothing, mode::Symbol=:reference, growth_models=nothing,
+    realization::Symbol=:potential, growth_numeric_type=nothing,
+    pruning_clock::Symbol=:development, pruning_seconds_per_stage=nothing)
     declarations = plants isa NativePlant ? (plants,) : Tuple(plants)
     isempty(declarations) && throw(ArgumentError("native scenario requires at least one NativePlant"))
     all(plant -> plant isa NativePlant, declarations) ||
@@ -525,12 +554,38 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     haskey(before_growth_calls, :growth_allocation) && throw(ArgumentError(
         "growth_allocation is reserved; use growth_allocation_call"))
     allocation_enabled = growth_allocation_call !== nothing
+    mode in (:reference, :coupled) || throw(ArgumentError(
+        "mode must be :reference or :coupled"))
+    realization in (:potential, :models) || throw(ArgumentError(
+        "realization must be :potential or :models"))
+    coupled = mode === :coupled
+    !coupled || (carbon_policy === nothing && isempty(before_growth_calls) && !allocation_enabled) ||
+        throw(ArgumentError("coupled expansion is separate from the organ-creation carbon gate"))
+    coupled || (growth_models === nothing && realization === :potential &&
+        pruning_clock === :development && pruning_seconds_per_stage === nothing) ||
+        throw(ArgumentError("local development and expansion options require mode=:coupled"))
+    modeled_growth = coupled && (growth_models !== nothing || realization === :models)
+    growth_models === nothing || (growth_models isa NamedTuple &&
+        Set(keys(growth_models)) == Set((:demand, :allocation, :expansion))) ||
+        throw(ArgumentError("growth_models must contain demand, allocation and expansion models"))
+    numeric_type = if growth_numeric_type === nothing
+        growth_models !== nothing && applicable(_growth_numeric_type, growth_models.demand) ?
+            _growth_numeric_type(growth_models.demand) : Float64
+    else
+        growth_numeric_type
+    end
+    numeric_type isa Type && numeric_type <: AbstractFloat || throw(ArgumentError(
+        "growth_numeric_type must be an AbstractFloat type"))
+    !modeled_growth || geometry || throw(ArgumentError(
+        "geometry-based growth requires geometry=true"))
     carbon_policy === nothing || carbon_policy isa FixedCarbonPolicy || throw(ArgumentError(
         "carbon_policy must be a FixedCarbonPolicy"))
     carbon_policy === nothing || (isempty(before_growth_calls) && !allocation_enabled) ||
         throw(ArgumentError("carbon_policy cannot be combined with per-organ PSE calls"))
-    architecture = NativeArchitecture(Tuple(keys(before_growth_calls));
-        allocation_enabled, carbon_policy)
+    coupled && (environment = _coupled_environment(environment))
+    architecture = coupled ? CoupledArchitecture(Float64(PSE.EnvironmentAPI.base_step_seconds(
+        PSE.EnvironmentAPI.environment_backend(environment)))) :
+        NativeArchitecture(Tuple(keys(before_growth_calls)); allocation_enabled, carbon_policy)
     architecture_calls = allocation_enabled ? merge(before_growth_calls,
         (growth_allocation=growth_allocation_call,)) : before_growth_calls
     mappings = _mappings(scales)
@@ -539,11 +594,15 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     states = Dict{PSE.ObjectId,NativePSEState}()
     for plant in declarations
         native = NativeAMAP.NativeModel(plant.parameters; seed=plant.seed)
-        control, runtime = _plant_growth_control(plant, architecture)
+        control, runtime = coupled ? (nothing, Ref{Any}(nothing)) :
+            _plant_growth_control(plant, architecture)
+        development = coupled ? NativeAMAP.LocalDevelopment(native;
+            pruning_clock, pruning_seconds_per_stage) : nothing
+        organ_growth = modeled_growth ? NativeAMAP.OrganGrowthState(numeric_type) : nothing
         state = NativePSEState(native, plant.id,
             copy(plant.product_symbols), _ExposureGroup[],
             Dict{Tuple{Symbol,Int},PSE.ObjectId}(), geometry, status_factory,
-            control, runtime)
+            control, runtime, development, organ_growth, false)
         states[plant.id] = state
         status = PSE.Status(merge(deepcopy(plant.status),
             (; _native_pse_state=state, development_increment=plant.development_increment)))
@@ -554,6 +613,10 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
         applications isa AbstractVector ? Tuple(applications) : (applications,)
     all(spec -> spec isa PSE.ModelSpec, supplied) || throw(ArgumentError(
         "native scenario applications must be explicit ModelSpec declarations"))
+    plant_ids = Tuple(plant.id for plant in declarations)
+    if growth_models !== nothing
+        supplied = (supplied..., _growth_application_specs(growth_models, plant_ids)...)
+    end
     model = PSE.CompositeModel(objects...; applications=supplied, instances=instances,
         environment=environment)
     _validate_target_scales(model, mappings)
@@ -565,8 +628,22 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
         state = states[plant.id]
         state.groups = _exposure_groups(model, plant, mappings, plant_index)
         for group in state.groups
-            _plan_properties!(model, group, plant, aliases, status_factory, geometry)
-            isempty(group.properties) || push!(publishers, _publisher_spec(plant, group))
+            _plan_properties!(model, group, plant, aliases, status_factory, geometry; state)
+            if coupled && modeled_growth
+                # A potential consumer may itself feed allocation. Its source
+                # must precede expansion; realized observations follow it.
+                early = filter(pair -> !(last(pair) in _GEOMETRY_PROPERTIES) &&
+                    last(pair) !== :structural_mass_gDM, group.properties)
+                late = filter(pair -> last(pair) in _GEOMETRY_PROPERTIES ||
+                    last(pair) === :structural_mass_gDM, group.properties)
+                isempty(early) || push!(publishers, _publisher_spec(plant, group;
+                    coupled, state, properties=early, early=true))
+                isempty(late) || push!(publishers, _publisher_spec(plant, group;
+                    coupled, state, properties=late))
+            else
+                isempty(group.properties) || push!(publishers,
+                    _publisher_spec(plant, group; coupled, state))
+            end
         end
     end
     # PSE uses stable topological order. Growth is first even when a projected
@@ -585,6 +662,22 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
         name=_ARCHITECTURE, on=PSE.Many(scale=:Plant,
             id=Tuple(plant.id for plant in declarations)), calls=architecture_calls,
         inputs=architecture_inputs))
+    if coupled
+        any(spec -> spec.name === :native_synchronization, model.applications) &&
+            throw(ArgumentError("native_synchronization is a reserved application name"))
+        sync_inputs = (native_revision=PSE.One(within=PSE.Self(),
+            application=_ARCHITECTURE, var=:native_revision),)
+        if modeled_growth
+            sync_inputs = merge(sync_inputs,
+                (actual_geometry_revision=PSE.One(within=PSE.Self(),
+                    var=:actual_geometry_revision),))
+        end
+        # A stable early position also keeps output-only organ applications
+        # behind the lifecycle boundary when no explicit property edge exists.
+        insert!(model.applications, 2, PSE.ModelSpec(
+            CoupledSynchronization{modeled_growth}(); name=:native_synchronization,
+            on=PSE.Many(scale=:Plant, id=plant_ids), inputs=sync_inputs))
+    end
     append!(model.applications, publishers)
     for plant in declarations
         isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id])

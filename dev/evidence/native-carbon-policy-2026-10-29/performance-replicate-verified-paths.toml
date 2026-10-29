@@ -1,0 +1,9 @@
+threads_compute = 1
+julia = "1.13.1"
+threads_control = 1
+optlevel = 2
+plantgeom = "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline"
+project = "/private/tmp/amapsim-native-carbon-policy-20261029/environment/Project.toml"
+amap = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+pse = "/private/tmp/pse-native-object-boundary-20261028"
+mtg = "/private/tmp/amapsim-native-core-20261028/mtg-baseline"

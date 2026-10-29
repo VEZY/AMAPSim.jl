@@ -1,0 +1,232 @@
+{
+  "complete": true,
+  "passed": 15218,
+  "groups": [
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_reference_equivalence",
+      "passed": 672,
+      "seconds": 39.152721625
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_decimal_and_zero_demand",
+      "passed": 266,
+      "seconds": 11.963820291
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_abundant_originals",
+      "passed": 122,
+      "seconds": 3.542097583
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_supply_and_retry",
+      "passed": 70,
+      "seconds": 0.199376125
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_invalid_supply",
+      "passed": 24,
+      "seconds": 6.584363792
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_missing_cost_and_pruning",
+      "passed": 32,
+      "seconds": 6.228011375
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_independent_plants_and_exposure",
+      "passed": 83,
+      "seconds": 13.795343583
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_configuration_and_preflight",
+      "passed": 34,
+      "seconds": 0.714314167
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_demand_only_and_abundant",
+      "passed": 213,
+      "seconds": 6.485751
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_credit_without_growth",
+      "passed": 63,
+      "seconds": 0.169274959
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_deferred_credit_and_numeric_types",
+      "passed": 82,
+      "seconds": 0.326950083
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_leaf_intents_without_leaf_exposure",
+      "passed": 66,
+      "seconds": 0.121238041
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_independent_plant_reserves",
+      "passed": 63,
+      "seconds": 9.188506334
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_preflight_before_credit",
+      "passed": 18,
+      "seconds": 0.335178417
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_direct_native_equivalence",
+      "passed": 34,
+      "seconds": 3.939116042
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_declared_scales_and_sparse_properties",
+      "passed": 573,
+      "seconds": 14.219175083
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_explicit_leaf_roles_and_external_area",
+      "passed": 76,
+      "seconds": 9.54325375
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_lifecycle_order_and_ownership",
+      "passed": 70,
+      "seconds": 14.738355916
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_independent_plants_and_identity",
+      "passed": 446,
+      "seconds": 20.0630395
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_rejected_selectors",
+      "passed": 14,
+      "seconds": 0.897961416
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_external_clock_and_full_seed",
+      "passed": 33,
+      "seconds": 11.275232333
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_restricted_selectors",
+      "passed": 407,
+      "seconds": 39.67190525
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_abundant_equivalence",
+      "passed": 4731,
+      "seconds": 9.822877209
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_frozen_abundant_reference",
+      "passed": 6926,
+      "seconds": 0.95424675
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_deferred_sample_once",
+      "passed": 31,
+      "seconds": 0.613194083
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_independent_funding",
+      "passed": 21,
+      "seconds": 0.5556055
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_callback_failures",
+      "passed": 27,
+      "seconds": 0.984102083
+    },
+    {
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_nonorgan_events_and_ownership",
+      "passed": 21,
+      "seconds": 0.825892792
+    }
+  ],
+  "source_hash_file": "validation-final-source-sha256.json",
+  "literal_documentation_result": "Separate performance child, to avoid private harness world-age issue after literal assertions execute."
+}

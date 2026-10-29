@@ -1,0 +1,144 @@
+[
+  {
+    "case": "merisier1.5",
+    "organs": 80,
+    "warm": {
+      "cached_pse": {
+        "cpu_seconds": 0.000654,
+        "seconds": 0.000654458,
+        "allocated_bytes": 525088.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "direct": {
+        "cpu_seconds": 0.000447,
+        "seconds": 0.000447333,
+        "allocated_bytes": 337216.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "native_policy": {
+        "cpu_seconds": 0.000644,
+        "seconds": 0.000643708,
+        "allocated_bytes": 524128.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "reference_pse": {
+        "cpu_seconds": 0.007574,
+        "seconds": 0.00749925,
+        "allocated_bytes": 6011664.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      }
+    },
+    "pse_vs_same_native": 1.015527950310559,
+    "cached_vs_raw": 1.4630872483221475,
+    "reference_speedup": 11.581039755351682,
+    "all_native_equal": true,
+    "all_ledger_equal": true
+  },
+  {
+    "case": "branch46",
+    "organs": 46,
+    "warm": {
+      "cached_pse": {
+        "cpu_seconds": 0.000302,
+        "seconds": 0.000301458,
+        "allocated_bytes": 213248.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "direct": {
+        "cpu_seconds": 0.000185,
+        "seconds": 0.00018425,
+        "allocated_bytes": 103360.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "native_policy": {
+        "cpu_seconds": 0.000296,
+        "seconds": 0.000295542,
+        "allocated_bytes": 212032.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "reference_pse": {
+        "cpu_seconds": 0.002843,
+        "seconds": 0.002849791,
+        "allocated_bytes": 2153616.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      }
+    },
+    "pse_vs_same_native": 1.0202702702702704,
+    "cached_vs_raw": 1.6324324324324326,
+    "reference_speedup": 9.41390728476821,
+    "all_native_equal": true,
+    "all_ledger_equal": true
+  },
+  {
+    "case": "merisier6",
+    "organs": 3048,
+    "warm": {
+      "cached_pse": {
+        "cpu_seconds": 0.022611,
+        "seconds": 0.038619834,
+        "allocated_bytes": 19252544.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "direct": {
+        "cpu_seconds": 0.015337,
+        "seconds": 0.01672775,
+        "allocated_bytes": 12039744.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "native_policy": {
+        "cpu_seconds": 0.026033,
+        "seconds": 0.027269292,
+        "allocated_bytes": 19251328.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      }
+    },
+    "pse_vs_same_native": 0.8685514539238658,
+    "cached_vs_raw": 1.474277890069766,
+    "reference_speedup": null,
+    "all_native_equal": true,
+    "all_ledger_equal": true
+  },
+  {
+    "case": "rauh8",
+    "organs": 31569,
+    "warm": {
+      "cached_pse": {
+        "cpu_seconds": 0.220486,
+        "seconds": 0.218829333,
+        "allocated_bytes": 229097984.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "direct": {
+        "cpu_seconds": 0.15792,
+        "seconds": 0.156817666,
+        "allocated_bytes": 153745376.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      },
+      "native_policy": {
+        "cpu_seconds": 0.221313,
+        "seconds": 0.219423625,
+        "allocated_bytes": 229101280.0,
+        "compile_seconds": 0.0,
+        "recompile_seconds": 0.0
+      }
+    },
+    "pse_vs_same_native": 0.9962632109275098,
+    "cached_vs_raw": 1.3961879432624111,
+    "reference_speedup": null,
+    "all_native_equal": true,
+    "all_ledger_equal": true
+  }
+]

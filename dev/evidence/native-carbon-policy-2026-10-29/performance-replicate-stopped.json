@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(stopped = true, controller_preserved = true)",
+        "type": "text"
+      }
+    ],
+    "eval_id": "c22e3647"
+  }
+}

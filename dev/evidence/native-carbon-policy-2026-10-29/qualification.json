@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "implementation_commit": "e0a45adf1ee96dc75a02bd76567271c4231dccce",
+  "assertions_passed": 15218,
+  "first_series_observations": 56,
+  "repeat_observations": 24,
+  "warm_stepping_observations": 63,
+  "all_full_native_snapshots_equal": true,
+  "all_resource_ledgers_equal": true,
+  "warm_compilation_seconds": 0,
+  "warm_recompilation_seconds": 0,
+  "documentation_sha256": "073e47f7af56860095d3fc562b2e9c4c4eeba40c1a74a764e1d1977e6179bf21",
+  "portable_benchmark_sha256": "4a2178eef47a9b43526235d6f035654d08006282a1b99b2928e44f951b995db9",
+  "primary_merisier6_report": "merisier6-replicate-performance.toml",
+  "reason_for_merisier_repeat": "Initial three-sample wall-time variability; seven-warm sample confirmation rather than treating apparent 13 percent CPU gain as causal.",
+  "setup_and_scenario_preparation": "Recorded separately from growth stepping, including their compilation observations.",
+  "cold_start_limit": "Package loading, parsing and module include outside clocks. Shared process first observations are not independent end-to-end cold starts.",
+  "native_only_limit": "Raw direct growth lacks resource preparation/allocation. Equivalent PSE overhead compares cached_pse with native_policy.",
+  "reference_limit": "Old per-organ PSE reference retains full diagnostic histories; cached path retains pending quotes plus scalar summaries.",
+  "julia_child_cleanup_seconds": 554.7277660369873,
+  "no_task_owned_julia_children_remaining": true
+}

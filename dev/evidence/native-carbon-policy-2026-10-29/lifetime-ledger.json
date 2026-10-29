@@ -1,0 +1,52 @@
+{
+  "controller": "35d42da5",
+  "preserved_user_viewer": "11a2a238",
+  "children": [
+    {
+      "key": "validation",
+      "session": "820428c0",
+      "pid": 81697,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 33.68117690086365,
+      "stop_proof": "validation-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "validation_fixed",
+      "session": "8699b3be",
+      "pid": 85273,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 111.2965612411499,
+      "stop_proof": "validation-fixed-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "validation_final",
+      "session": "9c70a672",
+      "pid": 90285,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 261.0141439437866,
+      "stop_proof": "validation-final-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "performance",
+      "session": "885a254b",
+      "pid": 97354,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 90.66529512405396,
+      "stop_proof": "performance-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "performance_replicate",
+      "session": "28cf556e",
+      "pid": 6266,
+      "guard_seconds": 300.0,
+      "observed_until_confirmed_cleanup_seconds": 58.07058882713318,
+      "stop_proof": "performance-replicate-stopped.json",
+      "stop_trigger": "complete"
+    }
+  ],
+  "observed_until_confirmed_cleanup_seconds": 554.7277660369873
+}

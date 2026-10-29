@@ -5,6 +5,11 @@ before creating each organ. A shortage retains that organ's prepared transition
 while other existing axes and pruning continue. The fast native event loop
 continues to own botanical development.
 
+For fixed explicit construction costs, the [cached policy path](FAST_CARBON.md)
+prepares one PSE frame per outer step and applies allocation directly in the
+native loop. The example below remains the inspectable reference with manual
+calls and full organ histories.
+
 ## A small carbon example
 
 Load the development modules from a checkout, through Kaimon. The example uses

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "(controller_pid = 12063, native_carbon_policy_children = @NamedTuple{key::String, pid::Int32}[], earlier_native_carbon_children = @NamedTuple{key::String, pid::Int32}[])",
+        "type": "text"
+      }
+    ],
+    "eval_id": "eb212063"
+  }
+}

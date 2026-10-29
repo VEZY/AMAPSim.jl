@@ -767,8 +767,29 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   [preuves et mesures](dev/evidence/native-carbon-2026-10-29/README.md).
   La PR PSE #241 reçoit la déclaration Random manquante du projet de tests
   (592307c5) ; le moteur public et le visualiseur restent sur le chemin existant.
-  **Suite prioritaire : politique carbone typée en cache dans PSE, puis vues
-  utilisateur et couplage géométrie/lumière.** Le
+  **Politique carbone typée préparée par PSE (29 octobre 2026) :**
+  `FixedCarbonPolicy` prépare une trame par plante/pas PSE ; les devis et débits
+  par organe sont réalisés directement dans le noyau. Seuls les devis en attente
+  restent en cache, sans appels PSE ni copies d'historiques à chaque organe.
+  **15 218 assertions ciblées passent** via Kaimon : mêmes états natifs, RNG,
+  reports et bilans que la référence ; Float32/64, deux banques indépendantes,
+  élagage et exposition des seuls organes demandés par des modèles.
+  Le même exemple produit 80 organes pour 0,664 gC, après deux refus.
+  Sur Merisier 1,5, la voie PSE passe de 7,574 à 0,654 ms CPU ; sur branch46,
+  de 2,843 à 0,302 ms. Ces gains retirent aussi la rétention des historiques
+  pédagogiques ; les bilans scalaires et décisions botaniques sont conservés.
+  Sur Rauh 8 (31 569 organes, quatre frontières géométriques), le couplage prend
+  0,2205 s contre 0,2213 s pour la même banque sans pilotage PSE : pas de
+  surcoût PSE visible à cette résolution. La croissance sans contrôle prend
+  0,1579 s et ne réalise pas le même travail de préparation/allocation.
+  Initialisation, préparation PSE et compilation sont mesurées séparément ;
+  aucun gain de latence froide complète ni de maillage/lumière n'est revendiqué.
+  Les masses/coûts sont fixes et fournis explicitement ; l'offre gC cumulative
+  vient encore de l'environnement. Aucun package MTG/PSE n'est modifié ici.
+  Voir le [guide exécutable](dev/native/FAST_CARBON.md) et les
+  [mesures comparées](dev/evidence/native-carbon-policy-2026-10-29/README.md).
+  **Suite prioritaire : connecter l'offre intégrée d'assimilation à cette
+  frontière, puis géométrie/lumière et vues utilisateur.** Le
   moteur public et les couplages utilisent encore le chemin existant. Matérialiser
   les vues et transférer les organes/statuts aux points d'échange, sans remettre
   le coût générique dans chaque événement de croissance ; mesurer le parcours

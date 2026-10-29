@@ -5,6 +5,12 @@ models at plant and organ scales. This experimental adapter registers native
 entities only when an application declaration selects them. Mapping a symbol
 alone does not register objects.
 
+The optional [cached carbon policy](FAST_CARBON.md) prepares a fixed construction
+rule and cumulative supply once per plant and step. Native allocation then
+funds or defers individual organs without per-organ PSE calls. The
+[manual-call reference](CARBON.md) remains available for explicit applications
+and full demand/allocation histories.
+
 Load the two development modules from a checkout, through Kaimon:
 
 ```julia

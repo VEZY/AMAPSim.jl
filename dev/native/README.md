@@ -46,7 +46,9 @@ only entities selected by declared applications are registered. Its separate
 Optional [organ resource control](CARBON.md) prepares each intention once and
 supports selective refusal and settlement. The first PSE carbon example makes
 manual model calls per organ; its measured cost is separate from a cheap native
-policy and the ordinary no-policy path.
+policy and the ordinary no-policy path. The [cached carbon policy](FAST_CARBON.md)
+instead prepares fixed construction costs and cumulative supply at each PSE
+boundary, then quotes and settles organs directly in the native loop.
 
 The original FPA tests retain independent C++ architecture digests and all
 surviving organ geometry at stage 2, plus source integer-age-limit regressions.

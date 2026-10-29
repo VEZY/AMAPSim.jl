@@ -1,0 +1,555 @@
+benchmark_sha256 = "4a2178eef47a9b43526235d6f035654d08006282a1b99b2928e44f951b995db9"
+clock_contract = "Fresh state. Constructor/scenario setup and scenario preparation separate from growth. Stepping includes analytic geometry at each equal boundary, output history disabled. Native policy and cached PSE have identical fixed per-organ prices and settlement arithmetic; history-based PSE reference small only. Raw direct arm has no resource accounting and is context, not an equivalent resource workload. First observation excluded; order rotates."
+complete = true
+horizon = 1.5
+input = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/native_originals/merisier.fpa"
+input_sha256 = "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce"
+julia = "1.13.1"
+organs = 80
+steps = 3
+
+[[rows]]
+equal_full_native_state = true
+sample = 0
+variant = "direct"
+warm = false
+
+    [rows.runtime]
+    allocated_bytes = 1748484256
+    compile_seconds = 6.735414001
+    cpu_seconds = 6.748066
+    gc_seconds = 0.339722254
+    recompile_seconds = 0.0
+    seconds = 6.73684825
+
+    [rows.setup]
+    allocated_bytes = 161179296
+    compile_seconds = 1.021673875
+    cpu_seconds = 1.016603
+    gc_seconds = 0.018535375
+    recompile_seconds = 0.0
+    seconds = 1.024007291
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 0
+variant = "native_policy"
+warm = false
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 27347264
+    compile_seconds = 0.365425751
+    cpu_seconds = 0.370064
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.367002583
+
+    [rows.setup]
+    allocated_bytes = 2953072
+    compile_seconds = 0.017253709
+    cpu_seconds = 0.018873
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.018687542
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 0
+variant = "cached_pse"
+warm = false
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 44767232
+    compile_seconds = 0.440843418
+    cpu_seconds = 0.447485
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.443469625
+
+    [rows.scenario_preparation]
+    allocated_bytes = 3103464904
+    compile_seconds = 10.945304946
+    cpu_seconds = 10.434097
+    gc_seconds = 0.69799179
+    recompile_seconds = 0.0
+    seconds = 10.955346792
+
+    [rows.setup]
+    allocated_bytes = 692215592
+    compile_seconds = 2.386700705
+    cpu_seconds = 2.353529
+    gc_seconds = 0.076575583
+    recompile_seconds = 0.0
+    seconds = 2.390281667
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 0
+variant = "reference_pse"
+warm = false
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 171240512
+    compile_seconds = 1.171400085
+    cpu_seconds = 1.142543
+    gc_seconds = 0.06224775
+    recompile_seconds = 0.0
+    seconds = 1.180940042
+
+    [rows.scenario_preparation]
+    allocated_bytes = 521374792
+    compile_seconds = 5.733851758
+    cpu_seconds = 5.156439
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 5.74959575
+
+    [rows.setup]
+    allocated_bytes = 40939960
+    compile_seconds = 0.332036664
+    cpu_seconds = 0.328738
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.335885834
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 1
+variant = "native_policy"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 524128
+    compile_seconds = 0.0
+    cpu_seconds = 0.000723
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000723
+
+    [rows.setup]
+    allocated_bytes = 1186992
+    compile_seconds = 0.0
+    cpu_seconds = 0.001512
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001346542
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 1
+variant = "cached_pse"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 525088
+    compile_seconds = 0.0
+    cpu_seconds = 0.000646
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000645875
+
+    [rows.scenario_preparation]
+    allocated_bytes = 124088
+    compile_seconds = 0.0
+    cpu_seconds = 0.002105
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.002111209
+
+    [rows.setup]
+    allocated_bytes = 1210664
+    compile_seconds = 0.0
+    cpu_seconds = 0.001882
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001758708
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 1
+variant = "reference_pse"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 6011664
+    compile_seconds = 0.0
+    cpu_seconds = 0.007574
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00749925
+
+    [rows.scenario_preparation]
+    allocated_bytes = 251784
+    compile_seconds = 0.0
+    cpu_seconds = 0.001702
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001702209
+
+    [rows.setup]
+    allocated_bytes = 1221368
+    compile_seconds = 0.0
+    cpu_seconds = 0.001588
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00148575
+[[rows]]
+equal_full_native_state = true
+sample = 1
+variant = "direct"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 337216
+    compile_seconds = 0.0
+    cpu_seconds = 0.000477
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000483708
+
+    [rows.setup]
+    allocated_bytes = 1186784
+    compile_seconds = 0.0
+    cpu_seconds = 0.00108
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000981875
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 2
+variant = "cached_pse"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 525088
+    compile_seconds = 0.0
+    cpu_seconds = 0.000654
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000654458
+
+    [rows.scenario_preparation]
+    allocated_bytes = 124088
+    compile_seconds = 0.0
+    cpu_seconds = 0.000632
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000631084
+
+    [rows.setup]
+    allocated_bytes = 1210376
+    compile_seconds = 0.0
+    cpu_seconds = 0.00121
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00112575
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 2
+variant = "reference_pse"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 6011664
+    compile_seconds = 0.0
+    cpu_seconds = 0.007664
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.007609
+
+    [rows.scenario_preparation]
+    allocated_bytes = 251784
+    compile_seconds = 0.0
+    cpu_seconds = 0.001008
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001014416
+
+    [rows.setup]
+    allocated_bytes = 1221368
+    compile_seconds = 0.0
+    cpu_seconds = 0.00135
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001255083
+[[rows]]
+equal_full_native_state = true
+sample = 2
+variant = "direct"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 337216
+    compile_seconds = 0.0
+    cpu_seconds = 0.000447
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000447333
+
+    [rows.setup]
+    allocated_bytes = 1186384
+    compile_seconds = 0.0
+    cpu_seconds = 0.001087
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000992916
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 2
+variant = "native_policy"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 524128
+    compile_seconds = 0.0
+    cpu_seconds = 0.00064
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000639416
+
+    [rows.setup]
+    allocated_bytes = 1187728
+    compile_seconds = 0.0
+    cpu_seconds = 0.001071
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000995
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 3
+variant = "reference_pse"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 6011664
+    compile_seconds = 0.0
+    cpu_seconds = 0.007495
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.007426583
+
+    [rows.scenario_preparation]
+    allocated_bytes = 251784
+    compile_seconds = 0.0
+    cpu_seconds = 0.000921
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000920625
+
+    [rows.setup]
+    allocated_bytes = 1221368
+    compile_seconds = 0.0
+    cpu_seconds = 0.001291
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0011955
+[[rows]]
+equal_full_native_state = true
+sample = 3
+variant = "direct"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 337216
+    compile_seconds = 0.0
+    cpu_seconds = 0.000428
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000427875
+
+    [rows.setup]
+    allocated_bytes = 1187152
+    compile_seconds = 0.0
+    cpu_seconds = 0.005261
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005160333
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 3
+variant = "native_policy"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 524128
+    compile_seconds = 0.0
+    cpu_seconds = 0.000644
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000643708
+
+    [rows.setup]
+    allocated_bytes = 1187392
+    compile_seconds = 0.0
+    cpu_seconds = 0.00109
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000993209
+[[rows]]
+equal_carbon_ledger = true
+equal_full_native_state = true
+sample = 3
+variant = "cached_pse"
+warm = true
+
+    [rows.carbon_ledger]
+    allocated_count = 80
+    credited_supply_gC = 0.0
+    deferred_count = 0
+    remaining_gC = 999980.0
+    spent_gC = 20.0
+
+    [rows.runtime]
+    allocated_bytes = 525088
+    compile_seconds = 0.0
+    cpu_seconds = 0.000687
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000686041
+
+    [rows.scenario_preparation]
+    allocated_bytes = 124088
+    compile_seconds = 0.0
+    cpu_seconds = 0.000733
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000732333
+
+    [rows.setup]
+    allocated_bytes = 1210376
+    compile_seconds = 0.0
+    cpu_seconds = 0.001385
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001288292
+
+[source_sha256]
+"core.jl" = "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2"
+"engine.jl" = "02513f5555027a241929b20ec787c6492f99f3879a3956863af247d14b2ecc91"
+"geometry.jl" = "a21a164a670adc425ce2f499ea74b15b149132ff905687fb9435a02ec9713844"
+"geometry_bending.jl" = "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+"geometry_primitives.jl" = "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4"
+"geometry_scalars.jl" = "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46"
+"growth_control.jl" = "a28021e98a219ced3da4d042d3322dc75315bec81d5eb17004226492f7f6eb0f"
+"legacy_parameters.jl" = "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c"
+"native.jl" = "d093cdf81dd231993ec86e4384ba69d248b9744e991b7240fddf2313a0ebb24c"
+"parameters.jl" = "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35"
+"pse.jl" = "ddc764d42b8887b0b9913697128e7b7123e5f48a3b2c3f7a4df98422c6e7ab7c"
+"pse_carbon_policy.jl" = "f933ea0a61eebf8eceb3e7b0d7394b521e838a5e86d0df9d776a41977e6e3af5"
+"pse_growth.jl" = "10059d62fe202b77182dd406213fec674fd6fbf025f078530d97b8a25f864447"
+"pse_projection.jl" = "76951f0e85cddb626050f8225bace0e6c7bed4dbe6a052031b6207ab2a89b418"
+"random.jl" = "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+
+[warm_summary.cached_pse]
+allocated_bytes = 525088.0
+compile_seconds = 0.0
+cpu_seconds = 0.000654
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.000654458
+
+[warm_summary.direct]
+allocated_bytes = 337216.0
+compile_seconds = 0.0
+cpu_seconds = 0.000447
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.000447333
+
+[warm_summary.native_policy]
+allocated_bytes = 524128.0
+compile_seconds = 0.0
+cpu_seconds = 0.000644
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.000643708
+
+[warm_summary.reference_pse]
+allocated_bytes = 6.011664e6
+compile_seconds = 0.0
+cpu_seconds = 0.007574
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.00749925

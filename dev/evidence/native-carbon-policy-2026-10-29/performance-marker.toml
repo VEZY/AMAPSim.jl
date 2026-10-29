@@ -1,0 +1,51 @@
+active_project = "/private/tmp/amapsim-native-carbon-policy-20261029/environment/Project.toml"
+complete = true
+
+[[cases]]
+complete = true
+file = "merisier1.5-performance.toml"
+name = "merisier1.5"
+organs = 80
+rows = 16
+[[cases]]
+complete = true
+file = "branch46-performance.toml"
+name = "branch46"
+organs = 46
+rows = 16
+[[cases]]
+complete = true
+file = "merisier6-performance.toml"
+name = "merisier6"
+organs = 3048
+rows = 12
+[[cases]]
+complete = true
+file = "rauh8-performance.toml"
+name = "rauh8"
+organs = 31569
+rows = 12
+
+[documentation]
+allocated_organ_count = 80
+blocks = 2
+deferred_growth_count = 2
+pending_growth_count = 0
+sha256 = "073e47f7af56860095d3fc562b2e9c4c4eeba40c1a74a764e1d1977e6179bf21"
+spent_carbon_gC = 0.6640000000000005
+
+[loaded_packages.AMAPSim]
+path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+version = "0.1.0"
+
+[loaded_packages.MultiScaleTreeGraph]
+path = "/private/tmp/amapsim-native-core-20261028/mtg-baseline"
+version = "0.16.0"
+
+[loaded_packages.PlantGeom]
+path = "/private/tmp/amapsim-native-core-20261028/plantgeom-baseline"
+version = "0.20.0"
+
+[loaded_packages.PlantSimEngine]
+path = "/private/tmp/pse-native-object-boundary-20261028"
+version = "0.15.1"

@@ -1,0 +1,14 @@
+{
+  "rauh": {
+    "actual_default_runner_image": "/private/tmp/amapsim-native-viewer-20261029/actual-screenshots/coupled-rauh.png",
+    "repository_preview": "examples/interactive_growth/coupled-preview.png",
+    "sha256": "a7b62c9819e945b55308de60941f5607d7eac88b04709950d0adebe475c0cc3e",
+    "scope": "Actual positive preset completed through the default widget-to-native-runner path, final three-tick UI. Footer reports actual inner comparison time including compilation; not an injected control fixture."
+  },
+  "merisier": {
+    "actual_default_runner_image": "/private/tmp/amapsim-native-viewer-20261029/actual-screenshots/coupled-merisier.png",
+    "repository_preview": "examples/interactive_growth/coupled-merisier-preview.png",
+    "sha256": "b5b2b766a6ab5cce4fccf568a186418f2bc3ca5e764c71495c578239990f0145",
+    "scope": "Actual positive preset completed through the default widget-to-native-runner path, final three-tick UI. Footer reports actual inner comparison time including compilation; not an injected control fixture."
+  }
+}

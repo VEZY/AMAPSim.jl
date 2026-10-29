@@ -1,6 +1,6 @@
 # Feuille de route AMAPSim.jl
 
-Mise à jour : **24 octobre 2026**. Ce document est l'unique feuille de route
+Mise à jour : **29 octobre 2026**. Ce document est l'unique feuille de route
 active du projet. Les acquis, décisions et travaux restants des neuf anciens
 plans et journaux temporaires ont été consolidés ici. Ces documents ont été
 retirés du repository ; leurs anciennes cases à cocher, propositions d'API
@@ -845,14 +845,15 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   l'avancée native est refusé ; aucune transaction globale PSE n'est promise.
   Guide et exemple : [lumière et carbone natifs](dev/native/PHYSIOLOGY.md) ;
   [preuves et mesures](dev/evidence/native-physiology-2026-10-29/README.md).
-  Les dépendances qualifiées sont identifiées par révision et hash ; le moteur
-  public et le visualiseur existants gardent leur chemin actuel.
-  **Suite prioritaire : adopter ce chemin dans les vues utilisateur, puis
-  ajouter des modèles de stress et de bilan énergétique explicites.** Le
-  moteur public et les couplages utilisent encore le chemin existant. Matérialiser
+  Les dépendances qualifiées sont identifiées par révision et hash. Le visualiseur
+  couplé utilise désormais ce noyau ; le runtime public, le visualiseur progressif
+  autonome et l'éditeur de paramètres gardent leur moteur existant.
+  **Suite prioritaire : réduire le coût de démarrage, puis ajouter des modèles
+  de stress et de bilan énergétique explicites.** Les autres exemples publics
+  conservent leur chemin existant. Matérialiser
   les vues et transférer les organes/statuts aux points d'échange, sans remettre
   le coût générique dans chaque événement de croissance ; mesurer le parcours
-  complet. La qualification native porte sur croissance puis géométrie finale,
+  complet. La qualification de parité C++ porte sur croissance puis géométrie finale,
   sans maillages triangulés, lumière ou physiologie, et ne promet pas tous les
   mécanismes historiques ni les checkpoints RNG internes C++ après géométrie.
   Les explorations antérieures ci-dessous portaient notamment sur
@@ -1308,6 +1309,33 @@ microbenchmarks. Références : [benchmarks](benchmark/README.md) et
   [preuves](dev/evidence/ui-coupled-growth-2026-10-25/README.md).
   Paramètres illustratifs et annotations foliaires explicites ; persistance
   TOML des réglages de carbone et calibration restent hors de cette tranche.
+  **Visualiseur couplé sur le noyau natif (29 octobre 2026) :** la même entrée
+  `create_coupled_viewer` utilise maintenant le développement natif, ArchimedLight,
+  FvCB/Medlyn à conditions foliaires imposées, puis demande/allocation/expansion.
+  Les deux profils ont quatre pas horaires jusqu'au stade virtuel 2. Les réserves
+  abondante/limitée, la densité, le coût gC/gMS et le rapport largeur du limbe /
+  diamètre sont modifiables. L'architecture potentielle et le RNG restent égaux
+  à développement égal ; le carbone limite dimensions et masse réalisées.
+  L'affichage reconstruit la géométrie réalisée de fin de pas en mètres, avec
+  propriétaires natifs complets ; la lumière conserve la géométrie de début de
+  pas. Les captures détachées ne modifient ni le RNG, ni la croissance, ni le
+  cache lumineux. L'environnement versionné a été résolu via Kaimon avec PSE
+  `592307c`, sans chemins vers des checkouts voisins. Les anciens contrôles de
+  masses fixes et de reports d'organes sont remplacés par ceux de construction
+  réalisée. La limite reste neuf captures par cas ; échec, annulation et réglages
+  périmés préservent la dernière comparaison complète.
+  **4 545 assertions ciblées passent via Kaimon**, dont 4 170 sur le contrôleur
+  scientifique et les captures, les vrais widgets et rendus, le cas sans réserve
+  et les points d'entrée existants. L'encodage des observations ignore désormais
+  les octets de remplissage non déterministes de la sérialisation ; les sept
+  champs du RNG et ses 624 × 50 mots restent intégralement comparés, sans changer
+  le générateur ni les tirages. Les deux runs et leurs dix captures prennent
+  à chaud 90,00 ms pour Merisier et 151,72 ms pour Rauh ; publication 4,55/4,66 ms,
+  puis rendu avec synchronisation/lecture pixels 12,04/13,55 ms, mesurés séparément.
+  Les répétitions chaudes n'ont aucune compilation ; le premier cas reste
+  coûteux à compiler. Les neuf enfants sont arrêtés et le visualiseur utilisateur
+  préservé. Voir les [mesures, aperçus et limites](dev/evidence/native-coupled-viewer-2026-10-29/README.md).
+  Guide et captures : [comparaison native](examples/interactive_growth/README.md#compare-lightcarbongrowth-scenarios).
 - [ ] **UI-4 — relier sélection botanique et 3D (P2 ; après UI-3).** Picking,
   visibilité/isolation et accès aux paramètres par organe/axe/catégorie, avec
   correspondance bidirectionnelle entre arbre botanique et rendu. Réutiliser

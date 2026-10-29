@@ -1,0 +1,31 @@
+complete = true
+graphical_marker = "performance-graphics-marker.toml"
+groups = []
+passed = 224
+
+[[cases]]
+botanical_fingerprint = "239e3af7e423803fe01ab7b43450e15d52fdb5586e4b916a93ed73a4687d0787"
+complete = true
+file = "merisier-viewer-performance.toml"
+profile = "merisier"
+
+    [cases.warm_medians]
+    allocated_bytes = 96990400
+    compile_seconds = 0.0
+    cpu_seconds = 0.088645
+    gc_seconds = 0.010665
+    recompile_seconds = 0.0
+    wall_seconds = 0.0900015
+[[cases]]
+botanical_fingerprint = "6c36f8faea882b569fef8cd3ec0fcacdd97491497a2f7a45992d2ee046a9074d"
+complete = true
+file = "rauh-viewer-performance.toml"
+profile = "rauh"
+
+    [cases.warm_medians]
+    allocated_bytes = 143417936
+    compile_seconds = 0.0
+    cpu_seconds = 0.151473
+    gc_seconds = 0.010687875
+    recompile_seconds = 0.0
+    wall_seconds = 0.151716875

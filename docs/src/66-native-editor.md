@@ -129,8 +129,8 @@ native-toml-exchange) for schema versioning and registry-author guidance.
 
 ## Compare coupled Rauh and Merisier growth
 
-The optional GLMakie visualizer provides a two-pane comparison of the validated
-FPA light–energy–carbon–growth examples. Start Kaimon with the
+The optional GLMakie visualizer provides a two-pane comparison using the native
+architecture engine, ArchimedLight and PlantBiophysics. Start Kaimon with the
 `examples/interactive_growth` project active (Julia 1.12 or later), then run on
 its main thread (`mt=true`):
 
@@ -140,22 +140,29 @@ include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "viewer.jl")
 comparison = AMAPSimGrowthViewer.create_coupled_viewer(profile=:rauh)
 ```
 
-Choose Rauh or Merisier and set the initial carbon reserves, internode/leaf dry
-masses and common construction cost. **Run abundant + limited** starts two fresh
+Choose Rauh or Merisier and set the initial carbon reserves, structural density,
+leaf width/diameter ratio and construction cost. **Run abundant + limited** starts two fresh
 simulations with the same seed, FPA and horizon. Their only difference is the
 initial resource budget. Units are shown next to every carbon field.
 
-Each pane shows its own carbon ledger and deferrals. The shared history slider
+Each pane shows realized geometry in metres, constructed/underfunded organs
+and its own carbon ledger. Potential architecture and RNG remain equal at
+matching developmental controls; limited carbon changes realized size and mass.
+The shared history slider
 selects detached captures at matching hourly endpoints and virtual stages,
 without advancing or rewinding either simulation. Edited inputs leave the last
 complete comparison visible, with a label identifying its actual settings.
 Invalid input, failed runs and cooperative cancellation preserve that result.
 
-These controls use the explicit FPA leaf-role annotations and illustrative
-physiology/costs from [From light to carbon-limited organ growth](@ref). They do
-not edit the FPA, calibrate a species or serialize new native TOML bindings.
-The source project pins the merged PlantSimEngine newborn-output corrections
-until a registered release includes them.
+Leaves are selected by explicit native product roles. Light uses opening realized
+geometry, followed by FvCB/Medlyn exchange and construction; the display uses the
+closing geometry. Leaf temperature and surface conditions are imposed from the
+air. The lamina conversion, structural-mass law and physiological coefficients
+are illustrative, with no Monteith energy balance or species calibration claimed.
+The older [From light to carbon-limited organ growth](@ref) remains a separate
+example. These controls do not edit FPA or serialize native TOML bindings.
+The optional project pins its measured PlantSimEngine native-boundary revision
+until a registered release includes it.
 
 See the [visualizer guide](https://github.com/VEZY/AMAPSim.jl/tree/main/examples/interactive_growth#compare-lightcarbongrowth-scenarios)
 for presets, bounds and closure behavior. Close the window with

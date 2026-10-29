@@ -1,0 +1,79 @@
+botanical_fingerprint = "6c36f8faea882b569fef8cd3ec0fcacdd97491497a2f7a45992d2ee046a9074d"
+complete = true
+horizon = 2.0
+profile = "rauh"
+scope = "Both abundant/limited native physiological runs and detached closing geometry captures. Initial source/package loading excluded. First observation excluded from warm medians; profiles share compiler caches and are not independent cold starts. All comparisons use fresh native arenas/banks. No display or readback included. Cumulative allocations are not peak or retained memory. Exact observable display/state fingerprints and carbon invariants checked outside measured calls."
+steps = 4
+
+[[samples]]
+abundant_construction_gC = 0.3549610346829553
+abundant_final_faces = 3492
+limited_construction_gC = 0.08019056468578618
+limited_final_faces = 2166
+retained_frames = 10
+sample = 1
+warm = false
+
+    [samples.metrics]
+    allocated_bytes = 325565728
+    compile_seconds = 1.647437041
+    cpu_seconds = 1.829915
+    gc_seconds = 0.032321458
+    recompile_seconds = 0.0
+    wall_seconds = 1.830957834
+[[samples]]
+abundant_construction_gC = 0.3549610346829553
+abundant_final_faces = 3492
+limited_construction_gC = 0.08019056468578618
+limited_final_faces = 2166
+retained_frames = 10
+sample = 2
+warm = true
+
+    [samples.metrics]
+    allocated_bytes = 143434352
+    compile_seconds = 0.0
+    cpu_seconds = 0.155314
+    gc_seconds = 0.012011
+    recompile_seconds = 0.0
+    wall_seconds = 0.15566375
+[[samples]]
+abundant_construction_gC = 0.3549610346829553
+abundant_final_faces = 3492
+limited_construction_gC = 0.08019056468578618
+limited_final_faces = 2166
+retained_frames = 10
+sample = 3
+warm = true
+
+    [samples.metrics]
+    allocated_bytes = 143415680
+    compile_seconds = 0.0
+    cpu_seconds = 0.151473
+    gc_seconds = 0.010687875
+    recompile_seconds = 0.0
+    wall_seconds = 0.151716875
+[[samples]]
+abundant_construction_gC = 0.3549610346829553
+abundant_final_faces = 3492
+limited_construction_gC = 0.08019056468578618
+limited_final_faces = 2166
+retained_frames = 10
+sample = 4
+warm = true
+
+    [samples.metrics]
+    allocated_bytes = 143417936
+    compile_seconds = 0.0
+    cpu_seconds = 0.148513
+    gc_seconds = 0.005348084
+    recompile_seconds = 0.0
+    wall_seconds = 0.148906875
+
+[warm_medians]
+allocated_bytes = 143417936
+compile_seconds = 0.0
+cpu_seconds = 0.151473
+gc_seconds = 0.010687875
+recompile_seconds = 0.0
+wall_seconds = 0.151716875

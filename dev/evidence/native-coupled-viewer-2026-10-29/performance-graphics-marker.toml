@@ -1,0 +1,200 @@
+complete = true
+passed = 224
+
+[[actual_ui_runs]]
+botanical_fingerprint = "6c36f8faea882b569fef8cd3ec0fcacdd97491497a2f7a45992d2ee046a9074d"
+image = "/private/tmp/amapsim-native-viewer-20261029/actual-screenshots/coupled-rauh.png"
+profile = "rauh"
+
+    [actual_ui_runs.metrics]
+    allocated_bytes = 5224456672
+    compile_seconds = 35.432272352
+    gc_seconds = 0.917240038
+    recompile_seconds = 1.847657794
+    wall_seconds = 35.3336755
+[[actual_ui_runs]]
+botanical_fingerprint = "239e3af7e423803fe01ab7b43450e15d52fdb5586e4b916a93ed73a4687d0787"
+image = "/private/tmp/amapsim-native-viewer-20261029/actual-screenshots/coupled-merisier.png"
+profile = "merisier"
+
+    [actual_ui_runs.metrics]
+    allocated_bytes = 187934240
+    compile_seconds = 0.619976084
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.704335709
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "actual_positive_controls_and_images"
+passed = 44
+seconds = 50.958781125
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "updated_tick_ui_controls_and_cleanup"
+passed = 178
+seconds = 3.350518334
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "all_owned_graphical_resources_closed"
+passed = 2
+seconds = 0.0095005
+
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "merisier"
+sample = 1
+
+    [render_observations.publication]
+    allocated_bytes = 5707776
+    compile_seconds = 0.0010195
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.006845416
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 24708808
+    compile_seconds = 0.014183541
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.034257208
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "merisier"
+sample = 2
+
+    [render_observations.publication]
+    allocated_bytes = 5596912
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004646084
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 191472
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.012039167
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "merisier"
+sample = 3
+
+    [render_observations.publication]
+    allocated_bytes = 5595472
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.00455
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 191472
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.012011625
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "merisier"
+sample = 4
+
+    [render_observations.publication]
+    allocated_bytes = 5595472
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004301167
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 191472
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.01226525
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "rauh"
+sample = 1
+
+    [render_observations.publication]
+    allocated_bytes = 5682768
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.005609166
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 21849960
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.032472375
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "rauh"
+sample = 2
+
+    [render_observations.publication]
+    allocated_bytes = 5581552
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004765791
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 222192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.013552709
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "rauh"
+sample = 3
+
+    [render_observations.publication]
+    allocated_bytes = 5580112
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004657041
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 222192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.0131375
+[[render_observations]]
+image_height = 2080
+image_width = 2760
+profile = "rauh"
+sample = 4
+
+    [render_observations.publication]
+    allocated_bytes = 5580112
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.004654958
+
+    [render_observations.synchronized_render_and_readback]
+    allocated_bytes = 222192
+    compile_seconds = 0.0
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    wall_seconds = 0.013610792

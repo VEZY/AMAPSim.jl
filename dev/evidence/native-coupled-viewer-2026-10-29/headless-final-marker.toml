@@ -1,0 +1,43 @@
+complete = true
+passed = 4165
+
+[comparisons.merisier]
+abundant_construction_gC = 0.04758963653300636
+abundant_final_faces = 1154
+botanical_fingerprint = "239e3af7e423803fe01ab7b43450e15d52fdb5586e4b916a93ed73a4687d0787"
+frames_per_case = 5
+limited_construction_gC = 0.010029397384002695
+limited_final_faces = 530
+
+[comparisons.rauh]
+abundant_construction_gC = 0.3549610346829553
+abundant_final_faces = 3492
+botanical_fingerprint = "6c36f8faea882b569fef8cd3ec0fcacdd97491497a2f7a45992d2ee046a9074d"
+frames_per_case = 5
+limited_construction_gC = 0.08019056468578618
+limited_final_faces = 2166
+
+[diagnostic]
+canonical_fingerprint = "239e3af7e423803fe01ab7b43450e15d52fdb5586e4b916a93ed73a4687d0787"
+canonical_rng_bytes = 250108
+equal_all_botanical_fields = true
+equal_all_logical_rng_fields = true
+raw_rng_different_byte_count = 1
+raw_rng_first_different_byte = 249985
+raw_rng_serialized_bytes_a = 249996
+raw_rng_serialized_bytes_b = 249996
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "logical_rng_and_repeated_fingerprints"
+passed = 15
+seconds = 10.386779208
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "native_coupled_controller"
+passed = 4150
+seconds = 61.712621166

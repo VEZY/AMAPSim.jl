@@ -2,12 +2,13 @@
 
 This optional prototype connects the native architecture arenas to ArchimedLight
 and PlantBiophysics through ordinary PlantSimEngine applications. It keeps the
-reference engine unchanged. Use the optional `examples/ecophysiology` environment
-in Kaimon; light and physiology packages are not core AMAPSim dependencies.
-The qualification report records the exact dependency sources used, including
-the experimental PlantSimEngine revision `592307c` used for the native boundary.
-The older example environment retains its existing PSE pin; it was not freshly
-resolved and qualified as shipped for this experiment.
+reference engine unchanged. Use the optional `examples/interactive_growth`
+environment in Kaimon for the qualified viewer and this headless example;
+light and physiology packages are not core AMAPSim dependencies. Its versioned
+Project and Manifest pin the measured PlantSimEngine native-boundary revision
+`592307c`. The qualification reports record the exact loaded sources. The older
+`examples/ecophysiology` environment serves the earlier examples and retains
+its different PSE pin.
 
 ```julia
 using AMAPSim
@@ -120,7 +121,8 @@ different event chronology can change how future draws from the shared native
 stream are assigned. Exact RNG comparisons therefore use matching development
 controls and equivalent work.
 
-This is a maintained experimental example. The package default runtime and
-existing interactive viewer still use their previous path. Adopt the new path
-in the viewer after assessing the end-to-end light/physiology timings; the
-architecture-only C++ comparison is not a benchmark of these additional models.
+This is a maintained experimental example. The optional
+[coupled interactive comparison](../../examples/interactive_growth/README.md#compare-lightcarbongrowth-scenarios)
+uses this native path. The package default runtime, standalone progressive
+viewer and parameter editor keep their existing engines. The architecture-only
+C++ comparison is not a benchmark of these additional physiological models.

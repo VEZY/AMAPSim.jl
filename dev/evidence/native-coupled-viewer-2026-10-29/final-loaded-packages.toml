@@ -1,0 +1,44 @@
+[AMAPSim]
+entrypoint = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/src/AMAPSim.jl"
+path = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl"
+version = "0.1.0"
+
+[ArchimedLight]
+entrypoint = "/Users/rvezy/.julia/packages/ArchimedLight/SEyxB/src/ArchimedLight.jl"
+path = "/Users/rvezy/.julia/packages/ArchimedLight/SEyxB"
+version = "0.2.0"
+
+[GLMakie]
+entrypoint = "/Users/rvezy/.julia/packages/GLMakie/r7t5p/src/GLMakie.jl"
+path = "/Users/rvezy/.julia/packages/GLMakie/r7t5p"
+version = "0.13.16"
+
+[GeometryBasics]
+entrypoint = "/Users/rvezy/.julia/packages/GeometryBasics/J6kyK/src/GeometryBasics.jl"
+path = "/Users/rvezy/.julia/packages/GeometryBasics/J6kyK"
+version = "0.5.13"
+
+[Makie]
+entrypoint = "/Users/rvezy/.julia/packages/Makie/dVJIx/src/Makie.jl"
+path = "/Users/rvezy/.julia/packages/Makie/dVJIx"
+version = "0.24.16"
+
+[MultiScaleTreeGraph]
+entrypoint = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp/src/MultiScaleTreeGraph.jl"
+path = "/Users/rvezy/.julia/packages/MultiScaleTreeGraph/kbBTp"
+version = "0.16.0"
+
+[PlantBiophysics]
+entrypoint = "/Users/rvezy/.julia/packages/PlantBiophysics/ElU4L/src/PlantBiophysics.jl"
+path = "/Users/rvezy/.julia/packages/PlantBiophysics/ElU4L"
+version = "0.18.1"
+
+[PlantGeom]
+entrypoint = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8/src/PlantGeom.jl"
+path = "/Users/rvezy/.julia/packages/PlantGeom/k5Lv8"
+version = "0.20.0"
+
+[PlantSimEngine]
+entrypoint = "/Users/rvezy/.julia/packages/PlantSimEngine/YXMHX/src/PlantSimEngine.jl"
+path = "/Users/rvezy/.julia/packages/PlantSimEngine/YXMHX"
+version = "0.15.1"

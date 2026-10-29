@@ -1,0 +1,31 @@
+{
+  "runs": {
+    "headless-final": {
+      "changed_since_run_inventory": [
+        "examples/interactive_growth/test_coupled.jl",
+        "examples/interactive_growth/coupled_viewer.jl",
+        "benchmark/native_coupled_viewer_benchmark.jl"
+      ],
+      "julia_or_project_changes": [
+        "examples/interactive_growth/test_coupled.jl",
+        "examples/interactive_growth/coupled_viewer.jl",
+        "benchmark/native_coupled_viewer_benchmark.jl"
+      ]
+    },
+    "graphics-final": {
+      "changed_since_run_inventory": [
+        "examples/interactive_growth/coupled_viewer.jl",
+        "benchmark/native_coupled_viewer_benchmark.jl"
+      ],
+      "julia_or_project_changes": [
+        "examples/interactive_growth/coupled_viewer.jl",
+        "benchmark/native_coupled_viewer_benchmark.jl"
+      ]
+    },
+    "performance-final": {
+      "changed_since_run_inventory": [],
+      "julia_or_project_changes": []
+    }
+  },
+  "explanation": "headless-final preceded only the additional positive-owner coverage assertion in test_coupled; graphics-final reran the entire updated 4170-assertion scientific suite. Later coupled_viewer edits only set three major x/y ticks, validated by the performance-final UI rerun. Benchmark metadata/fingerprint code was qualified by performance-final; no other scientific source change is accepted."
+}

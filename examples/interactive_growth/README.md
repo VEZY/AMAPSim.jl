@@ -96,69 +96,90 @@ ordinary progressive viewer and FPA parameter editor remain available. Coupled
 models load only when this entry point is first called; no GUI or physiology
 dependency is added to the core package.
 
-Choose **Rauh** or **Merisier**, then **Run abundant + limited**. The profile
-selector and **Restore profile defaults** provide the short cases validated in
-[the FPA coupling example](../ecophysiology/fpa_growth.jl). Both runs start from
-fresh, independent native seeds and use the same FPA, architecture seed, weather,
-virtual horizon and organ costs. Only their initial carbon reserves differ.
-The named foliar production is explicitly annotated as Leaf; FPA bytes and
-numeric coefficients remain unchanged.
+Choose **Rauh** or **Merisier**, then **Run abundant + limited**. This comparison
+uses the [native structure–function engine](../../dev/native/PHYSIOLOGY.md):
+ArchimedLight on the opening realized geometry, ordinary Leaf FvCB/Medlyn models,
+signed plant carbon supply, native architectural development, demand, allocation
+and realized expansion. Leaf temperature, surface CO₂ and VPD are imposed from
+the atmosphere; this example does not solve Monteith energy balance.
+
+Both runs start from fresh, independent native seeds and use the same FPA,
+architecture seed, weather, virtual horizon and construction law. Only their
+initial carbon reserves differ. The named foliar production is explicitly
+mapped to Leaf; FPA bytes and numeric coefficients remain unchanged.
 
 The first simulation includes Julia compilation; repeating a comparison in the
-same session is faster. The completion status reports the comparison's elapsed
-seconds and the compilation portion included in that total. The history slider
-only selects saved endpoints and does not rerun either model.
+same session is faster. The completion status reports elapsed time and Julia's
+compilation counter. That counter is not a strict partition of elapsed wall time
+and can slightly exceed it. The history slider selects saved endpoints without running
+models. No models or graphics are run merely by editing a control.
 
 The editable controls have explicit meanings:
 
 - Initial reserves are **gC**, with `0 <= limited <= abundant`.
-- Internode and leaf masses are **g dry matter**; the common construction
-  coefficient is **gC/g dry matter**. Positive masses and costs are required.
-- The integer seed selects architecture randomness. The run has **1–8 hourly
+- Structural density is **g dry matter/cm³** and construction cost is
+  **gC/g dry matter**. Demand is based on native solid-frustum dimensions.
+- Leaf width/diameter is a **dimensionless** multiplier used for the illustrative
+  diamond lamina, independently of the structural-mass hypothesis.
+- The integer seed selects architectural randomness. Runs have **1–8 hourly
   intervals** and a final **virtual stage in (0, 2]**. Stage is not calendar age.
 
-The two panes share their spatial limits and camera angles, in historical
-centimetres. Each has its own cumulative positive/negative net exchange,
-construction payments, remaining reserve and carbon-balance residual. The
-labels also show funded organs, deferred attempts and current live leaves.
-If the configured reference budget also causes deferrals, a message identifies
-it as a limited reference instead of claiming fully abundant growth.
+The two panes show **closing realized geometry in metres**, with shared spatial
+limits and camera angles. Light and assimilation for an interval use its opening
+geometry; new organs first contribute in the following interval. Both panes show
+potential organs, constructed/underfunded organs, visible leaves, living/removed
+dry mass and separate cumulative carbon ledgers.
 
-After a run, the **Shared interval** slider selects both saved endpoints at
-once, including the initial seed. It never advances or rewinds a simulation,
-reconstructs geometry or consumes RNG. Merisier's final shapes can converge
-despite early resource limitation; inspect the first interval to see that delay.
-Rauh's limited preset pays negative net leaf exchange from reserve and its leaf
-is pruned at the end of the short run. The displayed carbon ledger is cumulative
-paid construction, not a tissue-carbon stock or a litter-remobilization model.
+Resource limitation reduces realized dimensions and mass. Potential botanical
+initiation remains controlled by AMAPSim, so matching developmental controls
+preserve architecture and RNG in the two cases. A potential organ can exist with
+zero realized size. Displaying a saved frame or fitting the camera does not
+change the native state or RNG. If the reference itself has underfunded organs,
+the viewer identifies it rather than claiming abundant construction.
 
-Changing inputs leaves the last complete comparison visible and marks it as
-older than the current draft. Every **Run** creates a fresh pair. Invalid input,
-an unsuccessful run or **Cancel after interval** preserves the last complete
-pair; cancellation is cooperative at complete-step boundaries. The latest
-request supersedes an earlier pending request. The two models are not sharing
-carbon or a mutable architecture RNG.
+Positive and negative **net** leaf exchanges are accounted for separately:
+initial reserve + positive exchange = reserve + construction + paid negative
+exchange. The example has no implicit carbon debt or tissue remobilization. An
+unpayable net loss fails the requested pair and keeps the last complete display;
+zero reserve can yield potential organs with no constructed leaf to assimilate.
+These physiological and construction settings are illustrative, not calibrated
+species forecasts.
+
+Changing inputs marks the displayed comparison as older than the current draft.
+Every **Run** creates a fresh pair. Invalid input, unsuccessful simulations and
+**Cancel after interval** preserve the last complete pair; cancellation is
+cooperative at complete-step boundaries. The latest request supersedes an older
+pending request. The two plants share neither carbon nor a mutable native RNG.
 
 Close with `carbon_viewer.close!()`; when a worker exists, wait for its task to
 finish. The controller retains at most nine detached meshes and scalar ledgers
-per case, releases them on close, and never stores live MTG/model objects in the
-comparison result. Settings are local to this window; this slice does not yet
-serialize carbon scenarios or provide physiological calibration.
+per case, releases them on close, and stores no live MTG/model objects in the
+comparison result. Settings are local to this window and are not serialized.
 
-Headless checks use the ecophysiology or this optional project:
+Both presets use four intervals to stage 2 and an abundant reserve of 1 gC;
+the limited reserves are 0.08 gC for Rauh and 0.01 gC for Merisier. Constructed
+organs have positive structural mass; partially constructed organs can also
+count as underfunded. These counts are not disjoint categories.
+
+The optional project pins the measured PlantSimEngine native-boundary revision
+until a registered release includes it. After updating this checkout, resolve
+and instantiate that project in a fresh Kaimon-controlled process before loading
+the viewer. A previously running viewer keeps its loaded code and dependencies.
+
+Headless checks run in the same optional project:
 
 ```julia
 include(joinpath(pkgdir(AMAPSim), "examples", "interactive_growth", "test_coupled.jl"))
 AMAPSimCoupledGrowthTests.run_tests()
 ```
 
-![Rauh abundant and limited carbon comparison](coupled-preview.png)
+![Rauh native growth with abundant and limited carbon](coupled-preview.png)
 
-[Merisier comparison](coupled-merisier-preview.png) and
-[bounded Kaimon validation](../../dev/evidence/ui-coupled-growth-2026-10-25/README.md).
-
-These presets and controls illustrate coupling mechanics, with uncalibrated
-physiology and construction costs. They are not species-specific carbon forecasts.
+[Merisier native comparison](coupled-merisier-preview.png). The previous
+[MTG-based comparison qualification](../../dev/evidence/ui-coupled-growth-2026-10-25/README.md)
+is historical. The current native viewer's
+[validation and separated measurements](../../dev/evidence/native-coupled-viewer-2026-10-29/README.md)
+cover the versioned optional environment and the real graphical controls.
 
 ## What is measured
 

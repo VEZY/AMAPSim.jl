@@ -1,0 +1,221 @@
+{
+  "all_task_children_stopped": true,
+  "child_count": 9,
+  "guard_seconds_per_child": 600,
+  "observed_until_confirmed_cleanup_seconds": 767.6415975093842,
+  "timing_scope": "Sum of observed launch-to-confirmed-cleanup intervals across all attempts, including rejected harness/test versions. Not aggregate elapsed wall time or exact CPU/process lifetime. Each process had its own 600s controller guard.",
+  "children": [
+    {
+      "key": "resolve",
+      "session": "d5e8dd04",
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 6.552740812301636,
+      "stop_proof": "resolve-stopped.json",
+      "stop_trigger": "driver error before watcher completed"
+    },
+    {
+      "key": "resolve_fixed",
+      "session": "e4faeac5",
+      "pid": 26663,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 13.130599975585938,
+      "stop_proof": "resolve-fixed-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "headless",
+      "session": "65434e0a",
+      "pid": 28587,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 117.20940113067627,
+      "stop_proof": "headless-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "rng_diagnostic",
+      "session": "74853597",
+      "pid": 32924,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 23.391307830810547,
+      "stop_proof": "rng-diagnostic-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "rng_canonical",
+      "session": "04edbcfd",
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 26.41293716430664,
+      "stop_proof": "rng-canonical-stopped.json",
+      "stop_trigger": "driver error before watcher completed"
+    },
+    {
+      "key": "headless_final",
+      "session": "387dbd21",
+      "pid": 36374,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 86.18181586265564,
+      "stop_proof": "headless-final-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "graphics",
+      "session": "099d5b9d",
+      "pid": 40522,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 222.33528304100037,
+      "stop_proof": "graphics-stopped.json",
+      "stop_trigger": "failure"
+    },
+    {
+      "key": "graphics_final",
+      "session": "e7ceadf3",
+      "pid": 44882,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 130.25266695022583,
+      "stop_proof": "graphics-final-stopped.json",
+      "stop_trigger": "complete"
+    },
+    {
+      "key": "performance_final",
+      "session": "de8136b4",
+      "pid": 52291,
+      "guard_seconds": 600.0,
+      "observed_until_confirmed_cleanup_seconds": 142.1748447418213,
+      "stop_proof": "performance-final-stopped.json",
+      "stop_trigger": "complete"
+    }
+  ],
+  "stop_proofs": {
+    "resolve-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "98951791"
+      }
+    },
+    "resolve-fixed-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "79cf9c05"
+      }
+    },
+    "headless-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "13081fb4"
+      }
+    },
+    "rng-diagnostic-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "27cb9813"
+      }
+    },
+    "rng-canonical-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "e0bdcdb7"
+      }
+    },
+    "headless-final-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "51dbaa58"
+      }
+    },
+    "graphics-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "f1856c27"
+      }
+    },
+    "graphics-final-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "6c927c52"
+      }
+    },
+    "performance-final-stopped.json": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "(stopped = true, controller_preserved = true)",
+            "type": "text"
+          }
+        ],
+        "eval_id": "9a92ff96"
+      }
+    }
+  },
+  "final_controller_check": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "(controller_pid = 12063, children = Dict{String, @NamedTuple{running::Bool, timer_open::Bool, log_open::Bool}}(\"graphics\" => (running = 0, timer_open = 0, log_open = 0), \"rng_canonical\" => (running = 0, timer_open = 0, log_open = 0), \"rng_diagnostic\" => (running = 0, timer_open = 0, log_open = 0), \"performance_final\" => (running = 0, timer_open = 0, log_open = 0), \"headless_final\" => (running = 0, timer_open = 0, log_open = 0), \"resolve\" => (running = 0, timer_open = 0, log_open = 0), \"graphics_final\" => (running = 0, timer_open = 0, log_open = 0), \"headless\" => (running = 0, timer_open = 0, log_open = 0), \"resolve_fixed\" => (running = 0, timer_open = 0, log_open = 0)), all_stopped = true, all_timers_closed = true, all_logs_closed = true)",
+          "type": "text"
+        }
+      ],
+      "eval_id": "44193db8"
+    }
+  },
+  "user_visualizer_untouched": true
+}

@@ -1,0 +1,297 @@
+{
+  "cases": {
+    "merisier": {
+      "steps": 4,
+      "horizon": 2.0,
+      "warm_medians": {
+        "allocated_bytes": 96990400,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.088645,
+        "gc_seconds": 0.010665,
+        "recompile_seconds": 0.0,
+        "wall_seconds": 0.0900015
+      },
+      "first_observation": {
+        "allocated_bytes": 12362620160,
+        "compile_seconds": 64.432626864,
+        "cpu_seconds": 64.197725,
+        "gc_seconds": 2.018797377,
+        "recompile_seconds": 0.448612833,
+        "wall_seconds": 64.167892875
+      },
+      "sample_count": 4,
+      "warm_samples": 3,
+      "botanical_fingerprint": "239e3af7e423803fe01ab7b43450e15d52fdb5586e4b916a93ed73a4687d0787",
+      "frames_per_comparison": 10
+    },
+    "rauh": {
+      "steps": 4,
+      "horizon": 2.0,
+      "warm_medians": {
+        "allocated_bytes": 143417936,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.151473,
+        "gc_seconds": 0.010687875,
+        "recompile_seconds": 0.0,
+        "wall_seconds": 0.151716875
+      },
+      "first_observation": {
+        "allocated_bytes": 325565728,
+        "compile_seconds": 1.647437041,
+        "cpu_seconds": 1.829915,
+        "gc_seconds": 0.032321458,
+        "recompile_seconds": 0.0,
+        "wall_seconds": 1.830957834
+      },
+      "sample_count": 4,
+      "warm_samples": 3,
+      "botanical_fingerprint": "6c36f8faea882b569fef8cd3ec0fcacdd97491497a2f7a45992d2ee046a9074d",
+      "frames_per_comparison": 10
+    }
+  },
+  "graphical": {
+    "merisier": {
+      "observations": [
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "merisier",
+          "sample": 1,
+          "publication": {
+            "allocated_bytes": 5707776,
+            "compile_seconds": 0.0010195,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.006845416
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 24708808,
+            "compile_seconds": 0.014183541,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.034257208
+          }
+        },
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "merisier",
+          "sample": 2,
+          "publication": {
+            "allocated_bytes": 5596912,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.004646084
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 191472,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.012039167
+          }
+        },
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "merisier",
+          "sample": 3,
+          "publication": {
+            "allocated_bytes": 5595472,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.00455
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 191472,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.012011625
+          }
+        },
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "merisier",
+          "sample": 4,
+          "publication": {
+            "allocated_bytes": 5595472,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.004301167
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 191472,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.01226525
+          }
+        }
+      ],
+      "warm_medians": {
+        "publication": {
+          "allocated_bytes": 5595472,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 0.00455
+        },
+        "synchronized_render_and_readback": {
+          "allocated_bytes": 191472,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 0.012039167
+        }
+      },
+      "image_size": [
+        2080,
+        2760
+      ]
+    },
+    "rauh": {
+      "observations": [
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "rauh",
+          "sample": 1,
+          "publication": {
+            "allocated_bytes": 5682768,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.005609166
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 21849960,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.032472375
+          }
+        },
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "rauh",
+          "sample": 2,
+          "publication": {
+            "allocated_bytes": 5581552,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.004765791
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 222192,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.013552709
+          }
+        },
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "rauh",
+          "sample": 3,
+          "publication": {
+            "allocated_bytes": 5580112,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.004657041
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 222192,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.0131375
+          }
+        },
+        {
+          "image_height": 2080,
+          "image_width": 2760,
+          "profile": "rauh",
+          "sample": 4,
+          "publication": {
+            "allocated_bytes": 5580112,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.004654958
+          },
+          "synchronized_render_and_readback": {
+            "allocated_bytes": 222192,
+            "compile_seconds": 0.0,
+            "gc_seconds": 0.0,
+            "recompile_seconds": 0.0,
+            "wall_seconds": 0.013610792
+          }
+        }
+      ],
+      "warm_medians": {
+        "publication": {
+          "allocated_bytes": 5580112,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 0.004657041
+        },
+        "synchronized_render_and_readback": {
+          "allocated_bytes": 222192,
+          "compile_seconds": 0.0,
+          "gc_seconds": 0.0,
+          "recompile_seconds": 0.0,
+          "wall_seconds": 0.013552709
+        }
+      },
+      "image_size": [
+        2080,
+        2760
+      ]
+    }
+  },
+  "scope": "Comparison pair includes two fresh native physiological scenarios and all detached closing meshes. Three warm samples, no compilation/recompilation. Source/package loading excluded. GL imports and graphical work followed CPU measurements; no concurrent task-owned child. Allocation bytes cumulative, not peak RSS/retained memory. Colorbuffer includes rendering, synchronization and readback, not GPU-only time.",
+  "actual_ui_runs": [
+    {
+      "botanical_fingerprint": "6c36f8faea882b569fef8cd3ec0fcacdd97491497a2f7a45992d2ee046a9074d",
+      "image": "/private/tmp/amapsim-native-viewer-20261029/actual-screenshots/coupled-rauh.png",
+      "profile": "rauh",
+      "metrics": {
+        "allocated_bytes": 5224456672,
+        "compile_seconds": 35.432272352,
+        "gc_seconds": 0.917240038,
+        "recompile_seconds": 1.847657794,
+        "wall_seconds": 35.3336755
+      }
+    },
+    {
+      "botanical_fingerprint": "239e3af7e423803fe01ab7b43450e15d52fdb5586e4b916a93ed73a4687d0787",
+      "image": "/private/tmp/amapsim-native-viewer-20261029/actual-screenshots/coupled-merisier.png",
+      "profile": "merisier",
+      "metrics": {
+        "allocated_bytes": 187934240,
+        "compile_seconds": 0.619976084,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "wall_seconds": 0.704335709
+      }
+    }
+  ],
+  "first_viewer_creation": {
+    "allocated_bytes": 2902081992,
+    "compile_seconds": 11.919414295,
+    "gc_seconds": 0.523960167,
+    "recompile_seconds": 5.592320959,
+    "wall_seconds": 12.686259417
+  },
+  "compile_counter_note": "@timed compile/recompile counters are observational counters and may slightly exceed measured wall time; they are not additive wall-time partitions. Actual UI image footer times the inner comparison; actual_ui_runs metrics cover the entire iteration/publication."
+}

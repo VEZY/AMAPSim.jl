@@ -1,0 +1,91 @@
+{
+  "accepted": true,
+  "passed": 4545,
+  "failed": 0,
+  "errored": 0,
+  "groups": [
+    {
+      "source_marker": "headless-final-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "logical_rng_and_repeated_fingerprints",
+      "passed": 15,
+      "seconds": 10.386779208
+    },
+    {
+      "source_marker": "graphics-final-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "public_coupled_frontdoor[]",
+      "passed": 6,
+      "seconds": 13.342678958
+    },
+    {
+      "source_marker": "graphics-final-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "final_native_scientific_controller",
+      "passed": 4170,
+      "seconds": 70.80876825
+    },
+    {
+      "source_marker": "graphics-final-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "actual_default_runner_zero_carbon_control",
+      "passed": 19,
+      "seconds": 0.902927167
+    },
+    {
+      "source_marker": "graphics-final-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_architecture_frontdoor",
+      "passed": 6,
+      "seconds": 19.838311542
+    },
+    {
+      "source_marker": "graphics-final-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "legacy_editor_configuration_and_persistence",
+      "passed": 105,
+      "seconds": 1.371913
+    },
+    {
+      "source_marker": "performance-graphics-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "actual_positive_controls_and_images",
+      "passed": 44,
+      "seconds": 50.958781125
+    },
+    {
+      "source_marker": "performance-graphics-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "updated_tick_ui_controls_and_cleanup",
+      "passed": 178,
+      "seconds": 3.350518334
+    },
+    {
+      "source_marker": "performance-graphics-marker.toml",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "all_owned_graphical_resources_closed",
+      "passed": 2,
+      "seconds": 0.0095005
+    }
+  ],
+  "scope": "Selected accepted groups only. The final 178-assertion UI rerun replaces its earlier counterpart. Repeated full scientific gates and rejected harness/test versions are excluded. Benchmark assertions are not added. Not a full package suite or hosted CI.",
+  "scientific_ui_drift": "The 4170-assertion scientific controller ran with the final backend/test/physiology sources. The subsequent UI-only change adds three major x/y ticks; final UI controls and actual positive runs qualify that change."
+}

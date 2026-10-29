@@ -3,8 +3,8 @@
 The experimental native engine has two entry points. Use the reference mode
 to reproduce AMAPsim architectural development at successive virtual ages.
 Use the coupled mode when PlantSimEngine models control developmental rates
-and realized growth. The package's existing default runtime and visualizer
-are unchanged by this prototype.
+and realized growth. The package's default runtime is unchanged; the optional
+coupled visualizer uses this native boundary.
 
 Run these checkout examples through Kaimon. The rates, density, conversion and
 cost used below are demonstration values, not a calibration of Merisier.

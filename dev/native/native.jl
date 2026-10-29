@@ -39,10 +39,11 @@ NativeModel(fpa::AbstractString; kwargs...) =
     NativeModel(AMAPSim.read_parameters(fpa); kwargs...)
 
 """Recompute native analytic cones and all three placement-frame vectors."""
-function geometry!(model::NativeModel)
+function geometry!(model::NativeModel; observation_times=nothing)
     NativeAMAPPlantEngine.geometry!(model.plant;
         geometry_parameters=model.geometry_parameters,
-        geometry_draws=NativeAMAPLegacyRNG.geometry_draws(model.plant))
+        geometry_draws=NativeAMAPLegacyRNG.geometry_draws(model.plant),
+        observation_times)
     return model
 end
 
@@ -76,4 +77,12 @@ end
 """Export final scientific observations; serialization is outside engine clocks."""
 observations(model::NativeModel; kwargs...) =
     NativeAMAPPlantEngine.observations(model.plant; kwargs...)
+
+include("local_development.jl")
+include("organ_growth.jl")
+include("management.jl")
+
+export LocalDevelopment, advance_development!, axis_development, axis_development_time
+export development_observation_times, OrganGrowthState, OrganDimensions
+export refresh_potential!, project_realized!, copy_potential_to_realized!, cut_axis!
 end

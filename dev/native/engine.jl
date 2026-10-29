@@ -616,12 +616,13 @@ function append_site!(plant,axis_id,plan,time,tail_offset::Int=0)
 end
 
 """Source limitGuTime, calculated against the bearer at the original dispatch."""
-function first_gu_timing(plant,a,state,event_time)
+function first_gu_timing(plant,a,state,event_time; bearer_end=nothing)
     clip=a.clip_first_gu_end; kind=a.first_gu_kind
     a.current_gu==0 && a.parent!=0 && (kind==1 || kind==2) || return (;clip,kind)
     bearer=plant.axes[a.parent]
     bearer.current_gu!=0 || throw(ArgumentError("first native GU requires a bearer GU"))
-    bearer_end=plant.growth_units[bearer.current_gu].end_time
+    bearer_end=bearer_end===nothing ? plant.growth_units[bearer.current_gu].end_time :
+        Float64(bearer_end)
     duration=Float64(AMAPSim.growth_unit_timing(plant.parameters,
         state.vigor.reference_age;rhythm=state.rhythm).duration)
     own_end=Float64(event_time)-state.time_per_test+duration
@@ -649,9 +650,9 @@ state and retains this transition while an organ waits for resources. No arena,
 branching or phyllotaxy mutation occurs here, and first-GU clipping is captured
 now rather than recomputed against a later bearer GU when the organ is funded.
 """
-function prepare_apical!(plant,event,state=plant.axes[event.axis].state)
+function prepare_apical!(plant,event,state=plant.axes[event.axis].state; bearer_end=nothing)
     a=plant.axes[event.axis]
-    timing=first_gu_timing(plant,a,state,event.time)
+    timing=first_gu_timing(plant,a,state,event.time; bearer_end=bearer_end)
     interval_before=state.time_per_test
     nominal_tests_before=state.growth_unit_test_count
     if state.growth_unit_index==0 && a.immediate_order>0 && a.nature!=2

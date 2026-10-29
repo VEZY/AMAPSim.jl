@@ -110,7 +110,8 @@ function attachment_base(bearer,child_frame::Frame,mode::Int,nominal_insertion::
     return add(add(radial,scale(main,bearer.length)),bearer.base)
 end
 
-function projection(plant,axis,parameters=plant.parameters)
+function projection(plant,axis,parameters=plant.parameters;
+    observation_time=plant.last_event_time)
     gids = [id for id in axis.gu_ids if plant.growth_units[id].active]
     isempty(gids) && return (tests=0,growth_units=0)
     gu = plant.growth_units[last(gids)]
@@ -123,7 +124,7 @@ function projection(plant,axis,parameters=plant.parameters)
     duration = (1.0f0/Float32(axis.state.rhythm))/Float32(value(
         parameters.axis.growth.local_growth_rhythm,axis.initial_age))
     duration > 0 || throw(ArgumentError("geometry projection requires positive GU duration"))
-    while instant < plant.last_event_time-1e-6
+    while instant < observation_time-1e-6
         projected += Int(gu.test_count)
         count_gu += 1
         instant += duration
@@ -155,7 +156,7 @@ end
 
 """Full dimensions and analytic placement, with optional retained C++ axis draws."""
 function geometry!(plant::Engine.NativePlant;geometry_draws=nothing,rng=Random.Xoshiro(0),
-    geometry_parameters=nothing)
+    geometry_parameters=nothing, dimension_provider=nothing, observation_times=nothing)
     parameters = geometry_parameters === nothing ? plant.parameters : geometry_parameters
     geometry = parameters.axis.geometry
     projections = [(tests=0,growth_units=0) for _ in plant.axes]
@@ -165,7 +166,8 @@ function geometry!(plant::Engine.NativePlant;geometry_draws=nothing,rng=Random.X
     site_phases = fill((0.0f0,0.0f0,0.0f0),length(plant.sites))
     for (id,axis) in enumerate(plant.axes)
         axis.active || continue
-        projections[id] = projection(plant,axis,parameters)
+        observation_time = observation_times === nothing ? plant.last_event_time : observation_times[id]
+        projections[id] = projection(plant,axis,parameters; observation_time=observation_time)
         phases = (0.0f0,0.0f0,0.0f0)
         for organ_id in axis.organ_ids
             organ = plant.organs[organ_id]
@@ -236,6 +238,7 @@ function geometry!(plant::Engine.NativePlant;geometry_draws=nothing,rng=Random.X
         straight_zone = Float32(value(geometry.straightening_zone,final_age))
         inflexion = Float32(value(geometry.bending_force_location_ratio,axis.initial_age))
         previous_diameter = 0.0f0
+        previous_potential_diameter = 0.0f0
         terminal_increment = 0.0f0
         for (position_on_axis,organ_id) in enumerate(ids)
             organ = plant.organs[organ_id]
@@ -272,9 +275,25 @@ function geometry!(plant::Engine.NativePlant;geometry_draws=nothing,rng=Random.X
                 end
                 frame = bend(frame,-increment)
             end
-            organ.length = Float32(dimensions.length)
-            organ.diameter_top = Float32(dimensions.diameter)
-            organ.diameter_bottom = rank == 0 ? organ.diameter_top : previous_diameter
+            if dimension_provider === nothing
+                organ.length = Float32(dimensions.length)
+                organ.diameter_top = Float32(dimensions.diameter)
+                organ.diameter_bottom = rank == 0 ? organ.diameter_top : previous_diameter
+            else
+                potential_top = Float32(dimensions.diameter)
+                potential_bottom = rank == 0 ? potential_top : previous_potential_diameter
+                actual = dimension_provider(organ_id, (length=Float32(dimensions.length),
+                    diameter_top=potential_top, diameter_bottom=potential_bottom))
+                all(value -> isfinite(value) && value >= 0,
+                    (actual.length, actual.diameter_top, actual.diameter_bottom)) ||
+                    throw(ArgumentError("realized organ dimensions must be finite and nonnegative"))
+                organ.length = Float32(actual.length)
+                organ.diameter_top = Float32(actual.diameter_top)
+                organ.diameter_bottom = Float32(actual.diameter_bottom)
+                all(isfinite, (organ.length, organ.diameter_top, organ.diameter_bottom)) ||
+                    throw(ArgumentError("realized dimensions cannot be represented in native Float32"))
+                previous_potential_diameter = potential_top
+            end
             organ.frame = frame
             organ.base = base
             organ.tip = add(base,scale(frame[1],organ.length))

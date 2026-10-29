@@ -12,7 +12,7 @@ const GB = Engine.GB
 
 export create_viewer, create_editor_viewer, create_coupled_viewer, publish!, close!, request_editor!, editor_iteration!
 
-"""Open the optional light–carbon comparison, loading its models on first use."""
+"""Open the native light–carbon comparison, loading its models on first use."""
 function create_coupled_viewer(; kwargs...)
     if !isdefined(@__MODULE__, :AMAPSimCoupledViewer)
         Base.include(@__MODULE__, joinpath(@__DIR__, "coupled_viewer.jl"))

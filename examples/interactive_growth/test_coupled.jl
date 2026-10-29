@@ -14,26 +14,53 @@ const GB = PlantGeom.GeometryBasics
 mesh_record(frame) = (copy(GB.coordinates(frame.mesh)), copy(GB.faces(frame.mesh)),
     copy(frame.face_to_node), frame.node_count, frame.leaf_count)
 
+# Independent explicit encoding of all ObservedRNG logical fields. In
+# particular, packed flags become a dense Bool vector before serialization.
 function rng_bytes(rng)
-    buffer = IOBuffer()
-    serialize(buffer, copy(rng))
-    return take!(buffer)
+    logical = (seed=rng.seed, words=(size(rng.words),Array(rng.words)),
+        saved_counters=(size(rng.saved_counters),Array(rng.saved_counters)),
+        needs_reinitialization=(size(rng.needs_reinitialization),Array(rng.needs_reinitialization)),
+        stream=rng.stream,counter=rng.counter,draws=rng.draws)
+    io=IOBuffer();serialize(io,logical);return take!(io)
 end
 
-function plain_rng(controller, settings)
-    raw = controller.FPA.profile_parameters(settings.profile).raw_parameters
-    topology = AMAPSim.build_initial_topology(raw)
-    model = AMAPSim.build_model(topology; parameters=raw, seed=settings.seed,
-        development_increment=settings.horizon / settings.steps)
-    PlantSimEngine.run!(model; steps=settings.steps, outputs=:none)
-    return rng_bytes(only(model_objects(model; scale=:Plant)).status.rng)
+function plain_reference(controller, settings)
+    input = controller.FPA.profile_plant(settings.profile; seed=settings.seed).parameters
+    reference = controller.Native.NativeModel(input; seed=settings.seed)
+    for step in 1:settings.steps
+        controller.Native.advance_to!(reference, settings.horizon * step / settings.steps)
+    end
+    return reference
+end
+
+plain_rng(controller, settings) = rng_bytes(plain_reference(controller, settings).plant.rng)
+
+snapshot(value::Union{Number,Symbol,AbstractString,Nothing,Missing}) = value
+snapshot(value::Enum) = (nameof(typeof(value)), Int(value))
+snapshot(value::Tuple) = map(snapshot,value)
+snapshot(value::AbstractArray) = (size(value),map(snapshot,collect(value)))
+snapshot(value::AbstractDict) = [(snapshot(key),snapshot(value[key]))
+    for key in sort!(collect(keys(value));by=repr)]
+snapshot(value) = NamedTuple{fieldnames(typeof(value))}(
+    map(name->snapshot(getfield(value,name)),fieldnames(typeof(value))))
+
+# All changing native fields except realized geometry. Potential/reference
+# geometry legitimately differs from the independently funded display shape.
+function botanical_snapshot(model)
+    plant = model.plant
+    names = filter(name->name ∉ (:parameters,:organs),fieldnames(typeof(plant)))
+    values = NamedTuple{names}(map(name->snapshot(getfield(plant,name)),names))
+    return merge(values,(organs=[(site=o.site,axis=o.axis,rank=o.rank,active=o.active)
+        for o in plant.organs],))
 end
 
 function fixture_comparison(controller, settings; generation=1)
     function history(reserve)
         ledger = (initial_reserve_gC=reserve, positive_net_gC=0.0,
             negative_net_gC=0.0, construction_gC=0.0, reserve_gC=reserve,
-            balance_residual_gC=0.0, allocations=0, deferred_attempts=0)
+            balance_residual_gC=0.0, living_dry_mass_gDM=0.0, removed_dry_mass_gDM=0.0,
+            potential_organ_count=0, realized_organ_count=0, underfunded_organ_count=0,
+            unmet_demand_gC=0.0,partial_organ_count=0,unfunded_organ_count=0)
         frames = [controller.DisplayFrame(step, settings.horizon * step / settings.steps,
             3600.0 * step, controller.Engine.empty_mesh(), Int[], 1, 0, ledger)
             for step in 0:settings.steps]
@@ -55,13 +82,15 @@ function check_settings(controller)
         @test controller.Settings(profile; parsed...) == controller.Settings(profile)
         @test controller.Settings(profile).seed == 1
         for field in (:horizon, :abundant_reserve_gC, :limited_reserve_gC,
-                :internode_mass_g, :leaf_mass_g, :construction_cost_gC_per_gDM)
+                :density_gDM_per_cm3, :construction_cost_gC_per_gDM,
+                :metres_per_native_unit, :leaf_width_per_native_diameter)
             for invalid in (-1.0, NaN, Inf, true, "invalid", "1e999")
                 options = merge(preset, NamedTuple{(field,)}((invalid,)))
                 @test_throws ArgumentError controller.Settings(profile; options...)
             end
         end
-        for field in (:internode_mass_g, :leaf_mass_g, :construction_cost_gC_per_gDM)
+        for field in (:density_gDM_per_cm3, :metres_per_native_unit,
+                :leaf_width_per_native_diameter)
             options = merge(preset, NamedTuple{(field,)}((0.0,)))
             @test_throws ArgumentError controller.Settings(profile; options...)
         end
@@ -75,12 +104,11 @@ function check_settings(controller)
         @test_throws ArgumentError controller.Settings(profile; horizon=2.1)
         @test_throws ArgumentError controller.Settings(profile;
             limited_reserve_gC=preset.abundant_reserve_gC + 1)
-        @test_throws ArgumentError controller.Settings(profile;
-            internode_mass_g=1e-300, construction_cost_gC_per_gDM=1e-300)
     end
     @test controller.Settings(:merisier; limited_reserve_gC=0).limited_reserve_gC == 0
+    @test controller.Settings(:merisier; construction_cost_gC_per_gDM=0).construction_cost_gC_per_gDM == 0
     @test controller.Settings(:rauh; seed=string(typemax(UInt64))).seed == typemax(UInt64)
-    @test controller.Settings(:rauh).steps == 3
+    @test controller.Settings(:rauh).steps == 4
     @test controller.Settings(:merisier).steps == 4
 end
 
@@ -121,17 +149,119 @@ function check_frames(comparison)
         @test GB.coordinates(abundant.mesh) !== GB.coordinates(limited.mesh)
         @test abundant.face_to_node !== limited.face_to_node
     end
-    @test last(comparison.abundant.frames).ledger.deferred_attempts == 0
-    @test last(comparison.limited.frames).ledger.deferred_attempts > 0
-    if settings.profile === :rauh
-        @test getproperty.(comparison.abundant.frames, :leaf_count) == [0, 7, 12, 50]
-        @test getproperty.(comparison.limited.frames, :leaf_count) == [0, 1, 1, 0]
-        @test last(comparison.limited.frames).ledger.negative_net_gC > 0
-    else
-        @test getproperty.(comparison.abundant.frames, :leaf_count) == [0, 9, 9, 10, 10]
-        @test getproperty.(comparison.limited.frames, :leaf_count) == [0, 1, 9, 10, 10]
-        @test last(comparison.limited.frames).ledger.construction_gC >
-            settings.limited_reserve_gC
+    abundant = last(comparison.abundant.frames)
+    limited = last(comparison.limited.frames)
+    @test abundant.ledger.underfunded_organ_count == 0
+    @test limited.ledger.underfunded_organ_count > 0
+    @test abundant.ledger.construction_gC > limited.ledger.construction_gC
+    @test abundant.ledger.living_dry_mass_gDM > limited.ledger.living_dry_mass_gDM
+    @test comparison.abundant.architecture_rng == comparison.limited.architecture_rng
+    @test comparison.abundant.botanical_fingerprint == comparison.limited.botanical_fingerprint
+    @test getproperty.(getproperty.(comparison.abundant.frames,:ledger),:potential_organ_count) ==
+        getproperty.(getproperty.(comparison.limited.frames,:ledger),:potential_organ_count)
+    @test abundant.leaf_count >= limited.leaf_count
+    @test getproperty.(comparison.abundant.frames,:node_count) ==
+        getproperty.(comparison.limited.frames,:node_count)
+    @test any(!isempty(GB.coordinates(frame.mesh)) for frame in comparison.abundant.frames)
+    @test any(!isempty(GB.coordinates(frame.mesh)) for frame in comparison.limited.frames)
+
+end
+
+function triangle_area(points, face)
+    a,b,c = (points[convert(Int,index)] for index in face)
+    x = Tuple(Float64.(b-a)); y = Tuple(Float64.(c-a))
+    cross = (x[2]*y[3]-x[3]*y[2], x[3]*y[1]-x[1]*y[3], x[1]*y[2]-x[2]*y[1])
+    return sqrt(sum(value^2 for value in cross))/2
+end
+
+"""Capture is an observer of closing realized geometry, not a light/growth step."""
+function growth_snapshot(state)
+    g=state.organ_growth
+    names=filter(!=(:owned_plant),fieldnames(typeof(g)))
+    return NamedTuple{names}(map(name->snapshot(getfield(g,name)),names))
+end
+
+function check_native_capture(controller,settings)
+    @testset "$(settings.profile) closing geometry and native reference" begin
+        for reserve in (settings.abundant_reserve_gC,settings.limited_reserve_gC)
+            setup = controller._setup(settings,reserve)
+            simulation = PlantSimEngine.run!(setup.model;steps=0,outputs=:none)
+            native = controller.Adapter.native_state(setup.model,setup.plant.id)
+            reference = controller.Native.NativeModel(setup.plant.parameters;seed=settings.seed)
+            for step in 0:settings.steps
+                if step>0
+                    PlantSimEngine.step!(simulation)
+                    controller.Native.advance_to!(reference,settings.horizon*step/settings.steps)
+                end
+                @test isequal(botanical_snapshot(native.native),botanical_snapshot(reference))
+                source = snapshot(native.native.plant.organs)
+                growth = growth_snapshot(native)
+                rng = rng_bytes(native.native.plant.rng)
+                scene_status = only(model_objects(setup.model;scale=:Scene)).status
+                light_epoch = scene_status.light_epoch
+                light_scene = setup.radiation.last_scene
+                light_solver = setup.radiation.simulation
+                frame = controller._capture(setup,step,reserve)
+                @test isequal(snapshot(native.native.plant.organs),source)
+                @test isequal(growth_snapshot(native),growth)
+                @test rng_bytes(native.native.plant.rng) == rng
+                @test scene_status.light_epoch == light_epoch
+                @test setup.radiation.last_scene === light_scene
+                @test setup.radiation.simulation === light_solver
+                @test frame.botanical_fingerprint == controller._botanical_fingerprint(reference)
+                @test length(frame.face_owners) == length(frame.face_to_node)
+                eligible=Set(id for (id,organ) in enumerate(native.native.plant.organs)
+                    if organ.active && organ.length>0 &&
+                    max(organ.diameter_bottom,organ.diameter_top)>0 &&
+                    (controller.Adapter._product_symbol(native,organ)!==:Leaf || organ.diameter_bottom>0))
+                @test Set(frame.face_to_node)==eligible
+                @test frame.physical_seconds == 3600.0*step
+                points,faces = GB.coordinates(frame.mesh),GB.faces(frame.mesh)
+                @test all(point->all(isfinite,point),points)
+                @test all(face->all(index->1<=convert(Int,index)<=length(points),face),faces)
+                for id in unique(frame.face_to_node)
+                    organ=native.native.plant.organs[id]
+                    @test organ.active && organ.length>0
+                    @test max(organ.diameter_bottom,organ.diameter_top)>0
+                    leaf = controller.Adapter._product_symbol(native,organ)===:Leaf
+                    expected_owner = controller.Adapter.native_object_id(setup.plant.id,
+                        leaf ? :Leaf : :Internode,id)
+                    indices=findall(==(id),frame.face_to_node)
+                    @test all(i->frame.face_owners[i]==expected_owner,indices)
+                    if leaf
+                        @test length(indices)==2
+                        area=sum(triangle_area(points,faces[index]) for index in indices)
+                        expected_area=Float64(organ.length)*Float64(organ.diameter_bottom)*
+                            settings.leaf_width_per_native_diameter*settings.metres_per_native_unit^2/2
+                        @test area≈expected_area rtol=2e-5 atol=1e-14
+                    end
+                end
+            end
+        end
+    end
+end
+
+function check_zero_carbon(controller;profiles=(:rauh,:merisier))
+    @testset "Zero reserve preserves potential development without fabricating surfaces" begin
+        for profile in profiles
+            settings=controller.Settings(profile;abundant_reserve_gC=0.0,limited_reserve_gC=0.0)
+            result=controller.run_comparison(settings)
+            reference=plain_reference(controller,settings)
+            for run in (result.abundant,result.limited)
+                @test run.architecture_rng==rng_bytes(reference.plant.rng)
+                @test run.botanical_fingerprint==controller._botanical_fingerprint(reference)
+                for frame in run.frames
+                    @test isempty(GB.coordinates(frame.mesh)) && isempty(GB.faces(frame.mesh))
+                    @test isempty(frame.face_to_node) && isempty(frame.face_owners)
+                    @test iszero(frame.ledger.reserve_gC)
+                    @test iszero(frame.ledger.construction_gC)
+                    @test iszero(frame.ledger.positive_net_gC) && iszero(frame.ledger.negative_net_gC)
+                    @test iszero(frame.ledger.living_dry_mass_gDM)
+                end
+                @test last(run.frames).ledger.potential_organ_count>0
+                @test last(run.frames).ledger.realized_organ_count==0
+            end
+        end
     end
 end
 
@@ -227,8 +357,17 @@ function run_tests(; live=true, profiles=(:rauh, :merisier), controller=C,
                     complete = controller.compare!(state)
                     @test complete === state.comparison
                     check_frames(complete)
-                    @test complete.abundant.architecture_rng == plain_rng(controller, settings)
+                    reference = plain_reference(controller,settings)
+                    @test controller._botanical_fingerprint(reference)==controller._botanical_fingerprint(reference)
+                    @test rng_bytes(reference.plant.rng)==rng_bytes(reference.plant.rng)
+                    @test complete.abundant.architecture_rng == rng_bytes(reference.plant.rng)
+                    @test complete.limited.architecture_rng == rng_bytes(reference.plant.rng)
+                    @test complete.abundant.botanical_fingerprint ==
+                        controller._botanical_fingerprint(reference)
+                    @test complete.limited.botanical_fingerprint ==
+                        controller._botanical_fingerprint(reference)
                     comparisons[profile] = complete
+                    check_native_capture(controller,settings)
                 else
                     complete = fixture_comparison(controller, settings)
                     state.comparison = complete
@@ -237,6 +376,7 @@ function run_tests(; live=true, profiles=(:rauh, :merisier), controller=C,
                 check_transaction(controller, settings, complete)
             end
         end
+        live && check_zero_carbon(controller;profiles)
     end
 end
 
@@ -314,7 +454,7 @@ function run_graphical_tests(Viewer; profiles=(:rauh, :merisier),
                     @test occursin(profile === :rauh ? "Rauh" : "Merisier", viewer.run_label.text[])
                     @test occursin("seed 1", viewer.run_label.text[])
                     @test occursin("Inputs match", viewer.draft_label.text[])
-                    @test occursin("no growth deferral", viewer.reference_label.text[])
+                    @test occursin("all potential construction funded", viewer.reference_label.text[])
                     comparison = viewer.state.comparison
                     selected = controller.select_frame(viewer.state, expected.steps + 1)
                     for (index, frame) in enumerate((selected.abundant, selected.limited))
@@ -323,7 +463,9 @@ function run_graphical_tests(Viewer; profiles=(:rauh, :merisier),
                         @test occursin("Initial $(round(frame.ledger.initial_reserve_gC; sigdigits=6)) gC", label)
                         @test occursin("Construction", label) && occursin("Reserve", label)
                         @test occursin("Balance residual", label) && occursin("gC", label)
-                        @test occursin("$(frame.ledger.deferred_attempts) deferred attempts", label)
+                        @test occursin("$(frame.ledger.potential_organ_count) potential", label)
+                        @test occursin("$(frame.ledger.realized_organ_count) constructed", label)
+                        @test occursin("$(frame.ledger.underfunded_organ_count) underfunded", label)
                     end
                     @test viewer.axes[1].targetlimits[] == viewer.axes[2].targetlimits[]
                     first_angle = viewer.axes[1].azimuth[] + 0.13

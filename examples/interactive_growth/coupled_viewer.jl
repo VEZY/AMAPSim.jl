@@ -14,7 +14,7 @@ export create_viewer, request!, iteration!, publish!, select_frame!, close!
 
 const FIELDS = (
     :seed, :steps, :horizon, :abundant_reserve, :limited_reserve,
-    :internode_mass, :leaf_mass, :construction_cost,
+    :density, :leaf_width_ratio, :construction_cost,
 )
 
 number(value) = string(round(Float64(value); sigdigits=6))
@@ -31,7 +31,8 @@ function settings(values)
         seed=values.seed, steps=values.steps, horizon=values.horizon,
         abundant_reserve_gC=values.abundant_reserve,
         limited_reserve_gC=values.limited_reserve,
-        internode_mass_g=values.internode_mass, leaf_mass_g=values.leaf_mass,
+        density_gDM_per_cm3=values.density,
+        leaf_width_per_native_diameter=values.leaf_width_ratio,
         construction_cost_gC_per_gDM=values.construction_cost)
 end
 
@@ -71,7 +72,8 @@ function set_preset!(viewer, profile)
     values = (seed=preset.seed, steps=preset.steps, horizon=preset.horizon,
         abundant_reserve=preset.abundant_reserve_gC,
         limited_reserve=preset.limited_reserve_gC,
-        internode_mass=preset.internode_mass_g, leaf_mass=preset.leaf_mass_g,
+        density=preset.density_gDM_per_cm3,
+        leaf_width_ratio=preset.leaf_width_per_native_diameter,
         construction_cost=preset.construction_cost_gC_per_gDM)
     viewer.refreshing_controls[] = true
     try
@@ -94,9 +96,13 @@ function ledger_text(frame)
         "−net $(number(ledger.negative_net_gC)) gC\n" *
         "Construction $(number(ledger.construction_gC)) gC  ·  " *
         "Reserve $(number(ledger.reserve_gC)) gC\n" *
-        "Balance residual $(number(ledger.balance_residual_gC)) gC  ·  " *
-        "$(ledger.allocations) paid organs  ·  $(ledger.deferred_attempts) deferred attempts\n" *
-        "$(frame.leaf_count) live leaves  ·  $(frame.node_count) botanical nodes"
+        "Balance residual $(number(ledger.balance_residual_gC)) gC\n" *
+        "$(ledger.potential_organ_count) potential organs  ·  " *
+        "$(ledger.realized_organ_count) constructed  ·  " *
+        "$(ledger.underfunded_organ_count) underfunded\n" *
+        "$(frame.leaf_count) visible leaves  ·  " *
+        "Living mass $(number(ledger.living_dry_mass_gDM)) gDM  ·  " *
+        "Removed $(number(ledger.removed_dry_mass_gDM)) gDM"
 end
 
 function fit!(viewer)
@@ -110,7 +116,7 @@ function fit!(viewer)
         low = minimum(bound[dimension][1] for bound in bounds)
         high = maximum(bound[dimension][2] for bound in bounds)
         center = (low + high) / 2
-        radius = max(0.65 * (high - low), 0.5)
+        radius = max(0.65 * (high - low), 1e-3)
         (center - radius, center + radius)
     end
     for axis in viewer.axes
@@ -138,9 +144,10 @@ function publish!(viewer; fit=false)
         "Shown: $(profile_name(accepted.profile)), seed $(accepted.seed) · " *
         "interval $(frame.step)/$(accepted.steps) ($(number(frame.physical_seconds / 3600)) h) · " *
         "virtual stage $(number(frame.horizon))/$(number(accepted.horizon))\n" *
-        "Dry mass: internode $(number(accepted.internode_mass_g)) g, leaf " *
-        "$(number(accepted.leaf_mass_g)) g · construction cost " *
-        "$(number(accepted.construction_cost_gC_per_gDM)) gC/gDM"
+        "Density $(number(accepted.density_gDM_per_cm3)) gDM/cm³ · construction " *
+        "$(number(accepted.construction_cost_gC_per_gDM)) gC/gDM · " *
+        "native length unit $(number(accepted.metres_per_native_unit)) m · " *
+        "lamina width / native diameter $(number(accepted.leaf_width_per_native_diameter))"
     viewer.refreshing_history[] = true
     try
         viewer.controls.history.range[] = 0:accepted.steps
@@ -149,10 +156,11 @@ function publish!(viewer; fit=false)
         viewer.refreshing_history[] = false
     end
     viewer.history_label.text[] = "Shared interval: $(frame.step)/$(accepted.steps)"
-    deferred = last(comparison.abundant.frames).ledger.deferred_attempts
-    viewer.reference_label.text[] = deferred == 0 ?
-        "Abundant run: no growth deferral." :
-        "Reference has $(deferred) deferred attempts; increase its reserve for an abundant comparison."
+    underfunded = maximum(frame.ledger.underfunded_organ_count
+        for frame in comparison.abundant.frames)
+    viewer.reference_label.text[] = underfunded == 0 ?
+        "Abundant run: all potential construction funded at every saved endpoint." :
+        "Reference also has underfunded organs; increase its reserve for an abundant comparison."
     refresh_draft!(viewer)
     fit && fit!(viewer)
     return selected
@@ -201,7 +209,7 @@ Base.@noinline function iteration!(viewer)
     viewer.busy[] = true
     try
         accepted = settings(operation.values)
-        viewer.status_label.text[] = "Running independent abundant and limited simulations…"
+        viewer.status_label.text[] = "Running independent abundant and limited simulations; first use compiles the models…"
         timed = @timed Base.invokelatest(C.compare!, viewer.state, accepted;
             cancelled=() -> viewer.close_requested[] ||
                 operation.generation != viewer.request_generation[], runner=viewer.runner)
@@ -265,10 +273,10 @@ function create_viewer(; profile=:rauh, visible=true, start_renderloop=true,
     selected = C.Settings(profile)
     state = C.State(; settings=selected)
     figure = Figure(; size=(1380, 1040), backgroundcolor=:white)
-    Label(figure[1, 1], "AMAPSim · light–carbon–growth comparison";
+    Label(figure[1, 1], "AMAPSim · native light–carbon–growth comparison";
         fontsize=24, halign=:left)
     Label(figure[2, 1],
-        "Short FPA cases · explicit leaf roles · illustrative costs and physiology · virtual stage is not calendar age";
+        "Rauh / Merisier · carbon controls realized growth · demonstration traits and imposed leaf temperature · virtual stage is not calendar age";
         fontsize=12, color=:gray35, halign=:left, word_wrap=true)
     settings_bar = figure[3, 1] = GridLayout()
     Label(settings_bar[1, 1], "FPA profile")
@@ -285,16 +293,18 @@ function create_viewer(; profile=:rauh, visible=true, start_renderloop=true,
     carbon_bar = figure[4, 1] = GridLayout()
     abundant_reserve = field(carbon_bar, 1, "Abundant reserve (gC)", selected.abundant_reserve_gC; width=160)
     limited_reserve = field(carbon_bar, 2, "Limited reserve (gC)", selected.limited_reserve_gC; width=160)
-    internode_mass = field(carbon_bar, 3, "Internode dry mass (g)", selected.internode_mass_g; width=170)
-    leaf_mass = field(carbon_bar, 4, "Leaf dry mass (g)", selected.leaf_mass_g; width=160)
+    density = field(carbon_bar, 3, "Tissue density (gDM/cm³)", selected.density_gDM_per_cm3; width=180)
+    leaf_width_ratio = field(carbon_bar, 4, "Lamina width / diameter", selected.leaf_width_per_native_diameter; width=180)
     construction_cost = field(carbon_bar, 5, "Construction (gC/gDM)", selected.construction_cost_gC_per_gDM; width=170)
     panels = figure[5, 1] = GridLayout()
     axes = (Axis3(panels[1, 1]; title="Abundant", aspect=:data,
-            xlabel="x (cm)", ylabel="y (cm)", zlabel="z (cm)"),
+            xticks=LinearTicks(3), yticks=LinearTicks(3),
+            xlabel="x (m)", ylabel="y (m)", zlabel="z (m)"),
         Axis3(panels[1, 2]; title="Limited", aspect=:data,
-            xlabel="x (cm)", ylabel="y (cm)", zlabel="z (cm)"))
+            xticks=LinearTicks(3), yticks=LinearTicks(3),
+            xlabel="x (m)", ylabel="y (m)", zlabel="z (m)"))
     for axis in axes
-        limits!(axis, -1.0, 1.0, -1.0, 1.0, 0.0, 2.0)
+        limits!(axis, -0.02, 0.02, -0.02, 0.02, 0.0, 0.04)
     end
     meshes = (Observable(Engine.empty_mesh()), Observable(Engine.empty_mesh()))
     plots = (mesh!(axes[1], meshes[1]; color=:forestgreen),
@@ -314,7 +324,7 @@ function create_viewer(; profile=:rauh, visible=true, start_renderloop=true,
         halign=:left, fontsize=13)
     draft_label = Label(figure[10, 1], "Profile defaults are ready."; halign=:left, fontsize=12)
     reference_label = Label(figure[11, 1], ""; halign=:left, fontsize=12)
-    status_label = Label(figure[12, 1], "Ready. Each comparison starts two independent simulations.";
+    status_label = Label(figure[12, 1], "Ready. Each comparison starts two independent simulations. The first run compiles models; reruns reuse them.";
         halign=:left, fontsize=12)
     screen = GLMakie.Screen(; visible, start_renderloop, title="AMAPSim coupled growth comparison")
     display(screen, figure)
@@ -326,7 +336,7 @@ function create_viewer(; profile=:rauh, visible=true, start_renderloop=true,
         worker_loop(handle[])
     end) : nothing
     controls = (; profile=profile_control, seed, steps, horizon, abundant_reserve,
-        limited_reserve, internode_mass, leaf_mass, construction_cost,
+        limited_reserve, density, leaf_width_ratio, construction_cost,
         run, defaults, cancel, fit, history)
     viewer = (; fig=figure, figure, screen, state, axes, meshes, plots, controls,
         ledger_labels, history_label, run_label, draft_label, reference_label, status_label,

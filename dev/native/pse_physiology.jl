@@ -18,7 +18,7 @@ import GeometryBasics as GB
 
 export NativeSurfaceGeometry, NativeRadiation, AtmosphericLeafState, SurfaceFvcb
 export SurfaceNetCarbon, PhotosyntheticSupply, PhotosyntheticGrowthAllocation
-export scenario, AREA_CONTRACT, ORGAN_CARBON_CONTRACT
+export scenario, realized_scene, AREA_CONTRACT, ORGAN_CARBON_CONTRACT
 
 const AREA_CONTRACT = PSE.VariableContract(unit=:square_metre, basis=:organ,
     temporal=nothing, aggregation=:total, extent=:extensive)
@@ -218,13 +218,39 @@ function _prepare_scene(model::NativeRadiation, states)
     any_geometry = any(root -> any(PG.has_geometry, MTG.traverse(root, identity)), plants)
     any_geometry || return nothing, records, instances
     scene = PG.make_scene(domain=model.surface.domain,
-        source_path="AMAPSim native realized opening geometry") do builder
+        source_path="AMAPSim native realized geometry") do builder
         for (ordinal, plant) in enumerate(plants)
             PG.add_plant!(builder, plant; group="native", id=ordinal,
                 source_owner=node -> node[:native_organ_id])
         end
     end
     return scene, records, instances
+end
+
+"""
+    realized_scene(radiation, native_states)
+
+Materialize a detached PlantGeom scene from the current committed native
+dimensions. Coordinates use the radiation surface's explicit metre conversion
+and source owners retain native organ slots within each supplied plant. An empty
+plant set or a set without positive geometry returns `nothing`.
+
+This observation neither advances development nor calculates radiation. It does
+not update the radiation model's opening scene/cache, light epoch, or native RNG.
+Only completed native exchanges may be observed.
+"""
+function realized_scene(model::NativeRadiation, states)
+    for state in states
+        state isa Adapter.NativePSEState || throw(ArgumentError("foreign native state"))
+        state.coupled_pending && throw(ArgumentError(
+            "realized geometry requires a completed native exchange"))
+        growth = state.organ_growth
+        growth === nothing || (!growth.failed &&
+            growth.committed_revision == growth.revision) || throw(ArgumentError(
+            "realized geometry requires committed organ growth"))
+    end
+    scene, _, _ = _prepare_scene(model, states)
+    return scene
 end
 
 function PSE.run!(model::NativeRadiation, status, environment, constants, context)

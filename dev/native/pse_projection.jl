@@ -483,7 +483,8 @@ end
 
 """
     scenario(plants; applications=(), instances=(), scales=..., properties=(),
-        geometry=true, root_id=:scene, status_factory=nothing)
+        geometry=true, root_id=:scene, status_factory=nothing,
+        before_growth_calls=NamedTuple(), growth_allocation_call=nothing)
 
 Build a CompositeModel with one native state per plant. `scales` maps semantic
 native symbols to PSE scale labels (or `(scale=..., kind=...)`). Only mounted
@@ -498,23 +499,40 @@ foreign Objects with overlapping labels are rejected before native values are wr
 `status_factory(plant_id, native_symbol, native_index, record)` may supply real
 initial values for non-native required fields. Native dimensions retain their
 source representation/units; no leaf area or PlantBiophysics contract is inferred.
+
+Optional `before_growth_calls` names PSE manual calls made before each native
+organ is realized. `growth_allocation_call` enables sampled-once preparation,
+organ-specific refusal and postcommit settlement through the existing
+`GrowthIntent`/allocation-decision ports. Select the target applications by name;
+leave both options unset for ordinary native advancement. See `CARBON.md` for
+the cumulative gC ledger, explicit mass/cost example and catch-up limitations.
 """
 function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     properties=NamedTuple(), geometry::Bool=true, root_id=:scene, status_factory=nothing,
-    environment=nothing)
+    environment=nothing, before_growth_calls=NamedTuple(), growth_allocation_call=nothing)
     declarations = plants isa NativePlant ? (plants,) : Tuple(plants)
     isempty(declarations) && throw(ArgumentError("native scenario requires at least one NativePlant"))
     all(plant -> plant isa NativePlant, declarations) ||
         throw(ArgumentError("scenario plants must be NativePlant declarations"))
+    before_growth_calls isa NamedTuple || throw(ArgumentError(
+        "before_growth_calls must be a NamedTuple of named PSE call selectors"))
+    haskey(before_growth_calls, :growth_allocation) && throw(ArgumentError(
+        "growth_allocation is reserved; use growth_allocation_call"))
+    allocation_enabled = growth_allocation_call !== nothing
+    architecture = NativeArchitecture(Tuple(keys(before_growth_calls)); allocation_enabled)
+    architecture_calls = allocation_enabled ? merge(before_growth_calls,
+        (growth_allocation=growth_allocation_call,)) : before_growth_calls
     mappings = _mappings(scales)
     root = PSE.Object(root_id; scale=:Scene, kind=:scene)
     objects = PSE.Object[root]
     states = Dict{PSE.ObjectId,NativePSEState}()
     for plant in declarations
         native = NativeAMAP.NativeModel(plant.parameters; seed=plant.seed)
+        control, runtime = _plant_growth_control(plant, architecture)
         state = NativePSEState(native, plant.id,
             copy(plant.product_symbols), _ExposureGroup[],
-            Dict{Tuple{Symbol,Int},PSE.ObjectId}(), geometry, status_factory)
+            Dict{Tuple{Symbol,Int},PSE.ObjectId}(), geometry, status_factory,
+            control, runtime)
         states[plant.id] = state
         status = PSE.Status(merge(deepcopy(plant.status),
             (; _native_pse_state=state, development_increment=plant.development_increment)))
@@ -542,9 +560,9 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     end
     # PSE uses stable topological order. Growth is first even when a projected
     # output-only model needs no native-property writer/dependency edge.
-    pushfirst!(model.applications, PSE.ModelSpec(NativeArchitecture();
+    pushfirst!(model.applications, PSE.ModelSpec(architecture;
         name=_ARCHITECTURE, on=PSE.Many(scale=:Plant,
-            id=Tuple(plant.id for plant in declarations))))
+            id=Tuple(plant.id for plant in declarations)), calls=architecture_calls))
     append!(model.applications, publishers)
     for plant in declarations
         isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id])

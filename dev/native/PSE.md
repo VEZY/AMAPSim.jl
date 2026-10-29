@@ -136,11 +136,12 @@ conversion from an hour, a day or temperature. A physical-time/development-time
 model must state that relationship explicitly.
 
 The wrapper advances native growth and optionally recomputes analytic geometry
-once at each chosen coupling boundary. Current carbon allocation and organ-wise
-prepare/realize/defer semantics have not yet been ported into this native adapter.
-Light/assimilation/energy-balance models and PlantGeom mesh materialization are
-also separate subsequent integration stages. This file does not replace the
-existing coupled visualizer or the package's default runtime.
+once at each chosen coupling boundary. Optional [organ-wise resource control](CARBON.md)
+connects named PSE demand/allocation calls to native prepare/realize/defer and
+postcommit settlement. Its example supplies mass, cost and cumulative carbon
+explicitly. Light/assimilation/energy-balance models and PlantGeom mesh
+materialization remain subsequent integration stages. This file does not
+replace the existing coupled visualizer or the package's default runtime.
 
 The matched benchmark in `benchmark/native_pse_benchmark.jl` compares direct
 native calls and the PSE wrapper at identical outer steps, geometry cadence,

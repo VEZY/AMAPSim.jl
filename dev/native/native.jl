@@ -46,7 +46,12 @@ function geometry!(model::NativeModel)
     return model
 end
 
-"""Advance the actual event queue and optionally refresh analytic geometry."""
+"""Advance the actual event queue and optionally refresh analytic geometry.
+
+Pass an optional per-plant `GrowthControl` to quote and settle each organ while
+retaining refused preparations. Its original event times can catch up to this
+outer horizon. Without a control, the ordinary native dispatcher is used.
+"""
 function advance_to!(model::NativeModel, horizon::Real;
     geometry::Bool=true, max_events::Integer=10_000_000,
     growth_control::Union{Nothing,GrowthControl}=nothing)

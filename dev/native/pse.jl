@@ -117,7 +117,7 @@ mutable struct _ExposureGroup
     publisher::Symbol
 end
 
-mutable struct NativePSEState{N,F}
+mutable struct NativePSEState{N,F,C}
     native::N
     plant_id::PSE.ObjectId
     product_symbols::Dict{Int,Symbol}
@@ -125,29 +125,14 @@ mutable struct NativePSEState{N,F}
     registered::Dict{Tuple{Symbol,Int},PSE.ObjectId}
     geometry::Bool
     status_factory::F
+    growth_control::C
+    growth_runtime::Base.RefValue{Any}
 end
 
 """Return the live native state; unlike `final_state`, this does not copy arenas."""
 native_state(model, plant_id) = getproperty(PSE.model_status(model, plant_id), _STATE)
 
-struct NativeArchitecture <: AMAPSim.AbstractArchitectureDevelopmentModel end
-PSE.inputs_(::NativeArchitecture) = (
-    _native_pse_state=PSE.Required(NativePSEState),
-    development_increment=PSE.Required(Real),
-)
-PSE.outputs_(::NativeArchitecture) = (native_revision=0,)
-
-function PSE.run!(::NativeArchitecture, status, environment, constants, context)
-    state = getproperty(status, _STATE)
-    increment = status.development_increment
-    isfinite(increment) && increment >= 0 || throw(ArgumentError(
-        "development_increment must be finite and nonnegative"))
-    horizon = state.native.plant.time + increment
-    NativeAMAP.advance_to!(state.native, horizon; geometry=state.geometry)
-    isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state)
-    status.native_revision += 1
-    return nothing
-end
+include("pse_growth.jl")
 
 abstract type AbstractNativePropertiesModel <: PSE.AbstractModel end
 PSE.process_(::Type{<:AbstractNativePropertiesModel}) = :native_properties

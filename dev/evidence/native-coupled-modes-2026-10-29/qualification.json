@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "implementation_commit": "1b148c3c05d3dbc58c07c7b7479a4b9d5d48700d",
+  "unique_targeted_assertions": 20887,
+  "first_series_observations": 32,
+  "sparse_clock_observations": 16,
+  "warm_stepping_observations": 36,
+  "all_reference_identity_full_states_equal": true,
+  "all_sf_architecture_rng_equal": true,
+  "all_sparse_native_and_clock_states_equal": true,
+  "warm_compilation_seconds": 0,
+  "warm_recompilation_seconds": 0,
+  "benchmark_sha256": "20d4d263c8d7490eeee7534a962da2f55bd73dd29ecf97cd2fe185894d015912",
+  "source_hash_manifest": "performance-source-sha256.json",
+  "source_files_changed_after_measurement": [
+    "dev/native/PSE.md",
+    "dev/native/README.md",
+    "dev/native/FAST_CARBON.md",
+    "dev/native/CARBON.md"
+  ],
+  "performance_scope": "Fresh constructor/scenario setup and preparation separately measured. Stepping includes analytic geometry at4boundaries. No mesh/light/organObjects in these benchmark arms. SF adds explicit models and can change actual geometry; only its architectural/RNG state is matched. Sparse native/PSE arms apply exactly same local controls; no unstressed/C++ comparison is claimed.",
+  "first_observations_scope": "Shared process first observations are retained but not independent end-to-end cold starts; loading/parsing outside clocks.",
+  "documentation_sha256_at_execution": "192243e48f7a9c38f61457c87275e272c87b2c040e56010d96e0f94e663c6e4c",
+  "validated_julia_sources_unchanged": true,
+  "source_delta_note": "Only nonexecuted cross-links/prose in PSE.md, README.md, FAST_CARBON.md and CARBON.md changed after measurement. MODES.md literal recipe, all Julia implementation/test files and benchmark source are unchanged.",
+  "no_task_owned_julia_children_remaining": true,
+  "task_owned_children": 8,
+  "observed_combined_child_lifetimes_seconds": 1338.7134158611298
+}

@@ -1,0 +1,588 @@
+{
+  "complete": true,
+  "unique_assertions_passed": 20887,
+  "scope_counts": {
+    "native_organs": 226,
+    "coupled_pse": 3048,
+    "organ_bridge": 2252,
+    "legacy_regression": 15218,
+    "native_clocks": 138,
+    "documentation": 5
+  },
+  "implementation_commit": "1b148c3c05d3dbc58c07c7b7479a4b9d5d48700d",
+  "groups": [
+    {
+      "scope": "native_organs",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "organ_check_potential_actual_geometry",
+      "passed": 193,
+      "seconds": 8.643627084,
+      "source_report": "coupled-final-marker.toml"
+    },
+    {
+      "scope": "native_organs",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "organ_check_removed_mass_and_ownership",
+      "passed": 18,
+      "seconds": 1.279470208,
+      "source_report": "coupled-final-marker.toml"
+    },
+    {
+      "scope": "native_organs",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "organ_check_explicit_frustum_units",
+      "passed": 15,
+      "seconds": 0.137687041,
+      "source_report": "coupled-final-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_reference_and_identity",
+      "passed": 60,
+      "seconds": 25.469215291,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_plant_clock_producer",
+      "passed": 16,
+      "seconds": 2.027326208,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_local_override_fallback",
+      "passed": 11,
+      "seconds": 21.061383958,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_growth_pipeline",
+      "passed": 142,
+      "seconds": 16.073124208,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_original_growth_prefixes",
+      "passed": 1098,
+      "seconds": 4.300196291,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_original_local_stress",
+      "passed": 46,
+      "seconds": 11.796619208,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_no_growth_double_debit",
+      "passed": 25,
+      "seconds": 4.495097041,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_management_cut_lifecycle",
+      "passed": 47,
+      "seconds": 15.909241709,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_scheduled_management_and_independent_plants",
+      "passed": 29,
+      "seconds": 10.333019208,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_alternative_expansion",
+      "passed": 65,
+      "seconds": 3.099485875,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_mode_contracts",
+      "passed": 9,
+      "seconds": 1.014791875,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_declared_coupled_properties",
+      "passed": 1468,
+      "seconds": 42.218722334,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_physical_timeline_agreement",
+      "passed": 4,
+      "seconds": 4.701126125,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "organ_bridge",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "bridge_check_organ_models_drive_growth",
+      "passed": 2236,
+      "seconds": 57.028691458,
+      "source_report": "coupled-validation-marker.toml"
+    },
+    {
+      "scope": "coupled_pse",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "pse_check_model_substitution",
+      "passed": 28,
+      "seconds": 28.205659792,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "organ_bridge",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "bridge_check_plant_scoped_collection",
+      "passed": 16,
+      "seconds": 41.197925416,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_reference_equivalence",
+      "passed": 672,
+      "seconds": 31.730916042,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_decimal_and_zero_demand",
+      "passed": 266,
+      "seconds": 12.670624875,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_abundant_originals",
+      "passed": 122,
+      "seconds": 3.697454875,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_supply_and_retry",
+      "passed": 70,
+      "seconds": 0.311167542,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_invalid_supply",
+      "passed": 24,
+      "seconds": 4.666795625,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_missing_cost_and_pruning",
+      "passed": 32,
+      "seconds": 2.942436917,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_independent_plants_and_exposure",
+      "passed": 83,
+      "seconds": 8.364905791,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "check_configuration_and_preflight",
+      "passed": 34,
+      "seconds": 0.561433167,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_demand_only_and_abundant",
+      "passed": 213,
+      "seconds": 5.406338708,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_credit_without_growth",
+      "passed": 63,
+      "seconds": 0.214257917,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_deferred_credit_and_numeric_types",
+      "passed": 82,
+      "seconds": 0.385553208,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_leaf_intents_without_leaf_exposure",
+      "passed": 66,
+      "seconds": 0.141531625,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_independent_plant_reserves",
+      "passed": 63,
+      "seconds": 5.005857459,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_slow_check_preflight_before_credit",
+      "passed": 18,
+      "seconds": 0.16234325,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_direct_native_equivalence",
+      "passed": 34,
+      "seconds": 3.202619625,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_declared_scales_and_sparse_properties",
+      "passed": 573,
+      "seconds": 9.830183666,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_explicit_leaf_roles_and_external_area",
+      "passed": 76,
+      "seconds": 9.172976416,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_lifecycle_order_and_ownership",
+      "passed": 70,
+      "seconds": 12.34075775,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_independent_plants_and_identity",
+      "passed": 446,
+      "seconds": 18.910010458,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_rejected_selectors",
+      "passed": 14,
+      "seconds": 0.720786875,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_external_clock_and_full_seed",
+      "passed": 33,
+      "seconds": 10.124414958,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "old_projection_check_restricted_selectors",
+      "passed": 407,
+      "seconds": 39.808692417,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_abundant_equivalence",
+      "passed": 4731,
+      "seconds": 10.486671459,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_frozen_abundant_reference",
+      "passed": 6926,
+      "seconds": 1.334831041,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_deferred_sample_once",
+      "passed": 31,
+      "seconds": 1.004654167,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_independent_funding",
+      "passed": 21,
+      "seconds": 0.891908708,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_callback_failures",
+      "passed": 27,
+      "seconds": 1.282310209,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "legacy_regression",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "core_check_nonorgan_events_and_ownership",
+      "passed": 21,
+      "seconds": 0.926941333,
+      "source_report": "regression-final-marker.toml"
+    },
+    {
+      "scope": "native_clocks",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "clock_check_reference_clock",
+      "passed": 51,
+      "seconds": 12.280983334,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "native_clocks",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "clock_check_local_arrest_and_resume",
+      "passed": 16,
+      "seconds": 0.174559875,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "native_clocks",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "clock_check_birth_and_bearer_mapping",
+      "passed": 11,
+      "seconds": 0.129653084,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "native_clocks",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "clock_check_natural_pruning_clock",
+      "passed": 8,
+      "seconds": 0.234148292,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "native_clocks",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "clock_check_preflight_and_ownership",
+      "passed": 31,
+      "seconds": 0.24862275,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "native_clocks",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "clock_check_physical_deadline_units",
+      "passed": 21,
+      "seconds": 0.304631916,
+      "source_report": "performance-marker.toml"
+    },
+    {
+      "scope": "documentation",
+      "errored": 0,
+      "failed": 0,
+      "issues": [],
+      "name": "literal_MODES_recipe",
+      "passed": 5,
+      "seconds": 17.158422666,
+      "source_report": "performance-marker.toml"
+    }
+  ],
+  "source_qualification": [
+    {
+      "manifest": "regression-final-source-sha256.json",
+      "changed_since_load": [
+        "dev/native/local_development.jl",
+        "dev/native/PSE.md",
+        "dev/native/README.md",
+        "dev/native/FAST_CARBON.md",
+        "dev/native/MODES.md",
+        "dev/native/CARBON.md",
+        "test/native_local_development_checks.jl",
+        "benchmark/native_coupled_modes_benchmark.jl"
+      ]
+    },
+    {
+      "manifest": "coupled-validation-source-sha256.json",
+      "changed_since_load": [
+        "dev/native/local_development.jl",
+        "dev/native/PSE.md",
+        "dev/native/README.md",
+        "dev/native/FAST_CARBON.md",
+        "dev/native/MODES.md",
+        "dev/native/CARBON.md",
+        "test/native_organ_demand_bridge_checks.jl",
+        "test/native_coupled_modes_checks.jl",
+        "test/native_local_development_checks.jl",
+        "benchmark/native_coupled_modes_benchmark.jl"
+      ]
+    }
+  ],
+  "local_clock_delta_scope": "The final physical-deadline correction changes only LocalDevelopment generic dispatch. Legacy reference/cached-carbon suites do not execute that dispatcher. Full native-clock and sparse PSE/property/doc checks are qualified after that correction. Test-only wrapper-superclass and bridge-budget fixes are requalified separately.",
+  "timing_qualification": "All4benchmarkcases complete,48observations,36zero-compilation warm observations; final source and local-clock correction pinned in performance-source-sha256.json.",
+  "native_clocks_after_correction": 138
+}

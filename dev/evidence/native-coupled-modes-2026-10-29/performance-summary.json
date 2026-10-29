@@ -1,0 +1,140 @@
+[
+  {
+    "case": "merisier6",
+    "complete": true,
+    "rows": 16,
+    "warm_summary": {
+      "baseline": {
+        "allocated_bytes": 12039456.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.013843,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.013698208
+      },
+      "coupled_identity": {
+        "allocated_bytes": 12042816.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.013039,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.012921709
+      },
+      "reference": {
+        "allocated_bytes": 12039456.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.013294,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.013157125
+      },
+      "structure_function": {
+        "allocated_bytes": 14120352.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.015265,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.015123541
+      }
+    },
+    "all_architecture_rng_equal": true,
+    "all_reference_identity_full_equal": true
+  },
+  {
+    "case": "rauh8",
+    "complete": true,
+    "rows": 16,
+    "warm_summary": {
+      "baseline": {
+        "allocated_bytes": 153773632.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.163131,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.1619115
+      },
+      "coupled_identity": {
+        "allocated_bytes": 153776992.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.158807,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.157618041
+      },
+      "reference": {
+        "allocated_bytes": 153774304.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.161373,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.160174791
+      },
+      "structure_function": {
+        "allocated_bytes": 174501120.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.17485,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.173531042
+      }
+    },
+    "all_architecture_rng_equal": true,
+    "all_reference_identity_full_equal": true
+  },
+  {
+    "case": "merisier6-local",
+    "complete": true,
+    "rows": 8,
+    "warm_summary": {
+      "native_local": {
+        "allocated_bytes": 14259744.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.014866,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.014748333
+      },
+      "pse_local": {
+        "allocated_bytes": 14262816.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.015013,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.014909541
+      }
+    },
+    "selected_axis": [
+      10
+    ],
+    "all_native_equal": true,
+    "all_clocks_equal": true
+  },
+  {
+    "case": "rauh8-local",
+    "complete": true,
+    "rows": 8,
+    "warm_summary": {
+      "native_local": {
+        "allocated_bytes": 150903808.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.164189,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.166778166
+      },
+      "pse_local": {
+        "allocated_bytes": 150906304.0,
+        "compile_seconds": 0.0,
+        "cpu_seconds": 0.156841,
+        "gc_seconds": 0.0,
+        "recompile_seconds": 0.0,
+        "seconds": 0.1556135
+      }
+    },
+    "selected_axis": [
+      13
+    ],
+    "all_native_equal": true,
+    "all_clocks_equal": true
+  }
+]

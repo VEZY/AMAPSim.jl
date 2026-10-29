@@ -5,6 +5,11 @@ construction demand and carbon supply changes at PSE exchange steps. PSE
 prepares one typed policy frame per plant and step. The native growth loop
 quotes and settles organs directly, without calling PSE for every organ.
 
+For PSE models that calculate incremental demand from potential geometry and
+control realized expansion, use the [structure–function mode](MODES.md).
+The fixed whole-organ gate below remains an optional reference-mode policy;
+the two accounting mechanisms cannot be combined in one scenario.
+
 Load the development modules from a checkout, through Kaimon:
 
 ```julia

@@ -1,0 +1,225 @@
+{
+  "all_task_children_stopped": true,
+  "lifetime_ledger": {
+    "controller": "35d42da5",
+    "preserved_user_viewer": "11a2a238",
+    "children": [
+      {
+        "key": "clock_smoke",
+        "session": "8736977a",
+        "pid": 3062,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 42.44541811943054,
+        "stop_proof": "clock-smoke-stopped.json",
+        "stop_trigger": "complete"
+      },
+      {
+        "key": "coupled_smoke",
+        "session": "0207699a",
+        "pid": 7933,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 84.05909395217896,
+        "stop_proof": "coupled-smoke-stopped.json",
+        "stop_trigger": "failure"
+      },
+      {
+        "key": "coupled_final",
+        "session": "4fd716ac",
+        "pid": 10382,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 85.2460389137268,
+        "stop_proof": "coupled-final-stopped.json",
+        "stop_trigger": "failure"
+      },
+      {
+        "key": "coupled_accepted",
+        "session": "de8c8a18",
+        "pid": 14242,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 103.61776113510132,
+        "stop_proof": "coupled-accepted-stopped.json",
+        "stop_trigger": "failure"
+      },
+      {
+        "key": "coupled_growth",
+        "session": "fca5ac02",
+        "pid": 18050,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 270.19228196144104,
+        "stop_proof": "coupled-growth-stopped.json",
+        "stop_trigger": "source-freeze coordination; no evaluation dispatched"
+      },
+      {
+        "key": "coupled_validation",
+        "session": "e9ae6154",
+        "pid": 21368,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 281.3665328025818,
+        "stop_proof": "coupled-validation-stopped.json",
+        "stop_trigger": "failure"
+      },
+      {
+        "key": "regression_final",
+        "session": "5439f46b",
+        "pid": 27623,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 282.4708969593048,
+        "stop_proof": "regression-final-stopped.json",
+        "stop_trigger": "complete"
+      },
+      {
+        "key": "performance",
+        "session": "ee9fff21",
+        "pid": 38732,
+        "guard_seconds": 600.0,
+        "observed_until_confirmed_cleanup_seconds": 189.3153920173645,
+        "stop_proof": "performance-stopped.json",
+        "stop_trigger": "complete"
+      }
+    ],
+    "observed_until_confirmed_cleanup_seconds": 1338.7134158611298
+  },
+  "stop_proofs": [
+    {
+      "private_artifact_name": "clock-smoke-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "62702ae3"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "coupled-smoke-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "c04f5492"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "coupled-final-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "3ae8de86"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "coupled-accepted-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "7bd90a4b"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "coupled-growth-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "a8412bc3"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "coupled-validation-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "faf3dc19"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "regression-final-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "34d52beb"
+        }
+      }
+    },
+    {
+      "private_artifact_name": "performance-stopped.json",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "(stopped = true, controller_preserved = true)",
+              "type": "text"
+            }
+          ],
+          "eval_id": "831be747"
+        }
+      }
+    }
+  ],
+  "final_controller_result": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "(controller_pid = 12063, task_children = @NamedTuple{key::String, pid::Int32}[], previous_carbon_policy_children = @NamedTuple{key::String, pid::Int32}[])",
+          "type": "text"
+        }
+      ],
+      "eval_id": "9d99a0f3"
+    }
+  }
+}

@@ -1,0 +1,303 @@
+benchmark_sha256 = "20d4d263c8d7490eeee7534a962da2f55bd73dd29ecf97cd2fe185894d015912"
+complete = true
+horizon = 8.0
+input = "/Users/rvezy/Documents/dev/AMAPSim/AMAPSim.jl/test/fixtures/native_originals/mod_Rauh.fpa"
+input_sha256 = "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754"
+julia = "1.13.1"
+scope = "Same sparse replacement clock frames and geometry boundaries in direct native and PSE arms. Frame1default, frame2one existing growing axis zero, frame3half, frame4fallback. Setup/preparation separate, first observation excluded, zero compilation in warm stepping. Full botanical/geometry/RNG/event queue and local clock progress/history fingerprints must match; no comparison to unstressed C++ trajectory."
+steps = 4
+
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 0
+selected_axis = 13
+used_local_clock = true
+variant = "native_local"
+warm = false
+
+    [rows.runtime]
+    allocated_bytes = 150908320
+    compile_seconds = 0.0
+    cpu_seconds = 0.172555
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.181243375
+
+    [rows.setup]
+    allocated_bytes = 1170208
+    compile_seconds = 0.004287084
+    cpu_seconds = 0.005215
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.005099666
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 0
+selected_axis = 13
+used_local_clock = true
+variant = "pse_local"
+warm = false
+
+    [rows.runtime]
+    allocated_bytes = 150906592
+    compile_seconds = 0.0
+    cpu_seconds = 0.155477
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.15432
+
+    [rows.scenario_preparation]
+    allocated_bytes = 184784
+    compile_seconds = 0.0
+    cpu_seconds = 0.001184
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0011835
+
+    [rows.setup]
+    allocated_bytes = 25326104
+    compile_seconds = 0.083613375
+    cpu_seconds = 0.085527
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.084756791
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 1
+selected_axis = 13
+used_local_clock = true
+variant = "pse_local"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 150906672
+    compile_seconds = 0.0
+    cpu_seconds = 0.155412
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.154123833
+
+    [rows.scenario_preparation]
+    allocated_bytes = 184784
+    compile_seconds = 0.0
+    cpu_seconds = 0.001002
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001000958
+
+    [rows.setup]
+    allocated_bytes = 1030744
+    compile_seconds = 0.0
+    cpu_seconds = 0.001037
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000944333
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 1
+selected_axis = 13
+used_local_clock = true
+variant = "native_local"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 150899008
+    compile_seconds = 0.0
+    cpu_seconds = 0.164189
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.194598042
+
+    [rows.setup]
+    allocated_bytes = 1003184
+    compile_seconds = 0.0
+    cpu_seconds = 0.000845
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000747791
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 2
+selected_axis = 13
+used_local_clock = true
+variant = "native_local"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 150903808
+    compile_seconds = 0.0
+    cpu_seconds = 0.160212
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.159373667
+
+    [rows.setup]
+    allocated_bytes = 1004128
+    compile_seconds = 0.0
+    cpu_seconds = 0.000796
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000701291
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 2
+selected_axis = 13
+used_local_clock = true
+variant = "pse_local"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 150906304
+    compile_seconds = 0.0
+    cpu_seconds = 0.158377
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.156879833
+
+    [rows.scenario_preparation]
+    allocated_bytes = 184784
+    compile_seconds = 0.0
+    cpu_seconds = 0.001366
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00136625
+
+    [rows.setup]
+    allocated_bytes = 1029752
+    compile_seconds = 0.0
+    cpu_seconds = 0.001283
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.0012185
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 3
+selected_axis = 13
+used_local_clock = true
+variant = "pse_local"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 150904336
+    compile_seconds = 0.0
+    cpu_seconds = 0.156841
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.1556135
+
+    [rows.scenario_preparation]
+    allocated_bytes = 184784
+    compile_seconds = 0.0
+    cpu_seconds = 0.001083
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001082125
+
+    [rows.setup]
+    allocated_bytes = 1031144
+    compile_seconds = 0.0
+    cpu_seconds = 0.001057
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00096675
+[[rows]]
+active_organs = 15557
+created_organ_slots = 29774
+equal_full_native_state = true
+equal_local_clock_state = true
+full_native_fingerprint = "d1be117cd183b1680da192c2d31d26afd159352d1c5c5035ef744f064a7fd4ab"
+local_clock_fingerprint = "2ceea99e3ca7b7573ab0b16335cf7b38a0e719092f479f0228ea50570541ea44"
+sample = 3
+selected_axis = 13
+used_local_clock = true
+variant = "native_local"
+warm = true
+
+    [rows.runtime]
+    allocated_bytes = 150906064
+    compile_seconds = 0.0
+    cpu_seconds = 0.167459
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.166778166
+
+    [rows.setup]
+    allocated_bytes = 1004128
+    compile_seconds = 0.0
+    cpu_seconds = 0.000866
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000753833
+
+[source_sha256]
+"core.jl" = "63b879019c9ffa634a8b5baeeba7c2b731f1d772853e4c522224ad2499e58da2"
+"engine.jl" = "f110f4e00da327469cf900f854046e5b7835ef3032060aecb144d61b155c8049"
+"geometry.jl" = "262e3f091c69f7a03d9272705052cfc69eafefe2c17da7e2ca6b6a58ca042d75"
+"geometry_bending.jl" = "86f86ff1e2717813d9c55fdcbeee4fc6fc27a3a5ce3550ff21f99dad58c7cfd2"
+"geometry_primitives.jl" = "a14a82669c678980ea6eca07875b60f2045249da37b07de1fbfcda4ffdecbcc4"
+"geometry_scalars.jl" = "960dfeb835b992c28a7e643dc586da9d2bfd395ec3460a430c5a56592f5e3a46"
+"growth_control.jl" = "a28021e98a219ced3da4d042d3322dc75315bec81d5eb17004226492f7f6eb0f"
+"legacy_parameters.jl" = "1de671006492640cf41cce4fcab25cb270abfb086310ecfcfea215cc35a8146c"
+"local_development.jl" = "02b4218dda901983f3ffdc68333994c80e1b99ae09cb030db992dde72c7f9ea5"
+"management.jl" = "4d33f67578c79dca43c54c96826e68f4b0986c7a6a8bbf14cc15ce89d8cd35a1"
+"native.jl" = "73572a3834183411d025cf9d30312c268630933b23ef8ff57a65473901201981"
+"organ_growth.jl" = "0b4c2e930ed31af6500dbdeadf6bfc1088d91ba8711bced9d05d50ea8fe09545"
+"parameters.jl" = "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35"
+"pse.jl" = "a0b97ef22b370ed3ba0b85b574ede8fcf94334a150256d687088f8a3f14ce0d3"
+"pse_carbon_policy.jl" = "f933ea0a61eebf8eceb3e7b0d7394b521e838a5e86d0df9d776a41977e6e3af5"
+"pse_coupled.jl" = "cc707ee8ee464eaf0c8f13dfd9ae3810fcb044e4ff0aee39a4c97e67e46cf585"
+"pse_expansion.jl" = "d84fa1a37a41b1b47b7f76d77ca9120cc75e7face56e40bc78159bf493a0c63d"
+"pse_growth.jl" = "10059d62fe202b77182dd406213fec674fd6fbf025f078530d97b8a25f864447"
+"pse_projection.jl" = "619e459d71b339043bf6f6b0dac57ae4e90a14d0ef5a64c2ec063f690e47df26"
+"random.jl" = "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150"
+
+[warm_summary.native_local]
+allocated_bytes = 1.50903808e8
+compile_seconds = 0.0
+cpu_seconds = 0.164189
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.166778166
+
+[warm_summary.pse_local]
+allocated_bytes = 1.50906304e8
+compile_seconds = 0.0
+cpu_seconds = 0.156841
+gc_seconds = 0.0
+recompile_seconds = 0.0
+seconds = 0.1556135

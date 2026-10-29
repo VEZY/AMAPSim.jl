@@ -10,6 +10,11 @@ prepares one PSE frame per outer step and applies allocation directly in the
 native loop. The example below remains the inspectable reference with manual
 calls and full organ histories.
 
+For incremental expansion from potential geometry, use the
+[structure–function mode](MODES.md). That mode initiates architectural organs
+before construction and delegates demand/allocation/realized dimensions to
+ordinary PSE models. It is distinct from the whole-organ creation gate here.
+
 ## A small carbon example
 
 Load the development modules from a checkout, through Kaimon. The example uses

@@ -788,8 +788,44 @@ utilisateur. Voir [les limites historiques](docs/src/91-legacy-boundaries.md).
   vient encore de l'environnement. Aucun package MTG/PSE n'est modifié ici.
   Voir le [guide exécutable](dev/native/FAST_CARBON.md) et les
   [mesures comparées](dev/evidence/native-carbon-policy-2026-10-29/README.md).
-  **Suite prioritaire : connecter l'offre intégrée d'assimilation à cette
-  frontière, puis géométrie/lumière et vues utilisateur.** Le
+  **Deux modes architecture / structure–fonction (29 octobre 2026) :**
+  `mode=:reference` garde le moteur natif et son entrée historique ;
+  `mode=:coupled` utilise des modèles PSE pour les vitesses de développement,
+  la demande, l'allocation et les dimensions réalisées. Les contrôles locaux
+  par axe remplacent le défaut de la plante sans effacer le retard acquis.
+  Un temps physique commun ordonne les événements ; les nouveaux axes suivent
+  le défaut jusqu'à leur contrôle suivant. Les dimensions potentielles restent
+  séparées des dimensions réalisées et de la masse déjà construite.
+  Les modèles peuvent travailler en lots par plante ou sur les organes exposés :
+  publication du potentiel avant demande, collecteur des demandes, allocation,
+  expansion puis publication des dimensions réalisées. Deux lois d'expansion
+  PSE distinctes réutilisent la même transaction carbone. Les coupes naturelles
+  et les commandes de gestion invalident les événements et enregistrent la
+  biomasse retirée sans remboursement du carbone dépensé.
+  **20 887 assertions ciblées passent** via Kaimon, dont 15 218 régressions
+  antérieures, 138 sur les horloges et 2 252 sur la demande par organe.
+  La tolérance locale est corrigée en unités physiques (1b148c3), avec 21 cas
+  extrêmes ; le répartiteur de référence garde sa convention historique.
+  Sur quatre frontières géométriques, les médianes CPU référence / PSE sans
+  stress / PSE demande-allocation-expansion sont 13,29 / 13,04 / 15,27 ms
+  pour Merisier 6 et 161,37 / 158,81 / 174,85 ms pour Rauh 8. Les horloges
+  différenciées sont aussi mesurées avec les mêmes contrôles directs/PSE :
+  14,87 / 15,01 ms et 164,19 / 156,84 ms, sans surcoût matériel détectable
+  de l'enveloppe. Ces petites différences ne prouvent pas une accélération.
+  Les 36 observations chaudes sur 48 n'ont aucune compilation ; parsing,
+  initialisation et préparation PSE sont séparés. Le mode référence conserve
+  l'état complet ; le mode structure–fonction conserve architecture/RNG à
+  horloges égales et applique sa propre loi aux dimensions réalisées.
+  Guide : [deux usages et exemple exécutable](dev/native/MODES.md) ;
+  [preuves et mesures](dev/evidence/native-coupled-modes-2026-10-29/README.md).
+  Ce prototype contrôle l'état apical des axes existants, pas chaque bourgeon
+  axillaire dormant. Le premier GU conserve sa contrainte initialisée ; il ne
+  se resynchronise pas continuellement avec son porteur après un changement
+  de vitesse. Une durée de vie tissulaire indépendante, la maintenance et les
+  coupes partielles restent des extensions explicites. Le paquet et le
+  visualiseur existants ne changent pas encore de moteur par défaut.
+  **Suite prioritaire : coupler assimilation/lumière et stress aux nouveaux
+  ports, puis adopter ce chemin dans les vues utilisateur.** Le
   moteur public et les couplages utilisent encore le chemin existant. Matérialiser
   les vues et transférer les organes/statuts aux points d'échange, sans remettre
   le coût générique dans chaque événement de croissance ; mesurer le parcours

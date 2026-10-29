@@ -1,0 +1,214 @@
+complete = true
+julia = "1.13.1"
+passed = 15262
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "corrected_model_substitution"
+passed = 28
+seconds = 28.205659792
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "corrected_plant_collection"
+passed = 16
+seconds = 41.197925416
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_reference_equivalence"
+passed = 672
+seconds = 31.730916042
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_decimal_and_zero_demand"
+passed = 266
+seconds = 12.670624875
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_abundant_originals"
+passed = 122
+seconds = 3.697454875
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_supply_and_retry"
+passed = 70
+seconds = 0.311167542
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_invalid_supply"
+passed = 24
+seconds = 4.666795625
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_missing_cost_and_pruning"
+passed = 32
+seconds = 2.942436917
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_independent_plants_and_exposure"
+passed = 83
+seconds = 8.364905791
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "check_configuration_and_preflight"
+passed = 34
+seconds = 0.561433167
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_slow_check_demand_only_and_abundant"
+passed = 213
+seconds = 5.406338708
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_slow_check_credit_without_growth"
+passed = 63
+seconds = 0.214257917
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_slow_check_deferred_credit_and_numeric_types"
+passed = 82
+seconds = 0.385553208
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_slow_check_leaf_intents_without_leaf_exposure"
+passed = 66
+seconds = 0.141531625
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_slow_check_independent_plant_reserves"
+passed = 63
+seconds = 5.005857459
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_slow_check_preflight_before_credit"
+passed = 18
+seconds = 0.16234325
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_direct_native_equivalence"
+passed = 34
+seconds = 3.202619625
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_declared_scales_and_sparse_properties"
+passed = 573
+seconds = 9.830183666
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_explicit_leaf_roles_and_external_area"
+passed = 76
+seconds = 9.172976416
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_lifecycle_order_and_ownership"
+passed = 70
+seconds = 12.34075775
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_independent_plants_and_identity"
+passed = 446
+seconds = 18.910010458
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_rejected_selectors"
+passed = 14
+seconds = 0.720786875
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_external_clock_and_full_seed"
+passed = 33
+seconds = 10.124414958
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "old_projection_check_restricted_selectors"
+passed = 407
+seconds = 39.808692417
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "core_check_abundant_equivalence"
+passed = 4731
+seconds = 10.486671459
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "core_check_frozen_abundant_reference"
+passed = 6926
+seconds = 1.334831041
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "core_check_deferred_sample_once"
+passed = 31
+seconds = 1.004654167
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "core_check_independent_funding"
+passed = 21
+seconds = 0.891908708
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "core_check_callback_failures"
+passed = 27
+seconds = 1.282310209
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "core_check_nonorgan_events_and_ownership"
+passed = 21
+seconds = 0.926941333

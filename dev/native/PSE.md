@@ -135,6 +135,13 @@ otherwise independent applications.
 
 ## Time and next coupling stages
 
+The [two-mode guide](MODES.md) adds `mode=:coupled`: PSE supplies a development
+rate and sparse axis overrides on a common physical timeline. Optional
+structure–function models compute demand from nominal dimensions, allocate
+carbon and realize expansion before final geometry/property synchronization.
+Potential properties are available before organ demand; actual properties
+follow expansion. `mode=:reference` preserves the existing interface below.
+
 `development_increment` is a real PSE input. The per-plant constructor value
 initializes it; another plant model can produce it through ordinary PSE
 bindings. The value is a virtual AMAPsim development increment, not an implicit

@@ -1,0 +1,103 @@
+complete = true
+passed = 1668
+
+[[cases]]
+complete = true
+file = "merisier6-performance.toml"
+name = "merisier6"
+rows = 16
+[[cases]]
+complete = true
+file = "rauh8-performance.toml"
+name = "rauh8"
+rows = 16
+[[cases]]
+complete = true
+file = "merisier6-local-performance.toml"
+name = "merisier6-local"
+rows = 8
+[[cases]]
+complete = true
+file = "rauh8-local-performance.toml"
+name = "rauh8-local"
+rows = 8
+
+[documentation]
+blocks = 3
+code_sha256 = "a6a29b7dc11fc468e0b55b61fe06bca3ccdd1760a7e45c846ef9caea459328d7"
+physical_time = 4.0
+reference_age = 2.0
+removed_dry_mass_gDM = 0.0899846881734879
+sha256 = "192243e48f7a9c38f61457c87275e272c87b2c040e56010d96e0f94e663c6e4c"
+spent_carbon_gC = 0.04499234408674395
+
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "clock_check_reference_clock"
+passed = 51
+seconds = 12.280983334
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "clock_check_local_arrest_and_resume"
+passed = 16
+seconds = 0.174559875
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "clock_check_birth_and_bearer_mapping"
+passed = 11
+seconds = 0.129653084
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "clock_check_natural_pruning_clock"
+passed = 8
+seconds = 0.234148292
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "clock_check_preflight_and_ownership"
+passed = 31
+seconds = 0.24862275
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "clock_check_physical_deadline_units"
+passed = 21
+seconds = 0.304631916
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "pse_check_local_override_fallback"
+passed = 11
+seconds = 21.061383958
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "pse_check_original_local_stress"
+passed = 46
+seconds = 11.796619208
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "pse_check_declared_coupled_properties"
+passed = 1468
+seconds = 42.218722334
+[[groups]]
+errored = 0
+failed = 0
+issues = []
+name = "literal_MODES_recipe"
+passed = 5
+seconds = 17.158422666

@@ -43,6 +43,10 @@ The optional [model-driven PlantSimEngine boundary](PSE.md) calls this core at
 plant coupling steps. Native symbols are mapped explicitly to PSE scales, and
 only entities selected by declared applications are registered. Its separate
 `pse.jl` entry point preserves native botanical ownership and the package default.
+The [two execution modes](MODES.md) distinguish reference architectural
+development from PSE-controlled structure–function growth. Coupled mode adds
+sparse local axis clocks, separate potential/realized dimensions, replaceable
+PSE demand/allocation/expansion models and boundary management commands.
 Optional [organ resource control](CARBON.md) prepares each intention once and
 supports selective refusal and settlement. The first PSE carbon example makes
 manual model calls per organ; its measured cost is separate from a cheap native

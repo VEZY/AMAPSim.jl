@@ -1,20 +1,31 @@
 """Plant-level architecture with optional organ-wise manual process calls."""
-struct NativeArchitecture{C,A} <: AMAPSim.AbstractArchitectureDevelopmentModel
+struct NativeArchitecture{C,A,P} <: AMAPSim.AbstractArchitectureDevelopmentModel
     before_growth_call_names::C
+    carbon_policy::P
 end
-NativeArchitecture(names::Tuple=(); allocation_enabled::Bool=false) =
-    NativeArchitecture{typeof(names),allocation_enabled}(names)
+NativeArchitecture(names::Tuple=(); allocation_enabled::Bool=false, carbon_policy=nothing) =
+    NativeArchitecture{typeof(names),allocation_enabled,typeof(carbon_policy)}(names, carbon_policy)
 
 _allocation_enabled(::NativeArchitecture{C,A}) where {C,A} = A
+_cached_carbon_enabled(model::NativeArchitecture) = model.carbon_policy !== nothing
 _growth_calls_enabled(model::NativeArchitecture) =
     !isempty(model.before_growth_call_names) || _allocation_enabled(model)
 
-PSE.inputs_(::NativeArchitecture) = (
-    _native_pse_state=PSE.Required(NativePSEState),
-    development_increment=PSE.Required(Real),
-)
+function PSE.inputs_(model::NativeArchitecture)
+    base = (_native_pse_state=PSE.Required(NativePSEState),
+        development_increment=PSE.Required(Real))
+    _cached_carbon_enabled(model) || return base
+    frame = PSE.outputs_(model.carbon_policy).native_carbon_policy
+    return merge(base, (native_carbon_policy=PSE.Required(typeof(frame)),))
+end
 function PSE.outputs_(model::NativeArchitecture)
     base = (native_revision=0,)
+    if _cached_carbon_enabled(model)
+        reserve = model.carbon_policy.initial_reserve_gC
+        return merge(base, (remaining_carbon_gC=reserve, spent_carbon_gC=zero(reserve),
+            credited_carbon_supply_gC=zero(reserve), allocated_organ_count=0,
+            deferred_growth_count=0, pending_growth_count=0))
+    end
     _growth_calls_enabled(model) || return base
     ports = merge(base, (growth_intents=AMAPSim.GrowthIntent{Float64}[],
         deferred_growth_count=0, pending_growth_count=0))
@@ -22,6 +33,13 @@ function PSE.outputs_(model::NativeArchitecture)
         (realized_growth_intents=AMAPSim.GrowthIntent{Float64}[],)) : ports
 end
 function PSE.variable_contracts_(model::NativeArchitecture)
+    if _cached_carbon_enabled(model)
+        return (development_increment=AMAPSim.DEVELOPMENT_INCREMENT_CONTRACT,
+            native_carbon_policy=_CARBON_POLICY_CONTRACT,
+            remaining_carbon_gC=_CARBON_RESERVE_CONTRACT,
+            spent_carbon_gC=_CUMULATIVE_CARBON_CONTRACT,
+            credited_carbon_supply_gC=_CUMULATIVE_CARBON_CONTRACT)
+    end
     _growth_calls_enabled(model) || return NamedTuple()
     ports = (development_increment=AMAPSim.DEVELOPMENT_INCREMENT_CONTRACT,
         growth_intents=AMAPSim.GROWTH_INTENT_CONTRACT)
@@ -86,6 +104,9 @@ end
 
 function _plant_growth_control(plant::NativePlant, architecture::NativeArchitecture)
     runtime = Ref{Any}(nothing)
+    if _cached_carbon_enabled(architecture)
+        return _new_carbon_control(architecture.carbon_policy, plant.product_symbols), runtime
+    end
     _growth_calls_enabled(architecture) || return nothing, runtime
     bridge = _NativeGrowthBridge(plant.id, architecture.before_growth_call_names,
         _allocation_enabled(architecture), runtime)
@@ -110,23 +131,36 @@ function PSE.run!(model::NativeArchitecture, status, environment, constants, con
         control.failed && throw(ArgumentError(
             "a native growth commit or settlement failed; discard this simulation before retrying"))
         control.running && throw(ArgumentError("native growth control cannot be re-entered"))
+        control.owned_plant === nothing || control.owned_plant === state.native.plant ||
+            throw(ArgumentError("a native GrowthControl belongs to exactly one plant"))
         state.growth_runtime[] === nothing || throw(ArgumentError(
             "native PSE growth cannot be re-entered"))
-        state.growth_runtime[] = (status, context)
-        try
-            if _allocation_enabled(model)
-                isempty(status.growth_intents) && isempty(status.realized_growth_intents) ||
-                    throw(ArgumentError("native growth callback slots must be empty between steps"))
-                # Credit since-start supply even when this outer step contains
-                # no organ event. The allocator validates its cumulative ledger
-                # before any native sampling; an empty slot never spends carbon.
-                PSE.run_call!(context, :growth_allocation; publish=false)
+        if _cached_carbon_enabled(model)
+            bank = control.before_growth.bank
+            _prepare_carbon_budget!(bank, status.native_carbon_policy)
+            try
+                NativeAMAP.advance_to!(state.native, horizon;
+                    geometry=state.geometry, growth_control=control)
+            finally
+                _publish_carbon_bank!(status, bank, control)
             end
-            NativeAMAP.advance_to!(state.native, horizon;
-                geometry=state.geometry, growth_control=control)
-        finally
-            state.growth_runtime[] = nothing
-            status.pending_growth_count = length(NativeAMAP.pending_growth(control))
+        else
+            state.growth_runtime[] = (status, context)
+            try
+                if _allocation_enabled(model)
+                    isempty(status.growth_intents) && isempty(status.realized_growth_intents) ||
+                        throw(ArgumentError("native growth callback slots must be empty between steps"))
+                    # Credit since-start supply even when this outer step contains
+                    # no organ event. The allocator validates its cumulative ledger
+                    # before any native sampling; an empty slot never spends carbon.
+                    PSE.run_call!(context, :growth_allocation; publish=false)
+                end
+                NativeAMAP.advance_to!(state.native, horizon;
+                    geometry=state.geometry, growth_control=control)
+            finally
+                state.growth_runtime[] = nothing
+                status.pending_growth_count = length(NativeAMAP.pending_growth(control))
+            end
         end
     end
     isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state)

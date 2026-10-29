@@ -13,6 +13,7 @@ import PlantSimEngine as PSE
 import ..NativeAMAP
 
 export NativePlant, scenario, native_state, native_object_id, native_properties
+export FixedCarbonPolicy
 
 const _STATE = :_native_pse_state
 const _ARCHITECTURE = :native_architecture
@@ -132,6 +133,7 @@ end
 """Return the live native state; unlike `final_state`, this does not copy arenas."""
 native_state(model, plant_id) = getproperty(PSE.model_status(model, plant_id), _STATE)
 
+include("pse_carbon_policy.jl")
 include("pse_growth.jl")
 
 abstract type AbstractNativePropertiesModel <: PSE.AbstractModel end

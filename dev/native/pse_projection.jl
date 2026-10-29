@@ -484,7 +484,8 @@ end
 """
     scenario(plants; applications=(), instances=(), scales=..., properties=(),
         geometry=true, root_id=:scene, status_factory=nothing,
-        before_growth_calls=NamedTuple(), growth_allocation_call=nothing)
+        before_growth_calls=NamedTuple(), growth_allocation_call=nothing,
+        carbon_policy=nothing)
 
 Build a CompositeModel with one native state per plant. `scales` maps semantic
 native symbols to PSE scale labels (or `(scale=..., kind=...)`). Only mounted
@@ -506,10 +507,15 @@ organ-specific refusal and postcommit settlement through the existing
 `GrowthIntent`/allocation-decision ports. Select the target applications by name;
 leave both options unset for ordinary native advancement. See `CARBON.md` for
 the cumulative gC ledger, explicit mass/cost example and catch-up limitations.
+Alternatively, `carbon_policy=FixedCarbonPolicy(...)` prepares a typed fixed
+construction rule once per PSE step and applies it directly in the native
+loop. This mode publishes compact scalar balances and retains only waiting
+quotes; it is mutually exclusive with per-organ PSE call options.
 """
 function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     properties=NamedTuple(), geometry::Bool=true, root_id=:scene, status_factory=nothing,
-    environment=nothing, before_growth_calls=NamedTuple(), growth_allocation_call=nothing)
+    environment=nothing, before_growth_calls=NamedTuple(), growth_allocation_call=nothing,
+    carbon_policy=nothing)
     declarations = plants isa NativePlant ? (plants,) : Tuple(plants)
     isempty(declarations) && throw(ArgumentError("native scenario requires at least one NativePlant"))
     all(plant -> plant isa NativePlant, declarations) ||
@@ -519,7 +525,12 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     haskey(before_growth_calls, :growth_allocation) && throw(ArgumentError(
         "growth_allocation is reserved; use growth_allocation_call"))
     allocation_enabled = growth_allocation_call !== nothing
-    architecture = NativeArchitecture(Tuple(keys(before_growth_calls)); allocation_enabled)
+    carbon_policy === nothing || carbon_policy isa FixedCarbonPolicy || throw(ArgumentError(
+        "carbon_policy must be a FixedCarbonPolicy"))
+    carbon_policy === nothing || (isempty(before_growth_calls) && !allocation_enabled) ||
+        throw(ArgumentError("carbon_policy cannot be combined with per-organ PSE calls"))
+    architecture = NativeArchitecture(Tuple(keys(before_growth_calls));
+        allocation_enabled, carbon_policy)
     architecture_calls = allocation_enabled ? merge(before_growth_calls,
         (growth_allocation=growth_allocation_call,)) : before_growth_calls
     mappings = _mappings(scales)
@@ -560,9 +571,20 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     end
     # PSE uses stable topological order. Growth is first even when a projected
     # output-only model needs no native-property writer/dependency edge.
+    architecture_inputs = carbon_policy === nothing ? NamedTuple() :
+        (native_carbon_policy=PSE.One(within=PSE.Self(),
+            application=:native_carbon_policy, var=:native_carbon_policy),)
+    if carbon_policy !== nothing
+        any(spec -> spec.name === :native_carbon_policy, model.applications) &&
+            throw(ArgumentError("native_carbon_policy is a reserved application name in cached carbon mode"))
+        pushfirst!(model.applications, PSE.ModelSpec(carbon_policy;
+            name=:native_carbon_policy, on=PSE.Many(scale=:Plant,
+                id=Tuple(plant.id for plant in declarations))))
+    end
     pushfirst!(model.applications, PSE.ModelSpec(architecture;
         name=_ARCHITECTURE, on=PSE.Many(scale=:Plant,
-            id=Tuple(plant.id for plant in declarations)), calls=architecture_calls))
+            id=Tuple(plant.id for plant in declarations)), calls=architecture_calls,
+        inputs=architecture_inputs))
     append!(model.applications, publishers)
     for plant in declarations
         isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id])

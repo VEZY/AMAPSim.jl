@@ -1,0 +1,17 @@
+{
+  "accepted_timing": false,
+  "fingerprint_epoch_rejected": 1,
+  "full_isequal": true,
+  "native_isequal": true,
+  "original_sha256": "e495c6598b1a6cf1b94348c701e301d731f097944d25298c5f8aa762cc76daae",
+  "ported_sha256": "5bad6e3fb4b56624b2af8b3bb154ff099760b8262d165c4ffa44b29bb0c2ed81",
+  "registered_isequal": true,
+  "registered_original_repr_prefix": "Pair{Tuple{Symbol, Int64}, ObjectId}[(:Internode, 1) => ObjectId((:plant_1, :Internode, 1)), (:Internode, 10) => ObjectId((:plant_1, :Internode, 10)), (:Internode, 11) => ObjectId(",
+  "registered_original_type": "Vector{Pair{Tuple{Symbol, Int64}, ObjectId}}",
+  "registered_ported_repr_prefix": "Pair{Tuple{Symbol, Int64}, ObjectId{Tuple{Symbol, Symbol, Int64}}}[(:Internode, 1) => ObjectId((:plant_1, :Internode, 1)), (:Internode, 10) => ObjectId((:plant_1, :Internode, 10)),",
+  "registered_ported_type": "Vector{Pair{Tuple{Symbol, Int64}, ObjectId{Tuple{Symbol, Symbol, Int64}}}}",
+  "resolution": "Keep registration keys and typed ID values, omitting only private registration Pair-vector declared eltype. Retain scientific array element types/shapes and explicit floating bits. Require both source hashes equal at every boundary.",
+  "resolution_epoch": 2,
+  "states_isequal": true,
+  "streams_isequal": true
+}

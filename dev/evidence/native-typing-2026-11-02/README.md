@@ -40,8 +40,8 @@ this representation is used only for qualification. It does not change model
 storage or execution. The machine-readable result records actual object/organ
 counts, RNG draws, stream/sample counts and exact per-step fingerprint hashes.
 
-The final source-parity gate passed 33 assertions, bringing this qualification
-set to 7,864 passing assertions. Each row below passed at step zero and after
+The final source-parity gate passed 63 assertions, bringing this qualification
+set to 7,894 passing assertions. Each row below passed at step zero and after
 every step with exact histories and RNG state.
 
 | Input | Plants | Steps | Retain | Objects | Internodes | RNG draws |
@@ -52,10 +52,20 @@ every step with exact histories and RNG state.
 | Merisier | 4 | 8 | none | 2,604 | 2,599 | 5,683 |
 
 See `qualification.json` for input/source/driver hashes, the fixed PSE source
-inventory and all 30 per-boundary fingerprint hashes. A separate ordinary gate using PSE candidate `d16e8c5d3` also passed 33
+inventory and all 30 per-boundary fingerprint hashes. A separate ordinary gate using PSE candidate `d16e8c5d3` also passed 63
 assertions; all 30 fingerprint hashes match the fixed-PSE source controls exactly.
 See `combined-pse-d16.json` for that independent core-compatibility evidence.
-Together the fixed-core and combined-core gates contain 7,897 passing assertions.
+Together the fixed-core and combined-core gates contain 7,957 passing assertions.
+
+Fingerprint epoch 2 preserves scalar floating-point bits, array shapes and
+all element-type labels. Only the four synthetic source-loading namespaces are
+removed from type labels. The private registration dictionary is encoded as its
+sorted keys and typed `ObjectId.value` data; its intentionally changed Pair-vector
+declared element type is bookkeeping. Epoch 1's first measurement warmup was
+rejected because that storage type leaked into `repr` hashing even though all
+scientific snapshots were equal. `fingerprint-epoch1-rejection.json` preserves the
+bounded witness; no epoch 1 warmup was accepted as a performance measurement.
+Both source hashes are now asserted equal at each boundary before controls run.
 
 Construction, compilation, warm execution and source typing effects require
 separate performance controls. This correctness evidence makes no speed claim.

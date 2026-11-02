@@ -1,0 +1,1287 @@
+{
+  "status": "pass",
+  "scope": "ordinary default MTG/PSE, source-only change at fixed PSE484",
+  "private_normalization": "plan NamedTuple versus ApicalPlan container only; all28 named fields, actual types, bits, values retained",
+  "whole_model_binary_serialization_compared": false,
+  "raw_records_root": "/private/tmp/amap-default-core-records",
+  "cases": [
+    {
+      "case": "branch46-1-f64-all",
+      "report": {
+        "copies": 1,
+        "outputs": "all",
+        "steps": 2,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+        "seed": 17,
+        "readback_sha256": "272004736e2e499ff831eac2149f746aaa5b63efe98bda8ebaa10ff9aed85d27",
+        "export_sha256": "d6ac7869af5b48268004f54e7e9bdd94ceab6fbff7028de022b9e2c705fc4ee0",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 6,
+          "mortality_events": 0,
+          "retained_streams": 3,
+          "nodes": 116,
+          "processed_events": 46,
+          "cycle_tail_events": 0,
+          "objects": 116,
+          "plants": 1
+        },
+        "rows": [
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 0,
+            "all": "c5cd1da37d566c7bf4f43951c63c9584a50d87667be5adb802ec203e0b745bd8",
+            "streams": "2f6e4f494afa8f65d71aca0eca4dc9ce5078c6b6ed55544eb2c7d32f42fb8100",
+            "nodes": 9,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "cde8c709165aa8918987881ee6d4113058115f5fa9e702bac98fde663c7c4167",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "8d0eb5fc91952ee2695994ee2dee74ae4a25883e3245db7a7dbf99072a119bdb",
+            "step": 1,
+            "all": "2529cb0d528e203704b33721220897647b85aedc2f34b353cc9f6995ad5bd488",
+            "streams": "b7f9e51e0ed35f34381ecf88357cb1b887728be590f7bb1a8e426b8f293f9ff7",
+            "nodes": 68,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "f819e8626037ee9b56effc8fb63b703d1b54ba880a76a066fe4023c2fba34009",
+            "objects": 68,
+            "events": "e8c9221abfee2158f49c305b84231690108aa96d5f72afc2329884cbb2715f8c"
+          },
+          {
+            "graph": "e67b80d37b23c002652bd696d6bd2cefb04fdc16061c4f5913c0821b80b12957",
+            "step": 2,
+            "all": "dcaa29a8baba92be34930ea4ecf28b1122df1a5603a925cf4a2f9f345859d2f7",
+            "streams": "a5f967ffad423522dc2e4b3a12dd397ec2d0554debf3626c12851d69f413d0dd",
+            "nodes": 116,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "3732fba2effa4d942c53f3e9e7633ac323d4dee3b08928e6b2ed25d0f26a89c9",
+            "objects": 116,
+            "events": "e42a40ee2509c21fdac675b121f93aae450ff961c82715d6e8ad52019afdca89"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 3,
+      "original_report_sha256": "3fcce509c39457152567ec89007cd7127396a4ce1a037e3833f09d1a156d1ac9",
+      "candidate_report_sha256": "83d398f7afdcc6853d7288f761318d7e0823e9ec4c2e38987ae251e28f5606eb"
+    },
+    {
+      "case": "branch46-1-f64-none",
+      "report": {
+        "copies": 1,
+        "outputs": "none",
+        "steps": 2,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+        "seed": 17,
+        "readback_sha256": "272004736e2e499ff831eac2149f746aaa5b63efe98bda8ebaa10ff9aed85d27",
+        "export_sha256": "d6ac7869af5b48268004f54e7e9bdd94ceab6fbff7028de022b9e2c705fc4ee0",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 0,
+          "mortality_events": 0,
+          "retained_streams": 0,
+          "nodes": 116,
+          "processed_events": 46,
+          "cycle_tail_events": 0,
+          "objects": 116,
+          "plants": 1
+        },
+        "rows": [
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 0,
+            "all": "7e6d15bbd5f52f1590eeba73e7f151e6e80e3c6a89894f51a316630632586dfa",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 9,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "cde8c709165aa8918987881ee6d4113058115f5fa9e702bac98fde663c7c4167",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "8d0eb5fc91952ee2695994ee2dee74ae4a25883e3245db7a7dbf99072a119bdb",
+            "step": 1,
+            "all": "7c90797cb0f3e31052d861e974cdd5f3a10f75afbf545fe1da5666c2ca841a13",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 68,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "f819e8626037ee9b56effc8fb63b703d1b54ba880a76a066fe4023c2fba34009",
+            "objects": 68,
+            "events": "e8c9221abfee2158f49c305b84231690108aa96d5f72afc2329884cbb2715f8c"
+          },
+          {
+            "graph": "e67b80d37b23c002652bd696d6bd2cefb04fdc16061c4f5913c0821b80b12957",
+            "step": 2,
+            "all": "9932ea78faeef297f15fd7e7bd3031089a7fb129b87f4cc8cd6323b8678858c7",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 116,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "3732fba2effa4d942c53f3e9e7633ac323d4dee3b08928e6b2ed25d0f26a89c9",
+            "objects": 116,
+            "events": "e42a40ee2509c21fdac675b121f93aae450ff961c82715d6e8ad52019afdca89"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 3,
+      "original_report_sha256": "fd2bef87d1ee93a9d1e6e63155d2bb407f078faad08c1b95375adeea9dd9c2d8",
+      "candidate_report_sha256": "8434d6fa48cdd750ac994279054ce5cb25b87f44a028da932eae0d444f512864"
+    },
+    {
+      "case": "branch46-4-f32-none",
+      "report": {
+        "copies": 4,
+        "outputs": "none",
+        "steps": 2,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+        "seed": 17,
+        "readback_sha256": "6dd6c6ca3bb3b1e2f0bacca7801e71c56afdd4b6b7618950d743234d5c58e055",
+        "export_sha256": "b5daf438af70dbd4c4d6f75199e6b31463070c7f815f3cf3fab1f810629e09e9",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float32",
+        "rows": [
+          {
+            "graph": "f39f42654ed2cb0bd3b98692d75dc81786926e786443f66f64332a5b620eb005",
+            "step": 0,
+            "all": "acdc98c71eb079321d2dd473f52f02a17ded534f9d3ab2255df4b7d3ab3196e7",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 33,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "e621cc9be8cbcfdc6ae4f933eec58e0ab6bcc8379e2bf77036f2c3ffe74c9c0b",
+            "objects": 33,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "f787246f190b76f3ef4e0e7b42433169d94c05001cac50480fe8609cc3a67ff2",
+            "step": 1,
+            "all": "2803bbdaf217194bf34d5324e698e0c4c9054eae288034a797f5d16bb83ac060",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 269,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "4a63765e7775077b52798aa0552a73707388f4bc7bb5791618fad7a806893e5f",
+            "objects": 269,
+            "events": "062defc4be35a8c2940474243013b1ed85ec8aa3b7cdf26d54c6942a53cbf5d0"
+          },
+          {
+            "graph": "6ad98183645c7c23aebd0a9fa2c8c476dc68cbf4eb0a4f7cd2186908ab5f8c1f",
+            "step": 2,
+            "all": "72fc57058809d1349d6dc299e83af3e1f6602eb2166b2019fdd7061a26734814",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 461,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "f3b6ee1af7a54d76293aa9a2f9e20ed728d84621d41c4feba935b9e82ce37211",
+            "objects": 461,
+            "events": "45f51d2a98818741f049976d6aa3328c815c5d5ca1cf740e31f04b972dd0f38d"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 3,
+      "original_report_sha256": "f62a5eb3bf900de10a04c6e36e145eb21545033b3cf61acc6672691f28a0f82f",
+      "candidate_report_sha256": "400d31a35c785ee39653e8a9fa5c9ded80b8cde80f9a7954069e3e64538f6dd5"
+    },
+    {
+      "case": "branch46-4-f64-all",
+      "report": {
+        "copies": 4,
+        "outputs": "all",
+        "steps": 2,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+        "seed": 17,
+        "readback_sha256": "6dd6c6ca3bb3b1e2f0bacca7801e71c56afdd4b6b7618950d743234d5c58e055",
+        "export_sha256": "b5daf438af70dbd4c4d6f75199e6b31463070c7f815f3cf3fab1f810629e09e9",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 24,
+          "mortality_events": 0,
+          "retained_streams": 12,
+          "nodes": 461,
+          "processed_events": 184,
+          "cycle_tail_events": 0,
+          "objects": 461,
+          "plants": 4
+        },
+        "rows": [
+          {
+            "graph": "f39f42654ed2cb0bd3b98692d75dc81786926e786443f66f64332a5b620eb005",
+            "step": 0,
+            "all": "f6c6202491bfeca3d9d38cb1252f7298587497986d0c5b9c5019c5e32f7a129d",
+            "streams": "3b8b006d8b21d171d80fca1eccc31cfd5fa49ee5a92ed75656e9803d914fbd76",
+            "nodes": 33,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "31845c60b78ce527ffe42a3cc2f742477941b90b7036e98a88c8b0b714541097",
+            "objects": 33,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "5c4dde12d18ab3fe726aaebb8f02285f41009b1487dd6772a3af1725a3ad73df",
+            "step": 1,
+            "all": "64330c517588ae480fea08194f16f013e36cddd5956026049ec48fc17b36e298",
+            "streams": "a5cfbad54577c9178341b25e0ec0ee5c24232a0388b950fe30d4469930579fbf",
+            "nodes": 269,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "4f93cf017b9dc7cbdd07ed77d2d49e0574be7a14b0212d83f786843bce122500",
+            "objects": 269,
+            "events": "5b197c8967849ad0387d26e07b593d930bf00edcfca6ee601d43c3a5e8ac4f48"
+          },
+          {
+            "graph": "f1e9125671ce13f91669db8e7d0ba33d8b59a447dd46e8fa341d0f0570904400",
+            "step": 2,
+            "all": "9eeaf20a8061366d9f5a752f1287795e52065ec25e358c7b43c611fc772e83dd",
+            "streams": "ec29db851f8687408665e48a4f2f2bb5d7d0c7942228016db3ec2c0c62775e55",
+            "nodes": 461,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "eaceac68169df6e39cefb7135b097224f1d7dc2fc3df38cd66788fd514ef16aa",
+            "objects": 461,
+            "events": "856aa211de85820c429fe6441da58a9f0200a9baab4ff6d19c5e2eea59c7fc48"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 3,
+      "original_report_sha256": "56b68ec8e7239a02383dc471e4fa5bd8403566e2a24c206a65b8db39731fdc73",
+      "candidate_report_sha256": "39afc483454677dc9fb3cc73b31c6b814bd40027933c70b7798c58d41cfc393d"
+    },
+    {
+      "case": "branch46-4-f64-none",
+      "report": {
+        "copies": 4,
+        "outputs": "none",
+        "steps": 2,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
+        "seed": 17,
+        "readback_sha256": "6dd6c6ca3bb3b1e2f0bacca7801e71c56afdd4b6b7618950d743234d5c58e055",
+        "export_sha256": "b5daf438af70dbd4c4d6f75199e6b31463070c7f815f3cf3fab1f810629e09e9",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 0,
+          "mortality_events": 0,
+          "retained_streams": 0,
+          "nodes": 461,
+          "processed_events": 184,
+          "cycle_tail_events": 0,
+          "objects": 461,
+          "plants": 4
+        },
+        "rows": [
+          {
+            "graph": "f39f42654ed2cb0bd3b98692d75dc81786926e786443f66f64332a5b620eb005",
+            "step": 0,
+            "all": "62579da1544e7db7e94a7c8cb8b71b253fd737670359328fb6465d3c2df1c7d6",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 33,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "31845c60b78ce527ffe42a3cc2f742477941b90b7036e98a88c8b0b714541097",
+            "objects": 33,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "5c4dde12d18ab3fe726aaebb8f02285f41009b1487dd6772a3af1725a3ad73df",
+            "step": 1,
+            "all": "e8981d46f4214fb5711e19d37a1a96bcbebbb6ca87f3c912b3397ca66b32f4f9",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 269,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "4f93cf017b9dc7cbdd07ed77d2d49e0574be7a14b0212d83f786843bce122500",
+            "objects": 269,
+            "events": "5b197c8967849ad0387d26e07b593d930bf00edcfca6ee601d43c3a5e8ac4f48"
+          },
+          {
+            "graph": "f1e9125671ce13f91669db8e7d0ba33d8b59a447dd46e8fa341d0f0570904400",
+            "step": 2,
+            "all": "720bfaa1ceaa516334f96d55a7c535cece0b69e719900741a65a67a91901b744",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 461,
+            "rng": "dd0e8e75e6513c40c72ccf5752eb8845a69e3c6fdad5b7675637f8882dde7356",
+            "registry": "eaceac68169df6e39cefb7135b097224f1d7dc2fc3df38cd66788fd514ef16aa",
+            "objects": 461,
+            "events": "856aa211de85820c429fe6441da58a9f0200a9baab4ff6d19c5e2eea59c7fc48"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 3,
+      "original_report_sha256": "1655aba2eef6ea588f9b53b4f77d11c8fc79b020027413cbfdba05ebfb9442d8",
+      "candidate_report_sha256": "466f94bd1420bece456998ca987ad52a29b91f100a2118bf3008d637eb941ec0"
+    },
+    {
+      "case": "funding-other-bud",
+      "report": {
+        "other_bud": true,
+        "reused_plan_identity": true,
+        "cache_removed_after_funding": true,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "reused_branch_vector_identity": true,
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "rng_draw_before_retry": true,
+        "field_types": [
+          "Core.Float64",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Nothing",
+          "Core.Nothing",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Symbol",
+          "Core.Int64",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Int64",
+          "Core.Nothing",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Float64",
+          "Core.Nothing",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Array{Core.NamedTuple, 1}",
+          "Core.Array{Core.Int64, 1}",
+          "Core.Float64"
+        ],
+        "retry_preserved_rng": true,
+        "field_names": [
+          "reference_age",
+          "starts_growth_unit",
+          "starts_cycle",
+          "growth_unit_sympody",
+          "cycle_sympody",
+          "starts_neoformed_zone",
+          "creates_test_site",
+          "zone_kind",
+          "zone_test_index",
+          "realized",
+          "cycle_ended",
+          "growth_unit_ended",
+          "axis_ended",
+          "mortality_position",
+          "mortality_death_position",
+          "survived",
+          "bud_died",
+          "cycle_tail_test_count",
+          "cycle_tail_survival_test_count",
+          "theoretical_growth_unit_test_count",
+          "theoretical_growth_unit_end_time",
+          "theoretical_growth_unit_duration",
+          "branch_position",
+          "branching_zone_index",
+          "bearer_axis_internode_index",
+          "immediate_branches",
+          "floating_cleanup_lateral_indices",
+          "next_time"
+        ],
+        "fixture_sha256": "f0ebd6c4c6676677d1c25d4fc4f08d65e65544a8c131ac99cd126663162265e4",
+        "rows": [
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 0,
+            "all": "afd64abcd92a32f0f82a29efb9b4274d6f80a4d431f1f673dec23ce27d3a02c6",
+            "streams": "c77574d6c872d05f16a3a131ef3174719188eb486c19aa301b254bef7f726106",
+            "rng": "2bee219847014ad86aa75986b4fb24fcb3033b6c2f0c42761d6d719a2ae31083",
+            "registry": "ed5afaf29289c231511fc73b8969f92a003394ad47ada7b2af7c3f6384473954",
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "c41bbcb86ad31b4c31694149561187d9f88a6c083ac115f79396ad3df6c97663",
+            "step": 1,
+            "all": "3ec91ecb79a1936759e68b1470d6427b75ee0dce4ea00b151d873360281c26fd",
+            "streams": "23b57264dc1c81206dab8132bdf359432c42637b8fc76053b1965d74a1bd01df",
+            "rng": "bbb5385b4d3ce8a19f15c7695a5688b66cc31b3175d147fb5e792daa439cd11d",
+            "registry": "d9be73d6e04776e3bfb15bce050b4afa39e3ac020425f8da05936080ab07338d",
+            "events": "f1e8dafaff9037fa6a67a390afb43d9ba88c9021d9c8a1538424a260275a42e6"
+          },
+          {
+            "graph": "a48d83cb20040a6f3f5d68ed944fcb8eb6f1a9af5e3719b5987496c8adbc5526",
+            "step": 2,
+            "all": "74cbd048a9c6c961ee68e11d024ce1f5ae437bf2b8ff6eb8d52dcd1c55dee9f6",
+            "streams": "a6ffb145239046c3972597b186240f978b7e05ab41c47be895d3d9a806f447a6",
+            "rng": "3a4b9ca33a5f289ef7028d81b9bb30b89c2703666722939d01ac120538112df4",
+            "registry": "e71de693cc785472414345e9b91ce36810bac0c14ed7b14a6e20190c4415ddd5",
+            "events": "ae666adae17914d147c392f149c72d10a34dd796cc9243dd16af4fcda47d9829"
+          },
+          {
+            "graph": "a48d83cb20040a6f3f5d68ed944fcb8eb6f1a9af5e3719b5987496c8adbc5526",
+            "step": 3,
+            "all": "e5e87f585bb82ccf0078cd22785accfd1b4bf6f1e336b932f047d3fd2572cdd6",
+            "streams": "c01c0a4b3a60813f868c626d26fdcf1c1edd40a28332036fd67bed95000a2d0d",
+            "rng": "3a4b9ca33a5f289ef7028d81b9bb30b89c2703666722939d01ac120538112df4",
+            "registry": "4705e7ef4dfa313e62c141c64591ccc6e29a8b9e0046b5e05a5bbc88307eaa37",
+            "events": "ae666adae17914d147c392f149c72d10a34dd796cc9243dd16af4fcda47d9829"
+          },
+          {
+            "graph": "1cae105d83df6b91f2c7757871d014f3fdc5139bcdf653884c5cbb3a287a184e",
+            "step": 4,
+            "all": "9581cdf607822a0038298ed13a5619b3a95e3e853929dcb801a2409c3d4b1e99",
+            "streams": "97bfcd3dd258be8056378f231b18c98ec2775aec8ae4243fee9b971f655c954f",
+            "rng": "2182d2e7c8d6092eea55839e24ca9fc17d52135297cf4c2a5ec705ef16666e99",
+            "registry": "c6e7fda7a545a0dfd6f8c87d9cfb504719f71d1fd1d73dd86c02cea45617a315",
+            "events": "5938162418c31cb7448b17e1c7790df14d9241fb5e32763dcec904d4046af005"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 5,
+      "original_report_sha256": "85e66d584449a2ab589ae316694bf0de874e1ef7002b20793d37ddbfee98245e",
+      "candidate_report_sha256": "922ed6d319ebda491ed8063eb1e5b83236ee5b33b349a4a36cc8d5a98bf1116d"
+    },
+    {
+      "case": "funding-retry",
+      "report": {
+        "other_bud": false,
+        "reused_plan_identity": true,
+        "cache_removed_after_funding": true,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "reused_branch_vector_identity": true,
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "rng_draw_before_retry": true,
+        "field_types": [
+          "Core.Float64",
+          "Core.Bool",
+          "Core.Bool",
+          "AMAPSim.SympodialTransition",
+          "AMAPSim.SympodialTransition",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Symbol",
+          "Core.Int64",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Int64",
+          "Core.Nothing",
+          "Core.Bool",
+          "Core.Bool",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Float64",
+          "Core.Nothing",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Int64",
+          "Core.Array{Core.NamedTuple, 1}",
+          "Core.Array{Core.Int64, 1}",
+          "Core.Float64"
+        ],
+        "retry_preserved_rng": true,
+        "field_names": [
+          "reference_age",
+          "starts_growth_unit",
+          "starts_cycle",
+          "growth_unit_sympody",
+          "cycle_sympody",
+          "starts_neoformed_zone",
+          "creates_test_site",
+          "zone_kind",
+          "zone_test_index",
+          "realized",
+          "cycle_ended",
+          "growth_unit_ended",
+          "axis_ended",
+          "mortality_position",
+          "mortality_death_position",
+          "survived",
+          "bud_died",
+          "cycle_tail_test_count",
+          "cycle_tail_survival_test_count",
+          "theoretical_growth_unit_test_count",
+          "theoretical_growth_unit_end_time",
+          "theoretical_growth_unit_duration",
+          "branch_position",
+          "branching_zone_index",
+          "bearer_axis_internode_index",
+          "immediate_branches",
+          "floating_cleanup_lateral_indices",
+          "next_time"
+        ],
+        "fixture_sha256": "f0ebd6c4c6676677d1c25d4fc4f08d65e65544a8c131ac99cd126663162265e4",
+        "rows": [
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 0,
+            "all": "052c003b3e8cd2ff5a3fcee6aae231725ffc819614af2748a5ebd0d340217e53",
+            "streams": "c77574d6c872d05f16a3a131ef3174719188eb486c19aa301b254bef7f726106",
+            "rng": "2bee219847014ad86aa75986b4fb24fcb3033b6c2f0c42761d6d719a2ae31083",
+            "registry": "3271d2fb18b6147291af8a175401af7ded6a76d011368cc56c77141e15c16296",
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 1,
+            "all": "fb6659f4491c6d5ff5d3d8c01fdb8ada058f83c81c475f0d115a6eddd5719084",
+            "streams": "173a9ac79a69e7ec531fc5c3b04ef88749687d946c7d6ba909263b9786d8c876",
+            "rng": "bbb5385b4d3ce8a19f15c7695a5688b66cc31b3175d147fb5e792daa439cd11d",
+            "registry": "c1c36640f9f4186ecc853d1a6035f89b25f3b7bbb907ef144ceff08c1e42bbb0",
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 2,
+            "all": "c2489023e79f2433864281b43dd5a821f16c532066166a302c344e118bfffd95",
+            "streams": "6dac35e36ec55dc3a02c4e79a52bbd669efee62ffb598bcd2d753a93bc715d2d",
+            "rng": "bbb5385b4d3ce8a19f15c7695a5688b66cc31b3175d147fb5e792daa439cd11d",
+            "registry": "aa755d63dd3f8cd381ae3a0e17c3e3a653bae19da78394979a0e6c3a6578da12",
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "8ac1d1d3f8f5166e77e3ae9d639d5c0e7a33a3e32f002fe1a433deadfec53e74",
+            "step": 3,
+            "all": "f28b2c8516a7529f546923edd22463aa2f2e6b93b51b828763085d036a8c5734",
+            "streams": "cd3a92bc89fc1068713b95d6196d3072bd6789bdb8b06886d463346498566158",
+            "rng": "e17e2b4331d7d95e2e131e7d5121b5cf4b245bc8e4de5d6f542fd5cae82c3d28",
+            "registry": "4ed61b4a928d86d83124d7ffc182800e63c409e72524a1273d715ad2ca47a767",
+            "events": "3bf5d5b4f3c966ea397cd90532a699d72639da0e33488335c826411455fb6e50"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 4,
+      "original_report_sha256": "2fcd68ba42a35a03ed9d3fc92f539845c8f3ee6118059b2d8d9fab84f8fed45c",
+      "candidate_report_sha256": "12f54ce1ea6f40a1613bd63c145184e6c900e9098ad100e9ef9c2a87ae5847aa"
+    },
+    {
+      "case": "merisier-1-f64-all",
+      "report": {
+        "copies": 1,
+        "outputs": "all",
+        "steps": 4,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+        "seed": 17,
+        "readback_sha256": "15448adfd8473009d5dd09f3c6abf3f990b56dd39ed9438436e35d6a31776591",
+        "export_sha256": "d83d490b129c9e72bc18e5beb63066a5c69246045cdd0bdc4f0a31eb1bb7cc5d",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 12,
+          "mortality_events": 0,
+          "retained_streams": 3,
+          "nodes": 508,
+          "processed_events": 123,
+          "cycle_tail_events": 0,
+          "objects": 508,
+          "plants": 1
+        },
+        "rows": [
+          {
+            "graph": "ca02e56e06927802bfa566cf7fb9050e690b5c221b0a77383b110cc67b677b31",
+            "step": 0,
+            "all": "112020898631b69b91c25d0dc6be67d5717b16203aee28d2f9021163f6bf3aea",
+            "streams": "2f6e4f494afa8f65d71aca0eca4dc9ce5078c6b6ed55544eb2c7d32f42fb8100",
+            "nodes": 9,
+            "rng": "24c338b1b0d20a998e5b3c6622291c68ea158b08b6876c83fd0f161c87c4bc92",
+            "registry": "d79228afbe1eec902125018a87397c2e9ca6679e2cd63e88a5f044bce8b51428",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "1f11faf77a5b2a99ad7f93e642a24aaf071e52b2998f2e9966590bc114352909",
+            "step": 1,
+            "all": "e979706f15f9d59ce92b2c7feaefc1f975a0024790badc862e56054df70dcd26",
+            "streams": "7a6351fc14f3369a3ffd1f64cfbaadad60e70564f1dcad2d4c39a019a1cd3a67",
+            "nodes": 117,
+            "rng": "005160609fb59f627c68ae04c249d41218806aa6a657d9085b3824a00cd58633",
+            "registry": "16a0f20d506a7aa4756d3120ac56b81cec3a730eeba9a0cf9ce63a250454aeb2",
+            "objects": 117,
+            "events": "260e9ef0612b41a5e89368f975d7a8a8e971f01b86abd2130d2f1286999d837d"
+          },
+          {
+            "graph": "1f11faf77a5b2a99ad7f93e642a24aaf071e52b2998f2e9966590bc114352909",
+            "step": 2,
+            "all": "af74724218c153054f7e20fd39a462f7f521927578df7f738fb6e02c392d5a2f",
+            "streams": "8697ea529bc6d1273615834ff3bc03ff5d8fcc5cf2335621709ca6e26fc7bd3a",
+            "nodes": 117,
+            "rng": "005160609fb59f627c68ae04c249d41218806aa6a657d9085b3824a00cd58633",
+            "registry": "8138eee1f30c2b7655fb96daf6738576920aad3833a88516d72758426fe26e22",
+            "objects": 117,
+            "events": "260e9ef0612b41a5e89368f975d7a8a8e971f01b86abd2130d2f1286999d837d"
+          },
+          {
+            "graph": "8d18d8773f22f673e01215c98494ca75da54bc648b665819d1e297d213013d8c",
+            "step": 3,
+            "all": "011d44b4c20c0a009d5481bbfb3ce755d771a00d1b17e84735d744330312536f",
+            "streams": "363fcf5670c61976c7b3ca400513559c808827133bd62c9e53dd72cd84956648",
+            "nodes": 508,
+            "rng": "2511c751db09eb26bfe05d88b85c0c7c8ee0f9d48c49f042a98ca449904cd728",
+            "registry": "ca597d521fb175529eb2468913946b9f350286b20ff83e2566098718deedc341",
+            "objects": 508,
+            "events": "607b2d9997a2e3cb6aedd52c8b03bffa590aefda51453db58df0a674a2898d28"
+          },
+          {
+            "graph": "8d18d8773f22f673e01215c98494ca75da54bc648b665819d1e297d213013d8c",
+            "step": 4,
+            "all": "b9ab9a8ab428807ea461d0d113b181178392372038ef1a50df3a8d600234e7fd",
+            "streams": "5efb77dc5760431e962886951e0f429714597879f9624091ef031bd76bd76d79",
+            "nodes": 508,
+            "rng": "2511c751db09eb26bfe05d88b85c0c7c8ee0f9d48c49f042a98ca449904cd728",
+            "registry": "ec735161b4acdbca60269b7521571f2151f346abb23fd12acf425d415929634b",
+            "objects": 508,
+            "events": "607b2d9997a2e3cb6aedd52c8b03bffa590aefda51453db58df0a674a2898d28"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 5,
+      "original_report_sha256": "b8243b0cb68c328e40a94e60c275a4aa1727b9486cad3fb4d6b723fe74faf643",
+      "candidate_report_sha256": "83b2bf6235ab6f8a67253465face2208ae493550b1e8ade69514cc350ddfc48e"
+    },
+    {
+      "case": "merisier-1-f64-none",
+      "report": {
+        "copies": 1,
+        "outputs": "none",
+        "steps": 4,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+        "seed": 17,
+        "readback_sha256": "15448adfd8473009d5dd09f3c6abf3f990b56dd39ed9438436e35d6a31776591",
+        "export_sha256": "d83d490b129c9e72bc18e5beb63066a5c69246045cdd0bdc4f0a31eb1bb7cc5d",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 0,
+          "mortality_events": 0,
+          "retained_streams": 0,
+          "nodes": 508,
+          "processed_events": 123,
+          "cycle_tail_events": 0,
+          "objects": 508,
+          "plants": 1
+        },
+        "rows": [
+          {
+            "graph": "ca02e56e06927802bfa566cf7fb9050e690b5c221b0a77383b110cc67b677b31",
+            "step": 0,
+            "all": "43c9786803ca6914200ad9f6e5fd9f1174338071e530e83a69cf39088c0d1f66",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 9,
+            "rng": "24c338b1b0d20a998e5b3c6622291c68ea158b08b6876c83fd0f161c87c4bc92",
+            "registry": "d79228afbe1eec902125018a87397c2e9ca6679e2cd63e88a5f044bce8b51428",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "1f11faf77a5b2a99ad7f93e642a24aaf071e52b2998f2e9966590bc114352909",
+            "step": 1,
+            "all": "fbe71679c9d4b891be9abe96fa7d6c7eea03de17d1846352ff1fbfd208b0c480",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 117,
+            "rng": "005160609fb59f627c68ae04c249d41218806aa6a657d9085b3824a00cd58633",
+            "registry": "16a0f20d506a7aa4756d3120ac56b81cec3a730eeba9a0cf9ce63a250454aeb2",
+            "objects": 117,
+            "events": "260e9ef0612b41a5e89368f975d7a8a8e971f01b86abd2130d2f1286999d837d"
+          },
+          {
+            "graph": "1f11faf77a5b2a99ad7f93e642a24aaf071e52b2998f2e9966590bc114352909",
+            "step": 2,
+            "all": "7263060e103688f91366987b41875335659359ef0554df48418a4b1ba281f365",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 117,
+            "rng": "005160609fb59f627c68ae04c249d41218806aa6a657d9085b3824a00cd58633",
+            "registry": "8138eee1f30c2b7655fb96daf6738576920aad3833a88516d72758426fe26e22",
+            "objects": 117,
+            "events": "260e9ef0612b41a5e89368f975d7a8a8e971f01b86abd2130d2f1286999d837d"
+          },
+          {
+            "graph": "8d18d8773f22f673e01215c98494ca75da54bc648b665819d1e297d213013d8c",
+            "step": 3,
+            "all": "1cad973b0595c291f8ced76fffcfb1008c97dc72fe5a70c4ee1b897ce3cd4c7d",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 508,
+            "rng": "2511c751db09eb26bfe05d88b85c0c7c8ee0f9d48c49f042a98ca449904cd728",
+            "registry": "ca597d521fb175529eb2468913946b9f350286b20ff83e2566098718deedc341",
+            "objects": 508,
+            "events": "607b2d9997a2e3cb6aedd52c8b03bffa590aefda51453db58df0a674a2898d28"
+          },
+          {
+            "graph": "8d18d8773f22f673e01215c98494ca75da54bc648b665819d1e297d213013d8c",
+            "step": 4,
+            "all": "b8546bebd006913dbf465121a9cc54ee71998bf94d7faac854416fc492c9c775",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 508,
+            "rng": "2511c751db09eb26bfe05d88b85c0c7c8ee0f9d48c49f042a98ca449904cd728",
+            "registry": "ec735161b4acdbca60269b7521571f2151f346abb23fd12acf425d415929634b",
+            "objects": 508,
+            "events": "607b2d9997a2e3cb6aedd52c8b03bffa590aefda51453db58df0a674a2898d28"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 5,
+      "original_report_sha256": "78adb0a2dcbe3d9f8345450e7ab1109e0aa506386c6a6e58378292ad444c95b3",
+      "candidate_report_sha256": "e9cae4670d3c5c82377b916b5624651d241d8f33c8e3a3115c2e36450f23d608"
+    },
+    {
+      "case": "merisier-4-f64-all",
+      "report": {
+        "copies": 4,
+        "outputs": "all",
+        "steps": 4,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+        "seed": 17,
+        "readback_sha256": "efc05e70bd9e55c4763c377a35cf8e02e29d3048c9c08b5cfe41ba9a3a2d4efb",
+        "export_sha256": "8a36af8c6370289be0ff5befbd2f05e99dfcbdf40747516ac88e80ef00b653eb",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 48,
+          "mortality_events": 0,
+          "retained_streams": 12,
+          "nodes": 1672,
+          "processed_events": 424,
+          "cycle_tail_events": 0,
+          "objects": 1672,
+          "plants": 4
+        },
+        "rows": [
+          {
+            "graph": "864c6510f2691da9d79b785b2da3b79edd875fe79cd0986056cc9b05b50cadef",
+            "step": 0,
+            "all": "167ba3fcabee670b934fba7160e595744d2b0986a4151f7a8ae7444cacb2df67",
+            "streams": "3b8b006d8b21d171d80fca1eccc31cfd5fa49ee5a92ed75656e9803d914fbd76",
+            "nodes": 33,
+            "rng": "ba05b5f90adb849be412c9e3188cf71e9799bdbab40a40f061cc2e5039a23142",
+            "registry": "d3c46ec15d70431efa3e827749b6c621c4c21a44247aa7e97406170398ca315e",
+            "objects": 33,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "569f92028efa75d616dc1b78eec228547882dca12ee420d55833bdeb6b7d8de2",
+            "step": 1,
+            "all": "78d826ad65381b9f796734357f11d2c0c4dd7f48b309eea513103c58f8f679f1",
+            "streams": "fc2275352205d95f138b043f5430299301c8b751179b9ee6fe37ac269c88db5d",
+            "nodes": 459,
+            "rng": "6d658a964d505a755daa19699a3cbf85d05b31a38dc8e471f3e47fc256299a59",
+            "registry": "3374661510ad58f30595c8370576f346b635ea847d8d982f12544b763c32c681",
+            "objects": 459,
+            "events": "e210a4a4e18c0e466e3defeb29fa9058378d11665a36da63dc20c831f62a84b8"
+          },
+          {
+            "graph": "569f92028efa75d616dc1b78eec228547882dca12ee420d55833bdeb6b7d8de2",
+            "step": 2,
+            "all": "6541441ab8e56659032c15632e418e1eae95c3e6147beec92d70e5452234421e",
+            "streams": "3e13a0e466b0ffde882bd5e15e86724833ff811c9c5bbd93f5ae47fa2c27c12d",
+            "nodes": 459,
+            "rng": "6d658a964d505a755daa19699a3cbf85d05b31a38dc8e471f3e47fc256299a59",
+            "registry": "39812553a3a8fed31a356999cd7fc1e635722c79c0bd39297fc6c642d96f69a5",
+            "objects": 459,
+            "events": "e210a4a4e18c0e466e3defeb29fa9058378d11665a36da63dc20c831f62a84b8"
+          },
+          {
+            "graph": "eceecd6e2581ab6d94a44f9526b916360f829eb659489da1f4dfbe82c1a23f94",
+            "step": 3,
+            "all": "9cceb8f6358f78092302e26b2f68072a0e81548781f2b419914585b90db9abb2",
+            "streams": "2088c40685bd4759c2e953f4886068683bec59ccee866d5dd95f4e4c4b5eb617",
+            "nodes": 1672,
+            "rng": "23e1a1086ddcb29d9d5790a21422a564abcb5c19cace1f89de9f9d128d41c4f6",
+            "registry": "f2b772daec81b2d7df5198cf89e88b38ca9723e9cdaff9b09eacb9a4b5dfe188",
+            "objects": 1672,
+            "events": "ddc45859c9b173a5167102827a8930a9c03672e5ddfcd2fa93d9b40d21bf6bad"
+          },
+          {
+            "graph": "eceecd6e2581ab6d94a44f9526b916360f829eb659489da1f4dfbe82c1a23f94",
+            "step": 4,
+            "all": "a25c7b557db421a17f18e8738f176c7e14bcc407b091097bbc699a891845edca",
+            "streams": "49fd4376f83ceb59e90f7a099d71d6bbe57e80ab0344ee246aa2fcc7eb88256e",
+            "nodes": 1672,
+            "rng": "23e1a1086ddcb29d9d5790a21422a564abcb5c19cace1f89de9f9d128d41c4f6",
+            "registry": "ee940e3a094a9ab8fd79d006e65def60325b06cfd915fb759e770f21ad7a1b64",
+            "objects": 1672,
+            "events": "ddc45859c9b173a5167102827a8930a9c03672e5ddfcd2fa93d9b40d21bf6bad"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 5,
+      "original_report_sha256": "8cbb9a95c980d43c83ba21d69f9ff1d3d3218d4cc9cab9b17ce729064d8fd183",
+      "candidate_report_sha256": "50b84ea4b3ae6b0244708e1f1c7546b74439a8fb0ad676e8075258b9ed932457"
+    },
+    {
+      "case": "merisier-4-f64-none",
+      "report": {
+        "copies": 4,
+        "outputs": "none",
+        "steps": 4,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
+        "seed": 17,
+        "readback_sha256": "efc05e70bd9e55c4763c377a35cf8e02e29d3048c9c08b5cfe41ba9a3a2d4efb",
+        "export_sha256": "8a36af8c6370289be0ff5befbd2f05e99dfcbdf40747516ac88e80ef00b653eb",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "work": {
+          "sympodial_nodes": 0,
+          "failed_tests": 0,
+          "retained_samples": 0,
+          "mortality_events": 0,
+          "retained_streams": 0,
+          "nodes": 1672,
+          "processed_events": 424,
+          "cycle_tail_events": 0,
+          "objects": 1672,
+          "plants": 4
+        },
+        "rows": [
+          {
+            "graph": "864c6510f2691da9d79b785b2da3b79edd875fe79cd0986056cc9b05b50cadef",
+            "step": 0,
+            "all": "6c67578b4cd4ff4169ee9312ba73439dbfab0c2a54afce994e03d0a9f320746f",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 33,
+            "rng": "ba05b5f90adb849be412c9e3188cf71e9799bdbab40a40f061cc2e5039a23142",
+            "registry": "d3c46ec15d70431efa3e827749b6c621c4c21a44247aa7e97406170398ca315e",
+            "objects": 33,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "569f92028efa75d616dc1b78eec228547882dca12ee420d55833bdeb6b7d8de2",
+            "step": 1,
+            "all": "76dac815e30df069b7595836b60c939f25b9716d4f57607225a7a5ce3abc270a",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 459,
+            "rng": "6d658a964d505a755daa19699a3cbf85d05b31a38dc8e471f3e47fc256299a59",
+            "registry": "3374661510ad58f30595c8370576f346b635ea847d8d982f12544b763c32c681",
+            "objects": 459,
+            "events": "e210a4a4e18c0e466e3defeb29fa9058378d11665a36da63dc20c831f62a84b8"
+          },
+          {
+            "graph": "569f92028efa75d616dc1b78eec228547882dca12ee420d55833bdeb6b7d8de2",
+            "step": 2,
+            "all": "3109f405b0e45db191deb0cd47deabba4c5c56cdbcb4ff029991d0b1d1a5f296",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 459,
+            "rng": "6d658a964d505a755daa19699a3cbf85d05b31a38dc8e471f3e47fc256299a59",
+            "registry": "39812553a3a8fed31a356999cd7fc1e635722c79c0bd39297fc6c642d96f69a5",
+            "objects": 459,
+            "events": "e210a4a4e18c0e466e3defeb29fa9058378d11665a36da63dc20c831f62a84b8"
+          },
+          {
+            "graph": "eceecd6e2581ab6d94a44f9526b916360f829eb659489da1f4dfbe82c1a23f94",
+            "step": 3,
+            "all": "13ff54327e5d33f0b4ba57e03be0f4c2a1e9e5a68cde5a2ee3382c85e16ab331",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 1672,
+            "rng": "23e1a1086ddcb29d9d5790a21422a564abcb5c19cace1f89de9f9d128d41c4f6",
+            "registry": "f2b772daec81b2d7df5198cf89e88b38ca9723e9cdaff9b09eacb9a4b5dfe188",
+            "objects": 1672,
+            "events": "ddc45859c9b173a5167102827a8930a9c03672e5ddfcd2fa93d9b40d21bf6bad"
+          },
+          {
+            "graph": "eceecd6e2581ab6d94a44f9526b916360f829eb659489da1f4dfbe82c1a23f94",
+            "step": 4,
+            "all": "1dc3b3b17ed96f376b66d0b9b5dc9de6ef800e122043dfbbf141cb342919ac2a",
+            "streams": "cfdc02733095845c0995b3b275c4acf4a09b800b0bd0656d8473f4fb27de6c43",
+            "nodes": 1672,
+            "rng": "23e1a1086ddcb29d9d5790a21422a564abcb5c19cace1f89de9f9d128d41c4f6",
+            "registry": "ee940e3a094a9ab8fd79d006e65def60325b06cfd915fb759e770f21ad7a1b64",
+            "objects": 1672,
+            "events": "ddc45859c9b173a5167102827a8930a9c03672e5ddfcd2fa93d9b40d21bf6bad"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 5,
+      "original_report_sha256": "40ff4392cb2d6e624aa6c88635eaef5dcf62e1bef066dec6f6e4c44c3de02e29",
+      "candidate_report_sha256": "89266505867059b88d928a3df2ecc5e45fd28033bbf76891e509a2b2b2f9d92a"
+    },
+    {
+      "case": "mortality-1-f64-all",
+      "report": {
+        "copies": 1,
+        "outputs": "all",
+        "steps": 2,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "1de48c98cac7a3f39a689474f2712f0d56563efe67ff76135d9392ad4d1d2694",
+        "seed": 17,
+        "readback_sha256": "f197dde428456b9fca904f4d73b4496ef327f3819dd68c36f5c6111c77478dd7",
+        "export_sha256": "70a113a7dfa06de257b55db9591e8d37d0e271043cab4b6b47254bdd731d8d7c",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "rows": [
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 0,
+            "all": "62d687c6f5495ac31968fe823bfbc59cce3f6718785e234a2e023266f9ef654b",
+            "streams": "2f6e4f494afa8f65d71aca0eca4dc9ce5078c6b6ed55544eb2c7d32f42fb8100",
+            "nodes": 9,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "346b216ab75feda7ae78f8b7e95b63e47aa0e9fbfc9257b92e43e6cf326fed43",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "f7c3434ff83be792205c51456dd13135b42a95177d723d2bbc12b351c04228fe",
+            "step": 1,
+            "all": "45d9bebfad6e49e38bddf399eb7127ec2a88981d03b0fb49f8c1e26e9ce6d9fd",
+            "streams": "f011ef769f45c1b4b51511a0d4c6cefdef272b5725e5ac9fcdb7dd862a4611d7",
+            "nodes": 30,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "1db223279cfde0a7e038d7d73aceeb1e4e4e4ab395dce080a202660659b81d4f",
+            "objects": 30,
+            "events": "dbedeafcb0ec2a57fec8b5c0687eb74d9fdbf6368123078e03e11f7b6a3fe174"
+          },
+          {
+            "graph": "f7c3434ff83be792205c51456dd13135b42a95177d723d2bbc12b351c04228fe",
+            "step": 2,
+            "all": "117369c0b7c20f5b619075007dd5dbad78fea886b1bef7185cc1888ffb1e7f5a",
+            "streams": "5163d96fdaa7cad88f88759e01cf2911276b8da8d73dd845a5e34385e12a4e07",
+            "nodes": 30,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "e6956670754133993e186cc61268c566dbc75409ac45d9acbd86f9df4e60baf6",
+            "objects": 30,
+            "events": "dbedeafcb0ec2a57fec8b5c0687eb74d9fdbf6368123078e03e11f7b6a3fe174"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 3,
+      "original_report_sha256": "830e4aa70d87df263501b9b1137f92518b70b4d3895d547f44aac0e4cf1937c5",
+      "candidate_report_sha256": "c6795640a15d2d42915d5e935f41d076d0321c3c943a1990e3ce60e8d24cfd80"
+    },
+    {
+      "case": "rauh-1-f64-all",
+      "report": {
+        "copies": 1,
+        "outputs": "all",
+        "steps": 4,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "c372abd7775c0cf6471e4c83b4b3a174faee3d6ccd896d471109107f1c67f754",
+        "seed": 17,
+        "readback_sha256": "bbf4363d65272b19c2841b61ac1fbf2a4d908eb9476cd8483336cf912e41399b",
+        "export_sha256": "75948cd3c2cfa0acbdc303943632b303a3efa9732b18291a21bbf142703448e2",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "rows": [
+          {
+            "graph": "ca02e56e06927802bfa566cf7fb9050e690b5c221b0a77383b110cc67b677b31",
+            "step": 0,
+            "all": "eaf131f4707544e0020239c702d6e05b40cc887555127b17801f5f2c59aceb6e",
+            "streams": "2f6e4f494afa8f65d71aca0eca4dc9ce5078c6b6ed55544eb2c7d32f42fb8100",
+            "nodes": 9,
+            "rng": "24c338b1b0d20a998e5b3c6622291c68ea158b08b6876c83fd0f161c87c4bc92",
+            "registry": "880ce7f98fe58d4099faf317740df1abd0f0fb1516d84f22da62a9364038e831",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "fb3567838bbc10aef8e95db7f6bea51f16e7c8bc42a771dad24cbc65195447ab",
+            "step": 1,
+            "all": "33de5803fec92ee3d04bf7a9e6a2c3466641246087a49d2f242ebf74cd954b75",
+            "streams": "24a8502798143383038185b18b0ecface16d3a3020354e8a1f7e350a55c641c9",
+            "nodes": 93,
+            "rng": "5fab051f998bbd75c747988f3c34a76e0b424cb688f56f03ddf8e91e38202252",
+            "registry": "341bd32bf375c45c068c7f6e29cf59314ad2bce813911ca42332399bedac217b",
+            "objects": 93,
+            "events": "9652527e9643685ff8abfcc4dba2cc5ff4db36912e1caad7cfed9b31927f9616"
+          },
+          {
+            "graph": "c882a550cbe914637a64ccf21310917615bdd688de7b5ebce196c42d73c2e57e",
+            "step": 2,
+            "all": "16eb2b6da055b6f58a123573d05eee9db513cac86c2573bec81b505e5886b8d8",
+            "streams": "bb8330e40ee41c38f70d0307edebc2b1323cd86860a8c86beef0c3a48043aa40",
+            "nodes": 194,
+            "rng": "7d28b7abafd40798f5420e55428d9c87c5248b3e7e0534eb773aff0244f0a923",
+            "registry": "8a53aeee6507304a0c38f12a8132c380d86f0288bd37e1932532c09ffb1cab46",
+            "objects": 194,
+            "events": "338624c069c23088ec9ad47654f8e86d9ed249ca397f9f76c1547154cd38a083"
+          },
+          {
+            "graph": "75caeddae893d346b6a6db09f1f8f5c86137ed79d72de8fe86d106c47afbcab7",
+            "step": 3,
+            "all": "350cc435846ebc936e5d7c9f19dee3b8ba2f0a8f48e570ab33c85cdcaf463c50",
+            "streams": "e3a974a6f988d1d240367252f6b619dc92b803746924259c36847a6e987b4621",
+            "nodes": 921,
+            "rng": "a31d263f22153902c0ff17c461b0f8db209fe785073ff003e716c7e96fbe4b05",
+            "registry": "9cdfac6723cf5411030931c808b9a842538d01b5afd778b9868c12732f56f32c",
+            "objects": 921,
+            "events": "3efd693cc3b0a516995fe6c15fc4759bf9c7a6458c702338edd4670b97320647"
+          },
+          {
+            "graph": "9fc6585574ee25f73f66a48b3b53c6c42cdce763f10619f0b67a795be187fb9e",
+            "step": 4,
+            "all": "87f0d4d5a13cf9f269987b88c06f2950771d3435bad48df83aadc883df01c243",
+            "streams": "37b9bf2bb66acbe0357738e992fcfab03929fa24a83eb7522916475cb293d076",
+            "nodes": 1077,
+            "rng": "d15efb6662c798003060ad9af3fd4e92d9ebf3f8015eddd5417f555217d582d0",
+            "registry": "19a487541bad3f573b4fb6406f3cd5e08a78b629875ba8211672ac30f240d072",
+            "objects": 1077,
+            "events": "f11a15ef9843716c7466da09d2c4216cbe9b232b097755e5707e33a48ea43f30"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 5,
+      "original_report_sha256": "47ba4addad784b2d84fca82958f7ea003fcd15ad0da820c4f1ed9f91c931d561",
+      "candidate_report_sha256": "d72989cec13aa6ea7ca530e0cd088a9151a8994eaf707bc5f95cb268ec6cdf1f"
+    },
+    {
+      "case": "sympody-1-f64-all",
+      "report": {
+        "copies": 1,
+        "outputs": "all",
+        "steps": 6,
+        "julia_version": "1.13.1",
+        "increment": 0.5,
+        "pse_root": "/private/tmp/pse-regular-port-20261102/baseline/PSE",
+        "input_sha256": "dc65ef38d132859e700359962cbb2960b426dfae9efddcb29b8ceba102f0377a",
+        "seed": 17,
+        "readback_sha256": "b07cadd92725d118c9ab60bf85773847f1c43afb5bd3cf3ff99c3bb62359b0e6",
+        "export_sha256": "b41fc59def72d4370e5033c1e2a80db765cd94415d95873d90e96d05373931f7",
+        "source_root": "/private/tmp/amapsim-ordinary-typing-20261102",
+        "comparison": "full logical values/types/bits; private plan nominal container only normalized",
+        "clock": "Core.Float64",
+        "rows": [
+          {
+            "graph": "a7b5841bbc4420059fa95e3be8491e29391a8d87da91b950a1b0335f8a8de3d8",
+            "step": 0,
+            "all": "12161d07d48fb363110f552dd3cee836be0ba196fc6a603dbc49f9e66e1e1227",
+            "streams": "2f6e4f494afa8f65d71aca0eca4dc9ce5078c6b6ed55544eb2c7d32f42fb8100",
+            "nodes": 9,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "903e4f59cd684186b51f5c90ffab8c01845e902df43e08ae8a0754ede0b9de25",
+            "objects": 9,
+            "events": "b0db44cfc310ffd370eeaa4cfbed72534c04f891f1622982bddb3c226c08228c"
+          },
+          {
+            "graph": "305a8a45d455dc03888446a4c0875d2be9a4d1d463f252b8cd4e712e9f5165e1",
+            "step": 1,
+            "all": "f5cc00c70488c658630c2bf7b4b167a69ad7337aa6d4ea941bd24d33c9377ffb",
+            "streams": "8a375a9466eb1793a0142ef5f3aa70694e9e09108cfcfcb23877ae776c42e592",
+            "nodes": 20,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "12cef09ad05bfe678377022cde94bcff9f8241422fd3ed4962259630a70e224f",
+            "objects": 20,
+            "events": "33ac93f4dd0372cbeb84eeccc6bd002d23f93549c77c58eb8c5ae5b8855d3af8"
+          },
+          {
+            "graph": "f4f7256af9a7954c781ca8b0807a833a380621a2d461893639b574ea345bc7be",
+            "step": 2,
+            "all": "f29c591eab0c6ec9328b7d897ca559e602602722830b490457cfee59d7ee2192",
+            "streams": "abb99edbe451adbde245acf54abb33abb586a04e1612f4bed04723ee146d760e",
+            "nodes": 32,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "5ff498cc022a5378f1a7a2d3306224dfe8d755ef05ce02b1af05793b4e556eff",
+            "objects": 32,
+            "events": "1c89909a8bbac62ab54653fa40892ee542a551cd055ccd52bc14fd2ad44204fc"
+          },
+          {
+            "graph": "7acd9816e3e8b089d77623f6f2d15b950cde6a8f5efe11c3945dd039e481333d",
+            "step": 3,
+            "all": "c136d07bb33e67239b98102327727d203e3d4b1bda4971b2496d24332f8104df",
+            "streams": "5ff2ddc9432cd85ad7d6f146240df27df669f447db606f0400fecefc378a80c0",
+            "nodes": 47,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "7fe98cb3a4a77bd228710e2e862b0490deec8e664558a461feea8417413f266c",
+            "objects": 47,
+            "events": "aa6e7f9d92717b0552f955ab006360dae168f0d44671d7bee5c12d199771dd26"
+          },
+          {
+            "graph": "c0a27fb31f0b404414978913769f28b546a32b96f7f0c64b5e9575da5e524f48",
+            "step": 4,
+            "all": "32b68152f2f8056b67a39c2d0f5042fd5e3927d30cd94ddb216cace90222741b",
+            "streams": "b1cea188a69e4b0f0434d099b713c154adabe2b12fc0ce4fea15f59284da4f7a",
+            "nodes": 69,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "6bb986eed59194ecf85301c01a40ca3a6c00bbd1ca91e08165a10b88f955e3b4",
+            "objects": 69,
+            "events": "eee5abee63941061f39e4c88734633c52d21f291d69da0336b892d9b84a36ff5"
+          },
+          {
+            "graph": "68daef01d5f245c60051938e783ec35f985d4057a14f9cf6fa88d602e72f1161",
+            "step": 5,
+            "all": "acae88eb52e50a28d83d88c51e07ef1f7955537e9b3d438b97639051fd64b025",
+            "streams": "537aee1305c430d5505f990c26e59762324cff405a78df32121afe8960a77a14",
+            "nodes": 88,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "ae4fd6340c1a417364a136745d4c0285743f4de565f8a3e1eadd36929e44a7ac",
+            "objects": 88,
+            "events": "c867f60d1a8f654daeabadb309e5ce451aebb50a30de8260ee70e3be3c9b20a6"
+          },
+          {
+            "graph": "eb90b12edeebdae113dbe35add2f98c7711860a7ca4ac8e431c00d2ee4beef63",
+            "step": 6,
+            "all": "849b8546918f4e82c58a61466565be5808286987aa4dbc6f00d108f80caaf36d",
+            "streams": "043c8f4f484d309b7047328a7e671ba75ec001824ba9b5f67830b5af55a04c58",
+            "nodes": 120,
+            "rng": "44faf5d470e0c7ae4703a6eb69b9a7368d8702db6e84bc62c740e2429d9a9432",
+            "registry": "785d0821ced2e55af42b3a3018369b1dff5b983755a83d406344a255f962c3d6",
+            "objects": 120,
+            "events": "fba85a507fd219036ef4ee449a16171886e2ddba913b4b1554524b441d98586c"
+          }
+        ]
+      },
+      "candidate_source_root": "/private/tmp/amapsim-shared-planner-20261102",
+      "exact_full_boundary_records": 7,
+      "original_report_sha256": "4e56666da19f64c8e3641982e573a2671a1be78ee32862d8951a8f5380980320",
+      "candidate_report_sha256": "c3b2e4c82add9c9c802ae46ace02d233fc499dd06a7aec8346337f51492a5e8f"
+    }
+  ],
+  "excluded_warmups": {
+    "original": [
+      {
+        "case": "branch46-1-f64-all",
+        "trials": 3,
+        "report_sha256": "869419288c2f9ca9d3e7c8870185c02e0f7a1bec4482073511eebbb78098ede3",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "branch46-1-f64-none",
+        "trials": 3,
+        "report_sha256": "24ac7872d08396001975b5ee6c4bdbed4d95cde51d221ebd60e6c297347fd29d",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "branch46-4-f64-all",
+        "trials": 3,
+        "report_sha256": "baf073e461eb7d7fcd7f61741a95f53fd9c9bfac4f99081fcdf5ca3f40425638",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "branch46-4-f64-none",
+        "trials": 3,
+        "report_sha256": "e1295f57cfe4e22cf65b0845be77f7bb450227316981623e9e20248e5b85c908",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-1-f64-all",
+        "trials": 3,
+        "report_sha256": "f94493b23b3d7d80fa624474509487ee72fc26c60870cb5bd2c5c3aa23fc0937",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-1-f64-none",
+        "trials": 3,
+        "report_sha256": "bbfd69fdb365b2952f2d4c1b5e7b1430f8277a89b65f39a4b4d586baa35bda1a",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-4-f64-all",
+        "trials": 3,
+        "report_sha256": "5ed1a4ce433e2225589a17e9fb288fa1362f13fc0251531dc4ecb545f816d0bd",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-4-f64-none",
+        "trials": 3,
+        "report_sha256": "be8a9cb49a3e459a480ba90eb2b253427434884d9bcce8ff053db2cf2b5b0688",
+        "all_phase_compile_recompile_seconds": 0
+      }
+    ],
+    "candidate": [
+      {
+        "case": "branch46-1-f64-all",
+        "trials": 3,
+        "report_sha256": "f9db898551fd40072a618e3e6c16399a3a66287ab4469ac7ae78eac0ad6eed88",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "branch46-1-f64-none",
+        "trials": 3,
+        "report_sha256": "a3796c7554d6d16c56608d4fe12ff14830d8b8ccba438de4878428cadb919c19",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "branch46-4-f64-all",
+        "trials": 3,
+        "report_sha256": "c855fb4e188a2ce44d947de6941918ace0406aa3c995a3444789b42cfbe9ece8",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "branch46-4-f64-none",
+        "trials": 3,
+        "report_sha256": "c6d6279d7610e0797c1b2a6c11454b0e9dcfb5cb11fcec740a20409560ca2544",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-1-f64-all",
+        "trials": 3,
+        "report_sha256": "fca0aa6c86db08f8120c7e565d256b159d2a658c3ed514bfebaf30d441bb0388",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-1-f64-none",
+        "trials": 3,
+        "report_sha256": "543ba3e95c9365b81e137eac99548e16e9b13bea3b91f30cff68fa5c1972c672",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-4-f64-all",
+        "trials": 3,
+        "report_sha256": "00226995afa785edb9f53f4a56aca88ee1842df4e822a96e4d68512cfa5c0e99",
+        "all_phase_compile_recompile_seconds": 0
+      },
+      {
+        "case": "merisier-4-f64-none",
+        "trials": 3,
+        "report_sha256": "40d574996a605f6affd88b26cde032d023364e39ad8ae80e928f7090cc2034d1",
+        "all_phase_compile_recompile_seconds": 0
+      }
+    ]
+  },
+  "accepted_performance_samples": 0
+}

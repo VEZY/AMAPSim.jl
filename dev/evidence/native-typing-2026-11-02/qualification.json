@@ -1,6 +1,11 @@
 {
   "baseline_amap_revision": "86a3215e4a8ec24cb568e238007612e43e9600b5",
-  "combined_pse_candidate_gate": "pending separate validation",
+  "combined_pse_candidate_gate": {
+    "all_30_boundary_hashes_match": true,
+    "assertions": 33,
+    "evidence": "combined-pse-d16.json",
+    "status": "pass"
+  },
   "comparison": {
     "baseline": "/private/tmp/pse-juliac-large-20261102/sources/AMAPSim",
     "baseline_native_sha256": "dc5489bf926afe5b8086238e638376fe57f7f2e6226f1caeaddeb73f8f16d488",

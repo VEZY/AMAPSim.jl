@@ -52,8 +52,10 @@ every step with exact histories and RNG state.
 | Merisier | 4 | 8 | none | 2,604 | 2,599 | 5,683 |
 
 See `qualification.json` for input/source/driver hashes, the fixed PSE source
-inventory and all 30 per-boundary fingerprint hashes. The comparison against a
-separately changed PSE executor remains outside these fixed-PSE source controls.
+inventory and all 30 per-boundary fingerprint hashes. A separate ordinary gate using PSE candidate `d16e8c5d3` also passed 33
+assertions; all 30 fingerprint hashes match the fixed-PSE source controls exactly.
+See `combined-pse-d16.json` for that independent core-compatibility evidence.
+Together the fixed-core and combined-core gates contain 7,897 passing assertions.
 
 Construction, compilation, warm execution and source typing effects require
 separate performance controls. This correctness evidence makes no speed claim.

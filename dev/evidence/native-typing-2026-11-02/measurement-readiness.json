@@ -1,0 +1,25 @@
+{
+  "accepted_measured_trials": 0,
+  "cores": {
+    "candidate": {
+      "all_full_state_rng_history_hashes_pass": true,
+      "cases": 4,
+      "excluded_validated_exact_path_trials": 24,
+      "phase_compile_seconds": 0.0,
+      "source_order": "alternates original/ported between samples"
+    },
+    "fixed": {
+      "all_full_state_rng_history_hashes_pass": true,
+      "cases": 4,
+      "excluded_validated_exact_path_trials": 24,
+      "phase_compile_seconds": 0.0,
+      "source_order": "alternates original/ported between samples"
+    }
+  },
+  "fingerprint_epoch": 2,
+  "measurement_helper_sha256": "3f6ffbe48d2a7fe17e51b14ca924e96ce3d07c1e2774433c107c4d4ee65e5a25",
+  "planned_measured_samples_per_arm_case": 5,
+  "qualification_driver_sha256": "a60b6c569aa9dfe58dab3ca7425b0bef4e59da3105e3ebda72cec9e0e7493df2",
+  "status": "ready",
+  "timed": false
+}

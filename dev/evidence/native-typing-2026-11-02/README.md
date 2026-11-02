@@ -69,3 +69,36 @@ Both source hashes are now asserted equal at each boundary before controls run.
 
 Construction, compilation, warm execution and source typing effects require
 separate performance controls. This correctness evidence makes no speed claim.
+
+## Ordinary phase controls
+
+The measurement helper keeps the original and ported modules loaded once, then
+creates fresh `NativePlant` declarations and a fresh scenario for every trial.
+Each construction uses the original FPA authoring path. No arm receives reused
+parsed parameters, precompiled scientific inputs, or a prepared simulation.
+
+After the source-parity call above, prepare controls in a Kaimon cell:
+
+```julia
+include(joinpath(pkgdir(AMAPSim), "dev", "qualification", "native_typing_measurements.jl"))
+qualified = Dict(
+    "fingerprint_epoch" => report.fingerprint_epoch,
+    "cases" => [Dict(String(k) => v for (k, v) in pairs(row)) for row in report.cases],
+)
+controls = NativeTypingMeasurements.prepare_controls(
+    "/absolute/path/to/untouched-AMAPSim", qualified,
+)
+```
+
+In a later cell, warm each case with `warm_case(controls, index)` and keep those
+records excluded. During a quiet timing window, run
+`measure_case(controls, index; samples=5)`. Source order alternates between
+samples. Every fresh trial validates its complete final state/RNG/history hash
+and actual work counts outside all phase clocks.
+
+Construction, ordinary `run!(steps=0)` preparation, and ordinary
+`continue!(steps=N)` execution have separate elapsed time, bytes, allocation
+counts, GC time, and compilation/recompilation counters. A full collection runs
+before each trial, outside every phase clock. Warmup readiness and excluded-trial
+counts are recorded in `measurement-readiness.json`; no warmup is an accepted
+performance measurement.

@@ -281,6 +281,70 @@ function birth_slots!(plant,axis_id,site_id,lp_id,init,birth,kind::UInt8,age)
     return nothing
 end
 
+# Explicit finite optional-argument barriers; every leaf invokes the original sampler.
+function _closed_sample_immediate_markov_state(rng,zone,age,pos,old,lp,previous_zone::Int,previous_pos::Float64)
+    previous_branching=previous_zone==0 ? nothing : lp.zones[previous_zone].branching
+    previous_position=isnan(previous_pos) ? nothing : previous_pos
+    if old===nothing
+        if previous_branching===nothing
+            if previous_position===nothing
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,nothing;previous_branching=nothing,previous_position=nothing)
+            else
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,nothing;previous_branching=nothing,previous_position=previous_position)
+            end
+        else
+            if previous_position===nothing
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,nothing;previous_branching=previous_branching,previous_position=nothing)
+            else
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,nothing;previous_branching=previous_branching,previous_position=previous_position)
+            end
+        end
+    else
+        if previous_branching===nothing
+            if previous_position===nothing
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,old;previous_branching=nothing,previous_position=nothing)
+            else
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,old;previous_branching=nothing,previous_position=previous_position)
+            end
+        else
+            if previous_position===nothing
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,old;previous_branching=previous_branching,previous_position=nothing)
+            else
+                return AMAPSim.sample_immediate_markov_state(rng,zone,age,pos,old;previous_branching=previous_branching,previous_position=previous_position)
+            end
+        end
+    end
+end
+function _closed_sample_cycle_delayed_markov_state(rng,zone,age,pos,old,previous_initial_probability)
+    if old===nothing
+        if previous_initial_probability===nothing
+            return AMAPSim.sample_cycle_delayed_markov_state(rng,zone,age,pos,nothing;previous_initial_probability=nothing)
+        else
+            return AMAPSim.sample_cycle_delayed_markov_state(rng,zone,age,pos,nothing;previous_initial_probability=previous_initial_probability)
+        end
+    else
+        if previous_initial_probability===nothing
+            return AMAPSim.sample_cycle_delayed_markov_state(rng,zone,age,pos,old;previous_initial_probability=nothing)
+        else
+            return AMAPSim.sample_cycle_delayed_markov_state(rng,zone,age,pos,old;previous_initial_probability=previous_initial_probability)
+        end
+    end
+end
+function _closed_sample_traumatic_markov_state(rng,zone,age,pos,old,previous_initial_probability)
+    if old===nothing
+        if previous_initial_probability===nothing
+            return AMAPSim.sample_traumatic_markov_state(rng,zone,age,pos,nothing;previous_initial_probability=nothing)
+        else
+            return AMAPSim.sample_traumatic_markov_state(rng,zone,age,pos,nothing;previous_initial_probability=previous_initial_probability)
+        end
+    else
+        if previous_initial_probability===nothing
+            return AMAPSim.sample_traumatic_markov_state(rng,zone,age,pos,old;previous_initial_probability=nothing)
+        else
+            return AMAPSim.sample_traumatic_markov_state(rng,zone,age,pos,old;previous_initial_probability=previous_initial_probability)
+        end
+    end
+end
 function immediate!(plant,axis_id,site_id,lp_id,plan,time)
     a=plant.axes[axis_id]; state=a.state; lp=plant.parameters.lateral_productions[lp_id]
     age=plan.reference_age; pos=plan.branch_position; zone_id=plan.branching_zone_index
@@ -302,9 +366,7 @@ function immediate!(plant,axis_id,site_id,lp_id,plan,time)
             old=legacy(a.legacy_states[lp_id]); previous=AMAPSim._immediate_state_from_branching_site(old)
             previous===nothing && old==AMAPSim.BranchingSiteUndefined && pos>0 && state.internode_count_on_axis>1 && (previous=false)
             previous_zone=Int(a.immediate_zones[lp_id]); previous_pos=a.immediate_positions[lp_id]
-            transition=AMAPSim.sample_immediate_markov_state(plant.rng,zone,age,pos,previous;
-                previous_branching=previous_zone==0 ? nothing : lp.zones[previous_zone].branching,
-                previous_position=isnan(previous_pos) ? nothing : previous_pos)
+            transition=_closed_sample_immediate_markov_state(plant.rng,zone,age,pos,previous,lp,previous_zone,previous_pos)
             branched=transition.branched
             code=UInt8(branched ? AMAPSim.BranchingSiteImmediate : AMAPSim.BranchingSiteImmediateUnbranched)
             a.legacy_states=put3(a.legacy_states,lp_id,code)
@@ -458,8 +520,7 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
             prev_p=reset===nothing || physical===nothing ? nothing :
                 value(lp.zones[physical.zone].branching.cycle_delayed_initial_probability,age,
                     position(plant,physical,physical.reference_age,direction;existing=true))
-            transition=AMAPSim.sample_cycle_delayed_markov_state(plant.rng,zone,age,pos,old;
-                previous_initial_probability=prev_p)
+            transition=_closed_sample_cycle_delayed_markov_state(plant.rng,zone,age,pos,old,prev_p)
             emitted=transition.branched
             previous=emitted ? AMAPSim.BranchingSiteCycleDelayed : AMAPSim.BranchingSiteCycleDelayedUnbranched
         else
@@ -469,8 +530,7 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
                 prev_p=reset===nothing || physical===nothing ? nothing :
                     value(lp.zones[physical.zone].branching.traumatic_initial_probability,age,
                         position(plant,physical,physical.reference_age,direction;existing=true))
-                transition=AMAPSim.sample_traumatic_markov_state(plant.rng,zone,age,pos,old;
-                    previous_initial_probability=prev_p)
+                transition=_closed_sample_traumatic_markov_state(plant.rng,zone,age,pos,old,prev_p)
                 emitted=transition.branched
             else
                 transition=AMAPSim.advance_traumatic_semimarkov_state(plant.rng,zone,age,pos,trauma)

@@ -295,6 +295,78 @@ function initialize_apical(parameters,rng::AbstractRNG,age::Real=1.0;rhythm=1.0,
         nothing,0.0,Float64(birth+timing.time_per_test))
 end
 
+# Closed storage for the ORIGINAL planner's finite native payload. Every
+# scientific value and vector reference is preserved; optional values remain
+# optional. No outcome or branch is inferred from benchmark parameter values.
+struct NativeApicalPlan
+    reference_age::Float64
+    starts_growth_unit::Bool
+    starts_cycle::Bool
+    growth_unit_sympody::Union{Nothing,AMAPSim.SympodialTransition}
+    cycle_sympody::Union{Nothing,AMAPSim.SympodialTransition}
+    starts_neoformed_zone::Bool
+    creates_test_site::Bool
+    zone_kind::Symbol
+    zone_test_index::Int
+    realized::Bool
+    cycle_ended::Bool
+    growth_unit_ended::Bool
+    axis_ended::Bool
+    mortality_position::Int
+    mortality_death_position::Union{Nothing,Int}
+    survived::Bool
+    bud_died::Bool
+    cycle_tail_test_count::Int
+    cycle_tail_survival_test_count::Int
+    theoretical_growth_unit_test_count::Int
+    theoretical_growth_unit_end_time::Float64
+    theoretical_growth_unit_duration::Union{Nothing,Float64}
+    branch_position::Int
+    branching_zone_index::Int
+    bearer_axis_internode_index::Int
+    immediate_branches::Vector{NamedTuple}
+    floating_cleanup_lateral_indices::Vector{Int}
+    next_time::Union{Nothing,Float64}
+end
+function _closed_plan(plan)
+    return NativeApicalPlan(
+        getfield(plan,:reference_age)::Float64,
+        getfield(plan,:starts_growth_unit)::Bool,
+        getfield(plan,:starts_cycle)::Bool,
+        getfield(plan,:growth_unit_sympody)::Union{Nothing,AMAPSim.SympodialTransition},
+        getfield(plan,:cycle_sympody)::Union{Nothing,AMAPSim.SympodialTransition},
+        getfield(plan,:starts_neoformed_zone)::Bool,
+        getfield(plan,:creates_test_site)::Bool,
+        getfield(plan,:zone_kind)::Symbol,
+        getfield(plan,:zone_test_index)::Int,
+        getfield(plan,:realized)::Bool,
+        getfield(plan,:cycle_ended)::Bool,
+        getfield(plan,:growth_unit_ended)::Bool,
+        getfield(plan,:axis_ended)::Bool,
+        getfield(plan,:mortality_position)::Int,
+        getfield(plan,:mortality_death_position)::Union{Nothing,Int},
+        getfield(plan,:survived)::Bool,
+        getfield(plan,:bud_died)::Bool,
+        getfield(plan,:cycle_tail_test_count)::Int,
+        getfield(plan,:cycle_tail_survival_test_count)::Int,
+        getfield(plan,:theoretical_growth_unit_test_count)::Int,
+        getfield(plan,:theoretical_growth_unit_end_time)::Float64,
+        getfield(plan,:theoretical_growth_unit_duration)::Union{Nothing,Float64},
+        getfield(plan,:branch_position)::Int,
+        getfield(plan,:branching_zone_index)::Int,
+        getfield(plan,:bearer_axis_internode_index)::Int,
+        getfield(plan,:immediate_branches)::Vector{NamedTuple},
+        getfield(plan,:floating_cleanup_lateral_indices)::Vector{Int},
+        getfield(plan,:next_time)::Union{Nothing,Float64})
+end
+@generated function Base.merge(plan::NativeApicalPlan,overrides::NamedTuple{N}) where {N}
+    names=fieldnames(NativeApicalPlan)
+    all(name->name in names,N) || return :(throw(ArgumentError("unknown NativeApicalPlan override field")))
+    values=[name in N ? :(getfield(overrides,$(QuoteNode(name)))) : :(getfield(plan,$i))
+        for (i,name) in enumerate(names)]
+    return :(NativeApicalPlan($(values...)))
+end
+
 """
 One complete pure apical test, including failed tests, cycle tails, mortality,
 vigor and timing. The returned plan is ready for native arena births/branching;
@@ -303,8 +375,8 @@ this function intentionally does not create or register botanical objects.
 function apical_plan!(state::NativeApicalState,parameters,rng::AbstractRNG,time::Real)
     state.ended && throw(ArgumentError("apical program already ended"))
     iszero(state.growth_unit_node_id) && (state.first_dispatch_time=Float64(time))
-    return AMAPSim._plan_apical_test!(state,rng,parameters,Float64(time),0,0,0.0,
-        false,nothing,nothing,nothing,state.first_dispatch_time)
+    return _closed_plan(AMAPSim._plan_apical_test!(state,rng,parameters,Float64(time),0,0,0.0,
+        false,nothing,nothing,nothing,state.first_dispatch_time))
 end
 
 """End a first immediate GU at its bearer clock without changing nominal cycle laws.
@@ -345,15 +417,15 @@ function finish_apical!(state::NativeApicalState,plan)
         state.cycle_index = 0
         state.test_index_within_growth_unit = 0
         state.test_index_within_cycle = 0
-        state.cycle = nothing
+        setfield!(state,:cycle,nothing)
     elseif plan.cycle_ended
         state.growth_unit_node_id = 1
         state.test_index_within_cycle = 0
-        state.cycle = nothing
+        setfield!(state,:cycle,nothing)
     else
         state.growth_unit_node_id = 1
     end
-    state.next_time = plan.next_time === nothing ? Inf : plan.next_time
+    setfield!(state,:next_time,plan.next_time === nothing ? Inf : (plan.next_time::Float64))
     return state
 end
 

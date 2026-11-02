@@ -376,7 +376,7 @@ function _publisher_spec(plant, group; coupled=false, state=nothing,
     binding = NamedTuple{(revision,)}((PSE.One(within=PSE.Self(),
         application=producer, var=revision),))
     name = early ? Symbol(group.publisher, "_potential") : group.publisher
-    return PSE.ModelSpec(NativePropertyPublisher(defaults, Tuple(properties), revision);
+    return PSE.ModelSpec(NativePropertyPublisher(defaults, _static_properties(properties), revision);
         name, on=PSE.One(id=plant.id),
         inputs=binding,
         outputs_to=(PSE.OutputTo(destination),))
@@ -601,7 +601,7 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
         organ_growth = modeled_growth ? NativeAMAP.OrganGrowthState(numeric_type) : nothing
         state = NativePSEState(native, plant.id,
             copy(plant.product_symbols), _ExposureGroup[],
-            Dict{Tuple{Symbol,Int},PSE.ObjectId}(), geometry, status_factory,
+            Dict{Tuple{Symbol,Int},typeof(native_object_id(plant.id, :Internode, 1))}(), geometry, status_factory,
             control, runtime, development, organ_growth, false)
         states[plant.id] = state
         status = PSE.Status(merge(deepcopy(plant.status),

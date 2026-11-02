@@ -141,12 +141,12 @@ mutable struct _ExposureGroup
     publisher::Symbol
 end
 
-mutable struct NativePSEState{N,F,C,D,G}
+mutable struct NativePSEState{N,F,C,D,G,I<:PSE.ObjectId,R<:PSE.ObjectId}
     native::N
-    plant_id::PSE.ObjectId
+    plant_id::I
     product_symbols::Dict{Int,Symbol}
     groups::Vector{_ExposureGroup}
-    registered::Dict{Tuple{Symbol,Int},PSE.ObjectId}
+    registered::Dict{Tuple{Symbol,Int},R}
     geometry::Bool
     status_factory::F
     growth_control::C
@@ -166,6 +166,15 @@ include("pse_coupled.jl")
 
 abstract type AbstractNativePropertiesModel <: PSE.AbstractModel end
 PSE.process_(::Type{<:AbstractNativePropertiesModel}) = :native_properties
+
+# Fixed property names/sources are adapter metadata, not scientific values.
+# Keep them visible to the compiler while retaining the original publisher kernel.
+struct _StaticProperties{PAIRS} end
+Base.length(::_StaticProperties{PAIRS}) where {PAIRS} = length(PAIRS)
+Base.iterate(::_StaticProperties{PAIRS}) where {PAIRS} = iterate(PAIRS)
+Base.iterate(::_StaticProperties{PAIRS}, state) where {PAIRS} = iterate(PAIRS, state)
+Base.eltype(::Type{<:_StaticProperties}) = Tuple{Symbol,Symbol}
+_static_properties(properties) = _StaticProperties{Tuple((name, source) for (name, source) in properties)}()
 
 struct NativePropertyPublisher{D,P} <: AbstractNativePropertiesModel
     defaults::D

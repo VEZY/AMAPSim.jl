@@ -157,6 +157,12 @@ end
 """Full dimensions and analytic placement, with optional retained C++ axis draws."""
 function geometry!(plant::Engine.NativePlant;geometry_draws=nothing,rng=Random.Xoshiro(0),
     geometry_parameters=nothing, dimension_provider=nothing, observation_times=nothing)
+    return _geometry_typed!(plant,geometry_draws,rng,geometry_parameters,dimension_provider,observation_times)
+end
+# A positional callback barrier preserves its concrete closure type. The entire
+# scientific geometry body below is unchanged.
+function _geometry_typed!(plant::Engine.NativePlant,geometry_draws::F,rng,
+    geometry_parameters,dimension_provider,observation_times) where {F}
     parameters = geometry_parameters === nothing ? plant.parameters : geometry_parameters
     geometry = parameters.axis.geometry
     projections = [(tests=0,growth_units=0) for _ in plant.axes]

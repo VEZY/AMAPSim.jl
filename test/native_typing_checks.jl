@@ -12,8 +12,12 @@ function run_checks()
         model = Native.NativeModel(Checks.BRANCH46; seed=17)
         state = deepcopy(first(model.plant.axes).state)
         rng = deepcopy(model.plant.rng)
-        plan = @inferred Science.apical_plan!(state, model.plant.parameters, rng, state.next_time)
-        @test plan isa Science.NativeApicalPlan
+        args = (state, model.plant.parameters, rng, state.next_time)
+        result_type = Core.Compiler.return_type(Science.apical_plan!, Base.typesof(args...))
+        @test result_type <: Checks.AMAPSim.ApicalPlan
+        @test all(isconcretetype, Base.uniontypes(result_type))
+        plan = Science.apical_plan!(args...)
+        @test plan isa Checks.AMAPSim.ApicalPlan
         @test isconcretetype(typeof(plan))
         updated = merge(plan, (growth_unit_ended=true, next_time=nothing))
         @test updated.growth_unit_ended

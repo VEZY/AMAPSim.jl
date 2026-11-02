@@ -1,5 +1,11 @@
 # Ordinary native-engine typing qualification
 
+> Historical component qualification at commit `40fadc3`. These records and
+> staged timing controls cover the experimental arena/PSE adapter with unchanged
+> package `src/`. The later shared-planner port changes the actual default MTG
+> path and requires separate-package Julia-world comparisons; this paired
+> development-module driver is not evidence for shared-core changes.
+
 This change keeps concrete native planner payloads, projection identities and
 property metadata visible to Julia's compiler. The original botanical samplers
 and geometry implementation remain the source of scientific values. No JuliaC

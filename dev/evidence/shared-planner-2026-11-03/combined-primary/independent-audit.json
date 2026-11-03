@@ -1,0 +1,209 @@
+{
+  "status": "passed",
+  "checks": 1519,
+  "accepted_trials": 80,
+  "excluded_warm_trials": 48,
+  "boundary_records": 64,
+  "packages": 21,
+  "windows": 10,
+  "jobs": 16,
+  "source_hash_sort": "lexical full path strings, matching Julia sort",
+  "rows": [
+    {
+      "case": "branch46-1-f64-all",
+      "execution_ms_before": 4.122458,
+      "execution_ms_after": 4.085333,
+      "execution_ratio": 1.0090873865116992,
+      "elapsed_increase": -0.009005549601718177,
+      "execution_allocation_ratio": 1.0034270569347858,
+      "rng_advanced": false,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 6,
+        "mortality_events": 0,
+        "retained_streams": 3,
+        "nodes": 116,
+        "processed_events": 46,
+        "cycle_tail_events": 0,
+        "objects": 116,
+        "plants": 1
+      }
+    },
+    {
+      "case": "branch46-1-f64-none",
+      "execution_ms_before": 3.8715,
+      "execution_ms_after": 3.9830000000000005,
+      "execution_ratio": 0.9720060256088374,
+      "elapsed_increase": 0.028800206638254,
+      "execution_allocation_ratio": 1.0034187897002942,
+      "rng_advanced": false,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 0,
+        "mortality_events": 0,
+        "retained_streams": 0,
+        "nodes": 116,
+        "processed_events": 46,
+        "cycle_tail_events": 0,
+        "objects": 116,
+        "plants": 1
+      }
+    },
+    {
+      "case": "branch46-4-f64-all",
+      "execution_ms_before": 13.86275,
+      "execution_ms_after": 14.254625,
+      "execution_ratio": 0.9725089225426835,
+      "elapsed_increase": 0.02826820075381864,
+      "execution_allocation_ratio": 1.0100927101748793,
+      "rng_advanced": false,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 24,
+        "mortality_events": 0,
+        "retained_streams": 12,
+        "nodes": 461,
+        "processed_events": 184,
+        "cycle_tail_events": 0,
+        "objects": 461,
+        "plants": 4
+      }
+    },
+    {
+      "case": "branch46-4-f64-none",
+      "execution_ms_before": 13.651958,
+      "execution_ms_after": 13.888958,
+      "execution_ratio": 0.9829360849100416,
+      "elapsed_increase": 0.01736014716716827,
+      "execution_allocation_ratio": 1.0100954311010706,
+      "rng_advanced": false,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 0,
+        "mortality_events": 0,
+        "retained_streams": 0,
+        "nodes": 461,
+        "processed_events": 184,
+        "cycle_tail_events": 0,
+        "objects": 461,
+        "plants": 4
+      }
+    },
+    {
+      "case": "merisier-1-f64-all",
+      "execution_ms_before": 16.44375,
+      "execution_ms_after": 16.745666999999997,
+      "execution_ratio": 0.9819704404727504,
+      "elapsed_increase": 0.018360592930444675,
+      "execution_allocation_ratio": 0.9850990301725187,
+      "rng_advanced": true,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 12,
+        "mortality_events": 0,
+        "retained_streams": 3,
+        "nodes": 508,
+        "processed_events": 123,
+        "cycle_tail_events": 0,
+        "objects": 508,
+        "plants": 1
+      }
+    },
+    {
+      "case": "merisier-1-f64-none",
+      "execution_ms_before": 16.179375,
+      "execution_ms_after": 16.462917,
+      "execution_ratio": 0.9827769282928414,
+      "elapsed_increase": 0.01752490439216592,
+      "execution_allocation_ratio": 0.9850859717232983,
+      "rng_advanced": true,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 0,
+        "mortality_events": 0,
+        "retained_streams": 0,
+        "nodes": 508,
+        "processed_events": 123,
+        "cycle_tail_events": 0,
+        "objects": 508,
+        "plants": 1
+      }
+    },
+    {
+      "case": "merisier-4-f64-all",
+      "execution_ms_before": 53.456458,
+      "execution_ms_after": 55.477,
+      "execution_ratio": 0.9635787443445031,
+      "elapsed_increase": 0.037797902734221456,
+      "execution_allocation_ratio": 1.004654312993787,
+      "rng_advanced": true,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 48,
+        "mortality_events": 0,
+        "retained_streams": 12,
+        "nodes": 1672,
+        "processed_events": 424,
+        "cycle_tail_events": 0,
+        "objects": 1672,
+        "plants": 4
+      }
+    },
+    {
+      "case": "merisier-4-f64-none",
+      "execution_ms_before": 53.381125000000004,
+      "execution_ms_after": 54.935292,
+      "execution_ratio": 0.9717091337204506,
+      "elapsed_increase": 0.029114541890977286,
+      "execution_allocation_ratio": 1.0046543953682747,
+      "rng_advanced": true,
+      "work": {
+        "sympodial_nodes": 0,
+        "failed_tests": 0,
+        "retained_samples": 0,
+        "mortality_events": 0,
+        "retained_streams": 0,
+        "nodes": 1672,
+        "processed_events": 424,
+        "cycle_tail_events": 0,
+        "objects": 1672,
+        "plants": 4
+      }
+    }
+  ],
+  "issues": [],
+  "scope": "independent real raw TOML medians,21loaded source/project fingerprints, SHA/bytewise boundary/export checks, readback/RNG/work metadata,64boundaries andactual STOP/CONTcontainment; noJulia or new scientific rerun",
+  "git_source_provenance": [
+    {
+      "arm": "original",
+      "package": "AMAPSim",
+      "revision": "86a3215",
+      "git_source_image_matches": true
+    },
+    {
+      "arm": "original",
+      "package": "PlantSimEngine",
+      "revision": "48492cb1",
+      "git_source_image_matches": true
+    },
+    {
+      "arm": "candidate",
+      "package": "AMAPSim",
+      "revision": "a05ee61",
+      "git_source_image_matches": true
+    },
+    {
+      "arm": "candidate",
+      "package": "PlantSimEngine",
+      "revision": "16a8ba182",
+      "git_source_image_matches": true
+    }
+  ]
+}

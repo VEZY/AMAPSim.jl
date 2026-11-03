@@ -86,14 +86,24 @@ host = NC.C.run_checks()
 
 # In the JuliaC build session:
 include(joinpath(checks, "downstream_amapsim_build.jl"))
-bundle = build_amap_registry(project=qualification)
+bundle = build_amap_registry(project=qualification,
+    destination=joinpath(qualification, "bundle"))
 launcher = joinpath(bundle.bundle, "bin", "run-pse-program")
-NC.check_native(launcher)
-NC.check_native(launcher; profile=:merisier, nplants=4, steps=8)
+NC.check_native(launcher) # Deterministic smoke check.
+NC.check_native(launcher; profile=:merisier, nplants=4, steps=8) # Stochastic smoke check.
 
 include(joinpath(checks, "downstream_amapsim_relocation.jl"))
 DownstreamAMAPSimRelocation.check_relocation(NC, bundle.bundle;
     evidence=joinpath(qualification, "relocation.json"))
+```
+
+For the bounded admission suite in the same Kaimon session, bind the checks
+module, include the admission file and run its tests:
+
+```julia
+const DownstreamAMAPSimChecks = NC.C
+include(joinpath(checks, "downstream_amapsim_admission_checks.jl"))
+DownstreamAMAPSimAdmissionChecks.run_checks()
 ```
 
 The bundle records its resolved project, source patch, source hashes, compiler
@@ -103,8 +113,17 @@ ordinary PSE. The build uses safe trimming and a generic CPU target.
 `measure_native_case` reports fresh construction/preparation boundaries, JIT
 execution for all controls, and AOT setup/execution separately. Timers exclude
 process startup and the final snapshot encoding; the final snapshot must still
-match original ordinary PSE exactly. Large cases and timing records are retained
-separately. The sum of surviving objects' counters is labelled as such; the
+match original ordinary PSE exactly. Reproduce the seven-case matrix through
+Kaimon on a quiet host, using the generated bundle and a fresh output directory:
+
+```julia
+include(joinpath(checks, "downstream_amapsim_measurements.jl"))
+include(joinpath(checks, "downstream_amapsim_matrix.jl"))
+DownstreamAMAPSimMatrix.run_matrix(DownstreamAMAPSimMeasurements, launcher;
+    destination=joinpath(qualification, "scaling"), samples=3)
+```
+
+Large cases and timing records are retained separately. The sum of surviving objects' counters is labelled as such; the
 registry additionally records actual lifetime counter invocations and removals.
 
 The common-precompiled ordinary factory preserves original plant declaration
@@ -114,6 +133,17 @@ measurement checkpoint. The correction changes no scientific/native kernel.
 Accepted 1/4-plant checkpoints retain their original driver hashes; their graph
 order and execution timing boundary are unaffected. All remaining paths were
 rewarmed and validated before resuming the serialized timing matrix.
+
+## Downstream replay
+
+The [fresh Kaimon replay](results/amapsim_downstream_replay.json) passed 239
+host assertions and 31 admission assertions. A new safe/generic JuliaC bundle
+matched original ordinary PSE byte for byte for Branch46 (one plant, two steps)
+and stochastic Merisier (four plants, eight steps), both with retained outputs.
+The copied bundle also matched the positive-RNG snapshot with a fresh HOME,
+empty external depot and cwd, and Julia and qualification environment variables
+unset. Its 180 resolved dependency entries matched the prepared lock. This
+replay did not collect execution timings.
 
 ## Archived measurements
 
@@ -167,6 +197,6 @@ filtered IN targets, additional input criteria, environments/instances/adapters,
 extra initial metadata and advanced/modified native seed state are rejected.
 Both original profiles still pass exact parity. The executable runtime sections
 remain byte-identical to the measured commit; the final admission record stores
-their hashes. An untimed copied-bundle check also passed with fresh HOME, empty
+their hashes. The historical untimed copied-bundle check passed with fresh HOME, empty
 external depot/cwd, and Julia project/load path unset, reproducing Merisier's
 positive-RNG snapshot exactly. This is a same-host relocation check.

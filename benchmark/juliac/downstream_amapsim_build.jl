@@ -7,6 +7,7 @@ function build_amap_registry(;project,
     destination=mktempdir(;prefix="amap-registry-bundle-"))
     entry=joinpath(@__DIR__,"downstream_amapsim_native_main.jl")
     mkpath(destination)
+    isempty(readdir(destination)) || error("Choose an empty bundle destination")
     return withenv("PSE_AMAPSIM_ADAPTER_PATH"=>ENV["PSE_AMAPSIM_TYPED_PATH"],
         "PSE_AMAPSIM_ADAPTER_VARIANT"=>"typed") do
         _build_amap_registry(entry, project, destination)
@@ -35,7 +36,9 @@ function _build_amap_registry(entry, project, destination)
         "downstream_amapsim_native_codec.jl","downstream_amapsim_fixture.jl",
         "downstream_amapsim_bridge.jl","pse_runtime.jl","pse_runtime_path.jl","downstream_amapsim_typing.py")
     source_hashes=Dict(name=>bytes2hex(sha256(read(joinpath(@__DIR__,name)))) for name in files)
-    source_hashes["PSE/app/src/object_program.jl"]=bytes2hex(sha256(read(joinpath(pse_qualification_root(),"app","src","object_program.jl"))))
+    shared = pse_qualification_root()
+    source_hashes["PSE/app/src/object_program.jl"] = bytes2hex(sha256(read(joinpath(shared, "app", "src", "object_program.jl"))))
+    source_hashes["PSE/launcher.sh"] = bytes2hex(sha256(read(joinpath(shared, "launcher.sh"))))
     open(joinpath(destination,"entry_sources.toml"),"w") do io
         TOML.print(io,source_hashes;sorted=true)
     end

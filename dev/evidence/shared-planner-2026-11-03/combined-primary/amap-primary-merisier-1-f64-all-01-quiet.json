@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "case": "merisier-1-f64-all",
+  "stop": {
+    "event": "stop",
+    "label": "amap-primary-merisier-1-f64-all-01",
+    "pid": 82546,
+    "at": "2026-11-02T23:53:58.860173+00:00",
+    "maximum_s": 55.0
+  },
+  "stop_process_state": "Ts+",
+  "continue_record": {
+    "event": "continue",
+    "label": "amap-primary-merisier-1-f64-all-01",
+    "pid": 82546,
+    "at": "2026-11-02T23:54:30.179627+00:00",
+    "elapsed_s": 31.319325583055615,
+    "released_early": true
+  },
+  "continue_process_state": "Rs+",
+  "whole_jobs_contained": true,
+  "clocks": [
+    {
+      "arm": "original",
+      "case": "merisier-1-f64-all",
+      "job_end_unix": 1793663654.192013,
+      "seconds": 15.248079061508179,
+      "samples": 5,
+      "session": "92cdfcfb",
+      "job_start_unix": 1793663638.943934
+    },
+    {
+      "arm": "candidate",
+      "case": "merisier-1-f64-all",
+      "job_end_unix": 1793663670.012244,
+      "seconds": 15.765261888504028,
+      "samples": 5,
+      "session": "f74b65e0",
+      "job_start_unix": 1793663654.246982
+    }
+  ],
+  "watchdog_stderr": ""
+}

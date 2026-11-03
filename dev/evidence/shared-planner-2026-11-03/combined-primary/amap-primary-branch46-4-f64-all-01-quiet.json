@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "case": "branch46-4-f64-all",
+  "stop": {
+    "event": "stop",
+    "label": "amap-primary-branch46-4-f64-all-01",
+    "pid": 82546,
+    "at": "2026-11-02T23:52:36.653758+00:00",
+    "maximum_s": 55.0
+  },
+  "stop_process_state": "Ts+",
+  "continue_record": {
+    "event": "continue",
+    "label": "amap-primary-branch46-4-f64-all-01",
+    "pid": 82546,
+    "at": "2026-11-02T23:53:02.696413+00:00",
+    "elapsed_s": 26.042548458091915,
+    "released_early": true
+  },
+  "continue_process_state": "Rs+",
+  "whole_jobs_contained": true,
+  "clocks": [
+    {
+      "arm": "original",
+      "case": "branch46-4-f64-all",
+      "job_end_unix": 1793663569.340405,
+      "seconds": 12.617352962493896,
+      "samples": 5,
+      "session": "92cdfcfb",
+      "job_start_unix": 1793663556.723052
+    },
+    {
+      "arm": "candidate",
+      "case": "branch46-4-f64-all",
+      "job_end_unix": 1793663582.61574,
+      "seconds": 13.206541061401367,
+      "samples": 5,
+      "session": "f74b65e0",
+      "job_start_unix": 1793663569.409199
+    }
+  ],
+  "watchdog_stderr": ""
+}

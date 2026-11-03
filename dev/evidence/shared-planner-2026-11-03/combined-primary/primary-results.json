@@ -1,0 +1,1108 @@
+{
+  "status": "complete",
+  "scope": "ordinary default MTG engine; originalAMAP86a/PSE484 versus sharedAMAPa05ee61/PSE16a8",
+  "case_count": 8,
+  "samples_per_arm_case": 5,
+  "accepted_trials": 80,
+  "excluded_accepted_trials": 0,
+  "whole_job_containment": true,
+  "phase_compilation_seconds": 0,
+  "quiet_windows": [
+    {
+      "status": "complete",
+      "case": "branch46-1-f64-all",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-branch46-1-f64-all-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:51:44.952940+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-branch46-1-f64-all-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:51:56.463614+00:00",
+        "elapsed_s": 11.510665250010788,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "original",
+          "case": "branch46-1-f64-all",
+          "job_end_unix": 1793663510.553079,
+          "seconds": 5.407646894454956,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663505.145432
+        },
+        {
+          "arm": "candidate",
+          "case": "branch46-1-f64-all",
+          "job_end_unix": 1793663516.397989,
+          "seconds": 5.5598180294036865,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663510.838171
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "branch46-1-f64-none",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-branch46-1-f64-none-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:52:11.599992+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-branch46-1-f64-none-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:52:21.529255+00:00",
+        "elapsed_s": 9.92925520800054,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "candidate",
+          "case": "branch46-1-f64-none",
+          "job_end_unix": 1793663536.491371,
+          "seconds": 4.816854953765869,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663531.674516
+        },
+        {
+          "arm": "original",
+          "case": "branch46-1-f64-none",
+          "job_end_unix": 1793663541.380751,
+          "seconds": 4.853989839553833,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663536.526761
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "branch46-4-f64-all",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-branch46-4-f64-all-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:52:36.653758+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-branch46-4-f64-all-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:53:02.696413+00:00",
+        "elapsed_s": 26.042548458091915,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "original",
+          "case": "branch46-4-f64-all",
+          "job_end_unix": 1793663569.340405,
+          "seconds": 12.617352962493896,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663556.723052
+        },
+        {
+          "arm": "candidate",
+          "case": "branch46-4-f64-all",
+          "job_end_unix": 1793663582.61574,
+          "seconds": 13.206541061401367,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663569.409199
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "branch46-4-f64-none",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-branch46-4-f64-none-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:53:17.840982+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-branch46-4-f64-none-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:53:43.738907+00:00",
+        "elapsed_s": 25.897855249932036,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "candidate",
+          "case": "branch46-4-f64-none",
+          "job_end_unix": 1793663610.566627,
+          "seconds": 12.658819913864136,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663597.907807
+        },
+        {
+          "arm": "original",
+          "case": "branch46-4-f64-none",
+          "job_end_unix": 1793663623.641319,
+          "seconds": 13.029892921447754,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663610.611426
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "merisier-1-f64-all",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-merisier-1-f64-all-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:53:58.860173+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-merisier-1-f64-all-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:54:30.179627+00:00",
+        "elapsed_s": 31.319325583055615,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "original",
+          "case": "merisier-1-f64-all",
+          "job_end_unix": 1793663654.192013,
+          "seconds": 15.248079061508179,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663638.943934
+        },
+        {
+          "arm": "candidate",
+          "case": "merisier-1-f64-all",
+          "job_end_unix": 1793663670.012244,
+          "seconds": 15.765261888504028,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663654.246982
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "merisier-1-f64-none",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-merisier-1-f64-none-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:55:48.507391+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-merisier-1-f64-none-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:56:19.534027+00:00",
+        "elapsed_s": 31.02651866711676,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "candidate",
+          "case": "merisier-1-f64-none",
+          "job_end_unix": 1793663763.693369,
+          "seconds": 15.143390893936157,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663748.549978
+        },
+        {
+          "arm": "original",
+          "case": "merisier-1-f64-none",
+          "job_end_unix": 1793663779.402788,
+          "seconds": 15.59977102279663,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663763.803017
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "merisier-4-f64-all",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-merisier-4-f64-all-candidate-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:57:40.818583+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-merisier-4-f64-all-candidate-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:58:32.342258+00:00",
+        "elapsed_s": 51.52339604101144,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "candidate",
+          "case": "merisier-4-f64-all",
+          "job_end_unix": 1793663912.232327,
+          "seconds": 51.330113887786865,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663860.902213
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "merisier-4-f64-all",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-merisier-4-f64-all-original-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:56:34.678661+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-merisier-4-f64-all-original-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:57:25.675631+00:00",
+        "elapsed_s": 50.99668095912784,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "original",
+          "case": "merisier-4-f64-all",
+          "job_end_unix": 1793663845.459477,
+          "seconds": 50.71315383911133,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663794.746323
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "merisier-4-f64-none",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-merisier-4-f64-none-candidate-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:59:54.337099+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-merisier-4-f64-none-candidate-01",
+        "pid": 82546,
+        "at": "2026-11-03T00:00:45.715733+00:00",
+        "elapsed_s": 51.378358124988154,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "candidate",
+          "case": "merisier-4-f64-none",
+          "job_end_unix": 1793664045.644171,
+          "seconds": 51.23017406463623,
+          "samples": 5,
+          "session": "f74b65e0",
+          "job_start_unix": 1793663994.413997
+        }
+      ],
+      "watchdog_stderr": ""
+    },
+    {
+      "status": "complete",
+      "case": "merisier-4-f64-none",
+      "stop": {
+        "event": "stop",
+        "label": "amap-primary-merisier-4-f64-none-original-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:58:47.480401+00:00",
+        "maximum_s": 55.0
+      },
+      "stop_process_state": "Ts+",
+      "continue_record": {
+        "event": "continue",
+        "label": "amap-primary-merisier-4-f64-none-original-01",
+        "pid": 82546,
+        "at": "2026-11-02T23:59:39.203820+00:00",
+        "elapsed_s": 51.72311183298007,
+        "released_early": true
+      },
+      "continue_process_state": "Rs+",
+      "whole_jobs_contained": true,
+      "clocks": [
+        {
+          "arm": "original",
+          "case": "merisier-4-f64-none",
+          "job_end_unix": 1793663979.091334,
+          "seconds": 51.522582054138184,
+          "samples": 5,
+          "session": "92cdfcfb",
+          "job_start_unix": 1793663927.568752
+        }
+      ],
+      "watchdog_stderr": ""
+    }
+  ],
+  "source_and_dependency_images_unchanged_after_measurements": true,
+  "common_project_manifest_unchanged": true,
+  "rows": [
+    {
+      "case": "branch46-1-f64-all",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.000978709,
+              "bytes": 979048,
+              "allocations": 17848,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000408917,
+              "bytes": 53056,
+              "allocations": 767,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.004122458,
+              "bytes": 1998216,
+              "allocations": 37367,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.005510084,
+              "bytes": 3030320,
+              "allocations": 55982,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "64507d4e356ef7baece511079a6de51e8afd8ae8b92c63ab8eb30e42e41ae3b9",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.000936125,
+              "bytes": 979048,
+              "allocations": 17848,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.00043125,
+              "bytes": 53152,
+              "allocations": 768,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.004085333,
+              "bytes": 2005064,
+              "allocations": 37451,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.005419541999999999,
+              "bytes": 3037264,
+              "allocations": 56067,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "696d8904cc274e958eef3193d3069e8c68334aaa2f83509e220e13a6131d5ff0",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 1.0454896514888503,
+        "preparation": 0.9482133333333334,
+        "execution": 1.0090873865116992,
+        "phase_sum": 1.0167065777883078
+      }
+    },
+    {
+      "case": "branch46-1-f64-none",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.00085775,
+              "bytes": 979048,
+              "allocations": 17848,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000325417,
+              "bytes": 46928,
+              "allocations": 672,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.0038715,
+              "bytes": 1993688,
+              "allocations": 37266,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.005100375,
+              "bytes": 3019744,
+              "allocations": 55788,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "5b878ea0a205b12dcd7a48a92ab4dfabff44cb50b53db3fb653763c2ac3b75d7",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.000868666,
+              "bytes": 979048,
+              "allocations": 17848,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.0003375,
+              "bytes": 47008,
+              "allocations": 673,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.003983,
+              "bytes": 2000504,
+              "allocations": 37350,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.005170500000000001,
+              "bytes": 3026560,
+              "allocations": 55871,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "9bbfa1c7fa33c10b4028572585bf7f2a8e78d0b27706bcf272d8299ab3e90307",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 0.9874336050910246,
+        "preparation": 0.9641985185185185,
+        "execution": 0.9720060256088374,
+        "phase_sum": 0.9864374818682912
+      }
+    },
+    {
+      "case": "branch46-4-f64-all",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.001063417,
+              "bytes": 1133848,
+              "allocations": 20356,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000410125,
+              "bytes": 91536,
+              "allocations": 1327,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.01386275,
+              "bytes": 7710912,
+              "allocations": 145585,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.015341834,
+              "bytes": 8936296,
+              "allocations": 167268,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "b0fda0a5bd1bb4e77f4208f9de11e6d157ba44121cb4353a98b45631a72875dd",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.001145125,
+              "bytes": 1133848,
+              "allocations": 20356,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.0004755,
+              "bytes": 91536,
+              "allocations": 1322,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.014254625,
+              "bytes": 7788736,
+              "allocations": 146445,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.015937459,
+              "bytes": 9014120,
+              "allocations": 168123,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "753174d39ce78785958e9df8c4403300d294f86f8a3b56cde480f0ef44d90df2",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 0.9286470909289379,
+        "preparation": 0.8625131440588854,
+        "execution": 0.9725089225426835,
+        "phase_sum": 0.9626273548374304
+      }
+    },
+    {
+      "case": "branch46-4-f64-none",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.001088125,
+              "bytes": 1133848,
+              "allocations": 20356,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000397166,
+              "bytes": 73824,
+              "allocations": 1101,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.013651958,
+              "bytes": 7705664,
+              "allocations": 145475,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.015170541000000001,
+              "bytes": 8913336,
+              "allocations": 166932,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "cb50059a8f5db5bfb4a24c075fab5dc3190f58c9f203aa2712d101cd3e0a12e2",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.001047708,
+              "bytes": 1133848,
+              "allocations": 20356,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000397333,
+              "bytes": 73808,
+              "allocations": 1096,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.013888958,
+              "bytes": 7783456,
+              "allocations": 146335,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.015333999,
+              "bytes": 8991112,
+              "allocations": 167787,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "262a15cf85ce6917043e76c02f25e670de58d4f36947f862e4761d55e1c434ef",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 1.0385765881333346,
+        "preparation": 0.9995796976339746,
+        "execution": 0.9829360849100416,
+        "phase_sum": 0.9893401584283397
+      }
+    },
+    {
+      "case": "merisier-1-f64-all",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.0023635,
+              "bytes": 4522408,
+              "allocations": 79999,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000373167,
+              "bytes": 53056,
+              "allocations": 767,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.01644375,
+              "bytes": 8224968,
+              "allocations": 157600,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.01912775,
+              "bytes": 12800432,
+              "allocations": 238366,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "50d8239492b622ed5c07b45a3bffac113396808c50b51bff11c74ca55ca6035e",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.002606417,
+              "bytes": 4522408,
+              "allocations": 79999,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000404208,
+              "bytes": 53152,
+              "allocations": 768,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.016745667,
+              "bytes": 8102408,
+              "allocations": 157059,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.019963458,
+              "bytes": 12677968,
+              "allocations": 237826,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "46c17ef0ecceebc020400e3eae85cfe94661629ed3c89afe8489c9c59f6c10ac",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 0.9068004083767103,
+        "preparation": 0.9232053794086214,
+        "execution": 0.9819704404727504,
+        "phase_sum": 0.9581381141483604
+      }
+    },
+    {
+      "case": "merisier-1-f64-none",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.002359542,
+              "bytes": 4522408,
+              "allocations": 79999,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000320208,
+              "bytes": 46928,
+              "allocations": 672,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.016179375,
+              "bytes": 8219912,
+              "allocations": 157496,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.018859125,
+              "bytes": 12789248,
+              "allocations": 238167,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "e07dfddacf2a8b710810de754633f66f91308ff6c6aeb0f42cb6ea7732f1e18a",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.002353,
+              "bytes": 4522408,
+              "allocations": 79999,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.00034175,
+              "bytes": 47008,
+              "allocations": 673,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.016462917,
+              "bytes": 8097320,
+              "allocations": 156955,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.0191825,
+              "bytes": 12666736,
+              "allocations": 237627,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "9d260ece47dced52825fae5838e721563130ffe83689f067d55c3f9d732a201b",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 1.0027802804929877,
+        "preparation": 0.9369656181419166,
+        "execution": 0.9827769282928414,
+        "phase_sum": 0.9831421868890916
+      }
+    },
+    {
+      "case": "merisier-4-f64-all",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.002508625,
+              "bytes": 4679944,
+              "allocations": 82570,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.00042375,
+              "bytes": 91536,
+              "allocations": 1327,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.053456458,
+              "bytes": 27391368,
+              "allocations": 542186,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.056566542,
+              "bytes": 32162848,
+              "allocations": 626083,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "ad66f41adc7e6ddf32ea33db8e76f32525e16f61cfa4ba1ef924b1d17f16e23d",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.0027065,
+              "bytes": 4680024,
+              "allocations": 82572,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000705875,
+              "bytes": 91536,
+              "allocations": 1322,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.055477,
+              "bytes": 27518856,
+              "allocations": 542510,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.058854042,
+              "bytes": 32290416,
+              "allocations": 626404,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "59c92d2fb583612e03dec62aa2775f657e30f641e78c919779eef9a001b7c5e5",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 0.926888970995751,
+        "preparation": 0.600318753320347,
+        "execution": 0.9635787443445031,
+        "phase_sum": 0.9611326610328649
+      }
+    },
+    {
+      "case": "merisier-4-f64-none",
+      "arms": {
+        "original": {
+          "medians": {
+            "construction": {
+              "seconds": 0.002643416,
+              "bytes": 4679944,
+              "allocations": 82570,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.0003755,
+              "bytes": 73824,
+              "allocations": 1101,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.053381125,
+              "bytes": 27384008,
+              "allocations": 542064,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.056284208,
+              "bytes": 32137776,
+              "allocations": 625735,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "a0b2e40602b20a02c788e12f164acb56e9c1a1f8a0fb58784d43eabaa1409405",
+          "samples": 5,
+          "source_sha256": "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c",
+          "pse_sha256": "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+        },
+        "candidate": {
+          "medians": {
+            "construction": {
+              "seconds": 0.002689667,
+              "bytes": 4679944,
+              "allocations": 82570,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "preparation": {
+              "seconds": 0.000508167,
+              "bytes": 73808,
+              "allocations": 1096,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "execution": {
+              "seconds": 0.054935292,
+              "bytes": 27511464,
+              "allocations": 542388,
+              "gc_seconds": 0.0,
+              "compile_seconds": 0.0,
+              "recompile_seconds": 0.0
+            },
+            "phase_sum": {
+              "seconds": 0.058100084,
+              "bytes": 32265216,
+              "allocations": 626054,
+              "gc_seconds": 0.0
+            }
+          },
+          "report_sha256": "687a6a2586601658ccd201f07c26b8fbd2804d460b74519194a95a6f3a5850b1",
+          "samples": 5,
+          "source_sha256": "a572ba492b1c78d36852d3b58e33f1ed713c6aef3962b02b302d14029487d70e",
+          "pse_sha256": "14ff47e8e7979f78dc0356d34ff0549a4ff4b7843f695ae6f7d645583c496f2e"
+        }
+      },
+      "ratios_original_over_candidate": {
+        "construction": 0.982804191002083,
+        "preparation": 0.738930312279231,
+        "execution": 0.9717091337204506,
+        "phase_sum": 0.9687457250492099
+      }
+    }
+  ],
+  "attribution": "Combined AMAP shared-core and ordinary PSE changes; not an AMAP-only causal estimate",
+  "validation": "Complete logical state, actual numeric bits/types and array shapes, geometry, histories and RNG per trial; private plan nominal container alone normalized"
+}

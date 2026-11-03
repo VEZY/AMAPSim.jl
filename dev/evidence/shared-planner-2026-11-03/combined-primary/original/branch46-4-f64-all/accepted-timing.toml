@@ -1,0 +1,219 @@
+timed = true
+validation_outside_clocks = true
+pse_root = "/private/tmp/pse-regular-port-20261102/baseline/PSE"
+pse_sha256 = "1fa0659f6b9bc3238dfd04f2fe93d9da873fecf2c10d0c6fe26d90d55a06c908"
+source_root = "/private/tmp/pse-juliac-large-20261102/sources/AMAPSim"
+samples = 5
+source_sha256 = "1ecc8f4ef84fc28b8a6a8dd6270cb3bdd6b26c52c7aec7d45af07e17e31ced0c"
+gc_before_each_trial = true
+
+[boundaries]
+construction = "original FPA parsing + default MTG topology/build_model"
+execution = "ordinary PSE.continue!(steps=N)"
+preparation = "ordinary PSE.run!(steps=0)"
+
+[configuration]
+clock = "Core.Float64"
+input = "/private/tmp/pse-juliac-large-20261102/sources/AMAPSim/test/fixtures/native_arena/branch46.fpa"
+copies = 4
+increment = 0.5
+outputs = "all"
+steps = 2
+input_sha256 = "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0"
+seed = 17
+
+[[rows]]
+fingerprint = "9eeaf20a8061366d9f5a752f1287795e52065ec25e358c7b43c611fc772e83dd"
+sample = 1
+
+    [rows.construction]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001399792
+    bytes = 1134040
+    compile_seconds = 0.0
+    allocations = 20360
+
+    [rows.work]
+    sympodial_nodes = 0
+    failed_tests = 0
+    retained_samples = 24
+    mortality_events = 0
+    retained_streams = 12
+    nodes = 461
+    processed_events = 184
+    cycle_tail_events = 0
+    objects = 461
+    plants = 4
+
+    [rows.execution]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.014154583
+    bytes = 7710912
+    compile_seconds = 0.0
+    allocations = 145585
+
+    [rows.preparation]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000788959
+    bytes = 92400
+    compile_seconds = 0.0
+    allocations = 1346
+[[rows]]
+fingerprint = "9eeaf20a8061366d9f5a752f1287795e52065ec25e358c7b43c611fc772e83dd"
+sample = 2
+
+    [rows.construction]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001063417
+    bytes = 1133928
+    compile_seconds = 0.0
+    allocations = 20358
+
+    [rows.work]
+    sympodial_nodes = 0
+    failed_tests = 0
+    retained_samples = 24
+    mortality_events = 0
+    retained_streams = 12
+    nodes = 461
+    processed_events = 184
+    cycle_tail_events = 0
+    objects = 461
+    plants = 4
+
+    [rows.execution]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.01386275
+    bytes = 7710912
+    compile_seconds = 0.0
+    allocations = 145585
+
+    [rows.preparation]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000415667
+    bytes = 91536
+    compile_seconds = 0.0
+    allocations = 1327
+[[rows]]
+fingerprint = "9eeaf20a8061366d9f5a752f1287795e52065ec25e358c7b43c611fc772e83dd"
+sample = 3
+
+    [rows.construction]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001206042
+    bytes = 1133848
+    compile_seconds = 0.0
+    allocations = 20356
+
+    [rows.work]
+    sympodial_nodes = 0
+    failed_tests = 0
+    retained_samples = 24
+    mortality_events = 0
+    retained_streams = 12
+    nodes = 461
+    processed_events = 184
+    cycle_tail_events = 0
+    objects = 461
+    plants = 4
+
+    [rows.execution]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.01403625
+    bytes = 7710912
+    compile_seconds = 0.0
+    allocations = 145585
+
+    [rows.preparation]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000410125
+    bytes = 91536
+    compile_seconds = 0.0
+    allocations = 1327
+[[rows]]
+fingerprint = "9eeaf20a8061366d9f5a752f1287795e52065ec25e358c7b43c611fc772e83dd"
+sample = 4
+
+    [rows.construction]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.001041875
+    bytes = 1133848
+    compile_seconds = 0.0
+    allocations = 20356
+
+    [rows.work]
+    sympodial_nodes = 0
+    failed_tests = 0
+    retained_samples = 24
+    mortality_events = 0
+    retained_streams = 12
+    nodes = 461
+    processed_events = 184
+    cycle_tail_events = 0
+    objects = 461
+    plants = 4
+
+    [rows.execution]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.013530541
+    bytes = 7710912
+    compile_seconds = 0.0
+    allocations = 145585
+
+    [rows.preparation]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000405416
+    bytes = 91536
+    compile_seconds = 0.0
+    allocations = 1327
+[[rows]]
+fingerprint = "9eeaf20a8061366d9f5a752f1287795e52065ec25e358c7b43c611fc772e83dd"
+sample = 5
+
+    [rows.construction]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.00104175
+    bytes = 1133848
+    compile_seconds = 0.0
+    allocations = 20356
+
+    [rows.work]
+    sympodial_nodes = 0
+    failed_tests = 0
+    retained_samples = 24
+    mortality_events = 0
+    retained_streams = 12
+    nodes = 461
+    processed_events = 184
+    cycle_tail_events = 0
+    objects = 461
+    plants = 4
+
+    [rows.execution]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.013572084
+    bytes = 7710912
+    compile_seconds = 0.0
+    allocations = 145585
+
+    [rows.preparation]
+    gc_seconds = 0.0
+    recompile_seconds = 0.0
+    seconds = 0.000406458
+    bytes = 91536
+    compile_seconds = 0.0
+    allocations = 1327

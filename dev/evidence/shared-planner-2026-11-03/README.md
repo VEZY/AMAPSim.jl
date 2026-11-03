@@ -44,8 +44,9 @@ Some checks overlap: these counts are not a unique aggregate total.
 
 All 48 excluded primary warmup trials (eight cases × three trials × two source
 worlds) have zero construction/preparation/execution compilation and recompilation
-counters. They are **not accepted performance measurements**. The separately
-requested clean combined-PSE benchmark remains pending in this checkpoint.
+counters. They are **not accepted performance measurements**. The separately requested clean combined-PSE benchmark is reported in
+[combined-primary](combined-primary/README.md). It shows flat/slightly slower warm
+runtime, not a performance win; the source-only cohort remains unmeasured.
 
 ## Reproduction and boundaries
 

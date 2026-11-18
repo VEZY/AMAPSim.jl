@@ -466,7 +466,9 @@ function _geometry_snapshot(state, symbol, record)
         diameter_bottom=record.diameter_bottom)
 end
 
-function _synchronize!(model, state)
+_register_initial_object!(model, object) = PSE._register_model_objects!(model, PSE.Object[object])
+
+function _synchronize!(model, state, register! = PSE.register_object!)
     isempty(state.groups) && return nothing
     desired = Dict{Tuple{Symbol,Int},Any}()
     for group in state.groups
@@ -489,7 +491,7 @@ function _synchronize!(model, state)
                 species=PSE.model_object(model, state.plant_id).species, parent=parent,
                 geometry=geometry,
                 status=_initial_status(state, group, slot, record))
-            PSE.register_object!(model, object)
+            register!(model, object)
             state.registered[key] = id
         else
             id = state.registered[key]
@@ -617,12 +619,14 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     if growth_models !== nothing
         supplied = (supplied..., _growth_application_specs(growth_models, plant_ids)...)
     end
-    model = PSE.CompositeModel(objects...; applications=supplied, instances=instances,
+    # Projection planning needs the mounted topology, but the complete model
+    # interface is known only after its architecture and publishers are added.
+    model = PSE._assemble_composite_model(objects...; applications=supplied, instances=instances,
         environment=environment)
     _validate_target_scales(model, mappings)
     aliases = _property_aliases(properties)
-    # Construction-time access only: the constructor has already mounted every
-    # instance declaration; no compiled cache or runtime exists yet.
+    # Construction-time access only: the assembler has already mounted every
+    # instance declaration; no prepared Status schema or runtime exists yet.
     publishers = Any[]
     for (plant_index, plant) in enumerate(declarations)
         state = states[plant.id]
@@ -680,8 +684,11 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     end
     append!(model.applications, publishers)
     for plant in declarations
-        isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id])
+        isempty(states[plant.id].groups) || _synchronize!(model, states[plant.id], _register_initial_object!)
         _validate_publisher_domains(model, states[plant.id])
     end
-    return model
+    # Finalize once through the same canonical pass as CompositeModel, after
+    # the last configuration mutation. Kernels never see the authoring shell.
+    preparation = PSE._scenario_preparation(model)
+    return PSE._install_prepared_canonical_registry(model, preparation)
 end

@@ -1,0 +1,22 @@
+name = "AMAPSimValidationApp"
+uuid = "41b56974-c7de-4dfc-9a22-73d08660c94d"
+version = "0.1.0"
+
+[deps]
+PlantGeom = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
+AMAPSim = "976a412c-0a3f-5fcc-b76f-370f5516f661"
+PlantSimEngine = "9a576370-710b-4269-adf9-4f603a9c6423"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+
+[sources]
+AMAPSim = {path = "../../.."}
+PlantSimEngine = {url = "https://github.com/VirtualPlantLab/PlantSimEngine.jl", rev = "82ff9e6d79498ed406a5dc2f6eb386d900a9b86c"}
+PlantGeom = {url = "https://github.com/VEZY/PlantGeom.jl", rev = "1e00511430def53c2a24790f4a8b9a57aa39fac2"}
+
+[compat]
+PlantSimEngine = "0.15.1"
+julia = "1.13"

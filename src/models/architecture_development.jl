@@ -1908,13 +1908,9 @@ function _add_hierarchy_node!(
         node_scale;
         index=index,
         attributes=attributes,
-        # The AMAPSim status adapter adds runtime state only for Plant nodes.
-        # Every other hierarchy node is fully described by its creation
-        # attributes, so asking PSE to call the adapter would construct and
-        # immediately discard one equivalent Status. Keep the adapter for an
-        # explicitly declared :Plant product to preserve that existing path.
-        use_status_adapter=
-            Symbol(node_symbol) === AMAPSIM_MTG_SYMBOLS.plant,
+        # Growth supplies its initial values explicitly; MTG annotations alone
+        # are no longer imported into the canonical runtime Status by PSE.
+        initial_status=attributes,
     )
     # add_organ! returns the canonical registry Status, not a kernel-local view.
     return PlantSimEngine.source_node(context, status)

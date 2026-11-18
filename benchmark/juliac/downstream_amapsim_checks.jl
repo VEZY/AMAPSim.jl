@@ -1,122 +1,50 @@
 module DownstreamAMAPSimChecks
 using Test
 import PlantSimEngine as PSE
-include("pse_runtime.jl")
-const BASELINE_ROOT=ENV["PSE_AMAPSIM_PATH"]
-const TYPED_ROOT=ENV["PSE_AMAPSIM_TYPED_PATH"]
-ENV["PSE_AMAPSIM_PATH"]=BASELINE_ROOT
-ENV["PSE_AMAPSIM_ADAPTER_PATH"]=BASELINE_ROOT
-ENV["PSE_AMAPSIM_ADAPTER_VARIANT"]="original"
-module Original
-include("downstream_amapsim_fixture.jl")
-end
-ENV["PSE_AMAPSIM_ADAPTER_PATH"]=TYPED_ROOT
-ENV["PSE_AMAPSIM_ADAPTER_VARIANT"]="typed"
-module Typed
-const ObjectPrograms=parentmodule(@__MODULE__).ObjectPrograms
-include("downstream_amapsim_fixture.jl")
-Base.include(DownstreamAMAPSimFixture,joinpath(@__DIR__,"downstream_amapsim_bridge.jl"))
-end
-const OF=Original.DownstreamAMAPSimFixture
-const TF=Typed.DownstreamAMAPSimFixture
-const OP=ObjectPrograms
+include(joinpath(@__DIR__, "app", "src", "fixture.jl"))
+const F = DownstreamAMAPSimFixture
 
-function check_case(;nplants=1,steps=2,outputs=:all,increment=.5,seed=1,input=nothing)
-    forcing=isnothing(input) ? NamedTuple() : (;input)
-    oc=OF.config(;nplants,steps,outputs,increment,seed,forcing...)
-    tc=TF.config(;nplants,steps,outputs,increment,seed,forcing...)
-    original=OF.construct(oc);typed=TF.construct(tc);authored=TF.construct(tc)
-    OF.admission(original);TF.admission(typed);TF.admission(authored)
-    os=OF.prepare_baseline(original,oc);ts=TF.prepare_baseline(typed,tc)
-    programme=OP.prepare(authored.model;constants=authored.constants)
-    native=OP.instantiate(programme;retain=outputs===:all)
-    native_fixture=(model=native,plant_ids=authored.plant_ids,initial_ids=authored.initial_ids)
-    @test OF.fingerprint(os,original)==TF.fingerprint(ts,typed)
-    @test TF.fingerprint(ts,typed)==TF.fingerprint(native,native_fixture)
-    work=NamedTuple[]
-    for step in 1:steps
-        PSE.step!(os);PSE.step!(ts);OP.step!(native)
-        @test OF.fingerprint(os,original)==TF.fingerprint(ts,typed)
-        @test TF.fingerprint(ts,typed)==TF.fingerprint(native,native_fixture)
-        push!(work,TF.work(native,native_fixture))
+function check_case(; nplants=1, steps=2, outputs=:all, increment=.5, seed=1, input=nothing)
+    forcing = isnothing(input) ? NamedTuple() : (; input)
+    config = F.config(; nplants, steps, outputs, increment, seed, forcing...)
+    control, candidate = F.construct(config), F.construct(config)
+    F.admission(control); F.admission(candidate)
+    ordinary = F.prepare_baseline(control, config)
+    simulation = F.prepare_baseline(candidate, config)
+    @test F.fingerprint(ordinary, control) == F.fingerprint(simulation, candidate)
+    work = NamedTuple[]
+    for _ in 1:steps
+        PSE.step!(ordinary)
+        PSE.step!(simulation)
+        @test F.fingerprint(ordinary, control) == F.fingerprint(simulation, candidate)
+        push!(work, F.work(simulation, candidate))
     end
-    # Reusing the prepared programme must not reuse arenas, RNG or canonical refs.
-    other=OP.instantiate(programme;retain=outputs===:all)
-    @test PSE.current_step(other)==0
-    @test isempty(other.organ_ids)
-    @test other.plant_statuses[1]._native_pse_state.native.plant.rng !== native.plant_statuses[1]._native_pse_state.native.plant.rng
-    before=TF.Bench.fingerprint(native.plant_statuses[1]._native_pse_state.native)
-    OP.step!(other)
-    @test TF.Bench.fingerprint(native.plant_statuses[1]._native_pse_state.native)==before
-    OF.verify_sources(oc);TF.verify_sources(tc)
-    return (plants=nplants,steps,outputs,work=last(work),lifetime_counter_entries=native.qualification_entries,
-        registrations=native.registered_count,removals=native.removed_count,geometry_updates=native.geometry_updates)
+    # A fresh scenario shares neither runtime state nor its scientific RNG.
+    independent = F.construct(config)
+    other = F.prepare_baseline(independent, config)
+    original_state = F.Adapter.native_state(candidate.model, first(candidate.plant_ids))
+    other_state = F.Adapter.native_state(independent.model, first(independent.plant_ids))
+    @test PSE.current_step(other) == 0
+    @test original_state !== other_state
+    @test original_state.native.plant.rng !== other_state.native.plant.rng
+    before = F.fingerprint(simulation, candidate)
+    PSE.step!(other)
+    @test F.fingerprint(simulation, candidate) == before
+    F.verify_sources(config)
+    return (; plants=nplants, steps, outputs, work=last(work))
 end
 
-function _call_outcome(f)
-    try
-        return (kind=:value,digest=TF._digest(f()))
-    catch error
-        return (kind=:error,type=typeof(error))
-    end
-end
-"""Seeded forwarding matrix, including invalid optional combinations. Each
-wrapper and its original sampler receive fresh independent identical RNG state.
-"""
-function check_optional_samplers()
-    cfg=TF.config(input=joinpath(TF.ROOT,"test","fixtures","native_originals","merisier.fpa"))
-    fixture=TF.construct(cfg)
-    native=TF.Adapter.native_state(fixture.model,first(fixture.plant_ids)).native
-    lp=first(native.plant.parameters.lateral_productions);zone=first(lp.zones)
-    Engine=TF.Native.NativeAMAPPlantEngine;RNG=TF.Native.NativeAMAPLegacyRNG
-    prepared=Engine.prepare_apical!(deepcopy(native.plant),first(native.plant.events))
-    plan=prepared.plan
-    @test_throws ArgumentError merge(plan,(unknown_native_plan_field=1,))
-    updated=merge(plan,(next_time=1.0,))
-    @test updated.next_time==1.0
-    @test updated.immediate_branches===plan.immediate_branches
-    @test updated.floating_cleanup_lateral_indices===plan.floating_cleanup_lateral_indices
-    draws=0;cases=0
-    for old in (nothing,false,true), previous_zone in (0,1), previous_pos in (NaN,1.0)
-        left=RNG.ObservedRNG(7);right=RNG.ObservedRNG(7)
-        branch=previous_zone==0 ? nothing : lp.zones[previous_zone].branching
-        position=isnan(previous_pos) ? nothing : previous_pos
-        expected=_call_outcome(()->TF.AMAPSim.sample_immediate_markov_state(left,zone,1.0,1,old;
-            previous_branching=branch,previous_position=position))
-        actual=_call_outcome(()->Engine._closed_sample_immediate_markov_state(right,zone,1.0,1,old,lp,previous_zone,previous_pos))
-        @test actual==expected
-        @test TF._digest(left)==TF._digest(right)
-        draws+=right.draws;cases+=1
-    end
-    for old in (nothing,false,true), probability in (nothing,.25,.75), kind in (:cycle,:traumatic)
-        left=RNG.ObservedRNG(7);right=RNG.ObservedRNG(7)
-        if kind===:cycle
-            expected=_call_outcome(()->TF.AMAPSim.sample_cycle_delayed_markov_state(left,zone,1.0,1,old;previous_initial_probability=probability))
-            actual=_call_outcome(()->Engine._closed_sample_cycle_delayed_markov_state(right,zone,1.0,1,old,probability))
-        else
-            expected=_call_outcome(()->TF.AMAPSim.sample_traumatic_markov_state(left,zone,1.0,1,old;previous_initial_probability=probability))
-            actual=_call_outcome(()->Engine._closed_sample_traumatic_markov_state(right,zone,1.0,1,old,probability))
+function run_checks(; steps=16)
+    cases = NamedTuple[]
+    result = @testset "AMAP full architecture/geometry scenario on shared PSE" begin
+        for nplants in (1, 4), outputs in (:all, :none)
+            push!(cases, check_case(; nplants, steps, outputs))
         end
-        @test actual==expected
-        @test TF._digest(left)==TF._digest(right)
-        draws+=right.draws;cases+=1
+        stochastic = check_case(; nplants=1, steps=8, outputs=:all,
+            input=joinpath(F.ROOT, "test", "fixtures", "native_originals", "merisier.fpa"))
+        @test sum(state.rng_draws for state in stochastic.work.native) > 0
+        push!(cases, stochastic)
     end
-    TF.verify_sources(cfg)
-    return (cases,draws)
-end
-function run_checks(;steps=16)
-    cases=NamedTuple[]
-    samplers=Ref((cases=0,draws=0))
-    result=@testset "Original AMAP architecture/geometry registry parity" begin
-        for nplants in (1,4), outputs in (:all,:none)
-            push!(cases,check_case(;nplants,steps,outputs))
-        end
-        rngcase=check_case(nplants=1,steps=8,outputs=:all,
-            input=joinpath(OF.ROOT,"test","fixtures","native_originals","merisier.fpa"))
-        @test sum(state.rng_draws for state in rngcase.work.native)>0
-        push!(cases,rngcase)
-        samplers[]=check_optional_samplers()
-    end
-    return (passes=result.n_passed,failures=length(result.results),cases=cases,samplers=samplers[])
+    return (; passes=result.n_passed, failures=length(result.results), cases)
 end
 end

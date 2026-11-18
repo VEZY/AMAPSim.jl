@@ -41,24 +41,3 @@ end
     return quote $(calls...);nothing end
 end
 _sample_key(sample)=(sample.id.value,sample.step)
-function emit_state(io,state)
-    _emit(io,(:amap_registry_snapshot_v1,state.step,state.retain,length(state.program.plant_ids),length(state.organ_lookup)))
-    _emit(io,(state.program.architecture_name,state.program.publisher_names,state.program.length_name,state.program.count_name))
-    _emit(io,state.program.scene_id.value)
-    _emit(io,state.program.scene_children)
-    for row in eachindex(state.program.plant_ids)
-        status=state.plant_statuses[row]
-        _emit(io,(state.program.plant_ids[row].value,status.development_increment,status.native_revision,state.plant_children[row]))
-        _emit_native(io,status._native_pse_state.native.plant)
-    end
-    for row in state.committed_rows
-        status=state.organ_statuses[row]
-        _emit(io,(state.organ_ids[row].value,state.organ_parents[row].value,state.organ_geometry[row],
-            status.length,status.observed_length,status.qualification_runs))
-    end
-    _emit(io,sort!(copy(state.architecture_samples);by=_sample_key))
-    for stream in state.publisher_samples;_emit(io,sort!(copy(stream);by=_sample_key));end
-    _emit(io,sort!(copy(state.length_samples);by=_sample_key))
-    _emit(io,sort!(copy(state.count_samples);by=_sample_key))
-    return nothing
-end

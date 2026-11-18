@@ -5,37 +5,24 @@ using PlantSimEngine
 using SHA
 const PSE = PlantSimEngine
 
-haskey(ENV, "PSE_AMAPSIM_PATH") || error("Set PSE_AMAPSIM_PATH to the independently frozen AMAPSim package before loading this fixture")
-const PACKAGE_ROOT = realpath(ENV["PSE_AMAPSIM_PATH"])
-realpath(pkgdir(AMAPSim)) == PACKAGE_ROOT || error("AMAPSim was not loaded from PSE_AMAPSIM_PATH")
-const ROOT = realpath(get(ENV, "PSE_AMAPSIM_ADAPTER_PATH", PACKAGE_ROOT))
-const ADAPTER_VARIANT = Symbol(get(ENV, "PSE_AMAPSIM_ADAPTER_VARIANT", "original"))
-ADAPTER_VARIANT in (:original, :typed) || error("Unknown frozen AMAP adapter variant")
-const SOURCE_ORIGIN_REVISION = "86a3215e4a8ec24cb568e238007612e43e9600b5"
+const PACKAGE_ROOT = realpath(pkgdir(AMAPSim))
+const ROOT = PACKAGE_ROOT
 const BENCHMARK_SOURCE = joinpath(ROOT, "benchmark", "native_pse_benchmark.jl")
 const FIXED_SOURCE_HASHES = (
     "test/fixtures/native_originals/merisier.fpa" => "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
     "dev/native/parameters.jl" => "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
     "benchmark/native_pse_benchmark.jl" => "a474ac24f7c002f6d0fd84516c6e705dc520e60fe6c801e797becc2eb13c3d54",
     "dev/native/pse.jl" => "a0b97ef22b370ed3ba0b85b574ede8fcf94334a150256d687088f8a3f14ce0d3",
-    "dev/native/pse_projection.jl" => "619e459d71b339043bf6f6b0dac57ae4e90a14d0ef5a64c2ec063f690e47df26",
+    "dev/native/pse_projection.jl" => "938df66493bdb97469662635bf8826a7a4f27a624387430da87caabcd2637160",
     "dev/native/pse_growth.jl" => "10059d62fe202b77182dd406213fec674fd6fbf025f078530d97b8a25f864447",
     "dev/native/engine.jl" => "f110f4e00da327469cf900f854046e5b7835ef3032060aecb144d61b155c8049",
     "dev/native/geometry.jl" => "262e3f091c69f7a03d9272705052cfc69eafefe2c17da7e2ca6b6a58ca042d75",
     "dev/native/random.jl" => "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150",
     "test/fixtures/native_arena/branch46.fpa" => "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
 )
-const TYPED_SOURCE_HASHES = (
-    "dev/native/pse.jl" => "e04c2900147648a3e208f7a18b48b84a450048c55d26448e8bfa00728bf30e64",
-    "dev/native/pse_projection.jl" => "96c8acefb9a3d4a20a4fb5261683a7dca8fc889cb09ddedc249cb8af0b34db7b",
-    "dev/native/geometry.jl" => "ee6b6dfdf680173f4dc7f8f021362b7e7a6ce5e2341c1decb841eb40f473a90d",
-    "dev/native/parameters.jl" => "72670ca822849d4cf8c737158578b63723138df703b80adde5d64f40a5e170ea",
-    "dev/native/engine.jl" => "c8c757c9a444fbb62bda045020990f1a3a3fbb0d3a8556db103bd84508fbb828",
-)
 _digest_file(path) = bytes2hex(sha256(read(path)))
 for (relative, original_expected) in FIXED_SOURCE_HASHES
-    typed = findfirst(pair -> first(pair) == relative, TYPED_SOURCE_HASHES)
-    expected = ADAPTER_VARIANT === :typed && !isnothing(typed) ? last(TYPED_SOURCE_HASHES[typed]) : original_expected
+    expected = original_expected
     path = joinpath(ROOT, relative)
     isfile(path) && _digest_file(path) == expected || error("Frozen AMAP source/input mismatch: $relative")
 end
@@ -101,7 +88,7 @@ function config(; nplants::Integer=1, steps::Integer=2, increment::Real=0.5,
     image = source_image(input)
     return (nplants=Int(nplants), steps=Int(steps), increment=Float64(increment),
         seed=UInt64(seed), outputs=outputs, input=input, input_sha256=_digest_file(input),
-        source_image=image, source_root=ROOT, package_root=PACKAGE_ROOT, source_variant=ADAPTER_VARIANT===:typed ? :inference_typed : :original, source_origin_revision=SOURCE_ORIGIN_REVISION,
+        source_image=image, source_root=ROOT, package_root=PACKAGE_ROOT, source_variant=:shared_PSE,
         geometry=true, scientific_scope=:original_native_architecture_geometry_and_PSE_internode_projection,
         consumer_scope=:original_LengthProbe_plus_identical_harness_counter,
         construction_includes_FPA_parsing=true)
@@ -128,29 +115,6 @@ end
 prepare_baseline(fixture, config) = PSE.run!(fixture.model; steps=0,
     outputs=config.outputs, constants=fixture.constants)
 
-# A closed property-iteration representation accepted by the ORIGINAL official
-# NativePropertyPublisher constructor. It changes neither field mappings nor
-# run!, output, input, or scientific contract declarations. It is optional
-# authoring data for the compiled boundary, never silently applied to baseline.
-struct StaticPropertyPairs{PAIRS} end
-Base.length(::StaticPropertyPairs{PAIRS}) where {PAIRS} = length(PAIRS)
-Base.iterate(::StaticPropertyPairs{PAIRS}) where {PAIRS} = iterate(PAIRS)
-Base.iterate(::StaticPropertyPairs{PAIRS}, state) where {PAIRS} = iterate(PAIRS, state)
-Base.eltype(::Type{<:StaticPropertyPairs}) = Tuple{Symbol,Symbol}
-static_publisher(model) = model
-function static_publisher(model::Adapter.NativePropertyPublisher)
-    pairs = Tuple((name, source) for (name, source) in model.properties)
-    properties = StaticPropertyPairs{pairs}()
-    candidate = Adapter.NativePropertyPublisher(model.defaults, properties, model.revision_input)
-    isequal(PSE.Authoring.model_interface(model), PSE.Authoring.model_interface(candidate)) ||
-        error("Static property representation changed the original scientific interface")
-    Tuple((name, source) for (name, source) in candidate.properties) == pairs ||
-        error("Static property representation changed a field mapping")
-    return candidate
-end
-models(fixture; static_properties=false) = Tuple(static_properties ? static_publisher(spec.model) : spec.model
-    for spec in fixture.applications)
-
 """Bounded capability facts for registry-backend admission, not a claim of support."""
 function admission(fixture)
     states = Tuple(Adapter.native_state(fixture.model, id) for id in fixture.plant_ids)
@@ -171,10 +135,8 @@ function admission(fixture)
         id_families=(string(PlantId), string(OrganId)),
         publisher_properties=(:length => :length,),
         original_scientific_kernels=true,
-        registry_backend_required=true,
         registry_apis=(:runtime_model, :model_object, :model_status, :register_object!,
             :reparent_object!, :update_geometry!, :remove_object!, :geometry),
-        inference_typed_source_fields=ADAPTER_VARIANT===:typed ? (:plant_id, :registered, :publisher_properties, :finite_apical_plan, :geometry_callback_barrier) : (),
         untouched_inactive_abstract_field=:growth_runtime,
         original_projection_local_Any=:desired_dictionary_and_dynamic_status_schema)
 end

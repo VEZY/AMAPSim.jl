@@ -2,7 +2,7 @@
 using Pkg, TOML, SHA, Dates
 const AMAP_SHA = ENV["AMAP_APP_SHA"]
 const GEOM_SHA = "1e00511430def53c2a24790f4a8b9a57aa39fac2"
-const PSE_SHA = "1eec4bd5407d2d8f6f31894df87cddd4416a9cba"
+const PSE_SHA = "c18edfc6e510ec8a1a71c38fa8ecfd1f8bbc5215"
 const WORKSPACE = realpath(ENV["GITHUB_WORKSPACE"])
 const SOURCE = joinpath(WORKSPACE, "scientific", "AMAPSim")
 const ENGINE = joinpath(WORKSPACE, "scientific", "PlantSimEngine")

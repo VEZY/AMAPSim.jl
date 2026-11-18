@@ -96,6 +96,63 @@ def header_count(log):
             carry = data[safe_end:]
     return count + len(HEADER.findall(carry))
 
+def summarize_verifier_headers(log, max_frames=4):
+    """Keep every error title and its first package frames before log clipping.
+
+    Read only a bounded prefix of each physical line: Julia type signatures can
+    occupy tens of megabytes on one line. Drain the remainder without keeping it.
+    """
+    summaries = []
+    if not log.exists():
+        return summaries
+    current = pending = None
+    with log.open('rb') as stream:
+        line_number = 0
+        while True:
+            offset = stream.tell()
+            prefix = stream.readline(2048)
+            if not prefix:
+                break
+            line_number += 1
+            complete = prefix.endswith(b'\n')
+            if not complete:
+                chunk = prefix
+                while chunk and not chunk.endswith(b'\n'):
+                    chunk = stream.readline(2048)
+            text = prefix.decode(errors='replace').rstrip('\r\n')
+            match = HEADER.search(prefix)
+            if match:
+                title = prefix[match.start():].decode(errors='replace').rstrip('\r\n')
+                current = dict(number=int(match[1]), byte_offset=offset,
+                    original_log_line=line_number, title=title[:300],
+                    title_truncated=len(title) > 300,
+                    frames=[])
+                summaries.append(current)
+                pending = None
+                continue
+            if current is None:
+                continue
+            frame = re.match(r'^\s*\[(\d+)\]\s+(.+)', text)
+            if frame:
+                # Preserve the function name, never its giant argument types.
+                callable_type = re.match(r'^\(\s*::\s*([^\s{)]+)', frame[2])
+                if callable_type:
+                    name = 'callable ' + callable_type[1]
+                else:
+                    name = re.split(r'[({]', frame[2], maxsplit=1)[0].rstrip()
+                pending = dict(index=int(frame[1]), function=name[:200])
+                continue
+            source = re.match(r'^\s*@\s+(\S+)\s+(.+)', text)
+            if source and pending is not None:
+                package = source[1]
+                builtin = any(package == name or package.startswith(name + '.')
+                    for name in ('Base', 'Core', 'Compiler'))
+                if not builtin and len(current['frames']) < max_frames:
+                    current['frames'].append(dict(pending, package=package,
+                        source=source[2][:500]))
+                pending = None
+    return summaries
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--parent', type=int, required=True)
@@ -191,6 +248,21 @@ def main():
         reason = 'monitor_failed'
         monitor_error = type(error).__name__
         final_headers = len(headers)
+    summary_path = receipt.with_suffix('.errors.json')
+    summary_error = None
+    summaries = []
+    try:
+        summaries = summarize_verifier_headers(log)
+        summary_temporary = summary_path.with_suffix('.partial')
+        summary_temporary.write_text(json.dumps(dict(
+            source_log=str(log), actual_header_count=final_headers,
+            captured_header_count=len(summaries),
+            matches_monitor_count=len(summaries) == final_headers,
+            signatures_omitted=True, headers=summaries), indent=2) + '\n')
+        summary_temporary.replace(summary_path)
+    except Exception as error:
+        # Diagnostic capture never changes ownership, stop limits or parity.
+        summary_error = type(error).__name__
     result = {'purpose': 'first_error_triage_same_full_replay', 'reason': reason,
         'stop_threshold': args.errors,
         'first_observed_header_seconds': first_header_seconds,
@@ -208,6 +280,10 @@ def main():
             reason in ('parent_exited_without_finished_marker', 'monitor_failed'),
         'actual_compiler_observations': list(compiler_observations.values()),
         'monitor_error_type': monitor_error,
+        'verifier_header_summary': str(summary_path),
+        'verifier_header_summary_count': len(summaries),
+        'verifier_header_summary_matches_count': len(summaries) == final_headers,
+        'verifier_header_summary_error': summary_error,
         'can_establish_native_pass': False}
     temporary = receipt.with_suffix('.partial')
     temporary.write_text(json.dumps(result, indent=2) + '\n')

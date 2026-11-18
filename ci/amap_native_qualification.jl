@@ -43,6 +43,14 @@ function science(manifest)
         if haskey(row,"path")
             row["path"]=normpath(joinpath(dirname(manifest),row["path"]))
         end
+        # Pkg serializes dependency edges as names when every UUID is present,
+        # and as name=>UUID tables otherwise. Compare their identical graph.
+        for field in ("deps","weakdeps")
+            edges=get(row,field,nothing)
+            if edges isa AbstractVector
+                row[field]=Dict(dependency=>available[dependency]["uuid"] for dependency in edges)
+            end
+        end
         # Source kind may become a path in the compiler's temporary environment.
         # All exact scientific source trees are checked independently below.
         if name in ("AMAPSim","PlantSimEngine","PlantGeom")

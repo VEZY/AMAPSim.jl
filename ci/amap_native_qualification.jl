@@ -107,11 +107,17 @@ function prepare_environments()
     Pkg.resolve()
     Pkg.instantiate(;allow_autoprecomp=false)
     # Actual resolution, rather than a fabricated project hash or Pkg status.
-    science(joinpath(APP,"Manifest.toml"))==science(joinpath(BUILD,"Manifest.toml")) ||
-        error("Build and app scientific dependency graphs differ.")
     for (label,project) in (("build",BUILD),("app",APP)), filename in ("Project.toml","Manifest.toml")
         cp(joinpath(project,filename),joinpath(OUT,label*"-"*filename);force=true)
     end
+    app_graph=science(joinpath(APP,"Manifest.toml"))
+    build_graph=science(joinpath(BUILD,"Manifest.toml"))
+    differences=Dict(name=>Dict("app"=>get(app_graph,name,Dict("absent"=>true)),
+        "build"=>get(build_graph,name,Dict("absent"=>true)))
+        for name in union(keys(app_graph),keys(build_graph))
+        if get(app_graph,name,nothing)!=get(build_graph,name,nothing))
+    save(joinpath(OUT,"scientific-graph-differences.toml"),differences)
+    isempty(differences) || error("Build and app scientific dependency graphs differ; exact entries archived.")
     save(joinpath(OUT,"common-scientific-graph.toml"),science(joinpath(APP,"Manifest.toml")))
     save(joinpath(OUT,"source-pins.toml"),Dict("AMAPSim"=>AMAP_SHA,"PlantSimEngine"=>PSE_SHA,"PlantGeom"=>GEOM_SHA,
         "Julia"=>string(VERSION),"app_and_build_science_equal"=>true))

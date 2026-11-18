@@ -96,6 +96,8 @@ function copy_manifest(source, target)
 end
 function prepare_environments()
     phase("before-exact-environment-resolution")
+    # A hosted runner can start with an empty depot; resolve needs General.
+    Pkg.Registry.add("General")
     pin_project(BUILD); pin_project(APP)
     Pkg.activate(APP)
     Pkg.resolve()

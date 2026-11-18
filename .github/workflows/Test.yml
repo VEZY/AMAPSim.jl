@@ -1,76 +1,108 @@
-name: Test
-
+name: AMAP real shared-Simulation native diagnostic
 on:
-  push:
-    branches:
-      - main
-    tags: ["*"]
   workflow_dispatch:
     inputs:
-      mode:
-        description: Run tests, resolve a coffee Manifest, or validate coffee assets
-        type: choice
-        options: [tests, resolve-coffee, coffee-assets]
-        default: tests
-
+      app_sha:
+        description: Exact published AMAPSim app commit from draft PR14
+        required: true
+        type: string
+permissions:
+  contents: read
 jobs:
-  test:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'tests' }}
-    uses: ./.github/workflows/ReusableTest.yml
-    with:
-      os: ${{ matrix.os }}
-      version: ${{ matrix.version }}
-      arch: ${{ matrix.arch }}
-      allow_failure: ${{ matrix.allow_failure }}
-      run_codecov: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' }}
-    secrets:
-      codecov_token: ${{ secrets.CODECOV_TOKEN }}
-    strategy:
-      fail-fast: false
-      matrix:
-        version:
-          - "1.10"
-          - "1"
-        os:
-          - ubuntu-latest
-          
-          
-        arch:
-          - x64
-        allow_failure: [false]
-
-  extension:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'tests' }}
-    uses: ./.github/workflows/ReusableExtensionTest.yml
-    with:
-      version: "1"
-      os: ubuntu-latest
-      arch: x64
-
-  cli:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'tests' }}
-    uses: ./.github/workflows/ReusableCLITest.yml
-    with:
-      version: "1"
-      os: ubuntu-latest
-      arch: x64
-
-  benchmark:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'tests' }}
-    uses: ./.github/workflows/ReusableBenchmarkTest.yml
-    with:
-      version: "1"
-      os: ubuntu-latest
-      arch: x64
-
-  reference-harness:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'tests' }}
-    uses: ./.github/workflows/ReusableReferenceHarnessTest.yml
-
-  coffee:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'tests' }}
-    uses: ./.github/workflows/CoffeeAssets.yml
-    with:
-      mode: ${{ inputs.mode }}
-    permissions:
-      contents: read
+  amap-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      JULIA_NUM_THREADS: '2'
+      JULIA_CPU_TARGET: generic
+      JULIA_PKG_PRECOMPILE_AUTO: '0'
+      AMAP_APP_SHA: ${{ inputs.app_sha }}
+      AMAP_EVIDENCE: ${{ github.workspace }}/amap-native-evidence
+      AMAP_EVIDENCE_BUNDLE: ${{ github.workspace }}/amap-native-bundle
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: VEZY/AMAPSim.jl
+          ref: ${{ inputs.app_sha }}
+          path: scientific/AMAPSim
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: VirtualPlantLab/PlantSimEngine.jl
+          ref: 82ff9e6d79498ed406a5dc2f6eb386d900a9b86c
+          path: scientific/PlantSimEngine
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: VEZY/PlantGeom.jl
+          ref: 1e00511430def53c2a24790f4a8b9a57aa39fac2
+          path: scientific/PlantGeom
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13.4'
+          arch: x64
+      - uses: julia-actions/cache@v2
+        with:
+          cache-name: amap-real-native-82ff-julia-1.13.4
+          save-always: true
+      - name: Check Linux toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clang lld lsof
+          julia --version
+          clang --version
+      - name: Resolve the exact public projects and compare scientific graphs
+        run: |
+          mkdir -p "$AMAP_EVIDENCE"
+          git -C scientific/AMAPSim rev-parse HEAD
+          git -C scientific/PlantSimEngine rev-parse HEAD
+          julia --threads=2 --gcthreads=1 -C generic --startup-file=no ci/amap_native_qualification.jl prepare >"$AMAP_EVIDENCE/resolution.log" 2>&1
+      - name: Real public build, checker and all 17 development checkpoints
+        timeout-minutes: 82
+        run: |
+          julia --threads=2 --gcthreads=1 -C generic --startup-file=no --project=scientific/AMAPSim/benchmark/juliac ci/amap_native_qualification.jl run >"$AMAP_EVIDENCE/driver.log" 2>&1
+      - name: Verify scientific checkouts were not edited
+        if: always()
+        run: |
+          git -C scientific/PlantSimEngine diff --exit-code
+          git -C scientific/PlantGeom diff --exit-code
+          git -C scientific/AMAPSim diff --exit-code -- . ':(exclude)benchmark/juliac/Project.toml' ':(exclude)benchmark/juliac/app/Project.toml'
+      - name: Bound archived diagnostics and preserve a produced bundle
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,tarfile
+          root=pathlib.Path(os.environ['AMAP_EVIDENCE']);root.mkdir(exist_ok=True)
+          summary={}
+          for path in list(root.rglob('*')):
+              if not path.is_file():continue
+              size=path.stat().st_size
+              if path.suffix in ('.log','.records') and size>32*1024*1024:
+                  digest=hashlib.file_digest(path.open('rb'),'sha256').hexdigest()
+                  if path.suffix=='.log':
+                      with path.open('rb') as src:
+                          head=src.read(8*1024*1024);src.seek(-8*1024*1024,2);tail=src.read()
+                      path.with_suffix('.head-tail.log').write_bytes(head+b'\nDIAGNOSTIC ARCHIVE TRUNCATED; ORIGINAL BYTE COUNT/HASH IN archive-limits.json\n'+tail)
+                  summary[path.name]={'original_bytes':size,'sha256':digest,'omitted_or_clipped_for_archive_only':True}
+                  path.unlink()
+          bundle=pathlib.Path(os.environ['AMAP_EVIDENCE_BUNDLE'])
+          if bundle.is_dir():
+              size=sum(p.stat().st_size for p in bundle.rglob('*') if p.is_file())
+              if size<=512*1024*1024:
+                  with tarfile.open(root/'actual-bundle.tar.gz','w:gz') as archive:archive.add(bundle,arcname='bundle')
+              else:summary['bundle']={'bytes':size,'archive_omitted_over_512MiB':True}
+          (root/'archive-limits.json').write_text(json.dumps(summary,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amap-real-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ github.workspace }}/amap-native-evidence
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 1

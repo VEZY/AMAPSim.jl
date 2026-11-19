@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: VirtualPlantLab/PlantSimEngine.jl
-          ref: c18edfc6e510ec8a1a71c38fa8ecfd1f8bbc5215
+          ref: eeeb365d9875e2645e493a81e184d08cdc537f2c
           path: scientific/PlantSimEngine
           persist-credentials: false
       - uses: actions/checkout@v4

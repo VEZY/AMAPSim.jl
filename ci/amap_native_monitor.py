@@ -106,6 +106,7 @@ def summarize_verifier_headers(log, max_frames=4):
     if not log.exists():
         return summaries
     current = pending = None
+    frames_open = False
     with log.open('rb') as stream:
         line_number = 0
         while True:
@@ -129,8 +130,13 @@ def summarize_verifier_headers(log, max_frames=4):
                     frames=[])
                 summaries.append(current)
                 pending = None
+                frames_open = True
                 continue
-            if current is None:
+            if re.match(r'^\s*\[\d+\]\s+signal\s*\(\d+\):', text):
+                pending = None
+                frames_open = False
+                continue
+            if current is None or not frames_open:
                 continue
             frame = re.match(r'^\s*\[(\d+)\]\s+(.+)', text)
             if frame:

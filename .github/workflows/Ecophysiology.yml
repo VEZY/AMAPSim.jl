@@ -31,7 +31,7 @@ concurrency:
 jobs:
   native-history:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
@@ -42,6 +42,8 @@ jobs:
         run: julia --project=examples/ecophysiology -e 'using Pkg; Pkg.instantiate(; allow_autoprecomp=false)'
       - name: Record resolved environment
         run: julia --project=examples/ecophysiology dev/record_environment.jl "${{ runner.temp }}/ecophysiology-environment.txt"
+      - name: Precompile the scientific dependencies
+        run: julia --project=examples/ecophysiology -e 'using Pkg; Pkg.precompile()'
       - name: Check native histories, carbon balances and RNG
         run: timeout 300s julia --project=examples/ecophysiology examples/ecophysiology/test/native_history_runtests.jl
       - name: Check Rauh and Merisier FPA coupling

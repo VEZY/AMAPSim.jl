@@ -384,6 +384,20 @@ function _publisher_spec(plant, group; coupled=false, state=nothing,
         outputs_to=(PSE.OutputTo(destination),))
 end
 
+# PSE 0.15.1 prepares a scenario at run time; newer versions finalize its
+# status schema at construction. In both versions, mount the plant instances
+# before deriving their publishers and finalize after all projections exist.
+@static if isdefined(PSE, :_assemble_composite_model)
+    const _projection_model = PSE._assemble_composite_model
+    _finish_projection(model) =
+        PSE._install_prepared_canonical_registry(model, PSE._scenario_preparation(model))
+    const _show_projection_id = PSE._show_object_id_element
+else
+    const _projection_model = PSE.CompositeModel
+    _finish_projection(model) = model
+    const _show_projection_id = show
+end
+
 function _validate_projection_target(state, id)
     value = id.value
     valid_key = value isa Tuple && length(value) == 3 &&
@@ -393,7 +407,7 @@ function _validate_projection_target(state, id)
     key = valid_key ? (value[2], value[3]) : nothing
     expected = isnothing(key) ? nothing : get(state.registered, key, nothing)
     !isnothing(expected) && isequal(expected, id) || throw(ArgumentError(
-        "native property publisher encountered foreign object $(sprint(PSE._show_object_id_element,value)); its destination scale/kind domain is reserved for registered native objects of plant $(sprint(PSE._show_object_id_element,state.plant_id.value))"))
+        "native property publisher encountered foreign object $(sprint(_show_projection_id,value)); its destination scale/kind domain is reserved for registered native objects of plant $(sprint(_show_projection_id,state.plant_id.value))"))
     return nothing
 end
 
@@ -464,8 +478,12 @@ _initial_status(state, group, slot, record) =
 _initial_status(state, group, slot, record, ::Nothing) =
     _initial_status(state, group, slot, record, Val(Tuple((name, source) for (name, source) in group.properties)))
 
-function _initial_status(state, group, slot, record, applications::PSE.CompiledMetadataTable)
+function _initial_status(state, group, slot, record, applications)
     isempty(group.properties) && return _initial_status(state, group, slot, record, Val(()))
+    if applications isa NamedTuple
+        return _initial_status_from_application(
+            applications[group.status_publisher], state, group, slot, record)
+    end
     return Base.@inline PSE._with_metadata_entry(_initial_status_from_application,
         applications, group.status_publisher, state, group, slot, record)
 end
@@ -712,7 +730,7 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     end
     # Projection planning needs the mounted topology, but the complete model
     # interface is known only after its architecture and publishers are added.
-    model = PSE._assemble_composite_model(objects...; applications=supplied, instances=instances,
+    model = _projection_model(objects...; applications=supplied, instances=instances,
         environment=environment)
     _validate_target_scales(model, mappings)
     aliases = _property_aliases(properties)
@@ -780,6 +798,5 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
     end
     # Finalize once through the same canonical pass as CompositeModel, after
     # the last configuration mutation. Kernels never see the authoring shell.
-    preparation = PSE._scenario_preparation(model)
-    return PSE._install_prepared_canonical_registry(model, preparation)
+    return _finish_projection(model)
 end

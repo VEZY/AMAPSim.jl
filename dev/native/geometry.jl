@@ -155,8 +155,8 @@ function geometry_draw(draws,rng,axis_id,axis)
 end
 
 """Full dimensions and analytic placement, with optional retained C++ axis draws."""
-function geometry!(plant::Engine.NativePlant;geometry_draws=nothing,rng=Random.Xoshiro(0),
-    geometry_parameters=nothing, dimension_provider=nothing, observation_times=nothing)
+function geometry!(plant::Engine.NativePlant;geometry_draws::D=nothing,rng=Random.Xoshiro(0),
+    geometry_parameters=nothing, dimension_provider=nothing, observation_times=nothing) where {D}
     parameters = geometry_parameters === nothing ? plant.parameters : geometry_parameters
     geometry = parameters.axis.geometry
     projections = [(tests=0,growth_units=0) for _ in plant.axes]

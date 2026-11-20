@@ -121,7 +121,7 @@ function _exposure_groups(model, plant, mappings, plant_index)
         # object identities whose textual display is identical.
         publisher = Symbol("native_properties_", string(plant_index), "_", mapping.symbol)
         push!(groups, _ExposureGroup(mapping, all_ids ? nothing : selected,
-            matched, Pair{Symbol,Symbol}[], Set{Symbol}(), publisher))
+            matched, Pair{Symbol,Symbol}[], Set{Symbol}(), publisher, publisher))
     end
     return groups
 end
@@ -376,7 +376,9 @@ function _publisher_spec(plant, group; coupled=false, state=nothing,
     binding = NamedTuple{(revision,)}((PSE.One(within=PSE.Self(),
         application=producer, var=revision),))
     name = early ? Symbol(group.publisher, "_potential") : group.publisher
-    return PSE.ModelSpec(NativePropertyPublisher(defaults, Tuple(properties), revision);
+    group.status_publisher = name
+    return PSE.ModelSpec(NativePropertyPublisher(defaults, Tuple(properties), revision,
+        Tuple(group.properties));
         name, on=PSE.One(id=plant.id),
         inputs=binding,
         outputs_to=(PSE.OutputTo(destination),))
@@ -391,7 +393,7 @@ function _validate_projection_target(state, id)
     key = valid_key ? (value[2], value[3]) : nothing
     expected = isnothing(key) ? nothing : get(state.registered, key, nothing)
     !isnothing(expected) && isequal(expected, id) || throw(ArgumentError(
-        "native property publisher encountered foreign object $(repr(value)); its destination scale/kind domain is reserved for registered native objects of plant $(repr(state.plant_id.value))"))
+        "native property publisher encountered foreign object $(sprint(PSE._show_object_id_element,value)); its destination scale/kind domain is reserved for registered native objects of plant $(sprint(PSE._show_object_id_element,state.plant_id.value))"))
     return nothing
 end
 
@@ -414,13 +416,27 @@ end
 _record(state, symbol, slot) = symbol === :Axis ? state.native.plant.axes[slot] :
     symbol === :GrowthUnit ? state.native.plant.growth_units[slot] : state.native.plant.organs[slot]
 
-function _candidate_records(state, group)
+function _append_projection_candidates!(desired, state, group, records, ::Val{Structural}) where {Structural}
     symbol = group.mapping.symbol
-    records = symbol === :Axis ? state.native.plant.axes :
-        symbol === :GrowthUnit ? state.native.plant.growth_units : state.native.plant.organs
-    return ((slot, record) for (slot, record) in enumerate(records)
-        if record.active && (symbol in (:Axis, :GrowthUnit) || _product_symbol(state, record) == symbol) &&
-           (isnothing(group.ids) || native_object_id(state.plant_id, symbol, slot) in group.ids))
+    ids = group.ids
+    for (slot, record) in enumerate(records)
+        record.active && (Structural || _product_symbol(state, record) == symbol) &&
+            (isnothing(ids) || native_object_id(state.plant_id, symbol, slot) in ids) || continue
+        desired[(symbol, slot)] = _ProjectionCandidate(group, record)
+    end
+    return nothing
+end
+
+function _append_projection_candidates!(desired, state, group)
+    symbol = group.mapping.symbol
+    if symbol === :Axis
+        _append_projection_candidates!(desired, state, group, state.native.plant.axes, Val(true))
+    elseif symbol === :GrowthUnit
+        _append_projection_candidates!(desired, state, group, state.native.plant.growth_units, Val(true))
+    else
+        _append_projection_candidates!(desired, state, group, state.native.plant.organs, Val(false))
+    end
+    return nothing
 end
 
 function _nearest_parent(state, symbol, record, desired)
@@ -443,17 +459,60 @@ function _nearest_parent(state, symbol, record, desired)
     return state.plant_id
 end
 
-function _initial_status(state, group, slot, record)
+_initial_status(state, group, slot, record) =
+    _initial_status(state, group, slot, record, nothing)
+_initial_status(state, group, slot, record, ::Nothing) =
+    _initial_status(state, group, slot, record, Val(Tuple((name, source) for (name, source) in group.properties)))
+
+function _initial_status(state, group, slot, record, applications::PSE.CompiledMetadataTable)
+    isempty(group.properties) && return _initial_status(state, group, slot, record, Val(()))
+    return Base.@inline PSE._with_metadata_entry(_initial_status_from_application,
+        applications, group.status_publisher, state, group, slot, record)
+end
+_initial_status_from_application(application, state, group, slot, record) =
+    _initial_status_from_publisher(PSE._application_model(application, state.plant_id),
+        state, group, slot, record)
+_initial_status_from_publisher(publisher, state, group, slot, record) =
+    throw(ArgumentError("native projection requires its prepared property publisher"))
+function _initial_status_from_publisher(
+    publisher::NativePropertyPublisher{D,P,Properties,GroupProperties}, state, group, slot, record,
+) where {D,P,Properties,GroupProperties}
+    return _initial_status(state, group, slot, record, Val(GroupProperties))
+end
+
+function _initial_status(state, group, slot, record, properties::Val)
     extra = isnothing(state.status_factory) ? NamedTuple() :
         _status_values(state.status_factory(state.plant_id.value, group.mapping.symbol, slot, record))
     for name in group.required
         haskey(extra, name) || throw(ArgumentError(
-            "status_factory did not supply required property $name for $(group.mapping.symbol) slot $slot"))
+            "status_factory did not supply required property " * String(name) *
+            " for " * String(group.mapping.symbol) * " slot " * string(slot)))
     end
-    names = Tuple(first.(group.properties))
-    values = Tuple(_property(state, group.mapping.symbol, slot, record, source)
-        for (_, source) in group.properties)
-    return PSE.Status(merge(extra, NamedTuple{names}(values)))
+    return _initial_native_property_status(state, group, slot, record, extra, properties)
+end
+
+@generated function _initial_native_property_status(state, group, slot, record, extra,
+    ::Val{Properties}) where {Properties}
+    if Properties === nothing
+        return quote
+            names = Tuple(first.(group.properties))
+            values = Tuple(_property(state, group.mapping.symbol, slot, record, source)
+                for (_, source) in group.properties)
+            PSE.Status(merge(extra, NamedTuple{names}(values)))
+        end
+    end
+    names = Tuple(name for (name, source) in Properties)
+    values = Expr(:tuple, [:( _property(state, group.mapping.symbol, slot, record, $(QuoteNode(source))) )
+        for (name, source) in Properties]...)
+    checks = [:(group.properties[$i] == $(QuoteNode(name => source)) ||
+        throw(ArgumentError("native projection properties changed after application preparation")))
+        for (i,(name,source)) in enumerate(Properties)]
+    return quote
+        length(group.properties) == $(length(Properties)) ||
+            throw(ArgumentError("native projection properties changed after application preparation"))
+        $(checks...)
+        PSE.Status(merge(extra, NamedTuple{$(QuoteNode(names))}($values)))
+    end
 end
 
 function _geometry_snapshot(state, symbol, record)
@@ -468,20 +527,49 @@ end
 
 _register_initial_object!(model, object) = PSE._register_model_objects!(model, PSE.Object[object])
 
-function _synchronize!(model, state, register! = PSE.register_object!)
+struct _ProjectionCandidate
+    group::_ExposureGroup
+    record::Union{NativeAMAP.NativeAMAPPlantEngine.PlantAxis,NativeAMAP.NativeAMAPPlantEngine.PlantGU,NativeAMAP.NativeAMAPPlantEngine.PlantOrgan}
+end
+
+_native_geometry_equal(current, expected, ::Nothing) = isequal(current, expected)
+
+@generated function _native_geometry_equal(current, expected, ::Val{Witness}) where {Witness<:Tuple}
+    branches = [:(current isa $T && return isequal(current::$T, expected))
+        for T in fieldtypes(Witness)]
+    return Expr(:block, branches...,
+        :(throw(ArgumentError("native projection geometry type was not observed during preparation"))))
+end
+
+_native_update_geometry!(model, id, geometry, ::Nothing) =
+    PSE.update_geometry!(model, id, geometry)
+
+@generated function _native_update_geometry!(model, id, geometry, ::Val{Witness}) where {Witness<:Tuple}
+    branches = [:(current isa $T &&
+        return PSE._update_object_geometry!(model, object, current::$T, geometry))
+        for T in fieldtypes(Witness)]
+    return quote
+        object = PSE.model_object(model, id)
+        current = PSE.geometry(object)
+        $(branches...)
+        throw(ArgumentError("native projection geometry type was not observed during preparation"))
+    end
+end
+
+function _synchronize!(model, state, register! = PSE.register_object!, initializers=nothing,
+    geometry_types=nothing)
     isempty(state.groups) && return nothing
-    desired = Dict{Tuple{Symbol,Int},Any}()
+    desired = Dict{Tuple{Symbol,Int},_ProjectionCandidate}()
     for group in state.groups
-        for (slot, record) in _candidate_records(state, group)
-            desired[(group.mapping.symbol, slot)] = (group, record)
-        end
+        _append_projection_candidates!(desired, state, group)
     end
     # Structural arenas are append-only. Sorting structural parents by slot
     # makes their nearest exposed ancestors available before their children.
     keys_ = sort!(collect(keys(desired)); by=key ->
         (key[1] === :Axis ? 0 : key[1] === :GrowthUnit ? 1 : 2, key[2], string(key[1])))
     for key in keys_
-        group, record = desired[key]
+        candidate = desired[key]
+        group, record = candidate.group, candidate.record
         symbol, slot = key
         parent = _nearest_parent(state, symbol, record, desired)
         geometry = _geometry_snapshot(state, symbol, record)
@@ -490,14 +578,16 @@ function _synchronize!(model, state, register! = PSE.register_object!)
             object = PSE.Object(id; scale=group.mapping.scale, kind=group.mapping.kind,
                 species=PSE.model_object(model, state.plant_id).species, parent=parent,
                 geometry=geometry,
-                status=_initial_status(state, group, slot, record))
+                status=_initial_status(state, group, slot, record, initializers))
             register!(model, object)
             state.registered[key] = id
         else
             id = state.registered[key]
             object = PSE.model_object(model, id)
             object.parent == parent || PSE.reparent_object!(model, id, parent)
-            isequal(PSE.geometry(object), geometry) || PSE.update_geometry!(model, id, geometry)
+            if !(Base.@inline _native_geometry_equal(PSE.geometry(object), geometry, geometry_types))
+                Base.@inline _native_update_geometry!(model, id, geometry, geometry_types)
+            end
         end
     end
     stale = [key for key in keys(state.registered) if !haskey(desired, key)]
@@ -603,7 +693,8 @@ function scenario(plants; applications=(), instances=(), scales=_DEFAULT_SCALES,
         organ_growth = modeled_growth ? NativeAMAP.OrganGrowthState(numeric_type) : nothing
         state = NativePSEState(native, plant.id,
             copy(plant.product_symbols), _ExposureGroup[],
-            Dict{Tuple{Symbol,Int},PSE.ObjectId}(), geometry, status_factory,
+            Dict{Tuple{Symbol,Int},PSE.ObjectId{Tuple{typeof(plant.id.value),Symbol,Int}}}(),
+            geometry, status_factory,
             control, runtime, development, organ_growth, false)
         states[plant.id] = state
         status = PSE.Status(merge(deepcopy(plant.status),

@@ -1,0 +1,7 @@
+increment = 0.5
+profile = "branch46.fpa"
+nplants = 1
+outputs = "all"
+steps = 16
+input_sha256 = "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0"
+seed = "1"

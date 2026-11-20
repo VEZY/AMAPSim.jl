@@ -1049,7 +1049,7 @@ function advance_vigor(
     ))
     frequencies = [
         valueat(
-            getproperty(differentiation, Symbol(:differentiation_state_, index, :_frequency)),
+            getproperty(differentiation, Symbol("differentiation_state_", string(index), "_frequency")),
             reference_age,
         ) for index in 1:state_count
     ]
@@ -1057,7 +1057,7 @@ function advance_vigor(
     jump = valueat(
         getproperty(
             differentiation,
-            Symbol(:differentiation_state_, selected, :_physiological_age),
+            Symbol("differentiation_state_", string(selected), "_physiological_age"),
         ),
         reference_age,
     )

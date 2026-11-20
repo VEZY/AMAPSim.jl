@@ -127,7 +127,8 @@ function PSE.run!(model::CoupledArchitecture, status, environment, constants, co
                 state.development, state.native))
         # Register potential newborns before organ-scale demand applications.
         # Their actual geometry is finalized at the later synchronization.
-        isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state)
+        isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state, PSE.register_object!,
+        context.compiled.applications_by_id)
     end
     status.physical_time_seconds = state.development.physical_time
     status.native_revision += 1
@@ -150,7 +151,8 @@ function PSE.run!(::CoupledSynchronization{G}, status, environment, constants, c
         state.organ_growth.committed_revision == state.organ_growth.revision ||
             throw(ArgumentError("actual expansion did not settle the current potential revision"))
     end
-    isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state)
+    isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state, PSE.register_object!,
+        context.compiled.applications_by_id)
     status.native_geometry_revision += 1
     state.coupled_pending = false
     return nothing

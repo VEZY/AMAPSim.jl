@@ -139,14 +139,15 @@ mutable struct _ExposureGroup
     properties::Vector{Pair{Symbol,Symbol}}
     required::Set{Symbol}
     publisher::Symbol
+    status_publisher::Symbol
 end
 
-mutable struct NativePSEState{N,F,C,D,G}
+mutable struct NativePSEState{N,F,C,D,G,I,R}
     native::N
-    plant_id::PSE.ObjectId
+    plant_id::I
     product_symbols::Dict{Int,Symbol}
     groups::Vector{_ExposureGroup}
-    registered::Dict{Tuple{Symbol,Int},PSE.ObjectId}
+    registered::R
     geometry::Bool
     status_factory::F
     growth_control::C
@@ -167,10 +168,38 @@ include("pse_coupled.jl")
 abstract type AbstractNativePropertiesModel <: PSE.AbstractModel end
 PSE.process_(::Type{<:AbstractNativePropertiesModel}) = :native_properties
 
-struct NativePropertyPublisher{D,P} <: AbstractNativePropertiesModel
+struct NativePropertyPublisher{D,P,Properties,GroupProperties} <: AbstractNativePropertiesModel
     defaults::D
     properties::P
     revision_input::Symbol
+end
+_property_metadata(properties) = properties isa Tuple &&
+    all(pair -> first(pair) isa Symbol && last(pair) isa Symbol, properties) ?
+    Tuple((name, source) for (name, source) in properties) : nothing
+
+NativePropertyPublisher(defaults, properties, revision_input::Symbol) =
+    NativePropertyPublisher(defaults, properties, revision_input, properties)
+function NativePropertyPublisher(defaults, properties, revision_input::Symbol, group_properties)
+    mapping = _property_metadata(properties)
+    group_mapping = _property_metadata(group_properties)
+    return NativePropertyPublisher{typeof(defaults),typeof(properties),mapping,group_mapping}(
+        defaults, properties, revision_input)
+end
+
+@generated function _publish_native_properties!(columns, state, symbol, slot,
+    record, position, properties, ::Val{Properties}) where {Properties}
+    if Properties === nothing
+        return quote
+            for (name, source) in properties
+                getproperty(columns, name)[position] = _property(state, symbol, slot, record, source)
+            end
+            nothing
+        end
+    end
+    writes = [:(getproperty(columns, $(QuoteNode(name)))[position] =
+        _property(state, symbol, slot, record, $(QuoteNode(source))))
+        for (name, source) in Properties]
+    return Expr(:block, writes..., :(nothing))
 end
 NativePropertyPublisher(defaults, properties) =
     NativePropertyPublisher(defaults, properties, :native_revision)
@@ -188,7 +217,7 @@ function PSE.variable_contracts_(model::NativePropertyPublisher)
     return (; contracts...)
 end
 
-function PSE.run!(model::NativePropertyPublisher, status, environment, constants, context)
+function PSE.run!(model::NativePropertyPublisher{D,P,Properties}, status, environment, constants, context) where {D,P,Properties}
     state = getproperty(status, _STATE)
     names = keys(model.defaults)
     targets = PSE.output_targets(context, names)
@@ -200,9 +229,8 @@ function PSE.run!(model::NativePropertyPublisher, status, environment, constants
     for (position, id) in enumerate(PSE.object_ids(targets))
         _, symbol, slot = id.value
         record = _record(state, symbol, slot)
-        for (name, source) in model.properties
-            getproperty(targets.columns, name)[position] = _property(state, symbol, slot, record, source)
-        end
+        _publish_native_properties!(targets.columns, state, symbol, slot, record,
+            position, model.properties, Val(Properties))
     end
     return nothing
 end

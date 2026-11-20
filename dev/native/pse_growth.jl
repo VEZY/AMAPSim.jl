@@ -117,6 +117,8 @@ function _plant_growth_control(plant::NativePlant, architecture::NativeArchitect
     return control, runtime
 end
 
+_native_geometry_types(model) = nothing
+
 function PSE.run!(model::NativeArchitecture, status, environment, constants, context)
     state = getproperty(status, _STATE)
     increment = status.development_increment
@@ -163,7 +165,8 @@ function PSE.run!(model::NativeArchitecture, status, environment, constants, con
             end
         end
     end
-    isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state)
+    isempty(state.groups) || _synchronize!(PSE.runtime_model(context), state, PSE.register_object!,
+        context.compiled.applications_by_id, _native_geometry_types(model))
     status.native_revision += 1
     return nothing
 end

@@ -523,6 +523,10 @@ function _next_child_index(node, target::Symbol)
     return isempty(indices) ? 1 : Base.Checked.checked_add(maximum(indices), 1)
 end
 
+_interval_type_text(::Type{Float32}) = "Float32"
+_interval_type_text(::Type{Float64}) = "Float64"
+_interval_type_text(::Type{T}) where {T} = string(T)
+
 function _convert_positive_interval(::Type{T}, interval::Real) where {T<:Real}
     isfinite(interval) || throw(ArgumentError("event interval must be finite"))
     interval > 0 || throw(DomainError(interval, "event interval must be positive"))
@@ -530,11 +534,11 @@ function _convert_positive_interval(::Type{T}, interval::Real) where {T<:Real}
         convert(T, interval)
     catch error
         detail = sprint(showerror, error)
-        throw(ArgumentError("event interval cannot be represented as $T: $detail"))
+        throw(ArgumentError("event interval cannot be represented as " * _interval_type_text(T) * ": " * detail))
     end
     converted > zero(T) || throw(DomainError(
         converted,
-        "event interval must remain positive after conversion to $T",
+        "event interval must remain positive after conversion to " * _interval_type_text(T),
     ))
     return converted
 end

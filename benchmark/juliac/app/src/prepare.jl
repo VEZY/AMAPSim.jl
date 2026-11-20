@@ -10,10 +10,51 @@ function closed_fixture(config)
     return merge(fixture, (; model=close_registry(fixture.model, DECLARED_IDS)))
 end
 
+using TOML
+
+function _reference_case(case)
+    root = joinpath(@__DIR__, "reference_cases")
+    forcing = TOML.parsefile(joinpath(root, case.label * ".case.toml"))
+    rows = map(eachline(joinpath(root, case.label * ".samples"))) do line
+        fields = split(line)
+        length(fields) == 5 || error("Invalid maintained reference row.")
+        (step=parse(Int,fields[1]), bytes=parse(Int,fields[2]), sha256=String(fields[3]),
+            canonical_bytes=parse(Int,fields[4]), canonical_sha256=String(fields[5]))
+    end
+    length(rows) == case.steps + 1 && all(row.step == i-1 for (i,row) in enumerate(rows)) ||
+        error("Incomplete maintained reference trajectory.")
+    return (; forcing, rows)
+end
+const _OFFICIAL_CASE_RECORDS = Dict(case.label => _reference_case(case)
+    for case in values(MATRIX_CASES))
+
+function _official_reference(config)
+    profile = basename(config.input)
+    label = profile == "merisier.fpa" ? "merisier" :
+        "branch46-" * string(config.nplants) * "-" * String(config.outputs)
+    haskey(_OFFICIAL_CASE_RECORDS,label) || error("Unobserved authored qualification case.")
+    reference = _OFFICIAL_CASE_RECORDS[label]
+    forcing = reference.forcing
+    (config.nplants,config.steps,String(config.outputs),config.increment,string(config.seed),profile,config.input_sha256) ==
+        (forcing["nplants"],forcing["steps"],forcing["outputs"],forcing["increment"],forcing["seed"],forcing["profile"],forcing["input_sha256"]) ||
+        error("Authored case differs from the maintained reference forcing.")
+    return reference
+end
+
 function witness_records(simulation, fixture, config)
     io = IOBuffer()
     emit_ordinary(io, simulation, fixture, config)
-    return take!(io)
+    bytes = take!(io)
+    expected = _official_reference(config).rows[PSE.current_step(simulation) + 1]
+    (length(bytes), bytes2hex(F.sha256(bytes))) == (expected.bytes,expected.sha256) ||
+        error("Private AMAP adapter changed the official scientific checkpoint.")
+    canonical = IOBuffer()
+    F.Bench.value_bytes!(canonical,F.fingerprint(simulation,fixture))
+    canonical_bytes = take!(canonical)
+    (length(canonical_bytes),bytes2hex(F.sha256(canonical_bytes))) ==
+        (expected.canonical_bytes,expected.canonical_sha256) ||
+        error("AMAP labels, status types or retained streams differ from the maintained reference.")
+    return bytes
 end
 
 function check_real_trajectory!(simulation, fixture, config, reference; observe=(_ -> nothing))
@@ -31,7 +72,84 @@ function check_real_trajectory!(simulation, fixture, config, reference; observe=
     return nothing
 end
 
-function prepare_finite_case(config)
+function observe_geometry_types!(types, model)
+    for object in values(model.registry.objects)
+        T = typeof(PSE.geometry(object))
+        T in types || push!(types, T)
+    end
+    return nothing
+end
+
+geometry_float64(value::AbstractFloat) = Float64(value)
+geometry_float64(value::Tuple) = map(geometry_float64, value)
+geometry_float64(value::NamedTuple) =
+    NamedTuple{keys(value)}(map(geometry_float64, values(value)))
+geometry_float64(value) = value
+
+function check_geometry_admission!(simulation, fixture, config)
+    adapter = F.Adapter
+    source_model = fixture.model
+    for plant_id in fixture.plant_ids
+        original_state = adapter.native_state(source_model, plant_id)
+        isempty(original_state.registered) && continue
+        id = first(values(original_state.registered))
+        original_geometry = PSE.geometry(PSE.model_object(source_model, id))
+        original_geometry isa NamedTuple && hasproperty(original_geometry, :length) || continue
+        source_record = witness_records(simulation, fixture, config)
+        source_generation = source_model.lifecycle_delta.mutation_generation
+        source_objects = collect(values(source_model.registry.objects))
+        target = deepcopy(source_model)
+        state = adapter.native_state(target, plant_id)
+        state !== original_state && state.native.plant !== original_state.native.plant ||
+            error("The geometry control must own an independent native state.")
+        state.registered !== original_state.registered || error("The geometry control shares its ID table.")
+        all(object -> PSE.model_object(target, object.id) !== object, source_objects) ||
+            error("The geometry control shares an object facade.")
+
+        equal64 = geometry_float64(original_geometry)
+        typeof(equal64) !== typeof(original_geometry) && isequal(equal64, original_geometry) ||
+            error("The cross-type geometry control is not equal.")
+        types = unique!(DataType[Nothing, typeof(original_geometry), typeof(equal64)])
+        witness = Tuple{types...}
+        PSE.update_geometry!(target, id, equal64)
+        for schema in (nothing, Val(witness))
+            before = length(target.lifecycle_delta.moved)
+            generation = target.lifecycle_delta.mutation_generation
+            adapter._synchronize!(target, state, PSE.register_object!, nothing, schema)
+            length(target.lifecycle_delta.moved) == before &&
+                target.lifecycle_delta.mutation_generation == generation ||
+                error("Equal Float64/Float32 geometry caused an invalidation.")
+            PSE.geometry(PSE.model_object(target, id)) === equal64 ||
+                error("An equal geometry was replaced.")
+        end
+
+        changed64 = merge(equal64, (length=equal64.length + 1.0,))
+        !isequal(changed64, original_geometry) || error("The changed geometry control is equal.")
+        for schema in (nothing, Val(witness))
+            PSE.update_geometry!(target, id, changed64)
+            before = length(target.lifecycle_delta.moved)
+            generation = target.lifecycle_delta.mutation_generation
+            adapter._synchronize!(target, state, PSE.register_object!, nothing, schema)
+            length(target.lifecycle_delta.moved) == before + 1 &&
+                target.lifecycle_delta.mutation_generation == generation + 1 ||
+                error("A changed geometry did not invalidate exactly once.")
+            target.environment_bindings_dirty || error("Changed geometry left environment bindings clean.")
+            event = last(target.lifecycle_delta.moved)
+            event.object_id == id && isequal(event.old_geometry, changed64) &&
+                isequal(event.new_geometry, original_geometry) ||
+                error("The geometry invalidation changed its event payload.")
+        end
+        witness_records(simulation, fixture, config) == source_record &&
+            source_model.lifecycle_delta.mutation_generation == source_generation ||
+            error("The detached geometry control changed the scientific trajectory.")
+        return (types=types, equal_cross_type=true, equal_invalidations=0,
+            ordinary_changed_invalidations=1, admitted_changed_invalidations=1,
+            original_trajectory_untouched=true)
+    end
+    return nothing
+end
+
+function prepare_geometry_domain(config)
     baseline_fixture = F.construct(config)
     F.admission(baseline_fixture)
     baseline = F.prepare_baseline(baseline_fixture, config)
@@ -40,12 +158,31 @@ function prepare_finite_case(config)
     all(isempty, values(baseline.compiled.scenario_plan.call_owners)) ||
         error("This witness must explicitly collect manual call groups if any appear.")
     reference = Vector{UInt8}[]
+    geometry_types = DataType[]
+    geometry_check = nothing
     for tick in 0:config.steps
         tick > 0 && PSE.step!(baseline)
         push!(reference, witness_records(baseline, baseline_fixture, config))
+        observe_geometry_types!(geometry_types, baseline_fixture.model)
+        if isnothing(geometry_check)
+            geometry_check = check_geometry_admission!(baseline, baseline_fixture, config)
+            if !isnothing(geometry_check)
+                for T in geometry_check.types
+                    T in geometry_types || push!(geometry_types, T)
+                end
+            end
+        end
     end
+    isnothing(geometry_check) && error("No real native organ was available for the geometry control.")
     F.verify_sources(config)
+    return (reference=reference, application_ids=application_ids,
+        geometry_types=Tuple{geometry_types...}, geometry_check=geometry_check)
+end
 
+
+function prepare_finite_case(config, evidence)
+    application_ids = evidence.application_ids
+    reference = evidence.reference
     observed = RuntimeTypes()
     input_trace = InputTrace(observed)
     environment = PSE._collecting_environment_binding_schema()

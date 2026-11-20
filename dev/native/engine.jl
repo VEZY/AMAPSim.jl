@@ -17,6 +17,18 @@ const V3 = NTuple{3,Float32}
 const Frame = NTuple{3,V3}
 const ZERO3 = (0f0,0f0,0f0)
 const IDFRAME = ((0f0,0f0,1f0),(1f0,0f0,0f0),(0f0,1f0,0f0))
+const _NativePreviousProbability = @NamedTuple begin
+    previous_initial_probability::Union{Nothing,Float64}
+end
+
+@generated function _native_immediate_kwargs(zones::Z, previous_branching,
+    previous_position) where {Z<:Tuple}
+    branching = Union{map(zone -> fieldtype(zone,:branching),fieldtypes(Z))...}
+    carrier = NamedTuple{(:previous_branching,:previous_position),
+        Tuple{Union{Nothing,branching},Union{Nothing,Float64}}}
+    return :($carrier((previous_branching,previous_position)))
+end
+
 const UNDEFINED = UInt8(255)
 const EPSILON = 1e-6
 const APICAL = UInt8(1)
@@ -302,9 +314,11 @@ function immediate!(plant,axis_id,site_id,lp_id,plan,time)
             old=legacy(a.legacy_states[lp_id]); previous=AMAPSim._immediate_state_from_branching_site(old)
             previous===nothing && old==AMAPSim.BranchingSiteUndefined && pos>0 && state.internode_count_on_axis>1 && (previous=false)
             previous_zone=Int(a.immediate_zones[lp_id]); previous_pos=a.immediate_positions[lp_id]
+            markov_kwargs=_native_immediate_kwargs(lp.zones,
+                previous_zone==0 ? nothing : lp.zones[previous_zone].branching,
+                isnan(previous_pos) ? nothing : previous_pos)
             transition=AMAPSim.sample_immediate_markov_state(plant.rng,zone,age,pos,previous;
-                previous_branching=previous_zone==0 ? nothing : lp.zones[previous_zone].branching,
-                previous_position=isnan(previous_pos) ? nothing : previous_pos)
+                markov_kwargs...)
             branched=transition.branched
             code=UInt8(branched ? AMAPSim.BranchingSiteImmediate : AMAPSim.BranchingSiteImmediateUnbranched)
             a.legacy_states=put3(a.legacy_states,lp_id,code)
@@ -458,8 +472,9 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
             prev_p=reset===nothing || physical===nothing ? nothing :
                 value(lp.zones[physical.zone].branching.cycle_delayed_initial_probability,age,
                     position(plant,physical,physical.reference_age,direction;existing=true))
+            markov_kwargs=_NativePreviousProbability((prev_p,))
             transition=AMAPSim.sample_cycle_delayed_markov_state(plant.rng,zone,age,pos,old;
-                previous_initial_probability=prev_p)
+                markov_kwargs...)
             emitted=transition.branched
             previous=emitted ? AMAPSim.BranchingSiteCycleDelayed : AMAPSim.BranchingSiteCycleDelayedUnbranched
         else
@@ -469,8 +484,9 @@ function retrospective!(plant,axis_id,lp_id,plan,kind::UInt8)
                 prev_p=reset===nothing || physical===nothing ? nothing :
                     value(lp.zones[physical.zone].branching.traumatic_initial_probability,age,
                         position(plant,physical,physical.reference_age,direction;existing=true))
+                markov_kwargs=_NativePreviousProbability((prev_p,))
                 transition=AMAPSim.sample_traumatic_markov_state(plant.rng,zone,age,pos,old;
-                    previous_initial_probability=prev_p)
+                    markov_kwargs...)
                 emitted=transition.branched
             else
                 transition=AMAPSim.advance_traumatic_semimarkov_state(plant.rng,zone,age,pos,trauma)
@@ -670,7 +686,7 @@ function prepare_apical!(plant,event,state=plant.axes[event.axis].state; bearer_
         if !state.ended && event.time>timing.clip
             # A nature-2 first dispatch can be later than its clipped end.
             # Source endGu retains max(nextTime,endInstant) for future events.
-            plan=merge(plan,(next_time=Float64(event.time)+state.time_per_test,))
+            plan=Science.NativeApicalPlan(merge(plan,(next_time=Float64(event.time)+state.time_per_test,)))
         end
     end
     return (;state,timing,interval_before,nominal_tests_before,plan)

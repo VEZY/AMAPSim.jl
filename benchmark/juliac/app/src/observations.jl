@@ -1,3 +1,6 @@
+_observed_publisher_ids(cfg) =
+    Symbol[Symbol("native_properties_",string(i),"_Internode") for i in 1:cfg.nplants]
+
 # The admitted fixture exposes only Internode records. Derive the snapshot
 # shape from those maintained native fields, without reading or copying values.
 const _geometry_names = (:base,:tip,:frame,:length,:diameter_top,:diameter_bottom)
@@ -32,10 +35,11 @@ function _samples(simulation,application,variable,::Type{I},::Type{T}) where {I,
 end
 function emit_ordinary(io,simulation,fixture,cfg)
     plants=fixture.plant_ids
+    publisher_ids=_observed_publisher_ids(cfg)
     organs=_observed_organ_ids(fixture.model)
     scene=PSE.model_object(fixture.model,:scene)
     _emit(io,(:amap_shared_simulation_snapshot_v2,PSE.current_step(simulation),cfg.outputs===:all,length(plants),length(organs)))
-    _emit(io,(:native_architecture,Symbol[Symbol("native_properties_",i,"_Internode") for i in eachindex(plants)],:length_probe,:qualification_count))
+    _emit(io,(:native_architecture,publisher_ids,:length_probe,:qualification_count))
     _emit(io,(scene.id::F.PlantId).value)
     _emit(io,F.PlantId[id::F.PlantId for id in scene.children])
     for raw_id in plants
@@ -61,7 +65,7 @@ function emit_ordinary(io,simulation,fixture,cfg)
     end
     _emit(io,_samples(simulation,:native_architecture,:native_revision,F.PlantId,Int))
     for i in eachindex(plants)
-        _emit(io,_samples(simulation,Symbol("native_properties_",i,"_Internode"),:length,F.OrganId,Float32))
+        _emit(io,_samples(simulation,publisher_ids[i],:length,F.OrganId,Float32))
     end
     _emit(io,_samples(simulation,:length_probe,:observed_length,F.OrganId,Float32))
     _emit(io,_samples(simulation,:qualification_count,:qualification_runs,F.OrganId,Int))

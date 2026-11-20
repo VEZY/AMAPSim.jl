@@ -43,6 +43,8 @@ function geometry!(model::NativeModel; observation_times=nothing)
     NativeAMAPPlantEngine.geometry!(model.plant;
         geometry_parameters=model.geometry_parameters,
         geometry_draws=NativeAMAPLegacyRNG.geometry_draws(model.plant),
+        # Source-compatible draws do not use the fallback RNG.
+        rng=nothing,
         observation_times)
     return model
 end

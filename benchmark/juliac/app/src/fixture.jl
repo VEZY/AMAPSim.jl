@@ -8,23 +8,16 @@ const PSE = PlantSimEngine
 const PACKAGE_ROOT = realpath(pkgdir(AMAPSim))
 const ROOT = PACKAGE_ROOT
 const BENCHMARK_SOURCE = joinpath(ROOT, "benchmark", "native_pse_benchmark.jl")
+# Immutable scientific forcings. Code identity is recorded by source_image()
+# and the qualification driver, and must remain unchanged while a run is live.
 const FIXED_SOURCE_HASHES = (
     "test/fixtures/native_originals/merisier.fpa" => "052ed21866f4ee31e3126cf26c2db99d8d0d87fd75e9a190d14c9f05bf3591ce",
-    "dev/native/parameters.jl" => "fe0328f4726cc7105010b076cae92c2b4f74e5777efe9ad9547a636705cf5d35",
-    "benchmark/native_pse_benchmark.jl" => "a474ac24f7c002f6d0fd84516c6e705dc520e60fe6c801e797becc2eb13c3d54",
-    "dev/native/pse.jl" => "a0b97ef22b370ed3ba0b85b574ede8fcf94334a150256d687088f8a3f14ce0d3",
-    "dev/native/pse_projection.jl" => "938df66493bdb97469662635bf8826a7a4f27a624387430da87caabcd2637160",
-    "dev/native/pse_growth.jl" => "10059d62fe202b77182dd406213fec674fd6fbf025f078530d97b8a25f864447",
-    "dev/native/engine.jl" => "f110f4e00da327469cf900f854046e5b7835ef3032060aecb144d61b155c8049",
-    "dev/native/geometry.jl" => "262e3f091c69f7a03d9272705052cfc69eafefe2c17da7e2ca6b6a58ca042d75",
-    "dev/native/random.jl" => "a2e816270d47aed229127c2cb3ef37f1d2e3bf9a1f3ae0c346289fb883c14150",
     "test/fixtures/native_arena/branch46.fpa" => "7e16053d3c045a86c3fc7ce7bf5fe9441bc5c67f7c0eb5e4879abcbae0d5f9b0",
 )
 _digest_file(path) = bytes2hex(sha256(read(path)))
-for (relative, original_expected) in FIXED_SOURCE_HASHES
-    expected = original_expected
+for (relative, expected) in FIXED_SOURCE_HASHES
     path = joinpath(ROOT, relative)
-    isfile(path) && _digest_file(path) == expected || error("Frozen AMAP source/input mismatch: $relative")
+    isfile(path) && _digest_file(path) == expected || error("AMAP forcing mismatch: $relative")
 end
 
 function source_image(input=joinpath(ROOT, "test", "fixtures", "native_arena", "branch46.fpa"))

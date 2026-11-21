@@ -4880,3 +4880,19 @@ end
     @test plant.status.development_time == 0.0
     @test rand(copy(plant.status.rng)) == next_random
 end
+
+@testitem "Growth status types allow other plants in the scene" setup=[BotanicalArchitectureFixtures] begin
+    using PlantSimEngine
+
+    if isdefined(PlantSimEngine, :birth_status_types)
+        symbols = AMAPSim.AMAPSIM_MTG_SYMBOLS
+        neighbor = Object(:neighbor; scale=symbols.plant, status=Status(annotation="reference"))
+        parameters = BotanicalArchitectureFixtures.parameters()
+        for T in (Float32, Float64)
+            initializer = AMAPSim._StatusInitializer{T}(one(T), parameters, 7, nothing, nothing, nothing)
+            declarations = PlantSimEngine.birth_status_types(initializer, (neighbor,))
+            @test declarations[symbols.growth_unit][:BirthTime] === T
+            @test declarations[symbols.growth_unit][:SympodialPlanar] === Bool
+        end
+    end
+end

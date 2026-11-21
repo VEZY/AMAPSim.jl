@@ -5900,6 +5900,83 @@ struct _StatusInitializer{T<:Real}
     rng_factory::Any
 end
 
+@static if isdefined(PlantSimEngine, :birth_status_types)
+    # The architecture model puts part of each new object's state directly in
+    # initial_status. These fields may first appear after the first growth event.
+    function PlantSimEngine.birth_status_types(initializer::_StatusInitializer{T}, objects) where {T}
+        isnothing(initializer.parameter_specification) && return nothing
+        return _architecture_birth_status_types(T, objects)
+    end
+
+    function _architecture_birth_status_types(::Type{T}, objects) where {T}
+        symbols = AMAPSIM_MTG_SYMBOLS
+        object_counts = (DevelopmentSiteCount=Int, PhytomerCount=Int)
+        sympody = (SympodialTransition=Bool, SympodialPlanar=Bool)
+        provenance = (LateralProductionIndex=Int, WhorlSlot=Int, WhorlSize=Int,
+            BearerPhytomerID=Int, BearerAxisID=Int,
+            BearerAxisPhytomerIndex=Int, BearerAxisInternodeIndex=Int, BearerInternodeID=Int)
+        families = Dict{Symbol,Dict{Symbol,Type}}()
+        function add_family!(scale, fields)
+            types = get!(Dict{Symbol,Type}, families, scale)
+            for (name, field_type) in pairs(fields)
+                types[name] = Union{get(types, name, Union{}),field_type}
+            end
+            return types
+        end
+
+        add_family!(symbols.growth_unit, (; GrowthUnitIndex=Int, PhysiologicalAge=Float64,
+            BirthTime=T, object_counts..., sympody...))
+        add_family!(symbols.growth_cycle, (; CycleIndex=Int, BirthTime=T, object_counts..., sympody...))
+        add_family!(symbols.zone, (; ZoneIndex=Int, ZoneKind=String, object_counts...))
+        add_family!(symbols.phytomer, (ZonePhytomerIndex=Int, GrowthUnitPhytomerIndex=Int,
+            CyclePhytomerIndex=Int, AxisPhytomerIndex=Int, LegacyZoneTestIndex=Int,
+            LegacyGrowthUnitTestIndex=Int, LegacyCycleTestIndex=Int, LegacyAxisTestIndex=Int,
+            GrowthUnitInternodeIndex=Int, CycleInternodeIndex=Int, AxisInternodeIndex=Int,
+            BranchingState=String, BirthTime=T))
+        add_family!(symbols.axis, (; Order=Int, ReiterationOrder=Int, Nature=Int,
+            InitialPhyllotaxyAngle=Float64, Phyllotaxy=Float64, State=String, BirthTime=T,
+            BranchingType=String, InitialPhysiologicalAge=Float64, AxisCategory=Symbol,
+            object_counts..., provenance...))
+        add_family!(symbols.annual_shoot, (AnnualShootIndex=Int, BirthTime=T))
+        add_family!(symbols.bud, (State=String, BirthTime=T, BranchingType=String,
+            CurrentPhysiologicalAge=Float64))
+
+        product = Dict{Symbol,Type}(pairs((; OrganIndex=Int, EmissionTime=T, BirthTime=T,
+            PhysiologicalAge=Float64, Length=Float64, Width=Float64, Thickness=Float64,
+            YInsertionAngle=Float64, InsertionPositionFromTip=Int, Phyllotaxy=Float64,
+            SympodialBoundary=String, SympodialInitialAngle=Float64, SympodialAngle=Float64,
+            provenance..., sympody...)))
+        products = Set((symbols.internode, symbols.leaf))
+        for object in objects
+            status = object.status
+            if object.scale === symbols.plant
+                hasproperty(status, :amapsim_parameters) || continue
+                parameters = status.amapsim_parameters
+                isnothing(parameters) && continue
+                union!(products, (p.organ_symbol for p in parameters.lateral_productions))
+            elseif object.scale === symbols.axis
+                # The first organ of an imported axis inherits its live geometry,
+                # initial age and lateral provenance, with the imported value types.
+                for key in (:InitialPhysiologicalAge, :Phyllotaxy, :YInsertionAngle,
+                    :InsertionPositionFromTip, :BirthTime, keys(provenance)...)
+                    hasproperty(status, key) || continue
+                    value = getproperty(status, key)
+                    value === nothing && continue
+                    if ismissing(value) && key ∉ (:Phyllotaxy, :YInsertionAngle, :InsertionPositionFromTip)
+                        continue
+                    end
+                    field = key === :InitialPhysiologicalAge ? :PhysiologicalAge : key
+                    product[field] = Union{product[field],typeof(value)}
+                end
+            end
+        end
+        for scale in products
+            add_family!(scale, product)
+        end
+        return families
+    end
+end
+
 function (initializer::_StatusInitializer{T})(node) where {T<:Real}
     return _initial_model_status(
         node,

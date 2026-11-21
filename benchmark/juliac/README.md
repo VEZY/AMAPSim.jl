@@ -9,7 +9,7 @@ The increment is a developmental coordinate, not a physical day.
 
 Use Julia 1.13 and a writable checkout. The build project is
 `benchmark/juliac/Project.toml`; the application project is `app/Project.toml`.
-Both pin PSE `141c054da326bb14d9b9486b6b2e00d64394d37f` and PlantGeom
+Both pin PSE `844f259b3c7d1fd815173626378f0cc8a2323fde` and PlantGeom
 `1e00511430def53c2a24790f4a8b9a57aa39fac2`. The build project selects stock
 JuliaC 0.3.12. Resolve each project in its own Kaimon session before loading it:
 

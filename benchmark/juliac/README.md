@@ -9,7 +9,7 @@ The increment is a developmental coordinate, not a physical day.
 
 Use Julia 1.13 and a writable checkout. The build project is
 `benchmark/juliac/Project.toml`; the application project is `app/Project.toml`.
-Both pin PSE `6cf01c24370d3afce2b6761f4486b055045c1417` and PlantGeom
+Both pin PSE `54d2302c1e73d2e9a657c0a1a9228c2e70fde0b3` and PlantGeom
 `1e00511430def53c2a24790f4a8b9a57aa39fac2`. The build project selects stock
 JuliaC 0.3.12. Resolve each project in its own Kaimon session before loading it:
 
@@ -74,8 +74,9 @@ the checker. The Merisier trajectory must consume scientific RNG draws, and ever
 case must produce genuine new organs.
 
 The preparation in `app/src/prepare.jl` reuses PSE's `NativePreparation` helper.
-Real trajectories collect input-binding, status-view, environment and execution-
-batch types; the same records are checked throughout. Schema installation uses
+The preparation records the binding types observed at each input slot, along with
+status views, environments and execution batches. Each trajectory is checked
+against the same reference before and after preparation. Schema installation uses
 a fresh T0 scene and preserves canonical object, Status and Ref identities.
 Missing witnesses and uncollected manual calls are rejected. Future organs come
 from the real model. The finite ID domain includes Symbol plant IDs and the

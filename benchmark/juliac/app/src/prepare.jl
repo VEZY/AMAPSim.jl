@@ -193,9 +193,8 @@ function prepare_finite_case(config, evidence)
         status_view_schema=observed)
     check_real_trajectory!(recording, recording_fixture, config, reference)
     isempty(input_trace) || error("The input storage prototype was mutated.")
-    all(T -> isconcretetype(T) && T <: PSE.CompiledModelInputBinding, observed.inputs) ||
-        error("Invalid observed input-binding type.")
-    prototype = Vector{Union{observed.inputs...}}()
+    prototype = PSE._prepared_input_bindings(
+        length(recording.compiled.scenario_plan.input_plans), observed.inputs)
     schema = PSE.CompiledMetadataTable(NamedTuple{application_ids}(map(application_ids) do id
         haskey(observed.views, id) || error("No real status-view witness for application $id.")
         types = observed.views[id]
@@ -216,7 +215,9 @@ function prepare_finite_case(config, evidence)
     finite = prepare_fresh()
     batches = Dict(id => DataType[] for id in application_ids)
     function observe_batches(sim)
-        sim.compiled.input_bindings isa Vector{eltype(prototype)} || error("Lost finite input owner.")
+        sim.compiled.input_bindings.family_by_slot === prototype.family_by_slot ||
+            error("Lost prepared input slots.")
+        isempty(prototype) || error("The prepared input prototype was mutated.")
         sim.compiled.status_view_schema === schema || error("Lost finite view owner.")
         for group in sim.execution_plan.groups, batch in group.batches
             id = batch.application.id
